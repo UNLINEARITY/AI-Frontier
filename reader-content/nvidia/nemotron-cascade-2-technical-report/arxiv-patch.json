@@ -1,0 +1,29 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\[0-9]?\\]\\[\\]\\{\\s*title=#1,[^{}]*\\}",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\[1\\]\\{\\s*breakable,[^{}]*\\}",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\renewtcolorbox\\{problemstatementbox\\}\\[1\\]\\{[^{}]*\\}",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\usepackage(?:\\[[^\\]]*\\])?\\{tcolorbox\\}|\\\\tcbuselibrary\\{[^{}]*\\}",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\newenvironment\\{humanexpertcomment\\}.*?\\\\end\\{expertcommentbox\\}\\s*\\n\\}",
+      "replace": "",
+      "flags": "s"
+    }
+  ]
+}

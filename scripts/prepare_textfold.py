@@ -23,6 +23,8 @@ def prepare(root, vendors=(), slugs=(), force=False):
             continue
         report_id = f'{row["vendor"]}:{slug}'
         existing = old.get(report_id)
+        if (existing or {}).get('origin') == 'arxiv':
+            continue   # built from the LaTeX submission by arxiv_fulltext.py, never from OCR
         # An existing fulltext.md is the contributor's editable source: a
         # re-export never overwrites it (a pull request edit always wins).
         fulltext = root / 'reader-content' / row['vendor'] / slug / 'fulltext.md'

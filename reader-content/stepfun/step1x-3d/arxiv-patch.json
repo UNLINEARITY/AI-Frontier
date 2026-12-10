@@ -1,0 +1,14 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\DeclareRobustCommand\\{\\\\legendsquare\\}\\[1\\]\\{[^\\n]*\\}\\n?",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\legendsquare\\{[^{}]*\\}",
+      "replace": "■",
+      "flags": "s"
+    }
+  ]
+}

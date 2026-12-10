@@ -75,7 +75,15 @@ def build_document(record, path):
     doc = parse(normalized, meta)
     for unit in doc['units'].values():
         unit['lad'] = local_ladder(unit)
-    doc['provenance'] = {'upstream': UPSTREAM, 'ai_generated': False, 'model': None,
-                         'method': 'local-first-sentence', 'source_sha256': record['source_sha256'],
-                         'ocr_sha256': fields.get('ocr_sha256', '') or record.get('ocr_sha256', '')}
+    provenance = {'upstream': UPSTREAM, 'ai_generated': False, 'model': None,
+                  'method': 'local-first-sentence', 'source_sha256': record['source_sha256']}
+    if fields.get('arxiv_id'):
+        # The text comes from the authors' LaTeX submission, converted with pandoc; the PDF checksum still binds the
+        # catalog entry and the e-print checksum binds the source that was converted.
+        provenance.update({
+            'method': 'pandoc-latex', 'arxiv_id': fields['arxiv_id'], 'arxiv_version': fields.get('arxiv_version', ''),
+            'arxiv_main_tex': fields.get('arxiv_main_tex', ''), 'arxiv_eprint_sha256': fields.get('arxiv_eprint_sha256', '')})
+    else:
+        provenance['ocr_sha256'] = fields.get('ocr_sha256', '') or record.get('ocr_sha256', '')
+    doc['provenance'] = provenance
     return doc

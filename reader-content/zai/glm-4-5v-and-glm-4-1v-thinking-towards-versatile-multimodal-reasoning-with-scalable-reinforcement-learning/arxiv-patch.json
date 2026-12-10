@@ -1,0 +1,39 @@
+{
+  "patterns": [
+    {
+      "find": "(\\\\thinkingmodelnosizex)\\{ ach",
+      "replace": "\\1{} ach",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\resizebox\\{[^{}]*\\}\\{[^{}]*\\}\\{\\\\begin\\{tabular\\}\\{>",
+      "replace": "\\\\begin{tabular}{>",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\resizebox\\{[^{}]*\\}\\{[^{}]*\\}\\{\\\\begin\\{tabular\\}\\{@",
+      "replace": "\\\\begin{tabular}{@",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\begin\\{tabular\\}\\{\\@\\{\\} l l c c c >\\{\\}p\\{9\\.3cm\\} \\@\\{\\}\\}",
+      "replace": "\\\\begin{tabular}{l l c c c p{9.3cm}}",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\arraybackslash",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "(\\\\end\\{tabular\\})\\}(?=\\s*\\\\end\\{table\\})",
+      "replace": "\\1",
+      "flags": "s"
+    },
+    {
+      "find": "(\\\\end\\{tabular\\})\\s*\\}(?=\\s*\\\\caption\\{Table )",
+      "replace": "\\1",
+      "flags": "s"
+    }
+  ]
+}

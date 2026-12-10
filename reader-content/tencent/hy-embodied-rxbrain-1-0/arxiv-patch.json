@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\renewcommand\\{\\\\texttt\\}\\[1\\]\\{.*?\\\\endgroup\\s*\\}",
+      "replace": "",
+      "flags": "s"
+    }
+  ]
+}

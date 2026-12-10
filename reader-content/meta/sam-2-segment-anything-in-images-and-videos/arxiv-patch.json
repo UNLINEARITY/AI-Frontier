@@ -1,0 +1,34 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\end\\{enumeratecard\\}\\}",
+      "replace": "\\\\end{enumerate}",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\end\\{enumeratecard\\}",
+      "replace": "\\\\end{enumerate}",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\begin\\{enumeratecard\\}",
+      "replace": "\\\\begin{enumerate}",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\resizebox\\{[^{}]*\\}\\{[^{}]*\\}\\{",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "(\\\\end\\{tabular\\}[ \\t]*\\n?[ \\t]*)\\}",
+      "replace": "\\1",
+      "flags": "s"
+    },
+    {
+      "find": "\\{?\\\\fontsize\\{[^{}]*\\}\\{[^{}]*\\}\\\\selectfont",
+      "replace": "",
+      "flags": "s"
+    }
+  ]
+}

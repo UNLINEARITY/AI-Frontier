@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\begingroup\\s*\\\\justifying\\s*\\\\endgroup\\s*",
+      "replace": "",
+      "flags": "s"
+    }
+  ]
+}

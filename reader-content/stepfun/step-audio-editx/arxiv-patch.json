@@ -1,0 +1,14 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\textbf\\{\\\\begin\\{table\\}\\[ht\\]",
+      "replace": "\\\\begin{table}[ht]",
+      "flags": "s"
+    },
+    {
+      "find": "(\\\\end\\{table\\})\\}",
+      "replace": "\\1",
+      "flags": "s"
+    }
+  ]
+}

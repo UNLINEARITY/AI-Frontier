@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\label\\[[^\\]]*\\]",
+      "replace": "\\\\label",
+      "flags": "s"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\titleformat\\{\\\\part\\}\\s*\\{\\s*\\}\\s*\\{\\s*\\}\\s*\\{0pt\\}\\s*\\{\\\\color\\{black\\}\\}",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "(?P<c>\\\\caption\\[Test\\]\\{Figure \\d+:[\\s\\S]*?)\\\\begin\\{enumerate\\}",
+      "replace": "\\g<c>",
+      "flags": "s"
+    },
+    {
+      "find": "(?P<c>\\\\caption\\[Test\\]\\{Figure \\d+:[\\s\\S]*?)\\\\item ",
+      "replace": "\\g<c>1. ",
+      "flags": "s"
+    },
+    {
+      "find": "(?P<c>\\\\caption\\[Test\\]\\{Figure \\d+:[\\s\\S]*?)\\\\item ",
+      "replace": "\\g<c>2. ",
+      "flags": "s"
+    },
+    {
+      "find": "(?P<c>\\\\caption\\[Test\\]\\{Figure \\d+:[\\s\\S]*?)\\\\item ",
+      "replace": "\\g<c>3. ",
+      "flags": "s"
+    },
+    {
+      "find": "(?P<c>\\\\caption\\[Test\\]\\{Figure \\d+:[\\s\\S]*?)\\\\item ",
+      "replace": "\\g<c>4. ",
+      "flags": "s"
+    },
+    {
+      "find": "(?P<c>\\\\caption\\[Test\\]\\{Figure \\d+:[\\s\\S]*?)\\\\end\\{enumerate\\}",
+      "replace": "\\g<c>",
+      "flags": "s"
+    }
+  ]
+}

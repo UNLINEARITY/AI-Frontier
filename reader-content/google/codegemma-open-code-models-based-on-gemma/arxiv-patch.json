@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\greenbox\\{([^{}]*)\\}",
+      "replace": "\\1",
+      "flags": "s"
+    }
+  ]
+}
