@@ -2,14 +2,16 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **14 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **16 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-10-25 | [Recycler: Cost-Free Latent Reasoning via Hidden State Recycling](https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling) |
 | 2026-04-22 | [Seed3D 2.0: Advancing High-Fidelity Simulation-Ready 3D Content Generation](https://seed.bytedance.com/en/seed3d_2_0) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://seed.bytedance.com/en/seed3d_2_0) |
 | 2026-04-15 | [Seedance 2.0: Advancing Video Generation for World Complexity](https://seed.bytedance.com/en/research) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://seed.bytedance.com/en/research) |
 | 2025-12-30 | [GR-Dexter Technical Report](https://arxiv.org/abs/2512.24210) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2512.24210) |
 | 2025-12-01 | [GR-RL: Going Dexterous and Precise for Long-Horizon Robotic Manipulation](https://arxiv.org/abs/2512.01801) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2512.01801) |
+| 2025-11-12 | [WMPO: World Model-based Policy Optimization for Vision-Language-Action Models](https://arxiv.org/abs/2511.09515) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2511.09515) |
 | 2025-09-24 | [Seedream 4.0: Toward Next-generation Multimodal Image Generation](https://arxiv.org/abs/2509.20427) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2509.20427) |
 | 2025-08-04 | [Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference](https://seed.bytedance.com/en/seed_model_portfolio) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://seed.bytedance.com/en/seed_model_portfolio) |
 | 2025-07-21 | [GR-3 Technical Report](https://arxiv.org/abs/2507.15493) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2507.15493) |

@@ -2,10 +2,11 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**12 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**13 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-11-04 | [Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement](https://arxiv.org/abs/2611.06905) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.06905) |
 | 2026-04-16 | [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2604.15483) |
 | 2026-03-19 | [RL Token: Bootstrapping Online RL with Vision-Language-Action Models](https://www.pi.website/research/rlt) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://www.pi.website/research/rlt) |
 | 2026-03-03 | [MEM: Multi-Scale Embodied Memory for Vision Language Action Models](https://www.pi.website/research/memory) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://www.pi.website/research/memory) |

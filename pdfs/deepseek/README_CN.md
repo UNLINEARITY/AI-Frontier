@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 23 |
+| [技术报告](technical-reports/README_CN.md) | 27 |
 | [模型卡](model-cards/README_CN.md) | 2 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -20,10 +20,14 @@
 | 2026-04-27 | [DeepSeek V4 Technical Documentation (Model Card)](https://www.deepseek.com/en/transparency/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://www.deepseek.com/en/transparency/) |
 | 2026-04-26 | [DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](https://arxiv.org/abs/2606.19348) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2606.19348) |
 | 2026-04-17 | [DeepSeek V3.2 Technical Documentation (Model Card)](https://www.deepseek.com/en/transparency/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://www.deepseek.com/en/transparency/) |
+| 2026-02-25 | [DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference](https://arxiv.org/abs/2602.21548) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2602.21548) |
 | 2026-01-28 | [DeepSeek-OCR 2: Visual Causal Flow](https://github.com/deepseek-ai/DeepSeek-OCR-2) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/deepseek-ai/DeepSeek-OCR-2) |
+| 2026-01-12 | [Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](https://arxiv.org/abs/2601.07372) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2601.07372) |
+| 2025-12-31 | [mHC: Manifold-Constrained Hyper-Connections](https://arxiv.org/abs/2512.24880) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2512.24880) |
 | 2025-12-02 | [DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models](https://arxiv.org/abs/2512.02556) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2512.02556) |
 | 2025-11-27 | [DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning](https://github.com/deepseek-ai/DeepSeek-Math-V2) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/deepseek-ai/DeepSeek-Math-V2) |
 | 2025-10-21 | [DeepSeek-OCR: Contexts Optical Compression](https://github.com/deepseek-ai/DeepSeek-OCR) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/deepseek-ai/DeepSeek-OCR) |
+| 2025-05-14 | [Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures](https://arxiv.org/abs/2505.09343) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2505.09343) |
 | 2025-04-30 | [DeepSeek-Prover-V2 Technical Report](https://github.com/deepseek-ai/DeepSeek-Prover-V2) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/deepseek-ai/DeepSeek-Prover-V2) |
 | 2025-01-29 | [Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling](https://github.com/deepseek-ai/Janus) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/deepseek-ai/Janus) |
 | 2025-01-22 | [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://github.com/deepseek-ai/DeepSeek-R1) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/deepseek-ai/DeepSeek-R1) |

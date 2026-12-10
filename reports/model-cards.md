@@ -2,17 +2,44 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](model-cards_CN.md)
 
-**61 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**74 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | [Google / DeepMind](../pdfs/google/README.md) | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | archived | [Source](https://deepmind.google/models/model-cards/nano-banana-3/) |
+| 2026-12-07 | [Cohere](../pdfs/cohere/README.md) | Cohere Transcribe 2.0 Nano Model Card | missing_pdf | [Source](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) |
+| 2026-12-07 | [Cohere](../pdfs/cohere/README.md) | Cohere Transcribe 2.0 Model Card | missing_pdf | [Source](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
+| 2026-12-04 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | Qwen4-35B-A3B (official Hugging Face model card, Qwen org) | missing_pdf | [Source](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| 2026-12-02 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-audio/) |
+| 2026-12-01 | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI-Transcribe-2.5 Model Card](https://microsoft.ai/news/mai-transcribe-2-5/) | archived | [Source](https://microsoft.ai/news/mai-transcribe-2-5/) |
+| 2026-12-01 | [Amazon / Nova](../pdfs/amazon/README.md) | Amazon Ergo-1.0 - Amazon Bedrock (model card) | missing_pdf | [Source](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
+| 2026-11-30 | [Mistral AI](../pdfs/mistral/README.md) | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed) | missing_pdf | [Source](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
+| 2026-11-30 | [ByteDance / Seed](../pdfs/bytedance/README.md) | Introducing Seed Audio 1.5: Audio Creation for Professional Production | missing_pdf | [Source](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
+| 2026-11-18 | [Google / DeepMind](../pdfs/google/README.md) | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | archived | [Source](https://deepmind.google/models/model-cards/genie-4/) |
+| 2026-11-18 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-neon/) |
+| 2026-11-17 | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI-Image-2.7 Model Card](https://microsoft.ai/news/introducing-mai-image-2-7/) | archived | [Source](https://microsoft.ai/news/introducing-mai-image-2-7/) |
+| 2026-11-17 | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI Code 2 and MAI Code 2 Flash Model Card](https://microsoft.ai/news/microsoft-ignite-2026/) | archived | [Source](https://microsoft.ai/news/microsoft-ignite-2026/) |
+| 2026-11-16 | [OpenAI](../pdfs/openai/README.md) | [OpenAI CSAM Image Classifier Model Card](https://deploymentsafety.openai.com/csam-image-classifier) | archived | [Source](https://deploymentsafety.openai.com/csam-image-classifier) |
+| 2026-11-12 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Hydrogen Model Card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
+| 2026-11-11 | [MiniMax](../pdfs/minimax/README.md) | MiniMax-H3-Image model card (Hugging Face) | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) |
+| 2026-11-10 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Carbon Model Card](https://deepmind.google/models/model-cards/gemini-4-carbon/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
+| 2026-11-09 | [ByteDance / Seed](../pdfs/bytedance/README.md) | More Realistic Images, More Stable Editing Across 100 Rounds \| Introducing Seedream 5.5 | missing_pdf | [Source](https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5) |
+| 2026-11-05 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini Omni 1.2 Flash Model Card](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
+| 2026-10-29 | [Mistral AI](../pdfs/mistral/README.md) | Mistral-Large-4-1T-A52B Model Card | missing_pdf | [Source](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| 2026-10-27 | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI-Cyber-1.1-Flash ORA Model Card](https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf) | archived | [Source](https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf) |
+| 2026-10-15 | [StepFun](../pdfs/stepfun/README.md) | Step 5 Preview (Hugging Face model card, official stepfun-ai org) | missing_pdf | [Source](https://huggingface.co/stepfun-ai/Step-5-Preview) |
+| 2026-10-15 | [Meta](../pdfs/meta/README.md) | Muse Spark Open Model Card | missing_pdf | [Source](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
 | 2026-10-13 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Argon Model Card](https://deepmind.google/models/model-cards/gemini-4-argon/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-argon/) |
+| 2026-10-12 | [Meta](../pdfs/meta/README.md) | [Muse Wonder Model Card](https://research.meta.ai/static/muse-wonder-model-card) | archived | [Source](https://research.meta.ai/static/muse-wonder-model-card) |
 | 2026-10-06 | [Google / DeepMind](../pdfs/google/README.md) | [Nano Banana 2.1 Model Card](https://deepmind.google/models/model-cards/nano-banana-2-1/) | archived | [Source](https://deepmind.google/models/model-cards/nano-banana-2-1/) |
+| 2026-10-05 | [Amazon / Nova](../pdfs/amazon/README.md) | Amazon Nova 2.5 Sonic - Amazon Bedrock (model card) | missing_pdf | [Source](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html) |
+| 2026-09-30 | [UBTech / Thinker](../pdfs/ubtech/README.md) | Thinker-WM model card (Hugging Face, official UBTECH-Robotics org) | missing_pdf | [Source](https://huggingface.co/UBTECH-Robotics/Thinker-WM) |
 | 2026-09-21 | [xAI](../pdfs/xai/README.md) | [Grok 4.7 Model Card](https://x.ai/safety) | archived | [Source](https://x.ai/safety) |
 | 2026-08-12 | [xAI](../pdfs/xai/README.md) | [Grok 4.6 Model Card](https://x.ai/safety) | archived | [Source](https://x.ai/safety) |
 | 2026-07-14 | [xAI](../pdfs/xai/README.md) | [Grok 4.5 Model Card](https://x.ai/safety) | archived | [Source](https://x.ai/safety) |
 | 2026-04-27 | [DeepSeek](../pdfs/deepseek/README.md) | [DeepSeek V4 Technical Documentation (Model Card)](https://www.deepseek.com/en/transparency/) | archived | [Source](https://www.deepseek.com/en/transparency/) |
 | 2026-04-17 | [DeepSeek](../pdfs/deepseek/README.md) | [DeepSeek V3.2 Technical Documentation (Model Card)](https://www.deepseek.com/en/transparency/) | archived | [Source](https://www.deepseek.com/en/transparency/) |
+| 2026-01-28 | [UBTech / Thinker](../pdfs/ubtech/README.md) | Thinker-4B model card (Hugging Face, official UBTECH-Robotics org) | missing_pdf | [Source](https://huggingface.co/UBTECH-Robotics/Thinker-4B) |
 | 2025-12-17 | [ByteDance / Seed](../pdfs/bytedance/README.md) | [Seed1.8 Model Card: Towards Generalized Real-World Agency](https://seed.bytedance.com/en/seed_model_portfolio) | archived | [Source](https://seed.bytedance.com/en/seed_model_portfolio) |
 | 2025-12-15 | [ByteDance / Seed](../pdfs/bytedance/README.md) | [Seedance 1.5 pro: A Native Audio-Visual Joint Generation Foundation Model](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) | archived | [Source](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) |
 | 2025-11-17 | [Physical Intelligence](../pdfs/physical_intelligence/README.md) | [π0.6 Model Card](https://website.pi-asset.com/pi06star/PI06_model_card.pdf) | archived | [Source](https://website.pi-asset.com/pi06star/PI06_model_card.pdf) |
@@ -27,6 +54,7 @@
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | [Veo 3 Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Veo-3-Model-Card.pdf) | archived | [Source](https://storage.googleapis.com/deepmind-media/Model-Cards/Veo-3-Model-Card.pdf) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | TxGemma Model Card | missing_pdf | [Source](https://developers.google.com/health-ai-developer-foundations/txgemma/model-card) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | TranslateGemma Model Card | missing_pdf | [Source](https://huggingface.co/google/translategemma-4b-it) |
+| Unknown | [Mistral AI](../pdfs/mistral/README.md) | Timestral-209M Model Card (Mistral Time Series collection) | missing_pdf | [Source](https://huggingface.co/mistralai/Timestral-209M) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | T5Gemma Model Card | missing_pdf | [Source](https://huggingface.co/google/t5gemma-2b-2b-ul2) |
 | Unknown | [StepFun](../pdfs/stepfun/README.md) | Step-3.7-Flash Model Card | missing_pdf | [Source](https://huggingface.co/stepfun-ai/Step-3.7-Flash) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | ShieldGemma 2 Model Card | missing_pdf | [Source](https://ai.google.dev/gemma/docs/shieldgemma/model_card_2) |
@@ -37,12 +65,16 @@
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | PaliGemma 1 Model Card | missing_pdf | [Source](https://ai.google.dev/gemma/docs/paligemma/model-card) |
 | Unknown | [Cohere](../pdfs/cohere/README.md) | North Mini Code 1.0 Model Card | missing_pdf | [Source](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |
 | Unknown | [Cohere](../pdfs/cohere/README.md) | North Micro Vision Instruct Model Card | missing_pdf | [Source](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct) |
+| Unknown | [NVIDIA](../pdfs/nvidia/README.md) | NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card | missing_pdf | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8) |
+| Unknown | [NVIDIA](../pdfs/nvidia/README.md) | NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card | missing_pdf | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| Unknown | [NVIDIA](../pdfs/nvidia/README.md) | NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card | missing_pdf | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
 | Unknown | [NVIDIA](../pdfs/nvidia/README.md) | NVIDIA Nemotron 3 Nano 30B A3B Model Card | missing_pdf | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16) |
 | Unknown | [Meta](../pdfs/meta/README.md) | Muse Glimmer 30B Model Card | missing_pdf | [Source](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
 | Unknown | [Mistral AI](../pdfs/mistral/README.md) | Mistral-Small-4-119B-2603 Model Card | missing_pdf | [Source](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) |
 | Unknown | [Mistral AI](../pdfs/mistral/README.md) | Mistral-Large-3-675B-Instruct-2512 Model Card | missing_pdf | [Source](https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512) |
 | Unknown | [Mistral AI](../pdfs/mistral/README.md) | Mistral Medium 3.5 Model Card | missing_pdf | [Source](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-Music3 Model Card | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-Music3) |
+| Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-M3.1-Flash model card (Hugging Face) | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-M3 Model Card | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-H3 Model Card | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-H3) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | MedGemma 1.5 Model Card | missing_pdf | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
@@ -101,10 +133,13 @@
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 2.5 Computer Use Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf) | archived | [Source](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 2.0 Flash-Lite Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf) | archived | [Source](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 2.0 Flash Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf) | archived | [Source](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf) |
+| Unknown | [Z.ai / Zhipu AI](../pdfs/zai/README.md) | GLM-Image Model Card | missing_pdf | [Source](https://huggingface.co/zai-org/GLM-Image) |
+| Unknown | [Z.ai / Zhipu AI](../pdfs/zai/README.md) | GLM-ASR-Nano-2512 Model Card | missing_pdf | [Source](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) |
 | Unknown | [Z.ai / Zhipu AI](../pdfs/zai/README.md) | GLM-5.3-Flash Model Card | missing_pdf | [Source](https://huggingface.co/zai-org/GLM-5.3-Flash) |
 | Unknown | [Z.ai / Zhipu AI](../pdfs/zai/README.md) | GLM-5.3 Model Card | missing_pdf | [Source](https://huggingface.co/zai-org/GLM-5.3) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | FunctionGemma Model Card | missing_pdf | [Source](https://ai.google.dev/gemma/docs/functiongemma/model_card) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | EmbeddingGemma Model Card | missing_pdf | [Source](https://ai.google.dev/gemma/docs/embeddinggemma/model_card) |
+| Unknown | [Google / DeepMind](../pdfs/google/README.md) | EmbeddingGemma 2 Model Card | missing_pdf | [Source](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | DiffusionGemma Model Card | missing_pdf | [Source](https://ai.google.dev/gemma/docs/diffusiongemma/model_card?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content) |
 | Unknown | [Mistral AI](../pdfs/mistral/README.md) | Devstral-2-123B-Instruct-2512 Model Card | missing_pdf | [Source](https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512) |
 | Unknown | [NVIDIA](../pdfs/nvidia/README.md) | Cosmos-Reason1 7B Model Card | missing_pdf | [Source](https://huggingface.co/nvidia/Cosmos-Reason1-7B) |

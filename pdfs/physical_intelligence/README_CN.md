@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 12 |
+| [技术报告](technical-reports/README_CN.md) | 13 |
 | [模型卡](model-cards/README_CN.md) | 1 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-11-04 | [Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement](https://arxiv.org/abs/2611.06905) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.06905) |
 | 2026-04-16 | [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2604.15483) |
 | 2026-03-19 | [RL Token: Bootstrapping Online RL with Vision-Language-Action Models](https://www.pi.website/research/rlt) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://www.pi.website/research/rlt) |
 | 2026-03-03 | [MEM: Multi-Scale Embodied Memory for Vision Language Action Models](https://www.pi.website/research/memory) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://www.pi.website/research/memory) |

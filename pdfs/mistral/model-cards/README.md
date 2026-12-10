@@ -6,6 +6,9 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
+| 2026-10-29 | Mistral-Large-4-1T-A52B Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| Unknown | Timestral-209M Model Card (Mistral Time Series collection) (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Timestral-209M) |
 | Unknown | Mistral-Small-4-119B-2603 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) |
 | Unknown | Mistral-Large-3-675B-Instruct-2512 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512) |
 | Unknown | Mistral Medium 3.5 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |

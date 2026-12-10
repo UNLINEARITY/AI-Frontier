@@ -8,14 +8,25 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 29 |
-| [模型卡](model-cards/README_CN.md) | 0 |
-| [系统卡](system-cards/README_CN.md) | 2 |
+| [技术报告](technical-reports/README_CN.md) | 35 |
+| [模型卡](model-cards/README_CN.md) | 1 |
+| [系统卡](system-cards/README_CN.md) | 5 |
 
 ## 全部报告
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-09 | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/facebookresearch/universal-brain) |
+| 2026-12-09 | [Muse Spark Open Evaluation Report](https://research.meta.ai/static/muse-spark-open-evaluation-report) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://research.meta.ai/static/muse-spark-open-evaluation-report) |
+| 2026-12-08 | [Muse Ember 1.1 — Evaluation Methodology](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) |
+| 2026-11-29 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](https://arxiv.org/abs/2611.39870) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.39870) |
+| 2026-11-17 | [Autoregressive View Model](https://arxiv.org/abs/2611.23417) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.23417) |
+| 2026-11-09 | [Muse Ember Evaluation Report](https://research.meta.ai/static/muse-ember-evaluation-report) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://research.meta.ai/static/muse-ember-evaluation-report) |
+| 2026-10-31 | [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](https://arxiv.org/abs/2611.01143) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.01143) |
+| 2026-10-17 | [Muse Glimmer 30B: An On-Device Agentic Model](https://arxiv.org/abs/2610.24628) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.24628) |
+| 2026-10-15 | Muse Spark Open Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
+| 2026-10-12 | [Muse Wonder Model Card](https://research.meta.ai/static/muse-wonder-model-card) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://research.meta.ai/static/muse-wonder-model-card) |
+| 2026-10-07 | [RoboJEPA: Scaling Robotic Latent World Models](https://arxiv.org/abs/2610.10515) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.10515) |
 | 2026-05-14 | [Muse Spark Safety & Preparedness Report](https://arxiv.org/abs/2606.12429) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://arxiv.org/abs/2606.12429) |
 | 2026-03-15 | [V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning](https://arxiv.org/abs/2603.14482) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2603.14482) |
 | 2026-02-17 | [SAM 3D Body: Robust Full-Body Human Mesh Recovery](https://arxiv.org/abs/2602.15989) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2602.15989) |

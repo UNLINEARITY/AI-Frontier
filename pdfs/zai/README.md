@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 18 |
+| [Technical Report](technical-reports/README.md) | 19 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-06-29 | [Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision](https://arxiv.org/abs/2606.30552) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2606.30552) |
 | 2026-03-11 | [GLM-OCR Technical Report](https://github.com/zai-org/GLM-OCR) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-OCR) |
 | 2026-02-17 | [GLM-5: from Vibe Coding to Agentic Engineering](https://github.com/zai-org/GLM-5) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-5) |
 | 2025-12-16 | [GLM-TTS Technical Report](https://github.com/zai-org/GLM-TTS) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-TTS) |
@@ -34,6 +35,8 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2022-10-05 | [GLM-130B: An Open Bilingual Pre-trained Model](https://github.com/zai-org/GLM-130B) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-130B) |
 | 2022-05-29 | [CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers](https://github.com/zai-org/CogVideo) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/zai-org/CogVideo) |
 | 2022-04-28 | [CogView2: Faster and Better Text-to-Image Generation via Hierarchical Transformers](https://github.com/zai-org/CogView2) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/zai-org/CogView2) |
+| Unknown | GLM-Image Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-Image) |
+| Unknown | GLM-ASR-Nano-2512 Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) |
 | Unknown | GLM-5.3-Flash Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-5.3-Flash) |
 | Unknown | GLM-5.3 Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-5.3) |
 

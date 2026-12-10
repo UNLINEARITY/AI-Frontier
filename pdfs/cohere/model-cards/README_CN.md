@@ -6,6 +6,8 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-07 | Cohere Transcribe 2.0 Nano Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) |
+| 2026-12-07 | Cohere Transcribe 2.0 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
 | 未确认 | North Mini Code 1.0 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |
 | 未确认 | North Micro Vision Instruct Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct) |
 | 未确认 | Command A+ Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16) |

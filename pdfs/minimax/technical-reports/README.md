@@ -2,10 +2,13 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**6 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**9 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-08 | [MiniMax Code: Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.13801) |
+| 2026-12-07 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](https://arxiv.org/abs/2612.11484) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.11484) |
+| 2026-12-04 | [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](https://arxiv.org/abs/2612.07395) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.07395) |
 | 2026-06-11 | [MiniMax Sparse Attention](https://github.com/MiniMax-AI/MiniMax-M3) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://github.com/MiniMax-AI/MiniMax-M3) |
 | 2026-05-26 | [The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence](https://arxiv.org/abs/2605.26494) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2605.26494) |
 | 2025-12-15 | [Towards Scalable Pre-training of Visual Tokenizers for Generation](https://arxiv.org/abs/2512.13687) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2512.13687) |

@@ -2,10 +2,16 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**29 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**35 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-09 | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://github.com/facebookresearch/universal-brain) |
+| 2026-11-29 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](https://arxiv.org/abs/2611.39870) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.39870) |
+| 2026-11-17 | [Autoregressive View Model](https://arxiv.org/abs/2611.23417) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.23417) |
+| 2026-10-31 | [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](https://arxiv.org/abs/2611.01143) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.01143) |
+| 2026-10-17 | [Muse Glimmer 30B: An On-Device Agentic Model](https://arxiv.org/abs/2610.24628) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.24628) |
+| 2026-10-07 | [RoboJEPA: Scaling Robotic Latent World Models](https://arxiv.org/abs/2610.10515) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.10515) |
 | 2026-03-15 | [V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning](https://arxiv.org/abs/2603.14482) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2603.14482) |
 | 2026-02-17 | [SAM 3D Body: Robust Full-Body Human Mesh Recovery](https://arxiv.org/abs/2602.15989) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2602.15989) |
 | 2025-12-22 | [Pushing the Frontier of Audiovisual Perception with Large-Scale Multimodal Correspondence Learning](https://arxiv.org/abs/2512.19687) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2512.19687) |

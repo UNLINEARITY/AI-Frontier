@@ -2004,8 +2004,7 @@
       "vendor": "nvidia",
       "title": "Cosmos 3: Omnimodal World Models for Physical AI",
       "models": [
-        "Cosmos 3",
-        "Cosmos 3 Edge"
+        "Cosmos 3"
       ],
       "document_type": "technical_report",
       "source_pdf": "pdfs/nvidia/technical-reports/cosmos-3-omnimodal-world-models-for-physical-ai.pdf",
@@ -3461,7 +3460,6 @@
       "vendor": "amazon",
       "title": "Amazon Nova 2: Multimodal Reasoning and Generation Models",
       "models": [
-        "Nova 2 Lite / Pro Preview",
         "Nova 2 Omni Preview"
       ],
       "document_type": "technical_report",
@@ -4483,87 +4481,15 @@
         "StepAudio 3 Realtime"
       ],
       "document_type": "technical_report",
-      "source_pdf": "pdfs/stepfun/technical-reports/step-audio-3-realtime--arxiv-v2.pdf",
+      "source_pdf": "pdfs/stepfun/technical-reports/step-audio-3-realtime--arxiv-v3.pdf",
       "source_url": "https://arxiv.org/abs/2609.14005",
-      "source_sha256": "bd8a58d49f1d01fa2a4413795953fc0bdaccd2bca4d8afe9a02e1b81ad682a6b",
-      "source_version": "arxiv-v2",
-      "status": "available",
-      "inspected_pages": [
-        1,
-        4
-      ],
-      "reason_en": "Selected the clearest core architecture/framework/overview and/or headline benchmark figures from the report.",
-      "reason_cn": "已从报告中选择最清晰的核心架构/框架/总览图及/或主要基准结果图。",
-      "figures": [
-        {
-          "page": 1,
-          "figure_number": 1,
-          "role": "results",
-          "caption": "Figure 1: Benchmark results for StepAudio 3 ASR Max and StepAudio 3 Realtime (blue), compared with baselines (gray). Lower\nis better for ASR error rates, and higher is better elsewhere. Dialogue averages eight dimensions, full duplex reports Overall, and\nτ-Voice averages three domains. See Tables 1 and 10.",
-          "bbox": [
-            69.0,
-            430.7,
-            543.16,
-            722.17
-          ],
-          "coordinate_system": "PDF points, top-left origin",
-          "page_size": [
-            612.0,
-            792.0
-          ],
-          "review_method": "agent_visual_source_page_review",
-          "caption_in_crop": true,
-          "caption_bbox": [
-            72.0,
-            440.049560546875,
-            540.1614990234375,
-            719.1729125976562
-          ],
-          "png_dpi": 600,
-          "png_size": [
-            3952,
-            2429
-          ],
-          "pdf_path": "figures/stepfun/step-audio-3-realtime/figure-01.pdf",
-          "png_path": "figures/stepfun/step-audio-3-realtime/figure-01.png",
-          "pdf_sha256": "9816b75bd8885045850b9a6e5b26731f5995d0766698a1c2341e89a7786d127b",
-          "png_sha256": "fb1a18b859fbf8782ccd35346fdea8bc5159cb09730628111d9836c0ac7418d4"
-        },
-        {
-          "page": 4,
-          "figure_number": 3,
-          "role": "architecture",
-          "caption": "Figure 3: System architecture of StepAudio 3 Realtime. The LLM decoder receives audio representations through the audio\nencoder and adapter, together with a separate text input. User and model audio form the two full-duplex streams, with generator\noutput returning to the model audio stream. Waveforms are schematic.",
-          "bbox": [
-            69.0,
-            103.47,
-            543.15,
-            321.26
-          ],
-          "coordinate_system": "PDF points, top-left origin",
-          "page_size": [
-            612.0,
-            792.0
-          ],
-          "review_method": "agent_visual_source_page_review",
-          "caption_in_crop": true,
-          "caption_bbox": [
-            72.0,
-            289.2969970703125,
-            540.153564453125,
-            318.264892578125
-          ],
-          "png_dpi": 600,
-          "png_size": [
-            3952,
-            1815
-          ],
-          "pdf_path": "figures/stepfun/step-audio-3-realtime/figure-02.pdf",
-          "png_path": "figures/stepfun/step-audio-3-realtime/figure-02.png",
-          "pdf_sha256": "81f30a4e788079c37e9724b623a9ece1e750d7cc39930bcb8a887acaf7e590d6",
-          "png_sha256": "8bf07c73b1512e3b40d3819dced64ab96f2f39ebbf1a4f3ef7702db3abc9746b"
-        }
-      ]
+      "source_sha256": "2300810c35a368c386ee7f03d6b2c7450b3a37be91bf908b77a58715923a2c7e",
+      "source_version": "arxiv-v3",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "The summary moved to a newer archived revision on 2026-12-10; the figures reviewed for the earlier revision must be reviewed again.",
+      "reason_cn": "摘要于 2026-12-10 改为绑定较新的归档修订；此前目检的配图需对照新来源重新目检。",
+      "figures": []
     },
     {
       "id": "stepfun:step-audio-3-music",
@@ -5140,7 +5066,6 @@
       "vendor": "google",
       "title": "Gemini 3.8 Audio (Live, Live Extended Thinking, Flash TTS, Flash-Lite TTS) Model Card",
       "models": [
-        "Gemini 3.8 Live / Live Extended Thinking",
         "Gemini 3.8 Flash TTS / Flash-Lite TTS"
       ],
       "document_type": "model_card",
@@ -20083,7 +20008,7 @@
       "vendor": "mistral",
       "title": "Mistral Large 4 (Public Preview)",
       "models": [
-        "Mistral Large 4 (Public Preview)"
+        "Mistral Large 4"
       ],
       "document_type": null,
       "source_kind": "html",
@@ -20280,7 +20205,8 @@
       "vendor": "stepfun",
       "title": "Step 5 Preview",
       "models": [
-        "Step 5 Preview"
+        "Step 5 Preview",
+        "Step 5"
       ],
       "document_type": null,
       "source_kind": "html",
@@ -32890,14 +32816,14 @@
         "Thinker-WM"
       ],
       "document_type": "technical_report",
-      "source_pdf": "pdfs/ubtech/technical-reports/thinker-wm-technical-report--arxiv-v1.pdf",
+      "source_pdf": "pdfs/ubtech/technical-reports/thinker-wm-technical-report--arxiv-v3.pdf",
       "source_url": "https://arxiv.org/abs/2610.18447",
-      "source_sha256": "d8abce8faa2fd45c3b9d8afbdd76e235bf65804df272b6ecb5fe89aca657979f",
-      "source_version": "arxiv-v1",
-      "status": "no_suitable_figure_identified",
+      "source_sha256": "e2e48b9d2c1313fa2dce7a856971f113df06c1f529551d58ba5669bcf7837869",
+      "source_version": "arxiv-v3",
+      "status": "figure_review_pending",
       "inspected_pages": [],
-      "reason_en": "39-page world-model report; figure selection deferred to a page-level visual review.",
-      "reason_cn": "39 页世界模型报告；图表选取留待逐页目视核对。",
+      "reason_en": "The report moved to arXiv v3 on 2026-12-10; the figures reviewed for v1 must be reviewed again against the new source.",
+      "reason_cn": "报告于 2026-12-10 更新至 arXiv v3；v1 已目检的配图需对照新来源重新目检。",
       "figures": []
     },
     {
@@ -34288,6 +34214,1140 @@
       "inspected_pages": [],
       "reason_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
       "reason_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。",
+      "figures": []
+    },
+    {
+      "id": "meta:muse-glimmer-30b",
+      "vendor": "meta",
+      "title": "Muse Glimmer 30B: An On-Device Agentic Model",
+      "models": [
+        "Muse Glimmer 30B"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/meta/technical-reports/muse-glimmer-30b--arxiv-v3.pdf",
+      "source_url": "https://arxiv.org/abs/2610.24628",
+      "source_sha256": "fe0d01a9c52e9bf66bc2d0dc22c175d60acc27c5c41211938899014947eb4684",
+      "source_version": "arxiv-v3",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:muse-wonder-model-card",
+      "vendor": "meta",
+      "title": "Muse Wonder Model Card",
+      "models": [
+        "Muse Wonder / Wonder Full"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/meta/model-cards/muse-wonder-model-card.pdf",
+      "source_url": "https://research.meta.ai/static/muse-wonder-model-card",
+      "source_sha256": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:muse-spark-open-evaluation-report",
+      "vendor": "meta",
+      "title": "Muse Spark Open Evaluation Report",
+      "models": [
+        "Muse Spark Open"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/meta/system-cards/muse-spark-open-evaluation-report.pdf",
+      "source_url": "https://research.meta.ai/static/muse-spark-open-evaluation-report",
+      "source_sha256": "639b7832bb8317e923611e3cd8bc93549f34a2de78205ea7253f1ffa5bee1827",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "mistral:mistral-large-4-technical-report",
+      "vendor": "mistral",
+      "title": "Mistral Large 4",
+      "models": [
+        "Mistral Large 4"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/mistral/technical-reports/mistral-large-4-technical-report.pdf",
+      "source_url": "https://mistral.ai/news/mistral-large-4-oss/",
+      "source_sha256": "29e174cbd28b8ed85fa964dc2ab87fc5bf8b266a1672be7501e4a4b17d6a2b56",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "anthropic:claude-fable-5-2-and-mythos-5-2-system-card",
+      "vendor": "anthropic",
+      "title": "System Card: Claude Fable 5.2 & Claude Mythos 5.2",
+      "models": [
+        "Claude Fable 5.2 / Claude Mythos 5.2"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/anthropic/system-cards/claude-fable-5-2-and-mythos-5-2-system-card.pdf",
+      "source_url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "source_sha256": "bb548a5db76349a67a0e65b84f36ddd15c19c3d5819eb3028460955682bfc259",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-carbon-model-card",
+      "vendor": "google",
+      "title": "Gemini 4 Carbon Model Card",
+      "models": [
+        "Gemini 4 Carbon / Hydrogen / Neon"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-4-carbon-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "source_sha256": "256cec7935d0eee237a49e03a28697724c9053383e2a86a23e3c39d44ea02c67",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-hydrogen-model-card",
+      "vendor": "google",
+      "title": "Gemini 4 Hydrogen Model Card",
+      "models": [
+        "Gemini 4 Carbon / Hydrogen / Neon"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-4-hydrogen-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "source_sha256": "08fb5c681301f8b2e45ee468ca059c28bc0262cdc102cc8a072a1c93fd1e2a03",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-neon-model-card",
+      "vendor": "google",
+      "title": "Gemini 4 Neon Model Card",
+      "models": [
+        "Gemini 4 Carbon / Hydrogen / Neon"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-4-neon-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "source_sha256": "7d13a20db583ee82b070212c2b1fee4cf117466109cdd0d8f025066e44dfb4c5",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-carbon-safety-and-security-report",
+      "vendor": "google",
+      "title": "Gemini 4 Carbon Safety & Security Report",
+      "models": [
+        "Gemini 4 Carbon / Hydrogen / Neon"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/google/system-cards/gemini-4-carbon-safety-and-security-report.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "source_sha256": "78179c76c34e3f6f57cbc36fc672c8fb5d15afb0209bd98a46adacebb43774eb",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-hydrogen-safety-and-security-report",
+      "vendor": "google",
+      "title": "Gemini 4 Hydrogen Safety & Security Report",
+      "models": [
+        "Gemini 4 Carbon / Hydrogen / Neon"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/google/system-cards/gemini-4-hydrogen-safety-and-security-report.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "source_sha256": "531e8ff0603a0013117e17887df14a08ea1994bf81b70c3c3e8a46654881ab7b",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-neon-safety-and-security-report",
+      "vendor": "google",
+      "title": "Gemini 4 Neon Safety & Security Report",
+      "models": [
+        "Gemini 4 Carbon / Hydrogen / Neon"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/google/system-cards/gemini-4-neon-safety-and-security-report.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "source_sha256": "f5e879d5883f44857c32b151fc7dda7c2577f5b33b71eb66adf0a043013b115b",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-omni-1-2-flash-model-card",
+      "vendor": "google",
+      "title": "Gemini Omni 1.2 Flash Model Card",
+      "models": [
+        "Gemini Omni 1.2 Flash"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-omni-1-2-flash-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+      "source_sha256": "a9e0417b3f941e529f86d2a91d0ee07e6482b3871579e350b1f54cb205a6d1e7",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:gemini-4-audio-model-card",
+      "vendor": "google",
+      "title": "Gemini 4 Audio (Live, Live Translate) Model Card",
+      "models": [
+        "Gemini 4 Audio (Live, Live Translate)"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/gemini-4-audio-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+      "source_sha256": "62974d609d4499101453ebda3759e4063db753b842b57dea209587ffd86743f5",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:nano-banana-3-model-card",
+      "vendor": "google",
+      "title": "Nano Banana 3 Model Card",
+      "models": [
+        "Nano Banana 3"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/nano-banana-3-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+      "source_sha256": "9e368bac80092037b4bb07557f7d38cbf7877c2198a331b6a9f883b6fd293c8f",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "google:genie-4-model-card",
+      "vendor": "google",
+      "title": "Genie 4 Model Card",
+      "models": [
+        "Genie 4"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/google/model-cards/genie-4-model-card.pdf",
+      "source_url": "https://deepmind.google/models/model-cards/genie-4/",
+      "source_sha256": "d774538803d32931647bdeee3b70ddf755e649ad5df24864d4c0fb722d94dbbc",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:robojepa",
+      "vendor": "meta",
+      "title": "RoboJEPA: Scaling Robotic Latent World Models",
+      "models": [
+        "RoboJEPA"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/meta/technical-reports/robojepa--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2610.10515",
+      "source_sha256": "78a0772ca15fd68f7970c3c6f66f3abfa89d12ff1ef345af5c5b699278d5794c",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:universal-brain-model",
+      "vendor": "meta",
+      "title": "Universal Brain Model: A unified architecture to scale with human brain activity",
+      "models": [
+        "Universal Brain Model"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/meta/technical-reports/universal-brain-model.pdf",
+      "source_url": "https://github.com/facebookresearch/universal-brain",
+      "source_sha256": "7719f454614eb0ce5547ea691ca3a7163a29a3cee65a5f09e368f7b6b6357e51",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:gslm2",
+      "vendor": "meta",
+      "title": "GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling",
+      "models": [
+        "GSLM2"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/meta/technical-reports/gslm2--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2611.01143",
+      "source_sha256": "010a7a3f0efe023f064fd1ba569bedd2a4ba7d2c9df91261f5bdfe6320c05756",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "qwen:qwen-audio-3-1-asr",
+      "vendor": "qwen",
+      "title": "Qwen-Audio-3.1-ASR Technical Report",
+      "models": [
+        "Qwen-Audio-3.1-ASR"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/qwen/technical-reports/qwen-audio-3-1-asr--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2610.28711",
+      "source_sha256": "31bbfe494e2fd74504a36ad3c2b0b012e92ab88f43bc63c34d6170c665c44ce5",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "zai:dense-embodied-chain-of-thought-vla",
+      "vendor": "zai",
+      "title": "Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision",
+      "models": [
+        "ZR-0"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/zai/technical-reports/dense-embodied-chain-of-thought-vla--arxiv-v2.pdf",
+      "source_url": "https://arxiv.org/abs/2606.30552",
+      "source_sha256": "49a78d032d84ebab80bb8f4ee589d9169ca7be8c13c07d5aae0cbcafe7cc8729",
+      "source_version": "arxiv-v2",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "tencent:hy-mt3",
+      "vendor": "tencent",
+      "title": "Hy-MT3: More Accurate, Robust and Practical Multilingual Translation Models in the Wild",
+      "models": [
+        "Hy-MT3"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/tencent/technical-reports/hy-mt3--arxiv-v2.pdf",
+      "source_url": "https://arxiv.org/abs/2611.27673",
+      "source_sha256": "9152cef2cb96c2a8ecce73f22656a99d4d809a5cc466c242a2e52c3ea189b4d5",
+      "source_version": "arxiv-v2",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "tencent:hy-embodied-apexio-1-0",
+      "vendor": "tencent",
+      "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
+      "models": [
+        "Hy-Embodied-Apexio-1.0"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/tencent/technical-reports/hy-embodied-apexio-1-0--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.13810",
+      "source_sha256": "aca6b78a046650738b8b9836b56db55d463c8a02ff400e74e09c0bf17357d851",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "cohere:cohere-transcribe-2-0-technical-report",
+      "vendor": "cohere",
+      "title": "Cohere Transcribe 2.0: Robust Speech Recognition with Timestamps",
+      "models": [
+        "Cohere Transcribe 2 / Transcribe 2 Nano"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/cohere/technical-reports/cohere-transcribe-2-0-technical-report.pdf",
+      "source_url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+      "source_sha256": "06dc547a95da3709785d340d0e6ec0aeb8d907b53d84fccad0a3e58a74297895",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "amazon:amazon-ergo-service-card",
+      "vendor": "amazon",
+      "title": "AWS AI Service Cards - Amazon Ergo",
+      "models": [
+        "Amazon Ergo 1.0"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/amazon/system-cards/amazon-ergo-service-card.pdf",
+      "source_url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+      "source_sha256": "f9e9017ad670e314a88bad2f40f043c37798f6e5e73bdb3a84c26640efb30356",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "microsoft:frontier-pre-training-at-microsoft-ai",
+      "vendor": "microsoft",
+      "title": "Frontier Pre-training at Microsoft AI",
+      "models": [
+        "MAI Base 2"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/microsoft/technical-reports/frontier-pre-training-at-microsoft-ai.pdf",
+      "source_url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "source_sha256": "da382bd82589c3c7f14a4994d7fd3b969d2afb735506cd5c25dc0ee7076b4d75",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "microsoft:mai-code-2-and-mai-code-2-flash-model-card",
+      "vendor": "microsoft",
+      "title": "MAI Code 2 and MAI Code 2 Flash Model Card",
+      "models": [
+        "MAI Code 2 / MAI Code 2 Flash"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/microsoft/model-cards/mai-code-2-and-mai-code-2-flash-model-card.pdf",
+      "source_url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+      "source_sha256": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "microsoft:mai-image-2-7-model-card",
+      "vendor": "microsoft",
+      "title": "MAI-Image-2.7 Model Card",
+      "models": [
+        "MAI-Image-2.7 / 2.7-Flash"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/microsoft/model-cards/mai-image-2-7-model-card.pdf",
+      "source_url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+      "source_sha256": "7e52175a83fb6065d19b26e8cb78b5369650497e4d833679f0f9c0b5481f249e",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "microsoft:mai-transcribe-2-5-model-card",
+      "vendor": "microsoft",
+      "title": "MAI-Transcribe-2.5 Model Card",
+      "models": [
+        "MAI-Transcribe-2.5"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/microsoft/model-cards/mai-transcribe-2-5-model-card.pdf",
+      "source_url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "source_sha256": "9eeb03c341e6535fd41c441d8e52a3d5f0a0a050c3b92ba7a836a21f70769eeb",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "nvidia:nemotron-3-5-super-and-lightning",
+      "vendor": "nvidia",
+      "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+      "models": [
+        "Nemotron 3.5 Super / Super VL"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-super-and-lightning--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2610.38095",
+      "source_sha256": "b50fd18a6da7546b02052f3f9459c0b1e881a649f034e70074cb734472a5187f",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "nvidia:interactive-world-simulation-with-cosmos",
+      "vendor": "nvidia",
+      "title": "Interactive World Simulation with Cosmos for Physical AI",
+      "models": [
+        "Cosmos3-Nano-Sim"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/nvidia/technical-reports/interactive-world-simulation-with-cosmos--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2611.06627",
+      "source_sha256": "a43ef4e3539280e5267ad4738c2663b81a4775f6791bfc7400bfebe7060f429a",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "nvidia:gr00t-2",
+      "vendor": "nvidia",
+      "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+      "models": [
+        "GR00T 2"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/nvidia/technical-reports/gr00t-2.pdf",
+      "source_url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "source_sha256": "a7316845d53aa61db023de15ca4f4fad422ed071f256d9fa7e8801aa7376dd50",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:gpt-6-2-astra-and-sol-system-card",
+      "vendor": "openai",
+      "title": "GPT-6.2 Astra and Sol System Card",
+      "models": [
+        "GPT-6.2 Astra / Sol / GPT-6.2 in ChatGPT"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-6-2-astra-and-sol-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "source_sha256": "6abf62b0831eb7541daed597d84ff296cc85663c6133614a1f42897da4307f50",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:gpt-6-2-in-chatgpt-system-card",
+      "vendor": "openai",
+      "title": "GPT-6.2 in ChatGPT System Card",
+      "models": [
+        "GPT-6.2 Astra / Sol / GPT-6.2 in ChatGPT"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-6-2-in-chatgpt-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+      "source_sha256": "c220086c02fb803cb318e77c168792b82135646cdf63e15b3511340a6df3c63c",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:gpt-rosalind-6-system-card-addendum",
+      "vendor": "openai",
+      "title": "GPT-Rosalind-6 System Card Addendum",
+      "models": [
+        "GPT-Rosalind-6"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-rosalind-6-system-card-addendum.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-rosalind-6",
+      "source_sha256": "4d1dc966a6db061ff2fa7f815b08287d8fb37a66416c16cb78bc6d62ead62ebe",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:chatgpt-images-2-6-system-card",
+      "vendor": "openai",
+      "title": "ChatGPT Images 2.6 System Card",
+      "models": [
+        "ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/chatgpt-images-2-6-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/chatgpt-images-2-6",
+      "source_sha256": "d9736e529e01f6e06ba06f00b8e835e4d7bfa3ae0b2249667582b7a246ec60db",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:gpt-6-cyber-system-card",
+      "vendor": "openai",
+      "title": "GPT-6 Cyber System Card",
+      "models": [
+        "GPT-6 Cyber"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-6-cyber-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-cyber",
+      "source_sha256": "5f00c755943a8ab5771f6901ff636396fe200202a957ca310564edd05ab52967",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:gpt-live-1-1-system-card",
+      "vendor": "openai",
+      "title": "GPT-Live-1.1 System Card",
+      "models": [
+        "GPT-Live-1.1 / GPT-Live-1.1 Quip"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/gpt-live-1-1-system-card.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-live-1-1",
+      "source_sha256": "0660b7f61b7e87e1efd33b44027cbd7b0d40495f491cd235184332a3792bf9d8",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "ubtech:thinker",
+      "vendor": "ubtech",
+      "title": "Thinker: A vision-language foundation model for embodied intelligence",
+      "models": [
+        "Thinker-4B"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/ubtech/technical-reports/thinker--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2601.21199",
+      "source_sha256": "e43491622247b0b3bd2177e85203ff4c5bc7e61c0b47f02b6eab0b9714624358",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "toyota_research_institute:vla-foundry",
+      "vendor": "toyota_research_institute",
+      "title": "VLA Foundry: A Unified Framework for Training Vision-Language-Action Models",
+      "models": [
+        "Foundry-VLA-1.7B (VLA Foundry)"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/toyota_research_institute/technical-reports/vla-foundry--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2604.19728",
+      "source_sha256": "ccd7f4cde47f0ff00e0561ed895ac8af37f6b8b8d349c9a7e457913553924785",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "deepseek:insights-into-deepseek-v3",
+      "vendor": "deepseek",
+      "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures",
+      "models": [
+        "DeepSeek-V3"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/deepseek/technical-reports/insights-into-deepseek-v3--arxiv-v2.pdf",
+      "source_url": "https://arxiv.org/abs/2505.09343",
+      "source_sha256": "3e0067880bef3863581f94e43000d73aed1f680a715aedda1da6b2e52e735b81",
+      "source_version": "arxiv-v2",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:mobilellm-r2",
+      "vendor": "meta",
+      "title": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents",
+      "models": [
+        "MobileLLM-R2"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/meta/technical-reports/mobilellm-r2--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2611.39870",
+      "source_sha256": "2d17e6ef94dd0d449fa20166cd3832b7281a3d5494e07613046105814d76662c",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:muse-ember-evaluation-report",
+      "vendor": "meta",
+      "title": "Muse Ember Evaluation Report",
+      "models": [
+        "Muse Ember"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/meta/system-cards/muse-ember-evaluation-report.pdf",
+      "source_url": "https://research.meta.ai/static/muse-ember-evaluation-report",
+      "source_sha256": "9738837b51e7bcf589a7856a84de9a11bc9184c7ca9504e86aaf97ed86d71efd",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "meta:muse-ember-1-1-evaluation-methodology",
+      "vendor": "meta",
+      "title": "Muse Ember 1.1 — Evaluation Methodology",
+      "models": [
+        "Muse Ember 1.1"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/meta/system-cards/muse-ember-1-1-evaluation-methodology.pdf",
+      "source_url": "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+      "source_sha256": "34ceab3098b0beb9034a81f4734857a2acf9a3f821fa9064ad502445ceb28a6f",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "qwen:qwen3-8-omni",
+      "vendor": "qwen",
+      "title": "Qwen3.8-Omni: Towards Native Omni-Modal Agents",
+      "models": [
+        "Qwen3.8-Omni"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/qwen/technical-reports/qwen3-8-omni--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2609.25611",
+      "source_sha256": "11baf36092e2bf9c8a828ad5c20d797061a979fe990892a49cb8338ee8fd88a5",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "tencent:worldmirror",
+      "vendor": "tencent",
+      "title": "WorldMirror: Universal 3D World Reconstruction with Any-Prior Prompting",
+      "models": [
+        "HunyuanWorld"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/tencent/technical-reports/worldmirror--arxiv-v2.pdf",
+      "source_url": "https://arxiv.org/abs/2510.10726",
+      "source_sha256": "183f7a08fc782048c35bb57af00428c34b7325e38fc479d5dab8e64dab9a4420",
+      "source_version": "arxiv-v2",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "tencent:voyager",
+      "vendor": "tencent",
+      "title": "Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation",
+      "models": [
+        "Voyager"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/tencent/technical-reports/voyager--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2506.04225",
+      "source_sha256": "481f20ee0775c767297ffee242b99f8f308302fa9c4d407ab02ab42339bd3979",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "tencent:hy-motion-1-0",
+      "vendor": "tencent",
+      "title": "HY-Motion 1.0: Scaling Flow Matching Models for Text-To-Motion Generation",
+      "models": [
+        "HY-Motion 1.0"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/tencent/technical-reports/hy-motion-1-0--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2512.23464",
+      "source_sha256": "a4d48632b721cb208f48c7abb4d40a3e722f63583ed944a94a952836f39f2ae2",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "mistral:timestral",
+      "vendor": "mistral",
+      "title": "Timestral",
+      "models": [
+        "Timestral"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/mistral/technical-reports/timestral--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2610.37585",
+      "source_sha256": "1dc50fa5783a0c18073af041192325a59eb0af3a9e9860ebcaa887c7f0280b29",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "mistral:crashtral",
+      "vendor": "mistral",
+      "title": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
+      "models": [
+        "Crashtral"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/mistral/technical-reports/crashtral--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.04257",
+      "source_sha256": "2191d935bbdf6623b5bdadc818745686adb6cb9b4e12bbb3b1c37877855f13e8",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "cohere:building-multilingual-bridges",
+      "vendor": "cohere",
+      "title": "Building Multilingual Bridges: Data Mixing as the Pillar of Generalization for In-Language Reasoning",
+      "models": [
+        "Tiny Aya L2-Thinker"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/cohere/technical-reports/building-multilingual-bridges--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2609.10445",
+      "source_sha256": "b6d5bf445b672f21e32dfb8cdfdb7a494e362db0521a398be54a9c722679fe91",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "microsoft:mai-cyber-1-1-flash-ora-model-card",
+      "vendor": "microsoft",
+      "title": "MAI-Cyber-1.1-Flash ORA Model Card",
+      "models": [
+        "MAI-Cyber-1.1-Flash"
+      ],
+      "document_type": "model_card",
+      "source_pdf": "pdfs/microsoft/model-cards/mai-cyber-1-1-flash-ora-model-card.pdf",
+      "source_url": "https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf",
+      "source_sha256": "6d66e8de1863736d78411f0a25f6b526f645f25d0cce8e0563805c7ae15a0acb",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "microsoft:phi-ground",
+      "vendor": "microsoft",
+      "title": "Phi-Ground Tech Report: Advancing Perception in GUI Grounding",
+      "models": [
+        "Phi-Ground"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/microsoft/technical-reports/phi-ground--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2507.23779",
+      "source_sha256": "52d1ba18672d5a8182ab83041ae0348155c03f99191c86b56c9da948ddd8e6e7",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "nvidia:large-language-continuous-diffusion-models",
+      "vendor": "nvidia",
+      "title": "Large Language Continuous Diffusion Models",
+      "models": [
+        "Nemotron-Labs-Sigma"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/nvidia/technical-reports/large-language-continuous-diffusion-models--arxiv-v2.pdf",
+      "source_url": "https://arxiv.org/abs/2610.02665",
+      "source_sha256": "7a0fcb2398d5ea8a9b50a040ed11d4177023b4edc540116774c708cb5e0cd326",
+      "source_version": "arxiv-v2",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "nvidia:nemotron-3-5-bolt-e4b-4gb",
+      "vendor": "nvidia",
+      "title": "Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents",
+      "models": [
+        "Nemotron 3.5 Bolt E4B"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-bolt-e4b-4gb--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2611.20771",
+      "source_sha256": "1a9fa0cebaf78cdd12cf7f857dede4ab58eef4576e877e21172f2cfe5e8b40bf",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra",
+      "vendor": "openai",
+      "title": "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra",
+      "models": [
+        "GPT-6.1 Terra"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-1-terra",
+      "source_sha256": "c9db3076cd1ced3454c57186273a08ea84ff8fcb80d6e856f24add4159e837c8",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:addendum-to-gpt-6-luna-system-card-october-2026-update",
+      "vendor": "openai",
+      "title": "Addendum to GPT-6 Luna System Card: October 29, 2026 Update",
+      "models": [
+        "GPT-6 Luna"
+      ],
+      "document_type": "system_card",
+      "source_pdf": "pdfs/openai/system-cards/addendum-to-gpt-6-luna-system-card-october-2026-update.pdf",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum",
+      "source_sha256": "766262a78fcaeae31534174554bae5b259a418eaffbf9f23a9460343943b9d8e",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "openai:gpt-6-protein-design-technical-report",
+      "vendor": "openai",
+      "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+      "models": [
+        "GPT-6 Astra"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/openai/technical-reports/gpt-6-protein-design-technical-report.pdf",
+      "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "source_sha256": "09e40353271c7859f22eeac3e9ffadc1ff36e8ef6cdcecca2929e4ba27c818d3",
+      "source_version": "snapshot-2026-12-10",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "minimax:minimax-m4-technical-report",
+      "vendor": "minimax",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "models": [
+        "MiniMax-M4"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/minimax/technical-reports/minimax-m4-technical-report--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.11484",
+      "source_sha256": "ec96430d49e661458e9883b6287f57541d7a7ec2656026756a588f3d2ab67a7f",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "minimax:minimax-sparse-attention-2",
+      "vendor": "minimax",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "models": [
+        "MiniMax-M4"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/minimax/technical-reports/minimax-sparse-attention-2--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.07395",
+      "source_sha256": "f3016aeb706f0f06a571ad7977bb1ca3bada9b79f6cd330f025a50abef9ffaba",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "minimax:minimax-code-technical-report",
+      "vendor": "minimax",
+      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "models": [
+        "MiniMax-M4"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/minimax/technical-reports/minimax-code-technical-report--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2612.13801",
+      "source_sha256": "921d66d2bab94c7e8decc4f3576f71f0acf64212550f8b10b11372f3e5eebe87",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "agibot:genie-sim-3-0",
+      "vendor": "agibot",
+      "title": "Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",
+      "models": [
+        "Genie Sim 3.0"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/agibot/technical-reports/genie-sim-3-0--arxiv-v4.pdf",
+      "source_url": "https://arxiv.org/abs/2601.02078",
+      "source_sha256": "f2fe2a0be97ace206978855923ec41e37f799f8984c74a1de8e4571f6ba2a858",
+      "source_version": "arxiv-v4",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "physical_intelligence:rl-scaling-generalist-robot-policy-improvement",
+      "vendor": "physical_intelligence",
+      "title": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+      "models": [
+        "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/physical_intelligence/technical-reports/rl-scaling-generalist-robot-policy-improvement--arxiv-v1.pdf",
+      "source_url": "https://arxiv.org/abs/2611.06905",
+      "source_sha256": "59496f36251bd9f056655a7d6a3a7dfa67b05e4c494152ef3cc61286937a5bf8",
+      "source_version": "arxiv-v1",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+      "figures": []
+    },
+    {
+      "id": "galaxea:g0-7",
+      "vendor": "galaxea",
+      "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+      "models": [
+        "G0.7"
+      ],
+      "document_type": "technical_report",
+      "source_pdf": "pdfs/galaxea/technical-reports/g0-7--arxiv-v2.pdf",
+      "source_url": "https://arxiv.org/abs/2611.31822",
+      "source_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+      "source_version": "arxiv-v2",
+      "status": "figure_review_pending",
+      "inspected_pages": [],
+      "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+      "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
       "figures": []
     }
   ]

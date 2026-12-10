@@ -2,10 +2,16 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **29 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **35 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-09 | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://github.com/facebookresearch/universal-brain) |
+| 2026-11-29 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](https://arxiv.org/abs/2611.39870) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.39870) |
+| 2026-11-17 | [Autoregressive View Model](https://arxiv.org/abs/2611.23417) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.23417) |
+| 2026-10-31 | [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](https://arxiv.org/abs/2611.01143) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.01143) |
+| 2026-10-17 | [Muse Glimmer 30B: An On-Device Agentic Model](https://arxiv.org/abs/2610.24628) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.24628) |
+| 2026-10-07 | [RoboJEPA: Scaling Robotic Latent World Models](https://arxiv.org/abs/2610.10515) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.10515) |
 | 2026-03-15 | [V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning](https://arxiv.org/abs/2603.14482) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2603.14482) |
 | 2026-02-17 | [SAM 3D Body: Robust Full-Body Human Mesh Recovery](https://arxiv.org/abs/2602.15989) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2602.15989) |
 | 2025-12-22 | [Pushing the Frontier of Audiovisual Perception with Large-Scale Multimodal Correspondence Learning](https://arxiv.org/abs/2512.19687) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2512.19687) |

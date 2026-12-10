@@ -22,6 +22,23 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def line_break_pattern(caption):
+    """A page may end a line inside a caption word ("pro-\ncesses") or after one of its hyphens ("wrist-\nmounted");
+    this pattern accepts exactly those line breaks and nothing else."""
+    parts = []
+    text = unicodedata.normalize('NFKC', caption)
+    for index, char in enumerate(text):
+        if char.isspace():
+            parts.append(r'\s+')
+            continue
+        parts.append(re.escape(char))
+        if char == '-':
+            parts.append(r'(?:\s*\n\s*)?')
+        elif char.isalnum() and index + 1 < len(text) and text[index + 1].isalnum():
+            parts.append(r'(?:-\s*\n\s*|\n\s*)?')
+    return re.compile(''.join(parts))
+
+
 def validate_selection(selection, report, document):
     if selection['source_sha256'] != report['source_sha256']:
         raise ValueError(f"Stale selection: {report['id']}")
@@ -43,7 +60,8 @@ def validate_selection(selection, report, document):
         source_text = document[page-1].get_text()
         # Allow visually reviewed word restorations at native PDF line breaks.
         unwrapped = re.sub(r'(?<=[A-Za-z])-\s*\n\s*(?=[a-z])', '', source_text)
-        if caption and not any(normalize(caption) in normalize(text) for text in (source_text, unwrapped)):
+        if caption and not any(normalize(caption) in normalize(text) for text in (source_text, unwrapped)) \
+                and not line_break_pattern(caption).search(unicodedata.normalize('NFKC', source_text)):
             raise ValueError(f'Caption does not match native source text: {report["id"]}, page {page}')
         for block in document[page-1].get_text('dict')['blocks']:
             for line in block.get('lines', []):
@@ -77,7 +95,11 @@ def export(output, selections, reports):
         with pymupdf.open(source) as document:
             validate_selection(selection, report, document)
             record = {k: report[k] for k in ('id', 'vendor', 'title', 'models', 'document_type', 'source_pdf', 'source_url', 'source_sha256', 'source_version')}
-            record.update(status='available' if selection['figures'] else 'no_suitable_figure_identified',
+            # A report collected before its figure review keeps an explicit pending status instead of
+            # claiming that no suitable figure exists.
+            status = 'available' if selection['figures'] else (
+                'figure_review_pending' if selection.get('status') == 'figure_review_pending' else 'no_suitable_figure_identified')
+            record.update(status=status,
                           inspected_pages=selection['inspected_pages'],
                           reason_en=selection.get('reason_en', ''), reason_cn=selection.get('reason_cn', ''), figures=[])
             folder = output / report['vendor'] / report['id'].split(':', 1)[1]

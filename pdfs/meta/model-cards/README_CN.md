@@ -2,10 +2,12 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **0 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **1 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-10-15 | Muse Spark Open Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
+| 2026-10-12 | [Muse Wonder Model Card](https://research.meta.ai/static/muse-wonder-model-card) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://research.meta.ai/static/muse-wonder-model-card) |
 | 未确认 | Muse Glimmer 30B Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
 | 未确认 | Llama 4 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md) |
 | 未确认 | Llama 3.3 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md) |

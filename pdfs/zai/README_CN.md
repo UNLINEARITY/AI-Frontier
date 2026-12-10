@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 18 |
+| [技术报告](technical-reports/README_CN.md) | 19 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-06-29 | [Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision](https://arxiv.org/abs/2606.30552) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2606.30552) |
 | 2026-03-11 | [GLM-OCR Technical Report](https://github.com/zai-org/GLM-OCR) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-OCR) |
 | 2026-02-17 | [GLM-5: from Vibe Coding to Agentic Engineering](https://github.com/zai-org/GLM-5) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-5) |
 | 2025-12-16 | [GLM-TTS Technical Report](https://github.com/zai-org/GLM-TTS) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-TTS) |
@@ -34,6 +35,8 @@
 | 2022-10-05 | [GLM-130B: An Open Bilingual Pre-trained Model](https://github.com/zai-org/GLM-130B) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-130B) |
 | 2022-05-29 | [CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers](https://github.com/zai-org/CogVideo) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/CogVideo) |
 | 2022-04-28 | [CogView2: Faster and Better Text-to-Image Generation via Hierarchical Transformers](https://github.com/zai-org/CogView2) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/CogView2) |
+| 未确认 | GLM-Image Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-Image) |
+| 未确认 | GLM-ASR-Nano-2512 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) |
 | 未确认 | GLM-5.3-Flash Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-5.3-Flash) |
 | 未确认 | GLM-5.3 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-5.3) |
 

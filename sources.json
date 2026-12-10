@@ -4641,12 +4641,12 @@
     "slug": "step-audio-3-realtime",
     "document_type": "technical_report",
     "published_date": "2026-09-12",
-    "source_updated_date": "2026-09-19",
+    "source_updated_date": "2026-10-12",
     "source_url": "https://arxiv.org/abs/2609.14005",
-    "pdf_url": "https://arxiv.org/pdf/2609.14005v2",
-    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2609.14005v3",
+    "version": "arxiv-v3",
     "metadata_url": "https://arxiv.org/abs/2609.14005",
-    "notes": "2026-10-01 核对作者提交的 arXiv 元数据及官方模型入口；首次发布日期为 arXiv v1，修订日期与版本分别记录。"
+    "notes": "2026-10-01 核对作者提交的 arXiv 元数据及官方模型入口；首次发布日期为 arXiv v1，修订日期与版本分别记录。 Updated 2026-12-10: v3 verified on arXiv (submitted )."
   },
   {
     "vendor": "stepfun",
@@ -6249,12 +6249,12 @@
     "slug": "ge-act-2-0",
     "document_type": "technical_report",
     "published_date": "2026-09-04",
-    "source_updated_date": "",
-    "version": "arxiv-v1",
+    "source_updated_date": "2026-10-24",
+    "version": "arxiv-v3",
     "source_url": "https://arxiv.org/abs/2609.05588",
-    "pdf_url": "https://arxiv.org/pdf/2609.05588v1",
+    "pdf_url": "https://arxiv.org/pdf/2609.05588v3",
     "metadata_url": "https://ge-act-v2.github.io/",
-    "notes": "Scoped review 2026-10-13: title, first submission and v1 confirmed from author-submitted arXiv; official AgibotTech Genie-Envisioner-V1 README links the project and records model release on 2026-09-10. Paper submission and model announcement are distinct. Original PDF not yet collected."
+    "notes": "Scoped review 2026-10-13: title, first submission and v1 confirmed from author-submitted arXiv; official AgibotTech Genie-Envisioner-V1 README links the project and records model release on 2026-09-10. Paper submission and model announcement are distinct. Original PDF not yet collected. Updated 2026-12-10: v3 verified on arXiv (submitted )."
   },
   {
     "vendor": "agibot",
@@ -7063,12 +7063,12 @@
     "slug": "thinker-wm-technical-report",
     "document_type": "technical_report",
     "published_date": "2026-10-13",
-    "source_updated_date": "",
-    "version": "arxiv-v1",
+    "source_updated_date": "2026-10-19",
+    "version": "arxiv-v3",
     "source_url": "https://arxiv.org/abs/2610.18447",
-    "pdf_url": "https://arxiv.org/pdf/2610.18447",
+    "pdf_url": "https://arxiv.org/pdf/2610.18447v3",
     "metadata_url": "https://thinkercosmos.ubtrobot.com/thinker-wm",
-    "notes": "Verified 2026-10-17: arXiv v1 submitted 2026-10-13, v2 2026-10-14; the 39-page PDF carries a 2026-09-30 document date, recorded here as the document date rather than a verified model release date. Project page is JS-rendered and was not used as the passage source.",
+    "notes": "Verified 2026-10-17: arXiv v1 submitted 2026-10-13, v2 2026-10-14; the 39-page PDF carries a 2026-09-30 document date, recorded here as the document date rather than a verified model release date. Project page is JS-rendered and was not used as the passage source. Updated 2026-12-10: v3 verified on arXiv (submitted 19 Oct 2026).",
     "reading_models": [
       "Thinker-WM"
     ]
@@ -7086,6 +7086,1743 @@
     "notes": "Verified 2026-10-17: 25-page arXiv PDF dated June 18, 2026; title and Qwen Team authorship confirmed from the PDF frontmatter. A language-conditioned video world model, distinct from Qwen-RobotNav and Qwen-RobotManip policies.",
     "reading_models": [
       "Qwen-RobotWorld"
+    ]
+  },
+  {
+    "vendor": "anthropic",
+    "title": "System Card: Claude Fable 5.2 & Claude Mythos 5.2",
+    "slug": "claude-fable-5-2-and-mythos-5-2-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-11-09",
+    "source_updated_date": "",
+    "source_url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+    "notes": "Scoped review 2026-12-10: Official system card for the Claude Fable 5.2 and Claude Mythos 5.2 configurations, released 2026-11-09; PDF served from Anthropic's asset CDN and linked from the official system-cards index. Dated November 9, 2026 on its first page. Evidence: Search provider (exa) fetched the exact assets.claude.com PDF URL and returned verbatim page-1 text: title 'System Card: Claude Fable 5.2 & Claude Mythos 5.2', date 'November 9, 2026', 'anthropic.com', plus the Executive Summary ('Claude Fable 5.2 and Claude Mythos 5.2 are two configurations of a new large language model from Anthropic...'). Official system-cards index (provider-fetched, https://w",
+    "pdf_url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+    "reading_models": [
+      "Claude Fable 5.2",
+      "Claude Mythos 5.2"
+    ]
+  },
+  {
+    "vendor": "anthropic",
+    "title": "FlashProve: an open-source library for provable inference",
+    "slug": "flashprove-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-11",
+    "source_updated_date": "",
+    "source_url": "https://www.anthropic.com/research/provable-inference",
+    "notes": "Scoped review 2026-12-10: Anthropic technical report describing FlashProve, an open-source library for provable inference over large MoE models; PDF on the official CDN, linked from the 2026-11-02 research post. Month-only date as printed on the report. Evidence: Search provider fetched the exact assets.claude.com PDF URL and returned page-1 text: title, date 'November 2026', authors with affiliations (Roy Rinberg - Anthropic; Alex Allain - Anthropic; Alessandro Chiesa - EPFL/StarkWare; Miranda Christ - MIT/RESI; Rahul Dalal - Anthropic STEM Fellows Program/Succinct; Giacomo Fenzi - EPFL; Ben Mayer - Anthropic Fellows Program/MIT; Guy Weissenberg - EPFL),",
+    "pdf_url": "https://assets.claude.com/8e1d181a83015078581c92d896757041713f0160.pdf"
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Carbon Model Card",
+    "slug": "gemini-4-carbon-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-10",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "notes": "Scoped review 2026-12-10: Official model card; the card page's own PDF version is archived. Published 10 November 2026 per the DeepMind model-card index. Evidence: Official model-cards index (deepmind.google/models/model-cards/) lists 'Gemini 4 Carbon | Updated 10 November 2026'; card page title 'Gemini 4 Carbon - Model Card — Google DeepMind' returned at this URL; launch blog 'Today we're rolling out access to Gemini 4 Carbon' (blog.google) dated Nov 10, 2026, noting Carbon was first announced ~Oct 27 to cyber defenders (Fairwind Program). Direct fetch bloc",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf",
+    "reading_models": [
+      "Gemini 4 Carbon"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Hydrogen Model Card",
+    "slug": "gemini-4-hydrogen-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-12",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+    "notes": "Scoped review 2026-12-10: Official model card; the card page offers a PDF version under the publisher's Model-Cards path whose first page reads Gemini 4 Hydrogen Model card. Published 12 November 2026. Evidence: Provider-fetched card page content shows 'Published 12 November 2026 # Gemini 4 Hydrogen ... Published: November 2026 ... brings cutting-edge intelligence to everyone'. Launch blog blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/ dated Nov 12, 2026 (last updated Nov 16). Card is a web document; no PDF URL exists to record.",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Hydrogen-Model-Card.pdf",
+    "reading_models": [
+      "Gemini 4 Hydrogen"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Neon Model Card",
+    "slug": "gemini-4-neon-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-18",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    "notes": "Scoped review 2026-12-10: Official model card; PDF version linked from the card page. Published 18 November 2026. Evidence: Provider-fetched card page content shows 'Published 18 November 2026' and a Safety & Security section: 'Please see the full Safety & Security Report for Gemini 4 Neon here' plus a pointer to the Gemini 4 Carbon Safety and Security report for evaluation approach. Launch blog blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ dated Nov 18, 2026 (last updated N",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
+    "reading_models": [
+      "Gemini 4 Neon"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini Omni 1.2 Flash Model Card",
+    "slug": "gemini-omni-1-2-flash-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-05",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+    "notes": "Scoped review 2026-12-10: Official model card; PDF version linked from the card page. Published 5 November 2026. Evidence: Provider-fetched card page content shows 'Published 5 November 2026 # Gemini Omni 1.2 Flash ... Published: November, 2026'; model ID gemini-omni-1.2-flash confirmed in Google Cloud Gemini platform docs. Announcement 'Gemini Omni 1.2 Flash: 15-second video and lower pricing' blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/ dated Nov 5, 2026.",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Omni-1-2-Flash-Model-Card.pdf",
+    "reading_models": [
+      "Gemini Omni 1.2 Flash"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Audio (Live, Live Translate) Model Card",
+    "slug": "gemini-4-audio-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-02",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+    "notes": "Scoped review 2026-12-10: Official model card for Gemini 4 Live and Gemini 4 Live Translate; PDF version under the publisher's Model-Cards path whose first page names both models. Published 2 December 2026. Evidence: Provider-fetched card page content shows 'Published 2 December 2026 # Gemini 4 Audio' covering Live and Live Translate; official model-cards index lists 'Gemini 4 Audio (Live, Live Translate) | Updated 2 December 2026'. Gemini 4 Live / Live Translate announcement blog posts dated Dec 2, 2026.",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+    "reading_models": [
+      "Gemini 4 Live",
+      "Gemini 4 Live Translate"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Nano Banana 3 Model Card",
+    "slug": "nano-banana-3-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-08",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+    "notes": "Scoped review 2026-12-10: Official model card for the Nano Banana 3 image generation and editing model; PDF version under the publisher's Model-Cards path whose first page names the model. Published 8 December 2026. Evidence: Official model-cards index lists 'Nano Banana 3 | Updated 8 December 2026'; search-provider summary of the card page (URL confirmed) describes Nano Banana 3 as a Gemini 3-series multimodal image generation/editing model adapted from Gemini 3.6 Flash. Release confirmed by blog.google 'Introducing Nano Banana 3' (Dec 8, 2026), Google Cloud blog, and Gemini platform release notes (GA Dec 8, 2026).",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+    "reading_models": [
+      "Nano Banana 3"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Genie 4 Model Card",
+    "slug": "genie-4-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-18",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/genie-4/",
+    "notes": "Scoped review 2026-12-10: Official model card for the Genie 4 world generation system; PDF version linked from the card page. Published 18 November 2026. Evidence: Full card page content retrieved via search provider: 'Published 18 November 2026', 'Published: November 2026'; describes Genie 4 as a world generation system adapted from Gemini Omni Flash with real-time 720p/24fps video plus synchronized audio, distributed via Project Genie; includes Frontier Safety Assessment. Model announced Oct 27, 2026 (deepmind.google/blog/genie-4-a-new-generation-of-world-",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Genie-4-Model-Card.pdf",
+    "reading_models": [
+      "Genie 4"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Carbon Safety & Security Report",
+    "slug": "gemini-4-carbon-safety-and-security-report",
+    "document_type": "system_card",
+    "published_date": "2026-11",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "notes": "Scoped review 2026-12-10: Official safety and security report for Gemini 4 Carbon, linked from the model card; title page dated November 2026. Evidence: PDF first pages extracted by search provider: title 'Gemini 4 Carbon Safety & Security Report', date '## November 2026', Executive Summary 'results of safety, security, and alignment testing conducted on Gemini 4 Carbon, the next model in our Gemini 4 series'. URL corroborated by multiple independent citators. Title page shows month only (no day); the Carbon model card (Nov 10) references the full",
+    "pdf_url": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf",
+    "reading_models": [
+      "Gemini 4 Carbon"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Hydrogen Safety & Security Report",
+    "slug": "gemini-4-hydrogen-safety-and-security-report",
+    "document_type": "system_card",
+    "published_date": "2026-11-12",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+    "notes": "Scoped review 2026-12-10: Official safety and security report for Gemini 4 Hydrogen, linked from the model card page (full results for the targeted CBRN and cyber assessments). Published with the model on 12 November 2026. Evidence: Multiple independent secondary sources: NOPE Insights ('78-page safety and security report ... published with the model's launch'); Pulse Central AI-safety hub ('System card 12 Nov 2026 · Google DeepMind'); Agentic Cyber Explorer event dated Nov 12, 2026. CONTRADICTION: Antistatic states 'Google published Hydrogen's Safety & Security Report on November 16' (same date as the Hydrogen blog's last-up",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
+    "reading_models": [
+      "Gemini 4 Hydrogen"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "Gemini 4 Neon Safety & Security Report",
+    "slug": "gemini-4-neon-safety-and-security-report",
+    "document_type": "system_card",
+    "published_date": "2026-11-24",
+    "source_updated_date": "",
+    "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    "notes": "Scoped review 2026-12-10: Official safety and security report for Gemini 4 Neon, linked from the model card page; the storage object was last modified 2026-11-24 after the 2026-11-18 model release. Evidence: sysnote analysis (2026-11-28): 'the 74-page document that Neon's model card promised \"in the coming days\" when the model came out on November 18. The PDF on Google's storage was last modified on November 24, and the model card now links to it.' Neon model card (fetched) confirms the 'full Safety & Security Report ... here' link exists. Date contradictions: Pulse Central lists 'System card 18 Nov 2",
+    "pdf_url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
+    "reading_models": [
+      "Gemini 4 Neon"
+    ]
+  },
+  {
+    "vendor": "minimax",
+    "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+    "slug": "minimax-m4-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-12-07",
+    "source_updated_date": "2026-12-07",
+    "source_url": "https://arxiv.org/abs/2612.11484",
+    "notes": "Scoped review 2026-12-10: MiniMax-M4 technical report released with the model on 2026-12-04; arXiv submission 2026-12-07. Title, first submission (2026-12-07) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Technical report of the new flagship M4, announced 2026-12-04 (official blog https://www.minimax.io/blog/m4, fetched directly; dated Dec 4, 2026 on the official ir.minimax.io new-releases index). Abs page fetched via search provider: abstract confirms open-weight natively multimodal MoE with 2.74T total / 66B active parameters, 1M-token context; corporate author byline 'MiniMax'; license CC BY 4.0",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.11484v1",
+    "reading_models": [
+      "MiniMax-M4"
+    ]
+  },
+  {
+    "vendor": "minimax",
+    "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+    "slug": "minimax-sparse-attention-2",
+    "document_type": "technical_report",
+    "published_date": "2026-12-04",
+    "source_updated_date": "2026-12-04",
+    "source_url": "https://arxiv.org/abs/2612.07395",
+    "notes": "Scoped review 2026-12-10: Follow-up to the archived MiniMax Sparse Attention report; describes the attention design used by current MiniMax models. Title, first submission (2026-12-04) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Abs-page extraction (provider-fetched): 'arXiv:2612.07395. cs.LG, cs.AI, cs.CL. Submitted 2026-12-04. Versions - v1: 2026-12-04', license nonexclusive-distrib 1.0; 23 authors are the MiniMax attention team (Xunhao Lai, Weiqi Xu, Simin Xiong, Xiaolong Li, Vito Zhang, Haichao Zhu, Yanxi Wu et al.), who carry 'Affiliation: MiniMax' in the companion paper 2612.09588. Official MiniMax-M4 GitHub README",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.07395v1"
+  },
+  {
+    "vendor": "minimax",
+    "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+    "slug": "minimax-code-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-12-08",
+    "source_updated_date": "2026-12-08",
+    "source_url": "https://arxiv.org/abs/2612.13801",
+    "notes": "Scoped review 2026-12-10: Technical report on MiniMax Code, the harness engineering behind MiniMax's coding agent. Title, first submission (2026-12-08) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Abs page full text fetched via provider: 53-page study of harness efficiency running the same MiniMax-M4 checkpoint across eight coding harnesses on a curated 230-task benchmark; MiniMax Code scores 57.59% while using ~57% fewer raw tokens than Claude Code 2.1.280; product is open source (MIT) at github.com/MiniMax-AI/minimax-code. arXiv cs.AI recent listing shows '[247] arXiv:2612.13801 (cross-li",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.13801v1"
+  },
+  {
+    "vendor": "minimax",
+    "title": "MiniMax-M3.1-Flash model card (Hugging Face)",
+    "slug": "minimax-m3-1-flash-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card published by the MiniMax organization for MiniMax-M3.1-Flash (released 2026-10-19); web document without a PDF. Evidence: Official model card on the publisher's MiniMaxAI org (same org as already-archived M3/H3/Music3 cards), verified via provider-fetched page summaries: native multimodal MoE ~428B total / ~23B active, 1M context, sparse attention throughout, quantization-aware training, DSpark speculative-decoding draft head; license 'minimax-community'; downloadable weights (hf download command). The official blog",
+    "pdf_url": "",
+    "reading_models": [
+      "MiniMax M3.1 Flash"
+    ]
+  },
+  {
+    "vendor": "minimax",
+    "title": "MiniMax-H3-Image model card (Hugging Face)",
+    "slug": "minimax-h3-image-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-11",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card published by the MiniMax organization for MiniMax-H3-Image (released 2026-11-11); web document without a PDF. Evidence: Official blog https://www.minimax.io/blog/minimax-h3-image (fetched directly; Nov 11, 2026 per official news index): 'Today, we're releasing MiniMax H3-Image, an open-weight image generation model built on H3' (4K 4096x4096 in under 10s, up to 16 reference images) and links the official org repo https://huggingface.co/MiniMaxAI/MiniMax-H3-Image. Provider-fetched HF page summary: 33.1B-parameter di",
+    "pdf_url": "",
+    "reading_models": [
+      "MiniMax H3-Image"
+    ]
+  },
+  {
+    "vendor": "stepfun",
+    "title": "StepX-OPD: Rethinking Multi-Teacher On-Policy Distillation in Diffusion Models",
+    "slug": "stepx-opd",
+    "document_type": "technical_report",
+    "published_date": "2026-11-03",
+    "source_updated_date": "2026-11-19",
+    "source_url": "https://arxiv.org/abs/2611.04386",
+    "notes": "Scoped review 2026-12-10: StepFun technical report on multi-teacher on-policy distillation for diffusion models (StepX-OPD). Title, first submission (2026-11-03) and v2 confirmed from the author-submitted arXiv record; license by-sa. Evidence: Provider-fetched abs page: 'arXiv:2611.04386. cs.CV. Submitted 2026-11-03. Latest version v2, 2026-11-19'; authors Chenru Wang, Xuanyang Zhang, Yucheng Han, Wenbo Nie, Wei Cheng, Xianfang Zeng, Gang YU, Chi Zhang; license CC BY-SA 4.0. PDF at arxiv.org/pdf/2611.04386 fetched and text extracted, including page-1 stamp 'arXiv:2611.04386v1 [cs.CV] 03 Nov 2026' - confirms it renders a PDF. StepFun aff",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.04386v2"
+  },
+  {
+    "vendor": "stepfun",
+    "title": "Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement",
+    "slug": "sleep-time-training",
+    "document_type": "technical_report",
+    "published_date": "2026-11-29",
+    "source_updated_date": "2026-11-29",
+    "source_url": "https://arxiv.org/abs/2611.39784",
+    "notes": "Scoped review 2026-12-10: StepFun technical report on sleep-time training for persistent agent improvement, from deployment experience. Title, first submission (2026-11-29) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Provider-fetched abs page: 'arXiv:2611.39784. cs.LG, cs.CL. Submitted 2026-11-29', versions v1: 2026-11-29 only. Authors Runze Liu, Haoran He, Jiashun Liu, Yuqian Fu, Zijie Geng, Wang You, Chen Hu, Daxin Jiang, Ling Pan; page-1 affiliations show StepFun (Chen Hu, Daxin Jiang are StepFun; Ling Pan HKUST with StepFun affiliation line). PDF text extracted from arxiv.org/pdf/2611.39784v1 (renders a PD",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.39784v1"
+  },
+  {
+    "vendor": "stepfun",
+    "title": "Step 5 Preview (Hugging Face model card, official stepfun-ai org)",
+    "slug": "step-5-preview-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-10-15",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the stepfun-ai organization for the Step 5 Preview open-weights release (2026-10-15); web document without a PDF. Evidence: Provider-fetched HF page content: official stepfun-ai org model card ('Step 5 Preview - StepFun's flagship model for agentic work. 600B total parameters / 27B active / up to 1M context', introduction, benchmark tables, usage). Weights: stepfun-ai/Step-5-Preview plus BF16 and NVFP4 repos; HF collection updated Oct 15; GitHub stepfun-ai/Step-5-Preview created 2026-10-12T06:55:08Z; official 2026-09-2",
+    "pdf_url": "",
+    "reading_models": [
+      "Step 5 Preview",
+      "Step 5"
+    ]
+  },
+  {
+    "vendor": "stepfun",
+    "title": "StepFun-Formalizer: Unlocking the Autoformalization Potential of LLMs through Knowledge-Reasoning Fusion",
+    "slug": "stepfun-formalizer",
+    "document_type": "technical_report",
+    "published_date": "2025-08-06",
+    "source_updated_date": "2025-12-26",
+    "source_url": "https://arxiv.org/abs/2508.04440",
+    "notes": "Scoped review 2026-12-10: Earlier StepFun technical report absent from the archive: autoformalization with StepFun-Formalizer models. Title, first submission (2025-08-06) and v3 confirmed from the author-submitted arXiv record; license by-sa. Evidence: Clearly missing from the archive (no Formalizer entry in already-archived list). Provider-fetched abs + PDF text (renders a PDF) + html/2508.04440v3 exists (current version >= v3; version-history block not directly captured). Authors per official HF README citation (Yutong Wu, Di Huang, Ruosi Wan, Yue Peng, Shijie Shang, Chenrui Cao, Lei Qi, Rui Zhang, Zidong Du, Jie Yan, Xing Hu) - StepFun team (",
+    "version": "arxiv-v3",
+    "pdf_url": "https://arxiv.org/pdf/2508.04440v3"
+  },
+  {
+    "vendor": "stepfun",
+    "title": "Open-Reasoner-Zero: An Open Source Approach to Scaling Up Reinforcement Learning on the Base Model",
+    "slug": "open-reasoner-zero",
+    "document_type": "technical_report",
+    "published_date": "2025-03-31",
+    "source_updated_date": "2025-07-05",
+    "source_url": "https://arxiv.org/abs/2503.24290",
+    "notes": "Scoped review 2026-12-10: Earlier StepFun technical report absent from the archive: Open-Reasoner-Zero reinforcement learning scaling report. Title, first submission (2025-03-31) and v2 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-fetched abs page: 'arXiv:2503.24290. cs.LG, cs.CL. Submitted 2025-03-31. Latest version v2, 2025-07-05', CC BY 4.0; Hu et al. (StepFun + Tsinghua collaboration). PDF text extracted from arxiv.org/pdf/2503.24290.pdf (renders a PDF). Hosted on StepFun's official research blog (chat.stepfun.com/research). FLAG: possibly deliberately excluded from the archive as a joint academic work rather t",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2503.24290v2"
+  },
+  {
+    "vendor": "agibot",
+    "title": "Rollback: Experience Backtracking in World Models for Policy Improvement",
+    "slug": "rollback",
+    "document_type": "technical_report",
+    "published_date": "2026-10-26",
+    "source_updated_date": "2026-10-26",
+    "source_url": "https://arxiv.org/abs/2610.36068",
+    "notes": "Scoped review 2026-12-10: AgiBot technical report on experience backtracking in world models for policy improvement. Title, first submission (2026-10-26) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Fetched arXiv abs page (via provider): arXiv:2610.36068, cs.RO/cs.AI/cs.LG, Submitted 2026-10-26, Versions: v1 only, license CC BY 4.0. Fetched arXiv PDF title page: authors Jiayi Luo, Yang Zhang, Liliang Chen, Nan Wang, Chen Gao, Boxiang Qiu, Zhuoxuan Li, Baorui Peng, Chuankang Li, Yuxiang Yan, Si Liu, Qingyun Sun, Shuicheng Yan, Maoqing Yao, Jianxin Li, Guanghui Ren; affiliations '1 AgiBot, 2 BU",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2610.36068v1"
+  },
+  {
+    "vendor": "agibot",
+    "title": "Learning from Fleet Experience: Collective Experience Learning Across 96 Robots",
+    "slug": "learning-from-fleet-experience",
+    "document_type": "technical_report",
+    "published_date": "2026-10-19",
+    "source_updated_date": "2026-10-30",
+    "source_url": "https://arxiv.org/abs/2610.25736",
+    "notes": "Scoped review 2026-12-10: AgiBot technical report on collective experience learning across robot fleets. Title, first submission (2026-10-19) and v3 confirmed from the author-submitted arXiv record; license by. Evidence: Fetched arXiv abs page (via provider): arXiv:2610.25736, cs.RO, Submitted 2026-10-19; Versions v1 2026-10-19, v2 2026-10-21, v3 2026-10-30 (latest); license CC BY 4.0. Fetched HTML v3 title page: institutional affiliations 'Tsinghua University, AgiBot, Infinigence AI'; 40+ authors including AgiBot leadership (Guanghui Ren, Maoqing Yao, Boxun Li, Xinlei Chen, Quanlu Zhang, Yu Wang). Paper proposes",
+    "version": "arxiv-v3",
+    "pdf_url": "https://arxiv.org/pdf/2610.25736v3"
+  },
+  {
+    "vendor": "agibot",
+    "title": "Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation",
+    "slug": "genie-sim-benchmark",
+    "document_type": "technical_report",
+    "published_date": "2026-11-11",
+    "source_updated_date": "2026-11-11",
+    "source_url": "https://arxiv.org/abs/2611.15020",
+    "notes": "Scoped review 2026-12-10: AgiBot Genie Sim benchmark report on real-to-sim fidelity and evaluation. Title, first submission (2026-11-11) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Fetched arXiv abs page (via provider): arXiv:2611.15020, cs.RO, Submitted 2026-11-11, Versions: v1 only, license nonexclusive-distrib. Fetched arXiv PDF title page: full title 'Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation / Data-Driven Simulation Fidelity and Real-World Robot Evaluation'; authors Di Yang, Da Huang, Yang Lv, Fan Yang, Yi Lu, Zheyuan Xing, Linting Guo, Jiaen Shen, Wenjun",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.15020v1"
+  },
+  {
+    "vendor": "agibot",
+    "title": "Act2Goal: From World Model To General Goal-conditioned Policy",
+    "slug": "act2goal",
+    "document_type": "technical_report",
+    "published_date": "2025-12-29",
+    "source_updated_date": "2025-12-29",
+    "source_url": "https://arxiv.org/abs/2512.23541",
+    "notes": "Scoped review 2026-12-10: Earlier AgiBot technical report absent from the archive: goal-conditioned policy from a world model. Title, first submission (2025-12-29) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Fetched arXiv abs page (via provider): arXiv:2512.23541, cs.RO/cs.AI, Submitted 2025-12-29, Versions: v1 only. Fetched arXiv HTML/PDF: authors Pengfei Zhou, Liliang Chen, Shengcong Chen, Di Chen, Wenzhi Zhao, Rongjun Jin, Guanghui Ren, Jianlan Luo (corresponding) et al. with explicit affiliation 'Agibot Research'; PDF v1 title page fetched and rendered. Clearly missing from the archive (archive ha",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2512.23541v1"
+  },
+  {
+    "vendor": "agibot",
+    "title": "Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",
+    "slug": "genie-sim-3-0",
+    "document_type": "technical_report",
+    "published_date": "2026-01-05",
+    "source_updated_date": "2026-08-14",
+    "source_url": "https://arxiv.org/abs/2601.02078",
+    "notes": "Scoped review 2026-12-10: Earlier AgiBot technical report absent from the archive: Genie Sim 3.0 simulation platform. Title, first submission (2026-01-05) and v4 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Fetched arXiv abs page (via provider): arXiv:2601.02078, cs.RO, Submitted 2026-01-05; Versions v1 2026-01-05, v2 2026-04-28, v3 2026-06-30, v4 2026-08-14 (latest, still before the window start). Abstract fetched: unified open-source simulation platform with LLM-powered Genie Sim Generator, 10,000+ hours synthetic data across 200+ tasks, 'For code and dataset details, please refer to: https://githu",
+    "version": "arxiv-v4",
+    "pdf_url": "https://arxiv.org/pdf/2601.02078v4"
+  },
+  {
+    "vendor": "agibot",
+    "title": "Learning While Deploying: Fleet-Scale Reinforcement Learning for Generalist Robot Policies",
+    "slug": "learning-while-deploying",
+    "document_type": "technical_report",
+    "published_date": "2026-05-01",
+    "source_updated_date": "2026-09-16",
+    "source_url": "https://arxiv.org/abs/2605.00416",
+    "notes": "Scoped review 2026-12-10: Earlier AgiBot technical report absent from the archive: fleet-scale reinforcement learning. Title, first submission (2026-05-01) and v4 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Fetched arXiv abs page (via provider): arXiv:2605.00416, cs.RO, Submitted 2026-05-01; Versions v1 2026-05-01, v2 2026-06-03, v3 2026-08-24, v4 2026-09-16 (latest, before window). Abstract fetched: fleet-scale offline-to-online RL for continual post-training of VLA policies, validated on 16 dual-arm robots across 8 real-world tasks (95% avg success). Authors Yi Wang ... Jianlan Luo. Publisher attri",
+    "version": "arxiv-v4",
+    "pdf_url": "https://arxiv.org/pdf/2605.00416v4"
+  },
+  {
+    "vendor": "agibot",
+    "title": "WholeBodyVLA: Towards Unified Latent VLA for Whole-Body Loco-Manipulation Control",
+    "slug": "wholebodyvla",
+    "document_type": "technical_report",
+    "published_date": "2025-12-11",
+    "source_updated_date": "2025-12-15",
+    "source_url": "https://arxiv.org/abs/2512.11047",
+    "notes": "Scoped review 2026-12-10: Earlier AgiBot technical report absent from the archive: unified latent VLA for whole-body loco-manipulation. Title, first submission (2025-12-11) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Fetched arXiv abs page (via provider): arXiv:2512.11047, cs.RO/cs.AI/cs.CV, Submitted 2025-12-11, Latest version v2, 2025-12-15 (versions v1 and v2 only). Fetched HTML title page: authors Haoran Jiang, Jin Chen, Qingwen Bu, Li Chen et al.; affiliations 'Fudan University, OpenDriveLab & MMLab at The University of Hong Kong, AgiBot, SII'. Abs page acknowledgment fetched: 'generous research sponsorsh",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2512.11047v2"
+  },
+  {
+    "vendor": "deepseek",
+    "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference",
+    "slug": "dualpath",
+    "document_type": "technical_report",
+    "published_date": "2026-02-25",
+    "source_updated_date": "2026-02-26",
+    "source_url": "https://arxiv.org/abs/2602.21548",
+    "notes": "Scoped review 2026-12-10: DeepSeek-AI technical report on agentic LLM inference storage bandwidth, absent from the archive before this review. Title, first submission (2026-02-25) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Listed on DeepSeek's official Research Index (deepseek.com/en/news/, fetched directly 2026-12-10) as 'DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference', dated June-style entry 'February 25, 2026' with arXiv link. arXiv abs (provider-extracted): v1 Wed 2026-02-25 04:10:58 UTC, v2 Thu 2026-02-26 02:04:07 UTC, current v2; dual-path KV-cache loading via RDMA, up to 1.87x of",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2602.21548v2"
+  },
+  {
+    "vendor": "deepseek",
+    "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+    "slug": "conditional-memory-via-scalable-lookup",
+    "document_type": "technical_report",
+    "published_date": "2026-01-12",
+    "source_updated_date": "2026-07-12",
+    "source_url": "https://arxiv.org/abs/2601.07372",
+    "notes": "Scoped review 2026-12-10: DeepSeek-AI technical report on a lookup-based sparsity axis for large language models, absent from the archive before this review. Title, first submission (2026-01-12) and v2 confirmed from the author-submitted arXiv record; license by. Evidence: Listed on DeepSeek's official Research Index (fetched directly) as 'Engram: Conditional Memory via Scalable Lookup', dated January 12, 2026, arXiv 2601.07372. arXiv abs (provider-extracted): v1 Mon 2026-01-12 09:54:49 UTC, revised v2 on 2026-07-12 (current v2); hashed N-gram lookup memory module with U-shaped capacity-scaling results. Engram is an architecture module studied in the paper, not a re",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2601.07372v2"
+  },
+  {
+    "vendor": "deepseek",
+    "title": "mHC: Manifold-Constrained Hyper-Connections",
+    "slug": "mhc-manifold-constrained-hyper-connections",
+    "document_type": "technical_report",
+    "published_date": "2025-12-31",
+    "source_updated_date": "2026-01-05",
+    "source_url": "https://arxiv.org/abs/2512.24880",
+    "notes": "Scoped review 2026-12-10: DeepSeek-AI technical report on manifold-constrained hyper-connections, absent from the archive before this review. Title, first submission (2025-12-31) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Listed on DeepSeek's official Research Index (fetched directly) as 'mHC: Manifold-Constrained Hyper-Connections', dated December 31, 2025, arXiv 2512.24880. arXiv abs (provider-extracted + archiveofai snapshot): v1 Wed 2025-12-31 14:16:26 UTC submitted by Wenfeng Liang, v2 Mon 2026-01-05 16:51:18 UTC (current v2); cs.CL primary. Missing from archive. PDF not byte-verified (arxiv fetch blocked).",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2512.24880v2"
+  },
+  {
+    "vendor": "deepseek",
+    "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures",
+    "slug": "insights-into-deepseek-v3",
+    "document_type": "technical_report",
+    "published_date": "2025-05-14",
+    "source_updated_date": "2025-12-23",
+    "source_url": "https://arxiv.org/abs/2505.09343",
+    "notes": "Scoped review 2026-12-10: DeepSeek-AI report on scaling challenges and hardware-friendly architecture reflections for DeepSeek-V3, absent from the archive before this review. Title, first submission (2025-05-14) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Listed on DeepSeek's official Research Index (fetched directly) as 'Insights into DeepSeek-V3: Scaling Challenges & Hardware Reflections', dated May 14, 2025, arXiv 2505.09343. arXiv abs (provider-extracted): v1 2025-05-14 12:39:03 UTC, v2 revised 2025-12-23 (current v2); authors' version of an ISCA '25 Industry Track publication; hardware/model co-design analysis of DeepSeek-V3 (2048 H800 GPUs, M",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2505.09343v2",
+    "reading_models": [
+      "DeepSeek-V3"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Wonder Model Card",
+    "slug": "muse-wonder-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-10-12",
+    "source_updated_date": "",
+    "source_url": "https://research.meta.ai/static/muse-wonder-model-card",
+    "notes": "Scoped review 2026-12-10: Official Meta model card for Muse Wonder and Muse Wonder Full (released 2026-10-12); PDF served by research.meta.ai. Evidence: Provider-extracted card text via web_search includeContent: 'Muse Wonder Model Card — This card describes the Muse Wonder models, the evaluations we ran, and the limits of that testing... Date of Release: October 12, 2026; Modalities: Input text, image, video, audio; Output text'. Card is linked as 'our report' from the launch post research.meta.ai/blog/muse-wonder. Revision 2026-10-23 (Muse Wonde",
+    "pdf_url": "https://research.meta.ai/static/muse-wonder-model-card",
+    "reading_models": [
+      "Muse Wonder"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Spark Open Model Card",
+    "slug": "muse-spark-open-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-10-15",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the meta-models organization for Muse Spark Open 816B-A42B (released 2026-10-15); web document without a separate PDF. Evidence: Official HF model card under meta-models org; provider-extracted text: 'Muse Spark Open Model Card. Authors: Meta Superintelligence Labs. Model Release Date: October 2026. License: Muse Model License'. Open weights 816B total / ~42B active (MoE). Release day October 15, 2026 stated by dev.meta.ai docs and multiple secondary sources (HF blog, Transformers docs muse_spark entry); the card itself say",
+    "pdf_url": "",
+    "reading_models": [
+      "Muse Spark Open"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Spark Open Evaluation Report",
+    "slug": "muse-spark-open-evaluation-report",
+    "document_type": "system_card",
+    "published_date": "2026-12-09",
+    "source_updated_date": "",
+    "source_url": "https://research.meta.ai/static/muse-spark-open-evaluation-report",
+    "notes": "Scoped review 2026-12-10: Official Meta evaluation report for Muse Spark Open (2026-12-09); PDF served by research.meta.ai. Evidence: Provider-extracted page text via web_search includeContent: safety/evaluation report for Muse Spark Open dated December 9, 2026; covers capability evaluations across catastrophic-risk domains, jailbreak robustness, and risk positioning under the Meta Superintelligence Scaling Framework. Page found at research.meta.ai/static/muse-spark-open-evaluation-report; whether the static URL serves PDF or HT",
+    "pdf_url": "https://research.meta.ai/static/muse-spark-open-evaluation-report",
+    "reading_models": [
+      "Muse Spark Open"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Glimmer 30B: An On-Device Agentic Model",
+    "slug": "muse-glimmer-30b",
+    "document_type": "technical_report",
+    "published_date": "2026-10-17",
+    "source_updated_date": "2026-10-23",
+    "source_url": "https://arxiv.org/abs/2610.24628",
+    "notes": "Scoped review 2026-12-10: Meta technical report for Muse Glimmer 30B, an on-device agentic model. Title, first submission (2026-10-17) and v3 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv abs page (provider-extracted): posted 17 Oct 2026 [v1], last modified 3 Nov 2026 [v3]. Abstract: open-source 30B-parameter causal LM with perception encoder for autonomous agentic tasks on consumer hardware, ~4-bit quantization for single-GPU inference, Apache 2.0. Also listed on Meta's official publications page ai.meta.com/research/publications/muse-glimmer-30b-an-on-device-agentic-model/",
+    "version": "arxiv-v3",
+    "pdf_url": "https://arxiv.org/pdf/2610.24628v3",
+    "reading_models": [
+      "Muse Glimmer 30B"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "RoboJEPA: Scaling Robotic Latent World Models",
+    "slug": "robojepa",
+    "document_type": "technical_report",
+    "published_date": "2026-10-07",
+    "source_updated_date": "2026-10-07",
+    "source_url": "https://arxiv.org/abs/2610.10515",
+    "notes": "Scoped review 2026-12-10: Meta technical report for RoboJEPA robotic latent world models; checkpoints released 2026-10-07 on the official GitHub repository. Title, first submission (2026-10-07) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv abs metadata (provider-extracted): submitted Wednesday, October 7, 2026, 17:54:42 UTC; v1 only; cs.AI primary, cs.RO; 12 authors led by Artem Zholus et al., Meta/FAIR. Action-conditioned JEPA latent world model trained on a frozen V-JEPA 2.1 encoder across 12 robot embodiments; predictors 22M-8B; 'imagination error' follows second-order power law with compute; zero-shot goal-image-conditione",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2610.10515v1",
+    "reading_models": [
+      "RoboJEPA"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents",
+    "slug": "mobilellm-r2",
+    "document_type": "technical_report",
+    "published_date": "2026-11-29",
+    "source_updated_date": "2026-11-29",
+    "source_url": "https://arxiv.org/abs/2611.39870",
+    "notes": "Scoped review 2026-12-10: Meta technical report for MobileLLM-R2 on-device language models; checkpoints released 2026-11-30 on Hugging Face. Title, first submission (2026-11-29) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: arXiv abs page (provider-extracted): submitted November 29, 2026; authors Changsheng Zhao, Ernie Chang, Zechun Liu, Dylan R. Ashley, Matteo Paltenghi, Vikas Chandra, Yangyang Shi, Raghuraman Krishnamoorthi — all Meta AI. End-to-end recipe for on-device agentic LMs; 2.5B model trained from scratch on 1.2T tokens. Official project page facebookresearch.github.io/MobileLLM/R2/; HF checkpoints faceboo",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.39870v1",
+    "reading_models": [
+      "MobileLLM-R2"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Autoregressive View Model",
+    "slug": "autoregressive-view-model",
+    "document_type": "technical_report",
+    "published_date": "2026-11-17",
+    "source_updated_date": "2026-11-30",
+    "source_url": "https://arxiv.org/abs/2611.23417",
+    "notes": "Scoped review 2026-12-10: Meta technical report on the Autoregressive View Model. Title, first submission (2026-11-17) and v3 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv abs page (provider-extracted, cross-checked against HF papers page and project site): v1 submitted November 17, 2026, latest v3 November 30, 2026; Jensen (Jinghao) Zhou et al., Meta and University of Oxford. Generates a navigable 3D scene as an autoregressive stream of 2D views via a video-diffusion transformer (flow matching, causal rollout tuning), trained at ~8M scenes/clips; world-model/",
+    "version": "arxiv-v3",
+    "pdf_url": "https://arxiv.org/pdf/2611.23417v3"
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Ember Evaluation Report",
+    "slug": "muse-ember-evaluation-report",
+    "document_type": "system_card",
+    "published_date": "2026-11-09",
+    "source_updated_date": "",
+    "source_url": "https://research.meta.ai/static/muse-ember-evaluation-report",
+    "notes": "Scoped review 2026-12-10: Official Meta evaluation report for Muse Ember 1.0 (released 2026-11-09); PDF served by research.meta.ai. Evidence: Provider-extracted page text: 'Muse Ember Evaluation Report — detailed evaluation report' dated November 2026; independent indexes that link to the report list November 9, 2026, matching the Muse Ember 1.0 launch date (research.meta.ai/blog/muse-ember; API id muse-ember-1.0). The page itself was confirmed to say only 'November 2026', so the exact day is inferred from launch/indexes, not read on th",
+    "pdf_url": "https://research.meta.ai/static/muse-ember-evaluation-report",
+    "reading_models": [
+      "Muse Ember"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Ember 1.1 — Evaluation Methodology",
+    "slug": "muse-ember-1-1-evaluation-methodology",
+    "document_type": "system_card",
+    "published_date": "2026-12-08",
+    "source_updated_date": "",
+    "source_url": "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+    "notes": "Scoped review 2026-12-10: Official Meta evaluation methodology for Muse Ember 1.1 (released 2026-12-08); PDF served by research.meta.ai. Evidence: Page confirmed via search: 'Muse Ember 1.1 — Evaluation Methodology' (research.meta.ai/static/...), dated December 2026. Ember 1.1 launch: developer post 2026-12-07 (dev.meta.ai/resources/blog/build-with-muse-ember-1-1) and research blog 2026-12-08 (research.meta.ai/blog/muse-ember-1-1); API id muse-ember-1.1 documented at dev.meta.ai/docs/muse-ember. Exact page publication day not confirmed (page",
+    "pdf_url": "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+    "reading_models": [
+      "Muse Ember 1.1"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "Universal Brain Model: A unified architecture to scale with human brain activity",
+    "slug": "universal-brain-model",
+    "document_type": "technical_report",
+    "published_date": "2026-12-09",
+    "source_updated_date": "",
+    "source_url": "https://github.com/facebookresearch/universal-brain",
+    "notes": "Scoped review 2026-12-10: Meta technical report for the Universal Brain Model scaling with human brain activity; official GitHub repository hosts the report and checkpoints. Evidence: facebookresearch/universal-brain README (provider-extracted): released December 9, 2026; single foundation model for EEG, MEG, intracranial EEG, fMRI and fNIRS with device-specific input layers feeding a common encoder; pretrained on 113,000 hours from 526 studies / 35,000+ people; report titled 'Universal Brain Model: A unified architecture to scale with human brain activity' (Banville et al., 20",
+    "pdf_url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/paper/universal_brain_model.pdf",
+    "reading_models": [
+      "Universal Brain"
+    ]
+  },
+  {
+    "vendor": "meta",
+    "title": "GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling",
+    "slug": "gslm2",
+    "document_type": "technical_report",
+    "published_date": "2026-10-31",
+    "source_updated_date": "2026-10-31",
+    "source_url": "https://arxiv.org/abs/2611.01143",
+    "notes": "Scoped review 2026-12-10: Meta technical report on GSLM2 multi-stream speech representation learning and generative spoken language modeling. Title, first submission (2026-10-31) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Surfaced in a Meta arXiv sweep: submitted October 31, 2026 (arXiv:2611.01143); multi-stream generative spoken language model scaling to 6.5B parameters; Meta released training code and checkpoints. Attribution to Meta and version label rest on the aggregated search answer citing arxiv.org; the abs page was not fetched directly in this run (fetch blocked), so affiliation/version stated at medium co",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.01143v1"
+  },
+  {
+    "vendor": "qwen",
+    "title": "Qwen-Audio-3.1-ASR Technical Report",
+    "slug": "qwen-audio-3-1-asr",
+    "document_type": "technical_report",
+    "published_date": "2026-10-20",
+    "source_updated_date": "2026-10-20",
+    "source_url": "https://arxiv.org/abs/2610.28711",
+    "notes": "Scoped review 2026-12-10: Qwen technical report for Qwen-Audio-3.1-ASR. Title, first submission (2026-10-20) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: web_search provider-extracted arXiv abs page content: exact title 'Qwen-Audio-3.1-ASR Technical Report', submitted 2026-10-20 17:08:12 UTC, v1 is the only listed version, 48 authors listed alphabetically by last name (same author-naming pattern as the archived Qwen-Audio-3.0-ASR report, arXiv:2609.07549). Official project PDF is hosted at qwenaudio.github.io under the QwenAudio GitHub org; Hugging",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2610.28711v1",
+    "reading_models": [
+      "Qwen-Audio-3.1-ASR"
+    ]
+  },
+  {
+    "vendor": "qwen",
+    "title": "Qwen3.8-Omni: Towards Native Omni-Modal Agents",
+    "slug": "qwen3-8-omni",
+    "document_type": "technical_report",
+    "published_date": "2026-09-22",
+    "source_updated_date": "2026-09-22",
+    "source_url": "https://arxiv.org/abs/2609.25611",
+    "notes": "Scoped review 2026-12-10: Qwen technical report for Qwen3.8-Omni native omni-modal agents, absent from the archive before this review. Title, first submission (2026-09-22) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arXiv abs page: Qwen Team authorship, submitted 2026-09-22, v1; introduces Qwen3.8-Omni-Flash (natively multimodal, agentic; built on Qwen3.8-Next sparse MoE; 1M-token omni-modal context) and announces open-source Qwen-MM-Plugins and Qwen-Live-Harness. Clearly missing from the archive: the coverage row 'Qwen3.8-Omni-Flash (2026-09-18; web_only; reports=[])' has no report. Same f",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2609.25611v1",
+    "reading_models": [
+      "Qwen3.8-Omni"
+    ]
+  },
+  {
+    "vendor": "qwen",
+    "title": "Qwen4-35B-A3B (official Hugging Face model card, Qwen org)",
+    "slug": "qwen4-35b-a3b-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-04",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the Qwen organization for the Qwen4-35B-A3B open-weights release (2026-12-04); web document without a PDF. Evidence: Open-weight release dated 2026-12-04 by the official github.com/QwenLM/qwen4 README (availability on Hugging Face Hub and ModelScope), matched by Model Studio release notes (Dec 4: qwen4-35b-a3b) and the official Qwen HF collection. Card content per provider-extracted summaries: Apache-2.0; 35B backbone / ~3B active sparse MoE plus ~20B n-gram embedding and 2B MTP parameters; 40 layers; 256 expert",
+    "pdf_url": "",
+    "reading_models": [
+      "Qwen4-35B-A3B"
+    ]
+  },
+  {
+    "vendor": "zai",
+    "title": "Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision",
+    "slug": "dense-embodied-chain-of-thought-vla",
+    "document_type": "technical_report",
+    "published_date": "2026-06-29",
+    "source_updated_date": "2026-07-01",
+    "source_url": "https://arxiv.org/abs/2606.30552",
+    "notes": "Scoped review 2026-12-10: Z.ai (Tsinghua KEG) technical report on training vision-language-action models with dense embodied chain-of-thought; the ZR-0 model page links the paper. Title, first submission (2026-06-29) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: arXiv abs page (via provider-fetched text; direct fetch DNS-blocked in this sandbox): 'Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision', v1 submitted 2026-06-29, v2 revised 2026-07-01 (latest, no v3). Authors: Haoyang Li, Guanlin Li, Youhe Feng, Chen Zhao, Zhuoran Wang, Yang Li, Qizhe Wei, Shifeng Bao, Haitao Shen, Yihan Zhao, Tong Yang, Jing Zhang; affiliat",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2606.30552v2",
+    "reading_models": [
+      "ZR-0"
+    ]
+  },
+  {
+    "vendor": "zai",
+    "title": "GLM-Image Model Card",
+    "slug": "glm-image-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/zai-org/GLM-Image",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the zai-org organization for GLM-Image; web document without a PDF. Evidence: Official Hugging Face card under the publisher org zai-org (existence and content confirmed via provider-fetched page text; direct fetch DNS-blocked in this sandbox). Card: open image-generation model for text-to-image and image-to-image (editing, style transfer, identity preservation, multi-subject consistency); hybrid 9B autoregressive generator + 7B DiT diffusion decoder, BF16 weights; MIT over",
+    "pdf_url": "",
+    "reading_models": [
+      "GLM-Image"
+    ]
+  },
+  {
+    "vendor": "zai",
+    "title": "GLM-ASR-Nano-2512 Model Card",
+    "slug": "glm-asr-nano-2512-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the zai-org organization for GLM-ASR-Nano-2512; web document without a PDF. Evidence: Official Hugging Face card under the publisher org zai-org (existence and content confirmed via provider-fetched page text; direct fetch DNS-blocked in this sandbox). Card: ASR model, 1.5B params, ~4.52 GB weights, MIT license; Mandarin/English/Cantonese + dialects, robustness to low-volume speech, author-reported results stronger than Whisper V3 on several evaluated tasks; 16 kHz input, up to 30",
+    "pdf_url": "",
+    "reading_models": [
+      "GLM-ASR-Nano-2512"
+    ]
+  },
+  {
+    "vendor": "moonshot",
+    "title": "MoBA: Mixture of Block Attention for Long-Context LLMs",
+    "slug": "moba",
+    "document_type": "technical_report",
+    "published_date": "2025-02-18",
+    "source_updated_date": "18 Feb 2025",
+    "source_url": "https://arxiv.org/abs/2502.13189",
+    "notes": "Scoped review 2026-12-10: Moonshot AI technical report on Mixture of Block Attention for long-context LLMs, absent from the archive before this review; the official GitHub repository links the paper. Title, first submission (2025-02-18) and v1 confirmed from the author-submitted arXiv record; license by-nc-nd. Evidence: Missing from the archive and clearly official: arXiv:2502.13189 posted 2025-02-18 (Moonshot AI lead authors incl. Enzhe Lu, with Tsinghua/Zhejiang affiliations); official MoonshotAI/MoBA repository ships MoBA_Tech_Report.pdf under MIT; also published at NeurIPS 2025; listed on the official Kimi research blog index (kimi.com/en/blog, date 2025-02-18, fetched directly). arXiv current version number",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2502.13189v1"
+  },
+  {
+    "vendor": "tencent",
+    "title": "Hy-MT3: More Accurate, Robust and Practical Multilingual Translation Models in the Wild",
+    "slug": "hy-mt3",
+    "document_type": "technical_report",
+    "published_date": "2026-11-20",
+    "source_updated_date": "2026-11-23",
+    "source_url": "https://arxiv.org/abs/2611.27673",
+    "notes": "Scoped review 2026-12-10: Tencent Hunyuan technical report for the Hy-MT3 multilingual translation models. Title, first submission (2026-11-20) and v2 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv abstract page (2611.27673, cs.CL/cs.AI): submission history shows v1 Fri 2026-11-20 14:46:42 UTC and v2 Mon 2026-11-23 04:22:36 UTC (version dates read from mirrored abs-page copies borowiecki.dev and accelresearching.com since direct arXiv fetch is blocked in this sandbox). Abstract: third-generation multilingual translation family (1.8B, 7B, 30B-A3B MoE), 38 -> 102 languages, releases Tran",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.27673v2",
+    "reading_models": [
+      "Hy-MT3"
+    ]
+  },
+  {
+    "vendor": "tencent",
+    "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
+    "slug": "hy-embodied-apexio-1-0",
+    "document_type": "technical_report",
+    "published_date": "2026-12-08",
+    "source_updated_date": "2026-12-08",
+    "source_url": "https://arxiv.org/abs/2612.13810",
+    "notes": "Scoped review 2026-12-10: Tencent Hunyuan technical report for Hy-Embodied-Apexio-1.0, an always-on perceptual embodied agent for interactive operation. Title, first submission (2026-12-08) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv abs 2612.13810: v1 submitted December 8, 2026 18:03 UTC, no later version listed (read from provider-extracted abs page text). Official repo Tencent-Hunyuan/Hy-Embodied-Apexio-1.0 released December 3, 2026 (code + PerAction checkpoints 0.47B-3.26B; repo cites arXiv:2612.13810; updated Dec 10, 2026); Hugging Face collection tencent/Hy-Embodied-Apexio-1.0. PDF itself not fetchable from this sa",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.13810v1",
+    "reading_models": [
+      "Hy-Embodied-Apexio-1.0"
+    ]
+  },
+  {
+    "vendor": "tencent",
+    "title": "HyInv Technical Report",
+    "slug": "hyinv",
+    "document_type": "technical_report",
+    "published_date": "2026-11-09",
+    "source_updated_date": "2026-11-09",
+    "source_url": "https://arxiv.org/abs/2611.11997",
+    "notes": "Scoped review 2026-12-10: Tencent Hunyuan technical report for HyInv. Title, first submission (2026-11-09) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv 2611.11997 'HyInv Technical Report', submitted 2026-11-09; authors Haowei Lin, Cai Zhou, Xiangxin Zhou; PDF text (read via arxiv mirror arxiv.cnoctave.top pages 1/11 because direct arXiv fetch is blocked in this sandbox) states all authors are affiliated with Tencent Hunyuan. Topic: 1.96M-parameter graph neural network for protein inverse folding, trained with 'Hyra 2.0' (random-order autore",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.11997v1"
+  },
+  {
+    "vendor": "tencent",
+    "title": "WorldMirror: Universal 3D World Reconstruction with Any-Prior Prompting",
+    "slug": "worldmirror",
+    "document_type": "technical_report",
+    "published_date": "2025-10-12",
+    "source_updated_date": "2026-08-02",
+    "source_url": "https://arxiv.org/abs/2510.10726",
+    "notes": "Scoped review 2026-12-10: Tencent HunyuanWorld technical report on universal 3D world reconstruction, absent from the archive before this review; the official 3D-models site links the paper and the arXiv record. Title, first submission (2025-10-12) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Not in the archived list. arXiv 2510.10726 v1 submitted 2025-10-12; current version v2 (contradicting dates seen: v2 on 2025-10-14 per alphaxiv mirror vs 'v2 Aug 2, 2026' per another snippet — flagged in notes; v2 is likely the ICML 2026 camera-ready, since the official repo GitHub Tencent-Hunyuan/HunyuanWorld-Mirror is tagged '[ICML 2026]' with acceptance announced 2026-05-20 and the paper is in",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2510.10726v2",
+    "reading_models": [
+      "HunyuanWorld"
+    ]
+  },
+  {
+    "vendor": "tencent",
+    "title": "Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation",
+    "slug": "voyager",
+    "document_type": "technical_report",
+    "published_date": "2025-06-04",
+    "source_updated_date": "2025-06-04",
+    "source_url": "https://arxiv.org/abs/2506.04225",
+    "notes": "Scoped review 2026-12-10: Tencent Hunyuan technical report on long-range world-consistent video diffusion for explorable 3D scenes, absent from the archive before this review. Title, first submission (2025-06-04) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Not in the archived list. arXiv 2506.04225v1 submitted June 4, 2025; authors Tianyu Huang, Wangguandong Zheng, Tengfei Wang, ... Chunchao Guo (Tencent Hunyuan). Official Tencent PDF 'Tencent Hunyuan' HYWorld_Voyager.pdf at 3d-models.hunyuan.tencent.com/voyager/voyager_en/assets/. Code/weights released 2025-09-02 in GitHub Tencent-Hunyuan/HunyuanWorld-Voyager. Distinct from the archived WorldPlay (",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2506.04225v1",
+    "reading_models": [
+      "Voyager"
+    ]
+  },
+  {
+    "vendor": "tencent",
+    "title": "HY-Motion 1.0: Scaling Flow Matching Models for Text-To-Motion Generation",
+    "slug": "hy-motion-1-0",
+    "document_type": "technical_report",
+    "published_date": "2025-12-29",
+    "source_updated_date": "2025-12-29",
+    "source_url": "https://arxiv.org/abs/2512.23464",
+    "notes": "Scoped review 2026-12-10: Tencent Hunyuan technical report on HY-Motion 1.0 text-to-motion generation, absent from the archive before this review. Title, first submission (2025-12-29) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Not in the archived list. arXiv 2512.23464, submitted December 29, 2025, manuscript v1 (provider-extracted abs text). Text-to-3D-human-motion DiT/flow-matching family scaled to ~1B params; 3000+ hours pretraining, 400 hours SFT, RLHF stage; 200+ motion categories. Official weights tencent/HY-Motion-1.0 on Hugging Face; GitHub Tencent-Hunyuan/HY-Motion-1.0 (repo updated 2026-11-13, release itself D",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2512.23464v1",
+    "reading_models": [
+      "HY-Motion 1.0"
+    ]
+  },
+  {
+    "vendor": "tencent",
+    "title": "Hy4 System Card",
+    "slug": "hy4-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-11-20",
+    "source_updated_date": "",
+    "source_url": "https://github.com/Tencent-Hunyuan/Hy4",
+    "notes": "Scoped review 2026-12-10: Tencent Hunyuan system card for Hy4 and Hy4 Flash, launched 2026-11-04; official PDF on hy.tencent.ai, dated 2026-11-20. The PDF could not be fetched from this network during the review (the publisher's site answered with an interstitial page); the official link is retained for a later retry. Evidence: Official @TencentHunyuan announcement (mirrored on nitter.cf status 2123625549147070538, dated to the open-weights day, Nov 20, 2026): 'Today, we're releasing the open weights for Hy4... Alongside the Hy4 System Card with a comprehensive safety evaluation report.' GitHub Tencent-Hunyuan/Hy4 README (and Hugging Face tencent/Hy4 README) links the System Card PDF at https://hy.tencent.ai/Hy4_system_c",
+    "pdf_url": "https://hy.tencent.ai/Hy4_system_card.pdf",
+    "reading_models": [
+      "Hy4",
+      "Hy4 Flash"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Mistral Large 4",
+    "slug": "mistral-large-4-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-11",
+    "source_updated_date": "",
+    "source_url": "https://mistral.ai/news/mistral-large-4-oss/",
+    "notes": "Scoped review 2026-12-10: Mistral Large 4 technical report (1T total, 52B active multimodal mixture-of-experts model), hosted in the official mistralai Hugging Face repository for the Mistral-Large-4-1T-A52B open weights (released 2026-10-29) and linked from that announcement; PDF CreationDate 2026-11-02, recorded at month precision. Evidence: Provider-extracted content (direct fetch DNS-blocked in sandbox): the open-weight announcement https://mistral.ai/news/mistral-large-4-oss/ links the full technical report; the report PDF (5.52 MB) is hosted at https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf in Mistral's official HF org repo (alphaXiv mirror id 2611.mistral-large-4, landing page dated",
+    "pdf_url": "https://us.aws.cdn.hf.co/xet-bridge-us/6abd56613b342d55f86efe9d/982207647be48cfd69a4360ccd3fcdfc92e8475f7b66aa74187ff9120d233b3b?X-Xet-Cas-Uid=public&response-content-type=application%2Fpdf&user_id=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27technical_report.pdf%3B+filename%3D%22technical_report.pdf%22%3B&xip=VkYi4VMfirs&Expires=1796905305&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNmFiZDU2NjEzYjM0MmQ1NWY4NmVmZTlkLzk4MjIwNzY0N2JlNDhjZmQ2OWE0MzYwY2NkM2ZjZGZjOTJlODQ3NWY3YjY2YWE3NDE4N2ZmOTEyMGQyMzNiM2JcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LXR5cGU9YXBwbGljYXRpb24lMkZwZGYmdXNlcl9pZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3RlY2huaWNhbF9yZXBvcnQucGRmJTNCK2ZpbGVuYW1lJTNEJTIydGVjaG5pY2FsX3JlcG9ydC5wZGYlMjIlM0ImeGlwPVZrWWk0Vk1maXJzIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY5MDUzMDV9fX1dfQ__&Signature=MEYCIQDoXETacF5Zif1RdYzbhWhICyh07al8zJ1ZO-RuPBiJJgIhAOJo-ooteHa717%7EYIRNLKAll4XXlzv6k25HQ2Y7FLACm&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
+    "reading_models": [
+      "Mistral Large 4"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Timestral",
+    "slug": "timestral",
+    "document_type": "technical_report",
+    "published_date": "2026-10-27",
+    "source_updated_date": "2026-10-27",
+    "source_url": "https://arxiv.org/abs/2610.37585",
+    "notes": "Scoped review 2026-12-10: Mistral AI technical report for Timestral time-series foundation models. Title, first submission (2026-10-27) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arXiv abs-page content: arXiv:2610.37585, title 'Timestral', v1 submitted 2026-10-27. Core contributors Adrien Petralia, Alexandre Gavaudan, Artjom Joosen, Etienne Goffinet, Richard Kurle, Yassine El Ouahidi, Yassir Bendou plus a large Mistral AI author group; project announced by Mistral 2026-10-15 at https://mistral.ai/news/timestral/ which links the paper. Four open-weight pr",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2610.37585v1",
+    "reading_models": [
+      "Timestral"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
+    "slug": "crashtral",
+    "document_type": "technical_report",
+    "published_date": "2026-12-02",
+    "source_updated_date": "2026-12-02",
+    "source_url": "https://arxiv.org/abs/2612.04257",
+    "notes": "Scoped review 2026-12-10: Mistral AI technical report for Crashtral, a foundation model for full-vehicle crash simulation. Title, first submission (2026-12-02) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arXiv abs-page content: arXiv:2612.04257v1, submitted 2026-12-02 18:02 UTC. Authors Benjamin Holzschuh, Cristiana Diaconu, Yann Dreze, Louis Serrano, Maria Marchenko, Bernhard Stadlbauer, Quercus Hernandez, Nathan Simpson, Leo Cotteleer, Colin Bonatti, ... Neil Ashton, Dominik Nuss, Johannes Brandstetter — 368 authors, Mistral AI (Paris). Mistral's official announcement 'Mistral",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.04257v1",
+    "reading_models": [
+      "Crashtral"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Voxtral Transcribe 3: Under the hood.",
+    "slug": "voxtral-transcribe-3",
+    "document_type": "technical_report",
+    "published_date": "2026-12-01",
+    "source_updated_date": "",
+    "source_url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+    "notes": "Scoped review 2026-12-10: Mistral AI technical deep-dive for Voxtral Transcribe 3 (released with the Voxtral 3 family on 2026-10-20); official web article without a PDF. Evidence: Provider-extracted content of Mistral's official technical deep-dive post (2026-12-01): architecture of offline Transcribe 3 (bidirectional audio encoder + MLP adapter + LM decoder trained end-to-end; Mini initializes from Ministral 3B, Small from Mistral Small 4), realtime variant (causal encoder + semantic VAD / end-of-turn head, 80-2400 ms configurable latency), 53 languages, diarization, times",
+    "pdf_url": "",
+    "reading_models": [
+      "Voxtral Transcribe 3"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Mistral-Large-4-1T-A52B Model Card",
+    "slug": "mistral-large-4-1t-a52b-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-10-29",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the mistralai organization for the Mistral-Large-4-1T-A52B open weights (2026-10-29); web document without a PDF. Evidence: Official mistralai HF org model card for the open-weight checkpoint released 2026-10-29 (NVIDIA NIM reference independently lists vendor release 2026-10-29; legal.mistral.ai registry marks the 2026-10-29 version active and the 2026-10-06 preview retired). Card contents extracted via provider: natively multimodal MoE ~1T total / 52B active, 128 routed experts + 1 shared expert, 1M context, image+te",
+    "pdf_url": "",
+    "reading_models": [
+      "Mistral Large 4"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed)",
+    "slug": "mistral-multimodal-embed-1b-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-30",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the mistralai organization for Mistral Multimodal Embed 1B (Clipstral, released 2026-11-30); web document without a PDF. Evidence: Official mistralai HF org model card for Mistral Multimodal Embed, announced 2026-11-30 at https://mistral.ai/news/mistral-multimodal-embed/ as open-weight under Apache 2.0. Card: 1.24B-parameter dual encoder mapping images, 16-frame video clips, and multilingual text into a shared 1024-dim embedding space; native-resolution images; uses = cross-modal retrieval, zero-shot classification, media ded",
+    "pdf_url": "",
+    "reading_models": [
+      "Mistral Multimodal Embed"
+    ]
+  },
+  {
+    "vendor": "mistral",
+    "title": "Timestral-209M Model Card (Mistral Time Series collection)",
+    "slug": "timestral-209m-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/mistralai/Timestral-209M",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the mistralai organization for Timestral-209M; web document without a PDF. Evidence: Official mistralai HF org model cards for the four Timestral checkpoints (collection https://huggingface.co/collections/mistralai/mistral-time-series). Card for Timestral-209M extracted via provider: univariate/multivariate probabilistic forecasting, past-only and known-future covariates, 21 quantiles, up to 32,768 history steps and 1,024 forecast steps (209M), benchmarks GIFT-Eval MASE 0.658 / TI",
+    "pdf_url": "",
+    "reading_models": [
+      "Timestral"
+    ]
+  },
+  {
+    "vendor": "bytedance",
+    "title": "Recycler: Cost-Free Latent Reasoning via Hidden State Recycling",
+    "slug": "recycler",
+    "document_type": "technical_report",
+    "published_date": "2026-10-25",
+    "source_updated_date": "",
+    "source_url": "https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling",
+    "notes": "Scoped review 2026-12-10: ByteDance Seed technical report on Recycler, cost-free latent reasoning via hidden-state recycling; PDF hosted on the publisher's CDN and listed on the official public papers page. Evidence: Fetched the hosted PDF directly: 18 pages extracted from the ByteDance bytednsdoc CDN URL linked from the official Seed publications page. Page 1 shows the exact title, the author line 'ByteDance Seed', and 'Date: October 25, 2026'. Abstract and Section 2 describe a new architecture (previous-token top-layer hidden state fed through a lightweight RMSNorm+linear adapter into the next decoding step)",
+    "pdf_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/hyvsmeh7uhobf/recycler_arxiv%20%282%29.pdf"
+  },
+  {
+    "vendor": "bytedance",
+    "title": "More Realistic Images, More Stable Editing Across 100 Rounds | Introducing Seedream 5.5",
+    "slug": "seedream-5-5",
+    "document_type": "model_card",
+    "published_date": "2026-11-09",
+    "source_updated_date": "",
+    "source_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+    "notes": "Scoped review 2026-12-10: Official ByteDance Seed post introducing Seedream 5.5 (image generation and editing); web article without a PDF. Evidence: Full official blog text fetched from seed.bytedance.com: launch announcement of the Seedream 5.5 image model with capability sections (pixel-level preservation across 100 rounds of multi-turn editing, native RGBA/transparent-background generation, improved realism and small-text rendering) and an evaluations section (MagicArena platform, six production use cases, GSB comparisons vs GPT Image 2.5 S",
+    "pdf_url": "",
+    "reading_models": [
+      "Seedream 5.5"
+    ]
+  },
+  {
+    "vendor": "bytedance",
+    "title": "Introducing Seed Audio 1.5: Audio Creation for Professional Production",
+    "slug": "seed-audio-1-5",
+    "document_type": "model_card",
+    "published_date": "2026-11-30",
+    "source_updated_date": "",
+    "source_url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+    "notes": "Scoped review 2026-12-10: Official ByteDance Seed post introducing Seed Audio 1.5 (audio creation); web article without a PDF. Evidence: Full official blog text fetched from seed.bytedance.com: launch announcement of the Seed Audio 1.5 audio-creation model (text/audio/video references including video-to-soundtrack generation and video dubbing in 30+ languages, multi-track separation by speaker/sound category, single-generation duration extended from 2 to 6 minutes with timestamp controls for music/SFX/ambience; available on Dreamin",
+    "pdf_url": "",
+    "reading_models": [
+      "Seed Audio 1.5"
+    ]
+  },
+  {
+    "vendor": "bytedance",
+    "title": "WMPO: World Model-based Policy Optimization for Vision-Language-Action Models",
+    "slug": "wmpo",
+    "document_type": "technical_report",
+    "published_date": "2025-11-12",
+    "source_updated_date": "2025-11-12",
+    "source_url": "https://arxiv.org/abs/2511.09515",
+    "notes": "Scoped review 2026-12-10: ByteDance Seed technical report on world-model-based policy optimization for vision-language-action models, absent from the archive before this review; the project page links the paper and the arXiv record. Title, first submission (2025-11-12) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Encountered while scanning Seed robotics output and absent from the archive's archived list, so reported per the brief's missing-earlier-report rule. Official project page wm-po.github.io hosts the PDF (WMPO_Seed.pdf) and reports real-robot results (70% WMPO success vs 53% base policy, averaged over 30 trials); official implementation at github.com/WM-PO/WMPO (training code, data, checkpoints). Se",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2511.09515v1"
+  },
+  {
+    "vendor": "cohere",
+    "title": "Cohere Transcribe 2.0: Robust Speech Recognition with Timestamps",
+    "slug": "cohere-transcribe-2-0-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-12-07",
+    "source_updated_date": "",
+    "source_url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+    "notes": "Scoped review 2026-12-10: Cohere Transcribe 2.0 technical report (Transcribe 2 and Transcribe 2 Nano, released 2026-12-07); PDF hosted in the official Cohere-Labs GitHub repository and listed on cohere.com/research/papers. Evidence: Provider-extracted listing of cohere.com/research/papers shows this as a Cohere paper page dated 2026-12-07, titled 'cohere-transcribe-2.0: robust speech recognition with timestamps', linked to official report repo Cohere-Labs/cohere-transcribe-2.0-tech-report (file cohere_transcribe_2_0_report.pdf at main, seen as a GitHub file-page result). Official blog cohere.com/blog/transcribe-2 (2026-12-07)",
+    "pdf_url": "https://raw.githubusercontent.com/Cohere-Labs/cohere-transcribe-2.0-tech-report/main/cohere_transcribe_2_0_report.pdf",
+    "reading_models": [
+      "Cohere Transcribe 2",
+      "Cohere Transcribe 2 Nano"
+    ]
+  },
+  {
+    "vendor": "cohere",
+    "title": "Cohere Transcribe 2.0 Model Card",
+    "slug": "cohere-transcribe-2-0-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-07",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the CohereLabs organization for Transcribe 2.0; web document without a PDF. Evidence: Provider-extracted Hugging Face card content (multiple queries): 2B open-weight ASR, FastConformer encoder + GQA decoder, 14 languages, verbatim/clean modes, word-level timestamps, Apache-2.0, BF16 safetensors; benchmark figures 4.39% English WER and 2.99% 14-language FLEURS average; timestamp F1 68.3% at 20ms. Card referenced alongside the official 2026-12-07 release. HF page itself not directly",
+    "pdf_url": "",
+    "reading_models": [
+      "Cohere Transcribe 2"
+    ]
+  },
+  {
+    "vendor": "cohere",
+    "title": "Cohere Transcribe 2.0 Nano Model Card",
+    "slug": "cohere-transcribe-2-0-nano-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-07",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the CohereLabs organization for Transcribe 2.0 Nano; web document without a PDF. Evidence: Provider-extracted Hugging Face card content: CohereLabs/cohere-transcribe-2.0-nano, 450M parameters, FastConformer encoder + lightweight Transformer decoder, same 14 languages and timestamp features, Apache-2.0; a companion vLLM repo CohereLabs/cohere-transcribe-2.0-nano-vllm also exists. Released together with Transcribe 2 on 2026-12-07. HF page not directly fetched (sandbox DNS block).",
+    "pdf_url": "",
+    "reading_models": [
+      "Cohere Transcribe 2 Nano"
+    ]
+  },
+  {
+    "vendor": "cohere",
+    "title": "Building Multilingual Bridges: Data Mixing as the Pillar of Generalization for In-Language Reasoning",
+    "slug": "building-multilingual-bridges",
+    "document_type": "technical_report",
+    "published_date": "2026-09-09",
+    "source_updated_date": "2026-09-09",
+    "source_url": "https://arxiv.org/abs/2609.10445",
+    "notes": "Scoped review 2026-12-10: Cohere Labs technical report on data mixing for in-language reasoning, introducing the Tiny Aya L2-Thinker checkpoints; absent from the archive before this review. Title, first submission (2026-09-09) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arXiv abs page: v1 submitted 9 Sep 2026 16:56 UTC, no v2 listed. Authors Mehrnaz Mofakhami, Ananya Sahu, Alejandro R. Salamanca, Daniel D'souza, Alexandre Berard, Thomas Euyang, Marzieh Fadaee, Julia Kreutzer; organization Cohere Labs/Cohere (HF paper page). Introduces 3.35B Tiny Aya L2-Thinker with >93% in-language reasoning across 60 languages. Official Cohere blog companion c",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2609.10445v1",
+    "reading_models": [
+      "Tiny Aya L2-Thinker"
+    ]
+  },
+  {
+    "vendor": "amazon",
+    "title": "AWS AI Service Cards - Amazon Ergo",
+    "slug": "amazon-ergo-service-card",
+    "document_type": "system_card",
+    "published_date": "2026-12-01",
+    "source_updated_date": "",
+    "source_url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+    "notes": "Scoped review 2026-12-10: AWS AI Service Card for Amazon Ergo, launched 2026-12-01; official PDF on docs.aws.amazon.com. Evidence: Search-provider page extraction (openai) of the official AWS AI Service Card page (docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) and its PDF: card 'covers Ergo 1.0, current as of December 1, 2026'; describes pre-release human + automated red-teaming, assessments for CBRN proliferation, harmful manipulation, loss of control and offensive cyber operations, '>90% resilience' in aut",
+    "pdf_url": "https://docs.aws.amazon.com/pdfs/ai/responsible-ai/amazon-ergo/amazon-ergo.pdf",
+    "reading_models": [
+      "Amazon Ergo 1.0"
+    ]
+  },
+  {
+    "vendor": "amazon",
+    "title": "Amazon Ergo-1.0 - Amazon Bedrock (model card)",
+    "slug": "amazon-ergo-1-0-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-01",
+    "source_updated_date": "",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    "notes": "Scoped review 2026-12-10: Official Amazon Bedrock model card for Amazon Ergo 1.0; web document without a PDF. Evidence: Search-provider page extraction of the official Bedrock model card (docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html): 'Mixture-of-experts Transformer: 1.1T total parameters, 55B active per token'; '1M-token context and 128K-token maximum output'; 'Released December 1, 2026 as open weights', weights downloadable from Hugging Face (org Amazon-FMR, repo Amazon-FMR/Ergo) a",
+    "pdf_url": "",
+    "reading_models": [
+      "Amazon Ergo 1.0"
+    ]
+  },
+  {
+    "vendor": "amazon",
+    "title": "Amazon Nova 2.5 Sonic - Amazon Bedrock (model card)",
+    "slug": "amazon-nova-2-5-sonic-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-10-05",
+    "source_updated_date": "",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
+    "notes": "Scoped review 2026-12-10: Official Amazon Bedrock model card for Amazon Nova 2.5 Sonic (speech-to-speech model); web document without a PDF. Evidence: The URL docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html appears in search results from the official AWS docs domain and follows the exact Bedrock model-card URL pattern used by the verified Ergo and Nova Premier cards; the official Bedrock model-cards index (docs.aws.amazon.com/bedrock/latest/userguide/model-cards-amazon.html) shows Nova 2.5 Sonic as the current",
+    "pdf_url": "",
+    "reading_models": [
+      "Amazon Nova 2.5 Sonic"
+    ]
+  },
+  {
+    "vendor": "microsoft",
+    "title": "Frontier Pre-training at Microsoft AI",
+    "slug": "frontier-pre-training-at-microsoft-ai",
+    "document_type": "technical_report",
+    "published_date": "2026-10-15",
+    "source_updated_date": "",
+    "source_url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+    "notes": "Scoped review 2026-12-10: Microsoft AI technical report on frontier pre-training, published with MAI Base 2 on 2026-10-15; official PDF on microsoft.ai. Evidence: Search-provider (openai) fetch of the official microsoft.ai news page returned the announcement with publication date October 15, 2026, describing completion of MAI Base 2 pre-training: mixture-of-experts foundation model with 80B active / 2.8T total parameters, trained on 50T tokens over 38 days in August-September 2026 on 16,000 GB200 GPUs. Provider extraction of https://microsoft.ai/pdf/Frontie",
+    "pdf_url": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf",
+    "reading_models": [
+      "MAI Base 2"
+    ]
+  },
+  {
+    "vendor": "microsoft",
+    "title": "RL Infrastructure at Microsoft AI",
+    "slug": "rl-infrastructure-at-microsoft-ai",
+    "document_type": "technical_report",
+    "published_date": "2026-11",
+    "source_updated_date": "",
+    "source_url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
+    "notes": "Scoped review 2026-12-10: Microsoft AI technical report on reinforcement learning infrastructure; official PDF on microsoft.ai. Evidence: Provider extraction of https://microsoft.ai/pdf/RL-Infrastructure-at-Microsoft-AI.pdf returned the title '# RL Infrastructure at Microsoft AI' with date line 'Microsoft AI Team, November 2026'; the official news post (same slug under microsoft.ai/news) describes the Rocket RL post-training framework. Third-party index (rubric.hrih.si edition 2026-11-24) corroborates a late-November publication. Ex",
+    "pdf_url": "https://microsoft.ai/pdf/RL-Infrastructure-at-Microsoft-AI.pdf"
+  },
+  {
+    "vendor": "microsoft",
+    "title": "MAI Code 2 and MAI Code 2 Flash Model Card",
+    "slug": "mai-code-2-and-mai-code-2-flash-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-17",
+    "source_updated_date": "",
+    "source_url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+    "notes": "Scoped review 2026-12-10: Official model card for MAI Code 2 and MAI Code 2 Flash, announced at Microsoft Ignite 2026; PDF on microsoft.ai. Evidence: Provider extraction of the official PDF returned page-1 title '# MAI Code 2 and MAI Code 2 Flash' with model release date November 17, 2026 and a context window up to 1,050,000 tokens. The official microsoft.ai models news listing shows MAI Code 2 / MAI Code 2 Flash posted November 17, 2026 with the model card updated the same day. Both models are part of the 'seven new world-class models' Ignite",
+    "pdf_url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+    "reading_models": [
+      "MAI Code 2",
+      "MAI Code 2 Flash"
+    ]
+  },
+  {
+    "vendor": "microsoft",
+    "title": "MAI-Image-2.7 Model Card",
+    "slug": "mai-image-2-7-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-17",
+    "source_updated_date": "",
+    "source_url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+    "notes": "Scoped review 2026-12-10: Official model card for MAI-Image-2.7 and MAI-Image-2.7-Flash, released 2026-11-17; PDF on microsoft.ai. Evidence: Provider extraction of the official PDF returned page-1 title '# MAI-Image-2.7 Model Card' with release date November 17, 2026 (20B non-embedding parameters for Image 2.7). Official news: preview debut announced 2026-10-27 (https://microsoft.ai/news/mai-image-2-7-debut/, Arena Edit #3); full 2.7 / 2.7 Flash launch at Ignite 2026-11-17 (https://microsoft.ai/news/introducing-mai-image-2-7/); model p",
+    "pdf_url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+    "reading_models": [
+      "MAI-Image-2.7"
+    ]
+  },
+  {
+    "vendor": "microsoft",
+    "title": "MAI-Transcribe-2.5 Model Card",
+    "slug": "mai-transcribe-2-5-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-12-01",
+    "source_updated_date": "",
+    "source_url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+    "notes": "Scoped review 2026-12-10: Official model card for MAI-Transcribe-2.5; PDF on microsoft.ai. Evidence: Provider extraction of the official PDF returned page-1 heading '# MAI-Transcribe-2.5 Model Card' with 'Last updated December 1, 2026'; card describes an autoregressive in-house speech-to-text model for batch transcription. The official microsoft.ai models news listing shows MAI Transcribe 2.5 posted December 3, 2026 (public announcement followed the card date). The news-post URL https://microsoft",
+    "pdf_url": "https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf",
+    "reading_models": [
+      "MAI-Transcribe-2.5"
+    ]
+  },
+  {
+    "vendor": "microsoft",
+    "title": "MAI-Cyber-1.1-Flash ORA Model Card",
+    "slug": "mai-cyber-1-1-flash-ora-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-10-27",
+    "source_updated_date": "",
+    "source_url": "https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf",
+    "notes": "Scoped review 2026-12-10: Official model card for MAI-Cyber-1.1-Flash ORA (Open Restricted Access), released 2026-10-27; PDF on microsoft.ai. Evidence: Provider extraction of the official PDF (https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf?v=1) returned the title 'MAI-Cyber-1.1-Flash' with release date October 27, 2026, 137B total / 5B active parameters, and a 256K context window. Notably, the 'Model card' button on the MAI Cyber 2 Flash page (https://microsoft.ai/models/mai-cyber-2-flash/) currently links to this Cyber-1.1 card,",
+    "pdf_url": "https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf",
+    "reading_models": [
+      "MAI-Cyber-1.1-Flash"
+    ]
+  },
+  {
+    "vendor": "microsoft",
+    "title": "Phi-Ground Tech Report: Advancing Perception in GUI Grounding",
+    "slug": "phi-ground",
+    "document_type": "technical_report",
+    "published_date": "2025-07-31",
+    "source_updated_date": "2025-07-31",
+    "source_url": "https://arxiv.org/abs/2507.23779",
+    "notes": "Scoped review 2026-12-10: Microsoft technical report on Phi-Ground GUI grounding, absent from the archive before this review; the official project page links the paper. Title, first submission (2025-07-31) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Clearly missing earlier report, encountered during this scan and reported per brief instructions. Provider answers citing the official Microsoft project page (microsoft.github.io/Phi-Ground/) give the title 'Phi-Ground Tech Report: Advancing Perception in GUI Grounding' and arXiv id 2507.23779 (August 2025 per provider wording; the 2507 arXiv prefix indicates July 2025 submission — both recorded,",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2507.23779v1",
+    "reading_models": [
+      "Phi-Ground"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+    "slug": "nemotron-3-5-super-and-lightning",
+    "document_type": "technical_report",
+    "published_date": "2026-10-28",
+    "source_updated_date": "2026-10-28",
+    "source_url": "https://arxiv.org/abs/2610.38095",
+    "notes": "Scoped review 2026-12-10: NVIDIA technical report for Nemotron 3.5 Super and Lightning open mixture-of-experts hybrid Mamba-Transformer models. Title, first submission (2026-10-14) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Official Nemotron project page dated 2026-10-14 (provider-extracted text: page describes Super distilled from Nemotron 3 Ultra Base, Lightning from Nemotron 3 Super Base; arXiv 2610.38095 linked). arXiv listing via provider: v1 submitted 2026-10-27/28 (two snippets disagree: listing says Oct 27, PDF watermark says Oct 28), v2 2026-10-29. arxiv.org/pdf/2610.38095 appeared as a crawled source with t",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2610.38095v1",
+    "reading_models": [
+      "Nemotron 3.5 Super",
+      "Nemotron 3.5 Lightning"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "Large Language Continuous Diffusion Models",
+    "slug": "large-language-continuous-diffusion-models",
+    "document_type": "technical_report",
+    "published_date": "2026-10-02",
+    "source_updated_date": "2026-11-12",
+    "source_url": "https://arxiv.org/abs/2610.02665",
+    "notes": "Scoped review 2026-12-10: NVIDIA technical report for the Nemotron Labs Sigma continuous diffusion language models. Title, first submission (2026-10-02) and v2 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv 2610.02665: v1 submitted 2026-10-02 01:34:44 UTC, v2 2026-11-12 (provider-extracted abs page). Authors Zhihan Yang, Wei Guo, Jean-Marie Lemercier, ..., Morteza Mardani (17 authors, NVIDIA/Cornell/Georgia Tech per official project page research.nvidia.com/labs/genair/sigma/). Introduces Nemotron-Labs-Sigma continuous-diffusion LMs (3B/8B); HF models nvidia/Nemotron-Labs-Sigma-8B etc. Featured",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2610.02665v2",
+    "reading_models": [
+      "Nemotron-Labs-Sigma"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents",
+    "slug": "nemotron-3-5-bolt-e4b-4gb",
+    "document_type": "technical_report",
+    "published_date": "2026-11-16",
+    "source_updated_date": "2026-11-16",
+    "source_url": "https://arxiv.org/abs/2611.20771",
+    "notes": "Scoped review 2026-12-10: NVIDIA technical report for Nemotron 3.5 Bolt E4B 4GB small language model. Title, first submission (2026-11-16) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv 2611.20771 v1 submitted 2026-11-16 09:21:45 UTC (provider-extracted abs page); official Bolt E4B 4GB project page (research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/) states the technical paper appeared on arXiv 2026-11-16 and reports evaluation across 21 benchmarks. Model itself released 2026-10-23 (post-trained from Gemma 4 E4B). Direct PDF fetch blocked (sandbox DNS).",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.20771v1",
+    "reading_models": [
+      "Nemotron 3.5 Bolt E4B"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "Interactive World Simulation with Cosmos for Physical AI",
+    "slug": "interactive-world-simulation-with-cosmos",
+    "document_type": "technical_report",
+    "published_date": "2026-11-04",
+    "source_updated_date": "2026-11-04",
+    "source_url": "https://arxiv.org/abs/2611.06627",
+    "notes": "Scoped review 2026-12-10: NVIDIA technical report for the Cosmos3-Nano-Sim interactive world simulation models for physical AI. Title, first submission (2026-11-04) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv 2611.06627: only v1 listed, submitted Wednesday 2026-11-04 15:11:04 UTC; authors NVIDIA + 88 named contributors, submission attributed to Chen-Hsuan Lin; categories cs.AI/cs.CV/cs.LG/cs.RO (provider-extracted abs page and mirror). Official Cosmos lab page research.nvidia.com/labs/cosmos-simulation/ hosts technical-report.pdf and links open HF checkpoints (nvidia/Cosmos3-Nano-Sim-Bimanual etc",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.06627v1",
+    "reading_models": [
+      "Cosmos3-Nano-Sim"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+    "slug": "gr00t-2",
+    "document_type": "technical_report",
+    "published_date": "2026-11",
+    "source_updated_date": "",
+    "source_url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+    "notes": "Scoped review 2026-12-10: NVIDIA technical report (white paper) for the GR00T 2 robot foundation models, released 2026-11-09; PDF on research.nvidia.com. Month-only date as recorded from the announcement. Evidence: Official GEAR lab page research.nvidia.com/labs/gear/gr00t-2/ hosts a whitepaper dated only 'November 2026'; whitepaper PDF at research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf appeared in provider-crawled results with #page anchors (so it is indexed/crawled), but the sandbox could not fetch it directly (DNS-blocked), so content is not byte-verified. Announced 2026-11-09 at CoRL p",
+    "pdf_url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+    "reading_models": [
+      "GR00T 2"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card",
+    "slug": "nemotron-3-5-super-vl-120b-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the nvidia organization for Nemotron 3.5 Super VL 120B-A12B (released 2026-10-15); web document without a PDF. Evidence: Official nvidia HF org model card (BF16) plus NVFP4 variant (NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4); existence and content details (120B/12B active, text+image+video, 1M context, OpenMDW-1.1 on NGC) attested via provider-extracted HF/NGC/NGC-file-browser text. Card creation date not verified. Direct HF fetch blocked (sandbox DNS).",
+    "pdf_url": "",
+    "reading_models": [
+      "Nemotron 3.5 Super"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card",
+    "slug": "nemotron-3-5-lightning-30b-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the nvidia organization for Nemotron 3.5 Lightning 30B-A3B; web document without a PDF. Evidence: Official nvidia HF org model card (BF16) plus NVFP4 variant; existence attested via provider-extracted HF page text (hybrid Mamba-2 + attention MoE, 30B/~3B active, 1M context; NVFP4 ~22GB vs 66GB BF16, 99.24% BF16 accuracy recovery per docs.nvidia.com). Card creation date not verified. Direct HF fetch blocked (sandbox DNS).",
+    "pdf_url": "",
+    "reading_models": [
+      "Nemotron 3.5 Lightning"
+    ]
+  },
+  {
+    "vendor": "nvidia",
+    "title": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card",
+    "slug": "nemotron-3-5-transcribe-30b-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the nvidia organization for Nemotron 3.5 Transcribe 30B-A4B (released 2026-10-28); web document without a PDF. Evidence: Official nvidia HF org model card (FP8 variant URL seen directly in search results; BF16 and NVFP4 variants also listed per NVIDIA research page). Also build.nvidia.com/nvidia/nemotron-transcribe/modelcard. Content: speech-audio MoE LLM ~4.3B active, 40-language ASR/diarization/speech translation/audio QA, 65,536-token context, OpenMDW v1.1, mean WER 4.71/4.62 (vendor-reported). Card creation date",
+    "pdf_url": "",
+    "reading_models": [
+      "Nemotron 3.5 Transcribe"
+    ]
+  },
+  {
+    "vendor": "galaxea",
+    "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+    "slug": "g0-7",
+    "document_type": "technical_report",
+    "published_date": "2026-11-24",
+    "source_updated_date": "2026-11-25",
+    "source_url": "https://arxiv.org/abs/2611.31822",
+    "notes": "Scoped review 2026-12-10: Galaxea technical report for the G0.7 fast world action model with long context, released 2026-11-24; the official model page links the paper and the arXiv record. Title, first submission (2026-11-24) and v2 confirmed from the author-submitted arXiv record; license by-nc-sa. Evidence: Provider-extracted arXiv abs page (arxiv.org/abs/2611.31822) shows title 'G0.7: Scaling Up a Fast World Action Model with Long Context', author 'Galaxea Team', v1 submitted 2026-11-24 02:17:04 UTC, current v2 2026-11-25 09:14:49 UTC, primary cs.CV cross-listed cs.RO. Provider-extracted official landing page titled 'Galaxea | WAM G0.7 Technical Report' (galaxea-ai.com/en/model-g07.html) summarizes",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.31822v2",
+    "reading_models": [
+      "G0.7"
+    ]
+  },
+  {
+    "vendor": "physical_intelligence",
+    "title": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+    "slug": "rl-scaling-generalist-robot-policy-improvement",
+    "document_type": "technical_report",
+    "published_date": "2026-11-04",
+    "source_updated_date": "2026-11-04",
+    "source_url": "https://arxiv.org/abs/2611.06905",
+    "notes": "Scoped review 2026-12-10: Physical Intelligence technical report on reinforcement learning for scaling generalist robot policy improvement. Title, first submission (2026-11-04) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: arXiv abs 2611.06905 (provider-extracted page text, openai search provider; direct fetch DNS-blocked in sandbox): title, cs.LG category, v1 submitted 2026-11-04. Multi-institution academic collaboration (ETH Zurich, MPI Tubingen, TU Munich, Warsaw, Nomagic, CMU, UC Berkeley, Microsoft, Amazon FAR, Physical Intelligence); exactly ONE author affiliated with Physical Intelligence (Andrew Wagenmaker,",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.06905v1"
+  },
+  {
+    "vendor": "skild",
+    "title": "Self-Improvement in the Physical World",
+    "slug": "self-improvement-in-the-physical-world",
+    "document_type": "technical_report",
+    "published_date": "2026-12-09",
+    "source_updated_date": "",
+    "source_url": "https://skild.ai/blogs/self-improvement-physical-world",
+    "notes": "Scoped review 2026-12-10: Skild AI technical article on self-improvement in the physical world; official web article without a PDF. Evidence: Web-only Skild blog, no PDF found. skild.ai/blogs index lists it as the newest post dated Dec. 9 (2026); provider-extracted page text of the post describes the FlowDPG real-world RL post-training method with experiments: one-hour autonomous run with two Franka arms processing 25 AirPods cases, 92% success for online-RL AirPods assembly vs 64% for the behavior-cloning baseline, and warehouse-task t",
+    "pdf_url": ""
+  },
+  {
+    "vendor": "skild",
+    "title": "Grasping the Future: Joint 3D Hand-Object Forecasting From Internet Videos",
+    "slug": "grasping-the-future",
+    "document_type": "technical_report",
+    "published_date": "2026-11-09",
+    "source_updated_date": "2026-11-09",
+    "source_url": "https://arxiv.org/abs/2611.12879",
+    "notes": "Scoped review 2026-12-10: Skild AI technical report on joint 3D hand-object forecasting from internet videos. Title, first submission (2026-11-09) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Author-submitted arXiv paper (cs.CV), submitted 2026-11-09 18:59 UTC by Rustin Soraki; only v1 in submission history; license CC BY 4.0; project page grasping-the-future.github.io. Authors: Rustin Soraki, Matthew Wallingford, Ryan Aby, Brandon Chee, Jason Ren, Ali Farhadi, Homanga Bharadhwaj, Roozbeh Mottaghi. Skild AI qualification: provider-extracted arxiv.org/html/2611.12879v1 author block list",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.12879v1"
+  },
+  {
+    "vendor": "skild",
+    "title": "FlowDPG: Deterministic Policy Gradient on Flow Matching Policies for Real-World Manipulation",
+    "slug": "flowdpg",
+    "document_type": "technical_report",
+    "published_date": "2026-06-21",
+    "source_updated_date": "2026-09-30",
+    "source_url": "https://arxiv.org/abs/2606.22303",
+    "notes": "Scoped review 2026-12-10: Skild AI technical report on deterministic policy gradients for flow matching policies, absent from the archive before this review. Title, first submission (2026-06-21) and v2 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Author-submitted arXiv paper (cs.RO). v1 submitted 2026-06-21 02:10 UTC; v2 revised 2026-09-30 08:21 UTC, labeled CoRL 2026 camera-ready; license: arXiv perpetual non-exclusive-distrib. First-page affiliation block: 1 Skild AI, 2 Carnegie Mellon University, 3 University of Pennsylvania. Authors: Kexin Shi, Junyao Shi, Poorvi Hebbar, Zhuolun Zhao, Tarun Amarnath, Yifan Su, Shikhar Bahl, Deepak Path",
+    "version": "arxiv-v2",
+    "pdf_url": "https://arxiv.org/pdf/2606.22303v2"
+  },
+  {
+    "vendor": "skild",
+    "title": "LocoFormer: Generalist Locomotion via Long-context Adaptation",
+    "slug": "locoformer",
+    "document_type": "technical_report",
+    "published_date": "2025-09-28",
+    "source_updated_date": "2025-09-28",
+    "source_url": "https://arxiv.org/abs/2509.23745",
+    "notes": "Scoped review 2026-12-10: Skild AI technical report on generalist locomotion via long-context adaptation, absent from the archive before this review. Title, first submission (2025-09-28) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Author-submitted arXiv paper. Only v1, submitted 2025-09-28; accepted to CoRL 2025; abs page links a Creative Commons license (exact variant not confirmed). Authors: Min Liu, Deepak Pathak, Ananye Agarwal, all listed with Skild AI per provider-extracted abs-page text; also listed on alphaxiv's skild-ai organization page. Generalist locomotion policy via long-context adaptation; clearly missing fro",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2509.23745v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "VLA Foundry: A Unified Framework for Training Vision-Language-Action Models",
+    "slug": "vla-foundry",
+    "document_type": "technical_report",
+    "published_date": "2026-04-21",
+    "source_updated_date": "2026-04-21",
+    "source_url": "https://arxiv.org/abs/2604.19728",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, the VLA Foundry framework for training vision-language-action models, absent from the archive before this review; the official Hugging Face collection ships the Foundry checkpoints. Title, first submission (2026-04-21) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Provider-extracted arxiv.org abs text (web_search includeContent; direct fetch blocked in sandbox): v1 submitted 2026-04-21, Jean Mercat et al., TRI/TRI-ML. Corroborated by official HuggingFace TRI-ML collection 'vla-foundry' (8 checkpoints, Foundry-VLA-1.7B-full Apache-2.0) and official GitHub TRI-ML/vla_foundry, which cites the paper as a 2026 Toyota Research Institute technical report/software",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2604.19728v1",
+    "reading_models": [
+      "Foundry-VLA-1.7B"
+    ]
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "The Gaussian Is Enough: Flow-Matching Priors Do Not Help When Fine-Tuning Large Behavior Models",
+    "slug": "gaussian-is-enough-flow-matching-vla",
+    "document_type": "technical_report",
+    "published_date": "2026-09-22",
+    "source_updated_date": "2026-09-22",
+    "source_url": "https://arxiv.org/abs/2609.27070",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on fine-tuning large vision-language-action models with flow-matching priors, absent from the archive before this review. Title, first submission (2026-09-22) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arxiv.org abs text: submitted 2026-09-22; authors Chen Xu, Rishi Shah, Hadas Kress-Gazit, Haruki Nishimura, Masha Itkina (TRI large-behavior-model team). Empirical study of flow-matching fine-tuning priors evaluated on LBM 1.0, pi-0.5, GR00T N1.5 (100K+ sim rollouts, 40+ tasks, 1,250 real rollouts). Accepted at CoRL 2026 per search summary. All-author TRI affiliation gives high",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2609.27070v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Simulation Priors for Rapid Adaptation in Model-Based RL for Autonomous Racing",
+    "slug": "simulation-priors-rapid-adaptation-racing",
+    "document_type": "technical_report",
+    "published_date": "2026-10-19",
+    "source_updated_date": "2026-10-19",
+    "source_url": "https://arxiv.org/abs/2610.26757",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on model-based reinforcement learning for autonomous racing, absent from the archive before this review. Title, first submission (2026-10-19) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Official TRI project page https://toyotaresearchinstitute.github.io/pia-mbrl/ (provider-extracted) cites the preprint: arXiv 2610.26757, v1, October 19, 2026 (bibtex remonda2026pia). Authors Adrian Remonda, Jiajun Xi, Nicklas Hansen, Marcus Greiff, Thomas Lew, John Talbot, John Subosits, Xiaolong Wang; TRI/UC San Diego collaboration; PIA = Prior-Informed Adaptation, offline-to-online model-based R",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2610.26757v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "OopsieRecover: Learning Transferable VLA Corrections from Semantic Interventions",
+    "slug": "oopsierecover",
+    "document_type": "technical_report",
+    "published_date": "2026-11-05",
+    "source_updated_date": "2026-11-05",
+    "source_url": "https://arxiv.org/abs/2611.08462",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on learning transferable VLA corrections from semantic interventions, absent from the archive before this review. Title, first submission (2026-11-05) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: TRI affiliation verified via official UT Austin ROBIN Lab project page (robin-lab.cs.utexas.edu/oopsierecover) provider-extracted: Chen Xu, Haruki Nishimura, Masha Itkina carry TRI affiliation (marker 2); remaining authors UT Austin. arXiv abs extraction: submitted 2026-11-05, VLA failure-recovery method from semantic interventions. One earlier extraction had said 'does not appear to be a Toyota p",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.08462v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Q-OIL: Optimistic Exploration in Learning from Human Interventions",
+    "slug": "q-oil",
+    "document_type": "technical_report",
+    "published_date": "2026-11-05",
+    "source_updated_date": "2026-11-05",
+    "source_url": "https://arxiv.org/abs/2611.08576",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on optimistic exploration in learning from human interventions, absent from the archive before this review. Title, first submission (2026-11-05) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arxiv.org abs text: submitted 2026-11-05, University of Washington + Toyota Research Institute, TRI coauthor Aykut Onol listed with TRI affiliation. Official project page weirdlabuw.github.io/qoil confirms title and results (10-50% success gains, residual post-training of a pretrained VLA on bimanual tasks); CoRL 2026 poster per author's site. Current version number not verified",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.08576v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Tactile Sensors Are an Effective Substitute for Wrist Cameras in Contact-Rich or Occluded Manipulation",
+    "slug": "tactile-sensors-wrist-cameras",
+    "document_type": "technical_report",
+    "published_date": "2026-11-07",
+    "source_updated_date": "2026-11-07",
+    "source_url": "https://arxiv.org/abs/2611.10490",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on tactile sensors as a substitute for wrist cameras in contact-rich manipulation, absent from the archive before this review. Title, first submission (2026-11-07) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Provider-extracted PDF page-1 text (mirror of arxiv.org/pdf/2611.10490): v1, submitted 2026-11-07, sole affiliation Toyota Research Institute; authors Aijia Yang, Arsh Tangri, Sergey Zakharov, Krishna Murthy Jatavallabhula. Accepted to CoRL 2026 3rd Workshop on Dexterous Manipulation per workshop accepted-papers list. Visuotactile ACT policy study; not a foundation-model report but an official TRI",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.10490v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Render the Robot, Generate the World: One Video World Model Across Embodiments",
+    "slug": "render-the-robot-generate-the-world",
+    "document_type": "technical_report",
+    "published_date": "2026-11-18",
+    "source_updated_date": "2026-11-18",
+    "source_url": "https://arxiv.org/abs/2611.24925",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on a video world model across embodiments, absent from the archive before this review. Title, first submission (2026-11-18) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted arxiv.org abs text: arXiv:2611.24925v1, submitted 2026-11-18, video world model 'Doppel' by Johns Hopkins, Carnegie Mellon, and Toyota Research Institute authors; 8 cross-embodiment datasets, ~600h video, Doppel-8 variant. Listed on alphaXiv Toyota Research Institute organization feed. TRI coauthors not individually named in extracted text, so confidence medium; v1 shown in id c",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.24925v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "AnyVIO: Feed-Forward Streaming Visual-Inertial Odometry Across Platforms",
+    "slug": "anyvio",
+    "document_type": "technical_report",
+    "published_date": "2026-11-19",
+    "source_updated_date": "2026-11-19",
+    "source_url": "https://arxiv.org/abs/2611.26625",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on feed-forward streaming visual-inertial odometry across platforms, absent from the archive before this review. Title, first submission (2026-11-19) and v1 confirmed from the author-submitted arXiv record; license by-nc-nd. Evidence: Provider-extracted arxiv.org abs text: submitted 2026-11-19; authors Omoruyi Atekha (MIT), Marcus Greiff (Toyota Research Institute), Ray Zhang (Toyota Research Institute), Luca Carlone (MIT). Learned streaming VIO foundation-model fusion, evaluated across 9 datasets and 2 real vehicles. Embodied perception scope. Current version number not verified; direct PDF fetch DNS-blocked.",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.26625v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Ego2Ego: Generative Visual Perspective Taking Across Collaborators",
+    "slug": "ego2ego",
+    "document_type": "technical_report",
+    "published_date": "2026-11-20",
+    "source_updated_date": "2026-11-20",
+    "source_url": "https://arxiv.org/abs/2611.27459",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on generative visual perspective taking across collaborators, absent from the archive before this review. Title, first submission (2026-11-20) and v1 confirmed from the author-submitted arXiv record; license by-nc-sa. Evidence: Provider-extracted PDF page-1 (mirror): arXiv:2611.27459v1 submitted 2026-11-20 11:03 UTC; affiliations: Chuhan Jiao (Univ Stuttgart), John Gideon (Toyota Research Institute), Anshul Gupta (Toyota Research Institute), Guy Rosman (Toyota Research Institute), Andreas Bulling (Univ Stuttgart). Generative video perspective-taking model for human-robot collaborator perception. Borderline archive scope",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27459v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Exploratory Midtraining for Robot Policies",
+    "slug": "exploratory-midtraining-robot-policies",
+    "document_type": "technical_report",
+    "published_date": "2026-11-24",
+    "source_updated_date": "2026-11-24",
+    "source_url": "https://arxiv.org/abs/2611.33130",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on exploratory midtraining for robot policies, absent from the archive before this review. Title, first submission (2026-11-24) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Provider-extracted PDF page-1 (mirror): arXiv:2611.33130v1; affiliation list 1. CMU 2. UW 3. Toyota Research Institute 4. Princeton; TRI-affiliated authors Aykut Onol and Kushal Arora; paper states work primarily funded by Toyota Research Institute U2.0 and U3.0 programs. Submitted 2026-11-24 (abs extraction). beta-Data via adversarial teleoperation, evaluated on sim + three real-robot platforms.",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33130v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch",
+    "slug": "fido-robot-dog",
+    "document_type": "technical_report",
+    "published_date": "2026-11-27",
+    "source_updated_date": "2026-11-27",
+    "source_url": "https://arxiv.org/abs/2611.37297",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on learning dynamics models via in-the-wild fetch, absent from the archive before this review. Title, first submission (2026-11-27) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Provider-extracted arxiv.org abs text: arXiv:2611.37297, November 2026 (alphaXiv TRI organization feed dates it 2026-11-27); Stanford and Toyota Research Institute collaboration; TRI coauthors not individually named in extractions, hence medium confidence. Quadruped fetch interactions as dynamics-model data source (18 users, 3 environments; +26.8-29.1% trajectory prediction, +20% balloon catching)",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.37297v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning",
+    "slug": "unikey",
+    "document_type": "technical_report",
+    "published_date": "2026-12-03",
+    "source_updated_date": "2026-12-03",
+    "source_url": "https://arxiv.org/abs/2612.05265",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on keypoints as a unified interface for scalable data generation and policies, absent from the archive before this review. Title, first submission (2026-12-03) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: Provider-extracted arxiv.org abs text: arXiv:2612.05265 submitted 2026-12-03; Richard Cheng and Katherine Liu affiliated with Toyota Research Institute, USA; remaining authors Columbia University. Relational keypoints unify planning, progress checking, and auto-generated corrective demonstrations; 3 sim-to-real + 10 RoboTwin tasks, 2.65x data efficiency. Current version number not verified; direct",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.05265v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Mixed-Initiative Hierarchical Robot Control with Procedural Memory",
+    "slug": "mixed-initiative-hierarchical-robot-control",
+    "document_type": "technical_report",
+    "published_date": "2026-12-05",
+    "source_updated_date": "2026-12-05",
+    "source_url": "https://arxiv.org/abs/2612.08595",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on mixed-initiative hierarchical robot control with procedural memory, absent from the archive before this review. Title, first submission (2026-12-05) and v1 confirmed from the author-submitted arXiv record; license by. Evidence: Provider-extracted PDF page-1 (mirror): arXiv:2612.08595v1 submitted 2026-12-05; affiliations University of Michigan (Yinpei Dai, Joyce Chai) and Toyota Research Institute (Yinpei Dai, Jean Mercat, Isabella Huang, Shanmuga Harikumar, Paarth Shah, Kushal Arora); Yinpei Dai dual-affiliated, work done during TRI internship; Kushal Arora corresponding author. MIRA hierarchy: low-level VLA policy (pi-0",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.08595v1"
+  },
+  {
+    "vendor": "toyota_research_institute",
+    "title": "Dynamism of a Trajectory: Encoding Coarse Intent into the Source of Flow-Matching Policies",
+    "slug": "dynamism-of-a-trajectory",
+    "document_type": "technical_report",
+    "published_date": "2026-12-08",
+    "source_updated_date": "2026-12-08",
+    "source_url": "https://arxiv.org/abs/2612.13884",
+    "notes": "Scoped review 2026-12-10: Toyota Research Institute technical report, on encoding coarse intent into flow-matching trajectories, absent from the archive before this review. Title, first submission (2026-12-08) and v1 confirmed from the author-submitted arXiv record; license by-nc-nd. Evidence: Provider-extracted PDF page-1 via proxy of arxiv.org/pdf/2612.13884: arXiv:2612.13884v1; Denis Liu affiliated with UIUC, Rowan McAllister affiliated with Toyota Research Institute; paper notes marked work (including Liu's) done primarily during a TRI internship. Submitted 2026-12-08. Coarse trajectory intent encoded into flow-matching source noise (pi-0/pi-0.5, quadrotor sim + hardware). Single-TR",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.13884v1"
+  },
+  {
+    "vendor": "1x",
+    "title": "1X World Model | From Video to Action: A New Way Robots Learn",
+    "slug": "1x-world-model-from-video-to-action",
+    "document_type": "technical_report",
+    "published_date": "2026-01-12",
+    "source_updated_date": "",
+    "source_url": "https://www.1x.tech/discover/world-model-self-learning",
+    "notes": "Scoped review 2026-12-10: 1X technical article on the new World Model generation (1XWM) that learns from video to action; official web article without a PDF, distinct from the June 2025 World Model technical report. Evidence: web_search (openai provider) returned 1x.tech official /discover/category/research listing twice, showing this post dated January 12, 2026 with slug world-model-self-learning. Content per provider-extracted page text: introduces 1XWM as NEO's video-pretrained, text-to-action world-model policy; 14B generative-video backbone pretrained on ~900h egocentric human video + 70h NEO teleoperation data, i",
+    "pdf_url": "",
+    "reading_models": [
+      "1XWM"
+    ]
+  },
+  {
+    "vendor": "1x",
+    "title": "Reusing Locomotion Training Recipes Across Humanoids via Body-Aligned Virtual Joints",
+    "slug": "reusing-locomotion-training-recipes",
+    "document_type": "technical_report",
+    "published_date": "2026-11-13",
+    "source_updated_date": "2026-11-13",
+    "source_url": "https://arxiv.org/abs/2611.18003",
+    "notes": "Scoped review 2026-12-10: 1X technical report on reusing locomotion training recipes across humanoids via body-aligned virtual joints. Title, first submission (2026-11-13) and v1 confirmed from the author-submitted arXiv record; license arXiv non-exclusive. Evidence: arXiv abs page (via provider-extracted text of arxiv.org) shows: cs.RO, v1 submitted November 13, 2026; authors Sol Choi, Mingon Kim, Seokin Seo, Jongeun Choi, Donghyeon Kim, Yisoo Lee; arXiv HTML v1 (arxiv.org/html/2611.18003v1) explicitly lists Donghyeon Kim as affiliated with 1X Technologies; other affiliations include KIST, Yonsei University, LG Electronics (multi-institutional paper). Method:",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.18003v1"
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-Live-1.1 System Card",
+    "slug": "gpt-live-1-1-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-10-15",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-live-1-1",
+    "notes": "Scoped review 2026-12-10: OpenAI system card for GPT-Live-1.1 and the GPT-Live-1.1 Quip variant; PDF at the official deployment safety hub. Evidence: Deployment Safety Hub index (as of 2026-12-10) lists 'GPT-Live-1.1 — System Card — October 15, 2026'. Provider-extracted landing-page text confirms title 'GPT-Live-1.1 system card - OpenAI Deployment Safety Hub' and content (Broken Search Tool deceptive-interaction evals; GPT-Live-1.1 Quip variant; GPT-5.6 Terra baseline). PDF URL unverified (all deploymentsafety.openai.com direct fetches blocked",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-live-1-1/gpt-live-1-1.pdf",
+    "reading_models": [
+      "GPT-Live-1.1"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra",
+    "slug": "addendum-to-gpt-6-astra-system-card-gpt-6-1-terra",
+    "document_type": "system_card",
+    "published_date": "2026-10-26",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-6-1-terra",
+    "notes": "Scoped review 2026-12-10: Addendum to the GPT-6 Astra system card for GPT-6.1 Terra; PDF at the official deployment safety hub. Evidence: Provider-extracted PDF page-1 text of gpt-6-1-terra/gpt-6-1-terra.pdf shows title 'Addendum to GPT-6 Astra System Card: GPT-6.1 Terra' and text 'Today, we're introducing GPT-6.1 Terra, the latest model in the GPT-6 series'; Preparedness: Critical cybersecurity, High bio/chem. Hub index lists publication date October 26, 2026. Direct fetch blocked (fc00:: internal address); verification via search-",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf",
+    "reading_models": [
+      "GPT-6.1 Terra"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "Addendum to GPT-6 Luna System Card: October 29, 2026 Update",
+    "slug": "addendum-to-gpt-6-luna-system-card-october-2026-update",
+    "document_type": "system_card",
+    "published_date": "2026-10-29",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum",
+    "notes": "Scoped review 2026-12-10: Addendum for the October 29, 2026 update to GPT-6 Luna (the hub index dates it October 29; the hub slug says October 28); PDF at the official deployment safety hub. Evidence: Provider-extracted section pages confirm title 'Addendum to GPT-6 Luna System Card: October 29, 2026 Update' at slug /gpt-6-luna-october-28-2026-addendum (slug says Oct 28, hub index lists October 29, 2026; recorded Oct 29 per official index). Content: more concise/less agreeable responses, same safeguards stack as Oct 7 release, High capability both cyber and bio/chem, 99.91% instruction-hierarch",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf",
+    "reading_models": [
+      "GPT-6 Luna"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-Rosalind-6 System Card Addendum",
+    "slug": "gpt-rosalind-6-system-card-addendum",
+    "document_type": "system_card",
+    "published_date": "2026-10-30",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-rosalind-6",
+    "notes": "Scoped review 2026-12-10: Addendum to the GPT-Rosalind-6 system card; PDF at the official deployment safety hub. Evidence: Provider-extracted landing text confirms 'GPT-Rosalind-6 System Card Addendum - OpenAI Deployment Safety Hub', published October 30, 2026 per hub index. Same weights as GPT-6 Astra, no extra training; trusted-access life-sciences deployment (biorisk knowledge, wet-lab troubleshooting, predictive biological-design evals); High bio/chem, Critical cyber, below High self-improvement. PDF URL unverifie",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-rosalind-6/gpt-rosalind-6.pdf",
+    "reading_models": [
+      "GPT-Rosalind-6"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "ChatGPT Images 2.6 System Card",
+    "slug": "chatgpt-images-2-6-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-11-04",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/chatgpt-images-2-6",
+    "notes": "Scoped review 2026-12-10: System card for GPT-Image-2.6 Sunburst and Flare in ChatGPT; PDF at the official deployment safety hub. Evidence: Provider-extracted landing text confirms 'ChatGPT Images 2.6 System Card - OpenAI Deployment Safety Hub'; hub index lists November 4, 2026. Covers GPT-Image-2.6 Sunburst and Flare: adversarial eval of 3,077 policy-violating requests (Sunburst unblocked unsafe-output 1.72% vs 2.5 baseline 1.92%; Flare 2.14% vs 1.49%; neither difference statistically significant), GIF safeguards, C2PA + SynthID prov",
+    "pdf_url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf",
+    "reading_models": [
+      "GPT-Image-2.6 Sunburst",
+      "GPT-Image-2.6 Flare"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-6 Cyber System Card",
+    "slug": "gpt-6-cyber-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-11-05",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-6-cyber",
+    "notes": "Scoped review 2026-12-10: System card for GPT-6 Cyber; PDF at the official deployment safety hub. Evidence: Provider-extracted PDF page-1 text of gpt-6-cyber/gpt-6-cyber.pdf shows 'GPT-6 Cyber System Card / OpenAI / 2026-11-05' and intro: cyber-specialized variant of GPT-6 Astra for authorized security work; Critical in Cybersecurity, High bio/chem, below High self-improvement; restricted via Daybreak Red. Hub index lists November 5, 2026. Direct fetch blocked; verified via search-provider extraction of",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-6-cyber/gpt-6-cyber.pdf",
+    "reading_models": [
+      "GPT-6 Cyber"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "OpenAI CSAM Image Classifier Model Card",
+    "slug": "csam-image-classifier-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-11-16",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/csam-image-classifier",
+    "notes": "Scoped review 2026-12-10: Model card for the OpenAI CSAM image classifier; PDF at the official deployment safety hub. Evidence: Provider-extracted PDF page-1 text of csam-image-classifier/csam-image-classifier.pdf shows 'OpenAI CSAM Image Classifier / Model Card / 2026-11-16'; free-of-cost classifier for approved organizations (intake form openai.com/form/csam-classifier-intake), built with NCMEC assistance; hub index lists November 16, 2026. Landing page not separately indexed; PDF URL used as source. Direct fetch blocked",
+    "pdf_url": "https://deploymentsafety.openai.com/csam-image-classifier/csam-image-classifier.pdf"
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-6.2 Astra and Sol System Card",
+    "slug": "gpt-6-2-astra-and-sol-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-11-17",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+    "notes": "Scoped review 2026-12-10: System card for GPT-6.2 Astra and GPT-6.2 Sol; PDF at the official deployment safety hub. Evidence: Provider-extracted PDF page-1 text of gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf shows 'GPT-6.2 Astra and Sol / System Card / 2026-11-17' and 'Both models meet the Critical threshold for Cybersecurity capabilities and the High threshold for Biological and Chemical capabilities'. Hub index lists November 17, 2026. Direct fetch blocked; verified via search-provider extraction of the PDF itself.",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
+    "reading_models": [
+      "GPT-6.2 Astra",
+      "GPT-6.2 Sol"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-6.2 in ChatGPT System Card",
+    "slug": "gpt-6-2-in-chatgpt-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-11-23",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+    "notes": "Scoped review 2026-12-10: System card for GPT-6.2 (November 23), the chat-optimized GPT-6.2 Sol in ChatGPT; PDF at the official deployment safety hub. Evidence: Provider-extracted PDF page-1 text of gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf shows 'GPT-6.2 in ChatGPT System Card / OpenAI / 2026-11-23' and 'Today, we are releasing a version of GPT-6.2, optimized for the chat tab, for Plus and Pro ... We refer to the updated model as GPT-6.2 (November 23)'. ChatGPT release notes corroborate Nov 23 rollout (Plus/Pro/Business/Enterprise, powered by chat-optimized GP",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf",
+    "reading_models": [
+      "GPT-6.2 (November 23)"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "Expanding Dots to ChatGPT Plus System Card",
+    "slug": "expanding-dots-to-chatgpt-plus-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-12-01",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
+    "notes": "Scoped review 2026-12-10: System card for expanding Dots to ChatGPT Plus; PDF at the official deployment safety hub. Evidence: Provider-extracted PDF text of expanding-dots-to-chatgpt-plus/expanding-dots-to-chatgpt-plus.pdf shows 'Expanding Dots to ChatGPT Plus / System Card / 2026-12-01' and intro 'Today we're expanding dots to ChatGPT Plus ... initially powering dots for ChatGPT Plus predominantly with GPT-6.2 Sol'. Product/agent expansion (no new foundation model); hub index lists December 1, 2026. Direct fetch blocked",
+    "pdf_url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus/expanding-dots-to-chatgpt-plus.pdf"
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+    "slug": "gpt-6-protein-design-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-11-24",
+    "source_updated_date": "",
+    "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+    "notes": "Scoped review 2026-12-10: OpenAI technical report on intrinsic protein-design capabilities of GPT-6 models; companion PDF on cdn.openai.com linked from the official post. Evidence: Provider-extracted openai.com page (November 24, 2026): GPT-6-family models propose protein structures/sequences via general reasoning + code; GPT-6.2 minibinder backbones yielded binders for all 5 tested targets (35/322 tested minibinders, 10.9%); not end-to-end zero-shot (SolubleMPNN/ProteinMPNN/Boltz-2/ESMFold2 used for filtering). Companion paper PDF cdn.openai.com/pdf/gpt-6-a-universal-founda",
+    "pdf_url": "https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf",
+    "reading_models": [
+      "GPT-6 Astra"
+    ]
+  },
+  {
+    "vendor": "openai",
+    "title": "textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')",
+    "slug": "textgrain-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-12-08",
+    "source_updated_date": "",
+    "source_url": "https://openai.com/index/eu-text-provenance/",
+    "notes": "Scoped review 2026-12-10: OpenAI technical report on textGrain entropy-calibrated watermarking for language model text and its approach to EU text provenance rules; PDF on cdn.openai.com linked from the official post. Evidence: Provider-extracted openai.com page: EU text provenance blog — eligible ChatGPT/Codex outputs began receiving the textGrain watermark December 2, 2026; 'OpenAI published an expanded textGrain paper and released code on December 8, 2026'. Paper PDF at cdn.openai.com/pdf/e9508624-.../textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf cited with #page=1/#page=2 fragments; a second f",
+    "pdf_url": "https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf"
+  },
+  {
+    "vendor": "openai",
+    "title": "LifeVal",
+    "slug": "lifeval-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-11-03",
+    "source_updated_date": "",
+    "source_url": "https://openai.com/index/lifeval/",
+    "notes": "Scoped review 2026-12-10: OpenAI technical report introducing the LifeVal benchmark; PDF on cdn.openai.com linked from the official post. Evidence: Provider-extracted openai.com page text: 'LifeVal was released November 2-3, 2026 and is a benchmark for personalized consumer-agent tasks - such as childcare, finances, government services, and household work'. Date recorded as Nov 3 (one extract says Nov 2-3; exact day ambiguous). PDF cdn.openai.com/pdf/lifeval.pdf cited by provider with #page=1/#page=2 fragments; direct fetch blocked (cdn.opena",
+    "pdf_url": "https://cdn.openai.com/pdf/lifeval.pdf"
+  },
+  {
+    "vendor": "ubtech",
+    "title": "Thinker: A vision-language foundation model for embodied intelligence",
+    "slug": "thinker",
+    "document_type": "technical_report",
+    "published_date": "2026-01-29",
+    "source_updated_date": "2026-01-29",
+    "source_url": "https://arxiv.org/abs/2601.21199",
+    "notes": "Scoped review 2026-12-10: UBTech technical report for the Thinker vision-language foundation model for embodied intelligence (Thinker-4B), absent from the archive before this review. Title, first submission (2026-01-29) and v1 confirmed from the author-submitted arXiv record; license by-nc-sa. Evidence: web_search provider (openai) reading arxiv.org/abs/2601.21199: 'Thinker: A Vision-Language Foundation Model for Embodied Intelligence', v1 submitted 2026-01-29 02:52:08 UTC, authors 'UBTECH Thinker Team' (UBTECH Robotics); covers robot-centric perception, task planning, spatial/temporal understanding, visual grounding. Also listed on dblp (journals/corr/abs-2601-21199). Companion official GitHub r",
+    "version": "arxiv-v1",
+    "pdf_url": "https://arxiv.org/pdf/2601.21199v1",
+    "reading_models": [
+      "Thinker-4B"
+    ]
+  },
+  {
+    "vendor": "ubtech",
+    "title": "Thinker-4B model card (Hugging Face, official UBTECH-Robotics org)",
+    "slug": "thinker-4b-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-01-28",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/UBTECH-Robotics/Thinker-4B",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the UBTECH-Robotics organization for Thinker-4B; web document without a PDF. Evidence: web_search provider (openai) reading huggingface.co/UBTECH-Robotics/Thinker-4B README: 4B-param BF16 VLM fine-tuned from Qwen3-VL-4B-Instruct; capabilities (future-aware task planning, egocentric spatial reasoning, temporal understanding, visual grounding); results on seven embodied-AI benchmarks; license CC BY-NC-SA 4.0; ~4.44B params / 8.88 GB safetensors. Date 2026-01-28 is the official release",
+    "pdf_url": "",
+    "reading_models": [
+      "Thinker-4B"
+    ]
+  },
+  {
+    "vendor": "ubtech",
+    "title": "Thinker-WM model card (Hugging Face, official UBTECH-Robotics org)",
+    "slug": "thinker-wm-model-card",
+    "document_type": "model_card",
+    "published_date": "2026-09-30",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/UBTECH-Robotics/Thinker-WM",
+    "notes": "Scoped review 2026-12-10: Official Hugging Face model card from the UBTECH-Robotics organization for Thinker-WM (open-source release 2026-09-30); web document without a PDF. Evidence: web_search provider (openai) reading huggingface.co/UBTECH-Robotics/Thinker-WM and its commit history: earliest README commits 2026-09-30; later edits 2026-10-14/2026-10-15 (in window). Card documents Thinker-WM jointly modeling RGB video, metric depth, robot actions; pretrained on 20,000h egocentric + 10,000h robot data (~4,000h aligned depth); author-reported first-place on EWMBench, WorldOlympi",
+    "pdf_url": "",
+    "reading_models": [
+      "Thinker-WM"
     ]
   }
 ]

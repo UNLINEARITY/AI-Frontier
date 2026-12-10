@@ -2,10 +2,17 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **34 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **41 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-08 | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/nano-banana-3/) |
+| 2026-12-02 | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-audio/) |
+| 2026-11-18 | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/genie-4/) |
+| 2026-11-18 | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-neon/) |
+| 2026-11-12 | [Gemini 4 Hydrogen Model Card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
+| 2026-11-10 | [Gemini 4 Carbon Model Card](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
+| 2026-11-05 | [Gemini Omni 1.2 Flash Model Card](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | 2026-10-13 | [Gemini 4 Argon Model Card](https://deepmind.google/models/model-cards/gemini-4-argon/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/gemini-4-argon/) |
 | 2026-10-06 | [Nano Banana 2.1 Model Card](https://deepmind.google/models/model-cards/nano-banana-2-1/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/nano-banana-2-1/) |
 | 未确认 | [Veo 3.1 Lite Model Card](https://deepmind.google/models/model-cards/veo-3-1-lite/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/veo-3-1-lite/) |
@@ -55,6 +62,7 @@
 | 未确认 | [Gemini 2.0 Flash Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf) |
 | 未确认 | FunctionGemma Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/functiongemma/model_card) |
 | 未确认 | EmbeddingGemma Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/embeddinggemma/model_card) |
+| 未确认 | EmbeddingGemma 2 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
 | 未确认 | DiffusionGemma Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/diffusiongemma/model_card?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content) |
 | 未确认 | CodeGemma Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/codegemma/model_card) |
 

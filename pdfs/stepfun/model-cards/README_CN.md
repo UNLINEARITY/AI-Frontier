@@ -6,6 +6,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-10-15 | Step 5 Preview (Hugging Face model card, official stepfun-ai org)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/stepfun-ai/Step-5-Preview) |
 | 未确认 | Step-3.7-Flash Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/stepfun-ai/Step-3.7-Flash) |
 
 归档版本、文件校验值、抓取时间与版本更新时间见 [catalog.csv](../../../catalog.csv)。

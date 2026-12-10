@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 27 |
+| [技术报告](technical-reports/README_CN.md) | 32 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -16,6 +16,11 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-11-16 | [Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents](https://arxiv.org/abs/2611.20771) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.20771) |
+| 2026-11-04 | [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.06627) |
+| 2026-11 | [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](https://research.nvidia.com/labs/gear/gr00t-2/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://research.nvidia.com/labs/gear/gr00t-2/) |
+| 2026-10-28 | [Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI](https://arxiv.org/abs/2610.38095) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.38095) |
+| 2026-10-02 | [Large Language Continuous Diffusion Models](https://arxiv.org/abs/2610.02665) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.02665) |
 | 2026-09-02 | [Post-Training Language Models for Gold-Medal Performance in Coding Competitions](https://arxiv.org/abs/2609.02849) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.02849) |
 | 2026-07-06 | [Unified Audio Intelligence Without Regressing on Text Intelligence](https://arxiv.org/abs/2607.05196) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2607.05196) |
 | 2026-07-05 | [Nemotron-Labs-3-Puzzle-75B-A9B: Compressing Hybrid MoE LLMs](https://arxiv.org/abs/2607.04371) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2607.04371) |
@@ -40,6 +45,9 @@
 | 2025-01-07 | [Cosmos World Foundation Model Platform for Physical AI](https://arxiv.org/abs/2501.03575) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2501.03575) |
 | 2024-06-17 | [Nemotron-4 340B Technical Report](https://arxiv.org/abs/2406.11704) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2406.11704) |
 | 2024-02-26 | [Nemotron-4 15B Technical Report](https://arxiv.org/abs/2402.16819) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2402.16819) |
+| 未确认 | NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8) |
+| 未确认 | NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| 未确认 | NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
 | 未确认 | [NVIDIA Nemotron Nano V2 VL](https://research.nvidia.com/labs/adlr/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://research.nvidia.com/labs/adlr/) |
 | 未确认 | [NVIDIA Nemotron 3 Ultra Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |
 | 未确认 | [NVIDIA Nemotron 3 Super Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |

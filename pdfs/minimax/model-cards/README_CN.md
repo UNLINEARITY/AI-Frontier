@@ -6,7 +6,9 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-11-11 | MiniMax-H3-Image model card (Hugging Face)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) |
 | 未确认 | MiniMax-Music3 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/MiniMaxAI/MiniMax-Music3) |
+| 未确认 | MiniMax-M3.1-Flash model card (Hugging Face)（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
 | 未确认 | MiniMax-M3 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
 | 未确认 | MiniMax-H3 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/MiniMaxAI/MiniMax-H3) |
 

@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 27 |
+| [Technical Report](technical-reports/README.md) | 32 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,6 +16,11 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-11-16 | [Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents](https://arxiv.org/abs/2611.20771) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.20771) |
+| 2026-11-04 | [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.06627) |
+| 2026-11 | [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](https://research.nvidia.com/labs/gear/gr00t-2/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.nvidia.com/labs/gear/gr00t-2/) |
+| 2026-10-28 | [Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI](https://arxiv.org/abs/2610.38095) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.38095) |
+| 2026-10-02 | [Large Language Continuous Diffusion Models](https://arxiv.org/abs/2610.02665) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.02665) |
 | 2026-09-02 | [Post-Training Language Models for Gold-Medal Performance in Coding Competitions](https://arxiv.org/abs/2609.02849) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.02849) |
 | 2026-07-06 | [Unified Audio Intelligence Without Regressing on Text Intelligence](https://arxiv.org/abs/2607.05196) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.05196) |
 | 2026-07-05 | [Nemotron-Labs-3-Puzzle-75B-A9B: Compressing Hybrid MoE LLMs](https://arxiv.org/abs/2607.04371) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.04371) |
@@ -40,6 +45,9 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2025-01-07 | [Cosmos World Foundation Model Platform for Physical AI](https://arxiv.org/abs/2501.03575) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2501.03575) |
 | 2024-06-17 | [Nemotron-4 340B Technical Report](https://arxiv.org/abs/2406.11704) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2406.11704) |
 | 2024-02-26 | [Nemotron-4 15B Technical Report](https://arxiv.org/abs/2402.16819) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2402.16819) |
+| Unknown | NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8) |
+| Unknown | NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| Unknown | NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
 | Unknown | [NVIDIA Nemotron Nano V2 VL](https://research.nvidia.com/labs/adlr/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.nvidia.com/labs/adlr/) |
 | Unknown | [NVIDIA Nemotron 3 Ultra Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |
 | Unknown | [NVIDIA Nemotron 3 Super Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |

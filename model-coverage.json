@@ -6,50 +6,44 @@
       "model": "GPT-6.1 Sol",
       "source_url": "https://deploymentsafety.openai.com/gpt-6-1-sol",
       "status": "archived",
-      "note_en": "Original publisher PDF archived.",
-      "note_cn": "已收录厂商原始 PDF。",
+      "note_en": "Earlier release; the newest coding slot and the frontier general and coding slots move to GPT-6.2.",
+      "note_cn": "较早的发布；编程类最新位置与通用、编程类前沿位置由 GPT-6.2 接替。",
       "report_slugs": [
         "addendum-to-gpt-6-astra-system-card-gpt-6-1-sol"
       ],
-      "latest_categories": [
-        "coding"
-      ],
-      "frontier_categories": [
-        "general",
-        "coding"
-      ]
+      "latest_categories": [],
+      "frontier_categories": [],
+      "groups": []
     },
     {
       "vendor": "openai",
       "model": "GPT-6 Astra",
       "source_url": "https://deploymentsafety.openai.com/gpt-6-astra",
       "status": "archived",
-      "note_en": "Original publisher PDF archived.",
-      "note_cn": "已收录厂商原始 PDF。",
+      "note_en": "Earlier release; the frontier general and coding slots move to GPT-6.2.",
+      "note_cn": "较早的发布；通用与编程类前沿位置由 GPT-6.2 接替。",
       "report_slugs": [
         "gpt-6-astra-system-card"
       ],
-      "frontier_categories": [
-        "general",
-        "coding"
-      ],
-      "frontier_source_url": "https://deploymentsafety.openai.com/gpt-6-astra"
+      "frontier_categories": [],
+      "frontier_source_url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "openai",
       "model": "ChatGPT Images 2.5 / Sunburst / Flare",
       "source_url": "https://deploymentsafety.openai.com/chatgpt-images-2-5",
       "status": "family_report",
-      "note_en": "One system card covers the image model family.",
-      "note_cn": "同一份系统卡覆盖图像模型家族。",
+      "note_en": "Earlier image release; the newest image slot moves to ChatGPT Images 2.6.",
+      "note_cn": "较早的图像模型；图像类最新位置由 ChatGPT Images 2.6 接替。",
       "report_slugs": [
         "chatgpt-images-2-5-system-card"
       ],
-      "latest_categories": [
-        "image"
-      ],
+      "latest_categories": [],
       "release_date": "2026-09-08",
-      "release_evidence": "OpenAI 2026-09-08 公告说明 GPT-Image-2.5 Sunburst 开放 API"
+      "release_evidence": "OpenAI 2026-09-08 公告说明 GPT-Image-2.5 Sunburst 开放 API",
+      "groups": []
     },
     {
       "vendor": "openai",
@@ -65,7 +59,8 @@
       "release_evidence": "OpenAI 2026-07-08 公告列出 GPT-Live-1 mini",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "openai",
@@ -79,23 +74,23 @@
       ],
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "openai",
       "model": "GPT-Rosalind-5.5",
       "source_url": "https://deploymentsafety.openai.com/gpt-rosalind-5-5",
       "status": "archived",
-      "note_en": "Original publisher PDF archived.",
-      "note_cn": "已收录厂商原始 PDF。",
+      "note_en": "Earlier release; the newest science slot moves to GPT-Rosalind-6.",
+      "note_cn": "较早的发布；科学类最新位置由 GPT-Rosalind-6 接替。",
       "report_slugs": [
         "gpt-rosalind-5-5-system-card"
       ],
-      "latest_categories": [
-        "science"
-      ],
+      "latest_categories": [],
       "release_date": "2026-06-03",
-      "release_evidence": "【说明】OpenAI 2026-06-03 发布 GPT-Rosalind-5.5 能力更新，注意该日不一定是该家族首发日"
+      "release_evidence": "【说明】OpenAI 2026-06-03 发布 GPT-Rosalind-5.5 能力更新，注意该日不一定是该家族首发日",
+      "groups": []
     },
     {
       "vendor": "openai",
@@ -127,7 +122,8 @@
         "general",
         "coding"
       ],
-      "frontier_source_url": "https://www.anthropic.com/claude-opus-5-5"
+      "frontier_source_url": "https://www.anthropic.com/claude-opus-5-5",
+      "latest_categories": []
     },
     {
       "vendor": "anthropic",
@@ -144,7 +140,8 @@
         "coding",
         "security"
       ],
-      "frontier_source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+      "frontier_source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+      "latest_categories": []
     },
     {
       "vendor": "anthropic",
@@ -160,7 +157,8 @@
       "release_evidence": "Official post: Claude Sonnet 5 available everywhere today (Jun 30, 2026).",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "anthropic",
@@ -176,7 +174,8 @@
       "release_evidence": "Official post: Claude Haiku 4.5 available to all users today (Oct 15, 2025).",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -193,7 +192,8 @@
         "coding",
         "vision"
       ],
-      "frontier_source_url": "https://deepmind.google/models/gemini/flash/"
+      "frontier_source_url": "https://deepmind.google/models/gemini/flash/",
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -207,7 +207,8 @@
       ],
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -225,7 +226,8 @@
         "language",
         "vision",
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -239,7 +241,8 @@
       ],
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -256,7 +259,8 @@
       "groups": [
         "language",
         "vision"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -273,7 +277,8 @@
         "coding",
         "vision"
       ],
-      "frontier_source_url": "https://deepmind.google/models/gemini/pro/"
+      "frontier_source_url": "https://deepmind.google/models/gemini/pro/",
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -287,7 +292,8 @@
       ],
       "groups": [
         "image"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -353,7 +359,8 @@
       "release_evidence": "Google I/O 官方公告当日发布 Imagen 4",
       "groups": [
         "image"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -367,7 +374,8 @@
       ],
       "groups": [
         "robotics"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -381,7 +389,8 @@
       ],
       "groups": [
         "robotics"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -398,7 +407,8 @@
         "general",
         "vision"
       ],
-      "frontier_source_url": "https://ai.google.dev/gemma/docs/core/model_card_4"
+      "frontier_source_url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -414,7 +424,8 @@
       "release_evidence": "【第三轮联网复核·官方发布】Google 6月10日公告明确称 Today we’re introducing DiffusionGemma，标示开源实验模型首次介绍",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -430,7 +441,8 @@
       "release_evidence": "Google 官方博客当日表示正在发布 FunctionGemma",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -477,7 +489,8 @@
       "release_evidence": "Meta 官方研究博客当日发布 Muse Spark 1.3",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "meta",
@@ -494,7 +507,8 @@
       ],
       "reading_aliases": [
         "Muse Spark 1.2"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "meta",
@@ -510,7 +524,8 @@
       "release_evidence": "Meta 官方研究博客当日发布 Muse Spark 1.1",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "meta",
@@ -526,24 +541,30 @@
       "release_evidence": "【联网复核·官方首发确认】Meta 官方 2026-04-08 宣布 Muse Spark 首次发布并上线 Meta AI",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "meta",
       "model": "Muse Glimmer 30B",
-      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
-      "status": "web_only",
-      "note_en": "Official Markdown model card found; short evaluation methodology excluded from core archive.",
-      "note_cn": "已找到官方 Markdown 模型卡；简短评测方法不计入核心报告。",
+      "source_url": "https://arxiv.org/abs/2610.24628",
+      "status": "archived",
+      "note_en": "On-device agentic model; original technical report archived.",
+      "note_cn": "端侧智能体模型；已收录原始技术报告。",
       "report_slugs": [
-        "muse-glimmer-30b-model-card"
+        "muse-glimmer-30b-model-card",
+        "muse-glimmer-30b"
       ],
       "frontier_categories": [
         "general"
       ],
       "frontier_source_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
-      "release_date": "2026-08-10",
-      "release_evidence": "【第三轮联网复核·官方发布】Meta 官方 Research 文章 2026-08-10 介绍开源 Muse Glimmer 30B"
+      "release_date": "2026-10-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language"
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "meta",
@@ -599,7 +620,8 @@
       "release_evidence": "【第三轮联网复核·官方发布】Meta 官方研究文章 2026-09-08 称当天上线 Muse personal AI agent",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "meta",
@@ -617,7 +639,8 @@
       "reading_aliases": [
         "Llama 4 Scout",
         "Llama 4 Maverick"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "xai",
@@ -674,25 +697,24 @@
       "release_evidence": "xAI 当日宣布开放 Grok Voice Agent API（与本行 Grok Voice API 相关）",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "mistral",
       "model": "Mistral Medium 3.5",
-      "source_url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+      "source_url": "https://mistral.ai/news/mistral-medium-3-5",
       "status": "web_only",
-      "note_en": "Official HTML model card identified; original PDF not located.",
-      "note_cn": "已确认官方网页模型卡；尚未找到原始 PDF。",
+      "note_en": "Earlier release; the frontier general, coding and vision slots move to Mistral Large 4.",
+      "note_cn": "较早的发布；通用、编程与视觉类前沿位置由 Mistral Large 4 接替。",
       "report_slugs": [
         "mistral-medium-3-5-model-card"
       ],
-      "frontier_categories": [
-        "general",
-        "coding",
-        "vision"
-      ],
+      "frontier_categories": [],
       "release_date": "2026-05-22",
-      "release_evidence": "Mistral 2026-05-22 官方公告首次推出 Mistral Medium 3.5"
+      "release_evidence": "Mistral 2026-05-22 官方公告首次推出 Mistral Medium 3.5",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "mistral",
@@ -706,41 +728,40 @@
       ],
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "mistral",
       "model": "Mistral Large 3",
-      "source_url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+      "source_url": "https://mistral.ai/news/mistral-large-3",
       "status": "web_only",
-      "note_en": "Official HTML model card identified; original PDF not located.",
-      "note_cn": "已确认官方网页模型卡；尚未找到原始 PDF。",
+      "note_en": "Earlier release; the frontier general and vision slots move to Mistral Large 4.",
+      "note_cn": "较早的发布；通用与视觉类前沿位置由 Mistral Large 4 接替。",
       "report_slugs": [
         "mistral-large-3-model-card"
       ],
-      "frontier_categories": [
-        "general",
-        "vision"
-      ],
-      "frontier_source_url": "https://mistral.ai/models/"
+      "frontier_categories": [],
+      "frontier_source_url": "https://mistral.ai/models/",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "mistral",
       "model": "Devstral 2",
-      "source_url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512",
-      "status": "web_only",
-      "note_en": "Official HTML model card identified; original PDF not located.",
-      "note_cn": "已确认官方网页模型卡；尚未找到原始 PDF。",
+      "source_url": "https://docs.mistral.ai/models",
+      "status": "unconfirmed",
+      "note_en": "Discontinued per the official model documentation.",
+      "note_cn": "官方模型文档列为已停用。",
       "report_slugs": [
         "devstral-2-model-card"
       ],
-      "lifecycle": "deprecated",
+      "lifecycle": "discontinued",
       "lifecycle_source_url": "https://docs.mistral.ai/models",
       "release_date": "2025-12-09",
       "release_evidence": "Mistral AI 当日宣布发布 Devstral 2",
-      "groups": [
-        "language"
-      ]
+      "groups": [],
+      "latest_categories": []
     },
     {
       "vendor": "mistral",
@@ -774,7 +795,8 @@
       "release_evidence": "Mistral AI 当日宣布 Mistral 3 并包括 Ministral 3 模型系列",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "mistral",
@@ -803,7 +825,6 @@
         "voxtral-realtime"
       ],
       "latest_categories": [
-        "transcription",
         "realtime"
       ],
       "release_date": "2026-02-04",
@@ -869,41 +890,40 @@
       ],
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "nvidia",
       "model": "Nemotron 3 Super",
-      "source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3-Super/",
+      "source_url": "https://arxiv.org/abs/2512.14837",
       "status": "archived",
-      "note_en": "Official technical report archived; model-launch dates kept separate from document chronology.",
-      "note_cn": "已收录官方技术报告；模型发布与文档时间线保持区分。",
+      "note_en": "Earlier generation; the frontier general, coding and vision slots move to Nemotron 3.5 Super.",
+      "note_cn": "上一代模型；通用、编程与视觉类前沿位置由 Nemotron 3.5 Super 接替。",
       "report_slugs": [
         "nvidia-nemotron-3-super-technical-report"
       ],
-      "frontier_categories": [
-        "general",
-        "coding"
-      ],
-      "frontier_source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3-Super/"
+      "frontier_categories": [],
+      "frontier_source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3-Super/",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "nvidia",
       "model": "Nemotron 3 Ultra",
-      "source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/",
+      "source_url": "https://arxiv.org/abs/2508.14833",
       "status": "archived",
-      "note_en": "Official technical report archived; model-launch dates kept separate from document chronology.",
-      "note_cn": "已收录官方技术报告；模型发布与文档时间线保持区分。",
+      "note_en": "Earlier generation; the frontier general and coding slots move to Nemotron 3.5 Super.",
+      "note_cn": "上一代模型；通用与编程类前沿位置由 Nemotron 3.5 Super 接替。",
       "report_slugs": [
         "nvidia-nemotron-3-ultra-technical-report"
       ],
-      "frontier_categories": [
-        "general",
-        "coding"
-      ],
+      "frontier_categories": [],
       "frontier_source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/",
       "release_date": "2026-06-04",
-      "release_evidence": "NVIDIA Research 模型主页注明 Published: June 04, 2026，并宣布发布 Nemotron 3 Ultra"
+      "release_evidence": "NVIDIA Research 模型主页注明 Published: June 04, 2026，并宣布发布 Nemotron 3 Ultra",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "nvidia",
@@ -919,7 +939,8 @@
         "world",
         "embodied_reasoning"
       ],
-      "reviewed_at": "2026-10-13"
+      "reviewed_at": "2026-10-13",
+      "latest_categories": []
     },
     {
       "vendor": "nvidia",
@@ -935,7 +956,8 @@
       "release_evidence": "【论文日期参考，非模型发布日】arXiv 显示相关论文 v1 首次提交于 2026-03-19；只能证明论文公开时间，不能证明模型首发时间。",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "nvidia",
@@ -952,7 +974,8 @@
       "groups": [
         "audio",
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "nvidia",
@@ -970,40 +993,44 @@
       ],
       "reading_aliases": [
         "Cosmos Reason 2"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "nvidia",
       "model": "GR00T N1.7",
-      "source_url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "source_url": "https://huggingface.co/nvidia/GR00T-N1.7-3B",
       "status": "web_only",
-      "note_en": "Official repository/model documentation confirmed; older family papers do not constitute a current-version report. No standalone current-version PDF verified.",
-      "note_cn": "已核实官方仓库及模型文档；早期家族论文不代表当前版本报告，未核实当前版本独立 PDF。",
+      "note_en": "Earlier robot foundation model; the newest robotics slot moves to GR00T 2.",
+      "note_cn": "较早的机器人基础模型；机器人类最新位置由 GR00T 2 接替。",
       "report_slugs": [],
-      "latest_categories": [
-        "robotics"
-      ],
+      "latest_categories": [],
       "reviewed_at": "2026-10-14",
       "release_date": "2026-03-26",
-      "release_evidence": "【联网复核·官方同期公告】NVIDIA 2026-03-26 GTC 回顾已明确列出 GR00T N1.7；首发不晚于此日，不能认定是首发当天"
+      "release_evidence": "【联网复核·官方同期公告】NVIDIA 2026-03-26 GTC 回顾已明确列出 GR00T N1.7；首发不晚于此日，不能认定是首发当天",
+      "groups": []
     },
     {
       "vendor": "deepseek",
       "model": "DeepSeek-V4.1-Flash",
-      "source_url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
+      "source_url": "https://api-docs.deepseek.com/updates/",
       "status": "archived",
       "report_slugs": [
         "deepseek-v4-1-flash-technical-report"
       ],
-      "note_en": "Technical report verified. Official model announcement is dated September 10; arXiv first submission is September 17. The launch page describes V4.1-Pro as forthcoming, not released.",
-      "note_cn": "已核验技术报告。官方模型公告为 9 月 10 日，arXiv 首次提交为 9 月 17 日；公告中的 V4.1-Pro 仍属未来计划，不记为已发布。",
+      "note_en": "The 1017 snapshot was announced on 2026-10-17; the September technical report remains the report for this model.",
+      "note_cn": "1017 快照于 2026-10-17 公告；9 月的技术报告仍是该模型的报告。",
       "latest_categories": [
         "general",
         "vision"
       ],
       "reviewed_at": "2026-10-14",
       "release_date": "2026-09-10",
-      "release_evidence": "【联网复核·官方首发确认】DeepSeek 官方日志明确 2026-09-10 发布 V4.1 Flash"
+      "release_evidence": "【联网复核·官方首发确认】DeepSeek 官方日志明确 2026-09-10 发布 V4.1 Flash",
+      "groups": [
+        "language",
+        "vision"
+      ]
     },
     {
       "vendor": "deepseek",
@@ -1034,7 +1061,8 @@
       "release_evidence": "Qwen 官方仓库 News 记录 Qwen3.8 首批模型于 2026-08-12 可用",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "qwen",
@@ -1051,7 +1079,8 @@
       ],
       "frontier_source_url": "https://github.com/QwenLM/Qwen3.8-Flash-Next",
       "release_date": "2026-08-26",
-      "release_evidence": "【第三轮联网复核·官方开源日】Qwen 官方仓库发布记录明确列出 2026-08-26 公布 Qwen3.8-Flash-Next"
+      "release_evidence": "【第三轮联网复核·官方开源日】Qwen 官方仓库发布记录明确列出 2026-08-26 公布 Qwen3.8-Flash-Next",
+      "latest_categories": []
     },
     {
       "vendor": "qwen",
@@ -1065,7 +1094,8 @@
       "release_evidence": "Qwen 2026-09-20 官方公告开源 Qwen-Image-2.1",
       "groups": [
         "image"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "qwen",
@@ -1081,22 +1111,23 @@
       ],
       "groups": [
         "video"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "moonshot",
       "model": "Kimi K3",
       "source_url": "https://github.com/MoonshotAI/Kimi-K3",
       "status": "archived",
-      "note_en": "Latest reviewed flagship; original k3_tech_report.pdf already indexed.",
-      "note_cn": "已检查最新旗舰，原始 k3_tech_report.pdf 已收录。",
+      "note_en": "The k3 and k3-256k Code API model names are deprecated in favor of K3.1 Pro; the technical report stays archived.",
+      "note_cn": "Code API 的 k3 与 k3-256k 型号名已弃用，由 K3.1 Pro 接替；技术报告继续保留。",
       "report_slugs": [
         "kimi-k3-technical-report"
       ],
-      "latest_categories": [
-        "general",
-        "vision"
-      ]
+      "latest_categories": [],
+      "lifecycle": "deprecated",
+      "lifecycle_source_url": "https://www.kimi.com/code/docs/en/",
+      "groups": []
     },
     {
       "vendor": "moonshot",
@@ -1113,7 +1144,8 @@
         "audio",
         "language",
         "vision"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "zai",
@@ -1129,7 +1161,8 @@
         "general",
         "coding"
       ],
-      "frontier_source_url": "https://z.ai/blog/glm-5.3"
+      "frontier_source_url": "https://z.ai/blog/glm-5.3",
+      "latest_categories": []
     },
     {
       "vendor": "zai",
@@ -1145,7 +1178,8 @@
       "release_evidence": "Z.ai 2026-08-26 官方研究公告明确推出 GLM-5.3-Flash",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "zai",
@@ -1161,41 +1195,41 @@
       "groups": [
         "vision",
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "zai",
       "model": "GLM-Image / GLM-ASR-Nano",
-      "source_url": "https://github.com/zai-org",
+      "source_url": "https://huggingface.co/zai-org/GLM-Image",
       "status": "web_only",
-      "note_en": "Official image/ASR repositories exist; standalone PDF reports not located in reviewed entry points.",
-      "note_cn": "官方图像与 ASR 模型仓库已发布；已检查入口尚未找到独立 PDF 报告。",
-      "report_slugs": [],
-      "groups": [
-        "image",
-        "audio"
+      "note_en": "Official Hugging Face model cards for GLM-Image and GLM-ASR-Nano-2512 archived as web sources.",
+      "note_cn": "已收录 GLM-Image 与 GLM-ASR-Nano-2512 的官方 Hugging Face 模型卡网页来源。",
+      "report_slugs": [
+        "glm-image-model-card",
+        "glm-asr-nano-2512-model-card"
       ],
+      "groups": [],
       "reading_aliases": [
         "GLM-Image",
         "GLM-ASR-Nano"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "minimax",
       "model": "MiniMax-M3",
-      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "source_url": "https://www.minimax.io/blog/minimax-m3",
       "status": "web_only",
-      "note_en": "Official HTML model card links existing MSA architecture paper; separate full M3 PDF not located.",
-      "note_cn": "官方 HTML 模型卡链接已有 MSA 架构论文；尚未找到独立的完整 M3 PDF。",
+      "note_en": "Earlier release; the newest general and coding slots move to MiniMax-M4.",
+      "note_cn": "较早的发布；通用与编程类最新位置由 MiniMax-M4 接替。",
       "report_slugs": [
         "minimax-m3-model-card"
       ],
-      "latest_categories": [
-        "general",
-        "coding"
-      ],
+      "latest_categories": [],
       "release_date": "2026-06-01",
-      "release_evidence": "MiniMax 官方文章明确写明 M3 于 2026-06-01 正式发布"
+      "release_evidence": "MiniMax 官方文章明确写明 M3 于 2026-06-01 正式发布",
+      "groups": []
     },
     {
       "vendor": "minimax",
@@ -1259,7 +1293,8 @@
       ],
       "frontier_source_url": "https://github.com/stepfun-ai/Step-3.7-Flash",
       "release_date": "2026-05-29",
-      "release_evidence": "阶跃星辰官网当日公告明确宣布 Step 3.7 Flash 正式开源发布"
+      "release_evidence": "阶跃星辰官网当日公告明确宣布 Step 3.7 Flash 正式开源发布",
+      "latest_categories": []
     },
     {
       "vendor": "stepfun",
@@ -1275,7 +1310,8 @@
       ],
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "tencent",
@@ -1285,9 +1321,7 @@
       "note_en": "Latest reviewed text-preview repository provides model documentation; cited DSA/mHC method papers are not Hy4 reports.",
       "note_cn": "已检查最新文本预览版仓库，提供模型说明；引用的 DSA/mHC 方法论文不能替代 Hy4 报告。",
       "report_slugs": [],
-      "latest_categories": [
-        "general"
-      ],
+      "latest_categories": [],
       "reviewed_at": "2026-10-14",
       "release_date": "2026-08-28",
       "release_evidence": "【第四轮联网复核·官方仓库已有佐证日】腾讯Hy4-preview官方仓库最早公开讨论Issue于2026-08-28提交，且该仓库在8月28日已更新；证明该日型号已公开存在，不足以推定精确首发时刻。"
@@ -1304,7 +1338,8 @@
       "release_evidence": "【未核实占位日期】【估计·低置信度】根据模型系列版本顺序及相关资料，暂估于 2026-08；15 日只是月份占位，所附官方项目页并不证明具体发布日期",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "tencent",
@@ -1316,9 +1351,7 @@
       "report_slugs": [
         "hy-mt2"
       ],
-      "latest_categories": [
-        "translation"
-      ],
+      "latest_categories": [],
       "release_date": "2026-05-21",
       "release_evidence": "【第三轮联网复核·官方开源日】腾讯官方 Hy-MT2 仓库 News 明确 2026.5.21 开源 1.8B/7B/30B-A3B 系列"
     },
@@ -1335,7 +1368,8 @@
       ],
       "groups": [
         "image"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "tencent",
@@ -1353,7 +1387,8 @@
         "vision",
         "image",
         "video"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "bytedance",
@@ -1389,16 +1424,15 @@
     {
       "vendor": "bytedance",
       "model": "Seedream 5.0 Pro",
-      "source_url": "https://seed.bytedance.com/en/seedream5_0_pro",
+      "source_url": "https://seed.bytedance.com/",
       "status": "unconfirmed",
-      "note_en": "Official release 2026-07-08 and model page available; no original report/card PDF located.",
-      "note_cn": "2026-07-08 官方发布与模型页已提供；尚未找到对应原始报告或模型卡 PDF。",
+      "note_en": "Earlier image model; the newest image slot moves to Seedream 5.5.",
+      "note_cn": "较早的图像模型；图像类最新位置由 Seedream 5.5 接替。",
       "report_slugs": [],
-      "latest_categories": [
-        "image"
-      ],
+      "latest_categories": [],
       "release_date": "2026-07-08",
-      "release_evidence": "【联网复核·官方首发确认】Seed 2026-07-08 官方公告推出 Seedream 5.0 Pro"
+      "release_evidence": "【联网复核·官方首发确认】Seed 2026-07-08 官方公告推出 Seedream 5.0 Pro",
+      "groups": []
     },
     {
       "vendor": "bytedance",
@@ -1414,7 +1448,8 @@
       "reading_aliases": [
         "SeedRealtime",
         "Seed Audio 1.0"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "cohere",
@@ -1476,23 +1511,23 @@
       "release_evidence": "Cohere 当日正式宣布推出开源语音识别模型 Transcribe",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "cohere",
       "model": "Cohere Transcribe Arabic",
-      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026",
+      "source_url": "https://cohere.com/blog/transcribe-arabic",
       "status": "web_only",
-      "note_en": "Official HTML model card identified; original publisher PDF not located. Raw repository files are gated; absence within inaccessible files is not established.",
-      "note_cn": "已确认官方网页模型卡；尚未找到厂商原始 PDF。 原始仓库文件需授权访问，不能断言不可访问文件中不存在 PDF。",
+      "note_en": "Earlier ASR release; the newest transcription slot moves to Transcribe 2.",
+      "note_cn": "较早的语音识别模型；语音识别类最新位置由 Transcribe 2 接替。",
       "report_slugs": [
         "cohere-transcribe-arabic-model-card"
       ],
-      "latest_categories": [
-        "transcription"
-      ],
+      "latest_categories": [],
       "release_date": "2026-07-07",
-      "release_evidence": "Cohere 当日正式推出 Transcribe Arabic 阿拉伯语语音识别模型"
+      "release_evidence": "Cohere 当日正式推出 Transcribe Arabic 阿拉伯语语音识别模型",
+      "groups": []
     },
     {
       "vendor": "cohere",
@@ -1524,7 +1559,8 @@
       "release_evidence": "Cohere 当日宣布发布 Command A Translate 翻译模型",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "cohere",
@@ -1540,39 +1576,44 @@
       "release_evidence": "Cohere Labs 当日宣布发布 Tiny Aya 多语言模型系列",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "cohere",
       "model": "Embed 5 (pro / fast)",
-      "source_url": "https://docs.cohere.com/docs/models",
+      "source_url": "https://docs.cohere.com/v2/changelog/embed-v5",
       "status": "unconfirmed",
-      "note_en": "Released September 30, 2026; official model table confirms both variants. No designated report/card located.",
-      "note_cn": "2026 年 9 月 30 日发布；官方模型表确认两种版本。尚未找到明确标注的报告或模型卡。",
+      "note_en": "Released 2026-09-30 per the official changelog; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "官方更新日志记载 2026-09-30 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
       "report_slugs": [],
       "latest_categories": [
         "embedding"
       ],
       "reading_aliases": [
         "Embed 5"
+      ],
+      "release_date": "2026-09-30",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "retrieval"
       ]
     },
     {
       "vendor": "cohere",
       "model": "Rerank 4 (pro / fast)",
-      "source_url": "https://docs.cohere.com/docs/models",
+      "source_url": "https://docs.cohere.com/v2/changelog",
       "status": "unconfirmed",
-      "note_en": "Both variants confirmed by the current official model table; no designated report/card located.",
-      "note_cn": "当前官方模型表已确认两种版本；尚未找到明确标注的报告或模型卡。",
+      "note_en": "Earlier reranking models; the newest reranking slot moves to Rerank 5.",
+      "note_cn": "较早的重排序模型；重排序类最新位置由 Rerank 5 接替。",
       "report_slugs": [],
-      "latest_categories": [
-        "reranking"
-      ],
+      "latest_categories": [],
       "release_date": "2025-12-11",
       "release_evidence": "Cohere 当日宣布推出 Rerank 4 重排序模型",
       "reading_aliases": [
         "Rerank 4"
-      ]
+      ],
+      "groups": []
     },
     {
       "vendor": "cohere",
@@ -1591,50 +1632,47 @@
     {
       "vendor": "microsoft",
       "model": "MAI Thinking 1",
-      "source_url": "https://microsoft.ai/models/mai-thinking-1/",
+      "source_url": "https://microsoft.ai/",
       "status": "archived",
-      "note_en": "Official report/model-card PDF verified.",
-      "note_cn": "已核实官方报告或模型卡 PDF。",
+      "note_en": "Earlier release; the newest general slot moves to MAI Base 2.",
+      "note_cn": "较早的发布；通用类最新位置由 MAI Base 2 接替。",
       "report_slugs": [
         "mai-thinking-1-technical-report"
       ],
-      "latest_categories": [
-        "general"
-      ],
+      "latest_categories": [],
       "release_date": "2026-08-12",
-      "release_evidence": "Microsoft AI 当日宣布 MAI-Thinking-1 公开预览"
+      "release_evidence": "Microsoft AI 当日宣布 MAI-Thinking-1 公开预览",
+      "groups": []
     },
     {
       "vendor": "microsoft",
       "model": "MAI Code 1.1 Flash",
-      "source_url": "https://microsoft.ai/models/mai-code-1-flash/",
+      "source_url": "https://microsoft.ai/",
       "status": "archived",
-      "note_en": "Official report/model-card PDF verified.",
-      "note_cn": "已核实官方报告或模型卡 PDF。",
+      "note_en": "Earlier release; the newest coding slot moves to MAI Code 2.",
+      "note_cn": "较早的发布；编程类最新位置由 MAI Code 2 接替。",
       "report_slugs": [
         "mai-code-1-1-flash-model-card"
       ],
-      "latest_categories": [
-        "coding"
-      ],
+      "latest_categories": [],
       "release_date": "2026-08-11",
-      "release_evidence": "Microsoft AI Models 官方归档列出 2026-08-11 发布 MAI-Code-1.1-Flash；正文 10 月更新不等于首发"
+      "release_evidence": "Microsoft AI Models 官方归档列出 2026-08-11 发布 MAI-Code-1.1-Flash；正文 10 月更新不等于首发",
+      "groups": []
     },
     {
       "vendor": "microsoft",
       "model": "MAI Image 2.6 / 2.6 Flash",
-      "source_url": "https://microsoft.ai/models/mai-image-2-6/",
+      "source_url": "https://microsoft.ai/",
       "status": "archived",
-      "note_en": "Official report/model-card PDF verified.",
-      "note_cn": "已核实官方报告或模型卡 PDF。",
+      "note_en": "Earlier image models; the newest image slot moves to MAI-Image-2.7.",
+      "note_cn": "较早的图像模型；图像类最新位置由 MAI-Image-2.7 接替。",
       "report_slugs": [
         "mai-image-2-6-model-card"
       ],
-      "latest_categories": [
-        "image"
-      ],
+      "latest_categories": [],
       "release_date": "2026-08-10",
-      "release_evidence": "【联网复核·官方首次介绍】Microsoft AI 官方 2026-08-10 首次宣布 MAI-Image-2.6；9 月 4 日为服务开放"
+      "release_evidence": "【联网复核·官方首次介绍】Microsoft AI 官方 2026-08-10 首次宣布 MAI-Image-2.6；9 月 4 日为服务开放",
+      "groups": []
     },
     {
       "vendor": "microsoft",
@@ -1650,7 +1688,8 @@
       "release_evidence": "Microsoft AI 当日推出 MAI-Transcribe-2",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "microsoft",
@@ -1666,23 +1705,23 @@
       "release_evidence": "Microsoft AI 2026-06-02 发布 Introducing MAI-Voice-2",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "microsoft",
       "model": "MAI Cyber 1 Flash",
-      "source_url": "https://microsoft.ai/models/mai-cyber-1-flash/",
+      "source_url": "https://microsoft.ai/",
       "status": "archived",
-      "note_en": "Official report/model-card PDF verified.",
-      "note_cn": "已核实官方报告或模型卡 PDF。",
+      "note_en": "Earlier cybersecurity model; the newest security slot moves to MAI Cyber 2 Flash.",
+      "note_cn": "较早的网络安全模型；安全类最新位置由 MAI Cyber 2 Flash 接替。",
       "report_slugs": [
         "mai-cyber-1-flash-model-card"
       ],
-      "latest_categories": [
-        "security"
-      ],
+      "latest_categories": [],
       "release_date": "2026-08-13",
-      "release_evidence": "【第三轮联网复核·官方发布】Microsoft AI 2026-08-13 官方 Introducing MAI Cyber 1 Flash 文章"
+      "release_evidence": "【第三轮联网复核·官方发布】Microsoft AI 2026-08-13 官方 Introducing MAI Cyber 1 Flash 文章",
+      "groups": []
     },
     {
       "vendor": "microsoft",
@@ -1696,7 +1735,8 @@
       "release_evidence": "Microsoft AI 2026-07-23 正式介绍 MAI-Voice-2-Flash",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "microsoft",
@@ -1728,7 +1768,8 @@
       "release_evidence": "微软 Azure 官方博客于 2025-07-09 发布 Phi-4-mini-flash-reasoning",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "amazon",
@@ -1745,7 +1786,8 @@
       "release_evidence": "AWS 当日宣布 Nova 2 Lite 可用",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "amazon",
@@ -1761,7 +1803,8 @@
       "release_evidence": "AWS 当日宣布 Nova 2 Pro 预览",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "amazon",
@@ -1779,7 +1822,8 @@
         "language",
         "vision",
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "amazon",
@@ -1795,7 +1839,8 @@
       "release_evidence": "AWS 当日宣布 Nova 2 Sonic 上线",
       "groups": [
         "audio"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "amazon",
@@ -1830,23 +1875,23 @@
       "release_evidence": "Amazon Science 2025-03-31 正式介绍 Nova Act 模型并推出研究预览 SDK",
       "groups": [
         "language"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "openai",
       "model": "GPT-Live-1",
-      "source_url": "https://openai.com/index/introducing-gpt-live-1-in-the-api/",
+      "source_url": "https://deploymentsafety.openai.com/gpt-live",
       "report_slugs": [
         "gpt-live-system-card"
       ],
       "status": "family_report",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "realtime"
-      ],
+      "note_en": "Earlier real-time speech model; the newest realtime slot moves to GPT-Live-1.1.",
+      "note_cn": "较早的实时语音模型；实时语音类最新位置由 GPT-Live-1.1 接替。",
+      "latest_categories": [],
       "release_date": "2026-07-08",
-      "release_evidence": "OpenAI 2026-07-08 公告说明 GPT-Live-1 将作为语音模型上线"
+      "release_evidence": "OpenAI 2026-07-08 公告说明 GPT-Live-1 将作为语音模型上线",
+      "groups": []
     },
     {
       "vendor": "openai",
@@ -1893,16 +1938,15 @@
     {
       "vendor": "openai",
       "model": "GPT-5.6 Cyber",
-      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
+      "source_url": "https://openai.com/",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "security"
-      ],
+      "note_en": "Earlier cybersecurity model; the newest security slot moves to GPT-6 Cyber.",
+      "note_cn": "较早的网络安全模型；安全类最新位置由 GPT-6 Cyber 接替。",
+      "latest_categories": [],
       "release_date": "2026-08-10",
-      "release_evidence": "OpenAI 2026-08-10 公告推出 GPT-5.6-Cyber"
+      "release_evidence": "OpenAI 2026-08-10 公告推出 GPT-5.6-Cyber",
+      "groups": []
     },
     {
       "vendor": "anthropic",
@@ -1919,7 +1963,8 @@
         "coding"
       ],
       "release_date": "2026-09-28",
-      "release_evidence": "Official announcement: Claude Sonnet 5.5 available across Claude platforms (Sep 28, 2026)."
+      "release_evidence": "Official announcement: Claude Sonnet 5.5 available across Claude platforms (Sep 28, 2026).",
+      "latest_categories": []
     },
     {
       "vendor": "xai",
@@ -1941,13 +1986,12 @@
       "source_url": "https://docs.x.ai/developers/release-notes",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "realtime"
-      ],
+      "note_en": "Earlier real-time voice model; the newest realtime slot moves to Grok Voice 3.0.",
+      "note_cn": "较早的实时语音模型；实时语音类最新位置由 Grok Voice 3.0 接替。",
+      "latest_categories": [],
       "release_date": "2026-07-29",
-      "release_evidence": "xAI 当日宣布推出 Grok Voice Think Fast 2.0"
+      "release_evidence": "xAI 当日宣布推出 Grok Voice Think Fast 2.0",
+      "groups": []
     },
     {
       "vendor": "mistral",
@@ -1966,18 +2010,17 @@
     {
       "vendor": "microsoft",
       "model": "MAI-Transcribe-2-Streaming",
-      "source_url": "https://microsoft.ai/models/mai-transcribe-2/",
+      "source_url": "https://microsoft.ai/",
       "report_slugs": [
         "mai-transcribe-2-streaming-model-card"
       ],
       "status": "archived",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "transcription"
-      ],
+      "note_en": "Earlier transcription model; the newest transcription slot moves to MAI-Transcribe-2.5.",
+      "note_cn": "较早的语音识别模型；语音识别类最新位置由 MAI-Transcribe-2.5 接替。",
+      "latest_categories": [],
       "release_date": "2026-10-01",
-      "release_evidence": "Microsoft AI 当日正式推出 MAI-Transcribe-2-Streaming"
+      "release_evidence": "Microsoft AI 当日正式推出 MAI-Transcribe-2-Streaming",
+      "groups": []
     },
     {
       "vendor": "microsoft",
@@ -2005,9 +2048,7 @@
       "status": "family_report",
       "note_en": "Original report verified and archived.",
       "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "general"
-      ]
+      "latest_categories": []
     },
     {
       "vendor": "amazon",
@@ -2058,18 +2099,18 @@
     {
       "vendor": "qwen",
       "model": "Qwen3.8-Omni-Flash",
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
-      "report_slugs": [],
-      "status": "web_only",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "general",
-        "vision"
+      "source_url": "https://arxiv.org/abs/2609.25611",
+      "report_slugs": [
+        "qwen3-8-omni"
       ],
+      "status": "archived",
+      "note_en": "Original technical report archived; the newest general and vision slots move to Qwen4-Max.",
+      "note_cn": "已收录原始技术报告；通用与视觉类最新位置由 Qwen4-Max 接替。",
+      "latest_categories": [],
       "reviewed_at": "2026-10-14",
       "release_date": "2026-09-18",
-      "release_evidence": "【第三轮联网复核·官方发布】Qwen Team 官方博客日期 2026-09-18，正式介绍 Qwen3.8-Omni-Flash"
+      "release_evidence": "Qwen3.8-Omni technical report, arXiv 2609.25611.",
+      "groups": []
     },
     {
       "vendor": "qwen",
@@ -2090,78 +2131,73 @@
     {
       "vendor": "qwen",
       "model": "Qwen-Image-2.1-Pro",
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "image"
-      ],
+      "note_en": "Earlier image model; the newest image slot moves to Qwen-Image-3.0-Pro.",
+      "note_cn": "较早的图像模型；图像类最新位置由 Qwen-Image-3.0-Pro 接替。",
+      "latest_categories": [],
       "release_date": "2026-10-02",
-      "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼官方上新列表记载 Qwen-Image-2.1-Pro 于 2026-10-02 上架；不能据此证明整个系列的首次发表日期"
+      "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼官方上新列表记载 Qwen-Image-2.1-Pro 于 2026-10-02 上架；不能据此证明整个系列的首次发表日期",
+      "groups": []
     },
     {
       "vendor": "qwen",
       "model": "Wan3.0-Video-Prime",
-      "source_url": "https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference",
+      "source_url": "https://wan.video/",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "video"
-      ],
+      "note_en": "Earlier video model; the newest video slot moves to HappyWan.",
+      "note_cn": "较早的视频模型；视频类最新位置由 HappyWan 接替。",
+      "latest_categories": [],
       "release_date": "2026-08-20",
-      "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼模型列表将 Wan3.0-Video-Prime 上新日期标为 2026-08-20；此项仅表明服务上线"
+      "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼模型列表将 Wan3.0-Video-Prime 上新日期标为 2026-08-20；此项仅表明服务上线",
+      "groups": []
     },
     {
       "vendor": "qwen",
       "model": "Qwen-Audio-3.0-ASR",
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "source_url": "https://arxiv.org/abs/2507.15162",
       "report_slugs": [
         "qwen-audio-3-0-asr"
       ],
       "status": "archived",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "transcription"
-      ],
+      "note_en": "Earlier ASR model; the newest transcription slot moves to Qwen-Audio-3.1-ASR.",
+      "note_cn": "较早的语音识别模型；语音识别类最新位置由 Qwen-Audio-3.1-ASR 接替。",
+      "latest_categories": [],
       "release_date": "2026-07-30",
-      "release_evidence": "【第四轮联网复核·官方服务上线日】阿里云百炼官方“模型上下架与更新”将 qwen-audio-3.0-asr-flash/flash-streaming/flash-filetrans 的新增列于2026-07-30；该条为系列API上新日，并非证明最初训练或对外宣布日期。"
+      "release_evidence": "【第四轮联网复核·官方服务上线日】阿里云百炼官方“模型上下架与更新”将 qwen-audio-3.0-asr-flash/flash-streaming/flash-filetrans 的新增列于2026-07-30；该条为系列API上新日，并非证明最初训练或对外宣布日期。",
+      "groups": []
     },
     {
       "vendor": "qwen",
       "model": "Qwen-Audio-3.0-TTS-Plus / Flash",
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "speech"
-      ],
+      "note_en": "Earlier speech generation models; the newest speech slot moves to the Qwen-Audio-3.1 TTS models.",
+      "note_cn": "较早的语音生成模型；语音生成类最新位置由 Qwen-Audio-3.1 TTS 模型接替。",
+      "latest_categories": [],
       "release_date": "2026-07-14",
       "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼官方最新模型列表将该 TTS 型号列在 2026-07-14 上新项；这是具体型号的渠道上线日，不等同最早研究发布",
       "reading_aliases": [
         "Qwen-Audio-3.0-TTS-Plus",
         "Qwen-Audio-3.0-TTS-Flash"
-      ]
+      ],
+      "groups": []
     },
     {
       "vendor": "qwen",
       "model": "Qwen3.8-Omni-Flash-Realtime",
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "source_url": "https://qwen.ai/",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "realtime"
-      ],
+      "note_en": "Earlier realtime model; the newest realtime slot moves to Qwen-Audio-3.1-Realtime-Flash.",
+      "note_cn": "较早的实时语音模型；实时语音类最新位置由 Qwen-Audio-3.1-Realtime-Flash 接替。",
+      "latest_categories": [],
       "release_date": "2026-09-21",
-      "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼官方列表 2026-09-21 记录 Omni Flash Realtime 服务上线"
+      "release_evidence": "【第三轮联网复核·官方服务上线日】阿里云百炼官方列表 2026-09-21 记录 Omni Flash Realtime 服务上线",
+      "groups": []
     },
     {
       "vendor": "qwen",
@@ -2211,18 +2247,16 @@
     {
       "vendor": "zai",
       "model": "GLM-5.3-FlashX",
-      "source_url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+      "source_url": "https://z.ai/blog/glm-5.3-flashx",
       "report_slugs": [],
       "status": "web_only",
-      "note_en": "Current official API docs explicitly list FlashX as a live Flash-family endpoint; no separate weights or report verified.",
-      "note_cn": "当前官方 API 文档明确列出 FlashX 活跃 Flash 家族端点，未核实独立权重或报告。",
-      "latest_categories": [
-        "general",
-        "vision"
-      ],
+      "note_en": "Earlier release; the newest general and vision slots move to GLM-5.4.",
+      "note_cn": "较早的发布；通用与视觉类最新位置由 GLM-5.4 接替。",
+      "latest_categories": [],
       "reviewed_at": "2026-10-14",
       "release_date": "2026-09-18",
-      "release_evidence": "【第四轮联网复核·官方平台上架日】Vercel 官方AI Gateway更新日志日期为2026-09-18，明确宣布zai/glm-5.3-flashx当天可在AI Gateway调用；这是明确的平台上架记录，不能凭此证明智谱最初发布日。名称似官方的GitHub仓库未完成开发者身份核实，因此不采用。"
+      "release_evidence": "【第四轮联网复核·官方平台上架日】Vercel 官方AI Gateway更新日志日期为2026-09-18，明确宣布zai/glm-5.3-flashx当天可在AI Gateway调用；这是明确的平台上架记录，不能凭此证明智谱最初发布日。名称似官方的GitHub仓库未完成开发者身份核实，因此不采用。",
+      "groups": []
     },
     {
       "vendor": "zai",
@@ -2286,21 +2320,28 @@
     },
     {
       "vendor": "stepfun",
-      "model": "Step 5 Preview",
-      "source_url": "https://platform.stepfun.ai/docs/en/guides/models/step-5-preview",
-      "report_slugs": [],
+      "model": "Step 5",
+      "source_url": "https://www.stepfun.com/news/step-5",
+      "report_slugs": [
+        "step-5-preview-model-card"
+      ],
       "status": "web_only",
-      "note_en": "Official flagship product/API availability confirmed; open weights are announced for October 15, still future on October 14. Official documentation is a source overview, not a fabricated model-card PDF.",
-      "note_cn": "已核实官方旗舰产品/API 可用性；开放权重预告 10 月 15 日发布，截至 10 月 14 日仍是未来日期。官方文档用于原文概要，不制造模型卡 PDF。",
+      "note_en": "Released 2026-12-01 after the Step 5 Preview open weights of 2026-10-15; the official model card is archived as a web source, no technical report found.",
+      "note_cn": "2026-12-01 发布，此前于 2026-10-15 发布 Step 5 Preview 开放权重；已收录官方模型卡网页来源，未找到技术报告。",
       "latest_categories": [
         "general",
         "vision"
       ],
-      "release_date": "2026-09-20",
+      "release_date": "2026-12-01",
       "reviewed_at": "2026-10-14",
       "frontier_categories": [
         "general",
         "coding",
+        "vision"
+      ],
+      "release_evidence": "Official news post 2026-12-01.",
+      "groups": [
+        "language",
         "vision"
       ]
     },
@@ -2463,30 +2504,32 @@
     {
       "vendor": "tencent",
       "model": "Hunyuan3D 3.1",
-      "source_url": "https://cloud.tencent.com/document/product/1804/123447",
+      "source_url": "https://hunyuan.tencent.com/3D",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "3d"
-      ],
+      "note_en": "Earlier 3D model; the newest 3D slot moves to Hy3D 3.6.",
+      "note_cn": "较早的 3D 模型；3D 类最新位置由 Hy3D 3.6 接替。",
+      "latest_categories": [],
       "release_date": "2026-07-15",
-      "release_evidence": "【未核实占位日期】【估计·低置信度】根据模型系列版本顺序及相关资料，暂估于 2026-07；15 日只是月份占位，所附官方项目页并不证明具体发布日期"
+      "release_evidence": "【未核实占位日期】【估计·低置信度】根据模型系列版本顺序及相关资料，暂估于 2026-07；15 日只是月份占位，所附官方项目页并不证明具体发布日期",
+      "groups": []
     },
     {
       "vendor": "bytedance",
       "model": "SeedRealtime",
-      "source_url": "https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction",
+      "source_url": "https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-release",
       "report_slugs": [],
       "status": "unconfirmed",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
+      "note_en": "Audio-visual full-duplex speech model released 2026-08-05; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "音视频全双工语音模型，2026-08-05 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
       "latest_categories": [
         "realtime"
       ],
       "release_date": "2026-08-05",
-      "release_evidence": "【联网复核·官方首发确认】Seed 官方 Audio 博客归档列明 2026-08-05 发布 SeedRealtime 音视频全双工模型"
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
     },
     {
       "vendor": "bytedance",
@@ -2505,20 +2548,15 @@
     {
       "vendor": "google",
       "model": "Gemini 4 Argon",
-      "source_url": "https://blog.google/intl/en-mena/product-updates/explore-get-answers/gemini-4-argon-built-to-solve-your-hardest-problems/",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
       "report_slugs": [
         "gemini-4-argon-model-card",
         "gemini-4-argon-safety-and-security-report"
       ],
       "status": "archived",
-      "note_en": "October 13 broad/global rollout verified; model card and separate Safety & Security Report collected. Eligible consumer tiers and API access differ; this is beyond the earlier limited-release entry.",
-      "note_cn": "已核实 10 月 13 日广泛/全球上线，并收集模型卡及独立安全报告；消费者订阅层级与 API 访问范围不同，已更新此前的受限发布状态。",
-      "latest_categories": [
-        "general",
-        "coding",
-        "vision",
-        "security"
-      ],
+      "note_en": "First Gemini 4 model, released 2026-10-13; superseded as newest by the Carbon, Hydrogen and Neon releases.",
+      "note_cn": "首个 Gemini 4 模型，2026-10-13 发布；最新型号位置由 Carbon、Hydrogen 与 Neon 接替。",
+      "latest_categories": [],
       "release_date": "2026-10-13",
       "reviewed_at": "2026-10-14",
       "frontier_categories": [
@@ -2526,6 +2564,11 @@
         "coding",
         "vision",
         "security"
+      ],
+      "groups": [
+        "language",
+        "vision",
+        "specialized"
       ]
     },
     {
@@ -2542,37 +2585,36 @@
       "release_evidence": "【第三轮联网复核·官方发布】Google 6月30日博客宣布 Nano Banana 2 Lite 开放开发者使用；该项为原表别名，日期用于关联模型上线",
       "groups": [
         "image"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "google",
       "model": "Gemini Omni 1.1 Flash",
-      "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-omni-flash/",
       "report_slugs": [
         "gemini-omni-flash-model-card"
       ],
       "status": "family_report",
-      "note_en": "The archived Omni Flash model card explicitly covers Omni 1.1 Flash.",
-      "note_cn": "已归档 Omni Flash 模型卡明确涵盖 Omni 1.1 Flash。",
-      "latest_categories": [
-        "video"
-      ],
+      "note_en": "Earlier omni-modal Flash release; the newest video slot moves to Gemini Omni 1.2 Flash.",
+      "note_cn": "较早的全模态 Flash 模型；视频类最新位置由 Gemini Omni 1.2 Flash 接替。",
+      "latest_categories": [],
       "release_date": "2026-08-27",
-      "release_evidence": "Google 2026-08-27 官方发布 Gemini Omni 1.1 Flash"
+      "release_evidence": "Google 2026-08-27 官方发布 Gemini Omni 1.1 Flash",
+      "groups": []
     },
     {
       "vendor": "google",
       "model": "Gemini 3.8 Live / Live Extended Thinking",
-      "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
       "report_slugs": [
         "gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card"
       ],
       "status": "family_report",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "realtime"
-      ]
+      "note_en": "Earlier live-audio release; the newest realtime slot moves to Gemini 4 Audio.",
+      "note_cn": "较早的实时语音模型；实时语音类最新位置由 Gemini 4 Audio 接替。",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "google",
@@ -2616,7 +2658,8 @@
         "embedding"
       ],
       "release_date": "2026-03-10",
-      "release_evidence": "Google 2026-03-10 宣布 Gemini Embedding 2 公共预览"
+      "release_evidence": "Google 2026-03-10 宣布 Gemini Embedding 2 公共预览",
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -2631,7 +2674,6 @@
       "note_en": "Archived ER2/On-Device2 cards and the Safety Evaluations technical report. Safety scope is not a general VLA architecture report. The July 2026 family separates VLA control, embodied reasoning and on-device control; reviewed 2026-10-13.",
       "note_cn": "已收录 ER2、On-Device2 模型卡及 Safety Evaluations 技术报告。安全评测不等同于通用 VLA 架构报告；2026 年 7 月家族区分 VLA 控制、具身推理与端侧控制，2026-10-13 核对。",
       "latest_categories": [
-        "robotics",
         "embodied_reasoning"
       ],
       "reviewed_at": "2026-10-13"
@@ -2639,17 +2681,16 @@
     {
       "vendor": "google",
       "model": "Genie 3",
-      "source_url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+      "source_url": "https://deepmind.google/discover/blog/genie-3/",
       "report_slugs": [],
       "status": "web_only",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "world"
-      ],
+      "note_en": "Earlier world model; the newest world-model slot moves to Genie 4.",
+      "note_cn": "较早的世界模型；世界模型类最新位置由 Genie 4 接替。",
+      "latest_categories": [],
       "reviewed_at": "2026-10-14",
       "release_date": "2025-08-05",
-      "release_evidence": "DeepMind 当日宣布 Genie 3 通用世界模型"
+      "release_evidence": "DeepMind 当日宣布 Genie 3 通用世界模型",
+      "groups": []
     },
     {
       "vendor": "google",
@@ -2686,14 +2727,16 @@
       "vendor": "nvidia",
       "model": "Nemotron 3.5 Lightning",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-      "report_slugs": [],
-      "status": "web_only",
-      "note_en": "Official recipe states there is no separate Lightning technical report; model card, recipe and release blog provide methodology evidence. Ultra remains the distinct current flagship.",
-      "note_cn": "官方训练方案说明 Lightning 没有独立技术报告，方法证据来自模型卡、训练配置和发布博客。Ultra 仍作为独立当前旗舰保留。",
-      "latest_categories": [
-        "general"
+      "report_slugs": [
+        "nemotron-3-5-super-and-lightning",
+        "nemotron-3-5-lightning-30b-model-card"
       ],
-      "reviewed_at": "2026-10-14"
+      "status": "archived",
+      "note_en": "Compact open MoE hybrid model (released 2026-08-11 per the curated history); technical report and model card archived.",
+      "note_cn": "紧凑的开放混合专家模型（按既有历史记录于 2026-08-11 发布）；已收录技术报告与模型卡。",
+      "latest_categories": [],
+      "reviewed_at": "2026-10-14",
+      "groups": []
     },
     {
       "vendor": "nvidia",
@@ -2714,18 +2757,17 @@
     {
       "vendor": "nvidia",
       "model": "Nemotron 3 Nano Omni",
-      "source_url": "https://blogs.nvidia.com/blog/nemotron-3-nano-omni-multimodal-ai-agents/",
+      "source_url": "https://arxiv.org/abs/2604.10300",
       "report_slugs": [
         "nemotron-3-nano-omni"
       ],
       "status": "archived",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "vision"
-      ],
+      "note_en": "Earlier vision-language model; the newest vision slot moves to Nemotron 3.5 Super VL.",
+      "note_cn": "较早的视觉语言模型；视觉类最新位置由 Nemotron 3.5 Super VL 接替。",
+      "latest_categories": [],
       "release_date": "2026-04-28",
-      "release_evidence": "NVIDIA 官方博客当日宣布推出 Nemotron 3 Nano Omni"
+      "release_evidence": "NVIDIA 官方博客当日宣布推出 Nemotron 3 Nano Omni",
+      "groups": []
     },
     {
       "vendor": "nvidia",
@@ -2744,33 +2786,31 @@
     {
       "vendor": "nvidia",
       "model": "Cosmos 3 Edge",
-      "source_url": "https://huggingface.co/nvidia/Cosmos3-Edge",
+      "source_url": "https://github.com/NVIDIA/Cosmos",
       "report_slugs": [
         "cosmos-3-omnimodal-world-models-for-physical-ai"
       ],
       "status": "family_report",
-      "note_en": "Cosmos 3 family report explicitly describes Edge scale on page 14 and its training in Appendix D; the archive does not claim this predates the later checkpoint release. World-family architecture and grounded reasoning report are applicable; no separate Edge report is substituted.",
-      "note_cn": "Cosmos 3 家族报告第 14 页明确介绍 Edge 规模，附录 D 介绍其训练；不以报告日期代替后续权重发布日。对应家族架构与具身推理材料适用，未冒充独立 Edge 报告。",
-      "latest_categories": [
-        "world"
-      ],
+      "note_en": "Earlier world model release; the newest world-model slot moves to Cosmos3-Nano-Sim.",
+      "note_cn": "较早的世界模型发布；世界模型类最新位置由 Cosmos3-Nano-Sim 接替。",
+      "latest_categories": [],
       "reviewed_at": "2026-10-13",
       "release_date": "2026-07-20",
-      "release_evidence": "【联网复核·官方首发确认】NVIDIA SIGGRAPH 博客 2026-07-20 明确称 Cosmos 3 Edge 今日发布"
+      "release_evidence": "【联网复核·官方首发确认】NVIDIA SIGGRAPH 博客 2026-07-20 明确称 Cosmos 3 Edge 今日发布",
+      "groups": []
     },
     {
       "vendor": "nvidia",
       "model": "Nemotron 3.5 ASR Streaming 0.6B",
-      "source_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-ASR-Streaming-0.6B",
       "report_slugs": [],
       "status": "web_only",
-      "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
-      "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
-      "latest_categories": [
-        "transcription"
-      ],
+      "note_en": "Earlier transcription model; the newest transcription slot moves to Nemotron 3.5 Transcribe.",
+      "note_cn": "较早的语音识别模型；语音识别类最新位置由 Nemotron 3.5 Transcribe 接替。",
+      "latest_categories": [],
       "release_date": "2026-06-04",
-      "release_evidence": "【第三轮联网复核·官方开源日】NVIDIA 官方 Hugging Face 模型卡明确 Release Date: Hugging Face 06/04/2026；关联官方 ASR 卡也称 June 4, 2026 new model released"
+      "release_evidence": "【第三轮联网复核·官方开源日】NVIDIA 官方 Hugging Face 模型卡明确 Release Date: Hugging Face 06/04/2026；关联官方 ASR 卡也称 June 4, 2026 new model released",
+      "groups": []
     },
     {
       "vendor": "nvidia",
@@ -2832,7 +2872,8 @@
       ],
       "reviewed_at": "2026-10-14",
       "release_date": "2026-08-03",
-      "release_evidence": "【联网复核·官方首发确认】Qwen 官方 2026-08-03 公告称今日发布 Qwen3.8-Max（权重后续开放）"
+      "release_evidence": "【联网复核·官方首发确认】Qwen 官方 2026-08-03 公告称今日发布 Qwen3.8-Max（权重后续开放）",
+      "latest_categories": []
     },
     {
       "vendor": "deepseek",
@@ -2855,18 +2896,19 @@
     {
       "vendor": "physical_intelligence",
       "model": "π0.7",
-      "source_url": "https://www.pi.website/blog/pi07",
+      "source_url": "https://www.pi.website/research/pi07",
       "status": "archived",
       "report_slugs": [
         "pi-0-7"
       ],
-      "note_en": "Original model-specific PDF title/version/hash verified; original passage and visually reviewed core figures are available in the unified reader. Scoped review 2026-10-14.",
-      "note_cn": "已核实专属原始 PDF 的题名、版本和校验值；统一阅读页已包含原文概要及目视复核的核心图片。局部核查：2026-10-14。",
+      "note_en": "Earlier release; the newest robotics slot moves to the 2026-11-04 reinforcement learning scaling report line.",
+      "note_cn": "较早的发布；机器人类最新位置由 2026-11-04 的强化学习扩展报告接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
+      "latest_categories": [],
+      "release_date": "2026-04-16",
+      "groups": [
         "robotics"
-      ],
-      "release_date": "2026-04-16"
+      ]
     },
     {
       "vendor": "figure",
@@ -2888,45 +2930,42 @@
       "source_url": "https://skild.ai/blogs/s1",
       "status": "web_only",
       "report_slugs": [],
-      "note_en": "Scoped review 2026-10-13: official blog index dates S1 introduction to 2026-08-18; the technical article describes it as the flagship in-context robotics model. September 23 physical self-play is a post-training result, not evidence of a separately named successor. No S1 standalone PDF verified in the checked official posts.",
-      "note_cn": "2026-10-13 局部核查：官方博客目录记录 S1 于 2026-08-18 发布，技术文章明确其旗舰及机器人上下文学习定位。9 月 23 日物理自博弈属于后训练结果，并非独立命名的新一代模型；在所查官方文章中未核实 S1 独立 PDF。",
+      "note_en": "Earlier release; the newest robotics slot moves to the 2026-12-09 self-improvement article line.",
+      "note_cn": "较早的发布；机器人类最新位置由 2026-12-09 的自我改进文章接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
-        "robotics"
-      ],
-      "release_date": "2026-08-18"
+      "latest_categories": [],
+      "release_date": "2026-08-18",
+      "groups": []
     },
     {
       "vendor": "agibot",
       "model": "GE-Act 2.0",
-      "source_url": "https://ge-act-v2.github.io/",
+      "source_url": "https://arxiv.org/abs/2609.05588",
       "status": "archived",
       "report_slugs": [
         "ge-act-2-0"
       ],
-      "note_en": "Original model-specific PDF title/version/hash verified; original passage and visually reviewed core figures are available in the unified reader. Scoped review 2026-10-14.",
-      "note_cn": "已核实专属原始 PDF 的题名、版本和校验值；统一阅读页已包含原文概要及目视复核的核心图片。局部核查：2026-10-14。",
+      "note_en": "World-action model; the newest robotics slot moves to the GO-3 Preview release.",
+      "note_cn": "世界-动作模型；机器人类最新位置由 GO-3 Preview 发布接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
-        "robotics"
-      ],
-      "release_date": "2026-09-10"
+      "latest_categories": [],
+      "release_date": "2026-09-10",
+      "groups": []
     },
     {
       "vendor": "agibot",
       "model": "GE-Sim 2.0",
-      "source_url": "https://ge-sim-v2.github.io/",
+      "source_url": "https://arxiv.org/abs/2605.27491",
       "status": "archived",
       "report_slugs": [
         "ge-sim-2-0"
       ],
-      "note_en": "Original model-specific PDF title/version/hash verified; original passage and visually reviewed core figures are available in the unified reader. Scoped review 2026-10-14.",
-      "note_cn": "已核实专属原始 PDF 的题名、版本和校验值；统一阅读页已包含原文概要及目视复核的核心图片。局部核查：2026-10-14。",
+      "note_en": "Earlier simulation report; the newest world-model slot moves to Genie Sim 3.0.",
+      "note_cn": "较早的仿真报告；世界模型类最新位置由 Genie Sim 3.0 接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
-        "world"
-      ],
-      "release_date": "2026-05-28"
+      "latest_categories": [],
+      "release_date": "2026-05-28",
+      "groups": []
     },
     {
       "vendor": "agibot",
@@ -2943,24 +2982,23 @@
         "embodied_reasoning"
       ],
       "release_date": "2026-06-15",
-      "release_evidence": "【未核实占位日期】【估计·低置信度】根据模型系列版本顺序及相关资料，暂估于 2026-06；15 日只是月份占位，所附官方项目页并不证明具体发布日期"
+      "release_evidence": "【未核实占位日期】【估计·低置信度】根据模型系列版本顺序及相关资料，暂估于 2026-06；15 日只是月份占位，所附官方项目页并不证明具体发布日期",
+      "latest_categories": []
     },
     {
       "vendor": "galaxea",
       "model": "G0.5",
-      "source_url": "https://github.com/OpenGalaxea/GalaxeaVLA",
+      "source_url": "https://www.galaxea-ai.com/en/model-g05.html",
       "status": "archived",
       "report_slugs": [
         "g0-5"
       ],
-      "note_en": "Original model-specific PDF title/version/hash verified; original passage and visually reviewed core figures are available in the unified reader. Scoped review 2026-10-14.",
-      "note_cn": "已核实专属原始 PDF 的题名、版本和校验值；统一阅读页已包含原文概要及目视复核的核心图片。局部核查：2026-10-14。",
+      "note_en": "Earlier release; the newest robotics and embodied reasoning slots move to G0.7.",
+      "note_cn": "较早的发布；机器人与具身推理类最新位置由 G0.7 接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
-        "robotics",
-        "embodied_reasoning"
-      ],
-      "release_date": "2026-06-01"
+      "latest_categories": [],
+      "release_date": "2026-06-01",
+      "groups": []
     },
     {
       "vendor": "qwen",
@@ -2977,7 +3015,8 @@
       "note_cn": "官方记录的独立任务家族，选择已归档论文的准确修订版。论文时间不充当单独核实的模型发布日；RobotNav/RobotManip 官方仓库说明暂无权重发布计划，不进行跨任务能力排序。",
       "reviewed_at": "2026-10-13",
       "release_date": "2026-05-29",
-      "release_evidence": "【联网复核·官方首次介绍】Qwen 官方博客 2026-05-29 介绍 Qwen-VLA"
+      "release_evidence": "【联网复核·官方首次介绍】Qwen 官方博客 2026-05-29 介绍 Qwen-VLA",
+      "latest_categories": []
     },
     {
       "vendor": "qwen",
@@ -3029,17 +3068,13 @@
       "report_slugs": [
         "v-jepa-2-technical-report"
       ],
-      "frontier_categories": [
-        "world",
-        "robotics"
-      ],
-      "note_en": "Official V-JEPA2 report covers the action-conditioned 2-AC world model and robot planning. Retained as an active world/action family; V-JEPA2.1 is a distinct dense encoder update, not a verified 2-AC policy successor.",
-      "note_cn": "V-JEPA2 官方报告覆盖动作条件 2-AC 世界模型和机器人规划，作为活跃世界/动作家族保留。V-JEPA2.1 是独立稠密编码器更新，不作为已核实的 2-AC 策略后继。",
+      "frontier_categories": [],
+      "note_en": "Earlier world model; the newest world-model slot moves to RoboJEPA.",
+      "note_cn": "较早的世界模型；世界模型类最新位置由 RoboJEPA 接替。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [
-        "world"
-      ],
-      "release_date": "2025-06-11"
+      "latest_categories": [],
+      "release_date": "2025-06-11",
+      "groups": []
     },
     {
       "vendor": "meta",
@@ -3055,7 +3090,8 @@
       "note_en": "Official dense video representation family; not a robot policy successor. Exact V-JEPA2.1 arXiv v3 archived; model announcement is March 16, 2026, distinct from paper first submission.",
       "note_cn": "官方稠密视频表征家族，不视为机器人策略后继。已归档 V-JEPA2.1 arXiv v3；模型公告为 2026-03-16，与论文首次提交区分。",
       "reviewed_at": "2026-10-13",
-      "release_date": "2026-03-16"
+      "release_date": "2026-03-16",
+      "latest_categories": []
     },
     {
       "vendor": "bytedance",
@@ -3092,7 +3128,8 @@
       "note_cn": "官方灵巧操作训练框架及其学习式专用策略；保留原始报告，不宣称另有发布的通用基础权重或已成为 GR-3 通用后继。论文修订不视为模型发布。",
       "reviewed_at": "2026-10-13",
       "release_date": "2025-12-02",
-      "release_evidence": "【第四轮联网复核·官方研究发布日】ByteDance Seed于2025-12-02发表官方GR-RL研究公告，文中明确称已发布GR-RL最新研究成果及针对机器人精细操控的策略模型；未承诺同日开源权重。"
+      "release_evidence": "【第四轮联网复核·官方研究发布日】ByteDance Seed于2025-12-02发表官方GR-RL研究公告，文中明确称已发布GR-RL最新研究成果及针对机器人精细操控的策略模型；未承诺同日开源权重。",
+      "latest_categories": []
     },
     {
       "vendor": "microsoft",
@@ -3110,7 +3147,8 @@
       "note_cn": "官方开放权重的 5B VLA 家族，具备专属报告和针对机器人本体的权重。Rho-alpha 触觉早期研究模型为独立官方条目，无明确谱系证据时不合并身份；首次模型公告日期未单独核实。",
       "reviewed_at": "2026-10-13",
       "release_date": "2026-09-23",
-      "release_evidence": "【第四轮联网复核·官方已有演示佐证日】微软研究博客发表于2026-09-23，明确说明并展示其Rho模型在Mobile Aloha机器人上的推理演示；该日是明确的存在与展示日期，非Rho最初发布日。"
+      "release_evidence": "【第四轮联网复核·官方已有演示佐证日】微软研究博客发表于2026-09-23，明确说明并展示其Rho模型在Mobile Aloha机器人上的推理演示；该日是明确的存在与展示日期，非Rho最初发布日。",
+      "latest_categories": []
     },
     {
       "vendor": "microsoft",
@@ -3125,7 +3163,8 @@
       "release_date": "2026-01-21",
       "note_en": "Official research-early-access VLA+ announcement with tactile inputs. Foundry availability was future-planned in this story; no Rho-alpha-specific linked report verified in reviewed sources. Rho paper is not substituted as alpha-specific report.",
       "note_cn": "官方带触觉输入的 VLA+ 研究早期访问公告。该文章中的 Foundry 可用性为后续计划；在所查来源未核实 Rho-alpha 专属报告，不以 Rho 论文代替。",
-      "reviewed_at": "2026-10-13"
+      "reviewed_at": "2026-10-13",
+      "latest_categories": []
     },
     {
       "vendor": "tencent",
@@ -3172,31 +3211,28 @@
       "status": "web_only",
       "report_slugs": [],
       "release_date": "2026-08-19",
-      "latest_categories": [
-        "robotics"
-      ],
-      "frontier_categories": [
-        "manipulation"
-      ],
+      "latest_categories": [],
+      "frontier_categories": [],
       "reviewed_at": "2026-10-14",
-      "note_en": "Official GEN-1.5 announcement and native overview verified; one-shot/few-shot model capabilities concern the evaluated short-horizon tasks. No model-specific standalone PDF verified in this article. Interactive scientific figures remain available at the official source.",
-      "note_cn": "已核实 GEN-1.5 官方公告和原文概要；单次/少样本学习能力针对所评测的短时任务。该文章中未核实专属独立 PDF，交互式科学图表可在官方来源阅读。"
+      "note_en": "Earlier release; the newest robotics slot moves to GEN-1.6.",
+      "note_cn": "较早的发布；机器人类最新位置由 GEN-1.6 接替。",
+      "groups": []
     },
     {
       "vendor": "openai",
       "model": "GPT-6 Sol / Luna (ChatGPT October)",
       "report_slugs": [
-        "gpt-6-sol-and-luna-october-2026-update"
+        "gpt-6-sol-and-luna-october-2026-update",
+        "addendum-to-gpt-6-luna-system-card-october-2026-update"
       ],
       "reviewed_at": "2026-10-14",
-      "source_url": "https://deploymentsafety.openai.com/gpt-6-october",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-sol-and-luna-october-2026-update",
       "status": "family_report",
       "release_date": "2026-10-07",
-      "note_en": "October ChatGPT release; the original system card explicitly distinguishes September API/Codex/Work versions. GPT-6.1 Sol and Astra remain distinct API/flagship branches.",
-      "note_cn": "10 月 ChatGPT 发布版；原始系统卡明确区分仍在 API/Codex/Work 使用的 9 月版本，保留独立的 GPT-6.1 Sol 和 Astra API/旗舰分支。",
-      "latest_categories": [
-        "general"
-      ]
+      "note_en": "Earlier release; the newest general slot moves to GPT-6.2. The October 29, 2026 Luna addendum is attached.",
+      "note_cn": "较早的发布；通用类最新位置由 GPT-6.2 接替。已附加 2026-10-29 的 Luna 附录。",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "anthropic",
@@ -3210,10 +3246,7 @@
       "release_date": "2026-10-07",
       "note_en": "New efficient/small branch; official October 7 system card collected. It does not replace Opus or Fable/Mythos frontier tiers.",
       "note_cn": "新的高效小模型分支，已收集 10 月 7 日官方系统卡；不替代 Opus 或 Fable/Mythos 旗舰层级。",
-      "latest_categories": [
-        "general",
-        "coding"
-      ]
+      "latest_categories": []
     },
     {
       "vendor": "google",
@@ -3222,14 +3255,13 @@
         "nano-banana-2-1-model-card"
       ],
       "reviewed_at": "2026-10-14",
-      "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1?hl=en",
+      "source_url": "https://deepmind.google/models/model-cards/nano-banana-2-1/",
       "status": "archived",
       "release_date": "2026-10-06",
-      "note_en": "Official GA image-generation/editing model gemini-nano-banana-2.1; October 6 card collected. Separate from Nano Banana 2 Lite.",
-      "note_cn": "官方正式图像生成/编辑模型 gemini-nano-banana-2.1，已收集 10 月 6 日模型卡，与 Nano Banana 2 Lite 区分。",
-      "latest_categories": [
-        "image"
-      ]
+      "note_en": "Earlier image model; the newest image slot moves to Nano Banana 3.",
+      "note_cn": "较早的图像模型；图像类最新位置由 Nano Banana 3 接替。",
+      "latest_categories": [],
+      "groups": []
     },
     {
       "vendor": "google",
@@ -3250,42 +3282,57 @@
     {
       "vendor": "meta",
       "model": "Muse Wonder / Wonder Full",
-      "report_slugs": [],
+      "report_slugs": [
+        "muse-wonder-model-card"
+      ],
       "reviewed_at": "2026-10-14",
       "source_url": "https://research.meta.ai/blog/muse-wonder",
-      "status": "web_only",
+      "status": "archived",
       "release_date": "2026-10-12",
       "frontier_categories": [
         "general",
         "coding",
         "vision"
       ],
-      "note_en": "Official October 12 most-capable family release. Wonder is available via Meta Model API/Muse Code; Full via Muse Code subscriptions. Additional safety report is explicitly promised, not currently substituted by a Spark report.",
-      "note_cn": "官方 10 月 12 日最强家族发布。Wonder 可经 Meta Model API/Muse Code 使用，Full 面向 Muse Code 订阅者；额外安全报告明确预告发布，不使用 Spark 报告替代。",
+      "note_en": "Released 2026-10-12; official model card archived.",
+      "note_cn": "2026-10-12 发布；已收录官方模型卡。",
       "latest_categories": [
         "general",
         "coding",
+        "vision"
+      ],
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
         "vision"
       ]
     },
     {
       "vendor": "mistral",
-      "model": "Mistral Large 4 (Public Preview)",
-      "report_slugs": [],
+      "model": "Mistral Large 4",
+      "report_slugs": [
+        "mistral-large-4-technical-report",
+        "mistral-large-4-1t-a52b-model-card"
+      ],
       "reviewed_at": "2026-10-14",
-      "source_url": "https://mistral.ai/news/mistral-large-4/",
-      "status": "web_only",
-      "release_date": "2026-10-06",
+      "source_url": "https://mistral.ai/news/mistral-large-4-oss/",
+      "status": "archived",
+      "release_date": "2026-10-29",
       "frontier_categories": [
         "general",
         "coding",
         "vision"
       ],
-      "note_en": "Official API Public Preview available October 6; weights promised by end of October and unavailable as of October 14. Official active-parameter counts differ across pages; no count inferred. No dedicated PDF report verified.",
-      "note_cn": "官方 API 公共预览于 10 月 6 日可用；权重预告 10 月底发布，截至 10 月 14 日尚未发布。不同官方页面的激活参数数值存在差异，不推断具体值；未核实专属 PDF 报告。",
+      "note_en": "Public preview 2026-10-06 and open weights Mistral-Large-4-1T-A52B on 2026-10-29; technical report and model card archived.",
+      "note_cn": "2026-10-06 公测预览，2026-10-29 发布开放权重 Mistral-Large-4-1T-A52B；已收录技术报告与模型卡。",
       "latest_categories": [
         "general",
         "coding",
+        "vision"
+      ],
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
         "vision"
       ]
     },
@@ -3405,21 +3452,16 @@
       "model": "1X World Model",
       "source_url": "https://www.1x.tech/discover/redwood-ai-world-model",
       "status": "archived",
-      "note_en": "June 2025 world-model report archived. A January 2026 HTML update describes a policy variant and is not treated as a new report.",
-      "note_cn": "已收录 2025 年 6 月世界模型报告。2026 年 1 月的网页更新描述策略变体，不视为新的报告。",
+      "note_en": "Earlier world model report; the newest world-model slot moves to the 2026 World Model generation.",
+      "note_cn": "较早的世界模型报告；世界模型类最新位置由 2026 年新一代世界模型接替。",
       "report_slugs": [
         "1x-world-model-technical-report"
       ],
       "release_date": "2025-06-16",
       "release_evidence": "Publisher page byline JUN 16 2025 and PDF CreationDate 2025-06-16.",
-      "frontier_categories": [
-        "world",
-        "robotics"
-      ],
-      "groups": [
-        "world",
-        "robotics"
-      ]
+      "frontier_categories": [],
+      "groups": [],
+      "latest_categories": []
     },
     {
       "vendor": "tencent",
@@ -3438,27 +3480,33 @@
       ],
       "groups": [
         "world"
-      ]
+      ],
+      "latest_categories": []
     },
     {
       "vendor": "ubtech",
       "model": "Thinker-WM",
-      "source_url": "https://thinkercosmos.ubtrobot.com/thinker-wm",
+      "source_url": "https://github.com/UBTECH-Robot/Thinker-WM",
       "status": "archived",
-      "note_en": "Original Thinker-WM report archived; unified world model with a shared multimodal backbone. Report document date 2026-09-30 differs from arXiv v1 (2026-10-13); model release date unverified.",
-      "note_cn": "已收录 Thinker-WM 原始报告；共享多模态骨干的统一世界模型。PDF 文档日期 2026-09-30 与 arXiv v1（2026-10-13）不同，模型发布日期尚未核实。",
+      "note_en": "Unified world model with a shared multimodal backbone for embodied intelligence; open-source release 2026-09-30, model card archived, report updated to arXiv v3.",
+      "note_cn": "面向具身智能、共享多模态主干的世界模型；2026-09-30 开源，已收录模型卡，报告更新至 arXiv v3。",
       "report_slugs": [
-        "thinker-wm-technical-report"
+        "thinker-wm-technical-report",
+        "thinker-wm-model-card"
       ],
-      "release_evidence": "arXiv v1 2026-10-13; PDF frontmatter date 2026-09-30. Model announcement date not verified.",
+      "release_evidence": "Scoped review 2026-12-10.",
       "frontier_categories": [
         "world",
         "embodied_reasoning"
       ],
       "groups": [
-        "world",
-        "robotics"
-      ]
+        "robotics",
+        "world"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "release_date": "2026-10-13"
     },
     {
       "vendor": "qwen",
@@ -3479,8 +3527,2051 @@
       "groups": [
         "world",
         "robotics"
+      ],
+      "latest_categories": []
+    },
+    {
+      "vendor": "anthropic",
+      "model": "Claude Fable 5.2 / Claude Mythos 5.2",
+      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "status": "archived",
+      "note_en": "Two configurations released on 2026-11-09; original system card archived.",
+      "note_cn": "2026-11-09 发布的两个配置；已收录原始系统卡。",
+      "report_slugs": [
+        "claude-fable-5-2-and-mythos-5-2-system-card"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "release_date": "2026-11-09",
+      "release_evidence": "System card dated November 9, 2026; announcement and changelog the same day.",
+      "groups": [
+        "language",
+        "vision"
       ]
+    },
+    {
+      "vendor": "anthropic",
+      "model": "Claude Sonnet 4.5",
+      "source_url": "https://claude.com/changelog/claude-sonnet-4-5-retired",
+      "status": "archived",
+      "note_en": "Retired 2026-11-30; the system card stays archived.",
+      "note_cn": "2026-11-30 停用；系统卡继续保留。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "lifecycle": "discontinued",
+      "lifecycle_source_url": "https://claude.com/changelog/claude-sonnet-4-5-retired",
+      "groups": []
+    },
+    {
+      "vendor": "anthropic",
+      "model": "Claude Opus 4.5",
+      "source_url": "https://claude.com/changelog/claude-opus-4-5-is-deprecated",
+      "status": "archived",
+      "note_en": "Deprecated 2026-11-23, retires 2027-01-22; the system card stays archived.",
+      "note_cn": "2026-11-23 弃用，2027-01-22 停用；系统卡继续保留。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "lifecycle": "deprecated",
+      "lifecycle_source_url": "https://claude.com/changelog/claude-opus-4-5-is-deprecated",
+      "groups": []
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini 4 Carbon / Hydrogen / Neon",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "status": "archived",
+      "note_en": "Gemini 4 series models released 2026-11-10, 2026-11-12 and 2026-11-18; model cards and safety and security reports archived.",
+      "note_cn": "Gemini 4 系列模型，分别于 2026-11-10、2026-11-12、2026-11-18 发布；已收录模型卡与安全报告。",
+      "report_slugs": [
+        "gemini-4-carbon-model-card",
+        "gemini-4-hydrogen-model-card",
+        "gemini-4-neon-model-card",
+        "gemini-4-carbon-safety-and-security-report",
+        "gemini-4-hydrogen-safety-and-security-report",
+        "gemini-4-neon-safety-and-security-report"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision",
+        "security"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision",
+        "security"
+      ],
+      "release_date": "2026-11-18",
+      "release_evidence": "DeepMind model-card index dates; safety reports linked from each card.",
+      "groups": [
+        "language",
+        "vision",
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Omni 1.2 Flash",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+      "status": "archived",
+      "note_en": "Model card published 2026-11-05; PDF archived.",
+      "note_cn": "模型卡发布于 2026-11-05；已收录 PDF。",
+      "report_slugs": [
+        "gemini-omni-1-2-flash-model-card"
+      ],
+      "latest_categories": [
+        "video"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-05",
+      "release_evidence": "Card page: \"Published 5 November 2026\".",
+      "groups": [
+        "video"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini 4 Audio (Live, Live Translate)",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+      "status": "archived",
+      "note_en": "Real-time audio models released 2026-12-02; model card archived.",
+      "note_cn": "实时语音模型，2026-12-02 发布；已收录模型卡。",
+      "report_slugs": [
+        "gemini-4-audio-model-card"
+      ],
+      "latest_categories": [
+        "realtime"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-02",
+      "release_evidence": "Card page: \"Published 2 December 2026\".",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Nano Banana 3",
+      "source_url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+      "status": "archived",
+      "note_en": "Image generation and editing model released 2026-12-08; model card archived.",
+      "note_cn": "图像生成与编辑模型，2026-12-08 发布；已收录模型卡。",
+      "report_slugs": [
+        "nano-banana-3-model-card"
+      ],
+      "latest_categories": [
+        "image"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-08",
+      "release_evidence": "Model-card index: \"Updated 8 December 2026\".",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Genie 4",
+      "source_url": "https://deepmind.google/models/model-cards/genie-4/",
+      "status": "archived",
+      "note_en": "World generation system released 2026-11-18; model card archived.",
+      "note_cn": "世界生成系统，2026-11-18 发布；已收录模型卡。",
+      "report_slugs": [
+        "genie-4-model-card"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "frontier_categories": [
+        "world"
+      ],
+      "release_date": "2026-11-18",
+      "release_evidence": "Card page: \"Published 18 November 2026\".",
+      "groups": [
+        "world"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini Robotics 2.5",
+      "source_url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-robotics-research/",
+      "status": "web_only",
+      "note_en": "Released 2026-11-10 with an official announcement; no model card or report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-10 随官方公告发布；截至 2026-12-10 在核查的官方来源中未找到模型卡或报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [
+        "robotics"
+      ],
+      "release_date": "2026-11-10",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "meta",
+      "model": "Muse Spark Open",
+      "source_url": "https://research.meta.ai/blog/muse-spark-open",
+      "status": "archived",
+      "note_en": "Open-weights 816B-A42B MoE model released 2026-10-15; Hugging Face model card archived as a web source and the official evaluation report archived.",
+      "note_cn": "开放权重 816B-A42B 混合专家模型，2026-10-15 发布；已收录 Hugging Face 模型卡网页来源与官方评估报告。",
+      "report_slugs": [
+        "muse-spark-open-model-card",
+        "muse-spark-open-evaluation-report"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [
+        "general"
+      ],
+      "release_date": "2026-10-15",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language"
+      ]
+    },
+    {
+      "vendor": "meta",
+      "model": "Muse Ember / Muse Ember 1.1",
+      "source_url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "status": "archived",
+      "note_en": "Released 2026-11-09 and 2026-12-08; evaluation reports archived.",
+      "note_cn": "2026-11-09 与 2026-12-08 发布；已收录评估报告。",
+      "report_slugs": [
+        "muse-ember-evaluation-report",
+        "muse-ember-1-1-evaluation-methodology"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-12-08",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "meta",
+      "model": "RoboJEPA",
+      "source_url": "https://github.com/facebookresearch/robo_jepa",
+      "status": "archived",
+      "note_en": "Robotic latent world models with released checkpoints; original technical report archived.",
+      "note_cn": "开放检查点的机器人潜在世界模型；已收录原始技术报告。",
+      "report_slugs": [
+        "robojepa"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "frontier_categories": [
+        "world",
+        "robotics"
+      ],
+      "release_date": "2026-10-07",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics",
+        "world"
+      ]
+    },
+    {
+      "vendor": "meta",
+      "model": "MobileLLM-R2",
+      "source_url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B",
+      "status": "archived",
+      "note_en": "On-device language models; checkpoints released 2026-11-30; original technical report archived.",
+      "note_cn": "端侧语言模型；检查点于 2026-11-30 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "mobilellm-r2"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "meta",
+      "model": "Autoregressive View Model",
+      "source_url": "https://arxiv.org/abs/2611.23417",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "autoregressive-view-model"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "meta",
+      "model": "Universal Brain Model",
+      "source_url": "https://github.com/facebookresearch/universal-brain",
+      "status": "archived",
+      "note_en": "Foundation model for human brain activity with released checkpoints; original technical report archived.",
+      "note_cn": "开放检查点的脑活动基础模型；已收录原始技术报告。",
+      "report_slugs": [
+        "universal-brain-model"
+      ],
+      "latest_categories": [
+        "science"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-09",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "meta",
+      "model": "GSLM2",
+      "source_url": "https://arxiv.org/abs/2611.01143",
+      "status": "archived",
+      "note_en": "Speech representation and generative spoken language model; original technical report archived.",
+      "note_cn": "语音表征与生成式口语语言模型；已收录原始技术报告。",
+      "report_slugs": [
+        "gslm2"
+      ],
+      "latest_categories": [
+        "speech"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-31",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "xai",
+      "model": "Grok Voice 3.0",
+      "source_url": "https://x.ai/news/grok-voice-3",
+      "status": "unconfirmed",
+      "note_en": "Released 2026-10-14; no model card found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-10-14 发布；截至 2026-12-10 在核查的官方来源中未找到模型卡。",
+      "report_slugs": [],
+      "latest_categories": [
+        "realtime"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-14",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "xai",
+      "model": "Grok Bot 1.0",
+      "source_url": "https://x.ai/news/grok-bot-1-0",
+      "status": "unconfirmed",
+      "note_en": "Released November 2026; no model card found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026 年 11 月发布；截至 2026-12-10 在核查的官方来源中未找到模型卡。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "groups": []
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen4-Max",
+      "source_url": "https://qwen.ai/blog/qwen4-max",
+      "status": "web_only",
+      "note_en": "Released 2026-11-16; no technical report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-16 发布；截至 2026-12-10 在核查的官方来源中未找到技术报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "general",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "vision"
+      ],
+      "release_date": "2026-11-16",
+      "release_evidence": "Official Qwen blog.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen4-Max-Preview",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-deprecation",
+      "status": "web_only",
+      "note_en": "Preview released 2026-11-11 and deprecated when Qwen4-Max became generally available.",
+      "note_cn": "预览版于 2026-11-11 发布，Qwen4-Max 正式可用后弃用。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-11",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "lifecycle": "deprecated",
+      "lifecycle_source_url": "https://www.alibabacloud.com/help/en/model-studio/model-deprecation",
+      "groups": []
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen3.8-Next",
+      "source_url": "https://arxiv.org/abs/2608.30320",
+      "status": "archived",
+      "note_en": "Architecture design report archived (catalogued as qwen3-8-flash-next).",
+      "note_cn": "已收录架构设计报告（目录中记为 qwen3-8-flash-next）。",
+      "report_slugs": [
+        "qwen3-8-flash-next"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-08-26",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen4-35B-A3B",
+      "source_url": "https://github.com/QwenLM/qwen4",
+      "status": "web_only",
+      "note_en": "Open weights released 2026-12-04; official Hugging Face model card archived as a web source, no technical report.",
+      "note_cn": "2026-12-04 发布开放权重；已收录官方 Hugging Face 模型卡网页来源，暂无技术报告。",
+      "report_slugs": [
+        "qwen4-35b-a3b-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-12-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-ASR",
+      "source_url": "https://arxiv.org/abs/2610.28711",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "qwen-audio-3-1-asr"
+      ],
+      "latest_categories": [
+        "transcription"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-20",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-TTS Plus / Next",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "status": "unconfirmed",
+      "note_en": "Speech generation models released 2026-10-21 and 2026-10-22; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "语音生成模型，2026-10-21 与 2026-10-22 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "speech"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-22",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-Realtime-Flash",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "status": "unconfirmed",
+      "note_en": "Realtime speech model released 2026-10-27; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "实时语音模型，2026-10-27 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "realtime"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-27",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Image-3.0-Pro",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "status": "unconfirmed",
+      "note_en": "Image generation model released 2026-10-15 (Qwen-Image-3.0 on 2026-07-21); no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "图像生成模型，2026-10-15 发布（Qwen-Image-3.0 于 2026-07-21 发布）；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "image"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-15",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "HappyWan / HappyWan-Prime",
+      "source_url": "https://docs.modelstudio.console.alibabacloud.com/en/models",
+      "status": "unconfirmed",
+      "note_en": "Video generation models released 2026-12-07; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "视频生成模型，2026-12-07 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "video"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-07",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "video"
+      ]
+    },
+    {
+      "vendor": "moonshot",
+      "model": "Kimi K3.1 Pro",
+      "source_url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+      "status": "web_only",
+      "note_en": "Released 2026-10-24 with a Highspeed variant; no technical report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-10-24 发布，含 Highspeed 版本；截至 2026-12-10 在核查的官方来源中未找到技术报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "general",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "release_date": "2026-10-24",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "zai",
+      "model": "GLM-5.4",
+      "source_url": "https://z.ai/blog/glm-5.4",
+      "status": "web_only",
+      "note_en": "Released 2026-11-23; no technical report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-23 发布；截至 2026-12-10 在核查的官方来源中未找到技术报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "general",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "release_date": "2026-11-23",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "zai",
+      "model": "GLM-Legal / GLM-5.3-FlashX-Legal",
+      "source_url": "https://z.ai/blog/glm-legal",
+      "status": "web_only",
+      "note_en": "Legal-domain models released 2026-10-12 and 2026-10-29; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "法律领域模型，2026-10-12 与 2026-10-29 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "zai",
+      "model": "ZR-0",
+      "source_url": "https://github.com/RUCKBReasoning/ZR-0",
+      "status": "archived",
+      "note_en": "Vision-language-action model trained with dense embodied chain-of-thought; original technical report archived.",
+      "note_cn": "以密集具身思维链训练的视觉-语言-动作模型；已收录原始技术报告。",
+      "report_slugs": [
+        "dense-embodied-chain-of-thought-vla"
+      ],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [
+        "robotics"
+      ],
+      "release_date": "2026-06-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "minimax",
+      "model": "MiniMax-M4",
+      "source_url": "https://www.minimax.io/blog/m4",
+      "status": "archived",
+      "note_en": "Released 2026-12-04; technical report archived, together with the Sparse Attention 2 and MiniMax Code reports.",
+      "note_cn": "2026-12-04 发布；已收录技术报告，以及 Sparse Attention 2 与 MiniMax Code 报告。",
+      "report_slugs": [
+        "minimax-m4-technical-report",
+        "minimax-sparse-attention-2",
+        "minimax-code-technical-report"
+      ],
+      "latest_categories": [
+        "general",
+        "coding"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding"
+      ],
+      "release_date": "2026-12-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language"
+      ]
+    },
+    {
+      "vendor": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "source_url": "https://www.minimax.io/blog/minimax-m31f",
+      "status": "web_only",
+      "note_en": "Released 2026-10-19; official Hugging Face model card archived as a web source.",
+      "note_cn": "2026-10-19 发布；已收录官方 Hugging Face 模型卡网页来源。",
+      "report_slugs": [
+        "minimax-m3-1-flash-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-19",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "minimax",
+      "model": "MiniMax-H3-Image",
+      "source_url": "https://www.minimax.io/blog/minimax-h3-image",
+      "status": "web_only",
+      "note_en": "Image model released 2026-11-11; official Hugging Face model card archived as a web source.",
+      "note_cn": "图像模型，2026-11-11 发布；已收录官方 Hugging Face 模型卡网页来源。",
+      "report_slugs": [
+        "minimax-h3-image-model-card"
+      ],
+      "latest_categories": [
+        "image"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-11",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "stepfun",
+      "model": "StepX-OPD",
+      "source_url": "https://arxiv.org/abs/2611.04386",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "stepx-opd"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-03",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "stepfun",
+      "model": "Sleep-Time Training",
+      "source_url": "https://arxiv.org/abs/2611.39784",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "sleep-time-training"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "stepfun",
+      "model": "Open-Reasoner-Zero",
+      "source_url": "https://arxiv.org/abs/2503.24290",
+      "status": "archived",
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
+      "report_slugs": [
+        "open-reasoner-zero"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-03-31",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "stepfun",
+      "model": "StepFun-Formalizer",
+      "source_url": "https://github.com/stepfun-ai/StepFun-Formalizer",
+      "status": "archived",
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
+      "report_slugs": [
+        "stepfun-formalizer"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-08-06",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "agibot",
+      "model": "GO-3 Preview",
+      "source_url": "https://www.agibot.com/news/newsroom/post-133",
+      "status": "web_only",
+      "note_en": "Genie Operator-3 preview released 2026-10-29; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "Genie Operator-3 预览版于 2026-10-29 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "agibot",
+      "model": "Genie Sim 3.0",
+      "source_url": "https://arxiv.org/abs/2601.02078",
+      "status": "archived",
+      "note_en": "Simulation platform technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的仿真平台技术报告。",
+      "report_slugs": [
+        "genie-sim-3-0"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-01-05",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "world"
+      ]
+    },
+    {
+      "vendor": "agibot",
+      "model": "Rollback",
+      "source_url": "https://arxiv.org/abs/2610.36068",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "rollback"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-26",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "agibot",
+      "model": "Learning from Fleet Experience",
+      "source_url": "https://arxiv.org/abs/2610.25736",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "learning-from-fleet-experience"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-19",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "agibot",
+      "model": "Genie Sim Benchmark",
+      "source_url": "https://arxiv.org/abs/2611.15020",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "genie-sim-benchmark"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-11",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "agibot",
+      "model": "Act2Goal",
+      "source_url": "https://arxiv.org/abs/2512.23541",
+      "status": "archived",
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
+      "report_slugs": [
+        "act2goal"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-12-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "agibot",
+      "model": "Learning While Deploying",
+      "source_url": "https://arxiv.org/abs/2605.00416",
+      "status": "archived",
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
+      "report_slugs": [
+        "learning-while-deploying"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-05-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "agibot",
+      "model": "WholeBodyVLA",
+      "source_url": "https://arxiv.org/abs/2512.11047",
+      "status": "archived",
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
+      "report_slugs": [
+        "wholebodyvla"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-12-11",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy4 / Hy4 Flash",
+      "source_url": "https://www.tencent.com/tencent-launches-hy4-joining-the-frontier-ranks-of-the-worlds-leading-large-models.html",
+      "status": "archived",
+      "note_en": "Released 2026-11-04; the system card is registered from the official site (download to be retried from the archive network).",
+      "note_cn": "2026-11-04 发布；系统卡已按官方站点登记（归档网络下的下载待重试）。",
+      "report_slugs": [
+        "hy4-system-card"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "release_date": "2026-11-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy3D 3.6",
+      "source_url": "https://cloud.tencent.com/act/pro/hy3d-3.6",
+      "status": "unconfirmed",
+      "note_en": "Released 2026-11-27 with PolyGen 3.0; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-27 发布，同日发布 PolyGen 3.0；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "3d"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-27",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy-MT3",
+      "source_url": "https://arxiv.org/abs/2611.27673",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "hy-mt3"
+      ],
+      "latest_categories": [
+        "translation"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-20",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language"
+      ]
+    },
+    {
+      "vendor": "tencent",
+      "model": "Hy-Embodied-Apexio-1.0",
+      "source_url": "https://arxiv.org/abs/2612.13810",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "hy-embodied-apexio-1-0"
+      ],
+      "latest_categories": [
+        "embodied_reasoning"
+      ],
+      "frontier_categories": [
+        "embodied_reasoning"
+      ],
+      "release_date": "2026-12-08",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "tencent",
+      "model": "HunyuanWorld / WorldMirror",
+      "source_url": "https://github.com/Tencent-Hunyuan/HunyuanWorld",
+      "status": "archived",
+      "note_en": "Original technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的原始技术报告。",
+      "report_slugs": [
+        "worldmirror"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-10-12",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "tencent",
+      "model": "Voyager",
+      "source_url": "https://github.com/Tencent-Hunyuan/Voyager",
+      "status": "archived",
+      "note_en": "Original technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的原始技术报告。",
+      "report_slugs": [
+        "voyager"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-06-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "tencent",
+      "model": "HY-Motion 1.0",
+      "source_url": "https://arxiv.org/abs/2512.23464",
+      "status": "archived",
+      "note_en": "Original technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的原始技术报告。",
+      "report_slugs": [
+        "hy-motion-1-0"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-12-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "mistral",
+      "model": "Timestral",
+      "source_url": "https://mistral.ai/news/timestral/",
+      "status": "archived",
+      "note_en": "Time-series foundation models released 2026-10-15; technical report and model card archived.",
+      "note_cn": "时间序列基础模型，2026-10-15 发布；已收录技术报告与模型卡。",
+      "report_slugs": [
+        "timestral",
+        "timestral-209m-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-15",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "mistral",
+      "model": "Crashtral",
+      "source_url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "status": "archived",
+      "note_en": "Vehicle crash simulation foundation model released 2026-12-03; original technical report archived.",
+      "note_cn": "整车碰撞仿真基础模型，2026-12-03 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "crashtral"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-12-03",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "mistral",
+      "model": "Voxtral Transcribe 3",
+      "source_url": "https://mistral.ai/news/voxtral-3/",
+      "status": "web_only",
+      "note_en": "Released with the Voxtral 3 family on 2026-10-20; official technical deep-dive archived as a web source.",
+      "note_cn": "2026-10-20 随 Voxtral 3 系列发布；已收录官方技术解读网页来源。",
+      "report_slugs": [
+        "voxtral-transcribe-3"
+      ],
+      "latest_categories": [
+        "transcription"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-20",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "mistral",
+      "model": "Mistral Multimodal Embed",
+      "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "status": "web_only",
+      "note_en": "Released 2026-11-30; official Hugging Face model card archived as a web source.",
+      "note_cn": "2026-11-30 发布；已收录官方 Hugging Face 模型卡网页来源。",
+      "report_slugs": [
+        "mistral-multimodal-embed-1b-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-30",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "mistral",
+      "model": "Mistral OCR 4.0",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-09-29-ocr-4-0",
+      "status": "unconfirmed",
+      "note_en": "Discontinued per the official release notes.",
+      "note_cn": "官方发布说明列为已停用。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "lifecycle": "discontinued",
+      "lifecycle_source_url": "https://docs.mistral.ai/resources/release-notes/2026-09-29-ocr-4-0",
+      "groups": []
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seedream 5.5",
+      "source_url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+      "status": "web_only",
+      "note_en": "Released 2026-11-09; official introduction archived as a web source.",
+      "note_cn": "2026-11-09 发布；已收录官方介绍网页来源。",
+      "report_slugs": [
+        "seedream-5-5"
+      ],
+      "latest_categories": [
+        "image"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-09",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Seed Audio 1.5",
+      "source_url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+      "status": "web_only",
+      "note_en": "Released 2026-11-30; official introduction archived as a web source.",
+      "note_cn": "2026-11-30 发布；已收录官方介绍网页来源。",
+      "report_slugs": [
+        "seed-audio-1-5"
+      ],
+      "latest_categories": [
+        "speech"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-30",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "bytedance",
+      "model": "Recycler",
+      "source_url": "https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling",
+      "status": "archived",
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。",
+      "report_slugs": [
+        "recycler"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-25",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "bytedance",
+      "model": "WMPO",
+      "source_url": "https://arxiv.org/abs/2511.09515",
+      "status": "archived",
+      "note_en": "Original technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的原始技术报告。",
+      "report_slugs": [
+        "wmpo"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-11-12",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "deepseek",
+      "model": "DeepSeek-V3",
+      "source_url": "https://github.com/deepseek-ai/DeepSeek-V3",
+      "status": "archived",
+      "note_en": "The Insights into DeepSeek-V3 scaling report is attached to this model.",
+      "note_cn": "已为该模型附加 DeepSeek-V3 扩展反思报告。",
+      "report_slugs": [
+        "insights-into-deepseek-v3"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "groups": []
+    },
+    {
+      "vendor": "cohere",
+      "model": "Cohere Transcribe 2 / Transcribe 2 Nano",
+      "source_url": "https://cohere.com/blog/transcribe-2",
+      "status": "archived",
+      "note_en": "Speech recognition models with word-level timestamps in 14 languages, released 2026-12-07; technical report and model cards archived.",
+      "note_cn": "支持 14 种语言词级时间戳的语音识别模型，2026-12-07 发布；已收录技术报告与模型卡。",
+      "report_slugs": [
+        "cohere-transcribe-2-0-technical-report",
+        "cohere-transcribe-2-0-model-card",
+        "cohere-transcribe-2-0-nano-model-card"
+      ],
+      "latest_categories": [
+        "transcription"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-07",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "cohere",
+      "model": "Rerank 5 (pro / fast)",
+      "source_url": "https://docs.cohere.com/v2/changelog/rerank-v5",
+      "status": "unconfirmed",
+      "note_en": "Released 2026-10-21; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-10-21 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "reranking"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-21",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "retrieval"
+      ]
+    },
+    {
+      "vendor": "cohere",
+      "model": "Tiny Aya L2-Thinker",
+      "source_url": "https://huggingface.co/CohereLabs/tiny-aya-l2-thinker",
+      "status": "archived",
+      "note_en": "Multilingual reasoning model introduced in the Building Multilingual Bridges report; original technical report archived.",
+      "note_cn": "在 Building Multilingual Bridges 报告中介绍的多语言推理模型；已收录原始技术报告。",
+      "report_slugs": [
+        "building-multilingual-bridges"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-09-09",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "amazon",
+      "model": "Amazon Ergo 1.0",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo",
+      "status": "archived",
+      "note_en": "Released 2026-12-01; AWS AI Service Card and Bedrock model card archived.",
+      "note_cn": "2026-12-01 发布；已收录 AWS AI 服务卡与 Bedrock 模型卡。",
+      "report_slugs": [
+        "amazon-ergo-service-card",
+        "amazon-ergo-1-0-model-card"
+      ],
+      "latest_categories": [
+        "general",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "vision"
+      ],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "amazon",
+      "model": "Amazon Nova 2 Lite / Pro Preview",
+      "source_url": "https://aws.amazon.com/ai/generative-ai/nova/",
+      "status": "family_report",
+      "note_en": "Preview models; the newest general slot moves to Amazon Ergo 1.0.",
+      "note_cn": "预览版模型；通用类最新位置由 Amazon Ergo 1.0 接替。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "groups": []
+    },
+    {
+      "vendor": "amazon",
+      "model": "Amazon Nova 2.5 Sonic",
+      "source_url": "https://aws.amazon.com/bedrock/nova/",
+      "status": "web_only",
+      "note_en": "Released 2026-10-05; service card archived and the Bedrock model card registered as a web source.",
+      "note_cn": "2026-10-05 发布；已收录服务卡，并登记 Bedrock 模型卡网页来源。",
+      "report_slugs": [
+        "amazon-nova-2-5-sonic-service-card",
+        "amazon-nova-2-5-sonic-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-05",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI Base 2",
+      "source_url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "status": "archived",
+      "note_en": "Frontier pre-training model announced 2026-10-15; the Frontier Pre-training at Microsoft AI report is archived.",
+      "note_cn": "2026-10-15 公告的前沿预训练模型；已收录 Frontier Pre-training at Microsoft AI 报告。",
+      "report_slugs": [
+        "frontier-pre-training-at-microsoft-ai"
+      ],
+      "latest_categories": [
+        "general"
+      ],
+      "frontier_categories": [
+        "general"
+      ],
+      "release_date": "2026-10-15",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language"
+      ]
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI Code 2 / MAI Code 2 Flash",
+      "source_url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+      "status": "archived",
+      "note_en": "Released at Microsoft Ignite 2026 on 2026-11-17; model card archived.",
+      "note_cn": "2026-11-17 在 Microsoft Ignite 2026 发布；已收录模型卡。",
+      "report_slugs": [
+        "mai-code-2-and-mai-code-2-flash-model-card"
+      ],
+      "latest_categories": [
+        "coding"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language"
+      ]
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI-Image-2.7 / 2.7-Flash",
+      "source_url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+      "status": "archived",
+      "note_en": "Released 2026-11-17; model card archived.",
+      "note_cn": "2026-11-17 发布；已收录模型卡。",
+      "report_slugs": [
+        "mai-image-2-7-model-card"
+      ],
+      "latest_categories": [
+        "image"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI-Transcribe-2.5",
+      "source_url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "status": "archived",
+      "note_en": "Released 2026-12-01; model card archived.",
+      "note_cn": "2026-12-01 发布；已收录模型卡。",
+      "report_slugs": [
+        "mai-transcribe-2-5-model-card"
+      ],
+      "latest_categories": [
+        "transcription"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI Cyber 2 Flash",
+      "source_url": "https://microsoft.ai/news/introducing-mai-cyber-2-flash",
+      "status": "unconfirmed",
+      "note_en": "Released 2026-11-17; no model card found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-17 发布；截至 2026-12-10 在核查的官方来源中未找到模型卡。",
+      "report_slugs": [],
+      "latest_categories": [
+        "security"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI-Cyber-1.1-Flash ORA",
+      "source_url": "https://microsoft.ai/news/",
+      "status": "archived",
+      "note_en": "Open Restricted Access cybersecurity model released 2026-10-27; model card archived.",
+      "note_cn": "开放受限访问的网络安全模型，2026-10-27 发布；已收录模型卡。",
+      "report_slugs": [
+        "mai-cyber-1-1-flash-ora-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-27",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "microsoft",
+      "model": "MAI Realtime 1",
+      "source_url": "https://microsoft.ai/models/mai-realtime-1/",
+      "status": "unconfirmed",
+      "note_en": "Released 2026-11-17; no model card found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-17 发布；截至 2026-12-10 在核查的官方来源中未找到模型卡。",
+      "report_slugs": [],
+      "latest_categories": [
+        "realtime"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "microsoft",
+      "model": "Microsoft Decision 1.1",
+      "source_url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+      "status": "unconfirmed",
+      "note_en": "Released 2026-11-17; no model card found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-11-17 发布；截至 2026-12-10 在核查的官方来源中未找到模型卡。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-17",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "microsoft",
+      "model": "Phi-Ground",
+      "source_url": "https://microsoft.github.io/Phi-Ground/",
+      "status": "archived",
+      "note_en": "GUI grounding tech report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的 GUI 定位技术报告。",
+      "report_slugs": [
+        "phi-ground"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-07-31",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "microsoft",
+      "model": "Phi 4 family",
+      "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/models",
+      "status": "archived",
+      "note_en": "Phi-4, Phi-4-mini-instruct, Phi-4-mini-reasoning, Phi-4-multimodal-instruct and Phi-4-reasoning are deprecated on Azure AI Foundry; the reports stay archived.",
+      "note_cn": "Phi-4、Phi-4-mini-instruct、Phi-4-mini-reasoning、Phi-4-multimodal-instruct 与 Phi-4-reasoning 已在 Azure AI Foundry 弃用；报告继续保留。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "lifecycle": "deprecated",
+      "lifecycle_source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/models",
+      "groups": []
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron 3.5 Super / Super VL",
+      "source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super/",
+      "status": "archived",
+      "note_en": "Open mixture-of-experts hybrid Mamba-Transformer models for agentic AI; technical report and the Super VL model card archived.",
+      "note_cn": "面向智能体 AI 的开放混合专家 Mamba-Transformer 模型；已收录技术报告与 Super VL 模型卡。",
+      "report_slugs": [
+        "nemotron-3-5-super-and-lightning",
+        "nemotron-3-5-super-vl-120b-model-card"
+      ],
+      "latest_categories": [
+        "general",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "release_date": "2026-10-15",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron Labs 3 Competitive Coding 550B-A5B",
+      "source_url": "https://arxiv.org/abs/2609.19549",
+      "status": "archived",
+      "note_en": "Earlier coding model; the newest coding slot moves to Nemotron 3.5 Super.",
+      "note_cn": "较早的编程模型；编程类最新位置由 Nemotron 3.5 Super 接替。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "groups": []
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron 3.5 Bolt E4B 4GB",
+      "source_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/",
+      "status": "archived",
+      "note_en": "Small language model for fast conversational agents, released 2026-10-23; original technical report archived.",
+      "note_cn": "面向快速对话智能体的小语言模型，2026-10-23 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "nemotron-3-5-bolt-e4b-4gb"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-23",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron-Labs-Sigma",
+      "source_url": "https://research.nvidia.com/labs/genair/sigma/",
+      "status": "archived",
+      "note_en": "Continuous diffusion language models released 2026-10-02; original technical report archived.",
+      "note_cn": "连续扩散语言模型，2026-10-02 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "large-language-continuous-diffusion-models"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-02",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron 3.5 Transcribe 30B-A4B",
+      "source_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/",
+      "status": "web_only",
+      "note_en": "Released 2026-10-28; official Hugging Face model card archived as a web source.",
+      "note_cn": "2026-10-28 发布；已收录官方 Hugging Face 模型卡网页来源。",
+      "report_slugs": [
+        "nemotron-3-5-transcribe-30b-model-card"
+      ],
+      "latest_categories": [
+        "transcription"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-28",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Cosmos3-Nano-Sim",
+      "source_url": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
+      "status": "archived",
+      "note_en": "Interactive world simulation models for physical AI, released 2026-11-04; original technical report archived.",
+      "note_cn": "面向物理 AI 的交互式世界仿真模型，2026-11-04 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "interactive-world-simulation-with-cosmos"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "frontier_categories": [
+        "world"
+      ],
+      "release_date": "2026-11-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "world"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "model": "GR00T 2",
+      "source_url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "status": "archived",
+      "note_en": "Robot foundation models released 2026-11-09; white paper archived.",
+      "note_cn": "机器人基础模型，2026-11-09 发布；已收录白皮书。",
+      "report_slugs": [
+        "gr00t-2"
+      ],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [
+        "robotics"
+      ],
+      "release_date": "2026-11-09",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Alpamayo 2 Edge for Robotics",
+      "source_url": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+      "status": "web_only",
+      "note_en": "Vision-language-action navigation model released 2026-12-01; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "视觉-语言-动作导航模型，2026-12-01 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "navigation"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "physical_intelligence",
+      "model": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+      "source_url": "https://arxiv.org/abs/2611.06905",
+      "status": "archived",
+      "note_en": "Physical Intelligence technical report on scaling generalist policy improvement with reinforcement learning; original report archived.",
+      "note_cn": "Physical Intelligence 关于以强化学习扩展通用策略改进的技术报告；已收录原始报告。",
+      "report_slugs": [
+        "rl-scaling-generalist-robot-policy-improvement"
+      ],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [
+        "robotics"
+      ],
+      "release_date": "2026-11-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "physical_intelligence",
+      "model": "Pi API (beta)",
+      "source_url": "https://www.pi.website/blog/api-beta",
+      "status": "web_only",
+      "note_en": "API beta opened 2026-10-13 for the latest π models; the publisher does not disclose the model version.",
+      "note_cn": "2026-10-13 开放最新 π 模型的 API 测试版；厂商未公开模型版本。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-13",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "galaxea",
+      "model": "G0.7",
+      "source_url": "https://www.galaxea-ai.com/en/model-g07.html",
+      "status": "archived",
+      "note_en": "Fast world action model with long context, released 2026-11-24; original technical report archived.",
+      "note_cn": "长上下文的快速世界-动作模型，2026-11-24 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "g0-7"
+      ],
+      "latest_categories": [
+        "robotics",
+        "embodied_reasoning"
+      ],
+      "frontier_categories": [
+        "robotics",
+        "embodied_reasoning"
+      ],
+      "release_date": "2026-11-24",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "skild",
+      "model": "Self-Improvement in the Physical World",
+      "source_url": "https://skild.ai/blogs/self-improvement-physical-world",
+      "status": "web_only",
+      "note_en": "Technical article published 2026-12-09; archived as a web source.",
+      "note_cn": "2026-12-09 发布的技术文章；已收录网页来源。",
+      "report_slugs": [
+        "self-improvement-in-the-physical-world"
+      ],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-12-09",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "skild",
+      "model": "FlowDPG",
+      "source_url": "https://arxiv.org/abs/2606.22303",
+      "status": "archived",
+      "note_en": "Technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的技术报告。",
+      "report_slugs": [
+        "flowdpg"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-06-21",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "skild",
+      "model": "LocoFormer",
+      "source_url": "https://arxiv.org/abs/2509.23745",
+      "status": "archived",
+      "note_en": "Technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的技术报告。",
+      "report_slugs": [
+        "locoformer"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2025-09-28",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "generalist",
+      "model": "GEN-1.6",
+      "source_url": "https://generalistai.com/blog/gen-1.6",
+      "status": "web_only",
+      "note_en": "Released 2026-12-08; no report found at the official sources checked on 2026-12-10.",
+      "note_cn": "2026-12-08 发布；截至 2026-12-10 在核查的官方来源中未找到报告。",
+      "report_slugs": [],
+      "latest_categories": [
+        "robotics"
+      ],
+      "frontier_categories": [
+        "manipulation"
+      ],
+      "release_date": "2026-12-08",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6.2 Astra / Sol / GPT-6.2 in ChatGPT",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "status": "archived",
+      "note_en": "GPT-6.2 Astra and Sol released 2026-11-17 and the chat-optimized GPT-6.2 (November 23) on 2026-11-23; system cards archived.",
+      "note_cn": "GPT-6.2 Astra 与 Sol 于 2026-11-17 发布，对话优化的 GPT-6.2（11 月 23 日）于 2026-11-23 发布；已收录系统卡。",
+      "report_slugs": [
+        "gpt-6-2-astra-and-sol-system-card",
+        "gpt-6-2-in-chatgpt-system-card"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision"
+      ],
+      "release_date": "2026-11-23",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6.1 Terra",
+      "source_url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+      "status": "archived",
+      "note_en": "Released 2026-10-26; addendum to the GPT-6 Astra system card archived.",
+      "note_cn": "2026-10-26 发布；已收录 GPT-6 Astra 系统卡附录。",
+      "report_slugs": [
+        "addendum-to-gpt-6-astra-system-card-gpt-6-1-terra"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-10-26",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-Rosalind-6",
+      "source_url": "https://deploymentsafety.openai.com/gpt-rosalind-6",
+      "status": "archived",
+      "note_en": "Released 2026-10-30; system card addendum archived.",
+      "note_cn": "2026-10-30 发布；已收录系统卡附录。",
+      "report_slugs": [
+        "gpt-rosalind-6-system-card-addendum"
+      ],
+      "latest_categories": [
+        "science"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-30",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare",
+      "source_url": "https://openai.com/index/introducing-images-2-6/",
+      "status": "archived",
+      "note_en": "Released 2026-11-04; system card archived.",
+      "note_cn": "2026-11-04 发布；已收录系统卡。",
+      "report_slugs": [
+        "chatgpt-images-2-6-system-card"
+      ],
+      "latest_categories": [
+        "image"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "image"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6 Cyber",
+      "source_url": "https://openai.com/index/introducing-gpt-6-cyber/",
+      "status": "archived",
+      "note_en": "Cybersecurity model released 2026-11-05; system card archived.",
+      "note_cn": "网络安全模型，2026-11-05 发布；已收录系统卡。",
+      "report_slugs": [
+        "gpt-6-cyber-system-card"
+      ],
+      "latest_categories": [
+        "security"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-11-05",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-Live-1.1 / GPT-Live-1.1 Quip",
+      "source_url": "https://deploymentsafety.openai.com/gpt-live-1-1",
+      "status": "archived",
+      "note_en": "Real-time speech models released 2026-10-15; system card archived.",
+      "note_cn": "实时语音模型，2026-10-15 发布；已收录系统卡。",
+      "report_slugs": [
+        "gpt-live-1-1-system-card"
+      ],
+      "latest_categories": [
+        "realtime"
+      ],
+      "frontier_categories": [],
+      "release_date": "2026-10-15",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "OpenAI CSAM Image Classifier",
+      "source_url": "https://deploymentsafety.openai.com/csam-image-classifier",
+      "status": "archived",
+      "note_en": "Safety classifier with a model card published 2026-11-16.",
+      "note_cn": "安全分类器，2026-11-16 发布模型卡。",
+      "report_slugs": [
+        "csam-image-classifier-model-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-16",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "openai",
+      "model": "Dots (ChatGPT Plus)",
+      "source_url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
+      "status": "archived",
+      "note_en": "Dots expanded to ChatGPT Plus on 2026-12-01 with a system card.",
+      "note_cn": "Dots 于 2026-12-01 扩展到 ChatGPT Plus，并发布系统卡。",
+      "report_slugs": [
+        "expanding-dots-to-chatgpt-plus-system-card"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "openai",
+      "model": "LifeVal",
+      "source_url": "https://openai.com/index/lifeval/",
+      "status": "archived",
+      "note_en": "Benchmark report released 2026-11-03; original PDF archived.",
+      "note_cn": "基准报告，2026-11-03 发布；已收录原始 PDF。",
+      "report_slugs": [
+        "lifeval-technical-report"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-03",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6 protein design",
+      "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "status": "archived",
+      "note_en": "Report on intrinsic protein-design capabilities of GPT-6 models, released 2026-11-24; companion PDF archived.",
+      "note_cn": "关于 GPT-6 模型蛋白质设计能力的报告，2026-11-24 发布；已收录配套 PDF。",
+      "report_slugs": [
+        "gpt-6-protein-design-technical-report"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-24",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "openai",
+      "model": "textGrain",
+      "source_url": "https://openai.com/index/eu-text-provenance/",
+      "status": "archived",
+      "note_en": "Watermarking report with the EU text provenance approach, released 2026-12-08; original PDF archived.",
+      "note_cn": "水印与欧盟文本来源规则报告，2026-12-08 发布；已收录原始 PDF。",
+      "report_slugs": [
+        "textgrain-technical-report"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-12-08",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-5.6 Sol / Terra",
+      "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "status": "archived",
+      "note_en": "Targeted retirement on 2026-12-23 for GPT-5.6 Sol in Chat and for GPT-5.6 Sol and Terra in ChatGPT Work and Codex, announced in the model release notes; GPT-5.6 Luna remains.",
+      "note_cn": "模型发布说明公告：Chat 中的 GPT-5.6 Sol 以及 ChatGPT Work 与 Codex 中的 GPT-5.6 Sol、Terra 计划于 2026-12-23 停用；GPT-5.6 Luna 保留。",
+      "report_slugs": [],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "lifecycle": "deprecated",
+      "lifecycle_source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "groups": []
+    },
+    {
+      "vendor": "ubtech",
+      "model": "Thinker-4B",
+      "source_url": "https://github.com/UBTECH-Robot/Thinker",
+      "status": "archived",
+      "note_en": "Vision-language foundation model for embodied intelligence, released 2026-01-28; technical report and model card archived.",
+      "note_cn": "面向具身智能的视觉-语言基础模型，2026-01-28 发布；已收录技术报告与模型卡。",
+      "report_slugs": [
+        "thinker",
+        "thinker-4b-model-card"
+      ],
+      "latest_categories": [
+        "vision"
+      ],
+      "frontier_categories": [
+        "vision"
+      ],
+      "release_date": "2026-01-28",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "vision"
+      ]
+    },
+    {
+      "vendor": "toyota_research_institute",
+      "model": "Foundry-VLA-1.7B (VLA Foundry)",
+      "source_url": "https://huggingface.co/collections/TRI-ML/vla-foundry",
+      "status": "archived",
+      "note_en": "VLA Foundry framework and checkpoints released 2026-04; original technical report archived.",
+      "note_cn": "VLA Foundry 框架与检查点于 2026-04 发布；已收录原始技术报告。",
+      "report_slugs": [
+        "vla-foundry"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [
+        "robotics"
+      ],
+      "release_date": "2026-04-21",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ]
+    },
+    {
+      "vendor": "1x",
+      "model": "1XWM (2026 World Model)",
+      "source_url": "https://www.1x.tech/discover/world-model-self-learning",
+      "status": "web_only",
+      "note_en": "New world model generation learning from video to action, described in the official 2026-01-12 article archived as a web source; no PDF.",
+      "note_cn": "从视频到动作学习的新一代世界模型，见 2026-01-12 官方文章（已收录网页来源）；无 PDF。",
+      "report_slugs": [
+        "1x-world-model-from-video-to-action"
+      ],
+      "latest_categories": [
+        "world"
+      ],
+      "frontier_categories": [
+        "world",
+        "robotics"
+      ],
+      "release_date": "2026-01-12",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics",
+        "world"
+      ]
+    },
+    {
+      "vendor": "1x",
+      "model": "Reusing Locomotion Training Recipes Across Humanoids",
+      "source_url": "https://arxiv.org/abs/2611.18003",
+      "status": "archived",
+      "note_en": "Technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的技术报告。",
+      "report_slugs": [
+        "reusing-locomotion-training-recipes"
+      ],
+      "latest_categories": [],
+      "frontier_categories": [],
+      "release_date": "2026-11-13",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": []
     }
   ],
-  "updated_at": "2026-10-14"
+  "updated_at": "2026-12-10"
 }

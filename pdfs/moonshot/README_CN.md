@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 10 |
+| [技术报告](technical-reports/README_CN.md) | 11 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -24,6 +24,7 @@
 | 2025-04-15 | [Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning](https://github.com/MoonshotAI/Kimina-Prover-Preview) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimina-Prover-Preview) |
 | 2025-04-10 | [Kimi-VL Technical Report](https://github.com/MoonshotAI/Kimi-VL) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimi-VL) |
 | 2025-02-24 | [Muon is Scalable for LLM Training](https://github.com/MoonshotAI/Moonlight) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Moonlight) |
+| 2025-02-18 | [MoBA: Mixture of Block Attention for Long-Context LLMs](https://arxiv.org/abs/2502.13189) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2502.13189) |
 | 2025-01-22 | [Kimi k1.5: Scaling Reinforcement Learning with LLMs](https://github.com/MoonshotAI/Kimi-k1.5) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimi-k1.5) |
 | 未确认 | [Kimi K3 Technical Report](https://github.com/MoonshotAI/Kimi-K3) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://github.com/MoonshotAI/Kimi-K3) |
 

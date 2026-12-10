@@ -2,10 +2,14 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **8 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **12 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-01 | [MAI-Transcribe-2.5 Model Card](https://microsoft.ai/news/mai-transcribe-2-5/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/mai-transcribe-2-5/) |
+| 2026-11-17 | [MAI-Image-2.7 Model Card](https://microsoft.ai/news/introducing-mai-image-2-7/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/introducing-mai-image-2-7/) |
+| 2026-11-17 | [MAI Code 2 and MAI Code 2 Flash Model Card](https://microsoft.ai/news/microsoft-ignite-2026/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/microsoft-ignite-2026/) |
+| 2026-10-27 | [MAI-Cyber-1.1-Flash ORA Model Card](https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/pdf/MAI-Cyber-1.1-Flash-ORA-Model-Card.pdf) |
 | 未确认 | [MAI-Voice-2.1-Flash Model Card](https://microsoft.ai/news/our-first-streaming-transcription-model/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/our-first-streaming-transcription-model/) |
 | 未确认 | [MAI-Voice-2.1 Model Card](https://microsoft.ai/news/our-first-streaming-transcription-model/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/news/our-first-streaming-transcription-model/) |
 | 未确认 | [MAI-Voice-2 Model Card](https://microsoft.ai/models/mai-voice-2/) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://microsoft.ai/models/mai-voice-2/) |

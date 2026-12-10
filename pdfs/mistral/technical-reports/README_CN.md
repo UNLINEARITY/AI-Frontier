@@ -2,10 +2,14 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **11 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **14 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.04257) |
+| 2026-12-01 | Voxtral Transcribe 3: Under the hood.（待补齐） | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
+| 2026-11 | [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/mistral-large-4-oss/) |
+| 2026-10-27 | [Timestral](https://arxiv.org/abs/2610.37585) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.37585) |
 | 2026-07-28 | [Shieldstral](https://arxiv.org/abs/2607.25857) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2607.25857) |
 | 2026-07-22 | [Robostral Navigate](https://arxiv.org/abs/2607.20785) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2607.20785) |
 | 2026-07-02 | [Leanstral](https://mistral.ai/news/leanstral-1-5/) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/leanstral-1-5/) |

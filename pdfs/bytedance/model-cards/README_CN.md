@@ -6,6 +6,8 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-11-30 | Introducing Seed Audio 1.5: Audio Creation for Professional Production（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
+| 2026-11-09 | More Realistic Images, More Stable Editing Across 100 Rounds \| Introducing Seedream 5.5（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5) |
 | 2025-12-17 | [Seed1.8 Model Card: Towards Generalized Real-World Agency](https://seed.bytedance.com/en/seed_model_portfolio) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://seed.bytedance.com/en/seed_model_portfolio) |
 | 2025-12-15 | [Seedance 1.5 pro: A Native Audio-Visual Joint Generation Foundation Model](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) |
 | 未确认 | [Seed2.1 Model Card: Agentic Intelligence for Productivity](https://seed.bytedance.com/en/seed_model_portfolio) | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://seed.bytedance.com/en/seed_model_portfolio) |
