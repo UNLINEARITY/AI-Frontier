@@ -126,6 +126,8 @@ def export_document(root, row, record=None, overwrite=False):
     folder = root / 'reader-content' / vendor / slug
     workspace = root / 'ocr' / Path(row['local_path']).relative_to('pdfs').with_suffix('')
     source = workspace / (Path(row['local_path']).stem + '.md')
+    if record is None or record.get('ocr_sha256') is None:
+        raise ValueError(f'No OCR-derived reader for {report_id}: its full text comes from another source')
     if not source.is_file() or checksum(source) != record['ocr_sha256']:
         raise ValueError(f'OCR source missing or stale: {report_id}')
     text = source.read_text(encoding='utf-8-sig')
@@ -160,6 +162,8 @@ def prepare(root, vendors=(), slugs=(), overwrite=False):
         if vendors and row['vendor'] not in vendors or slugs and slug not in slugs:
             continue
         report_id = f'{row["vendor"]}:{slug}'
+        if (old.get(report_id) or {}).get('origin') == 'arxiv':
+            continue   # built from the LaTeX submission by arxiv_fulltext.py, never from OCR
         target = root / 'reader-content' / row['vendor'] / slug / 'fulltext.md'
         if target.is_file() and not overwrite:
             skipped += 1

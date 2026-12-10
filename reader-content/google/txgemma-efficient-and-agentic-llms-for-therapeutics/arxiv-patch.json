@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\centerline\\{\\s*(\\\\begin\\{tabular\\}.*?\\\\end\\{tabular\\})\\s*\\}",
+      "replace": "\\1",
+      "flags": "s"
+    }
+  ]
+}

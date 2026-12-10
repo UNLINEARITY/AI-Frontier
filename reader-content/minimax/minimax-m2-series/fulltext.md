@@ -1,685 +1,691 @@
 ---
 id: minimax:minimax-m2-series
 title: The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence
-source_url: https://arxiv.org/abs/2605.26494
+source_url: https://arxiv.org/abs/2605.26494v2
 source_sha256: 866e92e58242b520f25a8a19107e5c54d73d9effcf9e11e02c6b651782dc6b08
-ocr_sha256: 744d931d5d3972871dfdfb7bdbd153b1baf0860a8d1ffca756e128c8e1d75a61
+arxiv_id: 2605.26494
+arxiv_version: v2
+arxiv_eprint_sha256: 045d8a756f21f4f7cbc5e87d6b269dd9fd0899cc7344e4d962b4a18f7bba8cb6
+arxiv_main_tex: main.tex
 ---
-
-![](images/38216aea899f78ac9fc33dd636af09108ea8944cc583465d09261d587e93679e.webp)  
-Figure 1 | Performance of MiniMax-M2.7 versus closed-weight frontier baselines across agentic coding, agentic cowork, and reasoning & knowledge benchmarks. With only \~10 B activated parameters, MiniMax-M2.7 remains competitive with substantially larger and more compute-intensive systems.
-
 # The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence
 
-MiniMax $^{1}$
+MiniMax[^1]
 
-$^{1}$Please send correspondence to model@minimax.io. © 2026 MiniMax. All rights reserved
+![](images/beb7a3890a3fcea9d1233d05aae6e93a6135879d2c60824b522a398903cac66c.webp)
 
-We introduce the MiniMax-M2 series, a family of Mixture-of-Experts language models built around the principle that mini activations can unleash maximum real-world intelligence. The flagship M2 contains 229.9B total parameters with only 9.8B activated per token. Designed end-to-end for agentic deployment, the M2 series rests on three components: (i) agent-driven data pipelines producing large-scale, verifiable trajectories across agentic coding and agentic cowork, each grounded in an executable workspace and an artifact-aligned reward; (ii) Forge, a scalable agent-native RL system that adapts to long-horizon agent trajectories, paired with windowed-FIFO scheduling, prefix-tree merging, inference optimization, and a clean training-inference-agent decoupling that supports both white-box and black-box agents; (iii) the latest M2.7 checkpoint takes an early step toward self-evolution—autonomously debugging training runs and modifying its own scaffold. Across M2 through M2.7, this combination translates a mini-activation footprint into frontier-tier performance on agentic coding, deep search, office-task, and reasoning benchmarks.
+Figure 1: Performance of MiniMax-M2.7 versus closed-weight frontier baselines across agentic coding, agentic cowork, and reasoning &amp; knowledge benchmarks. With only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>10 B activated parameters, MiniMax-M2.7 remains competitive with substantially larger and more compute-intensive systems.
 
-## 1 Introduction
+# 1 Introduction
 
-Large language models are rapidly migrating from short, single-turn dialogue to long-horizon agentic workflows: writing and shipping production code, navigating the open web, operating heterogeneous tools, and producing structured office artifacts across hundreds of interleaved reasoning and action steps (Anthropic, 2025; Google DeepMind, 2025; OpenAI, 2025). This shift exposes two distinct difficulties. First, the inherently ultra-long context of agentic tasks introduces formidable efficiency and cost bottlenecks during both training and inference, particularly under the stringent requirements of large-scale, high-availability production deployment. Second, deployment in the wild demands solving intrinsically complex and high-stakes tasks, such as production-grade software engineering and knowledge-intensive office automation.
+Large language models are rapidly migrating from short, single-turn dialogue to long-horizon *agentic* workflows: writing and shipping production code, navigating the open web, operating heterogeneous tools, and producing structured office artifacts across hundreds of interleaved reasoning and action steps \[35, 4, 17\]. This shift exposes two distinct difficulties. First, the inherently ultra-long context of agentic tasks introduces formidable efficiency and cost bottlenecks during both training and inference, particularly under the stringent requirements of large-scale, high-availability production deployment. Second, deployment in the wild demands solving intrinsically complex and high-stakes tasks, such as production-grade software engineering and knowledge-intensive office automation.
 
-To address these twin challenges, we introduce the MiniMax-M2 series, a family of Mixture-of-Experts (MoE) language models built around a single design principle: mini activations can unleash maximum real-world intelligence. The flagship M2 is a 62-layer decoder-only Transformer with 229.9B total parameters and only 9.8B activated per token, organized as 256 fine-grained experts (Dai et al., 2024) with sigmoid gating, full multi-head attention with GQA (Ainslie et al., 2023), a 192K-token native context window, and a Multi-Token Prediction (MTP) module (DeepSeek-AI, 2024; Gloeckle et al., 2024) that doubles as a speculative-decoding draft path (Leviathan et al., 2023) at inference. Pre-training on 29.2T tokens establishes the base; the bulk of M2's real-world capability is then constructed by an agent-native post-training pipeline whose components co-evolve from M2 through M2.5 to the latest M2.7.
+To address these twin challenges, we introduce the **MiniMax-M2 series**, a family of Mixture-of-Experts (MoE) language models built around a single design principle: *mini activations can unleash maximum real-world intelligence*. The flagship M2 is a 62-layer decoder-only Transformer with 229.9B total parameters and only 9.8B activated per token, organized as 256 fine-grained experts \[14\] with sigmoid gating, full multi-head attention with GQA \[3\], a 192K-token native context window, and a Multi-Token Prediction (MTP) module \[16, 15\] that doubles as a speculative-decoding draft path \[23\] at inference. Pre-training on 29.2T tokens establishes the base; the bulk of M2’s real-world capability is then constructed by an agent-native post-training pipeline whose components co-evolve from M2 through M2.5 to the latest M2.7.
 
-Main contributions. The continuous capability evolution and performance enhancements of the MiniMax-M2 series stem primarily from the following technical innovations:
+**Main contributions.** The continuous capability evolution and performance enhancements of the MiniMax-M2 series stem primarily from the following technical innovations:
 
-\- We design high-fidelity, large-scale agent data pipelines tailored for agentic coding, collaborative work (cowork), reasoning, and general knowledge tasks, where each task is accompanied by its corresponding static/runtime environments, verifiable rewards, or credible feedback signals. We find that elevating the reward quality and credibility of each accepted trajectory—whether through executable verification signals or judge-model evidence checking—is of paramount importance to fully unleashing the inherent potential of the base model.
+- We design high-fidelity, large-scale **agent data pipelines** tailored for agentic coding, collaborative work (cowork), reasoning, and general knowledge tasks, where each task is accompanied by its corresponding static/runtime environments, verifiable rewards, or credible feedback signals. We find that elevating the reward quality and credibility of each accepted trajectory—whether through executable verification signals or judge-model evidence checking—is of paramount importance to fully unleashing the inherent potential of the base model.
 
-\- We build Forge, an agent-native RL system engineered for large-scale, general-purpose agentic reinforcement learning, which seamlessly admits both white-box and black-box (API-only) agents within a unified training loop. By decoupling key architectural components—including training, inference, and the agent itself—and pairing this separation with robustness-first algorithmic designs and a meticulous reward system, Forge achieves highly stable RL-time scaling. Furthermore, Forge incorporates windowed-FIFO scheduling to absorb trajectory-length variance, prefix-tree merging, and inference kernels co-designed with our deployment stack, thereby substantially boosting RL training efficiency and scalability.
+- We build **Forge**, an agent-native RL system engineered for large-scale, general-purpose agentic reinforcement learning, which seamlessly admits both white-box and black-box (API-only) agents within a unified training loop. By decoupling key architectural components—including training, inference, and the agent itself—and pairing this separation with robustness-first algorithmic designs and a meticulous reward system, Forge achieves highly stable RL-time scaling. Furthermore, Forge incorporates windowed-FIFO scheduling to absorb trajectory-length variance, prefix-tree merging, and inference kernels co-designed with our deployment stack, thereby substantially boosting RL training efficiency and scalability.
 
-\- We demonstrate, in M2.7, an early operational form of self-evolution: the model autonomously triages failed training runs on our own infrastructure, edits its own agent scaffold across tasks and experiments, and is evaluated by running multi-round self-improvement on representative ML-engineering tasks. The within-series gains from M2 → M2.5 → M2.7 on agentic benchmarks already reflect this, closing one of the most expensive human-in-the-loop bottlenecks in frontier model development.
+- We demonstrate, in M2.7, an early operational form of **self-evolution**: the model autonomously triages failed training runs on our own infrastructure, edits its own agent scaffold across tasks and experiments, and is evaluated by running multi-round self-improvement on representative ML-engineering tasks. The within-series gains from M2 $\to$ M2.5 $\to$ M2.7 on agentic benchmarks already reflect this, closing one of the most expensive human-in-the-loop bottlenecks in frontier model development.
 
-Results. Figure 1 previews the headline numbers for MiniMax-M2.7 across three capability areas. On agentic coding, M2.7 reaches 56.2 on SWE-bench Pro, 76.5 on SWE-bench Multilingual, 52.7 on Multi-SWE-bench, and 57.0 on Terminal-Bench 2.0. On agentic cowork, it reaches 62.7 on MM Claw, 77.8 on BrowseComp, 50.0 on GDPval-AA, and 46.3 on Toolathlon. On reasoning & knowledge,
+**Results.** Figure 1 previews the headline numbers for MiniMax-M2.7 across three capability areas. On *agentic coding*, M2.7 reaches 56.2 on *SWE-bench Pro*, 76.5 on *SWE-bench Multilingual*, 52.7 on *Multi-SWE-bench*, and 57.0 on *Terminal-Bench 2.0*. On *agentic cowork*, it reaches 62.7 on *MM Claw*, 77.8 on *BrowseComp*, 50.0 on *GDPval-AA*, and 46.3 on *Toolathlon*. On *reasoning & knowledge*, M2.7 posts 94.2 on *AIME 2026* and 89.8 on *GPQA-Diamond*. With only $\sim$10 B activated parameters, MiniMax-M2.7 approaches the performance of the strongest closed-weight frontier systems. We refer the reader to Section 8 for the full benchmark suite, per-benchmark analysis, and within-series progression.
 
-M2.7 posts 94.2 on AIME 2026 and 89.8 on GPQA-Diamond. With only $\sim 10$ B activated parameters, MiniMax-M2.7 approaches the performance of the strongest closed-weight frontier systems. We refer the reader to Section 8 for the full benchmark suite, per-benchmark analysis, and within-series progression.
+# 2 Pre-Training Architecture
 
-## 2 Pre-Training Architecture
-
-### 2.1 Overall Architecture
+## 2.1 Overall Architecture
 
 M2 is a large-scale sparse language model based on a Mixture-of-Experts (MoE) architecture, designed to scale model capacity while maintaining a low per-token compute budget. It contains 229.9B total parameters, with 9.8B activated per token. The model is implemented as a 62-layer decoder-only Transformer with a hidden dimension of 3,072 and a vocabulary size of 200,064, and is pre-trained on 29.2T tokens with a maximum context length of 192K.
 
-Each Transformer block in M2 consists of a multi-head self-attention module followed by a Mixture-of-Experts (MoE) feed-forward layer. For attention, M2 adopts full multi-head attention across all layers, using 48 query heads and 8 key-value heads (GQA) (Ainslie et al., 2023). Rotary Position Embeddings (RoPE) (Su et al., 2024) are applied throughout the model. This design departs from the hybrid attention mechanisms explored in MiniMax-Text-01 (MiniMax, 2025b) and reflects our preference for full attention in large-scale settings (Section 2.2.2). The MoE feed-forward layer contains 256 fine-grained experts (Dai et al., 2024), with 8 experts activated per token. Routing is implemented using sigmoid gating with learnable expert-specific bias terms, which improves load balancing while greatly reducing reliance on auxiliary losses (Wang et al., 2024a) (Section 2.2.1). In addition to the standard next-token prediction objective, we incorporate a Multi-Token Prediction (MTP) module (Gloeckle et al., 2024) during pre-training. This module is expanded during continued pre-training via weight copying to support multi-step speculative decoding (Leviathan et al., 2023) (Section 2.3).
+Each Transformer block in M2 consists of a multi-head self-attention module followed by a Mixture-of-Experts (MoE) feed-forward layer. For attention, M2 adopts full multi-head attention across all layers, using 48 query heads and 8 key-value heads (GQA) \[3\]. Rotary Position Embeddings (RoPE) \[43\] are applied throughout the model. This design departs from the hybrid attention mechanisms explored in MiniMax-Text-01 \[31\] and reflects our preference for full attention in large-scale settings (Section 2.2.2). The MoE feed-forward layer contains 256 fine-grained experts \[14\], with 8 experts activated per token. Routing is implemented using sigmoid gating with learnable expert-specific bias terms, which improves load balancing while greatly reducing reliance on auxiliary losses \[48\] (Section 2.2.1). In addition to the standard next-token prediction objective, we incorporate a Multi-Token Prediction (MTP) module \[16\] during pre-training. This module is expanded during continued pre-training via weight copying to support multi-step speculative decoding \[23\] (Section 2.3).
 
-### 2.2 Model Design Choice
+## 2.2 Model Design Choice
 
-M2's design space is dominated by two architectural decisions: how the feed-forward layer is sparsified, and how attention is structured across layers. Each decision was made by deliberately benchmarking against alternatives, with the rationale and supporting evidence detailed below.
+M2’s design space is dominated by two architectural decisions: how the feed-forward layer is sparsified, and how attention is structured across layers. Each decision was made by deliberately benchmarking against alternatives, with the rationale and supporting evidence detailed below.
 
-#### 2.2.1 Mixture-of-Experts
+### 2.2.1 Mixture-of-Experts
 
 M2 employs a Mixture-of-Experts (MoE) architecture for its feed-forward layers, with three modifications targeting expressiveness, routing dynamics, and load balancing.
 
-Fine-Grained Experts. We adopt a fine-grained expert design that uses a larger number of smaller experts, increasing the total expert count while reducing per-expert FFN size. This increases the combinatorial diversity of routing and reduces variance in expert utilization across devices (Table 1).
+**Fine-Grained Experts.** We adopt a fine-grained expert design that uses a larger number of smaller experts, increasing the total expert count while reducing per-expert FFN size. This increases the combinatorial diversity of routing and reduces variance in expert utilization across devices (Table 1).
 
-Sigmoid Gating. Instead of softmax-based top-k gating (Shazeer et al., 2017), we use sigmoid gating for expert routing. Each expert receives an independent activation score, removing the zero-sum constraint imposed by softmax. This allows multiple experts to be activated simultaneously with high confidence and leads to smoother routing dynamics during training.
+|                       | **Shots** | **Baseline** | **w/ MTP** | **w/ Fine-Grained** |
+|:----------------------|:---------:|:------------:|:----------:|:-------------------:|
+| *Model Configuration* |           |              |            |                     |
+| Activated Params      |     –     |      2B      |     2B     |         2B          |
+| Total Params          |     –     |    17.8B     |   17.8B    |        17.8B        |
+| Training Tokens       |     –     |     500B     |    500B    |        500B         |
+| `num_experts`         |     –     |      32      |     32     |         128         |
+| `topk`                |     –     |      2       |     2      |          8          |
+| *Benchmark Results*   |           |              |            |                     |
+| MATH                  |  4-shot   |     19.6     |    21.3    |      **24.1**       |
+| MMLU                  |  5-shot   |     39.8     |    39.7    |      **40.2**       |
+| ARC-Challenge         |  25-shot  |     27.4     |    27.5    |      **27.8**       |
+| KorBench              |  3-shot   |     14.1     |  **15.0**  |        14.8         |
+| HumanEval             |  0-shot   |     29.7     |    30.1    |      **32.5**       |
 
-Expert Bias. We introduce learnable bias terms in the gating function as per-expert routing-score shifts. These biases are optimized jointly with model parameters and implicitly regulate expert
+Table 1: Ablation studies for the MoE Fine-Grained Experts design and the Multi-Token Prediction (MTP) module, evaluated on *MATH* \[18\], *MMLU* \[19\], *ARC-Challenge* \[13\], *KorBench* \[27\], and *HumanEval* \[9\]. Bold marks the highest score in each row.
 
-Table 1 | Ablation studies for the MoE Fine-Grained Experts design and the Multi-Token Prediction (MTP) module, evaluated on MATH (Hendrycks et al., 2021b), MMLU (Hendrycks et al., 2021a), ARC-Challenge (Clark et al., 2018), KorBench (Ma et al., 2025), and HumanEval (Chen et al., 2021). Bold marks the highest score in each row.
+**Sigmoid Gating.** Instead of softmax-based top-$k$ gating \[42\], we use sigmoid gating for expert routing. Each expert receives an independent activation score, removing the zero-sum constraint imposed by softmax. This allows multiple experts to be activated simultaneously with high confidence and leads to smoother routing dynamics during training.
 
-<table><tr><td></td><td>Shots</td><td>Baseline</td><td>w/ MTP</td><td>w/ Fine-Grained</td></tr><tr><td colspan="5">Model Configuration</td></tr><tr><td>Activated Params</td><td>-</td><td>2B</td><td>2B</td><td>2B</td></tr><tr><td>Total Params</td><td>-</td><td>17.8B</td><td>17.8B</td><td>17.8B</td></tr><tr><td>Training Tokens</td><td>-</td><td>500B</td><td>500B</td><td>500B</td></tr><tr><td>num_experts</td><td>-</td><td>32</td><td>32</td><td>128</td></tr><tr><td>topk</td><td>-</td><td>2</td><td>2</td><td>8</td></tr><tr><td colspan="5">Benchmark Results</td></tr><tr><td>MATH</td><td>4-shot</td><td>19.6</td><td>21.3</td><td>24.1</td></tr><tr><td>MMLU</td><td>5-shot</td><td>39.8</td><td>39.7</td><td>40.2</td></tr><tr><td>ARC-Challenge</td><td>25-shot</td><td>27.4</td><td>27.5</td><td>27.8</td></tr><tr><td>KorBench</td><td>3-shot</td><td>14.1</td><td>15.0</td><td>14.8</td></tr><tr><td>HumanEval</td><td>0-shot</td><td>29.7</td><td>30.1</td><td>32.5</td></tr></table>
+**Expert Bias.** We introduce learnable bias terms in the gating function as per-expert routing-score shifts. These biases are optimized jointly with model parameters and implicitly regulate expert utilization, allowing the auxiliary load-balancing loss to be greatly reduced.
 
-utilization, allowing the auxiliary load-balancing loss to be greatly reduced.
+### 2.2.2 Attention
 
-#### 2.2.2 Attention
+M2 adopts full multi-head attention across all layers, departing from the hybrid design used in MiniMax-Text-01 \[31\], which interleaves Lightning Attention \[39\] with full attention. Despite the theoretical appeal of efficient attention mechanisms, we found no variant that reliably matches full attention quality in production settings spanning reasoning, coding, and agent tasks.
 
-M2 adopts full multi-head attention across all layers, departing from the hybrid design used in MiniMax-Text-01 (MiniMax, 2025b), which interleaves Lightning Attention (Qin et al., 2024) with full attention. Despite the theoretical appeal of efficient attention mechanisms, we found no variant that reliably matches full attention quality in production settings spanning reasoning, coding, and agent tasks.
+**Evaluation Difficulty.** The core challenge is reliably measuring quality loss. During MiniMax-Text-01 development, our hybrid attention models appeared to match full attention on standard benchmarks (*MMLU* \[19\], *BBH* \[44\], *MATH* \[18\], *LongBench* \[5\]), but at a larger scale, clear deficits emerged in complex multi-hop reasoning. We developed proxy metrics to address these gaps, but the correlation between proxy metrics and real downstream performance is fragile—it may not hold at larger scales or on unseen task distributions. Moreover, the compute required for statistically significant evaluation grows substantially with task complexity, and different architectures interact unpredictably with data distributions and training recipes, making reliable comparisons exceptionally difficult.
 
-Evaluation Difficulty. The core challenge is reliably measuring quality loss. During MiniMax-Text-01 development, our hybrid attention models appeared to match full attention on standard benchmarks (MMLU (Hendrycks et al., 2021a), BBH (Suzgun et al., 2023), MATH (Hendrycks et al., 2021b), LongBench (Bai et al., 2024)), but at a larger scale, clear deficits emerged in complex multi-hop reasoning. We developed proxy metrics to address these gaps, but the correlation between proxy metrics and real downstream performance is fragile—it may not hold at larger scales or on unseen task distributions. Moreover, the compute required for statistically significant evaluation grows substantially with task complexity, and different architectures interact unpredictably with data distributions and training recipes, making reliable comparisons exceptionally difficult.
+**Infrastructure Gap.** Linear and sparse attention infrastructure remains less mature than full attention. Many linear architectures are memory-bound even during training. For inference, key challenges remain: sensitivity to low-precision storage, lack of native prefix caching support, and unclear integration with speculative decoding.
 
-Infrastructure Gap. Linear and sparse attention infrastructure remains less mature than full attention. Many linear architectures are memory-bound even during training. For inference, key challenges remain: sensitivity to low-precision storage, lack of native prefix caching support, and unclear integration with speculative decoding.
+**Hybrid SWA Experiments.** We extensively explored hybrid Sliding Window Attention \[7\] variants for M2’s attention layers, continuing pre-training for hundreds of billions to trillions of tokens across multiple configurations—varying SWA/full attention ratios, adjusting RoPE settings, exploring intra-layer and inter-layer hybrids, analyzing attention patterns (induction heads \[34\], retrieval heads \[51\]), and adding sink tokens \[52\]. During pre-training, all variants showed degraded performance on retrieval, multi-hop reasoning, and in-context learning tasks (Table 2). After SFT, the gap became more pronounced specifically at long context: on benchmarks exceeding 32K context (agent tasks and complex long-context evaluations), SWA variants performed significantly worse than full attention. On benchmarks within 32K, differences were mixed and small in absolute terms—SWA matched or even exceeded full attention on some instruction-following and shorter-horizon agent tasks (e.g., *IFBench*, *XBench-ds*), while full attention retained advantages on knowledge-intensive evaluations (e.g., *GPQA-Diamond*, *MMLU-Pro*); see Table 3. These findings suggest that hybrid SWA’s attention coverage limitations critically impact long-context capabilities while having minimal effect on shorter-context scenarios.
 
-Hybrid SWA Experiments. We extensively explored hybrid Sliding Window Attention (Beltagy et al., 2020) variants for M2's attention layers, continuing pre-training for hundreds of billions to trillions of tokens across multiple configurations—varying SWA/full attention ratios, adjusting RoPE settings, exploring intra-layer and inter-layer hybrids, analyzing attention patterns (induction heads (Olsson et al., 2022), retrieval heads (Wu et al., 2024)), and adding sink tokens (Xiao et al., 2024). During pretraining, all variants showed degraded performance on retrieval, multi-hop reasoning, and in-context learning tasks (Table 2). After SFT, the gap became more pronounced specifically at long context: on benchmarks exceeding 32K context (agent tasks and complex long-context evaluations), SWA variants performed significantly worse than full attention. On benchmarks within 32K, differences were mixed and small in absolute terms—SWA matched or even exceeded full attention on some instruction-following and shorter-horizon agent tasks (e.g., IFBench, XBench-ds), while full attention retained advantages on knowledge-intensive evaluations (e.g., GPQA-Diamond, MMLU-Pro); see Table 3. These findings suggest that hybrid SWA's attention coverage limitations critically impact long-context capabilities while having minimal effect on shorter-context scenarios.
+**Outlook.** As context lengths grow and GPU compute scaling slows, sub-quadratic attention will become increasingly relevant. We are investing in better long-context data, evaluation methodologies, and infrastructure to enable this transition.
 
-Outlook. As context lengths grow and GPU compute scaling slows, sub-quadratic attention will become increasingly relevant. We are investing in better long-context data, evaluation methodologies, and infrastructure to enable this transition.
+|                 | **Baseline** | **w/ SWA** |
+|:----------------|:------------:|:----------:|
+| HELMET ICL      |   **75.8**   |    72.7    |
+| MMLU            |     85.5     |    85.6    |
+| MATH            |     60.3     |    60.3    |
+| RULER 128K CWE  |   **90.0**   |    72.0    |
+| RULER 128K MQ   |   **99.0**   |    93.0    |
+| RULER 32K CWE   |     99.0     |    99.0    |
+| RULER 32K MQ    |     99.0     |    99.0    |
+| MTOB K-e Bleurt |   **60.0**   |    45.0    |
+| MTOB e-k ChrF   |   **44.8**   |    27.2    |
 
-Table 2 | Pretraining evaluation at the M2 architecture scale: full attention baseline vs. hybrid SWA, covering general knowledge (MMLU (Hendrycks et al., 2021a), MATH (Hendrycks et al., 2021b)), long-context retrieval (HELMET (Yen et al., 2024), RULER (Hsieh et al., 2024)), and in-context translation (MTOB (Tanzer et al., 2024)). Bold marks the highest score in each row.
+Table 2: Pretraining evaluation at the M2 architecture scale: full attention baseline vs. hybrid SWA, covering general knowledge (*MMLU* \[19\], *MATH* \[18\]), long-context retrieval (*HELMET* \[54\], *RULER* \[20\]), and in-context translation (*MTOB* \[46\]). Bold marks the highest score in each row.
 
-<table><tr><td></td><td>Baseline</td><td>w/ SWA</td></tr><tr><td>HELMET ICL</td><td>75.8</td><td>72.7</td></tr><tr><td>MMLU</td><td>85.5</td><td>85.6</td></tr><tr><td>MATH</td><td>60.3</td><td>60.3</td></tr><tr><td>RULER 128K CWE</td><td>90.0</td><td>72.0</td></tr><tr><td>RULER 128K MQ</td><td>99.0</td><td>93.0</td></tr><tr><td>RULER 32K CWE</td><td>99.0</td><td>99.0</td></tr><tr><td>RULER 32K MQ</td><td>99.0</td><td>99.0</td></tr><tr><td>MTOB K-e Bleurt</td><td>60.0</td><td>45.0</td></tr><tr><td>MTOB e-k ChrF</td><td>44.8</td><td>27.2</td></tr></table>
+|                        | **Baseline** | **w/ SWA** |
+|:-----------------------|:------------:|:----------:|
+| *General Benchmarks*   |              |            |
+| AIME 2025              |     86.7     |    86.7    |
+| ARC-AGI-1              |     38.9     |  **39.6**  |
+| GPQA-Diamond           |   **75.3**   |    72.7    |
+| MMLU-Pro               |   **80.5**   |    80.1    |
+| IFBench                |     23.1     |  **27.2**  |
+| *Agent Benchmarks*     |              |            |
+| SWE-verified           |   **54.7**   |    50.2    |
+| Terminal-Bench         |   **26.7**   |    23.8    |
+| BrowseComp-zh          |   **32.8**   |    28.7    |
+| GAIA-103               |   **53.4**   |    51.5    |
+| XBench-ds              |     58.0     |  **63.0**  |
+| $\tau^2$-Bench retail  |     62.3     |  **67.5**  |
+| $\tau^2$-Bench telecom |   **32.5**   |    21.0    |
 
-### 2.3 Multi-Token Prediction
+Table 3: SFT benchmark at the M2 architecture scale: full attention baseline vs. hybrid SWA, covering general reasoning/knowledge and agentic tasks. General benchmarks: *AIME 2025* \[1\], *ARC-AGI-1* \[12\], *GPQA-Diamond* \[41\], *MMLU-Pro* \[49\], *IFBench* \[38\]. Agent benchmarks: *SWE-verified* \[22\], *Terminal-Bench* \[28\], *BrowseComp-zh* \[55\], *GAIA-103* \[29\], *XBench-ds* \[10\], *$\tau^2$-Bench* \[6\]. Bold marks the highest score in each row.
 
-M2 incorporates Multi-Token Prediction (MTP) (Gloeckle et al., 2024), which trains the model to predict the next K tokens jointly. This design provides richer training signals and enables speculative decoding (Leviathan et al., 2023) at inference time.
+## 2.3 Multi-Token Prediction
 
-Pre-training Stage. During pre-training, M2 is trained with a single MTP module $(K = 1)$ following the design of DeepSeek-V3 (DeepSeek-AI, 2024) (Figure 2), with an initial MTP loss weight of 0.3, which is annealed to 0.1 during the decay phase. As shown in Table 1, our ablation indicates that MTP consistently improves model performance across benchmarks, with the largest gains on reasoning-heavy tasks.
+M2 incorporates Multi-Token Prediction (MTP) \[16\], which trains the model to predict the next $K$ tokens jointly. This design provides richer training signals and enables speculative decoding \[23\] at inference time.
 
-Expansion via Weight Copying. To support multi-step speculative decoding, we expand from one to three MTP modules $(K = 3)$ during the decay phase of continued pre-training. Rather than random initialization, we copy weights from the main model to initialize the MTP modules. This strategy is critical for two reasons: (1) copy-initialized modules converge significantly faster than randomly initialized ones, which otherwise start with high loss and temporarily degrade the main model; (2) it minimizes disruption to the main model representations during the transition. After expansion, we first freeze the main model and train only the MTP modules for a short period until their loss stabilizes, then switch to joint training of all modules. We also explored keeping the main model frozen throughout, but found that the MTP modules converged to a worse final quality under this MTP-only schedule than under joint training.
+![](images/7f3e9a5a2554a058d2432c5b4c5b6115905cd3291977f76c519d2a7548b923fe.webp)
 
-Table 3 | SFT benchmark at the M2 architecture scale: full attention baseline vs. hybrid SWA, covering general reasoning/knowledge and agentic tasks. General benchmarks: AIME 2025 (Mathematical Association of America, 2025), ARC-AGI-1 (Chollet, 2019), GPQA-Diamond (Rein et al., 2024), MMLU-Pro (Wang et al., 2024b), IFBench (Pyatkin et al., 2025). Agent benchmarks: SWE-verified (Jimenez et al., 2024), Terminal-Bench (Merrill et al., 2026), BrowseComp-zh (Zhou et al., 2025), GAIA-103 (Mialon et al., 2024), XBench-ds (Chen et al., 2025), $\tau^2$ -Bench (Barres et al., 2025). Bold marks the highest score in each row.
+Figure 2: Multi-Token Prediction (MTP) module architecture used in M2.
 
-<table><tr><td></td><td>Baseline</td><td>w/ SWA</td></tr><tr><td colspan="3">General Benchmarks</td></tr><tr><td>AIME 2025</td><td>86.7</td><td>86.7</td></tr><tr><td>ARC-AGI-1</td><td>38.9</td><td>39.6</td></tr><tr><td>GPQA-Diamond</td><td>75.3</td><td>72.7</td></tr><tr><td>MMLU-Pro</td><td>80.5</td><td>80.1</td></tr><tr><td>IFBench</td><td>23.1</td><td>27.2</td></tr><tr><td colspan="3">Agent Benchmarks</td></tr><tr><td>SWE-verified</td><td>54.7</td><td>50.2</td></tr><tr><td>Terminal-Bench</td><td>26.7</td><td>23.8</td></tr><tr><td>BrowseComp-zh</td><td>32.8</td><td>28.7</td></tr><tr><td>GAIA-103</td><td>53.4</td><td>51.5</td></tr><tr><td>XBench-ds</td><td>58.0</td><td>63.0</td></tr><tr><td> $\tau^2$ -Bench retail</td><td>62.3</td><td>67.5</td></tr><tr><td> $\tau^2$ -Bench telecom</td><td>32.5</td><td>21.0</td></tr></table>
+**Pre-training Stage.** During pre-training, M2 is trained with a single MTP module ($K=1$) following the design of DeepSeek-V3 \[15\] (Figure 2), with an initial MTP loss weight of 0.3, which is annealed to 0.1 during the decay phase. As shown in Table 1, our ablation indicates that MTP consistently improves model performance across benchmarks, with the largest gains on reasoning-heavy tasks.
 
-Inference. At inference time, the three MTP modules generate draft tokens that are verified by the main model in a single forward pass, providing throughput improvement while maintaining identical output quality to standard autoregressive decoding.
+**Expansion via Weight Copying.** To support multi-step speculative decoding, we expand from one to three MTP modules ($K=3$) during the decay phase of continued pre-training. Rather than random initialization, we copy weights from the main model to initialize the MTP modules. This strategy is critical for two reasons: (1) copy-initialized modules converge significantly faster than randomly initialized ones, which otherwise start with high loss and temporarily degrade the main model; (2) it minimizes disruption to the main model representations during the transition. After expansion, we first freeze the main model and train only the MTP modules for a short period until their loss stabilizes, then switch to joint training of all modules. We also explored keeping the main model frozen throughout, but found that the MTP modules converged to a worse final quality under this MTP-only schedule than under joint training.
 
-## 3 Pre-Training Data
+**Inference.** At inference time, the three MTP modules generate draft tokens that are verified by the main model in a single forward pass, providing throughput improvement while maintaining identical output quality to standard autoregressive decoding.
 
-Training Data. The pre-training corpus encompasses a comprehensive and meticulously curated dataset, incorporating diverse sources including web documents, academic literature, books, programming code, and structured question-answering content. We employ a combination of model-based reward scoring and auxiliary classifiers to assess document quality across multiple dimensions, and apply a balanced sampling strategy that upweights high-quality content while retaining sufficient category diversity.
+# 3 Pre-Training Data
 
-Data Distribution. The pre-training data mixture is carefully balanced across domains, with code, mathematics, and STEM content significantly upsampled relative to their natural distribution. The remaining portion consists of general web content, books, and other domain-specific data, ensuring broad coverage of world knowledge and linguistic diversity. During the constant phase of pre-training, we train on a total of 19.9T tokens.
+**Training Data.** The pre-training corpus encompasses a comprehensive and meticulously curated dataset, incorporating diverse sources including web documents, academic literature, books, programming code, and structured question-answering content. We employ a combination of model-based reward scoring and auxiliary classifiers to assess document quality across multiple dimensions, and apply a balanced sampling strategy that upweights high-quality content while retaining sufficient category diversity.
 
-Long-Context Extension. Following the initial pre-training phase, we adopt a multi-stage training procedure to progressively extend the model's context window from 8K tokens through 32K and ultimately to 192K tokens. The decay phase uses a total data budget of 9.3T tokens, comprising both short-text decay data and long-context data, where high-quality code concatenation, naturally long-form PDF documents, and thematically related document packing serve as the primary sources of long-context training samples. During the decay phase, we mix in high-quality data to consolidate the model's capabilities while extending its effective context length.
+**Data Distribution.** The pre-training data mixture is carefully balanced across domains, with code, mathematics, and STEM content significantly upsampled relative to their natural distribution. The remaining portion consists of general web content, books, and other domain-specific data, ensuring broad coverage of world knowledge and linguistic diversity. During the constant phase of pre-training, we train on a total of 19.9T tokens.
 
-![](images/9d50e8f36c70cb7d04ae69be09fc7fbabb94a67f4577b683e528a5c54ae711cf.webp)  
-Figure 2 | Multi-Token Prediction (MTP) module architecture used in M2.
+**Long-Context Extension.** Following the initial pre-training phase, we adopt a multi-stage training procedure to progressively extend the model’s context window from 8K tokens through 32K and ultimately to 192K tokens. The decay phase uses a total data budget of 9.3T tokens, comprising both short-text decay data and long-context data, where high-quality code concatenation, naturally long-form PDF documents, and thematically related document packing serve as the primary sources of long-context training samples. During the decay phase, we mix in high-quality data to consolidate the model’s capabilities while extending its effective context length.
 
-## 4 Post-Training Data Collection
+# 4 Post-Training Data Collection
 
-### 4.1 Agentic Coding
+## 4.1 Agentic Coding
 
 We collect post-training data for agentic coding across three complementary domains: software engineering (SWE), application development (AppDev), and terminal interaction tasks, covering repository-level code evolution, full-stack development, and interactive terminal environments.
 
-#### 4.1.1 Real-Data Driven Collection: Software Engineering Tasks
+![](images/c0a0c83e36cf16d99ac6d765e85b542bcf128c34e17d4cbeff3e03cbfc9aedb2.webp)
+
+Figure 3: The agentic coding data pipelines for SWE and AppDev tasks.
+
+### 4.1.1 Real-Data Driven Collection: Software Engineering Tasks
 
 Constructing training data for coding agents poses three coupled challenges: achieving broad task diversity, ensuring objective verifiability, and scaling to the volumes that large-scale training demands. GitHub serves as a rich and naturally structured source for collecting such data: a well-structured pull request captures a description, associated code changes, and test cases that provide objective correctness signals. However, raw PR data is inherently noisy and cannot be used directly, motivating our construction of a real-data driven SWE-scaling pipeline: an agent-driven automated data pipeline based on raw GitHub data to produce diverse, verifiable SWE-style datasets and environments. Specifically, the pipeline proceeds through the following six consecutive stages.
 
-\- PR collection and filtering. The first stage of the pipeline involves large-scale crawling of public GitHub repositories with permissive licenses to collect pull requests and their linked issues, which together provide code diffs, test files, and problem statements. Since raw GitHub data is inherently noisy, we apply a rule-based quality filter on the PRs that were eventually merged, along with additional criteria such as the presence of relevant test cases.
+- **PR collection and filtering.** The first stage of the pipeline involves large-scale crawling of public GitHub repositories with permissive licenses to collect pull requests and their linked issues, which together provide code diffs, test files, and problem statements. Since raw GitHub data is inherently noisy, we apply a rule-based quality filter on the PRs that were eventually merged, along with additional criteria such as the presence of relevant test cases.
 
-\- Agent-synthesized multi-language Docker environments. In the SWE-scaling pipeline, we aim to construct a runnable Docker environment for each PR. However, we observe that environment synthesis is less reliable in non-Python settings due to heterogeneous dependencies and version conflicts. To address this, we introduce an agent-driven execution loop that incorporates expert knowledge, enabling iterative generation and refinement of build scripts guided by execution feedback. The key dimensions we address are as follows:
+- **Agent-synthesized multi-language Docker environments.** In the SWE-scaling pipeline, we aim to construct a runnable Docker environment for each PR. However, we observe that environment synthesis is less reliable in non-Python settings due to heterogeneous dependencies and version conflicts. To address this, we introduce an agent-driven execution loop that incorporates expert knowledge, enabling iterative generation and refinement of build scripts guided by execution feedback. The key dimensions we address are as follows:
 
-![](images/0add315de7c1fe541ec56860372b8ba3be5d4bf01a60257d681d4b3c3f781456.webp)  
-Figure 3 | The agentic coding data pipelines for SWE and AppDev tasks.
+  - *Build system orchestration in compiled languages.* Compiled languages such as Java, Go, Rust, and C++ require complex toolchain coordination, including compiler versions, build tools, and dependency resolution.
 
-\- Build system orchestration in compiled languages. Compiled languages such as Java, Go, Rust, and C++ require complex toolchain coordination, including compiler versions, build tools, and dependency resolution.
+  - *Heterogeneous execution and testing interfaces.* Different languages expose distinct build and testing pipelines, requiring unified yet adaptable execution interfaces for environment setup and validation.
 
-\- Heterogeneous execution and testing interfaces. Different languages expose distinct build and testing pipelines, requiring unified yet adaptable execution interfaces for environment setup and validation.
+  - *Repository-level structural variability.* Differences in project organization and dependency specification across repositories necessitate adaptive strategies for code localization and test execution.
 
-\- Repository-level structural variability. Differences in project organization and dependency specification across repositories necessitate adaptive strategies for code localization and test execution.
+- **PR tagging and task diversification.** After constructing the Docker environment for each PR, we perform PR-level tagging and routing. GitHub PRs span a broad taxonomy of task types, including bug fixes, feature additions, performance optimizations, refactoring, and test construction. Such routing is necessary because different task types require distinct formulations of downstream verifiable rewards.
 
-\- PR tagging and task diversification. After constructing the Docker environment for each PR, we perform PR-level tagging and routing. GitHub PRs span a broad taxonomy of task types, including bug fixes, feature additions, performance optimizations, refactoring, and test construction. Such routing is necessary because different task types require distinct formulations of downstream verifiable rewards.
+- **Test-based verifiable reward construction.** We design task-specific reward functions grounded in test-case execution, as different PR types require fundamentally different evaluation criteria.
 
-\- Test-based verifiable reward construction. We design task-specific reward functions grounded in test-case execution, as different PR types require fundamentally different evaluation criteria.
+  - *Bug fix.* For bug-fix scenarios, we extract F2P (Fail-to-Pass) and P2P (Pass-to-Pass) test cases. If a golden patch passes these tests, the data is considered valid. We then let the model act as an agent to fix the bug in a sandbox and verify correctness using both F2P and P2P tests. P2P tests are particularly important to ensure that no new bugs are introduced during the fix.
 
-\- Bug fix. For bug-fix scenarios, we extract F2P (Fail-to-Pass) and P2P (Pass-to-Pass) test cases. If a golden patch passes these tests, the data is considered valid. We then let the model act as an agent to fix the bug in a sandbox and verify correctness using both F2P and
+  - *Feature addition.* For feature additions, traditional F2P/P2P logic may not apply, since tests often depend on newly introduced code. Instead, we focus on extracting newly added test points and ensuring the golden patch passes them.
 
-P2P tests. P2P tests are particularly important to ensure that no new bugs are introduced during the fix.
+  - *Performance optimization.* Since performance optimization has no bug-fixing process, in such cases we extract P2P tests that can verify stable and significant performance differences before and after the optimization.
 
-\- Feature addition. For feature additions, traditional F2P/P2P logic may not apply, since tests often depend on newly introduced code. Instead, we focus on extracting newly added test points and ensuring the golden patch passes them.
+- **Model-based task validation.** Raw GitHub PRs are often weakly structured, and their associated test cases may not fully specify the underlying issue, leading to ambiguous or under-specified tasks. To mitigate this, we employ a model to validate consistency between problem descriptions and test cases, and to enrich missing information when necessary, producing self-contained and executable task specifications.
 
-\- Performance optimization. Since performance optimization has no bug-fixing process, in such cases we extract P2P tests that can verify stable and significant performance differences before and after the optimization.
+- **Task transformations and augmentation.** To maximize dataset diversity, we apply transformation and augmentation strategies to existing PRs, generating multiple task variants from a single source.
 
-\- Model-based task validation. Raw GitHub PRs are often weakly structured, and their associated test cases may not fully specify the underlying issue, leading to ambiguous or under-specified tasks. To mitigate this, we employ a model to validate consistency between problem descriptions and test cases, and to enrich missing information when necessary, producing self-contained and executable task specifications.
+  - *Bug injection.* Additional bugs are introduced into the codebase to increase task difficulty and expand the distribution of repair scenarios.
 
-\- Task transformations and augmentation. To maximize dataset diversity, we apply transformation and augmentation strategies to existing PRs, generating multiple task variants from a single source.
+  - *Commit merging.* Adjacent commits or PRs are merged to construct multi-step repair tasks of greater complexity, following an approach similar to SWE-Smith \[53\].
 
-\- Bug injection. Additional bugs are introduced into the codebase to increase task difficulty and expand the distribution of repair scenarios.
+  - *SWE-Test conversion.* Bug-fix PRs are converted into SWE-Test tasks, in which the problem formulation is inverted: rather than fixing the bug, the agent must write a test case that fails on the pre-patch code and passes after the patch is applied, directly exercising test-writing capability while remaining fully verifiable.
 
-\- Commit merging. Adjacent commits or PRs are merged to construct multi-step repair tasks of greater complexity, following an approach similar to SWE-Smith (Yang et al., 2024).
-
-\- SWE-Test conversion. Bug-fix PRs are converted into SWE-Test tasks, in which the problem formulation is inverted: rather than fixing the bug, the agent must write a test case that fails on the pre-patch code and passes after the patch is applied, directly exercising test-writing capability while remaining fully verifiable.
-
-\- Code review tasks. The agent performs static analysis, inspects code changes, and identifies potential defects without requiring a runnable environment. Consistency is verified by a secondary LLM, yielding approximately verifiable tasks that contribute meaningfully to overall task diversity.
+  - *Code review tasks.* The agent performs static analysis, inspects code changes, and identifies potential defects without requiring a runnable environment. Consistency is verified by a secondary LLM, yielding approximately verifiable tasks that contribute meaningfully to overall task diversity.
 
 The SWE-scaling pipeline ultimately produces a large-scale training dataset, where each instance consists of a problem statement, a test-based verifiable reward, and a runnable Docker environment. For the M2 series models, the pipeline spans more than ten programming languages and covers a wide range of coding task categories.
 
-#### 4.1.2 Expert-Driven Data Collection: Application Development Tasks (AppDev)
+### 4.1.2 Expert-Driven Data Collection: Application Development Tasks (AppDev)
 
 While SWE tasks focus on modifications to existing repositories, such as bug fixes, feature additions, and refactoring, Application Development (AppDev) tasks require building complete applications from scratch. This poses distinct challenges: tasks cannot be directly extracted from existing codebases, quality signals require runtime verification beyond static analysis, and evaluation criteria span both functional correctness and subjective design quality. To address these challenges, we design an expert-in-the-loop data pipeline that combines domain expertise with automated verification at scale. Domain experts contribute meta queries encoding production-level technical patterns, craft system prompts that guide trajectory generation, and design evaluation rubrics spanning execution, interaction, and aesthetics. An Agent-as-a-Verifier (AaaV) framework then performs automated rejection sampling by deploying generated applications in sandboxed environments and validating them against expert-defined rubrics through tool-assisted interaction. This pipeline enables us to synthesize diverse, high-quality application development trajectories across multiple domains, such as frontend, backend, mobile, desktop, and simulation.
 
-Expert-in-the-Loop Query Synthesis. We synthesize diverse, high-quality development task queries through a combination of expert-designed meta queries and automated quality control. Domain experts from engineering teams contribute optimized meta queries that encode their domain knowledge. Each meta query serves as a template that captures essential technical patterns, specifying framework ecosystems (e.g., React + Zustand + Tailwind), architectural constraints, and realistic use cases grounded in production experience. Experts curate category-specific seed pools covering UI component libraries, CSS frameworks, build tools, SaaS integrations, and common application scenarios. These meta queries inject controlled variability: technology stacks, styling approaches, and functional requirements are sampled from expert-curated distributions to ensure both diversity and technical validity. The meta queries undergo iterative refinement based on downstream quality signals, allowing experts to prune patterns that consistently yield low-quality outputs and amplify those that produce well-structured development tasks.
+**Expert-in-the-Loop Query Synthesis.** We synthesize diverse, high-quality development task queries through a combination of expert-designed meta queries and automated quality control. Domain experts from engineering teams contribute optimized meta queries that encode their domain knowledge. Each meta query serves as a template that captures essential technical patterns, specifying framework ecosystems (e.g., React + Zustand + Tailwind), architectural constraints, and realistic use cases grounded in production experience. Experts curate category-specific seed pools covering UI component libraries, CSS frameworks, build tools, SaaS integrations, and common application scenarios. These meta queries inject controlled variability: technology stacks, styling approaches, and functional requirements are sampled from expert-curated distributions to ensure both diversity and technical validity. The meta queries undergo iterative refinement based on downstream quality signals, allowing experts to prune patterns that consistently yield low-quality outputs and amplify those that produce well-structured development tasks.
 
 Diverse user queries are synthesized by combining meta queries with randomly sampled seeds, and then processed through LLM generation with high temperature to maximize variation. Each meta query is expanded into multiple concrete queries that describe specific development tasks, covering feature requirements, technology choices, and UI/UX specifications. To control redundancy, we apply MinHash-based deduplication, achieving approximate near-duplicate detection in linear time with configurable thresholds. Finally, we evaluate the quality of each query by employing LLM-as-a-judge on domain-specific rubrics, organized into three categories: Tech Stack Rationality (compatibility, selection appropriateness, combination validity), Feature Feasibility (technical achievability, description specificity, UI/UX logic), and Requirement Clarity (validity, scenario authenticity, expression coherence, completeness). Queries with scores below a specific threshold are rejected. This ensures that only well-formed, technically sound, and realistically scoped development tasks proceed to trajectory sampling.
 
-Trajectory Sampling with Expert System Prompts. Domain experts inject prior knowledge directly into the generation process through carefully designed system prompts. These prompts encode best practices that address known deficiencies in our early models. For example, for web frontend tasks, experts observed that the model exhibited suboptimal design habits, such as overusing template-like gradient backgrounds. To counteract these tendencies, the system prompt articulates explicit design guidelines and quality standards spanning functional completeness, code integrity, content authenticity, and aesthetics. Beyond design guidance, the prompts encourage best practices in the development process: writing specifications before implementation, maintaining structured TODO lists for complex tasks, and performing self-verification through testing. We also collect trajectories specifically targeting skill usage and internalization, enabling models to learn when and how to leverage skills effectively. A key element of our approach is prompt distillation: during trajectory sampling, the model receives the full enriched system prompt, whereas during training, we selectively drop portions of this guidance. This partial asymmetry encourages the model to internalize expert-encoded best practices as default behavior, reducing its reliance on explicit prompting at inference time.
+**Trajectory Sampling with Expert System Prompts.** Domain experts inject prior knowledge directly into the generation process through carefully designed system prompts. These prompts encode best practices that address known deficiencies in our early models. For example, for web frontend tasks, experts observed that the model exhibited suboptimal design habits, such as overusing template-like gradient backgrounds. To counteract these tendencies, the system prompt articulates explicit design guidelines and quality standards spanning functional completeness, code integrity, content authenticity, and aesthetics. Beyond design guidance, the prompts encourage best practices in the development process: writing specifications before implementation, maintaining structured TODO lists for complex tasks, and performing self-verification through testing. We also collect trajectories specifically targeting skill usage and internalization, enabling models to learn when and how to leverage skills effectively. A key element of our approach is prompt distillation: during trajectory sampling, the model receives the full enriched system prompt, whereas during training, we selectively drop portions of this guidance. This partial asymmetry encourages the model to internalize expert-encoded best practices as default behavior, reducing its reliance on explicit prompting at inference time.
 
-Rejection Sampling with Rubric-based Reward and Agent-as-a-Verifier. Unlike SWE tasks where test cases provide natural correctness signals, application development requires holistic evaluation across multiple dimensions that cannot be assessed through static code analysis alone. We address this through Agent-as-a-Verifier (AaaV), a framework that validates trajectories by deploying the generated applications in sandboxed environments and evaluating them through tool-assisted interaction. The evaluation proceeds through three hierarchical layers, yielding binary pass/fail judgments with mandatory evidence for each criterion:
+**Rejection Sampling with Rubric-based Reward and Agent-as-a-Verifier.** Unlike SWE tasks where test cases provide natural correctness signals, application development requires holistic evaluation across multiple dimensions that cannot be assessed through static code analysis alone. We address this through Agent-as-a-Verifier (AaaV), a framework that validates trajectories by deploying the generated applications in sandboxed environments and evaluating them through tool-assisted interaction. The evaluation proceeds through three hierarchical layers, yielding binary pass/fail judgments with mandatory evidence for each criterion:
 
-\- Execution Layer validates whether the application can actually run. Specific checks include:
+- **Execution Layer** validates whether the application can actually run. Specific checks include: file existence and syntax validity, dependency resolution and installability, build success and server initialization, HTTP status and absence of JavaScript errors on page load. Trajectories failing this layer are immediately rejected, as they represent non-functional outputs.
 
-file existence and syntax validity, dependency resolution and installability, build success and server initialization, HTTP status and absence of JavaScript errors on page load. Trajectories failing this layer are immediately rejected, as they represent non-functional outputs.
+- **Interaction Layer** assesses whether core functions work as intended. Using Playwright, the verifier agent checks: presence of expected interactive elements, responsiveness of buttons and forms, and end-to-end completion of core feature workflows. The agent navigates the deployed application, triggers user interactions, and observes state changes to determine whether specified functionality is actually implemented.
 
-\- Interaction Layer assesses whether core functions work as intended. Using Playwright, the verifier agent checks: presence of expected interactive elements, responsiveness of buttons and forms, and end-to-end completion of core feature workflows. The agent navigates the deployed application, triggers user interactions, and observes state changes to determine whether specified functionality is actually implemented.
-
-\- Visual Aesthetics Layer evaluates subjective quality dimensions: layout professionalism, visual hierarchy clarity, color scheme harmony, and adherence to modern UI design standards.
+- **Visual Aesthetics Layer** evaluates subjective quality dimensions: layout professionalism, visual hierarchy clarity, color scheme harmony, and adherence to modern UI design standards.
 
 The overall pass rate across layers serves as the reward signal for rejection sampling, with Execution Layer checks acting as hard gates for immediate rejection. This three-layer evaluation distinguishes AaaV from conventional LLM-as-a-Judge approaches: rather than assessing quality from static code or screenshots, the verifier agent actively interacts with the running application across multiple turns, scoring observed behavior against expert-defined rubrics. Crucially, the synergy between our rigorously filtered, diverse query distribution and this Agent-as-a-Verifier evaluation paradigm establishes a robust foundation for subsequent reinforcement learning, providing both a rich exploration space and reliable, environment-grounded reward signals.
 
-#### 4.1.3 Terminal-Gym: Automated Task Synthesis and Environment Generation
+### 4.1.3 Terminal-Gym: Automated Task Synthesis and Environment Generation
 
-Beyond SWE-bench (Jimenez et al., 2024), Terminal-Bench (Merrill et al., 2026) evaluates agents on realistic, complex tasks within a fully functional terminal environment, placing significantly higher demands on LLMs' system operation, debugging, and command-line capabilities. To enhance model performance on such capabilities, we propose Terminal-Gym, an automated data synthesis pipeline that systematically converts curated real-world programming scenarios into a diverse corpus of verifiable terminal tasks. By generating structured task schemas, dynamically evolving query difficulties, and automatically synthesizing robust Docker-based runtime environments, it provides a highly scalable training framework for terminal agents.
+Beyond SWE-bench \[22\], Terminal-Bench \[28\] evaluates agents on realistic, complex tasks within a fully functional terminal environment, placing significantly higher demands on LLMs’ system operation, debugging, and command-line capabilities. To enhance model performance on such capabilities, we propose Terminal-Gym, an automated data synthesis pipeline that systematically converts curated real-world programming scenarios into a diverse corpus of verifiable terminal tasks. By generating structured task schemas, dynamically evolving query difficulties, and automatically synthesizing robust Docker-based runtime environments, it provides a highly scalable training framework for terminal agents.
 
-Seed Dataset Selection. Terminal-Gym takes the complete Stack Overflow dataset as a foundation, which provides high-quality, real-world programming and system-operation scenarios at scale. After chronologically sorting the raw data to reconstruct complete posts, we apply rigorous rule-based filtering. We discard posts lacking accepted answers, low-score posts, and overly lengthy query-answer pairs. To focus strictly on terminal scenarios, we filter by tags, retaining only threads related to terminal operations, system configuration, debugging, scripting, and relevant software engineering workflows. Each remaining post is then annotated with multiple attributes, including problem quality, task type applicability, verifiability, task category, approximate complexity, environment requirements, and execution characteristics. We select only those posts that satisfy strict criteria: they must be scriptable, terminal-compatible, verifiable, Linux/Docker-relevant, and of moderate difficulty. Finally, we discard noisy or redundant content within each thread and select a single high-quality answer, forming the foundational Query-Answer Pair.
+**Seed Dataset Selection.** Terminal-Gym takes the complete Stack Overflow dataset as a foundation, which provides high-quality, real-world programming and system-operation scenarios at scale. After chronologically sorting the raw data to reconstruct complete posts, we apply rigorous rule-based filtering. We discard posts lacking accepted answers, low-score posts, and overly lengthy query-answer pairs. To focus strictly on terminal scenarios, we filter by tags, retaining only threads related to terminal operations, system configuration, debugging, scripting, and relevant software engineering workflows. Each remaining post is then annotated with multiple attributes, including problem quality, task type applicability, verifiability, task category, approximate complexity, environment requirements, and execution characteristics. We select only those posts that satisfy strict criteria: they must be scriptable, terminal-compatible, verifiable, Linux/Docker-relevant, and of moderate difficulty. Finally, we discard noisy or redundant content within each thread and select a single high-quality answer, forming the foundational Query-Answer Pair.
 
-Query Synthesis. We further rewrite the selected queries into structured task descriptions. This involves concretizing the execution context, including the necessary environment, required tools, expected input and output formats, and success criteria. These rewritten tasks are then graded into four tiers based on testability, completeness, and clarity; only tasks falling into the top two tiers are retained. The original Query-Answer Pairs are thus transformed into a structured schema containing a natural-language instruction, any necessary supporting files or scripts, and a succinct description of the expected terminal behavior.
+**Query Synthesis.** We further rewrite the selected queries into structured task descriptions. This involves concretizing the execution context, including the necessary environment, required tools, expected input and output formats, and success criteria. These rewritten tasks are then graded into four tiers based on testability, completeness, and clarity; only tasks falling into the top two tiers are retained. The original Query-Answer Pairs are thus transformed into a structured schema containing a natural-language instruction, any necessary supporting files or scripts, and a succinct description of the expected terminal behavior.
 
-Synthesis Pipeline. Each structured schema undergoes a three-stage transformation into a complete terminal task.
+**Synthesis Pipeline.** Each structured schema undergoes a three-stage transformation into a complete terminal task.
 
-\- Stage 1: Environment and Test Generation. An agent generates a Dockerfile and a corresponding test script for each task. The test is executed to verify functionality. If the test fails, structured diagnostic feedback is returned to the agent for iterative repair, which continues until the test passes or a maximum retry limit is reached.
+- *Stage 1: Environment and Test Generation.* An agent generates a Dockerfile and a corresponding test script for each task. The test is executed to verify functionality. If the test fails, structured diagnostic feedback is returned to the agent for iterative repair, which continues until the test passes or a maximum retry limit is reached.
 
-\- Stage 2: Query Evolution and Unified Testing. Task instructions generated in previous steps often contain explicit hints, file paths, or expected environmental outputs. To address this, we apply a controlled query evolution process, systematically abstracting or removing these hints while ensuring semantic consistency. All resulting variants of a task are then evaluated using a unified test suite generated by LLMs. This unified testing approach forces the tests to validate the underlying logic of the task rather than overfitting to specific descriptive styles or explicit hints. Experimental results demonstrate the efficacy of this method in ensuring robust evaluation.
+- *Stage 2: Query Evolution and Unified Testing.* Task instructions generated in previous steps often contain explicit hints, file paths, or expected environmental outputs. To address this, we apply a controlled query evolution process, systematically abstracting or removing these hints while ensuring semantic consistency. All resulting variants of a task are then evaluated using a unified test suite generated by LLMs. This unified testing approach forces the tests to validate the underlying logic of the task rather than overfitting to specific descriptive styles or explicit hints. Experimental results demonstrate the efficacy of this method in ensuring robust evaluation.
 
-\- Stage 3: Difficulty Calibration. Finally, we rigorously filter out overly simplistic tasks. We preferentially sample task variants that contain fewer hints and exhibit lower zero-shot pass rates. This filtering process considers the historical pass rates of a reference solver and the number of repair iterations required during environment synthesis, ensuring the final benchmark remains highly challenging and discriminating.
+- *Stage 3: Difficulty Calibration.* Finally, we rigorously filter out overly simplistic tasks. We preferentially sample task variants that contain fewer hints and exhibit lower zero-shot pass rates. This filtering process considers the historical pass rates of a reference solver and the number of repair iterations required during environment synthesis, ensuring the final benchmark remains highly challenging and discriminating.
 
-Ultimately, Terminal-Gym provides a highly scalable training framework for complex terminal operations, a foundation we are now evolving into the zero-intervention Anything2Docker system. Furthermore, given the growing importance of code security, we are further expanding CVE-Factory (Luo et al., 2026) to encompass the broader frontier of autonomous cybersecurity research, pushing the boundaries of AI-driven vulnerability analysis and proactive defense mechanisms.
+Ultimately, Terminal-Gym provides a highly scalable training framework for complex terminal operations, a foundation we are now evolving into the zero-intervention Anything2Docker system. Furthermore, given the growing importance of code security, we are further expanding CVE-Factory \[26\] to encompass the broader frontier of autonomous cybersecurity research, pushing the boundaries of AI-driven vulnerability analysis and proactive defense mechanisms.
 
-### 4.2 Agentic Cowork
+## 4.2 Agentic Cowork
 
 Beyond the verifiable signals available in coding and terminal tasks, real-world deployment also requires agents that can operate across heterogeneous professional environments—navigating the open web for primary sources, reasoning over financial spreadsheets, authoring presentation decks, and producing the broader range of office artifacts that end users actually consume. Agentic Cowork is the data-collection track behind these capabilities, organized around four domains: deep search and open-web research, knowledge-worker office tasks, financial analysis and spreadsheet operations, and slide generation. Although each domain operates over a distinct workspace and produces a distinct artifact, all four follow the same overall design. Tasks are instantiated on real, runnable workspaces; trajectories are distilled from a rotating set of strong teacher models under deliberately perturbed scaffolds; and acceptance is governed by a verification signal aligned with the artifact format, rather than by a single generic judge. For sub-tasks whose outcomes are not directly machine-verifiable, we collect multiple candidate responses and select among them through pairwise comparison along two axes—the reasoning-and-action trajectory and the final artifact—followed by a rubric-based filtering pass that enforces a strict accuracy and quality bar. In what follows we describe how each domain instantiates this shared pipeline.
 
-#### 4.2.1 Deep Search and Open-Web Research
+### 4.2.1 Deep Search and Open-Web Research
 
 This domain targets tasks that require an agent to navigate the open web, gather evidence across multiple sources, and synthesize a grounded answer. To produce such tasks at scale, we adopt a guide-and-rewrite synthesis strategy. Starting from a seed question, we iteratively rewrite the question and obscure the entities it relies on, until the task becomes difficult enough to discriminate between strong and weak agents. This procedure gives us continuous control over task difficulty, allowing easy variants to exercise basic retrieval and harder variants to demand deep, multi-step browsing and cross-source corroboration. To prevent the model from learning to fabricate plausible-sounding answers, every synthesized task is also paired with an explicit evidence specification, and a sampled trajectory is accepted only when its answer is grounded in actually retrieved evidence rather than recited from model memory. For broader, report-style queries that admit no unique short answer, we replace exact-match acceptance with a rubric-based judge that scores along factual accuracy, transparency, uncertainty handling, and risk disclosure. Trajectories are distilled from a rotating set of strong teacher models, and the surrounding scaffold is perturbed across runs so that the resulting policy generalizes beyond any single tool layout.
 
-#### 4.2.2 Knowledge-Worker Office Tasks
+### 4.2.2 Knowledge-Worker Office Tasks
 
-This domain covers the broad space of end-to-end professional deliverables—reports, slides, memos, structured documents—that knowledge workers produce as part of their daily work. We anchor the corpus to GDPval (Patwardhan et al., 2025), an established office-task benchmark, and extend it with a synthesis pipeline that mirrors how real professionals organize their work.
+This domain covers the broad space of end-to-end professional deliverables—reports, slides, memos, structured documents—that knowledge workers produce as part of their daily work. We anchor the corpus to GDPval \[36\], an established office-task benchmark, and extend it with a synthesis pipeline that mirrors how real professionals organize their work.
 
-Seed Curation. We first curate a usable subset of canonical tasks from the seed benchmark, filtering out items that fall outside what our agent harness can support, so that the seed portion provides a clean, executable anchor for the rest of the corpus.
+**Seed Curation.** We first curate a usable subset of canonical tasks from the seed benchmark, filtering out items that fall outside what our agent harness can support, so that the seed portion provides a clean, executable anchor for the rest of the corpus.
 
-Hierarchical Synthesis. On top of this anchor, we produce a much larger self-synthesized corpus through a hierarchical, multi-stage procedure. We start from broad occupational categories sourced from public occupational databases and derive fine-grained subdivisions that incorporate cultural and regional diversity, ensuring broad coverage across industries, regions, and cultural contexts. For each subdivision, we generate concrete tasks together with detailed task descriptions that simulate real-world work scenarios, grounding the data in authentic professional activities rather than abstract or generic instructions. For each task, we further produce both a real workspace of supporting documents and several query versions at different levels of specificity, transforming high-level task descriptions into concrete, actionable problem settings and exposing the model to a spectrum of user-articulation styles. Each task additionally ships with a structured specification of the expected deliverable, so that synthesis, execution, and acceptance all share the same artifact format.
+**Hierarchical Synthesis.** On top of this anchor, we produce a much larger self-synthesized corpus through a hierarchical, multi-stage procedure. We start from broad occupational categories sourced from public occupational databases and derive fine-grained subdivisions that incorporate cultural and regional diversity, ensuring broad coverage across industries, regions, and cultural contexts. For each subdivision, we generate concrete tasks together with detailed task descriptions that simulate real-world work scenarios, grounding the data in authentic professional activities rather than abstract or generic instructions. For each task, we further produce both a real workspace of supporting documents and several query versions at different levels of specificity, transforming high-level task descriptions into concrete, actionable problem settings and exposing the model to a spectrum of user-articulation styles. Each task additionally ships with a structured specification of the expected deliverable, so that synthesis, execution, and acceptance all share the same artifact format.
 
-Multi-Axis Rubric Acceptance. Acceptance is governed by a multi-axis rubric covering positive behaviors, negative behaviors, critical errors, regional appropriateness, and depth of reasoning, applied uniformly across both the seeded and the self-synthesized portions. A typed cleanup pass further removes trajectories that fabricate data, references, or entities, so that only artifacts meeting a strict factual standard remain in the final corpus.
+**Multi-Axis Rubric Acceptance.** Acceptance is governed by a multi-axis rubric covering positive behaviors, negative behaviors, critical errors, regional appropriateness, and depth of reasoning, applied uniformly across both the seeded and the self-synthesized portions. A typed cleanup pass further removes trajectories that fabricate data, references, or entities, so that only artifacts meeting a strict factual standard remain in the final corpus.
 
-#### 4.2.3 Financial Analysis and Spreadsheet Operations
+### 4.2.3 Financial Analysis and Spreadsheet Operations
 
 This domain covers two complementary task families that together span the daily work of a financial professional: financial information retrieval, computation, and reasoning grounded in real financial tools; and spreadsheet operations over real workbooks. The two families are constructed by distinct task-synthesis pipelines but share the same downstream acceptance and scaffolding regime.
 
-Evidence-Driven Synthesis. For the first family, we adopt the evidence-driven task-synthesis pipeline introduced in our earlier work (Chen et al., 2026), which inverts the conventional top-down authoring order: we first execute real financial tools to collect grounded execution traces, then reverse-derive tasks that are strictly entailed by those traces. This yields grounding by construction—every task is, by design, both executable and verifiable from observable tool outputs, and the reference answer is fully determined by what the tools actually return.
+**Evidence-Driven Synthesis.** For the first family, we adopt the evidence-driven task-synthesis pipeline introduced in our earlier work \[11\], which inverts the conventional top-down authoring order: we first execute real financial tools to collect grounded execution traces, then reverse-derive tasks that are strictly entailed by those traces. This yields grounding by construction—every task is, by design, both executable and verifiable from observable tool outputs, and the reference answer is fully determined by what the tools actually return.
 
-Workbook-Walk Synthesis. For the second family, we instead build the corpus through a workbook walk, in the spirit of trajectory-driven synthesis approaches such as (Liu et al., 2025b). An agent runs a curated set of atomic spreadsheet operations against a seed workbook, the intermediate states it traverses are recycled as new seeds, and on each resulting trajectory we synthesize tasks in reverse order, deriving the answer from the trajectory and the question from the answer. A final pass diversifies the resulting question pool along phrasing and difficulty axes.
+**Workbook-Walk Synthesis.** For the second family, we instead build the corpus through a workbook walk, in the spirit of trajectory-driven synthesis approaches such as \[24\]. An agent runs a curated set of atomic spreadsheet operations against a seed workbook, the intermediate states it traverses are recycled as new seeds, and on each resulting trajectory we synthesize tasks in reverse order, deriving the answer from the trajectory and the question from the answer. A final pass diversifies the resulting question pool along phrasing and difficulty axes.
 
-Coverage. The first family targets retrieval, computation, and reasoning questions whose answers must be grounded in external financial data. The second family covers three sub-tracks: general and competition-level spreadsheet manipulation involving workbook-structure understanding, formula application, and cross-sheet operations; financial modeling spanning typical PE, VC, and M&A scenarios; and the reconstruction of structured workbooks from semi-structured source documents.
+**Coverage.** The first family targets retrieval, computation, and reasoning questions whose answers must be grounded in external financial data. The second family covers three sub-tracks: general and competition-level spreadsheet manipulation involving workbook-structure understanding, formula application, and cross-sheet operations; financial modeling spanning typical PE, VC, and M&A scenarios; and the reconstruction of structured workbooks from semi-structured source documents.
 
-Acceptance. Acceptance prefers a deterministic value-level match. Student artifacts are executed, their formulas are recalculated by an external engine, and the resulting cell values are compared against ground-truth workbooks. For deliverables whose form may legitimately vary, such as workbooks reconstructed from semi-structured documents or open-ended financial reasoning sub-tasks, we fall back to rubric-based or agent-based judging. Every task is additionally sampled under multiple scaffolds, so that the resulting policy is robust to variation in the tool interface.
+**Acceptance.** Acceptance prefers a deterministic value-level match. Student artifacts are executed, their formulas are recalculated by an external engine, and the resulting cell values are compared against ground-truth workbooks. For deliverables whose form may legitimately vary, such as workbooks reconstructed from semi-structured documents or open-ended financial reasoning sub-tasks, we fall back to rubric-based or agent-based judging. Every task is additionally sampled under multiple scaffolds, so that the resulting policy is robust to variation in the tool interface.
 
-#### 4.2.4 Slide Generation and Editing
+### 4.2.4 Slide Generation and Editing
 
 This domain targets both end-to-end deck creation and incremental slide editing, and the synthesis pipeline accordingly proceeds along two parallel streams. The first stream treats slide authoring as an open-ended generation problem. We curate a diverse set of source documents across business domains, and for each document derive queries that vary in description granularity, length, and language register, so that the resulting tasks span a realistic distribution of user requests. The second stream treats slide editing as a localized intervention problem. We sample real decks as seeds and generate editing instructions along multiple diversity axes, including the granularity of the edit (from individual elements through pages to the document level), the intent of the edit (content, style, or structure), and the complexity of the change. Trajectories are distilled from a rotating set of strong teacher models, with preference given to teachers whose generations exhibit the visual quality we want the student to inherit. Because slide artifacts are ultimately consumed visually, acceptance layers multiple complementary signals: execution success, functional correctness as judged by an agent, rule-based checks of basic layout aesthetics, and a final visual scorer that renders the deliverable and judges it as an image. To prevent the policy from overfitting to a single rendering toolkit, we additionally mix in trajectories produced under alternative slide-generation libraries.
 
-### 4.3 Reasoning-Intensive Tasks
+## 4.3 Reasoning-Intensive Tasks
 
 The core objective of reasoning data is to equip the model with the ability to engage in deep, structured thinking on complex problems—proving mathematical theorems, deriving scientific conclusions, designing algorithms, and constructing logical arguments. These tasks span numerous domains, and within every domain individual problems further admit a wide variety of valid solution strategies, resulting in a combinatorial space of tasks and approaches. This scale and diversity naturally motivates a scaling-driven approach. We scale along three complementary axes and simultaneously maintain a quality-assurance pipeline to ensure data correctness at volume.
 
-Query-Side Scaling. Expanding the set of unique problems, particularly in underrepresented difficulty bands, directly improves coverage and generalization. We combine curation from existing sources with targeted synthesis of novel problems addressing skill gaps identified through error analysis.
+**Query-Side Scaling.** Expanding the set of unique problems, particularly in underrepresented difficulty bands, directly improves coverage and generalization. We combine curation from existing sources with targeted synthesis of novel problems addressing skill gaps identified through error analysis.
 
-Response-Side Scaling. Generating multiple correct solution paths per query improves reasoning diversity. Out-of-domain capability improves consistently as the number of responses per query increases, with benefits manifesting primarily in OOD generalization, indicating that diverse solution paths teach transferable reasoning strategies rather than solution memorization. We profile saturation characteristics across difficulty tiers and concentrate additional sampling where the model's solution diversity remains low.
+**Response-Side Scaling.** Generating multiple correct solution paths per query improves reasoning diversity. Out-of-domain capability improves consistently as the number of responses per query increases, with benefits manifesting primarily in OOD generalization, indicating that diverse solution paths teach transferable reasoning strategies rather than solution memorization. We profile saturation characteristics across difficulty tiers and concentrate additional sampling where the model’s solution diversity remains low.
 
-Training-Side Scaling. Beyond expanding queries and responses independently, we study the optimal data mixture ratio—the relative proportion of query expansion versus response expansion—under fixed compute budgets. The former improves problem coverage and domain breadth, while the latter deepens the model's command of the solution strategy space. We empirically calibrate this mixture per training stage based on where the current capability bottleneck lies, and adopt dynamic allocation that concentrates resources on the model's weak areas.
+**Training-Side Scaling.** Beyond expanding queries and responses independently, we study the optimal data mixture ratio—the relative proportion of query expansion versus response expansion—under fixed compute budgets. The former improves problem coverage and domain breadth, while the latter deepens the model’s command of the solution strategy space. We empirically calibrate this mixture per training stage based on where the current capability bottleneck lies, and adopt dynamic allocation that concentrates resources on the model’s weak areas.
 
-Quality Assurance. Scaling at volume introduces the risk of noise and incorrect data. To maintain correctness, we enforce quality control across every stage of the pipeline. For queries, we apply multi-stage cleaning that combines direct query tagging with cross-comparison of rollout responses to identify ambiguous or ill-formed problems. For verifiers, we conduct systematic case analysis to cover more boundary conditions and edge cases, ensuring verification logic remains accurate across diverse problem types. For answers, we cross-check correctness by comparing performance differentials across multiple models, flagging instances where disagreements indicate potential labeling errors. For responses, we apply a structured rubric-based scoring framework that evaluates reasoning traces along well-defined quality dimensions before inclusion in the training corpus.
+**Quality Assurance.** Scaling at volume introduces the risk of noise and incorrect data. To maintain correctness, we enforce quality control across every stage of the pipeline. For *queries*, we apply multi-stage cleaning that combines direct query tagging with cross-comparison of rollout responses to identify ambiguous or ill-formed problems. For *verifiers*, we conduct systematic case analysis to cover more boundary conditions and edge cases, ensuring verification logic remains accurate across diverse problem types. For *answers*, we cross-check correctness by comparing performance differentials across multiple models, flagging instances where disagreements indicate potential labeling errors. For *responses*, we apply a structured rubric-based scoring framework that evaluates reasoning traces along well-defined quality dimensions before inclusion in the training corpus.
 
-### 4.4 General-Purpose Conversation and Writing
+## 4.4 General-Purpose Conversation and Writing
 
 This track complements the agentic and reasoning corpora above with broad-coverage conversational data spanning writing, general question answering, and multi-turn dialogue. The corpus primarily consists of high-quality samples featuring long chain-of-thought (long CoT) reasoning, aimed at instilling reasoning capability into the model while preserving its general-purpose competence and providing a stable cold-start foundation for subsequent reinforcement learning.
 
-Each sub-domain carries a distinct emphasis. For writing, the primary focus is on style: high-quality queries are carefully curated so that responses adhere to a specific stylistic standard, capturing the nuances of tone, structure, and expression. A file system is additionally incorporated into the writing pipeline, enabling the model to read from and write to structured documents and thereby aligning its writing capabilities with real-world productivity scenarios. For general question answering, where queries tend to be relatively straightforward, the focus shifts to selecting among multiple candidate responses to satisfy preference-aligned quality requirements. For multi-turn dialogue, the emphasis lies in instruction- and rubric-following under more complex interactive settings—sustained coherence across many turns, cross-turn context tracking, and robust comprehension over long contexts.
+Each sub-domain carries a distinct emphasis. For *writing*, the primary focus is on style: high-quality queries are carefully curated so that responses adhere to a specific stylistic standard, capturing the nuances of tone, structure, and expression. A file system is additionally incorporated into the writing pipeline, enabling the model to read from and write to structured documents and thereby aligning its writing capabilities with real-world productivity scenarios. For *general question answering*, where queries tend to be relatively straightforward, the focus shifts to selecting among multiple candidate responses to satisfy preference-aligned quality requirements. For *multi-turn dialogue*, the emphasis lies in instruction- and rubric-following under more complex interactive settings—sustained coherence across many turns, cross-turn context tracking, and robust comprehension over long contexts.
 
-To further enhance the model's capability and robustness, the dataset includes both tool-augmented and tool-free samples. Tool-augmented samples teach the model to effectively leverage external tools such as code interpreters and search engines when appropriate, while tool-free samples ensure that the model can reason independently without relying on external assistance. This balanced composition enables the model to adapt flexibly across diverse interaction scenarios.
+To further enhance the model’s capability and robustness, the dataset includes both tool-augmented and tool-free samples. Tool-augmented samples teach the model to effectively leverage external tools such as code interpreters and search engines when appropriate, while tool-free samples ensure that the model can reason independently without relying on external assistance. This balanced composition enables the model to adapt flexibly across diverse interaction scenarios.
 
 After generation, all data undergoes rigorous verification through automated verifiers (rule-based checkers and model-based evaluators), along with systematic quality checks to ensure both correctness and consistently high quality before being incorporated into the training pipeline.
 
-### 4.5 Role-Play and Persona Coherence
+## 4.5 Role-Play and Persona Coherence
 
 To support persona-conditioned long-horizon dialogue—a major real-world deployment mode that the preceding general-conversation track does not exercise—we treat role-play as a distinct data track with its own formalization, benchmark, synthesis pipeline, and reward signal.
 
-We formalize role-play (MiniMax AI, 2026) as long-horizon conditional generation over the joint space {Worlds} × {Stories}, conditioned on {User Preferences}. The core objective is to maintain physical, narrative, and stylistic coherence across extended multi-turn conversations. Based on the insight that misalignment is objectively detectable while alignment is subjective, we introduce Role-Play Bench, which evaluates multi-turn self-play trajectories by penalizing specific failure modes (e.g., out-of-character breaks, logic errors), yielding offline metrics that strongly correlate with online engagement. We synthesize training data via large-scale self-play between stylistically diverse expert models. To ensure quality and prevent mode collapse, we apply dispersion sampling across four axes, Best-of-N filtering, and periodic segment-level rewriting by an LLM-as-a-judge. We optimize the policy via RLHF using implicit and explicit feedback from real product interactions; these raw signals are denoised through causal inference and stratified bias removal to isolate genuine quality indicators, with entropy monitoring applied to mitigate reward hacking.
+We formalize role-play \[32\] as long-horizon conditional generation over the joint space $\{\text{Worlds}\} \times \{\text{Stories}\}$, conditioned on $\{\text{User Preferences}\}$. The core objective is to maintain physical, narrative, and stylistic coherence across extended multi-turn conversations. Based on the insight that misalignment is objectively detectable while alignment is subjective, we introduce *Role-Play Bench*, which evaluates multi-turn self-play trajectories by penalizing specific failure modes (e.g., out-of-character breaks, logic errors), yielding offline metrics that strongly correlate with online engagement. We synthesize training data via large-scale self-play between stylistically diverse expert models. To ensure quality and prevent mode collapse, we apply dispersion sampling across four axes, Best-of-N filtering, and periodic segment-level rewriting by an LLM-as-a-judge. We optimize the policy via RLHF using implicit and explicit feedback from real product interactions; these raw signals are denoised through causal inference and stratified bias removal to isolate genuine quality indicators, with entropy monitoring applied to mitigate reward hacking.
 
-## 5 Supervised Fine-Tuning
+# 5 Supervised Fine-Tuning
 
 We conduct Supervised Fine-Tuning (SFT) to instill the desired interleaved thinking behavior in M2, providing a strong starting point for the subsequent RL stage. Unlike conventional long Chain-of-Thought (CoT) data where reasoning is confined to a single contiguous block, our SFT data interleaves thinking traces with intermediate actions and observations, enabling the model to reason, act, and revise within a unified trajectory. To produce such data at scale, we build a systematic data pipeline that performs large-scale rejection sampling against domain-specific reward signals followed by multi-stage data cleaning, yielding high-quality interleaved-thinking trajectories. The resulting SFT corpus spans four core domains—chat, reasoning, code, and cowork—covering both single-turn reasoning and multi-turn agentic interactions.
 
-## 6 Reinforcement Learning
+# 6 Reinforcement Learning
 
-### 6.1 RL Algorithm
+## 6.1 RL Algorithm
 
-#### 6.1.1 Agent RL Modeling
+### 6.1.1 Agent RL Modeling
 
-We formulate agent reinforcement learning by treating the LLM as a policy and everything outside the model's generation process—including context management, memory access, and agent state transition—as the environment. This separation provides a clean abstraction that naturally extends the standard RL framework to accommodate the complexity of agentic systems.
+We formulate agent reinforcement learning by treating the LLM as a policy and everything outside the model’s generation process—including context management, memory access, and agent state transition—as the environment. This separation provides a clean abstraction that naturally extends the standard RL framework to accommodate the complexity of agentic systems.
 
-#### 6.1.2 MDP Formulation
+### 6.1.2 MDP Formulation
 
-We model the agent-environment interaction as a Markov Decision Process $M = (S, A, T, R, \gamma)$. At each step t, the agent observes a state $s_{t} \in S$ —comprising the current context window content, including the task instruction, prior conversation history, tool outputs and any artifacts produced during the agent loop—and produces an action $a_{t} \in A$, defined as a single-step LLM completion. This completion may contain natural language reasoning, a tool invocation request, an explicit context management operation, a communication with a sub-agent, or any combination thereof. The environment then executes the requested operations and returns an observation $o_{t}$, which, together with possible context management operations, determines the next state:
+We model the agent-environment interaction as a Markov Decision Process $M = (S, A, T, R, \gamma)$. At each step $t$, the agent observes a state $s_t \in S$—comprising the current context window content, including the task instruction, prior conversation history, tool outputs and any artifacts produced during the agent loop—and produces an action $a_t \in A$, defined as a single-step LLM completion. This completion may contain natural language reasoning, a tool invocation request, an explicit context management operation, a communication with a sub-agent, or any combination thereof. The environment then executes the requested operations and returns an observation $o_t$, which, together with possible context management operations, determines the next state: $$\begin{equation}
+s_{t+1} = f_{\text{trans}}(s_t, a_t, o_t),
+\end{equation}$$ where $f_{\text{trans}}$ denotes an arbitrary state transition function that may change the accumulated context and the internal state of the agent loop. The trajectory $\tau = (s_0, a_0, s_1, a_1, \ldots, s_T, a_T)$ constitutes a complete episode, and the policy $\pi_\theta(a_t \mid s_t)$ is parameterized by the LLM weights $\theta$.
 
-$$
-s _ {t + 1} = f _ {\mathrm{trans}} (s _ {t}, a _ {t}, o _ {t}),\tag{1}
-$$
+A key design principle is that the environment boundary is drawn at the model’s generation interface. All components that process, transform, or respond to the model’s outputs are treated as part of the environment dynamics:
 
-where $f_{trans}$ denotes an arbitrary state transition function that may change the accumulated context and the internal state of the agent loop. The trajectory $\tau = (s_{0}, a_{0}, s_{1}, a_{1}, \ldots, s_{T}, a_{T})$ constitutes a complete episode, and the policy $\pi_{\theta}(a_{t} \mid s_{t})$ is parameterized by the LLM weights $\theta$.
+- **Tool Environments:** external tool execution (code interpreters, search engines, APIs) that returns structured observations in response to tool-call actions.
 
-A key design principle is that the environment boundary is drawn at the model's generation interface. All components that process, transform, or respond to the model's outputs are treated as part of the environment dynamics:
+- **Agent Harness:** the harness-level control flow that governs how the agent proceeds between LLM calls—including context management, branching logic, sub-agent delegation, and interactions with external modules.
 
-\- Tool Environments: external tool execution (code interpreters, search engines, APIs) that returns structured observations in response to tool-call actions.
+### 6.1.3 Training Objective
 
-\- Agent Harness: the harness-level control flow that governs how the agent proceeds between LLM calls—including context management, branching logic, sub-agent delegation, and interactions with external modules.
+A key consequence of this modeling is that $\pi_\theta$ is not required to explicitly reason about or control the environment and state transitions. Training operates on individual $(s_t, a_t)$ pairs as atomic units: each pair constitutes a single training sample for the policy gradient. This decouples the policy from the mechanics of state evolution—the model need not be aware of whether $s_t$ resulted from a simple message append, an aggressive context truncation, or a complete history rewrite. Meanwhile, credit assignment, advantage estimation, and reward propagation can still be performed at the episode level over the full trajectory $\tau$, ensuring that the contribution of each $(s_t, a_t)$ pair is evaluated in the context of the overall task outcome.
 
-#### 6.1.3 Training Objective
+### 6.1.4 Policy Optimization
 
-A key consequence of this modeling is that $\pi_{\theta}$ is not required to explicitly reason about or control the environment and state transitions. Training operates on individual $(s_{t}, a_{t})$ pairs as atomic units: each pair constitutes a single training sample for the policy gradient. This decouples the policy from the mechanics of state evolution—the model need not be aware of whether $s_{t}$ resulted from a simple message append, an aggressive context truncation, or a complete history rewrite. Meanwhile, credit assignment, advantage estimation, and reward propagation can still be performed at the episode level over the full trajectory $\tau$, ensuring that the contribution of each $(s_{t}, a_{t})$ pair is evaluated in the context of the overall task outcome.
+**CISPO.** We adapt Clipped Importance Sampling Policy Optimization (CISPO) \[30\] to M2 series RL training. The objective function is: $$\begin{equation}
+J_{\text{CISPO}}(\theta) = \mathbb{E}_{(q,a) \sim \mathcal{D},\, \{o_i\}_{i=1}^G \sim \pi_{\theta_{\text{old}}}(\cdot \mid q)} \left[ \frac{1}{\sum_{i=1}^G |o_i|} \sum_{i=1}^G \sum_{t=1}^{|o_i|} \mathrm{sg}\!\left(\hat{r}_{i,t}(\theta)\right) \hat{A}_{i,t} \log \pi_\theta(o_{i,t} \mid q, o_{i,<t}) \right],
+\end{equation}$$ where $G$ is the number of rollout trajectories per prompt, $|o_i|$ is the token length of trajectory $i$, and $\mathrm{sg}(\cdot)$ denotes the stop-gradient operator that prevents gradient flow through the importance weight.
 
-#### 6.1.4 Policy Optimization
+The importance sampling ratio is clipped asymmetrically: $$\begin{equation}
+\hat{r}_{i,t}(\theta) = \mathrm{clip}\!\left(\frac{\pi_\theta(o_{i,t} \mid q, o_{i,<t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,<t})},\; 0,\; 1 + \epsilon_{\text{high}}^{\text{IS}}\right).
+\end{equation}$$ The upper bound $1 + \epsilon_{\text{high}}^{\text{IS}}$ prevents excessively large policy updates, while the zero lower bound permits aggressive down-weighting of actions that become improbable under the current policy. The stop-gradient on the clipped ratio ensures that the importance weight modulates the gradient magnitude without introducing second-order terms, yielding a stable first-order update rule.
 
-CISPO. We adapt Clipped Importance Sampling Policy Optimization (CISPO) (MiniMax, 2025a) to M2 series RL training. The objective function is:
+The advantage estimate is computed via reward-to-go with a trajectory-level baseline: $$\begin{equation}
+\hat{A}_{i,t} = \sum_{p=t}^{T} r_p - B_i,
+\end{equation}$$ where $r_p$ is the composite reward at step $p$ (defined below) and $B_i$ is the baseline computed over trajectory $i$ for variance reduction.
 
-$$
-J _ {\mathrm{CISPO}} (\theta) = \mathbb {E} _ {(q, a) \sim \mathcal {D}, \{o _ {i} \} _ {i = 1} ^ {G} \sim \pi_ {\theta_ {\mathrm{old}}} (\cdot | q)} \left[ \frac {1}{\sum_ {i = 1} ^ {G} | o _ {i} |} \sum_ {i = 1} ^ {G} \sum_ {t = 1} ^ {| o _ {i} |} s g \big (\hat {r} _ {i, t} (\theta) \big) \hat {A} _ {i, t} \log \pi_ {\theta} (o _ {i, t} \mid q, o _ {i, <   t}) \right],\tag{2}
-$$
-
-where G is the number of rollout trajectories per prompt, $|o_{i}|$ is the token length of trajectory i, and $sg(\cdot)$ denotes the stop-gradient operator that prevents gradient flow through the importance weight.
-
-The importance sampling ratio is clipped asymmetrically:
-
-$$
-\hat {r} _ {i, t} (\theta) = \mathrm{clip} \bigg (\frac {\pi_ {\theta} (o _ {i , t} \mid q , o _ {i , <   t})}{\pi_ {\theta_ {\mathrm{old}}} (o _ {i , t} \mid q , o _ {i , <   t})}, 0, 1 + \epsilon_ {\mathrm{high}} ^ {\mathrm{IS}} \bigg).\tag{3}
-$$
-
-The upper bound $1 + \epsilon_{high}^{IS}$ prevents excessively large policy updates, while the zero lower bound permits aggressive down-weighting of actions that become improbable under the current policy.
-
-The stop-gradient on the clipped ratio ensures that the importance weight modulates the gradient magnitude without introducing second-order terms, yielding a stable first-order update rule.
-
-The advantage estimate is computed via reward-to-go with a trajectory-level baseline:
-
-$$
-\hat {A} _ {i, t} = \sum_ {p = t} ^ {T} r _ {p} - B _ {i},\tag{4}
-$$
-
-where $r_{p}$ is the composite reward at step p (defined below) and $B_{i}$ is the baseline computed over trajectory i for variance reduction.
-
-#### 6.1.5 Reward Design
+### 6.1.5 Reward Design
 
 Standard outcome-based rewards are insufficient for credit assignment in agent trajectories that may span up to 192K tokens with thousands of intermediate actions. We design a composite reward framework with three components.
 
-Process Reward. We assign dense, intermediate rewards that target specific behavioral patterns throughout the trajectory, including penalties for language mixing and tool invocation format errors, and rewards for well-structured intermediate reasoning steps. These process rewards provide fine-grained supervisory signal at each $(s_{t}, a_{t})$ pair, substantially improving credit assignment granularity over sparse outcome-only feedback.
+**Process Reward.** We assign dense, intermediate rewards that target specific behavioral patterns throughout the trajectory, including penalties for language mixing and tool invocation format errors, and rewards for well-structured intermediate reasoning steps. These process rewards provide fine-grained supervisory signal at each $(s_t, a_t)$ pair, substantially improving credit assignment granularity over sparse outcome-only feedback.
 
-Task Completion Time Reward. Traditional RL objectives optimize solely for correctness, neglecting execution efficiency. For agentic tasks, functionally equivalent trajectories may differ dramatically in wall-clock latency due to sequential versus parallel tool execution and sub-agent invocation overhead. We incorporate relative completion time as an explicit reward:
+**Task Completion Time Reward.** Traditional RL objectives optimize solely for correctness, neglecting execution efficiency. For agentic tasks, functionally equivalent trajectories may differ dramatically in wall-clock latency due to sequential versus parallel tool execution and sub-agent invocation overhead. We incorporate relative completion time as an explicit reward: $$\begin{equation}
+r^{\text{speed}}_t = h\!\left(\frac{T_{\text{completion}}}{T_{\text{baseline}}}\right),
+\end{equation}$$ where $h(\cdot)$ is a monotonically decreasing shaping function, $T_{\text{completion}}$ is the wall-clock time taken by the rollout, and $T_{\text{baseline}}$ is a reference completion time. This incentivizes the policy to discover and exploit parallelism opportunities, producing solutions that are both correct and efficient.
 
-$$
-r _ {t} ^ {\mathrm{speed}} = h \left(\frac {T _ {\mathrm{completion}}}{T _ {\mathrm{baseline}}}\right),\tag{5}
-$$
+**Reward-to-Go with Baseline.** To reduce gradient variance in long-horizon tasks, we adopt a reward-to-go formulation: $$\begin{equation}
+G_t = \sum_{\tau=t}^{T} \gamma^{\tau-t} r_\tau.
+\end{equation}$$ Combined with the trajectory-level baseline, this formulation concentrates gradient signal on actions whose consequences are not yet accounted for, improving credit assignment precision and stabilizing the optimization.
 
-where $h(\cdot)$ is a monotonically decreasing shaping function, $T_{completion}$ is the wall-clock time taken by the rollout, and $T_{baseline}$ is a reference completion time. This incentivizes the policy to discover and exploit parallelism opportunities, producing solutions that are both correct and efficient.
+The composite reward at each step is: $$\begin{equation}
+r_t = \alpha \cdot r_t^{\text{process}} + \beta \cdot r_t^{\text{speed}} + r_t^{\text{perf}},
+\end{equation}$$ where $\alpha$ and $\beta$ are coefficients balancing dense behavioral feedback and efficiency incentives against the primary task performance signal.
 
-Reward-to-Go with Baseline. To reduce gradient variance in long-horizon tasks, we adopt a reward-to-go formulation:
+### 6.1.6 Mixed-Domain RL Training
 
-$$
-G _ {t} = \sum_ {\tau = t} ^ {T} \gamma^ {\tau - t} r _ {\tau}.\tag{6}
-$$
+A critical challenge in training general-purpose agents is avoiding the trade-off between task-specific optimization and broad capability preservation. Single-domain RL training—fine-tuning exclusively on agentic tasks—risks catastrophic forgetting of the model’s foundational reasoning and general knowledge capabilities. Conversely, sequential multi-stage training across domains induces negative transfer, as gains in one domain erode performance in previously trained domains.
 
-Combined with the trajectory-level baseline, this formulation concentrates gradient signal on actions whose consequences are not yet accounted for, improving credit assignment precision and stabilizing the optimization.
-
-The composite reward at each step is:
-
-$$
-r _ {t} = \alpha \cdot r _ {t} ^ {\mathrm{process}} + \beta \cdot r _ {t} ^ {\mathrm{speed}} + r _ {t} ^ {\mathrm{perf}},\tag{7}
-$$
-
-where $\alpha$ and $\beta$ are coefficients balancing dense behavioral feedback and efficiency incentives against the primary task performance signal.
-
-#### 6.1.6 Mixed-Domain RL Training
-
-A critical challenge in training general-purpose agents is avoiding the trade-off between task-specific optimization and broad capability preservation. Single-domain RL training—fine-tuning exclusively on agentic tasks—risks catastrophic forgetting of the model's foundational reasoning and general knowledge capabilities. Conversely, sequential multi-stage training across domains induces negative transfer, as gains in one domain erode performance in previously trained domains.
-
-We adopt a mixed-domain RL training strategy that addresses both issues. Training proceeds through multiple stages, and within each stage, training data is drawn simultaneously from four domains: reasoning, coding, agent, and general. This joint optimization ensures that the policy gradient updates are informed by a diverse task distribution at every training step, preventing the optimizer from overfitting to any single domain's reward landscape.
+We adopt a mixed-domain RL training strategy that addresses both issues. Training proceeds through multiple stages, and within each stage, training data is drawn simultaneously from four domains: reasoning, coding, agent, and general. This joint optimization ensures that the policy gradient updates are informed by a diverse task distribution at every training step, preventing the optimizer from overfitting to any single domain’s reward landscape.
 
 Across stages, we systematically adjust three axes:
 
-\- Domain mixing ratios. The relative proportions of data from each domain are tuned per stage. Early stages emphasize foundational capabilities (reasoning and general domains) to consolidate the model's base competence, while later stages progressively increase the proportion of agent and coding tasks to sharpen task-specific performance.
+- **Domain mixing ratios.** The relative proportions of data from each domain are tuned per stage. Early stages emphasize foundational capabilities (reasoning and general domains) to consolidate the model’s base competence, while later stages progressively increase the proportion of agent and coding tasks to sharpen task-specific performance.
 
-\- Context length. We expand the maximum context length at a per-domain granularity across stages. This curriculum-style progression enables the model to first master short-horizon decision-making before extending to the long-context trajectories characteristic of complex agent tasks.
+- **Context length.** We expand the maximum context length at a per-domain granularity across stages. This curriculum-style progression enables the model to first master short-horizon decision-making before extending to the long-context trajectories characteristic of complex agent tasks.
 
-\- Difficulty distribution. Within each domain, the difficulty distribution of training tasks shifts progressively toward harder instances. Early stages include a broad mix to establish robust foundations, while later stages concentrate on challenging scenarios that push the policy's frontier.
+- **Difficulty distribution.** Within each domain, the difficulty distribution of training tasks shifts progressively toward harder instances. Early stages include a broad mix to establish robust foundations, while later stages concentrate on challenging scenarios that push the policy’s frontier.
 
-This mixed-domain strategy yields compounding benefits: it simultaneously improves the model's foundational reasoning ability, task-specific quality across all target domains, and end-to-end user experience—since agents deployed in practice encounter a heterogeneous mix of requests that spans all four domains.
+This mixed-domain strategy yields compounding benefits: it simultaneously improves the model’s foundational reasoning ability, task-specific quality across all target domains, and end-to-end user experience—since agents deployed in practice encounter a heterogeneous mix of requests that spans all four domains.
 
-### 6.2 RL Infrastructure
+## 6.2 RL Infrastructure
 
-#### 6.2.1 Problem Formulation
+### 6.2.1 Problem Formulation
 
 Training RL agents at scale requires simultaneously satisfying three desiderata that are fundamentally in tension—the “impossible triangle”:
 
-\- System Throughput: maximizing the raw tokens processed per unit time, governed by rollout latency, training iteration time, data processing overhead, and I/O bandwidth.
+- **System Throughput:** maximizing the raw tokens processed per unit time, governed by rollout latency, training iteration time, data processing overhead, and I/O bandwidth.
 
-\- Training Stability: bounding the variance of policy gradient updates to ensure monotonic improvement and convergence, i.e., $\mathbb{E}[\mathrm{Var}(\nabla_{\theta}J)] < \delta$.
+- **Training Stability:** bounding the variance of policy gradient updates to ensure monotonic improvement and convergence, i.e., $\mathbb{E}[\mathrm{Var}(\nabla_\theta J)] < \delta$.
 
-\- Agent Flexibility: supporting arbitrary agent architectures $\mathcal{A} \in \Omega_{\text{agent}}$ —from simple single-turn scaffolds to complex multi-agent systems with dynamic context management—without requiring agent-specific modifications to the training framework.
+- **Agent Flexibility:** supporting arbitrary agent architectures $\mathcal{A} \in \Omega_{\text{agent}}$—from simple single-turn scaffolds to complex multi-agent systems with dynamic context management—without requiring agent-specific modifications to the training framework.
 
-We formulate the infrastructure optimization objective as maximizing the Effective Agent Training Yield:
-
-$$
-\max _ {\theta} J (\theta) = \text { Throughput } (\mathcal {A}) \times \text { SampleEfficiency } (\mathcal {A}),\tag{8}
-$$
-
-$$
-\begin{array}{l l} \text {s.t.} & \forall \mathcal {A} \in \Omega_ {\text {agent}}, \quad \mathbb {E} [ \operatorname{Var} (\nabla_ {\theta} J) ] <   \delta , \quad \mathbb {E} [ \| J ^ {(T)} - J ^ {*} \| ] <   \epsilon . \end{array}
-$$
+We formulate the infrastructure optimization objective as maximizing the Effective Agent Training Yield: $$\begin{align}
+\max_\theta\ &J(\theta) = \mathrm{Throughput}(\mathcal{A}) \times \mathrm{SampleEfficiency}(\mathcal{A}), \\
+\text{s.t.}\quad &\forall \mathcal{A} \in \Omega_{\text{agent}},\quad \mathbb{E}[\mathrm{Var}(\nabla_\theta J)] < \delta,\quad \mathbb{E}[\|J^{(T)} - J^*\|] < \epsilon.
+\end{align}$$
 
 Each pair of these three goals creates a specific engineering tension. Maximizing throughput under heterogeneous agent rollout times (ranging from seconds to hours) conflicts with maintaining distributional consistency for stable training. Supporting arbitrary agent architectures conflicts with the tight coupling between agent state and training logic required for efficient data processing. Achieving stable credit assignment in long-horizon trajectories (up to 192K tokens) conflicts with throughput-optimal scheduling that biases toward short, easy tasks. The Forge infrastructure resolves these tensions through the architectural and algorithmic designs described below.
 
-#### 6.2.2 System Architecture
+### 6.2.2 System Architecture
 
-The Forge system is organized into three decoupled modules connected through a middleware abstraction layer (Figure 4). This architecture directly operationalizes the agent RL modeling described in the preceding subsection: the boundary between policy and environment—drawn at the model's generation interface—maps onto the boundary between the Training/Inference Side and the Agent Side.
+The Forge system is organized into three decoupled modules connected through a middleware abstraction layer (Figure 4). This architecture directly operationalizes the agent RL modeling described in the preceding subsection: the boundary between policy and environment—drawn at the model’s generation interface—maps onto the boundary between the Training/Inference Side and the Agent Side.
 
-![](images/8887b7ee9e6e862bef6391e70c3696cf0e5c169b9ff382bbcfabe56922bf2e21.webp)  
-Figure 4 | Overview of the Forge RL system. Three decoupled modules—Agent Side, Training/Inference Side, and the middleware abstraction layer (Gateway Server, Data Pool)—communicate through standardized interfaces, allowing the agent and the training loop to scale independently.
+![](images/e129d9e9e10db54a4941f13d54b9c0278dd60b8d442fa5fcc351c98bcdbb964d.webp)
 
-Agent Side. This module encapsulates arbitrary agent implementations and orchestrates their interactions with external environments. Functioning as a pure trajectory producer, the agent side is entirely agnostic to training and inference mechanics. It drives the environment dynamics defined in the MDP formulation—executing tool calls, managing context, and accessing memory—and records the resulting $(s_{t}, a_{t}, o_{t})$ tuples for downstream training consumption.
+Figure 4: Overview of the Forge RL system. Three decoupled modules—Agent Side, Training/Inference Side, and the middleware abstraction layer (Gateway Server, Data Pool)—communicate through standardized interfaces, allowing the agent and the training loop to scale independently.
 
-Middleware Abstraction Layer. Two components bridge the agent and training sides. The Gateway Server provides a standardized communication interface that routes completion requests between agents and the LLM engine, abstracting away the heterogeneity of agent scaffolds. The Data Pool serves as distributed trajectory storage that asynchronously collects rollout data, fully decoupling the generation and training pipelines and enabling each to scale independently.
+**Agent Side.** This module encapsulates arbitrary agent implementations and orchestrates their interactions with external environments. Functioning as a pure trajectory producer, the agent side is entirely agnostic to training and inference mechanics. It drives the environment dynamics defined in the MDP formulation—executing tool calls, managing context, and accessing memory—and records the resulting $(s_t, a_t, o_t)$ tuples for downstream training consumption.
 
-Training and Inference Side. The Rollout Engine handles high-throughput token generation, serving as the policy $\pi_{\theta}$ that responds to Gateway requests. The Train Engine consumes processed trajectory sequences from the Data Pool, computes the CISPO policy gradient, and synchronizes updated weights back to the Rollout Engine.
+**Middleware Abstraction Layer.** Two components bridge the agent and training sides. The Gateway Server provides a standardized communication interface that routes completion requests between agents and the LLM engine, abstracting away the heterogeneity of agent scaffolds. The Data Pool serves as distributed trajectory storage that asynchronously collects rollout data, fully decoupling the generation and training pipelines and enabling each to scale independently.
 
-#### 6.2.3 White-Box and Black-Box Agent Support
+**Training and Inference Side.** The Rollout Engine handles high-throughput token generation, serving as the policy $\pi_\theta$ that responds to Gateway requests. The Train Engine consumes processed trajectory sequences from the Data Pool, computes the CISPO policy gradient, and synchronizes updated weights back to the Rollout Engine.
 
-The MDP formulation in the preceding subsection defines context management, tool execution, and memory access as environment dynamics. The infrastructure must support two distinct paradigms for how agents implement these dynamics, which differ in the degree of visibility the framework has into the agent's internal state.
+### 6.2.3 White-Box and Black-Box Agent Support
 
-White-Box Agents expose their context management logic to the training framework. The state transition $s_{t+1} = f_{\mathrm{CM}}(\text{concat}(s_t, a_t, o_t))$ is implemented within the framework itself, enabling the training pipeline to directly observe and backpropagate through context transformation operations. This tight integration allows the framework to construct training sequences that faithfully reflect the CM-induced distribution, ensuring that the policy is optimized over the true inference-time state distribution. White-box integration is particularly effective for agents with well-defined CM strategies (e.g., sliding-window truncation, periodic summarization), where the framework can reconstruct exact training states.
+The MDP formulation in the preceding subsection defines context management, tool execution, and memory access as environment dynamics. The infrastructure must support two distinct paradigms for how agents implement these dynamics, which differ in the degree of visibility the framework has into the agent’s internal state.
 
-Black-Box Agents treat the agent as an opaque trajectory producer. Agents route completion requests to the RL service Gateway without exposing their internal context management, memory compression, or multi-agent coordination logic. The framework collects only the externally visible $(s_{t}, a_{t}, o_{t})$ tuples—where $s_{t}$ is the context as presented to the LLM at each completion request—and constructs training data from these observations. This non-intrusive paradigm supports arbitrary internal architectures, including deep thinking loops, aggressive context rewriting, and hierarchical multi-agent systems, delivering consistent improvements without requiring any agent-side modifications.
+**White-Box Agents** expose their context management logic to the training framework. The state transition $s_{t+1} = f_{\text{CM}}(\mathrm{concat}(s_t, a_t, o_t))$ is implemented within the framework itself, enabling the training pipeline to directly observe and backpropagate through context transformation operations. This tight integration allows the framework to construct training sequences that faithfully reflect the CM-induced distribution, ensuring that the policy is optimized over the true inference-time state distribution. White-box integration is particularly effective for agents with well-defined CM strategies (e.g., sliding-window truncation, periodic summarization), where the framework can reconstruct exact training states.
+
+**Black-Box Agents** treat the agent as an opaque trajectory producer. Agents route completion requests to the RL service Gateway without exposing their internal context management, memory compression, or multi-agent coordination logic. The framework collects only the externally visible $(s_t, a_t, o_t)$ tuples—where $s_t$ is the context as presented to the LLM at each completion request—and constructs training data from these observations. This non-intrusive paradigm supports arbitrary internal architectures, including deep thinking loops, aggressive context rewriting, and hierarchical multi-agent systems, delivering consistent improvements without requiring any agent-side modifications.
 
 The Gateway-based abstraction unifies both paradigms: white-box agents differ only in that their CM operations are registered with the framework for training-time reconstruction, while black-box agents rely solely on the observed request stream. This design has been validated across hundreds of distinct agent scaffolds and thousands of tool invocation formats.
 
-#### 6.2.4 Windowed FIFO Scheduling
+### 6.2.4 Windowed FIFO Scheduling
 
 Agent rollout completion times exhibit extreme variance—from seconds for simple API calls to hours for complex reasoning chains—creating a fundamental tension between throughput and distributional consistency. Strict FIFO scheduling preserves the data distribution but suffers from straggler-induced head-of-line (HoL) blocking. Fully greedy scheduling (fetching whichever trajectory completes first) maximizes throughput but causes severe distribution shift: early training batches are dominated by short, easy tasks, while hard tasks cluster in later batches, leading to gradient oscillation and optimization instability.
 
-We propose Windowed FIFO (Figure 5), a hybrid scheduling strategy that interpolates between these extremes. Given a generation queue $Q = [T_{0}, T_{1}, \ldots, T_{N-1}]$ with current head index i, the training scheduler may only fetch completed trajectories within a sliding window $[T_{i}, T_{i+W-1}]$, where W is the window size (e.g., W = 0.3N). Within the window, the scheduler operates greedily—any completed trajectory may be fetched immediately, mitigating HoL blocking. Across window boundaries, strict ordering is enforced: trajectories beyond the window are blocked regardless of completion status, and the window advances only as head-of-window tasks are consumed.
+We propose **Windowed FIFO** (Figure 5), a hybrid scheduling strategy that interpolates between these extremes. Given a generation queue $Q = [T_0, T_1, \ldots, T_{N-1}]$ with current head index $i$, the training scheduler may only fetch completed trajectories within a sliding window $[T_i, T_{i+W-1}]$, where $W$ is the window size (e.g., $W = 0.3N$). Within the window, the scheduler operates greedily—any completed trajectory may be fetched immediately, mitigating HoL blocking. Across window boundaries, strict ordering is enforced: trajectories beyond the window are blocked regardless of completion status, and the window advances only as head-of-window tasks are consumed.
 
-This provides a tunable trade-off controlled by W: smaller values approach strict FIFO (maximum distributional consistency), while larger values approach greedy scheduling (maximum throughput). In practice, W = 0.3N maintains near-FIFO distributional properties while substantially reducing cluster idle time.
+This provides a tunable trade-off controlled by $W$: smaller values approach strict FIFO (maximum distributional consistency), while larger values approach greedy scheduling (maximum throughput). In practice, $W = 0.3N$ maintains near-FIFO distributional properties while substantially reducing cluster idle time.
 
-![](images/41a85dbce6cf5a22d17808c2790c4a5a997a53e74ab27ae6f060cf828bef244b.webp)  
-Figure 5 | Windowed FIFO scheduling. The training scheduler only fetches completed trajectories within a sliding window of size W over the generation queue: within the window, completion order is free (mitigating head-of-line blocking); across window boundaries, strict FIFO is enforced (preserving distributional consistency).
+![](images/b5b85ebd993b91cdd7afdb2a2fa39268e439651be5c15a6a19feeb1f4440a9db.webp)
 
-#### 6.2.5 Prefix Tree Merging for Training Acceleration
+Figure 5: Windowed FIFO scheduling. The training scheduler only fetches completed trajectories within a sliding window of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> over the generation queue: within the window, completion order is free (mitigating head-of-line blocking); across window boundaries, strict FIFO is enforced (preserving distributional consistency).
+
+### 6.2.5 Prefix Tree Merging for Training Acceleration
 
 In multi-turn agent trajectories, sequential message appending and context management operations produce extensive shared prefixes across training samples within the same rollout group. Traditional training treats each sample independently, redundantly recomputing common prefixes—a particularly severe source of waste in long-context agent scenarios.
 
-We propose prefix tree merging (Figure 6), which restructures training computation from linear sample processing to tree-structured computation. Multiple completions sharing a common prefix are merged into a single prefix tree: the shared prefix is computed exactly once in the forward pass, after which the computation branches into individual response segments. After the forward pass, the tree is deconstructed using stored metadata, and loss is computed independently per sample.
+We propose **prefix tree merging** (Figure 6), which restructures training computation from linear sample processing to tree-structured computation. Multiple completions sharing a common prefix are merged into a single prefix tree: the shared prefix is computed exactly once in the forward pass, after which the computation branches into individual response segments. After the forward pass, the tree is deconstructed using stored metadata, and loss is computed independently per sample.
 
-This restructuring is mathematically equivalent to independent-sample training—the causal attention computation over a shared prefix produces identical activations regardless of whether it is computed once or k times—guaranteeing zero approximation error. In practice, prefix tree merging achieves up to $40\times$ training speedup with corresponding reductions in memory consumption, enabling longer sequences and larger batch sizes without any compromise in training fidelity.
+This restructuring is mathematically equivalent to independent-sample training—the causal attention computation over a shared prefix produces identical activations regardless of whether it is computed once or $k$ times—guaranteeing zero approximation error. In practice, prefix tree merging achieves up to $40\times$ training speedup with corresponding reductions in memory consumption, enabling longer sequences and larger batch sizes without any compromise in training fidelity.
 
-#### 6.2.6 Inference Acceleration
+![](images/c423332282753c7860e667a7621534bf0e46bd259ebe94e8ce15c1689bed7aec.webp)
 
-We employ three architectural optimizations to maximize generation throughput for agent RL rollouts. MTP-based Speculative Decoding. Multi-Token Prediction (MTP) modules are continuously cotrained with the RL policy via top-K KL divergence loss. This co-training ensures that draft acceptance rates remain high throughout the non-stationary RL optimization process, preventing the distribution shift that would otherwise degrade speculative decoding performance as the policy evolves.
+Figure 6: Prefix tree merging. Completions that share a common prefix within a training batch are merged into a tree; the shared prefix is computed exactly once in the forward pass and the computation branches into individual response segments. The tree is deconstructed before the loss is computed independently per sample, so the procedure is mathematically equivalent to independent-sample training while eliminating redundant prefix recomputation.
 
-![](images/93713f9b2b98f73f77301fe2ae635515248bf3159a0fe909d5860984e4845b8b.webp)
+### 6.2.6 Inference Acceleration
 
-![](images/65580547bb66cf95bbee7a5d37dfde4f0309e1755b19b5bdcda8cae506406bdd.webp)  
-Figure 6 | Prefix tree merging. Completions that share a common prefix within a training batch are merged into a tree; the shared prefix is computed exactly once in the forward pass and the computation branches into individual response segments. The tree is deconstructed before the loss is computed independently per sample, so the procedure is mathematically equivalent to independent-sample training while eliminating redundant prefix recomputation.
+We employ three architectural optimizations to maximize generation throughput for agent RL rollouts.
 
-Heterogeneous Prefill-Decode Disaggregation. Prefill and decode operations are decoupled into independently scheduled instances, eliminating the mutual interference that arises from mixed scheduling in Mixture-of-Experts (MoE) architectures. Each phase adopts parallelism strategies optimized for its computational profile, simultaneously maximizing global throughput and minimizing tail latency.
+**MTP-based Speculative Decoding.** Multi-Token Prediction (MTP) modules are continuously co-trained with the RL policy via top-$K$ KL divergence loss. This co-training ensures that draft acceptance rates remain high throughout the non-stationary RL optimization process, preventing the distribution shift that would otherwise degrade speculative decoding performance as the policy evolves.
 
-Global L3 KV Cache Pool. A distributed, DFS-backed global KV cache maximizes prefix cache hit rates through group-level rollout scheduling. A cost-aware request router dynamically balances queuing delay against cache migration costs, maximizing cache locality without overloading individual instances and avoiding redundant prefilling across the multi-turn interactions characteristic of agent RL.
+**Heterogeneous Prefill-Decode Disaggregation.** Prefill and decode operations are decoupled into independently scheduled instances, eliminating the mutual interference that arises from mixed scheduling in Mixture-of-Experts (MoE) architectures. Each phase adopts parallelism strategies optimized for its computational profile, simultaneously maximizing global throughput and minimizing tail latency.
 
-## 7 Agentic Mechanism
+**Global L3 KV Cache Pool.** A distributed, DFS-backed global KV cache maximizes prefix cache hit rates through group-level rollout scheduling. A cost-aware request router dynamically balances queuing delay against cache migration costs, maximizing cache locality without overloading individual instances and avoiding redundant prefilling across the multi-turn interactions characteristic of agent RL.
 
-### 7.1 Interleaved Thinking
+# 7 Agentic Mechanism
 
-LLM agents must orchestrate multi-step workflows that alternate between natural-language reasoning and external tool invocations such as code execution, web browsing, and API calls. A critical design question is how the model's chain-of-thought (CoT) should interact with tool-use turns, and whether prior reasoning state should be preserved across interaction rounds. In MiniMax-M2, we adopt interleaved thinking as a first-class agent modeling principle: the model alternates between explicit deliberation and tool execution within a single trajectory, carrying the full reasoning state forward across turns.
+## 7.1 Interleaved Thinking
 
-Interleaved chain-of-thought. We define interleaved thinking as a generation protocol in which the model produces reasoning tokens $r_{t}$ and action tokens $a_{t}$ in an alternating sequence:
+LLM agents must orchestrate multi-step workflows that alternate between natural-language reasoning and external tool invocations such as code execution, web browsing, and API calls. A critical design question is how the model’s chain-of-thought (CoT) should interact with tool-use turns, and whether prior reasoning state should be preserved across interaction rounds. In MiniMax-M2, we adopt **interleaved thinking** as a first-class agent modeling principle: the model alternates between explicit deliberation and tool execution within a single trajectory, carrying the full reasoning state forward across turns.
 
-$$
-\tau = (r _ {1}, a _ {1}, o _ {1}, r _ {2}, a _ {2}, o _ {2}, \ldots , r _ {T}, a _ {T}, o _ {T}),\tag{9}
-$$
+**Interleaved chain-of-thought.** We define interleaved thinking as a generation protocol in which the model produces reasoning tokens $r_t$ and action tokens $a_t$ in an alternating sequence: $$\begin{equation}
+\tau = (r_1, a_1, o_1, r_2, a_2, o_2, \ldots, r_T, a_T, o_T),
+\end{equation}$$ where $o_t$ denotes the observation (tool output) returned after executing action $a_t$. Each reasoning segment $r_t$ is conditioned on the full history $(r_1, a_1, o_1, \ldots, r_{t-1}, a_{t-1}, o_{t-1})$, allowing the model to revise plans, update hypotheses, and incorporate new evidence before selecting the next action. This contrasts with two common alternatives: (1) front-loaded reasoning, where all reasoning tokens are produced before any actions, preventing adaptation to intermediate observations; and (2) stateless per-turn reasoning, where prior reasoning tokens $r_{<t}$ are stripped from context before generating $r_t$, preventing the model from building on earlier analysis.
 
-where $o_{t}$ denotes the observation (tool output) returned after executing action $a_{t}$. Each reasoning segment $r_{t}$ is conditioned on the full history ( $r_{1}, a_{1}, o_{1}, \ldots, r_{t-1}, a_{t-1}, o_{t-1}$ ), allowing the model to revise plans, update hypotheses, and incorporate new evidence before selecting the next action. This contrasts with two common alternatives: (1) front-loaded reasoning, where all reasoning tokens are produced before any actions, preventing adaptation to intermediate observations; and (2) stateless per-turn reasoning, where prior reasoning tokens $r_{<t}$ are stripped from context before generating $r_{t}$, preventing the model from building on earlier analysis.
+**Reasoning state persistence.** The key architectural decision enabling interleaved thinking is that the complete model output from turn $t$—including all thinking blocks—is appended to the message history and provided as context for turn $t+1$. Let $\mathcal{H}_t$ denote the conversation history at turn $t$. Under reasoning state persistence: $$\begin{equation}
+\mathcal{H}_{t+1} = \mathcal{H}_t \oplus [\mathrm{assistant}(r_t, a_t)] \oplus [\mathrm{tool}(o_t)].
+\end{equation}$$ When reasoning state is dropped, history degrades to $\mathcal{H}_{t+1}^{\text{(drop)}} = \mathcal{H}_t \oplus [\mathrm{assistant}(a_t)] \oplus [\mathrm{tool}(o_t)]$, forcing the model to re-derive context, constraints, and partial conclusions at every turn, leading to cumulative state drift and degraded self-correction.
 
-Reasoning state persistence. The key architectural decision enabling interleaved thinking is that the complete model output from turn t—including all thinking blocks—is appended to the message history and provided as context for turn $t + 1$. Let $H_{t}$ denote the conversation history at turn t. Under reasoning state persistence:
+**The Plan-Act-Reflect loop.** Interleaved thinking operationalizes a structured cognitive loop at each turn $t$: (1) **Plan**—the model reviews accumulated state from prior reasoning and observations, then formulates or refines a strategy; (2) **Act**—the model selects and executes a tool call grounded in the plan; (3) **Reflect**—the model evaluates the observation against expectations, updates its world model, and determines whether to revise the plan or proceed. This loop enables self-correction through reflection on unexpected observations, sample efficiency by reusing hypotheses and intermediate conclusions rather than re-deriving them, and debuggability via the interpretable reasoning trace. Figure 7 illustrates this process.
 
-$$
-\mathcal {H} _ {t + 1} = \mathcal {H} _ {t} \oplus [ \mathrm{assistant} (r _ {t}, a _ {t}) ] \oplus [ \mathrm{tool} (o _ {t}) ].\tag{10}
-$$
+![](images/23b38aa0824ac6c13c9788e445e60b679f2ac0b439a05cbcb98a4640de929857.webp)
 
-When reasoning state is dropped, history degrades to $\mathcal{H}_{t+1}^{(\text{drop})} = \mathcal{H}_{t} \oplus [\text{assistant}(a_{t})] \oplus [\text{tool}(o_{t})]$, forcing the model to re-derive context, constraints, and partial conclusions at every turn, leading to cumulative state drift and degraded self-correction.
+Figure 7: The Plan-Act-Reflect loop of interleaved thinking in M2.
 
-The Plan-Act-Reflect loop. Interleaved thinking operationalizes a structured cognitive loop at each turn t: (1) Plan—the model reviews accumulated state from prior reasoning and observations, then formulates or refines a strategy; (2) Act—the model selects and executes a tool call grounded in the plan; (3) Reflect—the model evaluates the observation against expectations, updates its world model, and determines whether to revise the plan or proceed. This loop enables self-correction through reflection on unexpected observations, sample efficiency by reusing hypotheses and intermediate conclusions rather than re-deriving them, and debuggability via the interpretable reasoning trace. Figure 7 illustrates this process.
+**Effect of reasoning state persistence.** We ablate reasoning state persistence by stripping thinking blocks from prior turns before each model invocation, yielding consistent gains across agentic benchmarks, with particularly large improvements on tasks requiring extended multi-step reasoning like deep search and software engineering, indicating that interleaved thinking is most impactful when tasks demand sustained planning and iterative refinement across many steps.
 
-Effect of reasoning state persistence. We ablate reasoning state persistence by stripping thinking blocks from prior turns before each model invocation, yielding consistent gains across agentic benchmarks, with particularly large improvements on tasks requiring extended multi-step reasoning like deep search and software engineering, indicating that interleaved thinking is most impactful when tasks demand sustained planning and iterative refinement across many steps.
+## 7.2 Self-Evolution
 
-### 7.2 Self-Evolution
+We detail a shift in model training toward self-evolution. Rather than a sudden leap, this shift represents the culmination of the M2 series’ steadily growing agentic capabilities—progressing from routine debugging and reporting tasks into a fully integrated pipeline where M2.7 actively drives its own iterative development (Figure 8).
 
-We detail a shift in model training toward self-evolution. Rather than a sudden leap, this shift represents the culmination of the M2 series' steadily growing agentic capabilities—progressing from routine debugging and reporting tasks into a fully integrated pipeline where M2.7 actively drives its own iterative development (Figure 8).
+To operationalize this, we developed the **Model Iteration System** (Figure 8A), which operates on the principle that humans steer while models build. Researchers configure goals, guide the agent via chat, and review outputs to decide the next steps. The agent functions within an “Agent Harness”—a workspace generated entirely by an internal M2.7 model with zero human-written code. This harness equips the model with hierarchical skills for action chaining, persistent memory, safety guardrails, and evaluation infrastructure.
 
-To operationalize this, we developed the Model Iteration System (Figure 8A), which operates on the principle that humans steer while models build. Researchers configure goals, guide the agent via chat, and review outputs to decide the next steps. The agent functions within an “Agent Harness”—a workspace generated entirely by an internal M2.7 model with zero human-written code. This harness equips the model with hierarchical skills for action chaining, persistent memory, safety guardrails, and evaluation infrastructure.
-
-![](images/a9e2ac07566a759c24419dc6ffcd95b7e8e66eab17000aa12aa0b0c5d611520d.webp)  
-Figure 7 | The Plan-Act-Reflect loop of interleaved thinking in M2.
-
-In practice, our RL team uses this system through a dynamic, dual-loop workflow (Figure 8B). Following human-led experiment planning, M2.7 enters an autonomous execution phase to profile ongoing runs, read logs, and diagnose metric anomalies. By automatically debugging code and adjusting configurations, the model directly intervenes in its training loop, absorbing 30% to 50% of the daily iteration workload. Human review triggers major iteration decisions, while the agent can auto-continue bounded analysis between reviews.
+In practice, our RL team uses this system through a dynamic, dual-loop workflow (Figure 8B). Following human-led experiment planning, M2.7 enters an autonomous execution phase to profile ongoing runs, read logs, and diagnose metric anomalies. By automatically debugging code and adjusting configurations, the model directly intervenes in its training loop, absorbing 30% to 50% of the daily iteration workload. Human review triggers major iteration decisions, while the agent can auto-continue bounded analysis between reviews.
 
 Ultimately, this system enables recursive scaffold upgrades. Tasked with optimizing an internal programming scaffold, M2.7 executed a fully autonomous 100-round iteration cycle: analyzing failures, modifying code, and evaluating changes. This exploration introduced mechanisms such as loop detection and discovered better parameter combinations, yielding a 30% performance gain on in-house evaluations and showing that the model can improve the infrastructure shaping its subsequent iterations.
 
-## 8 Evaluation
+![](images/efa25f003f2e9b04540f9dc12525860ca8bf88b6ac357ae7040fb652868f634e.webp)
 
-We evaluate MiniMax-M2.7 against the strongest publicly deployed closed-weight frontier reasoning models—Claude Opus 4.6, Claude Sonnet 4.6 (Anthropic, 2025), GPT 5.4 (OpenAI, 2025), and Gemini 3.1 Pro (Google DeepMind, 2025)—across three capability areas that mirror the design priorities of the M2 series: agentic coding, agentic cowork (search, multi-tool agents, and workspace operation), and reasoning & knowledge. To make the within-series progression explicit, we additionally report scores for the previous public release, MiniMax-M2.5. Throughout, we deliberately favor benchmarks that exercise long-horizon, environment-grounded behavior over closed-form QA, since those are the regimes the M2 data pipelines and Forge RL system are explicitly built for.
+Figure 8: (A) The Model Iteration System used to drive M2.7’s autonomous execution. (B) The dual-loop workflow used by our RL team.
 
-![](images/716261b5bbf736cc84681e1c4036933b6780af108216b873598f0468aec87f9b.webp)  
-Figure 8 | (A) The Model Iteration System used to drive M2.7's autonomous execution. (B) The dual-loop workflow used by our RL team.
+# 8 Evaluation
 
-### 8.1 Evaluation Settings
+We evaluate MiniMax-M2.7 against the strongest publicly deployed closed-weight frontier reasoning models—Claude Opus 4.6, Claude Sonnet 4.6 \[4\], GPT 5.4 \[35\], and Gemini 3.1 Pro \[17\]—across three capability areas that mirror the design priorities of the M2 series: agentic coding, agentic cowork (search, multi-tool agents, and workspace operation), and reasoning & knowledge. To make the within-series progression explicit, we additionally report scores for the previous public release, MiniMax-M2.5. Throughout, we deliberately favor benchmarks that exercise long-horizon, environment-grounded behavior over closed-form QA, since those are the regimes the M2 data pipelines and Forge RL system are explicitly built for.
 
-Models and inference modes. Each closed-weight baseline is evaluated in its strongest reasoning configuration: Claude Opus 4.6 and Claude Sonnet 4.6 with extended thinking, GPT 5.4 with high reasoning effort, and Gemini 3.1 Pro with high reasoning effort. M2.7 and M2.5 are evaluated with thinking enabled and the interleaved-thinking trajectory protocol described in §7.1. Unless otherwise noted, generation uses temperature 1.0 and top-p 0.95; on agentic benchmarks all models share the same scaffold and tool environment.
+## 8.1 Evaluation Settings
 
-Benchmarks. We organize the reported benchmarks into five blocks:
+**Models and inference modes.** Each closed-weight baseline is evaluated in its strongest reasoning configuration: Claude Opus 4.6 and Claude Sonnet 4.6 with extended thinking, GPT 5.4 with high reasoning effort, and Gemini 3.1 Pro with high reasoning effort. M2.7 and M2.5 are evaluated with thinking enabled and the interleaved-thinking trajectory protocol described in §7.1. Unless otherwise noted, generation uses temperature 1.0 and top-p 0.95; on agentic benchmarks all models share the same scaffold and tool environment.
 
-\- Software engineering and coding agent. SWE-bench Pro (Wang et al., 2025) for industry-grade repository repair; SWE-bench Multilingual (Rashid et al., 2025) for cross-language repository-level editing; Multi-SWE-bench (Zan et al., 2025) for multi-repo task transfer; NL2Repo, our internal natural-language-to-repository synthesis benchmark; Terminal-Bench 2.0 (Merrill et al., 2026) for terminal and system-operation tasks; and MLE Bench Lite (Chan et al., 2025) for autonomous machine-learning engineering, which we revisit as a self-evolution case study in §8.3.
+**Benchmarks.** We organize the reported benchmarks into five blocks:
 
-\- Application development. VIBE-Pro, our internal end-to-end full-stack application development benchmark; and HyperTask, an internal long-horizon “vibe coding” suite of \~100 feature- or step-level requirements per task.
+- **Software engineering and coding agent.** *SWE-bench Pro* \[45\] for industry-grade repository repair; *SWE-bench Multilingual* \[40\] for cross-language repository-level editing; *Multi-SWE-bench* \[33\] for multi-repo task transfer; *NL2Repo*, our internal natural-language-to-repository synthesis benchmark; *Terminal-Bench 2.0* \[28\] for terminal and system-operation tasks; and *MLE Bench Lite* \[8\] for autonomous machine-learning engineering, which we revisit as a self-evolution case study in §8.3.
 
-\- Cowork — search and deep research. BrowseComp (Wei et al., 2025), Wide Search (Liu et al., 2025a), and our internal RISE benchmark for multi-step browsing under realistic web complexity.
+- **Application development.** *VIBE-Pro*, our internal end-to-end full-stack application development benchmark; and *HyperTask*, an internal long-horizon “vibe coding” suite of $\sim$100 feature- or step-level requirements per task.
 
-\- Cowork — agent, office, and workspace. GDPval-AA (Patwardhan et al., 2025), the Artificial-Analysis-judged subset of OpenAI's GDPval office-task suite; Toolathlon (Huang et al., 2025) for heterogeneous tool use; MM Claw, our internal multi-modal office-claw benchmark; MEWC v2, an internal hard-task subset of 100 problems drawn from the Microsoft Excel World Championship pool; and Finance Modeling Pro, an internal Excel-grounded financial-modeling suite scored by expert rubrics.
+- **Cowork — search and deep research.** *BrowseComp* \[50\], *Wide Search* \[25\], and our internal *RISE* benchmark for multi-step browsing under realistic web complexity.
 
-\- Reasoning and knowledge. AIME 2026 (Mathematical Association of America, 2026) for competition mathematics; GPQA-Diamond (Rein et al., 2024) for graduate-level science; SciCode (Tian et al., 2024) for scientific code generation; IFBench (Pyatkin et al., 2025) for instruction following; AA-LCR (Artificial Analysis Long-Context Reasoning) for retrieval-and-reasoning over long inputs; HLE (Phan et al., 2025) (Humanity's Last Exam, no-tool subset) for frontier-difficulty open knowledge; and MMLU-Pro (Wang et al., 2024b) for broad knowledge.
+- **Cowork — agent, office, and workspace.** *GDPval-AA* \[36\], the Artificial-Analysis-judged subset of OpenAI’s GDPval office-task suite; *Toolathlon* \[21\] for heterogeneous tool use; *MM Claw*, our internal multi-modal office-claw benchmark; *MEWC v2*, an internal hard-task subset of 100 problems drawn from the Microsoft Excel World Championship pool; and *Finance Modeling Pro*, an internal Excel-grounded financial-modeling suite scored by expert rubrics.
 
-Evaluation configurations. SWE-bench Pro, SWE-bench Multilingual, Multi-SWE-bench, and NL2Repo are run on internal infrastructure with Claude Code as the unified scaffold (default system prompt overridden) for all models except GPT 5.4, which uses its native CodeX scaffold; results are averaged over 4 trials. Terminal-Bench 2.0 uses an 8 vCPU / 16 GB sandbox with a 2 hour wall-clock timeout, the Terminus-2 XML scaffold, and the verified 2.0 dataset (HuggingFace zai-org/terminal-bench-2-verified); 4 trials per model, baseline scores cited from official reports where not re-evaluated. MLE Bench Lite runs each of the 22 competitions in a single-A30 sandbox for 24 hours under our internal self-evolution scaffold (Bash + WebSearch); per-task scoring takes the best validation checkpoint and reports test-set medal rate; the final number is the mean of 3 independent 24-hour trials. VIBE-Pro uses Claude Code as the verifier for both interaction logic and visual fidelity, end-to-end through a containerized deployment, 3 trials averaged. HyperTask, MM Claw, MEWC v2, and Finance Modeling Pro use expert-defined rubrics scored over 3 trials. BrowseComp, Wide Search, and RISE share the WebExplorer (Liu et al., 2025b) agent framework, with light edits to the system prompt and tool descriptions; when token usage exceeds $30\%$ of the maximum context, all assistant replies and tool returns are dropped to keep the search alive. RISE additionally enables a Playwright-based browser tool. GDPval-AA is the Artificial Analysis re-evaluation on OpenAI's open GDPval dataset. AIME 2026, GPQA-Diamond, SciCode, IFBench, AA-LCR, HLE, and MMLU-Pro are evaluated under the Artificial Analysis Index v4.0 protocol with no tools and a single sample (pass@1).
+- **Reasoning and knowledge.** *AIME 2026* \[2\] for competition mathematics; *GPQA-Diamond* \[41\] for graduate-level science; *SciCode* \[47\] for scientific code generation; *IFBench* \[38\] for instruction following; *AA-LCR* (Artificial Analysis Long-Context Reasoning) for retrieval-and-reasoning over long inputs; *HLE* \[37\] (Humanity’s Last Exam, no-tool subset) for frontier-difficulty open knowledge; and *MMLU-Pro* \[49\] for broad knowledge.
 
-### 8.2 Main Results
+**Evaluation configurations.** *SWE-bench Pro*, *SWE-bench Multilingual*, *Multi-SWE-bench*, and *NL2Repo* are run on internal infrastructure with Claude Code as the unified scaffold (default system prompt overridden) for all models except GPT 5.4, which uses its native CodeX scaffold; results are averaged over 4 trials. *Terminal-Bench 2.0* uses an 8 vCPU / 16 GB sandbox with a 2 hour wall-clock timeout, the Terminus-2 XML scaffold, and the verified 2.0 dataset (HuggingFace ); 4 trials per model, baseline scores cited from official reports where not re-evaluated. *MLE Bench Lite* runs each of the 22 competitions in a single-A30 sandbox for 24 hours under our internal self-evolution scaffold (Bash + WebSearch); per-task scoring takes the best validation checkpoint and reports test-set medal rate; the final number is the mean of 3 independent 24-hour trials. *VIBE-Pro* uses Claude Code as the verifier for both interaction logic and visual fidelity, end-to-end through a containerized deployment, 3 trials averaged. *HyperTask*, *MM Claw*, *MEWC v2*, and *Finance Modeling Pro* use expert-defined rubrics scored over 3 trials. *BrowseComp*, *Wide Search*, and *RISE* share the *WebExplorer* \[24\] agent framework, with light edits to the system prompt and tool descriptions; when token usage exceeds 30 % of the maximum context, all assistant replies and tool returns are dropped to keep the search alive. *RISE* additionally enables a Playwright-based browser tool. *GDPval-AA* is the Artificial Analysis re-evaluation on OpenAI’s open GDPval dataset. *AIME 2026*, *GPQA-Diamond*, *SciCode*, *IFBench*, *AA-LCR*, *HLE*, and *MMLU-Pro* are evaluated under the *Artificial Analysis* Index v4.0 protocol with no tools and a single sample (pass@1).
 
-Table 4 reports M2.7 against four closed-weight frontier baselines (Claude Opus 4.6, Claude Sonnet 4.6, GPT 5.4, Gemini 3.1 Pro). The previous public M2 release (M2.5) is included as the within-series reference. The strongest score per row is bolded; “-” indicates that the model has not reported a score under our scaffold or has not yet released that benchmark at the time of writing.
+## 8.2 Main Results
 
-Software engineering and coding agent. M2.7 is broadly competitive across the agentic-coding suite. It scores 56.2 on SWE-bench Pro, 76.5 on SWE-bench Multilingual, takes the top score among compared models on Multi-SWE-bench at 52.7, and reaches 57.0 on Terminal-Bench 2.0. On NL2Repo M2.7 reaches 39.8, a 13-point jump from M2.5 (26.6) that reflects the new full-stack repository data introduced in §4.1. On MLE Bench Lite M2.7 reaches a 66.6% medal rate, a 15-point absolute jump over M2.5; we discuss this case in detail in §8.3.
+Table 4 reports M2.7 against four closed-weight frontier baselines (Claude Opus 4.6, Claude Sonnet 4.6, GPT 5.4, Gemini 3.1 Pro). The previous public M2 release (M2.5) is included as the within-series reference. The strongest score per row is **bolded**; “–” indicates that the model has not reported a score under our scaffold or has not yet released that benchmark at the time of writing.
 
-Application development. On VIBE-Pro M2.7 reaches 55.6, on par with the leading closed-weight baselines. On the harder long-horizon HyperTask suite, M2.7 reaches 67.6, an 8-point improvement over M2.5. Application development is one of the cleanest domains for the M2 design thesis: with \~10 B activated parameters, the AppDev-targeted training data and Agent-as-a-Verifier reward ( $§4.1$ ) close most of the gap to frontier models that activate an order of magnitude more parameters per token.
+|  | **Benchmark** | **Ours** | **Closed-weight frontier** |  |  |  |  |
+|:--:|:---|:--:|:--:|:--:|:--:|:--:|:--:|
+| 3-4 (lr)5-8 |  | **M2.7** | **M2.5** | **Opus** , **4.6** | **Sonnet** , **4.6** | **GPT** , **5.4** | **Gemini** , **3.1 Pro** |
+|  |  |  |  |  |  |  |  |
+| **Agent** | SWE-bench Pro | 56.2 | 55.4 | 57.3 | 57.2 | **57.7** | 54.2 |
+|  | SWE-bench Multilingual | 76.5 | 74.1 | **77.8** | 75.9 | 70.5 | – |
+|  | Multi-SWE-bench | **52.7** | 51.3 | 50.3 | 51.0 | 49.0 | – |
+|  | NL2Repo | 39.8 | 26.6 | 43.7 | 43.3 | **46.8** | 35.9 |
+|  | Terminal-Bench 2.0 | 57.0 | 51.7 | 65.4 | 59.1 | **75.1** | 68.5 |
+|  | MLE Bench Lite | 66.6 | 51.5 | **75.7** | 72.7 | 71.2 | 66.6 |
+| 2-8 |  |  |  |  |  |  |  |
+| **Dev** | VIBE-Pro | 55.6 | 54.2 | 55.6 | **56.1** | – | 41.0 |
+|  | HyperTask | 67.6 | 59.4 | **75.7** | 74.1 | – | 50.9 |
+| 2-8 **Search** | BrowseComp | 77.8 | 76.3 | 84.0 | 74.7 | 82.7 | **85.9** |
+|  | Wide Search | 75.2 | 70.3 | **79.4** | 75.8 | 77.9 | – |
+|  | RISE | 64.3 | 50.2 | **68.5** | 58.8 | 63.3 | – |
+| 2-8 |  |  |  |  |  |  |  |
+| **& Tools** | GDPval-AA | 50.0 | 35.0 | 55.0 | 57.0 | **58.0** | 41.0 |
+|  | Toolathlon | 46.3 | 38.3 | 47.2 | 44.8 | **54.6** | 48.8 |
+|  | MM Claw | 62.7 | 57.6 | **75.4** | 64.2 | 73.6 | 61.8 |
+|  | MEWC v2 | 63.3 | 49.8 | 62.0 | **77.2** | 76.5 | 42.2 |
+|  | Finance Modeling Pro | 57.0 | 33.8 | 69.0 | 66.2 | **75.3** | 35.6 |
+| 2-8 |  |  |  |  |  |  |  |
+| **& Knowledge** | AIME 2026 | 94.2 | 87.2 | 92.5 | 92.7 | **97.0** | 88.7 |
+|  | GPQA-Diamond | 89.8 | 85.2 | 89.6 | 87.5 | 92.0 | **94.1** |
+|  | SciCode | 47.0 | 43.0 | 51.9 | 46.8 | 56.6 | **58.9** |
+|  | IFBench | 76.0 | 72.0 | 53.1 | 56.6 | 73.9 | **77.1** |
+|  | AA-LCR | 72.0 | 65.0 | 70.7 | 70.7 | **74.0** | 72.7 |
+|  | HLE | 28.0 | 19.0 | 36.7 | 30.0 | 41.6 | **44.7** |
+|  | MMLU-Pro | 81.8 | 85.2 | 89.1 | 87.3 | 87.5 | **91.2** |
 
-Table 4 | Performance of MiniMax-M2.7 versus closed-weight frontier baselines. The MiniMax-M2.5 column gives the previous public release for within-series comparison.
+Table 4: **Performance of MiniMax-M2.7 versus closed-weight frontier baselines.** The MiniMax-M2.5 column gives the previous public release for within-series comparison.
 
-<table><tr><td rowspan="2"></td><td rowspan="2">Benchmark</td><td colspan="2">Ours</td><td colspan="4">Closed-weight frontier</td></tr><tr><td>M2.7</td><td>M2.5</td><td>Opus 4.6</td><td>Sonnet 4.6</td><td>GPT 5.4</td><td>Gemini 3.1 Pro</td></tr><tr><td rowspan="6">Coding Agent</td><td>SWE-bench Pro</td><td>56.2</td><td>55.4</td><td>57.3</td><td>57.2</td><td>57.7</td><td>54.2</td></tr><tr><td>SWE-bench Multilingual</td><td>76.5</td><td>74.1</td><td>77.8</td><td>75.9</td><td>70.5</td><td>-</td></tr><tr><td>Multi-SWE-bench</td><td>52.7</td><td>51.3</td><td>50.3</td><td>51.0</td><td>49.0</td><td>-</td></tr><tr><td>NL2Repo</td><td>39.8</td><td>26.6</td><td>43.7</td><td>43.3</td><td>46.8</td><td>35.9</td></tr><tr><td>Terminal-Bench 2.0</td><td>57.0</td><td>51.7</td><td>65.4</td><td>59.1</td><td>75.1</td><td>68.5</td></tr><tr><td>MLE Bench Lite</td><td>66.6</td><td>51.5</td><td>75.7</td><td>72.7</td><td>71.2</td><td>66.6</td></tr><tr><td rowspan="2">App Dev</td><td>VIBE-Pro</td><td>55.6</td><td>54.2</td><td>55.6</td><td>56.1</td><td>-</td><td>41.0</td></tr><tr><td>HyperTask</td><td>67.6</td><td>59.4</td><td>75.7</td><td>74.1</td><td>-</td><td>50.9</td></tr><tr><td rowspan="3">Search</td><td>BrowseComp</td><td>77.8</td><td>76.3</td><td>84.0</td><td>74.7</td><td>82.7</td><td>85.9</td></tr><tr><td>Wide Search</td><td>75.2</td><td>70.3</td><td>79.4</td><td>75.8</td><td>77.9</td><td>-</td></tr><tr><td>RISE</td><td>64.3</td><td>50.2</td><td>68.5</td><td>58.8</td><td>63.3</td><td>-</td></tr><tr><td rowspan="5">Office &amp; Tools</td><td>GDPval-AA</td><td>50.0</td><td>35.0</td><td>55.0</td><td>57.0</td><td>58.0</td><td>41.0</td></tr><tr><td>Toolathlon</td><td>46.3</td><td>38.3</td><td>47.2</td><td>44.8</td><td>54.6</td><td>48.8</td></tr><tr><td>MM Claw</td><td>62.7</td><td>57.6</td><td>75.4</td><td>64.2</td><td>73.6</td><td>61.8</td></tr><tr><td>MEWC v2</td><td>63.3</td><td>49.8</td><td>62.0</td><td>77.2</td><td>76.5</td><td>42.2</td></tr><tr><td>Finance Modeling Pro</td><td>57.0</td><td>33.8</td><td>69.0</td><td>66.2</td><td>75.3</td><td>35.6</td></tr><tr><td rowspan="7">Reasoning &amp; Knowledge</td><td>AIME 2026</td><td>94.2</td><td>87.2</td><td>92.5</td><td>92.7</td><td>97.0</td><td>88.7</td></tr><tr><td>GPQA-Diamond</td><td>89.8</td><td>85.2</td><td>89.6</td><td>87.5</td><td>92.0</td><td>94.1</td></tr><tr><td>SciCode</td><td>47.0</td><td>43.0</td><td>51.9</td><td>46.8</td><td>56.6</td><td>58.9</td></tr><tr><td>IFBench</td><td>76.0</td><td>72.0</td><td>53.1</td><td>56.6</td><td>73.9</td><td>77.1</td></tr><tr><td>AA-LCR</td><td>72.0</td><td>65.0</td><td>70.7</td><td>70.7</td><td>74.0</td><td>72.7</td></tr><tr><td>HLE</td><td>28.0</td><td>19.0</td><td>36.7</td><td>30.0</td><td>41.6</td><td>44.7</td></tr><tr><td>MMLU-Pro</td><td>81.8</td><td>85.2</td><td>89.1</td><td>87.3</td><td>87.5</td><td>91.2</td></tr></table>
+**Software engineering and coding agent.** M2.7 is broadly competitive across the agentic-coding suite. It scores 56.2 on *SWE-bench Pro*, 76.5 on *SWE-bench Multilingual*, takes the top score among compared models on *Multi-SWE-bench* at 52.7, and reaches 57.0 on *Terminal-Bench 2.0*. On *NL2Repo* M2.7 reaches 39.8, a 13-point jump from M2.5 (26.6) that reflects the new full-stack repository data introduced in §4.1. On *MLE Bench Lite* M2.7 reaches a 66.6 % medal rate, a 15-point absolute jump over M2.5; we discuss this case in detail in §8.3.
 
-Cowork — search and deep research. On the open-web search-and-synthesize triad, M2.7 reaches 77.8 on BrowseComp, 75.2 on Wide Search, and 64.3 on our internal RISE benchmark (designed to require non-trivial multi-step browsing and cross-source corroboration with a Playwright browser tool). RISE also marks the largest within-series gain in this block, climbing 14 points from M2.5 (50.2). M2.7 is most competitive on tasks demanding longer planning horizons and richer web interaction, consistent with the verifier-grounded data pipeline used to construct our deep-search training corpus ( $§4.2$ ) and the persistent reasoning state of interleaved thinking across many turns ( $§7.1$ ).
+**Application development.** On *VIBE-Pro* M2.7 reaches 55.6, on par with the leading closed-weight baselines. On the harder long-horizon *HyperTask* suite, M2.7 reaches 67.6, an 8-point improvement over M2.5. Application development is one of the cleanest domains for the M2 design thesis: with $\sim$10 B activated parameters, the AppDev-targeted training data and Agent-as-a-Verifier reward (§4.1) close most of the gap to frontier models that activate an order of magnitude more parameters per token.
 
-Cowork — agent, office, and workspace. On heterogeneous tool-use benchmarks, M2.7 reaches 50.0 on GDPval-AA and 46.3 on Toolathlon. On Excel-grounded operation, M2.7 reaches 63.3 on MEWC v2 and 57.0 on Finance Modeling Pro; on MM Claw M2.7 reaches 62.7. This block shows the largest within-series headroom of any capability area in the M2 series, with substantial M2.5 → M2.7 gains on Excel-grounded benchmarks (MEWC v2 +13.5, Finance Modeling Pro +23.2) and on GDPval-AA (+15.0).
+**Cowork — search and deep research.** On the open-web search-and-synthesize triad, M2.7 reaches 77.8 on *BrowseComp*, 75.2 on *Wide Search*, and 64.3 on our internal *RISE* benchmark (designed to require non-trivial multi-step browsing and cross-source corroboration with a Playwright browser tool). RISE also marks the largest within-series gain in this block, climbing 14 points from M2.5 (50.2). M2.7 is most competitive on tasks demanding longer planning horizons and richer web interaction, consistent with the verifier-grounded data pipeline used to construct our deep-search training corpus (§4.2) and the persistent reasoning state of interleaved thinking across many turns (§7.1).
 
-Reasoning and knowledge. M2.7 is competitive on the reasoning-heavy benchmarks where evaluation reduces to a single sample without tools. M2.7 scores 94.2 on AIME 2026, 89.8 on GPQA-Diamond, 76.0 on IFBench, and 72.0 on AA-LCR, placing it in the frontier band on each. The IFBench result in particular reflects the multi-domain RL strategy and rubric-based response filtering described in §4.3 and §6. On the broader knowledge benchmarks, M2.7 reaches 81.8 on MMLU-Pro, 47.0 on SciCode, and 28.0 on HLE.
+**Cowork — agent, office, and workspace.** On heterogeneous tool-use benchmarks, M2.7 reaches 50.0 on *GDPval-AA* and 46.3 on *Toolathlon*. On Excel-grounded operation, M2.7 reaches 63.3 on *MEWC v2* and 57.0 on *Finance Modeling Pro*; on *MM Claw* M2.7 reaches 62.7. This block shows the largest within-series headroom of any capability area in the M2 series, with substantial M2.5 $\to$ M2.7 gains on Excel-grounded benchmarks (*MEWC v2* $+13.5$, *Finance Modeling Pro* $+23.2$) and on *GDPval-AA* ($+15.0$).
 
-Within-series progression. To complement the cross-model snapshot of Table 4, Figure 9 traces the trajectory of the M2 series itself from the original M2 release through M2.5 to the current M2.7,
+**Reasoning and knowledge.** M2.7 is competitive on the reasoning-heavy benchmarks where evaluation reduces to a single sample without tools. M2.7 scores 94.2 on *AIME 2026*, 89.8 on *GPQA-Diamond*, 76.0 on *IFBench*, and 72.0 on *AA-LCR*, placing it in the frontier band on each. The *IFBench* result in particular reflects the multi-domain RL strategy and rubric-based response filtering described in §4.3 and §6. On the broader knowledge benchmarks, M2.7 reaches 81.8 on *MMLU-Pro*, 47.0 on *SciCode*, and 28.0 on *HLE*.
 
-MiniMax-M2
+**Within-series progression.** To complement the cross-model snapshot of Table 4, Figure 9 traces the trajectory of the M2 series itself from the original M2 release through M2.5 to the current M2.7, restricted to the eleven benchmarks for which all three checkpoints have been evaluated under our scaffold. Two patterns stand out. First, every benchmark in this set improves across the three checkpoints, with absolute gains ranging from $+11$ points (AA-LCR, GPQA-Diamond) to $+33.8$ points (BrowseComp). Second, the size of the gain tracks the data-pipeline investments described in §4: the benchmarks where the M2.5 / M2.7 corpora introduced new task families—deep search (BrowseComp $+33.8$, Wide Search $+12.9$), tool use (Toolathlon $+27.5$, GDPval-AA $+16.0$), and autonomous ML engineering (MLE Bench Lite $+26.6$)—show the steepest jumps, while benchmarks the original M2 was already strong on (SWE-bench Multilingual, Multi-SWE-bench) progress more incrementally. Reasoning benchmarks (AIME 2025 $+16.0$, GPQA-Diamond $+11.8$, AA-LCR $+11.0$) follow a steadier curve consistent with the multi-axis scaling of the reasoning data pipeline. Taken together, the figure indicates that each of the three contribution axes of the M2 series—agentic data, the Forge RL system (§6), and self-evolution (§7.2)—translates into a stable improvement trajectory at every release rather than concentrating in any single checkpoint.
 
-Coding & Software Engineering
+![](images/249ff128832ed83525c594307fa04cb41fd54d6f780716e075ccabbdeb93ecda.webp)
 
-![](images/ea66d31a3c610ac2217c15f4428c69d7a84b9630b093c58488c16c10f78a525c.webp)  
-Tool Use & Office  
-MiniMax-M2.5  
-MiniMax-M2.7  
-Application Development
+Figure 9: **Capability progression of the MiniMax-M2 series across eleven benchmarks.** Each panel groups benchmarks by capability area, and within each benchmark the three bars correspond to the original M2 release, M2.5, and the current M2.7. AIME numbers in this figure refer to AIME 2025, the only AIME edition reported for all three checkpoints; the BrowseComp number for M2 is the Hugging Face official score. All eleven benchmarks improve across the three checkpoints, with the largest gains concentrated in the agentic deep-search, tool-use, and autonomous ML-engineering domains where the M2.5 / M2.7 data pipelines added new task families.
 
-![](images/f4f4767759aa40636d97ae58b516a0a9ef56bbc373120e1c28ca3762f588d035.webp)  
-Deep Search
+## 8.3 Case Study: Self-Evolution on MLE Bench Lite
 
-![](images/fb39c592288c35d709de744bc62426180e4b3ffa0936ceb2a5c7ee1781c1202b.webp)  
-Reasoning
+The MLE Bench Lite result in Table 4 is the most direct evidence for the self-evolution capability whose system design is described in Section 7.2. The underlying driver is M2.7’s strength in Machine Learning Engineering (MLE): on OpenAI’s *MLE Bench Lite* \[8\], M2.7 ties Gemini 3.1 Pro, demonstrating the frontier-level ability required to independently orchestrate ML pipelines and modify its own training scaffolds.
 
-![](images/f0b0a9b589e033e316f2a6a13afa4a48bd4e29221a01dedf333b19605c5821e2.webp)
-
-![](images/f481a24304c0d9682e9bda837e82368ede4bb13f8acee414a8ef25f20d3d793f.webp)  
-Figure 9 | Capability progression of the MiniMax-M2 series across eleven benchmarks. Each panel groups benchmarks by capability area, and within each benchmark the three bars correspond to the original M2 release, M2.5, and the current M2.7. AIME numbers in this figure refer to AIME 2025, the only AIME edition reported for all three checkpoints; the BrowseComp number for M2 is the Hugging Face official score. All eleven benchmarks improve across the three checkpoints, with the largest gains concentrated in the agentic deep-search, tool-use, and autonomous ML-engineering domains where the M2.5 / M2.7 data pipelines added new task families.
-
-restricted to the eleven benchmarks for which all three checkpoints have been evaluated under our scaffold. Two patterns stand out. First, every benchmark in this set improves across the three checkpoints, with absolute gains ranging from +11 points (AA-LCR, GPQA-Diamond) to +33.8 points (BrowseComp). Second, the size of the gain tracks the data-pipeline investments described in §4: the benchmarks where the M2.5 / M2.7 corpora introduced new task families—deep search (BrowseComp +33.8, Wide Search +12.9), tool use (Toolathlon +27.5, GDPval-AA +16.0), and autonomous ML engineering (MLE Bench Lite +26.6)—show the steepest jumps, while benchmarks the original M2 was already strong on (SWE-bench Multilingual, Multi-SWE-bench) progress more incrementally. Reasoning benchmarks (AIME 2025 +16.0, GPQA-Diamond +11.8, AA-LCR +11.0) follow a steadier curve consistent with the multi-axis scaling of the reasoning data pipeline. Taken together, the figure indicates that each of the three contribution axes of the M2 series—agentic data, the Forge RL system (§6), and self-evolution (§7.2)—translates into a stable improvement trajectory at every release rather than concentrating in any single checkpoint.
-
-### 8.3 Case Study: Self-Evolution on MLE Bench Lite
-
-The MLE Bench Lite result in Table 4 is the most direct evidence for the self-evolution capability whose system design is described in Section 7.2. The underlying driver is M2.7's strength in Machine Learning Engineering (MLE): on OpenAI's MLE Bench Lite (Chan et al., 2025), M2.7 ties Gemini 3.1 Pro, demonstrating the frontier-level ability required to independently orchestrate ML pipelines and modify its own training scaffolds.
-
-To test this capability under a controlled setting, we evaluated M2.7 as an independent ML engineer across 22 competitions from MLE Bench Lite. While computationally lightweight, these tasks cover all stages of a standard ML workflow.
+To test this capability under a controlled setting, we evaluated M2.7 as an independent ML engineer across 22 competitions from *MLE Bench Lite*. While computationally lightweight, these tasks cover all stages of a standard ML workflow.
 
 To guide the model, we implemented a simple autonomous harness driven by short-term memory and self-feedback, with no human-written code in the harness itself. After completing an iteration, the agent documents a memory file and performs rigorous self-criticism. This self-reflective critique establishes explicit optimization directions for subsequent runs, allowing the model to build upon an accumulated feedback chain.
 
-We executed three independent trials, allowing 24 hours of iterative evolution per run. As illustrated in Figure 10, M2.7 demonstrated clear cumulative improvement, steadily increasing its medal rate over time. The best run yielded 9 gold medals, 5 silver medals, and 1 bronze medal. Averaging a 66.6% medal rate across trials, M2.7 ties Gemini 3.1 Pro, demonstrating its capacity to autonomously navigate and optimize complex, end-to-end ML pipelines.
+We executed three independent trials, allowing 24 hours of iterative evolution per run. As illustrated in Figure 10, M2.7 demonstrated clear cumulative improvement, steadily increasing its medal rate over time. The best run yielded 9 gold medals, 5 silver medals, and 1 bronze medal. Averaging a 66.6% medal rate across trials, M2.7 ties Gemini 3.1 Pro, demonstrating its capacity to autonomously navigate and optimize complex, end-to-end ML pipelines.
 
-We highlight this case not just for the numerical outcome but for the qualitative observation that M2.7 willingly debugs its own training scaffold, modifies configuration files, and iterates over hundreds of rounds—behaviors that close the mini-activations → max real-world intelligence loop the M2 series is designed around.
+We highlight this case not just for the numerical outcome but for the qualitative observation that M2.7 willingly debugs its own training scaffold, modifies configuration files, and iterates over hundreds of rounds—behaviors that close the *mini-activations $\to$ max real-world intelligence* loop the M2 series is designed around.
 
-![](images/ffd9ee5bf09614537685c73720339a1b4ac49a1b84f2707439182a27fd5a9baa.webp)  
-Figure 10 | Medal rate of M2.7 on MLE Bench Lite across iterative trials.
+![](images/edb1433e6ed50966d1f8556890d53ec316e714b82de96a51317d9a3461cdcbd6.webp)
 
-## 9 Conclusion
+Figure 10: Medal rate of M2.7 on *MLE Bench Lite* across iterative trials.
 
-We presented the MiniMax-M2 series, a family of Mixture-of-Experts language models built around the thesis that mini activations can unleash maximum real-world intelligence. The flagship M2 pairs a 9.8B-activated / 229.9B-total backbone with three components that co-evolve from M2 through M2.5 to the current M2.7 checkpoint: agent-driven data pipelines that ground every training trajectory in an executable workspace and an artifact-aligned reward; Forge, an agent-native RL system that scales long-horizon training across both white-box and black-box agent loops; and an early operational form of self-evolution, in which M2.7 autonomously debugs its own training runs and modifies its agent scaffold. Together, these components translate a \~10 B activated-parameter footprint into parity with frontier systems an order of magnitude larger in per-step compute on agentic coding, agentic cowork, and reasoning & knowledge benchmarks. We view these results as one step along a longer trajectory: each axis—data, RL system, and self-evolution—remains far from saturation, and subsequent M2.x checkpoints will continue scaling all three in concert.
+# 9 Conclusion
 
-## References
+We presented the **MiniMax-M2 series**, a family of Mixture-of-Experts language models built around the thesis that *mini activations can unleash maximum real-world intelligence*. The flagship M2 pairs a 9.8B-activated / 229.9B-total backbone with three components that co-evolve from M2 through M2.5 to the current M2.7 checkpoint: agent-driven data pipelines that ground every training trajectory in an executable workspace and an artifact-aligned reward; Forge, an agent-native RL system that scales long-horizon training across both white-box and black-box agent loops; and an early operational form of self-evolution, in which M2.7 autonomously debugs its own training runs and modifies its agent scaffold. Together, these components translate a $\sim$10 B activated-parameter footprint into parity with frontier systems an order of magnitude larger in per-step compute on agentic coding, agentic cowork, and reasoning & knowledge benchmarks. We view these results as one step along a longer trajectory: each axis—data, RL system, and self-evolution—remains far from saturation, and subsequent M2.x checkpoints will continue scaling all three in concert.
 
-Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, and Sumit Sanghai. GQA: Training generalized multi-query transformer models from multi-head checkpoints. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, 2023.
+10
 
-Anthropic. Claude Opus 4.6 and Sonnet 4.6 model card. https://www.anthropic.com/news/claude-4-6, 2025.
+Mathematical Association of America. American invitational mathematics examination 2025. <https://www.maa.org/math-competitions/aime>, 2025.
 
-Yushi Bai, Xin Lv, Jiajie Zhang, Hongchang Lyu, Jiankai Tang, Zhidian Huang, Zhengxiao Du, Xiao Liu, Aohan Zeng, Lei Hou, Yuxiao Dong, Jie Tang, and Juanzi Li. LongBench: A bilingual, multitask benchmark for long context understanding. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 2024.
+Mathematical Association of America. American invitational mathematics examination 2026. <https://www.maa.org/math-competitions/aime>, 2026.
 
-Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. $\tau^{2}$ -Bench: Evaluating conversational agents in a dual-control environment, 2025.
+Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, and Sumit Sanghai. : Training generalized multi-query transformer models from multi-head checkpoints. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*, 2023.
 
-Iz Beltagy, Matthew E. Peters, and Arman Cohan. Longformer: The long-document transformer, 2020.
+Anthropic. Opus 4.6 and Sonnet 4.6 model card. <https://www.anthropic.com/news/claude-4-6>, 2025.
 
-Jun Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, Evan Mays, Giulio Starace, Kevin Liu, Leon Maksin, Tejal Patwardhan, Lilian Weng, and Aleksander Madry. MLE-bench: Evaluating machine learning agents on machine learning engineering, 2025.
+Yushi Bai, Xin Lv, Jiajie Zhang, Hongchang Lyu, Jiankai Tang, Zhidian Huang, Zhengxiao Du, Xiao Liu, Aohan Zeng, Lei Hou, Yuxiao Dong, Jie Tang, and Juanzi Li. : A bilingual, multitask benchmark for long context understanding. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2024.
 
-Aili Chen, Chi Zhang, Junteng Liu, Jiangjie Chen, Chengyu Du, Yunji Li, Ming Zhong, Qin Wang, Zhengmao Zhu, Jiayuan Song, et al. Dive: Scaling diversity in agentic task synthesis for generalizable tool use. arXiv preprint arXiv:2603.11076, 2026.
+Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. : Evaluating conversational agents in a dual-control environment, 2025.
 
-Kaiyuan Chen et al. xbench: Tracking agents productivity scaling with profession-aligned real-world evaluations, 2025.
+Iz Beltagy, Matthew E. Peters, and Arman Cohan. Longformer: The long-document transformer, 2020.
 
-Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code, 2021.
+Jun Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, Evan Mays, Giulio Starace, Kevin Liu, Leon Maksin, Tejal Patwardhan, Lilian Weng, and Aleksander Madry. : Evaluating machine learning agents on machine learning engineering, 2025.
+
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code, 2021.
+
+Kaiyuan Chen et al. xbench: Tracking agents productivity scaling with profession-aligned real-world evaluations, 2025.
+
+Aili Chen, Chi Zhang, Junteng Liu, Jiangjie Chen, Chengyu Du, Yunji Li, Ming Zhong, Qin Wang, Zhengmao Zhu, Jiayuan Song, et al. Dive: Scaling diversity in agentic task synthesis for generalizable tool use. , 2026.
 
 François Chollet. On the measure of intelligence, 2019.
 
 Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord. Think you have solved question answering? try ARC, the AI2 reasoning challenge, 2018.
 
-Damai Dai, Chengqi Deng, Chenggang Zhao, R. X. Xu, Huazuo Gao, Deli Chen, Jiashi Li, Wangding Zeng, Xingkai Yu, Y. Wu, Zhenda Xie, Y. K. Li, Panpan Huang, Fuli Zhao, Xiaodong Sun, Aixin Liu, and Wenfeng Liang. Deepseekmoe: Towards ultimate expert specialization in mixture-of-experts language models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 2024.
+Damai Dai, Chengqi Deng, Chenggang Zhao, R. X. Xu, Huazuo Gao, Deli Chen, Jiashi Li, Wangding Zeng, Xingkai Yu, Y. Wu, Zhenda Xie, Y. K. Li, Panpan Huang, Fuli Zhao, Xiaodong Sun, Aixin Liu, and Wenfeng Liang. Deepseekmoe: Towards ultimate expert specialization in mixture-of-experts language models. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2024.
 
-DeepSeek-AI. DeepSeek-V3 technical report, 2024.
+DeepSeek-AI. technical report, 2024.
 
-Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Rozière, David Lopez-Paz, and Gabriel Synnaeve. Better & faster large language models via multi-token prediction. In Proceedings of the 41st International Conference on Machine Learning, 2024.
+Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Rozière, David Lopez-Paz, and Gabriel Synnaeve. Better & faster large language models via multi-token prediction. In *Proceedings of the 41st International Conference on Machine Learning*, 2024.
 
-Google DeepMind. Gemini 3.1 pro. https://deepmind.google/technologies/gemini/, 2025.
+Google DeepMind. 3.1 pro. <https://deepmind.google/technologies/gemini/>, 2025.
 
-Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. In International Conference on Learning Representations, 2021a.
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. In *Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks*, 2021.
 
-Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021b.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. In *International Conference on Learning Representations*, 2021.
 
-Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, and Boris Ginsburg. RULER: What's the real context size of your long-context language models?, 2024.
+Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, and Boris Ginsburg. : What’s the real context size of your long-context language models?, 2024.
 
-Yufei Huang et al. Toolathlon: A heterogeneous tool-use benchmark for LLM agents, 2025.
+Yufei Huang et al. : A heterogeneous tool-use benchmark for LLM agents, 2025.
 
-Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? In International Conference on Learning Representations, 2024.
+Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. -bench: Can language models resolve real-world GitHub issues? In *International Conference on Learning Representations*, 2024.
 
-Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In Proceedings of the 40th International Conference on Machine Learning, 2023.
+Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In *Proceedings of the 40th International Conference on Machine Learning*, 2023.
 
-Hongru Liu et al. Wide Search: Benchmarking long-horizon multi-source web research, 2025a.
+Junteng Liu, Yunji Li, Chi Zhang, Jingyang Li, Aili Chen, Ke Ji, Weiyu Cheng, Zijia Wu, Chengyu Du, Qidi Xu, et al. Webexplorer: Explore and evolve for training long-horizon web agents. , 2025.
 
-Junteng Liu, Yunji Li, Chi Zhang, Jingyang Li, Aili Chen, Ke Ji, Weiyu Cheng, Zijia Wu, Chengyu Du, Qidi Xu, et al. Webexplorer: Explore and evolve for training long-horizon web agents. arXiv preprint arXiv:2509.06501, 2025b.
+Hongru Liu et al. : Benchmarking long-horizon multi-source web research, 2025.
 
-Xianzhen Luo, Jingyuan Zhang, Shiqi Zhou, Rain Huang, Chuan Xiao, Qingfu Zhu, Zhiyuan Ma, Xing Yue, Yang Yue, Wencong Zeng, and Wanxiang Che. CVE-Factory: Scaling expert-level agentic tasks for code security vulnerability, 2026.
+Xianzhen Luo, Jingyuan Zhang, Shiqi Zhou, Rain Huang, Chuan Xiao, Qingfu Zhu, Zhiyuan Ma, Xing Yue, Yang Yue, Wencong Zeng, and Wanxiang Che. : Scaling expert-level agentic tasks for code security vulnerability, 2026.
 
-Kaijing Ma, Xinrun Du, Yunran Wang, Haoran Zhang, Zhoufutu Wen, Xingwei Qu, Jian Yang, Jiaheng Liu, Minghao Liu, Xiang Yue, Wenhao Huang, and Ge Zhang. KOR-Bench: Benchmarking language models on knowledge-orthogonal reasoning tasks, 2025.
+Kaijing Ma, Xinrun Du, Yunran Wang, Haoran Zhang, Zhoufutu Wen, Xingwei Qu, Jian Yang, Jiaheng Liu, Minghao Liu, Xiang Yue, Wenhao Huang, and Ge Zhang. : Benchmarking language models on knowledge-orthogonal reasoning tasks, 2025.
 
-Mathematical Association of America. American invitational mathematics examination 2025. https://www.maa.org/math-competitions/aime, 2025.
+Mike A. Merrill, Alexander Glenn Shaw, Nicholas Carlini, et al. Terminal-bench: Benchmarking agents on hard, realistic tasks in command line interfaces. In *International Conference on Learning Representations*, 2026.
 
-Mathematical Association of America. American invitational mathematics examination 2026. https://www.maa.org/math-competitions/aime, 2026.
+Grégoire Mialon, Clémentine Fourrier, Thomas Wolf, Yann LeCun, and Thomas Scialom. : A benchmark for general AI assistants. In *International Conference on Learning Representations*, 2024.
 
-Mike A. Merrill, Alexander Glenn Shaw, Nicholas Carlini, et al. Terminal-bench: Benchmarking agents on hard, realistic tasks in command line interfaces. In International Conference on Learning Representations, 2026.
+MiniMax. : Scaling test-time compute efficiently with lightning attention, 2025.
 
-Grégoire Mialon, Clémentine Fourrier, Thomas Wolf, Yann LeCun, and Thomas Scialom. GAIA: A benchmark for general AI assistants. In International Conference on Learning Representations, 2024.
+MiniMax. : Scaling foundation models with lightning attention, 2025.
 
-MiniMax. MiniMax-M1: Scaling test-time compute efficiently with lightning attention, 2025a.
+MiniMax AI. A deep dive into the minimax-m2-her. <https://x.com/MiniMax_AI/status/2016521115355799660>, 2026.
 
-MiniMax. MiniMax-01: Scaling foundation models with lightning attention, 2025b.
+Daoguang Zan et al. : A multilingual benchmark for issue resolving, 2025.
 
-MiniMax AI. A deep dive into the minimax-m2-her. https://x.com/MiniMax\_AI/status/2016521115355799660, 2026.
+Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma, Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, et al. In-context learning and induction heads, 2022.
 
-Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma, Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, et al. In-context learning and induction heads, 2022.
+OpenAI. Introducing GPT-5. <https://openai.com/gpt-5/>, 2025.
 
-OpenAI. Introducing GPT-5. https://openai.com/gpt-5/, 2025.
+Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Grace Kim, Michele Wang, Olivia Watkins, Simón Posada Fishman, Marwan Aljubeh, Phoebe Thacker, Laurance Fauconnet, Natalie S. Kim, Patrick Chao, Samuel Miserendino, Gildas Chabot, David Li, Michael Sharman, Alexandra Barr, Amelia Glaese, and Jerry Tworek. : Evaluating AI model performance on real-world economically valuable tasks, 2025.
 
-Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Grace Kim, Michele Wang, Olivia Watkins, Simón Posada Fishman, Marwan Aljubeh, Phoebe Thacker, Laurance Fauconnet, Natalie S. Kim, Patrick Chao, Samuel Miserendino, Gildas Chabot, David Li, Michael Sharman, Alexandra Barr, Amelia Glaese, and Jerry Tworek. GDPval: Evaluating AI model performance on real-world economically valuable tasks, 2025.
+Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, et al. Humanity’s last exam, 2025.
 
-Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, et al. Humanity's last exam, 2025.
+Valentina Pyatkin et al. : Probing verifiable instruction following on hard constraints, 2025.
 
-Valentina Pyatkin et al. IFBench: Probing verifiable instruction following on hard constraints, 2025.
+Zhen Qin, Weigao Sun, Dong Li, Xuyang Shen, Weixuan Sun, and Yiran Zhong. Lightning attention-2: A free lunch for handling unlimited sequence lengths in large language models. In *Proceedings of the 41st International Conference on Machine Learning*, 2024.
 
-Zhen Qin, Weigao Sun, Dong Li, Xuyang Shen, Weixuan Sun, and Yiran Zhong. Lightning attention-2: A free lunch for handling unlimited sequence lengths in large language models. In Proceedings of the 41st International Conference on Machine Learning, 2024.
+Layla El Rashid et al. : Evaluating coding agents beyond python, 2025.
 
-Layla El Rashid et al. SWE-bench Multilingual: Evaluating coding agents beyond python, 2025.
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level google-proof Q&A benchmark. In *Conference on Language Modeling*, 2024.
 
-David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. GPQA: A graduate-level google-proof Q&A benchmark. In Conference on Language Modeling, 2024.
+Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc V. Le, Geoffrey E. Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *International Conference on Learning Representations*, 2017.
 
-Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc V. Le, Geoffrey E. Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In International Conference on Learning Representations, 2017.
+Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568, 2024.
 
-Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. RoFormer: Enhanced transformer with rotary position embedding. Neurocomputing, 568, 2024.
+Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V. Le, Ed H. Chi, Denny Zhou, and Jason Wei. Challenging BIG-Bench tasks and whether chain-of-thought can solve them. In *Findings of the Association for Computational Linguistics: ACL 2023*, 2023.
 
-Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V. Le, Ed H. Chi, Denny Zhou, and Jason Wei. Challenging BIG-Bench tasks and whether chain-of-thought can solve them. In Findings of the Association for Computational Linguistics: ACL 2023, 2023.
+Yuxuan Wang et al. : Industry-grade repository-level software engineering benchmark, 2025.
 
 Garrett Tanzer, Mirac Suzgun, Eline Visser, Dan Jurafsky, and Luke Melas-Kyriazi. A benchmark for learning to translate a new language from one grammar book, 2024.
 
-Minyang Tian, Luyu Gao, Shizhuo Dylan Zhang, Xinan Chen, Cunwei Fan, Xuefei Guo, Roland Haas, Pan Ji, Kittithat Krongchon, Yao Li, Shengyan Liu, Di Luo, Yutao Ma, Hao Tong, Kha Trinh, Chenyu Tian, Zihan Tian, Yufeng Wang, Xinyuan Wu, Hao Tianci You, Boxuan Yuan, Qihang Zhang, Lvyou Zhao, Yingdong Zhao, Yujie Zhao, Zhiwei Zhao, Yu Wang, Tina Liu, Hongru Liu, Curtis Eckart, et al. SciCode: A research coding benchmark curated by scientists, 2024.
+Minyang Tian, Luyu Gao, Shizhuo Dylan Zhang, Xinan Chen, Cunwei Fan, Xuefei Guo, Roland Haas, Pan Ji, Kittithat Krongchon, Yao Li, Shengyan Liu, Di Luo, Yutao Ma, Hao Tong, Kha Trinh, Chenyu Tian, Zihan Tian, Yufeng Wang, Xinyuan Wu, Hao Tianci You, Boxuan Yuan, Qihang Zhang, Lvyou Zhao, Yingdong Zhao, Yujie Zhao, Zhiwei Zhao, Yu Wang, Tina Liu, Hongru Liu, Curtis Eckart, et al. : A research coding benchmark curated by scientists, 2024.
 
-Lean Wang, Huazuo Gao, Chenggang Zhao, Xu Sun, and Damai Dai. Auxiliary-loss-free load balancing strategy for mixture-of-experts, 2024a.
+Lean Wang, Huazuo Gao, Chenggang Zhao, Xu Sun, and Damai Dai. Auxiliary-loss-free load balancing strategy for mixture-of-experts, 2024.
 
-Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. MMLU-Pro: A more robust and challenging multi-task language understanding benchmark. In Advances in Neural Information Processing Systems, 2024b.
+Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. : A more robust and challenging multi-task language understanding benchmark. In *Advances in Neural Information Processing Systems*, 2024.
 
-Yuxuan Wang et al. SWE-bench Pro: Industry-grade repository-level software engineering benchmark, 2025.
-
-Jason Wei, Yifan Sun, Anastasia Karina, Tejal Patwardhan, Mark Chen, and Amelia Glaese. BrowseComp: A simple yet challenging benchmark for browsing agents, 2025.
+Jason Wei, Yifan Sun, Anastasia Karina, Tejal Patwardhan, Mark Chen, and Amelia Glaese. : A simple yet challenging benchmark for browsing agents, 2025.
 
 Wenhao Wu, Yizhong Wang, Guangxuan Xiao, Hao Peng, and Yao Fu. Retrieval head mechanistically explains long-context factuality, 2024.
 
-Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. Efficient streaming language models with attention sinks. In International Conference on Learning Representations, 2024.
+Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. Efficient streaming language models with attention sinks. In *International Conference on Learning Representations*, 2024.
 
-John Yang, Kilian Lee, Kilian Lieret, Shunyu Yao, Yujia Xie, Alexander Wettig, Ofir Press Yao Liu, Carlos E. Jimenez, Omar Khattab, Sean Yan, et al. SWE-smith: Scaling data for software engineering agents, 2024.
+John Yang, Kilian Lee, Kilian Lieret, Shunyu Yao, Yujia Xie, Alexander Wettig, Ofir Press Yao Liu, Carlos E. Jimenez, Omar Khattab, Sean Yan, et al. : Scaling data for software engineering agents, 2024.
 
-Howard Yen, Tianyu Gao, Minmin Hou, Ke Ding, Daniel Fleischer, Peter Izsak, Moshe Wasserblat, and Danqi Chen. HELMET: How to evaluate long-context language models effectively and thoroughly, 2024.
+Howard Yen, Tianyu Gao, Minmin Hou, Ke Ding, Daniel Fleischer, Peter Izsak, Moshe Wasserblat, and Danqi Chen. : How to evaluate long-context language models effectively and thoroughly, 2024.
 
-Daoguang Zan et al. Multi-SWE-bench: A multilingual benchmark for issue resolving, 2025.
+Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, Yuxin Gu, Sixin Hong, Jing Ren, Jian Chen, Chao Liu, and Yining Hua. : Benchmarking web browsing ability of large language models in chinese, 2025.
 
-Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, Yuxin Gu, Sixin Hong, Jing Ren, Jian Chen, Chao Liu, and Yining Hua. BrowseComp-ZH: Benchmarking web browsing ability of large language models in chinese, 2025.
-
-## A Contributors
+# A Contributors
 
 The contributors to the report are listed in alphabetical order as follows:
 
 Aili Chen, Aonian Li, Baichuan Zhou, Bangwei Gong, Binyang Jiang, Boji Dan, Changhao Zhang, Changqing Yu, Chao Wang, Cheng Ma, Cheng Zhong, Cheng Zhu, Chengjun Xiao, Chengyi Yang, Chengyu Du, Chenyang Zhang, Chi Zhang, Chuangyi Huang, Chunhao Zhang, Chunhui Du, Chunyu Zhao, Congchao Guo, Da Chen, Deming Ding, Dianjun Sun, Dong Li, Dongyu Zhang, Enhui Yang, Fei Yu, Guang Zheng, Guodong Zheng, Guohong Li, Haichao Zhu, Haigang Zhou, Haimo Zhang, Han Ding, Hao Zhang, Haohai Sun, Haolin Lyu, Haonan Lu, Haoyu Wang, Huajie Shi, Huiyang Li, Jiacheng Chen, Jian Zhang, Jiaqi Zhuang, Jiaren Cai, Jiaxin Pan, Jiayao Li, Jiayuan Song, Jichuan Zhang, Jie Wang, Jihao Gu, Jin Zhu, Jingwei Dong, Jingyang Li, Jingyu Zhang, Jingze Zhuang, Jinhao Tian, Jinli Liu, Jinyi Hu, Jun Tao, Jun Zhang, Junbin Ruan, Junhao Xu, Junjie Yan, Junteng Liu, Junxian He, Kang Xu, Ke Ji, Ke Yang, Kecheng Xiao, Keyu Duan, Keyu Li, Le Han, Letian Ruan, Li Yuan, Lianfei Yu, Liheng Feng, Lijie Mo, Lin Li, Linge Du, Lingye Bao, Lingyu Yang, Lingyuan Zhou, Loki, Lu Chen, Lunbin Zeng, Ming Li, Ming Zhong, Mingliang Tao, Mingyuan Chi, Mujie Lin, Nan Hu, Ningxin Chen, Peiyin Zhu, Peng Gao, Pengcheng Gao, Pengfei Li, Penglin Li, Pengyu Zhao, Qibin Ren, Qibing Ren, Qidi Xu, Qihan Ren, Qile Li, Qin Wang, Quanliang Chen, Qunhong Zeng, Rong Tian, Rongxin Guo, Rui Dong, Ruitao Leng, Ruize Zhang, Shanqi Liu, Shaoxiang Chen, Shaoyu Chen, Sheng Jia, Shun Yao, Shuoran Zhao, Shuqi Yu, Sichen Li, Sicheng Pan, Songquan Zhu, Tengfei Li, Tian Xie, Tiancheng Qin, Tianle Li, Tianrun Liang, Wei Liu, Weiqi Xu, Weitao Li, Weixiang Chen, Weiyu Cheng, Weiyu Zhang, Wenhu Chen, Wenqian Zhao, Xiancai Chen, Xiangjun Song, Xiangyuan Wang, Xianzhen Luo, Xiao Luo, Xiao Su, Xiaobo Li, Xiaodong Han, Xiaojie Wu, Xihao Song, Xingyi Han, Xinyu Guan, Xuan Lu, Xun Zou, Xunhao Lai, Xutong Li, Xuyang Shen, Yan Gong, Yan Ma, Yang Jiao, Yang Wang, Yang Xu, Yangsen Wang, Ye Tang, Yicheng Chen, Yihang Wang, Yinran Qiu, Yiqi Shi, Yiting Guo, Yiwen Huang, Yixuan Wang, Yongyi Hu, Yu Gao, Yu Zhang, Yuan Li, Yuanxiang Ying, Yuanzhen Zhang, Yubo Wang, Yuchen Song, Yufeng Yang, Yuhang Meng, Yuhang Miao, Yuhao Li, Yujie Liu, Yulin Hu, Yunan Huang, Yunji Li, Yunyi Huang, Yusen Zhang, Yusu Hong, Yutao Xie, Yutong Zhang, Yuwen Liao, Yuxuan Shi, Yuze Wenren, Zebin Li, Zehan Li, Zejian Luo, Zeyu Jin, Zeyuan Sun, Zhanpeng Zhou, Zhaochen Su, Zhendong Li, Zhengmao Zhu, Zhengyuan Peng, Zhenhua Fan, Zhi Zhang, Zhichao Xu, Zhiheng Lv, Zhikang Xu, Zhitao He, Zhiwei He, Zhongyuan Li, Zibo Gao, Zijia Wu, Zijian Song, Zijian Zhou, Zijun Sun, Zishan Huang, Ziying Chen, Ziyue Ge
+
+[^1]: Please send correspondence to model@minimax.io.

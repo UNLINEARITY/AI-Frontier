@@ -1,0 +1,34 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\newenvironment\\{enumeratecard\\}\\{\\\\begin\\{enumerate\\}\\[leftmargin=4mm, itemsep=0pt, topsep=3pt\\]\\}\\{\\\\end\\{enumerate\\}\\}\\n?",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\begin\\{enumeratecard\\}",
+      "replace": "\\\\begin{enumerate}",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\end\\{enumeratecard\\}",
+      "replace": "\\\\end{enumerate}",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\eg(?![A-Za-z])",
+      "replace": "e.g.",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\ie(?![A-Za-z])",
+      "replace": "i.e.",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\vs(?![A-Za-z])",
+      "replace": "vs.",
+      "flags": "s"
+    }
+  ]
+}

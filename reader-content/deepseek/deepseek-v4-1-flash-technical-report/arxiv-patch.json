@@ -1,0 +1,14 @@
+{
+  "patterns": [
+    {
+      "find": "~\\\\citetext\\{\\s*;\\s*\\}",
+      "replace": "",
+      "flags": "s"
+    },
+    {
+      "find": "\\\\citetext\\{([^{}]*)\\}",
+      "replace": "\\1",
+      "flags": "s"
+    }
+  ]
+}

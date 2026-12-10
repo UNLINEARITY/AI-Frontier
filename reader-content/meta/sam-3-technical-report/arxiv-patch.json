@@ -1,0 +1,74 @@
+{
+ "patterns": [
+  {
+   "find": "benchmark statistics and \\?\\?\\} for the list",
+   "replace": "benchmark statistics and ?? for the list",
+   "flags": "s"
+  },
+  {
+   "find": "\\{\\\\fontsize\\{7\\.5\\}\\{8\\.4\\}\\\\selectfont\\s*",
+   "replace": "",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\end\\{enumeratecard\\}\\}",
+   "replace": "\\\\end{enumeratecard}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[l\\]\\{\\\\textbf\\{AI\\ Verifier\\}\\\\\\\\\\ \\\\textbf\\{Instructions\\}\\}",
+   "replace": "\\textbf{AI Verifier}, \\textbf{Instructions}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[l\\]\\{\\\\textbf\\{AI\\ Verifier\\}\\ \\\\\\\\\\ \\\\textbf\\{Instructions\\}\\}",
+   "replace": "\\textbf{AI Verifier} , \\textbf{Instructions}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\\t\\{MetaCLIP\\~\\[145,\\ 144\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{SA\\-1B\\~\\[60\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{Armbench\\~\\[94\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{National\\ Gallery\\ of\\ Art\\~\\[99\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{Ego4d\\~\\[37\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{MyFoodRepo\\-273\\~\\[96\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{GeoDE\\~\\[112\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{DROID\\~\\[58\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{BDD100k\\~\\[154\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{SA\\-V\\~\\[115\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{SA\\-V\\ internal\\~\\[115\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\t\\{YT\\-Temporal\\-1B\\~\\[157\\]\\}\\\n\\\t\\\t\\\t\\}",
+   "replace": "{MetaCLIP~[145, 144]} , {SA-1B~[60]} , {Armbench~[94]} , {National Gallery of Art~[99]} , {Ego4d~[37]} , {MyFoodRepo-273~[96]} , {GeoDE~[112]} , {DROID~[58]} , {BDD100k~[154]} , {SA-V~[115]} , {SA-V internal~[115]} , {YT-Temporal-1B~[157]}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\\t\\{MetaCLIP\\}\\}",
+   "replace": "{MetaCLIP}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\\tObjects365\\~\\[124\\]\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\tOpenImages\\~\\[62\\]\\ \\\\\\\\\\\n\\\t\\\t\\\t\\\tImageNet\\~\\[120\\]\\ \\\\\\\\\\\n\\\t\\\t\\\tVisualGenome\\~\\[61\\]\\ \\\\\\\\\\\n\\\t\\\t\\\tSapiens\\ Body\\-Parts\\ \\[59\\]\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{EDEN\\~\\[65\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{Fashionpedia\\~\\[49\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{Fathomnet\\~\\[55\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{iNaturalist\\-2017\\~\\[45\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{BDD100k\\~\\[154\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{Livecell\\~\\[31\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{PanNuke\\~\\[35,\\ 36\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{MedSAM2\\~\\[88\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{SNOW\\~\\[26\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{Visdrone\\~\\[170\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{WCS\\ Camera\\ Traps\\~\\[75\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{HierText\\~\\[84,\\ 83\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{FSC\\-147\\~\\[113\\]\\}\\\n\\\t\\\t\\}",
+   "replace": "Objects365~[124] , OpenImages~[62] , ImageNet~[120] , VisualGenome~[61] , Sapiens Body-Parts [59] , {EDEN~[65]} , {Fashionpedia~[49]} , {Fathomnet~[55]} , {iNaturalist-2017~[45]} , {BDD100k~[154]} , {Livecell~[31]} , {PanNuke~[35, 36]} , {MedSAM2~[88]} , {SNOW~[26]} , {Visdrone~[170]} , {WCS Camera Traps~[75]} , {HierText~[84, 83]} , {FSC-147~[113]}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\{SA\\-V\\~\\[115\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{SA\\-V\\ internal\\~\\[115\\]\\}\\ \\ \\\\\\\\\\ \\\t\\\t\\\t\\{YT\\-Temporal\\-1B\\~\\[157\\]\\}\\\\\\\\\\\n\\\t\\\t\\\t\\{SA\\-FARI\\~\\[137\\]\\}\\ \\\t\\\t\\}",
+   "replace": "{SA-V~[115]} , {SA-V internal~[115]} , {YT-Temporal-1B~[157]}, {SA-FARI~[137]}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\{DAVIS2017\\~\\[108\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{MOSEv2\\~\\[25\\]\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{YTVOS2019\\~\\[146\\]\\}\\ \\\n\\\t\\\t\\}",
+   "replace": "{DAVIS2017~[108]} , {MOSEv2~[25]} , {YTVOS2019~[146]}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\{MetaCLIP\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{SA\\-1B\\}\\ \\\\\\\\\\\n\\\t\\\t\\\tAttributes\\ \\(MetaCLIP\\)\\ \\\\\\\\\\\n\\\t\\\t\\\tCrowded\\ Scenes\\ \\(SA\\-1B\\)\\ \\\\\\\\\\\n\\\t\\\t\\\tWiki\\-Common\\ \\ \\(MetaCLIP\\)\\\\\\\\\\ \\\n\\\t\\\t\\\tWiki\\-Food\\\\\\&Drink\\ \\ \\(MetaCLIP\\)\\ \\\\\\\\\\ \\\n\\\t\\\t\\\tWiki\\-Sports\\ Equipment\\ \\ \\(MetaCLIP\\)\\\\\\\\\\ \\\n\\\t\\\t\\}",
+   "replace": "{MetaCLIP} , {SA-1B} , Attributes (MetaCLIP) , Crowded Scenes (SA-1B) , Wiki-Common (MetaCLIP), Wiki-Food\\&Drink (MetaCLIP) , Wiki-Sports Equipment (MetaCLIP),",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\{BDD100k\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{EDEN\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{Fashionpedia\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{Visdrone\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{WCS\\ Camera\\ Traps\\}\\ \\\n\\\t\\\t\\}",
+   "replace": "{BDD100k} , {EDEN} , {Fashionpedia} , {Visdrone} , {WCS Camera Traps}",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\{Livecell\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{PanNuke\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{MedSAM2\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{SNOW\\}\\ \\\\\\\\\\\n\\\t\\\t\\}",
+   "replace": "{Livecell} , {PanNuke} , {MedSAM2} , {SNOW} ,",
+   "flags": "s"
+  },
+  {
+   "find": "\\\\makecell\\[tl\\]\\{\\\n\\\t\\\t\\\t\\{SA\\-V\\}\\ \\\\\\\\\\\n\\\t\\\t\\\t\\{YT\\-Temporal\\-1B\\}\\ \\\\\\\\\\\n\\\t\\\t\\\tSmartGlasses\\ \\\\\\\\\\\n\\\t\\\t\\}",
+   "replace": "{SA-V} , {YT-Temporal-1B} , SmartGlasses ,",
+   "flags": "s"
+  }
+ ]
+}

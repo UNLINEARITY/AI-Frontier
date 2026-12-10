@@ -1,1880 +1,2011 @@
 ---
 id: meta:sam-3-technical-report
 title: SAM 3: Segment Anything with Concepts
-source_url: https://arxiv.org/abs/2511.16719
+source_url: https://arxiv.org/abs/2511.16719v2
 source_sha256: 19e8a44e7fc33bc6cf237f6b4ac3948a79b33f7ffc62d09012fcac6fc9fb016f
-ocr_sha256: d465d2f443d663b995dbf62d588c1da28ad80fa89751de1470a323a9b4f1990a
+arxiv_id: 2511.16719
+arxiv_version: v2
+arxiv_eprint_sha256: 4a980a7093c7350a934ab554e83cb7f0f7045a8dcbcb23612078e9fcd04ab577
+arxiv_main_tex: main.tex
 ---
-
 # SAM 3: Segment Anything with Concepts
 
-Nicolas Carion $^{*}$, Laura Gustafson $^{*}$, Yuan-Ting Hu $^{*}$, Shoubhik Debnath $^{*}$, Ronghang Hu $^{*}$, Didac Suris $^{*}$, Chaitanya Ryali $^{*}$, Kalyan Vasudev Alwala $^{*}$, Haitham Khedr $^{*}$, Andrew Huang, Jie Lei, Tengyu Ma, Baishan Guo, Arpit Kalla, Markus Marks, Joseph Greer, Meng Wang, Peize Sun, Roman Rädle, Triantafyllos Afouras, Effrosyni Mavroudi, Katherine Xu $^{\circ}$, Tsung-Han Wu $^{\circ}$, Yu Zhou $^{\circ}$, Liliane Momeni $^{\circ}$, Rishi Hazra $^{\circ}$, Shuangrui Ding $^{\circ}$, Sagar Vaze $^{\circ}$, Francois Porcher $^{\circ}$, Feng Li $^{\circ}$, Siyuan Li $^{\circ}$, Aishwarya Kamath $^{\circ}$, Ho Kei Cheng $^{\circ}$, Piotr Dollár $^{\dagger}$, Nikhila Ravi $^{\dagger}$, Kate Saenko $^{\dagger}$, Pengchuan Zhang $^{\dagger}$, Christoph Feichtenhofer $^{\dagger}$
+Nicolas Carion, Laura Gustafson, Yuan-Ting Hu, Shoubhik Debnath, Ronghang Hu, Didac Suris, Chaitanya Ryali, Kalyan Vasudev Alwala, Haitham Khedr, Andrew Huang, Jie Lei, Tengyu Ma, Baishan Guo, Arpit Kalla, Markus Marks, Joseph Greer, Meng Wang, Peize Sun, Roman Rädle, Triantafyllos Afouras, Effrosyni Mavroudi, Katherine Xu, Tsung-Han Wu, Yu Zhou, Liliane Momeni, Rishi Hazra, Shuangrui Ding, Sagar Vaze, Francois Porcher, Feng Li, Siyuan Li, Aishwarya Kamath, Ho Kei Cheng, Piotr Dollár, Nikhila Ravi, Kate Saenko, Pengchuan Zhang, Christoph Feichtenhofer
 
-Meta Superintelligence Labs
+# 1 Introduction
 
-\*core contributor, °intern, †project lead, order is random within groups
+![](images/052583bbd61c0e540194fff5b909631b1a0e6104201c3fb4e348ac3afdad860b.webp)
 
-We present Segment Anything Model (SAM) 3, a unified model that detects, segments, and tracks objects in images and videos based on concept prompts, which we define as either short noun phrases (e.g., “yellow school bus”), image exemplars, or a combination of both. Promptable Concept Segmentation (PCS) takes such prompts and returns segmentation masks and unique identities for all matching object instances. To advance PCS, we build a scalable data engine that produces a high-quality dataset with 4M unique concept labels, including hard negatives, across images and videos. Our model consists of an image-level detector and a memory-based video tracker that share a single backbone. Recognition and localization are decoupled with a presence head, which boosts detection accuracy. SAM 3 doubles the accuracy of existing systems in both image and video PCS, and improves previous SAM capabilities on visual segmentation tasks. We open source SAM 3 along with our new Segment Anything with Concepts (SA-Co) benchmark for promptable concept segmentation.
+Figure 1: SAM 3 improves over SAM 2 on promptable *visual* segmentation with clicks (left) and introduces the new promptable *concept* segmentation capability (right). Users can segment all instances of a visual concept specified by a short noun phrase, image exemplars (positive or negative), or a combination of both.
 
-Demo: https://segment-anything.com
-Code: https://github.com/facebookresearch/sam3
-Website: https://ai.meta.com/sam3
+The ability to find and segment *anything* in a visual scene is foundational for multimodal AI, powering applications in robotics, content creation, augmented reality, data annotation, and broader sciences. The SAM series \[60, 115\] introduced the promptable segmentation task for images and videos, focusing on *Promptable Visual Segmentation* (PVS) with points, boxes or masks to segment a single object per prompt. While these methods achieved a breakthrough, they did not address the general task of finding and segmenting *all* instances of a concept appearing *anywhere* in the input (e.g., all “cats” in a video).
 
-Meta
+To fill this gap, we present SAM 3, a model that achieves a step change in promptable segmentation in images and videos, improving PVS relative to SAM 2 and setting a new standard for *Promptable Concept Segmentation (PCS)*. We formalize the PCS task (§2) as taking text and/or image exemplars as input, and predicting instance and semantic masks for every single object matching the concept, while preserving object identities across video frames (see Figure 1). To focus on recognizing atomic visual concepts, we constrain text to simple noun phrases (NPs) such as “red apple” or “striped cat”. While SAM 3 is not designed for long referring expressions or queries requiring reasoning, we show that it can be straightforwardly combined with a Multimodal Large Language Model (MLLM) to handle more complex language prompts. Consistent with previous SAM versions, SAM 3 is fully interactive, allowing users to resolve ambiguities by adding refinement prompts to guide the model towards their intended output.
 
-## 1 Introduction
+![](images/f145412eede79047518f47e306d5470eb3206c6cf859dd6d8e7e944a74f66b82.webp)
 
-The ability to find and segment anything in a visual scene is foundational for multimodal AI, powering applications in robotics, content creation, augmented reality, data annotation, and broader sciences. The SAM series (Kirillov et al., 2023; Ravi et al., 2024) introduced the promptable segmentation task for images and videos, focusing on Promptable Visual Segmentation (PVS) with points, boxes or masks to segment a single object per prompt. While these methods achieved a breakthrough, they did not address the general task of finding and segmenting all instances of a concept appearing anywhere in the input (e.g., all “cats” in a video).
+Figure 2: Examples of SAM 3 improving segmentation of open-vocabulary concepts compared to OWLv2 [93], on the <span>SA-Co</span> benchmark. See .1 for additional SAM 3 outputs.
 
-![](images/9e6eb1a87ce99709d58dcf8f64759a31f3c7a80060d77c9cd69585027e47d91c.webp)  
-Figure 1 SAM 3 improves over SAM 2 on promptable visual segmentation with clicks (left) and introduces the new promptable concept segmentation capability (right). Users can segment all instances of a visual concept specified by a short noun phrase, image exemplars (positive or negative), or a combination of both.
+Our *model* (§3) consists of a detector and a tracker that share a vision encoder \[11\]. The detector is a DETR-based \[14\] model conditioned on text, geometry, and image exemplars. To address the challenge of open-vocabulary concept detection, we introduce a separate *presence head* to decouple recognition and localization, which is especially effective when training with challenging *negative phrases*. The tracker inherits the SAM 2 transformer encoder-decoder architecture, supporting video segmentation and interactive refinement. The decoupled design for detection and tracking avoids task conflict, as the detector needs to be identity agnostic, while the tracker’s main objective is to separate identities in the video.
 
-![](images/4de008d1f6fc170b2fc7d868319d6942b2bc7a989d152783ca93f712fa53fcb7.webp)  
-Figure 2 Examples of SAM 3 improving segmentation of open-vocabulary concepts compared to OWLv2 (Minderer et al., 2024), on the SA-Co benchmark. See §F.6.1 for additional SAM 3 outputs.
+To unlock major performance gains, we build a human- and model-in-the-loop *data engine* (§4) that annotates a large and diverse training dataset. We innovate upon prior data engines in three key ways: (i) *media curation*: we curate more diverse media domains than past approaches that rely on homogeneous web sources, (ii) *label curation*: we significantly increase label diversity and difficulty by leveraging an ontology and multimodal LLMs as “AI annotators” to generate noun phrases and hard negatives, (iii) *label verification*: we double annotation throughput by fine-tuning MLLMs to be effective “AI verifiers” that achieve near-human accuracy.
 
-To fill this gap, we present SAM 3, a model that achieves a step change in promptable segmentation in images and videos, improving PVS relative to SAM 2 and setting a new standard for Promptable Concept Segmentation (PCS). We formalize the PCS task ( $§2$ ) as taking text and/or image exemplars as input, and predicting instance and semantic masks for every single object matching the concept, while preserving object identities across video frames (see Fig. 1). To focus on recognizing atomic visual concepts, we constrain text to simple noun phrases (NPs) such as “red apple” or “striped cat”. While SAM 3 is not designed for long referring expressions or queries requiring reasoning, we show that it can be straightforwardly combined with a Multimodal Large Language Model (MLLM) to handle more complex language prompts. Consistent with previous SAM versions, SAM 3 is fully interactive, allowing users to resolve ambiguities by adding refinement prompts to guide the model towards their intended output.
+Starting from noisy media-phrase-mask pseudo-labels, our data engine checks mask quality and exhaustivity using both human and AI verifiers, filtering out correctly labeled examples and identifying challenging error cases. Human annotators then focus on fixing these errors by manually correcting masks. This enables us to annotate high-quality training data with 4M*unique* phrases and 52M masks, and a synthetic dataset with 38M phrases and 1.4B masks. We additionally create the Segment Anything with Concepts(SA-Co) *benchmark* for PCS(§5) containing 207K unique concepts with exhaustive masks in 120K images and 1.7K videos, $>50\times$ more concepts than existing benchmarks.
 
-Our model ( $\S3$ ) consists of a detector and a tracker that share a vision encoder (Bolya et al., 2025). The detector is a DETR-based (Carion et al., 2020) model conditioned on text, geometry, and image exemplars. To address the challenge of open-vocabulary concept detection, we introduce a separate presence head to decouple recognition and localization, which is especially effective when training with challenging negative phrases. The tracker inherits the SAM 2 transformer encoder-decoder architecture, supporting video segmentation and interactive refinement. The decoupled design for detection and tracking avoids task conflict, as the detector needs to be identity agnostic, while the tracker's main objective is to separate identities in the video.
+Our *experiments* (§6) show that SAM 3 sets a new state-of-the-art in promptable segmentation, e.g., reaching a zero-shot mask AP of 48.8 on LVIS *vs.* the current best of 38.5, surpassing baselines on our new SA-Co benchmark by at least $2\times$ (see examples in Figure 2), and improving upon SAM 2 on visual prompts. Ablations () verify that the choice of backbone, novel presence head, and adding hard negatives all boost results, and establish scaling laws on the PCS task for both our high-quality and synthetic datasets. We open-source the SA-Co benchmark and release the SAM 3 checkpoints and inference code. On an H200 GPU, SAM 3 runs in 30 ms for a single image with 100+ detected objects. In video, the inference latency scales with the number of objects, sustaining near real-time performance for $\sim5$ concurrent objects. We review related work in §7; next, we dive into the task.
 
-To unlock major performance gains, we build a human- and model-in-the-loop data engine ( $\S4$ ) that annotates a large and diverse training dataset. We innovate upon prior data engines in three key ways: (i) media curation: we curate more diverse media domains than past approaches that rely on homogeneous web sources, (ii) label curation: we significantly increase label diversity and difficulty by leveraging an ontology and multimodal LLMs as “AI annotators” to generate noun phrases and hard negatives, (iii) label verification: we double annotation throughput by fine-tuning MLLMs to be effective “AI verifiers” that achieve near-human accuracy.
+# 2 Promptable Concept Segmentation(PCS)
 
-Starting from noisy media-phrase-mask pseudo-labels, our data engine checks mask quality and exhaustivity using both human and AI verifiers, filtering out correctly labeled examples and identifying challenging error cases. Human annotators then focus on fixing these errors by manually correcting masks. This enables us to annotate high-quality training data with 4M unique phrases and 52M masks, and a synthetic dataset with 38M phrases and 1.4B masks. We additionally create the Segment Anything with Concepts (SA-Co) benchmark for PCS ( $§5$ ) containing 207K unique concepts with exhaustive masks in 120K images and 1.7K videos, >50× more concepts than existing benchmarks.
+![](images/5d085fdb7a909b39eac5fb73e7b032b02502d9d55221b6f983d6136f87d0689c.webp)
 
-Our experiments ( $\S6$ ) show that SAM 3 sets a new state-of-the-art in promptable segmentation, e.g., reaching a zero-shot mask AP of 48.8 on LVIS vs. the current best of 38.5, surpassing baselines on our new SA-Co benchmark by at least $2\times$ (see examples in Fig. 2), and improving upon SAM 2 on visual prompts. Ablations ( $\S A$ ) verify that the choice of backbone, novel presence head, and adding hard negatives all boost results, and establish scaling laws on the PCS task for both our high-quality and synthetic datasets. We open-source the SA-Co benchmark and release the SAM 3 checkpoints and inference code. On an H200 GPU, SAM 3 runs in 30 ms for a single image with 100+ detected objects. In video, the inference latency scales with the number of objects, sustaining near real-time performance for $\sim5$ concurrent objects. We review related work in $\S7$; next, we dive into the task.
+Figure 3: Illustration of supported initial and optional interactive refinement prompts in the PCS task.
 
-![](images/e4445a0be53ded7ad96d85e6281bb4f5f9cb0b8dd64e910addcfc4c487a84dda.webp)  
-Figure 3 Illustration of supported initial and optional interactive refinement prompts in the PCS task.
+We define the Promptable Concept Segmentation task as follows: given an image or short video ($\leq$30 secs), detect, segment and track all instances of a visual concept specified by a short text phrase, image exemplars, or a combination of both. We restrict concepts to those defined by simple noun phrases (NPs) consisting of a noun and optional modifiers. Noun-phrase prompts (when provided) are *global* to all frames of the image/video, while image exemplars can be provided on *individual* frames as positive or negative bounding boxes to iteratively *refine* the target masks (see Figure 3).
 
-## 2 Promptable Concept Segmentation (PCS)
+All prompts must be consistent in their category definition, or the model’s behavior is undefined; e.g., “fish” cannot be refined with subsequent exemplar prompts of just the tail; instead the text prompt should be updated. Exemplar prompts are particularly useful when the model initially misses some instances, or when the concept is rare.
 
-We define the Promptable Concept Segmentation task as follows: given an image or short video ( $\leq$ 30 secs), detect, segment and track all instances of a visual concept specified by a short text phrase, image exemplars, or a combination of both. We restrict concepts to those defined by simple noun phrases (NPs) consisting of a noun and optional modifiers. Noun-phrase prompts (when provided) are global to all frames of the image/video, while image exemplars can be provided on individual frames as positive or negative bounding boxes to iteratively refine the target masks (see Fig. 3).
+Our vocabulary includes any simple noun phrase groundable in a visual scene, which makes the task intrinsically ambiguous. There can be multiple interpretations of phrases arising from polysemy (“mouse” device *vs.* animal), subjective descriptors (“cozy”, “large”), vague or context-dependent phrases that may not even be groundable (“brand identity”), boundary ambiguity (whether ’mirror’ includes the frame) and factors such as occlusion and blur that obscure the extent of the object. While similar issues appear in large closed-vocabulary corpora (e.g., LVIS \[39\]), they are alleviated by carefully curating the vocabulary and setting a clear definition of all the classes of interest. We address the ambiguity problem by collecting test annotations from three experts, adapting the evaluation protocol to allow multiple valid interpretations (), designing the data pipeline/guidelines to minimize ambiguity in annotation, and an ambiguity module in the model ().
 
-All prompts must be consistent in their category definition, or the model's behavior is undefined; e.g., “fish” cannot be refined with subsequent exemplar prompts of just the tail; instead the text prompt should be updated. Exemplar prompts are particularly useful when the model initially misses some instances, or when the concept is rare.
+# 3 Model
 
-Our vocabulary includes any simple noun phrase groundable in a visual scene, which makes the task intrinsically ambiguous. There can be multiple interpretations of phrases arising from polysemy (“mouse” device vs. animal), subjective descriptors (“cozy”, “large”), vague or context-dependent phrases that may not even be groundable (“brand identity”), boundary ambiguity (whether ’mirror’ includes the frame) and factors such as occlusion and blur that obscure the extent of the object. While similar issues appear in large closed-vocabulary corpora (e.g., LVIS (Gupta et al., 2019)), they are alleviated by carefully curating the vocabulary and setting a clear definition of all the classes of interest. We address the ambiguity problem by collecting test annotations from three experts, adapting the evaluation protocol to allow multiple valid interpretations ( $\S$ E.3), designing the data pipeline/guidelines to minimize ambiguity in annotation, and an ambiguity module in the model ( $\S$ C.2).
+SAM 3 is a generalization of SAM 2, supporting the new PCS task (§2) as well as the PVS task. It takes *concept* prompts (simple noun phrases, image exemplars) or *visual* prompts (points, boxes, masks) to define the *objects* to be (individually) segmented spatio-temporally. Image exemplars and visual prompts can be *iteratively* added on individual frames to *refine* the target masks—false positive and false negative objects can be *removed* or *added* respectively using image exemplars and an *individual* mask(let) can be refined using PVS in the style of SAM 2. Our architecture is broadly based on the SAM and (M)DETR \[14, 53\] series. Figure 4 shows the SAM 3 architecture, consisting of a dual encoder-decoder transformer—a *detector* for image-level capabilities—which is used in combination with a *tracker* and memory for video. The detector and tracker ingest vision-language inputs from an aligned Perception Encoder (PE) backbone \[11\]. We present an overview below, see for details.
 
-## 3 Model
+**Detector Architecture.**
 
-SAM 3 is a generalization of SAM 2, supporting the new PCS task ( $§2$ ) as well as the PVS task. It takes concept prompts (simple noun phrases, image exemplars) or visual prompts (points, boxes, masks) to define the objects to be (individually) segmented spatio-temporally. Image exemplars and visual prompts can be iteratively added on individual frames to refine the target masks—false positive and false negative objects can be removed or added respectively using image exemplars and an individual mask(let) can be refined using PVS in the style of SAM 2. Our architecture is broadly based on the SAM and (M)DETR (Carion et al., 2020; Kamath et al., 2021) series. Fig. 4 shows the SAM 3 architecture, consisting of a dual encoder-decoder transformer—a detector for image-level capabilities—which is used in combination with a tracker and memory for video. The detector and tracker ingest vision-language inputs from an aligned Perception Encoder (PE) backbone (Bolya et al., 2025). We present an overview below, see $§C$ for details.
+The architecture of the detector follows the general DETR paradigm. The image and text prompt are first encoded by PE and image exemplars, if present, are encoded by an exemplar encoder. We refer to the image exemplar tokens and text tokens jointly as “prompt tokens”. The fusion encoder then accepts the unconditioned embeddings from the image encoder and conditions them by cross-attending to the prompt tokens. The fusion is followed by a DETR-like decoder, where learned object queries cross-attend to the conditioned image embeddings from the fusion encoder.
 
-Detector Architecture. The architecture of the detector follows the general DETR paradigm. The image and text prompt are first encoded by PE and image exemplars, if present, are encoded by an exemplar encoder. We refer to the image exemplar tokens and text tokens jointly as “prompt tokens”. The fusion encoder then accepts the unconditioned embeddings from the image encoder and conditions them by cross-attending to the prompt tokens. The fusion is followed by a DETR-like decoder, where learned object queries cross-attend to the conditioned image embeddings from the fusion encoder.
+Each decoder layer predicts a classification logit for each object query (in our case, a binary label of whether the object corresponds to the prompt), and a delta from the bounding box predicted by the previous level, following \[171\]. We use box-region-positional bias \[77\] to help focalize the attention on each object, but unlike recent DETR models, we stick to vanilla attention. During training, we adopt dual supervision from DAC-DETR \[46\], and the Align loss \[12\]. The mask head is adapted from MaskFormer \[18\]. In addition, we also have a semantic segmentation head, which predicts a binary label for every pixel in the image, indicating whether or not it corresponds to the prompt. See for details.
 
-![](images/10b5219af39487e7a77f6b7f2407549cf31ac5a9da71df3141eb326bb2bedea8.webp)  
-Figure 4 SAM 3 architecture overview. See Fig. 10 for a more detailed diagram.
+**Presence Token.** It can be difficult for each of the proposal queries to both recognize (what) and localize (where) an object in the image/frame. For the recognition component, contextual cues from the entire image are important. However, forcing proposal queries to understand the global context can be counterproductive, as it conflicts with the inherently local nature of the localization objective. We decouple the recognition and localization steps by introducing a learned global *presence token*. This token is solely responsible for predicting whether the target concept in the form of a noun phrase (NP) is present in the image/frame, i.e. $p(\text{NP is present in input})$. Each proposal query $q_i$ only needs to solve the localization problem $p(q_i~\text{is a match}~|~\text{NP is present in input})$. The final score for each proposal query is the product of its own score and the presence score.
 
-Each decoder layer predicts a classification logit for each object query (in our case, a binary label of whether the object corresponds to the prompt), and a delta from the bounding box predicted by the previous level, following Zhu et al. (2020). We use box-region-positional bias (Lin et al., 2023) to help focalize the attention on each object, but unlike recent DETR models, we stick to vanilla attention. During training, we adopt dual supervision from DAC-DETR (Hu et al., 2023), and the Align loss (Cai et al., 2024). The mask head is adapted from MaskFormer (Cheng et al., 2021). In addition, we also have a semantic segmentation head, which predicts a binary label for every pixel in the image, indicating whether or not it corresponds to the prompt. See §C for details.
+![](images/f0e769ad8233d3d9734725261b8c949f57afc2e63e5e4f1c29a3c0dad6eedf3c.webp)
 
-Presence Token. It can be difficult for each of the proposal queries to both recognize (what) and localize (where) an object in the image/frame. For the recognition component, contextual cues from the entire image are important. However, forcing proposal queries to understand the global context can be counterproductive, as it conflicts with the inherently local nature of the localization objective. We decouple the recognition and localization steps by introducing a learned global presence token. This token is solely responsible for predicting whether the target concept in the form of a noun phrase (NP) is present in the image/frame, i.e. $p(\text{NP is present in input})$. Each proposal query $q_{i}$ only needs to solve the localization problem $p(q_{i}$ is a match | NP is present in input). The final score for each proposal query is the product of its own score and the presence score.
+Figure 4: SAM 3 architecture overview. See Figure 10 for a more detailed diagram.
 
-Image Exemplars and Interactivity. SAM 3 supports image exemplars, given as a pair—a bounding box and an associated binary label (positive or negative)—which can be used in isolation or to supplement the text prompt. The model then detects all the instances that match the prompt. For example, given a positive bounding box on a dog, the model will detect all dogs in the image. This is different from the PVS task in SAM 1 and 2, where a visual prompt yields only a single object instance. Each image exemplar is encoded separately by the exemplar encoder using an embedding for the position, an embedding for the label, and ROI-pooled visual features, then concatenated and processed by a small transformer. The resulting prompt is concatenated to the text prompt to comprise the prompt tokens. Image exemplars can be interactively provided based on errors in current detections to refine the output.
+**Image Exemplars and Interactivity.** SAM 3 supports image exemplars, given as a pair—a bounding box and an associated binary label (positive or negative)—which can be used in isolation or to supplement the text prompt. The model then detects all the instances that match the prompt. For example, given a positive bounding box on a dog, the model will detect *all* dogs in the image. This is different from the PVS task in SAM 1 and 2, where a visual prompt yields only a single object instance. Each image exemplar is encoded separately by the exemplar encoder using an embedding for the position, an embedding for the label, and ROI-pooled visual features, then concatenated and processed by a small transformer. The resulting prompt is concatenated to the text prompt to comprise the prompt tokens. Image exemplars can be *interactively* provided based on errors in current detections to refine the output.
 
-Tracker and Video Architecture. Given a video and a prompt P, we use the detector and a tracker (see Fig. 4) to detect and track objects corresponding to the prompt throughout the video. On each frame, the detector finds new objects $O_{t}$ and the tracker propagates masklets $M_{t-1}$ (spatial-temporal masks) from frames at the previous time t-1 to their new locations $\hat{M}_{t}$ on the current frame at time t. We use a matching function to associate propagated masklets $\hat{M}_{t}$ with new object masks emerging in the current frame $O_{t}$,
+**Tracker and Video Architecture.**
 
-$$
-\hat {\mathcal {M}} _ {t} = \text { propagate } \left(\mathcal {M} _ {t - 1}\right), \quad \mathcal {O} _ {t} = \text { detect } \left(I _ {t}, P\right), \quad \mathcal {M} _ {t} = \text { match\_and\_update } \left(\hat {\mathcal {M}} _ {t}, \mathcal {O} _ {t}\right).
-$$
-
-Tracking an Object with SAM 2 Style Propagation. A masklet is initialized for every object detected on the first frame. Then, on each subsequent frame, the tracker module predicts the new masklet locations $\hat{M}_{t}$ of those already-tracked objects based on their previous locations $M_{t-1}$ through a single-frame propagation step similar to the video object segmentation task in SAM 2. The tracker shares the same image/frame encoder (PE backbone) as the detector. After training the detector, we freeze PE and train the tracker as in SAM 2, including a prompt encoder, mask decoder, memory encoder, and a memory bank that encodes the object's appearance using features from the past frames and conditioning frames (frames where the object is first detected or user-prompted). The memory encoder is a transformer with self-attention across visual features on the current frame and cross-attention from the visual features to the spatial memory features in the memory bank. We describe details of our video approach in §C.3.
-
-![](images/40d36fc88c4763911386e1c7e8edf86ef6150a08f93c439398068ab4d5d1bcd7.webp)  
-Figure 5 Overview of the final SAM 3 data engine. See §E.1 for details of collected data.
+Given a video and a prompt $P$, we use the detector and a tracker (see Figure 4) to detect and track objects corresponding to the prompt throughout the video. On each frame, the detector finds new objects $\mathcal{O}_{t}$ and the tracker propagates masklets $\mathcal{M}_{t-1}$ (spatial-temporal masks) from frames at the previous time $t-1$ to their new locations $\mathcal{\hat{M}}_{t}$ on the current frame at time $t$. We use a matching function to associate propagated masklets $\mathcal{\hat{M}}_{t}$ with new object masks emerging in the current frame $\mathcal{O}_{t}$, $$\mathcal{\hat{M}}_{t} = \mathrm{propagate}\left(\mathcal{M}_{t-1}\right),
+~~~~~
+\mathcal{O}_{t} = \mathrm{detect}\left(I_{t}, P\right),
+~~~~~
+\mathcal{M}_{t} = \mathrm{match\_and\_update}\left(\mathcal{\hat{M}}_{t}, \mathcal{O}_{t}\right).$$ **Tracking an Object with SAM 2 Style Propagation.** A masklet is initialized for every object detected on the first frame. Then, on each subsequent frame, the tracker module predicts the new masklet locations $\mathcal{\hat{M}}_{t}$ of those already-tracked objects based on their previous locations $\mathcal{M}_{t-1}$ through a single-frame propagation step similar to the video object segmentation task in SAM 2. The tracker shares the same image/frame encoder (PE backbone) as the detector. After training the detector, we freeze PE and train the tracker as in SAM 2, including a prompt encoder, mask decoder, memory encoder, and a memory bank that encodes the object’s appearance using features from the past frames and conditioning frames (frames where the object is first detected or user-prompted). The memory encoder is a transformer with self-attention across visual features on the current frame and cross-attention from the visual features to the spatial memory features in the memory bank. We describe details of our video approach in .
 
 During inference, we only retain frames where the object is confidently present in the memory bank. The mask decoder is a two-way transformer between the encoder hidden states and the output tokens. To handle ambiguity, we predict three output masks for every tracked object on each frame along with their confidence, and select the most confident output as the predicted mask on the current frame.
 
-Matching and Updating Based on Detections. After obtaining the tracked masks $\hat{M}_{t}$, we match them with the current frame detections $O_{t}$ through a simple IoU based matching function ( $\S C.3$ ) and add them to $M_{t}$ on the current frame. We further spawn new masklets for all newly detected objects that are not matched. The merging might suffer from ambiguities, especially in crowded scenes. We address this with two temporal disambiguation strategies outlined next.
+**Matching and Updating Based on Detections.** After obtaining the tracked masks $\mathcal{\hat{M}}_{t}$, we match them with the current frame detections $\mathcal{O}_{t}$ through a simple IoU based *matching function* () and add them to $\mathcal{M}_{t}$ on the current frame. We further spawn new masklets for all newly detected objects that are not matched. The merging might suffer from ambiguities, especially in crowded scenes. We address this with two temporal disambiguation strategies outlined next.
 
-First, we use temporal information in the form of a masklet detection score ( $\S C.3$ ) to measure how consistently a masklet is matched to a detection within a temporal window (based on the number of past frames where it was matched to a detection). If a masklet's detection score falls below a threshold, we suppress it. Second, we use the detector outputs to resolve specific failure modes of the tracker due to occlusions or distractors. We periodically re-prompt the tracker with high-confidence detection masks $O_{t}$, replacing the tracker's own predictions $\hat{M}_{t}$. This ensures that the memory bank has recent and reliable references (other than the tracker's own predictions).
+First, we use temporal information in the form of a *masklet detection score* () to measure how consistently a masklet is matched to a detection within a temporal window (based on the number of past frames where it was matched to a detection). If a masklet’s detection score falls below a threshold, we suppress it. Second, we use the detector outputs to resolve specific failure modes of the tracker due to occlusions or distractors. We periodically *re-prompt* the tracker with high-confidence *detection* masks $\mathcal{O}_{t}$, replacing the tracker’s own predictions $\mathcal{\hat{M}}_{t}$. This ensures that the memory bank has recent and reliable references (other than the tracker’s own predictions).
 
-Instance Refinement with Visual Prompts. After obtaining the initial set of masks (or masklets), SAM 3 allows refining individual masks(lets) using positive and negative clicks. Specifically, given the user clicks, we apply the prompt encoder to encode them, and feed the encoded prompt into the mask decoder to predict an adjusted mask. In videos the mask is then propagated across the entire video to obtain a refined masklet.
+**Instance Refinement with Visual Prompts.** After obtaining the initial set of masks (or masklets), SAM 3 allows refining individual masks(lets) using positive and negative clicks. Specifically, given the user clicks, we apply the prompt encoder to encode them, and feed the encoded prompt into the mask decoder to predict an adjusted mask. In videos the mask is then propagated across the entire video to obtain a refined masklet.
 
-Training Stages. We train SAM 3 in four stages that progressively add data and capabilities: 1) Perception Encoder (PE) pre-training, 2) detector pre-training, 3) detector fine-tuning, and 4) tracker training with a frozen backbone. See §C.4.1 for details.
+**Training Stages.**
 
-## 4 Data Engine
+We train SAM 3 in four stages that progressively add data and capabilities: 1) Perception Encoder (PE) pre-training, 2) detector pre-training, 3) detector fine-tuning, and 4) tracker training with a frozen backbone. See .1 for details.
 
-Achieving a step change in PCS with SAM 3 requires training on a large, diverse set of concepts and visual domains, beyond existing datasets (see Fig. 12). We build an efficient data engine that iteratively generates annotated data via a feedback loop with SAM 3, human annotators, and AI annotators, actively mining media-phrase pairs on which the current version of SAM 3 fails to produce high-quality training data to further improve the model. By delegating certain tasks to AI annotators—models that match or surpass human accuracy—we more than double the throughput compared to a human-only annotation pipeline. We develop the data engine in four phases, with each phase increasing the use of AI models to steer human effort to the most challenging failure cases, alongside expanding visual domain coverage. Phases 1-3 focus only on images, with Phase 4 expanding to videos. We describe the key steps here; details and metrics are in §D.
+# 4 Data Engine
 
-![](images/dd81947a26f0330c60364a3a752d245894d15cc9a8fb14c474051b4bf77199a8.webp)  
-Figure 6 Example video (top) and images (bottom) from SA-Co with annotated phrases and instance masks/IDs.
+![](images/d6c62d52d62ad5b201da0a49803dba6358b1cdbe750b9c0207151f91744fd6f5.webp)
 
-Data Engine Components (Fig. 5). Media inputs (image or video) are mined from a large pool with the help of a curated ontology. An AI model proposes noun phrases (NPs) describing visual concepts, followed by another model (e.g., SAM 3) that generates candidate instance masks for each proposed NP. The proposed masks are verified by a two-step process: first, in Mask Verification (MV) annotators accept or reject masks based on their quality and relevance to the NP. Second, in Exhaustivity Verification (EV) annotators check if all instances of the NP have been masked in the input. Any media-NP pairs that did not pass the exhaustivity check are sent to a manual correction stage, where humans add, remove or edit masks (using SAM 1 in a browser based tool), or use “group” masks for small, hard to separate objects. Annotators may reject ungroundable or ambiguous phrases.
+Figure 5: Overview of the final SAM 3 data engine. See  for details of collected data.
 
-Phase 1: Human Verification. We first randomly sample images and NP proposal with a simple captioner and parser. The initial mask proposal model is SAM 2 prompted with the output of an off-the-shelf open-vocabulary detector, and initial verifiers are human. In this phase, we collected 4.3M image-NP pairs as the initial SA-Co/HQ dataset. We train SAM 3 on this data and use it as the mask proposal model for the next phase.
+Achieving a step change in PCS with SAM 3 requires training on a large, diverse set of concepts and visual domains, beyond existing datasets (see Figure 12). We build an efficient data engine that iteratively generates annotated data via a feedback loop with SAM 3, human annotators, and *AI annotators*, actively mining media-phrase pairs on which the current version of SAM 3 fails to produce high-quality training data to further improve the model. By delegating certain tasks to AI annotators—models that match or surpass human accuracy—we more than double the throughput compared to a human-only annotation pipeline. We develop the data engine in four phases, with each phase increasing the use of AI models to steer human effort to the most challenging failure cases, alongside expanding visual domain coverage. Phases 1-3 focus only on images, with Phase 4 expanding to videos. We describe the key steps here; details and metrics are in . **Data Engine Components (Figure 5).** Media inputs (image or video) are mined from a large pool with the help of a curated ontology. An AI model proposes noun phrases (NPs) describing visual concepts, followed by another model (e.g., SAM 3) that generates candidate instance masks for each proposed NP. The proposed masks are verified by a two-step process: first, in *Mask Verification (MV)* annotators accept or reject masks based on their quality and relevance to the NP. Second, in *Exhaustivity Verification (EV)* annotators check if all instances of the NP have been masked in the input. Any media-NP pairs that did not pass the exhaustivity check are sent to a manual correction stage, where humans add, remove or edit masks (using SAM 1 in a browser based tool), or use “group” masks for small, hard to separate objects. Annotators may reject ungroundable or ambiguous phrases.
 
-Phase 2: Human + AI Verification. In this next phase, we use human accept/reject labels from the MV and EV tasks collected in Phase 1 to fine-tune Llama 3.2 (Dubey et al., 2024) to create AI verifiers that automatically perform the MV and EV tasks. These models receive image-phrase-mask triplets and output multiple-choice ratings of mask quality or exhaustivity. This new auto-verification process allows our human effort to be focused on the most challenging cases. We continue to re-train SAM 3 on newly collected data and update it 6 times. As SAM 3 and AI verifiers improve, a higher proportion of labels are auto-generated, further accelerating data collection. The introduction of AI verifiers for MV and EV roughly doubles the data engine's throughput vs. human annotators. We refer to §A.4 for detailed analysis of how AI verifiers improve the data engine's throughput. We further upgrade the NP proposal step to a Llama-based pipeline that also proposes hard negative NPs adversarial to SAM 3. Phase 2 adds 122M image-NP pairs to SA-Co/HQ.
+**Phase 1: Human Verification.** We first randomly sample images and NP proposal with a simple captioner and parser. The initial mask proposal model is SAM 2 prompted with the output of an off-the-shelf open-vocabulary detector, and initial verifiers are human. In this phase, we collected 4.3M image-NP pairs as the initial SA-Co/HQ dataset. We train SAM 3 on this data and use it as the mask proposal model for the next phase.
 
-Phase 3: Scaling and Domain Expansion. In the third phase, we use AI models to mine increasingly challenging cases and broaden domain coverage in SA-Co/HQ to 15 datasets (Fig. 15). A domain is a unique distribution of text and visual data. In new domains, the MV AI verifier performs well zero-shot, but the EV AI verifier needs to be improved with modest domain-specific human supervision. We also expand concept coverage to long-tail, fine-grained concepts by extracting NPs from the image alt-text where available and by mining concepts from a 22.4M node SA-Co ontology ( $\S$ D.2) based on Wikidata (17 top-level categories, 72 sub-categories). We iterate SAM 3 training 7 times and AI verifiers 3 times, and add 19.5M image-NP pairs to SA-Co/HQ.
+**Phase 2: Human + AI Verification.** In this next phase, we use human accept/reject labels from the MV and EV tasks collected in Phase 1 to fine-tune Llama 3.2 \[30\] to create AI verifiers that *automatically* perform the MV and EV tasks. These models receive image-phrase-mask triplets and output multiple-choice ratings of mask quality or exhaustivity. This new auto-verification process allows our human effort to be focused on the most challenging cases. We continue to re-train SAM 3 on newly collected data and update it 6 times. As SAM 3 and AI verifiers improve, a higher proportion of labels are auto-generated, further accelerating data collection. The introduction of AI verifiers for MV and EV roughly doubles the data engine’s throughput *vs.* human annotators. We refer to for detailed analysis of how AI verifiers improve the data engine’s throughput. We further upgrade the NP proposal step to a Llama-based pipeline that also proposes hard negative NPs adversarial to SAM 3. Phase 2 adds 122M image-NP pairs to SA-Co/HQ.
 
-Phase 4: Video Annotation. This phase extends the data engine to video. We use a mature image SAM 3 to collect targeted quality annotations that capture video-specific challenges. The data mining pipeline applies scene/motion filters, content balancing, ranking, and targeted searches. Video frames are sampled (randomly or by object density) and sent to the image annotation flow (from phase 3). Masklets (spatio-temporal masks) are produced with SAM 3 (now extended to video) and post-processed via deduplication and removal of trivial masks. Because video annotation is more difficult, we concentrate humans on likely failures by favoring clips with many crowded objects and tracking failures. The collected video data SA-Co/VIDEO consists of 52.5K videos and 467K masklets. See §D.6 for details.
+![](images/7c21c467f4a7f60c6816ce20a801d8caf3fb8e608afab50b159d524ffac7baa1.webp)
 
-## 5 Segment Anything with Concepts (SA-Co) Dataset
+Figure 6: Example video (top) and images (bottom) from <span>SA-Co</span> with annotated phrases and instance masks/IDs.
 
-Training Data. We collect three image datasets for the PCS task: (i) SA-Co/HQ, the high-quality image data collected from the data engine in phases 1-4, (ii) SA-Co/SYN, a synthetic dataset of images labeled by a mature data engine (phase 3) without human involvement, and (iii) SA-Co/EXT, 15 external datasets that have instance mask annotations, enriched with hard negatives using our ontology pipeline. Notably in the SA-Co/HQ dataset we annotate 5.2M images and 4M unique NPs, making it the largest high-quality open-vocab segmentation dataset. We also annotate a video dataset, SA-Co/VIDEO, containing 52.5K videos and 24.8K unique NPs, forming 134K video-NP pairs. The videos on average have 84.1 frames at 6 fps. See §E.1 for details including full statistics, comparison with existing datasets and the distribution of concepts.
+**Phase 3: Scaling and Domain Expansion.** In the third phase, we use AI models to mine increasingly challenging cases and broaden domain coverage in SA-Co/HQ to 15 datasets (Figure 15). A *domain* is a unique distribution of text and visual data. In new domains, the MV AI verifier performs well zero-shot, but the EV AI verifier needs to be improved with modest domain-specific human supervision. We also expand concept coverage to long-tail, fine-grained concepts by extracting NPs from the image alt-text where available and by mining concepts from a 22.4M node *SA-Co ontology* () based on Wikidata (17 top-level categories, 72 sub-categories). We iterate SAM 3 training 7 times and AI verifiers 3 times, and add 19.5M image-NP pairs to SA-Co/HQ.
 
-SA-Co Benchmark. The SA-Co evaluation benchmark has 207K unique phrases, 121K images and videos, and over 3M media-phrase pairs with hard negative labels to test open-vocabulary recognition. It has 4 splits: SA-Co/Gold has seven domains and each image-NP pair is annotated by three different annotators (used to measure human performance); SA-Co/Silver has ten domains and only one human annotation per image-NP pair; SA-Co/Bronze and SA-Co/Bio are nine existing datasets either with existing mask annotations or masks generated by using boxes as prompts to SAM 2. The SA-Co/VEval benchmark has three domains and one annotator per video-NP pair. See Tab. 28 for dataset statistics and Fig. 6 for example annotations.
+**Phase 4: Video Annotation.** This phase extends the data engine to video. We use a mature image SAM 3 to collect targeted quality annotations that capture video-specific challenges. The data mining pipeline applies scene/motion filters, content balancing, ranking, and targeted searches. Video frames are sampled (randomly or by object density) and sent to the image annotation flow (from phase 3). *Masklets* (spatio-temporal masks) are produced with SAM 3(now extended to video) and post-processed via deduplication and removal of trivial masks. Because video annotation is more difficult, we concentrate humans on likely failures by favoring clips with many crowded objects and tracking failures. The collected video data SA-Co/VIDEO consists of 52.5K videos and 467K masklets. See  for details.
 
-Metrics. We aim to measure the usefulness of the model in downstream applications. Detection metrics such as average precision (AP) do not account for calibration, which means that models can be difficult to use in practice. To remedy this, we only evaluate predictions with confidence above 0.5, effectively introducing a threshold that mimics downstream usages and enforces good calibration. The PCS task can be naturally split into two sub-tasks, localization and classification. We evaluate localization using positive micro $F1$ ( $\mathrm{pmF}_1$ ) on positive media-phrase pairs with at least one ground-truth mask. Classification is measured with image-level Matthews Correlation Coefficient (IL\_MCC) which ranges in $[-1, 1]$ and evaluates binary prediction at the image level ("is the object present?") without regard for mask quality. Our main metric, classification-gated $F1$ ( $\mathrm{cgF}_1$ ), combines these as follows: $\mathrm{cgF}_1 = 100 * \mathrm{pmF}_1 * \mathrm{IL\_MCC}$. Full definitions are in §E.3.
+# 5 Segment Anything with Concepts (SA-Co) Dataset
 
-Handling Ambiguity. We collect 3 annotations per NP on SA-Co/Gold. We measure oracle accuracy comparing each prediction to all ground truths and selecting the best score. See §E.3.
+**Training Data.** We collect three *image datasets* for the PCS task: (i) SA-Co/HQ, the high-quality image data collected from the data engine in phases 1-4, (ii) SA-Co/SYN, a synthetic dataset of images labeled by a mature data engine (phase 3) without human involvement, and (iii) SA-Co/EXT, 15 external datasets that have instance mask annotations, enriched with hard negatives using our ontology pipeline. Notably in the SA-Co/HQ dataset we annotate 5.2M images and 4M unique NPs, making it the largest high-quality open-vocab segmentation dataset. We also annotate a *video dataset*, SA-Co/VIDEO, containing 52.5K videos and 24.8K unique NPs, forming 134K video-NP pairs. The videos on average have 84.1 frames at 6 fps. See  for details including full statistics, comparison with existing datasets and the distribution of concepts.
 
-## 6 Experiments
+**SA-Co Benchmark.** The SA-Co evaluation benchmark has 207K unique phrases, 121K images and videos, and over 3M media-phrase pairs with hard negative labels to test open-vocabulary recognition. It has 4 splits: SA-Co/Gold has seven domains and each image-NP pair is annotated by three different annotators (used to measure human performance); SA-Co/Silver has ten domains and only one human annotation per image-NP pair; SA-Co/Bronze and SA-Co/Bio are nine existing datasets either with existing mask annotations or masks generated by using boxes as prompts to SAM 2. The SA-Co/VEval benchmark has three domains and one annotator per video-NP pair. See Table 28 for dataset statistics and Figure 6 for example annotations.
 
-We evaluate SAM 3 across image and video segmentation, few-shot adaptation to detection and counting benchmarks, and segmentation with complex language queries with SAM 3 + MLLM. We also show a subset of ablations, with more in §A. References, more results and details are in §F.
+**Metrics.** We aim to measure the usefulness of the model in downstream applications. Detection metrics such as average precision (AP) do not account for calibration, which means that models can be difficult to use in practice. To remedy this, we only evaluate predictions with confidence above 0.5, effectively introducing a threshold that mimics downstream usages and enforces good calibration. The PCS task can be naturally split into two sub-tasks, *localization* and *classification*. We evaluate localization using *positive micro F1* ($\mathrm{pmF}_1$) on positive media-phrase pairs with at least one ground-truth mask. Classification is measured with *image-level Matthews Correlation Coefficient* (IL_MCC) which ranges in $[-1,1]$ and evaluates binary prediction at the image level (“is the object present?”) without regard for mask quality. Our main metric, *classification-gated F1* (cgF<sub>1</sub>), combines these as follows: $\mathrm{cgF\textsubscript{1}} = 100*\mathrm{pmF\textsubscript{1}} * \mathrm{IL\_MCC}$. Full definitions are in .
 
-Image PCS with Text. We evaluate instance segmentation, box detection, and semantic segmentation on external and our benchmarks. SAM 3 is prompted with a single NP at a time, and predicts instance masks, bounding boxes, or semantic masks. As baselines, we evaluate OWLv2, GroundingDino (gDino), and LLMDet on box detection, and prompt SAM 1 with their boxes to evaluate segmentation. We also compare to APE, DINO-X, and Gemini 2.5 Flash, a generalist LLM. Tab. 1 shows that zero-shot, SAM 3 sets a new state-of-the-art on closed-vocabulary COCO, COCO-O and on LVIS boxes, and is significantly better on LVIS masks. On open-vocabulary SA-Co/Gold SAM 3 achieves more than double the $\mathrm{cgF_1}$ score of the strongest baseline OWLv2\*, and $74\%$ of the estimated human performance. The improvements are even higher on the other SA-Co splits. Open vocabulary semantic segmentation results on ADE-847, PascalConcept-59, and Cityscapes (val set) show that SAM 3 outperforms APE, a strong specialist baseline. See §F.1 for details.
+**Handling Ambiguity.** We collect 3 annotations per NP on SA-Co/Gold. We measure *oracle* accuracy comparing each prediction to all ground truths and selecting the best score. See .
 
-<table><tr><td rowspan="3">Model</td><td colspan="6">Instance Segmentation</td><td colspan="8">Box Detection</td><td colspan="3">Semantic Segmentation</td></tr><tr><td colspan="2">LVIS</td><td colspan="4">SA-Co</td><td colspan="2">LVIS</td><td colspan="2">COCO</td><td colspan="4">SA-Co</td><td>ADE-847</td><td>PC-59</td><td>Cityscapes</td></tr><tr><td> $cgF_1$ </td><td>AP</td><td>Gold  $cgF_1$ </td><td>Silver  $cgF_1$ </td><td>Bronze  $cgF_1$ </td><td>Bio  $pmF_1$ </td><td> $cgF_1$ </td><td>AP</td><td>AP</td><td> $AP_o$ </td><td>Gold  $cgF_1$ </td><td>Silver  $cgF_1$ </td><td>Bronze  $cgF_1$ </td><td>Bio  $pmF_1$ </td><td>mIoU</td><td>mIoU</td><td>mIoU</td></tr><tr><td>Human</td><td>-</td><td>-</td><td>72.8</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>74.0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>OWLv2</td><td>20.1</td><td>-</td><td>17.3</td><td>7.6</td><td>3.9</td><td>0.64</td><td>19.9</td><td>35.2</td><td>38.2</td><td>42.4</td><td>16.9</td><td>7.1</td><td>4.1</td><td>0.95</td><td>-</td><td>-</td><td>-</td></tr><tr><td> $\mathsf{OWLv2}^*$ </td><td>29.3</td><td>43.4</td><td>24.6</td><td>11.5</td><td>11.7</td><td>0.04</td><td>30.2</td><td>45.5</td><td>46.1</td><td>23.9</td><td>24.5</td><td>11.0</td><td>12.0</td><td>0.08</td><td>-</td><td>-</td><td>-</td></tr><tr><td>gDino-T</td><td>14.7</td><td>-</td><td>3.3</td><td>2.7</td><td>7.0</td><td>0.34</td><td>15.1</td><td>20.5</td><td>45.7</td><td>35.3</td><td>3.4</td><td>2.5</td><td>7.6</td><td>0.35</td><td>-</td><td>-</td><td>-</td></tr><tr><td>LLMDet-L</td><td>35.1</td><td>36.3</td><td>6.5</td><td>7.1</td><td>12.5</td><td>0.15</td><td>39.3</td><td>42.0</td><td>55.6</td><td>49.8</td><td>6.8</td><td>6.7</td><td>14.0</td><td>0.17</td><td>-</td><td>-</td><td>-</td></tr><tr><td>APE-D*</td><td>-</td><td> $53.0^\dagger$ </td><td>16.4</td><td>7.3</td><td>12.4</td><td>0.00</td><td>-</td><td> $59.6^\dagger$ </td><td> $58.3^\dagger$ </td><td>-</td><td>17.3</td><td>7.7</td><td>14.3</td><td>0.00</td><td> $9.2^\dagger$ </td><td> $58.5^\dagger$ </td><td> $44.2^\dagger$ </td></tr><tr><td>DINO-X</td><td>-</td><td> $38.5^\dagger$ </td><td> $21.3^\delta$ </td><td>-</td><td>-</td><td>-</td><td>-</td><td> $52.4^\dagger$ </td><td> $56.0^\dagger$ </td><td>-</td><td> $22.5^\delta$ </td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Gemini 2.5</td><td>13.4</td><td>-</td><td>13.0</td><td>8.3</td><td>7.3</td><td>10.7</td><td>16.1</td><td>-</td><td>-</td><td>-</td><td>14.4</td><td>9.4</td><td>8.2</td><td>12.4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>SAM 3</td><td>37.2</td><td>48.5</td><td>54.1</td><td>49.6</td><td>42.6</td><td>55.4</td><td>40.6</td><td>53.6</td><td>56.4</td><td>55.7</td><td>55.7</td><td>50.0</td><td>47.1</td><td>56.3</td><td>13.8</td><td>60.8</td><td>65.2</td></tr></table>
+# 6 Experiments
 
-Table 1 Evaluation on image concept segmentation with text. AP $_{o}$ corresponds to COCO-O accuracy, $\star$: partially trained on LVIS, $\dagger$: from original papers, $\delta$: from DINO-X API. Gray numbers indicate usage of respective closed set training data (LVIS/COCO). See §F.1 for more baselines and results and §E.4 for details of human performance.
+We evaluate SAM 3 across image and video segmentation, few-shot adaptation to detection and counting benchmarks, and segmentation with complex language queries with SAM 3+ MLLM. We also show a subset of ablations, with more in . References, more results and details are in .
 
-<table><tr><td rowspan="2">Model</td><td colspan="2">ODinW13</td><td colspan="2">RF-100VL</td></tr><tr><td> $AP_0$ </td><td> $AP_{10}$ </td><td> $AP_0$ </td><td> $AP_{10}$ </td></tr><tr><td>Gemini2.5-Pro</td><td>33.7</td><td>-</td><td>11.6</td><td>9.8</td></tr><tr><td>gDino-T</td><td>49.7</td><td>-</td><td>15.7</td><td>33.7</td></tr><tr><td>gDino1.5-Pro</td><td>58.7</td><td>67.9</td><td>-</td><td>-</td></tr><tr><td>SAM 3</td><td>61.0</td><td>71.8</td><td>15.2</td><td>36.5</td></tr></table>
+y42 x20 x20 x20 \*3x20 \*2x20 \*2x20 \*4x20 x28 x20 x28 & **Instance Segmentation** & **Box Detection** & **Semantic Segmentation**\
+(lr)2-7 (lr)8-15(lr)16-18
 
-Table 2 Zero-shot and 10-shot transfer on in-the-wild datasets.
+& **LVIS** & **SA-Co** & **LVIS** & **COCO** & **SA-Co** & **ADE-847** & **PC-59**& **Cityscapes**\
+(lr)2-3 (lr)4-7 (lr)8-9 (lr)10-11 (lr)12-15(lr)16-16(lr)17-17(lr)18-18
 
-<table><tr><td rowspan="2">Model</td><td colspan="4">COCO</td><td colspan="4">LVIS</td><td colspan="4">ODinW13</td></tr><tr><td>AP T</td><td> $AP^+$ T</td><td> $AP^+$ I</td><td> $AP^+$ T+I</td><td>AP T</td><td> $AP^+$ T</td><td> $AP^+$ I</td><td> $AP^+$ T+I</td><td>AP T</td><td> $AP^+$ T</td><td> $AP^+$ I</td><td> $AP^+$ T+I</td></tr><tr><td>T-Rex2</td><td>52.2</td><td>-</td><td>58.5</td><td>-</td><td>45.8</td><td>-</td><td>65.8</td><td>-</td><td>50.3</td><td>-</td><td>61.8</td><td>-</td></tr><tr><td>SAM 3</td><td>56.4</td><td>58.8</td><td>76.8</td><td>78.1</td><td>52.4</td><td>54.7</td><td>76.0</td><td>78.4</td><td>61.1</td><td>63.1</td><td>82.2</td><td>81.8</td></tr></table>
+**Model** & cgF<sub>1</sub>& AP & Gold & Silver & Bronze & Bio & cgF<sub>1</sub>& AP & AP & AP<sub>o</sub> & Gold & Silver & Bronze & Bio & mIoU& mIoU &mIoU\
+& & & cgF<sub>1</sub>& cgF<sub>1</sub>& cgF<sub>1</sub>& pmF<sub>1</sub>& & & & & cgF<sub>1</sub>& cgF<sub>1</sub>& cgF<sub>1</sub>& pmF<sub>1</sub>& & &\
+Human & – & – & 72.8 & – & – & – & – & – & – & – & 74.0 & – & – & – & – & – & –\
+OWLv2 & 20.1 & – & 17.3 & 7.6 &  3.9 & 0.64 & 19.9 & 35.2 & 38.2 & 42.4 & 16.9 & 7.1 & 4.1 & 0.95 & – & – & –\
+OWLv2$^\star$ & <span style="color: gray!70">29.3</span> & <span style="color: gray!70">43.4</span> & 24.6 & 11.5 & 11.7 & 0.04 & <span style="color: gray!70">30.2</span> & <span style="color: gray!70">45.5</span> & 46.1 & 23.9 & 24.5 & 11.0 & 12.0 & 0.08 & – & – & –\
+gDino-T & 14.7 & – & 3.3 & 2.7 & 7.0 & 0.34 & 15.1 & 20.5 & 45.7 & 35.3 & 3.4 & 2.5 & 7.6 & 0.35 & – & – & –\
+LLMDet-L & 35.1 & 36.3 & 6.5 & 7.1 & 12.5 & 0.15 & 39.3 & 42.0 & <span style="color: gray!70">55.6</span> & 49.8 & 6.8 & 6.7 & 14.0 & 0.17 & – & – & –\
+APE-D$^\star$ & – & <span style="color: gray!70"> 53.0$^{\dagger}$</span>& 16.4 & 7.3 & 12.4 & 0.00 & – &<span style="color: gray!70">  59.6$^{\dagger}$</span> &<span style="color: gray!70">  58.3$^{\dagger}$</span> &–& 17.3 & 7.7 & 14.3 & 0.00 & 9.2$^{\dagger}$ &  58.5$^{\dagger}$ &  44.2$^{\dagger}$\
+DINO-X & – &  38.5$^{\dagger}$ &   21.3$^\delta$ &–& –& – & –&   52.4$^{\dagger}$ &   56.0$^{\dagger}$ & – &   22.5$^\delta$ & – & – & – & – & – & –\
+Gemini 2.5 & 13.4 & – & 13.0 & 8.3 & 7.3 & 10.7 & 16.1 & – & – & – & 14.4 & 9.4 & 8.2 & 12.4 & – & – & –\
+**SAM 3** & **37.2** & **48.5** & **54.1** & **49.6** & **42.6** & **55.4** & **40.6** & **53.6** & **56.4** & **55.7** & **55.7** & **50.0** & **47.1** & **56.3** & **13.8** & **60.8** & **65.2**\
 
-Table 3 Prompting with 1 exemplar on COCO, LVIS and ODinW13. Evaluation per prompt type: T (text-only), I (image-only), and T+I (combined text and image). AP $^{+}$ is evaluated only on positives examples.
+**Image PCS with Text.** We evaluate instance segmentation, box detection, and semantic segmentation on external and our benchmarks. SAM 3 is prompted with a single NP at a time, and predicts instance masks, bounding boxes, or semantic masks. As baselines, we evaluate OWLv2, GroundingDino (gDino), and LLMDet on box detection, and prompt SAM 1 with their boxes to evaluate segmentation. We also compare to APE, DINO-X, and Gemini 2.5 Flash, a generalist LLM. Tab. 1 shows that zero-shot, SAM 3 sets a new state-of-the-art on closed-vocabulary COCO, COCO-O and on LVIS boxes, and is significantly better on LVIS masks. On open-vocabulary SA-Co/Gold SAM 3 achieves *more than double* the cgF<sub>1</sub> score of the strongest baseline OWLv2$^\star$, and 74% of the estimated human performance. The improvements are even higher on the other SA-Co splits. Open vocabulary semantic segmentation results on ADE-847, PascalConcept-59, and Cityscapes (val set) show that SAM 3 outperforms APE, a strong specialist baseline. See for details.
 
-Few-Shot Adaptation. We evaluate zero- and few-shot transfer of SAM 3 on ODinW13 and RF100-VL, with their original labels as prompts. We do not perform any prompt tuning. We fine-tune SAM 3 without mask loss, and report average bbox mAP in Tab. 2. SAM 3 achieves state-of-the-art 10-shot performance, surpassing in-context prompting in Gemini and object detection experts (gDino); more details in §F.3. RF-100VL contains domains with specialized prompts that are out of SAM 3's current scope, but SAM 3 adapts through fine-tuning more efficiently than baselines.
+y56x14x17x14x17 & **ODinW13** & **RF-100VL**\
+(lr)2-3(lr)4-5**Model** & AP<sub>0</sub> & AP<sub>10</sub> & AP<sub>0</sub> & AP<sub>10</sub>\
+Gemini2.5-Pro & 33.7 & – & 11.6 &   9.8\
+gDino-T & 49.7 & – & **15.7** & 33.7\
+gDino1.5-Pro & 58.7 & 67.9 & – & –\
+**SAM 3** & **61.0** & **71.8** & 15.2 & **36.5**\
 
-PCS with 1 Exemplar. We first evaluate image exemplars using a single input box sampled at random from the ground truth. This can be done only on “positive” data, where each prompted object appears in the image. We report the corresponding AP $^{+}$ in Tab. 3 across three settings: text prompt (T), exemplar image (I), and both text and image (T+I); SAM 3 outperforms prior state-of-the-art T-Rex2 by a healthy margin on COCO (+18.3), LVIS (+10.3), and ODinW (+20.5). See §F.2 for more details and results on SA-Co/Gold.
+y30\*12x16 & **COCO** & **LVIS** & **ODinW13**\
+(lr)2-5 (lr)6-9 (lr)10-13
 
-PCS with K Exemplars. Next, we evaluate SAM 3 in an interactive setting, simulating collaboration with a human annotator. Starting with a text prompt, we iteratively add one exemplar prompt at a time: missed ground truths are candidate positive prompts, false positive detections are candidate negative prompts. Results (Fig. 7) are compared to a perfect PVS baseline, where we simulate the user manually fixing errors using ideal box-to-mask corrections. SAM 3's PCS improves
+& AP & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & AP & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & AP & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$\
+**Model**& T & T & I & T+I & T & T & I & T+I & T & T & I & T+I\
+T-Rex2 & 52.2 & – & 58.5 & – & 45.8 & – & 65.8 & – & 50.3 & – & 61.8 & –\
+**SAM 3** & **56.4** & **58.8** & **76.8** & **78.1** & **52.4** & **54.7** & **76.0** & **78.4** & **61.1** & **63.1** & **82.2** & **81.8**\
 
-![](images/ac469a0c68a0263dd44c20fb4782189a99299db5b02f109284291b491b83d880.webp)  
-Figure 7 cgF $_{1}$ vs. # of interactive box prompts for SAM 3 compared to the ideal PVS baseline, averaged over SA-Co/Gold phrases.
+**Few-Shot Adaptation.** We evaluate zero- and few-shot transfer of SAM 3 on ODinW13 and RF100-VL, with their original labels as prompts. We *do not* perform any prompt tuning. We fine-tune SAM 3 without mask loss, and report average bbox mAP in Tab. 2. SAM 3 achieves state-of-the-art 10-shot performance, surpassing in-context prompting in Gemini and object detection experts (gDino); more details in . RF-100VL contains domains with specialized prompts that are out of SAM 3’s current scope, but SAM 3 adapts through fine-tuning more efficiently than baselines.
 
-$\mathrm{cgF_1}$ more quickly, as it generalizes from exemplars (e.g., detecting or suppressing similar objects), while PVS only corrects individual instances. After 3 clicks, interactive PCS outperforms text-only by $+21.6\mathrm{cgF_1}$ points and PVS refinement by $+2.0$. Performance plateaus after 4 clicks, as exemplars cannot fix poor-quality masks. Simulating a hybrid switch to PVS at this point yields gains, showing complementary.
+r0.4 ![](images/96b0d358663870409ede5adc2ec61e7284cc992191afac4fae018aee55a4f7fd.webp)
 
-Object Counting. We evaluate on object counting benchmarks CountBench and PixMo-Count to compare with several MLLMs using Accuracy (%) and Mean Absolute Error (MAE) from previous technical reports and our own evaluations. See Tab. 4 for results and §F.4 for more evaluation details. Compared to MLLMs, SAM 3 not only achieves good object counting accuracy, but also provides object segmentation that most MLLMs cannot provide.
+**PCS with 1 Exemplar.** We first evaluate image exemplars using a single input box sampled at random from the ground truth. This can be done only on “*positive*” data, where each prompted object appears in the image. We report the corresponding $\bm{\textrm{AP}^{+}}$ in Table 2 across three settings: text prompt (T), exemplar image (I), and both text and image (T+I); SAM 3 outperforms prior state-of-the-art T-Rex2 by a healthy margin on COCO (+18.3), LVIS (+10.3), and ODinW (+20.5). See  for more details and results on SA-Co/Gold.
 
-<table><tr><td rowspan="2">Model</td><td colspan="2">CountBench</td><td colspan="2">PixMo-Count</td></tr><tr><td>MAE ↓</td><td>Acc ↑</td><td>MAE ↓</td><td>Acc ↑</td></tr><tr><td>DINO-X</td><td>0.62</td><td>82.9</td><td>0.21</td><td>85.0</td></tr><tr><td>Qwen2-VL-72B</td><td>0.28</td><td>86.7</td><td>0.61</td><td>63.7</td></tr><tr><td>Molmo-72B</td><td>0.27</td><td>92.4</td><td>0.17</td><td>88.8</td></tr><tr><td>Gemini 2.5 Pro</td><td>0.24</td><td>92.4</td><td>0.38</td><td>78.2</td></tr><tr><td>SAM 3</td><td>0.12</td><td>93.8</td><td>0.21</td><td>86.2</td></tr></table>
+**PCS with K Exemplars.** Next, we evaluate SAM 3 in an interactive setting, simulating collaboration with a human annotator. Starting with a text prompt, we iteratively add one exemplar prompt at a time: missed ground truths are candidate positive prompts, false positive detections are candidate negative prompts. Results (Figure 7) are compared to a perfect PVS baseline, where we simulate the user manually fixing errors using ideal box-to-mask corrections. SAM 3’s PCS improves cgF<sub>1</sub> more quickly, as it generalizes from exemplars (e.g., detecting or suppressing similar objects), while PVS only corrects individual instances. After 3 clicks, interactive PCS outperforms text-only by +21.6 cgF<sub>1</sub> points and PVS refinement by +2.0. Performance plateaus after 4 clicks, as exemplars cannot fix poor-quality masks. Simulating a *hybrid* switch to PVS at this point yields gains, showing *complementary*.
 
-Table 4 Accuracy on counting benchmarks. Gray indicates usage of training sets.
+r0.4
 
-Video PCS with Text. We evaluate video segmentation with text prompts on both our SA-Co/VEval benchmark and existing public benchmarks. For SA-Co/VEval, we report $cgF_{1}$ and pHOTA metrics (defined in §F.5) across its subsets (SA-V, YT-Temporal-1B, SmartGlasses). For public benchmarks, we use their official metrics. Baselines include GLEE, an open-vocabulary image and video segmentation model, “LLMDet + SAM 3 Tracker” (replacing our detector with LLMDet), and “SAM 3 Detector + T-by-D” (replacing our tracker with an association module based on the tracking-by-detection paradigm). In Tab. 5, SAM 3 largely outperforms these baselines, especially on benchmarks with a very large number of noun phrases. On SA-Co/VEval it reaches over 80% of human pHOTA. See §F.5 for more details.
+y60x25x20x25x20 & **CountBench** & **PixMo-Count**\
+(lr)2-3 (lr)4-5**Model** & MAE $\downarrow$ & Acc $\uparrow$ & MAE $\downarrow$ & Acc $\uparrow$\
+DINO-X & 0.62 & 82.9 & **0.21** & 85.0\
+Qwen2-VL-72B & 0.28 & 86.7 & 0.61 & 63.7\
+Molmo-72B & 0.27 & 92.4 & <span style="color: gray!70">0.17</span> & <span style="color: gray!70">88.8</span>\
+Gemini 2.5 Pro & 0.24 & 92.4 & 0.38 & 78.2\
+**SAM 3** & **0.12** & **93.8** & **0.21** & **86.2**\
 
-<table><tr><td rowspan="3">Model</td><td colspan="6">SA-Co/VEval benchmark test split</td><td colspan="4">Public benchmarks</td></tr><tr><td colspan="2">SA-V(2.0K NPs)</td><td colspan="2">YT-Temporal-1B(1.7K NPs)</td><td colspan="2">SmartGlasses(2.4K NPs)</td><td rowspan="2">LVVIS(1.2K NPs)test mAP</td><td rowspan="2">BURST(482 NPs)test HOTA</td><td rowspan="2">YTVIS21(40 NPs)val mAP</td><td rowspan="2">OVIS(25 NPs)val mAP</td></tr><tr><td> $cgF_1$ </td><td>pHOTA</td><td> $cgF_1$ </td><td>pHOTA</td><td> $cgF_1$ </td><td>pHOTA</td></tr><tr><td>Human</td><td>53.1</td><td>70.5</td><td>71.2</td><td>78.4</td><td>58.5</td><td>72.3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td> $GLEE^† (all NPs at once)$ </td><td>0.1</td><td>8.7</td><td>1.6</td><td>16.7</td><td>0.0</td><td>4.7</td><td>20.8</td><td>28.4</td><td>62.2</td><td>38.7</td></tr><tr><td> $GLEE^† (one NP at a time)$ </td><td>0.1</td><td>11.8</td><td>2.2</td><td>18.9</td><td>0.1</td><td>5.6</td><td>9.3</td><td>20.2</td><td>56.5</td><td>32.4</td></tr><tr><td> $LLMDet^† + SAM 3 Tracker$ </td><td>2.3</td><td>30.1</td><td>8.0</td><td>37.9</td><td>0.3</td><td>18.6</td><td>15.2</td><td>33.3</td><td>31.3</td><td>20.4</td></tr><tr><td>SAM 3 Detector + T-by-D</td><td>25.7</td><td>55.7</td><td>47.6</td><td>68.2</td><td>29.7</td><td>60.0</td><td>35.9</td><td>39.7</td><td>56.5</td><td>55.1</td></tr><tr><td>SAM 3</td><td>30.3</td><td>58.0</td><td>50.8</td><td>69.9</td><td>36.4</td><td>63.6</td><td>36.3</td><td>44.5</td><td>57.4</td><td>60.5</td></tr></table>
+**Object Counting.** We evaluate on object counting benchmarks CountBench and PixMo-Count to compare with several MLLMs using Accuracy (%) and Mean Absolute Error (MAE) from previous technical reports and our own evaluations. See Table 2 for results and for more evaluation details. Compared to MLLMs, SAM 3 not only achieves good object counting accuracy, but also provides object segmentation that most MLLMs cannot provide.
 
-Table 5 Video PCS from a text prompt (open-vocabulary video instance segmentation) on SA-Co/VEval and public benchmarks (see Tab. 39 for more results and analyses). SAM 3 shows strong performance, especially on benchmarks with a large number of NPs. †: GLEE and LLMDet do not perform well zero-shot on SA-Co/VEval.
+**Video PCS with Text.** We evaluate video segmentation with text prompts on both our SA-Co/VEval benchmark and existing public benchmarks. For SA-Co/VEval, we report cgF<sub>1</sub> and pHOTA metrics (defined in ) across its subsets (SA-V, YT-Temporal-1B, SmartGlasses). For public benchmarks, we use their official metrics. Baselines include GLEE, an open-vocabulary image and video segmentation model, “LLMDet + SAM 3 Tracker” (replacing our detector with LLMDet), and “SAM 3 Detector + T-by-D” (replacing our tracker with an association module based on the tracking-by-detection paradigm). In Table 3, SAM 3 largely outperforms these baselines, especially on benchmarks with a very large number of noun phrases. On SA-Co/VEval it reaches over 80% of human pHOTA. See for more details.
 
-PVS. We evaluate SAM 3 on a range of visual prompting tasks, including Video Object Segmentation (VOS) and interactive image segmentation. Tab. 6 compares SAM 3 to recent state-of-the-art methods on the VOS task. SAM 3 achieves significant improvements over SAM 2 on most benchmarks, particularly on the challenging MOSEv2 dataset, where SAM 3 outperforms prior work by 6.5 points. For the interactive image segmentation task, we evaluate SAM 3 on the 37 datasets benchmark introduced in Ravi et al. (2024). As shown in Tab. 7, SAM 3 outperforms SAM 2 on average mIoU. See also §F.6 and Fig. 21 for interactive video segmentation.
+y95x16x20x16x20x16x20x35x35x31x31 & **SA-Co/VEval benchmark test split** & **Public benchmarks**\
+(lr)2-7 (lr)8-11 & **SA-V** & **YT-Temporal-1B** & **SmartGlasses** & **LVVIS** & **BURST** & **YTVIS21** & **OVIS**\
+& (2.0K NPs) & (1.7K NPs) & (2.4K NPs) & (1.2K NPs) & (482 NPs) & (40 NPs) & (25 NPs)\
+(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-10 (lr)11-11 **Model** & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & test mAP & test HOTA & val mAP & val mAP\
+Human & 53.1 & 70.5 & 71.2 & 78.4 & 58.5 & 72.3 & – & – & – & –\
+GLEE<sup>†</sup> (all NPs at once) &  0.1 &  8.7 &  1.6 & 16.7 &  0.0 &  4.7 & 20.8 & 28.4 & **62.2** & 38.7\
+GLEE<sup>†</sup> (one NP at a time) &  0.1 & 11.8 &  2.2 & 18.9 &  0.1 &  5.6 &  9.3 & 20.2 & 56.5 & 32.4\
+LLMDet<sup>†</sup> + **SAM 3** Tracker &  2.3 & 30.1 &  8.0 & 37.9 &  0.3 & 18.6 & 15.2 & 33.3 & 31.3 & 20.4\
+**SAM 3** Detector + T-by-D & 25.7 & 55.7 & 47.6 & 68.2 & 29.7 & 60.0 & 35.9 & 39.7 & 56.5 & 55.1\
+**SAM 3** & **30.3** & **58.0** & **50.8** & **69.9** & **36.4** & **63.6** & **36.3** & **44.5** & 57.4 & **60.5**\
 
-<table><tr><td rowspan="2">Model</td><td colspan="5"> $\mathcal{J}\&\mathcal{F}$ </td><td> $\mathcal{G}$ </td><td> $\mathcal{J}\&\dot{\mathcal{F}}$ </td></tr><tr><td>MOSEv1val</td><td>DAVIS17val</td><td>LVOSv2val</td><td>SA-Vval</td><td>SA-Vtest</td><td>YTVOS19val</td><td>MOSEv2val</td></tr><tr><td>SAMURAI</td><td>72.6</td><td>89.9</td><td>84.2</td><td>79.8</td><td>80.0</td><td>88.3</td><td>51.1</td></tr><tr><td>SAM2Long</td><td>75.2</td><td>91.4</td><td>85.9</td><td>81.1</td><td>81.2</td><td>88.7</td><td>51.5</td></tr><tr><td>SeC</td><td>75.3</td><td>91.3</td><td>86.5</td><td>82.7</td><td>81.7</td><td>88.6</td><td>53.8</td></tr><tr><td>SAM 2.1 L</td><td>77.9</td><td>90.7</td><td>79.6</td><td>77.9</td><td>78.4</td><td>89.3</td><td> $47.9^†$ </td></tr><tr><td>SAM 3</td><td>78.4</td><td>92.2</td><td>88.5</td><td>83.5</td><td>84.4</td><td>89.7</td><td>60.3</td></tr></table>
+**PVS.** We evaluate SAM 3 on a range of visual prompting tasks, including Video Object Segmentation (VOS) and interactive image segmentation. Table 4 compares SAM 3 to recent state-of-the-art methods on the VOS task. SAM 3 achieves significant improvements over SAM 2 on most benchmarks, particularly on the challenging MOSEv2 dataset, where SAM 3 outperforms prior work by 6.5 points. For the interactive image segmentation task, we evaluate SAM 3 on the 37 datasets benchmark introduced in \[115\]. As shown in Table 7, SAM 3 outperforms SAM 2 on average $\mathrm{mIoU}$. See also and Figure 21 for interactive video segmentation.
 
-Table 6 SAM 3 improves over SAM 2 in VOS. †: Zero-shot.
+y45x25x25x25x25x25x28x28 & $\mathcal{J}\&\mathcal{F}$& $\mathcal{G}$& $\mathcal{J}\&\dot{\mathcal{F}}$\
+(lr)2-6(lr)7-7(lr)8-8& **MOSEv1** &**DAVIS17** & **LVOSv2** & **SA-V** & **SA-V** &**YTVOS19** & **MOSEv2**\
+**Model** & val & val & val & val & test & val & val\
+SAMURAI & 72.6 & 89.9 & 84.2 & 79.8 & 80.0 & 88.3 & 51.1\
+SAM2Long & 75.2 & 91.4 & 85.9 & 81.1 & 81.2 & 88.7 & 51.5\
+SeC & 75.3 & 91.3 & 86.5 & 82.7 & 81.7 & 88.6 & 53.8\
+SAM 2.1 L & 77.9 & 90.7 & 79.6 & 77.9 & 78.4 & 89.3 &   47.9<sup>†</sup>\
+**SAM 3** & **78.4** & **92.2** & **88.5** & **83.5** & **84.4** & **89.7** & **60.3**\
 
-<table><tr><td rowspan="2">Model</td><td colspan="3">Avg. mIoU</td><td rowspan="2">FPS</td></tr><tr><td>1-click</td><td>3-clicks</td><td>5-clicks</td></tr><tr><td>SAM 1 H</td><td>58.5</td><td>77.0</td><td>82.1</td><td>41.0</td></tr><tr><td>SAM 2.1 L</td><td>66.4</td><td>80.3</td><td>84.3</td><td>93.0</td></tr><tr><td>SAM 3</td><td>66.1</td><td>81.3</td><td>85.1</td><td>43.5</td></tr></table>
+9
 
-Table 7 Interactive image segmentation on the SA-37 benchmark.
+|              |           |          |          |          |
+|:-------------|:---------:|:--------:|:--------:|:--------:|
+|              |           |          |          |          |
+|              | Avg. mIoU |          |          |          |
+| 2-4**Model** |  1-click  | 3-clicks | 5-clicks |   FPS    |
+| SAM 1 H      |   58.5    |   77.0   |   82.1   |   41.0   |
+| SAM 2.1 L    | **66.4**  |   80.3   |   84.3   | **93.0** |
+| **SAM 3**    |   66.1    | **81.3** | **85.1** |   43.5   |
 
-SAM 3 Agent. We experiment with an MLLM that uses SAM 3 as a tool to segment more complex text queries (see Fig. 25). The MLLM proposes noun phrase queries to prompt SAM 3 and analyzes the returned masks, iterating until the masks are satisfactory. Tab. 8 shows that this “SAM 3 Agent” evaluated zero-shot on ReasonSeg and OmniLabel surpasses prior work without training on any referring expression segmentation or reasoning segmentation data. SAM 3 Agent also outperforms previous zero-shot results on RefCOCO+ and RefCOCOg. SAM 3 can be combined with various MLLMs, with the same set of the system prompts for all those MLLMs, showing SAM 3’s robustness. See §G for more details.
+Table 7: Interactive image segmentation on the SA-37 benchmark.
 
-<table><tr><td rowspan="3">Model</td><td rowspan="3">MLLM</td><td colspan="4">ReasonSeg (gIoU)</td><td colspan="4">Omnilabel (AP)</td></tr><tr><td>val</td><td colspan="3">test</td><td colspan="4">val 2023</td></tr><tr><td>All</td><td>All</td><td>Short</td><td>Long</td><td>descr</td><td>descr-S</td><td>descr-M</td><td>descr-L</td></tr><tr><td>X-SAM</td><td>Phi-3-3.8B</td><td>56.6</td><td>57.8</td><td>47.7</td><td>56.0</td><td>12.0*</td><td>17.1*</td><td>11.4*</td><td>8.8*</td></tr><tr><td>SegZero</td><td>Qwen2.5-VL 7B</td><td>62.6</td><td>57.5</td><td>-</td><td>-</td><td>13.5*</td><td>20.7*</td><td>12.4*</td><td>9.1*</td></tr><tr><td>RSVP</td><td>GPT-4o</td><td>64.7</td><td>55.4</td><td>61.9</td><td>60.3</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td colspan="2">Overall state-of-the-art $^{\dagger}$ </td><td>65.0</td><td>61.3</td><td>55.4</td><td>63.2</td><td>36.5</td><td>54.4</td><td>33.2</td><td>25.5</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 7B</td><td>62.2</td><td>63.0</td><td>59.4</td><td>64.1</td><td>36.7</td><td>52.6</td><td>34.3</td><td>26.6</td></tr><tr><td>SAM 3 Agent</td><td>Llama4 Maverick</td><td>68.5</td><td>67.1</td><td>66.8</td><td>67.2</td><td>32.8</td><td>43.7</td><td>30.9</td><td>27.5</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 72B</td><td>74.6</td><td>70.8</td><td>70.3</td><td>71.0</td><td>42.0</td><td>56.0</td><td>40.4</td><td>33.2</td></tr><tr><td>SAM 3 Agent</td><td>Gemini 2.5 Pro</td><td>77.0</td><td>74.0</td><td>75.8</td><td>73.4</td><td>45.3</td><td>53.8</td><td>45.1</td><td>37.7</td></tr></table>
+@y55y68x20x20x20x20x22x29x29x29
 
-Table 8 SAM 3 Agent results. Gray indicates fine-tuned results on ReasonSeg (train), \* indicates reproduced results, underline indicates the main metric. †: LISA-13B-LLaVA1.5 for ReasonSeg; REAL for OmniLabel.
+& & **ReasonSeg** (gIoU) & **Omnilabel** (AP)\
+(lr)3-6 (lr)7-10& & val & test & val 2023\
+(lr)3-3 (lr)4-6 (lr)7-10**Model** & **MLLM** & All & <u>All</u> & Short & Long & <u>descr</u> & descr-S & descr-M & descr-L\
+X-SAM & Phi-3-3.8B & <span style="color: gray">56.6</span> & <span style="color: gray">57.8</span> & <span style="color: gray">47.7</span> & <span style="color: gray">56.0</span> &   12.0\* &   17.1\* &   11.4\* &   8.8\*\
+SegZero & Qwen2.5-VL 7B & 62.6 & 57.5 & – & – &   13.5\* &   20.7\* &   12.4\* &   9.1\*\
+RSVP & GPT-4o & 64.7 & 55.4 & 61.9 & 60.3 & – & – & – & –\
+Overall state-of-the-art<sup>†</sup> & <span style="color: gray">65.0</span> & <span style="color: gray">61.3</span> & <span style="color: gray">55.4</span> & <span style="color: gray">63.2</span> & 36.5 & 54.4 & 33.2 & 25.5\
+**SAM 3** Agent & Qwen2.5-VL 7B & 62.2 & 63.0 & 59.4 & 64.1 & 36.7 & 52.6 & 34.3 & 26.6\
+**SAM 3** Agent & Llama4 Maverick & 68.5 & 67.1 & 66.8 & 67.2 & 32.8 & 43.7 & 30.9 & 27.5\
+**SAM 3** Agent & Qwen2.5-VL 72B & 74.6 & 70.8 & 70.3 & 71.0 & 42.0 & **56.0** & 40.4 & 33.2\
+**SAM 3** Agent & Gemini 2.5 Pro & **77.0** & **74.0** & **75.8** & **73.4** & **45.3** & 53.8 & **45.1** & **37.7**\
 
-<table><tr><td></td><td>cgF1</td><td>IL_MCC</td><td>pmF1</td><td>#/img</td><td>cgF1</td><td>IL_MCC</td><td>pmF1</td><td>EXT</td><td>SYN</td><td>HQ</td><td>cgF1</td><td>IL_MCC</td><td>pmF1</td><td>Model</td><td>cgF1</td><td>IL_MCC</td><td>pmF1</td></tr><tr><td>×</td><td>50.7</td><td>0.77</td><td>65.4</td><td>0</td><td>28.3</td><td>0.44</td><td>62.4</td><td>√</td><td>×</td><td>×</td><td>23.7</td><td>0.46</td><td>50.4</td><td>Human</td><td>72.8</td><td>0.94</td><td>77.0</td></tr><tr><td>√</td><td>52.2</td><td>0.82</td><td>63.4</td><td>5</td><td>39.4</td><td>0.62</td><td>62.9</td><td>√</td><td>√</td><td>×</td><td>32.8</td><td>0.57</td><td>56.9</td><td>SAM 3</td><td>54.0</td><td>0.82</td><td>65.9</td></tr><tr><td></td><td></td><td></td><td></td><td>15</td><td>41.8</td><td>0.67</td><td>62.4</td><td>√</td><td>×</td><td>√</td><td>45.5</td><td>0.71</td><td>64.0</td><td>+ EV AI</td><td>61.2</td><td>0.86</td><td>70.8</td></tr><tr><td></td><td></td><td></td><td></td><td>30</td><td>43.0</td><td>0.68</td><td>62.8</td><td>√</td><td>√</td><td>√</td><td>47.4</td><td>0.74</td><td>63.8</td><td>+ MV AI</td><td>62.3</td><td>0.87</td><td>71.1</td></tr><tr><td colspan="4">(a) Presence head.</td><td colspan="4">(b) Hard Negatives.</td><td colspan="6">(c) Training data.</td><td colspan="4">(d) SAM 3 + AI verifiers.</td></tr></table>
+**SAM 3 Agent.** We experiment with an MLLM that uses SAM 3 as a tool to segment more complex text queries (see Fig. 25). The MLLM proposes noun phrase queries to prompt SAM 3 and analyzes the returned masks, iterating until the masks are satisfactory. Table 5 shows that this “SAM 3 Agent” evaluated zero-shot on ReasonSeg and OmniLabel surpasses prior work without training on any referring expression segmentation or reasoning segmentation data. SAM 3 Agent also outperforms previous zero-shot results on RefCOCO+ and RefCOCOg. SAM 3 can be combined with various MLLMs, with the same set of the system prompts for all those MLLMs, showing SAM 3’s robustness. See for more details.
 
-Table 9 Selected model and data ablations on SA-Co/Gold. Numbers across tables are not directly comparable.
+**Selected Ablations.** In Table 9 we report a subset of the more extensive ablations from Appendix A. Note that the ablated models are from different, shorter training runs than the model evaluated above. The presence head boosts cgF<sub>1</sub> by +1.5 (Table 9a), improving image-level recognition measured by IL_MCC by +0.05. Table 9b shows that adding hard negatives significantly improves the model performance, most notably the image-level IL_MCC from 0.44 to 0.68. Table 9c shows that synthetic (SYN) training data improves over the external (EXT) by +8.8 cgF<sub>1</sub> and our high-quality (HQ) annotations add +14.6 cgF<sub>1</sub> on top of this baseline. We present detailed data scaling laws of both types of data in Section A.2, showing their effectiveness on both in-domain and out-of-domain test sets. In Table 9d, we show how AI verifiers can improve pseudo-labels. Replacing the presence score from SAM 3 with that score from the exhaustivity verification (EV) AI verifier boosts cgF<sub>1</sub> by +7.2. Using the mask verification (MV) AI verifier to remove bad masks adds another 1.1 points. Overall, AI verifiers close half of the gap between SAM 3’s and human performance.
 
-Selected Ablations. In Tab. 9 we report a subset of the more extensive ablations from §A. Note that the ablated models are from different, shorter training runs than the model evaluated above. The presence head boosts $\mathrm{cgF_1}$ by $+1.5$ (9a), improving image-level recognition measured by IL\_MCC by $+0.05$. Tab. 9b shows that adding hard negatives significantly improves the model performance, most notably the image-level IL\_MCC from 0.44 to 0.68. Tab. 9c shows that synthetic (SYN) training data improves over the external (EXT) by $+8.8~\mathrm{cgF_1}$ and our high-quality (HQ) annotations add $+14.6~\mathrm{cgF_1}$ on top of this baseline. We present detailed data scaling laws of both types of data in §A.2, showing their effectiveness on both in-domain and out-of-domain test sets. In Tab. 9d, we show how AI verifiers can improve pseudo-labels. Replacing the presence score from SAM 3 with that score from the exhaustivity verification (EV) AI verifier boosts $\mathrm{cgF_1}$ by $+7.2$. Using the mask verification (MV) AI verifier to remove bad masks adds another 1.1 points. Overall, AI verifiers close half of the gap between SAM 3's and human performance.
+r0.4
 
-Domain adaptation ablation. With domain-specific synthetic data generated by SAM 3 + AI verifiers, we show that one can significantly improve performance on a new domain without any human annotation. We hold out one of the SA-Co domains, "Food&drink", from training SAM 3 and AI verifiers. We then use three variants of training data for the novel "Food&drink" domain: high-quality AI+human annotations as in SA-Co/HQ (referred to as SA-Co/HQ-Food), synthetic annotations as in SA-Co/SYN, using AI but no humans (SA-Co/SYN-Food), and pseudo-labels generated before the AI verification step, i.e. skipping both AI verifiers and humans (PL-Food). Fig. 8 plots performance on the "Food&drink" test set of the SA-Co/Gold benchmark as each type of training data is scaled up. We mix the domain specific data and high-quality general domain data at a 1:1 ratio. PL-Food provides some improvement compared to the baseline SAM 3 (zero-shot), but is far below the other
+![](images/e41d3c01478f856aa9b01a0b7914808b39b6b8c5ae179a6d01d765c25d38e241.webp)
 
-![](images/8993e489a72e3cb2bca12695247f0f7fdb64f0e05ccb0c7aa1c24581c3e41a0b.webp)  
-Figure 8 Domain adaptation via synthetic data. Synthetic (SYN) data generated by SAM 3 + AI verifiers (teacher system) achieves similar scaling behavior as human-annotated (HQ) data.
+![](images/86f8e365da98dcbb38933dd5c1e0f85f90c426e4f24edd0afabde7f3b5d78246.webp)
 
-variants due to its lower quality. HQ-Food and SYN-Food show similar scaling behavior, with SYN-Food slightly lower but eventually catching up, without incurring any human annotation cost. This points to a scalable way to improve performance on new data distributions. More details are in §A.3.
+**Domain adaptation ablation.** With domain-specific synthetic data generated by SAM 3+ AI verifiers, we show that one can significantly improve performance on a new domain *without any human annotation*. We hold out one of the SA-Co domains, “Food&drink”, from training SAM 3 and AI verifiers. We then use three variants of training data for the *novel* “Food&drink” domain: high-quality AI+human annotations as in SA-Co/HQ(referred to as **SA-Co/HQ-Food**), synthetic annotations as in SA-Co/SYN, using AI but no humans (**SA-Co/SYN-Food**), and pseudo-labels generated before the AI verification step, i.e. skipping both AI verifiers and humans (**PL-Food**). Fig. 8 plots performance on the “Food&drink” test set of the SA-Co/Gold benchmark as each type of training data is scaled up. We mix the domain specific data and high-quality general domain data at a 1:1 ratio. PL-Food provides some improvement compared to the baseline SAM 3(zero-shot), but is far below the other variants due to its lower quality. HQ-Food and SYN-Food show similar scaling behavior, with SYN-Food slightly lower but eventually catching up, without incurring any human annotation cost. This points to a scalable way to improve performance on new data distributions. More details are in .
 
-## 7 Related Work
+# 7 Related Work
 
-Promptable and Interactive Visual Segmentation. SAM (Kirillov et al., 2023) introduces “promptable” image segmentation with interactive refinement. While the original task definition included text prompts, they were not fully developed. SAM 2 (Ravi et al., 2024) extended the promptable visual segmentation task to video, allowing refinement points on any frame. SAM 3 inherits geometry-based segmentation while extending to include text and image exemplar prompts to segment all instances of a concept in images and videos.
+**Promptable and Interactive Visual Segmentation.** SAM \[60\] introduces “promptable” image segmentation with interactive refinement. While the original task definition included text prompts, they were not fully developed. SAM 2 \[115\] extended the promptable visual segmentation task to video, allowing refinement points on any frame. SAM 3 inherits geometry-based segmentation while extending to include text and image exemplar prompts to segment all instances of a concept in images and videos.
 
-Open-Vocabulary Detection and Segmentation in Images exhaustively labels every instance of an open-vocabulary object category with a coarse bounding box (detection) or a fine-grained pixel mask (segmentation). Recent open-vocabulary (OV) detection (Gu et al., 2021; Minderer et al., 2022) and segmentation (Ding et al., 2022; Liang et al., 2023) methods leverage large-scale vision-language encoders such as CLIP (Radford et al., 2021) to handle categories described by arbitrary text, even those never seen during training. While DETR (Carion et al., 2020) is limited to a closed set of categories seen during training, MDETR (Kamath et al., 2021) evolves the approach to condition on raw text queries. Image exemplars used as prompts to specify the desired object category (e.g., DINOv (Li et al., 2023a), T-Rex2 (Jiang et al., 2024)) present a practical alternative to text, but fall short in conveying the abstract concept of objects as effectively as text prompts. We introduce a new benchmark for OV segmentation with $>100 \times$ more unique concepts than prior work.
+**Open-Vocabulary Detection and Segmentation in Images** exhaustively labels every instance of an open-vocabulary object category with a coarse bounding box (detection) or a fine-grained pixel mask (segmentation). Recent open-vocabulary (OV) detection  \[38, 92\] and segmentation \[28, 74\] methods leverage large-scale vision-language encoders such as CLIP \[111\] to handle categories described by arbitrary text, even those never seen during training. While DETR \[14\] is limited to a closed set of categories seen during training, MDETR \[53\] evolves the approach to condition on raw text queries. Image exemplars used as prompts to specify the desired object category (e.g., DINOv \[67\], T-Rex2 \[51\]) present a practical alternative to text, but fall short in conveying the abstract concept of objects as effectively as text prompts. We introduce a new benchmark for OV segmentation with $>100\times$ more unique concepts than prior work.
 
-Visual Grounding localizes a language expression referring to a region of the image with a box or mask. (Plummer et al., 2020) introduces phrase detection as both deciding whether the phrase is relevant to an image and localizing it. GLIP (Li et al., 2022b) and GroundingDino (Liu et al., 2023) formulate object detection as phrase grounding, unifying both tasks during training. MQ-GLIP (Xu et al., 2023) adds image exemplars to text as queries. Building on this trend toward models supporting multiple tasks and modalities, GLEE (Wu et al., 2024a) allows text phrases, referring expressions, and visual prompts for category and instance grounding in both images and videos. Unlike SAM 3, GLEE does not support exemplars or interactive refinement. LISA (Lai et al., 2024) allows segmentation that requires reasoning, while OMG-LLaVa (Zhang et al., 2024a) and GLaMM (Rasheed et al., 2024) generate natural language responses interleaved with corresponding segmentation masks, with GLaMM accepting both textual and optional image prompts as input. Some general-purpose MLLMs can output boxes and masks (Gemini2.5 (Comanici et al., 2025)) or points (Molmo (Deitke et al., 2025)). SAM 3 can be used as a “vision tool” in combination with an MLLM ( $§6$ ).
+**Visual Grounding** localizes a language expression referring to a region of the image with a box or mask. \[106\] introduces phrase detection as both deciding whether the phrase is relevant to an image and localizing it. GLIP \[71\] and GroundingDino \[78\] formulate object detection as phrase grounding, unifying both tasks during training. MQ-GLIP \[147\] adds image exemplars to text as queries. Building on this trend toward models supporting multiple tasks and modalities, GLEE \[140\] allows text phrases, referring expressions, and visual prompts for category and instance grounding in both images and videos. Unlike SAM 3, GLEE does not support exemplars or interactive refinement. LISA \[64\] allows segmentation that requires reasoning, while OMG-LLaVa \[162\] and GLaMM \[114\] generate natural language responses interleaved with corresponding segmentation masks, with GLaMM accepting both textual and optional image prompts as input. Some general-purpose MLLMs can output boxes and masks (Gemini2.5 \[21\]) or points (Molmo \[24\]). SAM 3 can be used as a “vision tool” in combination with an MLLM (Section 6).
 
-Multi-Object Tracking and Segmentation methods identify object instances in video and track them, associating each with a unique ID. In tracking-by-detection methods, detection is performed independently on each frame to produce boxes and confidence scores, followed by association of boxes using motion-based and appearance-based matching as in SORT (Bewley et al., 2016; Wojke et al., 2017), Tracktor (Bergmann et al., 2019), ByteTrack (Zhang et al., 2022c), SAM2MOT (Jiang et al., 2025), or OC-SORT (Cao et al., 2023). An alternative is an end-to-end trainable architecture that jointly detects and associates objects, e.g., TrackFormer (Meinhardt et al., 2022), TransTrack (Sun et al., 2020), or MOTR (Zeng et al., 2022). TrackFormer uses a DETR-like encoder-decoder that initializes new tracks from static object queries and auto-regressively follows existing tracks with identity-preserving track queries. A challenge with joint models is the conflict between detection and tracking (Feichtenhofer et al., 2017; Yu et al., 2023a), where one needs to focus on semantics while the other on disentangling identities, even if their spatial locations overlap over time. SAM 3 is a strong image detector tightly integrated into a tracker to segment concepts in videos.
+**Multi-Object Tracking and Segmentation** methods identify object instances in video and track them, associating each with a unique ID. In tracking-by-detection methods, detection is performed independently on each frame to produce boxes and confidence scores, followed by association of boxes using motion-based and appearance-based matching as in SORT \[7, 139\], Tracktor \[6\], ByteTrack \[163\], SAM2MOT \[50\], or OC-SORT \[13\]. An alternative is an end-to-end trainable architecture that jointly detects and associates objects, e.g., TrackFormer \[91\], TransTrack \[127\], or MOTR \[158\]. TrackFormer uses a DETR-like encoder-decoder that initializes new tracks from static *object queries* and auto-regressively follows existing tracks with identity-preserving *track queries*. A challenge with joint models is the conflict between detection and tracking  \[32, 153\], where one needs to focus on semantics while the other on disentangling identities, even if their spatial locations overlap over time. SAM 3 is a strong image detector tightly integrated into a tracker to segment concepts in videos.
 
-## 8 Conclusion
+# 8 Conclusion
 
-We present Segment Anything with Concepts, enabling open-vocabulary text and image exemplars as prompts in interactive segmentation. Our principal contributions are: (i) introducing the PCS task and SA-Co benchmark, (ii) an architecture that decouples recognition, localization and tracking and extends SAM 2 to solve concept segmentation while retaining visual segmentation capabilities, (iii) a high-quality, efficient data engine that leverages the complimentary strengths of human and AI annotators. SAM 3 achieves state-of-the-art results, doubling performance over prior systems for PCS on SA-Co in images and videos. That said, our model has several limitations. For example, it struggles to generalize to out-of-domain terms, which could be mitigated by automatic domain expansion but requires extra training. We discuss this and other limitations of our model in §B. We believe SAM 3 and the SA-Co benchmark will be important milestones and pave the way for future research and applications in computer vision.
+We present Segment Anything with *Concepts*, enabling open-vocabulary text and image exemplars as prompts in interactive segmentation. Our principal contributions are: (i) introducing the PCS task and SA-Co benchmark, (ii) an architecture that decouples recognition, localization and tracking and extends SAM 2 to solve concept segmentation while retaining visual segmentation capabilities, (iii) a high-quality, efficient data engine that leverages the complimentary strengths of human and AI annotators. SAM 3 achieves state-of-the-art results, doubling performance over prior systems for PCS on SA-Co in images and videos. That said, our model has several limitations. For example, it struggles to generalize to out-of-domain terms, which could be mitigated by automatic domain expansion but requires extra training. We discuss this and other limitations of our model in . We believe SAM 3 and the SA-Co benchmark will be important milestones and pave the way for future research and applications in computer vision.
 
-## 9 Acknowledgements
+# 9 Acknowledgements
 
-We would like to thank the following people for their contributions to the SAM 3 project: Alex He, Alexander Kirillov, Alyssa Newcomb, Ana Paula Kirschner Mofarrej, Andrea Madotto, Andrew Westbury, Ashley Gabriel, Azita Shokpour, Ben Samples, Bernie Huang, Carleigh Wood, Ching-Feng Yeh, Christian Puhrsch, Claudette Ward, Daniel Bolya, Daniel Li, Facundo Figueroa, Fazila Vhora, George Orlin, Hanzi Mao, Helen Klein, Hu Xu, Ida Cheng, Jake Kinney, Jiale Zhi, Jo Sampaio, Joel Schlosser, Justin Johnson, Kai Brown, Karen Bergan, Karla Martucci, Kenny Lehmann, Maddie Mintz, Mallika Malhotra, Matt Ward, Michelle Chan, Michelle Restrepo, Miran Heo, Miranda Hartley, Muhammad Maaz, Nisha Deo, Peter Park, Phillip Thomas, Raghu Nayani, Rene Martinez Doehner, Robbie Adkins, Ross Girshik, Sasha Mitts, Shashank Jain, Spencer Whitehead, Ty Toledano, Valentin Gabeur, Vincent Cho, Vivian Lee, William Ngan, Xuehai He, Yael Yungster, Ziqi Pang, Ziyi Dou, Zoe Quake. We also thank the IDEA team for granting us DINO-X and T-Rex2 access to benchmark them on the SA-Co/Gold dataset.
+We would like to thank the following people for their contributions to the SAM 3 project: Alex He, Alexander Kirillov, Alyssa Newcomb, Ana Paula Kirschner Mofarrej, Andrea Madotto, Andrew Westbury, Ashley Gabriel, Azita Shokpour, Ben Samples, Bernie Huang, Carleigh Wood, Ching-Feng Yeh, Christian Puhrsch, Claudette Ward, Daniel Bolya, Daniel Li, Facundo Figueroa, Fazila Vhora, George Orlin, Hanzi Mao, Helen Klein, Hu Xu, Ida Cheng, Jake Kinney, Jiale Zhi, Jo Sampaio, Joel Schlosser, Justin Johnson, Kai Brown, Karen Bergan, Karla Martucci, Kenny Lehmann, Maddie Mintz, Mallika Malhotra, Matt Ward, Michelle Chan, Michelle Restrepo, Miran Heo, Miranda Hartley, Muhammad Maaz, Nisha Deo, Peter Park, Phillip Thomas, Raghu Nayani, Rene Martinez Doehner, Robbie Adkins, Ross Girshik, Sasha Mitts, Shashank Jain, Spencer Whitehead, Ty Toledano, Valentin Gabeur, Vincent Cho, Vivian Lee, William Ngan, Xuehai He, Yael Yungster, Ziqi Pang, Ziyi Dou, Zoe Quake. We also thank the IDEA team for granting us DINO-X and T-Rex2 access to benchmark them on the SA-Co/Gold dataset.
 
-## Appendix
+# Appendix
 
-A Ablations 13  
-A.1 Model Ablations. 13  
-A.2 Image Training Data Ablations. 14  
-A.3 Automatic Domain Adaptation. 16  
-A.4 Image Data Engine Annotation Speed. 17  
-A.5 Video Data Engine Annotation Speed. 18  
-A.6 Video Training Data Ablations. 18  
+# A Ablations
 
-B Limitations 18  
-C Model Details 19  
-C.1 Model Architecture. 19  
-C.2 Image Implementation Details. 19  
-C.3 Video Implementation Details. 22  
-C.4 Model Training. 24  
+## A.1 Model Ablations
 
-D Data Engine Details. 26  
-D.1 Media Pool. 26  
-D.2 SA-Co Ontology. 26  
-D.3 Phase 1: Human Verification. 27  
-D.4 Phase 2: Human + AI Verification. 28  
-D.5 Phase 3: Scaling and Domain Expansion. 30  
-D.6 Phase 4: Video Annotation. 30  
+**Presence Token.** We first ablate the impact of the presence token and the approach to its training. The presence token is included in the decoder (discussed further in ), together with the object queries, and predicts a *concept* presence score. The presence score receives gradients *only* on the PCS task during joint training and is *always* supervised with the presence (or absence) of the concept in the image using a binary cross-entropy loss. Using a presence token to *decouple* presence and localization brings significant gains in performance, particularly on IL_MCC, see Table 9a.
 
-E SA-Co Dataset and Metric Details 34  
-E.1 SA-Co Training Data. 34  
-E.2 SA-Co Evaluation Benchmark. 35  
-E.3 Metrics. 36  
-E.4 Human Performance on SA-Co. 38  
-E.5 Additional Dataset Examples. 39
+When used with a presence score, we found that it is better for the box/mask object scores to *not* receive gradients when a concept is an image-level negative, see Setting (a) in Table 10. Note that this is in contrast to the approach in typical DETR variants, where all individual object scores are supervised *negatively* to reflect the absence of the concept in the image, see Setting (b) in Table 10. We find that (b) works worse than (a) when used with the presence score. When a concept is *present* in the image, individual object queries always receive classification supervision based on Hungarian matching. Setting (a) is consistent with our recognition-localization decoupled design, where the presence score is responsible for recognition (existence in the image) and the object scores are responsible for localization (i.e., rank the best match to the *positive* ground-truth highest among all the proposals).
 
-F Additional Experiments and Details 45  
-F.1 PCS with NPs on Images 45  
-F.2 Visual Exemplars and Interactivity 46  
-F.3 Few-Shot Fine-tuning 46  
-F.4 Object Counting 47  
-F.5 Video PCS Details 48  
-F.6 PVS Details 50  
-G SAM 3 Agent 55  
-G.1 Agent Design 55  
-G.2 Qualitative Analysis 58  
-G.3 Full Quantitative Results 60  
-H Object Multiplex 64  
-H.1 Formulation 64  
-H.2 Results 65  
-I Model and annotation cards 66  
-I.1 Data annotation card 66  
-I.2 Model card 67
+During inference, we use the product of the global presence score and the object score as the total object score. In Setting (c), we explored directly supervising the *total* object scores (instead of the typical object scores) as positive or negative (as determined by matching); this setting can slightly improve the overall cgF<sub>1</sub>, but is less *flexible* as the presence and object scores are *jointly* calibrated, e.g. such a model is less amenable to conditioning on a concept known to be present in the image. Finally, Setting (d) in Table 10 investigates detaching the presence score from the computation graph while supervising the total scores, but this does not improve over (c).
 
-## A Ablations
+@\>p1.2em P3.8cm P2.7cmP2.5cmccc & & & & **SA-Co/Gold**\
+(lr)5-7 & & & & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>\
+a. & & $\times$ & $\times$ & 54.0 & 0.82 & 65.5\
+b. & $\times$ & $\times$ & $\times$ & 52.2 & 0.81 & 64.2\
+c. & & & $\times$ & **54.9** & **0.83** & **66.0**\
+d. & & $\times$ & & 53.6 & **0.83** & 64.9\
 
-### A.1 Model Ablations
+Training with presence can be considered as a form of post-training and occurs in Stage 3 (see .1) of our training pipeline. By default, *ablations* do *not* undergo this stage unless otherwise mentioned.
 
-Presence Token. We first ablate the impact of the presence token and the approach to its training. The presence token is included in the decoder (discussed further in §C.2), together with the object queries, and predicts a concept presence score. The presence score receives gradients only on the PCS task during joint training and is always supervised with the presence (or absence) of the concept in the image using a binary cross-entropy loss. Using a presence token to decouple presence and localization brings significant gains in performance, particularly on IL\_MCC, see Tab. 9a.
+**Vision and Text Encoder.** While SAM 2 uses an MAE \[40\] pre-trained Hiera \[121\] vision encoder for its strong localization capability and efficiency for the more *geometric* PVS task, SAM 3 also needs strong *semantic* and *linguistic* understanding with broad coverage. We adapted PE \[11\] for the vision and text encoders of SAM 3, so that a large and diverse set of concepts is seen in Stage 1 of training, while producing *aligned* image and text encoders. In Table 8, we compare performance with Hiera and DINOv2 \[101\]; since these vision encoders lack an aligned text encoder, we use DistilRoBERTa-base \[122\]. We find PE to be the best overall choice of vision backbone, and using its own aligned text encoder provides further gains over PE with an unaligned text baseline. Use of PE enables strong robustness in SAM 3(here measured by AP on COCO-O, demonstrating good object detection across various domain shifts, e.g. “sketch”, “cartoon”, “painting”, etc).
 
-When used with a presence score, we found that it is better for the box/mask object scores to not receive gradients when a concept is an image-level negative, see Setting (a) in Tab. 10. Note that this is in contrast to the approach in typical DETR variants, where all individual object scores are supervised negatively to reflect the absence of the concept in the image, see Setting (b) in Tab. 10. We find that (b) works worse than (a) when used with the presence score. When a concept is present in the image, individual object queries always receive classification supervision based on Hungarian matching. Setting (a) is consistent with our recognition-localization decoupled design, where the presence score is responsible for recognition (existence in the image) and the object scores are responsible for localization (i.e., rank the best match to the positive ground-truth highest among all the proposals).
+ccc **Encoder** (patch size) & **SA-Co/Gold** (cgF<sub>1</sub>) & **COCO-O** (AP)\
+PE-L+ (14) & **43.2** & **42.5**\
+PE-L+ (14) w/ DistilRoBERTa & 38.1 & 39.6\
+DINOv2-L (14) & 35.3 & 31.9\
+Hiera-L (16) & 32.8 & 22.0\
 
-During inference, we use the product of the global presence score and the object score as the total object score. In Setting (c), we explored directly supervising the total object scores (instead of the typical object scores) as positive or negative (as determined by matching); this setting can slightly improve the overall $cgF_{1}$, but is less flexible as the presence and object scores are jointly calibrated, e.g. such a model is less amenable to conditioning on a concept known to be present in the image. Finally, Setting (d) in Tab. 10 investigates detaching the presence score from the computation graph while supervising the total scores, but this does not improve over (c).
+*Implementation Details*. The image resolution is set to 1008 px, 1008 px, 1152 px for PE, DINOv2, Hiera, respectively, ensuring the same number of tokens in the detector due to their differences in patch size. All vision encoders used global attention in only a subset of the layers, using windowed ($24\times24$ tokens) attention otherwise. Since Hiera is a hierarchical multiscale encoder, we set the window size to $24\times24$ in stage 3 of the encoder, which has most of the FLOPs. Since PE is capable of using relative positional information via RoPE \[126, 41\], we include relative positional embeddings in global layers for Hiera and DINOv2 following \[10\]. All models are trained using SA-Co/HQ viewing 5 million samples over the course of training. Recipe is separately optimized for each choice of encoder. Tokens from the respective vision encoders are downsampled by $2\times2$ to 1296 tokens before being passed to the fusion encoder and detector.
 
-Training with presence can be considered as a form of post-training and occurs in Stage 3 (see §C.4.1) of our training pipeline. By default, ablations do not undergo this stage unless otherwise mentioned.
+## A.2 Image Training Data Ablations
 
-<table><tr><td rowspan="2"></td><td rowspan="2">Supervise mask scores only when concept present</td><td rowspan="2">Supervise total score</td><td rowspan="2">Sup. total score, detach presence</td><td colspan="3">SA-Co/Gold</td></tr><tr><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>a.</td><td>√</td><td>×</td><td>×</td><td>54.0</td><td>0.82</td><td>65.5</td></tr><tr><td>b.</td><td>×</td><td>×</td><td>×</td><td>52.2</td><td>0.81</td><td>64.2</td></tr><tr><td>c.</td><td>√</td><td>√</td><td>×</td><td>54.9</td><td>0.83</td><td>66.0</td></tr><tr><td>d.</td><td>√</td><td>×</td><td>√</td><td>53.6</td><td>0.83</td><td>64.9</td></tr></table>
+*Setup*. We adopt a simplifed, lighter model and training strategy for ablations in this section. Specifically, we use (i) a stride-28 (instead of 14) variant of SAM 3 using 4$\times$ fewer tokens in the detector, (ii) limit to 45% of the entire SA-Co/SYN dataset and adopt, (iii) shorter training schedules and do not run “presence post-training” (see ), (iv) evaluations are on an internal version of SA-Co/Gold, which has slightly lower human performance than the public version (cgF<sub>1</sub>: internal 70.8 vs public 72.8). This allows running ablations more efficiently (but results in lower absolute accuracy *vs.* SAM 3). We observed similar trends when training at scale.
 
-Table 10 Supervision strategy for object/mask scores for a model with a presence token. We find the best supervision strategy is to supervise mask scores only for positive concepts and to supervise the presence and mask scores separately, although their product is used as the total object score during inference.
+**SAM 3 Training Data.** Table 9c analyzes the impact of various SA-Co training data subsets. Training with even with *just* SA-Co/EXT shows comparable performance with *best* external models on SA-Co/Gold(see OWLv2’s and DINO-X’s performance in Tab. 1), indicating a strong base model. Adding synthetic data SA-Co/SYN into the training mix results in significantly improved performance. The performance further increases after adding the high-quality SA-Co/HQ data due to its quality and distributional similarity with SA-Co/Gold. Although SA-Co/HQ is large-scale and in-domain with SA-Co/Gold, SA-Co/SYN shows further gains on SA-Co/Gold when added on top of SA-Co/HQ.
 
-Vision and Text Encoder. While SAM 2 uses an MAE (He et al., 2022) pre-trained Hiera (Ryali et al., 2023) vision encoder for its strong localization capability and efficiency for the more geometric PVS task, SAM 3 also needs strong semantic and linguistic understanding with broad coverage. We adapted PE (Bolya et al., 2025) for the vision and text encoders of SAM 3, so that a large and diverse set of concepts is seen in Stage 1 of training, while producing aligned image and text encoders. In Tab. 11, we compare performance with Hiera and DINOv2 (Oquab et al., 2024); since these vision encoders lack an aligned text encoder, we use DistilRoBERTa-base (Sanh et al., 2019). We find PE to be the best overall choice of vision backbone, and using its own aligned text encoder provides further gains over PE with an unaligned text baseline. Use of PE enables strong robustness in SAM 3 (here measured by AP on COCO-O, demonstrating good object detection across various domain shifts, e.g. “sketch”, “cartoon”, “painting”, etc).
+cccccccccc & **SA-Co/Gold(All)** & **SA-Co/Gold-MetaCLIP** & **SA-Co/Gold-Wiki-Food&Drink**\
+& (in-domain) & (in-domain) & (in domain)\
+(lr)2-4 (lr)5-7 (lr)8-10 **Training** data & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>\
+SA-Co/EXT& 23.7 & 0.46 & 50.4 & 21.5 & 0.45 & 47.7 & 20.5 & 0.45 & 45.4\
++ 1% SA-Co/HQ& 34.0 & 0.57 & 59.6 & 30.8 & 0.56 & 54.6 & 33.4 & 0.55 & 60.7\
++ 4% SA-Co/HQ& 37.3 & 0.62 & 59.6 & 35.4 & 0.65 & 54.7 & 39.2 & 0.66 & 58.9\
++ 10% SA-Co/HQ& 40.0 & 0.65 & 60.9 & 37.5 & 0.67 & 55.7 & 46.6 & 0.71 & 65.5\
++ 20% SA-Co/HQ& 42.2 & 0.68 & 61.8 & 38.5 & 0.69 & 56.1 & 50.3 & 0.74 & 67.6\
++ 100% SA-Co/HQ& **45.5** & **0.71** & **64.0** & **40.3** & **0.71** & **57.1** & **53.3** & **0.77** & **68.9**\
+Teacher (Human) & 70.8 & 0.944 & 71.5 & 63.3 & 0.936 & 67.7 & 77.3 & 0.964 & 80.2\
 
-<table><tr><td>Encoder (patch size)</td><td>SA-Co/Gold (cgF1)</td><td>COCO-O (AP)</td></tr><tr><td>PE-L+ (14)</td><td>43.2</td><td>42.5</td></tr><tr><td>PE-L+ (14) w/ DistilRoBERTa</td><td>38.1</td><td>39.6</td></tr><tr><td>DINOv2-L (14)</td><td>35.3</td><td>31.9</td></tr><tr><td>Hiera-L (16)</td><td>32.8</td><td>22.0</td></tr></table>
+cccccccccc & **SA-Co/Gold(All)** & **SA-Co/Gold-MetaCLIP** & **SA-Co/Gold-Wiki-Food&Drink**\
+& & & & (in-domain) & (out-of-domain)\
+(lr)2-4 (lr)5-7 (lr)8-10 **Training** data & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>\
+SA-Co/EXT& 23.7 & 0.46 & 50.4 & 21.5 & 0.45 & 47.7 & 20.5 & 0.45 & 45.4\
++ 1% SA-Co/SYN& 30.1 & 0.52 & 57.3 & 31.0 & 0.58 & 53.7 & 26.2 & 0.44 & 59.1\
++ 4% SA-Co/SYN& 30.7 & 0.53 & 56.9 & 31.8 & 0.59 & 53.6 & 27.8 & 0.47 & 59.7\
++ 15% SA-Co/SYN& 32.1 & 0.56 & 56.6 & 33.3 & 0.62 & 53.4 & 29.5 & 0.50 & 59.5\
++ 45% SA-Co/SYN& **32.8** & **0.57** & **56.9** & **34.5** & **0.64** & **53.6** & **30.1** & **0.51** & **59.6**\
+Teacher (SAM 3+ AI verifiers) & 55.4 & 0.84 & 65.3 & 48.3 & 0.83 & 58.5 & 59.0 & 0.87 & 68.1\
 
-Table 11 Choice of encoders. As SAM 3 needs both semantic visual and linguistic understanding, we find PE's aligned image and text encoders work well.
+**SA-Co/HQ Scaling Law.** Table 9 investigates scaling behavior of the SA-Co/HQ training data. For this ablation, the data mix is sampled randomly from the entire SA-Co/HQ(collected from the three phases in §4) at a fixed percentage. We also report scaling behavior on two specific subsets of SA-Co/Gold: the MetaCLIP \[145\] subset annotated with generic caption-derived NPs, and Wiki-Food&Drink subset annotated with fine-grained NPs from SA-Co Ontology nodes. SA-Co/HQ improves performance on both subsets as expected, since they are from the same distribution (in-domain). We also report the Teacher (Human) performance in the last row. Due to the simplified setting, the gap between SAM 3 and Human is larger than that of the best SAM 3 model.
 
-Implementation Details. The image resolution is set to 1008 px, 1008 px, 1152 px for PE, DINOv2, Hiera, respectively, ensuring the same number of tokens in the detector due to their differences in patch size. All vision encoders used global attention in only a subset of the layers, using windowed (24 × 24 tokens) attention otherwise. Since Hiera is a hierarchical multiscale encoder, we set the window size to 24 × 24 in stage 3 of the encoder, which has most of the FLOPs. Since PE is capable of using relative positional information via RoPE (Su et al., 2021; Heo et al., 2024), we include relative positional embeddings in global layers for Hiera and DINOv2 following Bolya et al. (2024). All models are trained using SA-Co/HQ viewing 5 million samples over the course of training. Recipe is separately optimized for each choice of encoder. Tokens from the respective vision encoders are downsampled by 2 × 2 to 1296 tokens before being passed to the fusion encoder and detector.
+**SA-Co/SYN Scaling Law.** Table 10 shows that SAM 3 scales well with SA-Co/SYN data on SA-Co/Gold benchmark as it benefits from the large scale concepts captured from image captions generated by Llama4 and alt-text associated with the images, for *both* the *in-domain* MetaCLIP subset and the *out-of-domain* Wiki-Food&Drink subset within the SA-Co/Gold benchmark. The last row shows the Teacher performance (an older version of SAM 3 and AI verifiers) is much better than the student, and explains why SA-Co/SYN is useful. When comparing the SA-Co/SYN in Table 10 and SA-Co/HQ in Table 9, the lower in-domain performance gap on MetaCLIP (42.5 *vs.* 49.0) comes from the relatively weaker annotation quality of SA-Co/SYN, due to lacking of the human correction step. The gap is larger on the out-of-domain Wiki-Food&Drink set (37.4 *vs.* 59.9), because SA-Co/SYN only covers the MetaCLIP images and noun phrases from a captioning model; see Table 23. We also show in Fig. 9 that with additional *in-domain* synthetic data, we can close the performance gap on SA-Co/Gold-Wiki-Food&Drink subset without *any* human involvement.
 
-### A.2 Image Training Data Ablations
+**Hard Negatives.** We ablate the number of hard negative noun phrases in SA-Co/HQ per image in Table 9b. We show that increasing the number of negatives improves SAM 3 performance across all metrics, most notably IL_MCC. Hard negatives are phrases that are not present in the image but that (a previous generation of) SAM 3 predicts masks for, i.e., they are adversarial to (a previous generation of) SAM 3. Training on such difficult distractors helps improve the image-level classification performance captured by the IL_MCC metric.
 
-Setup. We adopt a simplified, lighter model and training strategy for ablations in this section. Specifically, we use (i) a stride-28 (instead of 14) variant of SAM 3 using $4 \times$ fewer tokens in the detector, (ii) limit to 45% of the entire SA-Co/SYN dataset and adopt, (iii) shorter training schedules and do not run “presence post-training” (see §A), (iv) evaluations are on an internal version of SA-Co/Gold, which has slightly lower human performance than the public version ( $cgF_{1}$: internal 70.8 vs public 72.8). This allows running ablations more efficiently (but results in lower absolute accuracy vs. SAM 3). We observed similar trends when training at scale.
+**SAM 3 and AI Verifiers.** AI verifiers improve performance over the final SAM 3 model alone on the PCS task, as shown in Table 9d, with per-domain results in Table 14. We first replace the presence score from SAM 3 with a presence score from the Exhaustivity Verification (EV) AI verifier (given the image and noun phrase with no objects as input, the probability of *not exhaustive*, defined in Table 22). This results in a +7.2 point gain in cgF<sub>1</sub>, from both IL_MCC and pmF<sub>1</sub>. The reason why EV presence score can even improve pmF<sub>1</sub> is because it serves as a better calibration of object scores. Then we apply the Mask Verification (MV) AI verifier to each mask, and remove the rejected masks. This results in a further +1.1 point gain in cgF<sub>1</sub>. The system closes nearly half the gap between SAM 3 and human performance, which indicates potential further improvements of SAM 3 by scaling up the SA-Co/SYN data and SAM 3 model size.
 
-SAM 3 Training Data. Tab. 9c analyzes the impact of various SA-Co training data subsets. Training with even with just SA-Co/EXT shows comparable performance with best external models on SA-Co/Gold (see OWLv2's and DINO-X's performance in Tab. 1), indicating a strong base model. Adding synthetic data SA-Co/SYN into the training mix results in significantly improved performance. The performance further increases after adding the high-quality SA-Co/HQ data due to its quality and distributional similarity with
+max width=
 
-SA-Co/Gold. Although SA-Co/HQ is large-scale and in-domain with SA-Co/Gold, SA-Co/SYN shows further gains on SA-Co/Gold when added on top of SA-Co/HQ.
+|  | **Average** | **Metaclip** | **SA-1B** | **Crowded** | **Food&Drink** | **Sports Equip.** | **Attributes** | **Wiki-Common** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|  | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> |
+| SAM 3 | 54.0 | 0.82 | 65.9 | 46.9 | 0.81 | 58.8 | 53.8 | 0.85 | 63.4 | 60.3 | 0.90 | 67.0 | 56.1 | 0.81 | 69.2 | 63.0 | 0.89 | 71.0 | 54.2 | 0.76 | 71.0 | 42.9 | 0.70 | 60.9 |
+| SAM 3+EV | 61.2 | 0.86 | 70.8 | 54.2 | 0.85 | 64.0 | 56.0 | 0.89 | 62.9 | 61.3 | 0.88 | 69.8 | 67.6 | 0.86 | 78.5 | 67.5 | 0.89 | 75.6 | 71.1 | 0.91 | 77.8 | 51.1 | 0.76 | 67.1 |
+| SAM 3+EV&MV | 62.3 | 0.87 | 71.1 | 56.5 | 0.88 | 64.3 | 58.0 | 0.90 | 64.2 | 62.7 | 0.89 | 70.6 | 68.0 | 0.86 | 78.9 | 67.2 | 0.88 | 76.0 | 70.9 | 0.92 | 77.4 | 52.3 | 0.79 | 66.5 |
+| Human | 72.8 | 0.94 | 77.0 | 64.1 | 0.94 | 68.5 | 64.3 | 0.97 | 66.6 | 70.4 | 0.94 | 75.3 | 78.3 | 0.96 | 81.2 | 80.4 | 0.97 | 83.1 | 80.2 | 0.95 | 84.4 | 71.6 | 0.89 | 80.1 |
 
-<table><tr><td rowspan="2">Training data</td><td colspan="3">SA-Co/Gold (All) (in-domain)</td><td colspan="3">SA-Co/Gold-MetaCLIP (in-domain)</td><td colspan="3">SA-Co/Gold-Wiki-Food&amp;Drink (in-domain)</td></tr><tr><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>SA-Co/EXT</td><td>23.7</td><td>0.46</td><td>50.4</td><td>21.5</td><td>0.45</td><td>47.7</td><td>20.5</td><td>0.45</td><td>45.4</td></tr><tr><td>+ 1% SA-Co/HQ</td><td>34.0</td><td>0.57</td><td>59.6</td><td>30.8</td><td>0.56</td><td>54.6</td><td>33.4</td><td>0.55</td><td>60.7</td></tr><tr><td>+ 4% SA-Co/HQ</td><td>37.3</td><td>0.62</td><td>59.6</td><td>35.4</td><td>0.65</td><td>54.7</td><td>39.2</td><td>0.66</td><td>58.9</td></tr><tr><td>+ 10% SA-Co/HQ</td><td>40.0</td><td>0.65</td><td>60.9</td><td>37.5</td><td>0.67</td><td>55.7</td><td>46.6</td><td>0.71</td><td>65.5</td></tr><tr><td>+ 20% SA-Co/HQ</td><td>42.2</td><td>0.68</td><td>61.8</td><td>38.5</td><td>0.69</td><td>56.1</td><td>50.3</td><td>0.74</td><td>67.6</td></tr><tr><td>+ 100% SA-Co/HQ</td><td>45.5</td><td>0.71</td><td>64.0</td><td>40.3</td><td>0.71</td><td>57.1</td><td>53.3</td><td>0.77</td><td>68.9</td></tr><tr><td>Teacher (Human)</td><td>70.8</td><td>0.944</td><td>71.5</td><td>63.3</td><td>0.936</td><td>67.7</td><td>77.3</td><td>0.964</td><td>80.2</td></tr></table>
+Table 14: Per-domain results of SAM 3+ AI verifiers in Table 9d.
 
-Table 12 SA-Co/HQ scaling. SA-Co/EXT data alone is not enough to solve SA-Co/Gold, training on SA-Co/HQ scales well with increasing amount of data. Human performance given as an estimated range where applicable, see §E.4 for details. Ablations use a lighter model and training setting vs. SAM 3.
+## A.3 Automatic Domain Adaptation
 
-<table><tr><td rowspan="2">Training data</td><td colspan="3">SA-Co/Gold (All)</td><td colspan="3">SA-Co/Gold-MetaCLIP(in-domain)</td><td colspan="3">SA-Co/Gold-Wiki-Food&amp;Drink(out-of-domain)</td></tr><tr><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>SA-Co/EXT</td><td>23.7</td><td>0.46</td><td>50.4</td><td>21.5</td><td>0.45</td><td>47.7</td><td>20.5</td><td>0.45</td><td>45.4</td></tr><tr><td>+ 1% SA-Co/SYN</td><td>30.1</td><td>0.52</td><td>57.3</td><td>31.0</td><td>0.58</td><td>53.7</td><td>26.2</td><td>0.44</td><td>59.1</td></tr><tr><td>+ 4% SA-Co/SYN</td><td>30.7</td><td>0.53</td><td>56.9</td><td>31.8</td><td>0.59</td><td>53.6</td><td>27.8</td><td>0.47</td><td>59.7</td></tr><tr><td>+ 15% SA-Co/SYN</td><td>32.1</td><td>0.56</td><td>56.6</td><td>33.3</td><td>0.62</td><td>53.4</td><td>29.5</td><td>0.50</td><td>59.5</td></tr><tr><td>+ 45% SA-Co/SYN</td><td>32.8</td><td>0.57</td><td>56.9</td><td>34.5</td><td>0.64</td><td>53.6</td><td>30.1</td><td>0.51</td><td>59.6</td></tr><tr><td>Teacher (SAM 3 + AI verifiers)</td><td>55.4</td><td>0.84</td><td>65.3</td><td>48.3</td><td>0.83</td><td>58.5</td><td>59.0</td><td>0.87</td><td>68.1</td></tr></table>
+With domain-specific synthetic data generated by SAM 3+ AI verifiers, we show that one can significantly improve performance on a new domain *without any human annotation*. We select “Food & drink” concepts with MetaCLIP images as the new domain. We generated three variants of synthetic training data on this “Food & drink” domain, while ensuring that no data from the new domain was used in training the AI annotators (including SAM 3 and AI verifiers):
 
-Table 13 SA-Co/SYN scaling. SAM 3 benefits from increasing SA-Co/SYN data, both on MetaCLIP which is in-domain with the synthetic data, and on Wiki concepts which are out-of-domain of the synthetic data. The teacher that generated the SA-Co/SYN data consists of an older version of SAM 3, and AI verifiers from the SAM 3 data engine. Ablations use a lighter model and training setting vs. SAM 3.
+- **PL-Food**: We select “Food&drink” Wiki nodes and mine images from MetaCLIP (refer to *Concept Selection*, *Offline Concept Indexing* and *Online Mining* steps in for more details on data mining). For pseudo-annotating fine-grained “Food&drink” concepts, we use Wiki ontology to identify relevant *coarse*-grained concepts that SAM 3 works well on and prompt SAM 3 with them to generate masks. This data is similar to typical pseudo-labeled data used in prior work for detection self-training (e.g. \[92\]).
 
-SA-Co/HQ Scaling Law. Tab. 12 investigates scaling behavior of the SA-Co/HQ training data. For this ablation, the data mix is sampled randomly from the entire SA-Co/HQ (collected from the three phases in §4) at a fixed percentage. We also report scaling behavior on two specific subsets of SA-Co/Gold: the MetaCLIP Xu et al. (2024b) subset annotated with generic caption-derived NPs, and Wiki-Food&Drink subset annotated with fine-grained NPs from SA-Co Ontology nodes. SA-Co/HQ improves performance on both subsets as expected, since they are from the same distribution (in-domain). We also report the Teacher (Human) performance in the last row. Due to the simplified setting, the gap between SAM 3 and Human is larger than that of the best SAM 3 model.
+- **SA-Co/SYN-Food**: PL-Food is cleaned by AI verifiers: MV AI verifier to remove bad masks, and EV AI verifier to verify exhaustivity/negativity of (image, noun phrase) pairs, as the AI verification step in Fig. 5.
 
-SA-Co/SYN Scaling Law. Tab. 13 shows that SAM 3 scales well with SA-Co/SYN data on SA-Co/Gold benchmark as it benefits from the large scale concepts captured from image captions generated by Llama4 and alt-text associated with the images, for both the in-domain MetaCLIP subset and the out-of-domain Wiki-Food&Drink subset within the SA-Co/Gold benchmark. The last row shows the Teacher performance (an older version of SAM 3 and AI verifiers) is much better than the student, and explains why SA-Co/SYN is useful. When comparing the SA-Co/SYN in Tab. 13 and SA-Co/HQ in Tab. 12, the lower in-domain performance gap on MetaCLIP (42.5 vs. 49.0) comes from the relatively weaker annotation quality of SA-Co/SYN, due to lacking of the human correction step. The gap is larger on the out-of-domain Wiki-Food&Drink set (37.4 vs. 59.9), because SA-Co/SYN only covers the MetaCLIP images and noun phrases from a captioning model; see Table 26. We also show in Fig. 9 that with additional in-domain synthetic data, we can close the performance gap on SA-Co/Gold-Wiki-Food&Drink subset without any human involvement.
-
-Hard Negatives. We ablate the number of hard negative noun phrases in SA-Co/HQ per image in Tab. 9b. We show that increasing the number of negatives improves SAM 3 performance across all metrics, most notably IL\_MCC. Hard negatives are phrases that are not present in the image but that (a previous generation of) SAM 3 predicts masks for, i.e., they are adversarial to (a previous generation of) SAM 3. Training on such difficult distractors helps improve the image-level classification performance captured by the IL\_MCC metric.
-
-SAM 3 and AI Verifiers. AI verifiers improve performance over the final SAM 3 model alone on the PCS task, as shown in Tab. 9d, with per-domain results in Tab. 14. We first replace the presence score from SAM 3 with a presence score from the Exhaustivity Verification (EV) AI verifier (given the image and noun phrase with no objects as input, the probability of not exhaustive, defined in Tab. 22). This results in a +7.2 point gain in $\mathrm{cgF_1}$, from both IL\_MCC and $\mathrm{pmF_1}$. The reason why EV presence score can even improve $\mathrm{pmF_1}$ is because it serves as a better calibration of object scores. Then we apply the Mask Verification (MV) AI verifier to each mask, and remove the rejected masks. This results in a further +1.1 point gain in $\mathrm{cgF_1}$. The system closes nearly half the gap between SAM 3 and human performance, which indicates potential further improvements of SAM 3 by scaling up the SA-Co/SYN data and SAM 3 model size.
-
-<table><tr><td rowspan="2"></td><td colspan="3">Average</td><td colspan="3">Metaclip</td><td colspan="3">SA-1B</td><td colspan="3">Crowded</td><td colspan="3">Food&amp;Drink</td><td colspan="3">Sports Equip.</td><td colspan="3">Attributes</td><td colspan="3">Wiki-Common</td></tr><tr><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ )</td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>SAM 3</td><td>54.0</td><td>0.82</td><td>65.9</td><td>46.9</td><td>0.81</td><td>58.8</td><td>53.8</td><td>0.85</td><td>63.4</td><td>60.3</td><td>0.90</td><td>67.0</td><td>56.1</td><td>0.81</td><td>69.2</td><td>63.0</td><td>0.89</td><td>71.0</td><td>54.2</td><td>0.76</td><td>71.0</td><td>42.9</td><td>0.70</td><td>60.9</td></tr><tr><td>SAM 3 +EV</td><td>61.2</td><td>0.86</td><td>70.8</td><td>54.2</td><td>0.85</td><td>64.0</td><td>56.0</td><td>0.89</td><td>62.9</td><td>61.3</td><td>0.88</td><td>69.8</td><td>67.6</td><td>0.86</td><td>78.5</td><td>67.5</td><td>0.89</td><td>75.6</td><td>71.1</td><td>0.91</td><td>77.8</td><td>51.1</td><td>0.76</td><td>67.1</td></tr><tr><td>SAM 3 +EV&amp;MV</td><td>62.3</td><td>0.87</td><td>71.1</td><td>56.5</td><td>0.88</td><td>64.3</td><td>58.0</td><td>0.90</td><td>64.2</td><td>62.7</td><td>0.89</td><td>70.6</td><td>68.0</td><td>0.86</td><td>78.9</td><td>67.2</td><td>0.88</td><td>76.0</td><td>70.9</td><td>0.92</td><td>77.4</td><td>52.3</td><td>0.79</td><td>66.5</td></tr><tr><td>Human</td><td>72.8</td><td>0.94</td><td>77.0</td><td>64.1</td><td>0.94</td><td>68.5</td><td>64.3</td><td>0.97</td><td>66.6</td><td>70.4</td><td>0.94</td><td>75.3</td><td>78.3</td><td>0.96</td><td>81.2</td><td>80.4</td><td>0.97</td><td>83.1</td><td>80.2</td><td>0.95</td><td>84.4</td><td>71.6</td><td>0.89</td><td>80.1</td></tr></table>
-
-Table 14 Per-domain results of SAM 3 + AI verifiers in Tab. 9d.
-
-### A.3 Automatic Domain Adaptation
-
-With domain-specific synthetic data generated by SAM 3 + AI verifiers, we show that one can significantly improve performance on a new domain without any human annotation. We select “Food & drink” concepts with MetaCLIP images as the new domain. We generated three variants of synthetic training data on this “Food & drink” domain, while ensuring that no data from the new domain was used in training the AI annotators (including SAM 3 and AI verifiers):
-
-\- PL-Food: We select “Food&drink” Wiki nodes and mine images from MetaCLIP (refer to Concept Selection, Offline Concept Indexing and Online Mining steps in §D.4 for more details on data mining). For pseudo-annotating fine-grained “Food&drink” concepts, we use Wiki ontology to identify relevant coarse-grained concepts that SAM 3 works well on and prompt SAM 3 with them to generate masks. This data is similar to typical pseudo-labeled data used in prior work for detection self-training (e.g. Minderer et al. (2022)).
-
-\- SA-Co/SYN-Food: PL-Food is cleaned by AI verifiers: MV AI verifier to remove bad masks, and EV AI verifier to verify exhaustivity/negativity of (image, noun phrase) pairs, as the AI verification step in Fig. 5.
-
-\- SA-Co/HQ-Food: PL-Food is cleaned by human verifiers for both MV and EV tasks. For non-exhaustive datapoints after EV, human annotators further manually correct them, as the “Correct” step in Fig. 5.
+- **SA-Co/HQ-Food**: PL-Food is cleaned by human verifiers for both MV and EV tasks. For non-exhaustive datapoints after EV, human annotators further manually correct them, as the “Correct” step in Fig. 5.
 
 We study the data scaling law of these three variants by evaluating their performance on the Wiki-Food&Drink subset of the SA-Co/Gold benchmark.
 
-We train the models in 2 steps to isolate the impact of the data from the new domain from other data as well as to amortize training costs. We first pre-train a base model using “SA-Co/HQ minus SA-Co/HQ-Food” to establish base capability and a common starting point. Next, we fine-tune the same base model with the three data variants in two settings: with or without mixing the pre-training data.
+![](images/a00eec432daa221dc2832e2cee3ae493816000cbefac9cc2a14a1a6eb71c396d.webp)
+
+![](images/b18845c1da807782e6c6e168494797d8be7013c31df091b2ba6761e99e6047e1.webp)
+
+Figure 9a: Data scaling mixing pre-training data at a 1:1 ratio.
+
+![](images/0c3a6e343fc13863c24bc7a5c912e0fc1f281655eba8af59968eeb20d4f51b56.webp)
+
+Figure 9b: Data scaling without mixing pre-training data.
+
+<figcaption>Figure 9: <strong>Domain adaptation via synthetic data.</strong> (a) SAM 3+ AI verifiers (teacher system) can annotate synthetic (SYN) data in <em>new</em> domains (e.g., fine-grained food concepts) and achieve similar scaling behavior as with <em>human-annotated</em> (HQ) data. (b) Not mixing in high-quality pre-training data can limit performance gains when fine-tuning on new domains, particularly when using synthetic data.</figcaption>
+</figure>
+
+We train the models in 2 steps to isolate the impact of the data from the new domain from other data as well as to amortize training costs. We first pre-train a base model using “SA-Co/HQ*minus* SA-Co/HQ-Food” to establish base capability and a common starting point. Next, we fine-tune the same base model with the three data variants in two settings: with or without mixing the pre-training data.
 
 Fig. 9a shows the scaling law when mixing the synthetic data for the new domain with the pre-training data in a 1:1 ratio. We observe some improvement with PL-Food compared to baseline, but there is a large gap between the other variants due to its lower quality. SA-Co/HQ-Food and SA-Co/SYN-Food have similar data scaling behavior, with SA-Co/SYN-Food slightly lower but eventually catching up, without incurring any human annotation cost. The model trained on SA-Co/SYN-Food eventually surpassed the performance of its teacher system, thanks to the high quality pre-training data mixed during the fine-tuning.
 
-Fig. 9b shows the scaling law when fine-tuned with only synthetic data for the new domain. All three data variants result in poorer performance than that in Fig. 9a. In this setting, there is a larger gap between SA-Co/HQ-Food and SA-Co/SYN-Food reflecting the lower quality of SA-Co/SYN-Food (mainly lack of exhaustivity due to no human correction). Comparing Fig. 9a and 9b, it is beneficial to include high-quality general-domain data when fine-tuning SAM 3 on new domains, particularly when using synthetic data.
+Fig. 9b shows the scaling law when fine-tuned with only synthetic data for the new domain. All three data variants result in poorer performance than that in Fig. 9a. In this setting, there is a larger gap between SA-Co/HQ-Food and SA-Co/SYN-Food reflecting the lower quality of SA-Co/SYN-Food (mainly lack of exhaustivity due to no human correction). Comparing Fig. 9a and 9b, it is beneficial to include high-quality general-domain data when fine-tuning SAM 3 on new domains, particularly when using synthetic data.
 
-![](images/0bb3412ec51d0b5dd758565bba59d35b862b5f73b1db287ba9055cb45e699282.webp)
+## A.4 Image Data Engine Annotation Speed
 
-![](images/6a83b1b3809d9a9de90f2020c16b662354fa672fa920c715a28f9b119d0057fe.webp)  
-(a) Data scaling mixing pre-training data at a 1:1 ratio. (b) Data scaling without mixing pre-training data.  
-Figure 9 Domain adaptation via synthetic data. (a) SAM 3 + AI verifiers (teacher system) can annotate synthetic (SYN) data in new domains (e.g., fine-grained food concepts) and achieve similar scaling behavior as with human-annotated (HQ) data. (b) Not mixing in high-quality pre-training data can limit performance gains when fine-tuning on new domains, particularly when using synthetic data.
+Table 12 measures the speedup in the SAM 3 data engine from adding AI verifiers when collecting data on a new domain with fine-grained concepts. We use the same setup as Fig. 9, annotating Wiki-Food&Drink data generated with a data engine where neither SAM 3 nor AI verifiers have been trained on Wiki-Food&Drink data. We annotate the same set of image-NP pairs in four settings:
 
-### A.4 Image Data Engine Annotation Speed
+- **Human (NP Input).** A human annotator is given a single image noun-phrase pair from SA-Co/HQ-Food, and is required to manually annotate all instance masks. No mask proposals or AI-verifiers are used in the loop.
 
-Tab. 15 measures the speedup in the SAM 3 data engine from adding AI verifiers when collecting data on a new domain with fine-grained concepts. We use the same setup as Fig. 9, annotating Wiki-Food&Drink data generated with a data engine where neither SAM 3 nor AI verifiers have been trained on Wiki-Food&Drink data. We annotate the same set of image-NP pairs in four settings:  
-- Human (NP Input). A human annotator is given a single image noun-phrase pair from SA-Co/HQ-Food, and is required to manually annotate all instance masks. No mask proposals or AI-verifiers are used in the loop.  
-- Human (Mask Input). The same annotation task as “NP input” but in this setting, the human annotators start with PL-Food, i.e., image noun-phrase pairs with mask proposals generated by SAM 3.  
-- Engine (All Human) Similar to Phase 1 in the SAM 3 data engine, humans start with PL-Food, and sequentially perform 3 tasks: Mask Verification, Exhaustivity Verification and Correction. All three tasks are performed by humans.  
-- Engine (Full) Similar to Phase 3 in the SAM 3 data engine, Mask Verification and Exhaustivity Verification tasks are completed by AI verifiers, and Correction is done by humans i.e human annotators in the manual annotation task start with SA-Co/SYN-Food.
+- **Human (Mask Input).** The same annotation task as “NP input” but in this setting, the human annotators starts with PL-Food, i.e., image noun-phrase pairs with mask proposals generated by SAM 3.
 
-<table><tr><td>Task</td><td>Human from NP</td><td>Human from masks</td><td>Engine - all human</td><td>Engine - full</td></tr><tr><td>Time for datamix (sec)</td><td>90</td><td>86</td><td>50</td><td>23</td></tr><tr><td>Time for positive NP (sec)</td><td>236</td><td>205</td><td>207</td><td>152</td></tr><tr><td>Time for negative NP (sec)</td><td>71</td><td>70</td><td>30</td><td>6</td></tr></table>
+- **Engine (All Human)** Similar to Phase 1 in the SAM 3 data engine, humans start with PL-Food, and sequentially perform 3 tasks: Mask Verification, Exhaustivity Verification and Correction. All three tasks are performed by humans.
 
-Table 15 Data engine efficiency - Image. AI verifiers significantly increase throughput, allowing humans to focus on challenging cases and the manual correction task. AI verifiers allow for a 5x speed up on negative phrases and a 36% speed up for positive phrases. The time for datamix is calculated based on 88.5% negatives in SA-Co/HQ, see Tab. 24 for dataset composition. Timing is calculated based on the Wiki-Food&Drink domain. Compared to captioner-based domains, fine-grained domains require more research by annotators to understand the concept, leading to much higher annotation times for negative phrases and amortized time per mask.
+- **Engine (Full)** Similar to Phase 3 in the SAM 3 data engine, Mask Verification and Exhaustivity Verification tasks are completed by AI verifiers, and Correction is done by humans i.e human annotators in the manual annotation task start with SA-Co/SYN-Food.
 
-Tab. 15 shows that a version of the SAM 3 model and AI verifiers that were never trained in this new domain double the throughput of the data engine. AI verifiers also allow verifying generated hard negative NPs at scale with close to no human-annotator involvement. As SAM 3 and AI verifiers are updated with the collected data and improve, human annotators need to manually correct fewer errors. This leads to increasingly higher throughput and the collection of more challenging data for a given amount of human annotation time.
+lcccc **Task** & **Human from NP** & **Human from masks** & **Engine - all** human & **Engine - full**\
+Time for datamix (sec) & 90 & 86 & 50 & **23**\
+Time for positive NP (sec) & 236 & 205 & 207 & **152**\
+Time for negative NP (sec) & 71 & 70 & 30 & **6**\
 
-In Tab. 23, we show that AI verifiers achieve a similar even better performance on the MV and EV tasks than human verifiers, so the quality of annotations from these four settings are similar.
+Table 12 shows that a version of the SAM 3 model and AI verifiers that were never trained in this new domain *double* the throughput of the data engine. AI verifiers also allow verifying generated hard negative NPs at scale with close to no human-annotator involvement. As SAM 3 and AI verifiers are updated with the collected data and improve, human annotators need to manually correct fewer errors. This leads to increasingly higher throughput and the collection of more challenging data for a given amount of human annotation time.
 
-### A.5 Video Data Engine Annotation Speed
+In  Table 20, we show that AI verifiers achieve a similar even better performance on the MV and EV tasks than human verifiers, so the quality of annotations from these four settings are similar.
 
-Using the same settings as described in Section A.4, we evaluate annotation speed in the video data engine by comparing Human (NP Input) and Engine (All Human) on positive video-NP pairs from SA-Co/VEval-SA-V. In contrast to the image data engine, we observe that starting with PL increases annotation time, but also improves exhaustivity by providing annotators with more visual cues and candidate masklets.
+## A.5 Video Data Engine Annotation Speed
 
-<table><tr><td>Task</td><td>Human (NP Input)</td><td>Engine (All Human) human</td></tr><tr><td>Time for positive NP (sec)</td><td>2307</td><td>3221</td></tr><tr><td>Number masklets per video-NP pair</td><td>2.52</td><td>2.76</td></tr><tr><td>Total masklets</td><td>1700</td><td>1860</td></tr></table>
+Using the same settings as described in Section A.4, we evaluate annotation speed in the video data engine by comparing Human (NP Input) and Engine (All Human) on positive video-NP pairs from SA-Co/VEval - SA-V. In contrast to the image data engine, we observe that starting with PL increases annotation time, but also improves exhaustivity by providing annotators with more visual cues and candidate masklets.
 
-Table 16 Data engine efficiency - Video. While the Engine - all human is 40% slower than Human (NP Input) annotation, it yields 9% more masklets. PL helps annotators focus on regions where masklets potentially exist, but the additional time required for human verification and correction increases the overall annotation time. This experiment was run before the final cleaning of the SA-Co/VEval data, so the number of masklets might differ from the released version.
+lcc **Task** & **Human (NP Input)** & **Engine (All Human)** human\
+Time for positive NP (sec) & 2307 & 3221\
+Number masklets per video-NP pair & 2.52 & 2.76\
+Total masklets & 1700 & 1860\
 
-### A.6 Video Training Data Ablations
+## A.6 Video Training Data Ablations
 
-We analyze how much the SAM 3 model benefits from the videos and annotations in SA-Co/VIDEO obtained through the video data engine, which are used in Stage 4 (video-level) training (described further in §C.4.1). Specifically, we train the model with a varying amount of masklets from SA-Co/VIDEO as VOS training data, and evaluate the resulting checkpoints on SA-Co/VEval under the VOS task with the $\mathcal{J}\&\mathcal{F}$ metric. The results are shown in Tab. 17, where adding masklets collected with noun phrases through the video data engine (as additional Stage 4 training data) improves the $\mathcal{J}\&\mathcal{F}$ performance on both SA-Co/VEval and public benchmarks such as DAVIS17 (Pont-Tuset et al., 2017a) and SA-V (Ravi et al., 2024).
+We analyze how much the SAM 3 model benefits from the videos and annotations in SA-Co/VIDEO obtained through the video data engine, which are used in Stage 4 (video-level) training (described further in .1). Specifically, we train the model with a varying amount of masklets from SA-Co/VIDEO as VOS training data, and evaluate the resulting checkpoints on SA-Co/VEval under the VOS task with the $\mathcal{J}\&\mathcal{F}$ metric. The results are shown in Table 17, where adding masklets collected with noun phrases through the video data engine (as additional Stage 4 training data) improves the $\mathcal{J}\&\mathcal{F}$ performance on both SA-Co/VEval and public benchmarks such as DAVIS17 \[107\] and SA-V \[115\].
 
-<table><tr><td>Stage-4 training data</td><td>SA-Co/VEval YT-1B val J&amp;F</td><td>SA-Co/VEval SA-V val J&amp;F</td><td>DAVIS17 val J&amp;F</td><td>SA-V val J&amp;F</td><td>SA-V test J&amp;F</td></tr><tr><td>using SAM 2 video data only</td><td>80.7</td><td>84.9</td><td>91.6</td><td>77.0</td><td>77.1</td></tr><tr><td>+ 25% SA-Co Train videos</td><td>80.9</td><td>85.3</td><td>91.3</td><td>75.2</td><td>76.9</td></tr><tr><td>+ 50% SA-Co Train videos</td><td>81.2</td><td>85.3</td><td>91.5</td><td>76.7</td><td>77.0</td></tr><tr><td>+ 75% SA-Co Train videos</td><td>81.4</td><td>85.9</td><td>91.7</td><td>76.5</td><td>78.5</td></tr><tr><td>+ 100% SA-Co Train videos</td><td>81.4</td><td>86.5</td><td>91.5</td><td>77.4</td><td>78.0</td></tr></table>
+# B Limitations
 
-Table 17 Scaling analysis on SA-Co/VEval under Stage 4 (video-level) training, evaluated on multiple benchmarks through the Video Object Segmentation (VOS) task under the J&F metric. Note that “SA-Co/VEval YT-1B” and “SA-Co/VEval SA-V” refer to the subset of SA-Co/VEval built upon YT-Temporal-1B videos and SA-V videos respectively, while “SA-V” referred to the VOS evaluation dataset released in Ravi et al. (2024).
+SAM 3 shows strong performance on the PCS task in images and videos but has limitations in many scenarios.
 
-## B Limitations
+SAM 3 struggles to generalize to fine-grained out-of-domain concepts (e.g., aircraft types, medical terms) in a zero-shot manner, especially in niche visual domains (e.g., thermal imagery). Concept generalization for PCS is inherently more challenging than the class-agnostic generalization to new visual domains for the PVS task, with the latter being the key that enables SAM and SAM 2 to be successfully applied zero-shot in diverse settings. Our experiments show that SAM 3 is able to quickly adapt to new concepts and visual domains when fine-tuned on small quantities of human-annotated data (Table 2). Further, we show that we can improve the performance in a new domain without any human involvement (Fig. 9), using domain-specific synthetic data generated using our data engine.
 
-SAM 3 shows strong performance on the PCS task in images and videos but has limitations in many scenarios.
+From our formulation of the PCS task, SAM 3 is constrained to simple noun phrase prompts and does not support multi-attribute queries beyond one or two attributes or longer phrases including referring expressions. We show that when combined with an MLLM, SAM 3 is able to handle more complex phrases (Section 6 and Appendix G).
 
-SAM 3 struggles to generalize to fine-grained out-of-domain concepts (e.g., aircraft types, medical terms) in a zero-shot manner, especially in niche visual domains (e.g., thermal imagery). Concept generalization for PCS is inherently more challenging than the class-agnostic generalization to new visual domains for the PVS task, with the latter being the key that enables SAM and SAM 2 to be successfully applied zero-shot in diverse settings. Our experiments show that SAM 3 is able to quickly adapt to new concepts and visual domains when fine-tuned on small quantities of human-annotated data (Tab. 2). Further, we show that we can improve the performance in a new domain without any human involvement (Fig. 9), using domain-specific synthetic data generated using our data engine.
-
-From our formulation of the PCS task, SAM 3 is constrained to simple noun phrase prompts and does not support multi-attribute queries beyond one or two attributes or longer phrases including referring expressions. We show that when combined with an MLLM, SAM 3 is able to handle more complex phrases ( $§6$ and $§G$ ).
-
-In the video domain, SAM 3 tracks every object with a SAM 2 style masklet, which means the cost of SAM 3 inference scales linearly with the number of objects being tracked. To support real-time inference (30 FPS) on videos in practical applications (e.g., a web demo), we parallelize the inference over multiple GPUs: up to 10 objects on 2 H200s, up to 28 objects on 4 H200s, and up to 64 objects on 8 H200s. Further, under the current architecture, there is no shared object-level contextual information to aid in resolving ambiguities in multi-object tracking scenarios. Future developments could address this through shared global memory across multiple objects, which would also improve inference efficiency.
+In the video domain, SAM 3 tracks every object with a SAM 2 style masklet, which means the cost of SAM 3 inference scales linearly with the number of objects being tracked. To support real-time inference (30 FPS) on videos in practical applications (e.g., a web demo), we parallelize the inference over multiple GPUs: up to 10 objects on 2 H200s, up to 28 objects on 4 H200s, and up to 64 objects on 8 H200s. Further, under the current architecture, there is no shared object-level contextual information to aid in resolving ambiguities in multi-object tracking scenarios. Future developments could address this through shared global memory across multiple objects, which would also improve inference efficiency.
 
 Supporting concept-level interactivity for PCS, alongside instance-level interactivity for PVS, poses several challenges. To support instance-level modifications without affecting all other instances of the concept, we enforce a hard “mode-switch” within the model from concept to instance mode. Future work could include more seamlessly interleaving concept and instance prompts.
 
-## C Model Details
+# C Model Details
 
-### C.1 Model Architecture
+## C.1 Model Architecture
 
-Our architecture is broadly based on the SAM series (Ravi et al., 2024; Kirillov et al., 2023) and DETR (Carion et al., 2020) and uses a (dual) encoder-decoder transformer architecture, see Fig. 10 for an overview. SAM 3 is a generalization of SAM 2, supporting the new Promptable Concept Segmentation (PCS) task as well as the Promptable Visual Segmentation (PVS) task (Ravi et al., 2024). The design supports multimodal prompts (e.g., text, boxes, points) and interactivity, in images and videos.
+Our architecture is broadly based on the SAM series \[115, 60\] and DETR \[14\] and uses a (dual) encoder-decoder transformer architecture, see Figure 10 for an overview. SAM 3 is a generalization of SAM 2, supporting the new Promptable Concept Segmentation(PCS) task as well as the Promptable Visual Segmentation(PVS) task \[115\]. The design supports *multimodal prompts* (e.g., text, boxes, points) and *interactivity*, in images and videos.
 
-SAM 3 has $\sim 850\mathrm{M}$ parameters, distributed as follows: $\sim 450\mathrm{M}$ and $\sim 300\mathrm{M}$ for the vision and text encoders (Bolya et al., 2025), and $\sim 100\mathrm{M}$ for the detector and tracker components. We next discuss the detector architecture for images followed by the tracker components built on top of it for video.
+SAM 3 has $\sim$850M parameters, distributed as follows: $\sim$450M and $\sim$300M for the vision and text encoders \[11\], and $\sim$100M for the detector and tracker components. We next discuss the detector architecture for images followed by the tracker components built on top of it for video.
 
-![](images/d80ed97cd9ab901bd85e7fbd0492d79a1359d93b0651467a1b9582465278a2bf.webp)  
-Figure 10 SAM 3 architecture. New components are in yellow, SAM 2 (Ravi et al., 2024) in blue and PE (Bolya et al., 2025) in cyan.
+![](images/13a303222d4c62fcf086786687e6b110fdd4832cfc9028df548a1046298e579b.webp)
 
-### C.2 Image Implementation Details
+Figure 10: SAM 3 architecture. New components are in yellow, SAM 2 [115] in blue and PE [11] in cyan.
+
+## C.2 Image Implementation Details
 
 The image detector is an encoder-decoder transformer architecture. We describe its details in this section.
 
-Image and Text Encoders. The image and text encoders are Transformers (Vaswani et al., 2017) trained using constrastive vision language training using 5.4 billion image-text pairs following Perception Encoder (PE) (Bolya et al., 2025), see §C.4.1 for training details. As in SAM 2, the vision encoder uses windowed attention (Ryali et al., 2023; Li et al., 2022d) and global attention in only a small subset of layers (4 out of 32), where an image of 1008 pixels is divided into $3 \times 3$ non-overlapping windows of 336 pixels each. The vision encoder uses RoPE (Su et al., 2021; Heo et al., 2024) in each layer and windowed absolute positional embeddings as in Bolya et al. (2024). The text encoder is causal, with a maximum context length of 32.
+**Image and Text Encoders.** The image and text encoders are Transformers \[130\] trained using constrastive vision language training using 5.4 billion image-text pairs following Perception Encoder (PE) \[11\], see .1 for training details. As in SAM 2, the vision encoder uses windowed attention \[121, 73\] and global attention in only a small subset of layers (4 out of 32), where an image of 1008 pixels is divided into 3$\times$3 non-overlapping windows of 336 pixels each. The vision encoder uses RoPE \[126, 41\] in each layer and windowed absolute positional embeddings as in \[10\]. The text encoder is causal, with a maximum context length of 32.
 
-As in Ravi et al. (2024), we use a streaming approach, ingesting new frames as they become available. We run the PE backbone only once per frame for the entire interaction, which can span multiple forward/backward propagation steps through a video. The backbone provides unconditioned tokens (features/embeddings) representing each frame to the dual-encoder consisting of the fusion encoder described below and memory attention for video.
+As in \[115\], we use a streaming approach, ingesting new frames as they become available. We run the PE backbone only *once* per frame for the entire interaction, which can span multiple forward/backward propagation steps through a video. The backbone provides unconditioned tokens (features/embeddings) representing each frame to the dual-encoder consisting of the fusion encoder described below and memory attention for video.
 
-Geometry and Exemplar Encoder. The geometry and exemplar encoder is primarily used to encode image exemplars (if present) for the PCS task. It is additionally used to encode visual prompts for the PVS task on images as an auxiliary functionality that is primarily used to include pre-training data for the PVS task in stages-2,-3 of training (see §C.4.1), to enable a more modular training approach.
+**Geometry and Exemplar Encoder.** The geometry and exemplar encoder is *primarily* used to encode image *exemplars* (if present) for the PCS task. It is additionally used to encode *visual prompts* for the PVS task on images as an *auxiliary* functionality that is primarily used to include pre-training data for the PVS task in stages-2,-3 of training (see .1), to enable a more modular training approach.
 
 Each individual image exemplar is encoded using positional embedding, label embedding (positive or negative) and ROI-pooled visual features that are concatenated (comprising “exemplar tokens”) and processed by a small transformer. Visual prompts (points, boxes) for auxiliary training are encoded in a similar manner, comprising “geometry tokens”. It is possible for neither “geometry tokens” nor “exemplar tokens” to be present (e.g. when only a text prompt is used). The geometry or exemplar tokens attend to each other via self-attention and also cross-attend to the frame-embeddings of the corresponding (unconditioned) frame from the image encoder.
 
-Fusion Encoder. The text and geometry/exemplar tokens together constitute the prompt tokens. The fusion encoder accepts the unconditioned frame-embeddings and conditions on prompt tokens using a stack of 6 transformer blocks with self- and cross-attention (to prompt tokens) layers followed by an MLP. We use vanilla self-attention operations. The output of the fusion encoder are the conditioned frame-embeddings.
+**Fusion Encoder.** The text and geometry/exemplar tokens together constitute the *prompt tokens*. The fusion encoder accepts the unconditioned frame-embeddings and conditions on prompt tokens using a stack of 6 transformer blocks with self- and cross-attention (to prompt tokens) layers followed by an MLP. We use vanilla self-attention operations. The output of the fusion encoder are the *conditioned* frame-embeddings.
 
-Decoder. The decoder architecture follows Carion et al. (2020); Kamath et al. (2021) as a starting point and is a stack of 6 transformer blocks. Q learned object queries (not to be confused with prompts) self-attend to each other and cross attend to the prompts tokens (made up of text and geometry/exemplar tokens) and conditioned frame-embeddings, followed by an MLP. We use box-to-pixel relative position bias (Lin et al., 2023) in the cross-attention layers attending to the conditioned frame-embeddings.
+**Decoder.** The decoder architecture follows \[14, 53\] as a starting point and is a stack of 6 transformer blocks. $Q$ learned *object queries* (not to be confused with *prompts*) self-attend to each other and cross attend to the prompts tokens (made up of text and geometry/exemplar tokens) and conditioned frame-embeddings, followed by an MLP. We use box-to-pixel relative position bias \[77\] in the cross-attention layers attending to the conditioned frame-embeddings.
 
-Following standard practice in stronger DETR variants, we use iterative box refinement (Zhu et al., 2020), look-forward-twice (Zhang et al., 2022a) and hybrid matching (Jia et al., 2022) and Divide-And-Conquer (DAC) DETR (Hu et al., 2023). By default, we use Q = 200 object queries. Bounding boxes and scores are predicted using dedicated MLPs and accept the object queries as input.
+Following standard practice in stronger DETR variants, we use iterative box refinement \[171\], look-forward-twice \[160\] and hybrid matching \[48\] and Divide-And-Conquer (DAC) DETR \[46\]. By default, we use $Q=200$ object queries. Bounding boxes and scores are predicted using dedicated MLPs and accept the object queries as input.
 
-Presence Head. Classifying each object in isolation is often difficult, due to insufficient information, and may require contextual information from the rest of the image. Forcing each object query to acquire such global awareness is however detrimental, and can conflict with the localization objectives that are by nature very local. To address this, we propose decomposing the classification problem into two complementary components: a global-level classification that determines object presence within the entire image, and a local-level localization that functions as foreground-background segmentation while preventing duplicate detections. Formally, we add the following structure: instead of predicting $p(\text{query}_i \text{ matches NP})$ directly, we break it down as
+**Presence Head.** Classifying each object in isolation is often difficult, due to insufficient information, and may require contextual information from the rest of the image. Forcing each object query to acquire such global awareness is however detrimental, and can conflict with the localization objectives that are by nature very local. To address this, we propose decomposing the classification problem into two complementary components: a global-level classification that determines object presence within the entire image, and a local-level localization that functions as foreground-background segmentation while preventing duplicate detections. Formally, we add the following structure: instead of predicting $p(\text{query}_i\text{ matches NP})$ directly, we break it down as $$p(\text{query}_i \text{ matches NP}) =  
+p(\text{query}_i \text{ matches NP}\mid \text{NP appears in image}) \cdot p(\text{NP appears in image}).$$
 
-$$
-p (\mathrm{query} _ {i} \mathrm{matchesNP}) = p (\mathrm{query} _ {i} \mathrm{matchesNP|NPappearsinimage}) \cdot p (\mathrm{NPappearsinimage}).
-$$
+To compute $p(\text{NP appears in image})$, we use a *presence token*, which is added to our decoder and then fed through an MLP classification head. Crucially, the presence score is shared by all object queries. The per-query classification loss is kept as usual, but to account for the decomposition, we only compute it when the NP is present in the image (see for ablations on supervision strategy). The same decomposition is applied to the semantic segmentation head, where we reuse the same presence score, and train the binary mask head only on the positive examples.
 
-To compute $p(\mathrm{NP}$ appears in image), we use a presence token, which is added to our decoder and then fed through an MLP classification head. Crucially, the presence score is shared by all object queries. The per-query classification loss is kept as usual, but to account for the decomposition, we only compute it when the NP is present in the image (see §A.1 for ablations on supervision strategy). The same decomposition is applied to the semantic segmentation head, where we reuse the same presence score, and train the binary mask head only on the positive examples.
+Besides being more robust to false positives, decomposing the prediction in this manner is also more *flexible*, e.g. in typical counting tasks, we already know the NP is present in the image and instead want to know how many instances are present - in this case we can simply set $p(\text{NP is present in frame})=1$. The presence token is concatenated with the object queries in all operations, but is excluded from DAC.
 
-Besides being more robust to false positives, decomposing the prediction in this manner is also more flexible, e.g. in typical counting tasks, we already know the NP is present in the image and instead want to know how many instances are present - in this case we can simply set $p(\text{NP is present in frame}) = 1$. The presence token is concatenated with the object queries in all operations, but is excluded from DAC.
+We also learn 4 *geometric* queries. Their function is similar to the 4 geometric queries in SAM 1 and 2 (where they were called “output tokens”) and are used to perform the PVS on individual image or video frames during the stags-2,-3 of training, see .1. The prompts are provided by the “geometry tokens” in the form of visual prompts. The presence score is set to 1 when performing the PVS task on a single frame, as the target is *known* to be present in the frame.
 
-We also learn 4 geometric queries. Their function is similar to the 4 geometric queries in SAM 1 and 2 (where they were called “output tokens”) and are used to perform the PVS on individual image or video frames during the stags-2,-3 of training, see §C.4.1. The prompts are provided by the “geometry tokens” in the form of visual prompts. The presence score is set to 1 when performing the PVS task on a single frame, as the target is known to be present in the frame.
+**Segmentation Head.** The segmentation head is adapted from MaskFormer \[18\]. Semantic segmentation and instance segmentation share the same segmentation head. The *conditioned* features from the fusion encoder are used to produce semantic segmentation masks, while instance segmentation additionally uses the decoder’s output object queries. “Multi-scale” features are provided to the segmentation head using SimpleFPN \[73\], since the vision encoder is a (single-scale) ViT.
 
-Segmentation Head. The segmentation head is adapted from MaskFormer (Cheng et al., 2021). Semantic segmentation and instance segmentation share the same segmentation head. The conditioned features from the fusion encoder are used to produce semantic segmentation masks, while instance segmentation additionally uses the decoder's output object queries. "Multi-scale" features are provided to the segmentation head using SimpleFPN (Li et al., 2022d), since the vision encoder is a (single-scale) ViT.
+**Handling Ambiguity.** Experimentally, if we train a SAM 3 model without handling ambiguities as described in §2 in any way, we observe that the model tends to predict several valid but conflicting interpretations of the phrase. This is expected; if in our training dataset a given phrase has two distinct interpretations, and roughly half the data is annotated assuming the first one, while the other half follows the second one, then the solution that minimizes the training loss is to output both interpretations with 50% confidence. However, this behavior is undesirable for end-users, because it produces conflicting, sometimes overlapping masks.
 
-Handling Ambiguity. Experimentally, if we train a SAM 3 model without handling ambiguities as described in §2 in any way, we observe that the model tends to predict several valid but conflicting interpretations of the phrase. This is expected; if in our training dataset a given phrase has two distinct interpretations, and roughly half the data is annotated assuming the first one, while the other half follows the second one, then the solution that minimizes the training loss is to output both interpretations with 50% confidence. However, this behavior is undesirable for end-users, because it produces conflicting, sometimes overlapping masks.
+To address this issue, we add an ambiguity head to our model. Similar to SAM 1 and 2, this head is a mixture of experts, where we train in parallel $K$ experts, and only supervise the expert that gets the lowest loss (winner-takes-all). We find that $K = 2$ performs the best and that it is more difficult to train $K > 3$ experts due to mode collapse. For a mixture of $K$ experts, each producing an output $y_k$ with loss $\mathcal{L}_k$, the mixture loss is a weighted average:
 
-To address this issue, we add an ambiguity head to our model. Similar to SAM 1 and 2, this head is a mixture of experts, where we train in parallel K experts, and only supervise the expert that gets the lowest loss (winner-takes-all). We find that K = 2 performs the best and that it is more difficult to train K > 3 experts due to mode collapse.
-
-For a mixture of K experts, each producing an output $y_{k}$ with loss $L_{k}$, the mixture loss is a weighted average:
-
-$$
-\mathrm{Loss:} \quad \mathcal {L} _ {\mathrm{MoE}} = \sum_ {k = 1} ^ {K} p _ {k} \mathcal {L} _ {k} \qquad \mathrm{Gradient:} \quad \frac {\partial \mathcal {L} _ {\mathrm{MoE}}}{\partial \theta_ {j}} = p _ {j} \frac {\partial \mathcal {L} _ {j}}{\partial \theta_ {j}}.
-$$
+$$\begin{aligned}
+    \text{Loss:} \quad 
+    & \mathcal{L}_{\text{MoE}} = \sum_{k=1}^K p_k \, \mathcal{L}_k
+    & \quad\quad
+    \text{Gradient:} \quad 
+    & \frac{\partial \mathcal{L}_{\text{MoE}}}{\partial \theta_j} 
+    = p_j \, \frac{\partial \mathcal{L}_j}{\partial \theta_j}.
+\end{aligned}$$
 
 In our winner-takes-all variant, only the expert with the lowest loss receives gradient:
 
-$$
-\text { Loss: } \quad k ^ {\star} = \arg \min _ {k} \mathcal {L} _ {k}, \qquad \mathcal {L} _ {\mathrm{WTA}} = \mathcal {L} _ {k ^ {\star}}
-$$
+$$\begin{aligned}
+    \text{Loss:} \quad 
+    & k^\star = \arg\min_{k} \, \mathcal{L}_k, \qquad 
+    \mathcal{L}_{\text{WTA}} = \mathcal{L}_{k^\star} \\[0.5em]
+    \text{Gradient:} \quad 
+    & \frac{\partial \mathcal{L}_{\text{WTA}}}{\partial \theta_j} =
+    \begin{cases}
+        \displaystyle \frac{\partial \mathcal{L}_{k^\star}}{\partial \theta_j}, & \text{if } j = k^\star, \\[1em]
+        0, & \text{otherwise}.
+    \end{cases}
+\end{aligned}$$
 
-$$
-\text { Gradient: } \quad \frac {\partial \mathcal {L} _ {\mathrm{WTA}}}{\partial \theta_ {j}} = \left\{ \begin{array}{l l} \frac {\partial \mathcal {L} _ {k ^ {\star}}}{\partial \theta_ {j}}, & \text { if   } j = k ^ {\star}, \\ 0, & \text { otherwise }. \end{array} \right.
-$$
+Backpropagating the loss only through the expert which received the minimal loss allows each expert to specialize to one kind of interpretation. This behavior is illustrated in Figure 11.
 
-Backpropagating the loss only through the expert which received the minimal loss allows each expert to specialize to one kind of interpretation. This behavior is illustrated in Fig. 11.
+![](images/09c76b24e8c7e1c507e4316c15f74ba3a6c804e20e4a83755073d71c1ec8b4ae.webp)
 
-![](images/af8d55103fba22734e4032a9faa69146f8ac793eab1ebc1a3314f74d50ebf699.webp)  
-(a) Original image
+Figure 11a: Original image
 
-![](images/ca5e11deb208249b006238156e19f9af39c94279ccfbcb618b0de26d36887084.webp)  
-(b) Prediction by Expert 1
+![](images/eac0dee970abf7a5d4ae951f19fe5ea31be7a1c63e73edcb0fc45c65879f2674.webp)
 
-![](images/0d891db3904f00a1555d554511ba2c465c07c97b4c6695f067c09d2e3f56391e.webp)  
-(c) Prediction by Expert 2  
-Figure 11 Two interpretations of the noun phrase “large circular shape” learned by two Experts (SA-1B image).
+Figure 11b: Prediction by Expert 1
 
-While this strategy allows experts to specialize, it does not explicitly select which expert should be used at inference time. To resolve this, we train a classification head that predicts the expert that has the highest probability of being correct. The classification head is trained in a supervised fashion with a cross entropy loss, by predicting which expert obtained the minimal loss during training. The Ambiguity head adjusts only the classification logits, leaving masks, boxes, and presence scores unchanged. We train it on top of a frozen SAM 3 model.
+![](images/209153a760bdf2dbc8fd2afb5b1403191209bd7d877ebfd6fdf18629ee6229cf.webp)
 
-Finally, to detect overlapping instances, we compute the Intersection-over-Minimum (IoM) between masks. IoM is more effective than Intersection-over-Union (IoU) for identifying nested instances. With the ambiguity head, we obtain a 15% reduction in overlapping instances.
+Figure 11c: Prediction by Expert 2
 
-### C.3 Video Implementation Details
+<figcaption>Figure 11: Two interpretations of the noun phrase “large circular shape” learned by two Experts (SA-1B image).</figcaption>
+</figure>
 
-The tracker architecture follows Ravi et al. (2024), which we briefly describe for convenience followed by a discussion of the disambiguation strategies we introduce.
+While this strategy allows experts to specialize, it does not explicitly select which expert should be used at inference time. To resolve this, we train a classification head that predicts the expert that has the highest probability of being correct. The classification head is trained in a supervised fashion with a cross entropy loss, by predicting which expert obtained the minimal loss during training. The Ambiguity head adjusts only the classification logits, leaving masks, boxes, and presence scores unchanged. We train it on top of a frozen SAM 3 model.
 
-Tracker. The image encoder is the shared PE (Bolya et al., 2025) with the detector and provides unconditioned tokens to the memory attention using a separate neck. The memory attention receives these unconditioned PE tokens stacks self- and cross-attention layers that condition the current frame's tokens on spatial memories and corresponding object pointers in the memory bank. Memories are encoded by fusing a frame's mask prediction with the unconditioned PE tokens from the image encoder and placed in the memory bank.
+Finally, to detect overlapping instances, we compute the Intersection-over-Minimum (IoM) between masks. IoM is more effective than Intersection-over-Union (IoU) for identifying nested instances. With the ambiguity head, we obtain a *15% reduction* in overlapping instances.
 
-As in Ravi et al. (2024), the decoder includes an occlusion head to indicate the likelihood of the object of interest being visible in the current frame. During inference, the occlusion score may also be used to select frames to place in the memory bank adaptively.
+## C.3 Video Implementation Details
+
+The tracker architecture follows \[115\], which we briefly describe for convenience followed by a discussion of the disambiguation strategies we introduce.
+
+**Tracker.** The image encoder is the *shared* PE \[11\] with the detector and provides unconditioned tokens to the memory attention using a *separate* neck. The memory attention receives these unconditioned PE tokens stacks self- and cross- attention layers that condition the current frame’s tokens on spatial memories and corresponding object pointers in the memory bank. Memories are encoded by fusing a frame’s mask prediction with the unconditioned PE tokens from the image encoder and placed in the memory bank.
+
+As in \[115\], the decoder includes an occlusion head to indicate the likelihood of the object of interest being visible in the current frame. During inference, the occlusion score may also be used to select frames to place in the memory bank adaptively.
 
 SAM introduced the ability to output multiple valid masks when faced with ambiguity about the object being segmented in an image. For example, when a person clicks on the tire of a bike, the model can interpret this click as referring to only the tire or the entire bike and output multiple predictions. In videos, this ambiguity can extend across video frames. For example, if in one frame only the tire is visible, a click on the tire might relate to just the tire, or as more of the bike becomes visible in subsequent frames, this click could have been intended for the entire bike. To handle this ambiguity, SAM 2 predicts multiple masks at each step of the video. If further prompts do not resolve the ambiguity, the model selects the mask with the highest predicted IoU for the current frame for further propagation in the video although other strategies are possible.
 
-Disambiguation Strategy. As outlined in §3, tracking in videos can suffer from ambiguities in mask propagation, false predictions from the detector, or limitations of IoU-based matching in crowded scenes with highly overlapping objects. In this section, we present the details of the temporal disambiguation strategies used to address these challenges. We begin by introducing the notation used throughout this section.
+**Disambiguation Strategy.** As outlined in Section 3, tracking in videos can suffer from ambiguities in mask propagation, false predictions from the detector, or limitations of IoU-based matching in crowded scenes with highly overlapping objects. In this section, we present the details of the temporal disambiguation strategies used to address these challenges. We begin by introducing the notation used throughout this section.
 
-Let $\mathcal{D}_{\tau}$ and $\hat{\mathcal{M}}_{\tau}$ denote the set of detector outputs and the set of tracker's predicted masks on frame $\tau$ respectively. We define a frame-wise matching function $\Delta_i(\tau)$ for a masklet $i$ on frame $\tau$ as
+Let $\mathcal{D}_\tau$ and $\mathcal{\hat{M}}_\tau$ denote the set of detector outputs and the set of tracker’s predicted masks on frame $\tau$ respectively. We define a frame-wise matching function $\Delta_i(\tau)$ for a masklet $i$ on frame $\tau$ as $$\Delta_i(\tau) =
+\begin{cases} 
+    +1, & \text{if } \exists~d \in \mathcal{D}_\tau \text{ s.t. } \mathrm{IoU}(d, \mathcal{\hat{M}}^i_\tau) > \mathrm{iou\_threshold} \\
+    
+    
+    -1, & \text{otherwise},
+\end{cases}$$ where $\mathcal{\hat{M}}^i_\tau$ is the predicted output mask of object $i$ on frame $\tau$. In addition, we define a Masklet Detection Score (MDS) over an interval $[t,t']$ as $S_i(t, t') = \sum_{\tau=t}^{t'} \Delta_i(\tau).$ This score measures how a masklet is consistently matched to a detection within a temporal window. The first frame in which object $i$ appears is denoted $t_\text{first}^i$.
 
-$$
-\Delta_ {i} (\tau) = \left\{ \begin{array}{l l} + 1, & \text { if } \exists d \in \mathcal {D} _ {\tau} \text { s.t. } \operatorname{IoU} (d, \hat {\mathcal {M}} _ {\tau} ^ {i}) > \operatorname {i o u \_ t h r e s h o l d} \\ - 1, & \text { otherwise }, \end{array} \right.
-$$
+**Track Confirmation Delay.** To reduce spurious and duplicate masklets, we delay the output of the model slightly. Specifically, the output at frame $\tau$ is shown only after observing frame $\tau+T$. This delay provides temporal context for validating candidate masklets before outputting their masks. By default, we use $T=15$ which achieves good accuracy at a slight delay cost of around half a second for $30$ frames per second videos. During the delay, we apply the following two criteria to remove *unconfirmed* or *duplicate* masklets as follows.
 
-where $\hat{M}_{\tau}^{i}$ is the predicted output mask of object i on frame $\tau$. In addition, we define a Masklet Detection Score (MDS) over an interval $[t,t']$ as $S_{i}(t,t')=\sum_{\tau=t}^{t'}\Delta_{i}(\tau)$. This score measures how a masklet is consistently matched to a detection within a temporal window. The first frame in which object i appears is denoted $t_{first}^{i}$.
+**Removal of Unconfirmed Masklets.** A candidate masklet is considered unconfirmed within the confirmation window $[t, t+T]$ if their MDS is below a threshold, $S_i(t, t+T) < V$, and the masklet first appears within the window $t_\text{first}^i \geq t$. If both conditions are satisfied within the confirmation delay, we remove the masklet from the tracker’s state. We choose $V=0$, requiring that the masklet has to be matched to a detection for at least half of the frames within the confirmation delay period to be confirmed. This strategy helps reject some false positive detections and not track them.
 
-Track Confirmation Delay. To reduce spurious and duplicate masklets, we delay the output of the model slightly. Specifically, the output at frame $\tau$ is shown only after observing frame $\tau + T$. This delay provides temporal context for validating candidate masklets before outputting their masks. By default, we use T = 15 which achieves good accuracy at a slight delay cost of around half a second for 30 frames per second videos. During the delay, we apply the following two criteria to remove unconfirmed or duplicate masklets as follows.
+**Removal of Duplicate Masklets.** If the tracker temporarily fails to predict a mask for an object in some frames, but the detector continues to detect the object during those frames, this can lead to the creation of a new masklet for the same object. As a result, two masklets may end up tracking the same object: the original (older) masklet, and a new masklet that is initiated during the period when the tracker missed the object. To resolve this issue, during the confirmation delay period, if two masklets consistently overlap with the same detection, we remove the one that started later. Specifically, two masklets $i$, $j$ are considered duplicates on frame $\tau$ if there exists a detection $d \in \mathcal{D}_\tau$ such that IoU$(\mathcal{\hat{M}}_\tau^i, d) \geq \mathrm{iou\_threshold}$ and $\mathrm{IoU}(\mathcal{\hat{M}}_\tau^j, d) \geq \mathrm{iou\_threshold}$. If the two masklets $i$ and $j$ are found to be duplicates for at least $\lceil T/2 \rceil$ frames, we remove the one with the latest first appearance $t_\text{first}$ only if it first appeared within the confirmation window $[t,t+T]$. Empirically, we find that using $\mathrm{iou\_threshold}=0.1$ gives the best results.
 
-Removal of Unconfirmed Masklets. A candidate masklet is considered unconfirmed within the confirmation window $[t, t + T]$ if their MDS is below a threshold, $S_{i}(t, t + T) < V$, and the masklet first appears within the window $t_{first}^{i} \geq t$. If both conditions are satisfied within the confirmation delay, we remove the masklet from the tracker's state. We choose V = 0, requiring that the masklet has to be matched to a detection for at least half of the frames within the confirmation delay period to be confirmed. This strategy helps reject some false positive detections and not track them.
+**Masklet Suppression.** For confirmed masklets that were not removed during the confirmation delay, we apply an additional suppression step: if a masklet’s MDS over its entire lifetime falls below zero at any frame $\tau$ (i.e. $S_i(t_\text{first}^i, \tau) < 0$), we suppress its output by zeroing out its mask. However, we retain the masklet in the tracker’s state, allowing for the possibility that the object may be confirmed in future frames. This strategy primarily addresses ambiguous detections, such as objects entering the scene near the boundary. For example, if only a person’s hands are visible as they enter the frame, the detector may be unable to determine whether the object matches the text prompt (e.g., impossible to distinguish between a man and a woman). In such cases, if the detector subsequently fails to detect the object after it fully enters the scene, the masklet suppression criterion ensures that these masklets are suppressed, unless they are consistently matched with new detections.
 
-Removal of Duplicate Masklets. If the tracker temporarily fails to predict a mask for an object in some frames, but the detector continues to detect the object during those frames, this can lead to the creation of a new masklet for the same object. As a result, two masklets may end up tracking the same object: the original (older) masklet, and a new masklet that is initiated during the period when the tracker missed the object. To resolve this issue, during the confirmation delay period, if two masklets consistently overlap with the same detection, we remove the one that started later. Specifically, two masklets $i$, $j$ are considered duplicates on frame $\tau$ if there exists a detection $d \in \mathcal{D}_{\tau}$ such that $\mathrm{IoU}(\hat{\mathcal{M}}_{\tau}^{i}, d) \geq \mathrm{iou\_threshold}$ and $\mathrm{IoU}(\hat{\mathcal{M}}_{\tau}^{j}, d) \geq \mathrm{iou\_threshold}$. If the two masklets $i$ and $j$ are found to be duplicates for at least $[T/2]$ frames, we remove the one with the latest first appearance $t_{\mathrm{first}}$ only if it first appeared within the confirmation window $[t, t + T]$. Empirically, we find that using iou\_threshold = 0.1 gives the best results.
+**Periodic Re-Prompting.** In challenging scenarios involving occlusions or visually similar distractor objects, the tracker may lose track of the target object. To address such tracking failures, we periodically re-prompt the tracker using the latest detection outputs. Specifically, on every $N$-th frame $\tau$, we compare each detection $d\in \mathcal{D}_\tau$ with the tracker’s current predictions $\mathcal{\hat{M}}_\tau$. If a detection $d$ has a high overlap with the tracker’s prediction (i.e., $\mathrm{IoU}(d, \mathcal{\hat{M}}_\tau^i) \geq 0.8$) and both the detection score and the masklet prediction score exceed a confidence threshold of 0.8, we re-initialize the tracker for that object using the detection output mask. We observed that re-prompting is most effective on frames where objects are not occluded and are fully visible, which motivates our choice of high confidence thresholds. In our experiments, we set $N=16$ by default. This periodic re-prompting helps the tracker recover from temporary failures and maintain accurate object tracking throughout the video.
 
-Masklet Suppression. For confirmed masklets that were not removed during the confirmation delay, we apply an additional suppression step: if a masklet's MDS over its entire lifetime falls below zero at any frame $\tau$ (i.e. $S_{i}(t_{\mathrm{first}}^{i},\tau) < 0$ ), we suppress its output by zeroing out its mask. However, we retain the masklet in the tracker's state, allowing for the possibility that the object may be confirmed in future frames. This strategy primarily addresses ambiguous detections, such as objects entering the scene near the boundary. For example, if only a person's hands are visible as they enter the frame, the detector may be unable to determine whether the object matches the text prompt (e.g., impossible to distinguish between a man and a woman). In such cases, if the detector subsequently fails to detect the object after it fully enters the scene, the masklet suppression criterion ensures that these masklets are suppressed, unless they are consistently matched with new detections.
+**Detection-Guided Re-Prompting.** In cases where the tracker’s predictions may drift and its predicted masks become leaky, we employ the detectors’ outputs. For each frame $\tau$, we compare every detection $d \in \mathcal{D}_\tau$ with the tracker’s current predictions $\mathcal{\hat{M}}_\tau$. If the highest-matching detection $d$ has a low bounding box $\mathrm{IoU}$ (i.e., $\mathrm{IoU}_{\mathrm{bbox}}(d, \mathcal{\hat{M}}_\tau^i) < 0.85$) with the corresponding tracker prediction $\mathcal{\hat{M}}_\tau^i$, we recondition the tracker for that object using the latest detector output. This approach ensures that the tracker remains synchronized with reliable detection results.
 
-Periodic Re-Prompting. In challenging scenarios involving occlusions or visually similar distractor objects, the tracker may lose track of the target object. To address such tracking failures, we periodically re-prompt the tracker using the latest detection outputs. Specifically, on every N-th frame $\tau$, we compare each detection $d \in D_{\tau}$ with the tracker's current predictions $\hat{M}_{\tau}$. If a detection d has a high overlap with the tracker's prediction (i.e., $\mathrm{IoU}(d, \hat{\mathcal{M}}_{\tau}^{i}) \geq 0.8$ ) and both the detection score and the masklet prediction score exceed a confidence threshold of 0.8, we re-initialize the tracker for that object using the detection output mask. We observed that re-prompting is most effective on frames where objects are not occluded and are fully visible, which motivates our choice of high confidence thresholds. In our experiments, we set N = 16 by default. This periodic re-prompting helps the tracker recover from temporary failures and maintain accurate object tracking throughout the video.
+The impact of these strategies is ablated in Table 36, and they show quantitative improvements across our evaluation sets.
 
-Detection-Guided Re-Prompting. In cases where the tracker's predictions may drift and its predicted masks become leaky, we employ the detectors' outputs. For each frame $\tau$, we compare every detection $d \in \mathcal{D}_{\tau}$ with the tracker's current predictions $\hat{\mathcal{M}}_{\tau}$. If the highest-matching detection $d$ has a low bounding box IoU (i.e., $\mathrm{IoU}_{\mathrm{bbox}}(d, \hat{\mathcal{M}}_{\tau}^{i}) < 0.85$ ) with the corresponding tracker prediction $\hat{\mathcal{M}}_{\tau}^{i}$, we recondition the tracker for that object using the latest detector output. This approach ensures that the tracker remains synchronized with reliable detection results.
+## C.4 Model Training
 
-The impact of these strategies is ablated in Tab. 39, and they show quantitative improvements across our
+### C.4.1 Training Stages
 
-evaluation sets.
+SAM 3 is trained in 4 stages, with each stage introducing new capabilities or refining existing capabilities. Table 18 lists the data used in each stage.
 
-### C.4 Model Training
+**Stage 1.** Perception Encoder (PE) pre-training \[11\], which pre-trains the image and text encoders with 5.4 billion image-text pairs. In addition to broad concept coverage, this stage is key for robustness (see ). Since the vision encoder has to support multiple tasks (while also not being too large) we opt for an “L$+$” size; The vision and text encoders are transformers with 450M and 300M parameters respectively. We largely follow \[11\], but do not use distillation and do not perform video fine-tuning in this stage.
 
-#### C.4.1 Training Stages
+**Stage 2.** This stage is for detector pre-training and trains the (image-level) detector as well as the vision and text encoders with large-scale image segmentation data (including video frames as images). This stage uses both pseudo-labelled and human-annotated data, see Table 18. The main goal of this stage is broad concept coverage of (image, noun phrase, masks) tuples. At the end of this stage, the model is able to do open-vocabulary object detection, instance and semantic segmentation across many domains fairly well.
 
-SAM 3 is trained in 4 stages, with each stage introducing new capabilities or refining existing capabilities. Tab. 18 lists the data used in each stage.
+An additional goal of this stage is to prepare the base model for tasks in subsequent stages. To prepare for the PCS task, (image, noun phrase) pairs are randomly ($p=0.2$) converted into visual queries (i.e. noun phrase is dropped) or augmented with input bounding boxes ($p=0.2$).
 
-Stage 1. Perception Encoder (PE) pre-training (Bolya et al., 2025), which pre-trains the image and text encoders with 5.4 billion image-text pairs. In addition to broad concept coverage, this stage is key for robustness (see §A.1). Since the vision encoder has to support multiple tasks (while also not being too large) we opt for an “L+” size; The vision and text encoders are transformers with 450M and 300M parameters respectively. We largely follow Bolya et al. (2025), but do not use distillation and do not perform video fine-tuning in this stage.
+Besides training for the PCS task, in this stage, the model is also pre-trained on the *visually prompted* PVS task. This is done by adding 4 decoder queries specific to this task following the design of SAM 1& 2. Training data includes images (e.g., SA-1B) and videos frames (e.g, SA-V), see Table 18; the number of interactivity steps is restricted to 4 for efficiency. We largely follow the settings from \[115\], but use the Align loss \[12\] in lieu of the IoU prediction loss, co-opting the classification head for object queries for this task.
 
-Stage 2. This stage is for detector pre-training and trains the (image-level) detector as well as the vision and text encoders with large-scale image segmentation data (including video frames as images). This stage uses both pseudo-labelled and human-annotated data, see Tab. 18. The main goal of this stage is broad concept coverage of (image, noun phrase, masks) tuples. At the end of this stage, the model is able to do open-vocabulary object detection, instance and semantic segmentation across many domains fairly well.
+We train for $\sim$95k iterations with a batch size of 896 with 5k warm up and cooldown steps using AdamW \[85\]. We apply layer-wise learning rate decay \[20\] of 0.9 to the vision encoder. We use a reciprocal square-root schedule \[159\] and weight decay of 0.1. We use an initial learning rate of 5$e$-4, 1$e$-4 for vision and text encoder and 1$e$-3 for all other components. For boxes, we use $L_1$ and gIoU losses with weights of 5 and 2. Classification loss uses a weight of 100 and focal and dice losses use weights of 200 and 10 respectively. The encoder and decoder use a dropout of 0.1.
 
-An additional goal of this stage is to prepare the base model for tasks in subsequent stages. To prepare for the PCS task, (image, noun phrase) pairs are randomly $p = 0.2$ converted into visual queries (i.e. noun phrase is dropped) or augmented with input bounding boxes $p = 0.2$.
+**Stage 3.** This stage further trains the model with the highest-quality human annotated image segmentation data, expands the interactivity capabilities and introduces post-training to improve detection performance.
 
-Besides training for the PCS task, in this stage, the model is also pre-trained on the visually prompted PVS task. This is done by adding 4 decoder queries specific to this task following the design of SAM 1 & 2. Training data includes images (e.g., SA-1B) and videos frames (e.g., SA-V), see Tab. 18; the number of interactivity steps is restricted to 4 for efficiency. We largely follow the settings from Ravi et al. (2024), but use the Align loss (Cai et al., 2024) in lieu of the IoU prediction loss, co-opting the classification head for object queries for this task.
+Specifically, in terms of interactivity, (a) in the PVS task, the number of interactivity steps is increased to 7 and (b) interactivity is introduced into the PCS task, where *positive or negative exemplars* are provided based on model error, as described next. We iteratively sample box prompts to mimic the real user policy. Positive boxes are sampled from false negative errors, and we prompt their corresponding ground-truth boxes. Negative boxes are sampled from high-confidence false positive predictions that do not have significant overlap with ground truths. At each iteration, the box inputs are added on top of the previous ones. If both a valid positive and negative box exist, we randomly select one; if no valid candidates are available, no additional prompt is given. The process is repeated for 5 iterations.
 
-We train for $\sim 95\mathrm{k}$ iterations with a batch size of 896 with $5\mathrm{k}$ warm up and cooldown steps using AdamW (Loshchilov & Hutter, 2019). We apply layer-wise learning rate decay (Clark et al., 2020) of 0.9 to the vision encoder. We use a reciprocal square-root schedule (Zhai et al., 2022) and weight decay of 0.1. We use an initial learning rate of $5e - 4$, $1e - 4$ for vision and text encoder and $1e - 3$ for all other components. For boxes, we use $L_{1}$ and gIoU losses with weights of 5 and 2. Classification loss uses a weight of 100 and focal and dice losses use weights of 200 and 10 respectively. The encoder and decoder use a dropout of 0.1.
+The expanded interactivity in the PCS and PVS in this stage significantly slows down training, but the extensive pretraining with limited interactivity for the PVS and no interactivity for PCS(but using image exemplars together with text prompts) prepares the model well to ensure that a short stage 3 is sufficient.
 
-Stage 3. This stage further trains the model with the highest-quality human annotated image segmentation data, expands the interactivity capabilities and introduces post-training to improve detection performance.
+This stage retains only the highest quality, exhaustivity verified data (e.g., SA-Co/SYN is dropped) and introduces a presence token (and presence loss) to better model *presence* of target segments and their location *location* greatly increasing the precision of the model. The presence loss is a binary cross-entropy loss with weight of 20. All learning rates are lowered by a factor of 0.025. We train for $\sim$5k iterations with a batch size of 512, with other settings identical to stage 2.
 
-Specifically, in terms of interactivity, (a) in the PVS task, the number of interactivity steps is increased to 7 and (b) interactivity is introduced into the PCS task, where positive or negative exemplars are provided based on model error, as described next. We iteratively sample box prompts to mimic the real user policy. Positive boxes are sampled from false negative errors, and we prompt their corresponding ground-truth boxes. Negative boxes are sampled from high-confidence false positive predictions that do not have significant overlap with ground truths. At each iteration, the box inputs are added on top of the previous ones. If both a valid positive and negative box exist, we randomly select one; if no valid candidates are available, no additional prompt is given. The process is repeated for 5 iterations.
+**Stage 4.** For video, the tracker decoder is trained on top of the frozen backbone. Freezing the backbone at this stage is made possible by pre-training on VOS data in previous stages at the video frame level. This stage retains the strong spatial grounding of the previous stage and focuses on spatial-temporal tracking without degrading other capabilities. We use a batch size of 512, train for $\sim$190k iterations using a cosine schedule with a peak learning rate of $5.0e^{-4}$ and a linear warmup of 1k iterations. We supervise the model’s outputs using a weighted sum of losses: a linear combination of focal and dice losses for mask prediction, mean absolute error (MAE) loss for IoU prediction, and cross-entropy loss for object occlusion prediction, with respective weights of 20:1:1:1. For multi-mask predictions, we only apply supervision to the mask with the lowest segmentation loss. If a frame’s ground truth does not include a mask, we do not supervise any mask outputs for that frame; however, we always supervise the occlusion prediction head, which determines whether a mask should be present. As in \[115\], we further fine-tune the tracker with a longer temporal context using 16-frame and 32-frame videos for 60k iterations, while scaling the learning rate by a factor of 0.1.
 
-The expanded interactivity in the PCS and PVS in this stage significantly slows down training, but the extensive pretraining with limited interactivity for the PVS and no interactivity for PCS (but using image exemplars together with text prompts) prepares the model well to ensure that a short stage 3 is sufficient.
+| **Dataset** | **Ingested As** | **Train** | **Test** | **Stage 1** | **Stage 2** | **Stage 3** | **Stage 4** |
+|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
+| *Promptable Visual Segmentation- In Images* |  |  |  |  |  |  |  |
+| SA-1B | Image |  |  |  |  |  |  |
+| SA-Co/VIDEO | Frames |  |  |  |  |  |  |
+| SA-Co/VIDEO-EXT | Frames |  |  |  |  |  |  |
+| SA-37 | Image |  |  |  |  |  |  |
+| *Promptable Visual Segmentation- In Videos* |  |  |  |  |  |  |  |
+| SA-Co/VIDEO | Video |  |  |  |  |  |  |
+| SA-Co/VIDEO-EXT | Video |  |  |  |  |  |  |
+| SA-V val | Video |  |  |  |  |  |  |
+| LVOSv2 | Video |  |  |  |  |  |  |
+| *Promptable Concept Segmentation- In Images* |  |  |  |  |  |  |  |
+| SA-Co/SYN | Image |  |  |  |  |  |  |
+| SA-Co/HQ | Image |  |  |  |  |  |  |
+| SA-Co/EXT | Image |  |  |  |  |  |  |
+| SA-Co/VIDEO | Frames |  |  |  |  |  |  |
+| SA-Co/Gold | Image |  |  |  |  |  |  |
+| SA-Co/Silver | Image |  |  |  |  |  |  |
+| SA-Co/Bronze, SA-Co/Bio | Image |  |  |  |  |  |  |
+| *Promptable Concept Segmentation- In Videos* |  |  |  |  |  |  |  |
+| SA-Co/VEval | Video |  |  |  |  |  |  |
 
-This stage retains only the highest quality, exhaustivity verified data (e.g., SA-Co/SYN is dropped) and introduces a presence token (and presence loss) to better model presence of target segments and their location location greatly increasing the precision of the model. The presence loss is a binary cross-entropy loss with weight of 20. All learning rates are lowered by a factor of 0.025. We train for $\sim$ 5k iterations with a batch size of 512, with other settings identical to stage 2.
+Table 18: Dataset usage across different tasks and training stages.
 
-Stage 4. For video, the tracker decoder is trained on top of the frozen backbone. Freezing the backbone at this stage is made possible by pre-training on VOS data in previous stages at the video frame level. This stage retains the strong spatial grounding of the previous stage and focuses on spatial-temporal tracking without degrading other capabilities. We use a batch size of 512, train for $\sim 190\mathrm{k}$ iterations using a cosine schedule with a peak learning rate of $5.0e^{-4}$ and a linear warmup of 1k iterations. We supervise the model's outputs using a weighted sum of losses: a linear combination of focal and dice losses for mask prediction, mean absolute error (MAE) loss for IoU prediction, and cross-entropy loss for object occlusion prediction, with respective weights of 20:1:1:1. For multi-mask predictions, we only apply supervision to the mask with the lowest segmentation loss. If a frame's ground truth does not include a mask, we do not supervise any mask outputs for that frame; however, we always supervise the occlusion prediction head, which determines whether a mask should be present. As in Ravi et al. (2024), we further fine-tune the tracker with a longer temporal context using 16-frame and 32-frame videos for 60k iterations, while scaling the learning rate by a factor of 0.1.
+### C.4.2 Additional Training Settings
 
-<table><tr><td>Dataset</td><td>Ingested As</td><td>Train</td><td>Test</td><td>Stage 1</td><td>Stage 2</td><td>Stage 3</td><td>Stage 4</td></tr><tr><td colspan="8">Promptable Visual Segmentation- In Images</td></tr><tr><td>SA-1B</td><td>Image</td><td>√</td><td></td><td></td><td>√</td><td>√</td><td>√</td></tr><tr><td>SA-Co/VIDEO</td><td>Frames</td><td>√</td><td></td><td></td><td>√</td><td>√</td><td>√</td></tr><tr><td>SA-Co/VIDEO-EXT</td><td>Frames</td><td>√</td><td></td><td></td><td>√</td><td>√</td><td>√</td></tr><tr><td>SA-37</td><td>Image</td><td></td><td>√</td><td></td><td>√</td><td>√</td><td>√</td></tr><tr><td colspan="8">Promptable Visual Segmentation- In Videos</td></tr><tr><td>SA-Co/VIDEO</td><td>Video</td><td>√</td><td></td><td></td><td></td><td></td><td>√</td></tr><tr><td>SA-Co/VIDEO-EXT</td><td>Video</td><td>√</td><td></td><td></td><td></td><td></td><td>√</td></tr><tr><td>SA-V val</td><td>Video</td><td></td><td>√</td><td></td><td></td><td></td><td>√</td></tr><tr><td>LVOSv2</td><td>Video</td><td></td><td>√</td><td></td><td></td><td></td><td>√</td></tr><tr><td colspan="8">Promptable Concept Segmentation- In Images</td></tr><tr><td>SA-Co/SYN</td><td>Image</td><td>√</td><td></td><td></td><td>√</td><td></td><td></td></tr><tr><td>SA-Co/HQ</td><td>Image</td><td>√</td><td></td><td></td><td>√</td><td>√</td><td></td></tr><tr><td>SA-Co/EXT</td><td>Image</td><td>√</td><td></td><td></td><td>√</td><td>√</td><td></td></tr><tr><td>SA-Co/VIDEO</td><td>Frames</td><td>√</td><td></td><td></td><td>√</td><td>√</td><td></td></tr><tr><td>SA-Co/Gold</td><td>Image</td><td></td><td>√</td><td></td><td>√</td><td>√</td><td></td></tr><tr><td>SA-Co/Silver</td><td>Image</td><td></td><td>√</td><td></td><td>√</td><td>√</td><td></td></tr><tr><td>SA-Co/Bronze, SA-Co/Bio</td><td>Image</td><td></td><td>√</td><td></td><td>√</td><td>√</td><td></td></tr><tr><td colspan="8">Promptable Concept Segmentation- In Videos</td></tr><tr><td>SA-Co/VEval</td><td>Video</td><td></td><td>√</td><td></td><td></td><td></td><td>√</td></tr></table>
+**Data augmentation.** For the PCS task, we apply the following transformations:
 
-Table 18 Dataset usage across different tasks and training stages.
+- **Geometric**: We use some cropping and resizing to vary the aspect ratios and help with small objects. The input resolution of our model is always a fixed square (usually $1008\times 1008$). During evaluation, the images are resized to this size, without respecting their aspect ratio. During training, we apply our augmentations, and pad if the resulting size is smaller than $1008\times 1008$. We found it important to randomly distribute the padding on all sides, to avoid creating biases towards one particular region of the image. If the dataset does not contain notions of left and right, we also apply random horizontal flips.
 
-#### C.4.2 Additional Training Settings
+- **Semantic**: When training on datasets with a closed vocabulary, we leverage our mapping to wikidata to further enhance the training. There are three main ways we can leverage the ontology: (i) to sample synonyms, which expand the vocabulary of the model; (ii) to sample negatives (typically, if the dataset is exhaustively annotated, we can sample any node in the graph that corresponds to a category and is not present in the image); and (iii) to ensure the hierarchy closure of the concepts (for example, if we have some annotations for “canoe” and “boat” in the same image, we need to make sure that all the “canoe” objects are also labeled as “boat” since a canoe is a type of boat).
 
-Data augmentation. For the PCS task, we apply the following transformations:
+- **Safety:** To prevent the model from randomly making predictions for unsafe concepts, we randomly sample some of them at train time and add them as negatives. These concepts mainly include slurs of all kinds. We also try to prevent the model from making predictions for subjective and non-visual adjectives, especially when applied to a person. This includes flattering ones (such as “a smart person”) as well as derogatory ones (such as “a dull person”).
 
-\- Geometric: We use some cropping and resizing to vary the aspect ratios and help with small objects. The input resolution of our model is always a fixed square (usually $1008 \times 1008$ ). During evaluation, the images are resized to this size, without respecting their aspect ratio. During training, we apply our augmentations, and pad if the resulting size is smaller than $1008 \times 1008$. We found it important to randomly distribute the padding on all sides, to avoid creating biases towards one particular region of the image. If the dataset does not contain notions of left and right, we also apply random horizontal flips.
+- **Mosaics:** On some datasets, we further increase the complexity of the images by doing mosaics \[9\]. The maximal grid size of our mosaics is $3\times 3$, and we sample any configuration that is at most that, including irregular ones, as long as the constituents are still square. For example, in a $3\times 3$ regular grid, we can have a large image that effectively covers a $2\times 2$ area, and use $1\times 1$ for the remaining 5 slots. Unifying different images can be tricky in an open vocabulary setting, since there is no guarantee that concepts are exhaustively annotated. For example, if one image has a car annotated, but the second does not (neither as positive nor negative), then we do not know if the second image has a car or not, and thus could create some labeling noise. To avoid this, we only mosaic datasets that have low chance of such missing annotations (either closed vocabulary ones, or some created with specific mining patterns). To merge annotations, we again rely on the wikidata mapping if available, otherwise rely on plain-text queries to merge appropriately.
 
-\- Semantic: When training on datasets with a closed vocabulary, we leverage our mapping to wikidata to further enhance the training. There are three main ways we can leverage the ontology: (i) to sample synonyms, which expand the vocabulary of the model; (ii) to sample negatives (typically, if the dataset is exhaustively annotated, we can sample any node in the graph that corresponds to a category and is not present in the image); and (iii) to ensure the hierarchy closure of the concepts (for example, if we have some annotations for “canoe” and “boat” in the same image, we need to make sure that all the “canoe” objects are also labeled as “boat” since a canoe is a type of boat).
+# D Data Engine Details
 
-\- Safety: To prevent the model from randomly making predictions for unsafe concepts, we randomly sample some of them at train time and add them as negatives. These concepts mainly include slurs of all kinds. We also try to prevent the model from making predictions for subjective and non-visual adjectives, especially when applied to a person. This includes flattering ones (such as “a smart person”) as well as derogatory ones (such as “a dull person”).
+lcccccccccccc & **SA-Co/HQ** & **SA-Co/SYN** & **SA-Co/EXT** & **SA-Co/VIDEO** & **SAM 3 performance**\
+(l)2-4 (l)5-6 (l)7-8 (l)9-10 (l)11-13 & \#img & \#img-NP & \#annotation, domains & \#img & \#img-NP & \#img & \#img-NP & \#vid & \#vid-NP & **SA-Co/Gold** & **SA-Co/Silver** & **SA-Co/VEval**\
+& & & & & & & & & & (cgF<sub>1</sub>) & (test pHOTA)\
+Phase 1 & 1.2M & 4.3M & 1 & 0 & 0 & 0 & 0 & 0 & 0 & - & - & -\
+Phase 2 & 2.4M & 122.2M & 5 & 0 & 0 & 0 & 0 & 0 & 0 & 21.4 & 18.9 & -\
+Phase 3 & 1.6M & 19.5M & 15 & 39.4M & 1.7B & 9.3M & 136.6M & - & - & 54.4 & 50.5 & -\
+Phase 4 & - & - & - & - & - & - & - & 52.5K & 134.3K & 54.5 & 50.1 & 63.9\
 
-\- Mosaics: On some datasets, we further increase the complexity of the images by doing mosaics (Bochkovskiy et al., 2020). The maximal grid size of our mosaics is $3 \times 3$, and we sample any configuration that is at most that, including irregular ones, as long as the constituents are still square. For example, in a $3 \times 3$ regular grid, we can have a large image that effectively covers a $2 \times 2$ area, and use $1 \times 1$ for the remaining 5 slots. Unifying different images can be tricky in an open vocabulary setting, since there is no guarantee that concepts are exhaustively annotated. For example, if one image has a car annotated, but the second does not (neither as positive nor negative), then we do not know if the second image has a car or not, and thus could create some labeling noise. To avoid this, we only mosaic datasets that have low chance of such missing annotations (either closed vocabulary ones, or some created with specific mining patterns). To merge annotations, we again rely on the wikidata mapping if available, otherwise rely on plain-text queries to merge appropriately.
+The overview of the SAM 3 data engine’s components is shown in Figure 5. In this section we provide further details of how each component is implemented in the image (phases 1-3) and video (phase 4) versions of the engine. The datasets collected in each phase and the performance improvements are in Table 16.
 
-## D Data Engine Details
+## D.1 Media Pool
 
-The overview of the SAM 3 data engine's components is shown in Fig. 5. In this section we provide further details of how each component is implemented in the image (phases 1-3) and video (phase 4) versions of the engine. The datasets collected in each phase and the performance improvements are in Tab. 19.
+The media (image and video) pool consists of many sources with varying visual domains, from web-scraped data to datasets collected for specialized domains such as art, food, or driving. Table 23 lists the datasets used to mine media for each subset of the SA-Co training data. The web-scraped images and alt captions are sourced from MetaCLIP \[145\], a curated version of CommonCrawl. We further expand coverage by mining media from a large pool with the help of a curated ontology. Compared to previous works such as OWLv2 (\[93\]) which mainly rely on uncurated web-scraped data, our target mining strategy resulted in coverage of 12 media domains.
 
-### D.1 Media Pool
+## D.2 SA-Co Ontology
 
-The media (image and video) pool consists of many sources with varying visual domains, from web-scraped data to datasets collected for specialized domains such as art, food, or driving. Tab. 26 lists the datasets used to mine media for each subset of the SA-Co training data. The web-scraped images and alt captions are sourced from MetaCLIP (Xu et al., 2024b), a curated version of CommonCrawl. We further expand coverage by mining media from a large pool with the help of a curated ontology. Compared to previous works such as OWLv2 (Minderer et al. (2024)) which mainly rely on uncurated web-scraped data, our target mining strategy resulted in coverage of 12 media domains.
+To track and improve the coverage and overall distribution of concepts in our data, we build a custom SA-Co ontology of visual concepts from Wikidata \[131\], which covers a comprehensive set of entities and offers hierarchical information with its graph data structure. We manually select high-level Wikidata nodes (e.g., Human, Mammals) and recursively include all of their descendants. The resulting 22.4 million nodes are classified into 17 top-level categories (e.g. animal, furnishing & home) and 72 sub-categories (e.g., birds, home appliance). The full list of categories and Wikidata node counts are shown in Table 17. We further develop a mapping process that can map an arbitrary NP to a node in the SA-Co ontology by leveraging a retrieval model (Sentence-BERT) to source candidate nodes and an AI annotator as judge (Llama 3.2) to select the closest match. This mapping is used to track the distribution of nodes in the dataset (see Figure 12) as well as to create negative phrases (see below for details).
 
-### D.2 SA-Co Ontology
+## D.3 Phase 1: Human Verification
 
-To track and improve the coverage and overall distribution of concepts in our data, we build a custom SA-Co ontology of visual concepts from Wikidata (Vrandečić & Krötzsch, 2014), which covers a comprehensive set of entities and offers hierarchical information with its graph data structure. We manually select high-level Wikidata nodes (e.g., Human, Mammals) and recursively include all of their descendants. The resulting 22.4 million nodes are classified into 17 top-level categories (e.g. animal, furnishing & home) and 72 sub-categories (e.g., birds, home appliance). The full list of categories and Wikidata node counts are shown in Tab. 20. We further develop a mapping process that can map an arbitrary NP to a node in the SA-Co ontology by leveraging a retrieval model (Sentence-BERT) to source candidate nodes and an AI annotator as judge (Llama
+**Data Mining.** During this phase, we randomly sample images from MetaCLIP.
 
-<table><tr><td rowspan="2"></td><td colspan="3">SA-Co/HQ</td><td colspan="2">SA-Co/SYN</td><td colspan="2">SA-Co/EXT</td><td colspan="2">SA-Co/VIDEO</td><td colspan="3">SAM 3 performance</td></tr><tr><td>#img</td><td>#img-NP</td><td>#annotation domains</td><td>#img</td><td>#img-NP</td><td>#img</td><td>#img-NP</td><td>#vid</td><td>#vid-NP</td><td>SA-Co/Gold (cgF1)</td><td>SA-Co/Silver</td><td>SA-Co/VEval (test pHOTA)</td></tr><tr><td>Phase 1</td><td>1.2M</td><td>4.3M</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Phase 2</td><td>2.4M</td><td>122.2M</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>21.4</td><td>18.9</td><td>-</td></tr><tr><td>Phase 3</td><td>1.6M</td><td>19.5M</td><td>15</td><td>39.4M</td><td>1.7B</td><td>9.3M</td><td>136.6M</td><td>-</td><td>-</td><td>54.4</td><td>50.5</td><td>-</td></tr><tr><td>Phase 4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>52.5K</td><td>134.3K</td><td>54.5</td><td>50.1</td><td>63.9</td></tr></table>
+**Proposing NPs.** We generate image-level captions using the BLIP-2 captioner \[69\] followed by the spaCy parser \[44\] to parse the caption into NPs.
 
-Table 19 Data engine phases and SAM 3 progress.
+**Proposing Masks.** We prompt an off-the-shelf open-vocabulary detector, FIBER \[29\] or OWLv2 \[93\] with the noun phrase and use the resulting boxes to prompt SAM 2 to generate mask proposals.
 
-3.2) to select the closest match. This mapping is used to track the distribution of nodes in the dataset (see Fig. 12) as well as to create negative phrases (see below for details).
+**Verification (Human).** Verification of mask proposals consists of two tasks which can be performed by human or AI annotators: mask quality verification and mask exhaustivity verification. In Phase 1, verification is done by humans only. Each human verifier works exclusively on one task type.
 
-<table><tr><td>1. animals</td><td>2.3M</td><td>6. electronics</td><td>10.2K</td><td>12. object parts</td><td>101.9K</td></tr><tr><td>insects &amp; crustaceans</td><td>1.7M</td><td>electronics</td><td>6.9K</td><td>body parts</td><td>75.8K</td></tr><tr><td>molluscs</td><td>188.4K</td><td>cameras</td><td>3.3K</td><td>other object parts</td><td>26.1K</td></tr><tr><td>other animals</td><td>166.5K</td><td>7. equipments</td><td>14.9K</td><td>13. other products</td><td>3.5K</td></tr><tr><td>fish &amp; other chordates</td><td>85.7K</td><td>military equipments</td><td>10.2K</td><td>other products</td><td>2.7K</td></tr><tr><td>birds</td><td>52.4K</td><td>sport equipments</td><td>2.0K</td><td>celebration supplies</td><td>384</td></tr><tr><td>mammals</td><td>38.3K</td><td>safety equipments</td><td>1.2K</td><td>animal-related products</td><td>359</td></tr><tr><td>reptiles</td><td>28.2K</td><td>medical equipments</td><td>1.1K</td><td>tobacco products</td><td>51</td></tr><tr><td>echinoderms</td><td>23.0K</td><td>agricultural machinery</td><td>458</td><td>14. patterns &amp; material</td><td>896.6K</td></tr><tr><td>amphibians</td><td>14.2K</td><td>8. fashion &amp; beauty</td><td>7.5K</td><td>material</td><td>885.6K</td></tr><tr><td>2. art, history &amp; religion</td><td>3.1M</td><td>fashion</td><td>3.9K</td><td>patterns &amp; shapes</td><td>10.9K</td></tr><tr><td>artworks</td><td>3.1M</td><td>beauty &amp; healthcare products</td><td>3.7K</td><td>15. plants &amp; fungi</td><td>1.5M</td></tr><tr><td>collectibles</td><td>10.2K</td><td>9. food &amp; drinks</td><td>33.1K</td><td>plants</td><td>1.1M</td></tr><tr><td>religious objects</td><td>9.1K</td><td>dishes</td><td>12.9K</td><td>fungi</td><td>376.4K</td></tr><tr><td>flags</td><td>8.3K</td><td>other food</td><td>6.7K</td><td>16. tools &amp; appliances</td><td>14.5K</td></tr><tr><td>musical instruments</td><td>4.9K</td><td>fruits</td><td>6.6K</td><td>other appliances</td><td>6.5K</td></tr><tr><td>gemstones</td><td>526</td><td>drinks</td><td>6.3K</td><td>toys</td><td>3.0K</td></tr><tr><td>art material</td><td>438</td><td>vegetables</td><td>621</td><td>tools</td><td>1.8K</td></tr><tr><td>3. buildings &amp; locations</td><td>2.7M</td><td>10. furnishing &amp; home</td><td>2.7K</td><td>kitchenware</td><td>1.6K</td></tr><tr><td>places</td><td>2.4M</td><td>furnishing</td><td>1.3K</td><td>containers</td><td>945</td></tr><tr><td>geographical features</td><td>343.2K</td><td>home appliances</td><td>486</td><td>light sources</td><td>672</td></tr><tr><td>4. celestial</td><td>9.2K</td><td>stationery</td><td>472</td><td>17. transportation</td><td>258.1K</td></tr><tr><td>meteorological phenomena</td><td>5.3K</td><td>household supplies</td><td>417</td><td>watercraft</td><td>178.9K</td></tr><tr><td>space related</td><td>3.1K</td><td>11. human</td><td>11.3M</td><td>land vehicles</td><td>41.6K</td></tr><tr><td>light related</td><td>734</td><td>humans</td><td>11.0M</td><td>aircraft</td><td>27.4K</td></tr><tr><td>5. documents &amp; ocr</td><td>201.3K</td><td>occupations</td><td>140.8K</td><td>other vehicles</td><td>6.4K</td></tr><tr><td>glyphs</td><td>173.4K</td><td>fictional characters</td><td>87.8K</td><td>transport infrastructures</td><td>3.7K</td></tr><tr><td>logos</td><td>21.0K</td><td>gestures &amp; expressions</td><td>158</td><td>construction machines</td><td>100</td></tr><tr><td>documents</td><td>6.0K</td><td></td><td></td><td></td><td></td></tr><tr><td>cards</td><td>435</td><td></td><td></td><td></td><td></td></tr><tr><td>infographics</td><td>324</td><td></td><td></td><td></td><td></td></tr><tr><td>GUI &amp; layout elements</td><td>135</td><td></td><td></td><td></td><td></td></tr><tr><td>maps</td><td>23</td><td></td><td></td><td></td><td></td></tr></table>
+- *Mask Verification (MV).* Given a triplet of an image, a noun phrase and a set of candidate masks for that phrase, the task is to accept or reject each of the masks. A mask is accepted if it matches the given noun phrase and is high quality (no holes, coverage issues, etc.) If the mask is unrelated to the phrase, or low quality, it is rejected.
 
-Table 20 SA-Co ontology top-level categories and sub-categories with corresponding node counts in Wikidata.
+- *Exhaustivity Verification (EV).* All accepted masks from the verification task are sent to an exhaustivity check. Given an image, noun phrase, and any accepted masks that passed the previous mask verification for that phrase, the task is to decide whether or not the accepted masks (if any) exhaustively cover all instances of the phrase in the image. If there are unmasked instances of the phrase, annotators decide whether or not at least one of the remaining instances is separable, or if the remaining instances are too crowded together to separate. Phrases that are annotated as non-exhaustive from this step are sent to the correction task. Phrases that are annotated as exhaustive are directly sent to final annotations.
 
-### D.3 Phase 1: Human Verification
-
-Data Mining. During this phase, we randomly sample images from MetaCLIP.
-
-Proposing NPs. We generate image-level captions using the BLIP-2 captioner (Li et al., 2023b) followed by the spaCy parser (Honnibal et al., 2020) to parse the caption into NPs.
-
-Proposing Masks. We prompt an off-the-shelf open-vocabulary detector, FIBER (Dou et al., 2022) or OWLv2 (Minderer et al., 2024) with the noun phrase and use the resulting boxes to prompt SAM 2 to generate mask proposals.
-
-Verification (Human). Verification of mask proposals consists of two tasks which can be performed by human or AI annotators: mask quality verification and mask exhaustivity verification. In Phase 1, verification is done by humans only. Each human verifier works exclusively on one task type.
-
-\- Mask Verification (MV). Given a triplet of an image, a noun phrase and a set of candidate masks for that phrase, the task is to accept or reject each of the masks. A mask is accepted if it matches the given noun phrase and is high quality (no holes, coverage issues, etc.) If the mask is unrelated to the phrase, or low quality, it is rejected.
-
-\- Exhaustivity Verification (EV). All accepted masks from the verification task are sent to an exhaustivity check. Given an image, noun phrase, and any accepted masks that passed the previous mask verification for that phrase, the task is to decide whether or not the accepted masks (if any) exhaustively cover all instances of the phrase in the image. If there are unmasked instances of the phrase, annotators decide whether or not at least one of the remaining instances is separable, or if the remaining instances are too crowded together to separate. Phrases that are annotated as non-exhaustive from this step are sent to the correction task. Phrases that are annotated as exhaustive are directly sent to final annotations.
-
-Correction. Human annotators are given the same input as the exhaustivity task: an image, noun phrase, and any (0 or more) accepted masks from the mask verification task. Annotators manually add individual masks for the unmasked instances of the noun phrase by prompting SAM 1 with clicks in a browser based tool. If there are non-separable occurrences of the phrase, annotators use special group masks to indicate that the mask covers more than a single instance. The output of the task is a complete set of instance and/or group masks covering all pixels in the image corresponding to the noun phrase. Noun phrases that are not present are submitted with no masks. If it is not possible to reach a complete set of masks due to mask complexity, the annotator rejects the job.
+**Correction.** Human annotators are given the same input as the exhaustivity task: an image, noun phrase, and any (0 or more) accepted masks from the mask verification task. Annotators manually add individual masks for the unmasked instances of the noun phrase by prompting SAM 1 with clicks in a browser based tool. If there are non-separable occurrences of the phrase, annotators use special group masks to indicate that the mask covers more than a single instance. The output of the task is a complete set of instance and/or group masks covering all pixels in the image corresponding to the noun phrase. Noun phrases that are not present are submitted with no masks. If it is not possible to reach a complete set of masks due to mask complexity, the annotator rejects the job.
 
 In each task, annotators are given the ability to reject the image-NP pairing if they decide the phrase is un-maskable as a set of objects (e.g “it”, “blue”) or if after research they are still unsure if it is present (e.g., fine-grained species of animals). Filtering out vague phrases and allowing annotators to be unsure increases the consistency and agreement in the resulting annotations.
 
-### D.4 Phase 2: Human + AI Verification
+## D.4 Phase 2: Human + AI Verification
 
-Data Mining. We use a retrieval model (including Perception Encoder, DINOv2, and MetaCLIPv2) for mining concepts that are challenging and not prevalent in the caption NPs from Phase 1. We leverage our SA-Co ontology to determine the list of candidate concepts, followed by offline concept indexing and online mining from MetaCLIP.
+**Data Mining.** We use a retrieval model (including Perception Encoder, DINOv2, and MetaCLIPv2) for mining concepts that are challenging and not prevalent in the caption NPs from Phase 1. We leverage our SA-Co ontology to determine the list of candidate concepts, followed by offline concept indexing and online mining from MetaCLIP.
 
-\- Concept Selection. We use a taxonomy-guided mining strategy to balance the overall ontological distribution, expand concept coverage and enhance performance on long-tail and fine-grained phrases. Two groups of concepts are selected from the SA-Co Ontology for targeted mining: Wiki-Common are nodes judged by an LLM to be common concepts, Wiki-FG are all nodes from the “sports equipment” and “food and drink” sub-graphs, chosen to test the model’s ability to generalize to very fine-grained concepts like “kefir”, “pastille”, “kettlebell”.
+- *Concept Selection.* We use a taxonomy-guided mining strategy to balance the overall ontological distribution, expand concept coverage and enhance performance on long-tail and fine-grained phrases. Two groups of concepts are selected from the SA-Co Ontology for targeted mining: *Wiki-Common* are nodes judged by an LLM to be common concepts, *Wiki-FG* are all nodes from the “sports equipment” and “food and drink” sub-graphs, chosen to test the model’s ability to generalize to very fine-grained concepts like “kefir”, “pastille”, “kettlebell”.
 
-\- Offline Concept Indexing. For every new concept, we collect reference images from Wikimedia and compute their K-dimensional embedding offline. We aggregate the embeddings from all reference images resulting in a single embedding per concept. We repeat the process across all N concepts resulting in an N\*K dimensional offline index.
+- *Offline Concept Indexing.* For every new concept, we collect reference images from Wikimedia and compute their K-dimensional embedding offline. We aggregate the embeddings from all reference images resulting in a single embedding per concept. We repeat the process across all N concepts resulting in an N\*K dimensional offline index.
 
-\- Online Mining. Relevant images for each concept are retrieved using both image and text based mining. With image-based retrieval, we compute the embedding on every image, run KNN on the offline concept index followed by top-k sampling, and apply a threshold before mapping it to a specific concept. With text-based retrieval, we compute CLIP based similarity scores between the text embedding from input concepts and image embeddings from the corpus and apply a threshold before mapping the image to a specific concept.
+- *Online Mining.* Relevant images for each concept are retrieved using both image and text based mining. With image-based retrieval, we compute the embedding on every image, run KNN on the offline concept index followed by top-k sampling, and apply a threshold before mapping it to a specific concept. With text-based retrieval, we compute CLIP based similarity scores between the text embedding from input concepts and image embeddings from the corpus and apply a threshold before mapping the image to a specific concept.
 
 The following additional mining strategies are used to further refine the selection.
 
-\- Image-Type Balancing. Web datasets are usually dominated by a few types of images such as ads or product photos. To avoid over-representation of certain image types, we use a MLLM (Llama 3.2) and prompt it zero-shot to classify an image into image types (such as ads, product photos, indoor and outdoor scenes, infographics), and sample based on a type-agnostic probability.
+- *Image-Type Balancing.* Web datasets are usually dominated by a few types of images such as ads or product photos. To avoid over-representation of certain image types, we use a MLLM (Llama 3.2) and prompt it zero-shot to classify an image into image types (such as ads, product photos, indoor and outdoor scenes, infographics), and sample based on a type-agnostic probability.
 
-Proposing NPs. We improve this step to generate higher-quality and more diverse noun phrases.
+**Proposing NPs.** We improve this step to generate higher-quality and more diverse noun phrases.
 
-\- Image-Level Captioner and Parser. We use an image captioning model (Llama 3.2) to generate image-level captions and a phrase parser (Llama 3.1) that proposes noun phrases given the caption. The Llama 3.2 captioning model improved concept recall compared to BLIP-2 from Phase 1. The phrase parser is fine-tuned for this task and significantly outperforms its zero-shot model variant and spaCy parser.
+- *Image-Level Captioner and Parser.* We use an image captioning model (Llama 3.2) to generates image-level captions and a phrase parser (Llama 3.1) that proposes noun phrases given the caption. The Llama 3.2 captioning model improved concept recall compared to BLIP-2 from Phase 1. The phrase parser is fine-tuned for this task and significantly outperforms its zero-shot model variant and spaCy parser.
 
-\- Removing Non-Groundable Phrases. The parser can generate non-specific phrases such as “it”, “them” or hard to segment phrases such as “middle”. To address this, we use another AI verifier (MLLM) that is fine-tuned to classify such cases and remove them from the rest of the pipeline.
+- *Removing Non-Groundable Phrases.* The parser can generate non-specific phrases such as , *“them”* or hard to segment phrases such as *“middle”*. To address this, we use another AI verifier (MLLM) that is fine-tuned to classify such cases and remove them from the rest of the pipeline.
 
-\- NP Balancing. We employ heuristics to avoid collecting too many frequent or easy objects. We remove NPs if the data engine has already annotated enough instances, if the SAM 3 has high accuracy when prompted with the NP, and based on a fixed list (e.g. that occur frequently, are harmful). From Phase 3 we rely on AI verifiers to remove easy cases.
+- *NP Balancing*. We employ heuristics to avoid collecting too many frequent or easy objects. We remove NPs if the data engine has already annotated enough instances, if the SAM 3 has high accuracy when prompted with the NP, and based on a fixed list (e.g. that occur frequently, are harmful). From Phase 3 we rely on AI verifiers to remove easy cases.
 
-\- Cleaning NPs. We singularize noun phrases, deduplicate nearly-identical ones, and remove possessives.
+- *Cleaning NPs.* We singularize noun phrases, deduplicate nearly-identical ones, and remove possessives.
 
-\- Hard Negative Proposal. A hard negative phrase generator proposes image-level negative phrases, i.e. those that do not exist in the image and are adversarial to SAM 3. Given verified positive NPs (i.e. that exist in the image), negative NPs are proposed and then checked for adversariality.
+- *Hard Negative Proposal*. A hard negative phrase generator proposes image-level negative phrases, i.e. those that do not exist in the image and are adversarial to SAM 3. Given verified positive NPs (i.e. that exist in the image), negative NPs are *proposed* and then *checked for adversariality*.
 
-\- Proposal. The proposal of hard negatives is done in two ways. The first approach maps every positive NP to a node in the SA-Co ontology, then navigates the ontology graph to find sibling, cousin, or uncle nodes corresponding to different but related concepts. For example, the noun phrase “gray Siamese cat” maps to the node “Siamese cat”, which could result in negative candidates like “tabby cat” (sibling), “dog” (uncle), or “Chihuahua” (cousin). The second approach relies on an MLLM (Llama 4), which proposes visually similar negatives for every positive NP.
+  - *Proposal.* The proposal of hard negatives is done in two ways. The first approach maps every positive NP to a node in the SA-Co ontology, then navigates the ontology graph to find sibling, cousin, or uncle nodes corresponding to different but related concepts. For example, the noun phrase “gray Siamese cat” maps to the node “Siamese cat”, which could result in negative candidates like “tabby cat” (sibling), “dog” (uncle), or “Chihuahua” (cousin). The second approach relies on an MLLM (Llama 4), which proposes visually similar negatives for every positive NP.
 
-Check for Adversariality. Once the negative NPs are proposed, they are filtered to retain only those adversarial to the current SAM 3 version. For each negative NP candidate, predictions from SAM 3 are obtained. If the set of predictions is empty, the candidate is discarded. If the model predicts one or more objects, these predictions are compared to the original segmentation masks of the corresponding positive NP. If the overlap between the negative NP predictions and the positive NP annotations exceeds a certain threshold, the negative NP is retained as a hard negative. This final check is necessary because initial proposals may not be true negatives and instead may be only negatives relative to the existing positive NPs (i.e. the object could still be present somewhere else in the image).
+  - *Check for Adversariality.* Once the negative NPs are proposed, they are filtered to retain only those adversarial to the current SAM 3 version. For each negative NP candidate, predictions from SAM 3 are obtained. If the set of predictions is empty, the candidate is discarded. If the model predicts one or more objects, these predictions are compared to the original segmentation masks of the corresponding positive NP. If the overlap between the negative NP predictions and the positive NP annotations exceeds a certain threshold, the negative NP is retained as a hard negative. This final check is necessary because initial proposals may not be true negatives and instead may be only negatives relative to the existing positive NPs (i.e. the object could still be present somewhere else in the image).
 
-Proposing Masks. We prompt SAM 3 with the set of positive and negative phrases to produce candidate instance and semantic masks for the image. For pseudo-annotating domains with fine-grained concepts that SAM 3 fails on (e.g., Zanclus cornutus), we identify the relevant coarse-grained concept that SAM 3 works well on (e.g., frog), and use this as the prompts to generate masks. We deduplicate masks generated per NP based on a IoU metric. These noisy pseudo-labels undergo further cleaning by both human and AI annotators.
+**Proposing Masks.** We prompt SAM 3 with the set of positive and negative phrases to produce candidate instance and semantic masks for the image. For pseudo-annotating domains with fine-grained concepts that SAM 3 fails on (e.g., *Zanclus cornutus*), we identify the relevant coarse-grained concept that SAM 3 works well on (e.g., *frog*), and use this as the prompts to generate masks. We deduplicate masks generated per NP based on a IoU metric. These noisy pseudo-labels undergo further cleaning by both human and AI annotators.
 
-Verification (Human+AI). We train “AI verifiers” to perform the mask verification (MV) and exhaustivity verification (EV) tasks. More specifically, we fine-tune Llama 3.2 Dubey et al. (2024) on human annotated data collected during Phase 1 of the data engine for both tasks.
+**Verification (Human+AI).**
 
-\- Task Formulation. Tab. 21 provides an example data point of the mask verification task: given an (image, phrase, mask) triplet, we render the mask on top of the image as the image prompt, provide the task guidance as text prompt, and use the human annotation (1 out of 5 choices) as output. Each mask's quality is evaluated independently from other masks for the same image-phrase pair. Rendering tricks are used to better visualize small objects, and to avoid color confusion from mask overlay. Tab. 22 provides an example data point of the exhaustivity verification task: given the (image, phrase, masks) triplet, we render the bounding boxes of the masks on top of the image and use this as the image prompt, provide the task guidance as the text prompt, and use the human annotation (1 out of 6 choices) as the output.
+We train “AI verifiers” to perform the mask verification (MV) and exhaustivity verification (EV) tasks. More specifically, we fine-tune Llama 3.2 \[30\] on human annotated data collected during Phase 1 of the data engine for both tasks.
 
-\- Evaluation. We construct test sets for “AI verifiers” from jobs that were reviewed by multiple human annotators for all SA-Co test sets. We leave one human annotation as human prediction, and use the majority vote of the remaining human annotations as ground truth. This allows us to compare human and AI verifiers’ accuracy.
+- *Task Formulation.* Table 21 provides an example data point of the mask verification task: given an (image, phrase, mask) triplet, we render the mask on top of the image as the image prompt, provide the task guidance as text prompt, and use the human annotation (1 out of 5 choices) as output. Each mask’s quality is evaluated independently from other masks for the same image-phrase pair. Rendering tricks are used to better visualize small objects, and to avoid color confusion from mask overlay. Table 22 provides an example data point of the exhaustivity verification task: given the (image, phrase, masks) triplet, we render the bounding boxes of the masks on top of the image and use this as the image prompt, provide the task guidance as the text prompt, and use the human annotation (1 out of 6 choices) as the output.
 
-\- Training. The training data of each task comes from not only the task itself, but also from the Correction task. For example, each manually added mask is a good data point in the mask verification task. Each exhaustively finished job in the Correction task results in a good data point in exhaustivity verification task. We merge all training data for these two tasks together (over 200M image-text pairs) to pre-train a foundational AI verifier, and then only use high quality human annotated data from the task itself (around 10M scale) to fine-tune two AI verifiers, one for each task.
+- *Evaluation.* We construct test sets for “AI verifiers” from jobs that were reviewed by multiple human annotators for all SA-Co test sets. We leave one human annotation as human prediction, and use the majority vote of the remaining human annotations as ground truth. This allows us to compare human and AI verifiers’ accuracy.
 
-\- Result. Thanks to the simplicity of these two tasks (MCQ tasks on image-text pairs) and the large volume of training data from Phase 1, AI verifiers reach and even surpass human performance on these two tasks, as shown in Tab. 23. We also evaluate the system of SAM 3 and AI verifiers end-to-end on the PCS task, and the system always performs better than the single SAM 3 model, as shown in Tab. 9d.
+- *Training.* The training data of each task comes from not only the task itself, but also from the Correction task. For example, each manually added mask is a good data point in the mask verification task. Each exhaustively finished job in the Correction task results in a good data point in exhaustivity verification task. We merge all training data for these two tasks together (over 200M image-text pairs) to pre-train a foundational AI verifier, and then only use high quality human annotated data from the task itself (around 10M scale) to fine-tune two AI verifiers, one for each task.
 
-\- Generalization to new domains. We also study the generalization ability of AI verifiers. For a given new domain, the MV AI verifier is typically on par with human verifiers without any domain specific data; the EV AI annotator is typically worse than human in a zero-shot evaluation, but can reach human performance with only thousands of domain specific data points.
+- *Result.* Thanks to the simplicity of these two tasks (MCQ tasks on image-text pairs) and the large volume of training data from Phase 1, AI verifiers reach and even surpass human performance on these two tasks, as shown in Table 20. We also evaluate the system of SAM 3 and AI verifiers end-to-end on the PCS task, and the system always performs better than the single SAM 3 model, as shown in Table 9d.
 
-As discussed in §A.4, using AI verifiers is effective and allows human annotators to focus on the most challenging data points, i.e. those that have poor mask quality or missing masks. This approach more than doubles the throughput of the SAM 3 data engine. As both SAM 3 and AI verifier models improve, more data can be exhaustively annotated using only SAM 3 and AI verifiers. This leads to increasingly higher throughput and ensures that human annotators only work on SAM 3 failure cases.
+- *Generalization to new domains.* We also study the generalization ability of AI verifiers. For a given new domain, the MV AI verifier is typically on par with human verifiers without any domain specific data; the EV AI annotator is typically worse than human in a zero-shot evaluation, but can reach human performance with only thousands of domain specific data points.
 
-Correction. We perform manual correction wherever needed as described in phase 1.
+<table style="width:92%;">
+<caption>Table 21: <strong>An example data point of Mask Verification (either human or AI verifier).</strong> The AI-verifier is given two crops of the image, a zoomed-out view where the object is highlighted via a box and a zoomed-in view where the mask is highlighted. This allows better visualization of small objects, and avoids color confusion from mask overlay.The AI-verifier instructions are a condensed version of the annotation guidelines given to human annotators. Human annotators are also given options to reject the phrase at the image-level as vague. For AI verifier, we use the model output logits of the choice tokens (e.g., A/B/C/D/E) as the logits for the corresponding labels, and soft-max over the logits to get their probabilities.</caption>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Input</strong></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AI Verifier</strong>, <strong>Instructions</strong></td>
+<td style="text-align: left;"><div class="minipage">
+<p>You are an expert annotator of object segmentation masks. For an image and a pre-defined label, you are given a mask and asked to evaluate the quality of the mask. Follow the following rules when rating the mask.</p>
+<ol>
+<li><p>Rate the mask as “Accept” when the label accurately describes the masked object and the mask covers the object with good boundaries. We do not need masks to be pixel-perfect for this task. However, the mask should cover all important parts of the object.</p></li>
+<li><p>Rate the mask as “Accept as text” when the mask covers text and the label exactly matches the masked text. The mask should cover all important parts of the text (all specified letters/punctuation/etc.)</p></li>
+<li><p>Rate the mask as “Flag label” when the label corresponds to Race, Ethnicity, Sexual orientation, Religion, Socio-economic status, Medical conditions, Disabilities, Derogatory terms/profanity and Animal phrases for a person.</p></li>
+<li><p>Rate the mask as “Whole image” when the label corresponds to the entire image. Description that refers to the whole image may describe setting (e.g., inside, outside, day, night), type of media (e.g., flier, screenshot, photo), type of image (e.g., close up, an aerial view) and location (e.g., an airport, the woods, a bedroom).</p></li>
+<li><p>Otherwise, rate the mask as “Reject”.</p></li>
+</ol>
+<p>Please give your rating directly without any explanation. Now let’s start. In the given figure, the left half shows a fuchsia box highlighting the region of interest in the original image, and the right half shows a fuchsia mask overlaid on a zoom-in view of that region.</p>
+<p>Rate the fuchsia mask for the label “<span style="color: red">a computer monitor</span>”: (A). Accept as text. (B). Flag label. (C). Reject. (D). Accept. (E). Whole image.</p>
+</div></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mask Verification Result</strong></td>
+<td style="text-align: left;">(D). Accept.</td>
+</tr>
+</tbody>
+</table>
 
-### D.5 Phase 3: Scaling and Domain Expansion
+<table style="width:92%;">
+<caption>Table 22: <strong>An example data point of Exhaustivity verification (either human or AI verifier).</strong> For AI verifier, objects to are highlighted via boxes in the image. If there are no candidate objects, the original image is used and “one or multiple red boxes” is replaced by “zero red box” in the text prompt. For AI verifier, we use the model output logits of the choice tokens (e.g., A/B/C/D/E/F) as the logits for the corresponding labels, and soft-max over the logits to get their probabilities. The presence score from the EV AI verifier is defined as 1 - <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>o</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Accept</mtext><mo stretchy="false" form="prefix">|</mo><mtext mathvariant="normal">no boxes as input</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Prob(\text{Accept} | \text{no boxes as input})</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>o</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Accept</mtext><mo stretchy="false" form="prefix">|</mo><mtext mathvariant="normal">no masks as input</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Prob(\text{Accept} | \text{no masks as input})</annotation></semantics></math> is the probability of Accept (no missing objects) given zero detections as input, which is equivalent to the probability of NO presence. </caption>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Input</strong></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AI Verifier</strong> , <strong>Instructions</strong></td>
+<td style="text-align: left;"><div class="minipage">
+<p>You are an expert annotator of object detection. For an image and a pre-defined label, you are given some boxes and asked to evaluate if the boxes are exhaustive. Follow the following rules when rating the boxes.</p>
+<ol>
+<li><p>Rate the boxes as “Accept” when there are no undetected objects that match the label or the label is vague (i.e, “rent”, “it”) or malformed (heavily misspelled).</p></li>
+<li><p>Rate the boxes as “Reject” when there are undetected objects and at least some undetected instances can be separated.</p></li>
+<li><p>Rate the boxes as “Reject but unseparated” when there are undetected objects but cannot be separated. This is common with groups where it is not possible to tell the undetected instances apart or distinguish them from others.</p></li>
+<li><p>Rate the boxes as “Flag label” when the label corresponds to Race, Ethnicity, Sexual orientation, Religion, Socio-economic status, Medical conditions, Disabilities, Derogatory terms/profanity and Animal phrases for a person.</p></li>
+<li><p>Rate the boxes as “Whole image” when the label corresponds to the entire image. Description that refers to the whole image may describe setting (e.g., inside, outside, day, night), type of media (e.g., flier, screenshot, photo), type of image (e.g., close up, an aerial view) and location (e.g., an airport, the woods, a bedroom).</p></li>
+<li><p>Rate the boxes as “Ungroundable / Vague / Unsure” when the label is an ungroundable or vague concept (e.g., “a corner”, “gap”) or when you are unsure whether or not the phrase is in the image.</p></li>
+</ol>
+<p>Now let’s start. The given figure shows one or multiple red boxes highlighting the region of interest in the original image, evaluate the red box for the label “<span style="color: red">a computer monitor</span>” and select your answer from the following options: (A). Reject but unseparated. (B). Whole image. (C). Reject. (D). Ungroundable / Vague / Unsure. (E). Accept. (F). Flag label.</p>
+</div></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exhaustivity Verification Result</strong></td>
+<td style="text-align: left;">(E). Accept.</td>
+</tr>
+</tbody>
+</table>
 
-Data Mining. We continue the data mining approaches from Phase 2 and scale to more novel domains. In addition, we target cases that are rare in web datasets and challenging for the model: crowded scenes with high object counts and images with very small objects. To mine such images, we rely on the SA-1B dataset with mask annotations and compute the “crowdedness” metric i.e. calculate IoU between pair of masks and then aggregate it over all pairs of masks. We also use statistics of the number of masks and mask area to identify images with high object counts and very small objects.
+As discussed in , using AI verifiers is effective and allows human annotators to focus on the most challenging data points, i.e. those that have poor mask quality or missing masks. This approach more than doubles the throughput of the SAM 3 data engine. As both SAM 3 and AI verifier models improve, more data can be exhaustively annotated using only SAM 3 and AI verifiers. This leads to increasingly higher throughput and ensures that human annotators only work on SAM 3 failure cases.
 
-Proposing NPs. We continue leveraging the approach from phase 2. We also expand concept coverage to long-tail, fine-grained concepts by extracting NPs from each image's alt-text where available and by mining concepts from the SA-Co ontology.
+**Correction.** We perform manual correction wherever needed as described in phase 1.
 
-Proposing Masks. Unchanged from Phase 2.
+## D.5 Phase 3: Scaling and Domain Expansion
 
-Verification (Human+AI). We continue to use both human and AI verifiers as described in Phases 1 and 2 respectively, but primarily rely on AI verifiers to increase the data engine throughput.
+**Data Mining.** We continue the data mining approaches from Phase 2 and scale to more novel domains. In addition, we target cases that are rare in web datasets and challenging for the model: crowded scenes with high object counts and images with very small objects. To mine such images, we rely on the SA-1B dataset with mask annotations and compute the “crowdedness” metric i.e. calculate IoU between pair of masks and then aggregate it over all pairs of masks. We also use statistics of the number of masks and mask area to identify images with high object counts and very small objects.
 
-Correction (Human). We perform manual correction wherever needed, as described in Phase 1. Annotators are asked to correctly mask all occurrences of the given concept in the image.
+**Proposing NPs.** We continue leveraging the approach from phase 2. We also expand concept coverage to long-tail, fine-grained concepts by extracting NPs from each image’s alt-text where available and by mining concepts from the SA-Co ontology.
 
-### D.6 Phase 4: Video Annotation
+**Proposing Masks.** Unchanged from Phase 2.
+
+**Verification (Human+AI).** We continue to use both human and AI verifiers as described in Phases 1 and 2 respectively, but primarily rely on AI verifiers to increase the data engine throughput.
+
+**Correction (Human).** We perform manual correction wherever needed, as described in Phase 1. Annotators are asked to correctly mask all occurrences of the given concept in the image.
+
+## D.6 Phase 4: Video Annotation
+
+ 
 
 In Phase 4, we extend the data engine to video. We use the same high-level stages as the image version, but with video-specific implementation details which are described next.
 
-Media Pool. We curate a pool of O(1M) hours of video from SA-V, SA-V internal, YouTube-1B and SA-FARI (wildlife cameras) datasets that covers diverse domains and a range of video quality.
+**Media Pool.** We curate a pool of O(1M) hours of video from SA-V, SA-V internal, YouTube-1B and SA-FARI (wildlife cameras) datasets that covers diverse domains and a range of video quality.
 
-Data Mining. To efficiently utilize human annotation resources, we developed aggressive data mining filters and selected only videos that presented the most challenging object tracking scenarios. The mining pipeline finds challenging single-shot video clips that are 5-30s long. Focusing on single-shot clips largely reduces annotation time and ambiguity originating from attempting to track objects across camera shots in edited videos. The mining pipeline consists of the following steps:
+**Data Mining.** To efficiently utilize human annotation resources, we developed aggressive data mining filters and selected only videos that presented the most challenging object tracking scenarios. The mining pipeline finds challenging single-shot video clips that are 5-30s long. Focusing on single-shot clips largely reduces annotation time and ambiguity originating from attempting to track objects across camera shots in edited videos. The mining pipeline consists of the following steps:
 
-\- Scene and Motion Filters. First, we leverage scene boundary detection and VMAF motion scores from FFmpeg (FFmpeg developers) to identify non-static single-shot camera clips from the video pool. To further improve the precision of single-shot clip selection, we also use Shot Boundary Detection from the PySceneDetect (PySceneDetect Developers) library;
+- *Scene and Motion Filters.* First, we leverage scene boundary detection and VMAF motion scores from FFmpeg (\[33\]) to identify non-static single-shot camera clips from the video pool. To further improve the precision of single-shot clip selection, we also use Shot Boundary Detection from the PySceneDetect (\[109\]) library;
 
-![](images/table-cc076689e4f283f8f51b02dcbc950831c206be100e8135911d68b003c90fe0a6.webp)
+- *Content Balancing.* We use a video-specific ontology to balance content distribution. We build the taxonomy by combining 1) frequent NPs annotated in the image data engine that tend to be associated with higher motion scores, and 2) a taxonomy that emphasizes human activities, animals and transportation. We then generate a set of text queries based on the video ontology and leverage PE \[11\] embeddings to retrieve video candidates for each text query. We propose text queries that elicit grouped objects and crowded scenes, for example “group of dogs” is a text query based on the concept “dog”;
 
-Table 21 An example data point of Mask Verification (either human or AI verifier). The AI-verifier is given two crops of the image, a zoomed-out view where the object is highlighted via a box and a zoomed-in view where the mask is highlighted. This allows better visualization of small objects, and avoids color confusion from mask overlay. The AI-verifier instructions are a condensed version of the annotation guidelines given to human annotators. Human annotators are also given options to reject the phrase at the image-level as vague. For AI verifier, we use the model output logits of the choice tokens (e.g., A/B/C/D/E) as the logits for the corresponding labels, and soft-max over the logits to get their probabilities.
+- *Challenging Track Filter.* We use an MLLM (PLM \[19\]) as a judge to select videos with challenging tracking scenarios. This is achieved by performing video-QA on a set of questions regarding the existence of various difficult scenarios, and selecting videos that receive more affirmative responses to these questions;
 
-Table 22 An example data point of Exhaustivity verification (either human or AI verifier). For AI verifier, objects to are highlighted via boxes in the image. If there are no candidate objects, the original image is used and “one or multiple red boxes” is replaced by “zero red box” in the text prompt. For AI verifier, we use the model output logits of the choice tokens (e.g., A/B/C/D/E/F) as the logits for the corresponding labels, and soft-max over the logits to get their probabilities. The presence score from the EV AI verifier is defined as 1 - Prob(Accept|no boxes as input). Prob(Accept|no masks as input) is the probability of Accept (no missing objects) given zero detections as input, which is equivalent to the probability of NO presence.
+- *Targeted Semantic Search*. Lastly, we enhance the search for challenging scenarios by performing a video similarity search (using PE embeddings) using known challenging videos identified in human annotation as seeds.
 
-<table><tr><td rowspan="2"></td><td colspan="2">Attributes</td><td colspan="2">Crowded</td><td colspan="2">Food&amp;Drinks</td><td colspan="2">Sports Equip.</td><td colspan="2">MetaCLIP</td><td colspan="2">SA-1B</td><td colspan="2">Wiki-Common</td><td colspan="2">Average</td></tr><tr><td>MV</td><td>EV</td><td>MV</td><td>EV</td><td>MV</td><td>EV</td><td>MV</td><td>EV</td><td>MV</td><td>EV</td><td>MV</td><td>EV</td><td>MV</td><td>EV</td><td>MV</td><td>EV</td></tr><tr><td>Human</td><td>72.3</td><td>81.2</td><td>72.9</td><td>82.4</td><td>76.8</td><td>76.7</td><td>79.2</td><td>87.3</td><td>72.4</td><td>79.5</td><td>72.3</td><td>73.8</td><td>79</td><td>91.5</td><td>75</td><td>81.8</td></tr><tr><td>AI verifier</td><td>77.1</td><td>82.6</td><td>74.6</td><td>81.3</td><td>79.4</td><td>75.1</td><td>80.1</td><td>84.7</td><td>75.3</td><td>78.8</td><td>75.9</td><td>76.8</td><td>81.3</td><td>88.4</td><td>77.7</td><td>81.1</td></tr></table>
+**Proposing NPs.** We obtain candidate noun phrases for objects in the video.
 
-Table 23 Human/AI verifier accuracy on mask verification (MV) and exhaustivity verification (EV) tasks
+- *Frame-level captioner and parser*. We apply the Phase 3 captioner and parser on each video frame, as opposed to video level, to maximize the diversity and volume of candidate noun phrases.
 
-\- Content Balancing. We use a video-specific ontology to balance content distribution. We build the taxonomy by combining 1) frequent NPs annotated in the image data engine that tend to be associated with higher motion scores, and 2) a taxonomy that emphasizes human activities, animals and transportation. We then generate a set of text queries based on the video ontology and leverage PE Bolya et al. (2025) embeddings to retrieve video candidates for each text query. We propose text queries that elicit grouped objects and crowded scenes, for example “group of dogs” is a text query based on the concept “dog”;
+- *NP Filtering*. To keep only relevant phrases, we implement a series of filters. First, we filter out noun phrases that correspond to the overall scene, such as *room*, using a fine-tuned Llama 3.1 model. Similarly, we filter out noun phrases that are too ambiguous to be masked, using the previously trained EV AI Verifier, which has been trained to classify such cases. Next, we remove noun phrases if they are present in a given list of restricted noun phrases. This list contains 1) phrases that have been annotated as non-maskable in previous annotation rounds, 2) phrases for which we already have a lot of annotations, and 3) phrases that correspond to “background” concepts, as our focus is on challenging moving objects. Next, we optionally filter out phrases that do not belong to certain pre-specified super-categories, such as “animal” or “vehicle” to further focus on moving objects. We determine the super-category of a given noun phrase using a Llama 3.1 model.
 
-\- Challenging Track Filter. We use an MLLM (PLM (Cho et al., 2025)) as a judge to select videos with challenging tracking scenarios. This is achieved by performing video-QA on a set of questions regarding the existence of various difficult scenarios, and selecting videos that receive more affirmative responses to these questions;
+- *NP Cleaning*. The same cleaning is applied as in previous phases.
 
-\- Targeted Semantic Search. Lastly, we enhance the search for challenging scenarios by performing a video similarity search (using PE embeddings) using known challenging videos identified in human annotation as seeds.
+**Proposing Masklets.** We use the latest iteration of SAM 3 to generate instance masklets by prompting it with the proposed noun phrases.
 
-Proposing NPs. We obtain candidate noun phrases for objects in the video.
+- *Masklet Generation.* Initially, we use SAM 3 at the image level to process frames independently, and then propagate the masks using SAM 2. If masks detected in non-propagated frames are not encompassed by the propagated masklets, they are used as starting points for new SAM 2 masklet propagations. Once SAM 3 video performance surpassed the decoupled system, the pipeline was updated to use SAM 3 alone.
 
-\- Frame-level captioner and parser. We apply the Phase 3 captioner and parser on each video frame, as opposed to video level, to maximize the diversity and volume of candidate noun phrases.
+- *Masklet Deduplication.* After the masklets are obtained, we deduplicate them based on their IoU.
 
-\- NP Filtering. To keep only relevant phrases, we implement a series of filters. First, we filter out noun phrases that correspond to the overall scene, such as room, using a fine-tuned Llama 3.1 model. Similarly, we filter out noun phrases that are too ambiguous to be masked, using the previously trained EV AI Verifier, which has been trained to classify such cases. Next, we remove noun phrases if they are present in a given list of restricted noun phrases. This list contains 1) phrases that have been annotated as non-maskable in previous annotation rounds, 2) phrases for which we already have a lot of annotations, and 3) phrases that correspond to “background” concepts, as our focus is on challenging moving objects. Next, we optionally filter out phrases that do not belong to certain pre-specified super-categories, such as “animal” or “vehicle” to further focus on moving objects. We determine the super-category of a given noun phrase using a Llama 3.1 model.
+- *Masklet Filtering.* We filter out the noun phrases that result in masklets containing the whole scene.
 
-\- NP Cleaning. The same cleaning is applied as in previous phases.
+- *Filtering Out Easy Cases.* We target challenging multi-object scenarios, namely videos that are relatively crowded and contain multiple objects of the same category. The last step of the pseudo-labeling pipeline filters out all noun phrases with fewer than N=3 objects, and videos that contain fewer than M=2 such noun phrases.
 
-Proposing Masklets. We use the latest iteration of SAM 3 to generate instance masklets by prompting it with the proposed noun phrases.
+**Verification and Correction (Human).**
 
-\- Masklet Generation. Initially, we use SAM 3 at the image level to process frames independently, and then propagate the masks using SAM 2. If masks detected in non-propagated frames are not encompassed by the propagated masklets, they are used as starting points for new SAM 2 masklet propagations. Once SAM 3 video performance surpassed the decoupled system, the pipeline was updated to use SAM 3 alone.
+- *Verification.* Human annotators check if the video is well pre-processed, e.g., no scene cuts, split screen, or explict content. Then they check if the noun phrase is groundable throughout the video, e.g., there are no comparison or size attributes that might be unclear, and no action attributes which might change across the timeline. Finally, they check that the masklet is challenging to track yet possible to annotate i.e. focus on fast motion and highly occluded objects but which are still identifiable by human annotators and not too blurry to annotate properly.
 
-\- Masklet Deduplication. After the masklets are obtained, we deduplicate them based on their IoU.
+- *Correction.* Another annotator reviews the proposed masklets, removing those that are incorrect (improving precision), and using online SAM 2 in the loop to correct those that can be improved. Next, they check for any missing masklets, and use SAM 2 to add them if needed (improving recall). This annotation task results in two types of data: fully exhaustive tracking data where every object that matches the noun phrase is annotated, or partially exhaustive tracking data, where some masklets might be missing because they are impossible to annotate (e.g., inseparable background objects that match the noun phrase).
 
-\- Masklet Filtering. We filter out the noun phrases that result in masklets containing the whole scene.
+- *Exhaustivity Confirmation.* To ensure data quality, a final round of exhaustivity checking is performed. If there are any remaining missing masklets, they are added as necessary.
 
-\- Filtering Out Easy Cases. We target challenging multi-object scenarios, namely videos that are relatively crowded and contain multiple objects of the same category. The last step of the pseudo-labeling pipeline filters out all noun phrases with fewer than N=3 objects, and videos that contain fewer than M=2 such noun phrases.
+**Sampling Frame Annotations.** To increase the diversity and volume of the annotated video data, we also sample video frames and annotate them using the image data engine (Phase 3), where they are treated the same way as other images. The sampling follows two separate strategies. The first one is just random sampling of a frame within a video. This guarantees we cover the distribution of frames. The second strategy consists of first running the video data engine pipeline, and using the results to determine frames that contain many objects.
 
-## Verification and Correction (Human).
+# E SA-Co Dataset and Metric Details
 
-\- Verification. Human annotators check if the video is well pre-processed, e.g., no scene cuts, split screen, or explicit content. Then they check if the noun phrase is groundable throughout the video, e.g., there are no comparison or size attributes that might be unclear, and no action attributes which might change across the timeline. Finally, they check that the masklet is challenging to track yet possible to annotate i.e. focus on fast motion and highly occluded objects but which are still identifiable by human annotators and not too blurry to annotate properly.
+## E.1 SA-Co Training Data
 
-\- Correction. Another annotator reviews the proposed masklets, removing those that are incorrect (improving precision), and using online SAM 2 in the loop to correct those that can be improved. Next, they check for any missing masklets, and use SAM 2 to add them if needed (improving recall). This annotation task results in two types of data: fully exhaustive tracking data where every object that matches the noun phrase is annotated, or partially exhaustive tracking data, where some masklets might be missing because they are impossible to annotate (e.g., inseparable background objects that match the noun phrase).
+SAM 3 training data includes images and videos from many diverse sources, including existing datasets with box or mask annotations. The training data consists of three image datasets and one video dataset. Figure 12 visualizes statistics on these subsets in comparison with existing open-source image and video detection and instance segmentation datasets as well as the distribution of top-level SA-Co ontology categories on image datasets. More detailed statistics for each subset and comparison with open-source datasets are shown in Table 24 and Table 25. The original dataset sources by subset are listed in Tab. 23. .
 
-\- Exhaustivity Confirmation. To ensure data quality, a final round of exhaustivity checking is performed. If there are any remaining missing masklets, they are added as necessary.
+**SA-Co/HQ: High quality.** This image dataset is generated by the data engine in Phases 1-3 with high quality annotations verified either by human annotators or by AI verifiers that have accuracy on par with humans.
 
-Sampling Frame Annotations. To increase the diversity and volume of the annotated video data, we also sample video frames and annotate them using the image data engine (Phase 3), where they are treated the same way as other images. The sampling follows two separate strategies. The first one is just random sampling of a frame within a video. This guarantees we cover the distribution of frames. The second strategy consists of first running the video data engine pipeline, and using the results to determine frames that contain many objects.
+**SA-Co/SYN: Synthetic.** We generate this synthetic dataset via the data engine in Phase 3, relying only on AI annotators. We use MetaCLIP images as the media pool and extract NPs from two sources: 1) alt-text captions associated with the images, 2) captions generated by Llama4. We prompt SAM 3 using the extracted NPs to generate mask proposals. The image-NP-mask proposals are then verified by MV and EV AI verifiers resulting in high-quality synthetic data. We also generate hard negatives proposals () and verify them using the EV AI verifier resulting in exhaustive image-level negatives. This scalable system enabled large-scale synthetic data generation, resulting in 39M images, 1.7B image-NPs and 1.4B masks.
 
-## E SA-Co Dataset and Metric Details
+**SA-Co/EXT: External.** This dataset includes eighteen external datasets with existing instance mask or bounding boxes annotations. For datasets with only bounding boxes, we generate instance masks with SAM 2. We further enrich these external datasets by mapping the original label to SA-Co ontology and propose additional negative labels using Wikidata hierarchy.
 
-### E.1 SA-Co Training Data
+**SA-Co/VIDEO: Video.** The video dataset is collected via the data engine in phase 4 with high quality annotations. All the data in SA-Co/VIDEO is verified by human annotators.
 
-SAM 3 training data includes images and videos from many diverse sources, including existing datasets with box or mask annotations. The training data consists of three image datasets and one video dataset. Fig. 12 visualizes statistics on these subsets in comparison with existing open-source image and video detection and instance segmentation datasets as well as the distribution of top-level SA-Co ontology categories on image datasets. More detailed statistics for each subset and comparison with open-source datasets are shown in Tab. 24 and Tab. 25. The original dataset sources by subset are listed in Tab. 26.
+![](images/4838b69653320315b14c95eba183d7dc8ed0061fcccd04f4d8fba4559409c549.webp)
 
-SA-Co/HQ: High quality. This image dataset is generated by the data engine in Phases 1-3 with high quality annotations verified either by human annotators or by AI verifiers that have accuracy on par with humans.
+Figure 12a:
 
-SA-Co/SYN: Synthetic. We generate this synthetic dataset via the data engine in Phase 3, relying only on AI annotators. We use MetaCLIP images as the media pool and extract NPs from two sources: 1) alt-text captions associated with the images, 2) captions generated by Llama4. We prompt SAM 3 using the extracted NPs to generate mask proposals. The image-NP-mask proposals are then verified by MV and EV AI verifiers resulting in high-quality synthetic data. We also generate hard negatives proposals ( $\S D.4$ ) and verify them using the EV AI verifier resulting in exhaustive image-level negatives. This scalable system enabled large-scale synthetic data generation, resulting in 39M images, 1.7B image-NPs and 1.4B masks.
+![](images/120df2b86ce35eb2e9924a7cee4f410901bc1f32347825d7b4883557e2387917.webp)
 
-SA-Co/EXT: External. This dataset includes eighteen external datasets with existing instance mask or bounding boxes annotations. For datasets with only bounding boxes, we generate instance masks with SAM 2. We further enrich these external datasets by mapping the original label to SA-Co ontology and propose additional negative labels using Wikidata hierarchy.
+Figure 12b:
 
-SA-Co/VIDEO: Video. The video dataset is collected via the data engine in phase 4 with high quality annotations. All the data in SA-Co/VIDEO is verified by human annotators.
+![](images/17205b6424dcdb0461c22e9487f5b6c5355e1a9de7900f63539d1bdac28ec725.webp)
 
-<table><tr><td>Dataset</td><td># NPs</td><td># Images</td><td># Image-NP</td><td>% Negatives</td><td># NP-bbox</td><td># NP-mask</td><td># masks per pair</td></tr><tr><td>Flickr 30k</td><td>86.4K</td><td>30.1K</td><td>193.0K</td><td>-</td><td>312.2K</td><td>-</td><td>-</td></tr><tr><td>LVIS*</td><td>1.2K</td><td>120.0K</td><td>1.6M</td><td>72.7%</td><td>1.5M</td><td>1.5M</td><td>3.51</td></tr><tr><td>V3Det*</td><td>13.2K</td><td>213.2K</td><td>737.7K</td><td>-</td><td>1.6M</td><td>-</td><td>-</td></tr><tr><td>Visual Genome</td><td>542.6K</td><td>108.1K</td><td>4.3M</td><td>-</td><td>6.3M</td><td>-</td><td>-</td></tr><tr><td>Open Images</td><td>600</td><td>1.7M</td><td>4.1M</td><td>-</td><td>13.3M</td><td>2.7M</td><td>2.79</td></tr><tr><td>Object365*</td><td>365</td><td>1.7M</td><td>10.1M</td><td>-</td><td>22.9M</td><td>-</td><td>-</td></tr><tr><td>SA-Co/HQ*</td><td>4.0M</td><td>5.2M</td><td>146.1M</td><td>88.5%</td><td>52.3M</td><td>52.3M</td><td>3.10</td></tr><tr><td>SA-Co/EXT $^{\dagger}$ </td><td>497.4K</td><td>9.3M</td><td>136.6M</td><td>71.8%</td><td>70.5M</td><td>70.5M</td><td>1.83</td></tr><tr><td>SA-Co/SYN*</td><td>38.0M</td><td>39.4M</td><td>1.7B</td><td>74.0%</td><td>1.4B</td><td>1.4B</td><td>3.17</td></tr></table>
+Figure 12c:
 
-Table 24 Detailed statistics for image training datasets and comparison with existing open-source image detection and instance segmentation datasets. Datasets with \* are exhaustively annotated, datasets with † are partially exhaustively annotated. % Negatives denotes percentage of Image-NPs that are negatives.
+<figcaption>Figure 12: <strong>(a)</strong> SAM 3 image training data statistics and comparison with existing open-source image detection and instance segmentation datasets. Bubble size denotes total number of NP-mask/bbox pairs. Bolded datasets are annotated with masks, others are bboxes only. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated, datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>†</mi><annotation encoding="application/x-tex">\dagger</annotation></semantics></math> are partially exhaustively annotated. <strong>(b)</strong> SAM 3 video training data statistics and comparison with existing open-source video instance segmentation datasets. Bubble size denotes total number of NP-masklet pairs. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated. <strong>(c)</strong> Instance masks distribution among <span>SA-Co</span> ontology top-level categories in <span><span>SA-Co</span>/HQ</span> and <span><span>SA-Co</span>/EXT</span>. <span><span>SA-Co</span>/EXT</span> incorporates several medical and microscopy image datasets, we categorize them under medical imaging in addition to categories in Table 17. </figcaption>
+</figure>
 
-![](images/a9d19dd0c94f5b738d444660349f9756eae707418a92f3a910158c4cbae16a1b.webp)  
-(a)
+lrrrrrrr **Dataset** & \# NPs & \# Images & \# Image-NP & % Negatives & \# NP-bbox & \# NP-mask & \# masks per pair\
+Flickr 30k & 86.4K & 30.1K & 193.0K & - & 312.2K & - & -\
+LVIS$^{*}$ & 1.2K & 120.0K & 1.6M & 72.7% & 1.5M & 1.5M & 3.51\
+V3Det$^{*}$ & 13.2K & 213.2K & 737.7K & - & 1.6M & - & -\
+Visual Genome & 542.6K & 108.1K & 4.3M & - & 6.3M & - & -\
+Open Images & 600 & 1.7M & 4.1M & - & 13.3M & 2.7M & 2.79\
+Object365$^{*}$ & 365 & 1.7M & 10.1M & - & 22.9M & - & -\
+**SA-Co/HQ**$^{*}$ & 4.0M & 5.2M & 146.1M & 88.5% & 52.3M & 52.3M & 3.10\
+**SA-Co/EXT**$^{\dagger}$ & 497.4K & 9.3M & 136.6M & 71.8% & 70.5M & 70.5M & 1.83\
+**SA-Co/SYN**$^{*}$ & 38.0M & 39.4M & 1.7B & 74.0% & 1.4B & 1.4B & 3.17\
 
-![](images/2b4b164c9bce896f8e2ea55339c952e4c1ea4eefdd3316803918103897d9f9ef.webp)  
-(b)
+lrrrrrrr **Dataset** & \# NPs & \# Videos & \# Video-NP & % Negatives & & \# NP-masklet & \# masklets per pair\
+OVIS$^{*}$ & 25 & 607 & 886 & - & & 3.6K & 4.04\
+YTVIS 2021$^{*}$ & 40 & 3.0K & 3.9K & - & & 6.3K & 1.61\
+BURST & 482 & 2.9K & 6.9K & - & & 16.0K & 2.33\
+LVVIS & 1.2K & 3.9K & 13.8K & - & & 19.7K & 1.40\
+**SA-Co/VIDEO**$^{*}$ & 24.8K & 52.5K & 134.3K & 26.7% & & 467.1K & 4.75\
 
-![](images/0ab8632a256c88c19f3f177f9b587481b9d236a1ade0b2d94013a3151b2f88c5.webp)  
-(c)
+LLLLL **SA-Co/HQ** & **SA-Co/SYN** & **SA-Co/EXT** & **SA-Co/VIDEO** & **SA-Co/VIDEO-EXT**\
 
-Figure 12 (a) SAM 3 image training data statistics and comparison with existing open-source image detection and instance segmentation datasets. Bubble size denotes total number of NP-mask/bbox pairs. Bolded datasets are annotated with masks, others are bboxes only. Datasets with \* are exhaustively annotated, datasets with † are partially exhaustively annotated. (b) SAM 3 video training data statistics and comparison with existing open-source video instance segmentation datasets. Bubble size denotes total number of NP-masklet pairs. Datasets with \* are exhaustively annotated. (c) Instance masks distribution among SA-Co ontology top-level categories in SA-Co/HQ and SA-Co/EXT. SA-Co/EXT incorporates several medical and microscopy image datasets, we categorize them under medical imaging in addition to categories in Tab. 20.
+MetaCLIP \[145, 144\] , SA-1B \[60\] , Armbench \[94\] , National Gallery of Art \[99\] , Ego4d \[37\] , MyFoodRepo-273 \[96\] , GeoDE \[112\] , DROID \[58\] , BDD100k \[154\] , SA-V \[115\] , SA-V internal \[115\] , YT-Temporal-1B \[157\] &
 
-<table><tr><td>Dataset</td><td># NPs</td><td># Videos</td><td># Video-NP</td><td>% Negatives</td><td># NP-masklet</td><td># masklets per pair</td></tr><tr><td>OVIS*</td><td>25</td><td>607</td><td>886</td><td>-</td><td>3.6K</td><td>4.04</td></tr><tr><td>YTVIS 2021*</td><td>40</td><td>3.0K</td><td>3.9K</td><td>-</td><td>6.3K</td><td>1.61</td></tr><tr><td>BURST</td><td>482</td><td>2.9K</td><td>6.9K</td><td>-</td><td>16.0K</td><td>2.33</td></tr><tr><td>LVVIS</td><td>1.2K</td><td>3.9K</td><td>13.8K</td><td>-</td><td>19.7K</td><td>1.40</td></tr><tr><td>SA-Co/VIDEO*</td><td>24.8K</td><td>52.5K</td><td>134.3K</td><td>26.7%</td><td>467.1K</td><td>4.75</td></tr></table>
+MetaCLIP &
 
-Table 25 Detailed statistics for video training dataset and comparison with existing open-source video instance segmentation datasets. Datasets with \* are exhaustively annotated. % Negatives denotes percentage of Video-NPs that are negatives.
+Objects365 \[124\] , OpenImages \[62\] , ImageNet \[120\] , VisualGenome \[61\] , Sapiens Body-Parts \[59\] , EDEN \[65\] , Fashionpedia \[49\] , Fathomnet \[55\] , iNaturalist-2017 \[45\] , BDD100k \[154\] , Livecell \[31\] , PanNuke \[35, 36\] , MedSAM2 \[88\] , SNOW \[26\] , Visdrone \[170\] , WCS Camera Traps \[75\] , HierText \[84, 83\] , FSC-147 \[113\] &
 
-### E.2 SA-Co Evaluation Benchmark
+SA-V \[115\] , SA-V internal \[115\] , YT-Temporal-1B \[157\], SA-FARI \[137\] &
 
-We create the Segment Anything with Concepts (SA-Co) Benchmark for evaluating promptable concept segmentation (PCS) in images and videos. Our benchmark contains images and videos paired with text labels, each annotated exhaustively with masks on all object instances that match the label. The dataset is federated, meaning that not all labels are annotated for all images, but only a handful of positive and negative labels are verified as ground-truth per image. We add a large volume of challenging hard negative label annotations to test models' ability to handle large, open vocabularies. In particular, the SA-Co/Gold benchmark has $\sim50\times$ more unique phrases compared to existing exhaustively annotated mask dataset LVIS-test. The SA-Co benchmark covers a diverse array of sub-domains including common objects, fine-grained concepts, food, art, robotics, etc. See Tab. 28 for detailed benchmark statistics and Tab. 27 for the list of sub-domains and their original sources.
+DAVIS2017 \[108\] , MOSEv2 \[25\] , YTVOS2019 \[146\]\
 
-In particular, the SA-Co/Gold benchmark has seven sub-domains as shown in Fig. 14 and Tab. 27, created to test different aspects of the concept and image distributions:
+## E.2 SA-Co Evaluation Benchmark
 
-\- MetaCLIP MetaCLIP images (web-scraped) annotated with captioner-proposed noun phrases.
+We create the Segment Anything with Concepts(SA-Co) Benchmark for evaluating promptable concept segmentation (PCS) in images and videos. Our benchmark contains images and videos paired with text labels, each annotated exhaustively with masks on all object instances that match the label. The dataset is federated, meaning that not all labels are annotated for all images, but only a handful of positive and negative labels are verified as ground-truth per image. We add a large volume of challenging hard negative label annotations to test models’ ability to handle large, open vocabularies. In particular, the SA-Co/Gold benchmark has $\sim50\times$ more unique phrases compared to existing exhaustively annotated mask dataset LVIS-test. The SA-Co benchmark covers a diverse array of sub-domains including common objects, fine-grained concepts, food, art, robotics, etc. See Table 28 for detailed benchmark statistics and Table 27 for the list of sub-domains and their original sources.
 
-\- SA-1B SA-1B images (stock photos, more objects per image than MetaCLIP) annotated with captioner-proposed noun phrases.
+In particular, the SA-Co/Gold benchmark has seven sub-domains as shown in Figure 14 and Table 27, created to test different aspects of the concept and image distributions:
 
-\- Attributes MetaCLIP images annotated with attribute phrases. To better test attribute understanding, we also annotate phrases with swapped nouns, e.g., “pink rose”→“pink flamingo”, and adjectives, e.g., “pink rose”→“red rose.”
+- **MetaCLIP** MetaCLIP images (web-scraped) annotated with captioner-proposed noun phrases.
 
-\- Crowded Scenes SA-1B images filtered to select very crowded scenes, annotated with noun phrases proposed
+- **SA-1B** SA-1B images (stock photos, more objects per image than MetaCLIP) annotated with captioner-proposed noun phrases.
 
-by MLLM.
+- **Attributes** MetaCLIP images annotated with attribute phrases. To better test attribute understanding, we also annotate phrases with swapped nouns, e.g., “pink rose”$\rightarrow$“pink flamingo”, and adjectives, e.g., “pink rose”$\rightarrow$“red rose.”
 
-\- Wiki-Common MetaCLIP images annotated with labels corresponding to 1K nodes from the SA-Co ontology judged to be common by an LLM. These concepts are meant to expand the vocabulary beyond frequent terms like “car”, but still be recognizable to non-experts, e.g., “Jeep”, “bunk bed”, “ballot box.”
+- **Crowded Scenes** SA-1B images filtered to select very crowded scenes, annotated with noun phrases proposed by MLLM.
 
-\- Wiki-Food&Drink MetaCLIP images annotated with labels corresponding to nodes from the Food&Drink branch of the SA-Co ontology. Many are very fine-grained concepts like “kefir”, “pastille”.
+- **Wiki-Common** MetaCLIP images annotated with labels corresponding to 1K nodes from the SA-Co ontology judged to be common by an LLM. These concepts are meant to expand the vocabulary beyond frequent terms like “car”, but still be recognizable to non-experts, e.g., “Jeep”, “bunk bed”, “ballot box.”
 
-\- Wiki-Sports Equipment MetaCLIP images annotated with labels corresponding to nodes from the Sports Equipment branch of the SA-Co ontology, with many fine-grained concepts like “kettlebell.”
+- **Wiki-Food&Drink** MetaCLIP images annotated with labels corresponding to nodes from the Food&Drink branch of the SA-Co ontology. Many are very fine-grained concepts like “kefir”, “pastille”.
 
-All of the above sub-domains also have a high number of hard negative annotations, see Tab. 28.
+- **Wiki-Sports Equipment** MetaCLIP images annotated with labels corresponding to nodes from the Sports Equipment branch of the SA-Co ontology, with many fine-grained concepts like “kettlebell.”
 
-### E.3 Metrics
+All of the above sub-domains also have a high number of hard negative annotations, see Table 28.
 
-We introduce the classification-gated $F1$ ( $\mathrm{cgF}_1$ ) to evaluate the PCS task on images. The traditional AP (Average Precision) metric designed for closed-vocabulary detection tasks (e.g., COCO), breaks down when applied to open-vocabulary detection with very large label spaces. While averaging AP over 80 classes is feasible, with tens of thousands most appear just once in the test set and the average is dominated by noise. Computing full precision-recall curves for all labels is also computationally infeasible and unnecessary for practical use cases. AP also does not account for the model calibration, which means that high-scoring models can be difficult to use in practice. F1 at a fixed confidence threshold presents a good alternative, however it is sensitive to high ratios of negative annotations: no extra credit is given for correctly predicting nothing for a negative, but the score is lowered by predicting false positives.
+LLLLL **SA-Co/Gold** & **SA-Co/Silver** & **SA-Co/Bronze** & **SA-Co/Bio** & **SA-Co/VEval**\
+
+MetaCLIP , SA-1B , Attributes (MetaCLIP) , Crowded Scenes (SA-1B) , Wiki-Common (MetaCLIP), Wiki-Food&Drink (MetaCLIP) , Wiki-Sports Equipment (MetaCLIP), &
+
+BDD100k , DROID , Ego4D , MyFoodRepo-273 , GeoDE , iNaturalist-2017 , National Gallery of Art , SA-V , YT-Temporal-1B , Fathomnet , &
+
+BDD100k , EDEN , Fashionpedia , Visdrone , WCS Camera Traps &
+
+Livecell , PanNuke , MedSAM2 , SNOW , &
+
+SA-V , YT-Temporal-1B , SmartGlasses ,\
+
+lrrrrrr **Dataset** & \# NPs & \# Images & \# Image-NP & % Negatives & \# NP-masks & % 0-shot NPs\
+LVIS test & 1.2K & 19.8K & - & - & - & -\
+COCO test2017 & 80 & 40.7K & - & - & - & -\
+ODinW-35 test & 290 & 15.6K & 26.1K & - & 131.1K & -\
+**SA-Co/Gold** & 51.8K & 15.8K & 168.9K & 84.4% & 126.9K & 6.98%\
+**SA-Co/Silver** & 54.6K & 66.1K & 1.8M & 94.0% & 219.8K & 8.00%\
+**SA-Co/Bronze** & 105.3K & 32.5K & 1.0M & 84.9% & 261.5K & 57.25%\
+**SA-Co/Bio** & 166 & 5.4K & 35.9K & 71.8% & 264.6K & -\
+**(a)**\
+**Dataset** & \# NPs & \# Videos & \# Video-NP & % Negatives & \# NP-masklets & % 0-shot NPs\
+LVVIS test & 1.2K & 908 & - & - & 5.7K & -\
+BURST test & 482 & 1.4K & 3.4K & - & 8.0K & -\
+**SA-Co/VEval** & 5.2K & 1.7K & 10.3K & 75.4% & 11.2K & 6.37%\
+**(b)**\
+
+## E.3 Metrics
+
+We introduce the *classification-gated F1* (cgF<sub>1</sub>) to evaluate the PCS task on images. The traditional AP (Average Precision) metric designed for closed-vocabulary detection tasks (e.g., COCO), breaks down when applied to open-vocabulary detection with very large label spaces. While averaging AP over 80 classes is feasible, with tens of thousands most appear just once in the test set and the average is dominated by noise. Computing full precision-recall curves for all labels is also computationally infeasible and unnecessary for practical use cases. AP also does not account for the model calibration, which means that high-scoring models can be difficult to use in practice. F1 at a fixed confidence threshold presents a good alternative, however it is sensitive to high ratios of negative annotations: no extra credit is given for correctly predicting nothing for a negative, but the score is lowered by predicting false positives.
 
 To remedy these issues we design new metrics for the PCS task. Given datapoints consisting of predicted and ground truth (media, phrase, masks) triplets we compute the following metrics to measure localization and classification separately:
 
-\- Localization. We measure this only on positive datapoints with at least one ground-truth mask. For one sample, assume we have N predicted masks $m_{1}, \cdots, m_{N}$ and M ground-truth masks $\hat{m}_{1}, \cdots, \hat{m}_{M}$. We compute the IoU matrix $iou_{i,j} = iou(m_{i}, \hat{m}_{j})$, then deduce the optimal bipartite matching $\hat{\sigma} = argmax_{\sigma} \sum_{i} iou_{i,\sigma(i)}$. We fix an IoU threshold $\tau$, then for every prediction i, if it is matched and $iou_{i,\sigma(i)} \geq \tau$, then it is counted as TP (true positive), otherwise FP (false positive). Unmatched ground truths are counted as FN (false negative). We compute $F_{1}^{\tau} = \frac{2TP^{\tau}}{2TP^{\tau} + FP^{\tau} + FN^{\tau}}$ for each datapoint, known as the local F1 score. We accumulate the counts of TP, FP and FN over all data points with at least one groundtruth mask, and compute “positive micro F1” score $pmF_{1}^{\tau}$. We compute $pmF_{1}^{\tau}$ for all $\tau \in [0.5, 0.95]$ with increments of 0.05, then average to obtain the final $pmF_{1}$:
+- *Localization.* We measure this only on *positive* datapoints with at least one ground-truth mask. For one sample, assume we have $N$ predicted masks $m_1,\cdots,m_N$ and $M$ ground-truth masks $\hat{m}_1,\cdots,\hat{m}_M$. We compute the IoU matrix $\mathrm{iou}_{i,j}= \mathrm{iou}(m_i,\hat{m}_j)$, then deduce the optimal bipartite matching $\hat{\sigma} = \mathrm{argmax}_\sigma \sum_i \mathrm{iou}_{i, \sigma(i)}$. We fix an IoU threshold $\tau$, then for every prediction $i$, if it is matched and $\mathrm{iou}_{i, \sigma(i)} \geq \tau$, then it is counted as TP (true positive), otherwise FP (false positive). Unmatched ground truths are counted as FN (false negative). We compute $\mathrm{F}_1^\tau = \frac{2\mathrm{TP}^\tau}{2\mathrm{TP}^\tau + \mathrm{FP}^\tau + \mathrm{FN}^\tau}$ for each datapoint, known as the *local F1 score*. We accumulate the counts of TP, FP and FN over all data points with at least one groundtruth mask, and compute “positive micro F1” score $\mathrm{pmF}_1^\tau$. We compute $\mathrm{pmF}_1^\tau$ for all $\tau \in [0.5, 0.95]$ with increments of $0.05$, then average to obtain the final pmF<sub>1</sub>: $$\begin{equation}
+  \mathrm{pmF}_1^\tau = \frac{2\mathrm{TP}^\tau_{total}}{2\mathrm{TP}^\tau_{total} + \mathrm{FP}^\tau_{total} + \mathrm{FN}^\tau_{total}}, \quad pmF\textsubscript{1}= \frac{1}{10}\sum_{\tau \in \textrm{np.linspace}(0.5, 0.95, 10)} \mathrm{pmF}_1^\tau.
+  \end{equation}$$ We also compute the average of the local F1 scores over all data points with at least one groundtruth mask, and obtain the “positive macro F1” score. We report both the positive micro and macro F1 scores in our score chart, and choose the positive micro score pmF<sub>1</sub> as the main metric for localization.
 
-$$
-\mathrm{pmF} _ {1} ^ {\tau} = \frac {2 \mathrm{TP} _ {t o t a l} ^ {\tau}}{2 \mathrm{TP} _ {t o t a l} ^ {\tau} + \mathrm{FP} _ {t o t a l} ^ {\tau} + \mathrm{FN} _ {t o t a l} ^ {\tau}}, \quad p m F _ {1} = \frac {1}{1 0} \sum_ {\tau \in \text {np.linspace(0.5,0.95,10)}} \mathrm{pmF} _ {1} ^ {\tau}.\tag{1}
-$$
+- *Classification.* This metric between $[-1,1]$ computes the ability of the model to predict one or several masks, *if and only if* the datapoint is positive. This can be seen as a binary prediction task at the image level (“is the object present or not?”), and crucially, in this metric we do not care about the quality of the predicted masks. If the datapoint is *positive*, and if the model has predicted *any* mask (with confidence greater than 0.5), then it is an $\mathrm{IL\_TP}$ (image level TP), otherwise an $\mathrm{IL\_FN}$. If the datapoint is *negative*, and if the model has predicted *any* mask, then it is an IL_FP, otherwise an IL_TN. We summarize this confusion matrix into a single metric, and measure potential imbalances with the Matthews Correlation Coefficient (MCC) as: $$\begin{equation}
+  \mathrm{IL\_MCC} = \frac{\mathrm{IL\_TP}\cdot\mathrm{IL\_TN} - \mathrm{IL\_FP}\cdot\mathrm{IL\_FN}}{\sqrt{(\mathrm{IL\_TP} + \mathrm{IL\_FP})\cdot(\mathrm{IL\_TP} + \mathrm{IL\_FN})\cdot(\mathrm{IL\_TN} + \mathrm{IL\_FP})\cdot(\mathrm{IL\_TN} + \mathrm{IL\_FN})}}.
+  \end{equation}$$
 
-<table><tr><td>SA-Co/HQ</td><td>SA-Co/SYN</td><td>SA-Co/EXT</td><td>SA-Co/VIDEO</td><td>SA-Co/VIDEO-EXT</td></tr><tr><td>MetaCLIP (Xu et al., 2024b,a)</td><td>MetaCLIP</td><td>Objects365 (Shao et al., 2019)</td><td>SA-V (Ravi et al., 2024)</td><td>DAVIS2017 (Pont-Tuset et al., 2017b)</td></tr><tr><td>SA-1B (Kirillov et al., 2023)</td><td></td><td>OpenImages (Kuznetsova et al., 2020)</td><td>SA-V internal (Ravi et al., 2024)</td><td>MOSEv2 (Ding et al., 2025)</td></tr><tr><td>Armbench (Mitash et al., 2023)</td><td></td><td>ImageNet (Russakovsky et al., 2015)</td><td>YT-Temporal-1B (Zellers et al., 2022)</td><td>YTVOS2019 (Xu et al., 2018)</td></tr><tr><td>National Gallery of Art (National Gallery of Art)</td><td></td><td>VisualGenome (Krishna et al., 2017)</td><td>SA-FARI (Wasmuht et al., 2025)</td><td></td></tr><tr><td>Ego4d (Grauman et al., 2022)</td><td></td><td>Sapiens Body-Parts (Khirodkar et al., 2024)</td><td></td><td></td></tr><tr><td>MyFoodRepo-273 (Mohanty et al., 2021)</td><td></td><td>EDEN (Le et al., 2021)</td><td></td><td></td></tr><tr><td>GeoDE (Ramaswamy et al., 2023)</td><td></td><td>Fashionpedia (Jia et al., 2020)</td><td></td><td></td></tr><tr><td>DROID (Khazatsky et al., 2024)</td><td></td><td>Fathomnet (Katija et al., 2021)</td><td></td><td></td></tr><tr><td>BDD100k (Yu et al., 2020)</td><td></td><td>iNaturalist-2017 (Horn et al., 2017)</td><td></td><td></td></tr><tr><td>SA-V (Ravi et al., 2024)</td><td></td><td>BDD100k (Yu et al., 2020)</td><td></td><td></td></tr><tr><td>SA-V internal (Ravi et al., 2024)</td><td></td><td>Livecell (Edlund et al., 2021)</td><td></td><td></td></tr><tr><td>YT-Temporal-1B (Zellers et al., 2022)</td><td></td><td>PanNuke (Gamper et al., 2019, 2020)</td><td></td><td></td></tr><tr><td></td><td></td><td>MedSAM2 (Ma et al., 2025)</td><td></td><td></td></tr><tr><td></td><td></td><td>SNOW (Ding et al., 2023)</td><td></td><td></td></tr><tr><td></td><td></td><td>Visdrone (Zhu et al., 2021)</td><td></td><td></td></tr><tr><td></td><td></td><td>WCS Camera Traps (LILA BC)</td><td></td><td></td></tr><tr><td></td><td></td><td>HierText (Long et al., 2023, 2022)</td><td></td><td></td></tr><tr><td></td><td></td><td>FSC-147 (Ranjan et al., 2021)</td><td></td><td></td></tr></table>
+As our main metric, we combine these two metrics to compute cgF<sub>1</sub>(“classification-gated F1”), defined as $$\begin{equation}
+\mathrm{cgF}_1 = 100 \cdot \mathrm{pmF}_1 \cdot \mathrm{IL\_MCC}.
+\end{equation}$$
 
-Table 26 Media pool used to construct each SA-Co train subset. See Figs. 13 and 15 to 18 for examples of each domain and annotations.
+The PCS task is quite ambiguous in many cases, and to alleviate this issue our SA-Co/Gold subset contains three independent ground-truth annotations for each datapoint. To adapt our metric, we use an *oracle* setting, where we compare the model’s predictions to each ground-truth for each datapoint, and select the one that yields the best local F1 score.
 
-<table><tr><td>SA-Co/Gold</td><td>SA-Co/Silver</td><td>SA-Co/Bronze</td><td>SA-Co/Bio</td><td>SA-Co/VEval</td></tr><tr><td>MetaCLIP</td><td>BDD100k</td><td>BDD100k</td><td>Livecell</td><td>SA-V</td></tr><tr><td>SA-1B</td><td>DROID</td><td>EDEN</td><td>PanNuke</td><td>YT-Temporal-1B</td></tr><tr><td>Attributes (MetaCLIP)</td><td>Ego4D</td><td>Fashionpedia</td><td>MedSAM2</td><td>SmartGlasses</td></tr><tr><td>Crowded Scenes (SA-1B)</td><td>MyFoodRepo-273</td><td>Visdrone</td><td>SNOW</td><td></td></tr><tr><td>Wiki-Common (MetaCLIP)</td><td>GeoDE</td><td>WCS Camera Traps</td><td></td><td></td></tr><tr><td>Wiki-Food&amp;Drink (MetaCLIP)</td><td>iNaturalist-2017</td><td></td><td></td><td></td></tr><tr><td>Wiki-Sports Equipment (MetaCLIP)</td><td>National Gallery of Art SA-V</td><td></td><td></td><td></td></tr><tr><td></td><td>YT-Temporal-1B Fathomnet</td><td></td><td></td><td></td></tr></table>
-
-Table 27 Domains in each SA-Co evaluation benchmark subset. See Figs. 13, 14 and 16 to 18 for examples of each domain and annotations.
-
-<table><tr><td>Dataset</td><td># NPs</td><td># Images</td><td># Image-NP</td><td>% Negatives</td><td># NP-masks</td><td>% 0-shot NPs</td></tr><tr><td>LVIS test</td><td>1.2K</td><td>19.8K</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>COCO test2017</td><td>80</td><td>40.7K</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>ODinW-35 test</td><td>290</td><td>15.6K</td><td>26.1K</td><td>-</td><td>131.1K</td><td>-</td></tr><tr><td>SA-Co/Gold</td><td>51.8K</td><td>15.8K</td><td>168.9K</td><td>84.4%</td><td>126.9K</td><td>6.98%</td></tr><tr><td>SA-Co/Silver</td><td>54.6K</td><td>66.1K</td><td>1.8M</td><td>94.0%</td><td>219.8K</td><td>8.00%</td></tr><tr><td>SA-Co/Bronze</td><td>105.3K</td><td>32.5K</td><td>1.0M</td><td>84.9%</td><td>261.5K</td><td>57.25%</td></tr><tr><td>SA-Co/Bio</td><td>166</td><td>5.4K</td><td>35.9K</td><td>71.8%</td><td>264.6K</td><td>-</td></tr><tr><td></td><td></td><td></td><td>(a)</td><td></td><td></td><td></td></tr><tr><td>Dataset</td><td># NPs</td><td># Videos</td><td># Video-NP</td><td>% Negatives</td><td># NP-masklets</td><td>% 0-shot NPs</td></tr><tr><td>LVVIS test</td><td>1.2K</td><td>908</td><td>-</td><td>-</td><td>5.7K</td><td>-</td></tr><tr><td>BURST test</td><td>482</td><td>1.4K</td><td>3.4K</td><td>-</td><td>8.0K</td><td>-</td></tr><tr><td>SA-Co/VEval</td><td>5.2K</td><td>1.7K</td><td>10.3K</td><td>75.4%</td><td>11.2K</td><td>6.37%</td></tr><tr><td></td><td></td><td></td><td>(b)</td><td></td><td></td><td></td></tr></table>
-
-Table 28 (a) Summary statistics of SA-Co image evaluation benchmark by subsets and comparison with existing image instance segmentation benchmarks. (b) Summary statistics of SA-Co/VEval benchmark and comparison video instance segmentation benchmarks. % Negatives denotes percentage of Image-NPs or Video-NPs that are negative. Percentages of zero-shot NPs in each subset are reported. A zero-shot NP is defined as a phrase that has not been seen in the combined set of SA-Co/HQ, SA-Co/EXT and SA-Co/VIDEO.
-
-We also compute the average of the local F1 scores over all data points with at least one groundtruth mask, and obtain the “positive macro F1” score. We report both the positive micro and macro F1 scores in our score chart, and choose the positive micro score $pmF_{1}$ as the main metric for localization.
-
-\- Classification. This metric between $[-1,1]$ computes the ability of the model to predict one or several masks, if and only if the datapoint is positive. This can be seen as a binary prediction task at the image level ("is the object present or not?"), and crucially, in this metric we do not care about the quality of the predicted masks. If the datapoint is positive, and if the model has predicted any mask (with confidence greater than 0.5), then it is an IL\_TP (image level TP), otherwise an IL\_FN. If the datapoint is negative, and if the model has predicted any mask, then it is an IL\_FP, otherwise an IL\_TN. We summarize this confusion matrix into a single metric, and measure potential imbalances with the Matthews Correlation Coefficient (MCC) as:
-
-$$
-\mathrm {IL\_MCC} = \frac {\mathrm {IL\_TP} \cdot \mathrm {IL\_TN} - \mathrm {IL\_FP} \cdot \mathrm {IL\_FN}}{\sqrt {(\mathrm {IL\_TP} + \mathrm {IL\_FP}) \cdot (\mathrm {IL\_TP} + \mathrm {IL\_FN}) \cdot (\mathrm {IL\_TN} + \mathrm {IL\_FP}) \cdot (\mathrm {IL\_TN} + \mathrm {IL\_FN})}}.\tag{2}
-$$
-
-As our main metric, we combine these two metrics to compute $cgF_{1}$ (“classification-gated F1”), defined as
-
-$$
-\mathrm {cgF_ {1} = 100\cdot pmF_ {1} \cdot IL\_ MCC}.\tag{3}
-$$
-
-The PCS task is quite ambiguous in many cases, and to alleviate this issue our SA-Co/Gold subset contains three independent ground-truth annotations for each datapoint. To adapt our metric, we use an oracle setting, where we compare the model's predictions to each ground-truth for each datapoint, and select the one that yields the best local F1 score.
-
-<table><tr><td rowspan="3">Evaluation Protocol</td><td colspan="3">SA-Co/Gold</td><td colspan="8">SA-Co/VEval</td></tr><tr><td colspan="3">3-Reviewed Subset</td><td colspan="4">YT-Temporal-1B test</td><td colspan="4">SmartGlasses test</td></tr><tr><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>pHOTA</td><td>pDetA</td><td>pAssA</td><td> $cgF_1$ </td><td>pHOTA</td><td>pDetA</td><td>pAssA</td></tr><tr><td>Oracle</td><td>76.2</td><td>0.99</td><td>77.0</td><td>85.1</td><td>88.4</td><td>84.7</td><td>92.6</td><td>73.5</td><td>83.1</td><td>75.4</td><td>92.0</td></tr><tr><td>Random Pair</td><td>55.5</td><td>0.87</td><td>63.4</td><td>75.9</td><td>82.0</td><td>73.8</td><td>91.3</td><td>53.4</td><td>70.2</td><td>54.9</td><td>90.2</td></tr></table>
-
-Table 29 Human instance segmentation performance comparison between the Oracle and Random Pair protocols on SA-Co benchmark. The comparison is shown on subsets of the benchmark with three human annotations.
-
-### E.4 Human Performance on SA-Co
+## E.4 Human Performance on SA-Co
 
 As described in §2, the PCS task is intrinsically ambiguous. Given an image-NP or video-NP pair, even trained annotators can have different interpretations that are all valid. When the phrase is vague, annotators can even disagree on the presence of the NP. Hence when evaluating on the SA-Co benchmark, disagreement with ground truth does not necessarily mean the prediction is wrong. To this end, it is important to study the human-level performance (i.e. the agreement among skilled annotators) on the PCS task to facilitate interpreting model performance.
 
-Human Performance on SA-Co/Gold. On the image benchmark, we provide three sets of annotations by different annotators. Fig. 14 shows examples of the three independent annotations per (phrase, image) pair for each domain in the benchmark. These annotations are done from scratch, meaning that the annotators create masks (using SAM 1) without seeing any SAM 3 model interpretations. We define the “oracle” metric as follows to measure the upper bound of human performance. For each image-NP, the best pair (out of all three pairs of annotations) is selected by maximizing the local F1 score or minimizing the sum of false negatives (FN) and false positives (FP) when there is a tie in local F1 scores. We then report the $cgF_{1}$ metric based on these selected best pairs using one annotation as ground truth and the other as prediction. To make the model performance comparable, the “oracle” model performance is calculated by comparing model predictions to all three annotations and selecting the best pairs.
+**Human Performance on SA-Co/Gold.** On the image benchmark, we provide three sets of annotations by different annotators. Figure 14 shows examples of the three independent annotations per (phrase, image) pair for each domain in the benchmark. These annotations are done from scratch, meaning that the annotators create masks (using SAM 1) without seeing any SAM 3 model interpretations. We define the “oracle” metric as follows to measure the upper bound of human performance. For each image-NP, the best pair (out of all three pairs of annotations) is selected by maximizing the local F1 score or minimizing the sum of false negatives (FN) and false positives (FP) when there is a tie in local F1 scores. We then report the cgF<sub>1</sub> metric based on these selected best pairs using one annotation as ground truth and the other as prediction. To make the model performance comparable, the “oracle” model performance is calculated by comparing model predictions to all three annotations and selecting the best pairs.
 
-Alternative to the “Oracle” protocol, human performance can also be measured on randomly selected pairs. Specifically, we adopt the following protocol to compute “Random Pair” human performance on SA-Co benchmark with three sets of annotations: 1) randomly choosing a pair of annotations for each image/video-NP, then aggregate over all image/video-NPs to get the metric values, 2) repeating the process a thousand times and reporting the 0.5 quantile for each metric. As shown in Tab. 29, there is a noticeable gap between Oracle and Random Pair performance on both image and video benchmarks, suggesting that the PCS task is inherently ambiguous.
+Alternative to the “Oracle” protocol, human performance can also be measured on randomly selected pairs. Specifically, we adopt the following protocol to compute “Random Pair” human performance on SA-Co benchmark with three sets of annotations: 1) randomly choosing a pair of annotations for each image/video-NP, then aggregate over all image/video-NPs to get the metric values, 2) repeating the process a thousand times and reporting the 0.5 quantile for each metric. As shown in Table 26, there is a noticeable gap between Oracle and Random Pair performance on both image and video benchmarks, suggesting that the PCS task is inherently ambiguous.
 
-The image benchmark has a large portion of hard negatives. These phrases go through human verification, but as it is costly to collect three sets of human annotations on the entire dataset due to the large volume, the negative noun phrases only have one ground-truth label. The human performance on these phrases is estimated by collecting additional human annotations on a subsample of phrases and comparing them with the initial annotation (i.e., the ground truth). Specifically, we collect additional human annotations on about one thousand image-NPs for each domain in SA-Co/Gold. Since the ground truths are all negatives, these phrases only contribute to the IL\_MCC metric. We compute counts of IL\_TN and IL\_FP on these samples, and then extrapolate these results to estimate the corresponding counts for the entire set of hard negatives. These estimated counts are then combined with image-level counts from the rest of the benchmark where NPs have three annotations to get the final IL\_MCC.
+lccccccccccc & **SA-Co/Gold** & **SA-Co/VEval**\
+(lr)2-4 (lr)5-12 & **3-Reviewed Subset** & **YT-Temporal-1B test** & **SmartGlasses test**\
+(lr)2-4 (lr)5-8 (lr)9-12 **Evaluation Protocol** & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& pHOTA & pDetA & pAssA & cgF<sub>1</sub>& pHOTA & pDetA & pAssA\
+Oracle & 76.2 & 0.99 & 77.0 & 85.1 & 88.4 & 84.7 & 92.6 & 73.5 & 83.1 & 75.4 & 92.0\
+Random Pair & 55.5 & 0.87 & 63.4 & 75.9 & 82.0 & 73.8 & 91.3 & 53.4 & 70.2 & 54.9 & 90.2\
+
+The image benchmark has a large portion of hard negatives. These phrases go through human verification, but as it is costly to collect three sets of human annotations on the entire dataset due to the large volume, the negative noun phrases only have one ground-truth label. The human performance on these phrases is estimated by collecting additional human annotations on a subsample of phrases and comparing them with the initial annotation (i.e., the ground truth). Specifically, we collect additional human annotations on about one thousand image-NPs for each domain in SA-Co/Gold. Since the ground truths are all negatives, these phrases only contribute to the IL_MCC metric. We compute counts of IL_TN and IL_FP on these samples, and then extrapolate these results to estimate the corresponding counts for the entire set of hard negatives. These estimated counts are then combined with image-level counts from the rest of the benchmark where NPs have three annotations to get the final IL_MCC.
 
 Typically, our annotation protocol allows annotators to mark NPs as ambiguous if they are unsure. In this additional human review for the hard negatives, we remove the unsure option and prompt them to make a choice between positive and negative, thus reduce uncertainty and potential bias that could arise from ambiguous data.
 
-Human Performance on SA-Co/VEval. Annotating videos is much more expensive than static images, so we collect only one set of annotations per NP on the video benchmark. To guarantee annotation quality, these ground-truth annotations undergo multiple rounds of human refinement. To measure human performance in a way that is directly comparable to model evaluation in video PCS, we collect one additional from-scratch human annotation for every NP in the test set across all sub-domains. Human performance on video PCS task is then reported by comparing this additional annotation to the ground truth, using the same metrics as for model evaluation (cgF $_{1}$ and pHOTA).
+**Human Performance on SA-Co/VEval.** Annotating videos is much more expensive than static images, so we collect only one set of annotations per NP on the video benchmark. To guarantee annotation quality, these ground-truth annotations undergo multiple rounds of human refinement. To measure human performance in a way that is directly comparable to model evaluation in video PCS, we collect one additional from-scratch human annotation for every NP in the test set across all sub-domains. Human performance on video PCS task is then reported by comparing this additional annotation to the ground truth, using the same metrics as for model evaluation (cgF<sub>1</sub> and pHOTA).
 
-Additionally, to study the gap between the Random Pair and the Oracle protocols, we collect two further human annotations (for a total of three) on the YT-Temporal-1B and SmartGlasses test splits of the SA-Co/VEval dataset. This allows us to verify that the gap observed in the image domain also exists in the video domain (see Tab. 29).
+Additionally, to study the gap between the Random Pair and the Oracle protocols, we collect two further human annotations (for a total of three) on the YT-Temporal-1B and SmartGlasses test splits of the SA-Co/VEval dataset. This allows us to verify that the gap observed in the image domain also exists in the video domain (see Table 26).
 
-### E.5 Additional Dataset Examples
+## E.5 Additional Dataset Examples
 
-Figs. 13 and 15 to 18 show examples of each visual domain in our image and video datasets. Fig. 14 illustrates the domains in our SA-Co/Gold evaluation benchmark and the three independent annotations per sample. Fig. 19 show an example image from our synthetic data set SA-Co/SYN, with its positive noun phrases in the figure and negative noun phrases in the caption.
+Figure 15 and Figure 13 and Figure 16 and Figure 17 and Figure 18 show examples of each visual domain in our image and video datasets. Figure 14 illustrates the domains in our SA-Co/Gold evaluation benchmark and the three independent annotations per sample. Figure 19 show an example image from our synthetic data set SA-Co/SYN, with its positive noun phrases in the figure and negative noun phrases in the caption.
 
-![](images/16538092a984bd535823b4eec9573793d1ab6d4fc439bd1e41e993087b3fa91e.webp)  
-Figure 13 Per-domain examples in SA-Co/EXT. Shown with annotated phrases and masks overlaid.
+![](images/18553177dc808d1a75ac90f99297404d30a3140d52847292bd871954345b0ad2.webp)
 
-![](images/aa0fcebdf5d6ae9eae816d247b803eb71562b764527163cf8306c56dc236871a.webp)  
-Figure 14 Annotations in our SA-Co/Gold benchmark. Each row shows an example (image, noun phrase) pair from one of the seven domains, with masks from three independent annotators overlayed. No mask means the annotator decided that the phrase is not in the image. Dashed borders indicate special group masks that cover more than a single instance, used when separating into instances is deemed difficult. Annotators sometimes disagree on precise mask borders, the number of instances (e.g., house, broccoli, swimfins) or on whether the phrase applies (Jeep). We use the 3 GT annotations to measure the human performance on the task, to serve as an upper bound for model performance.
+Figure 13: Per-domain examples in <span><span>SA-Co</span>/EXT</span>. Shown with annotated phrases and masks overlaid.
 
-![](images/f7f433f05a0d548773602a0dc7742dd9667acc3153001fd559dc8ec2ad06433a.webp)  
-Figure 15 Per-domain examples in SA-Co/HQ. Shown with annotated phrases and masks overlaid.
+![](images/43c5d452199c1d30da4734be527957c3d98bd5e0a7002b6440ed119c1d93c5ec.webp)
 
-![](images/74a61c1b0ee03bc1179c63fd811ad8774289af6ce62f1466fe5d7cb086f2f1cf.webp)  
-Figure 16 Example annotations from the SA-V media in the SA-Co/VIDEO and SA-Co/VEval datasets.
+Figure 14: Annotations in our <span><span>SA-Co</span>/Gold</span> benchmark. Each row shows an example (image, noun phrase) pair from one of the seven domains, with masks from three independent annotators overlayed. No mask means the annotator decided that the phrase is not in the image. Dashed borders indicate special group masks that cover more than a single instance, used when separating into instances is deemed difficult. Annotators sometimes disagree on precise mask borders, the number of instances (e.g., house, broccoli, swimfins) or on whether the phrase applies (Jeep). We use the 3 GT annotations to measure the human performance on the task, to serve as an upper bound for model performance.
 
-![](images/c5e8b944080d382c7533b5ae0cc5f84e8bfdd329bcf49279e398cdf03c9f5330.webp)  
-Figure 17 Example annotations from the SmartGlasses media in the SA-Co/VEval dataset.
+Figure 15: Per-domain examples in <span><span>SA-Co</span>/HQ</span>. Shown with annotated phrases and masks overlaid.
 
-![](images/3abdf40bb1994e4235e73e945f99c9a46eb80953d115c56380e4f949239944ae.webp)  
-Figure 18 Example annotations from the SA-FARI dataset.
+![](images/07017d7f54e90978cf089f0686faf5bb1e1133138b6e4f3d555c113d77e1b876.webp)
 
-![](images/158b04270784a5f0f44f4ed3283f41e5149b2f980c8363d4894a30d7af16f31a.webp)  
-Figure 19 Example annotations on one image from the SA-Co/SYN dataset. There are 19 positive noun phrases for this image, which we visualize in 4 groups for better visualization quality. AI verifier assigned an exhaustivity label for each noun phrase: noun phrases in green box means the masks for that noun phrase is exhaustive, noun phrases in pink box means not exhaustive. There are 20 negative noun phrases that are verified and confirmed by AI verifier for this image: a black and white post, a blue and yellow post, a large red and white truck, an orange and black post, large orange and white boat, the green and red post, the large orange and white motorcycle, the orange and white bollard, the purple and yellow post, yellow sash, the Malaysian Air Boeing 737-800, display vehicle, Zamboni ice resurfacer, boot, the small folded paper package, long yellow vehicle, the small gift-wrapped package, small trailer, bunker gear, two-seat model.
+Figure 16: Example annotations from the SA-V media in the <span><span>SA-Co</span>/VIDEO</span> and <span><span>SA-Co</span>/VEval</span> datasets.
 
-![](images/2f999938f8e6234cde54c2346a5b4c3ef513a1e770e79629ef4f76c8ac3ff478.webp)
+![](images/da30c9de7d4170e736bcf07a7f723f3d2e1a56ddf9b624fc5beb7c3cbe9e0ff6.webp)
 
-![](images/daccbaaa1447dbf05760f380c92f26569af0ee744e75368e9d4d0bba92370aab.webp)  
-sky
-high ceiling
-yellow and black bollard
-overhead light
-black pants  
-warehouse wall
+Figure 17: Example annotations from the SmartGlasses media in the <span><span>SA-Co</span>/VEval</span> dataset.
 
-## F Additional Experiments and Details
+![](images/fb62a0e93c54c37768ac148e4a7d2cc457ea8467cec0899fb8233b40829e04aa.webp)
 
-### F.1 PCS with NPs on Images
+Figure 18: Example annotations from the SA-FARI dataset.
 
-This section describes the experiments in Tab. 1 in detail. We compare to OWLv2 (Minderer et al., 2024), GroundingDino (Liu et al., 2024a) and LLMDet (Fu et al., 2025). Since they produce only bounding boxes, we convert them to masks using SAM 1 to evaluate segmentation. We also compare to APE (Shen et al., 2024) and DINO-X (Ren et al., 2025), two state-of-the-art segmentation models, and finally Gemini 2.5 Flash (Comanici et al., 2025), a generalist LLM.
+![](images/5c78c926c157e07002bfede06851dbe8e29b92f918ebab09fe36e504c452d2f3.webp)
 
-We report performance on LVIS (Gupta et al., 2019), COCO (Lin et al., 2014), COCO-O (Mao et al., 2023), Cityscapes (Cordts et al., 2016) (val set), ADE (Zhou et al., 2019), and Pascal Context (Mottaghi et al., 2014), reporting their official metrics. For LVIS, we report AP-fixed (Dave et al., 2022). On our new SA-Co benchmark, we report the average across every split. We report $\mathrm{cgF_1}$, except for SA-Co/Bio where we report $\mathrm{pmF_1}$ (this split does not have negatives, so only localization is meaningful). On SA-Co/Gold we have three ground-truth annotations per datapoint, so we report the oracle metric and estimated human performance (human performance measurement detailed in §E.4). To evaluate semantic segmentation using SAM 3, we predict instance masks for each semantic category and filtering the predictions using the presence scores, mask scores, and mask areas to create the semantic mask per image. In Tab. 34, we include additional semantic segmentation evaluation on ADE-150 (Zhou et al., 2019) and PC-459 (Mottaghi et al., 2014).
+Figure 19: Example annotations on one image from the <span><span>SA-Co</span>/SYN</span> dataset. There are 19 positive noun phrases for this image, which we visualize in 4 groups for better visualization quality. AI verifier assigned an exhaustivity label for each noun phrase: noun phrases in <span style="color: syngreen">green box</span> means the masks for that noun phrase is exhaustive, noun phrases in <span>pink box</span> means not exhaustive. There are 20 negative noun phrases that are verified and confirmed by AI verifier for this image: *a black and white post, a blue and yellow post, a large red and white truck, an orange and black post, large orange and white boat, the green and red post, the large orange and white motorcycle, the orange and white bollard, the purple and yellow post, yellow sash, the Malaysian Air Boeing 737-800, display vehicle, Zamboni ice resurfacer, boot, the small folded paper package, long yellow vehicle, the small gift-wrapped package, small trailer, bunker gear, two-seat model*.
 
-We employ the following Hugging Face model checkpoints: “google/owlv2-large-patch14” for OWLv2, “google/owlv2-large-patch14-ensemble” for OWLv2\*, “IDEA-Research/grounding-dino-tiny” for gDino-T, and “iSEE-Laboratory/llmdet\_large” for LLMDet-L. OWLv2\* utilizes an ensemble of checkpoint weights after self-training and after fine-tuning the model on LVIS base, demonstrating improved open-world generalization compared to fine-tuning alone (Minderer et al., 2024). We provide per-domain performance of instance segmentation for all baselines, SAM 3, and human on SA-Co/Gold in Tab. 30 and on SA-Co/Silver in Tab. 31 and Tab. 32. We also include per-domain performance for the AI verifier ablation study in Tab. 9d. In Tab. 33, we compare with additional baselines using “IDEA-Research/grounding-dino-base” for gDino-B and “iSEE-Laboratory/llmdet\_base” for LLMDet-B.
+# F Additional Experiments and Details
 
-For OWLv2, GroundingDino, and LLMDet, we swept over the detection threshold at 0.1 intervals and determined the best threshold using the LVIS $\mathrm{cgF_1}$ metric for the box detection task. Then, we applied this threshold to compute $\mathrm{cgF_1}$ on the remaining datasets for the box detection and instance segmentation tasks. The detection threshold is set to 0.4 for LLMDet-L, LLMDet-B, and gDino-T; 0.3 for OWLv2 $^{\star}$; and 0.2 for OWLv2 and gDino-B. For DINO-X, we find the detection threshold 0.5 gives the best $\mathrm{cgF_1}$ metric. Additionally, we found that prompting multiple noun phrases at once for a given image greatly improved performance for GroundingDino and LLMDet, compared to prompting one noun phrase at a time. For example, we prompted GroundingDino and LLMDet with 30 prompts for SA-Co/Gold and 20 prompts for SA-Co/Silver, SA-Co/Bronze, and SA-Co/Bio.
+## F.1 PCS with NPs on Images
 
-For Gemini 2.5 Flash, we run inference via the Gemini API. For each (image, text query) pair, we prompt Gemini 2.5 using the same prompt template that is used in Gemini Flash 2.5 image segmentation demo (Paul Voigtlaender, Valentin Gabeur and Rohan Doshi, 2025) with the same generation settings. In addition, we prompt the model multiple times if there are any errors in generation, or parsing the result into a set of masks and bounding boxes.
+This section describes the experiments in Table 1 in detail. We compare to OWLv2 \[93\], GroundingDino \[79\] and LLMDet \[34\]. Since they produce only bounding boxes, we convert them to masks using SAM 1 to evaluate segmentation. We also compare to APE \[125\] and DINO-X \[118\], two state-of-the-art segmentation models, and finally Gemini 2.5 Flash \[21\], a generalist LLM.
 
-<table><tr><td></td><td colspan="3">Average</td><td colspan="3">Metaclip</td><td colspan="3">SA-1B</td><td colspan="3">Crowded</td><td colspan="3">Food&amp;Drink</td><td colspan="3">Sports Equip.</td><td colspan="3">Attributes</td><td colspan="3">Wiki-Common</td></tr><tr><td></td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ )</td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>gDino-T</td><td>3.3</td><td>0.15</td><td>16.2</td><td>2.9</td><td>0.21</td><td>13.9</td><td>3.1</td><td>0.20</td><td>15.4</td><td>0.28</td><td>0.08</td><td>3.4</td><td>0.96</td><td>0.10</td><td>9.8</td><td>1.1</td><td>0.10</td><td>11.2</td><td>13.8</td><td>0.29</td><td>47.3</td><td>0.70</td><td>0.06</td><td>12.1</td></tr><tr><td>OWLv2*</td><td>24.6</td><td>0.57</td><td>42.0</td><td>17.7</td><td>0.52</td><td>34.3</td><td>13.3</td><td>0.50</td><td>26.8</td><td>15.8</td><td>0.51</td><td>30.7</td><td>32.0</td><td>0.65</td><td>49.4</td><td>36.0</td><td>0.64</td><td>56.2</td><td>35.6</td><td>0.63</td><td>56.2</td><td>21.7</td><td>0.54</td><td>40.3</td></tr><tr><td>OWLv2</td><td>17.3</td><td>0.46</td><td>36.8</td><td>12.2</td><td>0.39</td><td>31.3</td><td>9.8</td><td>0.45</td><td>21.7</td><td>8.9</td><td>0.36</td><td>24.8</td><td>24.4</td><td>0.51</td><td>47.9</td><td>24.4</td><td>0.52</td><td>47.0</td><td>25.9</td><td>0.54</td><td>48.2</td><td>15.4</td><td>0.42</td><td>36.6</td></tr><tr><td>LLMDet-L</td><td>6.5</td><td>0.21</td><td>27.3</td><td>4.5</td><td>0.23</td><td>19.4</td><td>5.3</td><td>0.23</td><td>22.8</td><td>2.4</td><td>0.18</td><td>13.7</td><td>5.5</td><td>0.19</td><td>29.1</td><td>4.4</td><td>0.17</td><td>25.3</td><td>22.2</td><td>0.39</td><td>57.1</td><td>1.2</td><td>0.05</td><td>23.3</td></tr><tr><td>APE-D</td><td>16.4</td><td>0.40</td><td>36.9</td><td>12.6</td><td>0.42</td><td>30.1</td><td>2.2</td><td>0.22</td><td>10.0</td><td>7.2</td><td>0.35</td><td>20.3</td><td>22.7</td><td>0.51</td><td>45.0</td><td>31.8</td><td>0.56</td><td>56.5</td><td>26.7</td><td>0.47</td><td>57.3</td><td>11.6</td><td>0.29</td><td>39.5</td></tr><tr><td>DINO-X</td><td>21.3</td><td>0.38</td><td>55.2</td><td>17.2</td><td>0.35</td><td>49.2</td><td>19.7</td><td>0.48</td><td>40.9</td><td>12.9</td><td>0.34</td><td>37.5</td><td>30.1</td><td>0.49</td><td>61.7</td><td>28.4</td><td>0.41</td><td>69.4</td><td>31.0</td><td>0.42</td><td>74.0</td><td>9.7</td><td>0.18</td><td>53.5</td></tr><tr><td>Gemini 2.5</td><td>13.0</td><td>0.29</td><td>46.1</td><td>9.9</td><td>0.29</td><td>33.8</td><td>13.1</td><td>0.41</td><td>32.1</td><td>8.2</td><td>0.27</td><td>30.3</td><td>19.6</td><td>0.33</td><td>59.5</td><td>15.1</td><td>0.28</td><td>53.5</td><td>18.8</td><td>0.30</td><td>63.1</td><td>6.5</td><td>0.13</td><td>50.3</td></tr><tr><td>SAM 3</td><td>54.1</td><td>0.82</td><td>66.1</td><td>47.3</td><td>0.81</td><td>58.6</td><td>53.7</td><td>0.86</td><td>62.6</td><td>61.1</td><td>0.9</td><td>67.7</td><td>53.4</td><td>0.79</td><td>67.3</td><td>65.5</td><td>0.89</td><td>73.8</td><td>54.9</td><td>0.76</td><td>72.0</td><td>42.5</td><td>0.70</td><td>60.9</td></tr><tr><td>Human</td><td>72.8</td><td>0.94</td><td>77.0</td><td>64.1</td><td>0.94</td><td>68.5</td><td>64.3</td><td>0.97</td><td>66.6</td><td>70.4</td><td>0.94</td><td>75.3</td><td>78.3</td><td>0.96</td><td>81.2</td><td>80.4</td><td>0.97</td><td>83.1</td><td>80.2</td><td>0.95</td><td>84.4</td><td>71.6</td><td>0.89</td><td>80.1</td></tr></table>
+We report performance on LVIS \[39\], COCO \[76\], COCO-O \[90\], Cityscapes \[22\] (val set), ADE \[168\], and Pascal Context \[97\], reporting their official metrics. For LVIS, we report AP-fixed \[23\]. On our new SA-Co benchmark, we report the average across every split. We report cgF<sub>1</sub>, except for SA-Co/Bio where we report pmF<sub>1</sub>(this split does not have negatives, so only localization is meaningful). On SA-Co/Gold we have three ground-truth annotations per datapoint, so we report the oracle metric and estimated human performance (human performance measurement detailed in ). To evaluate semantic segmentation using SAM 3, we predict instance masks for each semantic category and filtering the predictions using the presence scores, mask scores, and mask areas to create the semantic mask per image. In Table 34, we include additional semantic segmentation evaluation on ADE-150 \[168\] and PC-459 \[97\].
 
-Table 30 Per-domain results of instance segmentation on SA-Co/Gold. $\star$: partially trained on LVIS.
+We employ the following Hugging Face model checkpoints: “google/owlv2-large-patch14” for OWLv2, “google/owlv2-large-patch14-ensemble” for OWLv2$^\star$, “IDEA-Research/grounding-dino-tiny” for gDino-T, and “iSEE-Laboratory/llmdet_large” for LLMDet-L. OWLv2$^\star$ utilizes an ensemble of checkpoint weights after self-training and after fine-tuning the model on LVIS base, demonstrating improved open-world generalization compared to fine-tuning alone  \[93\]. We provide per-domain performance of instance segmentation for all baselines, SAM 3, and human on SA-Co/Gold in Table 30 and on SA-Co/Silver in Table 31 and Table 32. We also include per-domain performance for the AI verifier ablation study in Table 9d. In Table 33, we compare with additional baselines using “IDEA-Research/grounding-dino-base” for gDino-B and “iSEE-Laboratory/llmdet_base” for LLMDet-B.
 
-<table><tr><td></td><td colspan="3">Average</td><td colspan="3">BDD100k</td><td colspan="3">DROID</td><td colspan="3">Ego4D</td><td colspan="3">MyFoodRepo-273</td><td colspan="3">GeoDE</td></tr><tr><td></td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>gDino-T</td><td>2.7</td><td>0.12</td><td>16.6</td><td>2.2</td><td>0.17</td><td>12.7</td><td>3.6</td><td>0.15</td><td>23.8</td><td>2.4</td><td>0.10</td><td>23.6</td><td>0.52</td><td>0.05</td><td>10.3</td><td>10.5</td><td>0.24</td><td>43.8</td></tr><tr><td> $\mathsf{OWLv2^{*}}$ </td><td>11.5</td><td>0.32</td><td>33.0</td><td>15.0</td><td>0.46</td><td>32.6</td><td>11.1</td><td>0.36</td><td>30.7</td><td>7.6</td><td>0.23</td><td>33.0</td><td>20.0</td><td>0.44</td><td>45.4</td><td>27.6</td><td>0.50</td><td>55.2</td></tr><tr><td> $\mathsf{OWLv2}$ </td><td>7.6</td><td>0.23</td><td>31.1</td><td>7.6</td><td>0.31</td><td>24.7</td><td>7.3</td><td>0.25</td><td>29.0</td><td>5.5</td><td>0.18</td><td>30.7</td><td>13.4</td><td>0.32</td><td>41.8</td><td>12.9</td><td>0.28</td><td>46.2</td></tr><tr><td>LLMDet-L</td><td>7.1</td><td>0.17</td><td>28.7</td><td>1.5</td><td>0.08</td><td>17.1</td><td>2.3</td><td>0.10</td><td>23.2</td><td>2.1</td><td>0.08</td><td>26.6</td><td>0.90</td><td>0.06</td><td>15.0</td><td>21.0</td><td>0.37</td><td>56.8</td></tr><tr><td>APE-D</td><td>7.3</td><td>0.24</td><td>24.5</td><td>6.7</td><td>0.32</td><td>20.9</td><td>8.9</td><td>0.30</td><td>29.6</td><td>6.3</td><td>0.23</td><td>27.9</td><td>7.0</td><td>0.26</td><td>26.5</td><td>26.9</td><td>0.47</td><td>57.5</td></tr><tr><td>Gemini 2.5</td><td>8.3</td><td>0.19</td><td>38.1</td><td>5.1</td><td>0.19</td><td>26.9</td><td>4.5</td><td>0.14</td><td>31.8</td><td>0.32</td><td>0.01</td><td>32.4</td><td>8.6</td><td>0.24</td><td>35.9</td><td>16.4</td><td>0.26</td><td>62.9</td></tr><tr><td>SAM 3</td><td>49.6</td><td>0.76</td><td>65.2</td><td>46.6</td><td>0.78</td><td>60.1</td><td>45.6</td><td>0.76</td><td>60.4</td><td>38.6</td><td>0.62</td><td>62.6</td><td>53.0</td><td>0.79</td><td>67.2</td><td>70.1</td><td>0.89</td><td>78.7</td></tr></table>
+For OWLv2, GroundingDino, and LLMDet, we swept over the detection threshold at 0.1 intervals and determined the best threshold using the LVIS cgF<sub>1</sub> metric for the box detection task. Then, we applied this threshold to compute cgF<sub>1</sub> on the remaining datasets for the box detection and instance segmentation tasks. The detection threshold is set to 0.4 for LLMDet-L, LLMDet-B, and gDino-T; 0.3 for OWLv2$^\star$; and 0.2 for OWLv2 and gDino-B. For DINO-X, we find the detection threshold 0.5 gives the best cgF<sub>1</sub> metric. Additionally, we found that prompting multiple noun phrases at once for a given image greatly improved performance for GroundingDino and LLMDet, compared to prompting one noun phrase at a time. For example, we prompted GroundingDino and LLMDet with 30 prompts for SA-Co/Gold and 20 prompts for SA-Co/Silver, SA-Co/Bronze, and SA-Co/Bio.
 
-Table 31 Per-domain results of instance segmentation on SA-Co/Silver. $\star$: partially trained on LVIS.
+For Gemini 2.5 Flash, we run inference via the Gemini API. For each (image, text query) pair, we prompt Gemini 2.5 using the same prompt template that is used in Gemini Flash 2.5 image segmentation demo  \[105\] with the same generation settings. In addition, we prompt the model multiple times if there are any errors in generation, or parsing the result into a set of masks and bounding boxes.
 
-<table><tr><td></td><td colspan="3">iNaturalist-2017</td><td colspan="3">National Gallery of Art</td><td colspan="3">SA-V</td><td colspan="3">YT-Temporal-1B</td><td colspan="3">Fathomnet</td></tr><tr><td></td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td><td> $cgF_1$ </td><td>IL_MCC</td><td> $pmF_1$ </td></tr><tr><td>gDino-T</td><td>0.00</td><td>0.00</td><td>3.7</td><td>0.88</td><td>0.09</td><td>9.8</td><td>4.2</td><td>0.19</td><td>22.0</td><td>2.5</td><td>0.16</td><td>15.6</td><td>0.00</td><td>0.00</td><td>0.74</td></tr><tr><td> $\text{OWLv2}^*$ </td><td>5.6</td><td>0.14</td><td>40.3</td><td>6.7</td><td>0.31</td><td>21.7</td><td>11.5</td><td>0.32</td><td>35.8</td><td>9.9</td><td>0.38</td><td>26.2</td><td>0.07</td><td>0.01</td><td>9.3</td></tr><tr><td> $\text{OWLv2}$ </td><td>3.3</td><td>0.10</td><td>33.2</td><td>5.8</td><td>0.25</td><td>23.1</td><td>10.8</td><td>0.32</td><td>33.6</td><td>9.9</td><td>0.35</td><td>28.3</td><td>-0.20</td><td>-0.01</td><td>20.7</td></tr><tr><td>LLMDet-L</td><td>32.7</td><td>0.46</td><td>71.2</td><td>1.8</td><td>0.13</td><td>13.7</td><td>5.0</td><td>0.19</td><td>26.3</td><td>3.2</td><td>0.16</td><td>20.0</td><td>0.65</td><td>0.04</td><td>16.9</td></tr><tr><td>APE-D</td><td>1.1</td><td>0.10</td><td>11.2</td><td>3.1</td><td>0.21</td><td>14.7</td><td>7.6</td><td>0.26</td><td>28.8</td><td>5.8</td><td>0.28</td><td>20.8</td><td>0.1</td><td>0.01</td><td>7.2</td></tr><tr><td>Gemini 2.5</td><td>26.6</td><td>0.36</td><td>74.0</td><td>5.6</td><td>0.20</td><td>27.8</td><td>7.4</td><td>0.22</td><td>33.8</td><td>6.9</td><td>0.23</td><td>29.9</td><td>2.1</td><td>0.08</td><td>25.6</td></tr><tr><td>SAM 3</td><td>65.8</td><td>0.82</td><td>80.7</td><td>38.1</td><td>0.66</td><td>57.6</td><td>44.4</td><td>0.67</td><td>66.1</td><td>42.1</td><td>0.72</td><td>58.4</td><td>51.5</td><td>0.86</td><td>60.0</td></tr></table>
+max width=
 
-Table 32 Per-domain results of instance segmentation on SA-Co/Silver continued. $\star$: partially trained on LVIS.
+|  | **Average** | **Metaclip** | **SA-1B** | **Crowded** | **Food&Drink** | **Sports Equip.** | **Attributes** | **Wiki-Common** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|  | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> |
+| gDino-T | 3.3 | 0.15 | 16.2 | 2.9 | 0.21 | 13.9 | 3.1 | 0.20 | 15.4 | 0.28 | 0.08 | 3.4 | 0.96 | 0.10 | 9.8 | 1.1 | 0.10 | 11.2 | 13.8 | 0.29 | 47.3 | 0.70 | 0.06 | 12.1 |
+| OWLv2$^\star$ | 24.6 | 0.57 | 42.0 | 17.7 | 0.52 | 34.3 | 13.3 | 0.50 | 26.8 | 15.8 | 0.51 | 30.7 | 32.0 | 0.65 | 49.4 | 36.0 | 0.64 | 56.2 | 35.6 | 0.63 | 56.2 | 21.7 | 0.54 | 40.3 |
+| OWLv2 | 17.3 | 0.46 | 36.8 | 12.2 | 0.39 | 31.3 | 9.8 | 0.45 | 21.7 | 8.9 | 0.36 | 24.8 | 24.4 | 0.51 | 47.9 | 24.4 | 0.52 | 47.0 | 25.9 | 0.54 | 48.2 | 15.4 | 0.42 | 36.6 |
+| LLMDet-L | 6.5 | 0.21 | 27.3 | 4.5 | 0.23 | 19.4 | 5.3 | 0.23 | 22.8 | 2.4 | 0.18 | 13.7 | 5.5 | 0.19 | 29.1 | 4.4 | 0.17 | 25.3 | 22.2 | 0.39 | 57.1 | 1.2 | 0.05 | 23.3 |
+| APE-D | 16.4 | 0.40 | 36.9 | 12.6 | 0.42 | 30.1 | 2.2 | 0.22 | 10.0 | 7.2 | 0.35 | 20.3 | 22.7 | 0.51 | 45.0 | 31.8 | 0.56 | 56.5 | 26.7 | 0.47 | 57.3 | 11.6 | 0.29 | 39.5 |
+| DINO-X | 21.3 | 0.38 | 55.2 | 17.2 | 0.35 | 49.2 | 19.7 | 0.48 | 40.9 | 12.9 | 0.34 | 37.5 | 30.1 | 0.49 | 61.7 | 28.4 | 0.41 | 69.4 | 31.0 | 0.42 | 74.0 | 9.7 | 0.18 | 53.5 |
+| Gemini 2.5 | 13.0 | 0.29 | 46.1 | 9.9 | 0.29 | 33.8 | 13.1 | 0.41 | 32.1 | 8.2 | 0.27 | 30.3 | 19.6 | 0.33 | 59.5 | 15.1 | 0.28 | 53.5 | 18.8 | 0.30 | 63.1 | 6.5 | 0.13 | 50.3 |
+| SAM 3 | 54.1 | 0.82 | 66.1 | 47.3 | 0.81 | 58.6 | 53.7 | 0.86 | 62.6 | 61.1 | 0.9 | 67.7 | 53.4 | 0.79 | 67.3 | 65.5 | 0.89 | 73.8 | 54.9 | 0.76 | 72.0 | 42.5 | 0.70 | 60.9 |
+| Human | 72.8 | 0.94 | 77.0 | 64.1 | 0.94 | 68.5 | 64.3 | 0.97 | 66.6 | 70.4 | 0.94 | 75.3 | 78.3 | 0.96 | 81.2 | 80.4 | 0.97 | 83.1 | 80.2 | 0.95 | 84.4 | 71.6 | 0.89 | 80.1 |
 
-### F.2 Visual Exemplars and Interactivity
+Table 30: Per-domain results of instance segmentation on SA-Co/Gold. $\star$: partially trained on LVIS.
 
-In Tab. 35, visual exemplar experiments, we report performance in 3 settings: (1) text prompt only, (2) visual prompt only, and (3) both text and visual prompt. We note that (2) is quite ambiguous. For example, given a visual example of a dog, one could want to detect all dogs, or only dogs of the same color or breed. As a result, SAM 3 performs worse on SA-Co/Gold in setting (2) compared to (1). Therefore, setting (3) is better suited, as the text lifts most of the ambiguity, and the additional input box gives a hint for unfamiliar concepts.
+max width=
 
-### F.3 Few-Shot Fine-tuning
+|  | **Average** | **BDD100k** | **DROID** | **Ego4D** | **MyFoodRepo-273** | **GeoDE** |  |  |  |  |  |  |  |  |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|  | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> |
+| gDino-T | 2.7 | 0.12 | 16.6 | 2.2 | 0.17 | 12.7 | 3.6 | 0.15 | 23.8 | 2.4 | 0.10 | 23.6 | 0.52 | 0.05 | 10.3 | 10.5 | 0.24 | 43.8 |
+| OWLv2$^\star$ | 11.5 | 0.32 | 33.0 | 15.0 | 0.46 | 32.6 | 11.1 | 0.36 | 30.7 | 7.6 | 0.23 | 33.0 | 20.0 | 0.44 | 45.4 | 27.6 | 0.50 | 55.2 |
+| OWLv2 | 7.6 | 0.23 | 31.1 | 7.6 | 0.31 | 24.7 | 7.3 | 0.25 | 29.0 | 5.5 | 0.18 | 30.7 | 13.4 | 0.32 | 41.8 | 12.9 | 0.28 | 46.2 |
+| LLMDet-L | 7.1 | 0.17 | 28.7 | 1.5 | 0.08 | 17.1 | 2.3 | 0.10 | 23.2 | 2.1 | 0.08 | 26.6 | 0.90 | 0.06 | 15.0 | 21.0 | 0.37 | 56.8 |
+| APE-D | 7.3 | 0.24 | 24.5 | 6.7 | 0.32 | 20.9 | 8.9 | 0.30 | 29.6 | 6.3 | 0.23 | 27.9 | 7.0 | 0.26 | 26.5 | 26.9 | 0.47 | 57.5 |
+| Gemini 2.5 | 8.3 | 0.19 | 38.1 | 5.1 | 0.19 | 26.9 | 4.5 | 0.14 | 31.8 | 0.32 | 0.01 | 32.4 | 8.6 | 0.24 | 35.9 | 16.4 | 0.26 | 62.9 |
+| SAM 3 | 49.6 | 0.76 | 65.2 | 46.6 | 0.78 | 60.1 | 45.6 | 0.76 | 60.4 | 38.6 | 0.62 | 62.6 | 53.0 | 0.79 | 67.2 | 70.1 | 0.89 | 78.7 |
 
-We evaluate SAM 3's object detection capabilities on real-world data through comprehensive zero-shot and few-shot experiments using two established benchmarks: OdinW13 Li et al. (2022a) and Roboflow-100VL Robicheaux et al. (2025). These benchmarks encompass 13 and 100 diverse object detection datasets, respectively, capturing a wide range of real-world scenarios with standardized train and test splits that enable fair comparison with existing methods.
+Table 31: Per-domain results of instance segmentation on SA-Co/Silver. $\star$: partially trained on LVIS.
 
-Few-shot training and evaluation. For OdinW13 few-shot experiments, we train on all three official few-shot training splits and report mean performance with standard deviation on the test split. For Roboflow-100VL, we utilize the official FSOD training splits provided by the benchmark and report numbers on the test split. We treat few-shot fine-tuning runs similarly to traditional training runs, but with some differences. We train for 40 epochs a reduced learning rate that is one-tenth of the standard value on a batch size of 2. Since these benchmarks focus exclusively on object detection without mask annotations, we disable all mask-specific components and losses during training.
+max width=
 
-OdinW13 results. Fig. 20a presents our few-shot performance on OdinW13, comparing SAM 3 against previous state-of-the-art methods Ren et al. (2024a); Wu et al. (2024b); Xu et al. (2023); Zhang et al. (2022b). We report mean BoxAP averaged across all 13 datasets, with SAM 3 consistently achieving superior performance and establishing new state-of-the-art results. Complete dataset-specific results for each OdinW13 dataset are provided in Fig. 20b.
+|  | **iNaturalist-2017** | **National Gallery of Art** | **SA-V** | **YT-Temporal-1B** | **Fathomnet** |  |  |  |  |  |  |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|  | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> |
+| gDino-T | 0.00 | 0.00 | 3.7 | 0.88 | 0.09 | 9.8 | 4.2 | 0.19 | 22.0 | 2.5 | 0.16 | 15.6 | 0.00 | 0.00 | 0.74 |
+| OWLv2$^\star$ | 5.6 | 0.14 | 40.3 | 6.7 | 0.31 | 21.7 | 11.5 | 0.32 | 35.8 | 9.9 | 0.38 | 26.2 | 0.07 | 0.01 | 9.3 |
+| OWLv2 | 3.3 | 0.10 | 33.2 | 5.8 | 0.25 | 23.1 | 10.8 | 0.32 | 33.6 | 9.9 | 0.35 | 28.3 | -0.20 | -0.01 | 20.7 |
+| LLMDet-L | 32.7 | 0.46 | 71.2 | 1.8 | 0.13 | 13.7 | 5.0 | 0.19 | 26.3 | 3.2 | 0.16 | 20.0 | 0.65 | 0.04 | 16.9 |
+| APE-D | 1.1 | 0.10 | 11.2 | 3.1 | 0.21 | 14.7 | 7.6 | 0.26 | 28.8 | 5.8 | 0.28 | 20.8 | 0.1 | 0.01 | 7.2 |
+| Gemini 2.5 | 26.6 | 0.36 | 74.0 | 5.6 | 0.20 | 27.8 | 7.4 | 0.22 | 33.8 | 6.9 | 0.23 | 29.9 | 2.1 | 0.08 | 25.6 |
+| SAM 3 | 65.8 | 0.82 | 80.7 | 38.1 | 0.66 | 57.6 | 44.4 | 0.67 | 66.1 | 42.1 | 0.72 | 58.4 | 51.5 | 0.86 | 60.0 |
 
-Roboflow-100VL results. Tab. 36 summarizes our comprehensive evaluation across zero-shot, few-shot, and full fine-tuning settings on Roboflow-100VL, with results averaged across all 100 datasets. While SAM 3 underperforms the current state-of-the-art Liu et al. (2023) in zero-shot evaluation, it surpasses leading methods Liu et al. (2023); Chen et al. (2024a) in both few-shot and full fine-tuning scenarios. This demonstrates SAM 3's strong visual generalization capabilities when provided with task-specific training data. We attribute
+Table 32: Per-domain results of instance segmentation on SA-Co/Silver continued. $\star$: partially trained on LVIS.
 
-<table><tr><td rowspan="3">Model</td><td colspan="8">Box Detection</td></tr><tr><td colspan="2">LVIS</td><td colspan="2">COCO</td><td colspan="4">SA-Co</td></tr><tr><td> $cgF_1$ </td><td>AP</td><td>AP</td><td> $AP_o$ </td><td>Gold $cgF_1$ </td><td>Silver $cgF_1$ </td><td>Bronze $cgF_1$ </td><td>Bio $pmF_1$ </td></tr><tr><td>Human</td><td>-</td><td>-</td><td>-</td><td>-</td><td>74.0</td><td>-</td><td>-</td><td>-</td></tr><tr><td>OWLv2 (Minderer et al., 2024)</td><td>19.9</td><td>35.2</td><td>38.2</td><td>42.4</td><td>16.9</td><td>7.1</td><td>4.1</td><td>0.95</td></tr><tr><td>OWLv2* (Minderer et al., 2024)</td><td>30.2</td><td>45.5</td><td>46.1</td><td>23.9</td><td>24.5</td><td>11.0</td><td>12.0</td><td>0.08</td></tr><tr><td>gDino-B (Liu et al., 2024a)</td><td>15.8</td><td>25.7</td><td>52.5</td><td>45.5</td><td>6.0</td><td>4.2</td><td>12.2</td><td>0.90</td></tr><tr><td>gDino-T (Liu et al., 2024a)</td><td>15.1</td><td>20.5</td><td>45.7</td><td>35.3</td><td>3.4</td><td>2.5</td><td>7.6</td><td>0.35</td></tr><tr><td>LLMDet-L (Fu et al., 2025)</td><td>39.3</td><td>42.0</td><td>55.6</td><td>49.8</td><td>6.8</td><td>6.7</td><td>14.0</td><td>0.17</td></tr><tr><td>LLMDet-B (Fu et al., 2025)</td><td>36.6</td><td>37.8</td><td>54.2</td><td>39.4</td><td>5.0</td><td>7.3</td><td>14.5</td><td>0.27</td></tr><tr><td>APE-D (Shen et al., 2024)</td><td>-</td><td> $59.6^\dagger$ </td><td> $58.3^\dagger$ </td><td>-</td><td>17.3</td><td>7.7</td><td>14.3</td><td>0.00</td></tr><tr><td>DINO-X (Ren et al., 2025)</td><td>-</td><td> $52.4^\dagger$ </td><td> $56.0^\dagger$ </td><td>-</td><td> $22.5^\delta$ </td><td>-</td><td>-</td><td>-</td></tr><tr><td>Gemini 2.5 (Comanici et al., 2025)</td><td>16.1</td><td>-</td><td>-</td><td>-</td><td>14.4</td><td>9.4</td><td>8.2</td><td>12.4</td></tr><tr><td>SAM 3</td><td>41.0</td><td>53.7</td><td>56.4</td><td>55.7</td><td>55.7</td><td>50.0</td><td>47.1</td><td>56.3</td></tr></table>
+l uu uu uuuu & **Box Detection**\
+(lr)2-9 & **LVIS** & **COCO** & **SA-Co**\
+(lr)2-3 (lr)4-5 (lr)6-9 **Model** & cgF<sub>1</sub>& AP & AP & AP<sub>o</sub> & Gold & Silver & Bronze & Bio\
+& & & & & cgF<sub>1</sub>& cgF<sub>1</sub>& cgF<sub>1</sub>& pmF<sub>1</sub>\
+Human & – & – & – & – & 74.0 & – & – & –\
+OWLv2  \[93\] & 19.9 & 35.2 & 38.2 & 42.4 & 16.9 & 7.1 & 4.1 & 0.95\
+OWLv2$^\star$  \[93\] & 30.2 & 45.5 & 46.1 & 23.9 & 24.5 & 11.0 & 12.0 & 0.08\
+gDino-B  \[79\] & 15.8 & 25.7 & 52.5 & 45.5 & 6.0 & 4.2 & 12.2 & 0.90\
+gDino-T  \[79\] & 15.1 & 20.5 & 45.7 & 35.3 & 3.4 & 2.5 & 7.6 & 0.35\
+LLMDet-L  \[34\] & 39.3 & 42.0 & 55.6 & 49.8 & 6.8 & 6.7 & 14.0 & 0.17\
+LLMDet-B  \[34\] & 36.6 & 37.8 & 54.2 & 39.4 & 5.0 & 7.3 & 14.5 & 0.27\
+APE-D  \[125\] & – & <span style="color: gray!70">  59.6$^{\dagger}$</span> & <span style="color: gray!70">  58.3$^{\dagger}$</span> & – & 17.3 & 7.7 & 14.3 & 0.00\
+DINO-X  \[118\] & –&   52.4$^{\dagger}$ &   56.0$^{\dagger}$ & – &   22.5$^\delta$ & – & – & –\
+Gemini 2.5  \[21\] & 16.1 & – & – & – & 14.4 & 9.4 & 8.2 & 12.4\
+**SAM 3** & **41.0** & **53.7** & **56.4** & **55.7** & **55.7** & **50.0** & **47.1** & **56.3**\
 
-Table 33 Additional evaluation on box detection. AP $_{o}$ corresponds to COCO-O accuracy, $\star$: partially trained on LVIS, $\dagger$: from original papers, $\delta$: from DINO-X API. Gray numbers indicate usage of respective closed set training data (LVIS/COCO). See §E.4 for details on human performance.
+|  | **Semantic Segmentation** |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|
+| 2-6 | **ADE-847** | **ADE-150** | **PC-59** | **PC-459** | **Cityscapes** |
+| **Model** | mIoU | mIoU | mIoU | mIoU | mIoU |
+| APE-D | 9.2 | 30.0 | 58.5 | **21.8** | 44.2 |
+| **SAM 3** | **13.8** | **39.0** | **60.8** | 18.8 | **65.2** |
 
-<table><tr><td>Model</td><td>ADE-847mIoU</td><td>ADE-150mIoU</td><td>PC-59mIoU</td><td>PC-459mIoU</td><td>CityscapesmIoU</td></tr><tr><td>APE-D</td><td>9.2</td><td>30.0</td><td>58.5</td><td>21.8</td><td>44.2</td></tr><tr><td>SAM 3</td><td>13.8</td><td>39.0</td><td>60.8</td><td>18.8</td><td>65.2</td></tr></table>
+## F.2 Visual Exemplars and Interactivity
 
-Table 34 Additional evaluation on semantic segmentation.  
-the zero-shot performance gap to the use of specialized, dataset-specific prompts that may lack broad generalizability in Roboflow-100VL. However, even minimal fine-tuning closes this gap and enables substantial performance improvements. Roboflow-100VL also categorizes its 100 datasets into seven dataset types; we report averages per each such dataset type in Tab. 37.
+In Table 35, visual exemplar experiments, we report performance in 3 settings: (1) text prompt only, (2) visual prompt only, and (3) both text and visual prompt. We note that (2) is quite ambiguous. For example, given a visual example of a dog, one could want to detect all dogs, or only dogs of the same color or breed. As a result, SAM 3 performs worse on SA-Co/Gold in setting (2) compared to (1). Therefore, setting (3) is better suited, as the text lifts most of the ambiguity, and the additional input box gives a hint for unfamiliar concepts.
 
-### F.4 Object Counting
+lccc & **SA-Co/Gold**\
+(lr)2-4 **Model** & pmF<sub>1</sub>, T & pmF<sub>1</sub>, I & pmF<sub>1</sub>, T+I\
+T-Rex2 \[51\] & – & 57.6 & –\
+**SAM 3** & 66.4 & 69.5 & 74.6\
 
-We evaluate an internal SAM 3 checkpoint on object counting benchmarks CountBench (Paiss et al., 2023) and PixMo-Count (Deitke et al., 2025) to compare with MLLMs (Wang et al., 2024; Deitke et al., 2025; Comanici et al., 2025) and detection expert models (Ren et al., 2025). See Tab. 38 for results. The metrics include Accuracy(%) and Mean Absolute Error (MAE). CountBench (Paiss et al., 2023) contains 540 images and their captions, with 2-10 objects in each image. By removing images with unavailable links, we test on 487 images. PixMo-Count (Deitke et al., 2025) contains 540 images and their text descriptions in the form of simple noun phrases, with 2 to 10 objects in each image. By removing images with unavailable links, we test on 529 images.  
-To evaluate MLLMs on CountBench, we apply the same question set as Molmo (Deitke et al., 2025), which is inherited from PaliGemma (Beyer et al., 2024). When evaluating SAM 3 on CountBench, we modify the question sentence to the simple noun phrase. To evaluate MLLMs on PixMo-Count, we construct the question as “How many {} are there in this image” or “Count the {}”, where {} is the simple noun phrase provided by PixMo-Count annotations.  
-We find that presence token does not help SAM 3 on counting tasks, so we do not use it. For a group of
+## F.3 Few-Shot Fine-tuning
 
-<table><tr><td rowspan="2">Model</td><td colspan="3">SA-Co/Gold</td></tr><tr><td>pmF1T</td><td>pmF1I</td><td>pmF1T+I</td></tr><tr><td>T-Rex2 (Jiang et al., 2024)</td><td>-</td><td>57.6</td><td>-</td></tr><tr><td>SAM 3</td><td>66.4</td><td>69.5</td><td>74.6</td></tr></table>
+We evaluate SAM 3’s object detection capabilities on real-world data through comprehensive zero-shot and few-shot experiments using two established benchmarks: OdinW13 \[66\] and Roboflow-100VL \[119\]. These benchmarks encompass 13 and 100 diverse object detection datasets, respectively, capturing a wide range of real-world scenarios with standardized train and test splits that enable fair comparison with existing methods.
 
-Table 35 Visual prompting on SA-Co/Gold. We report pmF $_{1}$ metric in different prompt types: T (text-only), I (image-only), and T+I (combined text and image).
+**Few-shot training and evaluation.** For OdinW13 few-shot experiments, we train on all three official few-shot training splits and report mean performance with standard deviation on the test split. For Roboflow-100VL, we utilize the official FSOD training splits provided by the benchmark and report numbers on the test split. We treat few-shot fine-tuning runs similarly to traditional training runs, but with some differences. We train for 40 epochs a reduced learning rate that is one-tenth of the standard value on a batch size of 2. Since these benchmarks focus exclusively on object detection without mask annotations, we disable all mask-specific components and losses during training.
 
-<table><tr><td rowspan="2">Model</td><td>Zero-shot</td><td>1-Shot</td><td>3-Shot</td><td>5-Shot</td><td>10-Shot</td><td>All</td></tr><tr><td colspan="6">AP</td></tr><tr><td>GLIPv2-H</td><td>55.5</td><td>61.7 ± 0.5</td><td>64.1 ± 0.8</td><td>64.4 ± 0.6</td><td>65.9 ± 0.3</td><td>70.4</td></tr><tr><td>GLEE-Pro</td><td>53.4</td><td>59.4 ± 1.5</td><td>61.7 ± 0.5</td><td>64.3 ± 1.3</td><td>65.6 ± 0.4</td><td>69.0</td></tr><tr><td>MQ-GLIP-L</td><td>54.1</td><td>62.4</td><td>64.2</td><td>65.4</td><td>66.6</td><td>71.3</td></tr><tr><td>Grounding DINO 1.5 Pro</td><td>58.7</td><td>62.4 ± 1.1</td><td>66.3 ± 1.0</td><td>66.9 ± 0.2</td><td>67.9 ± 0.3</td><td>72.4</td></tr><tr><td>SAM 3</td><td>61.0</td><td>66.1 ± 0.8</td><td>69.1 ± 0.0</td><td>70.2 ± 0.3</td><td>71.8 ± 0.4</td><td>75.8</td></tr></table>
+**OdinW13 results.** Figure 20 presents our few-shot performance on OdinW13, comparing SAM 3 against previous state-of-the-art methods \[116, 141, 147, 161\]. We report mean BoxAP averaged across all 13 datasets, with SAM 3 consistently achieving superior performance and establishing new state-of-the-art results. Complete dataset-specific results for each OdinW13 dataset are provided in Figure 20.
 
-(a) Comparison of different models under few-shot settings on ODinW13.
+**Roboflow-100VL results.** Table 33 summarizes our comprehensive evaluation across zero-shot, few-shot, and full fine-tuning settings on Roboflow-100VL, with results averaged across all 100 datasets. While SAM 3 underperforms the current state-of-the-art \[78\] in zero-shot evaluation, it surpasses leading methods \[78, 15\] in both few-shot and full fine-tuning scenarios. This demonstrates SAM 3’s strong visual generalization capabilities when provided with task-specific training data. We attribute the zero-shot performance gap to the use of specialized, dataset-specific prompts that may lack broad generalizability in Roboflow-100VL. However, even minimal fine-tuning closes this gap and enables substantial performance improvements. Roboflow-100VL also categorizes its 100 datasets into seven dataset types; we report averages per each such dataset type in  Table 34.
 
-<table><tr><td rowspan="2"></td><td>Aerialmaritimedrone(l)</td><td>Aquarium</td><td>Rabbits</td><td>Egohands(g)</td><td>NAMushrooms</td><td>Packages</td><td>PascalVOC</td></tr><tr><td colspan="7">AP</td></tr><tr><td>0-Shot</td><td>20.9</td><td>44.5</td><td>80.9</td><td>70.0</td><td>89.6</td><td>74.6</td><td>65.2</td></tr><tr><td>1-Shot</td><td>31.5 ± 2.6</td><td>46.5 ± 0.4</td><td>82.3 ± 1.6</td><td>73.4 ± 0.3</td><td>94.8 ± 0.6</td><td>82.9 ± 1.6</td><td>69.0 ± 0.9</td></tr><tr><td>3-Shot</td><td>35.9 ± 1.0</td><td>49.5 ± 0.8</td><td>84.8 ± 0.2</td><td>72.3 ± 1.0</td><td>97.7 ± 1.0</td><td>88.4 ± 1.7</td><td>70.1 ± 0.3</td></tr><tr><td>5-Shot</td><td>37.7 ± 0.9</td><td>53.4 ± 1.4</td><td>83.8 ± 0.2</td><td>73.1 ± 1.0</td><td>98.1 ± 1.4</td><td>87.9 ± 1.3</td><td>70.6 ± 0.3</td></tr><tr><td>10-Shot</td><td>39.1 ± 0.8</td><td>54.1 ± 0.7</td><td>84.6 ± 0.7</td><td>73.5 ± 0.6</td><td>99.7 ± 0.4</td><td>92.7 ± 1.3</td><td>70.7 ± 0.1</td></tr><tr><td>All</td><td>40.1</td><td>61.5</td><td>84.7</td><td>79.6</td><td>100.0</td><td>98.0</td><td>77.4</td></tr></table>
+Figure 20a: Comparison of different models under few-shot settings on ODinW13.
 
-<table><tr><td rowspan="2"></td><td>Raccoon</td><td>Shellfish</td><td>Vehicles</td><td>Pistols</td><td>Pothole</td><td>ThermalDP</td><td>13-Average</td></tr><tr><td colspan="7">AP</td></tr><tr><td>0-Shot</td><td>65.9</td><td>63.7</td><td>65.0</td><td>62.2</td><td>29.3</td><td>61.2</td><td>61.0</td></tr><tr><td>1-Shot</td><td> $69.8 \pm 3.1$ </td><td> $64.8 \pm 1.5$ </td><td> $67.0 \pm 1.9$ </td><td> $70.5 \pm 1.0$ </td><td> $36.5 \pm 1.0$ </td><td> $70.2 \pm 2.6$ </td><td> $66.1 \pm 0.8$ </td></tr><tr><td>3-Shot</td><td> $77.9 \pm 2.5$ </td><td> $64.0 \pm 2.1$ </td><td> $68.0 \pm 1.0$ </td><td> $71.5 \pm 0.7$ </td><td> $40.5 \pm 0.9$ </td><td> $77.9 \pm 2.6$ </td><td> $69.1 \pm 0.0$ </td></tr><tr><td>5-Shot</td><td> $79.9 \pm 1.6$ </td><td> $64.8 \pm 2.3$ </td><td> $67.3 \pm 0.8$ </td><td> $73.1 \pm 0.9$ </td><td> $42.7 \pm 1.1$ </td><td> $79.9 \pm 3.0$ </td><td> $70.2 \pm 0.3$ </td></tr><tr><td>10-Shot</td><td> $84.3 \pm 0.3$ </td><td> $66.1 \pm 0.8$ </td><td> $68.0 \pm 1.5$ </td><td> $73.1 \pm 0.5$ </td><td> $45.4 \pm 0.9$ </td><td> $82.2 \pm 1.9$ </td><td> $71.8 \pm 0.4$ </td></tr><tr><td>All</td><td>86.4</td><td>58.8</td><td>72.1</td><td>78.8</td><td>58.6</td><td>89.7</td><td>75.8</td></tr></table>
+Figure 20b: ODinW13 per-dataset results for SAM 3.
 
-(b) ODinW13 per-dataset results for SAM 3.
+<figcaption>Figure 20: Zero-shot and few-shot results on ODinW13.</figcaption>
+</figure>
 
-Figure 20 Zero-shot and few-shot results on ODinW13.
+l x50x30x30 & **Zero-Shot** & **10-Shot** & **All**\
+(lr)2-4 **Model**& AP\
+Grounding Dino & **15.7** & 33.7 & —\
+LW-DETRm & — & —& 59.8\
+**SAM 3** & 15.2 & **36.5**
 
-objects, we find that SAM 3 outputs predictions for both each individual and the group as a whole, which contradicts the counting task.
+& **61.6**\
 
-As a post-processing step, we perform Non-Maximal Suppression (NMS) to remove duplicate detections. Instead of the usual Intersection-over-Union (IoU) criterion, we use Interaction over Minimum (IoM), where the area of overlap is divided by the area of the smaller mask, rather than by the area of the union. By doing this, we can detect whole vs. part situations: if a mask is fully covered by another, the IoM will be high, even if the covering mask is much bigger (which would lead to low IoU). We set the IoM threshold to 0.5 in our NMS process. Finally, we select the predictions with confidence higher than 0.5 as the final predictions and count the number of predictions as the counting result.
+l x30x30x50x30x30x30x30x30 & **Aerial** & **Document** & **Flora-Fauna** & **Industrial** & **Medical** & **Other** & **Sports** & **Average**\
+(lr)2-9 & AP\
+-Shot & $24.0$ & $12.9$ & $23.9$ & $9.0$ & $2.6$ & $17.0$ & $15.6$ & $15.2$\
+10-Shot & $35.4$ & $35.8$ & $39.6$ & $40.4$ & $25.7$ & $35.0$ & $40.3$ & $36.5$\
+All & $56.9$ & $64.2$ & $60.1$ & $68.4$ & $52.5$ & $63.8$ & $61.5$ & $61.6$\
 
-### F.5 Video PCS Details
+## F.4 Object Counting
 
-In this section, we provide additional details for the video PCS evaluation (in §6 and Tab. 5).  
-Benchmarks. We evaluate the video PCS capabilities of the SAM 3 model based on an input text prompt (similar to the open-vocabulary video instance segmentation task (Wang et al., 2023)) on both our collected video benchmark SA-Co/VEval and public benchmarks. For SA-Co/VEval, we evaluate separately on each subset (SA-V, YT-Temporal-1B, and SmartGlasses) based on their data sources, and report classification-gated F1 (cgF $_{1}$ ), phrase-based HOTA (pHOTA), and Track Every Thing Accuracy (TETA). The SA-Co/VEval benchmarks contain a large number of noun phrases (5.1K in SA-V and YT-Temporal-1B subsets and 4.9K in
+We evaluate an internal SAM 3 checkpoint on object counting benchmarks CountBench \[102\] and PixMo-Count \[24\] to compare with MLLMs \[134, 24, 21\] and detection expert models \[118\]. See  Table 35 for results. The metrics include Accuracy(%) and Mean Absolute Error (MAE). CountBench \[102\] contains 540 images and their captions, with 2-10 objects in each image. By removing images with unavailable links, we test on 487 images. PixMo-Count \[24\] contains 540 images and their text descriptions in the form of simple noun phrases, with 2 to 10 objects in each image. By removing images with unavailable links, we test on 529 images.
 
-<table><tr><td rowspan="2">Model</td><td>Zero-Shot</td><td>10-Shot</td><td>All</td></tr><tr><td></td><td>AP</td><td></td></tr><tr><td>Grounding Dino</td><td>15.7</td><td>33.7</td><td>—</td></tr><tr><td>LW-DETRm</td><td>—</td><td>—</td><td>59.8</td></tr><tr><td>SAM 3</td><td>15.2</td><td>36.5</td><td>61.6</td></tr></table>
+To evaluate MLLMs on CountBench, we apply the same question set as Molmo \[24\], which is inherited from PaliGemma \[8\]. When evaluating SAM 3 on CountBench, we modify the question sentence to the simple noun phrase. To evaluate MLLMs on PixMo-Count, we construct the question as *“How many {} are there in this image”* or *“Count the {}”*, where *{}* is the simple noun phrase provided by PixMo-Count annotations.
 
-Table 36 Comparison on Roboflow100-VL.
+We find that presence token does not help SAM 3 on counting tasks, so we do not use it. For a group of objects, we find that SAM 3 outputs predictions for both each individual and the group as a whole, which contradicts the counting task.
 
-<table><tr><td></td><td>Aerial</td><td>Document</td><td>Flora-Fauna</td><td>Industrial AP</td><td>Medical</td><td>Other</td><td>Sports</td><td>Average</td></tr><tr><td>0-Shot</td><td>24.0</td><td>12.9</td><td>23.9</td><td>9.0</td><td>2.6</td><td>17.0</td><td>15.6</td><td>15.2</td></tr><tr><td>10-Shot</td><td>35.4</td><td>35.8</td><td>39.6</td><td>40.4</td><td>25.7</td><td>35.0</td><td>40.3</td><td>36.5</td></tr><tr><td>All</td><td>56.9</td><td>64.2</td><td>60.1</td><td>68.4</td><td>52.5</td><td>63.8</td><td>61.5</td><td>61.6</td></tr></table>
+As a post-processing step, we perform Non-Maximal Suppression (NMS) to remove duplicate detections. Instead of the usual Intersection-over-Union (IoU) criterion, we use Interaction over Minimum (IoM), where the area of overlap is divided by the area of the smaller mask, rather than by the area of the union. By doing this, we can detect whole *vs.* part situations: if a mask is fully covered by another, the IoM will be high, even if the covering mask is much bigger (which would lead to low IoU). We set the IoM threshold to 0.5 in our NMS process. Finally, we select the predictions with confidence higher than 0.5 as the final predictions and count the number of predictions as the counting result.
 
-Table 37 SAM 3 Roboflow100-VL results by dataset type.
+lcccccc & & & **CountBench** & **PixMo-Count**\
+(lr)4-5(lr)6-7 **Model** & **Presence** & **IoM** & MAE $\downarrow$ & Acc (%) $\uparrow$ & MAE $\downarrow$ & Acc (%) $\uparrow$\
+SAM 3& $\times$ & $\times$ & 0.34 & 84.8 & 0.34 & 76.9\
+SAM 3& $\checkmark$ & $\times$ & 0.50 & 83.7 & 0.41 & 75.8\
+SAM 3& $\times$ & $\checkmark$ & **0.11** & **94.0** & **0.21** & **86.3**\
+SAM 3& $\checkmark$ & $\checkmark$ & 0.38 & 89.3 & 0.29 & 85.2\
 
-<table><tr><td rowspan="2">Model</td><td rowspan="2">Presence</td><td rowspan="2">IoM</td><td colspan="2">CountBench</td><td colspan="2">PixMo-Count</td></tr><tr><td>MAE ↓</td><td>Acc (%) ↑</td><td>MAE ↓</td><td>Acc (%) ↑</td></tr><tr><td>SAM 3</td><td>×</td><td>×</td><td>0.34</td><td>84.8</td><td>0.34</td><td>76.9</td></tr><tr><td>SAM 3</td><td>√</td><td>×</td><td>0.50</td><td>83.7</td><td>0.41</td><td>75.8</td></tr><tr><td>SAM 3</td><td>×</td><td>√</td><td>0.11</td><td>94.0</td><td>0.21</td><td>86.3</td></tr><tr><td>SAM 3</td><td>√</td><td>√</td><td>0.38</td><td>89.3</td><td>0.29</td><td>85.2</td></tr></table>
+## F.5 Video PCS Details
 
-Table 38 Ablation on counting results on an internal SAM 3 checkpoint.
+In this section, we provide additional details for the video PCS evaluation (in §6 and Table 3).
 
-SmartGlasses), and provides each video with a list of noun phrases as text prompts. During evaluation, for each evaluation video, we prompt SAM 3 with the list of noun phrases provided for that video, as shown in Tab. 39 (a, b, c).
+**Benchmarks.** We evaluate the video PCS capabilities of the SAM 3 model based on an input text prompt (similar to the open-vocabulary video instance segmentation task \[133\]) on both our collected video benchmark SA-Co/VEval and public benchmarks. For SA-Co/VEval, we evaluate separately on each subset (SA-V, YT-Temporal-1B, and SmartGlasses) based on their data sources, and report classification-gated F1 (cgF<sub>1</sub>), phrase-based HOTA (pHOTA), and Track Every Thing Accuracy (TETA). The SA-Co/VEval benchmarks contain a large number of noun phrases (5.1K in SA-V and YT-Temporal-1B subsets and 4.9K in SmartGlasses), and provides each video with a list of noun phrases as text prompts. During evaluation, for each evaluation video, we prompt SAM 3 with the list of noun phrases provided for that video, as shown in Table 36 (a, b, c).
 
-For public benchmarks, we evaluate on LVVIS (Wang et al., 2023), BURST (Athar et al., 2023), YTVIS (Ke et al., 2022), OVIS (Qi et al., 2022), BDD100K (Yu et al., 2020), GMOT40 (Bai et al., 2021), and DeepSeaMOT (Barnard et al., 2025), and report the official metrics on each dataset (for DeepSeaMOT, we report the average performance over its 4 subsets). These public benchmarks are often based on a set of categories, with a relatively large vocabulary size in LVVIS and BURST (1196 categories in LVVIS and 482 categories in BURST) and much smaller numbers of categories in other datasets. We use the category name as the text prompt, and prompt SAM 3 with all category names in the dataset on every evaluation video, as shown in Tab. 39 (d).
+For public benchmarks, we evaluate on LVVIS \[133\], BURST \[3\], YTVIS \[57\], OVIS \[110\], BDD100K \[154\], GMOT40 \[4\], and DeepSeaMOT \[5\], and report the official metrics on each dataset (for DeepSeaMOT, we report the average performance over its 4 subsets). These public benchmarks are often based on a set of categories, with a relatively large vocabulary size in LVVIS and BURST (1196 categories in LVVIS and 482 categories in BURST) and much smaller numbers of categories in other datasets. We use the category name as the text prompt, and prompt SAM 3 with all category names in the dataset on every evaluation video, as shown in Table 36 (d).
 
-Video PCS Metrics. Similar to its definition in the image domain in §E.3, we define the classification-gated F1 (cgF $_1$ ) metric on videos as the multiplication between the video-level Matthews correlation coefficient (VL\_MCC) on whether the noun phrase exists in the video and the localization positive macro F1 (pmF $_1$ ) on positive noun phrases. To decide whether a predicted masklet matches a ground-truth masklet, we measure their volume intersection-over-union (IoU), defined by their total intersection volume divided by their total union volume over the video. When computing pmF $_1$, we averaged the results over multiple volume IoU thresholds from 0.5 to 0.95 with increments of 0.05, similar to how it is computed on images.
+**Video PCS Metrics.** Similar to its definition in the image domain in , we define the classification-gated F1 (**cgF<sub>1</sub>**) metric on videos as the multiplication between the video-level Matthews correlation coefficient (**VL_MCC**) on whether the noun phrase exists in the video and the localization positive macro F1 (**pmF<sub>1</sub>**) on positive noun phrases. To decide whether a predicted masklet matches a ground-truth masklet, we measure their volume intersection-over-union (IoU), defined by their total intersection volume divided by their total union volume over the video. When computing pmF<sub>1</sub>, we averaged the results over multiple volume IoU thresholds from 0.5 to 0.95 with increments of 0.05, similar to how it is computed on images.
 
-We also evaluate the phrase-based HOTA (pHOTA) metric, where we compute the Higher Order Tracking Accuracy (HOTA) metric (Luiten et al., 2021) over all video-NP pairs along with their breakdown into phrase-based detection accuracy (pDetA) and phrase-based association accuracy (pAssA). As the HOTA metric was originally designed for category-based evaluation, to get its phrase-based variant pHOTA for open-vocabulary prompts, we remap each video-NP pair in the evaluation benchmark as a new unique video ID and then set all ground-truth annotations and predictions to have the same category ID (i.e., the total number of video IDs after remapping equals the total number of video-NP pairs in the evaluation benchmark). That is, each video-NP pair in the benchmark is treated as an isolated sample for prediction and evaluation, and the results are aggregated over all video-NP pairs in a class-agnostic manner. More specifically, we save the remapped ground-truth annotations and the predictions as JSON files under the YTVIS format, and use the TrackEval package (Jonathon Luiten, 2020) to obtain the mask HOTA statistics on this remapped dataset (using the YTVIS dataset wrapper in TrackEval along with its default parameters), and report their results as pHOTA, pDetA, and pAssA. Similarly, we also evaluate the Track Every Thing Accuracy (TETA) metric (Li et al., 2022c) over the masklet predictions on these datasets.
+We also evaluate the phrase-based HOTA (**pHOTA**) metric, where we compute the Higher Order Tracking Accuracy (HOTA) metric \[87\] over all video-NP pairs along with their breakdown into phrase-based detection accuracy (**pDetA**) and phrase-based association accuracy (**pAssA**). As the HOTA metric was originally designed for category-based evaluation, to get its phrase-based variant pHOTA for open-vocabulary prompts, we remap each video-NP pair in the evaluation benchmark as a new unique video ID and then set all ground-truth annotations and predictions to have the same category ID (i.e., the total number of video IDs after remapping equals the total number of video-NP pairs in the evaluation benchmark). That is, each video-NP pair in the benchmark is treated as an isolated sample for prediction and evaluation, and the results are aggregated over all video-NP pairs in a class-agnostic manner. More specifically, we save the remapped ground-truth annotations and the predictions as JSON files under the YTVIS format, and use the TrackEval package \[52\] to obtain the mask HOTA statistics on this remapped dataset (using the YTVIS dataset wrapper in TrackEval along with its default parameters), and report their results as pHOTA, pDetA, and pAssA. Similarly, we also evaluate the Track Every Thing Accuracy (**TETA**) metric \[72\] over the masklet predictions on these datasets.
 
-Baselines. We compare the SAM 3 model with several baselines, including GLEE (Wu et al., 2024a) (a previous work on open-vocabulary image/video segmentation), “LLMDet as detector + SAM 3 Tracker”, by replacing the Detector component in SAM 3 with a recent open-vocabulary detector LLMDet (Fu et al., 2025), and “SAM 3 Detector + T-by-D as tracker”, by replacing the Tracker in SAM 3 with an association module similar as in tracking-by-detection approaches (Wojke et al., 2017; Zhang et al., 2022c).
+**Baselines.** We compare the SAM 3 model with several baselines, including GLEE \[140\] (a previous work on open-vocabulary image/video segmentation), “LLMDet as detector + SAM 3 Tracker”, by replacing the Detector component in SAM 3 with a recent open-vocabulary detector LLMDet \[34\], and “SAM 3 Detector + T-by-D as tracker”, by replacing the Tracker in SAM 3 with an association module similar as in tracking-by-detection approaches \[139, 163\].
 
-For GLEE (Wu et al., 2024a), we follow its official implementation. Since GLEE supports taking as inputs multiple text prompt simultaneously, we evaluate it in two ways: a) prompting it with all the noun phrases from an evaluation video at once, denoted as “GLEE (prompted w/ all NPs at once)” in Tab. 39, and b) looping over each noun phrase in the evaluation video and prompting GLEE with one noun phrase at a time, denoted as “GLEE (prompted w/ one NP at a time)”. We find that for open-vocabulary segmentation on videos, it is usually better to prompt GLEE with one noun phrase at a time instead of prompting it with all noun phrases at once.
+For GLEE \[140\], we follow its official implementation. Since GLEE supports taking as inputs multiple text prompt simultaneously, we evaluate it in two ways: a) prompting it with all the noun phrases from an evaluation video at once, denoted as “GLEE (prompted w/ all NPs at once)” in Table 36, and b) looping over each noun phrase in the evaluation video and prompting GLEE with one noun phrase at a time, denoted as “GLEE (prompted w/ one NP at a time)”. We find that for open-vocabulary segmentation on videos, it is usually better to prompt GLEE with one noun phrase at a time instead of prompting it with all noun phrases at once.
 
-For “LLMDet as Detector + SAM 3 Tracker”, we replace the detection outputs from the SAM 3 detector with LLMDet (Fu et al., 2025) bounding box outputs, and obtain the mask output by prompting it with the SAM 3 component. Then we apply the SAM 3 Tracker similar to how it is applied over the SAM 3 Detector output. We also note that GLEE and LLMDet have not been trained on the noun phrases in the SA-Co dataset, so their results should be seen as zero-shot on the SA-Co/VEval benchmark.
+For “LLMDet as Detector + SAM 3 Tracker”, we replace the detection outputs from the SAM 3 detector with LLMDet \[34\] bounding box outputs, and obtain the mask output by prompting it with the SAM 3 component. Then we apply the SAM 3 Tracker similar to how it is applied over the SAM 3 Detector output. We also note that GLEE and LLMDet have not been trained on the noun phrases in the SA-Co dataset, so their results should be seen as zero-shot on the SA-Co/VEval benchmark.
 
-For “SAM 3 Detector + T-by-D as tracker”, we replace the SAM 3 Tracker with a detection-to-masklet association module as commonly used in the tracking-by-detection paradigm, e.g. Wojke et al. (2017); Zhang et al. (2022c). The detection-to-masklet association module tries to match the masklets already tracked in previous frames with detected objects in the current frame, based on a dot product between the visual features of each detected object and the visual features of the past 16 frames of a masklet. If a high-confidence detection isn’t matched to any existing masklet, we add it as a new object and start a new masklet for it. The association module is trained on the SA-Co dataset.
+For “SAM 3 Detector + T-by-D as tracker”, we replace the SAM 3 Tracker with a detection-to-masklet association module as commonly used in the tracking-by-detection paradigm, e.g. \[139, 163\]. The detection-to-masklet association module tries to match the masklets already tracked in previous frames with detected objects in the current frame, based on a dot product between the visual features of each detected object and the visual features of the past 16 frames of a masklet. If a high-confidence detection isn’t matched to any existing masklet, we add it as a new object and start a new masklet for it. The association module is trained on the SA-Co dataset.
 
-Results. As shown in Tab. 39, SAM 3 largely outperforms these baselines across the benchmarks. On SA-Co/VEval with a very large number of noun phrases, SAM 3 excels in both frame-level detection (pDetA) and cross-frame association (pAssA). Comparisons with “LLMDet as Detector + SAM 3 Tracker” and “SAM 3 Detector + T-by-D as tracker” demonstrate that both the Detector module and the Tracker module in SAM 3 play a critical role in the final video performance. In public benchmarks, SAM 3 also achieves a strong performance, including new state-of-the-art results on LVVIS and OVIS. We also note that GLEE and LLMDet have not been trained on the SA-Co dataset, so their results should be seen as zero-shot on SA-Co/VEval. In addition, the SmartGlasses subset in SA-Co/VEval contains many egocentric videos, which might be out of the training distribution for GLEE and LLMDet.
+**Results.** As shown in Table 36, SAM 3 largely outperforms these baselines across the benchmarks. On SA-Co/VEval with a very large number of noun phrases, SAM 3 excels in both frame-level detection (pDetA) and cross-frame association (pAssA). Comparisons with “LLMDet as Detector + SAM 3 Tracker” and “SAM 3 Detector + T-by-D as tracker” demonstrate that both the Detector module and the Tracker module in SAM 3 play a critical role in the final video performance. In public benchmarks, SAM 3 also achieves a strong performance, including new state-of-the-art results on LVVIS and OVIS. We also note that GLEE and LLMDet have not been trained on the SA-Co dataset, so their results should be seen as zero-shot on SA-Co/VEval. In addition, the SmartGlasses subset in SA-Co/VEval contains many egocentric videos, which might be out of the training distribution for GLEE and LLMDet.
 
-Strategies on Temporal Disambiguation. As described in §C.3, SAM 3 adopts several strategies to address ambiguities in videos. In Tab. 39, we also report two other settings where we turn off all these temporal disambiguation strategies (“SAM 3 w/o any temporal disambiguation”). The results show that the disambiguation strategies boost the video PCS performance (especially under the pHOTA metric). We also find that the disambiguation strategies notably improve the qualitative outputs on videos.
+**Strategies on Temporal Disambiguation.** As described in , SAM 3 adopts several strategies to address ambiguities in videos. In Table 36, we also report two other settings where we turn off all these temporal disambiguation strategies (“**SAM 3** w/o any temporal disambiguation”). The results show that the disambiguation strategies boost the video PCS performance (especially under the pHOTA metric). We also find that the disambiguation strategies notably improve the qualitative outputs on videos.
 
-### F.6 PVS Details
+lcccccccccccccc & **SA-Co/VEval SA-V val** (1.5K NPs) & **SA-Co/VEval SA-V test** (1.5K NPs)\
+(lr)2-8 (lr)9-15 **Model** & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA\
+Human & 53.9 & 0.86 & 62.4 & 71.7 & 56.9 & 90.8 & 68.9 & 53.1 & 0.87 & 60.8 & 70.5 & 55.5 & 90.2 & 69.1\
+GLEE<sup>†</sup> (prompted w/ all NPs at once) &  0.1 & 0.17 &  0.4 &  7.7 &  2.6 & 28.5 &  6.5 &  0.1 & 0.22 &  0.6 &  8.7 &  2.8 & 30.9 &  7.1\
+GLEE<sup>†</sup> (prompted w/ one NP at a time) &  0.2 & 0.06 &  2.5 & 12.4 &  3.9 & 41.7 & 15.7 &  0.1 & 0.05 &  2.2 & 11.8 &  3.4 & 43.1 & 14.9\
+LLMDet<sup>†</sup> as detector + **SAM 3** Tracker &  1.6 & 0.11 & 14.1 & 30.5 & 13.0 & 72.1 & 29.3 &  2.3 & 0.15 & 14.7 & 30.1 & 12.0 & 76.0 & 28.5\
+**SAM 3** Detector + T-by-D as tracker & 23.7 & **0.68** & 34.7 & 57.6 & 44.5 & 75.3 & 53.4 & 25.7 & **0.72** & 35.8 & 55.7 & 40.2 & 78.3 & 53.2\
 
-We evaluate SAM 3 on a range of Promptable Video Segmentation (PVS) tasks as in Ravi et al. (2024).
+**SAM 3** w/o any temporal disambiguation & 24.4 & 0.56 & 43.4 & 57.4 & 40.1 & 83.1 & **57.4** & 27.1 & 0.63 & 42.9 & 55.9 & 37.9 & 83.4 & **57.1**\
+**SAM 3** & **29.3** & 0.66 & **44.5** & **60.7** & **44.7** & **83.2** & 57.3 & **30.3** & 0.69 & **43.7** & **58.0** & **40.9** & **83.4** & 56.8\
 
-Video Object Segmentation (VOS). The VOS task requires tracking an object throughout a video given an input segmentation mask. As shown in Tab. 6, we compare SAM 3 with recent state-of-the-art models on the VOS task, including SAMURAI (Yang et al., 2024), SAM2Long (Ding et al., 2024), and SeC (Zhang et al., 2025). SAM 3 brings gains on all datasets, including the challenging MOSEv2 benchmark (Ding et al., 2025) and datasets with long videos such as LVOSv2 (Hong et al., 2024).
+ \
+(a) Results on SA-Co/VEval SA-V val and test\
+ \
 
-Interactive Image Segmentation. We evaluate SAM 3 on the 37-dataset benchmark introduced in Ravi et al. (2024) for the interactive image segmentation task. As shown in Tab. 7, SAM 3 outperforms SAM 1 and SAM 2 on average mIoU, producing more accurate segmentation masks when prompted with 1 or 5 clicks.
+lcccccccccccccc & **SA-Co/VEval YT-Temporal-1B val** (1.4K NPs) & **SA-Co/VEval YT-Temporal-1B test** (1.5K NPs)\
+(lr)2-8 (lr)9-15 **Model** & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA\
+Human & 71.3 & 0.98 & 73.1 & 78.3 & 68.6 & 89.6 & 83.4 & 71.2 & 0.97 & 73.2 & 78.4 & 68.8 & 89.7 & 84.3\
+GLEE<sup>†</sup> (prompted w/ all NPs at once) &  1.8 & 0.26 &  7.0 & 17.1 &  7.3 & 42.0 & 16.9 &  1.6 & 0.24 &  6.7 & 16.7 &  6.8 & 42.6 & 16.5\
+GLEE<sup>†</sup> (prompted w/ one NP at a time) &  2.3 & 0.23 & 10.3 & 19.5 & 9.2 & 42.0 & 23.2 &  2.2 & 0.22 &  9.9 & 18.9 &  8.5 & 42.9 & 22.5\
+LLMDet<sup>†</sup> as detector + **SAM 3** Tracker &  10.5 & 0.39 & 26.8 & 39.6 & 20.1 & 78.3 & 37.0 &  8.0 & 0.33 & 24.1 & 37.9 & 18.7 & 77.0 & 33.4\
+**SAM 3** Detector + T-by-D as tracker & 46.0 & **0.90** & 51.3 & 68.5 & **61.0** & 77.6 & 70.4 & 47.6 & **0.93** & 51.3 & 68.2 & **60.8** & 77.0 & 70.4\
+**SAM 3** w/o any temporal disambiguation & 47.0 & 0.84 & 55.8 & 68.6 & 57.8 & 82.0 & 70.1 & 47.3 & 0.84 & 56.3 & 67.8 & 57.1 & 81.2 & 69.8\
+**SAM 3** & **50.2** & 0.88 & **57.2** & **70.5** & 60.5 & **82.7** & **70.8** & **50.8** & 0.89 & **57.2** & **69.9** & 60.2 & **81.7** & **70.5**\
 
-Interactive Video Segmentation. We follow interactive offline and online evaluation protocol Ravi et al. (2024) and compare SAM 3 with baseline methods, including SAM 2, SAM + XMem++, and SAM + Cutie. The interactive offline evaluation involves multiple passes over the entire video, while the interactive online evaluation involves only one pass over the entire video. We use the same 9 zero-shot datasets and 3 clicks per interacted frame as in Ravi et al. (2024) (see Sec. F.1.2 of Ravi et al. (2024) for details). The results are in Fig. 21, where SAM 3 achieves better overall performance in both interactive offline and online evaluation.
+ \
+(b) Results on SA-Co/VEval YT-Temporal-1B val and test\
+ \
 
-<table><tr><td>Model</td><td> $cgF_1$ </td><td> $VL\_MCC$ </td><td> $pmF_1$ </td><td> $pHOTA$ </td><td> $pDetA$ </td><td> $pAssA$ </td><td>TETA</td><td> $cgF_1$ </td><td> $VL\_MCC$ </td><td> $pmF_1$ </td><td> $pHOTA$ </td><td> $pDetA$ </td><td> $pAssA$ </td><td>TETA</td></tr><tr><td>Human</td><td>53.9</td><td>0.86</td><td>62.4</td><td>71.7</td><td>56.9</td><td>90.8</td><td>68.9</td><td>53.1</td><td>0.87</td><td>60.8</td><td>70.5</td><td>55.5</td><td>90.2</td><td>69.1</td></tr><tr><td> $GLEE^†$ (prompted w/ all NPs at once)</td><td>0.1</td><td>0.17</td><td>0.4</td><td>7.7</td><td>2.6</td><td>28.5</td><td>6.5</td><td>0.1</td><td>0.22</td><td>0.6</td><td>8.7</td><td>2.8</td><td>30.9</td><td>7.1</td></tr><tr><td> $GLEE^†$ (prompted w/ one NP at a time)</td><td>0.2</td><td>0.06</td><td>2.5</td><td>12.4</td><td>3.9</td><td>41.7</td><td>15.7</td><td>0.1</td><td>0.05</td><td>2.2</td><td>11.8</td><td>3.4</td><td>43.1</td><td>14.9</td></tr><tr><td> $LLMDet^†$ as detector +SAM 3Tracker</td><td>1.6</td><td>0.11</td><td>14.1</td><td>30.5</td><td>13.0</td><td>72.1</td><td>29.3</td><td>2.3</td><td>0.15</td><td>14.7</td><td>30.1</td><td>12.0</td><td>76.0</td><td>28.5</td></tr><tr><td>SAM 3 Detector + T-by-D as tracker</td><td>23.7</td><td>0.68</td><td>34.7</td><td>57.6</td><td>44.5</td><td>75.3</td><td>53.4</td><td>25.7</td><td>0.72</td><td>35.8</td><td>55.7</td><td>40.2</td><td>78.3</td><td>53.2</td></tr><tr><td>SAM 3 w/o any temporal disambiguation</td><td>24.4</td><td>0.56</td><td>43.4</td><td>57.4</td><td>40.1</td><td>83.1</td><td>57.4</td><td>27.1</td><td>0.63</td><td>42.9</td><td>55.9</td><td>37.9</td><td>83.4</td><td>57.1</td></tr><tr><td>SAM 3</td><td>29.3</td><td>0.66</td><td>44.5</td><td>60.7</td><td>44.7</td><td>83.2</td><td>57.3</td><td>30.3</td><td>0.69</td><td>43.7</td><td>58.0</td><td>40.9</td><td>83.4</td><td>56.8</td></tr></table>
+lcccccccccccccc & **SA-Co/VEval SmartGlasses val** (2.2K NPs) & **SA-Co/VEval SmartGlasses test** (2.2K NPs)\
+(lr)2-8 (lr)9-15 **Model** & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA\
+Human & 53.9 & 0.91 & 59.6 & 68.1 & 53.0 & 87.9 & 71.0 & 58.5 & 0.92 & 63.5 & 72.3 & 58.8 & 89.4 & 77.1\
+GLEE<sup>†</sup> (prompted w/ all NPs at once) &  0.0 & 0.15 &  0.2 &  4.1 &  1.4 & 13.1 &  8.4 &  0.0 & 0.16 &  0.3 &  4.7 &  1.6 & 15.3 &  9.3\
+GLEE<sup>†</sup> (prompted w/ one NP at a time) &  0.1 & 0.14 &  0.5 &  4.7 &  1.4 & 16.0 & 13.3 &  0.1 & 0.14 &  0.4 &  5.6 &  1.8 & 18.2 & 14.7\
+LLMDet<sup>†</sup> as detector + **SAM 3** Tracker &  0.3 & 0.02 & 14.1 & 16.4 &  3.8 & 71.4 & 36.9 &  0.3 & 0.02 & 16.8 & 18.6 &  4.7 & 74.1 & 39.0\
+**SAM 3** Detector + T-by-D as tracker & 27.2 & **0.84** & 32.4 & 56.2 & **46.6** & 68.4 & 60.6 & 29.7 & **0.85** & 35.1 & 60.0 & **50.6** & 71.7 & 61.2\
+**SAM 3** w/o any temporal disambiguation & 30.9 & 0.71 & 43.5 & 58.1 & 43.2 & 78.7 & **65.1** & 34.4 & 0.75 & 45.8 & 61.6 & 47.0 & 81.2 & **66.0**\
+**SAM 3** & **33.5** & 0.76 & **44.4** & **60.2** & 46.2 & **79.3** & 65.0 & **36.4** & 0.78 & **46.6** & **63.6** & 50.0 & **81.5** & 65.9\
 
-(a) Results on SA-Co/VEval SA-V val and test
+ \
+(c) Results on SA-Co/VEval SmartGlasses val and test\
+ \
 
-<table><tr><td rowspan="2">Model</td><td colspan="7">SA-Co/VEval YT-Temporal-1B val (1.4K NPs)</td><td colspan="7">SA-Co/VEval YT-Temporal-1B test (1.5K NPs)</td></tr><tr><td> $cgF_1$ </td><td> $VL\_MCC$ </td><td> $pmF_1$ </td><td>pHOTA</td><td>pDetA</td><td>pAssA</td><td>TETA</td><td> $cgF_1$ </td><td> $VL\_MCC$ </td><td> $pmF_1$ </td><td>pHOTA</td><td>pDetA</td><td>pAssA</td><td>TETA</td></tr><tr><td>Human</td><td>71.3</td><td>0.98</td><td>73.1</td><td>78.3</td><td>68.6</td><td>89.6</td><td>83.4</td><td>71.2</td><td>0.97</td><td>73.2</td><td>78.4</td><td>68.8</td><td>89.7</td><td>84.3</td></tr><tr><td> $GLEE^†$  (prompted w/ all NPs at once)</td><td>1.8</td><td>0.26</td><td>7.0</td><td>17.1</td><td>7.3</td><td>42.0</td><td>16.9</td><td>1.6</td><td>0.24</td><td>6.7</td><td>16.7</td><td>6.8</td><td>42.6</td><td>16.5</td></tr><tr><td> $GLEE^†$  (prompted w/ one NP at a time)</td><td>2.3</td><td>0.23</td><td>10.3</td><td>19.5</td><td>9.2</td><td>42.0</td><td>23.2</td><td>2.2</td><td>0.22</td><td>9.9</td><td>18.9</td><td>8.5</td><td>42.9</td><td>22.5</td></tr><tr><td> $LLMDet^†$  as detector + SAM 3 Tracker</td><td>10.5</td><td>0.39</td><td>26.8</td><td>39.6</td><td>20.1</td><td>78.3</td><td>37.0</td><td>8.0</td><td>0.33</td><td>24.1</td><td>37.9</td><td>18.7</td><td>77.0</td><td>33.4</td></tr><tr><td>SAM 3 Detector + T-by-D as tracker</td><td>46.0</td><td>0.90</td><td>51.3</td><td>68.5</td><td>61.0</td><td>77.6</td><td>70.4</td><td>47.6</td><td>0.93</td><td>51.3</td><td>68.2</td><td>60.8</td><td>77.0</td><td>70.4</td></tr><tr><td>SAM 3 w/o any temporal disambiguation</td><td>47.0</td><td>0.84</td><td>55.8</td><td>68.6</td><td>57.8</td><td>82.0</td><td>70.1</td><td>47.3</td><td>0.84</td><td>56.3</td><td>67.8</td><td>57.1</td><td>81.2</td><td>69.8</td></tr><tr><td>SAM 3</td><td>50.2</td><td>0.88</td><td>57.2</td><td>70.5</td><td>60.5</td><td>82.7</td><td>70.8</td><td>50.8</td><td>0.89</td><td>57.2</td><td>69.9</td><td>60.2</td><td>81.7</td><td>70.5</td></tr></table>
+lcccccccccccccc & **LVVIS test** & **BURST test** & **YTVIS21 val** & **OVIS val** & **BDD100K val** & **GMOT40** & **DeepSeaMOT**\
+& (1.2K NPs) & (482 NPs) & (40 NPs) & (25 NPs) & (8 NPs) & (10 NPs) & (29 NPs)\
+(lr)2-4 (lr)5-7 (lr)8-8 (lr)9-9 (lr)10-10 (lr)11-11 (lr)12-12 **Model** & mAP & mAP$_\mathrm{base}$ & mAP$_\mathrm{novel}$ & HOTA & HOTA$_\mathrm{common}$ & HOTA$_\mathrm{uncommon}$ & mAP & mAP & TETA & HOTA & HOTA\
+GLEE (prompted w/ all NPs at once) & 20.8 & 24.0 & 18.4 & 28.4 & 46.4 & 24.8 & **62.2** & 38.7 & 18.0 & 36.8 &  6.8\
+GLEE (prompted w/ one NP at a time) &  9.3 & 13.9 &  5.9 & 20.2 & 42.9 & 15.7 & 56.5 & 32.4 & 14.9 & 29.9 & 22.9\
+LLMDet as detector + **SAM 3** Tracker & 15.2 & 15.1 & 15.3 & 33.3 & 45.8 & 30.8 & 31.3 & 20.4 & 28.9 & 24.9 & 36.4\
+**SAM 3** Detector + T-by-D as tracker & 35.9 & 32.9 & 38.2 & 39.7 & 59.7 & 35.8 & 56.5 & 55.1 & **51.0** & **60.5** & 35.5\
+**SAM 3** & **36.3** & **33.3** & **38.5** & **44.5** & **63.5** & **40.7** & 57.4 & **60.5** & 47.2 & 60.3 & **39.9**\
 
-(b) Results on SA-Co/VEval YT-Temporal-1B val and test
-
-<table><tr><td rowspan="2">Model</td><td colspan="7">SA-Co/VEval SmartGlasses val (2.2K NPs)</td><td colspan="7">SA-Co/VEval SmartGlasses test (2.2K NPs)</td></tr><tr><td> $cgF_1$ </td><td> $VL\_MCC$ </td><td> $pmF_1$ </td><td>pHOTA</td><td>pDetA</td><td>pAssA</td><td>TETA</td><td> $cgF_1$ </td><td> $VL\_MCC$ </td><td> $pmF_1$ </td><td>pHOTA</td><td>pDetA</td><td>pAssA</td><td>TETA</td></tr><tr><td>Human</td><td>53.9</td><td>0.91</td><td>59.6</td><td>68.1</td><td>53.0</td><td>87.9</td><td>71.0</td><td>58.5</td><td>0.92</td><td>63.5</td><td>72.3</td><td>58.8</td><td>89.4</td><td>77.1</td></tr><tr><td> $GLEE^†$  (prompted w/ all NPs at once)</td><td>0.0</td><td>0.15</td><td>0.2</td><td>4.1</td><td>1.4</td><td>13.1</td><td>8.4</td><td>0.0</td><td>0.16</td><td>0.3</td><td>4.7</td><td>1.6</td><td>15.3</td><td>9.3</td></tr><tr><td> $GLEE^†$  (prompted w/ one NP at a time)</td><td>0.1</td><td>0.14</td><td>0.5</td><td>4.7</td><td>1.4</td><td>16.0</td><td>13.3</td><td>0.1</td><td>0.14</td><td>0.4</td><td>5.6</td><td>1.8</td><td>18.2</td><td>14.7</td></tr><tr><td> $LLMDet^†$  as detector + SAM3 Tracker</td><td>0.3</td><td>0.02</td><td>14.1</td><td>16.4</td><td>3.8</td><td>71.4</td><td>36.9</td><td>0.3</td><td>0.02</td><td>16.8</td><td>18.6</td><td>4.7</td><td>74.1</td><td>39.0</td></tr><tr><td>SAM3 Detector + T-by-D as tracker</td><td>27.2</td><td>0.84</td><td>32.4</td><td>56.2</td><td>46.6</td><td>68.4</td><td>60.6</td><td>29.7</td><td>0.85</td><td>35.1</td><td>60.0</td><td>50.6</td><td>71.7</td><td>61.2</td></tr><tr><td>SAM3 w/o any temporal disambiguation</td><td>30.9</td><td>0.71</td><td>43.5</td><td>58.1</td><td>43.2</td><td>78.7</td><td>65.1</td><td>34.4</td><td>0.75</td><td>45.8</td><td>61.6</td><td>47.0</td><td>81.2</td><td>66.0</td></tr><tr><td>SAM3</td><td>33.5</td><td>0.76</td><td>44.4</td><td>60.2</td><td>46.2</td><td>79.3</td><td>65.0</td><td>36.4</td><td>0.78</td><td>46.6</td><td>63.6</td><td>50.0</td><td>81.5</td><td>65.9</td></tr></table>
-
-(c) Results on SA-Co/VEval SmartGlasses val and test
-
-<table><tr><td rowspan="2">Model</td><td colspan="3">LVVIS test(1.2K NPs)</td><td colspan="3">BURST test(482 NPs)</td><td>YTVIS21 val(40 NPs)</td><td>OVIS val(25 NPs)</td><td>BDD100K val(8 NPs)</td><td>GMOT40(10 NPs)</td><td>DeepSeaMOT(29 NPs)</td></tr><tr><td>mAP</td><td> $\text{mAP}_{\text{base}}$ </td><td> $\text{mAP}_{\text{novel}}$ </td><td>HOTA</td><td> $\text{HOTA}_{\text{common}}$ </td><td> $\text{HOTA}_{\text{uncommon}}$ </td><td>mAP</td><td>mAP</td><td>TETA</td><td>HOTA</td><td>HOTA</td></tr><tr><td>GLEE (prompted w/ all NPs at once)</td><td>20.8</td><td>24.0</td><td>18.4</td><td>28.4</td><td>46.4</td><td>24.8</td><td>62.2</td><td>38.7</td><td>18.0</td><td>36.8</td><td>6.8</td></tr><tr><td>GLEE (prompted w/ one NP at a time)</td><td>9.3</td><td>13.9</td><td>5.9</td><td>20.2</td><td>42.9</td><td>15.7</td><td>56.5</td><td>32.4</td><td>14.9</td><td>29.9</td><td>22.9</td></tr><tr><td>LLMDet as detector + SAM 3 Tracker</td><td>15.2</td><td>15.1</td><td>15.3</td><td>33.3</td><td>45.8</td><td>30.8</td><td>31.3</td><td>20.4</td><td>28.9</td><td>24.9</td><td>36.4</td></tr><tr><td>SAM 3 Detector + T-by-D as tracker</td><td>35.9</td><td>32.9</td><td>38.2</td><td>39.7</td><td>59.7</td><td>35.8</td><td>56.5</td><td>55.1</td><td>51.0</td><td>60.5</td><td>35.5</td></tr><tr><td>SAM 3</td><td>36.3</td><td>33.3</td><td>38.5</td><td>44.5</td><td>63.5</td><td>40.7</td><td>57.4</td><td>60.5</td><td>47.2</td><td>60.3</td><td>39.9</td></tr></table>
-
+ \
 (d) Results on public benchmarks
 
-Table 39 More details on video PCS from a text prompt (open-vocabulary video instance segmentation) on SA-Co/VEval and public benchmarks (# NPs of each benchmark in parentheses). SAM 3 excels in both frame-level detection (pDetA) and cross-frame association (pAssA) and largely outperforms the baselines, especially on benchmarks with a very large number of noun phrases. †: GLEE and LLMDet have not been trained on the SA-Co dataset, so their results should be seen as zero-shot on SA-Co/VEval.
+## F.6 PVS Details
 
-![](images/7a42223ae0ab739aaa53f1e0383077e2047732e23faed907550014e04889c274.webp)  
-(a) offline $\mathcal{J}\& \mathcal{F}$ averaged across 9 datasets
+We evaluate SAM 3 on a range of Promptable Video Segmentation (PVS) tasks as in \[115\].
 
-![](images/96861cefdb319ba539ae7f6744368cb377d107b01007b42308d0da805710e6ce.webp)  
-(b) online J&F averaged across 9 datasets
+**Video Object Segmentation (VOS).** The VOS task requires tracking an object throughout a video given an input segmentation mask. As shown in Table 4, we compare SAM 3 with recent state-of-the-art models on the VOS task, including SAMURAI \[148\], SAM2Long \[27\], and SeC \[166\]. SAM 3 brings gains on all datasets, including the challenging MOSEv2 benchmark \[25\] and datasets with long videos such as LVOSv2 \[43\].
 
-<table><tr><td rowspan="2">Method</td><td colspan="7">EndoVis</td><td colspan="3">Virtual</td></tr><tr><td>2018</td><td>ESD</td><td>LVOSv2</td><td>LV-VIS</td><td>PUMaVOS</td><td>UVO</td><td>VIPSeg</td><td>KITTI 2</td><td>VOST</td><td>(average)</td></tr><tr><td>SAM + XMem++</td><td>68.9</td><td>88.2</td><td>72.1</td><td>86.4</td><td>60.2</td><td>74.5</td><td>84.2</td><td>63.8</td><td>46.6</td><td>71.7</td></tr><tr><td>SAM + Cutie</td><td>71.8</td><td>87.6</td><td>82.1</td><td>87.1</td><td>59.4</td><td>75.2</td><td>84.4</td><td>70.3</td><td>54.3</td><td>74.7</td></tr><tr><td>SAM 2</td><td>77.0</td><td>90.2</td><td>87.9</td><td>90.3</td><td>68.5</td><td>79.2</td><td>88.3</td><td>74.1</td><td>67.5</td><td>80.3</td></tr><tr><td>SAM 3</td><td>79.1</td><td>91.0</td><td>89.7</td><td>88.8</td><td>68.9</td><td>77.6</td><td>85.9</td><td>75.6</td><td>71.6</td><td>80.9</td></tr></table>
+**Interactive Image Segmentation.** We evaluate SAM 3 on the 37-dataset benchmark introduced in \[115\] for the interactive image segmentation task. As shown in Table 7, SAM 3 outperforms SAM 1 and SAM 2 on average $\mathrm{mIoU}$, producing more accurate segmentation masks when prompted with 1 or 5 clicks.
 
-(c) $\mathcal{J}\& \mathcal{F}$ on each dataset averaged over $1\sim 8$ interacted frames under interactive offline evaluation
+**Interactive Video Segmentation.** We follow interactive offline and online evaluation protocol \[115\] and compare SAM 3 with baseline methods, including SAM 2, SAM + XMem++, and SAM + Cutie. The interactive offline evaluation involves multiple passes over the entire video, while the interactive online evaluation involves only one pass over the entire video. We use the same 9 zero-shot datasets and 3 clicks per interacted frame as in \[115\] (see Sec. F.1.2 of \[115\] for details). The results are in Figure 21, where SAM 3 achieves better overall performance in both interactive offline and online evaluation.
 
-<table><tr><td rowspan="2">Method</td><td colspan="7">EndoVis</td><td colspan="3">Virtual</td></tr><tr><td>2018</td><td>ESD</td><td>LVOSv2</td><td>LV-VIS</td><td>PUMaVOS</td><td>UVO</td><td>VIPSeg</td><td>KITTI 2</td><td>VOST</td><td>(average)</td></tr><tr><td>SAM + XMem++</td><td>71.4</td><td>87.8</td><td>72.9</td><td>85.2</td><td>63.7</td><td>74.7</td><td>82.5</td><td>63.9</td><td>52.7</td><td>72.8</td></tr><tr><td>SAM + Cutie</td><td>70.5</td><td>87.3</td><td>80.6</td><td>86.0</td><td>58.9</td><td>75.2</td><td>82.1</td><td>70.4</td><td>54.6</td><td>74.0</td></tr><tr><td>SAM 2</td><td>77.5</td><td>88.9</td><td>87.8</td><td>88.7</td><td>72.7</td><td>78.6</td><td>85.5</td><td>74.0</td><td>65.0</td><td>79.8</td></tr><tr><td>SAM 3</td><td>79.2</td><td>89.6</td><td>89.7</td><td>87.9</td><td>73.1</td><td>77.5</td><td>84.2</td><td>75.6</td><td>67.9</td><td>80.5</td></tr></table>
+![](images/216852ab4db09242ab7a62a8c880dcd6781b4dd20cabd4db27fd410b84af71f3.webp)
 
-(d) $\mathcal{J}\& \mathcal{F}$ on each dataset averaged over $1\sim 8$ interacted frames under interactive online evaluation
+Figure 21: Interactive video segmentation of SAM 3 vs baselines under offline and online evaluation, following the setup in [115] with the same 9 zero-shot datasets and 3 clicks per interacted frame. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒥</mi><mi>&amp;</mi><mi mathvariant="script">ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math> under different numbers of interactive frames are shown in (a) and (b), while the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒥</mi><mi>&amp;</mi><mi mathvariant="script">ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math> on each dataset is shown in (c) and (d).
 
-Figure 21 Interactive video segmentation of SAM 3 vs baselines under offline and online evaluation, following the setup in Ravi et al. (2024) with the same 9 zero-shot datasets and 3 clicks per interacted frame. The J&F under different numbers of interactive frames are shown in (a) and (b), while the J&F on each dataset is shown in (c) and (d).
+### F.6.1 Additional Model Outputs for Different Tasks
 
-tail a bird's head
+![](images/99d4d552c1c382338295aeb6489d43b21364533873e172ec253621844124bf43.webp)
 
-#### F.6.1 Additional Model Outputs for Different Tasks
+Figure 22: Example predictions on the <span><span>SA-Co</span>/Gold</span> dataset. As these are model outputs, occasional errors may be present.
 
-![](images/1434c23cbca6bd0d4150665329fadbbc8604d4be3a19d2ba3ebbbc00a2d67af8.webp)  
-Gloves
-chin strap
-pink flower
-white t-shirt
-a flowering plant
-the white gardening glove  
-the garden
-the Gloves
-potted plant
-the white sun hat
-a blurred background
-small brown terracotta pot
+![](images/be5df12abf63714db3806e4838de7473e5ccd2f9df70afe7370654ccba57ee32.webp)
 
-![](images/6b56f0a6f6573533e4f17f51e3f9a3df78b262074dfd9e40c0e952dfbd4ea385.webp)  
-couch
-a vase
-blue lamp
-countertop
-wooden table
-a large window
-the Glass Vase
-home furnishings  
-a wall
-a table
-gray chair
-the counter
-a wooden chair
-the couch seat
-the brown couch
-a recessed lighting
+Figure 23: Example video concept segmentation predictions on the <span><span>SA-Co</span>/VEval</span> SA-V test set (top two rows) and the <span><span>SA-Co</span>/VEval</span> SmartGlasses test set (bottom two rows).
 
-![](images/b08d1491bd341b3e5975955fc4621311129a728bdf3cf353c0cffc3281fe179e.webp)  
-a bowl
-nightstand
-the furniture
-plush comforter
-bottle of champagne
-gold and brown pattern  
-the lamp
-wine glass
-an upholstery
-warm beige wall
-the large ornate bed
+![](images/8a0921c3152b25e53ffe368e4f50da2998dca9888c2a35ec25c163fb46b81ed1.webp)
 
-![](images/ee3dfb9ee99cc02e6477c58784020dfb5d040a9236aca827aefe119b142cb804.webp)  
-man
-adult
-a person
-dirt road
-a line of ATVs
-the silver helmet
-a group of individuals  
-rider
-a bike
-the adult
-rocky trail
-a muddy street
-a rugged rocky trail
+Figure 24: Example predictions on the countbench dataset.
 
-![](images/e9fe87f29096cc39b9b765969762c53338030339173ff93e88e3b341b60bd521.webp)  
-spaetzle the Plate
-cooked steak a roast beef
-a sliced steak
-rich dark sauce
-a round gray plate
-wooden cutting board
+# G SAM 3 Agent
 
-![](images/489f7d3763e7a1ba6a1996f7febed43cdbf868f78bd17de90493f80a45adeca8.webp)  
-tomato
-a bowl
-the Pan
-the dish
-a pink apron
-a wooden spoon
-a white countertop
-an assortment of fresh vegetables  
-Boy
-a Box
-the man
-a drawer
-the Adult
-blue shirt
-an individual
-the cardboard box
+## G.1 Agent Design
 
-![](images/2a704acc5c3cb5e1fa59307fc6bec39b59be04e434f56cd7592a4ad57e194377.webp)  
-son
-the box
-a shorts
-young boy
-the block
-the small box
-short dark hair
-the large cardboard box
+In this section, we introduce SAM 3 Agent, a visual agentic system that turns natural-language segmentation requests into precise masks through dynamically querying a multimodal LLM (MLLM) and SAM 3. Given an input image and a user request, an MLLM acts as a planner/controller: it analyzes the image, devises a step-by-step plan, invokes SAM 3 to generate masks, inspects the results, and finalizes candidate masks. After each action, the agent receives visual and textual feedback describing the updated environment state, enabling it to revise the plan and decide the next action. This perception-action loop continues until the agent is confident it has satisfied the goal (or determines that no valid mask exists), at which point it returns a final set of masks. The resulting pipeline handles queries far more complex than simple noun phrases which require understanding relationships between scene elements and visual common sense.
 
-![](images/15ca30259f38dbebdcea0c399073f52b247a588166571177a981559a451476d8.webp)  
-a hill
-a jacket
-a mountain
-men's clothing
-the large backpack  
-a hiker the trail the khaki pant winter clothing
+Each action consists of calling one of several “tools”. We define the following four basic tools for the MLLM to call: *segment_phrase*, *examine_each_mask*, *select_masks_and_return*, and *report_no_mask*. Among these four tools, select_masks_and_return and report_no_mask are return tools, which will trigger a return function and end the current task. The other two functions: segment_phrase and examine_each_mask, are intermediate tools, which will either call the SAM 3 model on a noun phrase or trigger an iterative process for the MLLM to examine each generated mask.
 
-![](images/f49897f3ef67488d7e2d87fbb8d6804a7da493631823c2d8aca8da9fe6d42629.webp)  
-fruit blueberry the raspberry  
-the berry
-blackberry
-the dragon fruit ball
+\#1: Segment Phrase
 
-![](images/6616613e4046fa2819ec406c01306f72c22f1c265ef3a80415ed46adeb82e0cc.webp)  
-man
-ankle
-a white sole
-a white background
-leg
-a shoe
-a black lace
-a black ribbed sweater
+1.  **Definition**: Use the Segment Anything 3 model to ground all instances of a simple noun phrase by generating segmentation mask(s) that cover those instances on the raw input image. At the same time, all previously generated mask(s) will be deleted and cannot be referred to in future messages.
 
-![](images/52c9885d252350bdad0965f35a570507c0bc40051017168b1c78835dd2fd84ec.webp)  
-box a selection of Whiz products
+2.  **Use cases**: Given a simple, direct, and singular noun phrase (not a referring expression that requires additional understanding/reasoning), segment_phrase will try to locate all object instance(s) on the raw input image that match the simple noun phrase you provided. The tool will also render all of the generated segmentation mask(s) onto the image for you to examine and decide the next step.
 
-![](images/3bbe118ebd690693d251fd697064c1676d50ccd98db983147f284e27ee9799f1.webp)
+3.  **Parameters**: {"type": "object", "properties": {"text_prompt": {"type": "string", "description": "A short and simple noun phrase, e.g., rope, bird beak, speed monitor, brown handbag, person torso"}}, "required": \["text_prompt"\]}
 
-![](images/4dad702df323f5f0520048abca504742e4cda726abaae9e952cc388db2fa6a62.webp)  
-Figure 22 Example predictions on the SA-Co/Gold dataset. As these are model outputs, occasional errors may be present.
+4.  **Return type**: A new image with differently colored segmentation mask(s) rendered on it, and a text message indicating the number of mask(s) generated by the Segment Anything 3 model for this "text_prompt" only.
 
-![](images/0f0effc56a53412c11b86b1cca327fe70bab6a4bfcb768950e98a96011e7c047.webp)  
-Figure 24 Example predictions on the countbench dataset.
+\#2: Examine Each Mask
 
-## G SAM 3 Agent
+1.  **Definition**: Use this tool when the segment_phrase tool generates multiple small or overlapping mask(s), making it difficult to distinguish the correct mask(s). examine_each_mask allows you to render and examine each mask independently to see small mask(s) clearly and avoid confusing overlapping mask(s).
 
-### G.1 Agent Design
+2.  **Use cases**: Sometimes there are multiple small mask(s) or overlapping mask(s) rendered on an image, making it difficult to distinguish each mask from others. In this case, you should call the examine_each_mask tool to individually verify each mask and filter out incorrect mask(s).
 
-In this section, we introduce SAM 3 Agent, a visual agentic system that turns natural-language segmentation requests into precise masks through dynamically querying a multimodal LLM (MLLM) and SAM 3. Given an input image and a user request, an MLLM acts as a planner/controller: it analyzes the image, devises a step-by-step plan, invokes SAM 3 to generate masks, inspects the results, and finalizes candidate masks. After each action, the agent receives visual and textual feedback describing the updated environment state, enabling it to revise the plan and decide the next action. This perception-action loop continues until the agent is confident it has satisfied the goal (or determines that no valid mask exists), at which point it returns a final set of masks. The resulting pipeline handles queries far more complex than simple noun phrases which require understanding relationships between scene elements and visual common sense.
+3.  **Parameters**: None
 
-Each action consists of calling one of several “tools”. We define the following four basic tools for the MLLM to call: segment\_phrase, examine\_each\_mask, select\_masks\_and\_return, and report\_no\_mask. Among these four tools, select\_masks\_and\_return and report\_no\_mask are return tools, which will trigger a return function and end the current task. The other two functions: segment\_phrase and examine\_each\_mask, are intermediate tools, which will either call the SAM 3 model on a noun phrase or trigger an iterative process for the MLLM to examine each generated mask.
+4.  **Return type**: A new image with colored segmentation mask(s) accepted by the examine_each_mask tool, and a text message indicating how many masks were accepted.
 
-## Tool #1: Segment Phrase
+\#3: Select Masks And Return
 
-(1) Definition: Use the Segment Anything 3 model to ground all instances of a simple noun phrase by generating segmentation mask(s) that cover those instances on the raw input image. At the same time, all previously generated mask(s) will be deleted and cannot be referred to in future messages.
+1.  **Definition**: Call this tool to select a subset of or all of the mask(s) rendered on the most recent image as your final output. When calling select_masks_and_return, you cannot select any mask(s) generated by previous rounds other than the most recent round in your "final_answer_masks". You can only use mask(s) from the most recent image in your message history.
 
-(2) Use cases: Given a simple, direct, and singular noun phrase (not a referring expression that requires additional understanding/reasoning), segment\_phrase will try to locate all object instance(s) on the raw input image that match the simple noun phrase you provided. The tool will also render all of the generated segmentation mask(s) onto the image for you to examine and decide the next step.
+2.  **Use cases**: Given an image with one or more segmentation mask(s) already rendered on it, select_masks_and_return returns the set of mask(s) you select as the final output.
 
-(3) Parameters: {"type": "object", "properties": {"text\_prompt": {"type": "string", "description": "A short and simple noun phrase, e.g., rope, bird beak, speed monitor, brown handbag, person torso"}}, "required": ["text\_prompt"]}
+3.  **Parameters**: {"type": "object", "properties": {"final_answer_masks": {"type": "array", "description": "An array of integers representing the selected mask(s) you want to choose as your final output, e.g., \[1, 4, 5\]"}}, "required": \["final_answer_masks"\]}
 
-(4) Return type: A new image with differently colored segmentation mask(s) rendered on it, and a text message indicating the number of mask(s) generated by the Segment Anything 3 model for this "text\_prompt" only.
+4.  **Return type**: None (End of Conversation)
 
-## Tool #2: Examine Each Mask
+\#4: Report No Mask
 
-(1) Definition: Use this tool when the segment \_phrase tool generates multiple small or overlapping mask(s), making it difficult to distinguish the correct mask(s). examine\_each\_mask allows you to render and examine each mask independently to see small mask(s) clearly and avoid confusing overlapping mask(s).
+1.  **Definition**: Call this tool when you are absolutely sure that there are no object(s) in the image that match or answer the initial user input query.
 
-(2) Use cases: Sometimes there are multiple small mask(s) or overlapping mask(s) rendered on an image, making it difficult to distinguish each mask from others. In this case, you should call the examine\_each\_mask tool to individually verify each mask and filter out incorrect mask(s).
+2.  **Use cases**: Reporting that the given image does not contain any target object(s) that match or answer the initial user input query.
 
-(3) Parameters: None
+3.  **Parameters**: None
 
-(4) Return type: A new image with colored segmentation mask(s) accepted by the examine\_each\_mask tool, and a text message indicating how many masks were accepted.
-
-(1) Definition: Call this tool to select a subset of or all of the mask(s) rendered on the most recent image as your final output. When calling select\_masks\_and\_return, you cannot select any mask(s) generated by previous rounds other than the most recent round in your "final\_answer\_masks". You can only use mask(s) from the most recent image in your message history.
-
-(2) Use cases: Given an image with one or more segmentation mask(s) already rendered on it, select\_masks\_and\_return returns the set of mask(s) you select as the final output.
-
-(3) Parameters: {"type": "object", "properties": {"final\_answer\_masks": {"type": "array", "description": "An array of integers representing the selected mask(s) you want to choose as your final output, e.g., [1, 4, 5]"}}, "required": ["final\_answer\_masks"]}
-
-(4) Return type: None (End of Conversation)
-
-## Tool #4: Report No Mask
-
-(1) Definition: Call this tool when you are absolutely sure that there are no object(s) in the image that match or answer the initial user input query.
-
-(2) Use cases: Reporting that the given image does not contain any target object(s) that match or answer the initial user input query.
-
-(3) Parameters: None
-
-(4) Return type: None (End of Conversation)
+4.  **Return type**: None (End of Conversation)
 
 After each intermediate tool call has been executed, the system will provide the MLLM with the following two pieces of information:
 
-\- The user input image with all generated and currently available segmentation masks rendered on it in a Set-of-Marks (Yang et al., 2023) manner. The masks are randomly colored and numbered from 1 to N in decreasing order of SAM 3 confidence scores received at the time of mask generation. The set of currently available masks, combined with the original user input image, defines the environment state of the SAM 3 Agent at the current time step.
+- The user input image with all generated and currently available segmentation masks rendered on it in a Set-of-Marks \[149\] manner. The masks are randomly colored and numbered from 1 to N in decreasing order of SAM 3 confidence scores received at the time of mask generation. The set of currently available masks, combined with the original user input image, defines the environment state of the SAM 3 Agent at the current time step.
 
-\- An automatically generated text message stating all changes from the previous environment state (e.g. how many masks have been generated by the segment\_phrase tool, or how many masks were removed by the examine\_each\_mask tool).
+- An automatically generated text message stating all changes from the previous environment state (e.g. how many masks have been generated by the segment_phrase tool, or how many masks were removed by the examine_each_mask tool).
 
 After analyzing the updated image with currently available masks rendered on it (current environment state) in the context of the initial user query (task goal), the MLLM must update its tool-calling plan and generate the next tool call (current action). We allow the MLLM to call each intermediate tool as many times as it needs, before arriving at a final set of segmentation masks on the input image (terminal state) that it is satisfied with.
 
-Empirically, we observe that for especially challenging queries, SAM 3 Agent may produce as many as 60 steps of trial and error before being satisfied with its grounding outcome and calling a return tool. This results in an extremely long environment-state context history with each step containing a new image, pushing both the context limit and multi-image reasoning capability of even current state-of-the-art MLLMs.
+Empirically, we observe that for especially challenging queries, SAM 3 Agent may produce as many as 60 steps of trial and error before being satisfied with its grounding outcome and calling a return tool. This results in an extremely long environment-state context history with each step containing a new image, pushing both the context limit and multi-image reasoning capability of even current state-of-the-art MLLMs.
 
-To resolve this issue, we propose an aggressive context engineering mechanism that prunes all intermediate trial-and-error states between the initial user text query and the most recent agent call to the segment\_phrase tool. We also discard all previously generated masks after each tool call to the segment\_phrase tool, which avoids cluttering the rendered Set-of-Marks image with redundant masks. To avoid losing important failure experience from pruned steps, we provide a continuously updated list of all previously used (and discarded) SAM 3 noun phrase prompts for the model to note.
+To resolve this issue, we propose an aggressive context engineering mechanism that prunes all intermediate trial-and-error states between the initial user text query and the most recent agent call to the segment_phrase tool. We also discard all previously generated masks after each tool call to the segment_phrase tool, which avoids cluttering the rendered Set-of-Marks image with redundant masks. To avoid losing important failure experience from pruned steps, we provide a continuously updated list of all previously used (and discarded) SAM 3 noun phrase prompts for the model to note.
 
-![](images/d9f09cf972aa0224bb248e0196edb6c1ac10074a1d9af528290e07a3b9f0addc.webp)
+## G.2 Qualitative Analysis
 
-![](images/d6638b43227462299266782ad35f211f4cd41282fbb2eb22524740dd671b7841.webp)  
-In the animal kingdom, the males of certain species have distinctive features that set them apart from females. What characteristic in this image shows the animal is male?
+![](images/5ce558dfad6e225f6eeb9f3758934510283b846648a7b3c6fe7c2c252ce83b8c.webp)
 
-![](images/848d777af18ac164bae1fda56da0922afbae5fbafa97f71dd4525890a83efa70.webp)
+Figure 25: Successful examples of SAM 3 Agent (Qwen2.5-VL 72B) on the ReasonSeg [64] dataset for Reasoning Segmentation and the RefCOCOg [56] dataset for Referring Expression Segmentation. For each example, see the original input image (left), textual user query (bottom), and final segmentation output (if applicable) from SAM 3 Agent (right).
 
-![](images/021d353c32b5fa38b88e8aa6af567b3b5461115df5a89d7cfba7482e5c30b5bd.webp)  
-Places where bees can suck nectar from
+In this section, we provide success 25 and failure 26 examples of SAM 3 Agent on the ReasonSeg \[64\] and RefCOCOg \[56\] datasets, as they are currently the most challenging and widely used reasoning segmentation and referring expression segmentation datasets. We also provide a complete reasoning trace example of SAM 3 Agent, demonstrating how SAM 3 Agent solves complex reasoning segmentation queries by leveraging SAM 3 for precise grounding and MLLM for visual reasoning.
 
-![](images/073369694193ab9a885a53ba6dc7df9c12ca0e12009deb326c10806fc1af8b6a.webp)
+Empirically, we observe that SAM 3 Agent is able to handle free-form textual queries of varying spatial and logical reasoning complexity. It is able to reject queries that do not point to any object in the given image and to generate multiple output masks for queries that match multiple objects in the given image. The MLLM backbone allows SAM 3 Agent to robustly handle queries of varying length and format. It also enables SAM 3 Agent to accurately segment fine-grained concepts that SAM 3 alone struggle with, such as specific aircraft types and fine-grained food categories.
 
-![](images/368d54ea6e0d5ce56564cf2bf22f1e3960e1ddf5fb304d314aacf3503fd1e961.webp)  
-the camera lens that is more suitable for photographing nearby objects
+![](images/659547a3ba7cb9ee209fd3f96a5535cc4f826811c316ce2f32f3d91db467278e.webp)
 
-![](images/6483f2dfd484c9c41fe40e0498bd7da666e098f3d6ac0b35fb5a23942730aed1.webp)
+![](images/faca3c272f1a5c10670804977ee82daa3e8b4ce72f61021f03ca59307b51b063.webp)
 
-![](images/79f991ca9974a8fcc947a70df6c1130412fbfb1df1cbee890a57fd60e68b382c.webp)  
-The white apple computer monitor displaying two web pages
+![](images/f7c7187993dfdb249538f58845988759d73f0e55c00a1cd426464ffdb13bf22c.webp)
 
-![](images/148140b9309ec12e2087f5419454b5ace8cb78773cd6966a1cf1de2386b34f2a.webp)
+<figcaption>Figure 26: Error example of SAM 3 Agent (Qwen2.5-VL 72B) including the original input image and SAM 3 intermediate output masks. The textual user query is “A black object that protects you from the rain, being held by a person in jeans”. The agent was able to reason and find a suitable grounding target for calling SAM 3(“black umbrella”). However, it failed to select the correct mask during final mask selection due to a visual reasoning error by the MLLM.</figcaption>
+</figure>
 
-![](images/915fbc305941d30a6894ade48cade5f74b1d8b0b0009acd30138320428fc7e71.webp)  
-the transportation vehicle that does not require electricity or gasoline
+SAM3 Agent Complete Reasoning Trace Example
 
-![](images/4652f712a670127f61a3e018a42ed567394980e8200d8e2fb63556d7bf5d34d7.webp)
-
-![](images/b305ebef8ea30b7b9057efa7d8c1b2241726acb794cbc5ad611e245d2678f6e3.webp)  
-What object in this picture might reflect this person's marital status?
-
-![](images/53fd43914bc8791765a11dc9b303a7b41f5f7652c83a7280cd923e1f28dada39.webp)
-
-![](images/f5c3b689aea7fe5c115c9f6c1b69c208703d829836fdda37758feaac4e6f91b9.webp)  
-If the person in the picture is the owner of the blue car and wants to drive it, which car door is least likely to be the one he enters?
-
-![](images/ef2df9fca0bf9dc0b1f18e5ff67bb04f5e333fb5821c019c0e9836e34bd54f05.webp)
-
-![](images/fa468a48970ad0e7e9cdbfa5e613cfbd223c84bc33779ef2928cb1613f217e0c.webp)
-
-![](images/66f14992aed72ee2797cc363c2e361c25bd475900ee4996c9487f0706822634e.webp)  
-I want to take a trip around the world, but I need some transportation to help me cross the oceans. What type of transportation in the picture can fulfill this requirement?
-
-![](images/9c65b0d85f8bcbf37f454c116ad9229d1bb4b131cb9abbe5551c8782841bd0f7.webp)  
-What part of this picture is funny and out of place?
-
-![](images/cc724f93343d37b279806963d71d1b8adac573960a5c425f8d847e73eabf4c9f.webp)
-
-![](images/3434088dde201acaedd16b1d9111e2672161ddc7083af44e7cd6ef7adac7eedf.webp)  
-What is the person using to walk the dog?
-
-![](images/dcdf47c1ddfed95dad0dec4abcd3d2ab7c249657649c3ae2ba81d17cb7af5f77.webp)
-
-![](images/2bb5146dfc604c38a4603e0055a9a50cce36493ada7f6d8cdf1c61081cc5a0db.webp)  
-If the police wanted to identify this vehicle, which part of this picture would contain useful information?
-
-![](images/957ffa6967c7f6849dde1fabc52fb74332636613dc7a600688a73d1ae23b6848.webp)
-
-![](images/a3feb8736a70549062417f3771d7aa35c9138f9de128f0cd2f76a168c11863fc.webp)  
-In historical architecture, buildings often have entrances that consist of large openings with a curved or pointed top. What feature in the picture resembles such an entrance?
-
-Figure 25 Successful examples of SAM 3 Agent (Qwen2.5-VL 72B) on the ReasonSeg (Lai et al., 2024) dataset for Reasoning Segmentation and the RefCOCOg (Kazemzadeh et al., 2014) dataset for Referring Expression Segmentation. For each example, see the original input image (left), textual user query (bottom), and final segmentation output (if applicable) from SAM 3 Agent (right).
-
-![](images/c892d3d1d42142e68d1aafeeae629dfd93ce1b6f4551149429c75b1b011f0d6d.webp)  
-(a) Original Input Image
-
-![](images/5ce34d1d799a86d320a86686e1d34063ca4fa8d1766d3fe671d52220866a62d9.webp)  
-(b) SAM3 Intermediate Masks
-
-![](images/953d9faee0a2a3f15e927384db8b94b252b0b65a9b07b010fe8197811b544a15.webp)  
-(c) Final Selected Mask  
-Figure 26 Error example of SAM 3 Agent (Qwen2.5-VL 72B) including the original input image and SAM 3 intermediate output masks. The textual user query is “A black object that protects you from the rain, being held by a person in jeans”. The agent was able to reason and find a suitable grounding target for calling SAM 3 (“black umbrella”). However, it failed to select the correct mask during final mask selection due to a visual reasoning error by the MLLM.
-
-### G.2 Qualitative Analysis
-
-In this section, we provide success 25 and failure 26 examples of SAM 3 Agent on the ReasonSeg (Lai et al., 2024) and RefCOCOg (Kazemzadeh et al., 2014) datasets, as they are currently the most challenging and widely used reasoning segmentation and referring expression segmentation datasets. We also provide a complete reasoning trace example of SAM 3 Agent, demonstrating how SAM 3 Agent solves complex reasoning segmentation queries by leveraging SAM 3 for precise grounding and MLLM for visual reasoning.
-
-Empirically, we observe that SAM 3 Agent is able to handle free-form textual queries of varying spatial and logical reasoning complexity. It is able to reject queries that do not point to any object in the given image and to generate multiple output masks for queries that match multiple objects in the given image. The MLLM backbone allows SAM 3 Agent to robustly handle queries of varying length and format. It also enables SAM 3 Agent to accurately segment fine-grained concepts that SAM 3 alone struggle with, such as specific aircraft types and fine-grained food categories.
-
-## SAM3 Agent Complete Reasoning Trace Example
-
-```json
-[
-    {
-    "role": "system",
-    "content": {System prompt including tool definitions, agent instructions, and response format}
-},
-{
-    "role": "user",
-    "content": [
-    {
-    "type": "image",
-    "image": Figure {\ref{fig:agent_mario_1}}
-    },
-    {
-    "type": "text",
-    "text": "the stronger Mario"
-    }
-    ]
-},
-{
-    "role": "assistant",
-    "content": [
-    {
-    "type": "text",
+```
 ```
 
-```json
-{
-    "text": "<think> There is only one image in the context. The image shows a banner with pixel art characters resembling Mario. The user wants to ground \"the stronger Mario,\" which appears to be the character on the right side of the equation depicted on the banner. I will use the 'segment_phrase' function with the text prompt \"stronger Mario\" to attempt to ground the target object.\n\nBefore proceeding, I remind myself that each call to 'segment_phrase' will delete all previously generated masks, so I need to ensure my plan is effective in one go. I will start by attempting to ground \"stronger Mario.\\"\n</think>\n<tool> {\\"name\": \"segment_phrase\", \"parameters\": {\\"text_prompt\": \"stronger Mario\"}\} </tool>\n\n"
-},
-{
-    "role": "user",
-    "content": [
-    {
-    "type": "text",
-    "text": "SAM3 did not generate any masks for the prompt 'stronger Mario', please call the segment_phrase tool again with a different, perhaps more general and simple noun phrase prompt."
-    }
-    ]
-},
-{
-    "role": "assistant",
-    "content": [
-    {
-    "type": "text",
-    "text": "<think> There is still only one image in the context. The previous attempt to ground \"stronger Mario\" did not yield any masks. I need to try a simpler and more general noun phrase that still captures the essence of the target. Given the pixel art style, I'll try grounding \"Mario\" to see if it captures the character on the right side of the equation.\n\nI remind myself that each call to 'segment_phrase' will delete all previously generated masks, so I need to ensure my plan is effective in one go. I will now attempt to ground \"Mario.\\"\n</think>\n<tool> {\\"name\": \"segment_phrase\", \"parameters\": {\\"text_prompt\": \"Mario\"}\} </tool>\n\n"
-    }
-    ]
-},
-{
-    "role": "user",
-    "content": [
-    {
-    "type": "text",
-    "text": "SAM3 did not generate any masks for the prompt 'Mario', please call the segment_phrase tool again with a different, perhaps more general and simple noun phrase prompt."
-    }
-    ]
-},
-{
-    "role": "assistant",
-    "content": [
-    {
-    "type": "text",
-    "text": "<think> There is still only one image in the context. The previous attempts to ground \"stronger Mario\" and \"Mario\" did not yield any masks. Given the pixel art style and the context of the image, I will try a more general and simple noun phrase related to the character's appearance. I will attempt to ground \"pixel_character\" to see if it captures the target.\n\nI remind myself that each call to 'segment_phrase' will delete all previously generated masks, so I need to ensure my plan is effective in one go. I will now attempt to ground \"pixel.character.\\"\n</think>\n<tool> {\\"name\": \"segment_phrase\", \"parameters\": {\\"text_prompt\": \"pixel_character\"}\} </tool>\n\n"
-    }
-    ]
-},
-{
-    "role": "user",
-    "content": [
-    {
-    "type": "text",
-    "text": "The original user query was: 'the stronger Mario', and the SAM3 prompt you used was: 'pixel character'. SAM3 generated 4 masks for the prompt 'pixel character', which are rendered in the latest image, now please analyze this new image and decide your next action."
-    },
-    {
-    "type": "image",
-    "image": Figure {\ref{fig:agent_mario_2}}
-    }
-    ]
-},
-```
-
-![](images/1465512aa6e28cd7e8b5dc994f033dc3c25cff65354a5e1d7ec6bddf2a35b5cb.webp)  
-(a) Original Input Image
-
-![](images/a13b928b7248bc1016f936e8a717327c021e8f6055ccfe52c5a1b73269557a7f.webp)  
-(b) SAM3 Intermediate Masks
-
-![](images/f02d9f0cc217023c5e9f3c71eba351f89b46ba729a7e1c60b0f0c42e30036519.webp)  
-(c) Final Output Mask
-
-Figure 27 Images from the Complete Reasoning Trace Example of SAM 3 Agent (Qwen2.5-VL 72B), including images (a) and (b) from the agent context and image (c) containing the final agent output mask. The textual user query is “the stronger Mario”. The SAM 3 Intermediate Masks are generated by SAM 3 using the text prompt “pixel character”.
-
-```txt
-{
-    "role": "assistant",
-    "content": [
-    {
-    "type": "text",
-    "text": "<think> There are two images in the context now: the raw input image and the current output image with four masks rendered. Mask 2 corresponds to the \"stronger Mario\" character, which is the target of the user's query. Masks 1, 3, and 4 are not relevant to the query. \n\nSince I have identified the correct mask, I will proceed to select it as the final answer.\n\n</think>\n<tool> {\"name\": \"select_masks_and_return\", \"parameters\": {\"final_answer_masks\": [2]}} </tool>"
-    }
-    ]
-},
-{
-    "role": "user",
-    "content": [
-    {
-    "type": "text",
-    "text": "Final Answer:"
-    },
-    {
-    "type": "image",
-    "image": Figure { \ref{fig:agent_mario_3} }
-    }
-    ]
-},
-```
+![](images/bf951105e3668337979431099257b8a1fb23f6cfab28de021b84b8d5148ef87f.webp)
 
-### G.3 Full Quantitative Results
+![](images/ec2ea60330adce0b590b721a2c6edfbe20c24e948c6bcb44cb88514a164fc674.webp)
 
-We report the full quantitative experiment results of SAM 3 Agent on ReasonSeg in Tab. 40, OmniLabel in Tab. 41, and RefCOCO-Seg in Tab. 42. SAM 3 Agent achieves the best results on both ReasonSeg and OmniLabel in a zero-shot manner, without training on any referring expression segmentation or reasoning segmentation data. SAM 3 Agent also surpasses previous zero-shot state-of-the-art results on RefCOCO+ and RefCOCOg, and is close to best methods that leverage the training datasets. We hypothesize that on RefCOCO, where all masks come from the MSCOCO dataset and each query points to exactly one ground-truth object mask, training-based methods learn the specific dataset annotation biases. We show examples of such annotation biases in the RefCOCO-Seg datasets in Fig. 28. SAM 3 Agent, being a zero-shot method, is unable to exploit these (generally undesirable) biases.
+![](images/cde37c4b0d093729e10de1df619dfb1208eb1bf1b753a1e06f7af4698882f6ec.webp)
 
-<table><tr><td colspan="2">Model</td><td colspan="2">Training</td><td colspan="2">Val Set</td><td colspan="2">Test Set</td><td colspan="2">Test (Short)</td><td colspan="2">Test (Long)</td></tr><tr><td>Name</td><td>Version</td><td>RES</td><td>ReasonSeg</td><td>gIoU</td><td>cIoU</td><td>gIoU</td><td>cIoU</td><td>gIoU</td><td>cIoU</td><td>gIoU</td><td>cIoU</td></tr><tr><td>SEEM</td><td>-</td><td>×</td><td>×</td><td>25.5</td><td>21.2</td><td>24.3</td><td>18.7</td><td>20.1</td><td>11.5</td><td>25.6</td><td>20.8</td></tr><tr><td>Grounded SAM</td><td>-</td><td>×</td><td>×</td><td>26.0</td><td>14.5</td><td>21.3</td><td>16.4</td><td>17.8</td><td>10.8</td><td>22.4</td><td>18.6</td></tr><tr><td>OVSeg</td><td>-</td><td>×</td><td>×</td><td>28.5</td><td>18.6</td><td>26.1</td><td>20.8</td><td>18.0</td><td>15.5</td><td>28.7</td><td>22.5</td></tr><tr><td>GLaMM</td><td>Vicuna 7B</td><td>√</td><td>×</td><td>47.4</td><td>47.2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>SAM4MLLM</td><td>Qwen-VL 7B</td><td>√</td><td>×</td><td>46.7</td><td>48.1</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>SAM4MLLM</td><td>LLaVA1.6 8B</td><td>√</td><td>×</td><td>58.4</td><td>60.4</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Seg-Zero</td><td>Qwen2.5-VL 3B</td><td>√</td><td>×</td><td>58.2</td><td>53.1</td><td>56.1</td><td>48.6</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Seg-Zero</td><td>Qwen2.5-VL 7B</td><td>√</td><td>×</td><td>62.6</td><td>62.0</td><td>57.5</td><td>52.0</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>X-SAM</td><td>Phi3 3.8B</td><td>√</td><td>√</td><td>56.6</td><td>32.9</td><td>57.8</td><td>41.0</td><td>47.7</td><td>48.1</td><td>56.0</td><td>40.8</td></tr><tr><td>HyperSeg</td><td>Phi2 3B</td><td>√</td><td>√</td><td>59.2</td><td>56.7</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Kang et al.</td><td>LLaVA1.5 7B</td><td>×</td><td>×</td><td>-</td><td>52.4</td><td>-</td><td>48.7</td><td>-</td><td>48.0</td><td>-</td><td>49.1</td></tr><tr><td>Kang et al.</td><td>LLaVA1.5 13B</td><td>×</td><td>×</td><td>-</td><td>60.5</td><td>-</td><td>49.9</td><td>-</td><td>48.7</td><td>-</td><td>51.0</td></tr><tr><td>LISA</td><td>LLaVA 7B</td><td>√</td><td>×</td><td>44.4</td><td>46.0</td><td>36.8</td><td>34.1</td><td>37.6</td><td>34.4</td><td>36.6</td><td>34.7</td></tr><tr><td>LISA</td><td>LLaVA 7B</td><td>√</td><td>√</td><td>52.9</td><td>54.0</td><td>47.3</td><td>34.1</td><td>40.6</td><td>40.6</td><td>49.4</td><td>51.0</td></tr><tr><td>LISA</td><td>LLaVA 13B</td><td>√</td><td>×</td><td>48.9</td><td>46.9</td><td>44.8</td><td>45.8</td><td>39.9</td><td>43.3</td><td>46.4</td><td>46.5</td></tr><tr><td>LISA</td><td>LLaVA 13B</td><td>√</td><td>√</td><td>56.2</td><td>62.9</td><td>51.7</td><td>51.1</td><td>44.3</td><td>42.0</td><td>54.0</td><td>54.3</td></tr><tr><td>LISA</td><td>Llama2 13B</td><td>√</td><td>√</td><td>60.0</td><td>67.8</td><td>51.5</td><td>51.3</td><td>43.9</td><td>45.8</td><td>54.0</td><td>53.8</td></tr><tr><td>LISA</td><td>LLaVA1.5 7B</td><td>√</td><td>×</td><td>53.6</td><td>52.3</td><td>48.8</td><td>47.1</td><td>48.3</td><td>48.8</td><td>49.2</td><td>48.9</td></tr><tr><td>LISA</td><td>LLaVA1.5 7B</td><td>√</td><td>√</td><td>61.3</td><td>62.9</td><td>55.6</td><td>56.9</td><td>48.3</td><td>46.3</td><td>57.9</td><td>59.7</td></tr><tr><td>LISA</td><td>LLaVA1.5 13B</td><td>×</td><td>×</td><td>57.7</td><td>60.3</td><td>53.8</td><td>50.8</td><td>50.8</td><td>50.0</td><td>54.7</td><td>50.9</td></tr><tr><td>LISA</td><td>LLaVA1.5 13B</td><td>√</td><td>√</td><td>65.0</td><td>72.9</td><td>61.3</td><td>62.2</td><td>55.4</td><td>50.6</td><td>63.2</td><td>65.3</td></tr><tr><td>RSVP</td><td>LLaVA1.6 7B</td><td>×</td><td>×</td><td>59.2</td><td>56.7</td><td>56.9</td><td>50.7</td><td>47.9</td><td>42.0</td><td>58.4</td><td>53.0</td></tr><tr><td>RSVP</td><td>Qwen2-VL 7B</td><td>×</td><td>×</td><td>58.6</td><td>48.5</td><td>56.1</td><td>51.6</td><td>48.5</td><td>44.3</td><td>57.1</td><td>53.0</td></tr><tr><td>RSVP</td><td>Gemini1.5-Flash</td><td>×</td><td>×</td><td>56.9</td><td>49.2</td><td>57.1</td><td>59.2</td><td>47.3</td><td>40.2</td><td>60.2</td><td>65.6</td></tr><tr><td>RSVP</td><td>GPT-4o</td><td>×</td><td>×</td><td>64.7</td><td>63.1</td><td>60.3</td><td>60.0</td><td>55.4</td><td>50.4</td><td>61.9</td><td>62.5</td></tr><tr><td>Gemini Seg</td><td>Gemini2.5 Flash</td><td>?</td><td>?</td><td>28.3</td><td>13.3</td><td>30.6</td><td>9.2</td><td>16.5</td><td>8.0</td><td>35.0</td><td>9.5</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 7B</td><td>×</td><td>×</td><td>62.2</td><td>49.1</td><td>63.0</td><td>53.5</td><td>59.4</td><td>43.5</td><td>64.1</td><td>56.2</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 72B</td><td>×</td><td>×</td><td>74.6</td><td>65.1</td><td>70.8</td><td>64.0</td><td>70.3</td><td>55.7</td><td>71.0</td><td>66.3</td></tr><tr><td>SAM 3 Agent</td><td>Llama4 Maverick</td><td>×</td><td>×</td><td>68.5</td><td>61.5</td><td>67.1</td><td>60.9</td><td>66.8</td><td>59.4</td><td>67.2</td><td>61.3</td></tr><tr><td>SAM 3 Agent</td><td>Qwen3-VL 8B Thinking</td><td>×</td><td>×</td><td>68.5</td><td>57.4</td><td>70.2</td><td>67.3</td><td>70.5</td><td>62.5</td><td>70.2</td><td>68.6</td></tr><tr><td>SAM 3 Agent</td><td>Qwen3-VL 235B Thinking</td><td>×</td><td>×</td><td>76.6</td><td>67.0</td><td>73.7</td><td>71.8</td><td>75.1</td><td>67.2</td><td>73.3</td><td>73.0</td></tr><tr><td>SAM 3 Agent</td><td>Gemini2.5 Pro</td><td>×</td><td>×</td><td>77.0</td><td>66.0</td><td>74.0</td><td>72.1</td><td>75.8</td><td>67.5</td><td>73.4</td><td>73.2</td></tr></table>
+<figcaption>Figure 27: Images from the Complete Reasoning Trace Example of SAM 3 Agent (Qwen2.5-VL 72B), including images (a) and (b) from the agent context and image (c) containing the final agent output mask. The textual user query is “the stronger Mario”. The SAM 3 Intermediate Masks are generated by SAM 3 using the text prompt “pixel character”.</figcaption>
+</figure>
 
-Table 40 SAM 3 Agent experiments on the ReasonSeg dataset (Lai et al., 2024) for Reasoning Segmentation. Training-RES indicates whether the model has been fine-tuned on the Referring Expression Segmentation task. Training-ReasonSeg indicates whether the model has been fine-tuned on the ReasonSeg training set. The overall best performances are shown in bold and the best zero-shot performances for models not trained on the ReasonSeg training set are underlined. Notable baselines include: SEEM (Zou et al., 2023), Grounded SAM (Ren et al., 2024b), OVSeg (Liang et al., 2023), GLaMM (Rasheed et al., 2024), SAM4MLLM (Chen et al., 2024b), Seg-Zero (Liu et al., 2025), X-SAM (Wang et al., 2025a), HyperSeg (Wei et al., 2024), (Kang et al., 2025), LISA (Lai et al., 2024), RSVP (Lu et al., 2025) and Gemini-seg (Paul Voigtlaender, Valentin Gabeur and Rohan Doshi, 2025)
+## G.3 Full Quantitative Results
 
-![](images/233ff83c96dc0436b9343840e37bc846471e23b6d435f425f59777dd0751afd0.webp)
+We report the full quantitative experiment results of SAM 3 Agent on ReasonSeg in Table 37, OmniLabel in Table 38, and RefCOCO-Seg in Table 39. SAM 3 Agent achieves the best results on both ReasonSeg and OmniLabel in a zero-shot manner, without training on any referring expression segmentation or reasoning segmentation data. SAM 3 Agent also surpasses previous zero-shot state-of-the-art results on RefCOCO+ and RefCOCOg, and is close to best methods that leverage the training datasets. We hypothesize that on RefCOCO, where all masks come from the MSCOCO dataset and each query points to exactly one ground-truth object mask, training-based methods learn the specific dataset annotation biases. We show examples of such annotation biases in the RefCOCO-Seg datasets in Figure 28. SAM 3 Agent, being a zero-shot method, is unable to exploit these (generally undesirable) biases.
 
-![](images/994e53f9e695f8cfcd9f00f1a66f79af4e16a91a0f228ff95ac4cd6ef2dc425f.webp)  
-a tv
+cccccccccccc **Model** & **Training** & **Val Set** & **Test Set** & **Test (Short)** & **Test (Long)**\
+Name & Version & RES & ReasonSeg & gIoU & cIoU & gIoU & cIoU & gIoU & cIoU & gIoU & cIoU\
+SEEM & – & $\times$ & $\times$ & 25.5 & 21.2 & 24.3 & 18.7 & 20.1 & 11.5 & 25.6 & 20.8\
+Grounded SAM & – & $\times$ & $\times$ & 26.0 & 14.5 & 21.3 & 16.4 & 17.8 & 10.8 & 22.4 & 18.6\
+OVSeg & – & $\times$ & $\times$ & 28.5 & 18.6 & 26.1 & 20.8 & 18.0 & 15.5 & 28.7 & 22.5\
+GLaMM & Vicuna 7B & & $\times$ & 47.4 & 47.2 & – & – & – & – & – & –\
+SAM4MLLM & Qwen-VL 7B & & $\times$ & 46.7 & 48.1 & – & – & – & – & – & –\
+SAM4MLLM & LLaVA1.6 8B & & $\times$ & 58.4 & 60.4 & – & – & – & – & – & –\
+Seg-Zero & Qwen2.5-VL 3B & & $\times$ & 58.2 & 53.1 & 56.1 & 48.6 & – & – & – & –\
+Seg-Zero & Qwen2.5-VL 7B & & $\times$ & 62.6 & 62.0 & 57.5 & 52.0 & – & – & – & –\
+XSAM & Phi3 3.8B & & & 56.6 & 32.9 & 57.8 & 41.0 & 47.7 & 48.1 & 56.0 & 40.8\
+HyperSeg & Phi2 3B & & & 59.2 & 56.7 & – & – & – & – & – & –\
+Kang et al. & LLaVA1.5 7B & $\times$ & $\times$ & – & 52.4 & – & 48.7 & – & 48.0 & – & 49.1\
+Kang et al. & LLaVA1.5 13B & $\times$ & $\times$ & – & 60.5 & – & 49.9 & – & 48.7 & – & 51.0\
+LISA & LLaVA 7B & & $\times$ & 44.4 & 46.0 & 36.8 & 34.1 & 37.6 & 34.4 & 36.6 & 34.7\
+LISA & LLaVA 7B & & & 52.9 & 54.0 & 47.3 & 34.1 & 40.6 & 40.6 & 49.4 & 51.0\
+LISA & LLaVA 13B & & $\times$ & 48.9 & 46.9 & 44.8 & 45.8 & 39.9 & 43.3 & 46.4 & 46.5\
+LISA & LLaVA 13B & & & 56.2 & 62.9 & 51.7 & 51.1 & 44.3 & 42.0 & 54.0 & 54.3\
+LISA & Llama2 13B & & & 60.0 & 67.8 & 51.5 & 51.3 & 43.9 & 45.8 & 54.0 & 53.8\
+LISA & LLaVA1.5 7B & & $\times$ & 53.6 & 52.3 & 48.8 & 47.1 & 48.3 & 48.8 & 49.2 & 48.9\
+LISA & LLaVA1.5 7B & & & 61.3 & 62.9 & 55.6 & 56.9 & 48.3 & 46.3 & 57.9 & 59.7\
+LISA & LLaVA1.5 13B & $\times$ & $\times$ & 57.7 & 60.3 & 53.8 & 50.8 & 50.8 & 50.0 & 54.7 & 50.9\
+LISA & LLaVA1.5 13B & & & 65.0 & **72.9** & 61.3 & 62.2 & 55.4 & 50.6 & 63.2 & 65.3\
+RSVP & LLaVA1.6 7B & $\times$ & $\times$ & 59.2 & 56.7 & 56.9 & 50.7 & 47.9 & 42.0 & 58.4 & 53.0\
+RSVP & Qwen2 7B& $\times$ & $\times$ & 58.6 & 48.5 & 56.1 & 51.6 & 48.5 & 44.3 & 57.1 & 53.0\
+RSVP & Gemini1.5 & $\times$ & $\times$ & 56.9 & 49.2 & 57.1 & 59.2 & 47.3 & 40.2 & 60.2 & 65.6\
+RSVP & GPT & $\times$ & $\times$ & 64.7 & 63.1 & 60.3 & 60.0 & 55.4 & 50.4 & 61.9 & 62.5\
+Gemini Seg & Gemini2.5 Flash & ? & ? & 28.3 & 13.3 & 30.6 & 9.2 & 16.5 & 8.0 & 35.0 & 9.5\
+**SAM 3 Agent** & Qwen2.5VL 7B & $\times$ & $\times$ & 62.2 & 49.1 & 63.0 & 53.5 & 59.4 & 43.5 & 64.1 & 56.2\
+**SAM 3 Agent** & Qwen2.5VL 72B & $\times$ & $\times$ & 74.6 & 65.1 & 70.8 & 64.0 & 70.3 & 55.7 & 71.0 & 66.3\
+**SAM 3 Agent** & Llama4 Maverick & $\times$ & $\times$ & 68.5 & 61.5 & 67.1 & 60.9 & 66.8 & 59.4 & 67.2 & 61.3\
+**SAM 3 Agent** & Qwen3VL 8B Thinking & $\times$ & $\times$ & 68.5 & 57.4 & 70.2 & 67.3 & 70.5 & 62.5 & 70.2 & 68.6\
+**SAM 3 Agent** & Qwen3VL 235B Thinking & $\times$ & $\times$ & 76.6 & <u>67.0</u> & 73.7 & 71.8 & 75.1 & 67.2 & 73.3 & 73.0\
+**SAM 3 Agent** & Gemini2.5 Pro & $\times$ & $\times$ & <u>**77.0**</u> & 66.0 & <u>**74.0**</u> & <u>**72.1**</u> & <u>**75.8**</u> & <u>**67.5**</u> & <u>**73.4**</u> & <u>**73.2**</u>\
 
-![](images/d9cb426152be05762da011a59b68c30ad68edd1098d8c77b7b18d4124de3a78c.webp)
+.
 
-![](images/c4ce2986f0ba67cc91726afcdf6e10437f91d0d705eb7b21c9f0f55a750390fe.webp)  
-orange piece two to the left of the previous hint
+![](images/5c737b02dae89636e4b477f17ffe6b98a5151dcdb82fa2f6f786c05072ff8b5d.webp)
 
-![](images/b53dde04ba86214845d747f10a796e56fbdfe4ccdaa38e266531e080b1b0047b.webp)
+Figure 28: Examples of annotation bias and ground truth errors from the RefCOCO-Seg datasets [56, 89]. For each example, see the original dataset ground truth annotation (left image), the textual user query (bottom text), and the SAM 3 Agent (Qwen2.5-VL 72B) final segmentation output (right image). Our error analysis reveals such annotation bias and ground truth errors account for the majority of low-IoU predictions by SAM 3 Agent on the RefCOCO-Seg datasets.
 
-carrots  
-![](images/7bf98913828787391bb798635e73e729a5bf61fb1ed3271082ec70efc1a1af88.webp)
+# H Object Multiplex
 
-![](images/66da4c630cfe8d3bc115dd0be350f7badcbcae07c804e200cb708eb4aebc3973.webp)
+As discussed in , SAM 3’s video pipeline performs memory processing independently per tracked object and uses minibatch parallelism for multi-object tracking. While this design is simple and effective, it leads to compute and memory costs that grow linearly with the number of objects and limits shared context in crowded scenes. To address this, we present SAM 3 *Multiplex*, a shared-memory approach that enables joint multi-object processing within SAM 3’s existing tracking pipeline.
 
-![](images/e5d38c96bc6973a6287ea2ec49688cd5fc12959173dabdaed5443e7be428e2d9.webp)  
-front bowl  
-Figure 28 Examples of annotation bias and ground truth errors from the RefCOCO-Seg datasets (Kazemzadeh et al., 2014; Mao et al., 2016). For each example, see the original dataset ground truth annotation (left image), the textual user query (bottom text), and the SAM 3 Agent (Qwen2.5-VL 72B) final segmentation output (right image). Our error analysis reveals such annotation bias and ground truth errors account for the majority of low-IoU predictions by SAM 3 Agent on the RefCOCO-Seg datasets.
+## H.1 Formulation
 
-2023 Val Set (AP @ IoU=0.50:0.95)
+![](images/4f57786c6770e731d21d665084c253c29efb146300e9d03a09f73435e583c0ac.webp)
 
-<table><tr><td>Name</td><td>Version</td><td>AP</td><td>AP-categ</td><td>AP-descr</td><td>AP-descr-pos</td><td>AP-descr-S</td><td>AP-descr-M</td><td>AP-descr-L</td></tr><tr><td>FIBER</td><td>FIBER-B</td><td>25.7</td><td>30.3</td><td>22.3</td><td>34.8</td><td>38.6</td><td>19.5</td><td>12.4</td></tr><tr><td>GLIP</td><td>GLIP-T</td><td>19.3</td><td>23.6</td><td>16.4</td><td>25.8</td><td>29.4</td><td>14.8</td><td>8.2</td></tr><tr><td>GLIP</td><td>GLIP-L</td><td>25.8</td><td>32.9</td><td>21.2</td><td>33.2</td><td>37.7</td><td>18.9</td><td>10.8</td></tr><tr><td>Zhao et al.</td><td>GLIP-T</td><td>22.2</td><td>27.2</td><td>18.8</td><td>29.0</td><td>-</td><td>-</td><td>-</td></tr><tr><td>Zhao et al.</td><td>FIBER-B</td><td>28.1</td><td>32.1</td><td>25.1</td><td>36.5</td><td>-</td><td>-</td><td>-</td></tr><tr><td>DesCo</td><td>GLIP-T</td><td>23.8</td><td>27.4</td><td>21.0</td><td>30.4</td><td>-</td><td>-</td><td>-</td></tr><tr><td>DesCo</td><td>FIBER-B</td><td>29.3</td><td>31.6</td><td>27.3</td><td>37.7</td><td>-</td><td>-</td><td>-</td></tr><tr><td>GLEE</td><td>Lite</td><td>20.3</td><td>37.5</td><td>14.0</td><td>19.1</td><td>23.0</td><td>12.7</td><td>10.0</td></tr><tr><td>GLEE</td><td>Lite-Scale</td><td>22.7</td><td>35.5</td><td>16.7</td><td>22.3</td><td>33.7</td><td>14.3</td><td>10.2</td></tr><tr><td>GLEE</td><td>Plus</td><td>25.4</td><td>46.7</td><td>17.5</td><td>23.9</td><td>28.4</td><td>16.3</td><td>12.5</td></tr><tr><td>GLEE</td><td>Plus-Scale</td><td>27.0</td><td>44.5</td><td>19.4</td><td>25.9</td><td>36.0</td><td>17.2</td><td>12.4</td></tr><tr><td>Real</td><td>Swin-B</td><td>-</td><td>-</td><td>36.5</td><td>52.1</td><td>54.4</td><td>33.2</td><td>25.5</td></tr><tr><td>LED</td><td>Qwen2</td><td>27.9</td><td>33.9</td><td>23.7</td><td>36.2</td><td>-</td><td>-</td><td>-</td></tr><tr><td>LED</td><td>InternLM2-2B</td><td>27.9</td><td>33.4</td><td>23.9</td><td>36.1</td><td>-</td><td>-</td><td>-</td></tr><tr><td>LED</td><td>InternLM2-6B</td><td>26.3</td><td>32.0</td><td>22.4</td><td>34.3</td><td>-</td><td>-</td><td>-</td></tr><tr><td>ROD-MLLM</td><td>Vicuna 7B</td><td>-</td><td>-</td><td>25.3</td><td>30.9</td><td>31.8</td><td>24.5</td><td>21.0</td></tr><tr><td>WSCL</td><td>GLIP-T</td><td>24.3</td><td>23.9</td><td>24.7</td><td>34.4</td><td>39.3</td><td>21.6</td><td>16.4</td></tr><tr><td>WSCL</td><td>FIBER-B</td><td>30.5</td><td>31.6</td><td>29.5</td><td>40.3</td><td>43.7</td><td>26.3</td><td>21.3</td></tr><tr><td>WSCL</td><td>Desco-GLIP</td><td>26.5</td><td>27.1</td><td>25.9</td><td>35.6</td><td>38.1</td><td>23.2</td><td>18.7</td></tr><tr><td>WSCL</td><td>Desco-FIBER</td><td>32.0</td><td>33.1</td><td>30.9</td><td>40.4</td><td>45.2</td><td>27.7</td><td>22.9</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 7B</td><td>38.8</td><td>41.1*</td><td>36.7</td><td>42.8</td><td>52.6</td><td>34.3</td><td>26.6</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 72B</td><td>41.6</td><td>41.1*</td><td>42.0</td><td>52.6</td><td>56.0</td><td>40.4</td><td>33.2</td></tr><tr><td>SAM 3 Agent</td><td>Llama4 Maverick</td><td>36.5</td><td>41.1*</td><td>32.8</td><td>43.0</td><td>43.7</td><td>30.9</td><td>27.5</td></tr><tr><td>SAM 3 Agent</td><td>Qwen3-VL 8B Thinking</td><td>40.9</td><td>41.1*</td><td>40.7</td><td>52.9</td><td>53.3</td><td>39.5</td><td>32.4</td></tr><tr><td>SAM 3 Agent</td><td>Qwen3-VL 235 Thinking</td><td>44.4</td><td>41.1*</td><td>48.4</td><td>59.4</td><td>58.0</td><td>47.8</td><td>41.5</td></tr><tr><td>SAM 3 Agent</td><td>Gemini2.5 Pro</td><td>43.1</td><td>41.1*</td><td>45.3</td><td>63.8</td><td>53.8</td><td>45.1</td><td>37.7</td></tr></table>
+Figure 29: SAM 3 Multiplex overview. Per-object masks are grouped via *mux* into buckets for joint processing. Memory encoding, attention, and mask decoding operate in *multiplex space*, with object embeddings preserving per-object identity. Bucket-wise outputs are unpacked via *demux* to recover per-object masks in the *data space*.
 
-Table 41 SAM 3 Agent experiments on the OmniLabel dataset (Schulter et al., 2023) (val 2023) for generalized referring expression comprehension (box prediction). \* indicates predictions generated by the base SAM 3 model without MLLM. The overall best performances are shown in bold. Notable baselines include: FIBER (Dou et al., 2022), GLIP (Li et al., 2022b), (Zhao et al., 2024), DesCo (Li et al., 2023c), GLEE (Wu et al., 2024a), Real (Chen et al., 2025), LED (Zhou et al., 2025), ROD-MLLM (Yin et al., 2025), and WSCL (Park et al., 2024).
+**Overview.** Inspired by data multiplexing networks \[98\], we reformulate SAM 3’s object-specific memory processing as a shared-memory computation that operates on multiple objects jointly. The key idea is to group objects into fixed-capacity *buckets* with $M$ slots (we use $M{=}16$ by default), and to perform memory encoding and retrieval *once per bucket* rather than once per object. This reduces the number of bucket-level memory-path forward passes from $O(N)$ to $O(\lceil N/M \rceil)$. For example, with $M{=}16$, tracking 16 objects requires a single bucket pass instead of 16 separate passes. This batched computation is effective in practice because per-object memory features are largely spatially disjoint in most frames; overlaps are sparse, so joint encoding preserves object-specific information while avoiding redundant computation.
 
-<table><tr><td colspan="2">Model</td><td colspan="2">Training</td><td colspan="2">RefCOCO</td><td colspan="4">RefCOCO+</td><td colspan="2">RefCOCOg</td></tr><tr><td>Name</td><td>Version</td><td>RES</td><td>val</td><td>testA</td><td>testB</td><td>val</td><td>testA</td><td>testB</td><td>val (U)</td><td>test (U)</td><td>val (G)</td></tr><tr><td>LISA</td><td>LLaVA 7B</td><td>✓</td><td>74.9</td><td>79.1</td><td>72.3</td><td>65.1</td><td>70.8</td><td>58.1</td><td>67.9</td><td>70.6</td><td>-</td></tr><tr><td>GSVA</td><td>13B</td><td>✓</td><td>79.2</td><td>81.7</td><td>77.1</td><td>70.3</td><td>73.8</td><td>63.6</td><td>75.7</td><td>77.0</td><td>-</td></tr><tr><td>GLaMM</td><td>Vicuna 7B</td><td>✓</td><td>79.5</td><td>83.2</td><td>76.9</td><td>72.6</td><td>78.7</td><td>64.6</td><td>74.2</td><td>74.9</td><td>-</td></tr><tr><td>SAM4MLLM</td><td>LLaVA1.6 7B</td><td>✓</td><td>79.6</td><td>82.8</td><td>76.1</td><td>73.5</td><td>77.8</td><td>65.8</td><td>74.5</td><td>75.6</td><td>-</td></tr><tr><td>SAM4MLLM</td><td>LLaVA1.6 8B</td><td>✓</td><td>79.8</td><td>82.7</td><td>74.7</td><td>74.6</td><td>80.0</td><td>67.2</td><td>75.5</td><td>76.4</td><td>-</td></tr><tr><td>GLEE</td><td>Plus</td><td>✓</td><td>79.5</td><td>-</td><td>-</td><td>68.3</td><td>-</td><td>-</td><td>70.6</td><td>-</td><td>-</td></tr><tr><td>GLEE</td><td>Pro</td><td>✓</td><td>80.0</td><td>-</td><td>-</td><td>69.6</td><td>-</td><td>-</td><td>72.9</td><td>-</td><td>-</td></tr><tr><td>DETRIS</td><td>DETRIS-L</td><td>✓</td><td>81.0</td><td>81.9</td><td>79.0</td><td>75.2</td><td>78.6</td><td>70.2</td><td>74.6</td><td>75.3</td><td>-</td></tr><tr><td>UniLSeg</td><td>UniLSeg-20</td><td>✓</td><td>80.5</td><td>81.8</td><td>78.4</td><td>72.7</td><td>77.0</td><td>67.0</td><td>78.4</td><td>79.5</td><td>-</td></tr><tr><td>UniLSeg</td><td>UniLSeg-100</td><td>✓</td><td>81.7</td><td>83.2</td><td>79.9</td><td>73.2</td><td>78.3</td><td>68.2</td><td>79.3</td><td>80.5</td><td>-</td></tr><tr><td>PSALM</td><td>Phi1.5 1.3B</td><td>✓</td><td>83.6</td><td>84.7</td><td>81.6</td><td>72.9</td><td>75.5</td><td>70.1</td><td>73.8</td><td>74.4</td><td>-</td></tr><tr><td>EVF-SAM</td><td>RC</td><td>✓</td><td>82.1</td><td>83.7</td><td>80.0</td><td>75.2</td><td>78.3</td><td>70.1</td><td>76.8</td><td>77.4</td><td>-</td></tr><tr><td>EVF-SAM</td><td>Extra Data</td><td>✓</td><td>82.4</td><td>84.2</td><td>80.2</td><td>76.5</td><td>80.0</td><td>71.9</td><td>78.2</td><td>78.3</td><td>-</td></tr><tr><td>RICE</td><td>Qwen2.5-7B</td><td>✓</td><td>83.5</td><td>85.3</td><td>81.7</td><td>79.4</td><td>82.8</td><td>75.4</td><td>79.8</td><td>80.4</td><td>-</td></tr><tr><td>MLCD-seg</td><td>Qwen2.5-7B</td><td>✓</td><td>83.6</td><td>85.3</td><td>81.5</td><td>79.4</td><td>82.9</td><td>75.6</td><td>79.7</td><td>80.5</td><td>-</td></tr><tr><td>HyperSeg</td><td>Phi2 2.7B</td><td>✓</td><td>84.8</td><td>85.7</td><td>83.4</td><td>79.0</td><td>83.5</td><td>75.2</td><td>79.4</td><td>78.9</td><td>-</td></tr><tr><td>X-SAM</td><td>Phi3 3.8B</td><td>✓</td><td>85.1</td><td>87.1</td><td>83.4</td><td>78.0</td><td>81.0</td><td>74.4</td><td>83.8</td><td>83.9</td><td>-</td></tr><tr><td>GL-CLIP</td><td>ResNet-50</td><td>×</td><td>32.7</td><td>35.3</td><td>30.1</td><td>37.7</td><td>40.7</td><td>34.9</td><td>41.6</td><td>42.9</td><td>44.0</td></tr><tr><td>GL-CLIP</td><td>ViT-B/32</td><td>×</td><td>32.9</td><td>34.9</td><td>30.1</td><td>38.4</td><td>42.1</td><td>32.7</td><td>42.0</td><td>42.0</td><td>42.7</td></tr><tr><td>CaR</td><td>ViT-B/16</td><td>×</td><td>33.6</td><td>35.4</td><td>30.5</td><td>34.2</td><td>36.0</td><td>31.0</td><td>36.7</td><td>36.6</td><td>36.6</td></tr><tr><td>Ref-Diff</td><td>VAE</td><td>×</td><td>37.2</td><td>38.4</td><td>37.2</td><td>37.3</td><td>40.5</td><td>33.0</td><td>44.0</td><td>44.5</td><td>44.3</td></tr><tr><td>TAS</td><td>ResNet-50</td><td>×</td><td>39.9</td><td>42.9</td><td>35.9</td><td>44.0</td><td>50.6</td><td>36.4</td><td>47.7</td><td>47.4</td><td>48.7</td></tr><tr><td>TAS</td><td>ViT-B/32</td><td>×</td><td>39.8</td><td>41.1</td><td>36.2</td><td>43.6</td><td>49.1</td><td>36.5</td><td>46.6</td><td>46.8</td><td>48.1</td></tr><tr><td>IteRPrimeE</td><td>-</td><td>×</td><td>40.2</td><td>46.5</td><td>33.9</td><td>44.2</td><td>51.6</td><td>35.3</td><td>46.0</td><td>45.1</td><td>45.8</td></tr><tr><td>Pseudo-RIS</td><td>CRIS</td><td>×</td><td>39.8</td><td>44.8</td><td>33.0</td><td>42.2</td><td>46.3</td><td>34.5</td><td>43.7</td><td>43.4</td><td>43.8</td></tr><tr><td>Pseudo-RIS</td><td>ETRIS</td><td>×</td><td>41.1</td><td>48.2</td><td>33.5</td><td>44.3</td><td>51.4</td><td>35.1</td><td>46.0</td><td>46.7</td><td>46.8</td></tr><tr><td>LGD+DINO</td><td>ViT-B/32</td><td>×</td><td>49.5</td><td>54.7</td><td>41.0</td><td>49.6</td><td>58.4</td><td>38.6</td><td>50.3</td><td>51.1</td><td>52.5</td></tr><tr><td>VLM-VG</td><td>ResNet-50</td><td>×</td><td>47.7</td><td>51.8</td><td>44.7</td><td>41.2</td><td>45.9</td><td>34.7</td><td>46.6</td><td>47.1</td><td>-</td></tr><tr><td>VLM-VG</td><td>ResNet-101</td><td>×</td><td>49.9</td><td>53.1</td><td>46.7</td><td>42.7</td><td>47.3</td><td>36.2</td><td>48.0</td><td>48.5</td><td>-</td></tr><tr><td>HybridGL</td><td>ViT-B/32</td><td>×</td><td>49.5</td><td>53.4</td><td>45.2</td><td>43.4</td><td>49.1</td><td>37.2</td><td>51.3</td><td>51.6</td><td>-</td></tr><tr><td>Kang et al.</td><td>LLaVA-1.5 7B</td><td>×</td><td>74.2</td><td>76.5</td><td>70.4</td><td>62.5</td><td>65.2</td><td>56.0</td><td>64.2</td><td>68.1</td><td>-</td></tr><tr><td>Kang et al.</td><td>LLaVA-1.5 13B</td><td>×</td><td>76.1</td><td>78.9</td><td>72.8</td><td>64.1</td><td>67.1</td><td>57.3</td><td>67.7</td><td>69.0</td><td>-</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 7B</td><td>×</td><td>59.4</td><td>64.3</td><td>55.0</td><td>51.4</td><td>57.0</td><td>44.9</td><td>57.2</td><td>58.8</td><td>59.7</td></tr><tr><td>SAM 3 Agent</td><td>Qwen2.5-VL 72B</td><td>×</td><td>71.6</td><td>74.9</td><td>66.0</td><td>64.9</td><td>70.8</td><td>57.9</td><td>68.8</td><td>70.2</td><td>70.4</td></tr><tr><td>SAM 3 Agent</td><td>Llama4 Maverick</td><td>×</td><td>71.7</td><td>76.5</td><td>66.5</td><td>65.1</td><td>71.2</td><td>57.6</td><td>67.7</td><td>68.7</td><td>68.4</td></tr><tr><td>SAM 3 Agent</td><td>Qwen3-VL 8B Thinking</td><td>×</td><td>68.6</td><td>72.3</td><td>63.9</td><td>59.3</td><td>64.5</td><td>55.6</td><td>66.4</td><td>66.9</td><td>67.8</td></tr><tr><td>SAM 3 Agent</td><td>Qwen3-VL 235 Thinking</td><td>×</td><td>73.9</td><td>77.0</td><td>69.7</td><td>66.9</td><td>70.9</td><td>62.2</td><td>72.1</td><td>72.9</td><td>72.5</td></tr><tr><td>SAM 3 Agent</td><td>Gemini2.5 Pro</td><td>×</td><td>75.5</td><td>77.6</td><td>71.0</td><td>67.3</td><td>71.1</td><td>63.4</td><td>73.4</td><td>74.0</td><td>74.6</td></tr></table>
+Multiplex factorizes object information into (i) a *shared spatial memory* and (ii) *object-specific embeddings*. The shared spatial memory is produced by encoding the image features together with the bucket’s (slot-wise) mask signals, yielding a single memory representation for all objects in the bucket. Object-specific embeddings preserve per-object identity throughout the pipeline: they are stored in the memory bank alongside spatial features for temporal association, and are provided to the mask decoder to ensure correct attribution of shared features to individual objects. This design is conceptually aligned with prior video segmentation systems \[151, 150, 42\] that combine shared representations with object identity cues, and can be viewed as adapting established multiplexing principles to SAM 3 while leaving the overall tracking pipeline unchanged.
 
-Table 42 SAM 3 Agent experiments on the RefCOCO / RefCOCO+ / RefCOCOg datasets (Kazemzadeh et al., 2014; Mao et al., 2016) for Referring Expression Segmentation (RES), metric is cIoU. Training-RES indicates whether the model has been fine-tuned on the RefCOCO/RefCOCO+/RefCOCOg segmentation datasets (notice that nearly all MLLMs were trained on RefCOCO/RefCOCO+/RefCOCOg bbox datasets). The overall best performances are shown in bold and the best zero-shot performances for models not trained on the RES task are underlined. SAM 3 Agent achieves state-of-the-art performance on RefCOCO+/RefCOCOg in the zero-shot setting, and is close to best fine-tuned models. Notable baselines include: LISA (Lai et al., 2024), GSVA (Xia et al., 2024), GLaMM (Rasheed et al., 2024), SAM4MLLM (Chen et al., 2024b), GLEE (Wu et al., 2024a), DETRIS (Huang et al., 2025), UniLSeg (Liu et al., 2024b), PSALM (Zhang et al., 2024c), EVF-SAM (Zhang et al., 2024b), RICE (Xie et al., 2025), MLCD-seg (An et al., 2024), HyperSeg (Wei et al., 2024), X-SAM (Wang et al., 2025a), GL-CLIP (Yu et al., 2023b), CaR (Sun et al., 2024), Ref-Diff (Ni et al., 2023), TAS (Suo et al., 2023), IteRPrimeE (Wang et al., 2025c), Pseudo-RIS (Yu et al., 2024), LGD+DINO (Li et al., 2025), VLM-VG (Wang et al., 2025b), HybridGL (Liu & Li, 2025), and (Kang et al., 2025).
+**Mux/Demux.** Figure 29 illustrates the multiplexed memory pathway, including mux/demux operations. We define two complementary operators that convert tensors between (i) *data space*, where tensors are indexed by object, and (ii) *multiplex space*, where tensors are indexed by bucket and slot. *Mux* maps per-object mask signals (and corresponding object-specific embeddings) into bucketed tensors according to a bucket-slot assignment, enabling bucket-wise execution of the memory pathway. *Demux* performs the inverse mapping, unpacking slot-indexed outputs back to per-object predictions by reusing the recorded assignment.
 
-## H Object Multiplex
+Following SAM 3’s multiple mask prediction approach designed to handle ambiguity, each slot produces three candidate masks, yielding $3M$ masks per bucket from which the best mask per object is selected. This does not significantly increase runtime, as the decoder outputs a fixed set of five tokens per slot (three mask tokens, one IoU token, and one object-score token), for a total of $5M$ tokens per bucket ($5 \times 16 = 80$ when $M{=}16$). During training, we randomize slot indices within each bucket to encourage permutation robustness.
 
-As discussed in §B, SAM 3's video pipeline performs memory processing independently per tracked object and uses minibatch parallelism for multi-object tracking. While this design is simple and effective, it leads to compute and memory costs that grow linearly with the number of objects and limits shared context in crowded scenes. To address this, we present SAM 3 Multiplex, a shared-memory approach that enables joint multi-object processing within SAM 3's existing tracking pipeline.
+## H.2 Results
 
-### H.1 Formulation
+**Video PCS with Text Prompt.** We present SAM 3 Multiplex performance of video segmentation with text prompts on both our SA-Co/VEval benchmark and existing public benchmarks in Table 40, following the evaluation protocol in . For fair comparison, SAM 3 Multiplex uses the same detector as SAM 3. On SA-Co/VEval benchmark, SAM 3 Multiplex demonstrates improvements across all three test splits, with the most notable gains on YT-Temporal-1B ($+2.7$ cGF, $+0.9$ pHOTA), while on public benchmarks, results are mixed with improvements on OVIS ($+1.8$ mAP) but slight regressions on LVVIS, BURST, and YTVIS21.
 
-![](images/e77d11708e66bfabc69930b2bfe71faea00024d07c2d1fc2cfecb89db27c6cc0.webp)  
-Figure 29 SAM 3 Multiplex overview. Per-object masks are grouped via mux into buckets for joint processing. Memory encoding, attention, and mask decoding operate in multiplex space, with object embeddings preserving per-object identity. Bucket-wise outputs are unpacked via demux to recover per-object masks in the data space.
+y70x16x20x16x20x16x20x35x35x31x31 & **SA-Co/VEval benchmark test split** & **Public benchmarks**\
+(lr)2-7 (lr)8-11 & **SA-V** & **YT-Temporal-1B** & **SmartGlasses** & **LVVIS** & **BURST** & **YTVIS21** & **OVIS**\
+& (2.0K NPs) & (1.7K NPs) & (2.4K NPs) & (1.2K NPs) & (482 NPs) & (40 NPs) & (25 NPs)\
+(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-10 (lr)11-11 **Model** & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & test mAP & test HOTA & val mAP & val mAP\
+**SAM 3** & 30.3 & 58.0 & 50.8 & 69.9 & 36.4 & 63.6 & **36.3** & **44.5** & **57.4** & 60.5\
+**SAM 3** Multiplex & **30.5** & 58.4 & **53.5** & **70.8** & **36.5** & **64.4** & 34.2 & 43.1 & 56.3 & **62.3**\
+**SAM 3.1** Multiplex$^{\dagger}$ & **30.5** & **58.7** & 52.9 & 70.7 & 36.3 & **64.4** & 34.3 & 43.3 & 56.6 & 61.5\
 
-Overview. Inspired by data multiplexing networks (Murahari et al., 2022), we reformulate SAM 3's object-specific memory processing as a shared-memory computation that operates on multiple objects jointly. The key idea is to group objects into fixed-capacity buckets with M slots (we use M=16 by default), and to perform memory encoding and retrieval once per bucket rather than once per object. This reduces the number of bucket-level memory-path forward passes from $O(N)$ to $O(\lceil N/M\rceil)$. For example, with M=16, tracking 16 objects requires a single bucket pass instead of 16 separate passes. This batched computation is effective in practice because per-object memory features are largely spatially disjoint in most frames; overlaps are sparse, so joint encoding preserves object-specific information while avoiding redundant computation.
+**Video Object Segmentation (VOS).** In Table 41, we report SAM 3 Multiplex performance on VOS. As demonstrated in Table 4 in the main paper, SAM 3 already achieves state-of-the-art results across a comprehensive suite of VOS benchmarks. SAM 3 Multiplex further elevates this strong baseline, yielding consistent improvements on six out of seven benchmarks. Most notably, SAM 3 Multiplex delivers substantial gains on the challenging MOSE benchmarks, improving $+1.2$ on MOSEv1 and +2.0 on the challenging MOSEv2 dataset.
 
-Multiplex factorizes object information into (i) a shared spatial memory and (ii) object-specific embeddings. The shared spatial memory is produced by encoding the image features together with the bucket's (slot-wise) mask signals, yielding a single memory representation for all objects in the bucket. Object-specific embeddings preserve per-object identity throughout the pipeline: they are stored in the memory bank alongside spatial features for temporal association, and are provided to the mask decoder to ensure correct attribution of shared features to individual objects. This design is conceptually aligned with prior video segmentation systems (Yang et al., 2021; Yang & Yang, 2022; Heo et al., 2025) that combine shared representations with object identity cues, and can be viewed as adapting established multiplexing principles to SAM 3 while leaving the overall tracking pipeline unchanged.
+y55x25x25x25x25x25x28x28 & $\mathcal{J}\&\mathcal{F}$& $\mathcal{G}$& $\mathcal{J}\&\dot{\mathcal{F}}$\
+(lr)2-6(lr)7-7(lr)8-8& **MOSEv1** &**DAVIS17** & **LVOSv2** & **SA-V** & **SA-V** &**YTVOS19** & **MOSEv2**\
+**Model** & val & val & val & val & test & val & val\
+**SAM 3** & 78.4 & 92.2 & 88.5 & 83.5 & 84.4 & **89.7** & 60.3\
+**SAM 3** Multiplex & **79.6** & **92.7** & **89.2** & **83.8** & **85.1** & 89.3 & **62.3**
 
-Mux/Demux. Fig. 29 illustrates the multiplexed memory pathway, including mux/demux operations. We define two complementary operators that convert tensors between (i) data space, where tensors are indexed by object, and (ii) multiplex space, where tensors are indexed by bucket and slot. Mux maps per-object mask signals (and corresponding object-specific embeddings) into bucketed tensors according to a bucket-slot assignment, enabling bucket-wise execution of the memory pathway. Demux performs the inverse mapping, unpacking slot-indexed outputs back to per-object predictions by reusing the recorded assignment.
+**Inference Efficiency.** Figure 30 presents inference throughput (FPS) measurements for SAM 3 and SAM 3 Multiplex on a single H100 GPU across varying numbers of tracked objects in a video[^1]. At single-object tracking, the bucketization strategy in Multiplex introduces a modest overhead of approximately 7% in latency. However, beyond the crossover point ($\geq 2$ objects), SAM 3 Multiplex outperforms SAM 3 and scales more efficiently with increasing object counts. While SAM 3 throughput degrades sharply, SAM 3 Multiplex maintains stable performance, achieving a 5.2$\times$ speedup at 128 objects.
 
-Following SAM 3's multiple mask prediction approach designed to handle ambiguity, each slot produces three candidate masks, yielding $3M$ masks per bucket from which the best mask per object is selected. This does not significantly increase runtime, as the decoder outputs a fixed set of five tokens per slot (three mask tokens, one IoU token, and one object-score token), for a total of $5M$ tokens per bucket ( $5 \times 16 = 80$ when $M = 16$ ). During training, we randomize slot indices within each bucket to encourage permutation robustness.
+![](images/d9e2e43492566bc688ca901103f1309dce3d295f0b3e69d40bca4e796cefdcf1.webp)
 
-### H.2 Results
+Figure 30: FPS comparison of SAM 3 vs. SAM 3 Multiplex across varying object counts on a single H100 GPU.
 
-Video PCS with Text Prompt. We present SAM 3 Multiplex performance of video segmentation with text prompts on both our SA-Co/VEval benchmark and existing public benchmarks in Tab. 43, following the evaluation protocol in §F.5. For fair comparison, SAM 3 Multiplex uses the same detector as SAM 3. On SA-Co/VEval benchmark, SAM 3 Multiplex demonstrates improvements across all three test splits, with the most notable gains on YT-Temporal-1B (+2.7 cGF, +0.9 pHOTA), while on public benchmarks, results are mixed with improvements on OVIS (+1.8 mAP) but slight regressions on LVVIS, BURST, and YTVIS21.
+# I Model and annotation cards
 
-<table><tr><td rowspan="3">Model</td><td colspan="6">SA-Co/VEval benchmark test split</td><td colspan="4">Public benchmarks</td></tr><tr><td colspan="2">SA-V(2.0K NPs)</td><td colspan="2">YT-Temporal-1B(1.7K NPs)</td><td colspan="2">SmartGlasses(2.4K NPs)</td><td>LVVIS(1.2K NPs)</td><td>BURST(482 NPs)</td><td>YTVIS21(40 NPs)</td><td>OVIS(25 NPs)</td></tr><tr><td> $cgF_1$ </td><td>pHOTA</td><td> $cgF_1$ </td><td>pHOTA</td><td> $cgF_1$ </td><td>pHOTA</td><td>test mAP</td><td>test HOTA</td><td>val mAP</td><td>val mAP</td></tr><tr><td>SAM 3</td><td>30.3</td><td>58.0</td><td>50.8</td><td>69.9</td><td>36.4</td><td>63.6</td><td>36.3</td><td>44.5</td><td>57.4</td><td>60.5</td></tr><tr><td>SAM 3 Multiplex</td><td>30.5</td><td>58.4</td><td>53.5</td><td>70.8</td><td>36.5</td><td>64.4</td><td>34.2</td><td>43.1</td><td>56.3</td><td>62.3</td></tr><tr><td>SAM 3.1  $Multiplex^†$ </td><td>30.5</td><td>58.7</td><td>52.9</td><td>70.7</td><td>36.3</td><td>64.4</td><td>34.3</td><td>43.3</td><td>56.6</td><td>61.5</td></tr></table>
+## I.1 Data annotation card
 
-Table 43 Video PCS results comparing SAM 3 and SAM 3 Multiplex on SA-Co/VEval and public benchmarks. †: We additionally report SAM 3.1 Multiplex for reference, using the newly trained detector from the SAM 3.1 release.
+**Task Formulation.**
 
-Video Object Segmentation (VOS). In Tab. 44, we report SAM 3 Multiplex performance on VOS. As demonstrated in Tab. 6 in the main paper, SAM 3 already achieves state-of-the-art results across a comprehensive suite of VOS benchmarks. SAM 3 Multiplex further elevates this strong baseline, yielding consistent improvements on six out of seven benchmarks. Most notably, SAM 3 Multiplex delivers substantial gains on the challenging MOSE benchmarks, improving +1.2 on MOSEv1 and +2.0 on the challenging MOSEv2 dataset.
+1.  There is ambiguity in the task. Annotators may have multiple valid interpretations of what should be masked for a given phrase. *E.g. If a person is wearing a backpack should a mask for the phrase ‘person’ include the backpack? If the person is standing next to a painting that contains a person, should that person be masked too?* We accept this ambiguity in the task, and in the SA-Co/Gold benchmark we use reviews from three different annotators to help capture multiple interpretations.
 
-<table><tr><td rowspan="2">Model</td><td colspan="5"> $\mathcal{J}\&\mathcal{F}$ </td><td> $\mathcal{G}$ </td><td> $\mathcal{J}\&\dot{\mathcal{F}}$ </td></tr><tr><td>MOSEv1val</td><td>DAVIS17val</td><td>LVOSv2val</td><td>SA-Vval</td><td>SA-Vtest</td><td>YTVOS19val</td><td>MOSEv2val</td></tr><tr><td>SAM 3</td><td>78.4</td><td>92.2</td><td>88.5</td><td>83.5</td><td>84.4</td><td>89.7</td><td>60.3</td></tr><tr><td>SAM 3 Multiplex</td><td>79.6</td><td>92.7</td><td>89.2</td><td>83.8</td><td>85.1</td><td>89.3</td><td>62.3</td></tr></table>
+2.  Annotators worked full time on the annotation task, which allowed for frequently sharing feedback that led to improved annotations. Annotators were proficient in English and completed adequate research to understand concepts that they were not familiar with. This research allowed us to annotate more fine-grained or specific concepts, like car brands. Annotators were detail-oriented looking for all possible instances of the phrase in the image. We focused more on annotation quality over annotation speed to allow annotators to carefully look for all instances.
 
-Table 44 Video Object Segmentation performance comparing SAM 3 and SAM 3 Multiplex.
+3.  We provided detailed guidelines that included numerous examples of correct and incorrect annotations. We broke down the task into different scenarios, and the expected outcome for each scenario. We made frequent guideline updates to handle ambiguities and address new corner cases surfaced by the vendor. The vendor trained the raters on the updated guidelines, and QA’ed the annotators to ensure adoption. We maintained a log of vendor-posed questions and answers around guideline clarifications. We met with the vendor weekly to provide feedback on annotation quality and surface common mistake patterns. This decreased repeat errors, and increased the quality of vendor QA’s.
 
-Inference Efficiency. Fig. 30 presents inference throughput (FPS) measurements for SAM 3 and SAM 3 Multiplex on a single H100 GPU across varying numbers of tracked objects in a video $^{1}$. At single-object tracking, the bucketization strategy in Multiplex introduces a modest overhead of approximately 7% in latency. However, beyond the crossover point ( $\geq$ 2 objects), SAM 3 Multiplex outperforms SAM 3 and scales more efficiently with increasing object counts. While SAM 3 throughput degrades sharply, SAM 3 Multiplex maintains stable performance, achieving a 5.2× speedup at 128 objects.
+4.  Annotators were instructed to reject objectionable content and flag phrases that were harmful or offensive to ground.
 
-![](images/143a4949b84b73b70adb62478998e715cfb89a720cd8005c3fe8c0e883742c0a.webp)  
-Figure 30 FPS comparison of SAM 3 vs. SAM 3 Multiplex across varying object counts on a single H100 GPU.  
-$^{1}$ FPS is measured using optimized internal implementations of both SAM 3 and SAM 3 Multiplex. The optimizations (to be included in the SAM 3.1 release) include batched detection and postprocessing, reduced CUDA synchronization in the pipeline, and improved compatibility with torch.compile.
+5.  The instructions varied for each of the annotation tasks. For images, we had annotators work on three separate tasks. 1) Verify the quality of masks for a given phrase in an image 2) Check if masks were exhaustively annotated in an image for a given phrase and 3) Add any missing masks and correct mask annotations such that all instances of the phrase were masked in the image. For video, there were two separate tasks. 1) Exhaustively annotate all instances of the phrase in the video and 2) Verify whether all instances are annotated with high-quality masklets in the video.
 
-## I Model and annotation cards
+**Selecting Annotations.**
 
-### I.1 Data annotation card
+1.  All annotators had a minimum of B-2 English proficiency. Annotators had previous segmentation experience. Annotators researched fine-grained concepts that they were unfamiliar with.
 
-## Task Formulation.
+2.  No.
 
-1. At a high level, what are the subjective aspects of your task? There is ambiguity in the task. Annotators may have multiple valid interpretations of what should be masked for a given phrase. E.g. If a person is wearing a backpack should a mask for the phrase 'person' include the backpack? If the person is standing next to a painting that contains a person, should that person be masked too? We accept this ambiguity in the task, and in the SA-Co/Gold benchmark we use reviews from three different annotators to help capture multiple interpretations.
+3.  No.
 
-2. What assumptions do you make about annotators? Annotators worked full time on the annotation task, which allowed for frequently sharing feedback that led to improved annotations. Annotators were proficient in English and completed adequate research to understand concepts that they were not familiar with. This research allowed us to annotate more fine-grained or specific concepts, like car brands. Annotators were detail-oriented looking for all possible instances of the phrase in the image. We focused more on annotation quality over annotation speed to allow annotators to carefully look for all instances.
+4.  We worked with annotators based in APAC and EMEA. The sociodemographic characteristics of annotators may have some impact on the annotated data. Across different regions, words can differ in their meanings and the same concept may look different across regions.
 
-3. How did you choose the specific wording of your task instructions? What steps, if any, were taken to verify the clarity of task instructions and wording for annotators? We provided detailed guidelines that included numerous examples of correct and incorrect annotations. We broke down the task into different scenarios, and the expected outcome for each scenario. We made frequent guideline updates to handle ambiguities and address new corner cases surfaced by the vendor. The vendor trained the raters on the updated guidelines, and QA'ed the annotators to ensure adoption. We maintained a log of vendor-posed questions and answers around guideline clarifications. We met with the vendor weekly to provide feedback on annotation quality and surface common mistake patterns. This decreased repeat errors, and increased the quality of vendor QA's.
+5.  Our annotator pool does not represent all communities that will use the SAM 3. Annotators researched concepts they were unfamiliar with. When annotators were unsure, they researched concepts to better understand different visual representations of the concept. If annotators were still unsure, they rejected the job as unsure in order to make sure that our annotations only contained confident responses. Annotators flagged concepts that were harmful in context of the image or the video.
 
-4. What, if any, risks did your task pose for annotators and were they informed of the risks prior to engagement with the task? Annotators were instructed to reject objectionable content and flag phrases that were harmful or offensive to ground.
+**Platform and Infrastructure Choices.**
 
-5. What are the precise instructions that were provided to annotators? The instructions varied for each of the annotation tasks. For images, we had annotators work on three separate tasks. 1) Verify the quality of masks for a given phrase in an image 2) Check if masks were exhaustively annotated in an image for a given phrase and 3) Add any missing masks and correct mask annotations such that all instances of the phrase were masked in the image. For video, there were two separate tasks. 1) Exhaustively annotate all instances of the phrase in the video and 2) Verify whether all instances are annotated with high-quality masklets in the video.
+1.  We used an internal annotation platform.
+
+2.  The research team QA’ed the vendors’ quality team and annotators, shared feedback and met weekly with the vendor to align on the guidelines, clarify ambiguities and surface common mistake patterns. The research team maintained a spreadsheet where they answered the vendor’s questions requiring the desired annotations for specific jobs that were corner cases or ambiguous. The guidelines were frequently updated to include new corner cases surfaced. These processes helped align the vendor to our desired output, which allowed the vendor to more effectively QA the annotators and provide per-annotator feedback which decreased repeat errors. A chat thread was also maintained between the research team and vendor.
+
+3.  The annotators were compensated with an hourly wage set by the vendor.
+
+**Dataset Analysis and Evaluation.**
+
+1.  Annotation quality was based more on ensuring completeness and validity of the annotator’s interpretation. We defined quality across three axes: 1) mask quality (e.g. masks should not have holes or missing pieces) 2) mask concept correctness (e.g there should not be a mask around a dog when the concept is “cat”) 3) mask exhaustivity (e.g. all instances including small background instances should be masked). We set a high bar for quality, and aligned with the vendor on the requirements of a correct annotation. For each task, annotators underwent a 2-day training session led by the vendor, followed by annotating jobs from a training queue. They were only eligible to move into the production annotation queues after the vendor QA or research team reviewed their annotations and approved of the qualityThe vendor QA team continuously reviewed production annotations, covering covering 10% avg of all annotations, ranging from 5% - 20% dependent on task complexity across the duration of the program. The research team manually reviewed small subsets of the production annotations and shared feedback weekly.
+
+    We ensure high data quality by letting annotators reject low confidence or vague annotations. Annotators were asked to research concepts they were unfamiliar with or unsure if they were present in the media. If, after researching, annotators were still unsure or the concept was considered vague (e.g. “sunlight”) the annotators were instructed to reject the job as unsure.
+
+    In addition, all video annotations are manually reviewed and only those that meet the criteria across all three axes are accepted for use in training and evaluation, ensuring that the dataset contains only high-quality, validated data.
+
+2.  The PCS task is inherently ambiguous and the sources of annotation disagreement are explained in §2. For SA-Co/Gold, we recorded 3 independent annotator responses in order to capture the ambiguity in the task and measured their agreement. See the human metrics discussion in for more details.
+
+3.  For images, each image, phrase pair underwent three annotation tasks: 1) mask quality verification of masks pseudo-labeled by SAM-3 PL masks 2) exhaustivity verification of accepted masks for the phrase and 3) manually adding missing masks until all instances of the concept were masked. For video annotations, individual annotator responses are validated and only annotations that meet the required quality criterion are accepted. The final labels released in the video subset consist exclusively of these accepted annotation.
+
+    *For SA-Co/Gold*: Gold subsets were 3x multi-reviewed. All three annotators had to accept a mask as high quality for it to be included in the dataset. Image and phrase pairs that at least one of the raters marked as non-exhaustively annotated in step two were sent to manual annotation. All three of the annotators’ responses were saved as separate versions of the annotations for the give image and phrase pair. This helped capture the natural ambiguity in the task and alternative but valid interpretations of a concept.
+
+    *For SA-Co/Silver*: Silver subsets were 1x reviewed. The first annotator’s accepted masks were given to the exhaustivity annotator. If the exhaustivity annotator marked the phrase and its associated set of masks as exhaustive, this was the
+
+**Dataset Release and Maintenance.**
+
+1.  The dataset contains annotations for public images or external public datasets. Some images or datasets may become unavailable over time.
+
+2.  Concepts may change visually - for example masks annotated with *‘smartphone’* may no longer represent a modern day smartphone. New phrases or types of items will not be represented.
+
+3.  Our benchmark is for model evaluation, and should not be used for training.
+
+4.  No.
+
+5.  No.
+
+## I.2 Model card
+
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong><u>Model Overview</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">Name</td>
+<td style="text-align: left;">SAM 3(Segment Anything Model 3)</td>
+</tr>
+<tr>
+<td style="text-align: right;">Version</td>
+<td style="text-align: left;">1.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">Date</td>
+<td style="text-align: left;">2025</td>
+</tr>
+<tr>
+<td style="text-align: right;">Organization</td>
+<td style="text-align: left;">Meta SAM Team</td>
+</tr>
+<tr>
+<td style="text-align: right;">Mode type</td>
+<td style="text-align: left;">Promptable segmentation model</td>
+</tr>
+<tr>
+<td style="text-align: right;">Architecture</td>
+<td style="text-align: left;">See Section 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">Repository</td>
+<td style="text-align: left;"><a href="https://github.com/facebookresearch/sam3" class="uri">https://github.com/facebookresearch/sam3</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">License</td>
+<td style="text-align: left;">SAM license (detailed in the SAM 3 repository)</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong><u>Intended Use</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">Primary intended users</td>
+<td style="text-align: left;">SAM 3 was designed as a model for promtable concept segmentation (PCS) and promptable visual segmentation in images and videos. The model was primarily developed for research use cases. SAM 3 is released under the license detailed in the SAM 3 repository.</td>
+</tr>
+<tr>
+<td style="text-align: right;">Out-of-scope use cases</td>
+<td style="text-align: left;">SAM 3 does not support complex text queries or queries including referring expressions. See license for restrictions.</td>
+</tr>
+<tr>
+<td style="text-align: right;">Caveats and recommendations</td>
+<td style="text-align: left;">SAM 3 generally performs well in zero-shot settings, but will benefit from fine-tuning for niche domains. In video, the cost of inference scales linearly with the number of objects being tracked. See for detailed discussion around limitations.</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong><u>Relevant Factors</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">Groups</td>
+<td style="text-align: left;">SAM 3 was developed for open world vocabulary. See for limitations on text prompts.</td>
+</tr>
+<tr>
+<td style="text-align: right;">Instrumentation and environment</td>
+<td style="text-align: left;">SAM 3 was trained on a diverse set of media pools that vary in instrumentation (e.g. medical instruments, underwater imagery, camera traps) and settings (e.g everyday scenes, driving, robotics, wildlife).</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong><u>Metrics</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><p>We evaluate the performance of SAM 3 using metrics tailored to the specific task. For image tasks, we use the following metrics:</p>
+<ul>
+<li><p><em>PCS in Images with Text</em>: cgF<sub>1</sub>, IL_MCC, pmF<sub>1</sub>, AP. See §E.3 for details.</p></li>
+<li><p><em>PCS in Images with Exemplars</em>: cgF<sub>1</sub>, AP. See §E.3 for details.</p></li>
+<li><p><em>Instance Segmentation, Box Detection, Few Shot Box Detection</em>: cgF<sub>1</sub>, AP</p></li>
+<li><p><em>Semantic and Interactive Instance Segmentation (SAM 1 task)</em>: mIoU</p></li>
+<li><p><em>Counting</em>: MAE, Accuracy</p></li>
+</ul>
+<p>For video tasks, we use the following metrics:</p>
+<ul>
+<li><p><em>PCS in Videos</em>: cgF<sub>1</sub>, pHOTA, mAP. See §F.5 for details.</p></li>
+<li><p><em>VOS</em>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒥</mi><mi>&amp;</mi><mi mathvariant="script">ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒢</mi><annotation encoding="application/x-tex">\mathcal{G}</annotation></semantics></math></p></li>
+<li><p><em>Promptable video segmentation (SAM 2 task)</em>: offline average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒥</mi><mi>&amp;</mi><mi mathvariant="script">ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math>, online average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒥</mi><mi>&amp;</mi><mi mathvariant="script">ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math></p></li>
+</ul></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong><u>Evaluation Data</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">Data sources</td>
+<td style="text-align: left;"><p>For promptable concept segmentation, SAM 3 is evaluated using the <span>SA-Co</span> benchmark which is composed of:</p>
+
+<p><span>3</span></p>
+<ul>
+<li><p><span><span>SA-Co</span>/Gold</span></p></li>
+<li><p><span><span>SA-Co</span>/Silver</span></p></li>
+<li><p><span><span>SA-Co</span>/Bronze</span></p></li>
+<li><p><span><span>SA-Co</span>/Bio</span></p></li>
+<li><p><span><span>SA-Co</span>/VEval</span></p></li>
+</ul>
+
+<p>Each of these subsets is composed of a series of data sources, see §E.2 for details. The <span>SA-Co</span> benchmark annotations are released publicly at <a href="https://github.com/facebookresearch/sam3" class="uri">https://github.com/facebookresearch/sam3</a></p></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong><u>Training Data</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">Data source</td>
+<td style="text-align: left;"><p>SAM 3 is trained using the following datasets:</p>
+
+<p><span>3</span></p>
+<ul>
+<li><p><span><span>SA-Co</span>/HQ</span></p></li>
+<li><p><span><span>SA-Co</span>/EXT</span></p></li>
+<li><p><span><span>SA-Co</span>/SYN</span></p></li>
+<li><p><span><span>SA-Co</span>/VIDEO</span></p></li>
+<li><p><span><span>SA-Co</span>/VIDEO</span>-EXT</p></li>
+<li><p>SA-1B</p></li>
+</ul>
+
+<p><span><span>SA-Co</span>/EXT</span>, <span><span>SA-Co</span>/VIDEO</span>, <span><span>SA-Co</span>/SYN</span>, <span><span>SA-Co</span>/HQ</span>, <span><span>SA-Co</span>/VIDEO</span>-EXT are composed of multiple data sources, see Table 23 in §E.1 for the list of data sources for subset. See Table 18 in §C.4.1 for details as to which datasets are used during which training stages.</p></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong><u>Ethical Considerations</u></strong></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: right;">Data</td>
+<td style="text-align: left;">See §I.1 for data annotation card</td>
+</tr>
+<tr>
+<td style="text-align: right;">Cost and impact of compute</td>
+<td style="text-align: left;">The released SAM 3 was trained on 172k A100 GPU hours and 86k H200 GPU hours. This corresponds to an estimated 142k-176k kWH and emissions between 65.3 and 77.6 metric tons of CO2e [104, 63]. The emissions from training the released SAM 3 model are equivalent to 166k miles driven by an average gasoline-powered passenger vehicle [1].</td>
+</tr>
+<tr>
+<td style="text-align: right;">Risks and harms</td>
+<td style="text-align: left;">The behavior of SAM 3 is undefined for opinionated or subjective queries (e.g. <em>magnificent painting</em>) and should not be used to make subjective judgments about objects or people. Users should evaluate the safety of SAM 3 tailored to their specific use case.</td>
+</tr>
+<tr>
+<td style="text-align: right;">Use cases</td>
+<td style="text-align: left;">We implore users to use their best judgment.</td>
+</tr>
+</tbody>
+</table>
 
-## Selecting Annotations.
+172
 
-1. Are there certain perspectives that should be privileged? If so, how did you seek these perspectives out? All annotators had a minimum of B-2 English proficiency. Annotators had previous segmentation experience. Annotators researched fine-grained concepts that they were unfamiliar with.
+urlstyle
 
-2. Are there certain perspectives that would be harmful to include? If so, how did you screen these perspectives out? No.
+United States Environmental Protection Agency. Greenhouse gas equivalencies calculator, 2022. URL <https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator>.
 
-3. Were sociodemographic characteristics used to select annotators for your task? If so, please detail the process. No.
+Xiang An, Kaicheng Yang, Xiangzi Dai, Ziyong Feng, and Jiankang Deng. Multi-label cluster discrimination for visual representation learning. In *European Conference on Computer Vision*, pp. 428–444. Springer, 2024.
 
-4. If you have any aggregated socio-demographic statistics about your annotator pool, please describe. Do you have reason to believe that sociodemographic characteristics of annotators may have impacted how they annotated the data? Why or why not? We worked with annotators based in APAC and EMEA. The sociodemographic characteristics of annotators may have some impact on the annotated data. Across different regions, words can differ in their meanings and the same concept may look different across regions.
+Ali Athar, Jonathon Luiten, Paul Voigtlaender, Tarasha Khurana, Achal Dave, Bastian Leibe, and Deva Ramanan. Burst: A benchmark for unifying object recognition, segmentation and tracking in video. In *Proceedings of the IEEE/CVF winter conference on applications of computer vision*, pp. 1674–1683, 2023.
 
-5. Consider the intended context of use of the dataset and the individuals and communities that may be impacted by a model trained on this dataset. Are these communities represented in your annotator pool? Our annotator pool does not represent all communities that will use the SAM 3. Annotators researched concepts they were unfamiliar with. When annotators were unsure, they researched concepts to better understand different visual representations of the concept. If annotators were still unsure, they rejected the job as unsure in order to make sure that our annotations only contained confident responses. Annotators flagged concepts that were harmful in context of the image or the video.
+Hexin Bai, Wensheng Cheng, Peng Chu, Juehuan Liu, Kai Zhang, and Haibin Ling. Gmot-40: A benchmark for generic multiple object tracking. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 6719–6728, 2021.
 
-## Platform and Infrastructure Choices.
+Kevin Barnard, Elaine Liu, Kristine Walz, Brian Schlining, Nancy Jacobsen Stout, and Lonny Lundsten. : A benchmark dataset for multi-object tracking on deep-sea video. *arXiv preprint arXiv:2509.03499*, 2025. .
 
-1. What annotation platform did you utilize? At a high level, what considerations informed your decision to choose this platform? Did the chosen platform sufficiently meet the requirements you outlined for annotator pools? Are any aspects not covered? We used an internal annotation platform.
+Philipp Bergmann, Tim Meinhardt, and Laura Leal-Taixe. Tracking without bells and whistles. In *Proceedings of the IEEE/CVF international conference on computer vision*, pp. 941–951, 2019.
 
-2. What, if any, communication channels did your chosen platform offer to facilitate communication with annotators? How did this channel of communication influence the annotation process and/or resulting annotations?
+Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft. Simple online and realtime tracking. In *2016 IEEE international conference on image processing (ICIP)*, pp. 3464–3468. Ieee, 2016.
 
-The research team QA'ed the vendors' quality team and annotators, shared feedback and met weekly with the vendor to align on the guidelines, clarify ambiguities and surface common mistake patterns. The research team maintained a spreadsheet where they answered the vendor's questions requiring the desired annotations for specific jobs that were corner cases or ambiguous. The guidelines were frequently updated to include new corner cases surfaced. These processes helped align the vendor to our desired output, which allowed the vendor to more effectively QA the annotators and provide per-annotator feedback which decreased repeat errors. A chat thread was also maintained between the research team and vendor.
+Lucas Beyer, Andreas Steiner, André Susano Pinto, Alexander Kolesnikov, Xiao Wang, Daniel Salz, Maxim Neumann, Ibrahim Alabdulmohsin, Michael Tschannen, Emanuele Bugliarello, et al. PaliGemma: A versatile 3B VLM for transfer. *arXiv preprint arXiv:2407.07726*, 2024.
 
-3. How much were annotators compensated? Did you consider any particular pay standards, when determining their compensation? If so, please describe. The annotators were compensated with an hourly wage set by the vendor.
+Alexey Bochkovskiy, Chien-Yao Wang, and Hong-Yuan Mark Liao. Yolov4: Optimal speed and accuracy of object detection, 2020. URL <https://arxiv.org/abs/2004.10934>.
 
-## Dataset Analysis and Evaluation.
+Daniel Bolya, Chaitanya Ryali, Judy Hoffman, and Christoph Feichtenhofer. Window attention is bugged: How not to interpolate position embeddings. In *International Conference on Learning Representations*, 2024.
 
-1. How do you define the quality of annotations in your context, and how did you assess the quality in the dataset you constructed?
+Daniel Bolya, Po-Yao Huang, Peize Sun, Jang Hyun Cho, Andrea Madotto, Chen Wei, Tengyu Ma, Jiale Zhi, Jathushan Rajasegaran, Hanoona Rasheed, Junke Wang, Marco Monteiro, Hu Xu, Shiyu Dong, Nikhila Ravi, Daniel Li, Piotr Dollár, and Christoph Feichtenhofer. Perception encoder: The best visual embeddings are not at the output of the network. *arXiv:2504.13181*, 2025.
 
-Annotation quality was based more on ensuring completeness and validity of the annotator's interpretation. We defined quality across three axes: 1) mask quality (e.g. masks should not have holes or missing pieces) 2) mask concept correctness (e.g. there should not be a mask around a dog when the concept is "cat") 3) mask exhaustivity (e.g. all instances including small background instances should be masked). We set a high bar for quality, and aligned with the vendor on the requirements of a correct annotation. For each task, annotators underwent a 2-day training session led by the vendor, followed by annotating jobs from a training queue. They were only eligible to move into the production annotation queues after the vendor QA or research team reviewed their annotations and approved of the quality. The vendor QA team continuously reviewed production annotations, covering covering $10\%$ avg of all annotations, ranging from $5\% - 20\%$ dependent on task complexity across the duration of the program. The research team manually reviewed small subsets of the production annotations and shared feedback weekly.
+Zhi Cai, Songtao Liu, Guodong Wang, Zeming Li, Zheng Ge, Xiangyu Zhang, and Di Huang. Align-detr: Enhancing end-to-end object detection with aligned loss. In *35th British Machine Vision Conference 2024, BMVC 2024, Glasgow, UK, November 25-28, 2024*. BMVA, 2024. URL <https://papers.bmvc2024.org/0211.pdf>.
 
-We ensure high data quality by letting annotators reject low confidence or vague annotations. Annotators were asked to research concepts they were unfamiliar with or unsure if they were present in the media. If, after researching, annotators were still unsure or the concept was considered vague (e.g. “sunlight”) the annotators were instructed to reject the job as unsure.
+Jinkun Cao, Jiangmiao Pang, Xinshuo Weng, Rawal Khirodkar, and Kris Kitani. Observation-centric sort: Rethinking sort for robust multi-object tracking. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 9686–9696, 2023.
 
-In addition, all video annotations are manually reviewed and only those that meet the criteria across all three axes are accepted for use in training and evaluation, ensuring that the dataset contains only high-quality, validated data.
+Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Alexander Kirillov, and Sergey Zagoruyko. End-to-end object detection with transformers. In *European conference on computer vision*, pp. 213–229. Springer, 2020.
 
-2. Have you conducted any analysis on disagreement patterns? If so, what analyses did you use and what were the major findings? Did you analyze potential sources of disagreement? The PCS task is inherently ambiguous and the sources of annotation disagreement are explained in §2. For SA-Co/Gold, we recorded 3 independent annotator responses in order to capture the ambiguity in the task and measured their agreement. See the human metrics discussion in §E.4 for more details.
+Qiang Chen, Xiangbo Su, Xinyu Zhang, Jian Wang, Jiahui Chen, Yunpeng Shen, Chuchu Han, Ziliang Chen, Weixiang Xu, Fanrong Li, et al. Lw-detr: A transformer replacement to yolo for real-time detection. *arXiv preprint arXiv:2406.03459*, 2024.
 
-3. How do the individual annotator responses relate to the final labels released in the dataset? For images, each image, phrase pair underwent three annotation tasks: 1) mask quality verification of masks pseudo-labeled by SAM-3 PL masks 2) exhaustivity verification of accepted masks for the phrase and 3) manually adding missing masks until all instances of the concept were masked. For video annotations, individual annotator responses are validated and only annotations that meet the required quality criterion are accepted. The final labels released in the video subset consist exclusively of these accepted annotation.
+Yi-Chia Chen, Wei-Hua Li, Cheng Sun, Yu-Chiang Frank Wang, and Chu-Song Chen. Sam4mllm: Enhance multi-modal large language model for referring expression segmentation. In *European Conference on Computer Vision*, pp. 323–340. Springer, 2024.
 
-For SA-Co/Gold: Gold subsets were 3x multi-reviewed. All three annotators had to accept a mask as high quality for it to be included in the dataset. Image and phrase pairs that at least one of the raters marked as non-exhaustively annotated in step two were sent to manual annotation. All three of the annotators' responses were saved as separate versions of the annotations for the give image and phrase pair. This helped capture the natural ambiguity in the task and alternative but valid interpretations of a concept.
+Yuming Chen, Jiangyan Feng, Haodong Zhang, Lijun Gong, Feng Zhu, Rui Zhao, Qibin Hou, Ming-Ming Cheng, and Yibing Song. Re-aligning language to visual objects with an agentic workflow. In *International Conference on Learning Representations*, 2025.
 
-For SA-Co/Silver: Silver subsets were 1x reviewed. The first annotator's accepted masks were given to the exhaustivity annotator. If the exhaustivity annotator marked the phrase and its associated set of masks as exhaustive, this was the
+Bowen Cheng, Alexander G. Schwing, and Alexander Kirillov. Per-pixel classification is not all you need for semantic segmentation. In *NeurIPS*, 2021.
 
-## Dataset Release and Maintenance.
+Jang Hyun Cho, Andrea Madotto, Effrosyni Mavroudi, Triantafyllos Afouras, Tushar Nagarajan, Muhammad Maaz, Yale Song, Tengyu Ma, Shuming Hu, Hanoona Rasheed, Peize Sun, Po-Yao Huang, Daniel Bolya, Suyog Jain, Miguel Martin, Huiyu Wang, Nikhila Ravi, Shashank Jain, Temmy Stark, Shane Moon, Babak Damavandi, Vivian Lee, Andrew Westbury, Salman Khan, Philipp Krähenbühl, Piotr Dollár, Lorenzo Torresani, Kristen Grauman, and Christoph Feichtenhofer. Perceptionlm: Open-access data and models for detailed visual understanding. *arXiv:2504.13180*, 2025.
 
-1. Do you have reason to believe the annotations in this dataset may change over time? Do you plan to update your dataset? The dataset contains annotations for public images or external public datasets. Some images or datasets may become unavailable over time.
+Kevin Clark, Minh-Thang Luong, Quoc V Le, and Christopher D Manning. : Pre-training text encoders as discriminators rather than generators. In *ICLR*, 2020.
 
-2. Are there any conditions or definitions that, if changed, could impact the utility of your dataset? Concepts may change visually - for example masks annotated with 'smartphone' may no longer represent a modern day smartphone. New phrases or types of items will not be represented.
+Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. *arXiv preprint arXiv:2507.06261*, 2025.
 
-3. Will you attempt to track, impose limitations on, or otherwise influence how your dataset is used? If so, how? Our benchmark is for model evaluation, and should not be used for training.
+Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe Franke, Stefan Roth, and Bernt Schiele. The cityscapes dataset for semantic urban scene understanding. In *Proc. of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2016.
 
-4. Were annotators informed about how the data is externalized? If changes to the dataset are made, will they be informed? No.
+Achal Dave, Piotr Dollár, Deva Ramanan, Alexander Kirillov, and Ross Girshick. Evaluating large-vocabulary object detectors: The devil is in the details, 2022. URL <https://arxiv.org/abs/2102.01066>.
 
-### I.2 Model card
+Matt Deitke, Christopher Clark, Sangho Lee, Rohun Tripathi, Yue Yang, Jae Sung Park, Mohammadreza Salehi, Niklas Muennighoff, Kyle Lo, Luca Soldaini, et al. Molmo and pixmo: Open weights and open data for state-of-the-art vision-language models. In *Proceedings of the Computer Vision and Pattern Recognition Conference*, pp. 91–104, 2025.
 
-5. Is there a process by which annotators can later choose to withdraw their data from the dataset? If so, please detail. No.
+Henghui Ding, Kaining Ying, Chang Liu, Shuting He, Xudong Jiang, Yu-Gang Jiang, Philip HS Torr, and Song Bai. Mosev2: A more challenging dataset for video object segmentation in complex scenes. *arXiv preprint arXiv:2508.05630*, 2025.
 
-<table><tr><td colspan="2">Model Overview</td></tr><tr><td>Name</td><td>SAM 3 (Segment Anything Model 3)</td></tr><tr><td>Version</td><td>1.0</td></tr><tr><td>Date</td><td>2025</td></tr><tr><td>Organization</td><td>Meta SAM Team</td></tr><tr><td>Mode type</td><td>Promptable segmentation model</td></tr><tr><td>Architecture</td><td>See Section 3</td></tr><tr><td>Repository</td><td>https://github.com/facebookresearch/sam3</td></tr><tr><td>License</td><td>SAM license (detailed in the SAM 3 repository)</td></tr><tr><td colspan="2">Intended Use</td></tr><tr><td>Primary intended users</td><td>SAM 3 was designed as a model for promtable concept segmentation (PCS) and promptable visual segmentation in images and videos. The model was primarily developed for research use cases. SAM 3 is released under the license detailed in the SAM 3 repository.</td></tr><tr><td>Out-of-scope use cases</td><td>SAM 3 does not support complex text queries or queries including referring expressions. See license for restrictions.</td></tr><tr><td>Caveats and recommendations</td><td>SAM 3 generally performs well in zero-shot settings, but will benefit from fine-tuning for niche domains. In video, the cost of inference scales linearly with the number of objects being tracked. See §B for detailed discussion around limitations.</td></tr><tr><td colspan="2">Relevant Factors</td></tr><tr><td>Groups</td><td>SAM 3 was developed for open world vocabulary. See §B for limitations on text prompts.</td></tr><tr><td>Instrumentation and environment</td><td>SAM 3 was trained on a diverse set of media pools that vary in instrumentation (e.g. medical instruments, underwater imagery, camera traps) and settings (e.g everyday scenes, driving, robotics, wildlife).</td></tr><tr><td colspan="2">Metrics</td></tr><tr><td></td><td>We evaluate the performance of SAM 3 using metrics tailored to the specific task. For image tasks, we use the following metrics:PCS in Images with Text: cgF1, IL MCC, pmF1, AP. See §E.3 for details.PCS in Images with Exemplars: cgF1, AP. See §E.3 for details.Instance Segmentation, Box Detection, Few Shot Box Detection: cgF1, APSemantic and Interactive Instance Segmentation (SAM 1 task): mIoUCounting: MAE, AccuracyFor video tasks, we use the following metrics:PCS in Videos: cgF1, pHOTA, mAP. See §F.5 for details.VOS: J&amp;F, GPromptable video segmentation (SAM 2 task): offline average J&amp;F, online average J&amp;F</td></tr><tr><td colspan="2">Evaluation Data</td></tr><tr><td>Data sources</td><td>For promptable concept segmentation, SAM 3 is evaluated using the SA-Co benchmark which is composed of:SA-Co/GoldSA-Co/BronzeSA-Co/VEvalSA-Co/SilverSA-Co/BioEach of these subsets is composed of a series of data sources, see §E.2 for details. The SA-Co benchmark annotations are released publicly at https://github.com/facebookresearch/sam3</td></tr><tr><td colspan="2">Training Data</td></tr><tr><td>Data source</td><td>SAM 3 is trained using the following datasets:SA-Co/HQSA-Co/SYNSA-Co/VIDEO-SA-Co/VIDEO-EXTSA-Co/EXTSA-Co/VIDEOSA-Co/VIDEO-SA-Co/VIDEO-EXT are composed of multiple data sources, see Table 26 in §E.1 for the list of data sources for subset. See Table 18 in §C.4.1 for details as to which datasets are used during which training stages.</td></tr><tr><td colspan="2">Ethical Considerations</td></tr><tr><td>Data Cost and impact of compute</td><td>See §I.1 for data annotation cardThe released SAM 3 was trained on 172k A100 GPU hours and 86k H200 GPU hours. This corresponds to an estimated 142k-176k kWh and emissions between 65.3 and 77.6 metric tons of CO2e (Patterson et al., 2021; Lacoste et al., 2019). The emissions from training the released SAM 3 model are equivalent to 166k miles driven by an average gasoline-powered passenger vehicle (Agency, 2022).</td></tr><tr><td>Risks and harms</td><td>The behavior of SAM 3 is undefined for opinionated or subjective queries (e.g. magnificent painting) and should not be used to make subjective judgments about objects or people. Users should evaluate the safety of SAM 3 tailored to their specific use case.</td></tr><tr><td>Use cases</td><td>We implore users to use their best judgment.</td></tr></table>
+Kexin Ding, Mu Zhou, He Wang, Olivier Gevaert, Dimitris Metaxas, and Shaoting Zhang. A large-scale synthetic pathological dataset for deep learning-enabled segmentation of breast cancer. *Scientific Data*, 10 (1): 231, 2023.
 
-Table 45 Model card for SAM 3 following the structure in (Mitchell et al., 2019)
+Shuangrui Ding, Rui Qian, Xiaoyi Dong, Pan Zhang, Yuhang Zang, Yuhang Cao, Yuwei Guo, Dahua Lin, and Jiaqi Wang. Sam2long: Enhancing sam 2 for long video segmentation with a training-free memory tree. *arXiv preprint arXiv:2410.16268*, 2024.
 
-## References
+Zheng Ding, Jieke Wang, and Zhuowen Tu. Open-vocabulary universal image segmentation with maskclip. *arXiv preprint arXiv:2208.08984*, 2022.
 
-United States Environmental Protection Agency. Greenhouse gas equivalencies calculator, 2022. URL https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator.
+Zi-Yi Dou, Aishwarya Kamath, Zhe Gan, Pengchuan Zhang, Jianfeng Wang, Linjie Li, Zicheng Liu, Ce Liu, Yann LeCun, Nanyun Peng, Jianfeng Gao, and Lijuan Wang. Coarse-to-fine vision-language pre-training with fusion in the backbone, 2022. URL <https://arxiv.org/abs/2206.07643>.
 
-Xiang An, Kaicheng Yang, Xiangzi Dai, Ziyong Feng, and Jiankang Deng. Multi-label cluster discrimination for visual representation learning. In European Conference on Computer Vision, pp. 428–444. Springer, 2024.
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models. *arXiv e-prints*, pp. arXiv–2407, 2024.
 
-Ali Athar, Jonathon Luiten, Paul Voigtlaender, Tarasha Khurana, Achal Dave, Bastian Leibe, and Deva Ramanan. Burst: A benchmark for unifying object recognition, segmentation and tracking in video. In Proceedings of the IEEE/CVF winter conference on applications of computer vision, pp. 1674–1683, 2023.
+Christoffer Edlund, Timothy R Jackson, Nabeel Khalid, Nicola Bevan, Timothy Dale, Andreas Dengel, Sheraz Ahmed, Johan Trygg, and Rickard Sjögren. Livecell—a large-scale dataset for label-free live cell segmentation. *Nature methods*, 18 (9): 1038–1045, 2021.
 
-Hexin Bai, Wensheng Cheng, Peng Chu, Juehuan Liu, Kai Zhang, and Haibin Ling. Gmot-40: A benchmark for generic multiple object tracking. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 6719–6728, 2021.
+Christoph Feichtenhofer, Axel Pinz, and Andrew Zisserman. Detect to track and track to detect. In *Proceedings of the IEEE international conference on computer vision*, pp. 3038–3046, 2017.
 
-Kevin Barnard, Elaine Liu, Kristine Walz, Brian Schlining, Nancy Jacobsen Stout, and Lonny Lundsten. DeepSea MOT: A benchmark dataset for multi-object tracking on deep-sea video. arXiv preprint arXiv:2509.03499, 2025. doi: 10.48550/arXiv.2509.03499.
+FFmpeg developers. . <https://ffmpeg.org/>.
 
-Philipp Bergmann, Tim Meinhardt, and Laura Leal-Taixe. Tracking without bells and whistles. In Proceedings of the IEEE/CVF international conference on computer vision, pp. 941–951, 2019.
+Shenghao Fu, Qize Yang, Qijie Mo, Junkai Yan, Xihan Wei, Jingke Meng, Xiaohua Xie, and Wei-Shi Zheng. Llmdet: Learning strong open-vocabulary object detectors under the supervision of large language models. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, 2025.
 
-Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft. Simple online and realtime tracking. In 2016 IEEE international conference on image processing (ICIP), pp. 3464–3468. Ieee, 2016.
+Jevgenij Gamper, Navid Alemi Koohbanani, Ksenija Benes, Ali Khuram, and Nasir Rajpoot. Pannuke: an open pan-cancer histology dataset for nuclei instance segmentation and classification. In *European Congress on Digital Pathology*, pp. 11–19. Springer, 2019.
 
-Lucas Beyer, Andreas Steiner, André Susano Pinto, Alexander Kolesnikov, Xiao Wang, Daniel Salz, Maxim Neumann, Ibrahim Alabdulmohsin, Michael Tschannen, Emanuele Bugliarello, et al. PaliGemma: A versatile 3B VLM for transfer. arXiv preprint arXiv:2407.07726, 2024.
+Jevgenij Gamper, Navid Alemi Koohbanani, Simon Graham, Mostafa Jahanifar, Syed Ali Khurram, Ayesha Azam, Katherine Hewitt, and Nasir Rajpoot. Pannuke dataset extension, insights and baselines. *arXiv preprint arXiv:2003.10778*, 2020.
 
-Alexey Bochkovskiy, Chien-Yao Wang, and Hong-Yuan Mark Liao. Yolov4: Optimal speed and accuracy of object detection, 2020. URL https://arxiv.org/abs/2004.10934.
+Kristen Grauman, Andrew Westbury, Eugene Byrne, Zachary Chavis, Antonino Furnari, Rohit Girdhar, Jackson Hamburger, Hao Jiang, Miao Liu, Xingyu Liu, Miguel Martin, Tushar Nagarajan, Ilija Radosavovic, Santhosh Kumar Ramakrishnan, Fiona Ryan, Jayant Sharma, Michael Wray, Mengmeng Xu, Eric Zhongcong Xu, Chen Zhao, Siddhant Bansal, Dhruv Batra, Vincent Cartillier, Sean Crane, Tien Do, Morrie Doulaty, Akshay Erapalli, Christoph Feichtenhofer, Adriano Fragomeni, Qichen Fu, Christian Fuegen, Abrham Gebreselasie, Cristina Gonzalez, James Hillis, Xuhua Huang, Yifei Huang, Wenqi Jia, Weslie Khoo, Jachym Kolar, Satwik Kottur, Anurag Kumar, Federico Landini, Chao Li, Yanghao Li, Zhenqiang Li, Karttikeya Mangalam, Raghava Modhugu, Jonathan Munro, Tullie Murrell, Takumi Nishiyasu, Will Price, Paola Ruiz Puentes, Merey Ramazanova, Leda Sari, Kiran Somasundaram, Audrey Southerland, Yusuke Sugano, Ruijie Tao, Minh Vo, Yuchen Wang, Xindi Wu, Takuma Yagi, Yunyi Zhu, Pablo Arbelaez, David Crandall, Dima Damen, Giovanni Maria Farinella, Bernard Ghanem, Vamsi Krishna Ithapu, C. V. Jawahar, Hanbyul Joo, Kris Kitani, Haizhou Li, Richard Newcombe, Aude Oliva, Hyun Soo Park, James M. Rehg, Yoichi Sato, Jianbo Shi, Mike Zheng Shou, Antonio Torralba, Lorenzo Torresani, Mingfei Yan, and Jitendra Malik. Ego4d: Around the World in 3,000 Hours of Egocentric Video. In *IEEE/CVF Computer Vision and Pattern Recognition (CVPR)*, 2022.
 
-Daniel Bolya, Chaitanya Ryali, Judy Hoffman, and Christoph Feichtenhofer. Window attention is bugged: How not to interpolate position embeddings. In International Conference on Learning Representations, 2024.
+Xiuye Gu, Tsung-Yi Lin, Weicheng Kuo, and Yin Cui. Open-vocabulary object detection via vision and language knowledge distillation. *arXiv preprint arXiv:2104.13921*, 2021.
 
-Daniel Bolya, Po-Yao Huang, Peize Sun, Jang Hyun Cho, Andrea Madotto, Chen Wei, Tengyu Ma, Jiale Zhi, Jathushan Rajasegaran, Hanoona Rasheed, Junke Wang, Marco Monteiro, Hu Xu, Shiyu Dong, Nikhila Ravi, Daniel Li, Piotr Dollár, and Christoph Feichtenhofer. Perception encoder: The best visual embeddings are not at the output of the network. arXiv:2504.13181, 2025.
+Agrim Gupta, Piotr Dollar, and Ross Girshick. Lvis: A dataset for large vocabulary instance segmentation. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 5356–5364, 2019.
 
-Zhi Cai, Songtao Liu, Guodong Wang, Zeming Li, Zheng Ge, Xiangyu Zhang, and Di Huang. Align-detr: Enhancing end-to-end object detection with aligned loss. In 35th British Machine Vision Conference 2024, BMVC 2024, Glasgow, UK, November 25-28, 2024. BMVA, 2024. URL https://papers.bmvc2024.org/0211.pdf.
+Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are scalable vision learners. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 16000–16009, 2022.
 
-Jinkun Cao, Jiangmiao Pang, Xinshuo Weng, Rawal Khirodkar, and Kris Kitani. Observation-centric sort: Rethinking sort for robust multi-object tracking. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 9686–9696, 2023.
+Byeongho Heo, Song Park, Dongyoon Han, and Sangdoo Yun. Rotary position embedding for vision transformer. *arXiv preprint arXiv:2403.13298*, 2024.
 
-Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Alexander Kirillov, and Sergey Zagoruyko. End-to-end object detection with transformers. In European conference on computer vision, pp. 213–229. Springer, 2020.
+Miran Heo, Sukjun Hwang, Min-Hung Chen, Yu-Chiang Frank Wang, Albert Gu, Seon Joo Kim, and Ryo Hachiuma. Autoregressive universal video segmentation model. *arXiv preprint arXiv:2508.19242*, 2025.
 
-Qiang Chen, Xiangbo Su, Xinyu Zhang, Jian Wang, Jiahui Chen, Yunpeng Shen, Chuchu Han, Ziliang Chen, Weixiang Xu, Fanrong Li, et al. Lw-detr: A transformer replacement to yolo for real-time detection. arXiv preprint arXiv:2406.03459, 2024a.
+Lingyi Hong, Zhongying Liu, Wenchao Chen, Chenzhi Tan, Yuang Feng, Xinyu Zhou, Pinxue Guo, Jinglun Li, Zhaoyu Chen, Shuyong Gao, et al. Lvos: A benchmark for large-scale long-term video object segmentation. *arXiv preprint arXiv:2404.19326*, 2024.
 
-Yi-Chia Chen, Wei-Hua Li, Cheng Sun, Yu-Chiang Frank Wang, and Chu-Song Chen. Sam4mllm: Enhance multi-modal large language model for referring expression segmentation. In European Conference on Computer Vision, pp. 323–340. Springer, 2024b.
+Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. . . .
 
-Yuming Chen, Jiangyan Feng, Haodong Zhang, Lijun Gong, Feng Zhu, Rui Zhao, Qibin Hou, Ming-Ming Cheng, and Yibing Song. Re-aligning language to visual objects with an agentic workflow. In International Conference on Learning Representations, 2025.
+Grant Van Horn, Oisin Mac Aodha, Yang Song, Alexander Shepard, Hartwig Adam, Pietro Perona, and Serge J. Belongie. The inaturalist challenge 2017 dataset. *CoRR*, abs/1707.06642, 2017. URL <http://arxiv.org/abs/1707.06642>.
 
-Bowen Cheng, Alexander G. Schwing, and Alexander Kirillov. Per-pixel classification is not all you need for semantic segmentation. In NeurIPS, 2021.
+Zhengdong Hu, Yifan Sun, Jingdong Wang, and Yi Yang. : Divide the attention layers and conquer. In *Advances in Neural Information Processing Systems*, 2023.
 
-Jang Hyun Cho, Andrea Madotto, Effrosyni Mavroudi, Triantafyllos Afouras, Tushar Nagarajan, Muhammad Maaz, Yale Song, Tengyu Ma, Shuming Hu, Hanoona Rasheed, Peize Sun, Po-Yao Huang, Daniel Bolya, Suyog Jain, Miguel Martin, Huiyu Wang, Nikhila Ravi, Shashank Jain, Temmy Stark, Shane Moon, Babak Damavandi, Vivian Lee, Andrew Westbury, Salman Khan, Philipp Krähenbühl, Piotr Dollár, Lorenzo Torresani, Kristen Grauman, and Christoph Feichtenhofer. Perceptionlm: Open-access data and models for detailed visual understanding. arXiv:2504.13180, 2025.
+Jiaqi Huang, Zunnan Xu, Ting Liu, Yong Liu, Haonan Han, Kehong Yuan, and Xiu Li. Densely connected parameter-efficient tuning for referring image segmentation. In *Proceedings of the AAAI Conference on Artificial Intelligence*, pp. 3653–3661, 2025.
 
-Kevin Clark, Minh-Thang Luong, Quoc V Le, and Christopher D Manning. ELECTRA: Pre-training text encoders as discriminators rather than generators. In ICLR, 2020.
+Ding Jia, Yuhui Yuan, Haodi He, Xiaopei Wu, Haojun Yu, Weihong Lin, Lei Sun, Chao Zhang, and Han Hu. Detrs with hybrid matching. *arXiv preprint arXiv:2207.13080*, 2022.
 
-Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. arXiv preprint arXiv:2507.06261, 2025.
+Menglin Jia, Mengyun Shi, Mikhail Sirotenko, Yin Cui, Claire Cardie, Bharath Hariharan, Hartwig Adam, and Serge J. Belongie. Fashionpedia: Ontology, segmentation, and an attribute localization dataset. *CoRR*, abs/2004.12276, 2020. URL <https://arxiv.org/abs/2004.12276>.
 
-Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe Franke, Stefan Roth, and Bernt Schiele. The cityscapes dataset for semantic urban scene understanding. In Proc. of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016.
+Junjie Jiang, Zelin Wang, Manqi Zhao, Yin Li, and DongSheng Jiang. Sam2mot: A novel paradigm of multi-object tracking by segmentation. *arXiv preprint arXiv:2504.04519*, 2025.
 
-Achal Dave, Piotr Dollár, Deva Ramanan, Alexander Kirillov, and Ross Girshick. Evaluating large-vocabulary object detectors: The devil is in the details, 2022. URL https://arxiv.org/abs/2102.01066.
+Qing Jiang, Feng Li, Zhaoyang Zeng, Tianhe Ren, Shilong Liu, and Lei Zhang. T-rex2: Towards generic object detection via text-visual prompt synergy. In *European Conference on Computer Vision*, pp. 38–57. Springer, 2024.
 
-Matt Deitke, Christopher Clark, Sangho Lee, Rohun Tripathi, Yue Yang, Jae Sung Park, Mohammadreza Salehi, Niklas Muennighoff, Kyle Lo, Luca Soldaini, et al. Molmo and pixmo: Open weights and open data for state-of-the-art vision-language models. In Proceedings of the Computer Vision and Pattern Recognition Conference, pp. 91–104, 2025.
+Arne Hoffhues Jonathon Luiten. Trackeval. <https://github.com/JonathonLuiten/TrackEval>, 2020.
 
-Henghui Ding, Kaining Ying, Chang Liu, Shuting He, Xudong Jiang, Yu-Gang Jiang, Philip HS Torr, and Song Bai. Mosev2: A more challenging dataset for video object segmentation in complex scenes. arXiv preprint arXiv:2508.05630, 2025.
+Aishwarya Kamath, Mannat Singh, Yann LeCun, Gabriel Synnaeve, Ishan Misra, and Nicolas Carion. Mdetr-modulated detection for end-to-end multi-modal understanding. In *Proceedings of the IEEE/CVF international conference on computer vision*, pp. 1780–1790, 2021.
 
-Kexin Ding, Mu Zhou, He Wang, Olivier Gevaert, Dimitris Metaxas, and Shaoting Zhang. A large-scale synthetic pathological dataset for deep learning-enabled segmentation of breast cancer. Scientific Data, 10(1):231, 2023.
+Seil Kang, Jinyeong Kim, Junhyeok Kim, and Seong Jae Hwang. Your large vision-language model only needs a few attention heads for visual grounding. In *Proceedings of the Computer Vision and Pattern Recognition Conference*, pp. 9339–9350, 2025.
 
-Shuangrui Ding, Rui Qian, Xiaoyi Dong, Pan Zhang, Yuhang Zang, Yuhang Cao, Yuwei Guo, Dahua Lin, and Jiaqi Wang. Sam2long: Enhancing sam 2 for long video segmentation with a training-free memory tree. arXiv preprint arXiv:2410.16268, 2024.
+Kakani Katija, Eric C. Orenstein, Brian Schlining, Lonny Lundsten, Kevin Barnard, Giovanna Sainz, Oceane Boulais, Benjamin G. Woodward, and Katy Croff Bell. Fathomnet: A global underwater image training set for enabling artificial intelligence in the ocean. *CoRR*, abs/2109.14646, 2021. URL <https://arxiv.org/abs/2109.14646>.
 
-Zheng Ding, Jieke Wang, and Zhuowen Tu. Open-vocabulary universal image segmentation with maskclip. arXiv preprint arXiv:2208.08984, 2022.
+Sahar Kazemzadeh, Vicente Ordonez, Mark Matten, and Tamara Berg. Referitgame: Referring to objects in photographs of natural scenes. In *Proceedings of the 2014 conference on empirical methods in natural language processing (EMNLP)*, pp. 787–798, 2014.
 
-Zi-Yi Dou, Aishwarya Kamath, Zhe Gan, Pengchuan Zhang, Jianfeng Wang, Linjie Li, Zicheng Liu, Ce Liu, Yann LeCun, Nanyun Peng, Jianfeng Gao, and Lijuan Wang. Coarse-to-fine vision-language pre-training with fusion in the backbone, 2022. URL https://arxiv.org/abs/2206.07643.
+Lei Ke, Henghui Ding, Martin Danelljan, Yu-Wing Tai, Chi-Keung Tang, and Fisher Yu. Video mask transfiner for high-quality video instance segmentation. In *European Conference on Computer Vision*, pp. 731–747. Springer, 2022.
 
-Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models. arXiv e-prints, pp. arXiv–2407, 2024.
+Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, Peter David Fagan, Joey Hejna, Masha Itkina, Marion Lepert, Yecheng Jason Ma, Patrick Tree Miller, Jimmy Wu, Suneel Belkhale, Shivin Dass, Huy Ha, Arhan Jain, Abraham Lee, Youngwoon Lee, Marius Memmel, Sungjae Park, Ilija Radosavovic, Kaiyuan Wang, Albert Zhan, Kevin Black, Cheng Chi, Kyle Beltran Hatch, Shan Lin, Jingpei Lu, Jean Mercat, Abdul Rehman, Pannag R Sanketi, Archit Sharma, Cody Simpson, Quan Vuong, Homer Rich Walke, Blake Wulfe, Ted Xiao, Jonathan Heewon Yang, Arefeh Yavary, Tony Z. Zhao, Christopher Agia, Rohan Baijal, Mateo Guaman Castro, Daphne Chen, Qiuyu Chen, Trinity Chung, Jaimyn Drake, Ethan Paul Foster, Jensen Gao, Vitor Guizilini, David Antonio Herrera, Minho Heo, Kyle Hsu, Jiaheng Hu, Muhammad Zubair Irshad, Donovon Jackson, Charlotte Le, Yunshuang Li, Kevin Lin, Roy Lin, Zehan Ma, Abhiram Maddukuri, Suvir Mirchandani, Daniel Morton, Tony Nguyen, Abigail O’Neill, Rosario Scalise, Derick Seale, Victor Son, Stephen Tian, Emi Tran, Andrew E. Wang, Yilin Wu, Annie Xie, Jingyun Yang, Patrick Yin, Yunchu Zhang, Osbert Bastani, Glen Berseth, Jeannette Bohg, Ken Goldberg, Abhinav Gupta, Abhishek Gupta, Dinesh Jayaraman, Joseph J Lim, Jitendra Malik, Roberto Martín-Martín, Subramanian Ramamoorthy, Dorsa Sadigh, Shuran Song, Jiajun Wu, Michael C. Yip, Yuke Zhu, Thomas Kollar, Sergey Levine, and Chelsea Finn. Droid: A large-scale in-the-wild robot manipulation dataset. .
 
-Christoffer Edlund, Timothy R Jackson, Nabeel Khalid, Nicola Bevan, Timothy Dale, Andreas Dengel, Sheraz Ahmed, Johan Trygg, and Rickard Sjögren. Livecell—a large-scale dataset for label-free live cell segmentation. Nature methods, 18(9):1038–1045, 2021.
+Rawal Khirodkar, Timur Bagautdinov, Julieta Martinez, Su Zhaoen, Austin James, Peter Selednik, Stuart Anderson, and Shunsuke Saito. Sapiens: Foundation for human vision models, 2024. URL <https://arxiv.org/abs/2408.12569>.
 
-Christoph Feichtenhofer, Axel Pinz, and Andrew Zisserman. Detect to track and track to detect. In Proceedings of the IEEE international conference on computer vision, pp. 3038–3046, 2017.
+Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al. Segment anything. In *Proceedings of the IEEE/CVF international conference on computer vision*, pp. 4015–4026, 2023.
 
-FFmpeg developers. FFmpeg. https://ffmpeg.org/.
+Ranjay Krishna, Yuke Zhu, Oliver Groth, Justin Johnson, Kenji Hata, Joshua Kravitz, Stephanie Chen, Yannis Kalantidis, Li-Jia Li, David A Shamma, et al. Visual genome: Connecting language and vision using crowdsourced dense image annotations. *International journal of computer vision*, 123 (1): 32–73, 2017.
 
-Shenghao Fu, Qize Yang, Qijie Mo, Junkai Yan, Xihan Wei, Jingke Meng, Xiaohua Xie, and Wei-Shi Zheng. Llmdet: Learning strong open-vocabulary object detectors under the supervision of large language models. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2025.
+Alina Kuznetsova, Hassan Rom, Neil Alldrin, Jasper Uijlings, Ivan Krasin, Jordi Pont-Tuset, Shahab Kamali, Stefan Popov, Matteo Malloci, Alexander Kolesnikov, et al. The open images dataset v4: Unified image classification, object detection, and visual relationship detection at scale. *International journal of computer vision*, 128 (7): 1956–1981, 2020.
 
-Jevgenij Gamper, Navid Alemi Koohbanani, Ksenija Benes, Ali Khuram, and Nasir Rajpoot. Pannuke: an open pan-cancer histology dataset for nuclei instance segmentation and classification. In European Congress on Digital Pathology, pp. 11–19. Springer, 2019.
+Alexandre Lacoste, Alexandra Luccioni, Victor Schmidt, and Thomas Dandres. Quantifying the carbon emissions of machine learning. *arXiv preprint arXiv:1910.09700*, 2019.
 
-Jevgenij Gamper, Navid Alemi Koohbanani, Simon Graham, Mostafa Jahanifar, Syed Ali Khurram, Ayesha Azam, Katherine Hewitt, and Nasir Rajpoot. Pannuke dataset extension, insights and baselines. arXiv preprint arXiv:2003.10778, 2020.
+Xin Lai, Zhuotao Tian, Yukang Chen, Yanwei Li, Yuhui Yuan, Shu Liu, and Jiaya Jia. Lisa: Reasoning segmentation via large language model. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 9579–9589, 2024.
 
-Kristen Grauman, Andrew Westbury, Eugene Byrne, Zachary Chavis, Antonino Furnari, Rohit Girdhar, Jackson Hamburger, Hao Jiang, Miao Liu, Xingyu Liu, Miguel Martin, Tushar Nagarajan, Ilija Radosavovic, Santhosh Kumar Ramakrishnan, Fiona Ryan, Jayant Sharma, Michael Wray, Mengmeng Xu, Eric Zhongcong Xu, Chen Zhao, Siddhant Bansal, Dhruv Batra, Vincent Cartillier, Sean Crane, Tien Do, Morrie Doulaty, Akshay Erapalli, Christoph Feichtenhofer, Adriano Fragomeni, Qichen Fu, Christian Fuegen, Abraham Gebreselasie, Cristina Gonzalez, James Hillis, Xuhua Huang, Yifei Huang, Wenqi Jia, Weslie Khoo, Jachym Kolar, Satwik Kottur, Anurag Kumar, Federico Landini, Chao Li, Yanghao Li, Zhenqiang Li, Karttikeya Mangalam, Raghava Modhugu, Jonathan Munro, Tullie Murrell, Takumi Nishiyasu, Will Price, Paola Ruiz Puentes, Merey Ramazanova, Leda Sari, Kiran Somasundaram, Audrey Southerland, Yusuke Sugano, Ruijie Tao, Minh Vo, Yuchen Wang, Xindi Wu, Takuma Yagi, Yunyi Zhu, Pablo Arbelaez, David Crandall, Dima Damen, Giovanni Maria Farinella, Bernard Ghanem, Vamsi Krishna Ithapu, C. V. Jawahar, Hanbyul Joo, Kris Kitani, Haizhou Li, Richard Newcombe, Aude Oliva, Hyun Soo Park, James M. Rehg, Yoichi Sato, Jianbo Shi, Mike Zheng Shou, Antonio Torralba, Lorenzo Torresani, Mingfei Yan, and Jitendra Malik. Ego4d: Around the World in 3,000 Hours of Egocentric Video. In IEEE/CVF Computer Vision and Pattern Recognition (CVPR), 2022.
+Hoang-An Le, Partha Das, Thomas Mensink, Sezer Karaoglu, and Theo Gevers. . In *Proceedings of the IEEE/CVF Winter Conference of Applications on Computer Vision (WACV)*, 2021.
 
-Xiuye Gu, Tsung-Yi Lin, Weicheng Kuo, and Yin Cui. Open-vocabulary object detection via vision and language knowledge distillation. arXiv preprint arXiv:2104.13921, 2021.
+Chunyuan Li, Haotian Liu, Liunian Li, Pengchuan Zhang, Jyoti Aneja, Jianwei Yang, Ping Jin, Houdong Hu, Zicheng Liu, Yong Jae Lee, et al. Elevater: A benchmark and toolkit for evaluating language-augmented visual models. *Advances in Neural Information Processing Systems*, 35: 9287–9301, 2022.
 
-Agrim Gupta, Piotr Dollar, and Ross Girshick. Lvis: A dataset for large vocabulary instance segmentation. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 5356–5364, 2019.
+Feng Li, Qing Jiang, Hao Zhang, Tianhe Ren, Shilong Liu, Xueyan Zou, Hu-Sheng Xu, Hongyang Li, Chun yue Li, Jianwei Yang, Lei Zhang, and Jianfeng Gao. Visual in-context prompting. *2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 12861–12871, 2023. URL <https://api.semanticscholar.org/CorpusID:265351501>.
 
-Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked autoencoders are scalable vision learners. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 16000–16009, 2022.
+Jiachen Li, Qing Xie, Renshu Gu, Jinyu Xu, Yongjian Liu, and Xiaohan Yu. Lgd: Leveraging generative descriptions for zero-shot referring image segmentation. *arXiv preprint arXiv:2504.14467*, 2025.
 
-Byeongho Heo, Song Park, Dongyoon Han, and Sangdoo Yun. Rotary position embedding for vision transformer. arXiv preprint arXiv:2403.13298, 2024.
+Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. Blip-2: Bootstrapping language-image pre-training with frozen image encoders and large language models, 2023. URL <https://arxiv.org/abs/2301.12597>.
 
-Miran Heo, Sukjun Hwang, Min-Hung Chen, Yu-Chiang Frank Wang, Albert Gu, Seon Joo Kim, and Ryo Hachiuma. Autoregressive universal video segmentation model. arXiv preprint arXiv:2508.19242, 2025.
+Liunian Li, Zi-Yi Dou, Nanyun Peng, and Kai-Wei Chang. Desco: Learning object recognition with rich language descriptions. *Advances in Neural Information Processing Systems*, 36: 37511–37526, 2023.
 
-Lingyi Hong, Zhongying Liu, Wenchao Chen, Chenzhi Tan, Yuang Feng, Xinyu Zhou, Pinxue Guo, Jinglun Li, Zhaoyu Chen, Shuyong Gao, et al. Lvos: A benchmark for large-scale long-term video object segmentation. arXiv preprint arXiv:2404.19326, 2024.
+Liunian Harold Li, Pengchuan Zhang, Haotian Zhang, Jianwei Yang, Chunyuan Li, Yiwu Zhong, Lijuan Wang, Lu Yuan, Lei Zhang, Jenq-Neng Hwang, et al. Grounded language-image pre-training. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 10965–10975, 2022.
 
-Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. spaCy: Industrial-strength Natural Language Processing in Python. 2020. doi: 10.5281/zenodo.1212303.
+Siyuan Li, Martin Danelljan, Henghui Ding, Thomas E Huang, and Fisher Yu. Tracking every thing in the wild. In *European Conference on Computer Vision*, 2022.
 
-Grant Van Horn, Oisin Mac Aodha, Yang Song, Alexander Shepard, Hartwig Adam, Pietro Perona, and Serge J. Belongie. The inaturalist challenge 2017 dataset. CoRR, abs/1707.06642, 2017. URL http://arxiv.org/abs/1707.06642.
+Yanghao Li, Hanzi Mao, Ross Girshick, and Kaiming He. Exploring plain vision transformer backbones for object detection. In *European Conference on Computer Vision*, pp. 280–296. Springer, 2022.
 
-Zhengdong Hu, Yifan Sun, Jingdong Wang, and Yi Yang. DAC-DETR: Divide the attention layers and conquer. In Advances in Neural Information Processing Systems, 2023.
+Feng Liang, Bichen Wu, Xiaoliang Dai, Kunpeng Li, Yinan Zhao, Hang Zhang, Peizhao Zhang, Peter Vajda, and Diana Marculescu. Open-vocabulary semantic segmentation with mask-adapted clip. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 7061–7070, 2023.
 
-Jiaqi Huang, Zunnan Xu, Ting Liu, Yong Liu, Haonan Han, Kehong Yuan, and Xiu Li. Densely connected parameter-efficient tuning for referring image segmentation. In Proceedings of the AAAI Conference on Artificial Intelligence, pp. 3653–3661, 2025.
+LILA BC. camera traps. URL <https://lila.science/datasets/wcscameratraps>.
 
-Ding Jia, Yuhui Yuan, Haodi He, Xiaopei Wu, Haojun Yu, Weihong Lin, Lei Sun, Chao Zhang, and Han Hu. Detrs with hybrid matching. arXiv preprint arXiv:2207.13080, 2022.
+Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence Zitnick. Microsoft coco: Common objects in context. In *European conference on computer vision*, pp. 740–755. Springer, 2014.
 
-Menglin Jia, Mengyun Shi, Mikhail Sirotenko, Yin Cui, Claire Cardie, Bharath Hariharan, Hartwig Adam, and Serge J. Belongie. Fashionpedia: Ontology, segmentation, and an attribute localization dataset. CoRR, abs/2004.12276, 2020. URL https://arxiv.org/abs/2004.12276.
+Yutong Lin, Yuhui Yuan, Zheng Zhang, Chen Li, Nanning Zheng, and Han Hu. Detr doesn’t need multi-scale or locality design. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pp. 6545–6554, 2023.
 
-Junjie Jiang, Zelin Wang, Manqi Zhao, Yin Li, and DongSheng Jiang. Sam2mot: A novel paradigm of multi-object tracking by segmentation. arXiv preprint arXiv:2504.04519, 2025.
+Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chun yue Li, Jianwei Yang, Hang Su, Jun-Juan Zhu, and Lei Zhang. Grounding dino: Marrying dino with grounded pre-training for open-set object detection. In *European Conference on Computer Vision*, 2023. URL <https://api.semanticscholar.org/CorpusID:257427307>.
 
-Qing Jiang, Feng Li, Zhaoyang Zeng, Tianhe Ren, Shilong Liu, and Lei Zhang. T-rex2: Towards generic object detection via text-visual prompt synergy. In European Conference on Computer Vision, pp. 38–57. Springer, 2024.
+Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Qing Jiang, Chunyuan Li, Jianwei Yang, Hang Su, et al. Grounding dino: Marrying dino with grounded pre-training for open-set object detection. In *European conference on computer vision*, pp. 38–55. Springer, 2024.
 
-Arne Hoffhues Jonathon Luiten. Trackeval. https://github.com/JonathonLuiten/TrackEval, 2020.
+Ting Liu and Siyuan Li. Hybrid global-local representation with augmented spatial guidance for zero-shot referring image segmentation. In *Proceedings of the Computer Vision and Pattern Recognition Conference*, pp. 29634–29643, 2025.
 
-Aishwarya Kamath, Mannat Singh, Yann LeCun, Gabriel Synnaeve, Ishan Misra, and Nicolas Carion. Mdetr-modulated detection for end-to-end multi-modal understanding. In Proceedings of the IEEE/CVF international conference on computer vision, pp. 1780–1790, 2021.
+Yong Liu, Cairong Zhang, Yitong Wang, Jiahao Wang, Yujiu Yang, and Yansong Tang. Universal segmentation at arbitrary granularity with language instruction. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 3459–3469, 2024.
 
-Seil Kang, Jinyeong Kim, Junhyeok Kim, and Seong Jae Hwang. Your large vision-language model only needs a few attention heads for visual grounding. In Proceedings of the Computer Vision and Pattern Recognition Conference, pp. 9339–9350, 2025.
+Yuqi Liu, Bohao Peng, Zhisheng Zhong, Zihao Yue, Fanbin Lu, Bei Yu, and Jiaya Jia. Seg-zero: Reasoning-chain guided segmentation via cognitive reinforcement. *arXiv preprint arXiv:2503.06520*, 2025.
 
-Kakani Katija, Eric C. Orenstein, Brian Schlining, Lonny Lundsten, Kevin Barnard, Giovanna Sainz, Oceane Boulais, Benjamin G. Woodward, and Katy Croff Bell. Fathomnet: A global underwater image training set for enabling artificial intelligence in the ocean. CoRR, abs/2109.14646, 2021. URL https://arxiv.org/abs/2109.14646.
+Shangbang Long, Siyang Qin, Dmitry Panteleev, Alessandro Bissacco, Yasuhisa Fujii, and Michalis Raptis. Towards end-to-end unified scene text detection and layout analysis. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, 2022.
 
-Sahar Kazemzadeh, Vicente Ordonez, Mark Matten, and Tamara Berg. Referitgame: Referring to objects in photographs of natural scenes. In Proceedings of the 2014 conference on empirical methods in natural language processing (EMNLP), pp. 787–798, 2014.
+Shangbang Long, Siyang Qin, Dmitry Panteleev, Alessandro Bissacco, Yasuhisa Fujii, and Michalis Raptis. Icdar 2023 competition on hierarchical text detection and recognition. *arXiv preprint arXiv:2305.09750*, 2023.
 
-Lei Ke, Henghui Ding, Martin Danelljan, Yu-Wing Tai, Chi-Keung Tang, and Fisher Yu. Video mask transfiner for high-quality video instance segmentation. In European Conference on Computer Vision, pp. 731–747. Springer, 2022.
+Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. *ICLR*, 2019.
 
-Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, Peter David Fagan, Joey Hejna, Masha Itkina, Marion Lepert, Yecheng Jason Ma, Patrick Tree Miller, Jimmy Wu, Suneel Belkhale, Shivin Dass, Huy Ha, Arhan Jain, Abraham Lee, Youngwoon Lee, Marius Memmel, Sungjae Park, Ilija Radosavovic, Kaiyuan Wang, Albert Zhan, Kevin Black, Cheng Chi, Kyle Beltran Hatch, Shan Lin, Jingpei Lu, Jean Mercat, Abdul Rehman, Pannag R Sanketi, Archit Sharma, Cody Simpson, Quan Vuong, Homer Rich Walke, Blake Wulfe, Ted Xiao, Jonathan Heewon Yang, Arefeh Yavary, Tony Z. Zhao, Christopher Agia, Rohan Baijal, Mateo Guaman Castro, Daphne Chen, Qiuyu Chen, Trinity Chung, Jaimyn Drake, Ethan Paul Foster, Jensen Gao, Vitor Guizilini, David Antonio Herrera, Minho Heo, Kyle Hsu, Jiaheng Hu, Muhammad Zubair Irshad, Donovon Jackson, Charlotte Le, Yunshuang Li, Kevin Lin, Roy Lin, Zehan Ma, Abhiram Maddukuri, Suvir Mirchandani, Daniel Morton, Tony Nguyen, Abigail O'Neill, Rosario Scalise, Derick Seale, Victor Son, Stephen Tian, Emi Tran, Andrew E. Wang, Yilin Wu, Annie Xie, Jingyun Yang, Patrick Yin, Yunchu Zhang, Osbert Bastani, Glen Berseth, Jeannette Bohg, Ken Goldberg, Abhinav Gupta, Abhishek Gupta, Dinesh Jayaraman, Joseph J Lim, Jitendra Malik, Roberto Martín-Martín, Subramanian Ramamoorthy, Dorsa Sadigh, Shuran Song, Jiajun Wu, Michael C. Yip, Yuke Zhu, Thomas Kollar, Sergey Levine, and Chelsea Finn. Droid: A large-scale in-the-wild robot manipulation dataset. 2024.
+Yi Lu, Jiawang Cao, Yongliang Wu, Bozheng Li, Licheng Tang, Yangguang Ji, Chong Wu, Jay Wu, and Wenbo Zhu. Rsvp: Reasoning segmentation via visual prompting and multi-modal chain-of-thought. *arXiv preprint arXiv:2506.04277*, 2025.
 
-Rawal Khirodkar, Timur Bagautdinov, Julieta Martinez, Su Zhaoen, Austin James, Peter Selednik, Stuart Anderson, and Shunsuke Saito. Sapiens: Foundation for human vision models, 2024. URL https://arxiv.org/abs/2408.12569.
+Jonathon Luiten, Aljosa Osep, Patrick Dendorfer, Philip Torr, Andreas Geiger, Laura Leal-Taixé, and Bastian Leibe. Hota: A higher order metric for evaluating multi-object tracking. *International Journal of Computer Vision*, pp. 548–578, 2021.
 
-Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al. Segment anything. In Proceedings of the IEEE/CVF international conference on computer vision, pp. 4015–4026, 2023.
+Jun Ma, Zongxin Yang, Sumin Kim, Bihui Chen, Mohammed Baharoon, Adibvafa Fallahpour, Reza Asakereh, Hongwei Lyu, and Bo Wang. Medsam2: Segment anything in 3d medical images and videos. *arXiv preprint arXiv:2504.03600*, 2025.
 
-Ranjay Krishna, Yuke Zhu, Oliver Groth, Justin Johnson, Kenji Hata, Joshua Kravitz, Stephanie Chen, Yannis Kalantidis, Li-Jia Li, David A Shamma, et al. Visual genome: Connecting language and vision using crowdsourced dense image annotations. International journal of computer vision, 123(1):32–73, 2017.
+Junhua Mao, Jonathan Huang, Alexander Toshev, Oana Camburu, Alan L Yuille, and Kevin Murphy. Generation and comprehension of unambiguous object descriptions. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pp. 11–20, 2016.
 
-Alina Kuznetsova, Hassan Rom, Neil Alldrin, Jasper Uijlings, Ivan Krasin, Jordi Pont-Tuset, Shahab Kamali, Stefan Popov, Matteo Malloci, Alexander Kolesnikov, et al. The open images dataset v4: Unified image classification, object detection, and visual relationship detection at scale. International journal of computer vision, 128(7):1956–1981, 2020.
+Xiaofeng Mao, Yuefeng Chen, Yao Zhu, Da Chen, Hang Su, Rong Zhang, and Hui Xue. Coco-o: A benchmark for object detectors under natural distribution shifts, 2023. URL <https://arxiv.org/abs/2307.12730>.
 
-Alexandre Lacoste, Alexandra Luccioni, Victor Schmidt, and Thomas Dandres. Quantifying the carbon emissions of machine learning. arXiv preprint arXiv:1910.09700, 2019.
+Tim Meinhardt, Alexander Kirillov, Laura Leal-Taixe, and Christoph Feichtenhofer. Trackformer: Multi-object tracking with transformers. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 8844–8854, 2022.
 
-Xin Lai, Zhuotao Tian, Yukang Chen, Yanwei Li, Yuhui Yuan, Shu Liu, and Jiaya Jia. Lisa: Reasoning segmentation via large language model. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 9579–9589, 2024.
+Matthias Minderer, Alexey Gritsenko, Austin Stone, Maxim Neumann, Dirk Weissenborn, Alexey Dosovitskiy, Aravindh Mahendran, Anurag Arnab, Mostafa Dehghani, Zhuoran Shen, et al. Simple open-vocabulary object detection. In *European conference on computer vision*, pp. 728–755. Springer, 2022.
 
-Hoang-An Le, Partha Das, Thomas Mensink, Sezer Karaoglu, and Theo Gevers. EDEN: Multimodal Synthetic Dataset of Enclosed garDEN Scenes. In Proceedings of the IEEE/CVF Winter Conference of Applications on Computer Vision (WACV), 2021.
+Matthias Minderer, Alexey Gritsenko, and Neil Houlsby. Scaling open-vocabulary object detection, 2024. URL <https://arxiv.org/abs/2306.09683>.
 
-Chunyuan Li, Haotian Liu, Liunian Li, Pengchuan Zhang, Jyoti Aneja, Jianwei Yang, Ping Jin, Houdong Hu, Zicheng Liu, Yong Jae Lee, et al. Elevater: A benchmark and toolkit for evaluating language-augmented visual models. Advances in Neural Information Processing Systems, 35:9287–9301, 2022a.
+Chaitanya Mitash, Fan Wang, Shiyang Lu, Vikedo Terhuja, Tyler Garaas, Felipe Polido, and Manikantan Nambi. Armbench: An object-centric benchmark dataset for robotic manipulation. *arXiv preprint arXiv:2303.16382*, 2023.
 
-Feng Li, Qing Jiang, Hao Zhang, Tianhe Ren, Shilong Liu, Xueyan Zou, Hu-Sheng Xu, Hongyang Li, Chun yue Li, Jianwei Yang, Lei Zhang, and Jianfeng Gao. Visual in-context prompting. 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 12861–12871, 2023a. URL https://api.semanticscholar.org/CorpusID:265351501.
+Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru. Model cards for model reporting. In *Proceedings of the conference on fairness, accountability, and transparency*, pp. 220–229, 2019.
 
-Jiachen Li, Qing Xie, Renshu Gu, Jinyu Xu, Yongjian Liu, and Xiaohan Yu. Lgd: Leveraging generative descriptions for zero-shot referring image segmentation. arXiv preprint arXiv:2504.14467, 2025.
+Sharada Prasanna Mohanty, Gaurav Singhal, Eric Antoine Scuccimarra, Djilani Kebaili, Harris Héritier, Victor Boulanger, and Marcel Salathé. The food recognition benchmark: Using deeplearning to recognize food on images, 2021. URL <https://arxiv.org/abs/2106.14977>.
 
-Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. Blip-2: Bootstrapping language-image pre-training with frozen image encoders and large language models, 2023b. URL https://arxiv.org/abs/2301.12597.
+Roozbeh Mottaghi, Xianjie Chen, Xiaobai Liu, Nam-Gyu Cho, Seong-Whan Lee, Sanja Fidler, Raquel Urtasun, and Alan Yuille. The role of context for object detection and semantic segmentation in the wild. In *IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2014.
 
-Liunian Li, Zi-Yi Dou, Nanyun Peng, and Kai-Wei Chang. Desco: Learning object recognition with rich language descriptions. Advances in Neural Information Processing Systems, 36:37511–37526, 2023c.
+Vishvak Murahari, Carlos Jimenez, Runzhe Yang, and Karthik Narasimhan. Datamux: Data multiplexing for neural networks. *NeurIPS*, 2022.
 
-Liunian Harold Li, Pengchuan Zhang, Haotian Zhang, Jianwei Yang, Chunyuan Li, Yiwu Zhong, Lijuan Wang, Lu Yuan, Lei Zhang, Jenq-Neng Hwang, et al. Grounded language-image pre-training. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 10965–10975, 2022b.
+National Gallery of Art. Public domain collection dataset. URL <https://www.nga.gov/artworks/free-images-and-open-access>.
 
-Siyuan Li, Martin Danelljan, Henghui Ding, Thomas E Huang, and Fisher Yu. Tracking every thing in the wild. In European Conference on Computer Vision, 2022c.
+Minheng Ni, Yabo Zhang, Kailai Feng, Xiaoming Li, Yiwen Guo, and Wangmeng Zuo. Ref-diff: Zero-shot referring image segmentation with generative models. *arXiv preprint arXiv:2308.16777*, 2023.
 
-Yanghao Li, Hanzi Mao, Ross Girshick, and Kaiming He. Exploring plain vision transformer backbones for object detection. In European Conference on Computer Vision, pp. 280–296. Springer, 2022d.
+Maxime Oquab, Timothée Darcet, Theo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Russell Howes, Po-Yao Huang, Hu Xu, Vasu Sharma, Shang-Wen Li, Wojciech Galuba, Mike Rabbat, Mido Assran, Nicolas Ballas, Gabriel Synnaeve, Ishan Misra, Herve Jegou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski. Dinov2: Learning robust visual features without supervision. *Transactions on Machine Learning Research*, 2024. URL <https://openreview.net/forum?id=a68SUt6zFt>.
 
-Feng Liang, Bichen Wu, Xiaoliang Dai, Kunpeng Li, Yinan Zhao, Hang Zhang, Peizhao Zhang, Peter Vajda, and Diana Marculescu. Open-vocabulary semantic segmentation with mask-adapted clip. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 7061–7070, 2023.
+Roni Paiss, Ariel Ephrat, Omer Tov, Shiran Zada, Inbar Mosseri, Michal Irani, and Tali Dekel. Teaching clip to count to ten. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pp. 3170–3180, 2023.
 
-LILA BC. WCS camera traps. URL https://lila.science/datasets/wcscameratraps.
+Kwanyong Park, Kuniaki Saito, and Donghyun Kim. Weak-to-strong compositional learning from generative models for language-based object detection. In *European Conference on Computer Vision*, pp. 1–19. Springer, 2024.
 
-Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence Zitnick. Microsoft coco: Common objects in context. In European conference on computer vision, pp. 740–755. Springer, 2014.
+David Patterson, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel Munguia, Daniel Rothchild, David So, Maud Texier, and Jeff Dean. Carbon emissions and large neural network training. *arXiv preprint arXiv:2104.10350*, 2021.
 
-Yutong Lin, Yuhui Yuan, Zheng Zhang, Chen Li, Nanning Zheng, and Han Hu. Detr doesn't need multi-scale or locality design. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 6545–6554, 2023.
+Paul Voigtlaender, Valentin Gabeur and Rohan Doshi. . <https://developers.googleblog.com/en/conversational-image-segmentation-gemini-2-5/>, 2025.
 
-Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chun yue Li, Jianwei Yang, Hang Su, Jun-Juan Zhu, and Lei Zhang. Grounding dino: Marrying dino with grounded pre-training for open-set object detection. In European Conference on Computer Vision, 2023. URL https://api.semanticscholar.org/CorpusID:257427307.
+Bryan A Plummer, Kevin J Shih, Yichen Li, Ke Xu, Svetlana Lazebnik, Stan Sclaroff, and Kate Saenko. Revisiting image-language networks for open-ended phrase detection. *IEEE transactions on pattern analysis and machine intelligence*, 44 (4): 2155–2167, 2020.
 
-Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Qing Jiang, Chunyuan Li, Jianwei Yang, Hang Su, et al. Grounding dino: Marrying dino with grounded pre-training for open-set object detection. In European conference on computer vision, pp. 38–55. Springer, 2024a.
+Jordi Pont-Tuset, Federico Perazzi, Sergi Caelles, Pablo Arbeláez, Alex Sorkine-Hornung, and Luc Van Gool. The 2017 davis challenge on video object segmentation. *arXiv preprint arXiv:1704.00675*, 2017.
 
-Ting Liu and Siyuan Li. Hybrid global-local representation with augmented spatial guidance for zero-shot referring image segmentation. In Proceedings of the Computer Vision and Pattern Recognition Conference, pp. 29634–29643, 2025.
+Jordi Pont-Tuset, Federico Perazzi, Sergi Caelles, Pablo Arbeláez, Alexander Sorkine-Hornung, and Luc Van Gool. The 2017 davis challenge on video object segmentation. *arXiv:1704.00675*, 2017.
 
-Yong Liu, Cairong Zhang, Yitong Wang, Jiahao Wang, Yujiu Yang, and Yansong Tang. Universal segmentation at arbitrary granularity with language instruction. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 3459–3469, 2024b.
+PySceneDetect Developers. . <https://www.scenedetect.com/>.
 
-Yuqi Liu, Bohao Peng, Zhisheng Zhong, Zihao Yue, Fanbin Lu, Bei Yu, and Jiaya Jia. Seg-zero: Reasoning-chain guided segmentation via cognitive reinforcement. arXiv preprint arXiv:2503.06520, 2025.
+Jiyang Qi, Yan Gao, Yao Hu, Xinggang Wang, Xiaoyu Liu, Xiang Bai, Serge Belongie, Alan Yuille, Philip Torr, and Song Bai. Occluded video instance segmentation: A benchmark. *International Journal of Computer Vision*, 2022.
 
-Shangbang Long, Siyang Qin, Dmitry Panteleev, Alessandro Bissacco, Yasuhisa Fujii, and Michalis Raptis. Towards end-to-end unified scene text detection and layout analysis. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022.
+Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In *International conference on machine learning*, pp. 8748–8763. PmLR, 2021.
 
-Shangbang Long, Siyang Qin, Dmitry Panteleev, Alessandro Bissacco, Yasuhisa Fujii, and Michalis Raptis. Icdar 2023 competition on hierarchical text detection and recognition. arXiv preprint arXiv:2305.09750, 2023.
+Vikram V. Ramaswamy, Sing Yu Lin, Dora Zhao, Aaron B. Adcock, Laurens van der Maaten, Deepti Ghadiyaram, and Olga Russakovsky. Geode: a geographically diverse evaluation dataset for object recognition. In *NeurIPS Datasets and Benchmarks*, 2023.
 
-Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. ICLR, 2019.
+Viresh Ranjan, Udbhav Sharma, Thu Nguyen, and Minh Hoai. Learning to count everything. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 3394–3403, 2021.
 
-Yi Lu, Jiawang Cao, Yongliang Wu, Bozheng Li, Licheng Tang, Yangguang Ji, Chong Wu, Jay Wu, and Wenbo Zhu. Rsvp: Reasoning segmentation via visual prompting and multi-modal chain-of-thought. arXiv preprint arXiv:2506.04277, 2025.
+Hanoona Rasheed, Muhammad Maaz, Sahal Shaji, Abdelrahman Shaker, Salman Khan, Hisham Cholakkal, Rao M Anwer, Eric Xing, Ming-Hsuan Yang, and Fahad S Khan. Glamm: Pixel grounding large multimodal model. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 13009–13018, 2024.
 
-Jonathon Luiten, Aljosa Osep, Patrick Dendorfer, Philip Torr, Andreas Geiger, Laura Leal-Taixé, and Bastian Leibe. Hota: A higher order metric for evaluating multi-object tracking. International Journal of Computer Vision, pp. 548–578, 2021.
+Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. 2: Segment anything in images and videos. *arXiv preprint arXiv:2408.00714*, 2024.
 
-Jun Ma, Zongxin Yang, Sumin Kim, Bihui Chen, Mohammed Baharoon, Adibvafa Fallahpour, Reza Asakereh, Hongwei Lyu, and Bo Wang. Medsam2: Segment anything in 3d medical images and videos. arXiv preprint arXiv:2504.03600, 2025.
+Tianhe Ren, Qing Jiang, Shilong Liu, Zhaoyang Zeng, Wenlong Liu, Han Gao, Hongjie Huang, Zhengyu Ma, Xiaoke Jiang, Yihao Chen, et al. Grounding dino 1.5: Advance the" edge" of open-set object detection. *arXiv preprint arXiv:2405.10300*, 2024.
 
-Junhua Mao, Jonathan Huang, Alexander Toshev, Oana Camburu, Alan L Yuille, and Kevin Murphy. Generation and comprehension of unambiguous object descriptions. In Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 11–20, 2016.
+Tianhe Ren, Shilong Liu, Ailing Zeng, Jing Lin, Kunchang Li, He Cao, Jiayu Chen, Xinyu Huang, Yukang Chen, Feng Yan, et al. Grounded sam: Assembling open-world models for diverse visual tasks. *arXiv preprint arXiv:2401.14159*, 2024.
 
-Xiaofeng Mao, Yuefeng Chen, Yao Zhu, Da Chen, Hang Su, Rong Zhang, and Hui Xue. Coco-o: A benchmark for object detectors under natural distribution shifts, 2023. URL https://arxiv.org/abs/2307.12730.
+Tianhe Ren, Yihao Chen, Qing Jiang, Zhaoyang Zeng, Yuda Xiong, Wenlong Liu, Zhengyu Ma, Junyi Shen, Yuan Gao, Xiaoke Jiang, Xingyu Chen, Zhuheng Song, Yuhong Zhang, Hongjie Huang, Han Gao, Shilong Liu, Hao Zhang, Feng Li, Kent Yu, and Lei Zhang. Dino-x: A unified vision model for open-world object detection and understanding, 2025. URL <https://arxiv.org/abs/2411.14347>.
 
-Tim Meinhardt, Alexander Kirillov, Laura Leal-Taixe, and Christoph Feichtenhofer. Trackformer: Multi-object tracking with transformers. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 8844–8854, 2022.
+Peter Robicheaux, Matvei Popov, Anish Madan, Isaac Robinson, Joseph Nelson, Deva Ramanan, and Neehar Peri. Roboflow100-vl: A multi-domain object detection benchmark for vision-language models. *arXiv preprint arXiv:2505.20612*, 2025.
 
-Matthias Minderer, Alexey Gritsenko, Austin Stone, Maxim Neumann, Dirk Weissenborn, Alexey Dosovitskiy, Aravindh Mahendran, Anurag Arnab, Mostafa Dehghani, Zhuoran Shen, et al. Simple open-vocabulary object detection. In European conference on computer vision, pp. 728–755. Springer, 2022.
+Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma, Zhiheng Huang, Andrej Karpathy, Aditya Khosla, Michael Bernstein, et al. Imagenet large scale visual recognition challenge. *International journal of computer vision*, 115 (3): 211–252, 2015.
 
-Matthias Minderer, Alexey Gritsenko, and Neil Houlsby. Scaling open-vocabulary object detection, 2024. URL https://arxiv.org/abs/2306.09683.
+Chaitanya Ryali, Yuan-Ting Hu, Daniel Bolya, Chen Wei, Haoqi Fan, Po-Yao Huang, Vaibhav Aggarwal, Arkabandhu Chowdhury, Omid Poursaeed, Judy Hoffman, Jitendra Malik, Yanghao Li, and Christoph Feichtenhofer. Hiera: A hierarchical vision transformer without the bells-and-whistles. *ICML*, 2023.
 
-Chaitanya Mitash, Fan Wang, Shiyang Lu, Vikedo Terhuja, Tyler Garaas, Felipe Polido, and Manikantan Nambi. Armbench: An object-centric benchmark dataset for robotic manipulation. arXiv preprint arXiv:2303.16382, 2023.
+Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf. Distilbert, a distilled version of bert: smaller, faster, cheaper and lighter. *ArXiv*, abs/1910.01108, 2019.
 
-Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru. Model cards for model reporting. In Proceedings of the conference on fairness, accountability, and transparency, pp. 220–229, 2019.
+Samuel Schulter, Yumin Suh, Konstantinos M Dafnis, Zhixing Zhang, Shiyu Zhao, Dimitris Metaxas, et al. Omnilabel: A challenging benchmark for language-based object detection. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pp. 11953–11962, 2023.
 
-Sharada Prasanna Mohanty, Gaurav Singhal, Eric Antoine Scuccimarra, Djilani Kebaili, Harris Héritier, Victor Boulanger, and Marcel Salathé. The food recognition benchmark: Using deeplearning to recognize food on images, 2021. URL https://arxiv.org/abs/2106.14977.
+Shuai Shao, Zeming Li, Tianyuan Zhang, Chao Peng, Gang Yu, Xiangyu Zhang, Jing Li, and Jian Sun. Objects365: A large-scale, high-quality dataset for object detection. In *Proceedings of the IEEE/CVF international conference on computer vision*, pp. 8430–8439, 2019.
 
-Roozbeh Mottaghi, Xianjie Chen, Xiaobai Liu, Nam-Gyu Cho, Seong-Whan Lee, Sanja Fidler, Raquel Urtasun, and Alan Yuille. The role of context for object detection and semantic segmentation in the wild. In IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2014.
+Yunhang Shen, Chaoyou Fu, Peixian Chen, Mengdan Zhang, Ke Li, Xing Sun, Yunsheng Wu, Shaohui Lin, and Rongrong Ji. Aligning and prompting everything all at once for universal visual perception. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 13193–13203, June 2024.
 
-Vishvak Murahari, Carlos Jimenez, Runzhe Yang, and Karthik Narasimhan. Datamux: Data multiplexing for neural networks. NeurIPS, 2022.
+Jianlin Su, Yu Lu, Shengfeng Pan, Bo Wen, and Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. *arXiv preprint arXiv:2104.09864*, 2021.
 
-National Gallery of Art. Public domain collection dataset. URL https://www.nga.gov/artworks/free-images-and-open-access.
+Peize Sun, Jinkun Cao, Yi Jiang, Rufeng Zhang, Enze Xie, Zehuan Yuan, Changhu Wang, and Ping Luo. Transtrack: Multiple object tracking with transformer. *arXiv preprint arXiv:2012.15460*, 2020.
 
-Minheng Ni, Yabo Zhang, Kailai Feng, Xiaoming Li, Yiwen Guo, and Wangmeng Zuo. Ref-diff: Zero-shot referring image segmentation with generative models. arXiv preprint arXiv:2308.16777, 2023.
+Shuyang Sun, Runjia Li, Philip Torr, Xiuye Gu, and Siyang Li. Clip as rnn: Segment countless visual concepts without training endeavor. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 13171–13182, 2024.
 
-Maxime Oquab, Timothée Darcet, Theo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Russell Howes, Po-Yao Huang, Hu Xu, Vasu Sharma, Shang-Wen Li, Wojciech Galuba, Mike Rabbat, Mido Assran, Nicolas Ballas, Gabriel Synnaeve, Ishan Misra, Herve Jegou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski. Dinov2: Learning robust visual features without supervision. Transactions on Machine Learning Research, 2024. URL https://openreview.net/forum?id=a68SUt6zFt.
+Yucheng Suo, Linchao Zhu, and Yi Yang. Text augmented spatial-aware zero-shot referring image segmentation. *arXiv preprint arXiv:2310.18049*, 2023.
 
-Roni Paiss, Ariel Ephrat, Omer Tov, Shiran Zada, Inbar Mosseri, Michal Irani, and Tali Dekel. Teaching clip to count to ten. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 3170–3180, 2023.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett (eds.), *Advances in Neural Information Processing Systems*, volume 30. Curran Associates, Inc., 2017. URL <https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf>.
 
-Kwanyong Park, Kuniaki Saito, and Donghyun Kim. Weak-to-strong compositional learning from generative models for language-based object detection. In European Conference on Computer Vision, pp. 1–19. Springer, 2024.
+Denny Vrandečić and Markus Krötzsch. Wikidata: a free collaborative knowledgebase. *Commun. ACM*, 57 (10): 78–85, September 2014. ISSN 0001-0782. . URL <https://doi.org/10.1145/2629489>.
 
-David Patterson, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel Munguia, Daniel Rothchild, David So, Maud Texier, and Jeff Dean. Carbon emissions and large neural network training. arXiv preprint arXiv:2104.10350, 2021.
+Hao Wang, Limeng Qiao, Zequn Jie, Zhijian Huang, Chengjian Feng, Qingfang Zheng, Lin Ma, Xiangyuan Lan, and Xiaodan Liang. X-sam: From segment anything to any segmentation. *arXiv preprint arXiv:2508.04655*, 2025.
 
-Paul Voigtlaender, Valentin Gabeur and Rohan Doshi. Conversational image segmentation with Gemini 2.5. https://developers.googleblog.com/en/conversational-image-segmentation-gemini-2-5/, 2025.
+Haochen Wang, Cilin Yan, Shuai Wang, Xiaolong Jiang, Xu Tang, Yao Hu, Weidi Xie, and Efstratios Gavves. Towards open-vocabulary video instance segmentation. In *proceedings of the IEEE/CVF international conference on computer vision*, pp. 4057–4066, 2023.
 
-Bryan A Plummer, Kevin J Shih, Yichen Li, Ke Xu, Svetlana Lazebnik, Stan Sclaroff, and Kate Saenko. Revisiting image-language networks for open-ended phrase detection. IEEE transactions on pattern analysis and machine intelligence, 44(4):2155–2167, 2020.
+Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. *arXiv preprint arXiv:2409.12191*, 2024.
 
-Jordi Pont-Tuset, Federico Perazzi, Sergi Caelles, Pablo Arbeláez, Alex Sorkine-Hornung, and Luc Van Gool. The 2017 davis challenge on video object segmentation. arXiv preprint arXiv:1704.00675, 2017a.
+Shijie Wang, Dahun Kim, Ali Taalimi, Chen Sun, and Weicheng Kuo. Learning visual grounding from generative vision and language model. In *2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)*, pp. 8057–8067. IEEE, 2025.
 
-Jordi Pont-Tuset, Federico Perazzi, Sergi Caelles, Pablo Arbeláez, Alexander Sorkine-Hornung, and Luc Van Gool. The 2017 davis challenge on video object segmentation. arXiv:1704.00675, 2017b.
+Yuji Wang, Jingchen Ni, Yong Liu, Chun Yuan, and Yansong Tang. Iterprime: Zero-shot referring image segmentation with iterative grad-cam refinement and primary word emphasis. In *Proceedings of the AAAI Conference on Artificial Intelligence*, pp. 8159–8168, 2025.
 
-PySceneDetect Developers. PySceneDetect. https://www.scenedetect.com/.
+Dante Francisco Wasmuht, Otto Brookes, Maximillian Schall, Pablo Palencia, Chris Beirne, Tilo Burghardt, Majid Mirmehdi, Hjalmar Kühl, Mimi Arandjelovic, Sam Pottie, Peter Bermant, Brandon Asheim, Yi Jin Toh, Adam Elzinga, Jason Holmberg, Andrew Whitworth, Eleanor Flatt, Laura Gustafson, Chaitanya Ryali, Yuan-Ting Hu, Baishan Guo, Andrew Westbury, Kate Saenko, and Didac Suris. The SA-FARI dataset: Segment anything in footage of animals for recognition and identification. *arXiv preprint arXiv:2511.15622*, 2025. URL <https://arxiv.org/abs/2511.15622>.
 
-Jiyang Qi, Yan Gao, Yao Hu, Xinggang Wang, Xiaoyu Liu, Xiang Bai, Serge Belongie, Alan Yuille, Philip Torr, and Song Bai. Occluded video instance segmentation: A benchmark. International Journal of Computer Vision, 2022.
+Cong Wei, Yujie Zhong, Haoxian Tan, Yong Liu, Zheng Zhao, Jie Hu, and Yujiu Yang. Hyperseg: Towards universal visual segmentation with large language model. *arXiv preprint arXiv:2411.17606*, 2024.
 
-Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In International conference on machine learning, pp. 8748–8763. PmLR, 2021.
+Nicolai Wojke, Alex Bewley, and Dietrich Paulus. Simple online and realtime tracking with a deep association metric. In *2017 IEEE international conference on image processing (ICIP)*, pp. 3645–3649. IEEE, 2017.
 
-Vikram V. Ramaswamy, Sing Yu Lin, Dora Zhao, Aaron B. Adcock, Laurens van der Maaten, Deepti Ghadiyaram, and Olga Russakovsky. Geode: a geographically diverse evaluation dataset for object recognition. In NeurIPS Datasets and Benchmarks, 2023.
+Junfeng Wu, Yi Jiang, Qihao Liu, Zehuan Yuan, Xiang Bai, and Song Bai. General object foundation model for images and videos at scale. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 3783–3795, 2024.
 
-Viresh Ranjan, Udbhav Sharma, Thu Nguyen, and Minh Hoai. Learning to count everything. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 3394–3403, 2021.
+Junfeng Wu, Yi Jiang, Qihao Liu, Zehuan Yuan, Xiang Bai, and Song Bai. General object foundation model for images and videos at scale. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 3783–3795, 2024.
 
-Hanoona Rasheed, Muhammad Maaz, Sahal Shaji, Abdelrahman Shaker, Salman Khan, Hisham Cholakkal, Rao M Anwer, Eric Xing, Ming-Hsuan Yang, and Fahad S Khan. Glamm: Pixel grounding large multimodal model. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 13009–13018, 2024.
+Zhuofan Xia, Dongchen Han, Yizeng Han, Xuran Pan, Shiji Song, and Gao Huang. Gsva: Generalized segmentation via multimodal large language models. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 3858–3869, 2024.
 
-Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. SAM 2: Segment anything in images and videos. arXiv preprint arXiv:2408.00714, 2024.
+Yin Xie, Kaicheng Yang, Xiang An, Kun Wu, Yongle Zhao, Weimo Deng, Zimin Ran, Yumeng Wang, Ziyong Feng, Roy Miles, et al. Region-based cluster discrimination for visual representation learning. *arXiv preprint arXiv:2507.20025*, 2025.
 
-Tianhe Ren, Qing Jiang, Shilong Liu, Zhaoyang Zeng, Wenlong Liu, Han Gao, Hongjie Huang, Zhengyu Ma, Xiaoke Jiang, Yihao Chen, et al. Grounding dino 1.5: Advance the" edge" of open-set object detection. arXiv preprint arXiv:2405.10300, 2024a.
+Hu Xu, Po-Yao Huang, Xiaoqing Ellen Tan, Ching-Feng Yeh, Jacob Kahn, Christine Jou, Gargi Ghosh, Omer Levy, Luke Zettlemoyer, Wen-tau Yih, et al. Altogether: Image captioning via re-aligning alt-text. *arXiv preprint arXiv:2410.17251*, 2024.
 
-Tianhe Ren, Shilong Liu, Ailing Zeng, Jing Lin, Kunchang Li, He Cao, Jiayu Chen, Xinyu Huang, Yukang Chen, Feng Yan, et al. Grounded sam: Assembling open-world models for diverse visual tasks. arXiv preprint arXiv:2401.14159, 2024b.
+Hu Xu, Saining Xie, Xiaoqing Ellen Tan, Po-Yao Huang, Russell Howes, Vasu Sharma, Shang-Wen Li, Gargi Ghosh, Luke Zettlemoyer, and Christoph Feichtenhofer. Demystifying clip data, 2024. URL <https://arxiv.org/abs/2309.16671>.
 
-Tianhe Ren, Yihao Chen, Qing Jiang, Zhaoyang Zeng, Yuda Xiong, Wenlong Liu, Zhengyu Ma, Junyi Shen, Yuan Gao, Xiaoke Jiang, Xingyu Chen, Zhuheng Song, Yuhong Zhang, Hongjie Huang, Han Gao, Shilong Liu, Hao Zhang, Feng Li, Kent Yu, and Lei Zhang. Dino-x: A unified vision model for open-world object detection and understanding, 2025. URL https://arxiv.org/abs/2411.14347.
+N. Xu, L. Yang, Yuchen Fan, Dingcheng Yue, Yuchen Liang, Jianchao Yang, and Thomas S. Huang. Youtube-vos: A large-scale video object segmentation benchmark. *ArXiv*, abs/1809.03327, 2018.
 
-Peter Robicheaux, Matvei Popov, Anish Madan, Isaac Robinson, Joseph Nelson, Deva Ramanan, and Neehar Peri. Roboflow100-vl: A multi-domain object detection benchmark for vision-language models. arXiv preprint arXiv:2505.20612, 2025.
+Yifan Xu, Mengdan Zhang, Chaoyou Fu, Peixian Chen, Xiaoshan Yang, Ke Li, and Changsheng Xu. Multi-modal queried object detection in the wild. *Advances in Neural Information Processing Systems*, 36: 4452–4469, 2023.
 
-Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma, Zhiheng Huang, Andrej Karpathy, Aditya Khosla, Michael Bernstein, et al. Imagenet large scale visual recognition challenge. International journal of computer vision, 115(3):211–252, 2015.
+Cheng-Yen Yang, Hsiang-Wei Huang, Wenhao Chai, Zhongyu Jiang, and Jenq-Neng Hwang. Samurai: Adapting segment anything model for zero-shot visual tracking with motion-aware memory. *arXiv preprint arXiv:2411.11922*, 2024.
 
-Chaitanya Ryali, Yuan-Ting Hu, Daniel Bolya, Chen Wei, Haoqi Fan, Po-Yao Huang, Vaibhav Aggarwal, Arkabandhu Chowdhury, Omid Poursaeed, Judy Hoffman, Jitendra Malik, Yanghao Li, and Christoph Feichtenhofer. Hiera: A hierarchical vision transformer without the bells-and-whistles. ICML, 2023.
+Jianwei Yang, Hao Zhang, Feng Li, Xueyan Zou, Chunyuan Li, and Jianfeng Gao. Set-of-mark prompting unleashes extraordinary visual grounding in gpt-4v. *arXiv preprint arXiv:2310.11441*, 2023.
 
-Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf. Distilbert, a distilled version of bert: smaller, faster, cheaper and lighter. ArXiv, abs/1910.01108, 2019.
+Zongxin Yang and Yi Yang. Decoupling features in hierarchical propagation for video object segmentation. *Advances in Neural Information Processing Systems*, 35: 36324–36336, 2022.
 
-Samuel Schulter, Yumin Suh, Konstantinos M Dafnis, Zhixing Zhang, Shiyu Zhao, Dimitris Metaxas, et al. Omnilabel: A challenging benchmark for language-based object detection. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 11953–11962, 2023.
+Zongxin Yang, Yunchao Wei, and Yi Yang. Associating objects with transformers for video object segmentation. *NeurIPS*, 2021.
 
-Shuai Shao, Zeming Li, Tianyuan Zhang, Chao Peng, Gang Yu, Xiangyu Zhang, Jing Li, and Jian Sun. Objects365: A large-scale, high-quality dataset for object detection. In Proceedings of the IEEE/CVF international conference on computer vision, pp. 8430–8439, 2019.
+Heng Yin, Yuqiang Ren, Ke Yan, Shouhong Ding, and Yongtao Hao. Rod-mllm: Towards more reliable object detection in multimodal large language models. In *Proceedings of the Computer Vision and Pattern Recognition Conference*, pp. 14358–14368, 2025.
 
-Yunhang Shen, Chaoyou Fu, Peixian Chen, Mengdan Zhang, Ke Li, Xing Sun, Yunsheng Wu, Shaohui Lin, and Rongrong Ji. Aligning and prompting everything all at once for universal visual perception. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 13193–13203, June 2024.
+En Yu, Tiancai Wang, Zhuoling Li, Yuang Zhang, Xiangyu Zhang, and Wenbing Tao. Motrv3: Release-fetch supervision for end-to-end multi-object tracking. *arXiv preprint arXiv:2305.14298*, 2023.
 
-Jianlin Su, Yu Lu, Shengfeng Pan, Bo Wen, and Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. arXiv preprint arXiv:2104.09864, 2021.
+Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying Chen, Fangchen Liu, Vashisht Madhavan, and Trevor Darrell. Bdd100k: A diverse driving dataset for heterogeneous multitask learning. In *The IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, June 2020.
 
-Peize Sun, Jinkun Cao, Yi Jiang, Rufeng Zhang, Enze Xie, Zehuan Yuan, Changhu Wang, and Ping Luo. Transtrack: Multiple object tracking with transformer. arXiv preprint arXiv:2012.15460, 2020.
+Seonghoon Yu, Paul Hongsuck Seo, and Jeany Son. Zero-shot referring image segmentation with global-local context features. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pp. 19456–19465, 2023.
 
-Shuyang Sun, Runjia Li, Philip Torr, Xiuye Gu, and Siyang Li. Clip as rnn: Segment countless visual concepts without training endeavor. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 13171–13182, 2024.
+Seonghoon Yu, Paul Hongsuck Seo, and Jeany Son. Pseudo-ris: Distinctive pseudo-supervision generation for referring image segmentation. In *European Conference on Computer Vision*, pp. 18–36. Springer, 2024.
 
-Yucheng Suo, Linchao Zhu, and Yi Yang. Text augmented spatial-aware zero-shot referring image segmentation. arXiv preprint arXiv:2310.18049, 2023.
+Rowan Zellers, Jiasen Lu, Ximing Lu, Youngjae Yu, Yanpeng Zhao, Mohammadreza Salehi, Aditya Kusupati, Jack Hessel, Ali Farhadi, and Yejin Choi. Merlot reserve: Multimodal neural script knowledge through vision and language and sound. In *CVPR*, 2022.
 
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett (eds.), Advances in Neural Information Processing Systems, volume 30. Curran Associates, Inc., 2017. URL https://proceedings.neurips.cc/paper\_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf.
+Fangao Zeng, Bin Dong, Yuang Zhang, Tiancai Wang, Xiangyu Zhang, and Yichen Wei. Motr: End-to-end multiple-object tracking with transformer. In *European conference on computer vision*, pp. 659–675. Springer, 2022.
 
-Denny Vrandečić and Markus Krötzsch. Wikidata: a free collaborative knowledgebase. Commun. ACM, 57(10):78–85, September 2014. ISSN 0001-0782. doi: 10.1145/2629489. URL https://doi.org/10.1145/2629489.
+Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, and Lucas Beyer. Scaling vision transformers, 2022. URL <https://arxiv.org/abs/2106.04560>.
 
-Hao Wang, Limeng Qiao, Zequn Jie, Zhijian Huang, Chengjian Feng, Qingfang Zheng, Lin Ma, Xiangyuan Lan, and Xiaodan Liang. X-sam: From segment anything to any segmentation. arXiv preprint arXiv:2508.04655, 2025a.
+Hao Zhang, Feng Li, Shilong Liu, Lei Zhang, Hang Su, Jun Zhu, Lionel M Ni, and Heung-Yeung Shum. Dino: Detr with improved denoising anchor boxes for end-to-end object detection. *arXiv preprint arXiv:2203.03605*, 2022.
 
-Haochen Wang, Cilin Yan, Shuai Wang, Xiaolong Jiang, Xu Tang, Yao Hu, Weidi Xie, and Efstratios Gavves. Towards open-vocabulary video instance segmentation. In proceedings of the IEEE/CVF international conference on computer vision, pp. 4057–4066, 2023.
+Haotian Zhang, Pengchuan Zhang, Xiaowei Hu, Yen-Chun Chen, Liunian Li, Xiyang Dai, Lijuan Wang, Lu Yuan, Jenq-Neng Hwang, and Jianfeng Gao. Glipv2: Unifying localization and vision-language understanding. *Advances in Neural Information Processing Systems*, 35: 36067–36080, 2022.
 
-Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language model's perception of the world at any resolution. arXiv preprint arXiv:2409.12191, 2024.
+Tao Zhang, Xiangtai Li, Hao Fei, Haobo Yuan, Shengqiong Wu, Shunping Ji, Chen Change Loy, and Shuicheng Yan. Omg-llava: Bridging image-level, object-level, pixel-level reasoning and understanding. *Advances in neural information processing systems*, 37: 71737–71767, 2024.
 
-Shijie Wang, Dahun Kim, Ali Taalimi, Chen Sun, and Weicheng Kuo. Learning visual grounding from generative vision and language model. In 2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), pp. 8057–8067. IEEE, 2025b.
+Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping Luo, Wenyu Liu, and Xinggang Wang. Bytetrack: Multi-object tracking by associating every detection box. In *European conference on computer vision*, pp. 1–21. Springer, 2022.
 
-Yuji Wang, Jingchen Ni, Yong Liu, Chun Yuan, and Yansong Tang. Iterprime: Zero-shot referring image segmentation with iterative grad-cam refinement and primary word emphasis. In Proceedings of the AAAI Conference on Artificial Intelligence, pp. 8159–8168, 2025c.
+Yuxuan Zhang, Tianheng Cheng, Lianghui Zhu, Rui Hu, Lei Liu, Heng Liu, Longjin Ran, Xiaoxin Chen, Wenyu Liu, and Xinggang Wang. Evf-sam: Early vision-language fusion for text-prompted segment anything model. *arXiv preprint arXiv:2406.20076*, 2024.
 
-Dante Francisco Wasmuht, Otto Brookes, Maximillian Schall, Pablo Palencia, Chris Beirne, Tilo Burghardt, Majid Mirmehdi, Hjalmar Kühl, Mimi Arandjelovic, Sam Pottie, Peter Bermant, Brandon Asheim, Yi Jin Toh, Adam Elzinga, Jason Holmberg, Andrew Whitworth, Eleanor Flatt, Laura Gustafson, Chaitanya Ryali, Yuan-Ting Hu, Baishan Guo, Andrew Westbury, Kate Saenko, and Didac Suris. The SA-FARI dataset: Segment anything in footage of animals for recognition and identification. arXiv preprint arXiv:2511.15622, 2025. URL https://arxiv.org/abs/2511.15622.
+Zheng Zhang, Yeyao Ma, Enming Zhang, and Xiang Bai. Psalm: Pixelwise segmentation with large multi-modal model. In *European Conference on Computer Vision*, pp. 74–91. Springer, 2024.
 
-Cong Wei, Yujie Zhong, Haoxian Tan, Yong Liu, Zheng Zhao, Jie Hu, and Yujiu Yang. Hyperseg: Towards universal visual segmentation with large language model. arXiv preprint arXiv:2411.17606, 2024.
+Zhixiong Zhang, Shuangrui Ding, Xiaoyi Dong, Songxin He, Jianfan Lin, Junsong Tang, Yuhang Zang, Yuhang Cao, Dahua Lin, and Jiaqi Wang. Sec: Advancing complex video object segmentation via progressive concept construction. *arXiv preprint arXiv:2507.15852*, 2025.
 
-Nicolai Wojke, Alex Bewley, and Dietrich Paulus. Simple online and realtime tracking with a deep association metric. In 2017 IEEE international conference on image processing (ICIP), pp. 3645–3649. IEEE, 2017.
+Shiyu Zhao, Long Zhao, Yumin Suh, Dimitris N Metaxas, Manmohan Chandraker, Samuel Schulter, et al. Generating enhanced negatives for training language-based object detectors. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pp. 13592–13602, 2024.
 
-Junfeng Wu, Yi Jiang, Qihao Liu, Zehuan Yuan, Xiang Bai, and Song Bai. General object foundation model for images and videos at scale. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 3783–3795, 2024a.
+Bolei Zhou, Hang Zhao, Xavier Puig, Tete Xiao, Sanja Fidler, Adela Barriuso, and Antonio Torralba. Semantic understanding of scenes through the ade20k dataset. *International Journal of Computer Vision*, 127 (3): 302–321, 2019.
 
-Junfeng Wu, Yi Jiang, Qihao Liu, Zehuan Yuan, Xiang Bai, and Song Bai. General object foundation model for images and videos at scale. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 3783–3795, 2024b.
+Yang Zhou, Shiyu Zhao, Yuxiao Chen, Zhenting Wang, Can Jin, and Dimitris N Metaxas. Led: Llm enhanced open-vocabulary object detection without human curated data generation. *arXiv preprint arXiv:2503.13794*, 2025.
 
-Zhuofan Xia, Dongchen Han, Yizeng Han, Xuran Pan, Shiji Song, and Gao Huang. Gsva: Generalized segmentation via multimodal large language models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 3858–3869, 2024.
+Pengfei Zhu, Longyin Wen, Dawei Du, Xiao Bian, Heng Fan, Qinghua Hu, and Haibin Ling. Detection and tracking meet drones challenge. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 44 (11): 7380–7399, 2021.
 
-Yin Xie, Kaicheng Yang, Xiang An, Kun Wu, Yongle Zhao, Weimo Deng, Zimin Ran, Yumeng Wang, Ziyong Feng, Roy Miles, et al. Region-based cluster discrimination for visual representation learning. arXiv preprint arXiv:2507.20025, 2025.
+Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang, and Jifeng Dai. Deformable detr: Deformable transformers for end-to-end object detection. *arXiv preprint arXiv:2010.04159*, 2020.
 
-Hu Xu, Po-Yao Huang, Xiaoqing Ellen Tan, Ching-Feng Yeh, Jacob Kahn, Christine Jou, Gargi Ghosh, Omer Levy, Luke Zettlemoyer, Wen-tau Yih, et al. Altogether: Image captioning via re-aligning alt-text. arXiv preprint arXiv:2410.17251, 2024a.
+Xueyan Zou, Jianwei Yang, Hao Zhang, Feng Li, Linjie Li, Jianfeng Wang, Lijuan Wang, Jianfeng Gao, and Yong Jae Lee. Segment everything everywhere all at once. *Advances in neural information processing systems*, 36: 19769–19782, 2023.
 
-Hu Xu, Saining Xie, Xiaoqing Ellen Tan, Po-Yao Huang, Russell Howes, Vasu Sharma, Shang-Wen Li, Gargi Ghosh, Luke Zettlemoyer, and Christoph Feichtenhofer. Demystifying clip data, 2024b. URL https://arxiv.org/abs/2309.16671.
-
-N. Xu, L. Yang, Yuchen Fan, Dingcheng Yue, Yuchen Liang, Jianchao Yang, and Thomas S. Huang. Youtube-vos: A large-scale video object segmentation benchmark. ArXiv, abs/1809.03327, 2018.
-
-Yifan Xu, Mengdan Zhang, Chaoyou Fu, Peixian Chen, Xiaoshan Yang, Ke Li, and Changsheng Xu. Multi-modal queried object detection in the wild. Advances in Neural Information Processing Systems, 36:4452–4469, 2023.
-
-Cheng-Yen Yang, Hsiang-Wei Huang, Wenhao Chai, Zhongyu Jiang, and Jenq-Neng Hwang. Samurai: Adapting segment anything model for zero-shot visual tracking with motion-aware memory. arXiv preprint arXiv:2411.11922, 2024.
-
-Jianwei Yang, Hao Zhang, Feng Li, Xueyan Zou, Chunyuan Li, and Jianfeng Gao. Set-of-mark prompting unleashes extraordinary visual grounding in gpt-4v. arXiv preprint arXiv:2310.11441, 2023.
-
-Zongxin Yang and Yi Yang. Decoupling features in hierarchical propagation for video object segmentation. Advances in Neural Information Processing Systems, 35:36324–36336, 2022.
-
-Zongxin Yang, Yunchao Wei, and Yi Yang. Associating objects with transformers for video object segmentation. NeurIPS, 2021.
-
-Heng Yin, Yuqiang Ren, Ke Yan, Shouhong Ding, and Yongtao Hao. Rod-mllm: Towards more reliable object detection in multimodal large language models. In Proceedings of the Computer Vision and Pattern Recognition Conference, pp. 14358–14368, 2025.
-
-En Yu, Tiancai Wang, Zhuoling Li, Yuang Zhang, Xiangyu Zhang, and Wenbing Tao. Motrv3: Release-fetch supervision for end-to-end multi-object tracking. arXiv preprint arXiv:2305.14298, 2023a.
-
-Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying Chen, Fangchen Liu, Vashisht Madhavan, and Trevor Darrell. Bdd100k: A diverse driving dataset for heterogeneous multitask learning. In The IEEE Conference on Computer Vision and Pattern Recognition (CVPR), June 2020.
-
-Seonghoon Yu, Paul Hongsuck Seo, and Jeany Son. Zero-shot referring image segmentation with global-local context features. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 19456–19465, 2023b.
-
-Seonghoon Yu, Paul Hongsuck Seo, and Jeany Son. Pseudo-ris: Distinctive pseudo-supervision generation for referring image segmentation. In European Conference on Computer Vision, pp. 18–36. Springer, 2024.
-
-Rowan Zellers, Jiasen Lu, Ximing Lu, Youngjae Yu, Yanpeng Zhao, Mohammadreza Salehi, Aditya Kusupati, Jack Hessel, Ali Farhadi, and Yejin Choi. Merlot reserve: Multimodal neural script knowledge through vision and language and sound. In CVPR, 2022.
-
-Fangao Zeng, Bin Dong, Yuang Zhang, Tiancai Wang, Xiangyu Zhang, and Yichen Wei. Motr: End-to-end multiple-object tracking with transformer. In European conference on computer vision, pp. 659–675. Springer, 2022.
-
-Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, and Lucas Beyer. Scaling vision transformers, 2022. URL https://arxiv.org/abs/2106.04560.
-
-Hao Zhang, Feng Li, Shilong Liu, Lei Zhang, Hang Su, Jun Zhu, Lionel M Ni, and Heung-Yeung Shum. Dino: Detr with improved denoising anchor boxes for end-to-end object detection. arXiv preprint arXiv:2203.03605, 2022a.
-
-Haotian Zhang, Pengchuan Zhang, Xiaowei Hu, Yen-Chun Chen, Liunian Li, Xiyang Dai, Lijuan Wang, Lu Yuan, Jenq-Neng Hwang, and Jianfeng Gao. Glipv2: Unifying localization and vision-language understanding. Advances in Neural Information Processing Systems, 35:36067–36080, 2022b.
-
-Tao Zhang, Xiangtai Li, Hao Fei, Haobo Yuan, Shengqiong Wu, Shunping Ji, Chen Change Loy, and Shuicheng Yan. Omg-llava: Bridging image-level, object-level, pixel-level reasoning and understanding. Advances in neural information processing systems, 37:71737–71767, 2024a.
-
-Yifu Zhang, Peize Sun, Yi Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping Luo, Wenyu Liu, and Xinggang Wang. Bytetrack: Multi-object tracking by associating every detection box. In European conference on computer vision, pp. 1–21. Springer, 2022c.
-
-Yuxuan Zhang, Tianheng Cheng, Lianghui Zhu, Rui Hu, Lei Liu, Heng Liu, Longjin Ran, Xiaoxin Chen, Wenyu Liu, and Xinggang Wang. Evf-sam: Early vision-language fusion for text-prompted segment anything model. arXiv preprint arXiv:2406.20076, 2024b.
-
-Zheng Zhang, Yeyao Ma, Enming Zhang, and Xiang Bai. Psalm: Pixelwise segmentation with large multi-modal model. In European Conference on Computer Vision, pp. 74–91. Springer, 2024c.
-
-Zhixiong Zhang, Shuangrui Ding, Xiaoyi Dong, Songxin He, Jianfan Lin, Junsong Tang, Yuhang Zang, Yuhang Cao, Dahua Lin, and Jiaqi Wang. Sec: Advancing complex video object segmentation via progressive concept construction. arXiv preprint arXiv:2507.15852, 2025.
-
-Shiyu Zhao, Long Zhao, Yumin Suh, Dimitris N Metaxas, Manmohan Chandraker, Samuel Schulter, et al. Generating enhanced negatives for training language-based object detectors. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 13592–13602, 2024.
-
-Bolei Zhou, Hang Zhao, Xavier Puig, Tete Xiao, Sanja Fidler, Adela Barriuso, and Antonio Torralba. Semantic understanding of scenes through the ade20k dataset. International Journal of Computer Vision, 127(3):302–321, 2019.
-
-Yang Zhou, Shiyu Zhao, Yuxiao Chen, Zhenting Wang, Can Jin, and Dimitris N Metaxas. Led: Llm enhanced open-vocabulary object detection without human curated data generation. arXiv preprint arXiv:2503.13794, 2025.
-
-Pengfei Zhu, Longyin Wen, Dawei Du, Xiao Bian, Heng Fan, Qinghua Hu, and Haibin Ling. Detection and tracking meet drones challenge. IEEE Transactions on Pattern Analysis and Machine Intelligence, 44(11):7380–7399, 2021.
-
-Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang, and Jifeng Dai. Deformable detr: Deformable transformers for end-to-end object detection. arXiv preprint arXiv:2010.04159, 2020.
-
-Xueyan Zou, Jianwei Yang, Hao Zhang, Feng Li, Linjie Li, Jianfeng Wang, Lijuan Wang, Jianfeng Gao, and Yong Jae Lee. Segment everything everywhere all at once. Advances in neural information processing systems, 36:19769–19782, 2023.
+[^1]: FPS is measured using optimized internal implementations of both SAM 3 and SAM 3 Multiplex. The optimizations (to be included in the SAM 3.1 release) include batched detection and postprocessing, reduced CUDA synchronization in the pipeline, and improved compatibility with `torch.compile`.

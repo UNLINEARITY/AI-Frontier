@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "(\\\\sonar) \\}",
+      "replace": "\\1",
+      "flags": "s"
+    }
+  ]
+}

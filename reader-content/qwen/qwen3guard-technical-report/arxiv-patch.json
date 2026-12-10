@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\{  \\\\begingroup\\s*\\\\begingroup\\\\lccode`~=`/.*?\\\\scantokens\\{#1\\\\noexpand\\}\\s*\\\\endgroup\\s*\\}",
+      "replace": "",
+      "flags": "s"
+    }
+  ]
+}
