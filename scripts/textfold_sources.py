@@ -275,23 +275,41 @@ def prepare_document(root, row, summary=None, output_root=None):
     doc['provenance'] = {'upstream': UPSTREAM, 'ai_generated': False, 'model': None,
                          'method': 'local-first-sentence', 'source_sha256': row['sha256'],
                          'ocr_sha256': checksum(source)}
-    if cleanup:
-        doc['provenance']['text_cleanup'] = cleanup
     folder.mkdir(parents=True, exist_ok=True)
-    target = folder / 'document.json.gz'
-    target.write_bytes(gzip.compress(json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode(), mtime=0))
+    # The editable Markdown is the single source: image references point at
+    # the committed webp files and repaired tables carry their whole-table
+    # image inline, so the site build needs neither OCR workspace nor PDFs.
+    from export_fulltext import repair_tables, rewrite_images
+    ws = (root / 'ocr' / relative_pdf.with_suffix('')).resolve()
+    mapping = {}
+    for asset in images:
+        if not asset.get('recovery'):
+            source_ref = (root / asset['source_path']).resolve().relative_to(ws).as_posix()
+            mapping.setdefault(source_ref, Path(asset['path']).name)
+    replacements = []
+    by_ref = dict(mapping)
+    for repair in table_repairs:
+        img_path = repair.get('img_path', '')
+        name = (Path(img_path).name if img_path.startswith('assets/')
+                else by_ref.get(re.split(r'[?#]', img_path, 1)[0]))
+        if not name:
+            raise ValueError(f'Unresolvable table repair image: {report_id}')
+        replacements.append((tuple(re.split(r'[?#]', v, 1)[0] for v in repair['missing_nested_images']), name))
+    body = repair_tables(rewrite_images(normalized_markdown, mapping), replacements)
+    front = ('---\nid: %s\ntitle: %s\nsource_url: %s\nsource_sha256: %s\nocr_sha256: %s\n---\n\n'
+             % (report_id, row['title'].replace('\n', ' '), row['source_url'], row['sha256'], checksum(source)))
+    target = folder / 'fulltext.md'
+    target.write_text(front + body, encoding='utf-8')
     record = {'id': report_id, 'vendor': vendor, 'title': row['title'], 'version': row.get('version', ''),
             'source_pdf': row['local_path'], 'source_sha256': row['sha256'], 'source_url': row['source_url'],
             'ocr_markdown': source.relative_to(root).as_posix(), 'ocr_sha256': checksum(source),
-            'document_path': target.relative_to(root).as_posix(), 'document_sha256': checksum(target),
+            'document_path': target.relative_to(root).as_posix(),
             'sections': len(doc['chunks']), 'units': len(doc['units']), 'images': images,
-            'table_image_fallbacks': table_repairs}
-    if cleanup:
-        record['text_cleanup'] = cleanup
+            'table_image_fallbacks': table_repairs, 'doc_meta': doc['meta']}
     return record
 
 
-def load_textfold_index(root, catalog, verify_cleanup=True):
+def load_textfold_index(root, catalog):
     """Validate published packages; deliberately never read OCR sources or PDFs."""
     root = Path(root)
     index = root / 'reader-content/index.json'
@@ -308,26 +326,18 @@ def load_textfold_index(root, catalog, verify_cleanup=True):
             raise ValueError(f'Stale TextFold source checksum: {record["id"]}')
         if record['id'] in result:
             raise ValueError(f'Duplicate TextFold id: {record["id"]}')
-        for asset in [dict(path=record['document_path'], sha256=record['document_sha256']), *record['images']]:
+        fulltext = package_path(root, record['document_path'])
+        if not fulltext.is_file():
+            raise ValueError(f'Missing fulltext.md: {record["id"]}')
+        for asset in record['images']:
             path = package_path(root, asset['path'])
             if not path.is_file() or checksum(path) != asset['sha256']:
                 raise ValueError(f'TextFold asset checksum mismatch: {asset["path"]}')
-        cleanup = record.get('text_cleanup')
-        if cleanup and verify_cleanup:
-            path = package_path(root, cleanup['path'])
-            if not path.is_file() or checksum(path) != cleanup['sha256']:
-                raise ValueError(f'OCR cleanup checksum mismatch: {record["id"]}')
         result[record['id']] = record
     return result
 
 
 def load_document(root, record):
-    path = package_path(Path(root), record['document_path'])
-    if checksum(path) != record['document_sha256']:
-        raise ValueError(f'TextFold document checksum mismatch: {record["id"]}')
-    doc = json.loads(gzip.decompress(path.read_bytes()))
-    if doc['meta']['id'] != record['id'] or doc['meta']['source_sha256'] != record['source_sha256']:
-        raise ValueError(f'TextFold document source mismatch: {record["id"]}')
-    if doc.get('provenance', {}).get('text_cleanup') != record.get('text_cleanup'):
-        raise ValueError(f'OCR cleanup provenance mismatch: {record["id"]}')
-    return doc
+    """Build the reading document from its editable fulltext.md."""
+    from fulltext_build import build_document
+    return build_document(record, package_path(Path(root), record['document_path']))

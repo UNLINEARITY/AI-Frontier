@@ -13,12 +13,26 @@ on:
       - 'figures/**'
       - 'reader-content/**'
       - '.github/brand.json'
-      - 'scripts/build_pages.py'
-      - 'scripts/model_timeline.py'
-      - 'scripts/build_readers.py'
-      - 'scripts/textfold_sources.py'
-      - 'scripts/textfold_static.py'
-      - 'scripts/archive_reports.py'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'site/**'
+      - 'assets/branding/**'
+      - 'assets/vendors/**'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'catalog.csv'
+      - 'model-coverage.json'
+      - 'model-history.json'
+      - 'sources.json'
+      - 'requirements.txt'
+      - 'requirements-pages.txt'
+      - 'abstracts/**'
+      - 'figures/**'
+      - 'reader-content/**'
+      - '.github/brand.json'
+      - 'scripts/**'
+      - 'tests/**'
       - 'site/**'
       - 'assets/branding/**'
       - 'assets/vendors/**'
@@ -41,6 +55,7 @@ jobs:
             abstracts
             figures
             reader-content
+            tests
             assets/branding
             assets/vendors
             .github
@@ -55,13 +70,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-pages.txt
+      - run: python -m pip install pytest
+      - name: Check project
+        run: python .agents/skills/af-validate/scripts/check_project.py
+      - name: Run tests
+        run: python -m pytest -q tests/
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - run: python scripts/build_pages.py --output _site
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _site
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

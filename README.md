@@ -76,6 +76,10 @@ The [full catalog](catalog.csv) includes dates, versions, sources, and file veri
 
 Found a missing report, a newer revision, or a broken link? Open an issue or pull request with the report title, publisher, and official source. A single good source link helps make the collection more useful for everyone.
 
+### Improve the full text
+
+Every report's full text is a directly editable Markdown file at `reader-content/<publisher>/<report>/fulltext.md`. To fix a typo, restore a dropped footnote, or correct a misread number: edit the Markdown, add the image to the same directory's `images/` folder if needed, and open a pull request. GitHub renders the file with its images and math. CI builds the site from your edit and checks that every referenced image exists and matches its recorded checksum — no OCR or PDF tooling required on your side.
+
 If this archive saves you a search, give it a **Star** or share it with someone reading AI papers.
 
 ## From sources to insight

@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from textfold_sources import UPSTREAM, checksum, load_textfold_index, prepare_document
+from textfold_sources import UPSTREAM, load_textfold_index, prepare_document
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,9 +14,7 @@ def prepare(root, vendors=(), slugs=(), force=False):
         rows = [r for r in csv.DictReader(stream) if r['status'] == 'archived']
     by_pdf = {r.get('source_pdf'): r for r in json.loads((root / 'abstracts/index.json').read_text())['reports']
               if r.get('source_pdf')}
-    # An edited review is an input to re-export, rather than corruption of the
-    # old document. Its recorded hash is refreshed only after replay succeeds.
-    old = load_textfold_index(root, rows, verify_cleanup=False)
+    old = load_textfold_index(root, rows)
     complete, prepared, skipped = dict(old), 0, 0
     for row in rows:
         summary = by_pdf.get(row['local_path'])
@@ -25,12 +23,10 @@ def prepare(root, vendors=(), slugs=(), force=False):
             continue
         report_id = f'{row["vendor"]}:{slug}'
         existing = old.get(report_id)
-        cleanup = root / 'reader-content' / row['vendor'] / slug / 'cleanup.json'
-        cleanup_hash = checksum(cleanup) if cleanup.is_file() else None
-        if (not force and existing and existing['source_pdf'] == row['local_path'] and existing['source_sha256'] == row['sha256']
-                and (root / existing['ocr_markdown']).is_file()
-                and checksum(root / existing['ocr_markdown']) == existing['ocr_sha256']
-                and cleanup_hash == existing.get('text_cleanup', {}).get('sha256')):
+        # An existing fulltext.md is the contributor's editable source: a
+        # re-export never overwrites it (a pull request edit always wins).
+        fulltext = root / 'reader-content' / row['vendor'] / slug / 'fulltext.md'
+        if not force and existing and fulltext.is_file():
             skipped += 1
             continue
         record = prepare_document(root, row, summary)
@@ -43,6 +39,8 @@ def prepare(root, vendors=(), slugs=(), force=False):
                     and all(previous.get(key) == asset.get(key) for key in
                             ('sha256', 'source_sha256', 'physical_page', 'bbox_pdf_points'))):
                 asset['visual_review'] = True
+        if existing and existing.get('doc_meta'):
+            record['doc_meta'] = existing['doc_meta']
         complete[record['id']] = record
         prepared += 1
         index = root / 'reader-content/index.json'
@@ -62,6 +60,6 @@ if __name__ == '__main__':
     parser.add_argument('--vendor', action='append', default=[])
     parser.add_argument('--slug', action='append', default=[])
     parser.add_argument('--force', action='store_true',
-                        help='re-export matched packages even when source, OCR and review are unchanged')
+                        help='re-export matched packages even when a fulltext.md already exists')
     args = parser.parse_args()
-    prepare(ROOT, args.vendor, args.slug, force=args.force)
+    prepare(ROOT, args.vendor, args.slug, args.force)
