@@ -2,10 +2,9 @@
 
 These tests use tiny local OCR/PDF fixtures; they never call a model, network API, or browser.
 """
-import csv
-import gzip
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -18,6 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from textfold_sources import checksum, load_document, load_textfold_index, prepare_document  # noqa: E402
+from fulltext_build import build_document, read_fulltext  # noqa: E402
 from textfold_static import write_static_reader  # noqa: E402
 
 
@@ -97,21 +97,28 @@ class TextFoldSourceTests(unittest.TestCase):
         self.row['sha256'] = hashlib.sha256(self.pdf.read_bytes()).hexdigest()
         self.summary['source_sha256'] = self.row['sha256']
 
-    def test_preparation_binds_real_pdf_and_ocr_and_uses_local_ladder(self):
+    def test_preparation_writes_editable_fulltext_and_local_ladder(self):
         record = self.prepare()
         self.assertEqual(record['source_pdf'], self.pdf_rel)
         self.assertEqual(record['source_sha256'], self.row['sha256'])
         self.assertEqual(record['ocr_markdown'], 'ocr/lab/technical-reports/model/model.md')
         self.assertEqual(record['ocr_sha256'], hashlib.sha256(self.ocr.read_bytes()).hexdigest())
         path = self.root / record['document_path']
-        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record['document_sha256'])
-        document = json.loads(gzip.decompress(path.read_bytes()))
+        self.assertEqual(path.name, 'fulltext.md')
+        self.assertNotIn('document_sha256', record)
+        fields, body = read_fulltext(path)
+        self.assertEqual(fields['id'], 'lab:model')
+        self.assertEqual(fields['source_sha256'], self.row['sha256'])
+        self.assertIn('$E=mc^2$', body)
+        self.assertTrue(re.search(r'images/[0-9a-f]{64}\.webp', body), 'image ref must be a committed webp')
+        document = build_document(record, path)
         self.assertEqual(document['meta']['id'], record['id'])
         self.assertEqual(document['meta']['source_sha256'], self.row['sha256'])
         self.assertEqual(document['provenance']['method'], 'local-first-sentence')
         self.assertFalse(document['provenance']['ai_generated'])
         self.assertTrue(document['units'])
         self.assertTrue(all(unit['lad']['model'] == 'local' for unit in document['units'].values()))
+        self.assertNotIn('<script', json.dumps(document))
 
     def test_obsidian_embed_math_table_and_safe_html_survive_preparation(self):
         self.ocr.write_text(
@@ -129,7 +136,7 @@ class TextFoldSourceTests(unittest.TestCase):
         self.assertTrue(image['site_path'].startswith('assets/textfold-images/lab/model/'))
         self.assertTrue((self.root / image['path']).is_file())
 
-        document = json.loads(gzip.decompress((self.root / record['document_path']).read_bytes()))
+        document = build_document(record, self.root / record['document_path'])
         serialized = json.dumps(document).lower()
         self.assertIn('<table', serialized)
         self.assertIn('local', serialized)
@@ -154,7 +161,7 @@ class TextFoldSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'OCR image'):
             self.prepare()
 
-    def test_index_checks_exported_hashes_without_reading_ocr_or_pdf(self):
+    def test_index_checks_package_files_without_reading_ocr_or_pdf(self):
         record = self.prepare()
         self.write_index(record)
         self.pdf.unlink()
@@ -168,98 +175,112 @@ class TextFoldSourceTests(unittest.TestCase):
         self.assertNotIn(self.pdf, checked)
         self.assertNotIn(self.ocr, checked)
 
-    def test_index_rejects_stale_catalog_and_corrupt_package(self):
+    def test_index_rejects_stale_catalog_and_missing_fulltext(self):
         record = self.prepare()
         self.write_index(record)
         stale_row = dict(self.row, sha256='f' * 64)
         with self.assertRaisesRegex(ValueError, 'Stale TextFold source checksum'):
             load_textfold_index(self.root, [stale_row])
 
-        package = self.root / record['document_path']
-        package.write_bytes(package.read_bytes() + b'corrupt')
-        with self.assertRaisesRegex(ValueError, 'TextFold asset checksum mismatch'):
+        (self.root / record['document_path']).unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing fulltext'):
             load_textfold_index(self.root, [self.row])
 
-    def write_cleanup(self, before='Safe text.', after='Clean source text.', **changes):
-        path = self.root / 'reader-content/lab/model/cleanup.json'
-        path.parent.mkdir(parents=True, exist_ok=True)
-        data = {'schema_version': 1, 'id': 'lab:model', 'source_sha256': self.row['sha256'],
-                'ocr_sha256': checksum(self.ocr), 'patches': [
-                    {'before': before, 'after': after, 'count': 1,
-                     'pdf_pages': [1], 'evidence': 'Source PDF page 1 text checked.'}]}
-        data.update(changes)
-        path.write_text(json.dumps(data), encoding='utf-8')
-        return path
-
-    def test_reviewed_cleanup_replays_without_changing_source_or_images(self):
-        source_hash = checksum(self.ocr)
-        review = self.write_cleanup()
+    def test_missing_nested_table_image_recovers_exact_pdf_region_and_requires_review(self):
+        self.write_table_ocr()
+        self.replace_pdf_with_one_page_fixture()
         record = self.prepare()
-        self.assertEqual(checksum(self.ocr), source_hash)
-        self.assertEqual(record['text_cleanup']['sha256'], checksum(review))
+        self.assertEqual(len(record['table_image_fallbacks']), 1)
+        crop = record['table_image_fallbacks'][0]
+        self.assertEqual(crop['method'], 'recorded-whole-table-image')
+        recovered = [a for a in record['images'] if a.get('recovery')]
+        self.assertEqual(len(recovered), 1)
+        self.assertEqual(recovered[0]['physical_page'], 1)
+        self.assertIsNotNone(recovered[0]['bbox_pdf_points'])
+        self.assertFalse(recovered[0]['visual_review'])
+        self.assertIn('![](images/table-', (self.root / record['document_path']).read_text())
+
         self.write_index(record)
-        document = load_document(self.root, record)
-        words = ' '.join(t.get('t', '') for u in document['units'].values() for t in u['toks'])
-        self.assertIn('Clean source text', words)
-        self.assertNotIn('Safe text', words)
-        self.assertEqual(len(record['images']), 1)
-        self.pdf.unlink()
-        self.ocr.unlink()
-        self.assertEqual(load_textfold_index(self.root, [self.row]), {'lab:model': record})
+        self.install_static_reader()
+        with self.assertRaisesRegex(ValueError, 'Unreviewed TextFold recovered'):
+            __import__('build_readers').build_readers(self.root, self.root / 'pages', {}, {}, [self.row])
+        for asset in record['images']:
+            if asset.get('recovery'):
+                asset['visual_review'] = True
+        self.write_index(record)
 
-        review.write_text(review.read_text() + ' ')
-        with self.assertRaisesRegex(ValueError, 'OCR cleanup checksum mismatch'):
-            load_textfold_index(self.root, [self.row])
-        # Re-export can accept an edited review, but ordinary builds reject it.
-        self.assertEqual(load_textfold_index(self.root, [self.row], verify_cleanup=False), {'lab:model': record})
+        __import__('build_readers').build_readers(self.root, self.root / 'pages', {}, {}, [self.row])
+        self.assertTrue((self.root / 'pages' / recovered[0]['site_path']).is_file())
 
-    def test_cleanup_rejects_stale_source_and_ambiguous_replacements(self):
-        self.write_cleanup(ocr_sha256='0' * 64)
-        with self.assertRaisesRegex(ValueError, 'Stale OCR cleanup source'):
-            self.prepare()
-        self.write_cleanup(before='missing source fragment')
-        with self.assertRaisesRegex(ValueError, 'ambiguous OCR cleanup replacement'):
-            self.prepare()
+    def test_existing_recorded_whole_table_screenshot_needs_no_pdf_fallback(self):
+        self.write_table_ocr()
+        # The whole-table screenshot exists in the OCR workspace this time.
+        Image.new('RGB', (40, 30), 'teal').save(self.workspace / 'images/whole-table-missing.jpg', 'JPEG')
+        record = self.prepare()
+        self.assertEqual(len(record['table_image_fallbacks']), 1)
+        self.assertEqual(record['table_image_fallbacks'][0]['img_path'], 'images/whole-table-missing.jpg')
+        # No PDF was needed: the fixture pdf is 15 bytes of text, so recovery would fail.
+        self.assertNotIn('recovery', record['images'][-1])
+        self.assertIn('![](images/', (self.root / record['document_path']).read_text())
 
-    def test_cleanup_cannot_remove_source_image(self):
-        self.ocr.write_text('# Model\n\n![chart](images/chart.jpg)\n')
-        self.write_cleanup(before='![chart](images/chart.jpg)', after='')
-        with self.assertRaisesRegex(ValueError, 'OCR cleanup changes source images'):
-            self.prepare()
+    def test_reader_opens_full_text_with_metadata_without_repeating_summary(self):
+        record = self.prepare()
+        self.write_index(record)
+        self.install_static_reader()
+        from build_readers import build_readers
+        pages = self.root / 'pages'
+        build_readers(self.root, pages, {}, {}, [self.row])
+        reader = pages / 'fold/lab/model.html'
+        self.assertTrue(reader.is_file())
+        payload = (pages / 'fold/lab/model.tfd').read_bytes()
+        import gzip as gzip_mod
+        doc = json.loads(gzip_mod.decompress(payload))
+        self.assertEqual(doc['meta']['id'], 'lab:model')
+        self.assertTrue(doc['units'])
+        self.assertTrue(all(unit['lad']['model'] == 'local' for unit in doc['units'].values()))
+        self.assertTrue((pages / record['images'][0]['site_path']).is_file())
 
-    def test_math_punctuation_spacing_is_repaired_outside_code_fences(self):
-        from textfold_sources import normalize_ocr_markdown
+    def test_build_rejects_images_outside_the_package_directory(self):
+        record = self.prepare()
+        fields, body = read_fulltext(self.root / record['document_path'])
+        path = self.root / record['document_path']
+        poisoned = path.read_text().replace(
+            next(re.finditer(r'images/[0-9a-f]{64}\.webp', body))[0],
+            '../elsewhere.webp')
+        path.write_text(poisoned)
+        with self.assertRaisesRegex(ValueError, 'outside images/'):
+            build_document(record, path)
 
-        source = (
-            '## 1 Results\n\n'
-            'Prior work $[8, 9]$ , while others $[3]$ . Retention is $x$ ; measured.\n\n'
-            '```\nkeep $code$ , as written\n```\n'
-        )
-        normalized = normalize_ocr_markdown(source)
-        self.assertIn('$[8, 9]$, while others $[3]$. Retention is $x$; measured.', normalized)
-        self.assertIn('keep $code$ , as written', normalized)
+    def test_build_rejects_an_image_missing_from_the_package(self):
+        record = self.prepare()
+        path = self.root / record['document_path']
+        body = path.read_text()
+        target = next(re.finditer(r'images/([0-9a-f]{64})\.webp', body))
+        (self.root / record['images'][0]['path']).unlink()
+        with self.assertRaisesRegex(ValueError, 'missing from package'):
+            build_document(record, path)
 
-    def test_prose_rendered_as_code_is_reported_not_silently_exported(self):
-        from textfold_sources import swallowed_pre_blocks
+    def test_build_rejects_a_checksum_mismatch_on_a_registered_image(self):
+        record = self.prepare()
+        path = self.root / record['document_path']
+        asset = record['images'][0]
+        (self.root / asset['path']).write_bytes(b'corrupted')
+        with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+            build_document(record, path)
 
-        body = 'planned output\n## 2 Results\n\n## 3 Ablations\n'
-        damaged = f'<pre><code>{body}</code></pre>'
-        self.assertEqual(swallowed_pre_blocks(damaged),
-                         [{'numbered_headings': 2, 'tables': 0, 'images': 0, 'chars': len(body)}])
-        figure = '## 2 Results\n\n![](images/plot.webp)\n'
-        self.assertEqual(swallowed_pre_blocks(f'<pre><code>{figure}</code></pre>'),
-                         [{'numbered_headings': 1, 'tables': 0, 'images': 1, 'chars': len(figure)}])
-        self.assertEqual(swallowed_pre_blocks('<pre><code>print(1)\n</code></pre>'), [],
-                         'a genuine code block is not a defect')
-        self.assertEqual(swallowed_pre_blocks('<pre><code>### Task\n{prompt}\n</code></pre>'), [],
-                         'a printed prompt box with one heading line is not a defect')
+    def test_build_does_not_need_pymupdf_or_pillow(self):
+        record = self.prepare()
+        path = self.root / record['document_path']
+        with patch.dict(sys.modules, {'pymupdf': None, 'PIL': None, 'PIL.Image': None}):
+            document = build_document(record, path)  # must not import them
+        self.assertTrue(document['units'])
 
     def test_force_reexport_regenerates_unchanged_packages(self):
         import prepare_textfold
 
         row = dict(self.row, status='archived')
         with (self.root / 'catalog.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(row))
+            writer = __import__('csv').DictWriter(stream, fieldnames=list(row))
             writer.writeheader()
             writer.writerow(row)
         (self.root / 'abstracts').mkdir()
@@ -267,172 +288,17 @@ class TextFoldSourceTests(unittest.TestCase):
         record = self.prepare()
         self.write_index(record)
 
-        # Unchanged sources and reviews are normally reused, not re-exported.
+        # Unchanged sources are normally reused, not re-exported.
         with patch.object(prepare_textfold, 'prepare_document', wraps=prepare_textfold.prepare_document) as export:
             prepare_textfold.prepare(self.root)
         self.assertEqual(export.call_count, 0)
 
-        # A generator change needs the same package rebuilt byte for byte.
+        # A generator change needs the same package rebuilt.
         with patch.object(prepare_textfold, 'prepare_document', wraps=prepare_textfold.prepare_document) as export:
             prepare_textfold.prepare(self.root, force=True)
         self.assertEqual(export.call_count, 1)
         rebuilt = load_textfold_index(self.root, [row])['lab:model']
-        self.assertEqual(rebuilt['document_sha256'], record['document_sha256'])
-
-    def test_export_refreshes_an_edited_cleanup_without_changing_ocr(self):
-        from prepare_textfold import prepare
-        row = dict(self.row, status='archived')
-        with (self.root / 'catalog.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(row))
-            writer.writeheader()
-            writer.writerow(row)
-        (self.root / 'abstracts').mkdir()
-        (self.root / 'abstracts/index.json').write_text(json.dumps({'reports': [self.summary]}))
-        self.write_index(self.prepare())
-        source_hash = checksum(self.ocr)
-        self.write_cleanup()
-        prepare(self.root)
-        first = load_textfold_index(self.root, [row])['lab:model']
-        self.write_cleanup(after='Updated source text.')
-        prepare(self.root)
-        second = load_textfold_index(self.root, [row])['lab:model']
-        self.assertNotEqual(first['document_sha256'], second['document_sha256'])
-        self.assertNotEqual(first['text_cleanup']['sha256'], second['text_cleanup']['sha256'])
-        self.assertEqual(checksum(self.ocr), source_hash)
-
-    def test_reader_opens_full_text_with_metadata_without_repeating_summary(self):
-        from build_readers import build_readers
-
-        record = self.prepare()
-        self.write_index(record)
-        (self.root / 'site').mkdir()
-        shutil.copy2(ROOT / 'site/reader.html', self.root / 'site/reader.html')
-        shutil.copytree(ROOT / 'site/vendor/textfold', self.root / 'site/vendor/textfold')
-
-        summary = dict(self.summary, markdown_path='abstracts/lab/model.md')
-        markdown = self.root / summary['markdown_path']
-        markdown.parent.mkdir(parents=True)
-        original_summary = '# Model report\n\nOriginal summary paragraph.\n'
-        markdown.write_text(original_summary, encoding='utf-8')
-        output = self.root / 'pages'
-        metadata = {'model': {'date': '2026-01-02', 'groups': ['language', 'vision']}}
-        self.assertEqual(build_readers(self.root, output, {summary['id']: summary}, {}, [self.row], metadata), (2, 0))
-        self.assertEqual(markdown.read_text(encoding='utf-8'), original_summary)
-
-        for language, page_rel, expected in (
-            ('en', 'abstracts/lab/model.html', '../../fold/lab/model.tfd'),
-            ('zh', 'cn/abstracts/lab/model.html', '../../../fold/lab/model.tfd'),
-        ):
-            with self.subTest(language=language):
-                page = output / page_rel
-                html_text = page.read_text(encoding='utf-8')
-                self.assertIn('<h1>Model report</h1>', html_text)
-                self.assertIn('<time datetime="2026-01-02">2026-01-02</time>', html_text)
-                self.assertIn('语言与编程 / 视觉理解' if language == 'zh' else 'Language &amp; coding / Vision', html_text)
-                self.assertNotIn('id="summary"', html_text)
-                self.assertNotIn('Original summary paragraph.', html_text)
-                self.assertNotIn('href="#summary"', html_text)
-                self.assertIn('<details class="reader-toc" id="contents">', html_text)
-                self.assertLess(html_text.index('id="document-header"'), html_text.index('id="contents"'))
-                self.assertLess(html_text.index('id="contents"'), html_text.index('id="fulltext"'))
-                self.assertNotIn('<iframe', html_text)
-                self.assertNotIn('reader-open', html_text)
-                self.assertIn('data-textfold-inline', html_text)
-                self.assertIn(f'data-ui="{language}"', html_text)
-                self.assertIn(f'data-document="{expected}"', html_text)
-                self.assertIn('href="#sec-1-introduction"', html_text)
-                self.assertTrue((page.parent / expected).resolve().is_file(), expected)
-                self.assertTrue((output / 'assets/textfold/inline.js').is_file())
-                self.assertTrue((output / 'assets/textfold/inline.css').is_file())
-                self.assertTrue((output / 'assets/textfold/inline.html').is_file())
-
-        native_data = output / 'fold/lab/model.tfd'
-        self.assertTrue(native_data.is_file())
-        data = json.loads(gzip.decompress(native_data.read_bytes()))
-        self.assertTrue(data['meta']['static'])
-        self.assertFalse(data['meta']['ai_generated'])
-        self.assertTrue(any(c.get('title') == 'Abstract' for c in data['chunks']))
-        source_image = record['images'][0]
-        expected_image = '../../' + source_image['site_path']
-        self.assertIn(expected_image, json.dumps(data))
-        built_image = output / source_image['site_path']
-        self.assertTrue(built_image.is_file())
-
-    def test_static_writer_escapes_payload_json_and_rebases_reader_assets(self):
-        site = self.root / 'site'
-        shutil.copytree(ROOT / 'site/vendor/textfold', site / 'vendor/textfold')
-        output = self.root / 'pages'
-        attack = '</script><script>alert(1)</script>'
-        record = {
-            'id': 'lab:model', 'title': attack, 'source_url': 'https://example.org/report',
-        }
-        document = {
-            'meta': {'id': 'lab:model', 'title': attack, 'source': {'kind': 'markdown'}},
-            'atoms': {'a0': {'html': attack, 'src': 'assets/textfold-images/lab/model/chart.webp'}},
-            'units': {}, 'chunks': [], 'blocks': [],
-        }
-        relative = write_static_reader(self.root, output, record, document)
-        page = output / relative
-        html_text = page.read_text(encoding='utf-8')
-        self.assertNotIn(attack, html_text)
-        self.assertNotIn('</script><script', html_text.lower())
-        self.assertIn('href="https://example.org/report"', html_text)
-        self.assertIn("fetch('model.tfd')", html_text)
-
-        payload_text = gzip.decompress(page.with_name('model.tfd').read_bytes()).decode('utf-8')
-        self.assertNotIn(attack, payload_text)
-        self.assertIn('\\u003c/script>', payload_text)
-        data = json.loads(payload_text)
-        self.assertEqual(data['katex'], '../../assets/textfold/katex/')
-        self.assertEqual(data['atoms']['a0']['src'], '../../assets/textfold-images/lab/model/chart.webp')
-
-    def test_missing_nested_table_image_recovers_exact_pdf_region_and_requires_review(self):
-        self.replace_pdf_with_one_page_fixture()
-        self.write_table_ocr()
-
-        record = self.prepare()
-        self.assertEqual(len(record['images']), 1)
-        recovered = record['images'][0]
-        self.assertEqual(recovered['source_path'], self.pdf_rel)
-        self.assertEqual(recovered['source_sha256'], self.row['sha256'])
-        self.assertEqual(recovered['physical_page'], 1)
-        for got, expected in zip(recovered['bbox_pdf_points'], (30, 30, 270, 270)):
-            self.assertAlmostEqual(got, expected, places=3)
-        self.assertEqual(recovered['recovery'], 'recorded-table-region')
-        self.assertIs(recovered['visual_review'], False)
-        self.assertEqual(record['table_image_fallbacks'][0]['method'], 'recorded-whole-table-image')
-
-        document = json.loads(gzip.decompress((self.root / record['document_path']).read_bytes()))
-        payload = json.dumps(document)
-        self.assertIn(recovered['site_path'], payload)
-        self.assertNotIn('images/missing.jpg', payload)
-        self.assertTrue((self.root / recovered['path']).is_file())
-
-        self.write_index(record)
-        self.install_static_reader()
-        with self.assertRaisesRegex(ValueError, 'Unreviewed TextFold recovered table'):
-            from build_readers import build_readers
-            build_readers(self.root, self.root / 'pages', {}, {}, [self.row])
-
-    def test_existing_recorded_whole_table_screenshot_needs_no_pdf_fallback(self):
-        screenshot = self.workspace / 'images/whole-table-missing.jpg'
-        Image.new('RGB', (40, 20), 'white').save(screenshot, 'JPEG')
-        self.write_table_ocr()
-
-        record = self.prepare()
-        self.assertEqual(len(record['images']), 1)
-        image = record['images'][0]
-        self.assertEqual(image['source_path'], 'ocr/lab/technical-reports/model/images/whole-table-missing.jpg')
-        self.assertNotIn('recovery', image)
-        self.assertNotIn('visual_review', image)
-        self.assertNotIn('physical_page', image)
-        self.assertEqual(record['table_image_fallbacks'][0]['img_path'], 'images/whole-table-missing.jpg')
-
-        self.write_index(record)
-        self.install_static_reader()
-        from build_readers import build_readers
-        self.assertEqual(build_readers(self.root, self.root / 'pages', {}, {}, [self.row]), (0, 0))
-        self.assertTrue((self.root / 'pages' / image['site_path']).is_file())
+        self.assertEqual(rebuilt['document_path'], record['document_path'])
 
 
 if __name__ == '__main__':

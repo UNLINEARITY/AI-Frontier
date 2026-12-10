@@ -1,0 +1,81 @@
+"""Build a reader document from its editable fulltext.md.
+
+This is the site-build half of the two-phase pipeline: it needs only the
+committed Markdown, the committed ``images/`` directory and the package index —
+never the OCR workspace, the PDFs, Pillow or PyMuPDF. The Markdown is parsed
+exactly as exported (``scripts/export_fulltext.py`` normalizes and repairs at
+export time), so a contributor's edits reach the reader unchanged.
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from textfold_sources import UPSTREAM, checksum, local_ladder  # noqa: E402
+from vendor.textfold import markdown, semantic  # noqa: E402
+from vendor.textfold.parse import parse  # noqa: E402
+
+IMAGE_REFERENCE = re.compile(r'^images/([A-Za-z0-9][A-Za-z0-9._-]*)$')
+
+
+def read_fulltext(path):
+    """(front matter fields, Markdown body) for one fulltext.md."""
+    text = Path(path).read_text(encoding='utf-8')
+    if not text.startswith('---\n'):
+        raise ValueError(f'fulltext.md is missing its front matter: {path}')
+    end = text.index('\n---\n', 4)
+    fields = {}
+    for line in text[4:end].splitlines():
+        match = re.match(r'^([A-Za-z_][\w-]*)\s*:\s*(.*)$', line)
+        if match:
+            fields[match[1].lower()] = match[2].strip()
+    return fields, text[end + 5:]
+
+
+def image_resolver(folder, record):
+    """images/<name>.webp -> the site path the reader publishes, with package checks.
+
+    Images registered in the package index keep their checksum gate; a
+    contributor-added image only has to exist inside the package's images/
+    directory. Nothing outside that directory is accepted.
+    """
+    vendor, slug = record['id'].split(':', 1)
+    registered = {Path(asset['path']).name: asset['sha256'] for asset in record.get('images', [])}
+
+    def resolve(src):
+        reference = IMAGE_REFERENCE.match(src)
+        if not reference:
+            raise ValueError(f'Image reference outside images/: {src}')
+        name = reference[1]
+        target = folder / 'images' / name
+        if not target.is_file():
+            raise ValueError(f'Image missing from package: {src}')
+        if name in registered and checksum(target) != registered[name]:
+            raise ValueError(f'Image checksum mismatch: {src}')
+        return f'assets/textfold-images/{vendor}/{slug}/{name}'
+
+    return resolve
+
+
+def build_document(record, path):
+    """The complete reader document for one fulltext.md, as write_static_reader expects."""
+    folder = Path(path).parent
+    fields, body = read_fulltext(path)
+    if fields.get('id') and fields['id'] != record['id']:
+        raise ValueError(f"front matter id does not match the package: {fields['id']}")
+    source_html, _ = markdown.to_html(body)
+    # The title comes from the package index, not the Markdown: exactly the
+    # export pipeline's behaviour, where take_title's title return is discarded
+    # and only the document's single H1 is lifted out of the body.
+    _, source_html = markdown.take_title(source_html, {}, path.name)
+    normalized = semantic.normalize(source_html, resolve_img=image_resolver(folder, record))
+    meta = dict(record['doc_meta'])
+    meta['id'] = record['id']
+    meta['source'] = {'kind': 'markdown', 'name': path.name}
+    doc = parse(normalized, meta)
+    for unit in doc['units'].values():
+        unit['lad'] = local_ladder(unit)
+    doc['provenance'] = {'upstream': UPSTREAM, 'ai_generated': False, 'model': None,
+                         'method': 'local-first-sentence', 'source_sha256': record['source_sha256'],
+                         'ocr_sha256': fields.get('ocr_sha256', '') or record.get('ocr_sha256', '')}
+    return doc
