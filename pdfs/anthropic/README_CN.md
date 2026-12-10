@@ -8,14 +8,16 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 0 |
+| [技术报告](technical-reports/README_CN.md) | 1 |
 | [模型卡](model-cards/README_CN.md) | 4 |
-| [系统卡](system-cards/README_CN.md) | 18 |
+| [系统卡](system-cards/README_CN.md) | 19 |
 
 ## 全部报告
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-11-09 | [System Card: Claude Fable 5.2 & Claude Mythos 5.2](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) |
+| 2026-11 | [FlashProve: an open-source library for provable inference](https://www.anthropic.com/research/provable-inference) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://www.anthropic.com/research/provable-inference) |
 | 2026-10-07 | [Claude Haiku 5.5 System Card](https://www.anthropic.com/claude-haiku-5-5-system-card) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://www.anthropic.com/claude-haiku-5-5-system-card) |
 | 2026-09-28 | [System Card: Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5-system-card) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://www.anthropic.com/claude-sonnet-5-5-system-card) |
 | 2026-09-22 | [Claude Opus 5.5 System Card](https://www.anthropic.com/claude-opus-5-5-system-card) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://www.anthropic.com/claude-opus-5-5-system-card) |

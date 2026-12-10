@@ -6,6 +6,8 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| Unknown | GLM-Image Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-Image) |
+| Unknown | GLM-ASR-Nano-2512 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) |
 | Unknown | GLM-5.3-Flash Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-5.3-Flash) |
 | Unknown | GLM-5.3 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/zai-org/GLM-5.3) |
 

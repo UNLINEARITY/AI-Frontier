@@ -2,10 +2,19 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**36 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**45 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-01 | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |
+| 2026-11-23 | [GPT-6.2 in ChatGPT System Card](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) |
+| 2026-11-17 | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) |
+| 2026-11-05 | [GPT-6 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-cyber) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-cyber) |
+| 2026-11-04 | [ChatGPT Images 2.6 System Card](https://deploymentsafety.openai.com/chatgpt-images-2-6) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/chatgpt-images-2-6) |
+| 2026-10-30 | [GPT-Rosalind-6 System Card Addendum](https://deploymentsafety.openai.com/gpt-rosalind-6) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-rosalind-6) |
+| 2026-10-29 | [Addendum to GPT-6 Luna System Card: October 29, 2026 Update](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum) |
+| 2026-10-26 | [Addendum to GPT-6 Astra System Card: GPT-6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-1-terra) |
+| 2026-10-15 | [GPT-Live-1.1 System Card](https://deploymentsafety.openai.com/gpt-live-1-1) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | 2026-10-07 | [GPT-6 Sol and GPT-6 Luna: October 2026 update](https://deploymentsafety.openai.com/gpt-6-october) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-october) |
 | 2026-09-29 | [Addendum to GPT-6 Astra System Card: GPT-6.1 Sol](https://deploymentsafety.openai.com/gpt-6-1-sol) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-1-sol) |
 | 2026-09-08 | [ChatGPT Images 2.5 System Card](https://deploymentsafety.openai.com/chatgpt-images-2-5) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/chatgpt-images-2-5) |

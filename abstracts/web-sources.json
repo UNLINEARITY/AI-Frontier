@@ -126,7 +126,8 @@
         }
       ],
       "figure_note_en": "The page contains scientifically useful model-specific results charts with exact native captions: Fig. 4 'Success rate against pre-training scale, for in-context learning and language-prompted VLA policies.'; Fig. 5 'Success rate as the deployment scene deviates from the training conditions, for in-context learning and language-prompted VLA policies.'; Fig. 6 'Success rate as the deployment scene deviates from the in-context demonstration. Training conditions are held fixed.'; Fig. 7 'Success rate against the number of post-training demonstrations on a new unseen task. The in-context learning policy is flat because it never trains — it is given one demonstration in its prompt. For long-horizon tasks (over four minutes), collecting 380 demonstrations takes 50–100 hours of teleoperation.' They are interactive page-native charts rendered by embedded JavaScript, not standalone original raster assets; HTML snapshot preserves source markup/captions, but no screenshot/image capture was submitted.",
-      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
     },
     {
       "id": "generalist:gen-1-5",
@@ -156,7 +157,8 @@
       },
       "assets": [],
       "figure_note_en": "The article contains original scientific figures and example rollouts as embedded videos/interactive media, including Figure 1 (one-shot learning comparison), Figure 2 (task success results), Figure 3 (held-out action-prediction error across pretraining phases), and Figure 4 (few-step adaptation MDS embedding). They have author captions in the page, but no separately downloadable static image asset in the captured HTML. The only static article image found is the cover frame, which is abstract/low-value rather than a scientific diagram or result; it was visually inspected and excluded. No video frame was fabricated or extracted.",
-      "figure_note_cn": "该原始网页的科学图表为交互或视频内容，尚无可直接导出的独立静态科学图片。"
+      "figure_note_cn": "该原始网页的科学图表为交互或视频内容，尚无可直接导出的独立静态科学图片。",
+      "reader_scope": "archive"
     },
     {
       "id": "google:genie-3",
@@ -206,7 +208,8 @@
         }
       ],
       "figure_note_en": "",
-      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
     },
     {
       "id": "nvidia:gr00t-n1-7",
@@ -258,7 +261,8 @@
         }
       ],
       "figure_note_en": "",
-      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+      "figure_note_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。",
+      "reader_scope": "archive"
     },
     {
       "id": "microsoft:rho-alpha",
@@ -394,7 +398,8 @@
         }
       ],
       "figure_note_en": "Complete source-native assets visually reviewed; original alt preserved without invented captions.",
-      "figure_note_cn": "已目视复核完整官方原生图片，原始替代文字不充当图注。"
+      "figure_note_cn": "已目视复核完整官方原生图片，原始替代文字不充当图注。",
+      "reader_scope": "archive"
     },
     {
       "id": "zai:glm-5-3-model-card",
@@ -565,7 +570,8 @@
         }
       ],
       "figure_note_en": "Complete source-native assets visually reviewed; original alt preserved without invented captions.",
-      "figure_note_cn": "已目视复核完整官方原生图片，原始替代文字不充当图注。"
+      "figure_note_cn": "已目视复核完整官方原生图片，原始替代文字不充当图注。",
+      "reader_scope": "archive"
     },
     {
       "id": "minimax:minimax-h3-model-card",
@@ -802,7 +808,8 @@
         }
       ],
       "figure_note_en": "Complete source-native assets visually reviewed; original alt preserved without invented captions.",
-      "figure_note_cn": "已目视复核完整官方原生图片，原始替代文字不充当图注。"
+      "figure_note_cn": "已目视复核完整官方原生图片，原始替代文字不充当图注。",
+      "reader_scope": "archive"
     },
     {
       "id": "meta:muse-glimmer-30b-model-card",
@@ -840,7 +847,7 @@
       "vendor": "mistral",
       "title": "Mistral Large 4 (Public Preview)",
       "models": [
-        "Mistral Large 4 (Public Preview)"
+        "Mistral Large 4"
       ],
       "source_url": "https://mistral.ai/news/mistral-large-4/",
       "retrieved_at": "2026-10-14",
@@ -928,7 +935,8 @@
         }
       ],
       "figure_note_en": "Full source-native images and exact source linkage visually reviewed; alt text is not an author caption.",
-      "figure_note_cn": "已复核完整官方原生素材及来源链接，替代文字不充当作者图注。"
+      "figure_note_cn": "已复核完整官方原生素材及来源链接，替代文字不充当作者图注。",
+      "reader_scope": "archive"
     },
     {
       "id": "meta:muse-wonder",
@@ -997,7 +1005,8 @@
         }
       ],
       "figure_note_en": "Full source-native images and exact source linkage visually reviewed; alt text is not an author caption.",
-      "figure_note_cn": "已复核完整官方原生素材及来源链接，替代文字不充当作者图注。"
+      "figure_note_cn": "已复核完整官方原生素材及来源链接，替代文字不充当作者图注。",
+      "reader_scope": "archive"
     },
     {
       "id": "google:embeddinggemma-2",
@@ -1160,14 +1169,16 @@
       },
       "assets": [],
       "figure_note_en": "The visible page has three capability-example image assets with blank alt text, but they are demo imagery rather than technical architecture/results figures; the page has no suitable static figure for a reader summary.",
-      "figure_note_cn": "本次核查的官方网页没有可直接导出的静态科学图片，保留原文与官方来源。"
+      "figure_note_cn": "本次核查的官方网页没有可直接导出的静态科学图片，保留原文与官方来源。",
+      "reader_scope": "archive"
     },
     {
       "id": "stepfun:step-5-preview-docs",
       "vendor": "stepfun",
       "title": "Step 5 Preview",
       "models": [
-        "Step 5 Preview"
+        "Step 5 Preview",
+        "Step 5"
       ],
       "source_url": "https://platform.stepfun.ai/docs/en/guides/models/step-5-preview",
       "retrieved_at": "2026-10-14",
@@ -1191,7 +1202,8 @@
       },
       "assets": [],
       "figure_note_en": "The captured documentation page contains logo assets only; its technical specifications are text/table content, with no architecture or results figure.",
-      "figure_note_cn": "本次核查的官方网页没有可直接导出的静态科学图片，保留原文与官方来源。"
+      "figure_note_cn": "本次核查的官方网页没有可直接导出的静态科学图片，保留原文与官方来源。",
+      "reader_scope": "archive"
     },
     {
       "id": "amazon:nova-2-5-sonic",
@@ -1288,7 +1300,8 @@
         }
       ],
       "figure_note_en": "Full source-native benchmark images visually reviewed; no invented captions.",
-      "figure_note_cn": "已核对完整官方原生评测图片；原图的替代文字与图注单独保留。"
+      "figure_note_cn": "已核对完整官方原生评测图片；原图的替代文字与图注单独保留。",
+      "reader_scope": "archive"
     },
     {
       "id": "tencent:hy4-preview",
@@ -1339,7 +1352,8 @@
         }
       ],
       "figure_note_en": "Full original source assets and their labels visually reviewed. Oversized unreviewed primary Hy4 benchmark excluded; source appendix table retained.",
-      "figure_note_cn": "已核对完整官方原生评测图片；原图的替代文字与图注单独保留。"
+      "figure_note_cn": "已核对完整官方原生评测图片；原图的替代文字与图注单独保留。",
+      "reader_scope": "archive"
     },
     {
       "id": "qwen:qwen3-8-max",
@@ -1485,7 +1499,8 @@
       },
       "assets": [],
       "figure_note_en": "The captured product page shows generated example images and prompts, not source-native charts; no figure is proposed.",
-      "figure_note_cn": "所核查官方产品页展示的是生成示例与提示词，不是可核对的原生图表；保留原文与官方来源。"
+      "figure_note_cn": "所核查官方产品页展示的是生成示例与提示词，不是可核对的原生图表；保留原文与官方来源。",
+      "reader_scope": "archive"
     },
     {
       "id": "meta:muse-voice-transcribe",
@@ -2159,7 +2174,8 @@
       },
       "assets": [],
       "figure_note_en": "The captured model card is predominantly prose and tables; no source-native figure was selected in this pass.",
-      "figure_note_cn": "所核查官方模型卡以文字与表格为主；本轮未选取原生配图。"
+      "figure_note_cn": "所核查官方模型卡以文字与表格为主；本轮未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "cohere:cohere-transcribe-model-card",
@@ -2985,7 +3001,8 @@
       },
       "assets": [],
       "figure_note_en": "Captured official page is prose/table content; no source-native figure selected.",
-      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "nvidia:nemotron-3-embed-model-card",
@@ -3205,7 +3222,8 @@
       },
       "assets": [],
       "figure_note_en": "Captured official page is prose/table content; no source-native figure selected.",
-      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "qwen:qwen3-8-omni-flash-realtime",
@@ -3236,7 +3254,8 @@
       },
       "assets": [],
       "figure_note_en": "Captured official page is prose/table content; no source-native figure selected.",
-      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "qwen:qwen-mt-uni",
@@ -3394,7 +3413,8 @@
       },
       "assets": [],
       "figure_note_en": "Captured official page is prose/table content; no source-native figure selected.",
-      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "qwen:qwen3-8-technical-report",
@@ -3552,7 +3572,8 @@
       },
       "assets": [],
       "figure_note_en": "Captured official page is prose/table content; no source-native figure selected.",
-      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+      "figure_note_cn": "所核查官方页面为文字或表格，未选取原生配图。",
+      "reader_scope": "archive"
     },
     {
       "id": "openai:gpt-4o-mini-tts",
@@ -4187,7 +4208,8 @@
       },
       "assets": [],
       "figure_note_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
-      "figure_note_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+      "figure_note_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。",
+      "reader_scope": "archive"
     },
     {
       "id": "microsoft:mai-voice-2-flash",
@@ -4250,7 +4272,8 @@
       },
       "assets": [],
       "figure_note_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
-      "figure_note_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+      "figure_note_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。",
+      "reader_scope": "archive"
     },
     {
       "id": "openai:gpt-transcribe-and-live-transcribe",
@@ -4378,7 +4401,8 @@
       },
       "assets": [],
       "figure_note_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
-      "figure_note_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+      "figure_note_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。",
+      "reader_scope": "archive"
     },
     {
       "id": "microsoft:mai-thinking-1-model-card",

@@ -6,6 +6,9 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| Unknown | NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8) |
+| Unknown | NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16) |
+| Unknown | NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) |
 | Unknown | NVIDIA Nemotron 3 Nano 30B A3B Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16) |
 | Unknown | Cosmos-Reason1 7B Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/nvidia/Cosmos-Reason1-7B) |
 

@@ -2997,58 +2997,13 @@
   },
   {
     "id": "stepfun:step-audio-3-realtime",
-    "source_sha256": "bd8a58d49f1d01fa2a4413795953fc0bdaccd2bca4d8afe9a02e1b81ad682a6b",
-    "status": "figures_identified",
-    "inspected_pages": [
-      1,
-      4
-    ],
-    "reason_en": "Selected the clearest core architecture/framework/overview and/or headline benchmark figures from the report.",
-    "reason_cn": "已从报告中选择最清晰的核心架构/框架/总览图及/或主要基准结果图。",
-    "figures": [
-      {
-        "page": 1,
-        "figure_number": 1,
-        "role": "results",
-        "caption": "Figure 1: Benchmark results for StepAudio 3 ASR Max and StepAudio 3 Realtime (blue), compared with baselines (gray). Lower\nis better for ASR error rates, and higher is better elsewhere. Dialogue averages eight dimensions, full duplex reports Overall, and\nτ-Voice averages three domains. See Tables 1 and 10.",
-        "bbox": [
-          69.0,
-          430.7,
-          543.16,
-          722.17
-        ],
-        "visual_review": true,
-        "notes": "High-resolution rendered page and 3x crop visually checked; the complete figure and full original caption are within the crop with 3pt whitespace.",
-        "caption_bbox": [
-          72.0,
-          440.049560546875,
-          540.1614990234375,
-          719.1729125976562
-        ],
-        "caption_in_crop": true
-      },
-      {
-        "page": 4,
-        "figure_number": 3,
-        "role": "architecture",
-        "caption": "Figure 3: System architecture of StepAudio 3 Realtime. The LLM decoder receives audio representations through the audio\nencoder and adapter, together with a separate text input. User and model audio form the two full-duplex streams, with generator\noutput returning to the model audio stream. Waveforms are schematic.",
-        "bbox": [
-          69.0,
-          103.47,
-          543.15,
-          321.26
-        ],
-        "visual_review": true,
-        "notes": "High-resolution rendered page and 3x crop visually checked; the complete figure and full original caption are within the crop with 3pt whitespace.",
-        "caption_bbox": [
-          72.0,
-          289.2969970703125,
-          540.153564453125,
-          318.264892578125
-        ],
-        "caption_in_crop": true
-      }
-    ]
+    "source_sha256": "2300810c35a368c386ee7f03d6b2c7450b3a37be91bf908b77a58715923a2c7e",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "The summary moved to a newer archived revision on 2026-12-10; the figures reviewed for the earlier revision must be reviewed again.",
+    "reason_cn": "摘要于 2026-12-10 改为绑定较新的归档修订；此前目检的配图需对照新来源重新目检。",
+    "figures": [],
+    "reviewed_at": null
   },
   {
     "id": "stepfun:step-audio-3-music",
@@ -20198,13 +20153,13 @@
   {
     "id": "ubtech:thinker-wm-technical-report",
     "source_kind": "pdf",
-    "source_sha256": "d8abce8faa2fd45c3b9d8afbdd76e235bf65804df272b6ecb5fe89aca657979f",
-    "status": "no_suitable_figure_identified",
-    "reviewed_at": "2026-10-17",
+    "source_sha256": "e2e48b9d2c1313fa2dce7a856971f113df06c1f529551d58ba5669bcf7837869",
+    "status": "figure_review_pending",
+    "reviewed_at": null,
     "inspected_pages": [],
     "figures": [],
-    "reason_en": "39-page world-model report; figure selection deferred to a page-level visual review.",
-    "reason_cn": "39 页世界模型报告；图表选取留待逐页目视核对。"
+    "reason_en": "The report moved to arXiv v3 on 2026-12-10; the figures reviewed for v1 must be reviewed again against the new source.",
+    "reason_cn": "报告于 2026-12-10 更新至 arXiv v3；v1 已目检的配图需对照新来源重新目检。"
   },
   {
     "id": "qwen:qwen-robotworld-technical-report",
@@ -21008,5 +20963,635 @@
     "figures": [],
     "reason_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
     "reason_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+  },
+  {
+    "id": "meta:muse-glimmer-30b",
+    "source_sha256": "fe0d01a9c52e9bf66bc2d0dc22c175d60acc27c5c41211938899014947eb4684",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:muse-wonder-model-card",
+    "source_sha256": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:muse-spark-open-evaluation-report",
+    "source_sha256": "639b7832bb8317e923611e3cd8bc93549f34a2de78205ea7253f1ffa5bee1827",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "mistral:mistral-large-4-technical-report",
+    "source_sha256": "29e174cbd28b8ed85fa964dc2ab87fc5bf8b266a1672be7501e4a4b17d6a2b56",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "anthropic:claude-fable-5-2-and-mythos-5-2-system-card",
+    "source_sha256": "bb548a5db76349a67a0e65b84f36ddd15c19c3d5819eb3028460955682bfc259",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-carbon-model-card",
+    "source_sha256": "256cec7935d0eee237a49e03a28697724c9053383e2a86a23e3c39d44ea02c67",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-hydrogen-model-card",
+    "source_sha256": "08fb5c681301f8b2e45ee468ca059c28bc0262cdc102cc8a072a1c93fd1e2a03",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-neon-model-card",
+    "source_sha256": "7d13a20db583ee82b070212c2b1fee4cf117466109cdd0d8f025066e44dfb4c5",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-carbon-safety-and-security-report",
+    "source_sha256": "78179c76c34e3f6f57cbc36fc672c8fb5d15afb0209bd98a46adacebb43774eb",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-hydrogen-safety-and-security-report",
+    "source_sha256": "531e8ff0603a0013117e17887df14a08ea1994bf81b70c3c3e8a46654881ab7b",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-neon-safety-and-security-report",
+    "source_sha256": "f5e879d5883f44857c32b151fc7dda7c2577f5b33b71eb66adf0a043013b115b",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-omni-1-2-flash-model-card",
+    "source_sha256": "a9e0417b3f941e529f86d2a91d0ee07e6482b3871579e350b1f54cb205a6d1e7",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:gemini-4-audio-model-card",
+    "source_sha256": "62974d609d4499101453ebda3759e4063db753b842b57dea209587ffd86743f5",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:nano-banana-3-model-card",
+    "source_sha256": "9e368bac80092037b4bb07557f7d38cbf7877c2198a331b6a9f883b6fd293c8f",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "google:genie-4-model-card",
+    "source_sha256": "d774538803d32931647bdeee3b70ddf755e649ad5df24864d4c0fb722d94dbbc",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:robojepa",
+    "source_sha256": "78a0772ca15fd68f7970c3c6f66f3abfa89d12ff1ef345af5c5b699278d5794c",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:universal-brain-model",
+    "source_sha256": "7719f454614eb0ce5547ea691ca3a7163a29a3cee65a5f09e368f7b6b6357e51",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:gslm2",
+    "source_sha256": "010a7a3f0efe023f064fd1ba569bedd2a4ba7d2c9df91261f5bdfe6320c05756",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "qwen:qwen-audio-3-1-asr",
+    "source_sha256": "31bbfe494e2fd74504a36ad3c2b0b012e92ab88f43bc63c34d6170c665c44ce5",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "zai:dense-embodied-chain-of-thought-vla",
+    "source_sha256": "49a78d032d84ebab80bb8f4ee589d9169ca7be8c13c07d5aae0cbcafe7cc8729",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "tencent:hy-mt3",
+    "source_sha256": "9152cef2cb96c2a8ecce73f22656a99d4d809a5cc466c242a2e52c3ea189b4d5",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "tencent:hy-embodied-apexio-1-0",
+    "source_sha256": "aca6b78a046650738b8b9836b56db55d463c8a02ff400e74e09c0bf17357d851",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "cohere:cohere-transcribe-2-0-technical-report",
+    "source_sha256": "06dc547a95da3709785d340d0e6ec0aeb8d907b53d84fccad0a3e58a74297895",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "amazon:amazon-ergo-service-card",
+    "source_sha256": "f9e9017ad670e314a88bad2f40f043c37798f6e5e73bdb3a84c26640efb30356",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "microsoft:frontier-pre-training-at-microsoft-ai",
+    "source_sha256": "da382bd82589c3c7f14a4994d7fd3b969d2afb735506cd5c25dc0ee7076b4d75",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "microsoft:mai-code-2-and-mai-code-2-flash-model-card",
+    "source_sha256": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "microsoft:mai-image-2-7-model-card",
+    "source_sha256": "7e52175a83fb6065d19b26e8cb78b5369650497e4d833679f0f9c0b5481f249e",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "microsoft:mai-transcribe-2-5-model-card",
+    "source_sha256": "9eeb03c341e6535fd41c441d8e52a3d5f0a0a050c3b92ba7a836a21f70769eeb",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "nvidia:nemotron-3-5-super-and-lightning",
+    "source_sha256": "b50fd18a6da7546b02052f3f9459c0b1e881a649f034e70074cb734472a5187f",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "nvidia:interactive-world-simulation-with-cosmos",
+    "source_sha256": "a43ef4e3539280e5267ad4738c2663b81a4775f6791bfc7400bfebe7060f429a",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "nvidia:gr00t-2",
+    "source_sha256": "a7316845d53aa61db023de15ca4f4fad422ed071f256d9fa7e8801aa7376dd50",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:gpt-6-2-astra-and-sol-system-card",
+    "source_sha256": "6abf62b0831eb7541daed597d84ff296cc85663c6133614a1f42897da4307f50",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:gpt-6-2-in-chatgpt-system-card",
+    "source_sha256": "c220086c02fb803cb318e77c168792b82135646cdf63e15b3511340a6df3c63c",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:gpt-rosalind-6-system-card-addendum",
+    "source_sha256": "4d1dc966a6db061ff2fa7f815b08287d8fb37a66416c16cb78bc6d62ead62ebe",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:chatgpt-images-2-6-system-card",
+    "source_sha256": "d9736e529e01f6e06ba06f00b8e835e4d7bfa3ae0b2249667582b7a246ec60db",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:gpt-6-cyber-system-card",
+    "source_sha256": "5f00c755943a8ab5771f6901ff636396fe200202a957ca310564edd05ab52967",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:gpt-live-1-1-system-card",
+    "source_sha256": "0660b7f61b7e87e1efd33b44027cbd7b0d40495f491cd235184332a3792bf9d8",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "ubtech:thinker",
+    "source_sha256": "e43491622247b0b3bd2177e85203ff4c5bc7e61c0b47f02b6eab0b9714624358",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "toyota_research_institute:vla-foundry",
+    "source_sha256": "ccd7f4cde47f0ff00e0561ed895ac8af37f6b8b8d349c9a7e457913553924785",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "deepseek:insights-into-deepseek-v3",
+    "source_sha256": "3e0067880bef3863581f94e43000d73aed1f680a715aedda1da6b2e52e735b81",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:mobilellm-r2",
+    "source_sha256": "2d17e6ef94dd0d449fa20166cd3832b7281a3d5494e07613046105814d76662c",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:muse-ember-evaluation-report",
+    "source_sha256": "9738837b51e7bcf589a7856a84de9a11bc9184c7ca9504e86aaf97ed86d71efd",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "meta:muse-ember-1-1-evaluation-methodology",
+    "source_sha256": "34ceab3098b0beb9034a81f4734857a2acf9a3f821fa9064ad502445ceb28a6f",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "qwen:qwen3-8-omni",
+    "source_sha256": "11baf36092e2bf9c8a828ad5c20d797061a979fe990892a49cb8338ee8fd88a5",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "tencent:worldmirror",
+    "source_sha256": "183f7a08fc782048c35bb57af00428c34b7325e38fc479d5dab8e64dab9a4420",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "tencent:voyager",
+    "source_sha256": "481f20ee0775c767297ffee242b99f8f308302fa9c4d407ab02ab42339bd3979",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "tencent:hy-motion-1-0",
+    "source_sha256": "a4d48632b721cb208f48c7abb4d40a3e722f63583ed944a94a952836f39f2ae2",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "mistral:timestral",
+    "source_sha256": "1dc50fa5783a0c18073af041192325a59eb0af3a9e9860ebcaa887c7f0280b29",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "mistral:crashtral",
+    "source_sha256": "2191d935bbdf6623b5bdadc818745686adb6cb9b4e12bbb3b1c37877855f13e8",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "cohere:building-multilingual-bridges",
+    "source_sha256": "b6d5bf445b672f21e32dfb8cdfdb7a494e362db0521a398be54a9c722679fe91",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "microsoft:mai-cyber-1-1-flash-ora-model-card",
+    "source_sha256": "6d66e8de1863736d78411f0a25f6b526f645f25d0cce8e0563805c7ae15a0acb",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "microsoft:phi-ground",
+    "source_sha256": "52d1ba18672d5a8182ab83041ae0348155c03f99191c86b56c9da948ddd8e6e7",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "nvidia:large-language-continuous-diffusion-models",
+    "source_sha256": "7a0fcb2398d5ea8a9b50a040ed11d4177023b4edc540116774c708cb5e0cd326",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "nvidia:nemotron-3-5-bolt-e4b-4gb",
+    "source_sha256": "1a9fa0cebaf78cdd12cf7f857dede4ab58eef4576e877e21172f2cfe5e8b40bf",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra",
+    "source_sha256": "c9db3076cd1ced3454c57186273a08ea84ff8fcb80d6e856f24add4159e837c8",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:addendum-to-gpt-6-luna-system-card-october-2026-update",
+    "source_sha256": "766262a78fcaeae31534174554bae5b259a418eaffbf9f23a9460343943b9d8e",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "openai:gpt-6-protein-design-technical-report",
+    "source_sha256": "09e40353271c7859f22eeac3e9ffadc1ff36e8ef6cdcecca2929e4ba27c818d3",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "minimax:minimax-m4-technical-report",
+    "source_sha256": "ec96430d49e661458e9883b6287f57541d7a7ec2656026756a588f3d2ab67a7f",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "minimax:minimax-sparse-attention-2",
+    "source_sha256": "f3016aeb706f0f06a571ad7977bb1ca3bada9b79f6cd330f025a50abef9ffaba",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "minimax:minimax-code-technical-report",
+    "source_sha256": "921d66d2bab94c7e8decc4f3576f71f0acf64212550f8b10b11372f3e5eebe87",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "agibot:genie-sim-3-0",
+    "source_sha256": "f2fe2a0be97ace206978855923ec41e37f799f8984c74a1de8e4571f6ba2a858",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "physical_intelligence:rl-scaling-generalist-robot-policy-improvement",
+    "source_sha256": "59496f36251bd9f056655a7d6a3a7dfa67b05e4c494152ef3cc61286937a5bf8",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
+  },
+  {
+    "id": "galaxea:g0-7",
+    "source_sha256": "8c82fca351f21e39bf98376fb925e5df64efbf29601af7d08478126393fbbe18",
+    "status": "figure_review_pending",
+    "inspected_pages": [],
+    "reason_en": "Collected on 2026-12-10; visual figure review has not been performed yet.",
+    "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
+    "figures": [],
+    "reviewed_at": null
   }
 ]

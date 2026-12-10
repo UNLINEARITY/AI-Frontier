@@ -2,10 +2,17 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**34 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**41 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-08 | [Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/nano-banana-3/) |
+| 2026-12-02 | [Gemini 4 Audio (Live, Live Translate) Model Card](https://deepmind.google/models/model-cards/gemini-4-audio/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-audio/) |
+| 2026-11-18 | [Genie 4 Model Card](https://deepmind.google/models/model-cards/genie-4/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/genie-4/) |
+| 2026-11-18 | [Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-neon/) |
+| 2026-11-12 | [Gemini 4 Hydrogen Model Card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
+| 2026-11-10 | [Gemini 4 Carbon Model Card](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
+| 2026-11-05 | [Gemini Omni 1.2 Flash Model Card](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | 2026-10-13 | [Gemini 4 Argon Model Card](https://deepmind.google/models/model-cards/gemini-4-argon/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-argon/) |
 | 2026-10-06 | [Nano Banana 2.1 Model Card](https://deepmind.google/models/model-cards/nano-banana-2-1/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/nano-banana-2-1/) |
 | Unknown | [Veo 3.1 Lite Model Card](https://deepmind.google/models/model-cards/veo-3-1-lite/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/veo-3-1-lite/) |
@@ -55,6 +62,7 @@
 | Unknown | [Gemini 2.0 Flash Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf) | [Model Card](../../../reports/model-cards.md) | [Source](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf) |
 | Unknown | FunctionGemma Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/functiongemma/model_card) |
 | Unknown | EmbeddingGemma Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/embeddinggemma/model_card) |
+| Unknown | EmbeddingGemma 2 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
 | Unknown | DiffusionGemma Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/diffusiongemma/model_card?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content) |
 | Unknown | CodeGemma Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/codegemma/model_card) |
 

@@ -2,16 +2,16 @@
 
 [中文](README_CN.md) · [Home](../README.md)
 
-**555 source overviews · 637 core figures**
+**592 source overviews · 583 core figures**
 
 ## OpenAI
 
-- [Addendum to GPT-6 Astra System Card: GPT-6.1 Sol](openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol.md)
-- [GPT-6 Astra System Card](openai/gpt-6-astra-system-card.md)
-- [ChatGPT Images 2.5 System Card](openai/chatgpt-images-2-5-system-card.md)
-- [GPT-Rosalind-5.5 System Card](openai/gpt-rosalind-5-5-system-card.md)
-- [GPT-Live System Card](openai/gpt-live-system-card.md)
-- [GPT-6 Sol and GPT-6 Luna: October 2026 update](openai/gpt-6-sol-and-luna-october-2026-update.md)
+- [GPT-6.2 Astra and Sol System Card](openai/gpt-6-2-astra-and-sol-system-card.md)
+- [GPT-6.2 in ChatGPT System Card](openai/gpt-6-2-in-chatgpt-system-card.md)
+- [GPT-Rosalind-6 System Card Addendum](openai/gpt-rosalind-6-system-card-addendum.md)
+- [ChatGPT Images 2.6 System Card](openai/chatgpt-images-2-6-system-card.md)
+- [GPT-6 Cyber System Card](openai/gpt-6-cyber-system-card.md)
+- [GPT-Live-1.1 System Card](openai/gpt-live-1-1-system-card.md)
 - [GPT-5.6 System Card](openai/gpt-5-6-system-card.md)
 - [GPT-5.6 Preview System Card](openai/gpt-5-6-preview-system-card.md)
 - [GPT-5.5 Instant System Card](openai/gpt-5-5-instant-system-card.md)
@@ -49,6 +49,9 @@
 - [Technical Report: Performance and baseline evaluations of gpt-oss-safeguard-120b and gpt-oss-safeguard-20b](openai/gpt-oss-safeguard-technical-report.md)
 - [Improving Image Generation with Better Captions](openai/improving-image-generation-with-better-captions.md)
 - [GPT-5.6 — August Updates](openai/gpt-5-6-august-updates.md)
+- [Addendum to GPT-6 Astra System Card: GPT-6.1 Terra](openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra.md)
+- [Addendum to GPT-6 Luna System Card: October 29, 2026 Update](openai/addendum-to-gpt-6-luna-system-card-october-2026-update.md)
+- [GPT-6 models demonstrate intrinsic protein-design capabilities](openai/gpt-6-protein-design-technical-report.md)
 - [GPT-5.6 Cyber](openai/gpt-5-6-cyber.md)
 - [GPT-4o Mini TTS](openai/gpt-4o-mini-tts.md)
 - [GPT-Realtime-Translate](openai/gpt-realtime-translate.md)
@@ -61,7 +64,7 @@
 - [Claude Opus 5.5 System Card](anthropic/claude-opus-5-5-system-card.md)
 - [Claude Fable 5.1 and Mythos 5.1 System Card](anthropic/claude-fable-5-1-and-mythos-5-1-system-card.md)
 - [System Card: Claude Sonnet 5.5](anthropic/claude-sonnet-5-5-system-card.md)
-- [Claude Haiku 5.5 System Card](anthropic/claude-haiku-5-5-system-card.md)
+- [System Card: Claude Fable 5.2 & Claude Mythos 5.2](anthropic/claude-fable-5-2-and-mythos-5-2-system-card.md)
 - [Claude Opus 5 System Card](anthropic/claude-opus-5-system-card.md)
 - [Claude Sonnet 5 System Card](anthropic/claude-sonnet-5-system-card.md)
 - [Claude Opus 4.8 System Card](anthropic/claude-opus-4-8-system-card.md)
@@ -91,7 +94,6 @@
 - [TranslateGemma Technical Report](google/translategemma-technical-report.md)
 - [Gemini 4 Argon Model Card](google/gemini-4-argon-model-card.md)
 - [Gemini 4 Argon Safety and Security Report](google/gemini-4-argon-safety-and-security-report.md)
-- [Gemini Omni Flash Model Card](google/gemini-omni-flash-model-card.md)
 - [Gemini 3.8 Audio (Live, Live Extended Thinking, Flash TTS, Flash-Lite TTS) Model Card](google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md)
 - [Gemini 3.5 Audio (Live Translate, Transcribe, Transcribe Live) Model Card](google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md)
 - [Gemini Embedding 2: A Native Multimodal Embedding Model from Gemini](google/gemini-embedding-2.md)
@@ -100,7 +102,16 @@
 - [Gemini Robotics 2: Safety Evaluations](google/gemini-robotics-2-safety-evaluations.md)
 - [WeatherNext 3: Increasing Resolution and Performance of Global Weather Models with Raw Observations](google/weathernext-3-technical-report.md)
 - [SIMA 2: A Generalist Embodied Agent for Virtual Worlds](google/sima-2-technical-report.md)
-- [Nano Banana 2.1 Model Card](google/nano-banana-2-1-model-card.md)
+- [Gemini 4 Carbon Model Card](google/gemini-4-carbon-model-card.md)
+- [Gemini 4 Hydrogen Model Card](google/gemini-4-hydrogen-model-card.md)
+- [Gemini 4 Neon Model Card](google/gemini-4-neon-model-card.md)
+- [Gemini 4 Carbon Safety & Security Report](google/gemini-4-carbon-safety-and-security-report.md)
+- [Gemini 4 Hydrogen Safety & Security Report](google/gemini-4-hydrogen-safety-and-security-report.md)
+- [Gemini 4 Neon Safety & Security Report](google/gemini-4-neon-safety-and-security-report.md)
+- [Gemini Omni 1.2 Flash Model Card](google/gemini-omni-1-2-flash-model-card.md)
+- [Gemini 4 Audio (Live, Live Translate) Model Card](google/gemini-4-audio-model-card.md)
+- [Nano Banana 3 Model Card](google/nano-banana-3-model-card.md)
+- [Genie 4 Model Card](google/genie-4-model-card.md)
 - [Gemini 3.7 Flash Model Card](google/gemini-3-7-flash-model-card.md)
 - [Gemini 3.6 Flash Model Card](google/gemini-3-6-flash-model-card.md)
 - [Gemini 3.5 Flash-Lite Model Card](google/gemini-3-5-flash-lite-model-card.md)
@@ -188,10 +199,15 @@
 
 ## Meta
 
+- [Muse Glimmer 30B: An On-Device Agentic Model](meta/muse-glimmer-30b.md)
 - [SAM 3D: 3Dfy Anything in Images](meta/sam-3d-technical-report.md)
 - [SAM 3D Body: Robust Full-Body Human Mesh Recovery](meta/sam-3d-body-technical-report.md)
-- [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](meta/v-jepa-2-technical-report.md)
 - [V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning](meta/v-jepa-2-1-technical-report.md)
+- [Muse Wonder Model Card](meta/muse-wonder-model-card.md)
+- [Muse Spark Open Evaluation Report](meta/muse-spark-open-evaluation-report.md)
+- [RoboJEPA: Scaling Robotic Latent World Models](meta/robojepa.md)
+- [Universal Brain Model: A unified architecture to scale with human brain activity](meta/universal-brain-model.md)
+- [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](meta/gslm2.md)
 - [OPT: Open Pre-trained Transformer Language Models](meta/opt-open-pre-trained-transformer-language-models.md)
 - [Galactica: A Large Language Model for Science](meta/galactica-a-large-language-model-for-science.md)
 - [LLaMA: Open and Efficient Foundation Language Models](meta/llama-open-and-efficient-foundation-language-models.md)
@@ -219,6 +235,9 @@
 - [Muse Spark Safety & Preparedness Report](meta/muse-spark-safety-and-preparedness-report.md)
 - [Muse Spark 1.1 Evaluation Report](meta/muse-spark-1-1-evaluation-report.md)
 - [Revisiting Feature Prediction for Learning Visual Representations from Video](meta/v-jepa-technical-report.md)
+- [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](meta/mobilellm-r2.md)
+- [Muse Ember Evaluation Report](meta/muse-ember-evaluation-report.md)
+- [Muse Ember 1.1 — Evaluation Methodology](meta/muse-ember-1-1-evaluation-methodology.md)
 - [Muse Glimmer 30B](meta/muse-glimmer-30b-model-card.md)
 - [Muse Wonder / Wonder Full](meta/muse-wonder.md)
 - [Muse Voice Transcribe](meta/muse-voice-transcribe.md)
@@ -257,6 +276,7 @@
 - [Voxtral Realtime](mistral/voxtral-realtime.md)
 - [Shieldstral](mistral/shieldstral.md)
 - [Robostral Navigate](mistral/robostral-navigate.md)
+- [Mistral Large 4](mistral/mistral-large-4-technical-report.md)
 - [Mistral 7B](mistral/mistral-7b.md)
 - [Mixtral of Experts](mistral/mixtral-of-experts.md)
 - [Pixtral 12B](mistral/pixtral-12b.md)
@@ -264,6 +284,8 @@
 - [Voxtral](mistral/voxtral.md)
 - [Ministral 3](mistral/ministral-3.md)
 - [Leanstral](mistral/leanstral.md)
+- [Timestral](mistral/timestral.md)
+- [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](mistral/crashtral.md)
 - [Mistral Large 3](mistral/mistral-large-3-model-card.md)
 - [Mistral Medium 3.5](mistral/mistral-medium-3-5-model-card.md)
 - [Mistral Large 4 (Public Preview)](mistral/mistral-large-4.md)
@@ -275,12 +297,12 @@
 
 ## NVIDIA
 
-- [NVIDIA Nemotron 3 Super Technical Report](nvidia/nvidia-nemotron-3-super-technical-report.md)
-- [NVIDIA Nemotron 3 Ultra Technical Report](nvidia/nvidia-nemotron-3-ultra-technical-report.md)
 - [Cosmos 3: Omnimodal World Models for Physical AI](nvidia/cosmos-3-omnimodal-world-models-for-physical-ai.md)
 - [Post-Training Language Models for Gold-Medal Performance in Coding Competitions](nvidia/nemotron-3-competitive-coding.md)
-- [Nemotron 3 Nano Omni: Efficient and Open Multimodal Intelligence](nvidia/nemotron-3-nano-omni.md)
 - [DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos](nvidia/dreamdojo-technical-report.md)
+- [Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI](nvidia/nemotron-3-5-super-and-lightning.md)
+- [Interactive World Simulation with Cosmos for Physical AI](nvidia/interactive-world-simulation-with-cosmos.md)
+- [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](nvidia/gr00t-2.md)
 - [Nemotron-4 15B Technical Report](nvidia/nemotron-4-15b-technical-report.md)
 - [Nemotron-4 340B Technical Report](nvidia/nemotron-4-340b-technical-report.md)
 - [NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model](nvidia/nvidia-nemotron-nano-2-an-accurate-and-efficient-hybrid-mamba-transformer-reasoning-model.md)
@@ -302,6 +324,8 @@
 - [Nemotron-Labs-3-Puzzle-75B-A9B: Compressing Hybrid MoE LLMs](nvidia/nemotron-labs-3-puzzle-75b-a9b.md)
 - [Cosmos-Transfer1: Conditional World Generation with Adaptive Multimodal Control](nvidia/cosmos-transfer1-technical-report.md)
 - [DreamGen: Unlocking Generalization in Robot Learning through Video World Models](nvidia/dreamgen-technical-report.md)
+- [Large Language Continuous Diffusion Models](nvidia/large-language-continuous-diffusion-models.md)
+- [Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents](nvidia/nemotron-3-5-bolt-e4b-4gb.md)
 - [GR00T N1.7](nvidia/gr00t-n1-7.md)
 - [Nemotron 3.5 Lightning](nvidia/nemotron-3-5-lightning.md)
 - [Cosmos Reason1](nvidia/cosmos-reason1-7b-model-card.md)
@@ -340,17 +364,18 @@
 - [DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data](deepseek/deepseek-prover.md)
 - [DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](deepseek/deepseek-v4.md)
 - [DeepSeek V3.2 Technical Documentation (Model Card)](deepseek/deepseek-v3-2-model-card.md)
+- [Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures](deepseek/insights-into-deepseek-v3.md)
 - [DeepSeek-V2.5](deepseek/deepseek-v2-5.md)
 
 ## Alibaba / Qwen / Wan
 
 - [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](qwen/qwen3-8-flash-next.md)
 - [Qwen3-Coder-Next Technical Report](qwen/qwen3-coder-next-technical-report.md)
-- [Qwen-Audio-3.0-ASR Technical Report](qwen/qwen-audio-3-0-asr.md)
 - [Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments](qwen/qwen-vla-unifying-vision-language-action-modeling-across-tasks-environments-and-robot-embodiments.md)
 - [Qwen-RobotNav Technical Report: A Scalable Navigation Model Designed for an Agentic Navigation System](qwen/qwen-robotnav-technical-report-a-scalable-navigation-model-designed-for-an-agentic-navigation-system.md)
 - [Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models](qwen/qwen-robotmanip-technical-report-alignment-unlocks-scale-for-robotic-manipulation-foundation-models.md)
 - [Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation](qwen/qwen-robotworld-technical-report.md)
+- [Qwen-Audio-3.1-ASR Technical Report](qwen/qwen-audio-3-1-asr.md)
 - [Qwen2 Technical Report](qwen/qwen2-technical-report.md)
 - [Qwen2.5 Technical Report](qwen/qwen2-5-technical-report.md)
 - [Qwen3 Technical Report](qwen/qwen3-technical-report.md)
@@ -385,6 +410,7 @@
 - [Wan-Dancer: A Hierarchical Framework for Minute-scale Coherent Music-to-Dance Generation](qwen/wan-dancer.md)
 - [Wan-Move: Motion-controllable Video Generation via Latent Trajectory Guidance](qwen/wan-move.md)
 - [Tongyi DeepResearch Technical Report](qwen/tongyi-deepresearch.md)
+- [Qwen3.8-Omni: Towards Native Omni-Modal Agents](qwen/qwen3-8-omni.md)
 - [Qwen3.8-Max](qwen/qwen3-8-max.md)
 - [Qwen3.8-Omni-Flash](qwen/qwen3-8-omni-flash.md)
 - [Qwen3.8-Omni-Flash-Realtime](qwen/qwen3-8-omni-flash-realtime.md)
@@ -398,7 +424,6 @@
 
 ## Moonshot AI / Kimi
 
-- [Kimi K3 Technical Report](moonshot/kimi-k3-technical-report.md)
 - [Kimi-Audio Technical Report](moonshot/kimi-audio-technical-report.md)
 - [Kimi k1.5: Scaling Reinforcement Learning with LLMs](moonshot/kimi-k1-5-scaling-reinforcement-learning-with-llms.md)
 - [Kimi K2: Open Agentic Intelligence](moonshot/kimi-k2-open-agentic-intelligence.md)
@@ -414,6 +439,7 @@
 
 - [GLM-TTS Technical Report](zai/glm-tts-technical-report.md)
 - [GLM-OCR Technical Report](zai/glm-ocr-technical-report.md)
+- [Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision](zai/dense-embodied-chain-of-thought-vla.md)
 - [GLM-130B: An Open Bilingual Pre-trained Model](zai/glm-130b-an-open-bilingual-pre-trained-model.md)
 - [ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4 All Tools](zai/chatglm-a-family-of-large-language-models-from-glm-130b-to-glm-4-all-tools.md)
 - [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](zai/glm-4-5-agentic-reasoning-and-coding-arc-foundation-models.md)
@@ -438,6 +464,9 @@
 
 ## MiniMax
 
+- [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](minimax/minimax-m4-technical-report.md)
+- [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](minimax/minimax-sparse-attention-2.md)
+- [MiniMax Code: Harness Engineering for Agent Efficiency](minimax/minimax-code-technical-report.md)
 - [MiniMax-01: Scaling Foundation Models with Lightning Attention](minimax/minimax-01-scaling-foundation-models-with-lightning-attention.md)
 - [MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention](minimax/minimax-m1-scaling-test-time-compute-efficiently-with-lightning-attention.md)
 - [MiniMax Sparse Attention](minimax/minimax-sparse-attention.md)
@@ -479,7 +508,6 @@
 
 ## Tencent / Hunyuan
 
-- [Hy-MT2: A Family of Fast, Efficient and Powerful Multilingual Translation Models in the Wild](tencent/hy-mt2.md)
 - [HunyuanImage 3.0 Technical Report](tencent/hunyuan-image-3.md)
 - [HunyuanVideo 1.5 Technical Report](tencent/hunyuan-video-1-5.md)
 - [WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing](tencent/wevisdoc.md)
@@ -488,6 +516,8 @@
 - [Hy-Embodied-VLM-1.0: Efficient Physical-World Agents](tencent/hy-embodied-vlm-1-0.md)
 - [RxBrain: Embodied Cognition Foundation Model with Joint Language-Visual Reasoning and Imagination](tencent/hy-embodied-rxbrain-1-0.md)
 - [Tencent Hunyuan HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds](tencent/hy-world-2-0-technical-report.md)
+- [Hy-MT3: More Accurate, Robust and Practical Multilingual Translation Models in the Wild](tencent/hy-mt3.md)
+- [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](tencent/hy-embodied-apexio-1-0.md)
 - [Hunyuan-Large: An Open-Source MoE Model with 52 Billion Activated Parameters by Tencent](tencent/hunyuan-large.md)
 - [Hunyuan-MT Technical Report](tencent/hunyuan-mt.md)
 - [HunyuanOCR Technical Report](tencent/hunyuan-ocr.md)
@@ -500,6 +530,9 @@
 - [Hunyuan3D-Buffalo 1.0: A Unified Multimodal Model for Scalable 3D Generation, Understanding, and Editing](tencent/hunyuan3d-buffalo-1-0.md)
 - [WorldClaw: Agentic 3D Open-World Generation at Scale](tencent/hunyuan3d-worldclaw.md)
 - [HY-Embodied-0.5: Embodied Foundation Models for Real-World Agents](tencent/hy-embodied-0-5.md)
+- [WorldMirror: Universal 3D World Reconstruction with Any-Prior Prompting](tencent/worldmirror.md)
+- [Voyager: Long-Range and World-Consistent Video Diffusion for Explorable 3D Scene Generation](tencent/voyager.md)
+- [HY-Motion 1.0: Scaling Flow Matching Models for Text-To-Motion Generation](tencent/hy-motion-1-0.md)
 - [Hy4-preview](tencent/hy4-preview.md)
 - [Hy3](tencent/hy3-model-card.md)
 - [Hunyuan3D 3.1](tencent/hunyuan3d-3-1.md)
@@ -533,6 +566,7 @@
 ## Cohere
 
 - [North Small Translate: Advanced Cost-Effective Translation (Cohere CAT+)](cohere/north-small-translate.md)
+- [Cohere Transcribe 2.0: Robust Speech Recognition with Timestamps](cohere/cohere-transcribe-2-0-technical-report.md)
 - [Command A: An Enterprise-Ready Large Language Model](cohere/command-a.md)
 - [Aya Model: An Instruction Finetuned Open-Access Multilingual Language Model](cohere/aya-model.md)
 - [Aya 23: Open Weight Releases to Further Multilingual Progress](cohere/aya-23.md)
@@ -540,6 +574,7 @@
 - [Aya Vision: Advancing the Frontier of Multilingual Multimodality](cohere/aya-vision.md)
 - [Tiny Aya: Bridging Scale and Multilingual Depth](cohere/tiny-aya.md)
 - [Command-A-Translate: Raising the Bar of Machine Translation with Difficulty Filtering](cohere/command-a-translate.md)
+- [Building Multilingual Bridges: Data Mixing as the Pillar of Generalization for In-Language Reasoning](cohere/building-multilingual-bridges.md)
 - [Command A+](cohere/command-a-plus-model-card.md)
 - [North Mini Code 1.0](cohere/north-mini-code-1-0-model-card.md)
 - [Cohere Transcribe Arabic](cohere/cohere-transcribe-arabic-model-card.md)
@@ -551,15 +586,14 @@
 
 ## Microsoft / Phi / MAI
 
-- [MAI-Thinking-1: Building a Hill-Climbing Machine](microsoft/mai-thinking-1-technical-report.md)
-- [MAI-Code-1.1-Flash Model Card](microsoft/mai-code-1-1-flash-model-card.md)
-- [MAI-Image-2.6 / MAI-Image-2.6-Flash Model Card](microsoft/mai-image-2-6-model-card.md)
-- [MAI-Cyber-1-Flash Model Card](microsoft/mai-cyber-1-flash-model-card.md)
 - [Phi-4-reasoning-vision-15B Technical Report](microsoft/phi-4-reasoning-vision.md)
-- [MAI-Transcribe-2-Streaming Model Card](microsoft/mai-transcribe-2-streaming-model-card.md)
 - [MAI-Voice-2.1 Model Card](microsoft/mai-voice-2-1-model-card.md)
 - [MAI-Voice-2.1-Flash Model Card](microsoft/mai-voice-2-1-flash-model-card.md)
 - [Rho: A Foundation for Efficiently Adaptable VLA Models](microsoft/rho-technical-report.md)
+- [Frontier Pre-training at Microsoft AI](microsoft/frontier-pre-training-at-microsoft-ai.md)
+- [MAI Code 2 and MAI Code 2 Flash Model Card](microsoft/mai-code-2-and-mai-code-2-flash-model-card.md)
+- [MAI-Image-2.7 Model Card](microsoft/mai-image-2-7-model-card.md)
+- [MAI-Transcribe-2.5 Model Card](microsoft/mai-transcribe-2-5-model-card.md)
 - [Textbooks Are All You Need](microsoft/phi-1.md)
 - [Textbooks Are All You Need II: phi-1.5 technical report](microsoft/phi-1-5.md)
 - [Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone](microsoft/phi-3.md)
@@ -571,6 +605,8 @@
 - [MAI-Voice-2 Model Card](microsoft/mai-voice-2-model-card.md)
 - [Magma: A Foundation Model for Multimodal AI Agents](microsoft/magma-technical-report.md)
 - [FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies](microsoft/flower-technical-report.md)
+- [MAI-Cyber-1.1-Flash ORA Model Card](microsoft/mai-cyber-1-1-flash-ora-model-card.md)
+- [Phi-Ground Tech Report: Advancing Perception in GUI Grounding](microsoft/phi-ground.md)
 - [Rho-alpha](microsoft/rho-alpha.md)
 - [Introducing MAI-Image-2.5-Pro and MAI-Voice-2-Flash](microsoft/mai-voice-2-flash.md)
 - [MAI-Thinking-1 Model Card](microsoft/mai-thinking-1-model-card.md)
@@ -578,8 +614,8 @@
 ## Amazon / Nova
 
 - [Amazon Nova 2: Multimodal Reasoning and Generation Models](amazon/nova-2-family.md)
-- [Evaluating Nova 2.0 Lite model under Amazon's Frontier Model Safety Framework](amazon/nova-2-lite-frontier-safety-report.md)
 - [Amazon Nova Multimodal Embeddings: Technical Report and Model Card](amazon/nova-multimodal-embeddings.md)
+- [AWS AI Service Cards - Amazon Ergo](amazon/amazon-ergo-service-card.md)
 - [The Amazon Nova Family of Models: Technical Report and Model Card](amazon/nova-family.md)
 - [Amazon Nova Sonic: Technical Report and Model Card](amazon/nova-sonic.md)
 - [AWS AI Service Cards: Amazon Nova Act](amazon/nova-act-service-card.md)
@@ -589,7 +625,7 @@
 
 ## Physical Intelligence
 
-- [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](physical_intelligence/pi-0-7.md)
+- [Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement](physical_intelligence/rl-scaling-generalist-robot-policy-improvement.md)
 - [π0: A Vision-Language-Action Flow Model for General Robot Control](physical_intelligence/pi-0-technical-report.md)
 - [π0.5: a Vision-Language-Action Model with Open-World Generalization](physical_intelligence/pi-0-5-technical-report.md)
 - [π0.6 Model Card](physical_intelligence/pi-0-6-model-card.md)
@@ -613,15 +649,14 @@
 
 ## AgiBot
 
-- [GE-Act 2.0: Pretraining and Scaling a World-Action Model for Robotic Manipulation](agibot/ge-act-2-0.md)
-- [GE-Sim 2.0: A Roadmap Towards Comprehensive Closed-loop Video World Simulators for Robotic Manipulation](agibot/ge-sim-2-0.md)
 - [Unified Embodied VLM Reasoning with Robotic Action via Autoregressive Discretized Pre-training](agibot/genie-reasoner.md)
+- [Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot](agibot/genie-sim-3-0.md)
 - [Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation](agibot/genie-envisioner.md)
 - [AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems](agibot/agibot-world-colosseo-go-1.md)
 
 ## Galaxea AI
 
-- [G0.5: One Autoregressive Stream for Robot Reasoning and Action](galaxea/g0-5.md)
+- [G0.7: Scaling Up a Fast World Action Model with Long Context](galaxea/g0-7.md)
 - [Galaxea Open-World Dataset and G0 Dual-System VLA Model](galaxea/galaxea-open-world-dataset-g0-vla.md)
 
 ## Generalist AI
@@ -631,6 +666,7 @@
 ## Toyota Research Institute
 
 - [A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation](toyota_research_institute/tri-lbm-1-technical-report.md)
+- [VLA Foundry: A Unified Framework for Training Vision-Language-Action Models](toyota_research_institute/vla-foundry.md)
 
 ## 1X Technologies
 
@@ -639,3 +675,4 @@
 ## UBTech / Thinker
 
 - [Thinker-WM: A Unified World Model with Shared Multimodal Backbone for Embodied Intelligence](ubtech/thinker-wm-technical-report.md)
+- [Thinker: A vision-language foundation model for embodied intelligence](ubtech/thinker.md)

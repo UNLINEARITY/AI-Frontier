@@ -6,6 +6,8 @@
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-07 | Cohere Transcribe 2.0 Nano Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) |
+| 2026-12-07 | Cohere Transcribe 2.0 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) |
 | Unknown | North Mini Code 1.0 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/North-Mini-Code-1.0) |
 | Unknown | North Micro Vision Instruct Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct) |
 | Unknown | Command A+ Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16) |

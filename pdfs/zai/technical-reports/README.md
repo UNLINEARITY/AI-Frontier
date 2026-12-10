@@ -2,10 +2,11 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**18 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**19 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-06-29 | [Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision](https://arxiv.org/abs/2606.30552) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2606.30552) |
 | 2026-03-11 | [GLM-OCR Technical Report](https://github.com/zai-org/GLM-OCR) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-OCR) |
 | 2026-02-17 | [GLM-5: from Vibe Coding to Agentic Engineering](https://github.com/zai-org/GLM-5) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-5) |
 | 2025-12-16 | [GLM-TTS Technical Report](https://github.com/zai-org/GLM-TTS) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://github.com/zai-org/GLM-TTS) |

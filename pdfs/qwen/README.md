@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 41 |
+| [Technical Report](technical-reports/README.md) | 43 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,6 +16,9 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-04 | Qwen4-35B-A3B (official Hugging Face model card, Qwen org) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.28711) |
+| 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.25611) |
 | 2026-09-07 | [Qwen-Audio-3.0-ASR Technical Report](https://arxiv.org/abs/2609.07549) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.07549) |
 | 2026-08-31 | [Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving](https://github.com/QwenLM/Qwen-Drive-1.0) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/QwenLM/Qwen-Drive-1.0) |
 | 2026-08-26 | [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](https://github.com/QwenLM/Qwen3.8-Flash-Next) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/QwenLM/Qwen3.8-Flash-Next) |

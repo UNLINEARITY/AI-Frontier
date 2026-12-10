@@ -2,10 +2,28 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](system-cards_CN.md)
 
-**61 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**78 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | [Meta](../pdfs/meta/README.md) | [Muse Spark Open Evaluation Report](https://research.meta.ai/static/muse-spark-open-evaluation-report) | archived | [Source](https://research.meta.ai/static/muse-spark-open-evaluation-report) |
+| 2026-12-08 | [Meta](../pdfs/meta/README.md) | [Muse Ember 1.1 — Evaluation Methodology](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) | archived | [Source](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) |
+| 2026-12-01 | [OpenAI](../pdfs/openai/README.md) | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | archived | [Source](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |
+| 2026-12-01 | [Amazon / Nova](../pdfs/amazon/README.md) | [AWS AI Service Cards - Amazon Ergo](https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) | archived | [Source](https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) |
+| 2026-11-24 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Neon Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-neon/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-neon/) |
+| 2026-11-23 | [OpenAI](../pdfs/openai/README.md) | [GPT-6.2 in ChatGPT System Card](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) |
+| 2026-11-20 | [Tencent / Hunyuan](../pdfs/tencent/README.md) | Hy4 System Card | failed | [Source](https://github.com/Tencent-Hunyuan/Hy4) |
+| 2026-11-17 | [OpenAI](../pdfs/openai/README.md) | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) |
+| 2026-11-12 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Hydrogen Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
+| 2026-11-09 | [Anthropic](../pdfs/anthropic/README.md) | [System Card: Claude Fable 5.2 & Claude Mythos 5.2](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) | archived | [Source](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) |
+| 2026-11-09 | [Meta](../pdfs/meta/README.md) | [Muse Ember Evaluation Report](https://research.meta.ai/static/muse-ember-evaluation-report) | archived | [Source](https://research.meta.ai/static/muse-ember-evaluation-report) |
+| 2026-11-05 | [OpenAI](../pdfs/openai/README.md) | [GPT-6 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-cyber) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-cyber) |
+| 2026-11-04 | [OpenAI](../pdfs/openai/README.md) | [ChatGPT Images 2.6 System Card](https://deploymentsafety.openai.com/chatgpt-images-2-6) | archived | [Source](https://deploymentsafety.openai.com/chatgpt-images-2-6) |
+| 2026-11 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Carbon Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-carbon/) | archived | [Source](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
+| 2026-10-30 | [OpenAI](../pdfs/openai/README.md) | [GPT-Rosalind-6 System Card Addendum](https://deploymentsafety.openai.com/gpt-rosalind-6) | archived | [Source](https://deploymentsafety.openai.com/gpt-rosalind-6) |
+| 2026-10-29 | [OpenAI](../pdfs/openai/README.md) | [Addendum to GPT-6 Luna System Card: October 29, 2026 Update](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum) |
+| 2026-10-26 | [OpenAI](../pdfs/openai/README.md) | [Addendum to GPT-6 Astra System Card: GPT-6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-1-terra) |
+| 2026-10-15 | [OpenAI](../pdfs/openai/README.md) | [GPT-Live-1.1 System Card](https://deploymentsafety.openai.com/gpt-live-1-1) | archived | [Source](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | 2026-10-13 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini 4 Argon Safety and Security Report](https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/) | archived | [Source](https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/) |
 | 2026-10-07 | [OpenAI](../pdfs/openai/README.md) | [GPT-6 Sol and GPT-6 Luna: October 2026 update](https://deploymentsafety.openai.com/gpt-6-october) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-october) |
 | 2026-10-07 | [Anthropic](../pdfs/anthropic/README.md) | [Claude Haiku 5.5 System Card](https://www.anthropic.com/claude-haiku-5-5-system-card) | archived | [Source](https://www.anthropic.com/claude-haiku-5-5-system-card) |
@@ -68,6 +86,7 @@
 | 2023-09-25 | [OpenAI](../pdfs/openai/README.md) | [GPT-4V(ision) System Card](https://openai.com/index/gpt-4v-system-card/) | archived | [Source](https://openai.com/index/gpt-4v-system-card/) |
 | 2023-03-14 | [OpenAI](../pdfs/openai/README.md) | [GPT-4 System Card](https://openai.com/index/gpt-4-research/) | archived | [Source](https://openai.com/index/gpt-4-research/) |
 | Unknown | [Meta](../pdfs/meta/README.md) | [Muse Spark 1.1 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) | archived | [Source](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) |
+| Unknown | [Amazon / Nova](../pdfs/amazon/README.md) | Amazon Nova 2.5 Sonic AI Service Card | missing_pdf | [Source](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
 | Unknown | [Amazon / Nova](../pdfs/amazon/README.md) | [AWS AI Service Cards: Amazon Nova Act](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) | archived | [Source](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) |
 
 Versions, retrieval dates, and verification details: [catalog.csv](../catalog.csv).

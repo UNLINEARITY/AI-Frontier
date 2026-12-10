@@ -2,10 +2,12 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **41 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **43 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.28711) |
+| 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.25611) |
 | 2026-09-07 | [Qwen-Audio-3.0-ASR Technical Report](https://arxiv.org/abs/2609.07549) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.07549) |
 | 2026-08-31 | [Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving](https://github.com/QwenLM/Qwen-Drive-1.0) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://github.com/QwenLM/Qwen-Drive-1.0) |
 | 2026-08-26 | [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](https://github.com/QwenLM/Qwen3.8-Flash-Next) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://github.com/QwenLM/Qwen3.8-Flash-Next) |

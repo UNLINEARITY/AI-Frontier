@@ -2,10 +2,11 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**18 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**19 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-11-09 | [System Card: Claude Fable 5.2 & Claude Mythos 5.2](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) | [System Card](../../../reports/system-cards.md) | [Source](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) |
 | 2026-10-07 | [Claude Haiku 5.5 System Card](https://www.anthropic.com/claude-haiku-5-5-system-card) | [System Card](../../../reports/system-cards.md) | [Source](https://www.anthropic.com/claude-haiku-5-5-system-card) |
 | 2026-09-28 | [System Card: Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5-system-card) | [System Card](../../../reports/system-cards.md) | [Source](https://www.anthropic.com/claude-sonnet-5-5-system-card) |
 | 2026-09-22 | [Claude Opus 5.5 System Card](https://www.anthropic.com/claude-opus-5-5-system-card) | [System Card](../../../reports/system-cards.md) | [Source](https://www.anthropic.com/claude-opus-5-5-system-card) |

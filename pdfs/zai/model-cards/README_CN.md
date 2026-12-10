@@ -6,6 +6,8 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 未确认 | GLM-Image Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-Image) |
+| 未确认 | GLM-ASR-Nano-2512 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) |
 | 未确认 | GLM-5.3-Flash Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-5.3-Flash) |
 | 未确认 | GLM-5.3 Model Card（待补齐） | [模型卡](../../../reports/model-cards_CN.md) | [来源](https://huggingface.co/zai-org/GLM-5.3) |
 

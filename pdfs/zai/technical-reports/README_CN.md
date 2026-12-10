@@ -2,10 +2,11 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **18 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **19 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-06-29 | [Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision](https://arxiv.org/abs/2606.30552) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2606.30552) |
 | 2026-03-11 | [GLM-OCR Technical Report](https://github.com/zai-org/GLM-OCR) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-OCR) |
 | 2026-02-17 | [GLM-5: from Vibe Coding to Agentic Engineering](https://github.com/zai-org/GLM-5) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-5) |
 | 2025-12-16 | [GLM-TTS Technical Report](https://github.com/zai-org/GLM-TTS) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://github.com/zai-org/GLM-TTS) |

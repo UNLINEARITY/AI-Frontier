@@ -2,10 +2,19 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **36 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **45 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-01 | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |
+| 2026-11-23 | [GPT-6.2 in ChatGPT System Card](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) |
+| 2026-11-17 | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) |
+| 2026-11-05 | [GPT-6 Cyber System Card](https://deploymentsafety.openai.com/gpt-6-cyber) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-cyber) |
+| 2026-11-04 | [ChatGPT Images 2.6 System Card](https://deploymentsafety.openai.com/chatgpt-images-2-6) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/chatgpt-images-2-6) |
+| 2026-10-30 | [GPT-Rosalind-6 System Card Addendum](https://deploymentsafety.openai.com/gpt-rosalind-6) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-rosalind-6) |
+| 2026-10-29 | [Addendum to GPT-6 Luna System Card: October 29, 2026 Update](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum) |
+| 2026-10-26 | [Addendum to GPT-6 Astra System Card: GPT-6.1 Terra](https://deploymentsafety.openai.com/gpt-6-1-terra) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-1-terra) |
+| 2026-10-15 | [GPT-Live-1.1 System Card](https://deploymentsafety.openai.com/gpt-live-1-1) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | 2026-10-07 | [GPT-6 Sol and GPT-6 Luna: October 2026 update](https://deploymentsafety.openai.com/gpt-6-october) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-october) |
 | 2026-09-29 | [Addendum to GPT-6 Astra System Card: GPT-6.1 Sol](https://deploymentsafety.openai.com/gpt-6-1-sol) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-1-sol) |
 | 2026-09-08 | [ChatGPT Images 2.5 System Card](https://deploymentsafety.openai.com/chatgpt-images-2-5) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/chatgpt-images-2-5) |

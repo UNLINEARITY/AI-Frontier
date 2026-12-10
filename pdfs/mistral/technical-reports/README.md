@@ -2,10 +2,14 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**11 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**14 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.04257) |
+| 2026-12-01 | Voxtral Transcribe 3: Under the hood. (Pending) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
+| 2026-11 | [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://mistral.ai/news/mistral-large-4-oss/) |
+| 2026-10-27 | [Timestral](https://arxiv.org/abs/2610.37585) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.37585) |
 | 2026-07-28 | [Shieldstral](https://arxiv.org/abs/2607.25857) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.25857) |
 | 2026-07-22 | [Robostral Navigate](https://arxiv.org/abs/2607.20785) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.20785) |
 | 2026-07-02 | [Leanstral](https://mistral.ai/news/leanstral-1-5/) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://mistral.ai/news/leanstral-1-5/) |

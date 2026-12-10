@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 23 |
+| [Technical Report](technical-reports/README.md) | 27 |
 | [Model Card](model-cards/README.md) | 2 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -20,10 +20,14 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2026-04-27 | [DeepSeek V4 Technical Documentation (Model Card)](https://www.deepseek.com/en/transparency/) | [Model Card](../../reports/model-cards.md) | [Source](https://www.deepseek.com/en/transparency/) |
 | 2026-04-26 | [DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](https://arxiv.org/abs/2606.19348) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2606.19348) |
 | 2026-04-17 | [DeepSeek V3.2 Technical Documentation (Model Card)](https://www.deepseek.com/en/transparency/) | [Model Card](../../reports/model-cards.md) | [Source](https://www.deepseek.com/en/transparency/) |
+| 2026-02-25 | [DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference](https://arxiv.org/abs/2602.21548) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2602.21548) |
 | 2026-01-28 | [DeepSeek-OCR 2: Visual Causal Flow](https://github.com/deepseek-ai/DeepSeek-OCR-2) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/deepseek-ai/DeepSeek-OCR-2) |
+| 2026-01-12 | [Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](https://arxiv.org/abs/2601.07372) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2601.07372) |
+| 2025-12-31 | [mHC: Manifold-Constrained Hyper-Connections](https://arxiv.org/abs/2512.24880) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2512.24880) |
 | 2025-12-02 | [DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models](https://arxiv.org/abs/2512.02556) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2512.02556) |
 | 2025-11-27 | [DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning](https://github.com/deepseek-ai/DeepSeek-Math-V2) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/deepseek-ai/DeepSeek-Math-V2) |
 | 2025-10-21 | [DeepSeek-OCR: Contexts Optical Compression](https://github.com/deepseek-ai/DeepSeek-OCR) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/deepseek-ai/DeepSeek-OCR) |
+| 2025-05-14 | [Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures](https://arxiv.org/abs/2505.09343) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2505.09343) |
 | 2025-04-30 | [DeepSeek-Prover-V2 Technical Report](https://github.com/deepseek-ai/DeepSeek-Prover-V2) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/deepseek-ai/DeepSeek-Prover-V2) |
 | 2025-01-29 | [Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling](https://github.com/deepseek-ai/Janus) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/deepseek-ai/Janus) |
 | 2025-01-22 | [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://github.com/deepseek-ai/DeepSeek-R1) | [Technical Report](../../reports/technical-reports.md) | [Source](https://github.com/deepseek-ai/DeepSeek-R1) |

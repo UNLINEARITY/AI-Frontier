@@ -116,25 +116,6 @@
       ]
     },
     {
-      "id": "agibot:ge-act-2-0",
-      "source_sha256": "4e6e98d3a1c30739e968afff7be63898de8bec0442c15a2ab63706d6498c0248",
-      "sections": [
-        {
-          "heading": "Training Data and Mixture Composition",
-          "text": "GE-Act 2.0 uses three stage-specific data mixtures. SVP pretraining uses instruction–video data and can incorporate manipulation recordings without robot action labels, including egocentric video. IDM pretraining uses action-labeled robot trajectories, including demonstrations, failure trajectories, and deployment data.",
-          "pages": [
-            15
-          ],
-          "text_sha256": "ca400d23fac3a4df2244000a62238d5d1c1858d4fd06bf1bfdca1eb487d4b15e",
-          "review": {
-            "method": "native_pdf_heading_and_block_review",
-            "reviewed_at": "2026-10-17",
-            "note": "Heading and following paragraph copied from the native PDF text; whitespace normalized only."
-          }
-        }
-      ]
-    },
-    {
       "id": "google:weathernext-3-technical-report",
       "source_sha256": "111cd32ff40ca75dcb2a765d70865b8d74fecb22defe7b2f018860383e978c89",
       "sections": [
@@ -282,25 +263,6 @@
             "method": "native_pdf_block_review",
             "reviewed_at": "2026-10-17",
             "note": "The card's Evaluation Approach section only cross-references the base model card; this excerpt is the original red-teaming method passage under Human Red Teaming Results."
-          }
-        }
-      ]
-    },
-    {
-      "id": "stepfun:step-audio-3-realtime",
-      "source_sha256": "bd8a58d49f1d01fa2a4413795953fc0bdaccd2bca4d8afe9a02e1b81ad682a6b",
-      "sections": [
-        {
-          "heading": "3.1 System Architecture",
-          "text": "StepAudio 3 Realtime uses a mixture-of-experts architecture. The audio frontend uses the Audio Transformer (AuT) encoder from Qwen3-Omni [8]. An adapter maps the encoder outputs into the representation space of the language model.",
-          "pages": [
-            3
-          ],
-          "text_sha256": "8dc715bbabcb874ab5806ab865636569300238a0c064f2c2a7046c4b1faa3313",
-          "review": {
-            "method": "native_pdf_block_review",
-            "reviewed_at": "2026-10-17",
-            "note": "Heading and following native PDF text blocks located in the page block layout; excerpt contains only complete source sentences; whitespace normalized only."
           }
         }
       ]

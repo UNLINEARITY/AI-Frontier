@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 11 |
+| [技术报告](technical-reports/README_CN.md) | 14 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -16,6 +16,12 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.04257) |
+| 2026-12-01 | Voxtral Transcribe 3: Under the hood.（待补齐） | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
+| 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
+| 2026-11 | [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/mistral-large-4-oss/) |
+| 2026-10-29 | Mistral-Large-4-1T-A52B Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
+| 2026-10-27 | [Timestral](https://arxiv.org/abs/2610.37585) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.37585) |
 | 2026-07-28 | [Shieldstral](https://arxiv.org/abs/2607.25857) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2607.25857) |
 | 2026-07-22 | [Robostral Navigate](https://arxiv.org/abs/2607.20785) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2607.20785) |
 | 2026-07-02 | [Leanstral](https://mistral.ai/news/leanstral-1-5/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/leanstral-1-5/) |
@@ -27,6 +33,7 @@
 | 2024-10-09 | [Pixtral 12B](https://arxiv.org/abs/2410.07073) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2410.07073) |
 | 2024-01-08 | [Mixtral of Experts](https://arxiv.org/abs/2401.04088) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2401.04088) |
 | 2023-10-10 | [Mistral 7B](https://arxiv.org/abs/2310.06825) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2310.06825) |
+| 未确认 | Timestral-209M Model Card (Mistral Time Series collection)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Timestral-209M) |
 | 未确认 | Mistral-Small-4-119B-2603 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) |
 | 未确认 | Mistral-Large-3-675B-Instruct-2512 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512) |
 | 未确认 | Mistral Medium 3.5 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
