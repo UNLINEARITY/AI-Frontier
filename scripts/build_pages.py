@@ -7,7 +7,6 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image
 
 from build_readers import build_readers, reader_path
 from archive_reports import DOCUMENT_TYPES, MODEL_CATEGORIES, VENDORS
@@ -17,7 +16,7 @@ from model_timeline import timeline_models
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
 SITE_URL = 'https://unlinearity.github.io/AI-Frontier'
-ICON_FILES = ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png')
+ICON_FILES = ('favicon.svg', 'favicon-light.svg', 'favicon-dark.svg', 'favicon.ico', 'apple-touch-icon.png')
 TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡', 'system_card': '系统卡'}
 MARKS = {v: {'qwen': 'alibaba', 'amazon': 'aws'}.get(v, v) for v in VENDORS}
 
@@ -177,6 +176,19 @@ def model_card(model, target, labels, current_keys, chinese, prefix):
             f'<h2><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(model["model"])}'
             f'{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h2>'
             f'<p class="date">{date_markup}</p><p class="model-category">{escape(category_text)}</p></article>')
+
+
+def hero_curves():
+    # One family of cubic curves, with a single contrasting strand.
+    paths = []
+    for i in range(34):
+        y = 270 + i * 9
+        d = (f'M0 {y + 110} C230 {y + 105} 240 {102 + i * 16} 430 {164 + i * 9} '
+             f'S640 {y - 48} 790 {y - 156}')
+        paths.append(f'<path d="{d}"/>')
+    return ('<svg class="hero-curves" viewBox="0 100 790 600" aria-hidden="true" '
+            'focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">'
+            + ''.join(paths) + '</svg>')
 
 
 def hero_heading(text, chinese):
@@ -412,12 +424,20 @@ def build(output):
             'date_range': f"{min(r['published_date'][:4] for r in reports if r['published_date'])} — {max(r['published_date'][:4] for r in reports if r['published_date'])}",
             'report_count': str(len(reports)), 'publisher_count': str(len(VENDORS)), 'model_count': str(len(models)),
             'reports': '原始报告' if chinese else 'Original reports', 'publishers': '厂商' if chinese else 'Publishers',
+            'report_unit': '份报告' if chinese else 'reports', 'lab_unit': '家厂商' if chinese else 'publishers',
             'models': '前沿模型' if chinese else 'Frontier models', 'updated': ('更新于：' if chinese else 'Updated: ') + coverage.get('updated_at', coverage['checked_at']),
             'search': '搜索报告、模型或厂商' if chinese else 'Search reports, models, or publishers',
             'all_publishers': '全部厂商' if chinese else 'All publishers', 'all_types': '全部文档类型' if chinese else 'All document types',
             'all_categories': '全部模型类别' if chinese else 'All model categories',
             'publisher_options': publisher_options, 'type_options': type_options, 'category_options': category_options,
             'timeline_data': json.dumps(timeline_data, ensure_ascii=False).replace('<', '\\u003c'),
+            'home_filter': ('<select id="timeline-lab" aria-label="' + ('按厂商筛选时间线' if chinese else 'Filter timeline by publisher')
+                            + '"><option value="">' + ('全部厂商' if chinese else 'All publishers') + '</option>'
+                            + publisher_options + '</select>'),
+            'models_label': '个模型' if chinese else 'models',
+            'open_directory': '进入模型库' if chinese else 'Open models',
+            'preview_timeline': '在时间线查看' if chinese else 'Show on timeline',
+            'archive_info': '收录统计与来源' if chinese else 'Archive statistics and sources',
             'timeline_title': '模型时间线' if chinese else 'Model timeline',
             'timeline_search': '搜索时间线中的模型或厂商' if chinese else 'Find a model or publisher on the timeline',
             'timeline_pan': '拖动浏览时间线' if chinese else 'Drag to explore the timeline',
@@ -450,8 +470,9 @@ def build(output):
             'footer': '从原始报告走向技术洞察。' if chinese else 'From original reports to technical insight.',
             'results': '条结果' if chinese else 'results',
             'explore': '探索报告' if chinese else 'Explore the archive',
-            'browse_labs': '追踪每一家厂商' if chinese else 'Follow every frontier lab',
-            'publisher_hint': '选择厂商，浏览它的时间线与模型。' if chinese else 'Choose a lab to explore its timeline and models.',
+            'browse_labs': '按厂商浏览' if chinese else 'Browse by publisher',
+            'publisher_hint': '按季度显示模型发布量，各厂商独立缩放。高亮部分对应时间线选区。' if chinese else
+                              'Quarterly model releases, scaled per publisher. Highlighted quarters follow the timeline.',
             'clear': '清除筛选' if chinese else 'Clear filters',
             'sort_label': '排序' if chinese else 'Sort',
             'newest': '日期：由新到旧' if chinese else 'Date: newest first',
@@ -510,8 +531,9 @@ def build(output):
                            'and a checksum of the file it verified.'),
             'cta_title': '少了一份报告，或发现了更新的修订？' if chinese else 'A missing report, or a newer revision?',
             'cta_lead': '把发布方的官方链接发来，核实后收录。' if chinese else "Send the publisher's official link and it will be verified and added.",
-            'cta_action': '提交 issue' if chinese else 'Open an issue',
+            'cta_action': '补充报告或提交更正' if chinese else 'Suggest a report or correction',
         }
+        values['hero_curves'] = hero_curves()
         values['hero_heading'] = hero_heading(html.unescape(values['tagline']), chinese)
         page = template
         for key, value in values.items():
@@ -519,7 +541,7 @@ def build(output):
         target = output / ('cn/index.html' if chinese else 'index.html')
         target.parent.mkdir(exist_ok=True)
         target.write_text(page, encoding='utf-8')
-        directory_values = dict(values, page_title='模型 — AI Frontier' if chinese else 'Models — AI Frontier',
+        directory_values = dict(values, home_filter='', page_title='模型 — AI Frontier' if chinese else 'Models — AI Frontier',
                                 description=f'浏览 {len(timeline)} 个历史与当前模型，阅读概要原文与核心图片。' if chinese else
                                             f'Browse {len(timeline)} historical and current models, with original summaries and core figures.',
                                 switch='../models.html' if chinese else 'cn/models.html',
@@ -557,9 +579,6 @@ def build(output):
     for name in ('style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js', 'reader.js', 'timeline-layout.js', 'timeline.js'):
         shutil.copyfile(ROOT / 'site' / name, output / name)
     (output / 'assets').mkdir(exist_ok=True)
-    banner_source = ROOT / 'assets/branding/ai-frontier-banner.png'
-    Image.open(banner_source).save(output / 'assets/banner.webp', quality=90, method=6)
-    shutil.copyfile(banner_source, output / 'assets/banner.png')
     shutil.copytree(ROOT / 'assets/vendors', output / 'assets/vendors', dirs_exist_ok=True)
     for icon in ICON_FILES:
         source = ROOT / 'assets/branding' / icon

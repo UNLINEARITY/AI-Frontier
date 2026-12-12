@@ -8,7 +8,7 @@
   const svg = document.querySelector('#timeline-plot'), frame = document.querySelector('.timeline-frame');
   const stems = document.querySelector('#timeline-stems');
   const plot = document.querySelector('#timeline-points'), ticks = document.querySelector('#timeline-ticks');
-  // Models supplies the shared filter state; elsewhere (home) the timeline shows every model and keeps no URL state.
+  // Models filters the list and URL. Home links the current range to the publisher charts.
   const explorer = window.frontierModels || {matches: () => true, searchText: () => '', publisher: () => '', persistWindow() {}, setWindow() {}};
   const tooltip = document.querySelector('#timeline-tooltip'), guide = document.querySelector('#timeline-guide');
   const layout = window.frontierTimelineLayout;
@@ -27,7 +27,8 @@
   const pointers = new Map();
   let gesture = null, suppressClickUntil = 0, urlTimer = 0;
   const params = new URLSearchParams(location.search);
-  if (window.frontierEntry?.kind === 'models-enter' && explorer.publisher() && !reducedMotion.matches) phase = 'overview';
+  const enteringPublisher = window.frontierEntry?.kind === 'models-enter' && !params.has('from');
+  if (enteringPublisher && explorer.publisher() && !reducedMotion.matches) phase = 'overview';
   section.dataset.phase = phase;
 
   function element(tag, attributes = {}, text = '') {
@@ -427,7 +428,7 @@
   });
   requestAnimationFrame(() => requestAnimationFrame(() => {
     Promise.resolve(window.frontierArrival).then(() => {
-      if (window.frontierEntry?.kind === 'models-enter') focusPublisher(true);
+      if (enteringPublisher) focusPublisher(true);
       else {setPhase('idle'); render();}
     });
   }));

@@ -4,25 +4,39 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09121e">
 <title>{{page_title}}</title><meta name="description" content="{{description}}">
-<link rel="icon" href="{{prefix}}favicon.svg" type="image/svg+xml"><link rel="icon" href="{{prefix}}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{{prefix}}apple-touch-icon.png">
+<link rel="icon" href="{{prefix}}favicon.ico" sizes="32x32"><link rel="icon" href="{{prefix}}favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="{{prefix}}apple-touch-icon.png">
 <script src="{{prefix}}theme-init.js"></script><script src="{{prefix}}navigation-init.js"></script>
 <link rel="stylesheet" href="{{prefix}}style.css"><script src="{{prefix}}shared.js" defer></script><script src="{{prefix}}motion.js" defer></script><script src="{{prefix}}app.js" defer></script><script src="{{prefix}}timeline-layout.js" defer></script><script src="{{prefix}}timeline.js" defer></script><script src="{{prefix}}navigation.js" defer></script>
 </head>
 <body data-page="home">
 <a class="skip-link" href="{{skip_href}}">{{skip}}</a><div class="reading-progress" aria-hidden="true"></div>
-<header><div class="header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 22V9l5 2v13M14 22V5l5 2v14M22 21V10l5 2v8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 27Q17 17 30 23" fill="none" stroke="var(--accent)" stroke-width="2"/></svg></span>{{name}}</a><nav class="site-nav" aria-label="{{nav_label}}"><a href="{{nav_publishers_href}}" data-section="publishers">{{nav_labs}}</a><a href="{{nav_timeline_href}}" data-section="timeline">{{nav_timeline}}</a><a href="models.html" data-page-link="models" data-model-entry>{{nav_models}}</a><a href="{{nav_reports_href}}" data-page-link="reports" data-report-entry>{{nav_reports}}</a></nav><div class="actions" aria-label="{{switch_label}} / GitHub"><a class="language-link" href="{{switch}}" aria-label="{{switch_label}}" title="{{switch_label}}"><span class="language-label">{{switch_label}}</span><span class="language-compact" aria-hidden="true">{{switch_compact}}</span></a><div class="theme-controls" role="group" aria-label="{{theme_label}}"><button data-theme-choice="light" aria-pressed="false" aria-label="{{light_theme}}" title="{{light_theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button data-theme-choice="dark" aria-pressed="false" aria-label="{{dark_theme}}" title="{{dark_theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></svg></button><button data-theme-choice="system" aria-pressed="false" aria-label="{{system_theme}}" title="{{system_theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button></div><a class="star" href="{{repository}}" aria-label="{{star}}" title="{{star}}"><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91Z"/></svg><span class="star-label">{{star}}</span><span class="star-compact" aria-hidden="true">Star</span><span aria-hidden="true">↗</span></a></div></div></header>
+<header><div class="header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"><path d="M6 40V20l10 4v12M26 32V8l10 4v17M46 28V17l10 4v8" stroke="currentColor"/><path d="M5 54Q30 31 59 40" stroke="var(--accent)"/></svg></span>{{name}}</a><nav class="site-nav" aria-label="{{nav_label}}"><a href="{{nav_publishers_href}}" data-section="publishers">{{nav_labs}}</a><a href="{{nav_timeline_href}}" data-section="timeline">{{nav_timeline}}</a><a href="models.html" data-page-link="models" data-model-entry>{{nav_models}}</a><a href="{{nav_reports_href}}" data-page-link="reports" data-report-entry>{{nav_reports}}</a></nav><div class="actions" aria-label="{{switch_label}} / GitHub"><a class="language-link" href="{{switch}}" aria-label="{{switch_label}}" title="{{switch_label}}"><span class="language-label">{{switch_label}}</span><span class="language-compact" aria-hidden="true">{{switch_compact}}</span></a><div class="theme-controls" role="group" aria-label="{{theme_label}}"><button data-theme-choice="light" aria-pressed="false" aria-label="{{light_theme}}" title="{{light_theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button data-theme-choice="dark" aria-pressed="false" aria-label="{{dark_theme}}" title="{{dark_theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></svg></button><button data-theme-choice="system" aria-pressed="false" aria-label="{{system_theme}}" title="{{system_theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button></div><a class="star" href="{{repository}}" aria-label="{{star}}" title="{{star}}"><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91Z"/></svg><span class="star-label">{{star}}</span><span class="star-compact" aria-hidden="true">Star</span><span aria-hidden="true">↗</span></a></div></div></header>
 <main>
-<div class="masthead"><picture><source type="image/webp" srcset="{{prefix}}assets/banner.webp"><img class="banner" src="{{prefix}}assets/banner.png" width="2172" height="724" alt="{{name}}" fetchpriority="high"></picture></div>
 <section class="hero">
-<div class="hero-side"><p class="hero-lead" data-motion="rise">{{intro}}</p><a class="primary-button" href="reports.html" data-report-entry data-motion="rise">{{explore}} <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-<div class="hero-statement"><h1 class="hero-heading">{{hero_heading}}</h1></div>
-
+<div class="hero-statement">
+<h1 class="headline-line"><span>{{name}}</span></h1>
+<p class="hero-heading">{{hero_heading}}</p>
+</div>
+<div class="hero-side">
+<form action="reports.html" class="quick-find" role="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input name="q" type="search" id="quick-query" aria-label="{{search}}" placeholder="{{search}}" autocomplete="off" aria-keyshortcuts="/" aria-controls="quick-results">
+<kbd aria-hidden="true">/</kbd>
+<button aria-label="{{explore}}" title="{{explore}}">→</button>
+<div id="quick-results" hidden></div>
+</form>
+<div class="hero-links"><a href="reports.html" data-report-entry>{{report_count}} {{report_unit}}</a><a href="#timeline">{{timeline_count}} {{models_label}}</a><a href="#publishers">{{publisher_count}} {{lab_unit}}</a></div>
+</div>
+{{hero_curves}}
 </section>
 <noscript><style>#timeline { display: none; }</style></noscript>
 {{model_timeline}}
-<section id="publishers" class="publishers-section"><div class="section-heading"><h2>{{browse_labs}}</h2><p>{{publisher_hint}}</p></div><div class="publisher-grid">{{publisher_tiles}}</div><div class="publisher-routes"><a class="text-link" href="reports.html" data-report-entry>{{nav_reports}} <span aria-hidden="true">→</span></a><a class="text-link" href="models.html" data-model-entry>{{nav_models}} <span aria-hidden="true">→</span></a></div></section>
+<section id="publishers" class="publishers-section"><div class="section-heading"><h2>{{browse_labs}}</h2><div class="segmented lab-mode" role="group" aria-label="{{browse_labs}}" hidden>
+<button data-mode="open" aria-pressed="true">{{open_directory}}</button><button data-mode="preview" aria-pressed="false">{{preview_timeline}}</button></div></div>
+<p class="chart-note" hidden>{{publisher_hint}}</p><div class="publisher-grid">{{publisher_tiles}}</div><div class="publisher-routes"><a class="text-link" href="reports.html" data-report-entry>{{nav_reports}} <span aria-hidden="true">→</span></a><a class="text-link" href="models.html" data-model-entry>{{nav_models}} <span aria-hidden="true">→</span></a></div></section>
 
 
+<details class="archive-info"><summary>{{archive_info}}</summary>
 <section class="stats" aria-label="{{name}}">
 <figure class="stat-plate" data-ui>{{stat_plate}}<figcaption class="ui-plate-cap">{{stat_plate_caption}}<br>{{date_range}} · {{dated_models}} {{dated_label}} · {{updated}}</figcaption></figure>
 <div class="stat-tile stat-tile--a"><strong data-count="{{reader_count}}">{{reader_count}}</strong><span>{{reader_label}}</span></div>
@@ -34,7 +48,6 @@
 <table class="proof-table"><thead><tr><th>{{proof_publisher}}</th><th>{{proof_reports}}</th><th>{{proof_models}}</th><th>{{proof_latest}}</th><th>{{proof_source}}</th></tr></thead><tbody>{{proof_rows}}</tbody></table>
 <p class="proof-note">{{proof_note}}</p>
 </section>
-<section class="cta"><div class="cta-inner"><h2>{{cta_title}}</h2><p>{{cta_lead}}</p><a class="primary-button" href="{{repository}}/issues/new">{{cta_action}} <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></section>
 <section class="showcase" aria-label="{{showcase_label}}">
 <div class="showcase-field showcase-field--dark">
 <h2>{{showcase_in_title}}</h2>
@@ -47,6 +60,8 @@
 <div class="showcase-card" data-ui>{{showcase_output}}</div>
 </div>
 </section>
+</details>
+<a class="contribute text-link" href="{{repository}}/issues/new">{{cta_action}} ↗</a>
 </main>
 <footer><div class="footer-inner"><div><a class="footer-brand" href="index.html">{{name}}</a><p>{{footer}}</p></div><a href="{{repository}}">GitHub ↗</a></div></footer><button id="back-top" aria-label="{{top}}" title="{{top}}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </body></html>

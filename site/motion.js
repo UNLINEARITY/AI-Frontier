@@ -1,5 +1,5 @@
 /* Scroll owns progress. Each unit exposes --p (0 → 1 while it enters) and the page
-   exposes --x on the masthead/hero (0 → 1 while the top scrolls away). CSS decides
+   exposes --x on the hero (0 → 1 while the top scrolls away). CSS decides
    what each kind of content does with that progress, in both scroll directions.
    Document positions are cached, so a scroll frame only reads scrollY and writes
    changed values. Without JS or with reduced motion, --p stays 1: content is still. */
@@ -13,7 +13,6 @@
     ['.stats', 'stats', .5],
     ['.proof-table', 'rows', .45],
     ['.showcase', 'showcase', .5],
-    ['.cta', 'band', .45],
     ['.footer-inner', 'footer', .3],
     ['.directory-heading', 'heading', .3],
     ['.collection-header', 'heading', .3]

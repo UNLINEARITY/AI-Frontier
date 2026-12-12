@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_pages import (SITE_URL, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
+from build_pages import (ICON_FILES, SITE_URL, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
                          reader_sequence, write_not_found, write_robots, write_sitemap)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,14 +97,31 @@ class ShellTests(unittest.TestCase):
         self.assertNotIn('border-top: 1px', css)
         self.assertNotIn('border-bottom: 1px', css)
 
-    def test_template_declares_the_light_banner_and_icons(self):
+    def test_home_curves_are_decorative_and_theme_icons_are_packaged(self):
+        from xml.etree import ElementTree
+        curves = ElementTree.fromstring(hero_curves())
+        self.assertEqual(curves.get('aria-hidden'), 'true')
+        self.assertGreater(len(curves.findall('path')), 1)
+        self.assertIn('{{hero_curves}}', (ROOT / 'site/template.html').read_text())
+        icons = []
+        for theme in ('light', 'dark'):
+            name = f'favicon-{theme}.svg'
+            self.assertIn(name, ICON_FILES)
+            icons.append(ElementTree.parse(ROOT / 'assets/branding' / name).getroot())
+        self.assertEqual([p.get('d') for p in icons[0].findall('.//{*}path')],
+                         [p.get('d') for p in icons[1].findall('.//{*}path')])
+        self.assertNotEqual(icons[0][0].get('fill'), icons[1][0].get('fill'))
+
+    def test_home_uses_search_and_curves_instead_of_the_old_banner(self):
         for name in ('site/template.html', 'site/reader.html'):
             page = (ROOT / name).read_text()
             self.assertIn('favicon.svg', page)
             self.assertIn('apple-touch-icon.png', page)
         template = (ROOT / 'site/template.html').read_text()
-        self.assertIn('<source type="image/webp" srcset="{{prefix}}assets/banner.webp">', template)
-        self.assertIn('width="2172" height="724"', template)
+        self.assertNotIn('assets/banner', template)
+        self.assertIn('id="quick-query"', template)
+        self.assertIn('data-mode="preview"', template)
+        self.assertIn('{{home_filter}}', (ROOT / 'site/timeline.html').read_text())
         self.assertNotIn('timeline.json', (ROOT / 'scripts/build_pages.py').read_text())
 
     def test_generated_site_files_point_at_the_public_site(self):
