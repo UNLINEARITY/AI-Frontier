@@ -25,6 +25,7 @@ function filter() {
     if (rect.bottom > 0 && rect.top < innerHeight) previousPositions.set(card, rect);
   }
   const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  grid.toggleAttribute('data-single-publisher', Boolean(vendor.value));
   let count = 0;
   for (const card of cards) {
     const visible = (!vendor.value || card.dataset.vendor === vendor.value) &&
@@ -52,6 +53,7 @@ function filter() {
     }
   }
   const result = document.querySelector('#result-count');
+  result.hidden = count === cards.length;
   result.textContent = `${count} ${result.dataset.label}`;
   document.querySelector('#empty').hidden = count !== 0;
   document.querySelector('#clear').hidden = !search.value && !vendor.value && !type.value;

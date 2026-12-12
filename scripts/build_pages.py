@@ -406,9 +406,10 @@ def build(output):
         for r in reports:
             date = r['published_date'] or ('日期待确认' if chinese else 'Date unconfirmed')
             kind = DOCUMENT_TYPES[r['document_type']][0]
+            badge = '' if kind.casefold() in r['title'].casefold() else f'<span class="document-badge" data-kind="{r["document_type"]}">{kind}</span>'
             revision = f" · {r['version']}" if r['version'].startswith('arxiv-') else ''
             target = report_target(r, summaries)
-            cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(r["title"] + " " + labels[r["vendor"]] + " " + date)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div><span class="document-badge" data-kind="{r["document_type"]}">{kind}</span><h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
+            cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(r["title"] + " " + labels[r["vendor"]] + " " + date)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
         model_cards = '\n'.join(model_card(model, entry['href'], labels, current_keys, chinese, prefix)
                                 for model, entry in zip(timeline, timeline_data))
         publisher_options = ''.join(f'<option value="{v}">{escape(label)}</option>' for v, label in labels.items())
@@ -441,6 +442,8 @@ def build(output):
             'timeline_title': '模型时间线' if chinese else 'Model timeline',
             'timeline_search': '搜索时间线中的模型或厂商' if chinese else 'Find a model or publisher on the timeline',
             'timeline_pan': '拖动浏览时间线' if chinese else 'Drag to explore the timeline',
+            'timeline_help': '时间线操作帮助' if chinese else 'Timeline controls',
+            'return_help': '返回首页帮助' if chinese else 'How to return home',
             'timeline_gesture': '按真实时间间隔排布 · 拖动平移 · 双击或双指缩放 · 悬停查看同一厂商' if chinese else 'Spaced by real time · Drag to pan · Double-click or pinch to zoom · Hover to trace a publisher',
             'timeline_expand': '切换大图模式' if chinese else 'Toggle large chart',
             'timeline_zoom_in': '放大时间线' if chinese else 'Zoom in',

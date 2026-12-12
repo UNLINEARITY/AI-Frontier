@@ -32,6 +32,7 @@
   function renderFocus() {
     if (displayedPublisher === publisher.value) return;
     displayedPublisher = publisher.value;
+    grid.toggleAttribute('data-single-publisher', Boolean(publisher.value));
     const source = [...choices.querySelectorAll('[data-publisher]')].find(tile => tile.dataset.publisher === publisher.value);
     const heading = document.createElement('h1');
     heading.textContent = publisher.value ? publisher.selectedOptions[0].textContent : directoryTitle;
