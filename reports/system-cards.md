@@ -2,10 +2,11 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](system-cards_CN.md)
 
-**78 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**79 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [OpenAI](../pdfs/openai/README.md) | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | archived | [Source](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-09 | [Meta](../pdfs/meta/README.md) | [Muse Spark Open Evaluation Report](https://research.meta.ai/static/muse-spark-open-evaluation-report) | archived | [Source](https://research.meta.ai/static/muse-spark-open-evaluation-report) |
 | 2026-12-08 | [Meta](../pdfs/meta/README.md) | [Muse Ember 1.1 — Evaluation Methodology](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) | archived | [Source](https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology) |
 | 2026-12-01 | [OpenAI](../pdfs/openai/README.md) | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | archived | [Source](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |

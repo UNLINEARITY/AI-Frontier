@@ -2,10 +2,11 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **45 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **46 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-11 | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-01 | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |
 | 2026-11-23 | [GPT-6.2 in ChatGPT System Card](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) |
 | 2026-11-17 | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) | [系统卡](../../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) |

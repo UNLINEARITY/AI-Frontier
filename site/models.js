@@ -28,18 +28,17 @@
       (scope.value !== 'frontier' || model.frontier) && (scope.value !== 'undated' || !model.release_date) &&
       terms.every(term => model.searchTerms.includes(term));
   }
+  const directoryTitle = focus.querySelector('h1').textContent;
   function renderFocus() {
     if (displayedPublisher === publisher.value) return;
     displayedPublisher = publisher.value;
     const source = [...choices.querySelectorAll('[data-publisher]')].find(tile => tile.dataset.publisher === publisher.value);
-    const tile = document.createElement('div');
-    tile.className = source.className; tile.innerHTML = source.innerHTML;
-    tile.dataset.publisher = publisher.value; tile.style.viewTransitionName = 'publisher-focus';
-    tile.classList.add('publisher-tile--focus');
-    const name = tile.querySelector('.tile-name'), heading = document.createElement('h1');
-    heading.className = 'tile-name'; heading.textContent = name.textContent; name.replaceWith(heading);
-    focus.replaceChildren(tile);
-    document.title = `${publisher.value ? heading.textContent + ' — ' : ''}${focus.dataset.pageTitle}`;
+    const heading = document.createElement('h1');
+    heading.textContent = publisher.value ? publisher.selectedOptions[0].textContent : directoryTitle;
+    const logo = source.querySelector('img')?.cloneNode();
+    const counts = source.querySelector('.lab-count').cloneNode(true);
+    focus.replaceChildren(...(logo ? [logo] : []), heading, counts);
+    document.title = publisher.value ? heading.textContent + ' — ' + focus.dataset.pageTitle : focus.dataset.pageTitle;
   }
   function filterRows() {
     let count = 0;

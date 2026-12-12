@@ -1507,7 +1507,7 @@
     {
       "vendor": "google",
       "model": "MedGemma 1.5",
-      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5",
       "report_slugs": [
         "medgemma-1-5-model-card",
         "medgemma-1-5-technical-report"
@@ -5713,6 +5713,16 @@
       "models": [
         "Nova 2 Omni"
       ]
+    },
+    {
+      "vendor": "google",
+      "coverage_model": "MedGemma 2 26B A4B / E4B",
+      "models": [
+        "MedGemma 2 26B A4B",
+        "MedGemma 2 E4B"
+      ],
+      "shared_release": true,
+      "shared_reports": true
     }
   ]
 }

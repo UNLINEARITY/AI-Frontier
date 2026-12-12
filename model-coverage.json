@@ -305,11 +305,15 @@
       "report_slugs": [
         "lyria-3-5-model-card"
       ],
-      "latest_categories": [
-        "music"
-      ],
+      "latest_categories": [],
       "release_date": "2026-07-29",
-      "release_evidence": "Google 2026-07-29 宣布在 Flow Music 上线 Lyria 3.5"
+      "release_evidence": "Google 2026-07-29 宣布在 Flow Music 上线 Lyria 3.5",
+      "groups": [
+        "audio"
+      ],
+      "frontier_categories": [
+        "music"
+      ]
     },
     {
       "vendor": "google",
@@ -447,7 +451,7 @@
     {
       "vendor": "google",
       "model": "MedGemma 1.5",
-      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5",
       "status": "archived",
       "note_en": "Technical report archived; web model card tracked separately. Technical report archived; the separate model card is web-only.",
       "note_cn": "已收录技术报告；另行追踪网页模型卡。 已收录技术报告；独立模型卡目前仅有网页版本。",
@@ -455,11 +459,12 @@
         "medgemma-1-5-technical-report",
         "medgemma-1-5-model-card"
       ],
-      "latest_categories": [
-        "medical"
-      ],
+      "latest_categories": [],
       "release_date": "2026-01-15",
-      "release_evidence": "【联网复核·官方同日证实已推出】Google 2026-01-15 官方活动文章将 MedGemma 1.5 列为已发布模型；不能据此证实是首次发布日"
+      "release_evidence": "【联网复核·官方同日证实已推出】Google 2026-01-15 官方活动文章将 MedGemma 1.5 列为已发布模型；不能据此证实是首次发布日",
+      "groups": [
+        "specialized"
+      ]
     },
     {
       "vendor": "google",
@@ -5282,16 +5287,8 @@
         "gpt-6-2-astra-and-sol-system-card",
         "gpt-6-2-in-chatgpt-system-card"
       ],
-      "latest_categories": [
-        "general",
-        "coding",
-        "vision"
-      ],
-      "frontier_categories": [
-        "general",
-        "coding",
-        "vision"
-      ],
+      "latest_categories": [],
+      "frontier_categories": [],
       "release_date": "2026-11-23",
       "release_evidence": "Scoped review 2026-12-10.",
       "groups": [
@@ -5571,7 +5568,82 @@
       "release_date": "2026-11-13",
       "release_evidence": "Scoped review 2026-12-10.",
       "groups": []
+    },
+    {
+      "vendor": "google",
+      "model": "MedGemma 2 26B A4B / E4B",
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "status": "web_only",
+      "note_en": "Google released both MedGemma 2 variants on December 3, 2026. The E4B and 26B MoE models share one model card.",
+      "note_cn": "Google 于 2026 年 12 月 3 日发布 MedGemma 2 的 E4B 和 26B MoE 两个版本，共用一份模型卡。",
+      "report_slugs": [
+        "medgemma-2-model-card"
+      ],
+      "latest_categories": [
+        "medical"
+      ],
+      "frontier_categories": [
+        "medical"
+      ],
+      "groups": [
+        "specialized"
+      ],
+      "release_date": "2026-12-03",
+      "release_source_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+      "release_evidence": "Google released both MedGemma 2 variants on December 3, 2026. The E4B and 26B MoE models share one model card. Scoped review 2026-12-12."
+    },
+    {
+      "vendor": "google",
+      "model": "Magenta RealTime 3",
+      "source_url": "https://huggingface.co/google/magenta-realtime-3",
+      "status": "web_only",
+      "note_en": "Google released Magenta RealTime 3 on December 8, 2026 for real-time musical accompaniment.",
+      "note_cn": "Google 于 2026 年 12 月 8 日发布实时音乐伴奏模型 Magenta RealTime 3。",
+      "report_slugs": [
+        "magenta-realtime-3-model-card"
+      ],
+      "latest_categories": [
+        "music"
+      ],
+      "frontier_categories": [],
+      "groups": [
+        "audio"
+      ],
+      "release_date": "2026-12-08",
+      "release_source_url": "https://magenta.withgoogle.com/magenta-realtime-3",
+      "release_evidence": "Google released Magenta RealTime 3 on December 8, 2026 for real-time musical accompaniment. Scoped review 2026-12-12."
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6.3 Astra",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "status": "archived",
+      "note_en": "OpenAI released GPT-6.3 Astra on December 11, 2026 in ChatGPT, Codex and the API. The system card is archived.",
+      "note_cn": "OpenAI 于 2026 年 12 月 11 日在 ChatGPT、Codex 和 API 发布 GPT-6.3 Astra。已收录系统卡。",
+      "report_slugs": [
+        "gpt-6-3-astra-system-card"
+      ],
+      "latest_categories": [
+        "general",
+        "coding",
+        "vision",
+        "audio"
+      ],
+      "frontier_categories": [
+        "general",
+        "coding",
+        "vision",
+        "audio"
+      ],
+      "groups": [
+        "language",
+        "vision",
+        "audio"
+      ],
+      "release_date": "2026-12-11",
+      "release_source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "release_evidence": "OpenAI released GPT-6.3 Astra on December 11, 2026 in ChatGPT, Codex and the API. The system card is archived. Scoped review 2026-12-12."
     }
   ],
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-12"
 }

@@ -85,8 +85,10 @@
 | 未确认 | RecurrentGemma Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/recurrentgemma/model_card) |
 | 未确认 | PaliGemma 2 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/paligemma/model-card-2) |
 | 未确认 | PaliGemma 1 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://ai.google.dev/gemma/docs/paligemma/model-card) |
-| 未确认 | MedGemma 1.5 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| 未确认 | MedGemma 2 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| 未确认 | MedGemma 1.5 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5) |
 | 未确认 | MedGemma 1 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1) |
+| 未确认 | Magenta RealTime 3 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/google/magenta-realtime-3) |
 | 未确认 | [Lyria 3.5 Model Card](https://deepmind.google/models/model-cards/lyria-3-5/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/lyria-3-5/) |
 | 未确认 | [Lyria 3 Model Card](https://deepmind.google/models/model-cards/lyria-3/) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://deepmind.google/models/model-cards/lyria-3/) |
 | 未确认 | [Imagen 4 Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Imagen-4-Model-Card.pdf) | [模型卡](../../reports/model-cards_CN.md) | [来源](https://storage.googleapis.com/deepmind-media/Model-Cards/Imagen-4-Model-Card.pdf) |

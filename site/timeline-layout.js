@@ -23,43 +23,91 @@
   }
   function scatter(items, range, width, height, padding = 28) {
     const axis = (height + 20) / 2, limit = Math.min(axis - 72, height - 52 - axis);
+    const scale = (width - 2 * padding) / (range[1] - range[0]);
     const visible = items.filter(item => item.time >= range[0] && item.time <= range[1]).sort((a, b) => a.time - b.time);
-    let result = [];
-    for (const radius of [4.5, 3.7, 3, 2.4, 1.8, 1.2]) {
-      result = [];
-      let fits = true;
-      const gap = radius * 2 + 1.5;
-      for (const item of visible) {
-        const x = padding + (item.time - range[0]) / (range[1] - range[0]) * (width - 2 * padding);
-        const forbidden = [];
-        for (let i = result.length - 1; i >= 0 && x - result[i].x < gap; i--) {
-          const other = result[i], dx = x - other.x;
-          const distance = Math.sqrt(Math.max(0, gap * gap - dx * dx));
-          forbidden.push([other.offset - distance, other.offset + distance]);
-        }
-        forbidden.sort((a, b) => a[0] - b[0]);
-        const joined = [];
-        for (const interval of forbidden) {
-          if (joined.length && interval[0] <= joined.at(-1)[1] + .2) joined.at(-1)[1] = Math.max(joined.at(-1)[1], interval[1]);
-          else joined.push([...interval]);
-        }
-        const centre = joined.find(interval => interval[0] <= 0 && interval[1] >= 0);
-        let offset = 0;
-        if (centre) {
-          const choices = [centre[0] - .25, centre[1] + .25].filter(value => Math.abs(value) <= limit);
-          choices.sort((a, b) => Math.abs(a) - Math.abs(b));
-          if (!choices.length) {fits = false; break;}
-          offset = choices[0];
-        }
-        result.push({...item, x, y: axis + offset, offset, radius});
-      }
-      if (fits) return {items: result, axis, radius};
+    const points = visible.map(item => ({...item, x: padding + (item.time - range[0]) * scale}));
+    // Estimate the space per release in a small strip. A busy week should not
+    // shrink markers years away. All variants on a date share the same radius.
+    let left = 0, right = 0;
+    for (const point of points) {
+      while (points[left].x < point.x - 12) left++;
+      while (right < points.length && points[right].x <= point.x + 12) right++;
+      point.radius = Math.min(5.4, Math.sqrt(24 * 2 * limit * .65 / (right - left)) / 2 - .35);
     }
-    // Extreme simultaneous launches may overlap as points, without falsifying x dates.
-    return {items: visible.map((item, i) => ({...item, x: padding + (item.time - range[0]) / (range[1] - range[0]) * (width - 2 * padding), y: axis + ((i % 31) - 15) * (limit / 15), radius: 1.2})), axis, radius: 1.2};
+    const spread = Math.min(1, scale * day / 24);
+    // If a column runs out of room, repack its neighbours too. Shrinking only
+    // the last dot cannot free the space already occupied by earlier dates.
+    columns: for (let start = 0; start < points.length;) {
+      let end = start + 1;
+      while (end < points.length && points[end].time === points[start].time) end++;
+      const count = end - start;
+      const first = points[start];
+      const maxRadius = limit / Math.max(1, count - 1) - .45;
+      const pitch = Math.min(13 + 23 * spread, 1.45 * limit / Math.max(1, count - 1));
+      // Fan out same-day releases symmetrically; stagger nearby singletons.
+      const near = Math.min(first.x - (points[start - 1]?.x ?? -Infinity), (points[end]?.x ?? Infinity) - first.x);
+      const stagger = spread * Math.min(1, Math.max(0, (140 - near) / 80)) * 24;
+      for (let i = start; i < end; i++) {
+        const point = points[i];
+        point.radius = Math.max(1, Math.min(point.radius, maxRadius));
+        const target = count === 1 ? (Math.floor(first.time / day) % 2 ? stagger : -stagger) : (i - start - (count - 1) / 2) * pitch * spread;
+        // Project the preferred position onto the nearest free vertical interval.
+        for (;;) {
+          const blocked = [];
+          for (let j = i - 1; j >= 0 && point.x - points[j].x < 12; j--) {
+            const other = points[j], dx = point.x - other.x;
+            const gap = point.radius + other.radius + .8;
+            if (dx >= gap) continue;
+            const dy = Math.sqrt(gap * gap - dx * dx);
+            blocked.push([other.offset - dy, other.offset + dy]);
+          }
+          blocked.sort((a, b) => a[0] - b[0]);
+          let low = -limit, best = Infinity;
+          for (const [from, to] of blocked) {
+            if (from >= low && low <= limit) {
+              const candidate = Math.max(low, Math.min(target, from, limit));
+              if (Math.abs(candidate - target) < Math.abs(best - target)) best = candidate;
+            }
+            low = Math.max(low, to);
+          }
+          if (low <= limit && Math.abs(Math.max(low, target) - target) < Math.abs(best - target)) best = Math.max(low, target);
+          if (Number.isFinite(best)) {point.offset = best; break;}
+          if (point.radius <= 1) {
+            let retry = false, restart = start;
+            while (restart && point.x - points[restart - 1].x < 12) restart--;
+            for (let j = restart; j < points.length && points[j].x - point.x < 12; j++) {
+              if (points[j].radius <= 1) continue;
+              points[j].radius = Math.max(1, points[j].radius * .82);
+              retry = true;
+            }
+            if (retry) {start = restart; continue columns;}
+            // Even minimum-size markers cannot fit an arbitrarily tall stack.
+            point.offset = count > 1 ? limit * (2 * (i - start) / (count - 1) - 1) : 0;
+            break;
+          }
+          point.radius = Math.max(1, point.radius - .4);
+        }
+        point.y = axis + point.offset;
+      }
+      start = end;
+    }
+    // Keep generous targets in open space without covering a neighbour's dot.
+    for (let i = 0; i < points.length; i++) {
+      const point = points[i];
+      point.hitRadius = 9;
+      for (let j = i - 1; j >= 0 && point.x - points[j].x < 18; j--) {
+        const other = points[j];
+        const free = Math.max(0, Math.hypot(point.x - other.x, point.y - other.y) - point.radius - other.radius);
+        point.hitRadius = Math.min(point.hitRadius, point.radius + free / 2);
+        other.hitRadius = Math.min(other.hitRadius, other.radius + free / 2);
+      }
+    }
+    return {items: points, axis};
   }
   function labelPositions(items, width, height) {
     const boxes = [], labels = new Map();
+    const overlaps = (a, b) => a.left < b.right + 5 && a.right + 5 > b.left &&
+      a.top < b.bottom + 4 && a.bottom + 4 > b.top;
     // Distribute names across time instead of preferring a publisher or a flagship tier.
     const order = [];
     function visit(start, end) {
@@ -70,14 +118,49 @@
     if (items.length) {order.push(items.at(-1)); if (items.length > 1) order.push(items[0]); visit(1, items.length - 2);}
     for (const item of order) {
       const w = item.textWidth, h = item.lines.length * 18;
-      const candidates = [[item.x + 12, item.y - h / 2], [item.x - w - 12, item.y - h / 2],
-        [Math.max(12, Math.min(width - w - 12, item.x - w / 2)), item.y - item.radius - 9 - h],
-        [Math.max(12, Math.min(width - w - 12, item.x - w / 2)), item.y + item.radius + 9]];
-      for (const [left, top] of candidates) {
+      const left = Math.max(12, Math.min(width - w - 12, item.x - w / 2));
+      const candidates = [];
+      // Fill the outside lanes first so later labels can fit below their leaders.
+      // Sparse views stay close to the axis.
+      const sign = item.offset < 0 || (!item.offset && labels.size % 2 === 0) ? -1 : 1;
+      const gaps = [];
+      for (let gap = item.radius + 9; gap < height / 2; gap += 24) gaps.push(gap);
+      if (items.length > 8) gaps.reverse();
+      // Use open horizontal space next to a spread-out column before drawing leaders.
+      const sides = [{left: item.x + 12, top: item.y - h / 2},
+                     {left: item.x - w - 12, top: item.y - h / 2}];
+      const preferSides = items.length <= 60 && Math.abs(item.offset) > 12;
+      if (preferSides) candidates.push(...sides);
+      for (const gap of gaps) {
+        for (const direction of [sign, -sign]) {
+          const top = item.y + direction * gap - (direction < 0 ? h : 0);
+          if (top < 58 || top + h > height - 42) continue;
+          const end = direction < 0 ? top + h + 3 : top - 3;
+          candidates.push({left, top, end});
+          // Off-centre anchors leave the next release a vertical route to a higher lane.
+          if (w > 32) {
+            candidates.push({left: item.x - 8, top, end}, {left: item.x - w + 8, top, end});
+          }
+        }
+      }
+      if (!preferSides) candidates.push(...sides);
+      // A final edge-aligned lane can fit even when no regular step reaches it.
+      for (const top of [58, height - 42 - h]) {
+        const end = top < item.y ? top + h + 3 : top - 3;
+        if (Math.abs(item.y - end) > item.radius + 4) candidates.push({left, top, end});
+      }
+      for (const {left, top, end} of candidates) {
         const box = {left, top, right: left + w, bottom: top + h};
         if (left < 10 || box.right > width - 10 || top < 58 || box.bottom > height - 42) continue;
-        if (boxes.some(b => left < b.right + 7 && box.right + 7 > b.left && top < b.bottom + 5 && box.bottom + 5 > b.top)) continue;
-        if (items.some(other => other.x + other.radius + 3 > left && other.x - other.radius - 3 < box.right && other.y + other.radius + 3 > top && other.y - other.radius - 3 < box.bottom)) continue;
+        if (boxes.some(b => overlaps(box, b) || (b.leader && overlaps(box, b.leader)))) continue;
+        if (items.some(other => other.x + other.radius + 3 > left && other.x - other.radius - 3 < box.right &&
+            other.y + other.radius + 3 > top && other.y - other.radius - 3 < box.bottom)) continue;
+        if (end !== undefined) {
+          const leader = {left: item.x, right: item.x, top: Math.min(item.y, end), bottom: Math.max(item.y, end)};
+          if (boxes.some(b => overlaps(leader, b) || (b.leader && overlaps(leader, b.leader)))) continue;
+          box.leader = leader;
+          box.end = end;
+        }
         boxes.push(box); labels.set(item.link || item.name, box); break;
       }
     }

@@ -186,7 +186,7 @@ def hero_curves():
         d = (f'M0 {y + 110} C230 {y + 105} 240 {102 + i * 16} 430 {164 + i * 9} '
              f'S640 {y - 48} 790 {y - 156}')
         paths.append(f'<path d="{d}"/>')
-    return ('<svg class="hero-curves" viewBox="0 100 790 600" aria-hidden="true" '
+    return ('<svg class="hero-curves" viewBox="0 100 790 600" preserveAspectRatio="none" aria-hidden="true" '
             'focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">'
             + ''.join(paths) + '</svg>')
 
@@ -442,6 +442,7 @@ def build(output):
             'timeline_search': '搜索时间线中的模型或厂商' if chinese else 'Find a model or publisher on the timeline',
             'timeline_pan': '拖动浏览时间线' if chinese else 'Drag to explore the timeline',
             'timeline_gesture': '按真实时间间隔排布 · 拖动平移 · 双击或双指缩放 · 悬停查看同一厂商' if chinese else 'Spaced by real time · Drag to pan · Double-click or pinch to zoom · Hover to trace a publisher',
+            'timeline_expand': '切换大图模式' if chinese else 'Toggle large chart',
             'timeline_zoom_in': '放大时间线' if chinese else 'Zoom in',
             'timeline_zoom_out': '缩小时间线' if chinese else 'Zoom out',
             'timeline_fit': '全览' if chinese else 'Fit all',
@@ -471,8 +472,8 @@ def build(output):
             'results': '条结果' if chinese else 'results',
             'explore': '探索报告' if chinese else 'Explore the archive',
             'browse_labs': '按厂商浏览' if chinese else 'Browse by publisher',
-            'publisher_hint': '按季度显示模型发布量，各厂商独立缩放。高亮部分对应时间线选区。' if chinese else
-                              'Quarterly model releases, scaled per publisher. Highlighted quarters follow the timeline.',
+            'publisher_hint': '柱高按各厂商独立缩放。滑过柱形图或用左右键对比同一季度。' if chinese else
+                              'Bars scale per publisher. Hover or use the arrow keys to compare quarterly releases.',
             'clear': '清除筛选' if chinese else 'Clear filters',
             'sort_label': '排序' if chinese else 'Sort',
             'newest': '日期：由新到旧' if chinese else 'Date: newest first',

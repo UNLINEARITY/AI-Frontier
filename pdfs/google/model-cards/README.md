@@ -24,8 +24,10 @@
 | Unknown | RecurrentGemma Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/recurrentgemma/model_card) |
 | Unknown | PaliGemma 2 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/paligemma/model-card-2) |
 | Unknown | PaliGemma 1 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://ai.google.dev/gemma/docs/paligemma/model-card) |
-| Unknown | MedGemma 1.5 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| Unknown | MedGemma 2 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| Unknown | MedGemma 1.5 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5) |
 | Unknown | MedGemma 1 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1) |
+| Unknown | Magenta RealTime 3 Model Card (Pending) | [Model Card](../../../reports/model-cards.md) | [Source](https://huggingface.co/google/magenta-realtime-3) |
 | Unknown | [Lyria 3.5 Model Card](https://deepmind.google/models/model-cards/lyria-3-5/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/lyria-3-5/) |
 | Unknown | [Lyria 3 Model Card](https://deepmind.google/models/model-cards/lyria-3/) | [Model Card](../../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/lyria-3/) |
 | Unknown | [Imagen 4 Model Card](https://storage.googleapis.com/deepmind-media/Model-Cards/Imagen-4-Model-Card.pdf) | [Model Card](../../../reports/model-cards.md) | [Source](https://storage.googleapis.com/deepmind-media/Model-Cards/Imagen-4-Model-Card.pdf) |

@@ -77,8 +77,10 @@
 | 未确认 | [MiniMax](../pdfs/minimax/README_CN.md) | MiniMax-M3.1-Flash model card (Hugging Face) | 暂无独立 PDF | [来源](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
 | 未确认 | [MiniMax](../pdfs/minimax/README_CN.md) | MiniMax-M3 Model Card | 暂无独立 PDF | [来源](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
 | 未确认 | [MiniMax](../pdfs/minimax/README_CN.md) | MiniMax-H3 Model Card | 暂无独立 PDF | [来源](https://huggingface.co/MiniMaxAI/MiniMax-H3) |
-| 未确认 | [Google / DeepMind](../pdfs/google/README_CN.md) | MedGemma 1.5 Model Card | 暂无独立 PDF | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| 未确认 | [Google / DeepMind](../pdfs/google/README_CN.md) | MedGemma 2 Model Card | 暂无独立 PDF | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| 未确认 | [Google / DeepMind](../pdfs/google/README_CN.md) | MedGemma 1.5 Model Card | 暂无独立 PDF | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5) |
 | 未确认 | [Google / DeepMind](../pdfs/google/README_CN.md) | MedGemma 1 Model Card | 暂无独立 PDF | [来源](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1) |
+| 未确认 | [Google / DeepMind](../pdfs/google/README_CN.md) | Magenta RealTime 3 Model Card | 暂无独立 PDF | [来源](https://huggingface.co/google/magenta-realtime-3) |
 | 未确认 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | [MAI-Voice-2.1-Flash Model Card](https://microsoft.ai/news/our-first-streaming-transcription-model/) | 已归档 | [来源](https://microsoft.ai/news/our-first-streaming-transcription-model/) |
 | 未确认 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | [MAI-Voice-2.1 Model Card](https://microsoft.ai/news/our-first-streaming-transcription-model/) | 已归档 | [来源](https://microsoft.ai/news/our-first-streaming-transcription-model/) |
 | 未确认 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | [MAI-Voice-2 Model Card](https://microsoft.ai/models/mai-voice-2/) | 已归档 | [来源](https://microsoft.ai/models/mai-voice-2/) |

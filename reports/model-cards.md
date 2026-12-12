@@ -77,8 +77,10 @@
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-M3.1-Flash model card (Hugging Face) | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-M3 Model Card | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-M3) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-H3 Model Card | missing_pdf | [Source](https://huggingface.co/MiniMaxAI/MiniMax-H3) |
-| Unknown | [Google / DeepMind](../pdfs/google/README.md) | MedGemma 1.5 Model Card | missing_pdf | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| Unknown | [Google / DeepMind](../pdfs/google/README.md) | MedGemma 2 Model Card | missing_pdf | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| Unknown | [Google / DeepMind](../pdfs/google/README.md) | MedGemma 1.5 Model Card | missing_pdf | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5) |
 | Unknown | [Google / DeepMind](../pdfs/google/README.md) | MedGemma 1 Model Card | missing_pdf | [Source](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1) |
+| Unknown | [Google / DeepMind](../pdfs/google/README.md) | Magenta RealTime 3 Model Card | missing_pdf | [Source](https://huggingface.co/google/magenta-realtime-3) |
 | Unknown | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI-Voice-2.1-Flash Model Card](https://microsoft.ai/news/our-first-streaming-transcription-model/) | archived | [Source](https://microsoft.ai/news/our-first-streaming-transcription-model/) |
 | Unknown | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI-Voice-2.1 Model Card](https://microsoft.ai/news/our-first-streaming-transcription-model/) | archived | [Source](https://microsoft.ai/news/our-first-streaming-transcription-model/) |
 | Unknown | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [MAI-Voice-2 Model Card](https://microsoft.ai/models/mai-voice-2/) | archived | [Source](https://microsoft.ai/models/mai-voice-2/) |

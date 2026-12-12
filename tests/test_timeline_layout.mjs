@@ -58,3 +58,46 @@ test('calendar months preserve leap-year spacing and weeks start on Monday', () 
   const weeks=calendarTicks([date('2026-01-01'),date('2026-02-01')],600);
   assert.equal(weeks.unit,'week');assert.ok(weeks.dates.every(time=>new Date(time).getUTCDay()===1));
 });
+
+test('crowded release names use outer lanes with leaders clear of other labels', () => {
+  const rows = Array.from({length: 40}, (_, i) => model('Model ' + i, i * day));
+  for (const width of [360, 1280]) {
+    const {items} = scatter(rows, [0, 39 * day], width, 320);
+    const boxes = labelPositions(items, width, 320);
+    assert.ok([...boxes.values()].some(box => box.leader && box.top < 100));
+    for (const item of items) {
+      const box = boxes.get(item.name);
+      if (!box?.leader) continue;
+      const line = box.leader;
+      assert.equal(line.left, item.x);
+      assert.ok(box.left <= item.x && item.x <= box.right);
+      for (const other of boxes.values()) {
+        if (other === box) continue;
+        assert.ok(line.left < other.left || line.left > other.right || line.bottom < other.top || line.top > other.bottom);
+      }
+    }
+  }
+});
+
+test('a crowded week does not shrink distant releases or mask nearby hit targets', () => {
+  const rows = [model('Earlier', 0), ...Array.from({length: 48}, (_, i) => model('Launch ' + i, (900 + i % 6) * day))];
+  const {items} = scatter(rows, [0, 1000 * day], 900, 320);
+  assert.ok(items[0].radius > 4.5 && items[0].radius > items[1].radius);
+  for (const [i, a] of items.entries()) {
+    assert.ok(a.hitRadius >= a.radius);
+    for (const b of items.slice(i + 1)) {
+      assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= a.hitRadius + b.hitRadius - .001);
+    }
+  }
+});
+
+test('short views fan same-day variants evenly around the axis without moving their dates', () => {
+  const rows = Array.from({length: 5}, (_, i) => model('Variant ' + i, 4 * day));
+  const close = scatter(rows, [0, 8 * day], 900, 320);
+  const wide = scatter(rows, [0, 1800 * day], 900, 320);
+  assert.equal(close.items[2].y, close.axis);
+  assert.equal(close.items[0].offset, -close.items.at(-1).offset);
+  assert.ok(close.items.at(-1).offset - close.items[0].offset > 120);
+  assert.ok(Math.max(...wide.items.map(p => Math.abs(p.offset))) < close.items.at(-1).offset);
+  for (const point of close.items) assert.equal(point.x, 450);
+});

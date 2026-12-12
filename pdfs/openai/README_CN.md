@@ -10,12 +10,13 @@
 | --- | ---: |
 | [技术报告](technical-reports/README_CN.md) | 9 |
 | [模型卡](model-cards/README_CN.md) | 2 |
-| [系统卡](system-cards/README_CN.md) | 45 |
+| [系统卡](system-cards/README_CN.md) | 46 |
 
 ## 全部报告
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-11 | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-08 | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://openai.com/index/eu-text-provenance/) |
 | 2026-12-01 | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |
 | 2026-11-24 | [GPT-6 models demonstrate intrinsic protein-design capabilities](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/) |

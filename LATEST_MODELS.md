@@ -2,7 +2,7 @@
 
 [中文](LATEST_MODELS_CN.md) · [Home](README.md)
 
-Updated **2026-12-10**.
+Updated **2026-12-12**.
 
 Current flagships and important new models, with original reports and official introductions.
 
@@ -16,7 +16,7 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Language & coding / Vision | GPT-6.2 Astra / Sol / GPT-6.2 in ChatGPT | [GPT-6.2 Astra and Sol System Card](abstracts/openai/gpt-6-2-astra-and-sol-system-card.md) · [GPT-6.2 in ChatGPT System Card](abstracts/openai/gpt-6-2-in-chatgpt-system-card.md) · [Official](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
+| Language & coding / Vision / Speech & audio | GPT-6.3 Astra | [System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) · [Official](https://openai.com/index/introducing-gpt-6-3-astra/) |
 | Image & 3D generation | ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare | [System Card](abstracts/openai/chatgpt-images-2-6-system-card.md) · [Official](https://openai.com/index/introducing-images-2-6/) |
 | Speech & audio | GPT-Live-1.1 / GPT-Live-1.1 Quip | [System Card](abstracts/openai/gpt-live-1-1-system-card.md) · [Official](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | Speech & audio | GPT-Transcribe / GPT-Live-Transcribe | [Read](abstracts/openai/gpt-transcribe-and-live-transcribe.md) · [Official](https://developers.openai.com/api/docs/changelog) |
@@ -57,6 +57,7 @@ Current flagships and important new models, with original reports and official i
 | Speech & audio | Gemini 3.5 Transcribe / Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
 | Speech & audio | Gemini 3.8 Flash TTS / Flash-Lite TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
 | Speech & audio | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
+| Speech & audio | Magenta RealTime 3 | [Official](https://huggingface.co/google/magenta-realtime-3) |
 | Language & coding | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [Read](abstracts/google/translategemma-model-card.md) · [Official](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | Embeddings & retrieval | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
 | Embeddings & retrieval | EmbeddingGemma 2 | [Read](abstracts/google/embeddinggemma-2.md) · [Official](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
@@ -65,7 +66,7 @@ Current flagships and important new models, with original reports and official i
 | Robotics & embodied AI | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [Official](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | World models & simulation | Genie 4 | [Model Card](abstracts/google/genie-4-model-card.md) · [Official](https://deepmind.google/models/model-cards/genie-4/) |
 | Domain-specific | WeatherNext 3 | [Technical Report](abstracts/google/weathernext-3-technical-report.md) · [Official](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/) |
-| Domain-specific | MedGemma 1.5 | [Technical Report](abstracts/google/medgemma-1-5-technical-report.md) · [Read](abstracts/google/medgemma-1-5-model-card.md) · [Official](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| Domain-specific | MedGemma 2 26B A4B / E4B | [Official](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
 
 <a id="meta"></a>
 
@@ -211,7 +212,7 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Language & coding | MiniMax-M4 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](https://arxiv.org/abs/2612.11484) · [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](https://arxiv.org/abs/2612.07395) · [MiniMax Code: Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801) · [Official](https://www.minimax.io/blog/m4) |
+| Language & coding | MiniMax-M4 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](abstracts/minimax/minimax-m4-technical-report.md) · [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](abstracts/minimax/minimax-sparse-attention-2.md) · [MiniMax Code: Harness Engineering for Agent Efficiency](abstracts/minimax/minimax-code-technical-report.md) · [Official](https://www.minimax.io/blog/m4) |
 | Image & 3D generation | MiniMax-H3-Image | [Official](https://www.minimax.io/blog/minimax-h3-image) |
 | Video generation | MiniMax-H3 | [Read](abstracts/minimax/minimax-h3-technical-report.md) · [Official](https://www.minimax.io/blog/minimax-h3) |
 | Speech & audio | MiniMax Speech 2.8 | [Read](abstracts/minimax/minimax-speech-2-8.md) · [Official](https://www.minimax.io/news/minimax-speech-28) |
@@ -229,7 +230,7 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Vision | Step 5 | [Read](abstracts/stepfun/step-5-preview-docs.md) · [Official](https://www.stepfun.com/news/step-5) |
 | Image & 3D generation | NextStep-1.1 | [Read](abstracts/stepfun/nextstep-1-1-model-card.md) · [Official](https://github.com/stepfun-ai/NextStep-1) |
 | Video generation | Step-Video-TI2V | [Technical Report](abstracts/stepfun/step-video-ti2v.md) · [Official](https://github.com/stepfun-ai/Step-Video-TI2V) |
-| Speech & audio | StepAudio 3 Realtime | [Technical Report](https://arxiv.org/abs/2609.14005) · [Official](https://github.com/stepfun-ai) |
+| Speech & audio | StepAudio 3 Realtime | [Technical Report](abstracts/stepfun/step-audio-3-realtime.md) · [Official](https://github.com/stepfun-ai) |
 | Speech & audio | StepAudio 3 ASR Max | [Read](abstracts/stepfun/stepaudio-3-asr-max.md) · [Official](https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr) |
 | Speech & audio | StepAudio 3 TTS | [Technical Report](abstracts/stepfun/step-audio-3-gen.md) · [Official](https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-tts) |
 | Speech & audio | StepAudio 3 Music | [Technical Report](abstracts/stepfun/step-audio-3-music.md) · [Official](https://github.com/stepfun-ai) |
@@ -330,7 +331,7 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Robotics & embodied AI | Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | [Technical Report](https://arxiv.org/abs/2611.06905) · [Official](https://arxiv.org/abs/2611.06905) |
+| Robotics & embodied AI | Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | [Technical Report](abstracts/physical_intelligence/rl-scaling-generalist-robot-policy-improvement.md) · [Official](https://arxiv.org/abs/2611.06905) |
 
 <a id="figure"></a>
 
@@ -362,7 +363,7 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Robotics & embodied AI | GO-3 Preview | [Official](https://www.agibot.com/news/newsroom/post-133) |
 | Robotics & embodied AI | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [Official](https://geniereasoner.github.io/GenieReasoner/) |
-| World models & simulation | Genie Sim 3.0 | [Technical Report](https://arxiv.org/abs/2601.02078) · [Official](https://arxiv.org/abs/2601.02078) |
+| World models & simulation | Genie Sim 3.0 | [Technical Report](abstracts/agibot/genie-sim-3-0.md) · [Official](https://arxiv.org/abs/2601.02078) |
 
 <a id="galaxea"></a>
 
@@ -372,7 +373,7 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Robotics & embodied AI | G0.7 | [Technical Report](https://arxiv.org/abs/2611.31822) · [Official](https://www.galaxea-ai.com/en/model-g07.html) |
+| Robotics & embodied AI | G0.7 | [Technical Report](abstracts/galaxea/g0-7.md) · [Official](https://www.galaxea-ai.com/en/model-g07.html) |
 
 <a id="generalist"></a>
 

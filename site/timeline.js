@@ -22,14 +22,11 @@
   if (full[1] - full[0] < 3 * day) {full[0] -= day * 2; full[1] += day * 2;}
   const fullSpan = full[1] - full[0], minimumSpan = Math.min(3 * day, fullSpan);
   let view = [...full], target = [...full], width = frame.clientWidth, height = svg.clientHeight, axis = 180, animation = 0;
-  let phase = 'idle', focusTimer = 0, focusGeneration = 0, lastWindow = '', leavingForChooser = false;
+  let lastWindow = '';
   let activeNode = null, visibleItems = [], filterVersion = 0, scopeKey = '', motionTimer = 0;
   const pointers = new Map();
   let gesture = null, suppressClickUntil = 0, urlTimer = 0;
   const params = new URLSearchParams(location.search);
-  const enteringPublisher = window.frontierEntry?.kind === 'models-enter' && !params.has('from');
-  if (enteringPublisher && explorer.publisher() && !reducedMotion.matches) phase = 'overview';
-  section.dataset.phase = phase;
 
   function element(tag, attributes = {}, text = '') {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -115,12 +112,13 @@
     const link = element('a', {href: model.href, class: 'timeline-node', tabindex: '0', 'data-date': model.release_date,
       'data-model': model.model, 'data-vendor': model.vendor, 'aria-label': `${model.model} · ${label(model)} · ${model.release_date}`});
     if (/^https?:/.test(model.href)) {link.setAttribute('target', '_blank'); link.setAttribute('rel', 'noopener');}
-    const stem = element('line', {class: 'timeline-stem'}), hit = element('rect', {class: 'timeline-hit'});
+    const stem = element('line', {class: 'timeline-stem'}), hit = element('circle', {class: 'timeline-hit'});
     const dot = element('circle', {class: 'timeline-dot', r: 4.5}), name = element('text', {class: 'timeline-model-label'});
     for (const line of lines) name.append(element('tspan', {}, line));
-    stems.append(stem); link.append(hit, dot, name); plot.append(link);
+    const leader = element('line', {class: 'timeline-leader'});
+    stems.append(stem, leader); link.append(hit, dot, name); plot.append(link);
     link.style.setProperty('--t', ((model.time - full[0]) / fullSpan).toFixed(3));
-    const item = {model, link, stem, hit, name, x: 0, y: 0, time: model.time, lines, textWidth: Math.max(...lines.map(measure))};
+    const item = {model, link, stem, leader, hit, name, x: 0, y: 0, time: model.time, lines, textWidth: Math.max(...lines.map(measure))};
     link.timelineItem = item;
     link.addEventListener('pointerenter', () => {if (!gesture) showTooltip(item);});
     link.addEventListener('pointerleave', () => {if (document.activeElement !== link) hideTooltip();});
@@ -146,16 +144,17 @@
     if (vendor) section.dataset.kin = vendor; else delete section.dataset.kin;
   }
   function refreshScope() {
-    const context = phase === 'overview' || phase === 'highlight';
-    const key = `${context}:${filterVersion}:${width.toFixed(2)}`;
+    const key = `${filterVersion}:${width.toFixed(2)}`;
     if (scopeKey === key) return;
     scopeKey = key;
-    visibleItems = nodes.filter(item => context || matches(item.model));
+    visibleItems = nodes.filter(item => matches(item.model));
+    // Keep the brush stationary during zoom and pan.
+    section.dataset.density = visibleItems.length < 9 ? 'sparse' : 'dense';
 
     for (const item of nodes) {
       const pass = matches(item.model);
       item.link.dataset.selected = item.stem.dataset.selected = String(pass);
-      item.link.style.display = item.stem.style.display = context || pass ? '' : 'none';
+      item.link.style.display = item.stem.style.display = pass ? '' : 'none';
       item.link.setAttribute('tabindex', pass ? '0' : '-1'); item.link.style.pointerEvents = pass ? '' : 'none';
     }
   }
@@ -167,7 +166,10 @@
     document.querySelector('#timeline-axis').setAttribute('d', `M${padding} ${axis}H${width - padding}`);
     document.querySelector('#timeline-baseline').setAttribute('d', `M${padding} ${axis}H${width - padding}`);
     const onScreen = new Set(arrangement.items.map(item => item.link));
-    for (const item of nodes) item.link.style.display = item.stem.style.display = onScreen.has(item.link) ? '' : 'none';
+    for (const item of nodes) {
+      item.link.style.display = item.stem.style.display = onScreen.has(item.link) ? '' : 'none';
+      item.leader.style.display = 'none';
+    }
     const names = section.dataset.moving ? new Map() : layout.labelPositions(arrangement.items, width, height);
     for (const position of arrangement.items) {
       const item = position.link.timelineItem;
@@ -179,8 +181,15 @@
       item.link.dataset.smallDot = String(position.radius < 2.4);
       const box = names.get(item.link);
       item.name.style.display = box ? '' : 'none'; item.link.dataset.labelVisible = String(Boolean(box));
+      if (box?.leader) {
+        item.leader.style.display = '';
+        item.leader.setAttribute('x1', item.x);
+        item.leader.setAttribute('x2', item.x);
+        item.leader.setAttribute('y1', item.y);
+        item.leader.setAttribute('y2', box.end);
+      }
       if (box) for (const [index, span] of [...item.name.children].entries()) {span.setAttribute('x', box.left - item.x); span.setAttribute('y', box.top - item.y + 14 + index * 18);}
-      for (const [key, value] of Object.entries({x: -8, y: -8, width: 16, height: 16})) item.hit.setAttribute(key, value);
+      item.hit.setAttribute('r', position.hitRadius);
     }
   }
   const formats = {
@@ -330,7 +339,7 @@
     drawLayout();
     svg.dataset.from = dateText(view[0]); svg.dataset.to = dateText(view[1]);
     drawCalendar();
-    const matching = nodes.filter(item => matches(item.model));
+    const matching = visibleItems;
     const inView = item => matches(item.model) && item.time >= view[0] && item.time <= view[1];
     const visible = matching.filter(inView).length;
     for (const item of nodes) item.link.setAttribute('tabindex', inView(item) ? '0' : '-1');
@@ -361,27 +370,13 @@
     const extra = Math.max(3 * day, (latest - earliest) * .03), end = Math.min(full[1], latest + extra);
     return constrain(Math.max(earliest - extra, end - maximumSpan()), end);
   }
-  function setPhase(value) {phase = value; section.dataset.phase = value; refreshScope();}
-  function cancelFocus() {clearTimeout(focusTimer); focusGeneration++;}
-  function interrupt() {cancelFocus(); cancelAnimationFrame(animation); clearTimeout(motionTimer); delete section.dataset.moving; target = [...view]; setPhase('idle'); section.setAttribute('aria-busy', 'false'); requestAnimationFrame(() => {if (!section.dataset.moving) render();});}
-  function focusPublisher(context = true) {
-    cancelFocus(); hideTooltip();
-    const generation = focusGeneration;
-    if (reducedMotion.matches || !context || !explorer.publisher()) {
-      setPhase('idle'); setWindow(...fittedRange(), !reducedMotion.matches, 650); return;
-    }
-    setPhase('overview');
-    const found = dated.filter(matches), latest = found.length ? Math.max(...found.map(model => model.time)) : full[1];
-    setWindow(...full);
-    focusTimer = setTimeout(() => {
-      if (generation !== focusGeneration) return;
-      setPhase('highlight'); render();
-      focusTimer = setTimeout(() => {
-        if (generation !== focusGeneration) return;
-        setPhase('zoom'); setWindow(...fittedRange(), true, 780);
-        focusTimer = setTimeout(() => {if (generation === focusGeneration) {setPhase('idle'); render();}}, 820);
-      }, 340);
-    }, 180);
+  function interrupt() {
+    cancelAnimationFrame(animation);
+    clearTimeout(motionTimer);
+    delete section.dataset.moving;
+    target = [...view];
+    section.setAttribute('aria-busy', 'false');
+    requestAnimationFrame(() => {if (!section.dataset.moving) render();});
   }
   for (const control of document.querySelectorAll('.timeline-tools button')) control.addEventListener('click', interrupt);
   document.querySelector('#timeline-in').addEventListener('click', () => zoom(2));
@@ -409,32 +404,32 @@
   for (const button of spans) button.addEventListener('click', () => setWindow(...presetRange(button.dataset.span), true, 560));
   document.addEventListener('frontier:filters', event => {
     filterVersion++;
-    if (event.detail.fit) focusPublisher(event.detail.publisherChanged);
-    else {interrupt(); view = target = constrain(...target); render();}
+    refreshScope();
+    hideTooltip();
+    if (event.detail.fit) setWindow(...fittedRange(), !reducedMotion.matches, 320);
+    else {interrupt(); render();}
   });
-  window.frontierTimeline = {returnToPublishers: async () => {
-    leavingForChooser = true; cancelFocus(); hideTooltip();
-    setPhase('overview'); setWindow(...full, true, 380);
-    if (!reducedMotion.matches) await new Promise(resolve => setTimeout(resolve, 400));
-  }};
+  const expand = document.querySelector('#timeline-expand');
+  function expandChart(open) {
+    section.toggleAttribute('data-expanded', open);
+    expand.setAttribute('aria-pressed', String(open));
+    if (open) section.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+  expand.addEventListener('click', () => expandChart(!section.hasAttribute('data-expanded')));
+  section.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && section.hasAttribute('data-expanded')) expandChart(false);
+  });
   refreshScope();
   const from = Date.parse(params.get('from') || ''), to = Date.parse(params.get('to') || '');
   view = target = Number.isFinite(from) && Number.isFinite(to) && from < to ? constrain(from, to) : fittedRange();
   render(); updateURL();
   addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    if (leavingForChooser) {leavingForChooser = false; focusPublisher(true);}
-    else {setPhase('idle'); view = [...target]; render();}
+    view = [...target]; render();
   });
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    Promise.resolve(window.frontierArrival).then(() => {
-      if (enteringPublisher) focusPublisher(true);
-      else {setPhase('idle'); render();}
-    });
-  }));
   reducedMotion.addEventListener('change', () => {if (reducedMotion.matches) {interrupt(); setWindow(...target);}});
   addEventListener('pagehide', () => {
-    cancelFocus(); cancelAnimationFrame(animation); clearTimeout(motionTimer); delete section.dataset.moving;
+    cancelAnimationFrame(animation); clearTimeout(motionTimer); delete section.dataset.moving;
     miniGesture = gesture = null; pointers.clear(); svg.classList.remove('is-dragging');
     view = [...target]; if (urlTimer) persistURL();
   });
@@ -513,7 +508,10 @@
     }
   });
   new ResizeObserver(() => {
-    if (Math.abs(width - frame.clientWidth) < 1) return;
+    if (Math.abs(width - frame.clientWidth) < 1) {
+      if (height !== svg.clientHeight) {height = svg.clientHeight; render();}
+      return;
+    }
     width = frame.clientWidth; height = svg.clientHeight; refreshScope(); view = target = constrain(...target); render(); updateURL();
   }).observe(frame);
 })();

@@ -43,20 +43,62 @@
     }
     if (!counts.size) continue;
     const strip = document.createElement('span');
+    const value = document.createElement('span');
+    value.className = 'quarter-value';
     strip.className = 'release-strip';
     strip.setAttribute('aria-hidden', 'true');
     const max = Math.max(...counts.values());
     for (let period = first; period <= last; period++) {
       const bar = document.createElement('i');
       const count = counts.get(period) || 0;
-      bar.style.height = (count ? Math.max(3, 25 * count / max) : 1) + 'px';
-      if (count) bar.title = Math.floor(period / 4) + ' Q' + (period % 4 + 1) + ' · ' + count;
-      else bar.className = 'quiet';
-      (columns[period - first] ||= []).push(bar);
+      bar.style.height = (count ? Math.max(3, 22 * count / max) : 1) + 'px';
+      if (!count) bar.className = 'quiet';
+      (columns[period - first] ||= []).push({bar, count, value});
       strip.append(bar);
     }
-    tile.querySelector('.lab-count').before(strip);
+    const metrics = document.createElement('span');
+    metrics.className = 'tile-metrics';
+    const total = tile.querySelector('.lab-count');
+    total.before(strip, metrics);
+    metrics.append(total, value);
   }
+  // Compare one quarter across the grid without changing the timeline filter.
+  let inspected = -1;
+  function inspectQuarter(index) {
+    if (index === inspected) return;
+    for (const {bar} of columns[inspected] || []) bar.classList.remove('inspect');
+    inspected = index;
+    grid.toggleAttribute('data-inspecting', index >= 0);
+    if (index < 0) return;
+    const period = first + index;
+    const label = Math.floor(period / 4) + ' Q' + (period % 4 + 1);
+    for (const {bar, value, count} of columns[index]) {
+      bar.classList.add('inspect');
+      const unit = chinese ? ' 个模型' : count === 1 ? ' model' : ' models';
+      value.textContent = label + ' · ' + count + unit;
+    }
+  }
+  grid.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const strip = event.target.closest('.release-strip');
+    if (!strip) return inspectQuarter(-1);
+    const {left, width} = strip.getBoundingClientRect();
+    if (!width) return;
+    const index = Math.floor((event.clientX - left) / width * columns.length);
+    inspectQuarter(Math.max(0, Math.min(columns.length - 1, index)));
+  });
+  grid.addEventListener('pointerleave', () => inspectQuarter(-1));
+  grid.addEventListener('focusout', () => inspectQuarter(-1));
+  grid.addEventListener('keydown', event => {
+    if (event.key === 'Escape') return inspectQuarter(-1);
+    if (!columns.length || event.altKey || event.metaKey || event.ctrlKey ||
+        !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    const index = inspected < 0 ? (step < 0 ? columns.length - 1 : 0) : inspected + step;
+    inspectQuarter(Math.max(0, Math.min(columns.length - 1, index)));
+  });
+
   let range = '';
   function updateDirectory() {
     const publisher = lab.value ? 'publisher=' + encodeURIComponent(lab.value) : '';
@@ -73,7 +115,7 @@
     previousRange = low + ':' + high;
     columns.forEach((column, index) => {
       const outside = index + first < low || index + first > high;
-      for (const bar of column) bar.classList.toggle('outside', outside);
+      for (const {bar} of column) bar.classList.toggle('outside', outside);
     });
   }
 
@@ -172,45 +214,24 @@
   wave.addEventListener('pointercancel', settle);
   reducedMotion.addEventListener('change', settle);
 
-  let departing = false, abandoned = false, departure = 0;
-  addEventListener('pagehide', () => {abandoned = true; departure++;});
-  function reset() {
-    departure++; departing = false; abandoned = false; grid.removeAttribute('aria-busy');
+  addEventListener('pageshow', () => {
     for (const tile of tiles) {
-      tile.getAnimations().forEach(animation => animation.cancel());
-      if (window.frontierEntry?.kind === 'publishers-return' && tile.dataset.publisher === window.frontierEntry.publisher) tile.style.viewTransitionName = 'publisher-focus';
-      else tile.style.removeProperty('view-transition-name');
-      tile.removeAttribute('aria-current');
+      if (window.frontierEntry?.kind !== 'publishers-return') tile.removeAttribute('data-journey-focus');
     }
-  }
-  addEventListener('pageshow', reset);
-  document.addEventListener('click', async event => {
+  });
+  document.addEventListener('click', event => {
     const tile = event.target.closest('.publisher-grid .publisher-tile');
     if (!tile || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (departing) return;
     if (preview) {
+      event.preventDefault();
       lab.value = tile.dataset.publisher;
       selectLab();
       lab.focus({preventScroll:true});
       document.querySelector('#timeline').scrollIntoView({behavior: reducedMotion.matches ? 'instant' : 'smooth'});
       return;
     }
-    const generation = ++departure;
-    departing = true; grid.setAttribute('aria-busy', 'true');
-    for (const other of tiles) other.style.removeProperty('view-transition-name');
-    tile.setAttribute('aria-current', 'true'); tile.style.viewTransitionName = 'publisher-focus';
+    // Keep ordinary link navigation. Only the publisher mark moves between pages.
+    for (const other of tiles) other.toggleAttribute('data-journey-focus', other === tile);
     window.frontierNavigation?.rememberModels(tile);
-    if (!reducedMotion.matches) {
-      const selected = tile.getBoundingClientRect();
-      const animations = tiles.filter(other => other !== tile).map(other => {
-        const bounds = other.getBoundingClientRect();
-        const distance = Math.abs(bounds.x - selected.x) + Math.abs(bounds.y - selected.y);
-        return other.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(12px) scale(.96)'}],
-          {duration: 240, delay: Math.min(100, distance / 18), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'});
-      });
-      await Promise.allSettled(animations.map(animation => animation.finished));
-    }
-    if (!abandoned && generation === departure) location.assign(tile.href);
   });
 })();

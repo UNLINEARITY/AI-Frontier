@@ -2,7 +2,7 @@
 
 [English](LATEST_MODELS.md) · [首页](README_CN.md)
 
-更新于 **2026-12-10**。
+更新于 **2026-12-12**。
 
 按厂商浏览当前旗舰与重要新模型，直达原始报告与官方介绍。
 
@@ -16,7 +16,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 / 视觉理解 | GPT-6.2 Astra / Sol / GPT-6.2 in ChatGPT | [GPT-6.2 Astra and Sol System Card](abstracts/openai/gpt-6-2-astra-and-sol-system-card.md) · [GPT-6.2 in ChatGPT System Card](abstracts/openai/gpt-6-2-in-chatgpt-system-card.md) · [官方介绍](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
+| 语言与编程 / 视觉理解 / 语音与音频 | GPT-6.3 Astra | [System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) · [官方介绍](https://openai.com/index/introducing-gpt-6-3-astra/) |
 | 图像与 3D 生成 | ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare | [System Card](abstracts/openai/chatgpt-images-2-6-system-card.md) · [官方介绍](https://openai.com/index/introducing-images-2-6/) |
 | 语音与音频 | GPT-Live-1.1 / GPT-Live-1.1 Quip | [System Card](abstracts/openai/gpt-live-1-1-system-card.md) · [官方介绍](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | 语音与音频 | GPT-Transcribe / GPT-Live-Transcribe | [阅读](abstracts/openai/gpt-transcribe-and-live-transcribe.md) · [官方介绍](https://developers.openai.com/api/docs/changelog) |
@@ -57,6 +57,7 @@
 | 语音与音频 | Gemini 3.5 Transcribe / Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 语音与音频 | Gemini 3.8 Flash TTS / Flash-Lite TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 语音与音频 | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
+| 语音与音频 | Magenta RealTime 3 | [官方介绍](https://huggingface.co/google/magenta-realtime-3) |
 | 语言与编程 | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [阅读](abstracts/google/translategemma-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | 表征与检索 | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 表征与检索 | EmbeddingGemma 2 | [阅读](abstracts/google/embeddinggemma-2.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
@@ -65,7 +66,7 @@
 | 机器人与具身智能 | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [官方介绍](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | 世界模型与仿真 | Genie 4 | [Model Card](abstracts/google/genie-4-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/genie-4/) |
 | 专业领域模型 | WeatherNext 3 | [Technical Report](abstracts/google/weathernext-3-technical-report.md) · [官方介绍](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/) |
-| 专业领域模型 | MedGemma 1.5 | [Technical Report](abstracts/google/medgemma-1-5-technical-report.md) · [阅读](abstracts/google/medgemma-1-5-model-card.md) · [官方介绍](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
+| 专业领域模型 | MedGemma 2 26B A4B / E4B | [官方介绍](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) |
 
 <a id="meta"></a>
 
@@ -211,7 +212,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 | MiniMax-M4 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](https://arxiv.org/abs/2612.11484) · [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](https://arxiv.org/abs/2612.07395) · [MiniMax Code: Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801) · [官方介绍](https://www.minimax.io/blog/m4) |
+| 语言与编程 | MiniMax-M4 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](abstracts/minimax/minimax-m4-technical-report.md) · [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](abstracts/minimax/minimax-sparse-attention-2.md) · [MiniMax Code: Harness Engineering for Agent Efficiency](abstracts/minimax/minimax-code-technical-report.md) · [官方介绍](https://www.minimax.io/blog/m4) |
 | 图像与 3D 生成 | MiniMax-H3-Image | [官方介绍](https://www.minimax.io/blog/minimax-h3-image) |
 | 视频生成 | MiniMax-H3 | [阅读](abstracts/minimax/minimax-h3-technical-report.md) · [官方介绍](https://www.minimax.io/blog/minimax-h3) |
 | 语音与音频 | MiniMax Speech 2.8 | [阅读](abstracts/minimax/minimax-speech-2-8.md) · [官方介绍](https://www.minimax.io/news/minimax-speech-28) |
@@ -229,7 +230,7 @@
 | 语言与编程 / 视觉理解 | Step 5 | [阅读](abstracts/stepfun/step-5-preview-docs.md) · [官方介绍](https://www.stepfun.com/news/step-5) |
 | 图像与 3D 生成 | NextStep-1.1 | [阅读](abstracts/stepfun/nextstep-1-1-model-card.md) · [官方介绍](https://github.com/stepfun-ai/NextStep-1) |
 | 视频生成 | Step-Video-TI2V | [Technical Report](abstracts/stepfun/step-video-ti2v.md) · [官方介绍](https://github.com/stepfun-ai/Step-Video-TI2V) |
-| 语音与音频 | StepAudio 3 Realtime | [Technical Report](https://arxiv.org/abs/2609.14005) · [官方介绍](https://github.com/stepfun-ai) |
+| 语音与音频 | StepAudio 3 Realtime | [Technical Report](abstracts/stepfun/step-audio-3-realtime.md) · [官方介绍](https://github.com/stepfun-ai) |
 | 语音与音频 | StepAudio 3 ASR Max | [阅读](abstracts/stepfun/stepaudio-3-asr-max.md) · [官方介绍](https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr) |
 | 语音与音频 | StepAudio 3 TTS | [Technical Report](abstracts/stepfun/step-audio-3-gen.md) · [官方介绍](https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-tts) |
 | 语音与音频 | StepAudio 3 Music | [Technical Report](abstracts/stepfun/step-audio-3-music.md) · [官方介绍](https://github.com/stepfun-ai) |
@@ -330,7 +331,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | [Technical Report](https://arxiv.org/abs/2611.06905) · [官方介绍](https://arxiv.org/abs/2611.06905) |
+| 机器人与具身智能 | Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | [Technical Report](abstracts/physical_intelligence/rl-scaling-generalist-robot-policy-improvement.md) · [官方介绍](https://arxiv.org/abs/2611.06905) |
 
 <a id="figure"></a>
 
@@ -362,7 +363,7 @@
 | --- | --- | --- |
 | 机器人与具身智能 | GO-3 Preview | [官方介绍](https://www.agibot.com/news/newsroom/post-133) |
 | 机器人与具身智能 | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [官方介绍](https://geniereasoner.github.io/GenieReasoner/) |
-| 世界模型与仿真 | Genie Sim 3.0 | [Technical Report](https://arxiv.org/abs/2601.02078) · [官方介绍](https://arxiv.org/abs/2601.02078) |
+| 世界模型与仿真 | Genie Sim 3.0 | [Technical Report](abstracts/agibot/genie-sim-3-0.md) · [官方介绍](https://arxiv.org/abs/2601.02078) |
 
 <a id="galaxea"></a>
 
@@ -372,7 +373,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | G0.7 | [Technical Report](https://arxiv.org/abs/2611.31822) · [官方介绍](https://www.galaxea-ai.com/en/model-g07.html) |
+| 机器人与具身智能 | G0.7 | [Technical Report](abstracts/galaxea/g0-7.md) · [官方介绍](https://www.galaxea-ai.com/en/model-g07.html) |
 
 <a id="generalist"></a>
 

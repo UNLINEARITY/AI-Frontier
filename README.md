@@ -10,7 +10,7 @@
 
 An open research archive for understanding how frontier AI models are built, evaluated, and deployed. Coverage spans language and multimodal models, robotics and VLA, embodied reasoning, and world models. We bring official technical reports, model cards, and system cards into one place, and are building toward readable sources, grounded technical analysis, and ongoing release tracking.
 
-**547 reports · 27 publishers · 2022 onward**
+**548 reports · 27 publishers · 2022 onward**
 
 **Available today:** official report indexes, a searchable bilingual website with source reading pages and figure previews, and [frontier report summaries with core figures](abstracts/README.md). Reading pages also include contents and foldable OCR full text with figures, tables, and formulas, powered by [TextFold](https://github.com/chenxiachan/textfold). Structured analysis and automated tracking are the next stages.
 
@@ -24,7 +24,7 @@ Looking for implementation details, model boundaries, or deployment safety? Star
 | --- | --- | --- | --- | ---: |
 | [Technical Report](reports/technical-reports.md) | Model / training method | Implementation and experiments | Architecture, data, training, post-training, inference, benchmarks | 395 |
 | [Model Card](reports/model-cards.md) | Individual model | Model description and usage boundaries | Capabilities, limitations, intended and unsuitable uses, evaluations, safety information | 74 |
-| [System Card](reports/system-cards.md) | Complete product / system | Risk, safety, and deployment behavior | Red teaming, dangerous capability evaluations, jailbreaks, safety mitigations, deployment restrictions | 78 |
+| [System Card](reports/system-cards.md) | Complete product / system | Risk, safety, and deployment behavior | Red teaming, dangerous capability evaluations, jailbreaks, safety mitigations, deployment restrictions | 79 |
 
 These are typical distinctions, not rigid boundaries. Documents can overlap or cover a model family; classification follows the publisher's designation and the document's primary purpose.
 
@@ -36,7 +36,7 @@ Click a count to open that publisher's collection for the document type. Counts 
 
 | Publisher | Technical Reports | Model Cards | System Cards | Total reports |
 | --- | ---: | ---: | ---: | ---: |
-| [OpenAI](pdfs/openai/README.md) | [9](pdfs/openai/technical-reports/README.md) | [2](pdfs/openai/model-cards/README.md) | [45](pdfs/openai/system-cards/README.md) | 56 |
+| [OpenAI](pdfs/openai/README.md) | [9](pdfs/openai/technical-reports/README.md) | [2](pdfs/openai/model-cards/README.md) | [46](pdfs/openai/system-cards/README.md) | 57 |
 | [Anthropic](pdfs/anthropic/README.md) | [1](pdfs/anthropic/technical-reports/README.md) | [4](pdfs/anthropic/model-cards/README.md) | [19](pdfs/anthropic/system-cards/README.md) | 24 |
 | [Google / DeepMind](pdfs/google/README.md) | [48](pdfs/google/technical-reports/README.md) | [41](pdfs/google/model-cards/README.md) | [4](pdfs/google/system-cards/README.md) | 93 |
 | [Meta](pdfs/meta/README.md) | [35](pdfs/meta/technical-reports/README.md) | [1](pdfs/meta/model-cards/README.md) | [5](pdfs/meta/system-cards/README.md) | 41 |

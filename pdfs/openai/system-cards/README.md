@@ -2,10 +2,11 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**45 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**46 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-11 | [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | 2026-12-01 | [Expanding Dots to ChatGPT Plus System Card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus) |
 | 2026-11-23 | [GPT-6.2 in ChatGPT System Card](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) |
 | 2026-11-17 | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) | [System Card](../../../reports/system-cards.md) | [Source](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) |

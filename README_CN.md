@@ -10,7 +10,7 @@
 
 一个帮助研究者、工程师和 AI 技术读者理解模型如何训练、评测与部署的开放研究资料库。覆盖语言与多模态模型、机器人与 VLA、具身推理以及世界模型。我们把散落在官网、模型仓库和 arXiv 的官方技术报告、模型卡与系统卡集中整理，并逐步推进可读原文、基于来源的技术分析与模型发布追踪。
 
-**547 份报告 · 27 家厂商 · 2022 年起**
+**548 份报告 · 27 家厂商 · 2022 年起**
 
 **当前已提供：**官方报告索引、可搜索且支持站内原文阅读与图片预览的双语网站，以及[前沿报告的概要原文与核心图片](abstracts/README_CN.md)。阅读页结合 [TextFold](https://github.com/chenxiachan/textfold) 提供目录、可折叠 OCR 全文、图片、表格和公式。结构化分析与自动跟进是接下来的建设阶段。
 
@@ -24,7 +24,7 @@
 | --- | --- | --- | --- | ---: |
 | [Technical Report](reports/technical-reports_CN.md) | 模型/训练方法 | 技术实现与实验 | 架构、数据、训练、后训练、推理、benchmark | 395 |
 | [Model Card](reports/model-cards_CN.md) | 单个模型 | 模型说明与使用边界 | 能力、限制、适用场景、不适用场景、评测、安全信息 | 74 |
-| [System Card](reports/system-cards_CN.md) | 完整产品/系统 | 风险、安全、部署表现 | red teaming、危险能力评估、越狱、安全 mitigations、部署限制 | 78 |
+| [System Card](reports/system-cards_CN.md) | 完整产品/系统 | 风险、安全、部署表现 | red teaming、危险能力评估、越狱、安全 mitigations、部署限制 | 79 |
 
 这是常见区分，文档内容可能交叉，也可能覆盖整个模型家族；分类以官方命名与文档主要用途为准。
 
@@ -36,7 +36,7 @@
 
 | 厂商 | 技术报告 | 模型卡 | 系统卡 | 报告总数 |
 | --- | ---: | ---: | ---: | ---: |
-| [OpenAI](pdfs/openai/README_CN.md) | [9](pdfs/openai/technical-reports/README_CN.md) | [2](pdfs/openai/model-cards/README_CN.md) | [45](pdfs/openai/system-cards/README_CN.md) | 56 |
+| [OpenAI](pdfs/openai/README_CN.md) | [9](pdfs/openai/technical-reports/README_CN.md) | [2](pdfs/openai/model-cards/README_CN.md) | [46](pdfs/openai/system-cards/README_CN.md) | 57 |
 | [Anthropic](pdfs/anthropic/README_CN.md) | [1](pdfs/anthropic/technical-reports/README_CN.md) | [4](pdfs/anthropic/model-cards/README_CN.md) | [19](pdfs/anthropic/system-cards/README_CN.md) | 24 |
 | [Google / DeepMind](pdfs/google/README_CN.md) | [48](pdfs/google/technical-reports/README_CN.md) | [41](pdfs/google/model-cards/README_CN.md) | [4](pdfs/google/system-cards/README_CN.md) | 93 |
 | [Meta](pdfs/meta/README_CN.md) | [35](pdfs/meta/technical-reports/README_CN.md) | [1](pdfs/meta/model-cards/README_CN.md) | [5](pdfs/meta/system-cards/README_CN.md) | 41 |

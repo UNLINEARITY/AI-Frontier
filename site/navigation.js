@@ -41,10 +41,9 @@
   const links = [...document.querySelectorAll(page === 'models' ? '[data-publisher-return]' : '[data-report-return]')];
   for (const link of links) link.href = home.href;
   let returning = false;
-  async function returnHome() {
+  function returnHome() {
     if (returning) return;
     returning = true;
-    if (page === 'models') await window.frontierTimeline?.returnToPublishers();
     journey(page === 'models' ? 'publishers-return' : 'home-return', home, {y: position, home: home.href, publisher: page === 'models' ? document.querySelector('#vendor').value : saved?.publisher || ''});
     const previous = new URL(document.referrer || home.origin);
     if (document.referrer && previous.origin === home.origin && previous.pathname === home.pathname && previous.search === home.search && history.length > 1) history.back();

@@ -18,8 +18,7 @@
       const section = document.querySelector('#publishers');
       const y = section ? section.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - 20 : journey.y || 0;
       for (const tile of document.querySelectorAll('.publisher-grid .publisher-tile')) {
-        tile.getAnimations().forEach(animation => animation.cancel());
-        tile.style.viewTransitionName = tile.dataset.publisher === journey.publisher ? 'publisher-focus' : 'none';
+        tile.toggleAttribute('data-journey-focus', tile.dataset.publisher === journey.publisher);
       }
       scrollTo({top: Math.max(0, y), behavior: 'instant'});
     }

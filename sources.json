@@ -5320,7 +5320,7 @@
     "document_type": "model_card",
     "published_date": "",
     "source_updated_date": "",
-    "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+    "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1.5",
     "pdf_url": "",
     "notes": "Official publisher HTML/Markdown model card reviewed. No standalone card PDF found at this entry point; linked technical report is indexed separately and is not relabeled as a model card. Document first-publication date not confirmed."
   },
@@ -8824,5 +8824,41 @@
     "reading_models": [
       "Thinker-WM"
     ]
+  },
+  {
+    "vendor": "openai",
+    "title": "GPT-6.3 Astra System Card",
+    "slug": "gpt-6-3-astra-system-card",
+    "document_type": "system_card",
+    "published_date": "2026-12-11",
+    "source_updated_date": "",
+    "source_url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+    "notes": "The Deployment Safety Hub links the original system card. Its cover identifies GPT-6.3 Astra and the publication date of 2026-12-11.",
+    "pdf_url": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+    "reading_models": [
+      "GPT-6.3 Astra"
+    ]
+  },
+  {
+    "vendor": "google",
+    "title": "MedGemma 2 Model Card",
+    "slug": "medgemma-2-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+    "pdf_url": "",
+    "notes": "Official web model card. No separate PDF or first publication date verified."
+  },
+  {
+    "vendor": "google",
+    "title": "Magenta RealTime 3 Model Card",
+    "slug": "magenta-realtime-3-model-card",
+    "document_type": "model_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://huggingface.co/google/magenta-realtime-3",
+    "pdf_url": "",
+    "notes": "Official web model card. No separate PDF or first publication date verified."
   }
 ]
