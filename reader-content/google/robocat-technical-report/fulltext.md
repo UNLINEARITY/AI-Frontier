@@ -113,8 +113,7 @@ Figure 3c: YCB fruit, YCB-i vegetables, bowl
 
 Figure 3d: Shape-matching objects
 
-<figcaption>Figure 3: <strong>The real-world object sets used by RoboCat.</strong> The first two object sets are used to systematically study structure-building and insertion affordances, respectively. The other object sets are store-bought objects that add visual diversity and challenge the agent with various lifting, insertion, and removal tasks. </figcaption>
-</figure>
+Figure 3: **The real-world object sets used by RoboCat.** The first two object sets are used to systematically study structure-building and insertion affordances, respectively. The other object sets are store-bought objects that add visual diversity and challenge the agent with various lifting, insertion, and removal tasks.
 
 One of the main contributions of this work is to demonstrate that RoboCat can learn diverse and dexterous behaviours to solve a large set of tasks. The tasks we use require fine motor skills and hand-eye coordination, and the understanding of complex affordances and multi-object interactions. Additional diversity in the data is obtained through the use of multiple simulated and real embodiments and different approaches to data generation: RL-trained expert trajectories, human-teleoperated demonstrations, as well as self-generated data from RoboCat (see Section B.1.2). In this section, we provide an overview of the embodiments, object sets, tasks, and datasets that we refer to in this paper.
 
@@ -156,8 +155,7 @@ Shape insertion (Panda 7-DoF)
 
 Gear lifting (KUKA 14-DoF)
 
-<figcaption>Figure 4: <strong>Example goal images.</strong> These images correspond to a subset of the embodiments, task families, and object sets used by RoboCat. The first two images correspond to simulated embodiments and the remaining images to real-world embodiments. See Figure 12 for more examples. </figcaption>
-</figure>
+Figure 4: **Example goal images.** These images correspond to a subset of the embodiments, task families, and object sets used by RoboCat. The first two images correspond to simulated embodiments and the remaining images to real-world embodiments. See Figure 12 for more examples.
 
 ## C.2 Object sets
 
@@ -269,8 +267,7 @@ Figure 5a: Simulation training tasks (single variants)
 
 Figure 5b: Real-world training tasks (averages per task family grouping)
 
-<figcaption>Figure 5: <strong>RoboCat compared to VFM baselines on training tasks.</strong> RoboCat performs better on the vast majority of training tasks, compared to single-task baseline agents trained on the same data for each task. We compare here with the best-performing visual foundation model-based agents, chosen out of 59 strong baselines <span>(see Section D.4 for details)</span>. In the real world, where we have limited data compared to simulation, RoboCat can take advantage of multi-task joint training <span>on robotics data</span> to perform significantly better than the baselines. <span>A much smaller version of the generalist is also evaluated on the sim tasks, and demonstrates similar performance for stacking but much lower success for the more challenging cases.</span></figcaption>
-</figure>
+Figure 5: **RoboCat compared to VFM baselines on training tasks.** RoboCat performs better on the vast majority of training tasks, compared to single-task baseline agents trained on the same data for each task. We compare here with the best-performing visual foundation model-based agents, chosen out of 59 strong baselines <span>(see Section D.4 for details)</span>. In the real world, where we have limited data compared to simulation, RoboCat can take advantage of multi-task joint training <span>on robotics data</span> to perform significantly better than the baselines. <span>A much smaller version of the generalist is also evaluated on the sim tasks, and demonstrates similar performance for stacking but much lower success for the more challenging cases.</span>
 
 ![](images/f7b0c2838d7621fb8293558a3fdc94343065bfd5f2954c90c6d968e0477a7c0b.webp)
 
@@ -296,8 +293,7 @@ We demonstrate that RoboCat, by using visual goals, is able to learn from hetero
 
 Figure 7c: RoboCat-lim 0-shot and k-shot fine-tuning performance by generalisation axis
 
-<figcaption>Figure 7: <strong>Generalisation and adaptation study for RoboCat-lim.</strong> RoboCat-lim can be effectively fine-tuned, given a limited number of demonstrations, to tasks that are novel in terms of objects or task variants, and even to a completely new robot embodiment. </figcaption>
-</figure>
+Figure 7: **Generalisation and adaptation study for RoboCat-lim.** RoboCat-lim can be effectively fine-tuned, given a limited number of demonstrations, to tasks that are novel in terms of objects or task variants, and even to a completely new robot embodiment.
 
 ## E.2 Generalisation and adaptation
 
@@ -331,8 +327,7 @@ Figure 9a: Training tasks used by RoboCat-lim (subset of tasks used by RoboCat)
 
 Figure 9b: Real-world fine-tuning tasks
 
-<figcaption>Figure 9: <strong>Positive transfer across tasks: RoboCat-lim vs RoboCat.</strong> Training on more tasks (RoboCat) improves performance on the <em>limited training tasks</em> compared to only training on these limited tasks (RoboCat-lim). In addition, RoboCat is better when fine-tuning to the insertion and removal tasks. The reported numbers are averages of task variants within each grouping. </figcaption>
-</figure>
+Figure 9: **Positive transfer across tasks: RoboCat-lim vs RoboCat.** Training on more tasks (RoboCat) improves performance on the *limited training tasks* compared to only training on these limited tasks (RoboCat-lim). In addition, RoboCat is better when fine-tuning to the insertion and removal tasks. The reported numbers are averages of task variants within each grouping.
 
 ## E.3 Self-improvement via RoboCat fine-tuning and self-generation of data
 
@@ -753,8 +748,7 @@ Figure 12u: Shape removal (Panda 7-DoF)
 
 Figure 12v: Gear lifting (KUKA 14-DoF)
 
-<figcaption>Figure 12: <strong>Example goal images.</strong> These are larger versions of the goal images shown in Table 5 (in order) corresponding to each embodiment, task family, and object set combination. Images – correspond to tasks in simulation and images – correspond to tasks in the real world.</figcaption>
-</figure>
+Figure 12: **Example goal images.** These are larger versions of the goal images shown in Table 5 (in order) corresponding to each embodiment, task family, and object set combination. Images – correspond to tasks in simulation and images – correspond to tasks in the real world.
 
 In total, we consider 253 different task variations, each of which can have an infinite number of state configurations describing it (see Table 5) and can be grouped in different task families. Figure 12 collects examples of the goal images used for each task family.
 
@@ -1209,8 +1203,7 @@ Figure 18a: Simulation training tasks.
 
 Figure 18b: Simulation held out tasks.
 
-<figcaption>Figure 18: <strong>Ablating the VQ-GAN tokeniser vs the patch ResNet used in Gato.</strong> The patch ResNet tokeniser performs better on the training tasks, but worse on the held out tasks.</figcaption>
-</figure>
+Figure 18: **Ablating the VQ-GAN tokeniser vs the patch ResNet used in Gato.** The patch ResNet tokeniser performs better on the training tasks, but worse on the held out tasks.
 
 ![](images/1c6500df4f75e16bf9172902c56b022ba09f6a76c0f319547caa93a7c5573e9a.webp)
 
@@ -1456,8 +1449,7 @@ Figure 27c: Inverted fixed base NIST-i environment.
 
 Figure 27d: Moving base NIST-i environment.
 
-<figcaption>Figure 27: <strong>The different types of NIST-i based environments we ablate performance against.</strong> Note, in the main paper we report performance against environments from (a) and (d) only.</figcaption>
-</figure>
+Figure 27: **The different types of NIST-i based environments we ablate performance against.** Note, in the main paper we report performance against environments from (a) and (d) only.
 
 ![](images/1bccad655709cbd803221f188b47944878446b640b1f19134d8d96b442706343.webp)
 
@@ -1471,8 +1463,7 @@ Figure 28b: **Panda 7-DoF insert and remove tasks with shape matching objects (r
 
 Figure 28c: **KUKA 14-DoF gear lifting task (real).**
 
-<figcaption>Figure 28: <strong>Final performance on each fine-tuning task</strong>.</figcaption>
-</figure>
+Figure 28: **Final performance on each fine-tuning task**.
 
 ## G.3 Visual foundation baselines
 

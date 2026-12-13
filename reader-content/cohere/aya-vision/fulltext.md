@@ -1086,8 +1086,7 @@ Figure 17a: <span>eng_Latn</span>
 
 Figure 17b: <span>jpn_Jpan</span>
 
-<figcaption>Figure 17: DVQA [43]</figcaption>
-</figure>
+Figure 17: DVQA [43]
 
 ![](images/70d08b117bd75a470c4d4fb1ceb514bdbfa718e59d9b655c25dc0586f50c00e6.webp)
 
@@ -1097,8 +1096,7 @@ Figure 18a: <span>eng_Latn</span>
 
 Figure 18b: <span>arb_Arab</span>
 
-<figcaption>Figure 18: FigureQA[44]</figcaption>
-</figure>
+Figure 18: FigureQA[44]
 
 ![](images/0a89c2b500ebecdab901931f22589831517628aca0df1876b1ecbdc0d0126bb8.webp)
 
@@ -1108,8 +1106,7 @@ Figure 19a: <span>eng_Latn</span>
 
 Figure 19b: <span>fra_Latn</span>
 
-<figcaption>Figure 19: FinQA[17]</figcaption>
-</figure>
+Figure 19: FinQA[17]
 
 ![](images/bf20e323cea01415b172b33724eee90d0b519399b48974b1e84bebed2d03835c.webp)
 
@@ -1119,8 +1116,7 @@ Figure 20a: <span>eng_Latn</span>
 
 Figure 20b: <span>zho_Hans</span>
 
-<figcaption>Figure 20: Multihiertt [126]</figcaption>
-</figure>
+Figure 20: Multihiertt [126]
 
 # J Judge Prompt
 

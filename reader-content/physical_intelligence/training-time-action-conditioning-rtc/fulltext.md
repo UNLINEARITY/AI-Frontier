@@ -90,8 +90,7 @@ Figure 4a: Box building task
 
 Figure 4b: Espresso making task
 
-<figcaption>Figure 4: Real-world evaluation tasks: building a cardboard box and making espresso (including grinding, tamping, extracting, and pouring).</figcaption>
-</figure>
+Figure 4: Real-world evaluation tasks: building a cardboard box and making espresso (including grinding, tamping, extracting, and pouring).
 
 ## 5.2 Real-World Results
 
@@ -185,12 +184,12 @@ Ruijie Zheng, Yongyuan Liang, Shuaiyi Huang, Jianfeng Gao, Hal Daumé III, Andr
       noise = jax.random.normal(noise_rng, (b, ah, ad))
       # sample delays from some distribution of choice:
       # here, we use Unif[0, max_delay), as in our real-world experiments
-      (*@\textcolor{red}{delay = jax.random.randint(delay\_rng, (b,), 0, max\_delay)}@*)
+      delay = jax.random.randint(delay_rng, (b,), 0, max_delay)
 
       # set time to 1.0 for the action prefix
       # time becomes shape (batch_size, action_horizon)
-      (*@\textcolor{red}{prefix\_mask = jnp.arange(ah)[None, :] < delay[:, None]}@*)
-      (*@\textcolor{red}{time = jnp.where(prefix\_mask, 1.0, time[:, None])}@*)
+      prefix_mask = jnp.arange(ah)[None, :] < delay[:, None]
+      time = jnp.where(prefix_mask, 1.0, time[:, None])
 
       # compute the noisy action postfix and run the model
       x_t = time[:, :, None] * action_chunk + (1 - time[:, :, None]) * noise
@@ -198,8 +197,8 @@ Ruijie Zheng, Yongyuan Liang, Shuaiyi Huang, Jianfeng Gao, Hal Daumé III, Andr
       loss = (pred_v_t - (action_chunk - noise))**2
 
       # compute the loss on the postfix only
-      (*@\textcolor{red}{postfix\_mask = jnp.logical\_not(prefix\_mask)[:, :, None]}@*)
-      (*@\textcolor{red}{loss = jnp.sum(loss * postfix\_mask) / (jnp.sum(postfix\_mask) + 1e-8)}@*)
+      postfix_mask = jnp.logical_not(prefix_mask)[:, :, None]
+      loss = jnp.sum(loss * postfix_mask) / (jnp.sum(postfix_mask) + 1e-8)
       return loss
 
     def sample_actions(rng, model, observation, action_prefix, delay, num_steps):
@@ -209,11 +208,11 @@ Ruijie Zheng, Yongyuan Liang, Shuaiyi Huang, Jianfeng Gao, Hal Daumé III, Andr
       x_t = jax.random.normal(rng, (b, ah, ad))
       time = 0.0
       dt = 1 / num_steps
-      (*@\textcolor{red}{prefix\_mask = jnp.arange(ah)[None, :] < delay}@*)
+      prefix_mask = jnp.arange(ah)[None, :] < delay
 
       for _ in range(num_steps):
-        (*@\textcolor{red}{x\_t = jnp.where(prefix\_mask[:, :, None], action\_prefix, x\_t)}@*)
-        (*@\textcolor{red}{time\_masked = jnp.where(prefix\_mask, 1.0, time)}@*)
+        x_t = jnp.where(prefix_mask[:, :, None], action_prefix, x_t)
+        time_masked = jnp.where(prefix_mask, 1.0, time)
         v_t = model(observation, x_t, time_masked)
         x_t = x_t + dt * v_t
         time = time + dt

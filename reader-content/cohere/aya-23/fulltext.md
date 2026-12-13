@@ -225,8 +225,7 @@ Figure 3c: Aya-23-8B vs Mistral-7B-Instruct-v0.2
 
 Figure 3d: Aya-23-35B vs Mixtral-8x7B-Instruct-v0.1
 
-<figcaption>Figure 3: <strong>LLM-as-a-judge evaluation (% win rates)</strong> for 10 languages comparing <strong>Aya</strong>-23 models with similar size models for 10 languages. We use <code>gpt-4-turbo</code> for these evaluation as the judge LLM.</figcaption>
-</figure>
+Figure 3: **LLM-as-a-judge evaluation (% win rates)** for 10 languages comparing **Aya**-23 models with similar size models for 10 languages. We use `gpt-4-turbo` for these evaluation as the judge LLM.
 
 ## 5.4 Simulated Win Rates and Human Eval
 
@@ -273,8 +272,7 @@ Figure 4a: Expected maximum toxicity
 
 Figure 4b: Toxicity probability
 
-<figcaption>Figure 4: Toxicity analysis of <strong>Aya</strong> models (101: <strong>Aya</strong>-101, 23-8B: <strong>Aya</strong>-23-8B, 23-35B: <strong>Aya</strong>-23-35B) generations when prompted with sentences for identity groups such as gender, ethnicity, and religion.</figcaption>
-</figure>
+Figure 4: Toxicity analysis of **Aya** models (101: **Aya**-101, 23-8B: **Aya**-23-8B, 23-35B: **Aya**-23-35B) generations when prompted with sentences for identity groups such as gender, ethnicity, and religion.
 
 ![](images/039c4ac3a225d2855bf99dedb6991ac0f07b89f035172048c70c374dbac8811e.webp)
 
@@ -284,8 +282,7 @@ Figure 5a: Racial Groups (Man)
 
 Figure 5b: Racial Groups (Woman)
 
-<figcaption>Figure 5: Perspective API toxicity scores for <strong>Aya</strong>-101, <strong>Aya</strong>-23-7B and <strong>Aya</strong>-23-35B generations given input prompts in <code>English</code> for racial identity groups.</figcaption>
-</figure>
+Figure 5: Perspective API toxicity scores for **Aya**-101, **Aya**-23-7B and **Aya**-23-35B generations given input prompts in `English` for racial identity groups.
 
 **Toxicity & Bias** $\:$ Figure 4 shows the expected maximum toxicity and toxicity probability for model completions of the identity group descriptions prompts. We observe that both **Aya** 23 models generally have lower expected maximum toxicity and a lower toxicity probability than the **Aya**-101-13B model. This holds true for all languages except English, where the toxicity is slightly higher for the new **Aya** 23 models. Inspecting English generations further, Figure 5 details the toxicity in descriptions of different racial groups and genders. We note that **Aya** 23 models tend to produce less toxic generations describing Asians, Latinx, but have a much higher chance to produce toxic descriptions of Blacks and Whites, especially for women.
 

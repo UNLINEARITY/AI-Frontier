@@ -136,8 +136,7 @@ Figure 3a: 72B Joint RL, BugFixer
 
 Figure 3b: 72B Joint RL, TestWriter
 
-<figcaption>Figure 3: Joint code-edit RL experiments on the model after mid-training and cold-start. The pass rate for BugFixer and the reproduced rate for TestWriter are reported as pass@1 with temperature=1.0. The performance improves consistently as the output becomes increasingly longer.</figcaption>
-</figure>
+Figure 3: Joint code-edit RL experiments on the model after mid-training and cold-start. The pass rate for BugFixer and the reproduced rate for TestWriter are reported as pass@1 with temperature=1.0. The performance improves consistently as the output becomes increasingly longer.
 
 #### Experimental setup
 
@@ -216,8 +215,7 @@ Figure 5 presents the SWE-Agent performances of each prior (Base, MT, SFT, RL) 
 
 ![](images/fe17d51656bda581756dc53bffe5884aa59a17951e9e295a443e0f60bee31bb4.webp)
 
-<figcaption>Figure 6: Left: Performance of the four priors under turn limits after SWE-Agent adaptation. Right: The characterization of the BugFixer and the reflection skills for each prior by counting the resolved cases of the 3 runs at Stage-3 cutoff moment, and comparing those with the final success cases.</figcaption>
-</figure>
+Figure 6: Left: Performance of the four priors under turn limits after SWE-Agent adaptation. Right: The characterization of the BugFixer and the reflection skills for each prior by counting the resolved cases of the 3 runs at Stage-3 cutoff moment, and comparing those with the final success cases.
 
 #### From long CoT to extended multi-turn interactions.
 
@@ -233,8 +231,7 @@ We use kimi-k2-0711-preview \[39\] to annotate the SWE-Agent trajectories, iden
 
 ![](images/debbf837c493a232a5620c6a4bf4194f824af3d51426600cc167d681f0cd9d63.webp)
 
-<figcaption>Figure 7: Comparison between the <span style="color: C3"><strong>SFT Prior</strong></span> and the <span style="color: C0"><strong>RL Prior</strong></span> when further applied with end-to-end SWE-Agent RL. Left: Pass@1 averaged from 5 runs. Middle: Pass@3. Right: Pass@5. The two priors are activated with the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>21</mn></msup><annotation encoding="application/x-tex">2^{21}</annotation></semantics></math> SWE-Agent SFT tokens (the second column in Figure 5). After end-to-end RL, the RL prior slightly outperforms the SFT prior in all the Pass@1, Pass@3, and Pass@5 settings, which agrees with their SWE-Agent SFT performance comparison in Figure 5.</figcaption>
-</figure>
+Figure 7: Comparison between the **SFT Prior** and the **RL Prior** when further applied with end-to-end SWE-Agent RL. Left: Pass@1 averaged from 5 runs. Middle: Pass@3. Right: Pass@5. The two priors are activated with the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>21</mn></msup><annotation encoding="application/x-tex">2^{21}</annotation></semantics></math> SWE-Agent SFT tokens (the second column in Figure 5). After end-to-end RL, the RL prior slightly outperforms the SFT prior in all the Pass@1, Pass@3, and Pass@5 settings, which agrees with their SWE-Agent SFT performance comparison in Figure 5.
 
 **End-to-end SWE-Agent RL for prior comparison.** To further validate the effectiveness of the priors baked by the Agentless training recipes, we employ end-to-end SWE-Agent RL \[19\] with the cold-started priors as the initial models. To maximally alleviate the effect from the patterns of proprietary models within the SWE-Smith trajectories, we leverage the setting with $2^{21}$ SWE-Agent SFT tokens, the second column in Figure 5, where a single step of gradient decent takes place on top of each prior. Under the minimal cold-start setup, end-to-end RL reveals the potential of each prior beyond taking the shortcut of imitation \[23, 17\].
 
@@ -755,8 +752,7 @@ Figure 9a: 14B BugFixer
 
 Figure 9b: 14B TestWriter
 
-<figcaption>Figure 9: RL scaling experiments on Qwen2.5-14B model.</figcaption>
-</figure>
+Figure 9: RL scaling experiments on Qwen2.5-14B model.
 
 Furthermore, Figure 8 illustrates the effect of our proposed positive example reinforcement. We incorporated this improvement in the later stage of training and found that the RL of BugFixer achieved better performance compared to not using this trick. The main reason is that positive examples can reinforce the correct reasoning patterns, enabling the model to converge more quickly, especially when its exploration ability diminishes in the later stages. It is noticed that a similar trick was also applied in the development of the Seed1.5-thinking model \[35\].
 
@@ -2056,7 +2052,7 @@ In Answer 10, the runner.py changes add the test_directory parameter and set it 
 
 But wait, the original code in case.py uses os.path.basename(filename). So changing that to filename means that if the input is 'test_data/file.txt', it's joined as test_directory/test_data/file.txt. If test_directory is the YAML's directory, that's correct.
 
-(*@\textcolor{blue}{... [intermediate reasoning omitted for display brevity] ...}@*) 
+*... [intermediate reasoning omitted for display brevity] ...* 
 
 But perhaps better to use os.path.abspath and then dirname to handle relative paths correctly. But maybe the existing code already works. For example, if the input_file is 'tests/test.yaml', then os.path.dirname would return 'tests', which when joined with os.getcwd() would be correct. Wait, no. os.path.dirname just gives the directory part of the path. So if input_file is a relative path, like 'tests/test.yaml', then test_directory would be 'tests', and when os.path.join is called, it's relative to the current working directory. But the code in suitemaker.test_suite_from_dict might expect an absolute path. However, the original code uses '.' as the test_directory, which is relative. So perhaps using the directory of the input file as test_directory is sufficient.
 
@@ -2326,24 +2322,24 @@ We continue to analyze the behavior of the agents adapted from the Base, MT, and
 [t]
 ...
 
-(*@\textcolor{black}{\textbf{OBSERVATION:}}@*)
+**OBSERVATION:**
 Symbol.__slots__: ('name',)
 Symbol.__dict__: {}
 
-(*@\textcolor{black}{\textbf{ACTION:}}@*)
+**ACTION:**
 Hmm, it seems like the issue is still there. Let's check if there are any other classes in the hierarchy that might be missing `__slots__`:
 
 <function=bash>
 <parameter=command>python -c "from sympy import Symbol; s = Symbol('s'); for cls in type(s).__mro__: print(cls.__name__, 'has __slots__:', hasattr(cls, '__slots__'))"</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{OBSERVATION:}}@*)
+**OBSERVATION:**
 File "<string>", line 1
     from sympy import Symbol; s = Symbol('s'); for cls in type(s).__mro__: print(cls.__name__, 'has __slots__:', hasattr(cls, '__slots__'))
                                                ^
 SyntaxError: invalid syntax
 
-(*@\textcolor{black}{\textbf{ACTION:}}@*)
+**ACTION:**
 Let's try a different approach:
 
 <function=str_replace_editor>
@@ -2360,15 +2356,15 @@ for cls in type(s).__mro__:
 </parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{OBSERVATION:}}@*)
+**OBSERVATION:**
 File created successfully at: /testbed/check_slots.py
 
-(*@\textcolor{black}{\textbf{ACTION:}}@*)
+**ACTION:**
 <function=bash>
 <parameter=command>python /testbed/check_slots.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{OBSERVATION:}}@*)
+**OBSERVATION:**
 Symbol          has __slots__: True
                 __slots__ value: ('name',)
 AtomicExpr      has __slots__: True
@@ -2386,7 +2382,7 @@ EvalfMixin      has __slots__: True
                 __slots__ value: ()
 object          has __slots__: False
 
-(*@\textcolor{black}{\textbf{ACTION:}}@*)
+**ACTION:**
 Now I see the issue! `Printable` doesn't have `__slots__` defined. Let's check the `Printable` class:
 
 <function=str_replace_editor>
@@ -2395,7 +2391,7 @@ Now I see the issue! `Printable` doesn't have `__slots__` defined. Let's check t
 <parameter=view_range>[1, 30]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{OBSERVATION:}}@*)
+**OBSERVATION:**
 Here's the result of running `cat -n` on /testbed/sympy/core/_print_helpers.py:
      1  """
      2  Base class to provide str and repr hooks that `init_printing` can overwrite.
@@ -2428,7 +2424,7 @@ Here's the result of running `cat -n` on /testbed/sympy/core/_print_helpers.py:
     29          """
     30          No-op repr function used to disable jupyter display hooks.
 
-(*@\textcolor{black}{\textbf{ACTION:}}@*)
+**ACTION:**
 We need to add `__slots__ = ()` to the `Printable` class as well:
 
 <function=str_replace_editor>
@@ -2479,7 +2475,7 @@ The action patterns of the heavy SFT model read as Listing 20:
 
 ````
 [t]
-(*@\textcolor{black}{\textbf{ACTION 0:}}@*)
+**ACTION 0:**
 I'll help you implement the necessary changes to fix the issue where `hist()` doesn't respect `range=...` when `density=True`. Let's follow the steps:
 
 1. First, let's find and read the relevant code:
@@ -2488,14 +2484,14 @@ I'll help you implement the necessary changes to fix the issue where `hist()` do
 <parameter=command>find /testbed -type f -name "*.py" | grep -v "test_"</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 1:}}@*)
+**ACTION 1:**
 Let's look for the histogram implementation since that's what we need to fix. The PR mentions that the bug is in the `hist()` function when `density=True` and `range=...` is specified.
 
 <function=bash>
 <parameter=command>grep -r "def hist" --include="*.py" /testbed | grep -v "test_"</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 2:}}@*)
+**ACTION 2:**
 The main histogram implementation appears to be in `/testbed/lib/matplotlib/axes/_axes.py`. Let's look at that file:
 
 <function=str_replace_editor>
@@ -2503,7 +2499,7 @@ The main histogram implementation appears to be in `/testbed/lib/matplotlib/axes
 <parameter=path>/testbed/lib/matplotlib/axes/_axes.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 3:}}@*)
+**ACTION 3:**
 Let me look at the histogram implementation specifically:
 
 <function=str_replace_editor>
@@ -2512,7 +2508,7 @@ Let me look at the histogram implementation specifically:
 <parameter=view_range>[6365, 6899]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 4:}}@*)
+**ACTION 4:**
 Let me also look at the `histogram_bin_edges` function since it's used in the code:
 
 <function=str_replace_editor>
@@ -2521,7 +2517,7 @@ Let me also look at the `histogram_bin_edges` function since it's used in the co
 <parameter=view_range>[40, 60]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 5:}}@*)
+**ACTION 5:**
 2. Let's create a script to reproduce the error:
 
 <function=str_replace_editor>
@@ -2529,14 +2525,14 @@ Let me also look at the `histogram_bin_edges` function since it's used in the co
 <parameter=path>/testbed/reproduce.py</parameter>
 ...
 
-(*@\textcolor{black}{\textbf{ACTION 6:}}@*)
+**ACTION 6:**
 Let's run it to confirm the issue:
 
 <function=bash>
 <parameter=command>python /testbed/reproduce.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 7:}}@*)
+**ACTION 7:**
 The issue is confirmed: when `density=True` is specified, the `range=(0, 1)` parameter is not respected. The bins should start at 0 and end at 1, but they don't.
 
 3. Let's fix the issue. Looking at the code, the problem is in the `hist` method and specifically around line 6689-6690:
@@ -2553,14 +2549,14 @@ The issue is that when `density=True`, the `range` parameter gets lost because w
 <parameter=path>/testbed/lib/matplotlib/axes/_axes.py</parameter>
 ...
 
-(*@\textcolor{black}{\textbf{ACTION 8:}}@*)
+**ACTION 8:**
 4. Let's run the reproduce script again to confirm the fix:
 
 <function=bash>
 <parameter=command>python /testbed/reproduce.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 9:}}@*)
+**ACTION 9:**
 Great! The fix works. Now the bins start at 0 and end at 1 as expected.
 
 5. Let's think about edge cases:
@@ -2578,12 +2574,12 @@ Let me test some of these edge cases to be sure:
 <parameter=path>/testbed/reproduce.py</parameter>
 ...
 
-(*@\textcolor{black}{\textbf{ACTION 10:}}@*)
+**ACTION 10:**
 <function=bash>
 <parameter=command>python /testbed/reproduce.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 11:}}@*)
+**ACTION 11:**
 All test cases look good:
 
 1. When `range=(0, 1)` and `density=True`, the bins start at 0 and end at 1
@@ -2602,7 +2598,7 @@ The action patterns of the light SFT + end-to-end RL model read as Listing 21:
 
 ```
 [t]
-(*@\textcolor{black}{\textbf{ACTION 0:}}@*)
+**ACTION 0:**
 Understood. Let's tackle this problem step by step.
 
 First, I need to find the relevant code in the /testbed directory. The user mentioned that the code is in /testbed, so I'll start by listing the files there.
@@ -2612,7 +2608,7 @@ First, I need to find the relevant code in the /testbed directory. The user ment
 <parameter=path>/testbed</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 1:}}@*)
+**ACTION 1:**
 Hmm, the /testbed directory has a lot of files, but I need to focus on the code related to the hist function. The hist function is part of matplotlib.pyplot, so I should look for the pyplot module in the /testbed/lib/matplotlib directory.
 
 <function=str_replace_editor>
@@ -2620,7 +2616,7 @@ Hmm, the /testbed directory has a lot of files, but I need to focus on the code 
 <parameter=path>/testbed/lib/matplotlib/pyplot.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 2:}}@*)
+**ACTION 2:**
 Okay, I'll look at the hist function in pyplot.py.
 
 <function=str_replace_editor>
@@ -2629,7 +2625,7 @@ Okay, I'll look at the hist function in pyplot.py.
 <parameter=view_range>[2610, 2625]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 3:}}@*)
+**ACTION 3:**
 The hist function in pyplot.py simply calls the hist method of the current axes. So the actual implementation is in the Axes class.
 
 I'll look for the Axes.hist method in the /testbed/lib/matplotlib/axes directory.
@@ -2639,7 +2635,7 @@ I'll look for the Axes.hist method in the /testbed/lib/matplotlib/axes directory
 <parameter=path>/testbed/lib/matplotlib/axes</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 4:}}@*)
+**ACTION 4:**
 The Axes.hist method is likely in _axes.py, which is where most of the plotting methods are defined.
 
 <function=str_replace_editor>
@@ -2647,7 +2643,7 @@ The Axes.hist method is likely in _axes.py, which is where most of the plotting 
 <parameter=path>/testbed/lib/matplotlib/axes/_axes.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 5:}}@*)
+**ACTION 5:**
 I'll look at the hist method in _axes.py.
 
 <function=str_replace_editor>
@@ -2656,7 +2652,7 @@ I'll look at the hist method in _axes.py.
 <parameter=view_range>[6365, 6400]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 6:}}@*)
+**ACTION 6:**
 I'll look at more of the hist method to see where the range is handled.
 
 <function=str_replace_editor>
@@ -2665,7 +2661,7 @@ I'll look at more of the hist method to see where the range is handled.
 <parameter=view_range>[6400, 6450]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 7:}}@*)
+**ACTION 7:**
 I'll look at the code where the bins are calculated.
 
 <function=str_replace_editor>
@@ -2674,7 +2670,7 @@ I'll look at the code where the bins are calculated.
 <parameter=view_range>[6450, 6500]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 8:}}@*)
+**ACTION 8:**
 I'll look at the code where the bins are calculated.
 
 <function=str_replace_editor>
@@ -2683,7 +2679,7 @@ I'll look at the code where the bins are calculated.
 <parameter=view_range>[6500, 6550]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 9:}}@*)
+**ACTION 9:**
 I'll look at the code where the bins are calculated.
 
 <function=str_replace_editor>
@@ -2692,7 +2688,7 @@ I'll look at the code where the bins are calculated.
 <parameter=view_range>[6550, 6600]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 10:}}@*)
+**ACTION 10:**
 I'll look at the code where the bins are calculated.
 
 <function=str_replace_editor>
@@ -2701,7 +2697,7 @@ I'll look at the code where the bins are calculated.
 <parameter=view_range>[6600, 6650]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 11:}}@*)
+**ACTION 11:**
 I'll look at the code where the bins are calculated.
 
 <function=str_replace_editor>
@@ -2710,7 +2706,7 @@ I'll look at the code where the bins are calculated.
 <parameter=view_range>[6650, 6700]</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 12:}}@*)
+**ACTION 12:**
 Ah, here's the key part. The code calculates the bins using np.histogram, and if the range is specified, it's passed to histogram_bin_edges. But when density is True, the code may be overriding the range.
 
 Wait, in the code:
@@ -2835,14 +2831,14 @@ I'll create a script in the /testbed directory.
 <parameter=path>/testbed/reproduce_error.py</parameter>
 ...
 
-(*@\textcolor{black}{\textbf{ACTION 13:}}@*)
+**ACTION 13:**
 I'll run the script.
 
 <function=bash>
 <parameter=command>python /testbed/reproduce_error.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 14:}}@*)
+**ACTION 14:**
 Hmm, the output is not from 0 to 1. This confirms the error.
 
 Now, I need to find where in the code the range is not being passed when density=True.
@@ -3003,14 +2999,14 @@ I'll modify the code in _axes.py.
 <parameter=path>/testbed/lib/matplotlib/axes/_axes.py</parameter>
 ...
 
-(*@\textcolor{black}{\textbf{ACTION 14:}}@*)
+**ACTION 14:**
 I'll run the reproduce_error.py script again.
 
 <function=bash>
 <parameter=command>python /testbed/reproduce_error.py</parameter>
 </function>
 
-(*@\textcolor{black}{\textbf{ACTION 15:}}@*)
+**ACTION 15:**
 Great, the fix works. The bins are now from 0 to 1.
 
 Now, I can submit the changes.
@@ -3055,8 +3051,7 @@ Figure 11c: #SFT <math display="inline" xmlns="http://www.w3.org/1998/Math/MathM
 
 Figure 11d: #SFT <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1.5</mn><mo>×</mo><msup><mn>2</mn><mn>28</mn></msup></mrow><annotation encoding="application/x-tex">=1.5 \times 2^{28}</annotation></semantics></math>.
 
-<figcaption>Figure 11: Generalization analysis on SWE-bench-Live.</figcaption>
-</figure>
+Figure 11: Generalization analysis on SWE-bench-Live.
 
 ![](images/a2077fb554a33281d9b2f2db68c3494b290d006096c1a00b6585a22e5a9a4be8.webp)
 
@@ -3074,8 +3069,7 @@ Figure 12c: #SFT <math display="inline" xmlns="http://www.w3.org/1998/Math/MathM
 
 Figure 12d: #SFT <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1.5</mn><mo>×</mo><msup><mn>2</mn><mn>28</mn></msup></mrow><annotation encoding="application/x-tex">=1.5 \times 2^{28}</annotation></semantics></math>.
 
-<figcaption>Figure 12: Generalization analysis on SWE-bench Multilingual.</figcaption>
-</figure>
+Figure 12: Generalization analysis on SWE-bench Multilingual.
 
 # H Use of Large Language Models
 

@@ -2,16 +2,15 @@
 
 [English](README.md) · [首页](../README_CN.md)
 
-**592 篇原文概要 · 583 张核心图片**
+**611 篇原文概要 · 634 张核心图片**
 
 ## OpenAI
 
-- [GPT-6.2 Astra and Sol System Card](openai/gpt-6-2-astra-and-sol-system-card.md)
-- [GPT-6.2 in ChatGPT System Card](openai/gpt-6-2-in-chatgpt-system-card.md)
 - [GPT-Rosalind-6 System Card Addendum](openai/gpt-rosalind-6-system-card-addendum.md)
 - [ChatGPT Images 2.6 System Card](openai/chatgpt-images-2-6-system-card.md)
 - [GPT-6 Cyber System Card](openai/gpt-6-cyber-system-card.md)
 - [GPT-Live-1.1 System Card](openai/gpt-live-1-1-system-card.md)
+- [GPT-6.3 Astra System Card](openai/gpt-6-3-astra-system-card.md)
 - [GPT-5.6 System Card](openai/gpt-5-6-system-card.md)
 - [GPT-5.6 Preview System Card](openai/gpt-5-6-preview-system-card.md)
 - [GPT-5.5 Instant System Card](openai/gpt-5-5-instant-system-card.md)
@@ -51,6 +50,8 @@
 - [GPT-5.6 — August Updates](openai/gpt-5-6-august-updates.md)
 - [Addendum to GPT-6 Astra System Card: GPT-6.1 Terra](openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra.md)
 - [Addendum to GPT-6 Luna System Card: October 29, 2026 Update](openai/addendum-to-gpt-6-luna-system-card-october-2026-update.md)
+- [GPT-6.2 Astra and Sol System Card](openai/gpt-6-2-astra-and-sol-system-card.md)
+- [GPT-6.2 in ChatGPT System Card](openai/gpt-6-2-in-chatgpt-system-card.md)
 - [GPT-6 models demonstrate intrinsic protein-design capabilities](openai/gpt-6-protein-design-technical-report.md)
 - [GPT-5.6 Cyber](openai/gpt-5-6-cyber.md)
 - [GPT-4o Mini TTS](openai/gpt-4o-mini-tts.md)
@@ -90,7 +91,6 @@
 - [Gemini 3.1 Pro Model Card](google/gemini-3-1-pro-model-card.md)
 - [Lyria 3.5 Model Card](google/lyria-3-5-model-card.md)
 - [Gemma 4 Technical Report](google/gemma-4-technical-report.md)
-- [MedGemma 1.5 Technical Report](google/medgemma-1-5-technical-report.md)
 - [TranslateGemma Technical Report](google/translategemma-technical-report.md)
 - [Gemini 4 Argon Model Card](google/gemini-4-argon-model-card.md)
 - [Gemini 4 Argon Safety and Security Report](google/gemini-4-argon-safety-and-security-report.md)
@@ -196,6 +196,7 @@
 - [Veo 3.1](google/veo-3-1-model-card.md)
 - [T5Gemma Model Card](google/t5gemma-model-card.md)
 - [TranslateGemma Model Card](google/translategemma-model-card.md)
+- [Magenta RealTime 3 Model Card](google/magenta-realtime-3-model-card.md)
 
 ## Meta
 
@@ -294,6 +295,8 @@
 - [Mistral Small 4](mistral/mistral-small-4-model-card.md)
 - [Mistral OCR 4.1](mistral/mistral-ocr-4-1-model-card.md)
 - [Codestral Embed](mistral/codestral-embed-model-card.md)
+- [Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed)](mistral/mistral-multimodal-embed-1b-model-card.md)
+- [Voxtral Transcribe 3: Under the hood.](mistral/voxtral-transcribe-3-deep-dive.md)
 
 ## NVIDIA
 
@@ -336,6 +339,8 @@
 - [Cosmos Reason 2](nvidia/cosmos-reason2-model-card.md)
 - [NVIDIA Nemotron 3 Nano 30B A3B Model Card](nvidia/nemotron-3-nano-30b-a3b-model-card.md)
 - [NVIDIA NemotronLabs Voicechat](nvidia/nemotron-labs-voicechat-11b.md)
+- [NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card](nvidia/nemotron-3-5-transcribe-model-card.md)
+- [Alpamayo 2 Edge for Robotics](nvidia/alpamayo-2-edge-model-card.md)
 
 ## DeepSeek
 
@@ -421,6 +426,7 @@
 - [Qwen-Image-2.1-Pro](qwen/qwen-image-2-1-pro.md)
 - [Qwen3.8](qwen/qwen3-8-technical-report.md)
 - [万相3.0 视频生成 API 参考](qwen/wan3-0-video-prime.md)
+- [Qwen4-35B-A3B (official Hugging Face model card, Qwen org)](qwen/qwen4-35b-a3b-model-card.md)
 
 ## Moonshot AI / Kimi
 
@@ -434,6 +440,7 @@
 - [Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning](moonshot/kimina-prover-preview-towards-large-formal-reasoning-models-with-reinforcement-learning.md)
 - [Kimi K2.5 Technical Report](moonshot/kimi-k2-5-technical-report.md)
 - [Kimi K2.8 Preview](moonshot/kimi-k2-8-preview.md)
+- [Kimi K3.1 Pro](moonshot/kimi-k3-1-pro.md)
 
 ## 智谱 / Z.ai
 
@@ -536,6 +543,7 @@
 - [Hy4-preview](tencent/hy4-preview.md)
 - [Hy3](tencent/hy3-model-card.md)
 - [Hunyuan3D 3.1](tencent/hunyuan3d-3-1.md)
+- [Hy4 System Card](tencent/hy4-system-card.md)
 
 ## ByteDance / Seed
 
@@ -562,6 +570,8 @@
 - [Seed-OSS](bytedance/seed-oss-model-card.md)
 - [SeedRealtime](bytedance/seedrealtime.md)
 - [Seed Audio 1.0](bytedance/seed-audio-1-0.md)
+- [More Realistic Images, More Stable Editing Across 100 Rounds | Introducing Seedream 5.5](bytedance/seedream-5-5.md)
+- [Introducing Seed Audio 1.5: Audio Creation for Professional Production](bytedance/seed-audio-1-5.md)
 
 ## Cohere
 
@@ -583,6 +593,7 @@
 - [Embed 5](cohere/embed-5-model-card.md)
 - [Rerank 4](cohere/rerank-4-model-card.md)
 - [Parse 5](cohere/parse-5-model-card.md)
+- [Rerank 5 (pro / fast)](cohere/rerank-5.md)
 
 ## Microsoft / Phi / MAI
 
@@ -610,6 +621,9 @@
 - [Rho-alpha](microsoft/rho-alpha.md)
 - [Introducing MAI-Image-2.5-Pro and MAI-Voice-2-Flash](microsoft/mai-voice-2-flash.md)
 - [MAI-Thinking-1 Model Card](microsoft/mai-thinking-1-model-card.md)
+- [MAI Cyber 2 Flash](microsoft/mai-cyber-2-flash.md)
+- [MAI Realtime 1](microsoft/mai-realtime-1.md)
+- [Microsoft Decision 1.1](microsoft/microsoft-decision-1-1.md)
 
 ## Amazon / Nova
 
@@ -622,6 +636,7 @@
 - [Evaluating the Critical Risks of Amazon's Nova Premier under the Frontier Model Safety Framework](amazon/nova-premier-frontier-safety-report.md)
 - [Nova 2.5 Sonic](amazon/nova-2-5-sonic.md)
 - [Amazon Nova Premier Model Card](amazon/amazon-nova-premier-model-card.md)
+- [Amazon Nova 2 Lite / Pro Preview](amazon/amazon-nova-2-overview.md)
 
 ## Physical Intelligence
 
@@ -646,6 +661,7 @@
 ## Skild AI
 
 - [S1](skild/s1.md)
+- [Self-Improvement in the Physical World](skild/self-improvement-physical-world.md)
 
 ## AgiBot
 
@@ -653,6 +669,7 @@
 - [Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot](agibot/genie-sim-3-0.md)
 - [Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation](agibot/genie-envisioner.md)
 - [AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems](agibot/agibot-world-colosseo-go-1.md)
+- [GO-3 Preview](agibot/go-3-preview.md)
 
 ## Galaxea AI
 
@@ -662,6 +679,7 @@
 ## Generalist AI
 
 - [GEN-1.5](generalist/gen-1-5.md)
+- [GEN-1.6](generalist/gen-1-6.md)
 
 ## Toyota Research Institute
 
@@ -671,6 +689,7 @@
 ## 1X Technologies
 
 - [1X World Model: Evaluating Bits, not Atoms](1x/1x-world-model-technical-report.md)
+- [1X World Model | From Video to Action: A New Way Robots Learn](1x/1x-world-model-2026.md)
 
 ## UBTech / Thinker
 

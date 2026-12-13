@@ -210,8 +210,7 @@ Figure 6c: `s3`
 
 Figure 6d: `s4`
 
-<figcaption>Figure 6: <strong>Vehicle XY traces.</strong> All episode trajectories for deployment sessions <code>s1</code>–<code>s4</code>.</figcaption>
-</figure>
+Figure 6: **Vehicle XY traces.** All episode trajectories for deployment sessions `s1`–`s4`.
 
 # 8 Limitations
 

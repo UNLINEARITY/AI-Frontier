@@ -26,8 +26,7 @@ Figure 1a:
 
 Figure 1b:
 
-<figcaption>Figure 1: <strong>Comprehensive Evaluation of Step-DeepResearch.</strong> (a) <strong>Cost-Efficiency on <span class="smallcaps">ResearchRubrics</span>:</strong> Step-DeepResearch achieves near-top performance (61.42) while significantly reducing inference costs (RMB), positioned at the high-efficiency frontier. (b) <strong>Expert Evaluation on ADR-Bench:</strong> Step-DeepResearch consistently leads in Elo ratings across all dimensions, rivaling top-tier closed-source models.</figcaption>
-</figure>
+Figure 1: **Comprehensive Evaluation of Step-DeepResearch.** (a) **Cost-Efficiency on <span class="smallcaps">ResearchRubrics</span>:** Step-DeepResearch achieves near-top performance (61.42) while significantly reducing inference costs (RMB), positioned at the high-efficiency frontier. (b) **Expert Evaluation on ADR-Bench:** Step-DeepResearch consistently leads in Elo ratings across all dimensions, rivaling top-tier closed-source models.
 
 # 1 Introduction
 

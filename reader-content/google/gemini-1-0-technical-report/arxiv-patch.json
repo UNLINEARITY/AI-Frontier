@@ -1,0 +1,14 @@
+{
+  "patterns": [
+    {
+      "find": "ranks #1 where",
+      "replace": "ranks \\\\#1 where",
+      "flags": ""
+    },
+    {
+      "find": "background-color: #333;",
+      "replace": "background-color: \\\\#333;",
+      "flags": ""
+    }
+  ]
+}

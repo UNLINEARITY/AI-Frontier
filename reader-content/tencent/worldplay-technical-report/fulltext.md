@@ -81,11 +81,7 @@ Existing methods use keyboard and mouse inputs as action signals and inject the 
      Attn_{2}= & D^{proj} \odot Attn((D^{proj})^\top \odot Q, \\
      &(D^{proj})^{-1} \odot K, (D^{proj})^{-1} \odot V),
     \end{split}
-\end{equation}$$ here, <span style="color: black">$D^{proj}=\begin{bmatrix}
-        K & \mathbf{0}\\
-        \mathbf{0} & 1
-    \end{bmatrix}
-    T^{cw}$ is derived from the camera’s intrinsic $K$ and extrinsic parameters $T^{cw}$</span>, as described in \[39\]. The result of each self-attention block is $Attn_{1} + zero\_init(Attn_{2})$.
+\end{equation}$$ here, <span style="color: black">$D^{proj}=\begin{bmatrix} K & \mathbf{0}\\ \mathbf{0} & 1 \end{bmatrix} T^{cw}$ is derived from the camera’s intrinsic $K$ and extrinsic parameters $T^{cw}$</span>, as described in \[39\]. The result of each self-attention block is $Attn_{1} + zero\_init(Attn_{2})$.
 
 ## 3.3 Reconstituted Context Memory for Consistency
 
@@ -101,8 +97,7 @@ Figure 4b: Absolute indices
 
 Figure 4c: Relative indices
 
-<figcaption>Figure 4: <strong>Memory mechanism comparisons</strong>. The <span style="color: memory">red</span> and <span style="color: current">blue</span> blocks represent the memory and current chunk, respectively. The number in each block represents the temporal index in RoPE. For simplicity of illustration, each chunk only contains one frame.</figcaption>
-</figure>
+Figure 4: **Memory mechanism comparisons**. The red and blue blocks represent the memory and current chunk, respectively. The number in each block represents the temporal index in RoPE. For simplicity of illustration, each chunk only contains one frame.
 
 <span style="color: black">Maintaining long-term geometric consistency requires recalling past frames, ensuring content remains unchanged when revisiting to a previous location. However, naively using all past frames as context (Fig. 4) is computationally intractable and redundant for long sequences. To address this, we rebuild a memory context $C_{t}$ from past chunks $O_{t-1}$ for each new chunk $x_t$. Our approach advances beyond prior work \[79, 89, 12\] by combining both short-term temporal cues and long-range spatial references: 1) A temporal memory ($C_{t}^{T}$) comprises $L$ most recent chunks $\{x_{t-L}, ..., x_{t-1}\}$ to ensure short-term motion smoothness. 2) A spatial memory ($C_{t}^{S}$) samples from non-adjacent past frames to prevent geometric drift over long sequences, where $C_{t}^{S} \subseteq O_{t-1}-C_{t}^{T}$. This sampling is guided by geometric relevance scores that incorporate both FOV overlap and camera distance. </span>
 

@@ -420,8 +420,7 @@ Figure 19a: The objective is to place the apple onto the *middle* stage.
 
 Figure 19b: The objective is to place the apple onto the *top* stage.
 
-<figcaption>Figure 19: Case studies in prompt engineering. Each row shows the trajectory sketch overlaid on the first frame and the corresponding rollout. As seen in the first two rows, suboptimal trajectory prompts result in failures. However, by keeping the initial scene conditions identical but simply improving the trajectory prompt, the policy is able to succeed. </figcaption>
-</figure>
+Figure 19: Case studies in prompt engineering. Each row shows the trajectory sketch overlaid on the first frame and the corresponding rollout. As seen in the first two rows, suboptimal trajectory prompts result in failures. However, by keeping the initial scene conditions identical but simply improving the trajectory prompt, the policy is able to succeed.
 
 ## E.2 Retry behavior
 

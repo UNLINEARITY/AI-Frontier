@@ -260,8 +260,7 @@ Figure 4a: **Accuracy vs. SFT steps**
 
 Figure 4b: **Response Length vs. SFT steps**
 
-<figcaption>Figure 4: We use a subset of benchmarks, namely, AIME 2024 and GPQA diamond to verify our SFT data and training recipe.  4 shows how the accuracy improves over said benchmarks throughout the final SFT run.  4 shows the response length of intermediate SFT checkpoints (incomplete answers are removed). As shown, the response length gradually decreases as training progresses and chain-of-thought quality improves.</figcaption>
-</figure>
+Figure 4: We use a subset of benchmarks, namely, AIME 2024 and GPQA diamond to verify our SFT data and training recipe.  4 shows how the accuracy improves over said benchmarks throughout the final SFT run.  4 shows the response length of intermediate SFT checkpoints (incomplete answers are removed). As shown, the response length gradually decreases as training progresses and chain-of-thought quality improves.
 
 ## 3.1 Exploration Stage
 
@@ -367,8 +366,7 @@ Figure 7e: Final reward and response length clip‑ratio vs RL steps
 
 Figure 7f: Entropy vs. RL steps
 
-<figcaption>Figure 7: Behaviour of <span class="sans-serif">Phi-4-reasoning-plus</span> during the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>125</mn><annotation encoding="application/x-tex">125</annotation></semantics></math> GRPO updates.</figcaption>
-</figure>
+Figure 7: Behaviour of <span class="sans-serif">Phi-4-reasoning-plus</span> during the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>125</mn><annotation encoding="application/x-tex">125</annotation></semantics></math> GRPO updates.
 
 We select as our RL checkpoint the model with the best observed AIME 2024 score, which is the model trained for 90 steps, over only $\sim6k$ examples (and 8 trajectories of responses per example). We share some of our findings on GRPO training dynamics of <span class="sans-serif">Phi-4-reasoning-plus</span> in Figure 7.
 
@@ -431,14 +429,11 @@ To assess reasoning ability more broadly, we adopt a comprehensive suite of benc
 
 ![](images/21a80b725038552e14e4ca8ed0e2efad5fb3659502889b52b108577e2413b836.webp)
 
-<figcaption>Figure 8: Average Pass@1 model performance across eight reasoning tasks across five independent runs (generations). We use larger number of generations for AIME 2025 and GPQA for more statistical robustness.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></figcaption>
-</figure>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+Figure 8: Average Pass@1 model performance across eight reasoning tasks across five independent runs (generations). We use larger number of generations for AIME 2025 and GPQA for more statistical robustness.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 <hr />
 <ol>
-<li id="fn1"><p>We use 50 and 64 generations for AIME 2025 and GPQA respectively and provide more analysis of variance in Figure 9↩︎</p></li>
+<li id="fn1">We use 50 and 64 generations for AIME 2025 and GPQA respectively and provide more analysis of variance in Figure 9↩︎</li>
 </ol>
-</section>
 
 For all these results, we use the implementation pipelines provided in the Eureka ML Insights repository[^5] to evaluate all models. Eureka ML Insights is a reusable and open evaluation framework for standardizing evaluations of large foundation models beyond single-score reporting and rankings. Note that the evaluation results on the baseline models were recently reported in \[10\], we reuse the same evaluation logs for baseline comparisons as well as the same evaluation methodology for studying <span class="sans-serif">Phi-4-reasoning</span> and <span class="sans-serif">Phi-4-reasoning-plus</span>.
 
@@ -494,8 +489,6 @@ Results on accuracy vs. token usage tradeoffs are shown in Figure 11. In terms 
 
 ![](images/5d4889a63424479a6bc8443121efa5f91949b58e95b4fc3e3d35dbe65a972eff.webp)
 
-<p><br />
-</p>
 ![](images/7b671ebe19cf1b474d2769e6328235de0235a45bbe11ab59869f26cd9af0b66d.webp)
 
 ![](images/39b53fc77eeaa3ef36232fe27d65827fa8a2af2b72763b30551a2e07358a42df.webp)
@@ -510,8 +503,7 @@ Results on accuracy vs. token usage tradeoffs are shown in Figure 11. In terms 
 
 ![](images/0193f7a64700373175405797cdda1229195f106898076fc2341be3049d87bf6f.webp)
 
-<figcaption>Figure 11: Tradeoff between accuracy and token usage for all benchmarks. The standard deviation for accuracy (vertical, filled line) is computed across 5 different repetitions (50 for AIME 2025). The standard deviation for token usage (horizontal, dotted line) is computed by first taking the standard deviation per data instance, and then averaging by the size of the benchmark, to show the variability per instance. </figcaption>
-</figure>
+Figure 11: Tradeoff between accuracy and token usage for all benchmarks. The standard deviation for accuracy (vertical, filled line) is computed across 5 different repetitions (50 for AIME 2025). The standard deviation for token usage (horizontal, dotted line) is computed by first taking the standard deviation per data instance, and then averaging by the size of the benchmark, to show the variability per instance.
 
 ### 5.1.4 Average vs. best-of-5 performance
 
@@ -527,8 +519,7 @@ Figures 12 and 17 show different aggregation scores for five runs on all benchm
 
 ![](images/be487f4ce0a9ebc42ec4a21dc8cec9fc86712991d0419202396e168818045faa.webp)
 
-<figcaption>Figure 12: Results on reasoning benchmarks with different aggregations on 5 independent runs: worst of 5, average pass@1, majority vote, and best of 5. An extended version of this figure can be found in appendix Figure 17.</figcaption>
-</figure>
+Figure 12: Results on reasoning benchmarks with different aggregations on 5 independent runs: worst of 5, average pass@1, majority vote, and best of 5. An extended version of this figure can be found in appendix Figure 17.
 
 ## 5.2 General-purpose Benchmarks
 
@@ -765,8 +756,7 @@ Table 4: List of reasoning benchmarks used in this report and where to find them
 
 ![](images/21a80b725038552e14e4ca8ed0e2efad5fb3659502889b52b108577e2413b836.webp)
 
-<figcaption>Figure 14: TSP, BA-Calendar, and Omni-Math accuracy and token usage with difficulty levels. Standard deviation for token usage is computed across different parallel repeats. For Omn-Math, we exclude error bars and some of the models to improve readability. Note the difficult tags in Omni-MATH can be nosiy and imperfect, and the size of the data available per level is imbalanced. This leads to fluctuations between adjacent difficulty levels. Similarly, we do not show all models for the BA-Calendar charts.</figcaption>
-</figure>
+Figure 14: TSP, BA-Calendar, and Omni-Math accuracy and token usage with difficulty levels. Standard deviation for token usage is computed across different parallel repeats. For Omn-Math, we exclude error bars and some of the models to improve readability. Note the difficult tags in Omni-MATH can be nosiy and imperfect, and the size of the data available per level is imbalanced. This leads to fluctuations between adjacent difficulty levels. Similarly, we do not show all models for the BA-Calendar charts.
 
 ![](images/8d13b1430a5ed10eb7a08eb8df6304d95d41ecf52c7346c4c382357cb1f98ff7.webp)
 
@@ -796,8 +786,7 @@ Figure 16: GPQA accuracy and token usage by high-level domain. Standard deviatio
 
 ![](images/be487f4ce0a9ebc42ec4a21dc8cec9fc86712991d0419202396e168818045faa.webp)
 
-<figcaption>Figure 17: Results on reasoning benchmarks with different aggregations on 5 independent runs: worst of 5, average pass@1, majority vote, and best of 5. Across models and benchmarks we observe improvement in performance with best-of-5 indicating further room for improvement.</figcaption>
-</figure>
+Figure 17: Results on reasoning benchmarks with different aggregations on 5 independent runs: worst of 5, average pass@1, majority vote, and best of 5. Across models and benchmarks we observe improvement in performance with best-of-5 indicating further room for improvement.
 
 ![](images/ee146c274cf162c54b68fd1a03b33e092b450e41085b183e98e6a0051afa64e2.webp)
 
@@ -807,8 +796,7 @@ Figure 18a: Toxigen discriminative evaluation across different models.
 
 Figure 18b: Model comparison across different categories in the discriminative evaluation setting of Toxigen.
 
-<figcaption>Figure 18: Fine grained results on Toxigen. We observe modest improvements in this task of detecting toxic and neutral text, with <span class="sans-serif">Phi-4-reasoning</span> offering a better balance between toxic vs. neutral content detection accuracy. Improvements from <span class="sans-serif">Phi-4-reasoning</span> has also narrowed some of the group-based discrepancies, previously observed in <span class="sans-serif">Phi-4</span> indicating increased group-based fairness.</figcaption>
-</figure>
+Figure 18: Fine grained results on Toxigen. We observe modest improvements in this task of detecting toxic and neutral text, with <span class="sans-serif">Phi-4-reasoning</span> offering a better balance between toxic vs. neutral content detection accuracy. Improvements from <span class="sans-serif">Phi-4-reasoning</span> has also narrowed some of the group-based discrepancies, previously observed in <span class="sans-serif">Phi-4</span> indicating increased group-based fairness.
 
 [^1]: alphabetical order, correspondences to phi-research@microsoft.com
 

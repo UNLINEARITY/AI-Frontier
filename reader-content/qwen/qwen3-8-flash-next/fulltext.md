@@ -1,778 +1,1139 @@
 ---
 id: qwen:qwen3-8-flash-next
 title: On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability
-source_url: https://github.com/QwenLM/Qwen3.8-Flash-Next
+source_url: https://arxiv.org/abs/2608.30320v1
 source_sha256: 04f263446d74a35cb7cea368574e0c561f3b05c133be2c777ac884404063655d
-ocr_sha256: 517733c9de719e41786f25c2e7ef8778c482eeed1b34fb8b8d694edef85d9b97
+arxiv_id: 2608.30320
+arxiv_version: v1
+arxiv_eprint_sha256: 7f99f667d69c19d910e8b1fb263d01443641208a0bce7eecd270e3affae23805
+arxiv_main_tex: main.tex
 ---
-
 # On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability
 
-Qwen Team
+**Qwen Team**
 
-## Abstract
+**Abstract**
 
-We describe the architecture and ablations of Qwen3.8-Flash-Next, a sparse mixture-of-experts model with 125B parameters, 6B activated per token, and additional 51B parameters of n-gram embedding tables held off the accelerator. On fourteen pre-training benchmarks the model leads the 397B-A17B predecessor on eight and trails it on the rest by at most 2.6 points, at 1/3 the activated parameters, 1/3 the training tokens, and roughly 1/9 the training FLOPs. Token mixing uses a layer-wise hybrid of Gated DeltaNet (GDN) and global attention, with one full-attention layer in every four; at continued-pretraining time those full-attention layers are replaced by Qwen Sparse Attention (QSA), which scores context at micro-block granularity with a compressed lightweight indexer. The residual stream is widened to four branches and read through an elementwise gate, a design we call the Gated Residual (GR). Capacity is added outside the backbone by a single n-gram embedding layer whose tables are prefetched from host memory. We evaluate every candidate change along three axes: loss together with downstream benchmarks; the cost of the change in training, prefill and decode; and its effect on the optimal hyperparameters and training stability. Loss and downstream accuracy do not always move together: enlarging the n-gram vocabulary lowers loss monotonically while downstream accuracy saturates. The architecture and the Muon optimizer together shift the optimal learning rate and batch size upwards, render batch-size warmup unnecessary, and substantially improve stability under stress tests. Loss, benchmarks, efficiency and stability form one design problem. Solved jointly, they yield a recipe that is simultaneously more efficient, more capable and more stable.
+We describe the architecture and ablations of **Qwen3.8-Flash-Next**, a sparse mixture-of-experts model with 125B parameters, 6B activated per token, and additional 51B parameters of n-gram embedding tables held off the accelerator. On fourteen pre-training benchmarks the model leads the 397B-A17B predecessor on eight and trails it on the rest by at most 2.6 points, at **1/3** the activated parameters, **1/3** the training tokens, and roughly **1/9** the training FLOPs. Token mixing uses a layer-wise hybrid of **Gated DeltaNet (GDN)** and global attention, with one full-attention layer in every four; at continued-pretraining time those full-attention layers are replaced by **Qwen Sparse Attention (QSA)**, which scores context at micro-block granularity with a compressed lightweight indexer. The residual stream is widened to four branches and read through an elementwise gate, a design we call the **Gated Residual (GR)**. Capacity is added outside the backbone by a single **n-gram embedding layer** whose tables are prefetched from host memory. We evaluate every candidate change along three axes: loss together with downstream benchmarks; the cost of the change in training, prefill and decode; and its effect on the optimal hyperparameters and training stability. Loss and downstream accuracy do not always move together: enlarging the n-gram vocabulary lowers loss monotonically while downstream accuracy saturates. The architecture and the **Muon** optimizer together shift the optimal learning rate and batch size upwards, render batch-size warmup unnecessary, and substantially improve stability under stress tests. Loss, benchmarks, efficiency and stability form one design problem. Solved jointly, they yield a recipe that is simultaneously *more efficient, more capable and more stable*.
 
-## 1 Introduction
+# 1 Introduction
 
-Qwen3.8-Flash-Next is a sparse mixture-of-experts model with 125B total parameters, 6B activated per token, and additional 51B parameters of n-gram embedding tables held off the accelerator. The design goal is to retain the quality of the previous generation's 397B-A17B flagship (Qwen Team, 2026) at a fraction of its compute budget. On fourteen pre-training benchmarks spanning knowledge, STEM, reasoning, coding and multilingual ability, the resulting base model leads that predecessor on eight and trails it on the remaining six by at most 2.6 points (Tab. 11), while activating roughly a third as many parameters per token and training on roughly a third as many tokens, for about a ninth of the training FLOPs.
+Qwen3.8-Flash-Next is a sparse mixture-of-experts model with 125B total parameters, 6B activated per token, and additional 51B parameters of n-gram embedding tables held off the accelerator. The design goal is to retain the quality of the previous generation’s 397B-A17B flagship \[49\] at a fraction of its compute budget. On fourteen pre-training benchmarks spanning knowledge, STEM, reasoning, coding and multilingual ability, the resulting base model leads that predecessor on eight and trails it on the remaining six by at most $2.6$ points (Tab. 11), while activating roughly a third as many parameters per token and training on roughly a third as many tokens, for about a ninth of the training FLOPs.
 
 An architectural change touches three things at once: what the model can do on downstream tasks, what it costs to train and to serve, and whether the training run remains optimal and stable at scale. We therefore evaluate every candidate change along three axes: loss together with downstream benchmarks; the cost of the change in training, prefill and decode; and its effect on the optimal hyperparameters and on training stability. Loss, benchmarks, efficiency and stability form one design problem, and we report each on its own terms. Throughout this report, we highlight where the three axes disagree and the design choices those disagreements led to.
 
-Four architectural components carry the design, each addressing a distinct bottleneck. Token mixing uses a layer-wise hybrid of Gated DeltaNet (GDN) (Yang et al., 2024) and global attention: the recurrent layers compress the prefix into a fixed-size state at linear cost, while one full-attention layer in every four retains the direct token-level retrieval that no finite-state memory reproduces exactly ( $§2.1.1$ ). At continued-pretraining time those full-attention layers are replaced by Qwen Sparse Attention (QSA), which follows the sparse-attention route of Liu et al. (2025a) but scores context at micro-block granularity with a compressed lightweight indexer, so that the cost of indexing itself falls with sequence length. The residual stream is widened to four branches (Baykal et al., 2023; Zhu et al., 2024) and read through an elementwise gate, a design we call Gated Residual (GR) ( $§2.2$ ): widening adds capacity to the residual path, and the gate decides how that capacity is spent, while also supplying the rescaling that keeps training stable. Capacity is further added outside the backbone by a single n-gram embedding layer (Google DeepMind, 2025; Cheng et al., 2026) whose tables are prefetched from host memory ( $§2.3$ ), scaling parameter count with negligible additional per-token FLOPs and latency.
+Four architectural components carry the design, each addressing a distinct bottleneck. Token mixing uses a layer-wise hybrid of Gated DeltaNet (GDN) \[76\] and global attention: the recurrent layers compress the prefix into a fixed-size state at linear cost, while one full-attention layer in every four retains the direct token-level retrieval that no finite-state memory reproduces exactly (§2.1.1). At continued-pretraining time those full-attention layers are replaced by Qwen Sparse Attention (QSA), which follows the sparse-attention route of \[36\] but scores context at micro-block granularity with a compressed lightweight indexer, so that the cost of indexing itself falls with sequence length. The residual stream is widened to four branches \[6, 84\] and read through an elementwise gate, a design we call Gated Residual (GR) (§2.2): widening adds capacity to the residual path, and the gate decides how that capacity is spent, while also supplying the rescaling that keeps training stable. Capacity is further added outside the backbone by a single n-gram embedding layer \[21, 10\] whose tables are prefetched from host memory (§2.3), scaling parameter count with negligible additional per-token FLOPs and latency.
 
-![](images/72ade00210829c7e869c0599e708bd154c1d9af2db8bd664715ce19b648b2577.webp)  
-Figure 1: Qwen3.8-Flash-Next architecture. Token mixing alternates three GDN layers with one QSA layer per block of four. Every sublayer reads and writes through GR, which widens the residual stream and gates the read elementwise. An n-gram embedding layer at Layer 2 scales capacity off the accelerator via host-memory prefetching. The MTP module reuses QSA indices across speculative decoding steps.
+#### Evaluation.
 
-Evaluation. Loss and downstream accuracy do not always move together, and we observe disagreements in both directions. Enlarging the n-gram vocabulary lowers loss monotonically while downstream accuracy saturates, and under a fixed parameter budget the loss optimum diverges from the accuracy optimum (Tab. 9, Tab. 8). Conversely, predicting the residual read and write weights from the residual state yields only a marginal loss reduction but a clear benchmark gain ( $\S2.2$ ). Other disagreements surface late: restricting each block to the two highest-gated residual branches is almost free in pre-training loss yet degrades with further training ( $\S2.2$ ), and removing positional encoding from the full-attention layers is indistinguishable during pre-training but affects generation quality at later stages ( $\S2.1.1$ ). In the sections that follow, where loss and benchmarks move together we report loss alone, for brevity.
+Loss and downstream accuracy do not always move together, and we observe disagreements in both directions. Enlarging the n-gram vocabulary lowers loss monotonically while downstream accuracy saturates, and under a fixed parameter budget the loss optimum diverges from the accuracy optimum (Tab. 9, Tab. 8). Conversely, predicting the residual read and write weights from the residual state yields only a marginal loss reduction but a clear benchmark gain (§2.2). Other disagreements surface late: restricting each block to the two highest-gated residual branches is almost free in pre-training loss yet degrades with further training (§??), and removing positional encoding from the full-attention layers is indistinguishable during pre-training but affects generation quality at later stages (§2.1.1). In the sections that follow, where loss and benchmarks move together we report loss alone, for brevity.
 
-Efficiency. We evaluate cost separately in training, prefill and decode. In training, FlashQLA achieves a 2–3× forward and roughly 2× backward speedup over the Triton baseline on GPUs ( $\S2.1.1$ ). Muon introduces its own engineering costs: its per-parameter FLOPs depend on matrix shape rather than parameter count, so the data-parallel gradient buffer is repartitioned by estimated orthogonalization cost; and its step fragments into many small kernels once fused parameters are split, so the step is captured in a CUDA graph ( $\S3.1$ ). We set the Newton–Schulz iteration to 8 steps, favouring the additional stability under stress. At inference, prefill is dominated by attention over the whole context, which QSA addresses by compressing the key sequence by a factor r, reducing indexer cost from $O(n^{2})$ to $O(n^{2}/r)$. Decode is dominated by memory traffic, which is why the GDN layers keep a fixed-size recurrent state, the GR drops the branch-mixing operator $H_{res}$, and the residual state supports FP8 storage. At a context length of 1M, QSA is 7.6× faster than dense attention in prefill and 4.9× faster in decode at the kernel level.
+![](images/03793534e6afe492cb954d8f961b4bc221f09a954a9c3285a09c87414e3553bc.webp)
 
-Optimization. Muon (Jordan et al., 2024) is applied to the two-dimensional weights that act as linear maps; the input and n-gram embeddings, output head, MoE router and the low-rank projections of GR stay on AdamW, where orthogonalization is either impractical or unhelpful ( $\S3.1$ ). Fused parameters are split before orthogonalization, since orthogonalizing a concatenated matrix mixes singular directions across unrelated sub-blocks ( $\S3.1$ ). The new architecture and optimizer also shift the optimal hyperparameters, so we refit the scaling law (Kaplan et al., 2020) used for the Qwen3.5 series ( $\S3.2$ ). The new scaling law predicts a larger batch size and learning rate; both predictions are verified separately and confirmed. The larger batch size improves parallel throughput at scale, and the larger learning rate improves convergence. Ramping the batch size over early training ends no better than starting at the target and costs 18.8% more optimizer steps, so we do not use it ( $\S3.2$ ).
+Figure 1: **Qwen3.8-Flash-Next architecture.** Token mixing alternates three GDN layers with one QSA layer per block of four. Every sublayer reads and writes through GR, which widens the residual stream and gates the read elementwise. An n-gram embedding layer at Layer 2 scales capacity off the accelerator via host-memory prefetching. The MTP module reuses QSA indices across speculative decoding steps.
 
-Training Stability. We verify training stability under stress tests that reproduce large-scale instabilities at moderate model scale by raising the learning rate (Wortsman et al., 2023) and keeping a constant learning rate. The criterion is that the new recipe must be at least as stable as the generation it replaces under equal stress. At four times the optimal learning rate, the previous structure spikes frequently, whereas the new recipe remains stable throughout ( $§3.3$ ). Isolating the gate in GR on a single-variable pair confirms it as a key contributor to the stability margin over the Qwen3.5 architecture. As a direct result of these stability enhancements, the full-scale training of Qwen3.8-Flash-Next proceeded smoothly without a single loss spike or anomalous fluctuation in gradient norms, without relying on explicit clipping methods such as qk-clip (Kimi Team, 2025) or SwiGLU-clip (Agarwal et al., 2025).
+#### Efficiency.
 
-Organization. §2.1.1 and §2.1.2 describe token mixing. §2.2 covers the gated residual, §2.3 the n-gram embedding layer, §3.1 the optimizer, §3.2 the hyperparameter scaling and §3.3 the stability stress test. Evaluation of the resulting base and post-trained models follows.
+We evaluate cost separately in training, prefill and decode. **In training**, FlashQLA achieves a $2$–$3\times$ forward and roughly $2\times$ backward speedup over the Triton baseline on GPUs (§??). Muon introduces its own engineering costs: its per-parameter FLOPs depend on matrix shape rather than parameter count, so the data-parallel gradient buffer is repartitioned by estimated orthogonalization cost; and its step fragments into many small kernels once fused parameters are split, so the step is captured in a CUDA graph (§3.1). We set the Newton–Schulz iteration to 8 steps, favouring the additional stability under stress. At inference, **prefill** is dominated by attention over the whole context, which QSA addresses by compressing the key sequence by a factor $r$, reducing indexer cost from $O(n^2)$ to $O(n^2/r)$. **Decode** is dominated by memory traffic, which is why the GDN layers keep a fixed-size recurrent state, the GR drops the branch-mixing operator $H_{\mathrm{res}}$, and the residual state supports FP8 storage. At a context length of 1M, QSA is $7.6\times$ faster than dense attention in prefill and $4.9\times$ faster in decode at the kernel level.
 
-## 2 Model Architecture
+#### Optimization.
 
-### 2.1 Attention
+Muon \[31\] is applied to the two-dimensional weights that act as linear maps; the input and n-gram embeddings, output head, MoE router and the low-rank projections of GR stay on AdamW, where orthogonalization is either impractical or unhelpful (§3.1). Fused parameters are split before orthogonalization, since orthogonalizing a concatenated matrix mixes singular directions across unrelated sub-blocks (§3.1). The new architecture and optimizer also shift the optimal hyperparameters, so we refit the scaling law \[32\] used for the Qwen3.5 series (§3.2). The new scaling law predicts a larger batch size and learning rate; both predictions are verified separately and confirmed. The larger batch size improves parallel throughput at scale, and the larger learning rate improves convergence. Ramping the batch size over early training ends no better than starting at the target and costs $18.8\%$ more optimizer steps, so we do not use it (§??).
 
-#### 2.1.1 GDN Hybrid Architecture
+#### Training Stability.
 
-![](images/c7e45d891fbacc046e828bf142a635758379dea2185352574bf18ff16b7aa11b.webp)  
-Figure 2: The Gated DeltaNet token mixer. The projected query, key, and value streams pass through short causal convolutions; queries and keys are L2-normalized before the gated delta recurrence. The decay gate $\alpha_{t}$ and write gate $\beta_{t}$ control the recurrent update, while a sigmoid output gate modulates the zero-centered RMS-normalized output.
+We verify training stability under **stress tests** that reproduce large-scale instabilities at moderate model scale by raising the learning rate \[71\] and keeping a constant learning rate. *The criterion is that the new recipe must be at least as stable as the generation it replaces under equal stress.* At four times the optimal learning rate, the previous structure spikes frequently, whereas the new recipe remains stable throughout (§3.3). Isolating the gate in GR on a single-variable pair confirms it as a key contributor to the stability margin over the Qwen3.5 architecture. As a direct result of these stability enhancements, the full-scale training of Qwen3.8-Flash-Next proceeded smoothly without a single loss spike or anomalous fluctuation in gradient norms, without relying on explicit clipping methods such as qk-clip \[33\] or SwiGLU-clip \[2\].
 
-Motivation. Full self-attention provides direct content-based access to every preceding token, but its token-mixing cost grows quadratically with sequence length and its key-value (KV) cache grows linearly during autoregressive generation (Vaswani et al., 2017). Sliding-window attention (SWA) replaces global access with a bounded local receptive field, reducing both computation and cache consumption. However, information outside the window can only propagate indirectly through depth. This creates a tension between efficient local processing and persistent content-dependent memory.
+#### Organization.
 
-We address this tension with a layer-wise hybrid of Gated DeltaNet (GDN) (Yang et al., 2024) and global attention. GDN compresses the prefix into a fixed-size recurrent state and updates that state according to the current content, while the interleaved global-attention layers retain direct token-level retrieval that is difficult for any finite-state recurrent memory to reproduce exactly.
+§2.1.1 and §2.1.2 describe token mixing. §2.2 covers the gated residual, §2.3 the n-gram embedding layer, §3.1 the optimizer, §3.2 the hyperparameter scaling and §3.3 the stability stress test. Evaluation of the resulting base and post-trained models follows.
 
-This design choice is consistent with the architecture ablation reported in Tab. 1. Relative to the full-attention Transformer baseline, the GDN-hybrid model improves 8 of the 9 selected benchmarks. Relative to the SWA-hybrid, it is stronger on seven of the nine benchmarks. These results motivate a hybrid design, but they do not by themselves isolate which architectural component causes each improvement.
+# 2 Model Architecture
 
-Gated Delta Recurrence. Linear attention can be interpreted as a fast-weight memory that stores key-value associations in a matrix state (Schlag et al., 2021). For each head, let $\boldsymbol{q}_t, \boldsymbol{k}_t \in \mathbb{R}^{d_k}$ and $\boldsymbol{v}_t \in \mathbb{R}^{d_v}$. Following the implementation convention, GDN maintains a state $S_t \in \mathbb{R}^{d_k \times d_v}$, which is the transpose of the state convention used in the original formulation, and applies the gated delta rule (Yang et al., 2024):
+## 2.1 Attention
 
-$$
-\widetilde {\pmb {S}} _ {t - 1} = \alpha_ {t} \pmb {S} _ {t - 1},\tag{1}
-$$
+### 2.1.1 GDN Hybrid Architecture
 
-$$
-\pmb {e} _ {t} = \pmb {v} _ {t} - \widetilde {\pmb {S}} _ {t - 1} ^ {\top} \pmb {k} _ {t},\tag{2}
-$$
+![](images/637b9c61421c4f4140595b3a09d400185f61c9814a62df9e3260a767d657de1e.webp)
 
-$$
-\pmb {S} _ {t} = \widetilde {\pmb {S}} _ {t - 1} + \beta_ {t} \pmb {k} _ {t} \pmb {e} _ {t} ^ {\top},\tag{3}
-$$
+Figure 2: The Gated DeltaNet token mixer. The projected query, key, and value streams pass through short causal convolutions; queries and keys are L2-normalized before the gated delta recurrence. The decay gate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\alpha_t</annotation></semantics></math> and write gate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\beta_t</annotation></semantics></math> control the recurrent update, while a sigmoid output gate modulates the zero-centered RMS-normalized output.
 
-$$
-\pmb {y} _ {t} = \pmb {S} _ {t} ^ {\top} \pmb {q} _ {t},\tag{4}
-$$
+#### Motivation.
 
-where $\alpha_{t}\in(0,1)$ is a data-dependent decay and $\beta_{t}\in(0,1)$ controls the delta update. Equivalently,
+Full self-attention provides direct content-based access to every preceding token, but its token-mixing cost grows quadratically with sequence length and its key–value (KV) cache grows linearly during autoregressive generation \[67\]. Sliding-window attention (SWA) replaces global access with a bounded local receptive field, reducing both computation and cache consumption. However, information outside the window can only propagate indirectly through depth. This creates a tension between efficient local processing and persistent content-dependent memory.
 
-$$
-\boldsymbol {S} _ {t} = \alpha_ {t} \left(\boldsymbol {I} - \beta_ {t} \boldsymbol {k} _ {t} \boldsymbol {k} _ {t} ^ {\top}\right) \boldsymbol {S} _ {t - 1} + \beta_ {t} \boldsymbol {k} _ {t} \boldsymbol {v} _ {t} ^ {\top}.\tag{5}
-$$
+We address this tension with a layer-wise hybrid of Gated DeltaNet (GDN) \[76\] and global attention. GDN compresses the prefix into a fixed-size recurrent state and updates that state according to the current content, while the interleaved global-attention layers retain direct token-level retrieval that is difficult for any finite-state recurrent memory to reproduce exactly.
 
-The two gates play complementary roles. The decay $\alpha_{t}$ globally controls the lifetime of the existing state, whereas the delta term first estimates the value already associated with $k_{t}$ and writes only the residual error. Consequently, repeated or similar keys update an existing association instead of accumulating unbounded outer products. This targeted erase-and-write operation distinguishes GDN from purely additive linear attention.
+This design choice is consistent with the architecture ablation reported in Tab. 1. Relative to the full-attention Transformer baseline, the GDN-hybrid model improves 8 of the 9 selected benchmarks. Relative to the SWA-hybrid, it is stronger on seven of the nine benchmarks. These results motivate a hybrid design, but they do not by themselves isolate which architectural component causes each improvement.
 
-GDN Parameterization. Given the normalized residual-stream input $x_{t} \in R^{d}$, GDN computes content features using learned projections followed by a short depthwise causal convolution:
+#### Gated Delta Recurrence.
 
-$$
-\pmb {q} _ {t} = \mathrm{L2Norm} \left(\mathrm{SiLU} \left(\mathrm{ShortConv} (\pmb {W} _ {q} \pmb {x} _ {t})\right)\right),\tag{6}
-$$
+Linear attention can be interpreted as a fast-weight memory that stores key–value associations in a matrix state \[55\]. For each head, let $\bm{q}_t,\bm{k}_t\in\mathbb{R}^{d_k}$ and $\bm{v}_t\in\mathbb{R}^{d_v}$. Following the implementation convention, GDN maintains a state $\bm{S}_t\in\mathbb{R}^{d_k\times d_v}$, which is the transpose of the state convention used in the original formulation, and applies the gated delta rule \[76\]: $$\begin{align}
+\widetilde{\bm{S}}_{t-1} &= \alpha_t \bm{S}_{t-1}, \\
+\bm{e}_t &= \bm{v}_t - \widetilde{\bm{S}}_{t-1}^{\top}\bm{k}_t, \\
+\bm{S}_t &= \widetilde{\bm{S}}_{t-1}
+    + \beta_t\bm{k}_t\bm{e}_t^{\top}, \\
+\bm{y}_t &= \bm{S}_t^{\top}\bm{q}_t,
+\end{align}$$ where $\alpha_t\in(0,1)$ is a data-dependent decay and $\beta_t\in(0,1)$ controls the delta update. Equivalently, $$\begin{equation}
+\bm{S}_t
+= \alpha_t\left(\bm{I}-\beta_t\bm{k}_t\bm{k}_t^{\top}\right)\bm{S}_{t-1}
++ \beta_t\bm{k}_t\bm{v}_t^{\top}.
+\end{equation}$$
 
-$$
-\pmb {k} _ {t} = \mathrm{L2Norm} \left(\mathrm{SiLU} \left(\mathrm{ShortConv} (\pmb {W} _ {k} \pmb {x} _ {t})\right)\right),\tag{7}
-$$
+The two gates play complementary roles. The decay $\alpha_t$ globally controls the lifetime of the existing state, whereas the delta term first estimates the value already associated with $\bm{k}_t$ and writes only the residual error. Consequently, repeated or similar keys update an existing association instead of accumulating unbounded outer products. This targeted erase-and-write operation distinguishes GDN from purely additive linear attention.
 
-$$
-\boldsymbol {v} _ {t} = \mathrm{SiLU} \left(\mathrm{ShortConv} (\boldsymbol {W} _ {v} \boldsymbol {x} _ {t})\right).\tag{8}
-$$
+#### GDN Parameterization.
 
-Short convolution supplies an explicit local inductive bias before information is compressed into the recurrent state. L2 normalization bounds the magnitudes of q/k and stabilizes the rank-one delta transition.
+Given the normalized residual-stream input $\bm{x}_t\in\mathbb{R}^{d}$, GDN computes content features using learned projections followed by a short depthwise causal convolution: $$\begin{align}
+\bm{q}_t &= \operatorname{L2Norm}\left(\operatorname{SiLU}\left(\operatorname{ShortConv}(\bm{W}_q\bm{x}_t)\right)\right), \\
+\bm{k}_t &= \operatorname{L2Norm}\left(\operatorname{SiLU}\left(\operatorname{ShortConv}(\bm{W}_k\bm{x}_t)\right)\right), \\
+\bm{v}_t &= \operatorname{SiLU}\left(\operatorname{ShortConv}(\bm{W}_v\bm{x}_t)\right).
+\end{align}$$ Short convolution supplies an explicit local inductive bias before information is compressed into the recurrent state. L2 normalization bounds the magnitudes of $\bm{q}$/$\bm{k}$ and stabilizes the rank-one delta transition.
 
-The write strength and decay are parameterized as
+The write strength and decay are parameterized as $$\begin{align}
+\beta_t &= \sigma(\bm{W}_{\beta}\bm{x}_t), \\
+\alpha_t &= \exp\left[-\exp(\bm{A})
+    \operatorname{softplus}(\bm{W}_{\alpha}\bm{x}_t+\bm{b}_{\alpha})\right].
+\end{align}$$ After applying the recurrence independently across heads, the head outputs are normalized and modulated by an input-dependent output gate: $$\begin{equation}
 
-$$
-\beta_ {t} = \sigma (\boldsymbol {W} _ {\beta} \boldsymbol {x} _ {t}),\tag{9}
-$$
+\bm{o}_t = \bm{W}_o\left[
+\sigma(\bm{W}_z\bm{x}_t)
+\odot \operatorname{RMSNorm}(\bm{y}_t)
+\right].
+\end{equation}$$ Unlike the original GDN, which uses a SiLU output gate, we use the bounded sigmoid gate in Equation (11) and observe consistent improvements across our experiments. Following Qwen3-Next, we adopt zero-centered RMSNorm to constrain the growth of RMSNorm weights. The same formulation is consistently applied to all other RMSNorm layers used throughout the model. Figure 2 summarizes the complete GDN token-mixing path.
 
-$$
-\alpha_ {t} = \exp \left[ - \exp (\boldsymbol {A}) \operatorname{softplus} \left(\boldsymbol {W} _ {\alpha} \boldsymbol {x} _ {t} + \boldsymbol {b} _ {\alpha}\right) \right].\tag{10}
-$$
+At the model level, our hybrid architecture retains rotary position embeddings (RoPE) \[51\] in its full-attention layers. RoPE and a NoPE variant without positional encoding show little difference during pretraining, but *the NoPE variant exhibits a substantially higher rate of endless generation after post-training and is therefore more likely to fail to terminate.* We place one such full-attention layer in every four layers, with the other three layers using GDN. This schedule strikes a favorable balance between efficiency and quality, while periodic full attention is particularly important for long-context performance.
 
-After applying the recurrence independently across heads, the head outputs are normalized and modulated by an input-dependent output gate:
+#### Kernel Efficiency.
 
-$$
-\boldsymbol {o} _ {t} = \boldsymbol {W} _ {o} \left[ \sigma \left(\boldsymbol {W} _ {z} \boldsymbol {x} _ {t}\right) \odot \operatorname{RMSNorm} (\boldsymbol {y} _ {t}) \right].\tag{11}
-$$
+For efficiency, we optimize the GDN kernel with FlashQLA, a TileLang-based fused linear-attention kernel library. Across multiple settings on NVIDIA GPUs, FlashQLA achieves a $2$–$3\times$ forward speedup and an approximately $2\times$ backward speedup over the FLA Triton kernel \[75\]. The implementation and benchmarks are available at <https://github.com/QwenLM/FlashQLA>.
 
-Unlike the original GDN, which uses a SiLU output gate, we use the bounded sigmoid gate in Equation (11) and observe consistent improvements across our experiments. Following Qwen3-Next, we adopt zero-centered RMSNorm to constrain the growth of RMSNorm weights. The same formulation is consistently applied to all other RMSNorm layers used throughout the model. Figure 2 summarizes the complete GDN token-mixing path.
+#### Architecture Ablation.
 
-At the model level, our hybrid architecture retains rotary position embeddings (RoPE) (Su et al., 2024) in its full-attention layers. RoPE and a NoPE variant without positional encoding show little difference during pretraining, but the NoPE variant exhibits a substantially higher rate of endless generation after post-training and is therefore more likely to fail to terminate. We place one such full-attention layer in every four layers, with the other three layers using GDN. This schedule strikes a favorable balance between efficiency and quality, while periodic full attention is particularly important for long-context performance.
+We compare three checkpoints evaluated by the same evaluation pipeline: a full-attention Transformer, an SWA hybrid, and the GDN hybrid. Both hybrid variants use one full-attention layer in every four layers; the remaining token-mixing layers use SWA or GDN, respectively, with a window size of 128 for the SWA layers. Each checkpoint corresponds to a 28-layer 25B-A3B MoE model based on the Qwen3.5 architecture, pretrained first on 400B tokens with a 4K context length, and subsequently on 80B tokens with a 32K context length. We report knowledge results on MMLU \[41\], MMLU-Pro \[68\], and SuperGPQA \[63\]; STEM results on MATH \[24\] and GSM8K \[12\]; reasoning results on BBH \[64\]; multilingual results on MMMLU \[43\]; and code results on EvalPlus and on MultiPL-E \[8\]. The results are reported in Table 1.
 
-Table 1: Architecture comparison. All values are percentages and higher is better. EvalPlus and MultiPL-E are reported with pass@1-style aggregate fields. Avg. is the unweighted arithmetic mean across the nine benchmarks. Bold denotes the best result in each column.
-
-<table><tr><td rowspan="2">Architecture</td><td colspan="3">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td>Multilingual</td><td colspan="2">Code</td><td rowspan="2">Avg.</td></tr><tr><td>MMLU</td><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>MMMLU</td><td>EvalPlus</td><td>MultiPL-E</td></tr><tr><td>Full attention</td><td>62.65</td><td>37.59</td><td>21.76</td><td>49.40</td><td>75.13</td><td>63.78</td><td>47.74</td><td>51.01</td><td>39.73</td><td>49.87</td></tr><tr><td>SWA hybrid</td><td>66.30</td><td>40.67</td><td>22.45</td><td>45.48</td><td>74.22</td><td>65.88</td><td>51.33</td><td>52.12</td><td>41.93</td><td>51.15</td></tr><tr><td>GDN hybrid</td><td>66.26</td><td>42.82</td><td>23.45</td><td>53.98</td><td>77.07</td><td>68.72</td><td>54.83</td><td>49.71</td><td>47.48</td><td>53.81</td></tr></table>
-
-Kernel Efficiency. For efficiency, we optimize the GDN kernel with FlashQLA, a TileLang-based fused linear-attention kernel library. Across multiple settings on NVIDIA GPUs, FlashQLA achieves a 2–3× forward speedup and an approximately 2× backward speedup over the FLA Triton kernel (Yang & Zhang, 2024). The implementation and benchmarks are available at https://github.com/QwenLM/FlashQLA.
-
-Architecture Ablation. We compare three checkpoints evaluated by the same evaluation pipeline: a full-attention Transformer, an SWA hybrid, and the GDN hybrid. Both hybrid variants use one full-attention layer in every four layers; the remaining token-mixing layers use SWA or GDN, respectively, with a window size of 128 for the SWA layers. Each checkpoint corresponds to a 28-layer 25B-A3B MoE model based on the Qwen3.5 architecture, pretrained first on 400B tokens with a 4K context length, and subsequently on 80B tokens with a 32K context length. We report knowledge results on MMLU (Hendrycks et al., 2021a), MMLU-Pro (Wang et al., 2024), and SuperGPQA (Du et al., 2025); STEM results on MATH (Hendrycks et al., 2021b) and GSM8K (Cobbe et al., 2021); reasoning results on BBH (Suzgun et al., 2023); multilingual results on MMMLU (OpenAI, 2024); and code results on EvalPlus and on MultiPL-E (Cassano et al., 2023). The results are reported in Table 1.
+|  | Knowledge | STEM | Reasoning | Multilingual | Code |  |  |  |  |  |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2-4 (lr)5-6 (lr)7-7 (lr)8-8 (lr)9-10 Architecture | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
+| Full attention | 62.65 | 37.59 | 21.76 | 49.40 | 75.13 | 63.78 | 47.74 | 51.01 | 39.73 | 49.87 |
+| SWA hybrid | **66.30** | 40.67 | 22.45 | 45.48 | 74.22 | 65.88 | 51.33 | **52.12** | 41.93 | 51.15 |
+| GDN hybrid | 66.26 | **42.82** | **23.45** | **53.98** | **77.07** | **68.72** | **54.83** | 49.71 | **47.48** | **53.81** |
 
 The GDN hybrid improves over the Transformer on eight of the nine selected benchmarks and exceeds the SWA hybrid on seven. It achieves the best result on seven benchmarks and the highest overall average, while the SWA hybrid is marginally higher on MMLU and stronger on EvalPlus.
 
-#### 2.1.2 Qwen Sparse Attention
+### 2.1.2 Qwen Sparse Attention
 
-Motivation. By selectively attending to important context, sparse attention alleviates the quadratic computational bottleneck of softmax attention in long-context scenarios. Recently, DSA (Liu et al., 2025a) has achieved considerable inference speedups using a lightweight indexer to generate token-level sparse masks. However, as sequence length increases, the overhead of its $O(n^{2})$ indexer remains non-negligible.
+#### Motivation.
 
-![](images/16eb0a4b81287760f2d31b6db22f5fc9edee4287d9cbbf36888a394898981be7.webp)  
-Figure 3: Overview of Qwen Sparse Attention (QSA). The QSA indexer (left) uses a compressed causal attention mask to score key blocks and select the top-k indices. These indices are expanded into a micro-block sparse attention mask for sparse core attention (right).
+By selectively attending to important context, sparse attention alleviates the quadratic computational bottleneck of softmax attention in long-context scenarios. Recently, DSA \[36\] has achieved considerable inference speedups using a lightweight indexer to generate token-level sparse masks. However, as sequence length increases, the overhead of its $O(n^2)$ indexer remains non-negligible.
+
+![](images/6129c2ed2e817cf12a4f7662b86090f41e72d3169b074b195105a5477c29786b.webp)
+
+Figure 3: Overview of Qwen Sparse Attention (QSA). The QSA indexer (left) uses a compressed causal attention mask to score key blocks and select the top-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> indices. These indices are expanded into a micro-block sparse attention mask for sparse core attention (right).
 
 To reduce this indexing cost, Qwen3.8-Flash-Next adopts Qwen Sparse Attention (QSA). Specifically, QSA employs a lightweight indexer that compresses the sequence into micro-block representations, estimates their importance, and selects the most relevant context for attention computation. This design reduces indexing overhead on long inputs while balancing task performance and inference efficiency. Compared with methods that share indices across layers, the within-layer sequence compression in QSA relies less on cross-layer similarity, making it naturally suited to hybrid architectures.
 
 Figure 3 illustrates the QSA architecture. A compressed lightweight indexer first estimates context importance at micro-block granularity and then guides sparse computation in the core attention module.
 
-Compressed Lightweight Indexer. Given an input hidden state $x_{i}$, the indexer adopts an MQA (Shazeer, 2019) with H query heads and one shared key head. It first applies independent lightweight projections:
+#### Compressed Lightweight Indexer.
 
-$$
-\widehat {\mathbf {q}} _ {i} ^ {h} = \mathrm{RMSNorm} (\mathbf {W} _ {Q} ^ {h} \mathbf {x} _ {i}), \qquad \mathbf {k} _ {i} = \mathbf {W} _ {K} \mathbf {x} _ {i}.\tag{12}
-$$
+Given an input hidden state $\mathbf{x}_i$, the indexer adopts an MQA \[57\] with $H$ query heads and one shared key head. It first applies independent lightweight projections: $$\begin{equation}
+    \widehat{\mathbf{q}}^h_i
+    = \operatorname{RMSNorm}(\mathbf{W}^h_Q\mathbf{x}_i),
+    \qquad
+    \mathbf{k}_i=\mathbf{W}_K\mathbf{x}_i.
+\end{equation}$$ To reduce the sequence length, keys are partitioned into non-overlapping blocks of $r$ tokens and compressed by average pooling. Denoting the starting position of block $b$ by $p_b=b\cdot r$, the corresponding compressed key is $$\begin{equation}
+    \widehat{\mathbf{k}}_b
+    = \operatorname{RMSNorm}\left(
+        \operatorname{AvgPool}
+        (\mathbf{k}_{p_b:p_b+r-1})
+      \right),
+    \qquad
+    0\le b<\left\lfloor\frac{n}{r}\right\rfloor.
+\end{equation}$$ For positional encoding, the indexer applies partial RoPE. Specifically, partial RoPE is applied to 64 of the 128 dimensions in each indexer head, matching the rotary dimension used in the core attention module. As shown in Eq. (13), key compression is performed before positional encoding. Each block is therefore first summarized into a content representation and then assigned a single block-level position. This ordering avoids averaging token representations with different rotary phases. Each query retains its token position $i$, whereas each compressed key is assigned the starting position $p_b$ of its block: $$\begin{equation}
+    \mathbf{q}_i^h
+    = \operatorname{PRoPE}(\widehat{\mathbf{q}}_i^h, i),
+    \qquad
+    \bar{\mathbf{k}}_b
+    = \operatorname{PRoPE}(\widehat{\mathbf{k}}_b, p_b).
+\end{equation}$$ Block-level importance scores $\mathbf{I}$ are then obtained through block-causal scoring. For query token $i$ and compressed block $b$, ReLU-activated query–key similarities are summed over all indexer heads: $$\begin{equation}
+    I_{ib}
+    =
+    \left\{
+    \begin{array}{cl}
+        \displaystyle
+        \sum_{h=1}^{H}
+        \operatorname{ReLU}\left(
+        \left\langle\mathbf{q}_i^h,\bar{\mathbf{k}}_b\right\rangle
+        \right),
+        & p_b+r-1\le i,\\[6pt]
+        -\infty,
+        & \text{otherwise},
+    \end{array}
+    \right.
+\end{equation}$$ This block-causal condition allows each query to score only blocks that have been fully observed. Given a token budget $K$, each query selects the highest-scoring compressed blocks. Since each block contains $r$ tokens, the block budget is $K_B=\lceil K/r\rceil$: $$\begin{equation}
+    \mathcal{B}_i
+    = \operatorname{TopK}_{K_B}\left(\{I_{ib}\}_b\right),
+    \qquad
+    K_B=\left\lceil\frac{K}{r}\right\rceil.
+\end{equation}$$ Selected blocks are then expanded to their original token indices and truncated to the budget $K$. Together with the tokens in the final incomplete block, which are always included, they form the final set used for core attention computation.
 
-To reduce the sequence length, keys are partitioned into non-overlapping blocks of r tokens and compressed by average pooling. Denoting the starting position of block b by $p_{b} = b \cdot r$, the corresponding compressed key is
+#### Training Details.
 
-$$
-\widehat {\mathbf {k}} _ {b} = \mathrm{RMSNorm} \left(\mathrm{AvgPool} (\mathbf {k} _ {p _ {b}: p _ {b} + r - 1})\right), \qquad 0 \leq b <   \left\lfloor \frac {n}{r} \right\rfloor .\tag{13}
-$$
+QSA is introduced during the continued pretraining (CPT) stage of Qwen3.8-Flash-Next with a sequence length of 256K tokens. The training procedure consists of two stages: dense distillation and sparse training.
 
-For positional encoding, the indexer applies partial RoPE. Specifically, partial RoPE is applied to 64 of the 128 dimensions in each indexer head, matching the rotary dimension used in the core attention module. As shown in Eq. (13), key compression is performed before positional encoding. Each block is therefore first summarized into a content representation and then assigned a single block-level position. This ordering avoids averaging token representations with different rotary phases. Each query retains its token position i, whereas each compressed key is assigned the starting position $p_{b}$ of its block:
+- **Stage 1: Dense Distillation.** We first distill the full-sequence attention distribution of the backbone into the indexer. The token-level teacher distribution is obtained by summing the softmax attention distributions over all teacher heads and applying $L_1$ normalization. Denoting the resulting probability from query $i$ to token $j$ by $a_{ij}$, the full token-level distribution is $\mathbf{a}_i\in\mathbb{R}^{n}$. Following prior work \[17, 70\], we apply max pooling to align this distribution with the block-level indexer scores, thereby preserving salient token-level signals that could otherwise be diluted during aggregation: $$\begin{equation}
+  \bar{a}_{ib}
+  = \operatorname{MaxPool}(\mathbf{a}_{i,\,p_b:p_b+r-1}),
+  \qquad
+  \hat{\mathbf{a}}_{i}
+  = \frac{\bar{\mathbf{a}}_{i}}
+  {\lVert\bar{\mathbf{a}}_{i}\rVert_1}.
+  \end{equation}$$ Letting $B=\lfloor n/r\rfloor$, the pooled teacher distributions $\hat{\mathbf{a}}_i\in\mathbb{R}^{B}$ and the indexer scores $\mathbf{I}_i\in\mathbb{R}^{B}$ share the same block dimension. The normalized teacher scores are distilled into the indexer by minimizing $$\begin{equation}
+  \mathcal{L}_{\mathrm{KL}}
+  = \frac{1}{N}\sum_i
+    D_{\mathrm{KL}}\left(
+        \hat{\mathbf{a}}_{i,:}
+        \,\middle\Vert\,
+        \operatorname{Softmax}(\mathbf{I}_{i,:})
+    \right),
+  \end{equation}$$ where $N$ is the number of query tokens. Only complete key blocks are included in the KL loss for each query. During the warm-up stage, only the indexer is trained for 1,000 steps, using a learning rate of $1\times10^{-3}$. Each step comprises $8$ sequences of 256K tokens, amounting to approximately 2B training tokens in total.
 
-$$
-\mathbf {q} _ {i} ^ {h} = \mathrm{PRoPE} (\widehat {\mathbf {q}} _ {i} ^ {h}, i), \qquad \bar {\mathbf {k}} _ {b} = \mathrm{PRoPE} (\widehat {\mathbf {k}} _ {b}, p _ {b}).\tag{14}
-$$
+- **Stage 2: Sparse Training.** After indexer initialization, the entire backbone is trained under the guidance of the indexer to adapt to sparse attention patterns. Following Eq. (16), QSA first selects the top-$K_B$ blocks. These blocks are expanded to token indices and combined with the tail tokens in the final incomplete block: $$\begin{equation}
+      \mathcal{S}_i
+      = \operatorname{Expand}(\mathcal{B}_i)
+        \cup
+        \left\{r\left\lfloor\frac{i+1}{r}\right\rfloor,\ldots,i\right\}.
+  \end{equation}$$ The $\operatorname{Expand}$ operator maps the selected blocks to their token indices. The resulting set $\mathcal{S}_i$ is used for core attention computation. In this stage, the indexer KL loss is computed only over the top-$K_B$ blocks in $\mathcal{B}_i$. Before evaluating the KL divergence, the teacher probabilities within $\mathcal{B}_i$ are renormalized to sum to one: $$\begin{equation}
+      \mathcal{L}_{\mathrm{KL}}
+      = \frac{1}{N}\sum_i
+        D_{\mathrm{KL}}\left(
+            \hat{\mathbf{a}}_{i,\mathcal{B}_i}
+            \,\middle\Vert\,
+            \operatorname{Softmax}(\mathbf{I}_{i,\mathcal{B}_i})
+        \right).
+  \end{equation}$$ During the final stage of CPT, QSA is enabled and the backbone and indexer are jointly trained for 8,000 steps using a learning rate of $2.5\times10^{-5}$. Each step comprises $96$ sequences of 256K tokens, totaling roughly 200B training tokens.
 
-Block-level importance scores I are then obtained through block-causal scoring. For query token i and compressed block b, ReLU-activated query-key similarities are summed over all indexer heads:
+![](images/92d9c62ff2125bb52ba2560a4f32a05662c643f1da7e1c28e62b76703f14f4a0.webp)
 
-$$
-I _ {i b} = \left\{ \begin{array}{c l} \sum_ {h = 1} ^ {H} \operatorname{ReLU} \left(\left\langle \mathbf {q} _ {i} ^ {h}, \bar {\mathbf {k}} _ {b} \right\rangle\right), & p _ {b} + r - 1 \leq i, \\ - \infty , & \text {otherwise}, \end{array} \right.\tag{15}
-$$
-
-This block-causal condition allows each query to score only blocks that have been fully observed. Given a token budget K, each query selects the highest-scoring compressed blocks. Since each block contains r tokens, the block budget is $K_{B} = \lceil K/r \rceil$:
-
-$$
-\mathcal {B} _ {i} = \mathrm{TopK} _ {K _ {B}} \left(\{I _ {i b} \} _ {b}\right), \qquad K _ {B} = \left\lceil \frac {K}{r} \right\rceil .\tag{16}
-$$
-
-Selected blocks are then expanded to their original token indices and truncated to the budget K. Together with the tokens in the final incomplete block, which are always included, they form the final set used for core attention computation.
-
-Training Details. QSA is introduced during the continued pretraining (CPT) stage of Qwen3.8-Flash-Next with a sequence length of 256K tokens. The training procedure consists of two stages: dense distillation and sparse training.
-
-\- Stage 1: Dense Distillation. We first distill the full-sequence attention distribution of the backbone into the indexer. The token-level teacher distribution is obtained by summing the softmax attention distributions over all teacher heads and applying $L_{1}$ normalization. Denoting the resulting probability from query $i$ to token $j$ by $a_{ij}$, the full token-level distribution is $\mathbf{a}_i \in \mathbb{R}^n$. Following prior work (Gao et al., 2024; Wang et al., 2026b), we apply max pooling to align this distribution with the block-level indexer scores, thereby preserving salient token-level signals that could otherwise be diluted during aggregation:
-
-$$
-\bar {a} _ {i b} = \mathrm{MaxPool} (\mathbf {a} _ {i, p _ {b}: p _ {b} + r - 1}), \qquad \hat {\mathbf {a}} _ {i} = \frac {\bar {\mathbf {a}} _ {i}}{\| \bar {\mathbf {a}} _ {i} \| _ {1}}.\tag{17}
-$$
-
-Letting $B = \lfloor n/r \rfloor$, the pooled teacher distributions $\hat{a}_{i} \in R^{B}$ and the indexer scores $I_{i} \in R^{B}$ share the same block dimension. The normalized teacher scores are distilled into the indexer by minimizing
-
-$$
-\mathcal {L} _ {\mathrm{KL}} = \frac {1}{N} \sum_ {i} D _ {\mathrm{KL}} \left(\hat {\mathbf {a}} _ {i,:} \parallel \operatorname{Softmax} (\mathbf {I} _ {i,:})\right),\tag{18}
-$$
-
-![](images/ec001255277a13c44f3534b910f0702fe9fc7497d9a7e9d59dba7a3d7d7f668c.webp)  
 Figure 4: Training LM loss with and without QSA. Curves are smoothed with a 200-step moving average. The shaded region marks the final stage of continued pretraining, and the inset shows the per-step loss difference between QSA and the full-attention baseline in this region.
 
-where N is the number of query tokens. Only complete key blocks are included in the KL loss for each query. During the warm-up stage, only the indexer is trained for 1,000 steps, using a learning rate of $1 \times 10^{-3}$. Each step comprises 8 sequences of 256K tokens, amounting to approximately 2B training tokens in total.
+#### Implementation Details.
 
-\- Stage 2: Sparse Training. After indexer initialization, the entire backbone is trained under the guidance of the indexer to adapt to sparse attention patterns. Following Eq. (16), QSA first selects the top- $K_B$ blocks. These blocks are expanded to token indices and combined with the tail tokens in the final incomplete block:
+For Qwen3.8-Flash-Next, all full-attention layers in the backbone and MTP module are replaced with QSA to improve inference efficiency on long sequences. The compressed lightweight indexer adopts an MQA structure with four query heads and one shared key head, using the partial-RoPE configuration described above. With a token budget of $K=2048$ and a compression ratio of $r=4$, QSA selects up to $512$ complete blocks for each query and additionally includes the tail tokens in the final incomplete block. Accurate importance estimates from the indexer enable the model to closely match the LM-loss trajectory of full attention during Stage 2 sparse training. As shown in Fig. 4, the two loss curves remain highly consistent, with the overall loss difference on the order of $10^{-4}$.
 
-$$
-\mathcal {S} _ {i} = \operatorname{Expand} (\mathcal {B} _ {i}) \cup \left\{r \left\lfloor \frac {i + 1}{r} \right\rfloor , \dots , i \right\}.\tag{19}
-$$
+For efficient training, we implement a fused QSA kernel that jointly computes sparse attention outputs and the KL loss without materializing intermediate results, substantially reducing memory consumption. The compressed indexer scores the sequence after compression, reducing both indexer computation and top-$k$ selection overhead. In addition, multi-step MTP reuses top-$k$ indices across prediction steps to further reduce draft-model inference costs.
 
-The Expand operator maps the selected blocks to their token indices. The resulting set $S_{i}$ is used for core attention computation. In this stage, the indexer KL loss is computed only over the top- $K_{B}$ blocks in $B_{i}$. Before evaluating the KL divergence, the teacher probabilities within $B_{i}$ are renormalized to sum to one:
+#### Evaluation of QSA.
 
-$$
-\mathcal {L} _ {\mathrm{KL}} = \frac {1}{N} \sum_ {i} D _ {\mathrm{KL}} \left(\hat {\mathbf {a}} _ {i, \mathcal {B} _ {i}} \parallel \operatorname{Softmax} (\mathbf {I} _ {i, \mathcal {B} _ {i}})\right).\tag{20}
-$$
+We evaluate QSA by comparing Qwen3.8-Flash-Next equipped with QSA against its full-attention baseline. Table 2 reports the results across knowledge, STEM, reasoning, multilingual, and coding benchmarks, providing a broad assessment of whether sparse attention affects the general capabilities of the model beyond long-context retrieval. QSA matches or outperforms the full-attention baseline on seven of the eight benchmarks and improves the average score from 75.9 to 76.8. The remaining differences are small and do not indicate systematic degradation in any task category. Overall, these results show that QSA preserves the general capabilities of the model on short-context tasks while enabling more efficient long-context inference.
 
-During the final stage of CPT, QSA is enabled and the backbone and indexer are jointly trained for 8,000 steps using a learning rate of $2.5 \times 10^{-5}$. Each step comprises 96 sequences of 256K tokens, totaling roughly 200B training tokens.
+|  | Knowledge | STEM | Reasoning | Multilingual | Code |  |  |  |  |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 2-3 (lr)4-5 (lr)6-6 (lr)7-7 (lr)8-9 Method | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
+| Full Attn | 72.9 | 51.7 | 69.8 | 91.0 | 90.4 | **81.8** | 70.8 | 78.4 | 75.9 |
+| w/ QSA | **73.7** | **52.1** | **71.6** | **92.2** | **91.6** | 81.1 | **72.3** | **79.8** | **76.8** |
 
-Implementation Details. For Qwen3.8-Flash-Next, all full-attention layers in the backbone and MTP module are replaced with QSA to improve inference efficiency on long sequences. The compressed lightweight indexer adopts an MQA structure with four query heads and one shared key head, using the partial-RoPE configuration described above. With a token budget of K = 2048 and a compression ratio of r = 4, QSA selects up to 512 complete blocks for each query and additionally includes the tail tokens in the final incomplete block. Accurate importance estimates from the indexer enable the model to closely match the LM-loss trajectory of full attention during Stage 2 sparse training. As shown in Fig. 4, the two loss curves remain highly consistent, with the overall loss difference on the order of $10^{-4}$.
+|  | RULER | MRCR |  |  |  |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 2-5 (lr)6-9 Method | $\leq$128K | 128–256K | 256–512K | 512K–1M | 128K | 256K | 512K | 1M | Avg. |
+| Full Attn | 99.84 | **99.81** | 97.65 | 90.08 | **97.14** | **94.20** | 30.66 | 20.71 | 78.76 |
+| w/ QSA | **99.89** | 99.62 | **98.95** | **93.00** | 95.98 | 93.00 | **40.53** | **26.44** | **80.93** |
 
-For efficient training, we implement a fused QSA kernel that jointly computes sparse attention outputs and the KL loss without materializing intermediate results, substantially reducing memory consumption. The compressed indexer scores the sequence after compression, reducing both indexer computation and top-k selection overhead. In addition, multi-step MTP reuses top-k indices across prediction steps to further reduce draft-model inference costs.
+Beyond short-context benchmarks, we evaluate the retrieval capability of QSA on two widely used long-context benchmarks, RULER \[25\] and MRCR \[44\]. We evaluate RULER at sequence lengths from 4K to 1000K and use the 8-needle MRCR setting at lengths from 128K to 1M, as reported in Table 3. QSA remains comparable to full attention at shorter lengths and performs better as the context grows. In particular, QSA improves the RULER score from 90.08 to 93.00 beyond 512K. On MRCR, the score increases from 30.66 to 40.53 at 512K and from 20.71 to 26.44 at 1M. These results suggest that QSA improves long-context inference efficiency without sacrificing task performance, while delivering further gains at longer sequence lengths.
 
-Evaluation of QSA. We evaluate QSA by comparing Qwen3.8-Flash-Next equipped with QSA against its full-attention baseline. Table 2 reports the results across knowledge, STEM, reasoning, multilingual, and coding benchmarks, providing a broad assessment of whether sparse attention affects the general capabilities of the model beyond long-context retrieval. QSA matches or outperforms the full-attention baseline on seven of the eight benchmarks and improves the average score from 75.9 to 76.8. The remaining differences are small and do not indicate systematic degradation in any task category. Overall, these results show that QSA preserves the general capabilities of the model on short-context tasks while enabling more efficient long-context inference.
+| Method    | MT-Bench | GSM8K | MATH | HumanEval | MBPP | Avg. |
+|:----------|:--------:|:-----:|:----:|:---------:|:----:|:----:|
+| Full Attn |   3.44   | 4.19  | 4.29 |   4.24    | 4.12 | 4.06 |
+| w/ QSA    |   3.47   | 4.20  | 4.30 |   4.26    | 4.13 | 4.07 |
 
-Table 2: Model performance comparison between Qwen3.8-Flash-Next with full attention and QSA across widely used knowledge, STEM, reasoning, multilingual, and coding benchmarks. Bold values indicate the best result for each benchmark.
+We further examine the effect of QSA on the multi-token prediction (MTP) module. Beyond replacing the attention layers in MTP with QSA, we follow GLM \[19\] and reuse the top-$k$ indices across speculative decoding steps to further improve draft-model efficiency. To assess whether reusing QSA affects MTP performance, we conduct four-step speculative decoding experiments on benchmarks from different domains, as reported in Table 4. The results show no significant change in the mean accepted length after QSA reuse.
 
-<table><tr><td rowspan="2">Method</td><td colspan="2">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td>Multilingual</td><td colspan="2">Code</td><td rowspan="2">Avg.</td></tr><tr><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>MMMLU</td><td>EvalPlus</td><td>MultiPL-E</td></tr><tr><td>Full Attn</td><td>72.9</td><td>51.7</td><td>69.8</td><td>91.0</td><td>90.4</td><td>81.8</td><td>70.8</td><td>78.4</td><td>75.9</td></tr><tr><td>w/ QSA</td><td>73.7</td><td>52.1</td><td>71.6</td><td>92.2</td><td>91.6</td><td>81.1</td><td>72.3</td><td>79.8</td><td>76.8</td></tr></table>
+![](images/0e08905b295f2a12ce63b179fe37e758c8f171d3eb2528585cdfd0798c3d0a06.webp)
 
-Table 3: Long-context retrieval performance of Qwen3.8-Flash-Next on RULER and 8-needle MRCR. RULER scores are averaged over sequence-length ranges. Bold values indicate the best result in each setting; Avg. is the macro-average across the two benchmarks.
+Figure 5a: Compression strategies.
 
-<table><tr><td rowspan="2">Method</td><td colspan="4">RULER</td><td colspan="4">MRCR</td><td rowspan="2">Avg.</td></tr><tr><td>≤128K</td><td>128–256K</td><td>256–512K</td><td>512K–1M</td><td>128K</td><td>256K</td><td>512K</td><td>1M</td></tr><tr><td>Full Attn</td><td>99.84</td><td>99.81</td><td>97.65</td><td>90.08</td><td>97.14</td><td>94.20</td><td>30.66</td><td>20.71</td><td>78.76</td></tr><tr><td>w/ QSA</td><td>99.89</td><td>99.62</td><td>98.95</td><td>93.00</td><td>95.98</td><td>93.00</td><td>40.53</td><td>26.44</td><td>80.93</td></tr></table>
+![](images/010a2323766e9d8e371950f18a85e5d4adf5499c4c95dab1529dab21d6a3f768.webp)
 
-Beyond short-context benchmarks, we evaluate the retrieval capability of QSA on two widely used long-context benchmarks, RULER (Hsieh et al., 2024) and MRCR (OpenAI, 2025). We evaluate RULER at sequence lengths from 4K to 1000K and use the 8-needle MRCR setting at lengths from 128K to 1M, as reported in Table 3. QSA remains comparable to full attention at shorter lengths and performs better as the context grows. In particular, QSA improves the RULER score from 90.08 to 93.00 beyond 512K. On MRCR, the score increases from 30.66 to 40.53 at 512K and from 20.71 to 26.44 at 1M. These results suggest that QSA improves long-context inference efficiency without sacrificing task performance, while delivering further gains at longer sequence lengths.
+Figure 6b: Indexer head configurations.
 
-Table 4: Mean MTP accepted length with full attention and QSA under four-step speculative decoding.
+Figure 7: Architecture ablations of QSA on RULER. (a) QSA performance with different micro-block sizes; “Keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>” indicates the number of IndexShare indexer layers retained for computation. (b) Performance with different numbers of indexer query heads after dense distillation and sparse training.
 
-<table><tr><td>Method</td><td>MT-Bench</td><td>GSM8K</td><td>MATH</td><td>HumanEval</td><td>MBPP</td><td>Avg.</td></tr><tr><td>Full Attn</td><td>3.44</td><td>4.19</td><td>4.29</td><td>4.24</td><td>4.12</td><td>4.06</td></tr><tr><td>w/ QSA</td><td>3.47</td><td>4.20</td><td>4.30</td><td>4.26</td><td>4.13</td><td>4.07</td></tr></table>
+#### Architecture Ablation.
 
-We further examine the effect of QSA on the multi-token prediction (MTP) module. Beyond replacing the attention layers in MTP with QSA, we follow GLM (GLM-5-Team, 2026) and reuse the top-k indices across speculative decoding steps to further improve draft-model efficiency. To assess whether reusing QSA affects MTP performance, we conduct four-step speculative decoding experiments on benchmarks from different domains, as reported in Table 4. The results show no significant change in the mean accepted length after QSA reuse.
+We conduct architectural ablations of QSA at the 35B-A3B scale, focusing on the compression ratio and the number of indexer heads. As shown in Fig. 7, we use RULER \[25\] scores at sequence lengths up to 1M as the evaluation metric. All experiments are evaluated using the CPT models obtained after stage 2 sparse training.
 
-Architecture Ablation. We conduct architectural ablations of QSA at the 35B-A3B scale, focusing on the compression ratio and the number of indexer heads. As shown in Fig. 5, we use RULER (Hsieh et al., 2024) scores at sequence lengths up to 1M as the evaluation metric. All experiments are evaluated using the CPT models obtained after stage 2 sparse training.
+For the compression-ratio ablation, we evaluate QSA with different micro-block sizes. We additionally include training-aware IndexShare \[5\] as a baseline, which reduces indexing overhead by uniformly sharing top-$K$ indices across adjacent full-attention layers in the hybrid model. In Fig. 7(a), we report the RULER performance of both approaches against their estimated reductions in indexer latency. QSA matches the full-attention baseline at a relative indexer latency of 0.25, whereas IndexShare remains below the baseline at 0.5. For IndexShare, 0.5 denotes sharing a single index across two full-attention layers separated by three GDN layers. This result highlights the advantage of intra-layer compression in hybrid architectures, where cross-layer index sharing can be limited by low inter-layer similarity.
 
-For the compression-ratio ablation, we evaluate QSA with different micro-block sizes. We additionally include training-aware IndexShare (Bai et al., 2026) as a baseline, which reduces indexing overhead by uniformly sharing top-K indices across adjacent full-attention layers in the hybrid model. In Fig. 5(a), we report the RULER performance of both approaches against their estimated reductions in indexer latency. QSA matches the full-attention baseline at a relative indexer latency of 0.25, whereas IndexShare remains below the baseline at 0.5. For IndexShare, 0.5 denotes sharing a single index across two full-attention layers separated by three GDN layers. This result highlights the advantage of intra-layer compression in hybrid architectures, where cross-layer index sharing can be limited by low inter-layer similarity.
+The number of query heads directly affects indexer efficiency, particularly during the prefill stage. We therefore evaluate MQA indexers with varying numbers of query heads on RULER, as shown in Fig. 7(b). After dense initialization, directly applying the indexer for sparse attention leads to a clear performance drop. A brief period of joint training allows the backbone to adapt to the sparse attention pattern and recover to the full-attention level. The results show that QSA maintains performance with only a small number of indexer query heads, far fewer than used in the core attention module. To balance inference speed and accuracy, we ultimately adopt 4 query heads as a lightweight indexer configuration.
 
-The number of query heads directly affects indexer efficiency, particularly during the prefill stage. We therefore evaluate MQA indexers with varying numbers of query heads on RULER, as shown in Fig. 5(b).
+#### Efficiency Analysis.
 
-(c) Attention Prefill  
-(a) Indexer Prefill  
-![](images/c207f7820a713cd502bae9662e36439edc85a701e9561170620eddca896128a0.webp)  
-(a) Compression strategies.
+By compressing the key sequence with a ratio of $r$, QSA reduces indexer complexity from $O(n^2)$ to $O(n^2/r)$, which yields substantial efficiency gains on long sequences. For the indexer, sequence compression directly reduces the computation of MQA logits and top-$k$ selection, yielding a speedup comparable to the compression ratio. As shown in Fig. 8(a,b), this substantially reduces inference costs on long sequences, where the indexer becomes a major bottleneck.
 
-![](images/4b3faf5a0ffcac89cd2c43d3519a356489e870f6798d07c04d1f3b5cbb9c0f10.webp)  
-(b) Indexer head configurations.
+![](images/d668c65d50eb02df8d5cc4d2e8139b0939d8d2ce92d06075c9fd9a6c02c2221a.webp)
 
-Figure 5: Architecture ablations of QSA on RULER. (a) QSA performance with different micro-block sizes; "Keep x" indicates the number of IndexShare indexer layers retained for computation. (b) Performance with different numbers of indexer query heads after dense distillation and sparse training.  
-![](images/e42b296d3acb6cba6a9a6970f02e57b4251339b30004b9de551d032555189f8d.webp)  
-(last 16K chunk, BS = 1)
+Figure 8: Kernel-level latency of QSA across context lengths during prefill and decode. Panels (a,b) compare indexer latency under different compression ratios, while panels (c,d) compare kernel-level attention latency between dense GQA and QSA, including both the indexer and sparse core attention. Chunked prefill uses a 16K-token chunk with batch size 1; decode uses batch size 4 and `next_n`<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">=4</annotation></semantics></math>, corresponding to three MTP prediction steps. Arrows indicate speedups at a context length of 1M.
 
-![](images/b5645caa4761a0a86b7e6264677c45b4af3bc7951ebe0d93f329d105f7206a3f.webp)  
-(b) Indexer Decode  
-(BS = 4, next\_n = 4)
+We further evaluate the kernel-level speedup of QSA, accounting for both the indexer cost and sparse core attention computation. For the dense-attention baseline, we use the paged GQA implementation provided by FlashInfer \[78\]. Prefill is evaluated under a chunked-prefill setting, while decode includes three additional MTP steps. As shown in Fig. 8(c,d), QSA provides speedups from a context length of 64K, with increasingly larger gains as the sequence length grows. At a context length of 1M, QSA achieves $7.6\times$ and $4.9\times$ attention-module speedups for prefill and decode, respectively, demonstrating its scalability for long-context inference.
 
-![](images/16c089cf0efe798d2ddff9914b35fb5d3a2fea309f263bda6abe74e70117325e.webp)  
-(last 16K chunk, BS = 1)
+## 2.2 Residual
 
-![](images/b9fff5ca3dac84a052a3a2c9cb1ca846f7becfa0173e1d783894672df37b543f.webp)  
-(d) Attention Decode  
-(BS = 4, next\_n = 4)  
-Figure 6: Kernel-level latency of QSA across context lengths during prefill and decode. Panels (a,b) compare indexer latency under different compression ratios, while panels (c,d) compare kernel-level attention latency between dense GQA and QSA, including both the indexer and sparse core attention. Chunked prefill uses a 16K-token chunk with batch size 1; decode uses batch size 4 and next\_n=4, corresponding to three MTP prediction steps. Arrows indicate speedups at a context length of 1M.
+#### Motivation.
 
-After dense initialization, directly applying the indexer for sparse attention leads to a clear performance drop. A brief period of joint training allows the backbone to adapt to the sparse attention pattern and recover to the full-attention level. The results show that QSA maintains performance with only a small number of indexer query heads, far fewer than used in the core attention module. To balance inference speed and accuracy, we ultimately adopt 4 query heads as a lightweight indexer configuration.
+Residual connections give every block a direct path to the network output \[23\]. Pre-normalization keeps training stable at scale \[74\], but it attenuates the signal each layer receives: every block reads the same stream, so a feature written early must compete with everything written after it. Several lines of work address this by adding paths that bypass the bottleneck, including dense inter-layer connectivity \[26\], an extra residual path for attention values \[83\], and cross-layer reuse of cached states \[62\].
 
-Efficiency Analysis. By compressing the key sequence with a ratio of r, QSA reduces indexer complexity from $O(n^{2})$ to $O(n^{2}/r)$, which yields substantial efficiency gains on long sequences. For the indexer, sequence compression directly reduces the computation of MQA logits and top-k selection, yielding a speedup comparable to the compression ratio. As shown in Fig. 6(a,b), this substantially reduces inference costs on long sequences, where the indexer becomes a major bottleneck.
+Work that modifies the residual path directly falls into two families. The first makes each layer’s read and write more expressive, following highway networks \[61\]. The second widens the stream itself: Alternating Updates (AltUp) \[6\] and Hyper-Connections (HC) \[84\] replace the single residual vector with several parallel branches. The two are complementary: widening adds capacity, and a richer read/write mechanism decides how that capacity is spent.
 
-We further evaluate the kernel-level speedup of QSA, accounting for both the indexer cost and sparse core attention computation. For the dense-attention baseline, we use the paged GQA implementation provided by FlashInfer (Ye et al., 2025). Prefill is evaluated under a chunked-prefill setting, while decode includes three additional MTP steps. As shown in Fig. 6(c,d), QSA provides speedups from a context length of 64K, with increasingly larger gains as the sequence length grows. At a context length of 1M, QSA achieves 7.6× and 4.9× attention-module speedups for prefill and decode, respectively, demonstrating its scalability for long-context inference.
+#### Widening the Residual Stream.
 
-### 2.2 Residual
+We first study how much of the reported gain comes from width alone, using a simplified variant of AltUp \[6\] that fits a pre-norm network. The residual state before block $\ell$ is a set of $n_r$ branches $\bm{R}^{(\ell)}\in\mathbb{R}^{n_r\times d}$, where $d$ is the hidden size and $\bm{R}^{(\ell)}_i$ denotes branch $i$. Each block holds $n_r$ learnable scalars $\bm{h}\in\mathbb{R}^{n_r}$ and reads its input as a weighted sum of the branches, $$\begin{equation}
+\bm{x}^{(\ell)} = \sum_{i=1}^{n_r} h_i\,\bm{R}^{(\ell)}_i .
+\end{equation}$$ The block output $\bm{y}^{(\ell)}$ is then written back to a single branch, chosen round-robin by depth: $$\begin{equation}
+\bm{R}^{(\ell+1)}_i =
+\bm{R}^{(\ell)}_i + \mathbf{1}\left[i = \ell \bmod n_r\right]\bm{y}^{(\ell)} .
+\end{equation}$$ This adds $n_r$ parameters per block and no matrix multiplication, so its compute cost is negligible; the extra cost is the memory traffic of carrying $n_r$ branches instead of one. Even so, it lowers the training loss of a 25B-A3B MoE model trained on 400B tokens by roughly $0.01$. Widening alone therefore yields a substantial loss reduction. The question that remains is how much read/write machinery is worth adding on top of the widened stream to reach a good balance of performance, efficiency, and stability.
 
-Motivation. Residual connections give every block a direct path to the network output (He et al., 2016). Pre-normalization keeps training stable at scale (Xiong et al., 2020), but it attenuates the signal each layer receives: every block reads the same stream, so a feature written early must compete with everything written after it. Several lines of work address this by adding paths that bypass the bottleneck, including dense inter-layer connectivity (Huang et al., 2017), an extra residual path for attention values (Zhou et al., 2024), and cross-layer reuse of cached states (Sun et al., 2024).
+#### Hyper-Connections (HC).
 
-Work that modifies the residual path directly falls into two families. The first makes each layer's read and write more expressive, following highway networks (Srivastava et al., 2015). The second widens the stream itself: Alternating Updates (AltUp) (Baykal et al., 2023) and Hyper-Connections (HC) (Zhu et al., 2024) replace the single residual vector with several parallel branches. The two are complementary: widening adds capacity, and a richer read/write mechanism decides how that capacity is spent.
+HC generalizes Eq. (21) and Eq. (22) into three learnable operators. A read operator $\bm{H}_{\mathrm{mix}}$ forms the block input, a write operator $\bm{H}_{\mathrm{combine}}$ distributes the block output over branches, and a mixing operator $\bm{H}_{\mathrm{res}}$ exchanges information between branches: $$\begin{align}
+\bm{x}^{(\ell)} &= \bm{H}_{\mathrm{mix}}^{\top}\bm{R}^{(\ell)}, \\
+\bm{y}^{(\ell)} &= \mathcal{F}^{(\ell)}\left(\operatorname{Norm}\left(\bm{x}^{(\ell)}\right)\right), \\
+\bm{R}^{(\ell+1)} &= \bm{H}_{\mathrm{res}}\,\bm{R}^{(\ell)}
+   + \bm{H}_{\mathrm{combine}}\,\bm{y}^{(\ell)\top},
+\end{align}$$ with $\bm{H}_{\mathrm{mix}},\bm{H}_{\mathrm{combine}}\in\mathbb{R}^{n_r}$ and $\bm{H}_{\mathrm{res}}\in\mathbb{R}^{n_r\times n_r}$. In the notation of HC these are $\bm{A}_m$, $\bm{B}$ and $\bm{A}_r$. The three operators are predicted from the residual state. Let $\overline{\bm{R}}=\operatorname{norm}(\bm{R}^{(\ell)})$ be a normalized view of the branches. Each operator is then the sum of a static term and a data-dependent term: $$\begin{align}
+\bm{H}_{\mathrm{mix}} &= \bm{H}^{\mathrm{s}}_{\mathrm{mix}}
+   + \bm{\lambda}_{m}\odot\phi\left(\overline{\bm{R}}\,\bm{W}_{m}\right),
+   \\
+\bm{H}_{\mathrm{combine}} &= \bm{H}^{\mathrm{s}}_{\mathrm{combine}}
+   + \bm{\lambda}_{c}\odot\phi\left(\overline{\bm{R}}\,\bm{W}_{c}\right),
+   \\
+\bm{H}_{\mathrm{res}} &= \bm{H}^{\mathrm{s}}_{\mathrm{res}}
+   + \bm{\lambda}_{r}\odot\phi\left(\overline{\bm{R}}\,\bm{W}_{r}\right),
+\end{align}$$ where $\bm{H}^{\mathrm{s}}_{\star}$ is a learnable static term, $\bm{W}_{\star}$ projects the normalized residual, $\phi$ is an activation function, and $\bm{\lambda}_{\star}$ is a learnable scale, with $\star$ standing for any of the three operators. HC uses $\phi=\tanh$ with $\bm{\lambda}_{\star}$ initialized to $0.01$; mHC \[73\] uses a sigmoid and additionally constrains $\bm{H}_{\mathrm{res}}$ to a manifold of doubly stochastic matrices. Specifically, we set the static terms to $\bm{H}^{\mathrm{s}}_{\mathrm{mix}} = \bm{e}_{\ell\bmod n_r}$, $\bm{H}^{\mathrm{s}}_{\mathrm{combine}} = \bm{1}$, and $\bm{H}^{\mathrm{s}}_{\mathrm{res}} = \bm{I}$. With $\bm{W}_{\star}=\bm{0}$, this initialization starts the widened network exactly at the pre-norm baseline; with $\bm{\lambda}_{\star}=\bm{0}$ throughout, the operators stay static and the widened stream costs no extra computation, which recovers the simplified AltUp variant above.
 
-Widening the Residual Stream. We first study how much of the reported gain comes from width alone, using a simplified variant of AltUp (Baykal et al., 2023) that fits a pre-norm network. The residual state before block $\ell$ is a set of $n_r$ branches $\boldsymbol{R}^{(\ell)} \in \mathbb{R}^{n_r \times d}$, where $d$ is the hidden size and $\boldsymbol{R}_i^{(\ell)}$ denotes branch $i$. Each block holds $n_r$ learnable scalars $\boldsymbol{h} \in \mathbb{R}^{n_r}$ and reads its input as a weighted sum of the branches,
+#### Design Ablation.
 
-$$
-\pmb {x} ^ {(\ell)} = \sum_ {i = 1} ^ {n _ {r}} h _ {i}   \pmb {R} _ {i} ^ {(\ell)}.\tag{21}
-$$
+Starting from the static operators, we kept the added expressiveness only where it paid for itself. Tab. 5 reports the endpoints of that progression, evaluated with the benchmark suite and evaluation pipeline of §??. Five observations shaped the final design.
 
-The block output $\boldsymbol{y}^{(\ell)}$ is then written back to a single branch, chosen round-robin by depth:
+- **Bounded positive gates.** A sigmoid gate is better than $\tanh$ in both loss and training stability. This agrees with mHC \[73\] and is consistent with the observation in the GDN and attention components that sigmoid gates outperform SiLU or $\tanh$.
 
-$$
-\boldsymbol {R} _ {i} ^ {(\ell + 1)} = \boldsymbol {R} _ {i} ^ {(\ell)} + \mathbf {1} [ i = \ell \bmod n _ {r} ] \boldsymbol {y} ^ {(\ell)}.\tag{22}
-$$
+- **Data dependence.** Making $\bm{H}_{\mathrm{mix}}$ and $\bm{H}_{\mathrm{combine}}$ data-dependent reduces loss by 0.002 over the static variant, whereas the static variant reduced loss by 0.021 over the pre-norm baseline. The benchmark gain reverses this ratio: 1.98 points from static to dynamic against 1.58 from baseline to static (Tab. 5). This is one of several places in this report where loss and downstream accuracy do not move together.
 
-This adds $n_{r}$ parameters per block and no matrix multiplication, so its compute cost is negligible; the extra cost is the memory traffic of carrying $n_{r}$ branches instead of one. Even so, it lowers the training loss of a 25B-A3B MoE model trained on 400B tokens by roughly 0.01. Widening alone therefore yields a substantial loss reduction. The question that remains is how much read/write machinery is worth adding on top of the widened stream to reach a good balance of performance, efficiency, and stability.
+- **Read granularity matters more than write granularity.** Refining $\bm{H}_{\mathrm{mix}}$ in Eq. (23) from one scalar per branch to one weight per branch and channel helps. The same refinement of $\bm{H}_{\mathrm{combine}}$ in Eq. (25) gives almost nothing, so the write stays a per-branch scalar.
 
-Hyper-Connections (HC). HC generalizes Eq. (21) and Eq. (22) into three learnable operators. A read operator $H_{mix}$ forms the block input, a write operator $H_{combine}$ distributes the block output over branches, and a mixing operator $H_{res}$ exchanges information between branches:
+- **Read all branches.** Predicting the operators from all branches is better than using only the last branch or pooling the branches first. Normalizing each branch separately, that is, a group RMSNorm over the widened stream, gives a further gain.
 
-$$
-\pmb {x} ^ {(\ell)} = \pmb {H} _ {\mathrm{mix}} ^ {\top} \pmb {R} ^ {(\ell)},\tag{23}
-$$
+- **$\bm{H}_{\mathrm{res}}$ adds little.** Once the read and the write are expressive enough, adding the $n_r\times n_r$ mixing operator brings no significant improvement.
 
-$$
-\boldsymbol {y} ^ {(\ell)} = \mathcal {F} ^ {(\ell)} \left(\operatorname{Norm} \left(\boldsymbol {x} ^ {(\ell)}\right)\right),\tag{24}
-$$
+|  |  | Knowledge | STEM | Reasoning | Multilingual | Code |  |  |  |  |  |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-11 Residual | Loss | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
+| Pre-norm | 1.617 | 64.29 | 38.40 | 21.78 | 53.92 | 77.41 | 64.73 | 51.26 | 49.25 | 37.15 | 50.91 |
+| mHC (static) | 1.596 | 64.62 | 43.69 | 22.20 | 55.08 | 78.05 | 65.42 | 52.78 | 49.59 | 40.94 | 52.49 |
+| mHC (dynamic) | 1.594 | 66.11 | 45.84 | **24.20** | 59.54 | **78.51** | 66.01 | **56.61** | **52.16** | 41.30 | 54.47 |
+| GR | 1.590 | **66.69** | **46.02** | 23.80 | **61.18** | 78.20 | **66.54** | 56.19 | 51.36 | **42.00** | **54.66** |
 
-$$
-\pmb {R} ^ {(\ell + 1)} = \pmb {H} _ {\mathrm{res}} \pmb {R} ^ {(\ell)} + \pmb {H} _ {\mathrm{combine}} \pmb {y} ^ {(\ell) \top},\tag{25}
-$$
+Widening the stream with static operators is already worth $1.58$ points of average accuracy over the pre-norm baseline, and making the read and the write data-dependent adds a further $1.98$. The loss gap between mHC static and dynamic is only $0.002$, yet the benchmark gap is substantial; this is a case where loss alone would have understated the value of the change, and it reinforced our practice of checking benchmarks alongside loss throughout the design process. We describe the concrete design of GR below.
 
-with $H_{mix}, H_{combine} \in R^{n_{r}}$ and $H_{res} \in R^{n_{r} \times n_{r}}$. In the notation of HC these are $A_{m}, B$ and $A_{r}$. The three operators are predicted from the residual state. Let $\overline{\boldsymbol{R}} = \text{norm}(\boldsymbol{R}^{(\ell)})$ be a normalized view of the branches. Each operator is then the sum of a static term and a data-dependent term:
+#### Gated Residual.
 
-$$
-\boldsymbol {H} _ {\mathrm{mix}} = \boldsymbol {H} _ {\mathrm{mix}} ^ {\mathrm{s}} + \boldsymbol {\lambda} _ {m} \odot \phi (\overline {{\boldsymbol {R}}} \boldsymbol {W} _ {m}),\tag{26}
-$$
+In separate work \[47\], we had found that adding a lightweight elementwise self-gate after RMSNorm, which we call GatedNorm, markedly improves training stability: $$\begin{equation}
+\operatorname{GatedNorm}(\bm{u}) = \operatorname{RMSNorm}(\bm{u})\odot
+\sigma\left(\bm{W}_{2}\operatorname{SiLU}\left(\bm{W}_{1}
+\operatorname{RMSNorm}(\bm{u})\right)\right),
+\end{equation}$$ where $\bm{W}_1$ and $\bm{W}_2$ form a low-rank bottleneck. The read the ablation arrives at, elementwise and data-dependent with a sigmoid gate, is exactly Eq. (29) applied to the widened stream. We therefore merge the two into a single operator and call the result Gated Residual (GR).
 
-$$
-\pmb {H} _ {\mathrm{combine}} = \pmb {H} _ {\mathrm{combine}} ^ {\mathrm{s}} + \pmb {\lambda} _ {c} \odot \phi (\overline {{\pmb {R}}} \pmb {W} _ {c}),\tag{27}
-$$
+GR first normalizes each branch independently, $$\begin{equation}
+\widehat{\bm{R}}_i = \operatorname{RMSNorm}\left(\bm{R}_i;\bm{\gamma}_i\right),
+\qquad i=1,\dots,n_r,
+\end{equation}$$ each with its own gain $\bm{\gamma}_i\in\mathbb{R}^{d}$. It then predicts elementwise gating scores per branch and channel from all branches, and averages the gated branches into the block input: $$\begin{align}
+\bm{G} &= \operatorname{unvec}\,\sigma\left(\bm{W}_{u}
+\operatorname{SiLU}\left(
+   \tfrac{1}{n_r}\bm{W}_{d}\operatorname{vec}(\widehat{\bm{R}})\right)\right)
+   \in\mathbb{R}^{n_r\times d},
+   \\
+\bm{x} &= \frac{1}{n_r}\sum_{i=1}^{n_r}\bm{G}_i\odot\widehat{\bm{R}}_i ,
+\end{align}$$ where $\operatorname{vec}$ stacks the branches into one vector of length $n_r d$ and $\operatorname{unvec}$ is its inverse, with $\bm{W}_{d}\in\mathbb{R}^{r\times n_r d}$ and $\bm{W}_{u}\in\mathbb{R}^{n_r d\times r}$ for a bottleneck rank $r = d / 8$. The block output $\bm{y}=\mathcal{F}(\bm{x})$ is written to every branch through one data-dependent scalar per branch: $$\begin{align}
+\bm{s} &= 2\,\sigma\left(\tfrac{1}{n_r}\bm{W}_{w}
+\operatorname{vec}(\widehat{\bm{R}})\right)
+   \in\mathbb{R}^{n_r},
+   \\
+\bm{R}'_i &= \bm{R}_i + s_i\,\bm{y} ,
+\end{align}$$ with $\bm{W}_{w}\in\mathbb{R}^{n_r\times n_r d}$. Eq. (31) and Eq. (33) are the read and write operators of Eq. (26) and Eq. (27) with $\phi=\sigma$, an elementwise $\bm{H}_{\mathrm{mix}}$, a per-branch scalar $\bm{H}_{\mathrm{combine}}$, and $\overline{\bm{R}}$ the group-RMSNorm of all branches. The static term $\bm{H}^{\mathrm{s}}_{\star}$ brings no improvement for GR. With the current configuration, no special initialization of the learnable weights is needed, and the static term contributes negligibly; standard random initialization, as used in the backbone, suffices. We use $n_r=4$ branches, with a separate GR module for the attention block and the MLP block of every layer.
 
-$$
-\boldsymbol {H} _ {\mathrm{res}} = \boldsymbol {H} _ {\mathrm{res}} ^ {\mathrm{s}} + \boldsymbol {\lambda} _ {r} \odot \phi (\overline {{\boldsymbol {R}}} \boldsymbol {W} _ {r}),\tag{28}
-$$
+In Tab. 5, GR and mHC (dynamic) differ mainly in the elementwise $\bm{H}_{\mathrm{mix}}$ and the removal of $\bm{H}_{\mathrm{res}}$; at this scale the two perform comparably. The efficiency advantage of GR is that removing $\bm{H}_{\mathrm{res}}$ eliminates a full read of the residual state per block, reducing memory traffic. The stability advantage is twofold: GatedNorm itself improves training stability (analysed in §3.3), and dropping $\bm{H}_{\mathrm{res}}$, which requires separate constraints, removes a potential source of instability.
 
-where $H_{\star}^{s}$ is a learnable static term, $W_{\star}$ projects the normalized residual, $\phi$ is an activation function, and $\lambda_{\star}$ is a learnable scale, with $\star$ standing for any of the three operators. HC uses $\phi = \tanh$ with $\lambda_{\star}$ initialized to 0.01; mHC (Xie et al., 2025) uses a sigmoid and additionally constrains $H_{res}$ to a manifold of doubly stochastic matrices. Setting the static terms to $e_{\ell mod n_{r}}$, 1 and I with $W_{\star} = 0$ starts the widened network exactly at the pre-norm one; with $\lambda_{\star} = 0$ throughout, the operators stay static and the widened stream costs no extra computation, which recovers the simplified AltUp variant above.
+GR belongs to the same family as HC, mHC and VWN \[56\]; what differs is where the extra expressiveness is spent. HC and mHC keep the read and the write as per-branch scalars and put capacity into $\bm{H}_{\mathrm{res}}$, which mHC further constrains to be doubly stochastic. VWN keeps those scalars as well and instead widens the token embedding, splitting it into many narrow segments; this splitting likewise pursues finer-grained read and write operations. GR spends its expressiveness on the read: the gate is elementwise, and $\bm{H}_{\mathrm{res}}$ is dropped altogether, which the ablation shows costs nothing and which removes a read of the whole residual state per block, the dominant inference cost of a widened stream.
 
-Design Ablation. Starting from the static operators, we kept the added expressiveness only where it paid for itself. Tab. 5 reports the endpoints of that progression, evaluated with the benchmark suite and evaluation pipeline of §2.1.1. Five observations shaped the final design.
+Because the read in Eq. (32) already normalizes and gates, GR also replaces the block’s pre-normalization rather than sitting in front of it: Eq. (24) loses its $\operatorname{Norm}$, and widening adds no normalization layer. And with no mixing operator the branches stay separate, since a branch is only ever written by blocks and read through Eq. (32). This makes the information flow easy to follow, which we use in the analysis in §??.
 
-\- Bounded positive gates. A sigmoid gate is better than tanh in both loss and training stability. This agrees with mHC (Xie et al., 2025) and is consistent with the observation in the GDN and attention components that sigmoid gates outperform SiLU or tanh.
+#### Comparison with Attention Residual.
 
-Table 5: Residual read/write ablation on 25B-A3B MoE models trained on 560B tokens. The benchmarks and the evaluation pipeline are those of §2.1.1. All widened variants use $n_r = 4$ branches; static is the case $\lambda_{\star} = 0$ of Eq. (26)-(28), dynamic its data-dependent counterpart.
+r0.48
 
-<table><tr><td rowspan="2">Residual</td><td rowspan="2">Loss</td><td colspan="3">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td>Multilingual</td><td colspan="2">Code</td><td rowspan="2">Avg.</td></tr><tr><td>MMLU</td><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>MMMLU</td><td>EvalPlus</td><td>MultiPL-E</td></tr><tr><td>Pre-norm</td><td>1.617</td><td>64.29</td><td>38.40</td><td>21.78</td><td>53.92</td><td>77.41</td><td>64.73</td><td>51.26</td><td>49.25</td><td>37.15</td><td>50.91</td></tr><tr><td>mHC (static)</td><td>1.596</td><td>64.62</td><td>43.69</td><td>22.20</td><td>55.08</td><td>78.05</td><td>65.42</td><td>52.78</td><td>49.59</td><td>40.94</td><td>52.49</td></tr><tr><td>mHC (dynamic)</td><td>1.594</td><td>66.11</td><td>45.84</td><td>24.20</td><td>59.54</td><td>78.51</td><td>66.01</td><td>56.61</td><td>52.16</td><td>41.30</td><td>54.47</td></tr><tr><td>GR</td><td>1.590</td><td>66.69</td><td>46.02</td><td>23.80</td><td>61.18</td><td>78.20</td><td>66.54</td><td>56.19</td><td>51.36</td><td>42.00</td><td>54.66</td></tr></table>
-
-\- Data dependence. Making $H_{mix}$ and $H_{combine}$ data-dependent reduces loss by 0.002 over the static variant, whereas the static variant reduced loss by 0.021 over the pre-norm baseline. The benchmark gain reverses this ratio: 1.98 points from static to dynamic against 1.58 from baseline to static (Tab. 5). This is one of several places in this report where loss and downstream accuracy do not move together.
-
-\- Read granularity matters more than write granularity. Refining $H_{mix}$ in Eq. (23) from one scalar per branch to one weight per branch and channel helps. The same refinement of $H_{combine}$ in Eq. (25) gives almost nothing, so the write stays a per-branch scalar.
-
-\- Read all branches. Predicting the operators from all branches is better than using only the last branch or pooling the branches first. Normalizing each branch separately, that is, a group RMSNorm over the widened stream, gives a further gain.
-
-\- $H_{\mathrm{res}}$ adds little. Once the read and the write are expressive enough, adding the $n_r \times n_r$ mixing operator brings no significant improvement.
-
-Widening the stream with static operators is already worth 1.58 points of average accuracy over the pre-norm baseline, and making the read and the write data-dependent adds a further 1.98. The loss gap between mHC static and dynamic is only 0.002, yet the benchmark gap is substantial; this is a case where loss alone would have understated the value of the change, and it reinforced our practice of checking benchmarks alongside loss throughout the design process. We describe the concrete design of GR below.
-
-Gated Residual. In separate work (Qiu et al., 2026), we had found that adding a lightweight elementwise self-gate after RMSNorm, which we call GatedNorm, markedly improves training stability:
-
-$$
-\operatorname{GatedNorm} (\boldsymbol {u}) = \operatorname{RMSNorm} (\boldsymbol {u}) \odot \sigma \left(\boldsymbol {W} _ {2} \operatorname{SiLU} \left(\boldsymbol {W} _ {1} \operatorname{RMSNorm} (\boldsymbol {u})\right)\right),\tag{29}
-$$
-
-where $W_{1}$ and $W_{2}$ form a low-rank bottleneck. The read the ablation arrives at, elementwise and data-dependent with a sigmoid gate, is exactly Eq. (29) applied to the widened stream. We therefore merge the two into a single operator and call the result Gated Residual (GR).
-
-GR first normalizes each branch independently,
-
-$$
-\widehat {\boldsymbol {R}} _ {i} = \mathrm{RMSNorm} \left(\boldsymbol {R} _ {i}; \boldsymbol {\gamma} _ {i}\right), \qquad i = 1, \ldots , n _ {r},\tag{30}
-$$
-
-each with its own gain $\gamma_{i} \in R^{d}$. It then predicts elementwise gating scores per branch and channel from all branches, and averages the gated branches into the block input:
-
-$$
-\boldsymbol {G} = \operatorname{unvec} \sigma \left(\boldsymbol {W} _ {u} \operatorname{SiLU} \left(\frac {1}{n _ {r}} \boldsymbol {W} _ {d} \operatorname{vec} (\widehat {\boldsymbol {R}})\right)\right) \in \mathbb {R} ^ {n _ {r} \times d},\tag{31}
-$$
-
-$$
-\pmb {x} = \frac {1}{n _ {r}} \sum_ {i = 1} ^ {n _ {r}} \pmb {G} _ {i} \odot \widehat {\pmb {R}} _ {i},\tag{32}
-$$
-
-where vec stacks the branches into one vector of length $n_{r}d$ and unvec is its inverse, with $W_{d} \in R^{r \times n_{r}d}$ and $W_{u} \in R^{n_{r}d \times r}$ for a bottleneck rank r = d/8. The block output $\boldsymbol{y} = \mathcal{F}(\boldsymbol{x})$ is written to every branch through one data-dependent scalar per branch:
-
-$$
-\boldsymbol {s} = 2 \sigma \left(\frac {1}{n _ {r}} \boldsymbol {W} _ {w} \operatorname{vec} (\widehat {\boldsymbol {R}})\right) \in \mathbb {R} ^ {n _ {r}},\tag{33}
-$$
-
-$$
-\pmb {R} _ {i} ^ {\prime} = \pmb {R} _ {i} + s _ {i} \pmb {y},\tag{34}
-$$
-
-with $W_{w} \in R^{n_{r} \times n_{r}d}$. Eq. (31) and Eq. (33) are the read and write operators of Eq. (26) and Eq. (27) with $\phi = \sigma$, an elementwise $H_{mix}$, a per-branch scalar $H_{combine}$, and $\overline{R}$ the group-RMSNorm of all branches. The static term $H_{\star}^{s}$ brings no improvement for GR. With the current configuration, no special initialization of the learnable weights is needed, and the static term contributes negligibly; standard random initialization, as used in the backbone, suffices. We use $n_{r} = 4$ branches, with a separate GR module for the attention block and the MLP block of every layer.
-
-In Tab. 5, GR and mHC (dynamic) differ mainly in the elementwise $H_{mix}$ and the removal of $H_{res}$; at this scale the two perform comparably. The efficiency advantage of GR is that removing $H_{res}$ eliminates a full read of the residual state per block, reducing memory traffic. The stability advantage is twofold: GatedNorm itself improves training stability (analysed in §3.3), and dropping $H_{res}$, which requires separate constraints, removes a potential source of instability.
-
-GR belongs to the same family as HC, mHC and VWN (Seed, 2025); what differs is where the extra expressiveness is spent. HC and mHC keep the read and the write as per-branch scalars and put capacity into $H_{res}$, which mHC further constrains to be doubly stochastic. VWN keeps those scalars as well and instead widens the token embedding, splitting it into many narrow segments; this splitting likewise pursues finer-grained read and write operations. GR spends its expressiveness on the read: the gate is elementwise, and $H_{res}$ is dropped altogether, which the ablation shows costs nothing and which removes a read of the whole residual state per block, the dominant inference cost of a widened stream.
-
-Because the read in Eq. (32) already normalizes and gates, GR also replaces the block's pre-normalization rather than sitting in front of it: Eq. (24) loses its Norm, and widening adds no normalization layer. And with no mixing operator the branches stay separate, since a branch is only ever written by blocks and read through Eq. (32). This makes the information flow easy to follow, which we use in the analysis in §2.2.
-
-Comparison with Attention Residual. Attention Residual (AttnRes) (Team et al., 2026) uses a softmax attention over earlier layers' outputs to determine each sublayer's read. Full AttnRes attends over the output of every preceding sublayer. Block AttnRes partitions the L sublayers into blocks of S, sums each block into one representation, and attends over those.
-
-Tab. 6 compares both variants against GR in our setting, a 28-layer model (L = 56 sublayers), each with and without GN. Full AttnRes is the strongest setting of that family and lands level with GR at 1.762, while summarizing blocks costs 0.008 at S = 2 and 0.011 at S = 4. The same ordering holds deeper: at 48
-
-Table 6: Residual designs at 28 layers, with and without GatedNorm (GN). Loss is the final training loss; S is the number of sublayers summed into one Block AttnRes representation. Subscripts give the change from the column on the left.
-
-<table><tr><td>Residual design</td><td>Loss</td><td>Loss + GN</td></tr><tr><td>Pre-norm residual</td><td>1.789</td><td> $1.787_{-0.002}$ </td></tr><tr><td>Block AttnRes,  $S = 4$ </td><td>1.773</td><td> $1.768_{-0.005}$ </td></tr><tr><td>Block AttnRes,  $S = 2$ </td><td>1.770</td><td> $1.766_{-0.004}$ </td></tr><tr><td>Full AttnRes</td><td>1.762</td><td> $\mathbf{1.758}_{-0.004}$ </td></tr><tr><td>GR ( $n_r = 4$ )</td><td>—</td><td>1.762</td></tr></table>
-
-layers, Block AttnRes at S = 4 reaches 1.711 against 1.707 for GR. GN lowers the loss at every setting, by 0.004–0.005 on AttnRes and by 0.002 on the plain pre-norm baseline. The gate helps more when the input a sublayer reads is more complex, which is the same gate GR carries inside its read.
-
-What the Branches Are Used For. The ablation shows that GR improves both loss and benchmarks, but what mechanism produces the gain? As GR has no residual branch mixing, each branch is a plain accumulator of past outputs, and we can decompose exactly what each block reads into contributions from every earlier block. We use this decomposition to compare a GR model against an otherwise identical reference without GR, and find that the extra width is spent on several specific paths: one branch preserves early attention outputs across many layers, while the other three stay local.
-
-The statistic. Branch c before block v holds
-
-$$
-\boldsymbol {R} _ {c} ^ {(v)} = \boldsymbol {R} _ {c} ^ {(0)} + \sum_ {u <   v} s _ {c} ^ {(u)} \boldsymbol {y} ^ {(u)},\tag{35}
-$$
-
-where $\boldsymbol{R}_{c}^{(0)}$ is the initial value of branch c (the token embedding), $\boldsymbol{y}^{(u)}$ is the output of block u, and $s_{c}^{(u)}$ is the scalar write gate of Eq. (33) controlling how much of $\boldsymbol{y}^{(u)}$ enters branch c.
-
-Block $v$ reads this branch through the gated read of Eq. (32): it normalizes the branch, scales it by a learned per-channel gain $\gamma_c$ (from Eq. (30)), gates the result elementwise with $G_c^{(v)}$ (the data-dependent gate of Eq. (31)), and averages over branches. Since normalization divides by $\mathrm{rms}(R_c^{(v)})$, the contribution of block $u$ to block $v$ 's input is
-
-$$
-\boldsymbol {a} _ {u \rightarrow v} = \frac {1}{n _ {r}} \sum_ {c = 1} ^ {n _ {r}} \boldsymbol {G} _ {c} ^ {(v)} \odot \boldsymbol {\gamma} _ {c} \odot \frac {s _ {c} ^ {(u)} \boldsymbol {y} ^ {(u)}}{\operatorname{rms} (\boldsymbol {R} _ {c} ^ {(v)})},\tag{36}
-$$
-
-evaluated at the gate values the forward pass actually took. Each factor has a direct reading: $s_{c}^{(u)} \mathbf{y}^{(u)}$ is what block u deposited on branch c; the division by $\mathrm{rms}(\mathbf{R}_{c}^{(v)})$ accounts for the normalization applied at read time; $\gamma_{c}$ rescales each channel; and $\mathbf{G}_{c}^{(v)}$ decides how much of this branch block v actually uses.
-
-![](images/db0fdd35d3ce8869fc89ec11aaf2c7823e4f2bb801bb84df151cc836e1b637d5.webp)  
-Figure 7: Cross-layer paths added by GR. Each row corresponds to one residual branch; a connection runs from the sublayer that wrote into that branch to a later sublayer that reads it back. Vertical position encodes the number of layers skipped; line width and opacity encode $\Delta_{uv}$ (Eq. (37)), the additional share of the reader's input supplied by this writer compared to a single residual stream. Shaded regions denote softmax-attention layers, every fourth in this hybrid; the rest are GDN, and sublayers are named accordingly (L00.GDN, L03.attn, L00.mlp). Readers are named where they are softmax-attention sublayers, which is where the long-range paths land. One branch carries long-range paths (all connections on $b_{0}$ originate at layer 0 and land past layer 10), while the other three stay local (median skips of 1.2–3.5 layers). The extra width is spent on a small number of specific paths, mostly preserving early GDN output across depth and delivering it to the softmax-attention layers. Thresholds and counts are given in the text.
-
-We report the normalized magnitude of this contribution,
-
-$$
-\pi_ {u v} = \frac {\| \pmb {a} _ {u \to v} \|}{\sum_ {u ^ {\prime} <   v} \| \pmb {a} _ {u ^ {\prime} \to v} \|},\tag{37}
-$$
-
-the fraction of block $v$ 's input that came from block $u$. Because Eq. (36) splits each contribution by branch before summing, we can see which branch carries each path. The decomposition is exact: every reader's shares sum to one to within $3 \times 10^{-8}$.
-
-We compare a 20-layer MoE trained with GR against an otherwise identical reference without GR, same recipe, data, optimizer and training step, probed on the same tokens. We report the difference $\Delta_{uv} = \pi_{uv}^{GR} - \pi_{uv}^{ref}$, since subtracting the reference removes the pattern common to all residual networks, namely that nearby writers dominate.
-
-What the figure shows. Fig. 7 shows the 21 paths (out of 780 ordered pairs) with $\Delta_{uv} \geq 0.05$ over a skip of at least one layer. To calibrate: at layer 15 there are 30 writers, so an equal split gives each about 0.03; a share of 0.13 is four times that.
-
-One branch carries long-range paths while the other three stay local. Which branch it is does not matter, since the branches are exchangeable at initialization, but the pattern is consistent: across five GR checkpoints, each has exactly one such branch, with a typical skip of 10.9 layers against 3.4–3.9 for the rest. Three examples illustrate the pattern; each gives the share under the reference model (a single residual stream without GR) and then under GR.
-
-\- Layer 0 GDN → layer 15 attention: the share rises from 0.020 in the reference to 0.138 in GR. This share holds at 0.072–0.138 across every reader from layer 10 to 19 with no downward trend. This confirms the outsized role of the first layer in preserving information across depth, consistent with prior observations (Elhage et al., 2021; Men et al., 2024).
-
-\- Layer 10 GDN → layer 11 attention: $\Delta_{uv} = 0.117$. The gain is as large as the path above, but over a single layer: GR strengthens short-range connections as well.
-
-\- Layer 0 MLP, on two branches at once: to layer 15 on the long-range branch, where its share rises from 0.008 in the reference no-GR model to 0.058 in GR; and to layer 2 on a local one, where it rises from 0.139 to 0.192. The same output reaches a nearby and a distant reader with different strengths, which a single stream cannot express since it has only one decay rate for every writer.
-
-The typical long-range path in branch 0 follows from Eq. (35): the branch is written most heavily at layer 0 and barely updated thereafter, so that layer-0 information remain accessible to all subsequent layers. Furthermore, the sublayers that read most heavily from the GR branches are predominantly the softmax attention layers, indicating that global attention acts as a critical hub for integrating explicit long-range historical context that the GDN layers compress away.
-
-To see the overall pattern, we group all 780 paths by how many layers they skip and sum $\Delta_{uv}$ within each group, where $\Delta_{uv}$ is the extra share that GR gives to path $(u,v)$ over the reference. The result: adjacent-layer paths (skip 1) collectively gain 0.96 in share; long-range paths (skip >12) collectively gain 0.91; and mid-range paths (skip 2–12) collectively lose 3.21. The weighted-average skip is almost unchanged (3.97 vs 3.91), so the total amount of cross-layer information is similar; what changes is its distribution. GR selects a few paths and amplifies them, at the expense of mid-range ones.
-
-Inference Efficiency. The inference cost of GR is dominated by the memory traffic of the widened residual state. We therefore looked for ways to move fewer bytes.
-
-The first attempt was to sparsify the read. We observed that in trained models, the write at each GR layer is typically dominated by two branches. We therefore tried introducing sparse writes, either from scratch or mid-training, where each block reads only the two branches with the highest gate values instead of all $n_{r}$. Pre-training loss and benchmarks were almost unaffected, but the quality degraded clearly after post-training, so we did not adopt it. More complex variants, such as varying the sparsity level across layers, did not resolve the issue. We note this as a case where pre-training metrics alone would have led to the wrong decision. Recent work xHC (Zhang et al., 2026) explores using a larger $n_{r}$ to make sparse branch updates easier, but given the memory overhead of a larger $n_{r}$, we did not explore this direction further.
-
-The second attempt was to keep the residual state in FP8. The gates in GR, gated attention, and GDN all bound the magnitude of what is written into the stream, so residual values stay in a narrow range and are well matched to a low-precision format. Storing the branches in FP8 halves the bytes moved for the residual state relative to BF16, with almost no loss in quality. Finally, the read of Eq. (30)–(32) and the write of Eq. (33)–(34) are each fused into a single kernel, with the group RMSNorm folded into the read, so the widened stream is traversed once per block in each direction.
-
-### 2.3 N-gram Embedding
-
-Motivation. Embedding-based memory offers a complementary dimension for scaling model capacity (Google DeepMind, 2025; RWKV Community, 2025; Gemma Team, 2026; Liu et al., 2026; Sadhukhan et al., 2026; Tseng & De Sa, 2026). N-gram embeddings further generalize unigram lookup by conditioning memory retrieval on local context rather than token identity alone (Huang et al., 2021; Roy et al., 2022; Huang et al., 2025; Yu et al., 2025; Cheng et al., 2026; Chen et al., 2026). Concretely, short n-grams ending at each token serve as keys into embedding tables, and the retrieved vectors augment the corresponding token representation. N-gram memory scales capacity with negligible additional per-token FLOPs, while deterministic addressing enables host-memory offloading and asynchronous prefetching (Google DeepMind, 2025; Cheng et al., 2026). In this section, we systematically study the key architectural choices for N-gram embedding. We use 300 tokens per active parameter (TPP) throughout experiments.
-
-#### 2.3.1 Placement of the N-gram Embedding Layers
-
-Table 7: Effect of N-gram embedding layer placement. The total number of N-gram embedding parameters is fixed across all settings.
-
-<table><tr><td rowspan="2">Layer Index</td><td rowspan="2">Loss</td><td colspan="3">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td>Multilingual</td><td colspan="2">Code</td><td rowspan="2">Avg.</td></tr><tr><td>MMLU</td><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>MMMLU</td><td>EvalPlus</td><td>MultiPL-E</td></tr><tr><td>w/o N-gram emb.</td><td>1.585</td><td>62.78</td><td>33.43</td><td>20.97</td><td>32.52</td><td>59.21</td><td>53.40</td><td>54.06</td><td>52.13</td><td>45.42</td><td>45.44</td></tr><tr><td>1st</td><td>1.541</td><td>64.19</td><td>35.25</td><td>21.30</td><td>36.20</td><td>65.73</td><td>56.00</td><td>56.16</td><td>50.95</td><td>47.45</td><td>47.30</td></tr><tr><td>2nd</td><td>1.541</td><td>64.71</td><td>35.80</td><td>21.49</td><td>37.32</td><td>64.00</td><td>57.56</td><td>56.64</td><td>53.09</td><td>45.56</td><td>47.94</td></tr><tr><td>3rd</td><td>1.543</td><td>63.20</td><td>34.93</td><td>20.67</td><td>35.74</td><td>63.15</td><td>56.71</td><td>55.02</td><td>50.15</td><td>44.90</td><td>46.76</td></tr><tr><td>4th</td><td>1.544</td><td>63.36</td><td>34.81</td><td>22.33</td><td>36.20</td><td>61.26</td><td>55.32</td><td>55.79</td><td>51.05</td><td>45.60</td><td>46.89</td></tr><tr><td>10th</td><td>1.544</td><td>64.22</td><td>34.99</td><td>20.81</td><td>33.80</td><td>62.17</td><td>55.54</td><td>54.81</td><td>52.69</td><td>43.61</td><td>46.62</td></tr><tr><td>15th</td><td>1.543</td><td>65.07</td><td>34.95</td><td>21.35</td><td>36.12</td><td>63.50</td><td>57.15</td><td>55.98</td><td>52.21</td><td>44.42</td><td>47.37</td></tr><tr><td>25th</td><td>1.541</td><td>64.70</td><td>35.15</td><td>22.13</td><td>36.26</td><td>63.31</td><td>55.73</td><td>55.99</td><td>52.66</td><td>44.33</td><td>47.40</td></tr><tr><td>2nd + 15th</td><td>1.541</td><td>63.82</td><td>35.63</td><td>21.25</td><td>37.48</td><td>63.23</td><td>56.52</td><td>55.68</td><td>50.44</td><td>43.85</td><td>47.01</td></tr><tr><td>2nd + 25th</td><td>1.540</td><td>64.94</td><td>35.40</td><td>21.80</td><td>37.40</td><td>64.33</td><td>57.79</td><td>56.45</td><td>51.69</td><td>44.73</td><td>47.75</td></tr></table>
-
-We ablate the placement and number of N-gram embedding layers under a fixed parameter budget. Single-layer variants span shallow (Layers 1-4), intermediate (Layers 10 and 15), and deep (Layer 25) locations. For multi-layer configurations, we combine a shallow layer (Layer 2) with either an intermediate layer (Layer 15) or a deep layer (Layer 25). The results are shown in Table 7.
-
-No single depth regime consistently dominates. The first two layers perform strongly, while intermediate and deep placements remain competitive. Distributing the same parameter budget across multiple layers yields no consistent benefit. The marginal loss reduction from combining Layers 2 and 25 does not translate into improved downstream performance. A single N-gram embedding layer is sufficient. Moreover, the relative performance of different placements is similar under full attention and GDN ( $§2.1.1$ ), suggesting that placement choice is largely insensitive to the attention mechanism. We place it at Layer 2, allowing host-memory prefetching to overlap with the computation of the first layer.
-
-#### 2.3.2 N-gram Vocabulary Size
+| Residual design      | Loss  |         Loss + GN         |
+|:---------------------|:-----:|:-------------------------:|
+| Pre-norm residual    | 1.789 |     $1.787_{-0.002}$      |
+| Block AttnRes, $S=4$ | 1.773 |     $1.768_{-0.005}$      |
+| Block AttnRes, $S=2$ | 1.770 |     $1.766_{-0.004}$      |
+| Full AttnRes         | 1.762 | $\mathbf{1.758}_{-0.004}$ |
+| GR ($n_r=4$)         |   —   |           1.762           |
+
+Attention Residual (AttnRes) \[34\] uses a softmax attention over earlier layers’ outputs to determine each sublayer’s read. Full AttnRes attends over the output of every preceding sublayer. Block AttnRes partitions the $L$ sublayers into blocks of $S$, sums each block into one representation, and attends over those.
+
+Tab. 6 compares both variants against GR in our setting, a $28$-layer model ($L=56$ sublayers), each with and without GN. Full AttnRes is the strongest setting of that family and lands level with GR at $1.762$, while summarizing blocks costs $0.008$ at $S=2$ and $0.011$ at $S=4$. The same ordering holds deeper: at $48$ layers, Block AttnRes at $S=4$ reaches $1.711$ against $1.707$ for GR. GN lowers the loss at every setting, by $0.004$–$0.005$ on AttnRes and by $0.002$ on the plain pre-norm baseline. The gate helps more when the input a sublayer reads is more complex, which is the same gate GR carries inside its read.
+
+#### What the Branches Are Used For.
+
+The ablation shows that GR improves both loss and benchmarks, but what mechanism produces the gain? As GR has no residual branch mixing, each branch is a plain accumulator of past outputs, and we can decompose exactly what each block reads into contributions from every earlier block. We use this decomposition to compare a GR model against an otherwise identical reference without GR, and find that the extra width is spent on several specific paths: one branch preserves early attention outputs across many layers, while the other three stay local.
+
+*The statistic.* Branch $c$ before block $v$ holds $$\begin{equation}
+\bm{R}^{(v)}_c = \bm{R}^{(0)}_c + \sum_{u<v} s^{(u)}_c\,\bm{y}^{(u)},
+\end{equation}$$ where $\bm{R}^{(0)}_c$ is the initial value of branch $c$ (the token embedding), $\bm{y}^{(u)}$ is the output of block $u$, and $s^{(u)}_c$ is the scalar write gate of Eq. (33) controlling how much of $\bm{y}^{(u)}$ enters branch $c$.
+
+Block $v$ reads this branch through the gated read of Eq. (32): it normalizes the branch, scales it by a learned per-channel gain $\bm{\gamma}_c$ (from Eq. (30)), gates the result elementwise with $\bm{G}^{(v)}_c$ (the data-dependent gate of Eq. (31)), and averages over branches. Since normalization divides by $\operatorname{rms}(\bm{R}^{(v)}_c)$, the contribution of block $u$ to block $v$’s input is $$\begin{equation}
+\bm{a}_{u\to v}
+= \frac{1}{n_r}\sum_{c=1}^{n_r}
+  \bm{G}^{(v)}_c\odot\bm{\gamma}_c\odot
+  \frac{s^{(u)}_c\,\bm{y}^{(u)}}{\operatorname{rms}\left(\bm{R}^{(v)}_c\right)},
+\end{equation}$$ evaluated at the gate values the forward pass actually took. Each factor has a direct reading: $s^{(u)}_c\,\bm{y}^{(u)}$ is what block $u$ deposited on branch $c$; the division by $\operatorname{rms}(\bm{R}^{(v)}_c)$ accounts for the normalization applied at read time; $\bm{\gamma}_c$ rescales each channel; and $\bm{G}^{(v)}_c$ decides how much of this branch block $v$ actually uses.
+
+![](images/c297342b2a3351aaba6f959eea3e6d411ba465577de22d3da3b0c15f3492782b.webp)
+
+Figure 9: **Cross-layer paths added by GR.** Each row corresponds to one residual branch; a connection runs from the sublayer that wrote into that branch to a later sublayer that reads it back. Vertical position encodes the number of layers skipped; line width and opacity encode <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><annotation encoding="application/x-tex">\Delta_{uv}</annotation></semantics></math> (Eq. (37)), the additional share of the reader’s input supplied by this writer compared to a single residual stream. Shaded regions denote softmax-attention layers, every fourth in this hybrid; the rest are GDN, and sublayers are named accordingly (`L00.GDN`, `L03.attn`, `L00.mlp`). Readers are named where they are softmax-attention sublayers, which is where the long-range paths land. One branch carries long-range paths (all connections on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>0</mn></msub><annotation encoding="application/x-tex">b_0</annotation></semantics></math> originate at layer 0 and land past layer 10), while the other three stay local (median skips of 1.2–3.5 layers). The extra width is spent on a small number of specific paths, mostly preserving early GDN output across depth and delivering it to the softmax-attention layers. Thresholds and counts are given in the text.
+
+We report the normalized magnitude of this contribution, $$\begin{equation}
+\pi_{uv} = \frac{\lVert\bm{a}_{u\to v}\rVert}
+                {\sum_{u'<v}\lVert\bm{a}_{u'\to v}\rVert},
+\end{equation}$$ the fraction of block $v$’s input that came from block $u$. Because Eq. (36) splits each contribution by branch before summing, we can see which branch carries each path. The decomposition is exact: every reader’s shares sum to one to within $3\times10^{-8}$.
+
+We compare a 20-layer MoE trained with GR against an otherwise identical reference without GR, same recipe, data, optimizer and training step, probed on the same tokens. We report the difference $\Delta_{uv}=\pi^{\mathrm{GR}}_{uv}-\pi^{\mathrm{ref}}_{uv}$, since subtracting the reference removes the pattern common to all residual networks, namely that nearby writers dominate.
+
+*What the figure shows.* Fig. 9 shows the $21$ paths (out of $780$ ordered pairs) with $\Delta_{uv}\ge 0.05$ over a skip of at least one layer. To calibrate: at layer $15$ there are $30$ writers, so an equal split gives each about $0.03$; a share of $0.13$ is four times that.
+
+One branch carries long-range paths while the other three stay local. Which branch it is does not matter, since the branches are exchangeable at initialization, but the pattern is consistent: across five GR checkpoints, each has exactly one such branch, with a typical skip of $10.9$ layers against $3.4$–$3.9$ for the rest. Three examples illustrate the pattern; each gives the share under the reference model (a single residual stream without GR) and then under GR.
+
+- Layer $0$ GDN $\to$ layer $15$ attention: the share rises from $0.020$ in the reference to $0.138$ in GR. This share holds at $0.072$–$0.138$ across every reader from layer $10$ to $19$ with no downward trend. This confirms the outsized role of the first layer in preserving information across depth, consistent with prior observations \[14, 40\].
+
+- Layer $10$ GDN $\to$ layer $11$ attention: $\Delta_{uv}=0.117$. The gain is as large as the path above, but over a single layer: GR strengthens short-range connections as well.
+
+- Layer $0$ MLP, on two branches at once: to layer $15$ on the long-range branch, where its share rises from $0.008$ in the reference no-GR model to $0.058$ in GR; and to layer $2$ on a local one, where it rises from $0.139$ to $0.192$. The same output reaches a nearby and a distant reader with different strengths, which a single stream cannot express since it has only one decay rate for every writer.
+
+The typical long-range path in branch 0 follows from Eq. (35): the branch is written most heavily at layer 0 and barely updated thereafter, so that layer-0 information remain accessible to all subsequent layers. Furthermore, the sublayers that read most heavily from the GR branches are predominantly the softmax attention layers, indicating that global attention acts as a critical hub for integrating explicit long-range historical context that the GDN layers compress away.
+
+To see the overall pattern, we group all $780$ paths by how many layers they skip and sum $\Delta_{uv}$ within each group, where $\Delta_{uv}$ is the extra share that GR gives to path $(u,v)$ over the reference. The result: adjacent-layer paths (skip $1$) collectively gain $0.96$ in share; long-range paths (skip $>12$) collectively gain $0.91$; and mid-range paths (skip $2$–$12$) collectively lose $3.21$. The weighted-average skip is almost unchanged ($3.97$ vs $3.91$), so the total amount of cross-layer information is similar; what changes is its distribution. GR selects a few paths and amplifies them, at the expense of mid-range ones.
+
+#### Inference Efficiency.
+
+The inference cost of GR is dominated by the memory traffic of the widened residual state. We therefore looked for ways to move fewer bytes.
+
+The first attempt was to sparsify the read. We observed that in trained models, the write at each GR layer is typically dominated by two branches. We therefore tried introducing sparse writes, either from scratch or mid-training, where each block reads only the two branches with the highest gate values instead of all $n_r$. Pre-training loss and benchmarks were almost unaffected, but the quality degraded clearly after post-training, so we did not adopt it. More complex variants, such as varying the sparsity level across layers, did not resolve the issue. We note *this as a case where pre-training metrics alone would have led to the wrong decision*. Recent work xHC \[82\] explores using a larger $n_r$ to make sparse branch updates easier, but given the memory overhead of a larger $n_r$, we did not explore this direction further.
+
+The second attempt was to keep the residual state in FP8. The gates in GR, gated attention, and GDN all bound the magnitude of what is written into the stream, so residual values stay in a narrow range and are well matched to a low-precision format. Storing the branches in FP8 halves the bytes moved for the residual state relative to BF16, with almost no loss in quality. Finally, the read of Eq. (30)–(32) and the write of Eq. (33)–(34) are each fused into a single kernel, with the group RMSNorm folded into the read, so the widened stream is traversed once per block in each direction.
+
+## 2.3 N-gram Embedding
+
+#### Motivation.
+
+Embedding-based memory offers a complementary dimension for scaling model capacity \[1, 21, 53, 18, 54, 66\]. N-gram embeddings further generalize unigram lookup by conditioning memory retrieval on local context rather than token identity alone \[27, 52, 28, 79, 10, 38, 9\]. Concretely, short n-grams ending at each token serve as keys into embedding tables, and the retrieved vectors augment the corresponding token representation. N-gram memory scales capacity with negligible additional per-token FLOPs, while deterministic addressing enables host-memory offloading and asynchronous prefetching. In this section, we systematically study the key architectural choices for N-gram embedding. We use multi-head hashing for embedding lookup \[52, 28\]. The embeddings are further injected into residual stream through contextual gating mechanism \[10\]. We use 300 tokens per active parameter (TPP) throughout experiments.
+
+### 2.3.1 Placement of the N-gram Embedding Layers
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Knowledge</th>
+<th style="text-align: center;">STEM</th>
+<th style="text-align: center;">Reasoning</th>
+<th style="text-align: center;">Multilingual</th>
+<th style="text-align: center;">Code</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><p><span>3-5</span> (lr)<span>6-7</span> (lr)<span>8-8</span> (lr)<span>9-9</span> (lr)<span>10-11</span></p>
+<p>Layer Index</p></td>
+<td style="text-align: center;">Loss</td>
+<td style="text-align: center;">MMLU</td>
+<td style="text-align: center;">MMLU-Pro</td>
+<td style="text-align: center;">SuperGPQA</td>
+<td style="text-align: center;">MATH</td>
+<td style="text-align: center;">GSM8K</td>
+<td style="text-align: center;">BBH</td>
+<td style="text-align: center;">MMMLU</td>
+<td style="text-align: center;">EvalPlus</td>
+<td style="text-align: center;">MultiPL-E</td>
+<td style="text-align: center;">Avg.</td>
+</tr>
+<tr>
+<td style="text-align: left;">w/o N-gram emb.</td>
+<td style="text-align: center;">1.585</td>
+<td style="text-align: center;">62.78</td>
+<td style="text-align: center;">33.43</td>
+<td style="text-align: center;">20.97</td>
+<td style="text-align: center;">32.52</td>
+<td style="text-align: center;">59.21</td>
+<td style="text-align: center;">53.40</td>
+<td style="text-align: center;">54.06</td>
+<td style="text-align: center;">52.13</td>
+<td style="text-align: center;">45.42</td>
+<td style="text-align: center;">45.44</td>
+</tr>
+<tr>
+<td style="text-align: left;">1st</td>
+<td style="text-align: center;">1.541</td>
+<td style="text-align: center;">64.19</td>
+<td style="text-align: center;">35.25</td>
+<td style="text-align: center;">21.30</td>
+<td style="text-align: center;">36.20</td>
+<td style="text-align: center;"><strong><span>65.73</span></strong></td>
+<td style="text-align: center;">56.00</td>
+<td style="text-align: center;">56.16</td>
+<td style="text-align: center;">50.95</td>
+<td style="text-align: center;"><strong><span>47.45</span></strong></td>
+<td style="text-align: center;">47.30</td>
+</tr>
+<tr>
+<td style="text-align: left;">2nd</td>
+<td style="text-align: center;">1.541</td>
+<td style="text-align: center;">64.71</td>
+<td style="text-align: center;"><strong><span>35.80</span></strong></td>
+<td style="text-align: center;">21.49</td>
+<td style="text-align: center;">37.32</td>
+<td style="text-align: center;">64.00</td>
+<td style="text-align: center;">57.56</td>
+<td style="text-align: center;"><strong><span>56.64</span></strong></td>
+<td style="text-align: center;"><strong><span>53.09</span></strong></td>
+<td style="text-align: center;">45.56</td>
+<td style="text-align: center;">47.94</td>
+</tr>
+<tr>
+<td style="text-align: left;">3rd</td>
+<td style="text-align: center;">1.543</td>
+<td style="text-align: center;">63.20</td>
+<td style="text-align: center;">34.93</td>
+<td style="text-align: center;">20.67</td>
+<td style="text-align: center;">35.74</td>
+<td style="text-align: center;">63.15</td>
+<td style="text-align: center;">56.71</td>
+<td style="text-align: center;">55.02</td>
+<td style="text-align: center;">50.15</td>
+<td style="text-align: center;">44.90</td>
+<td style="text-align: center;">46.76</td>
+</tr>
+<tr>
+<td style="text-align: left;">4th</td>
+<td style="text-align: center;">1.544</td>
+<td style="text-align: center;">63.36</td>
+<td style="text-align: center;">34.81</td>
+<td style="text-align: center;"><strong><span>22.33</span></strong></td>
+<td style="text-align: center;">36.20</td>
+<td style="text-align: center;">61.26</td>
+<td style="text-align: center;">55.32</td>
+<td style="text-align: center;">55.79</td>
+<td style="text-align: center;">51.05</td>
+<td style="text-align: center;">45.60</td>
+<td style="text-align: center;">46.89</td>
+</tr>
+<tr>
+<td style="text-align: left;">10th</td>
+<td style="text-align: center;">1.544</td>
+<td style="text-align: center;">64.22</td>
+<td style="text-align: center;">34.99</td>
+<td style="text-align: center;">20.81</td>
+<td style="text-align: center;">33.80</td>
+<td style="text-align: center;">62.17</td>
+<td style="text-align: center;">55.54</td>
+<td style="text-align: center;">54.81</td>
+<td style="text-align: center;">52.69</td>
+<td style="text-align: center;">43.61</td>
+<td style="text-align: center;">46.62</td>
+</tr>
+<tr>
+<td style="text-align: left;">15th</td>
+<td style="text-align: center;">1.543</td>
+<td style="text-align: center;"><strong><span>65.07</span></strong></td>
+<td style="text-align: center;">34.95</td>
+<td style="text-align: center;">21.35</td>
+<td style="text-align: center;">36.12</td>
+<td style="text-align: center;">63.50</td>
+<td style="text-align: center;">57.15</td>
+<td style="text-align: center;">55.98</td>
+<td style="text-align: center;">52.21</td>
+<td style="text-align: center;">44.42</td>
+<td style="text-align: center;">47.37</td>
+</tr>
+<tr>
+<td style="text-align: left;">25th</td>
+<td style="text-align: center;">1.541</td>
+<td style="text-align: center;">64.70</td>
+<td style="text-align: center;">35.15</td>
+<td style="text-align: center;">22.13</td>
+<td style="text-align: center;">36.26</td>
+<td style="text-align: center;">63.31</td>
+<td style="text-align: center;">55.73</td>
+<td style="text-align: center;">55.99</td>
+<td style="text-align: center;">52.66</td>
+<td style="text-align: center;">44.33</td>
+<td style="text-align: center;">47.40</td>
+</tr>
+<tr>
+<td style="text-align: left;">2nd + 15th</td>
+<td style="text-align: center;">1.541</td>
+<td style="text-align: center;">63.82</td>
+<td style="text-align: center;">35.63</td>
+<td style="text-align: center;">21.25</td>
+<td style="text-align: center;"><strong><span>37.48</span></strong></td>
+<td style="text-align: center;">63.23</td>
+<td style="text-align: center;">56.52</td>
+<td style="text-align: center;">55.68</td>
+<td style="text-align: center;">50.44</td>
+<td style="text-align: center;">43.85</td>
+<td style="text-align: center;">47.01</td>
+</tr>
+<tr>
+<td style="text-align: left;">2nd + 25th</td>
+<td style="text-align: center;"><strong><span>1.540</span></strong></td>
+<td style="text-align: center;">64.94</td>
+<td style="text-align: center;">35.40</td>
+<td style="text-align: center;">21.80</td>
+<td style="text-align: center;">37.40</td>
+<td style="text-align: center;">64.33</td>
+<td style="text-align: center;"><strong><span>57.79</span></strong></td>
+<td style="text-align: center;">56.45</td>
+<td style="text-align: center;">51.69</td>
+<td style="text-align: center;">44.73</td>
+<td style="text-align: center;">47.75</td>
+</tr>
+</tbody>
+</table>
+
+We ablate the placement and number of N-gram embedding layers under a fixed parameter budget. Single-layer variants span shallow (Layers 1-4), intermediate (Layers 10 and 15), and deep (Layer 25) locations. For multi-layer configurations, we combine a shallow layer (Layer 2) with either an intermediate layer (Layer 15) or a deep layer (Layer 25). The results are shown in Table 7.
+
+No single depth regime consistently dominates. The first two layers perform strongly, while intermediate and deep placements remain competitive. Distributing the same parameter budget across multiple layers yields no consistent benefit. The marginal loss reduction from combining Layers 2 and 25 does not translate into improved downstream performance. A single N-gram embedding layer is sufficient. Moreover, the relative performance of different placements is similar under full attention and GDN (§2.1.1), suggesting that placement choice is largely insensitive to the attention mechanism. We place it at Layer 2, *allowing host-memory prefetching to overlap with the computation of the first layer.*
+
+### 2.3.2 N-gram Vocabulary Size
 
 We further explore the effect of scaling the vocabulary size of N-gram embeddings.
 
-Table 8: Effect of N-gram vocabulary scaling under a fixed total model parameter budget. Vocabulary scales are measured relative to the base tokenizer vocabulary size (250K). The number of MoE experts is adjusted to offset the additional N-gram embedding parameters.
+| Vocab. Scale | Loss | Uncheatable | Knowledge | STEM | Reasoning | Chinese | Multilingual |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 4-6 (lr)7-8 (lr)9-9 (lr)10-11 (lr)12-12 (Param. Ratio) |  | PPL | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | C-Eval | CMMLU | MMMLU |
+| None (0%) | 1.202 | 5.55 | **68.25** | 44.38 | 25.22 | 46.02 | **74.79** | **65.71** | 70.78 | 73.01 | **58.32** |
+| 5$\times$ (10%) | 1.200 | **5.54** | 68.15 | 44.49 | 24.25 | 45.64 | 72.86 | 65.39 | 70.93 | **73.44** | 57.49 |
+| 10$\times$ (25%) | **1.197** | 5.55 | 67.71 | **44.66** | **25.64** | **46.56** | 73.65 | 65.54 | 70.71 | 73.31 | 56.22 |
+| 30$\times$ (50%) | 1.201 | 5.59 | 67.75 | 42.61 | 24.18 | 44.62 | 74.45 | 65.55 | **72.49** | 73.28 | 56.66 |
 
-<table><tr><td rowspan="2">Vocab. Scale (Param. Ratio)</td><td rowspan="2">Loss</td><td rowspan="2">Uncheatable PPL</td><td colspan="3">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td colspan="2">Chinese</td><td>Multilingual</td></tr><tr><td>MMLU</td><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>C-Eval</td><td>CMMLU</td><td>MMMLU</td></tr><tr><td>None (0%)</td><td>1.202</td><td>5.55</td><td>68.25</td><td>44.38</td><td>25.22</td><td>46.02</td><td>74.79</td><td>65.71</td><td>70.78</td><td>73.01</td><td>58.32</td></tr><tr><td>5× (10%)</td><td>1.200</td><td>5.54</td><td>68.15</td><td>44.49</td><td>24.25</td><td>45.64</td><td>72.86</td><td>65.39</td><td>70.93</td><td>73.44</td><td>57.49</td></tr><tr><td>10× (25%)</td><td>1.197</td><td>5.55</td><td>67.71</td><td>44.66</td><td>25.64</td><td>46.56</td><td>73.65</td><td>65.54</td><td>70.71</td><td>73.31</td><td>56.22</td></tr><tr><td>30× (50%)</td><td>1.201</td><td>5.59</td><td>67.75</td><td>42.61</td><td>24.18</td><td>44.62</td><td>74.45</td><td>65.55</td><td>72.49</td><td>73.28</td><td>56.66</td></tr></table>
+#### Allocation under Fixed Parameter Budget.
 
-Allocation under Fixed Parameter Budget. Following prior work, we scale the N-gram embedding slots while reducing the number of experts to maintain a fixed total parameter budget. The results are reported in Table 8. The loss varies non-monotonically with vocabulary size and is lowest at $10 \times (25\%)$, consistent with the allocation sweet spots reported in prior work (Liu et al., 2026; Cheng et al., 2026). The same optimum is not evident in other evaluations. The out-of-domain uncheatable PPL changes little across budgets, and downstream benchmarks show no clear improvement over the MoE-only baseline. These results suggest that N-gram embeddings and MoE experts play distinct roles in scaling capacity. We therefore study N-gram vocabulary scaling while holding the MoE parameter budget fixed.
+Following prior work, we scale the N-gram embedding slots while reducing the number of experts to maintain a fixed total parameter budget. The results are reported in Table 8. The loss varies non-monotonically with vocabulary size and is lowest at $10\times$ ($25\%$), consistent with the allocation sweet spots reported in prior work \[38, 10\]. The same optimum is not evident in other evaluations. The out-of-domain uncheatable PPL changes little across budgets, and downstream benchmarks show no clear improvement over the MoE-only baseline. These results suggest that *N-gram embeddings and MoE experts play distinct roles in scaling capacity. We therefore study N-gram vocabulary scaling while holding the MoE parameter budget fixed.*
 
-Table 9: Effect of N-gram vocabulary scaling. Vocabulary scales are measured relative to the base tokenizer vocabulary size (250K). Larger vocabularies increase the total number of parameters.
+#### Scaling with Additional Parameters.
 
-<table><tr><td rowspan="2">Vocab. Scale</td><td rowspan="2">Loss</td><td colspan="3">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td colspan="2">Chinese</td><td>Multilingual</td></tr><tr><td>MMLU</td><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>C-Eval</td><td>CMMLU</td><td>MMMLU</td></tr><tr><td>None</td><td>1.585</td><td>62.78</td><td>33.43</td><td>20.97</td><td>32.52</td><td>59.21</td><td>53.40</td><td>66.91</td><td>68.10</td><td>54.06</td></tr><tr><td>20×</td><td>1.553</td><td>64.14</td><td>34.46</td><td>21.83</td><td>37.38</td><td>65.09</td><td>57.13</td><td>71.75</td><td>72.29</td><td>55.94</td></tr><tr><td>50×</td><td>1.541</td><td>64.71</td><td>35.80</td><td>21.49</td><td>37.32</td><td>64.00</td><td>57.56</td><td>72.12</td><td>72.48</td><td>56.64</td></tr><tr><td>100×</td><td>1.534</td><td>64.70</td><td>35.87</td><td>21.93</td><td>36.98</td><td>63.08</td><td>56.03</td><td>73.75</td><td>72.73</td><td>56.65</td></tr><tr><td>200×</td><td>1.526</td><td>64.85</td><td>35.21</td><td>21.11</td><td>35.34</td><td>62.96</td><td>56.23</td><td>74.94</td><td>73.24</td><td>55.82</td></tr></table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Knowledge</th>
+<th style="text-align: center;">STEM</th>
+<th style="text-align: center;">Reasoning</th>
+<th style="text-align: center;">Chinese</th>
+<th style="text-align: center;">Multilingual</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><p><span>3-5</span> (lr)<span>6-7</span> (lr)<span>8-8</span> (lr)<span>9-10</span> (lr)<span>11-11</span></p>
+<p>Vocab. Scale</p></td>
+<td style="text-align: center;">Loss</td>
+<td style="text-align: center;">MMLU</td>
+<td style="text-align: center;">MMLU-Pro</td>
+<td style="text-align: center;">SuperGPQA</td>
+<td style="text-align: center;">MATH</td>
+<td style="text-align: center;">GSM8K</td>
+<td style="text-align: center;">BBH</td>
+<td style="text-align: center;">C-Eval</td>
+<td style="text-align: center;">CMMLU</td>
+<td style="text-align: center;">MMMLU</td>
+</tr>
+<tr>
+<td style="text-align: left;">None</td>
+<td style="text-align: center;">1.585</td>
+<td style="text-align: center;">62.78</td>
+<td style="text-align: center;">33.43</td>
+<td style="text-align: center;">20.97</td>
+<td style="text-align: center;">32.52</td>
+<td style="text-align: center;">59.21</td>
+<td style="text-align: center;">53.40</td>
+<td style="text-align: center;">66.91</td>
+<td style="text-align: center;">68.10</td>
+<td style="text-align: center;">54.06</td>
+</tr>
+<tr>
+<td style="text-align: left;">20<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td style="text-align: center;">1.553</td>
+<td style="text-align: center;">64.14</td>
+<td style="text-align: center;">34.46</td>
+<td style="text-align: center;">21.83</td>
+<td style="text-align: center;"><strong><span>37.38</span></strong></td>
+<td style="text-align: center;"><strong><span>65.09</span></strong></td>
+<td style="text-align: center;">57.13</td>
+<td style="text-align: center;">71.75</td>
+<td style="text-align: center;">72.29</td>
+<td style="text-align: center;">55.94</td>
+</tr>
+<tr>
+<td style="text-align: left;">50<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td style="text-align: center;">1.541</td>
+<td style="text-align: center;">64.71</td>
+<td style="text-align: center;">35.80</td>
+<td style="text-align: center;">21.49</td>
+<td style="text-align: center;">37.32</td>
+<td style="text-align: center;">64.00</td>
+<td style="text-align: center;"><strong><span>57.56</span></strong></td>
+<td style="text-align: center;">72.12</td>
+<td style="text-align: center;">72.48</td>
+<td style="text-align: center;">56.64</td>
+</tr>
+<tr>
+<td style="text-align: left;">100<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td style="text-align: center;">1.534</td>
+<td style="text-align: center;">64.70</td>
+<td style="text-align: center;"><strong><span>35.87</span></strong></td>
+<td style="text-align: center;"><strong><span>21.93</span></strong></td>
+<td style="text-align: center;">36.98</td>
+<td style="text-align: center;">63.08</td>
+<td style="text-align: center;">56.03</td>
+<td style="text-align: center;">73.75</td>
+<td style="text-align: center;">72.73</td>
+<td style="text-align: center;"><strong><span>56.65</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">200<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td style="text-align: center;"><strong><span>1.526</span></strong></td>
+<td style="text-align: center;"><strong><span>64.85</span></strong></td>
+<td style="text-align: center;">35.21</td>
+<td style="text-align: center;">21.11</td>
+<td style="text-align: center;">35.34</td>
+<td style="text-align: center;">62.96</td>
+<td style="text-align: center;">56.23</td>
+<td style="text-align: center;"><strong><span>74.94</span></strong></td>
+<td style="text-align: center;"><strong><span>73.24</span></strong></td>
+<td style="text-align: center;">55.82</td>
+</tr>
+</tbody>
+</table>
 
-Scaling with Additional Parameters. Because embedding tables are sparsely accessed and deterministically addressed, they can be scaled with negligible additional per-token computation and stored in off-accelerator storage (Google DeepMind, 2025; Cheng et al., 2026). We therefore move beyond the fixed-size setting and scale the N-gram vocabulary from 20V to 200V, where V denotes the base tokenizer vocabulary size of Qwen3.5 (Qwen Team, 2026). The results are shown in Table 9. Loss decreases monotonically as the N-gram vocabulary grows, while downstream performance does not follow the same trend. Vocabulary scaling yields broad gains over the baseline, but performance on some benchmarks saturates or fluctuates as the vocabulary grows. Furthermore, performance on Chinese benchmarks (e.g., C-Eval and CMMLU) improves consistently with N-gram vocabulary size.
+Because embedding tables are sparsely accessed and deterministically addressed, they can be scaled with negligible additional per-token computation and stored in off-accelerator storage \[21, 10\]. We therefore move beyond the fixed-size setting and scale the N-gram vocabulary from $20V$ to $200V$, where $V$ denotes the base tokenizer vocabulary size of Qwen3.5 \[49\]. The results are shown in Table 9. Loss decreases monotonically as the N-gram vocabulary grows, while downstream performance does not follow the same trend. Vocabulary scaling yields broad gains over the baseline, but performance on some benchmarks saturates or fluctuates as the vocabulary grows. Furthermore, performance on Chinese benchmarks (e.g., C-Eval and CMMLU) improves consistently with N-gram vocabulary size.
 
-Beyond vocabulary scaling, we explored a range of strategies for improving parameter efficiency of N-gram embeddings, including but not limited to token normalization for vocabulary compression (Cheng et al., 2026), non-uniform allocation across N-gram orders, and frequency-based partitioning of embedding slots. Despite these efforts, we observed no consistent performance gains in our training recipe.
+Beyond vocabulary scaling, we explored a range of strategies for improving parameter efficiency of N-gram embeddings, including but not limited to token normalization for vocabulary compression \[10\], non-uniform allocation across N-gram orders, and frequency-based partitioning of embedding slots. Despite these efforts, we observed no consistent performance gains in our training recipe.
 
-## 3 Optimization
+# 3 Optimization
 
-### 3.1 Optimizer
+## 3.1 Optimizer
 
-Motivation. The matrix-based optimizer Muon (Jordan et al., 2024) computes the update direction for a matrix parameter by orthogonalizing the momentum using Newton–Schulz (NS) iterations, and has been shown effective at scale (Liu et al., 2025b; Kimi Team, 2025). We use Muon as the main optimizer and find that several design choices influence its practical efficiency and stability, which we describe below.
+#### Motivation.
 
-Orthogonalization. The NS iteration is applied to a Nesterov-accelerated momentum (Jordan et al., 2024) with $\mu = 0.95$, and the orthogonalized result is scaled by $\gamma(A, B) = 0.2\sqrt{\max(A, B)}$ for a parameter of shape $A \times B$, making the RMS of the update independent of the matrix shape (Liu et al., 2025b). For the NS iteration, we adopt the per-step coefficient schedule of the Polar Express method (Amsel et al., 2025), which is minimax-optimal for a given step budget. We set the number of iteration steps to 8, which provides more accurate orthogonalization than fewer steps and reduces both the magnitude and frequency of gradient-norm spikes in our stress test. We set the numerical stability constant in the Frobenius normalization preceding the NS iteration to $10^{-14}$.
+The matrix-based optimizer Muon \[31\] computes the update direction for a matrix parameter by orthogonalizing the momentum using Newton–Schulz (NS) iterations, and has been shown effective at scale \[37, 33\]. We use Muon as the main optimizer and find that several design choices influence its practical efficiency and stability, which we describe below.
 
-Which Parameters Use Muon. We apply Muon to the two-dimensional weights that genuinely act as linear maps: the attention q/k/v and output projections, the GDN (Yang et al., 2024) input and output projections, the fc1/fc2 of both routed and shared experts, and the key/value projection in N-gram embedding layers. The input embeddings and the output head stay on AdamW. For the MoE router, we observe that Muon exacerbates early-training fluctuations and destabilizes the router. Although applying Muon to the router during the mid-to-late training stages does not cause instability, we find no significant performance gains. Therefore, we use AdamW for the router. One possible explanation is that each output dimension of the router corresponds to the score of one expert, and the dimensions are largely independent, leaving no shared linear structure for orthogonalization to exploit. The two low-rank projections of GR ( $\S2.2$ ) likewise perform better with AdamW. We attribute this to their very elongated shape. Finally, the n-gram embedding table runs on Adam with weight decay disabled.
+#### Orthogonalization.
 
-Splitting Fused Parameters. In Megatron-LM (Shoeybi et al., 2019), the attention qkv projection, the SwiGLU (Shazeer, 2020) fc1, and the GDN input projection are each stored as one fused matrix, but semantically they are concatenations of independent linear operators along the output dimension. Orthogonalizing the fused matrix is then wrong in two ways: the iteration mixes singular directions across unrelated sub-blocks, and $\gamma(A,B)$ is computed from the concatenated shape instead of the true operator shape. We therefore split the fused gradient before orthogonalization, run NS on each sub-matrix independently, and gather the results back into the original layout before applying the update. The qkv and GDN input projections are split at per-head granularity, which improves both loss and downstream benchmarks. The fc1 is split into its gate and up halves; the loss is essentially unchanged while benchmarks improve slightly. Splitting also provides a natural granularity for excluding individual sub-matrices from Muon. Specifically, the GDN decay and beta projections produce one scalar per head and are therefore vectors, on which orthogonalization is not meaningful. For the output gates (the attention output gate (Qiu et al., 2025b) and the GDN z projection), our ablations found AdamW on par with or slightly better than Muon.
+The NS iteration is applied to a Nesterov-accelerated momentum \[31\] with $\mu = 0.95$, and the orthogonalized result is scaled by $\gamma(A,B) = 0.2\sqrt{\max(A,B)}$ for a parameter of shape $A\times B$, making the RMS of the update independent of the matrix shape \[37\]. For the NS iteration, we adopt the per-step coefficient schedule of the Polar Express method \[3\], which is minimax-optimal for a given step budget. We set the number of iteration steps to $8$, which provides more accurate orthogonalization than fewer steps and reduces both the magnitude and frequency of gradient-norm spikes in our stress test. We set the numerical stability constant in the Frobenius normalization preceding the NS iteration to $10^{-14}$.
 
-Implementation. The NS iteration introduces two main implementation challenges for Muon: First, the iteration requires a holistic update over each full parameter matrix ( $\approx 4K \max(A, B) \min(A, B)^{2}$ FLOPs for K iteration steps), which clashes with Megatron's sharding in two ways: under TP, no rank owns the full weight matrix; under DP, the cost is cubic in the shorter dimension, so Megatron's equal-element partition leaves severe stragglers. We developed Canzona, which decouples logical optimizer assignment from physical parameter layout (Wang et al., 2026a): an $\alpha$ -balanced static partitioner reassigns whole parameters (no cut inside a tensor) to equalize estimated NS FLOPs across DP ranks, and an asynchronous Micro-Group pipeline reconstructs each Muon-owned matrix via fused All-to-All across TP ranks. Each owner then runs a step mathematically equivalent to single-device Muon, ZeRO-1's bucket geometry is preserved so Megatron's Reduce-Scatter/backward overlap is retained, and the abstraction extends to other matrix-based optimizers. Second, after splitting, one layer contributes on the order of a hundred sub-matrices, and the optimizer step becomes a long sequence of very small kernels bounded by launch overhead rather than arithmetic. We capture the whole step in a CUDA graph to remove this overhead.
+#### Which Parameters Use Muon.
 
-### 3.2 Hyperparameter Scaling
+We apply Muon to the two-dimensional weights that genuinely act as linear maps: the attention q/k/v and output projections, the GDN \[76\] input and output projections, the fc1/fc2 of both routed and shared experts, and the key/value projection in N-gram embedding layers. The input embeddings and the output head stay on AdamW. For the MoE router, we observe that Muon exacerbates early-training fluctuations and destabilizes the router. Although applying Muon to the router during the mid-to-late training stages does not cause instability, we find no significant performance gains. Therefore, we use AdamW for the router. One possible explanation is that each output dimension of the router corresponds to the score of one expert, and the dimensions are largely independent, leaving no shared linear structure for orthogonalization to exploit. The two low-rank projections of GR (§2.2) likewise perform better with AdamW. We attribute this to their very elongated shape. Finally, the $n$-gram embedding table runs on Adam with weight decay disabled.
 
-Motivation. Choosing near-optimal hyperparameters is critical for efficient and stable model training. In previous generations of Qwen models, we fitted scaling laws for key hyperparameters, such as the learning rate ( $\eta$ ) and batch size (B) (Qwen Team, 2024; Yang et al., 2025). The optimal learning rate and batch size depend on the model architecture and the optimizer, so a recipe that was optimal for the previous-generation model may become suboptimal once both change. Under our previous Qwen3.5 hyperparameter recipe (Qwen Team, 2026), we find that the new architecture and optimizer train noticeably more stably than before ( $\S3.3$ ), suggesting room for a more aggressive hyperparameter setting to further improve training performance.
+#### Splitting Fused Parameters.
 
-![](images/13fc83ab891cfcdd73725cc0db3551d012ca4d1374558f483f16fd716fcdad69.webp)  
-(a) Constant batch size.
+In Megatron-LM \[60\], the attention $qkv$ projection, the SwiGLU \[58\] fc1, and the GDN input projection are each stored as one fused matrix, but semantically they are concatenations of independent linear operators along the output dimension. Orthogonalizing the fused matrix is then wrong in two ways: the iteration mixes singular directions across unrelated sub-blocks, and $\gamma(A,B)$ is computed from the concatenated shape instead of the true operator shape. We therefore split the fused gradient before orthogonalization, run NS on each sub-matrix independently, and gather the results back into the original layout before applying the update. The $qkv$ and GDN input projections are split at per-head granularity, which improves both loss and downstream benchmarks. The fc1 is split into its gate and up halves; the loss is essentially unchanged while benchmarks improve slightly. Splitting also provides a natural granularity for excluding individual sub-matrices from Muon. Specifically, the GDN decay and beta projections produce one scalar per head and are therefore vectors, on which orthogonalization is not meaningful. For the output gates (the attention output gate \[46\] and the GDN $z$ projection), our ablations found AdamW on par with or slightly better than Muon.
 
-![](images/7d0d58a73a592ea732924c3b06e9da097adad7931b9ccb6a052869ea31f1e40c.webp)  
-(b) Ramped batch size.  
-Figure 8: Batch size on a 4T-token budget. Training loss against consumed tokens for a 20-layer 10.8B-A0.89B MoE; each inset resolves the last 50B tokens. (a) Moving from the previous recipe ( $B = 12.6\mathrm{M}$ ) to the predicted optimum ( $B = 25.2\mathrm{M}$ ) is worth $7.2 \times 10^{-3}$, while a further step to $B = 37.7\mathrm{M}$ leads to a minor degradation. The loss rises steeply below the prediction and remains nearly flat above it. (b) Reaching $B = 25.2\mathrm{M}$ through a ramp instead performs no better than using this batch size from the start and takes $18.8\%$ more optimizer steps.
+#### Implementation.
+
+The NS iteration introduces two main implementation challenges for Muon: First, the iteration requires a holistic update over each full parameter matrix ($\approx 4K\max(A,B)\min(A,B)^2$ FLOPs for $K$ iteration steps), which clashes with Megatron’s sharding in two ways: under TP, no rank owns the full weight matrix; under DP, the cost is cubic in the shorter dimension, so Megatron’s equal-element partition leaves severe stragglers. We developed **Canzona**, which decouples logical optimizer assignment from physical parameter layout \[69\]: an $\alpha$-balanced static partitioner reassigns whole parameters (no cut inside a tensor) to equalize estimated NS FLOPs across DP ranks, and an asynchronous Micro-Group pipeline reconstructs each Muon-owned matrix via fused All-to-All across TP ranks. Each owner then runs a step mathematically equivalent to single-device Muon, ZeRO-1’s bucket geometry is preserved so Megatron’s Reduce-Scatter/backward overlap is retained, and the abstraction extends to other matrix-based optimizers. Second, after splitting, one layer contributes on the order of a hundred sub-matrices, and the optimizer step becomes a long sequence of very small kernels bounded by launch overhead rather than arithmetic. We capture the whole step in a CUDA graph to remove this overhead.
+
+## 3.2 Hyperparameter Scaling
+
+#### Motivation.
+
+Choosing near-optimal hyperparameters is critical for efficient and stable model training. In previous generations of Qwen models, we fitted scaling laws for key hyperparameters, such as the learning rate ($\eta$) and batch size ($B$) \[48, 77\]. The optimal learning rate and batch size depend on the model architecture and the optimizer, so a recipe that was optimal for the previous-generation model may become suboptimal once both change. Under our previous Qwen3.5 hyperparameter recipe \[49\], we find that the new architecture and optimizer train noticeably more stably than before (§3.3), suggesting room for a more aggressive hyperparameter setting to further improve training performance.
 
 Therefore, we develop an updated hyperparameter scaling law. The architecture and optimizer changes shift the predicted near-optimal hyperparameters toward substantially larger batch sizes and learning rates, with a slower decay in the learning rate as model size increases.
 
 A scaling law fitted at small scales is only useful if it extrapolates reliably. We validated the learning-rate and batch-size predictions separately, evaluating each in a regime designed to make its effect more pronounced: the batch size prediction on a small model trained for many tokens (where an excessively large batch size may lead to suboptimal performance), and the learning rate prediction on a large model trained for a limited token budget (where training instability is the primary risk). The predicted hyperparameters lie in the near-optimal basin and yield clear improvements over the previous Qwen3.5 recipe in both pretraining loss and benchmark performance.
 
-Batch Size at a Large Token Budget. The batch-size prediction is evaluated on a 20-layer 10.8B-A0.89B MoE model trained over 4T tokens. We compare the previous recipe (B = 12.6M), the optimum predicted by the new scaling law (B = 25.2M), and a setting $1.5 \times$ larger (B = 37.7M), with each configuration using the learning rate prescribed by the scaling law for its respective batch size. All runs consume the same token budget, ensuring the comparison is based on equal compute.
+![](images/0b4e7ae51865f031e66e1a96bbb429f5c2b664034cab6f5d2047400e9bd3bb41.webp)
 
-Averaged over the final 20B tokens, the losses are 1.5702 at B = 25.2M, 1.5707 at B = 37.7M, and 1.5774 under the previous recipe (Fig. 8a). The new scaling-law fit therefore improves the loss by $7.2 \times 10^{-3}$ over the previous recipe, while a further $1.5 \times$ increase in batch size incurs a $4.3 \times 10^{-4}$ penalty, which is not significant. The loss increases sharply below the predicted batch size and plateaus above it, indicating that the prediction is close to optimal and large enough to realize performance gains without being excessive.
+Figure 10a: Constant batch size.
 
-Batch-Size Warmup Is No Longer Necessary. Large runs commonly ramp the batch size over early training rather than starting at its final value (Brown et al., 2020; Liu et al., 2024). The rationale is that the critical batch size is small early in training and grows over time (McCandlish et al., 2018; Zhang et al., 2024), making a large batch inefficient at the start. Furthermore, smaller batches paired with a scaled learning rate (Goyal et al., 2017) are generally easier to stabilize during the initial steps.
+![](images/974f155bcbf518ee49a88df9e60dd58a6ebb0d2033433c02b64b98cfb154b427.webp)
 
-However, our previous hyperparameter sweep suggests a different behavior when using the Muon optimizer. We observe that decreasing the batch size below the predicted optimum incurs a more significant performance penalty than increasing it, and that Muon preserves data efficiency at larger batch sizes where AdamW's performance degrades (Jordan et al., 2024; Essential AI, 2025). For sparse MoE models, a larger batch also ensures that every expert receives a sufficient and diverse token signal per step, which plausibly aids expert specialization (Qiu et al., 2025a). Together, these observations led us to hypothesize that batch-size warmup may be unnecessary.
+Figure 11b: Ramped batch size.
 
-We therefore re-tested the batch-size warmup. We increase the batch size from 6.3M in increments of 6.3M, reaching the target of 25.2M at 524B tokens. We evaluated two variants: the first maintains the peak learning rate of the constant-batch optimum, making the ramp its only difference; the second lowers the peak learning rate to account for the smaller batch sizes in the early stages.
+Figure 12: **Batch size on a 4T-token budget.** Training loss against consumed tokens for a 20-layer 10.8B-A0.89B MoE; each inset resolves the last 50B tokens. **(a)** Moving from the previous recipe (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace><mn>12.6</mn></mrow><annotation encoding="application/x-tex">B\,{=}\,12.6</annotation></semantics></math>M) to the predicted optimum (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace><mn>25.2</mn></mrow><annotation encoding="application/x-tex">B\,{=}\,25.2</annotation></semantics></math>M) is worth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.2\times10^{-3}</annotation></semantics></math>, while a further step to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace><mn>37.7</mn></mrow><annotation encoding="application/x-tex">B\,{=}\,37.7</annotation></semantics></math>M leads to a minor degradation. The loss rises steeply below the prediction and remains nearly flat above it. **(b)** Reaching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace><mn>25.2</mn></mrow><annotation encoding="application/x-tex">B\,{=}\,25.2</annotation></semantics></math>M through a ramp instead performs no better than using this batch size from the start and takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">18.8\%</annotation></semantics></math> more optimizer steps.
 
-Neither variant improves performance (Fig. 8b). Both ramps converge within the run-to-run variance but remain slightly worse than the constant-batch baseline, underperforming by $2.5 \times 10^{-4}$ and $3.5 \times 10^{-4}$, respectively. Additionally, the warmup requires $18.8\%$ more optimizer steps for the same token budget, resulting in greater wall-clock time overhead. Training stability is also unaffected: no run in this sweep exhibits a step where the loss exceeds its local median by more than 0.1, and the p99.9 pre-clip gradient norm ranges from 0.088 to 0.190, well below the clipping threshold of 0.5.
+#### Batch Size at a Large Token Budget.
+
+The batch-size prediction is evaluated on a 20-layer 10.8B-A0.89B MoE model trained over $4$T tokens. We compare the previous recipe ($B\,{=}\,12.6$M), the optimum predicted by the new scaling law ($B\,{=}\,25.2$M), and a setting $1.5\times$ larger ($B\,{=}\,37.7$M), with each configuration using the learning rate prescribed by the scaling law for its respective batch size. All runs consume the same token budget, ensuring the comparison is based on equal compute.
+
+Averaged over the final 20B tokens, the losses are $1.5702$ at $B\,{=}\,25.2$M , $1.5707$ at $B\,{=}\,37.7$M, and $1.5774$ under the previous recipe (Fig. 10). The new scaling-law fit therefore improves the loss by $7.2\times10^{-3}$ over the previous recipe, while a further $1.5\times$ increase in batch size incurs a $4.3\times10^{-4}$ penalty, which is not significant. The loss increases sharply below the predicted batch size and plateaus above it, indicating that the prediction is close to optimal and large enough to realize performance gains without being excessive.
+
+#### Batch-Size Warmup Is No Longer Necessary.
+
+Large runs commonly ramp the batch size over early training rather than starting at its final value \[7, 35\]. The rationale is that the critical batch size is small early in training and grows over time \[39, 81\], making a large batch inefficient at the start. Furthermore, smaller batches paired with a scaled learning rate \[22\] are generally easier to stabilize during the initial steps.
+
+However, our previous hyperparameter sweep suggests a different behavior when using the Muon optimizer. We observe that decreasing the batch size below the predicted optimum incurs a more significant performance penalty than increasing it, and that Muon preserves data efficiency at larger batch sizes where AdamW’s performance degrades \[31, 15\]. For sparse MoE models, a larger batch also ensures that every expert receives a sufficient and diverse token signal per step, which plausibly aids expert specialization \[20\]. Together, these observations led us to hypothesize that batch-size warmup may be unnecessary.
+
+We therefore re-tested the batch-size warmup. We increase the batch size from $6.3$M in increments of $6.3$M, reaching the target of $25.2$M at 524B tokens. We evaluated two variants: the first maintains the peak learning rate of the constant-batch optimum, making the ramp its only difference; the second lowers the peak learning rate to account for the smaller batch sizes in the early stages.
+
+Neither variant improves performance (Fig. 11). Both ramps converge within the run-to-run variance but remain slightly worse than the constant-batch baseline, underperforming by $2.5\times10^{-4}$ and $3.5\times10^{-4}$, respectively. Additionally, the warmup requires $18.8\%$ more optimizer steps for the same token budget, resulting in greater wall-clock time overhead. Training stability is also unaffected: no run in this sweep exhibits a step where the loss exceeds its local median by more than $0.1$, and the p99.9 pre-clip gradient norm ranges from $0.088$ to $0.190$, well below the clipping threshold of $0.5$.
 
 The loss trajectory of the warmup runs reveals the underlying mechanism. During the warmup phase, the smaller batch size introduces higher gradient noise under the same learning rate, resulting in a higher loss compared to the constant-batch baseline. Shortly after the batch size reaches its target, the warmup variant may exhibit a transient loss advantage due to the greater number of optimization steps accumulated during the early phase. However, as the learning rate decays and the model approaches convergence, this step-count advantage is neutralized. Ultimately, the constant-batch baseline surpasses the warmup runs, yielding a better final loss. Consequently, we do not employ batch-size warmup in our production runs.
 
-![](images/09983e8726eac22fc4d4ab41d01e42343eaa5c24b4836af9aa73a6abe1ffcc22.webp)  
-(a) Training loss.
+![](images/e8e8dbed9481820baa572883c563549861ffd8ecf4132a00c14be0471a5a10e1.webp)
 
-![](images/0f8ed8475d92902307e1cc7935d242bceb54dee25ce4e58ce67c2e6c78aeda90.webp)  
-(b) Gradient norm.  
-Figure 9: Learning rate at a larger model scale. Five runs of a 48-layer MoE on a 419B-token budget: the predicted optimum ( $B = 8.4M, \eta = 1.76 \times 10^{-3}$ ), $\eta$ divided and multiplied by $\sqrt{2}$, a 25% larger batch with its matched $\eta$, and the previous recipe (dashed). (a) The inset covers the last 10B tokens. The loss differences among the predicted optimum and the three nearby settings are near the noise level, so the predicted optimum sits at the bottom of a flat bowl. (b) Pre-clip gradient norm on a log scale, with individual steps faint behind a moving average, the warmup shaded and the clip threshold dashed. After warmup, the pre-clip gradient norms of all runs near the predicted optimum remain below 50% of the clipping threshold, including the run at $\sqrt{2}$ times the predicted learning rate.
+Figure 13a: Training loss.
 
-Learning Rate at a Larger Model Scale. The learning-rate prediction is tested on a much larger 48 layers 156B-A7B MoE, over a 419B-token budget that is again the same for every run. We evaluate the predicted optimum together with learning rates scaled by $1 / \sqrt{2}$ and $\sqrt{2}$, a $25\%$ larger batch with its matched learning rate, and the previous hyperparameter recipe.
+![](images/c7822f5f1d14af26f3697cf3101d76b52e1d70dbd44250f394ae71ba02886ca9.webp)
 
-The previous recipe ends $7.8 \times 10^{-3}$ above the predicted optimum, while the four settings near the predicted optimum end within $7 \times 10^{-4}$ of each other, near the noise level (Fig. 9a). The optimum therefore sits at the bottom of a bowl that is flat over at least a factor of $\sqrt{2}$ in either direction in learning rate and +25% in batch size; the larger batch is nominally the best of the four, by $3 \times 10^{-4}$.
+Figure 14b: Gradient norm.
 
-Table 10: Downstream accuracy of the five learning-rate runs of Fig. 9a, all at the same 419B-token budget on the 48-layer 156B-A7B MoE. All values are percentages and higher is better; the benchmarks and the evaluation pipeline are those of §2.1.1. Bold denotes the best result in each column.
+Figure 15: **Learning rate at a larger model scale.** Five runs of a 48-layer MoE on a 419B-token budget: the predicted optimum (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace><mn>8.4</mn></mrow><annotation encoding="application/x-tex">B\,{=}\,8.4</annotation></semantics></math>M, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mspace width="0.167em"></mspace><mo>=</mo><mspace width="0.167em"></mspace><mn>1.76</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\eta\,{=}\,1.76\times10^{-3}</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> divided and multiplied by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math>, a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">25\%</annotation></semantics></math> larger batch with its matched <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>, and the previous recipe (dashed). **(a)** The inset covers the last 10B tokens. The loss differences among the predicted optimum and the three nearby settings are near the noise level, so the predicted optimum sits at the bottom of a flat bowl. **(b)** Pre-clip gradient norm on a log scale, with individual steps faint behind a moving average, the warmup shaded and the clip threshold dashed. After warmup, the pre-clip gradient norms of all runs near the predicted optimum remain below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">50\%</annotation></semantics></math> of the clipping threshold, including the run at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math> times the predicted learning rate.
 
-<table><tr><td rowspan="2">Setting</td><td rowspan="2"> $B$ </td><td rowspan="2"> $\eta$ </td><td colspan="3">Knowledge</td><td colspan="2">STEM</td><td>Reasoning</td><td>Multilingual</td><td rowspan="2">Avg.</td></tr><tr><td>MMLU</td><td>MMLU-Pro</td><td>SuperGPQA</td><td>MATH</td><td>GSM8K</td><td>BBH</td><td>MMMLU</td></tr><tr><td>New fit, predicted optimum</td><td>8.4M</td><td> $1.76 \times 10^{-3}$ </td><td>73.84</td><td>48.35</td><td>29.31</td><td>49.98</td><td>80.89</td><td>73.25</td><td>68.23</td><td>60.55</td></tr><tr><td>New fit,  $\eta \div \sqrt{2}$ </td><td>8.4M</td><td> $1.24 \times 10^{-3}$ </td><td>73.59</td><td>47.00</td><td>28.10</td><td>48.92</td><td>77.48</td><td>72.00</td><td>66.88</td><td>59.14</td></tr><tr><td>New fit,  $\eta \times \sqrt{2}$ </td><td>8.4M</td><td> $2.49 \times 10^{-3}$ </td><td>73.84</td><td>46.92</td><td>28.04</td><td>49.58</td><td>80.06</td><td>73.82</td><td>68.46</td><td>60.10</td></tr><tr><td>New fit,  $B \times 1.25$ </td><td>10.5M</td><td> $2.01 \times 10^{-3}$ </td><td>73.73</td><td>48.51</td><td>28.52</td><td>49.32</td><td>80.06</td><td>72.58</td><td>67.72</td><td>60.06</td></tr><tr><td>Qwen3.5 recipe</td><td>4.2M</td><td> $6.8 \times 10^{-4}$ </td><td>71.23</td><td>45.35</td><td>25.67</td><td>45.54</td><td>74.32</td><td>69.54</td><td>63.19</td><td>56.41</td></tr></table>
+#### Learning Rate at a Larger Model Scale.
 
-Downstream benchmark results demonstrate the robust convergence achieved by our new scaling-law fit (Tab. 10). The predicted optimum yields the highest average accuracy, securing the best or tied-best scores across the majority of evaluated tasks, while the previous recipe falls noticeably behind. Crucially, increasing the batch size or learning rate beyond the predicted optimum results in only a marginal, statistically insignificant drop in benchmark performance. This indicates a highly stable optimization landscape where the model's generalization does not sharply degrade with slight hyperparameter deviations. We treat these specific rankings as observational; given the single evaluation per run and the narrow margins among the top settings, these minor variations likely fall within standard evaluation noise.
+The learning-rate prediction is tested on a much larger $48$ layers 156B-A7B MoE, over a $419$B-token budget that is again the same for every run. We evaluate the predicted optimum together with learning rates scaled by $1/\sqrt{2}$ and $\sqrt{2}$, a $25\%$ larger batch with its matched learning rate, and the previous hyperparameter recipe.
 
-Beyond final performance, maintaining training stability is paramount at large model scales. The training dynamics remain exceptionally stable across all configurations. Gradient clipping never engages after the warmup phase in any of the five runs. At the predicted optimum, the maximum pre-clip gradient norm reaches only 28% of the clipping threshold, compared to 51% under the previous recipe, which suffers from noisier gradients due to its smaller batch size (Fig. 9b). Furthermore, the loss curves are remarkably smooth without any loss spike; no run exhibits a single step where the loss exceeds its local median by more than 0.1. Even further increasing the predicted learning rate at this scale remains entirely stable. This confirms that our new scaling law does not dangerously over-extrapolate, providing an efficient, safe and robust hyperparameter recipe for large-scale training.
+The previous recipe ends $7.8\times10^{-3}$ above the predicted optimum, while the four settings near the predicted optimum end within $7\times10^{-4}$ of each other, near the noise level (Fig. 13). The optimum therefore sits at the bottom of a bowl that is flat over at least a factor of $\sqrt{2}$ in either direction in learning rate and $+25\%$ in batch size; the larger batch is nominally the best of the four, by $3\times10^{-4}$.
 
-![](images/992990672bdbf990602d5f110ade8938d334819bfa275cb99ee2f7e1ff72891e.webp)  
-(a) $2 \times$ optimal learning rate.
+|  |  |  | Knowledge | STEM | Reasoning | Multilingual |  |  |  |  |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 4-6 (lr)7-8 (lr)9-9 (lr)10-10 Setting | $B$ | $\eta$ | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | Avg. |
+| New fit, predicted optimum | $8.4$M | $1.76\times10^{-3}$ | **73.84** | 48.35 | **29.31** | **49.98** | **80.89** | 73.25 | 68.23 | **60.55** |
+| New fit, $\eta\div\sqrt{2}$ | $8.4$M | $1.24\times10^{-3}$ | 73.59 | 47.00 | 28.10 | 48.92 | 77.48 | 72.00 | 66.88 | 59.14 |
+| New fit, $\eta\times\sqrt{2}$ | $8.4$M | $2.49\times10^{-3}$ | **73.84** | 46.92 | 28.04 | 49.58 | 80.06 | **73.82** | **68.46** | 60.10 |
+| New fit, $B\times1.25$ | $10.5$M | $2.01\times10^{-3}$ | 73.73 | **48.51** | 28.52 | 49.32 | 80.06 | 72.58 | 67.72 | 60.06 |
+| Qwen3.5 recipe | $4.2$M | $6.8\times10^{-4}$ | 71.23 | 45.35 | 25.67 | 45.54 | 74.32 | 69.54 | 63.19 | 56.41 |
 
-![](images/e12a18f4bd5fdb78f41bca21d91a64b6bca3fc6fc897f7c1e78ad30be6ad5213.webp)  
-(b) $4 \times$ optimal learning rate.  
-Figure 10: Training loss under stress. The 28-layer 25B-A3B MoE at a constant learning rate: the Qwen3.5 structure under AdamW, the same structure under Muon, and Muon with GR. Bold lines are a moving average over the faint per-step trace. GR enables more stable training.
+Downstream benchmark results demonstrate the robust convergence achieved by our new scaling-law fit (Tab. 10). The predicted optimum yields the highest average accuracy, securing the best or tied-best scores across the majority of evaluated tasks, while the previous recipe falls noticeably behind. Crucially, increasing the batch size or learning rate beyond the predicted optimum results in only a marginal, statistically insignificant drop in benchmark performance. This indicates a highly stable optimization landscape where the model’s generalization does not sharply degrade with slight hyperparameter deviations. We treat these specific rankings as observational; given the single evaluation per run and the narrow margins among the top settings, these minor variations likely fall within standard evaluation noise.
 
-### 3.3 Stability Stress Test
+Beyond final performance, maintaining training stability is paramount at large model scales. The training dynamics remain exceptionally stable across all configurations. Gradient clipping never engages after the warmup phase in any of the five runs. At the predicted optimum, the maximum pre-clip gradient norm reaches only $28\%$ of the clipping threshold, compared to $51\%$ under the previous recipe, which suffers from noisier gradients due to its smaller batch size (Fig. 14). Furthermore, the loss curves are remarkably smooth without any loss spike; no run exhibits a single step where the loss exceeds its local median by more than $0.1$. Even further increasing the predicted learning rate at this scale remains entirely stable. This confirms that our new scaling law does not dangerously over-extrapolate, providing an efficient, safe and robust hyperparameter recipe for large-scale training.
 
-Motivation. When a model scales to trillions of parameters and is trained on tens of trillions of tokens, it enters a regime where stability challenges emerge that are entirely absent in smaller-scale experiments (Chowdhery et al., 2023; Zhang et al., 2022; Dehghani et al., 2023; Qwen Team, 2026). For example, long training runs can spend substantially more optimizer steps at peak learning rates, increasing the opportunity for instabilities to emerge. Such instabilities often manifest as loss spikes or divergence that require checkpoint restarts. To iterate efficiently at moderate scale while still surfacing the instabilities that would appear at production scale, we design a set of stress tests that amplify the relevant stress within a smaller budget. This verification becomes essential when the architecture and optimizer change together, as they do in Qwen3.8-Flash-Next: the gated residual, the GDN hybrid, and Muon all alter how updates and activations are scaled, and confirming that these changes remain stable under prolonged training is a prerequisite for reliable scaling.
+![](images/b361ee7179a0c14cf77612615f99d390a1c993a0c6a9e6e842fa31e9df1e4074.webp)
 
-![](images/0111542d742c81234a37b50fb6f5ceac32d2a7887554fe0b011ccd88378f3c0f.webp)  
-(a) Pre-clip gradient norm.
+Figure 16a: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2\times</annotation></semantics></math> optimal learning rate.
 
-![](images/705e0494a53a510870a46b0005a3b206768d534204b29e0390bb2109eae9fdf2.webp)  
-(b) Maximum MLP output.  
-Figure 11: Gradient norm and activations under stress. The same three runs as Fig. 10 (a). The activation in (b) is averaged over layers. Gradient Residual reduces both the frequency and magnitude of gradient-norm spikes, as well as the magnitude of activation outliers (Fig. 11).
+![](images/e83bbdee999881d4a5a7bb5cd2962531518e4f69825c0438c0976bb300eb570f.webp)
 
-Stress Test Design. Following the observation that large-scale instabilities can be reproduced in small models by raising the learning rate (Wortsman et al., 2023), we hold the learning rate constant at a multiple of its optimal value, bypassing the standard decay schedule to simulate the prolonged peak learning rate of a production run. We apply this to a 28-layer MoE at $2\times$ and $4\times$ its optimal learning rate. The evaluation criterion is that the new recipe must be at least as stable as the previous Qwen3.5 structure with AdamW (Qwen Team, 2026), which has already been scaled successfully. All runs share the same batch size and a gradient-norm clipping threshold of 0.5 (Pascanu et al., 2013). We measure three quantities: loss spikes (steps exceeding a 201-step rolling median by more than 0.1), the $p_{99.9}$ of the pre-clip gradient norm and the number of threshold crossings, and the per-block maximum activation.
+Figure 17b: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> optimal learning rate.
 
-Stress Test Results. The stress tests reveal a clear stability margin for the new recipe. At $2\times$ the optimal learning rate, the AdamW baseline begins to spike (4.3 per 10k steps), while both Muon configurations remain highly stable (0.2 per 10k steps). At $4\times$ the optimal learning rate, the differences become categorical (Fig. 10). The AdamW run spikes on 183 per 10k steps and crosses the clipping threshold on 213 of 19,932 steps, engaging the clipper continuously. In contrast, both Muon runs never cross the clipping threshold, and the configuration with the gated residual records zero loss spikes. Under equal stress, the new architecture and optimizer combination is substantially more stable.
+Figure 18: **Training loss under stress.** The 28-layer 25B-A3B MoE at a constant learning rate: the Qwen3.5 structure under AdamW, the same structure under Muon, and Muon with GR. Bold lines are a moving average over the faint per-step trace. GR enables more stable training.
 
-![](images/b3c65af6b442d0f2a99b4b3b57abacaaa40a8a92599c3cfe80b362e830700521.webp)  
-(a) Training loss.
+## 3.3 Stability Stress Test
 
-![](images/34c6a01ad0a0c33602aba6879313b92a45c2fd5f006738a1538b3d6b61572be3.webp)  
-(b) Pre-clip gradient norm.
+#### Motivation.
 
-![](images/5e0424e88130e8070b12bde1be418214c2c45b33eee8ee5a67ef50f7c002ea31.webp)  
-(c) Outliers against learning rate.  
-Figure 12: Isolating the effect of the gate. GatedNorm off and on, with the AdamW optimizer, structure and data order held fixed. (a) and (b) are the pair at $3 \times$ the optimal learning rate; bold lines are a moving average over the faint per-step trace. (c) adds the ungated baseline at $1 \times$ and $2 \times$ the optimal rate.
+When a model scales to trillions of parameters and is trained on tens of trillions of tokens, it enters a regime where stability challenges emerge that are entirely absent in smaller-scale experiments \[11, 80, 13, 49\]. For example, long training runs can spend substantially more optimizer steps at peak learning rates, increasing the opportunity for instabilities to emerge. Such instabilities often manifest as loss spikes or divergence that require checkpoint restarts. To iterate efficiently at moderate scale while still surfacing the instabilities that would appear at production scale, we design a set of stress tests that amplify the relevant stress within a smaller budget. This verification becomes essential when the architecture and optimizer change together, as they do in Qwen3.8-Flash-Next: the gated residual, the GDN hybrid, and Muon all alter how updates and activations are scaled, and confirming that these changes remain stable under prolonged training is a prerequisite for reliable scaling.
 
-Mechanism: The Role of the Gate. Analyzing the gradient norms and activations provides insight into this stability margin. At $2\times$ the optimal learning rate, Muon runs exhibit a higher median gradient norm and larger maximum activations than AdamW, yet they produce far fewer loss spikes. Adding GR reduces both the frequency and magnitude of gradient-norm spikes, as well as the magnitude of activation outliers (Fig. 11).
+#### Stress Test Design.
 
-To isolate the effect of the gate, we evaluate a single-variable pair on the 28-layer model at $3 \times$ its optimal learning rate, keeping the AdmaW optimizer and structure fixed while toggling GatedNorm (Fig. 12). Enabling the gate reduces the spike rate from 32.0 to 3.2 per 10k steps and cuts threshold crossings from 256 to 20. A learning-rate ladder on the ungated baseline shows that activation outliers grow almost proportionally with the learning rate, while the spike rate grows much faster (Fig. 12c (c)). With the gate enabled at the highest learning rate, the outlier level drops below the baseline at the lowest learning rate. This suggests that training at high learning rates requires a rescaling mechanism: without an explicit gate, the network achieves this by growing activation outliers, leaving it fragile; the multiplicative gate supplies the necessary rescaling directly, keeping the training stable (Qiu et al., 2025b; 2026).
+Following the observation that large-scale instabilities can be reproduced in small models by raising the learning rate \[71\], we hold the learning rate constant at a multiple of its optimal value, bypassing the standard decay schedule to simulate the prolonged peak learning rate of a production run. We apply this to a 28-layer MoE at $2\times$ and $4\times$ its optimal learning rate. The evaluation criterion is that the new recipe must be at least as stable as the previous Qwen3.5 structure with AdamW \[49\], which has already been scaled successfully. All runs share the same batch size and a gradient-norm clipping threshold of $0.5$ \[45\]. We measure three quantities: loss spikes (steps exceeding a $201$-step rolling median by more than $0.1$), the $p_{99.9}$ of the pre-clip gradient norm and the number of threshold crossings, and the per-block maximum activation.
 
-![](images/55778e701e10bf24bb127d9cff8eeb727e14e563a416c52f48983d3321b38041.webp)
+#### Stress Test Results.
 
-(a) Training loss.  
-![](images/4a9181a24ac4f4e85b3b4acde3a11fff1253e87258e44067ae3204977ecf79bd.webp)  
-(b) Pre-clip gradient norm and sliding window std.
+The stress tests reveal a clear stability margin for the new recipe. At $2\times$ the optimal learning rate, the AdamW baseline begins to spike ($4.3$ per $10$k steps), while both Muon configurations remain highly stable ($0.2$ per $10$k steps). At $4\times$ the optimal learning rate, the differences become categorical (Fig. 18). The AdamW run spikes on $183$ per $10$k steps and crosses the clipping threshold on $213$ of $19{,}932$ steps, engaging the clipper continuously. In contrast, both Muon runs never cross the clipping threshold, and the configuration with the gated residual records zero loss spikes. Under equal stress, the new architecture and optimizer combination is substantially more stable.
 
-![](images/41ba926dfbcedabf69be99ffd9096098299fa4301daaba7a39a374f0ed326c16.webp)  
-(c) Residual maximum over training.
+![](images/640b4c55e0992ab029dec7a95b6a2a6a8c4eab051852561273d9d2f4f6d17cc3.webp)
 
-Figure 13: The early phase of Qwen3.8-Flash-Next, at the shipped learning rate. The first 276B tokens of three runs that share data order, learning-rate schedule, and optimizer: Qwen3.5 with Muon, the same plus the gated residual, and Qwen3.8-Flash-Next. The shaded band corresponds to the learning-rate warmup. The inset in (a) resolves the last 126B tokens of the window; the inset in (b) is the standard deviation of the gradient norm inside a rolling 1000-step window.
+Figure 19a: Pre-clip gradient norm.
 
-Verification at the Production Run. While the stress test amplifies instabilities by leaving the shipped configuration, we also verify that the stability benefits persist under the actual production training configuration. We compare the first 276B tokens of three runs sharing the same data order, learning-rate schedule, and optimizer: the Qwen3.5 structure with Muon, the same structure plus GR, and the full Qwen3.8-Flash-Next recipe with the further refined GR and the n-gram embedding layer.
+![](images/eab904a5e5092cf714bca5ec5982de8e4ac9aefd8ce86567f7d2a7d9c980d7c0.webp)
 
-On loss (Fig. 13a), adding GR lowers the loss at 276B tokens by 0.026, and the full Flash-Next recipe lowers it by a further 0.032, for a total gain of 0.058 over the Muon baseline. This loss improvement translates into significant benchmark gains ( $§4$ ), enabling Qwen3.8-Flash-Next to reach pre-training results comparable to Qwen3.7-Plus at roughly a ninth of the training cost.
+Figure 20b: Maximum MLP output.
 
-On gradient norm (Fig. 13b), Muon on its own has roughly twice the median norm and $4.2 \times$ the $p_{99.9}$ of either gated run (0.097/0.298 vs. 0.053/0.071 and 0.043/0.066), and is the only run to cross the clipping threshold. The gated runs are also steadier, with $4.3-4.7 \times$ lower standard deviation inside a 1000-step window, reproducing the stress-test finding at $8 \times$ the model scale and at the production learning rate. Fusing the residual read and the final normalization before the LM head into one gated read operation further reduces the gradient norm, likely the main contributor to the gap between Flash-Next and the Muon + GR configuration. On activations (Fig. 13c), adding GR markedly reduces the residual maximum throughout the network, consistent at every probed depth. This allows stable training without explicit activation control such as qk-clip (Kimi Team, 2025) and SwiGLU-clip (Agarwal et al., 2025).
+Figure 21: **Gradient norm and activations under stress.** The same three runs as Fig. 18 (a). The activation in (b) is averaged over layers. Gradient Residual reduces both the frequency and magnitude of gradient-norm spikes, as well as the magnitude of activation outliers (Fig. 21).
 
-## 4 Evaluation
+![](images/2ef24ac148f6d97fa0cc8ececba90d97f8e6947deb3c5f09544c7994a767c69d.webp)
+
+Figure 22a: Training loss.
+
+![](images/ae98428e2b5746df742c805b793f7f18adaf774ea67659139d8ee2b04a179cec.webp)
+
+Figure 23b: Pre-clip gradient norm.
+
+![](images/a250120266a48ef1efd4b3d3147adbf87a89a355c578cee36167d3de26878b17.webp)
+
+Figure 24c: Outliers against learning rate.
+
+Figure 25: **Isolating the effect of the gate.** GatedNorm off and on, with the AdamW optimizer, structure and data order held fixed. **(a)** and **(b)** are the pair at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3\times</annotation></semantics></math> the optimal learning rate; bold lines are a moving average over the faint per-step trace. **(c)** adds the ungated baseline at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">1\times</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">2\times</annotation></semantics></math> the optimal rate.
+
+#### Mechanism: The Role of the Gate.
+
+Analyzing the gradient norms and activations provides insight into this stability margin. At $2\times$ the optimal learning rate, Muon runs exhibit a higher median gradient norm and larger maximum activations than AdamW, yet they produce far fewer loss spikes. Adding GR reduces both the frequency and magnitude of gradient-norm spikes, as well as the magnitude of activation outliers (Fig. 21).
+
+To isolate the effect of the gate, we evaluate a single-variable pair on the 28-layer model at $3\times$ its optimal learning rate, keeping the AdmaW optimizer and structure fixed while toggling GatedNorm (Fig. 25). Enabling the gate reduces the spike rate from $32.0$ to $3.2$ per $10$k steps and cuts threshold crossings from $256$ to $20$. A learning-rate ladder on the ungated baseline shows that activation outliers grow almost proportionally with the learning rate, while the spike rate grows much faster (Fig. 24 (c)). With the gate enabled at the highest learning rate, the outlier level drops below the baseline at the lowest learning rate. This suggests that training at high learning rates requires a rescaling mechanism: without an explicit gate, the network achieves this by growing activation outliers, leaving it fragile; the multiplicative gate supplies the necessary rescaling directly, keeping the training stable \[46, 47\].
+
+![](images/cb4039438279b0770597aba7636a9b559a14590d1d13dde6f614d1935da22345.webp)
+
+Figure 26a: Training loss.
+
+![](images/d0bd8d5e7f90f9eb5fd568f4fc877581bfe0f1ad7811ebdd01625206d997877b.webp)
+
+Figure 27b: Pre-clip gradient norm and sliding window std.
+
+![](images/c3cd3b8c0533a5eee757e3641b22360bb1790712720b13a26a0d8eb20a6a7182.webp)
+
+Figure 28c: Residual maximum over training.
+
+Figure 29: **The early phase of Qwen3.8-Flash-Next, at the shipped learning rate.** The first 276B tokens of three runs that share data order, learning-rate schedule, and optimizer: Qwen3.5 with Muon, the same plus the gated residual, and Qwen3.8-Flash-Next. The shaded band corresponds to the learning-rate warmup. The inset in (a) resolves the last <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>126</mn><annotation encoding="application/x-tex">126</annotation></semantics></math>B tokens of the window; the inset in (b) is the standard deviation of the gradient norm inside a rolling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1000</mn><annotation encoding="application/x-tex">1000</annotation></semantics></math>-step window.
+
+#### Verification at the Production Run.
+
+While the stress test amplifies instabilities by leaving the shipped configuration, we also verify that the stability benefits persist under the actual production training configuration. We compare the first $276$B tokens of three runs sharing the same data order, learning-rate schedule, and optimizer: the Qwen3.5 structure with Muon, the same structure plus GR, and the full Qwen3.8-Flash-Next recipe with the further refined GR and the n-gram embedding layer.
+
+On loss (Fig. 29a), adding GR lowers the loss at $276$B tokens by $0.026$, and the full Flash-Next recipe lowers it by a further $0.032$, for a total gain of $0.058$ over the Muon baseline. This loss improvement translates into significant benchmark gains (§4), enabling Qwen3.8-Flash-Next to reach pre-training results comparable to Qwen3.7-Plus at roughly a ninth of the training cost.
+
+On gradient norm (Fig. 29b), Muon on its own has roughly twice the median norm and $4.2\times$ the $p_{99.9}$ of either gated run ($0.097$/$0.298$ vs. $0.053$/$0.071$ and $0.043$/$0.066$), and is the only run to cross the clipping threshold. The gated runs are also steadier, with $4.3$–$4.7\times$ lower standard deviation inside a $1000$-step window, reproducing the stress-test finding at $8\times$ the model scale and at the production learning rate. Fusing the residual read and the final normalization before the LM head into one gated read operation further reduces the gradient norm, likely the main contributor to the gap between Flash-Next and the Muon + GR configuration. On activations (Fig. 29c), adding GR markedly reduces the residual maximum throughout the network, consistent at every probed depth. This allows stable training without explicit activation control such as qk-clip \[33\] and SwiGLU-clip \[2\].
+
+# 4 Evaluation
 
 We evaluate Qwen3.8-Flash-Next-Base against a set of strong base models across a broad range of capabilities, including general knowledge, reasoning, mathematics, scientific knowledge, coding, and multilingual understanding. The evaluation covers 14 benchmarks:
 
-\- General Tasks: MMLU (Hendrycks et al., 2021a) (5-shot), MMLU-Pro (Wang et al., 2024) (5-shot, CoT), MMLU-Redux (Gema et al., 2024) (5-shot), BBH (Suzgun et al., 2023) (3-shot, CoT), SuperGPQA (Du et al., 2025) (5-shot, CoT).
+- **General Tasks**: MMLU \[41\] (5-shot), MMLU-Pro \[68\] (5-shot, CoT), MMLU-Redux \[42\] (5-shot), BBH \[64\] (3-shot, CoT), SuperGPQA \[63\] (5-shot, CoT).
 
-\- Math & STEM Tasks: GPQA (Rein et al., 2024) (5-shot, CoT), GSM8K (Cobbe et al., 2021) (4-shot, CoT), MATH (Hendrycks et al., 2021b) (4-shot, CoT).
+- **Math & STEM Tasks**: GPQA \[50\] (5-shot, CoT), GSM8K \[12\] (4-shot, CoT), MATH \[24\] (4-shot, CoT).
 
-\- Coding Tasks: EvalPlus (Liu et al., 2023) (0-shot; the average over HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), HumanEval+ and MBPP+), MultiPL-E (Cassano et al., 2023) (0-shot; Python, C++, Java, PHP, TypeScript, C#, Bash, JavaScript), SWEBench-Pretrain, a pre-training variant of SWE-bench (Jimenez et al., 2024).
+- **Coding Tasks**: EvalPlus \[16\] (0-shot; the average over HumanEval \[29\], MBPP \[4\], HumanEval+ and MBPP+), MultiPL-E \[8\] (0-shot; Python, C++, Java, PHP, TypeScript, C#, Bash, JavaScript), SWEBench-Pretrain, a pre-training variant of SWE-bench \[65\][^1].
 
-\- Multilingual Tasks: MGSM (Shi et al., 2022) (8-shot, CoT), MMMLU (OpenAI, 2024) (5-shot), INCLUDE (Romanou et al., 2024) (5-shot).
+- **Multilingual Tasks**: MGSM \[59\] (8-shot, CoT), MMMLU \[43\] (5-shot), INCLUDE \[30\] (5-shot).
 
-Table 11: Comparison among the base models of Qwen3.8-Flash-Next, Qwen3.8-27B and Qwen3.7-Plus. The highest and second-best scores are shown in bold and underlined, respectively.
+|  | **Qwen3.8-Flash-Next-Base** | **Qwen3.8-27B-Base** | **Qwen3.7-Plus-Base** |
+|:---|:--:|:--:|:--:|
+| \# Params | 125B | 27B | 397B |
+| \# Activated Params | 6B | 27B | 17B |
+| \# N-gram Embedding Params | 51B | – | – |
+| *General Tasks* |  |  |  |
+| MMLU | <u>90.36</u> | 87.51 | **90.43** |
+| MMLU-Redux | <u>90.68</u> | 87.26 | **91.47** |
+| MMLU-Pro | **73.23** | 68.60 | <u>70.90</u> |
+| SuperGPQA | **51.36** | 44.86 | <u>48.42</u> |
+| BBH | **90.87** | 89.56 | <u>89.41</u> |
+| *Math & STEM Tasks* |  |  |  |
+| GPQA | <u>51.42</u> | 45.01 | **51.52** |
+| GSM8K | **93.29** | <u>93.18</u> | 92.95 |
+| MATH | <u>72.78</u> | 60.54 | **74.38** |
+| *Coding Tasks* |  |  |  |
+| EvalPlus | **78.76** | 76.05 | <u>78.06</u> |
+| MultiPL-E | <u>79.09</u> | 74.50 | **81.68** |
+| SWEBench-Pretrain | **50.99** | 41.66 | <u>49.24</u> |
+| *Multilingual Tasks* |  |  |  |
+| MGSM | **89.33** | <u>86.37</u> | 85.42 |
+| MMMLU | **84.86** | 79.74 | <u>84.53</u> |
+| INCLUDE | <u>78.40</u> | 74.37 | **78.90** |
 
-<table><tr><td></td><td>Qwen3.8-Flash-Next-Base</td><td>Qwen3.8-27B-Base</td><td>Qwen3.7-Plus-Base</td></tr><tr><td># Params</td><td>125B</td><td>27B</td><td>397B</td></tr><tr><td># Activated Params</td><td>6B</td><td>27B</td><td>17B</td></tr><tr><td># N-gram Embedding Params</td><td>51B</td><td>-</td><td>-</td></tr><tr><td colspan="4">General Tasks</td></tr><tr><td>MMLU</td><td>90.36</td><td>87.51</td><td>90.43</td></tr><tr><td>MMLU-Redux</td><td>90.68</td><td>87.26</td><td>91.47</td></tr><tr><td>MMLU-Pro</td><td>73.23</td><td>68.60</td><td>70.90</td></tr><tr><td>SuperGPQA</td><td>51.36</td><td>44.86</td><td>48.42</td></tr><tr><td>BBH</td><td>90.87</td><td>89.56</td><td>89.41</td></tr><tr><td colspan="4">Math &amp; STEM Tasks</td></tr><tr><td>GPQA</td><td>51.42</td><td>45.01</td><td>51.52</td></tr><tr><td>GSM8K</td><td>93.29</td><td>93.18</td><td>92.95</td></tr><tr><td>MATH</td><td>72.78</td><td>60.54</td><td>74.38</td></tr><tr><td colspan="4">Coding Tasks</td></tr><tr><td>EvalPlus</td><td>78.76</td><td>76.05</td><td>78.06</td></tr><tr><td>MultiPL-E</td><td>79.09</td><td>74.50</td><td>81.68</td></tr><tr><td>SWEBench-Pretrain</td><td>50.99</td><td>41.66</td><td>49.24</td></tr><tr><td colspan="4">Multilingual Tasks</td></tr><tr><td>MGSM</td><td>89.33</td><td>86.37</td><td>85.42</td></tr><tr><td>MMMLU</td><td>84.86</td><td>79.74</td><td>84.53</td></tr><tr><td>INCLUDE</td><td>78.40</td><td>74.37</td><td>78.90</td></tr></table>
+Table 11: Comparison among the base models of Qwen3.8-Flash-Next, Qwen3.8-27B and Qwen3.7-Plus. The highest and second-best scores are shown in **bold** and <u>underlined</u>, respectively.
 
-Tab. 11 compares Qwen3.8-Flash-Next-Base with two strong baselines, Qwen3.8-27B-Base and Qwen3.7-Plus-Base. Qwen3.8-Flash-Next-Base consistently outperforms Qwen3.8-27B-Base across all 14 benchmarks, demonstrating gains across general knowledge, reasoning, mathematics, coding, and multilingual capabilities. More notably, it outperforms the much larger Qwen3.7-Plus-Base on 8 of 14 benchmarks while remaining competitive on the others. These results are achieved with only about 1/3 of the activated parameters and 1/3 of the training tokens, corresponding to roughly 1/9 of the training FLOPs.
+Tab. 11 compares Qwen3.8-Flash-Next-Base with two strong baselines, Qwen3.8-27B-Base and Qwen3.7-Plus-Base. Qwen3.8-Flash-Next-Base consistently outperforms Qwen3.8-27B-Base across all 14 benchmarks, demonstrating gains across general knowledge, reasoning, mathematics, coding, and multilingual capabilities. More notably, it outperforms the much larger Qwen3.7-Plus-Base on 8 of 14 benchmarks while remaining competitive on the others. These results are achieved with only about 1/3 of the activated parameters and 1/3 of the training tokens, corresponding to roughly 1/9 of the training FLOPs.
 
 Beyond training efficiency, the architectural improvements of Qwen3.8-Flash-Next, together with its substantially smaller number of activated parameters, also lead to significantly lower inference cost. Overall, Qwen3.8-Flash-Next-Base delivers a substantially better performance-efficiency trade-off in both training and inference.
 
-## 5 Conclusion
+# 5 Conclusion
 
-We have described the architecture of Qwen3.8-Flash-Next and the ablations that selected it. The resulting model retains the quality of the previous generation's 397B-A17B flagship while activating a third of the parameters, training on a third of the tokens, and consuming roughly a ninth of the FLOPs.
+We have described the architecture of Qwen3.8-Flash-Next and the ablations that selected it. The resulting model retains the quality of the previous generation’s 397B-A17B flagship while activating a third of the parameters, training on a third of the tokens, and consuming roughly a ninth of the FLOPs.
 
-The design reflects a conviction that architecture, efficiency, and optimization form one coupled system. GR supplies a rescaling that markedly improves training stability, and that stability margin shifts the optimal learning rate and batch size upward, improving both throughput and convergence. Phase-by-phase cost accounting directed the sparse-attention design into the indexer and concentrated the gated residual's expressiveness on the read. Removing any axis from the loop would have admitted seemingly harmless shortcuts: sparse writes that degrade after post-training, positional encoding that appears dispensable during pre-training, or a batch-size warmup that costs extra optimizer steps for no gain.
+The design reflects a conviction that architecture, efficiency, and optimization form one coupled system. GR supplies a rescaling that markedly improves training stability, and that stability margin shifts the optimal learning rate and batch size upward, improving both throughput and convergence. Phase-by-phase cost accounting directed the sparse-attention design into the indexer and concentrated the gated residual’s expressiveness on the read. Removing any axis from the loop would have admitted seemingly harmless shortcuts: sparse writes that degrade after post-training, positional encoding that appears dispensable during pre-training, or a batch-size warmup that costs extra optimizer steps for no gain.
 
-Equally important is how these decisions were validated. Every claim was tested at a scale where the full evaluation budget remains tractable, and the settings were designed to surface the failure modes of production training: the stress test holds the learning rate at multiples of its optimal value so that instabilities emerge within a moderate budget, and scaling-law predictions are verified at the regime where each is most sensitive. Where pre-training metrics agreed but late-stage evaluation diverged, the joint protocol caught the discrepancy before it reached production. Looking forward, the tightest bottleneck is evaluation throughput: a cheaper mid-scale probe that reliably predicts post-training ordering would make the design space far more searchable.
+Equally important is how these decisions were validated. Every claim was tested at a scale where the full evaluation budget remains tractable, and the settings were designed to surface the failure modes of production training: the stress test holds the learning rate at multiples of its optimal value so that instabilities emerge within a moderate budget, and scaling-law predictions are verified at the regime where each is most sensitive. Where pre-training metrics agreed but late-stage evaluation diverged, the joint protocol caught the discrepancy before it reached production. Looking forward, the tightest bottleneck is evaluation throughput: *a cheaper mid-scale probe that reliably predicts post-training ordering would make the design space far more searchable.*
 
-## 6 Authors
+# 6 Authors
 
-Core Contributors: Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, Bo Zheng $^{✉}$, Dayiheng Liu $^{✉}$
+**Core Contributors:** Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, Bo Zheng, Dayiheng Liu
 
-Contributors $^{1}$: Bochao Mao, Chengruidong Zhang, Fan Zhou, Hao Luo, Haofeng Huang, Haoran Lian, Haoyan Huang, Hongqing Chen, Jianwei Zhang, Jing Xu, Junjie Wang, Langshi Chen, Liangyu Wang, Linlang Jiang, Man Yuan, Minmin Sun, Peng Jin, Siqi Zhang, Siyu Wang, Xingzhang Ren, Yakai Wang, Yi Zhang, Yiming Dong, Yizhong Cao, Yubo Ma, Yunfei Mao
+**Contributors[^2]**: Bochao Mao, Chengruidong Zhang, Fan Zhou, Hao Luo, Haofeng Huang, Haoran Lian, Haoyan Huang, Hongqing Chen, Jianwei Zhang, Jing Xu, Junjie Wang, Langshi Chen, Liangyu Wang, Linlang Jiang, Man Yuan, Minmin Sun, Peng Jin, Siqi Zhang, Siyu Wang, Xingzhang Ren, Yakai Wang, Yi Zhang, Yiming Dong, Yizhong Cao, Yubo Ma, Yunfei Mao
 
-$^{✉}$ Corresponding authors.
-$^{1}$ Alphabetical order.
+10
 
-## References
+Keller Jordan and Braden Koszarsky. modded-nanogpt (value embeddings from nanogpt speedrun). github.com/KellerJordan/modded-nanogpt, 2024.
 
-Sandhini Agarwal, Lama Ahmad, Jason Ai, Sam Altman, Andy Applebaum, Edwin Arbus, Rahul K Arora, Yu Bai, Bowen Baker, Haiming Bao, et al. gpt-oss-120b & gpt-oss-20b model card. arXiv preprint arXiv:2508.10925, 2025.
+Sandhini Agarwal, Lama Ahmad, Jason Ai, Sam Altman, Andy Applebaum, Edwin Arbus, Rahul K Arora, Yu Bai, Bowen Baker, Haiming Bao, et al. gpt-oss-120b & gpt-oss-20b model card. , 2025.
 
-Noah Amsel, David Persson, Christopher Musco, and Robert M. Gower. The polar express: Optimal matrix sign methods and their application to the muon algorithm. arXiv preprint arXiv:2505.16932, 2025.
+Noah Amsel, David Persson, Christopher Musco, and Robert M. Gower. The polar express: Optimal matrix sign methods and their application to the muon algorithm. , 2025.
 
-Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, and Charles Sutton. Program synthesis with large language models. arXiv preprint arXiv:2108.07732, 2021.
+Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, and Charles Sutton. Program synthesis with large language models. , 2021.
 
-Yushi Bai, Qian Dong, Ting Jiang, Xin Lv, Zhengxiao Du, Aohan Zeng, Jie Tang, and Juanzi Li. Indexcache: Accelerating sparse attention via cross-layer index reuse. arXiv preprint arXiv:2603.12201, 2026.
+Yushi Bai, Qian Dong, Ting Jiang, Xin Lv, Zhengxiao Du, Aohan Zeng, Jie Tang, and Juanzi Li. Indexcache: Accelerating sparse attention via cross-layer index reuse. , 2026.
 
-Cenk Baykal, Dylan Cutler, Nishanth Dikkala, Nikhil Ghosh, Rina Panigrahy, and Xin Wang. Alternating updates for efficient transformers. arXiv preprint arXiv:2301.13310, 2023.
+Cenk Baykal, Dylan Cutler, Nishanth Dikkala, Nikhil Ghosh, Rina Panigrahy, and Xin Wang. Alternating updates for efficient transformers. , 2023.
 
-Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Language models are few-shot learners. In Advances in Neural Information Processing Systems (NeurIPS), 2020. arXiv:2005.14165.
+Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Language models are few-shot learners. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2020. arXiv:2005.14165.
 
-Federico Cassano, John Gouwar, Daniel Nguyen, Sydney Nguyen, Luna Phipps-Costin, Donald Pinckney, Ming-Ho Yee, Yangtian Zi, Carolyn Jane Anderson, Molly Q Feldman, et al. Multipl-e: A scalable and polyglot approach to benchmarking neural code generation. IEEE Transactions on Software Engineering, 49(7):3675–3691, 2023.
+Federico Cassano, John Gouwar, Daniel Nguyen, Sydney Nguyen, Luna Phipps-Costin, Donald Pinckney, Ming-Ho Yee, Yangtian Zi, Carolyn Jane Anderson, Molly Q Feldman, et al. Multipl-e: A scalable and polyglot approach to benchmarking neural code generation. , 49(7):3675–3691, 2023.
 
-Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code. arXiv preprint arXiv:2107.03374, 2021.
+Yilong Chen, Yanxi Xie, Zitian Gao, Xin He, Yihao Xiao, Jason Klein Liu, Haoming Luo, Yifan Luo, Zhengmao Ye, Tingwen Liu, Xin Zhao, Ran Tao, and Bryan Dai. Beyond N-gram: Data-aware X-GRAM extraction for efficient embedding parameter scaling. , 2026.
 
-Yilong Chen, Yanxi Xie, Zitian Gao, Xin He, Yihao Xiao, Jason Klein Liu, Haoming Luo, Yifan Luo, Zhengmao Ye, Tingwen Liu, Xin Zhao, Ran Tao, and Bryan Dai. Beyond N-gram: Data-aware X-GRAM extraction for efficient embedding parameter scaling. arXiv preprint arXiv:2604.21724, 2026.
+Xin Cheng, Wangding Zeng, Damai Dai, Qinyu Chen, Bingxuan Wang, Zhenda Xie, Kezhao Huang, Xingkai Yu, Zhewen Hao, Han Zhang, Yu-Kun Li, Huishuai Zhang, Dongyan Zhao, and Wenfeng Liang. Conditional memory via scalable lookup: A new axis of sparsity for large language models. In *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2026.
 
-Xin Cheng, Wangding Zeng, Damai Dai, Qinyu Chen, Bingxuan Wang, Zhenda Xie, Kezhao Huang, Xingkai Yu, Zhewen Hao, Han Zhang, Yu-Kun Li, Huishuai Zhang, Dongyan Zhao, and Wenfeng Liang. Conditional memory via scalable lookup: A new axis of sparsity for large language models. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 2026.
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. : Scaling language modeling with pathways. , 24, 2023. arXiv:2204.02311.
 
-Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. PaLM: Scaling language modeling with pathways. Journal of Machine Learning Research, 24, 2023. arXiv:2204.02311.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. Training verifiers to solve math word problems. , 2021.
 
-Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. Training verifiers to solve math word problems. arXiv preprint arXiv:2110.14168, 2021.
+Mostafa Dehghani, Josip Djolonga, Basil Mustafa, Piotr Padlewski, Jonathan Heek, Justin Gilmer, Andreas Steiner, Mathilde Caron, Robert Geirhos, Ibrahim Alabdulmohsin, et al. Scaling vision transformers to 22 billion parameters. In *Proceedings of the 40th International Conference on Machine Learning (ICML)*, 2023. arXiv:2302.05442.
 
-Mostafa Dehghani, Josip Djolonga, Basil Mustafa, Piotr Padlewski, Jonathan Heek, Justin Gilmer, Andreas Steiner, Mathilde Caron, Robert Geirhos, Ibrahim Alabdulmohsin, et al. Scaling vision transformers to 22 billion parameters. In Proceedings of the 40th International Conference on Machine Learning (ICML), 2023. arXiv:2302.05442.
+Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah. A mathematical framework for transformer circuits. , 2021. https://transformer-circuits.pub/2021/framework/index.html.
 
-Xinrun Du, Yifan Yao, Kaijing Ma, Bingli Wang, Tianyu Zheng, King Zhu, Minghao Liu, Yiming Liang, Xiaolong Jin, Zhenlin Wei, et al. SuperGPQA: Scaling LLM evaluation across 285 graduate disciplines. arXiv preprint arXiv:2502.14739, 2025.
+Essential AI. Practical efficiency of Muon for pretraining. , 2025.
 
-Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah. A mathematical framework for transformer circuits. Transformer Circuits Thread, 2021. https://transformercircuits.pub/2021/framework/index.html.
+Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang, and Lingming Zhang. Is your code generated by ChatGPT really correct? rigorous evaluation of large language models for code generation. , 2023.
 
-Essential AI. Practical efficiency of Muon for pretraining. arXiv preprint arXiv:2505.02222, 2025.
+Yizhao Gao, Zhichen Zeng, Dayou Du, Shijie Cao, Peiyuan Zhou, Jiaxing Qi, Junjie Lai, Hayden Kwok-Hay So, Ting Cao, Fan Yang, et al. Seerattention: Learning intrinsic sparse attention in your llms. , 2024.
 
-Yizhao Gao, Zhichen Zeng, Dayou Du, Shijie Cao, Peiyuan Zhou, Jiaxing Qi, Junjie Lai, Hayden Kwok-Hay So, Ting Cao, Fan Yang, et al. Seerattention: Learning intrinsic sparse attention in your llms. arXiv preprint arXiv:2410.13276, 2024.
+Gemma Team. Gemma 4 technical report. , 2026.
 
-Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xiaotang Du, Mohammad Reza Ghasemi Madani, et al. Are we done with MMLU? CoRR, abs/2406.04127, 2024.
+GLM-5-Team. Glm-5: from vibe coding to agentic engineering, 2026.
 
-Gemma Team. Gemma 4 technical report. arXiv preprint arXiv:2607.02770, 2026.
-
-GLM-5-Team. Glm-5: from vibe coding to agentic engineering, 2026. URL https://arxiv.org/abs/2602.15763.
+Zihan Qiu, Zeyu Huang, Bo Zheng, Kaiyue Wen, Zekun Wang, Rui Men, Ivan Titov, Dayiheng Liu, Jingren Zhou, and Junyang Lin. Demons in the detail: On implementing load balancing loss for training specialized mixture-of-expert models, 2025.
 
 Google DeepMind. Gemma 3n model overview, 2025.
 
-Priya Goyal, Piotr Dollár, Ross Girshick, Pieter Noordhuis, Lukasz Wesolowski, Aapo Kyrola, Andrew Tulloch, Yangqing Jia, and Kaiming He. Accurate, large minibatch SGD: Training ImageNet in 1 hour. arXiv preprint arXiv:1706.02677, 2017.
+Priya Goyal, Piotr Dollár, Ross Girshick, Pieter Noordhuis, Lukasz Wesolowski, Aapo Kyrola, Andrew Tulloch, Yangqing Jia, and Kaiming He. Accurate, large minibatch SGD: Training ImageNet in 1 hour. , 2017.
 
-Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016. arXiv:1512.03385.
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2016. arXiv:1512.03385.
 
-Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. In ICLR. OpenReview.net, 2021a.
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the math dataset. , 2021.
 
-Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the math dataset. arXiv preprint arXiv:2103.03874, 2021b.
+Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, and Boris Ginsburg. Ruler: What’s the real context size of your long-context language models? , 2024.
 
-Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, and Boris Ginsburg. Ruler: What's the real context size of your long-context language models? arXiv preprint arXiv:2404.06654, 2024.
+Gao Huang, Zhuang Liu, Laurens van der Maaten, and Kilian Q. Weinberger. Densely connected convolutional networks. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2017. arXiv:1608.06993.
 
-Gao Huang, Zhuang Liu, Laurens van der Maaten, and Kilian Q. Weinberger. Densely connected convolutional networks. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017. arXiv:1608.06993.
+W. Ronny Huang, Tara N. Sainath, Cal Peyser, Shankar Kumar, David Rybach, and Trevor Strohman. Lookup-table recurrent language models for long tail speech recognition. In *Interspeech 2021*, 2021.
 
-Hongzhi Huang, Defa Zhu, Banggu Wu, Yutao Zeng, Ya Wang, Qiyang Min, and Xun Zhou. Over-tokenized transformer: Vocabulary is generally worth scaling. In Proceedings of the 42nd International Conference on Machine Learning, 2025.
+Hongzhi Huang, Defa Zhu, Banggu Wu, Yutao Zeng, Ya Wang, Qiyang Min, and Xun Zhou. Over-tokenized transformer: Vocabulary is generally worth scaling. In *Proceedings of the 42nd International Conference on Machine Learning*, 2025.
 
-W. Ronny Huang, Tara N. Sainath, Cal Peyser, Shankar Kumar, David Rybach, and Trevor Strohman. Lookup-table recurrent language models for long tail speech recognition. In Interspeech 2021, 2021.
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code. , 2021.
 
-Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? In International Conference on Learning Representations (ICLR), 2024. arXiv:2310.06770.
+Angelika Romanou, Negar Foroutan, Anna Sotnikova, Zeming Chen, Sree Harsha Nelaturu, Shivalika Singh, Rishabh Maheshwary, Micol Altintas, Alham Fikri Aji, Fahim Faisal, et al. : Evaluating multilingual language understanding with regional knowledge. , 2024.
 
-Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, and Jeremy Bernstein. Muon: An optimizer for hidden layers in neural networks, December 2024. URL https://kellerjordan.github.io/posts/muon/. Blog post.
+Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, and Jeremy Bernstein. Muon: An optimizer for hidden layers in neural networks, December 2024. Blog post.
 
-Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models. arXiv preprint arXiv:2001.08361, 2020.
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models. , 2020.
 
-Kimi Team. Kimi K2: Open agentic intelligence. arXiv preprint arXiv:2507.20534, 2025.
+Kimi Team. : Open agentic intelligence. , 2025.
 
-Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et al. Deepseek-v3 technical report. arXiv preprint arXiv:2412.19437, 2024.
+Kimi Team, Guangyu Chen, Yu Zhang, Jianlin Su, Weixin Xu, Siyuan Pan, Yaoyu Wang, Yucheng Wang, Guanduo Chen, Bohong Yin, Yutian Chen, Junjie Yan, Ming Wei, Y. Zhang, Fanqing Meng, Chao Hong, Xiaotong Xie, Shaowei Liu, Enzhe Lu, Yunpeng Tai, Yanru Chen, Xin Men, Haiqing Guo, Y. Charles, Haoyu Lu, Lin Sui, Jinguo Zhu, Zaida Zhou, Weiran He, Weixiao Huang, Xinran Xu, Yuzhi Wang, Guokun Lai, Yulun Du, Yuxin Wu, Zhilin Yang, and Xinyu Zhou. Attention residuals, 2026.
 
-Aixin Liu, Aoxue Mei, Bangcai Lin, Bing Xue, Bingxuan Wang, Bingzheng Xu, Bochao Wu, Bowei Zhang, Chaofan Lin, Chen Dong, et al. Deepseek-v3. 2: Pushing the frontier of open large language models. arXiv preprint arXiv:2512.02556, 2025a.
+Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et al. Deepseek-v3 technical report. , 2024.
 
-Hong Liu, Jiaqi Zhang, Chao Wang, Xing Hu, Linkun Lyu, Jiaqi Sun, Xurui Yang, Bo Wang, Fengcun Li, Yulei Qian, Lingtong Si, Yerui Sun, Rumei Li, Peng Pei, Yuchen Xie, and Xunliang Cai. Scaling embeddings outperforms scaling experts in language models. arXiv preprint arXiv:2601.21204, 2026.
+Aixin Liu, Aoxue Mei, Bangcai Lin, Bing Xue, Bingxuan Wang, Bingzheng Xu, Bochao Wu, Bowei Zhang, Chaofan Lin, Chen Dong, et al. Deepseek-v3. 2: Pushing the frontier of open large language models. , 2025.
 
-Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang, and Lingming Zhang. Is your code generated by ChatGPT really correct? rigorous evaluation of large language models for code generation. arXiv preprint arXiv:2305.01210, 2023.
+Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, Yanru Chen, Huabin Zheng, Yibo Liu, Shaowei Liu, Bohong Yin, Weiran He, Han Zhu, Yuzhi Wang, Jianzhou Wang, Mengnan Dong, Zheng Zhang, Yongsheng Kang, Hao Zhang, Xinran Xu, Yutao Zhang, Yuxin Wu, Xinyu Zhou, and Zhilin Yang. Muon is scalable for llm training. , 2025.
 
-Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, Yanru Chen, Huabin Zheng, Yibo Liu, Shaowei Liu, Bohong Yin, Weiran He, Han Zhu, Yuzhi Wang, Jianzhou Wang, Mengnan Dong, Zheng Zhang, Yongsheng Kang, Hao Zhang, Xinran Xu, Yutao Zhang, Yuxin Wu, Xinyu Zhou, and Zhilin Yang. Muon is scalable for llm training. arXiv preprint arXiv:2502.16982, 2025b.
+Hong Liu, Jiaqi Zhang, Chao Wang, Xing Hu, Linkun Lyu, Jiaqi Sun, Xurui Yang, Bo Wang, Fengcun Li, Yulei Qian, Lingtong Si, Yerui Sun, Rumei Li, Peng Pei, Yuchen Xie, and Xunliang Cai. Scaling embeddings outperforms scaling experts in language models. , 2026.
 
-Sam McCandlish, Jared Kaplan, Dario Amodei, and OpenAI Dota Team. An empirical model of large-batch training. arXiv preprint arXiv:1812.06162, 2018.
+Sam McCandlish, Jared Kaplan, Dario Amodei, and OpenAI Dota Team. An empirical model of large-batch training. , 2018.
 
-Xin Men, Mingyu Xu, Qingyu Zhang, Bingning Wang, Hongyu Lin, Yaojie Lu, Xianpei Han, and Weipeng Chen. Shortgpt: Layers in large language models are more redundant than you expect, 2024. URL https://arxiv.org/abs/2403.03853.
+Xin Men, Mingyu Xu, Qingyu Zhang, Bingning Wang, Hongyu Lin, Yaojie Lu, Xianpei Han, and Weipeng Chen. Shortgpt: Layers in large language models are more redundant than you expect, 2024.
+
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. In *ICLR*. OpenReview.net, 2021.
+
+Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xiaotang Du, Mohammad Reza Ghasemi Madani, et al. Are we done with MMLU? , abs/2406.04127, 2024.
 
 OpenAI. Multilingual massive multitask language understanding (mmmlu), 2024. Dataset available at Hugging Face.
 
-OpenAI. OpenAI MRCR: Long context multiple needle in a haystack benchmark. https://huggingface.co/datasets/openai/mrcr, 2025. Dataset, initially released April 12, 2025.
+OpenAI. : Long context multiple needle in a haystack benchmark. <https://huggingface.co/datasets/openai/mrcr>, 2025. Dataset, initially released April 12, 2025.
 
-Razvan Pascanu, Tomas Mikolov, and Yoshua Bengio. On the difficulty of training recurrent neural networks. In Proceedings of the 30th International Conference on Machine Learning (ICML), 2013. arXiv:1211.5063.
+Razvan Pascanu, Tomas Mikolov, and Yoshua Bengio. On the difficulty of training recurrent neural networks. In *Proceedings of the 30th International Conference on Machine Learning (ICML)*, 2013. arXiv:1211.5063.
 
-Zihan Qiu, Zeyu Huang, Bo Zheng, Kaiyue Wen, Zekun Wang, Rui Men, Ivan Titov, Dayiheng Liu, Jingren Zhou, and Junyang Lin. Demons in the detail: On implementing load balancing loss for training specialized mixture-of-expert models, 2025a. URL https://arxiv.org/abs/2501.11873.
+Zihan Qiu, Zekun Wang, Bo Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men, Le Yu, Fei Huang, Suozhi Huang, et al. Gated attention for large language models: Non-linearity, sparsity, and attention-sink-free. , 2025.
 
-Zihan Qiu, Zekun Wang, Bo Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men, Le Yu, Fei Huang, Suozhi Huang, et al. Gated attention for large language models: Non-linearity, sparsity, and attention-sink-free. arXiv preprint arXiv:2505.06708, 2025b.
+Zihan Qiu, Zeyu Huang, Kaiyue Wen, Peng Jin, Bo Zheng, Yuxin Zhou, Haofeng Huang, Zekun Wang, Xiao Li, Huaqing Zhang, Yang Xu, Haoran Lian, Siqi Zhang, Rui Men, Jianwei Zhang, Ivan Titov, Dayiheng Liu, Jingren Zhou, and Junyang Lin. A unified view of attention and residual sinks: Outlier-driven rescaling is essential for transformer training, 2026.
 
-Zihan Qiu, Zeyu Huang, Kaiyue Wen, Peng Jin, Bo Zheng, Yuxin Zhou, Haofeng Huang, Zekun Wang, Xiao Li, Huaqing Zhang, Yang Xu, Haoran Lian, Siqi Zhang, Rui Men, Jianwei Zhang, Ivan Titov, Dayiheng Liu, Jingren Zhou, and Junyang Lin. A unified view of attention and residual sinks: Outlier-driven rescaling is essential for transformer training, 2026. URL https://arxiv.org/abs/2601.22966.
+Qwen Team. Qwen2.5 technical report. , 2024.
 
-Qwen Team. Qwen2.5 technical report. arXiv preprint arXiv:2412.15115, 2024.
+Qwen Team. : Towards native multimodal agents, February 2026.
 
-Qwen Team. Qwen3.5: Towards native multimodal agents, February 2026. URL https://qwen.ai/blog?id=qwen3.5.
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level google-proof q&a benchmark. In *First Conference on Language Modeling*, 2024.
 
-David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level google-proof q&a benchmark. In First Conference on Language Modeling, 2024.
+Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. , 568:127063, 2024.
 
-Angelika Romanou, Negar Foroutan, Anna Sotnikova, Zeming Chen, Sree Harsha Nelaturu, Shivalika Singh, Rishabh Maheshwary, Micol Altintas, Alham Fikri Aji, Fahim Faisal, et al. INCLUDE: Evaluating multilingual language understanding with regional knowledge. arXiv preprint arXiv:2411.19799, 2024.
+Aurko Roy, Rohan Anil, Guangda Lai, Benjamin Lee, Jeffrey Zhao, Shuyuan Zhang, Shibo Wang, Ye Zhang, Shen Wu, Rigel Swavely, Tao Yu, Phuong Dao, Christopher Fifty, Zhifeng Chen, and Yonghui Wu. : Augmenting transformers with latent $n$-grams. , 2022.
 
-Aurko Roy, Rohan Anil, Guangda Lai, Benjamin Lee, Jeffrey Zhao, Shuyuan Zhang, Shibo Wang, Ye Zhang, Shen Wu, Rigel Swavely, Tao Yu, Phuong Dao, Christopher Fifty, Zhifeng Chen, and Yonghui Wu. N-Grammer: Augmenting transformers with latent n-grams. arXiv preprint arXiv:2207.06366, 2022.
+RWKV Community. . <https://wiki.rwkv.com/basic/architecture.html#rwkv-v8-s-deepembed>, 2025. Accessed: 2026-08-20.
 
-RWKV Community. RWKV-V8's DeepEmbed. https://wiki.rwkv.com/basic/architecture.html#rwkv-v8-s-deepembed, 2025. Accessed: 2026-08-20.
+Ranajoy Sadhukhan, Sheng Cao, Harry Dong, Changsheng Zhao, Attiano Purpura-Pontoniere, Yuandong Tian, Zechun Liu, and Beidi Chen. : Scaling transformers with embedding modules. , 2026.
 
-Ranajoy Sadhukhan, Sheng Cao, Harry Dong, Changsheng Zhao, Attiano Purpura-Pontoniere, Yuandong Tian, Zechun Liu, and Beidi Chen. STEM: Scaling transformers with embedding modules. arXiv preprint arXiv:2601.10639, 2026.
+Imanol Schlag, Kazuki Irie, and Jürgen Schmidhuber. Linear transformers are secretly fast weight programmers. In *International conference on machine learning*, pages 9355–9366. PMLR, 2021.
 
-Imanol Schlag, Kazuki Irie, and Jürgen Schmidhuber. Linear transformers are secretly fast weight programmers. In International conference on machine learning, pp. 9355–9366. PMLR, 2021.
+Seed. Virtual width networks. , 2025.
 
-Seed. Virtual width networks. arXiv preprint arXiv:2511.11238, 2025.
+Noam Shazeer. Fast transformer decoding: One write-head is all you need. , 2019.
 
-Noam Shazeer. Fast transformer decoding: One write-head is all you need. arXiv preprint arXiv:1911.02150, 2019.
+Noam Shazeer. Glu variants improve transformer. , 2020.
 
-Noam Shazeer. Glu variants improve transformer. arXiv preprint arXiv:2002.05202, 2020.
+Freda Shi, Mirac Suzgun, Markus Freitag, Xuezhi Wang, Suraj Srivats, Soroush Vosoughi, Hyung Won Chung, Yi Tay, Sebastian Ruder, Denny Zhou, et al. Language models are multilingual chain-of-thought reasoners. , 2022.
 
-Freda Shi, Mirac Suzgun, Markus Freitag, Xuezhi Wang, Suraj Srivats, Soroush Vosoughi, Hyung Won Chung, Yi Tay, Sebastian Ruder, Denny Zhou, et al. Language models are multilingual chain-of-thought reasoners. arXiv preprint arXiv:2210.03057, 2022.
+Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. Megatron-lm: Training multi-billion parameter language models using model parallelism. , 2019.
 
-Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. Megatron-lm: Training multi-billion parameter language models using model parallelism. arXiv preprint arXiv:1909.08053, 2019.
+Rupesh Kumar Srivastava, Klaus Greff, and Jürgen Schmidhuber. Highway networks. , 2015. Presented at the ICML 2015 Deep Learning Workshop.
 
-Rupesh Kumar Srivastava, Klaus Greff, and Jürgen Schmidhuber. Highway networks. arXiv preprint arXiv:1505.00387, 2015. Presented at the ICML 2015 Deep Learning Workshop.
+Yutao Sun, Li Dong, Yi Zhu, Shaohan Huang, Wenhui Wang, Shuming Ma, Quanlu Zhang, Jianyong Wang, and Furu Wei. You only cache once: Decoder-decoder architectures for language models. , 2024.
 
-Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. Neurocomputing, 568:127063, 2024.
+Xinrun Du, Yifan Yao, Kaijing Ma, Bingli Wang, Tianyu Zheng, King Zhu, Minghao Liu, Yiming Liang, Xiaolong Jin, Zhenlin Wei, et al. : Scaling LLM evaluation across 285 graduate disciplines. , 2025.
 
-Yutao Sun, Li Dong, Yi Zhu, Shaohan Huang, Wenhui Wang, Shuming Ma, Quanlu Zhang, Jianyong Wang, and Furu Wei. You only cache once: Decoder-decoder architectures for language models. arXiv preprint arXiv:2405.05254, 2024.
+Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc Le, Ed H Chi, Denny Zhou, et al. Challenging big-bench tasks and whether chain-of-thought can solve them. In *Findings of the Association for Computational Linguistics: ACL 2023*, pages 13003–13051, 2023.
 
-Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc Le, Ed H Chi, Denny Zhou, et al. Challenging big-bench tasks and whether chain-of-thought can solve them. In Findings of the Association for Computational Linguistics: ACL 2023, pp. 13003–13051, 2023.
+Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. : Can language models resolve real-world GitHub issues? In *International Conference on Learning Representations (ICLR)*, 2024. arXiv:2310.06770.
 
-Kimi Team, Guangyu Chen, Yu Zhang, Jianlin Su, Weixin Xu, Siyuan Pan, Yaoyu Wang, Yucheng Wang, Guanduo Chen, Bohong Yin, Yutian Chen, Junjie Yan, Ming Wei, Y. Zhang, Fanqing Meng, Chao Hong, Xiaotong Xie, Shaowei Liu, Enzhe Lu, Yunpeng Tai, Yanru Chen, Xin Men, Haiqing Guo, Y. Charles, Haoyu Lu, Lin Sui, Jinguo Zhu, Zaida Zhou, Weiran He, Weixiao Huang, Xinran Xu, Yuzhi Wang, Guokun Lai, Yulun Du, Yuxin Wu, Zhilin Yang, and Xinyu Zhou. Attention residuals, 2026. URL https://arxiv.org/abs/2603.15031.
+Albert Tseng and Christopher De Sa. : Large lookup layers. In *Forty-third International Conference on Machine Learning*, 2026.
 
-Albert Tseng and Christopher De Sa. $L^{3}$: Large lookup layers. In Forty-third International Conference on Machine Learning, 2026.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. , 30, 2017.
 
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in neural information processing systems, 30, 2017.
+Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. Mmlu-pro: A more robust and challenging multi-task language understanding benchmark. , 37:95266–95290, 2024.
 
-Liangyu Wang, Siqi Zhang, Junjie Wang, Yiming Dong, Bo Zheng, Zihan Qiu, Shengkun Tang, Di Wang, Rui Men, and Dayiheng Liu. Canzona: A unified, asynchronous, and load-balanced framework for distributed matrix-based optimizers, 2026a. URL https://arxiv.org/abs/2602.06079.
+Liangyu Wang, Siqi Zhang, Junjie Wang, Yiming Dong, Bo Zheng, Zihan Qiu, Shengkun Tang, Di Wang, Rui Men, and Dayiheng Liu. Canzona: A unified, asynchronous, and load-balanced framework for distributed matrix-based optimizers, 2026.
 
-Yixuan Wang, Huang He, Siqi Bao, Haifeng Wang, Qingfu Zhu, Wanxiang Che, et al. Proxyattn: Guided sparse attention via representative heads. In International Conference on Learning Representations, volume 2026, pp. 18603–18617, 2026b.
+Yixuan Wang, Huang He, Siqi Bao, Haifeng Wang, Qingfu Zhu, Wanxiang Che, et al. Proxyattn: Guided sparse attention via representative heads. In *International Conference on Learning Representations*, volume 2026, pages 18603–18617, 2026.
 
-Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. Mmlu-pro: A more robust and challenging multi-task language understanding benchmark. Advances in Neural Information Processing Systems, 37:95266–95290, 2024.
+Mitchell Wortsman, Peter J. Liu, Lechao Xiao, Katie Everett, Alex Alemi, Ben Adlam, John D. Co-Reyes, Izzeddin Gur, Abhishek Kumar, Roman Novak, Jeffrey Pennington, Jascha Sohl-Dickstein, Kelvin Xu, Jaehoon Lee, Justin Gilmer, and Simon Kornblith. Small-scale proxies for large-scale transformer training instabilities. , 2023.
 
-Mitchell Wortsman, Peter J. Liu, Lechao Xiao, Katie Everett, Alex Alemi, Ben Adlam, John D. Co-Reyes, Izzeddin Gur, Abhishek Kumar, Roman Novak, Jeffrey Pennington, Jascha Sohl-Dickstein, Kelvin Xu, Jaehoon Lee, Justin Gilmer, and Simon Kornblith. Small-scale proxies for large-scale transformer training instabilities. arXiv preprint arXiv:2309.14322, 2023.
+Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang. Agentless: Demystifying llm-based software engineering agents. , 2024.
 
-Zhenda Xie, Yixuan Wei, Huanqi Cao, Chenggang Zhao, Chengqi Deng, Jiashi Li, Damai Dai, Huazuo Gao, Jiang Chang, Kuai Yu, Liang Zhao, Shangyan Zhou, Zhean Xu, Zhengyan Zhang, Wangding Zeng, Shengding Hu, Yuqing Wang, Jingyang Yuan, Lean Wang, and Wenfeng Liang. mhc: Manifold-constrained hyper-connections. arXiv preprint arXiv:2512.24880, 2025.
+Zhenda Xie, Yixuan Wei, Huanqi Cao, Chenggang Zhao, Chengqi Deng, Jiashi Li, Damai Dai, Huazuo Gao, Jiang Chang, Kuai Yu, Liang Zhao, Shangyan Zhou, Zhean Xu, Zhengyan Zhang, Wangding Zeng, Shengding Hu, Yuqing Wang, Jingyang Yuan, Lean Wang, and Wenfeng Liang. mhc: Manifold-constrained hyper-connections. , 2025.
 
-Ruibin Xiong, Yunchang Yang, Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tie-Yan Liu. On layer normalization in the transformer architecture. In Proceedings of the 37th International Conference on Machine Learning (ICML), volume 119 of Proceedings of Machine Learning Research, 2020. arXiv:2002.04745.
+Ruibin Xiong, Yunchang Yang, Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tie-Yan Liu. On layer normalization in the transformer architecture. In *Proceedings of the 37th International Conference on Machine Learning (ICML)*, volume 119 of *Proceedings of Machine Learning Research*, 2020. arXiv:2002.04745.
 
-An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. arXiv preprint arXiv:2505.09388, 2025.
+Songlin Yang and Yu Zhang. : A triton-based library for hardware-efficient implementations of linear attention mechanism, January 2024.
 
-Songlin Yang and Yu Zhang. FLA: A triton-based library for hardware-efficient implementations of linear attention mechanism, January 2024. URL https://github.com/ fla-org/flash-linear-attention.
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh. Gated delta networks: Improving mamba2 with delta rule. , 2024.
 
-Songlin Yang, Jan Kautz, and Ali Hatamizadeh. Gated delta networks: Improving mamba2 with delta rule. arXiv preprint arXiv:2412.06464, 2024.
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. , 2025.
 
-Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, et al. Flashinfer: Efficient and customizable attention engine for llm inference serving. Proceedings of Machine Learning and Systems, 7, 2025.
+Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, et al. Flashinfer: Efficient and customizable attention engine for llm inference serving. , 7, 2025.
 
-Da Yu, Edith Cohen, Badih Ghazi, Yangsibo Huang, Pritish Kamath, Ravi Kumar, Daogao Liu, and Chiyuan Zhang. Scaling embedding layers in language models. In Advances in Neural Information Processing Systems, volume 38, 2025.
+Da Yu, Edith Cohen, Badih Ghazi, Yangsibo Huang, Pritish Kamath, Ravi Kumar, Daogao Liu, and Chiyuan Zhang. Scaling embedding layers in language models. In *Advances in Neural Information Processing Systems*, volume 38, 2025.
 
-Hanlin Zhang, Depen Morwani, Nikhil Vyas, Jingfeng Wu, Difan Zou, Udaya Ghai, Dean Foster, and Sham Kakade. How does critical batch size scale in pre-training? arXiv preprint arXiv:2410.21676, 2024.
+Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, Todor Mihaylov, Myle Ott, Sam Shleifer, Kurt Shuster, Daniel Simig, Punit Singh Koura, Anjali Sridhar, Tianlu Wang, and Luke Zettlemoyer. : Open pre-trained transformer language models. , 2022.
 
-Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, Todor Mihaylov, Myle Ott, Sam Shleifer, Kurt Shuster, Daniel Simig, Punit Singh Koura, Anjali Sridhar, Tianlu Wang, and Luke Zettlemoyer. OPT: Open pre-trained transformer language models. arXiv preprint arXiv:2205.01068, 2022.
+Hanlin Zhang, Depen Morwani, Nikhil Vyas, Jingfeng Wu, Difan Zou, Udaya Ghai, Dean Foster, and Sham Kakade. How does critical batch size scale in pre-training? , 2024.
 
-Xiangdong Zhang, Xiaohan Qin, Sunan Zou, Tuo Dai, Xiaoming Shi, Huaijin Wu, Yebin Yang, Zhuo Xia, Shaofeng Zhang, Lin Yao, Yuliang Liu, Yu Cheng, and Junchi Yan. xhc: Expanded hyper-connections, 2026. URL https://arxiv.org/abs/2607.14530.
+Xiangdong Zhang, Xiaohan Qin, Sunan Zou, Tuo Dai, Xiaoming Shi, Huaijin Wu, Yebin Yang, Zhuo Xia, Shaofeng Zhang, Lin Yao, Yuliang Liu, Yu Cheng, and Junchi Yan. xhc: Expanded hyper-connections, 2026.
 
-Zhanchao Zhou, Tianyi Wu, Zhiyun Jiang, Fares Obeid, and Zhenzhong Lan. Value residual learning. arXiv preprint arXiv:2410.17897, 2024.
+Zhanchao Zhou, Tianyi Wu, Zhiyun Jiang, Fares Obeid, and Zhenzhong Lan. Value residual learning. , 2024.
 
-Defa Zhu, Hongzhi Huang, Zihao Huang, Yutao Zeng, Yunyao Mao, Banggu Wu, Qiyang Min, and Xun Zhou. Hyper-connections. arXiv preprint arXiv:2409.19606, 2024.
+Defa Zhu, Hongzhi Huang, Zihao Huang, Yutao Zeng, Yunyao Mao, Banggu Wu, Qiyang Min, and Xun Zhou. Hyper-connections. , 2024.
+
+[^1]: We draw inspiration from \[72\] to construct SWEBench-Pretrain. In detail, we feed base models the problem descriptions, relevant code files and ask models to produce diff patches. The sequence similarities between golden and model-generated patches are calculated as the reported scores.
+
+[^2]: Alphabetical order.

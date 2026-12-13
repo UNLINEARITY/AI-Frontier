@@ -147,24 +147,24 @@ To train Qwen2.5-VL, we synthesized a large corpus of document data. Traditional
 
 Below is the QwenVL HTML format:
 
-\<html\>\<body\>\
+&lt;html\>&lt;body\>\
 <span style="color: blue">\# paragraph</span>\
-\<p data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> <span style="color: red">content</span> \</p\>\
+&lt;p data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> <span style="color: red">content</span> &lt;/p\>\
 <span style="color: blue">\# table</span>\
-\<style\><span style="color: red">table{id} style</span>\</style\>\<table data-bbox="<span style="color: red">x1 y1 x2 y2</span>" class="table<span style="color: red">{id}</span>"\> <span style="color: red">table content</span> \</table\>\
+&lt;style\><span style="color: red">table{id} style</span>&lt;/style\>&lt;table data-bbox="<span style="color: red">x1 y1 x2 y2</span>" class="table<span style="color: red">{id}</span>"\> <span style="color: red">table content</span> &lt;/table\>\
 <span style="color: blue">\# chart</span>\
-\<div class="chart" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>\<table\> <span style="color: red">chart content</span> \</table\>\</div\>\
+&lt;div class="chart" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>&lt;table\> <span style="color: red">chart content</span> &lt;/table\>&lt;/div\>\
 <span style="color: blue">\# formula</span>\
-\<div class="formula" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> \<div\> <span style="color: red">formula content</span> \</div\>\</div\>\
+&lt;div class="formula" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">formula content</span> &lt;/div\>&lt;/div\>\
 <span style="color: blue">\# image caption</span>\
-\<div class="image caption" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>\<p\> <span style="color: red">image caption</span> \</p\>\</div\>\
+&lt;div class="image caption" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image caption</span> &lt;/p\>&lt;/div\>\
 <span style="color: blue">\# image ocr</span>\
-\<div class="image ocr" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>\<p\> <span style="color: red">image ocr</span> \</p\>\</div\>\
+&lt;div class="image ocr" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image ocr</span> &lt;/p\>&lt;/div\>\
 <span style="color: blue">\# music sheet</span>\
-\<div class="music sheet" format="abc notation" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> \<div\> <span style="color: red">music sheet content</span> \</div\>\</div\>\
+&lt;div class="music sheet" format="abc notation" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">music sheet content</span> &lt;/div\>&lt;/div\>\
 <span style="color: blue">\# chemical formula content</span>\
-\<div class="chemical formula" format="smile" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> \<div\> <span style="color: red">chemical formula content</span> \</div\>\</div\>\
-\</html\>\</body\>
+&lt;div class="chemical formula" format="smile" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">chemical formula content</span> &lt;/div\>&lt;/div\>\
+&lt;/html\>&lt;/body\>
 
 This format ensures that all document elements are represented in a structured and accessible manner, enabling efficient processing and understanding by Qwen2.5-VL.
 

@@ -38,8 +38,7 @@ In this work, we introduce Kimina-Prover Preview, representing an early attempt 
 
 ![](images/299bf80e3e299e0fab1944e463ca71cd2324034350a53def9a46bed8f7c44204.webp)
 
-<figcaption>Figure 2: <strong>Left.</strong> Formal Reasoning Pattern. <strong>Right.</strong> Formal RL pipeline.</figcaption>
-</figure>
+Figure 2: **Left.** Formal Reasoning Pattern. **Right.** Formal RL pipeline.
 
 ## 2.1 Autoformalization for Constructing a Diverse Base Problem Set
 

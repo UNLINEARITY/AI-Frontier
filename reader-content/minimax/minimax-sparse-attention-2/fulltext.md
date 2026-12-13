@@ -1016,8 +1016,7 @@ Figure 26a: Prompt template of the source NIAH tasks.
 
 Figure 26b: Shifting the KV-record region across eight token offsets (Phases 0–7).
 
-<figcaption>Figure 26: Construction of the 128K phase-diagnostic NIAH benchmark. Concatenated four-token records (“<code>key : value .</code>”) are shifted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mtext mathvariant="normal">–</mtext><mn>7</mn></mrow><annotation encoding="application/x-tex">0\text{--}7</annotation></semantics></math> tokens across fixed four-token windows, sweeping the target key (<code>Manual</code>) through all four window positions twice.</figcaption>
-</figure>
+Figure 26: Construction of the 128K phase-diagnostic NIAH benchmark. Concatenated four-token records (“`key : value .`”) are shifted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mtext mathvariant="normal">–</mtext><mn>7</mn></mrow><annotation encoding="application/x-tex">0\text{--}7</annotation></semantics></math> tokens across fixed four-token windows, sweeping the target key (`Manual`) through all four window positions twice.
 
 Figure 27 compares compressed and uncompressed inference on the same large-scale checkpoint. Running the indexer without compression at inference time yields consistently high accuracy across all eight phases (97.2% on average). Enabling $4\times$ compression across all layers introduces a pronounced four-token periodic fluctuation (68.2% on average): accuracy peaks when the target key sits at the first position of a compression window (Phases 0 and 4) and drops sharply near the end of the window (Phases 2, 3, 6, and 7). This position sensitivity is not specific to MSA2: evaluating Qwen3.8-Flash-Next \[33\], whose indexer uses $4\times$ uniform average pooling, on a prompt set constructed under the same four-token record rules with its own tokenizer exhibits a similar four-token periodic fluctuation (Figure 27).
 
@@ -1029,8 +1028,7 @@ Figure 27a: Compression vs. no compression on the same checkpoint.
 
 Figure 27b: Cross-model observation on Qwen3.8-Flash-Next.
 
-<figcaption>Figure 27: Phase-diagnostic retrieval accuracy at 128K context. Both MSA2 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> Softmax Pool) and Qwen3.8-Flash-Next (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> AvgPool, under its own tokenizer) exhibit four-token periodic fluctuations under fixed-window compression.</figcaption>
-</figure>
+Figure 27: Phase-diagnostic retrieval accuracy at 128K context. Both MSA2 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> Softmax Pool) and Qwen3.8-Flash-Next (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">4\times</annotation></semantics></math> AvgPool, under its own tokenizer) exhibit four-token periodic fluctuations under fixed-window compression.
 
 #### Effect of window boundaries.
 

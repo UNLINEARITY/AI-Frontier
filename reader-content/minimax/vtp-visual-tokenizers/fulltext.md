@@ -130,8 +130,7 @@ As illustrated in Fig. 4, we evaluate their reconstruction and generation perfor
 
 ![](images/0d256c5b6315ce344d9dd05fb1c05b78118007d545e3619a930e57bb0776d155.webp)
 
-<figcaption>Figure 5: <strong>Scalability of CLIP+AE &amp; SSL+AE Visual Tokenizer Pre-training.</strong> Scaling properties under different strategies and bottleneck dimensions. Our method shows correlated growth in generation and comprehension with compute, while VAE-based tokenizer performance rapidly saturates. </figcaption>
-</figure>
+Figure 5: **Scalability of CLIP+AE &amp; SSL+AE Visual Tokenizer Pre-training.** Scaling properties under different strategies and bottleneck dimensions. Our method shows correlated growth in generation and comprehension with compute, while VAE-based tokenizer performance rapidly saturates.
 
 Our work focuses on how to scale up the tokenizer pre-training to improve the model’s capabilities for downstream generative training.
 
@@ -167,8 +166,7 @@ Figure 7b: **Encoder Scaling.**
 
 Figure 7c: **Decoder Scaling.**
 
-<figcaption>Figure 7: <strong>Scalability of data and parameters.</strong> We observe a new scaling property: the DiT generation performance within fixed training FLOPs increases while its tokenizer has larger model sizes and training data. </figcaption>
-</figure>
+Figure 7: **Scalability of data and parameters.** We observe a new scaling property: the DiT generation performance within fixed training FLOPs increases while its tokenizer has larger model sizes and training data.
 
 \(3\) *Understanding as the Key Driver*: The integration of semantic understanding tasks counteracts this negative effect and emerges as the dominant factor for improving generation. The reversal of this trend is visible in the Fig. 5 (a)&(d) and (b)&(e). Specifically, our visual tokenizer pre-training, which jointly optimizes for reconstruction and representation learning, enables continuous, concurrent improvement in reconstruction, understanding, and generation as pre-training scales. Conversely, focusing exclusively on reconstruction optimization yields superior reconstruction, but leads to the stagnation of both understanding and generation performance. These observations imply that understanding is the key driving force necessary for effective generation.
 
@@ -200,8 +198,7 @@ Figure 8a: **VTP scaling properties generalize to T2I generation.** VTP pre-trai
 
 Figure 8b: **Ablation on Semantic losses**. Adding CLIP loss to VTP significantly improves the text rendering ability in T2I.
 
-<figcaption>Figure 8: <strong>Text-to-Image Experiments on LAION.</strong></figcaption>
-</figure>
+Figure 8: **Text-to-Image Experiments on LAION.**
 
 To validate the generalizability of VTP’s scaling properties beyond class-conditional generation on ImageNet, we extend our evaluation to text-to-image (T2I) generation tasks on the LAION dataset \[14\].
 
@@ -256,8 +253,7 @@ Figure 9a: **Reconstruction Comparison with RAE.** Visual tokenizer pre-training
 
 Figure 9b: **Convergence on ImageNet.** With 80 epochs of training, VTP achieves 2.61 gFID, outperforming VA-VAE (4.29) and RAE (4.28).
 
-<figcaption>Figure 9: <strong>Visualizations of Reconstruction and Generation.</strong></figcaption>
-</figure>
+Figure 9: **Visualizations of Reconstruction and Generation.**
 
 We further scale VTP pre-training with larger training compute across three symmetric ViT architectures (VTP-S, VTP-B, VTP-L) and summarize results in Table 3 and Table 2.
 

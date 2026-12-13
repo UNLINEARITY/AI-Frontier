@@ -548,8 +548,6 @@ UMI demonstrations are recorded in its own world frame and lack a torso pose. As
 
 1.  **Heuristic torso/head pose inference (used in our experiments).** A lightweight rule-based estimator consumes bimanual gripper poses $\{{}^WT_{G^{\mathrm{L}}_{t}}, {}^WT_{G^{\mathrm{R}}_{t}}\}$ and infers the world-to-chassis transform, the torso pose, and the head pose such that (i) the torso forward axis aligns with the centroid of the two gripper positions and (ii) the torso height places both grippers within an empirically established comfortable reach shell of the upper body; see Algorithm 1 for details. It assumes that the UMI world frame and the robot chassis frame are related by a pure translation (identical orientation), which holds on Astribot S1. For robot platforms whose chassis frame has a different orientation, an additional fixed rotation can be applied without further altering the algorithm.
 
-    <div class="algorithm">
-
     $T^{W}_{L} \leftarrow T^{W}_{L}\, R_{\mathrm{align}}$ $T^{W}_{R} \leftarrow T^{W}_{R}\, R_{\mathrm{align}}$
 
     $m^{W} \leftarrow \tfrac{1}{2}\bigl(t(T^{W}_{L}) + t(T^{W}_{R})\bigr)$ $f^{W} \leftarrow \Pi_{xy}(m^{W}) \,/\, \lVert \Pi_{xy}(m^{W}) \rVert$
@@ -561,8 +559,6 @@ UMI demonstrations are recorded in its own world frame and lack a torso pose. As
     $T^{C}_{H} \leftarrow T^{C}_{T}\, T^{T}_{H}$
 
     $(T^{C}_{L},\, T^{C}_{R},\, T^{C}_{T},\, T^{C}_{H})$
-
-    </div>
 
 2.  **Whole-body IK solvers (alternative).** HoMMI-style whole-body IK \[51\] jointly resolves torso and arm configurations from EE targets and could replace the heuristic above. We document this compatibility for completeness; our Astribot S1 results in §6.2 use the heuristic exclusively.
 

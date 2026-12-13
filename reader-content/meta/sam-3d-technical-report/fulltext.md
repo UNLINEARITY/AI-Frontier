@@ -241,8 +241,7 @@ Figure 10a: Historical Elo from data engine
 
 Figure 10b: Impact of expanding training data
 
-<figcaption>Figure 10: <strong>Data engine with additional iterations.</strong> The plots show Elo scores of different models; a 400 point Elo difference corresponds to 10:1 odds in a preference test. Models were <strong>(a)</strong> checkpoints around 3 weeks apart, indicating cumulative improvements as we scale and add different stages and <strong>(b)</strong> post-trained (SFT) using expanded training data.</figcaption>
-</figure>
+Figure 10: **Data engine with additional iterations.** The plots show Elo scores of different models; a 400 point Elo difference corresponds to 10:1 odds in a preference test. Models were **(a)** checkpoints around 3 weeks apart, indicating cumulative improvements as we scale and add different stages and **(b)** post-trained (SFT) using expanded training data.
 
 **Multi-stage training improves performance.** SAM 3D’s real-world performance emerges through multi-stage training. Table 4 reveals near-monotonic 3D shape improvements as each training stage is added, validating the approach that leads to the final model (last row). In the appendix, Figure 17 shows similar results for texture and Table 7 shows the contribution of each individual real-world data stage, by knocking out the MITL-3DO, Art-3DO data, or DPO stages.
 
@@ -1088,8 +1087,7 @@ We found that both vision-language models (VLMs), and also the implicit reward m
 
 ![](images/32c03c19b3ceaa039f6da9b8880f5ee4a104d97001284b5c97839fa78cf5e100.webp)
 
-<figcaption>Figure 18: <strong>Model distillation.</strong> Geometry model shortcut versus flow matching. Flow matching distillation enables the model to perform significantly better during the early iterations, nearly on par with 25 steps performance.</figcaption>
-</figure>
+Figure 18: **Model distillation.** Geometry model shortcut versus flow matching. Flow matching distillation enables the model to perform significantly better during the early iterations, nearly on par with 25 steps performance.
 
 ![](images/c13d299c9877bef4f104e9a8e68bf4be2c06b81b4092c5457032f67236dc15a5.webp)
 

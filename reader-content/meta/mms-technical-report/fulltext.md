@@ -77,8 +77,7 @@ Figure 1a: Labeled Datasets.
 
 Figure 1b: Unlabeled Datasets.
 
-<figcaption>Figure 1: <strong>Dataset Overview.</strong> MMS-lab, MMS-lab-U and MMS-unlab compared to existing multilingual speech corpora in terms of the supported languages and dataset size. We compare to BABEL [34], CMU Wilderness [10], CommonVoice [1], Dhwani [45], FLEURS [27], M-AILABS [67], MLS [79], VoxLingua107 [95], and VoxPopuli [98] . </figcaption>
-</figure>
+Figure 1: **Dataset Overview.** MMS-lab, MMS-lab-U and MMS-unlab compared to existing multilingual speech corpora in terms of the supported languages and dataset size. We compare to BABEL \[34\], CMU Wilderness \[10\], CommonVoice \[1\], Dhwani \[45\], FLEURS \[27\], M-AILABS \[67\], MLS \[79\], VoxLingua107 \[95\], and VoxPopuli \[98\] .
 
 ## 3.1 Paired Data for 1,107 Languages (MMS-lab)
 
@@ -164,8 +163,7 @@ For many recordings, speakers introduce the chapter name and the version of the 
 
 ![](images/6b5af0d675aaf51a6bb10bea271dd9e2280c1ba64d977152bf59ff684b83848a.webp)
 
-<figcaption>Figure 12: <strong>Illustration of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>*</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle \ast \rangle</annotation></semantics></math> Token in Forced Alignment.</strong> We show the text to which we would like to align the audio at the top and what is actually spoken at the bottom in italics. Left: erroneous alignment when the provided text is incomplete. The word <em>some</em> is aligned incorrectly. Right: using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>*</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle \ast \rangle</annotation></semantics></math> token at the beginning enables correct alignment of the provided text. </figcaption>
-</figure>
+Figure 12: **Illustration of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>*</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle \ast \rangle</annotation></semantics></math> Token in Forced Alignment.** We show the text to which we would like to align the audio at the top and what is actually spoken at the bottom in italics. Left: erroneous alignment when the provided text is incomplete. The word *some* is aligned incorrectly. Right: using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>*</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle \ast \rangle</annotation></semantics></math> token at the beginning enables correct alignment of the provided text.
 
 To enable robust alignment in both cases, we introduce a star token ($\langle \ast \rangle$; \[80, 14\]) to which audio segments can be mapped if there is no good alternative in the text.[^7] We insert $\langle \ast \rangle$ at the beginning of the text data of each chapter and replace numerical digits with $\langle \ast \rangle$ throughout. The posterior probability for this token is set to one. After alignment, we add back the original digits and the subsequent data filtering often removes segments where the audio contains additional information not present in the aligned text (§3.1.6). Figure 12 illustrates how adding the $\langle \ast \rangle$ token helps to improve alignment when the paired text does not cover the beginning of the audio.
 

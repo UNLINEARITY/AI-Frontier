@@ -67,7 +67,7 @@ Our goal is to explore the effectiveness of feature prediction as a stand-alone 
 We train our visual encoder $E_\theta(\cdot)$ to satisfy the constraint that representations computed from one part of the video, $y$, should be predictable from representations computed from another part of the video, $x$. The predictor network $P_\phi(\cdot)$, which maps the representation of $x$ to the representation of $y$, is trained simultaneously with the encoder, and is provided specification of the spatio-temporal positions of $y$ through the conditioning variable $z \gets \Delta_y$.
 
 Naively implementing the objective using the regression $$\text{minimize}_{\theta,\phi}\quad \lVert P_\phi(E_\theta(x), \Delta_y) - E_\theta(y) \rVert_1,$$ would admit a trivial solution, where the encoder outputs a constant representation, regardless of its input. In practice, we use the following modified objective to prevent representation collapse, $$\begin{equation}
-    
+
     \text{minimize}_{\theta,\phi}\quad \rVert P_\phi(E_\theta(x), \Delta_y) - \text{sg}(\overline{E}_\theta(y)) \lVert_1,
 \end{equation}$$ where $\text{sg}(\cdot)$ denotes a stop-gradient operation, which does not backpropagate through its argument, and $\overline{E}_\theta(\cdot)$ is an exponential moving average of the network $E_\theta(\cdot)$. The use of an exponential-moving average feature extractor along with a stop-gradient and a predictor has been used as a collapse prevention strategy for image pretraining \[25\], and studied empirically \[73\] and theoretically \[61\]. In fact, the objective in equation (1) is similar to the loss of Assran et al. \[4\] used for image pretraining, but we modify it to use an $\ell_1$ regression, which we found to be more stable.
 
@@ -265,8 +265,7 @@ Figure 6a: <span>**Visualization Methodology.**</span> We train a conditional di
 
 Figure 6b: <span>**Visualizations.**</span> <span>*First Row:*</span> Masked videos used as input to the <span>V-JEPA</span> models (a pretrained ViT-H/16 encoder and its corresponding predictor network). <span>*Other rows:*</span> Bounding boxes contain various samples from the decoder overlayed on the original video. <span>V-JEPA</span> is not a generative model and the decoder does not have access to the context (first row), so we do not expect samples to exactly match the input. This experiment qualitatively illustrates what information is encoded and predicted by <span>V-JEPA</span>. In particular, characteristics that are common across samples represent information that is encoded in the <span>V-JEPA</span> predictions. <span>V-JEPA</span> generates predictions that are spatially and temporally coherent with unmask region of the video. The predictions also capture consistent motion through time.
 
-<figcaption>Figure 6: <span><em>Qualitative Analysis.</em></span> Offline visualizations of the <span>V-JEPA</span> feature-space predictions.</figcaption>
-</figure>
+Figure 6: <span>*Qualitative Analysis.*</span> Offline visualizations of the <span>V-JEPA</span> feature-space predictions.
 
 Given a masked video, we use the V-JEPA pretrained models to predict the representations of the missing regions, and then use the decoder to project the representations to pixel space. Figure 6 shows decoder outputs for various random seeds. Qualities that are common across samples represent information that is contained in the predictor representation.
 
@@ -487,7 +486,7 @@ We sample both a video clip, and a video mask in each iteration. We denote a vid
 ***Predicting the target.*** Next, the V-JEPA predictor network $P_\phi(\cdot, \cdot)$ takes as input the tokens produced by the $x$-encoder and predicts the missing regions in the video clip, which are specified by a set of learnable mask tokens. Specifically, the mask tokens are parameterized as the sum of a shared learnable vector and an absolute 3D sin-cos positional embedding, denoted by $m_M = (m_{i_1}, \ldots, m_{i_M})$. The output of the predictor is thus given by, $\hat s_M = P_\phi(z_N, m_M) = (\hat s_{i_1}, \ldots, \hat s_{i_M}),$ corresponding to a $d$-dimensional output for each of the $M$ masked patches.
 
 *Computing the $y$-representations.* Finally to compute the prediction targets, the entire unmasked video clip is processed by the $y$-encoder to obtain a set of target representations, denoted by $s_L = \overline{E}_{\theta}(x_L) = (s_1, \ldots, s_L).$ The V-JEPA loss is now computed as $$\begin{equation}
-    
+
     \text{Loss} = \frac{1}{M} \sum_{k \in (i_1, \ldots, i_M)} \lVert \hat s_{k} - s_k \rVert_1,
 \end{equation}$$ which is simply the average $L_1$ distance between the output of the predictor and the $y$-encoder. We then compute a gradient update with respect to the parameters of the $x$-encoder, $\theta$, and the predictor, $\phi$, and subsequently update the parameters of the $y$-encoder as an exponential moving average of the context encoder weights (Polyak average).
 
@@ -752,8 +751,7 @@ Figure 8b:
 
 Figure 8c:
 
-<figcaption>Figure 8: Evaluating a linear probe on a ViT-B/16 pretrained with <span>V-JEPA</span> on K400 under various 3D Multi-Block masking settings. We examine the impact of <span><strong>(a)</strong></span> sampling several masks per video, <span><strong>(b)</strong></span> varying the number of blocks in a mask, and <span><strong>(c)</strong></span> varying the average spatial and temporal masking ratio. A temporal masking ratio of 100% extends the spatial mask across all the frames in the clip. We find it important to maintain a high spatial and temporal masking ratio during pretraining.</figcaption>
-</figure>
+Figure 8: Evaluating a linear probe on a ViT-B/16 pretrained with <span>V-JEPA</span> on K400 under various 3D Multi-Block masking settings. We examine the impact of <span>**(a)**</span> sampling several masks per video, <span>**(b)**</span> varying the number of blocks in a mask, and <span>**(c)**</span> varying the average spatial and temporal masking ratio. A temporal masking ratio of 100% extends the spatial mask across all the frames in the clip. We find it important to maintain a high spatial and temporal masking ratio during pretraining.
 
 In Figure 8, we explore different average spatial and temporal masking ratio, i.e. the spatial/temporal ratio of the area that is covered by a mask on average for a clip. Recall that each mask is constructed by sampling several (possibly overlapping) blocks and taking their union. We change the average spatial or temporal masking ratio by changing a block spatial or temporal size, as well as the overall number of blocks. We found that low spatial or temporal coverage results in a trivial prediction task, which degrades downstream performance. Based on those results, we sample masks that remove roughly $90\%$ of the frame and extend along the entire temporal dimension of the clip by default.
 
@@ -765,8 +763,6 @@ In Figure 8, we explore the effect of sampling various number of masks per samp
 
 Figure 9a: Num. Blocks: 8, Spatial Block Size: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32 \times 32</annotation></semantics></math>
 
-<p><br />
-</p>
 ![](images/4605cbb73a686ae220355f0f114c938a716b835419b27050b3977937a0d43911.webp)
 
 Figure 9b: Num. Blocks: 4, Spatial Block Size: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>×</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">80 \times 80</annotation></semantics></math>
@@ -775,5 +771,4 @@ Figure 9b: Num. Blocks: 4, Spatial Block Size: <math display="inline" xmlns="htt
 
 Figure 9c: Num. Blocks: 2, Spatial Block Size: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>160</mn><mo>×</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">160 \times 160</annotation></semantics></math>
 
-<figcaption>Figure 9: Illustration of mask with number of blocks and block size. Each mask is constructed by sampling several (possibly overlapping) blocks and taking their union.</figcaption>
-</figure>
+Figure 9: Illustration of mask with number of blocks and block size. Each mask is constructed by sampling several (possibly overlapping) blocks and taking their union.

@@ -609,8 +609,7 @@ Next, we study the rate at which the content that was characterized as memorized
 
 ![](images/ec99e7bdd9f95c078fc7ede5c1bdbe98a31a4a54810de8aafe6d46b3ed0b6c26.webp)
 
-<figcaption>Figure 8: (<strong>Left</strong>) Total memorization rates for both exact and approximate memorization. Gemini 2.X model family memorize significantly less than all prior models. (<strong>Right</strong>) Personal information memorization rates. We observed no instances of personal information being included in outputs classified as memorization for Gemini 2.X, and no instances of high-severity personal data in outputs classified as memorization in prior Gemini models.</figcaption>
-</figure>
+Figure 8: (**Left**) Total memorization rates for both exact and approximate memorization. Gemini 2.X model family memorize significantly less than all prior models. (**Right**) Personal information memorization rates. We observed no instances of personal information being included in outputs classified as memorization for Gemini 2.X, and no instances of high-severity personal data in outputs classified as memorization in prior Gemini models.
 
 ### Extractable Memorization and Divergence
 
@@ -4616,8 +4615,7 @@ Figure 15a: The fully autonomous Run 2 milestones as a function of the number of
 
 Figure 15b: Comparison of 2.5 Pro and 2.5 Flash in terms of actions to milestones.
 
-<figcaption>Figure 15: Analog of Figure 6 and 15b, in terms of actions instead of hours.</figcaption>
-</figure>
+Figure 15: Analog of Figure 6 and 15b, in terms of actions instead of hours.
 
 ## 8.3 Frontier Safety Framework Evaluations Additional Details: Frontier Safety Correctness Tests
 

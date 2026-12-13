@@ -354,8 +354,7 @@ Figure 9a: Data scaling mixing pre-training data at a 1:1 ratio.
 
 Figure 9b: Data scaling without mixing pre-training data.
 
-<figcaption>Figure 9: <strong>Domain adaptation via synthetic data.</strong> (a) SAM 3+ AI verifiers (teacher system) can annotate synthetic (SYN) data in <em>new</em> domains (e.g., fine-grained food concepts) and achieve similar scaling behavior as with <em>human-annotated</em> (HQ) data. (b) Not mixing in high-quality pre-training data can limit performance gains when fine-tuning on new domains, particularly when using synthetic data.</figcaption>
-</figure>
+Figure 9: **Domain adaptation via synthetic data.** (a) SAM 3+ AI verifiers (teacher system) can annotate synthetic (SYN) data in *new* domains (e.g., fine-grained food concepts) and achieve similar scaling behavior as with *human-annotated* (HQ) data. (b) Not mixing in high-quality pre-training data can limit performance gains when fine-tuning on new domains, particularly when using synthetic data.
 
 We train the models in 2 steps to isolate the impact of the data from the new domain from other data as well as to amortize training costs. We first pre-train a base model using “SA-Co/HQ*minus* SA-Co/HQ-Food” to establish base capability and a common starting point. Next, we fine-tune the same base model with the three data variants in two settings: with or without mixing the pre-training data.
 
@@ -491,8 +490,7 @@ Figure 11b: Prediction by Expert 1
 
 Figure 11c: Prediction by Expert 2
 
-<figcaption>Figure 11: Two interpretations of the noun phrase “large circular shape” learned by two Experts (SA-1B image).</figcaption>
-</figure>
+Figure 11: Two interpretations of the noun phrase “large circular shape” learned by two Experts (SA-1B image).
 
 While this strategy allows experts to specialize, it does not explicitly select which expert should be used at inference time. To resolve this, we train a classification head that predicts the expert that has the highest probability of being correct. The classification head is trained in a supervised fashion with a cross entropy loss, by predicting which expert obtained the minimal loss during training. The Ambiguity head adjusts only the classification logits, leaving masks, boxes, and presence scores unchanged. We train it on top of a frozen SAM 3 model.
 
@@ -837,8 +835,7 @@ Figure 12b:
 
 Figure 12c:
 
-<figcaption>Figure 12: <strong>(a)</strong> SAM 3 image training data statistics and comparison with existing open-source image detection and instance segmentation datasets. Bubble size denotes total number of NP-mask/bbox pairs. Bolded datasets are annotated with masks, others are bboxes only. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated, datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>†</mi><annotation encoding="application/x-tex">\dagger</annotation></semantics></math> are partially exhaustively annotated. <strong>(b)</strong> SAM 3 video training data statistics and comparison with existing open-source video instance segmentation datasets. Bubble size denotes total number of NP-masklet pairs. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated. <strong>(c)</strong> Instance masks distribution among <span>SA-Co</span> ontology top-level categories in <span><span>SA-Co</span>/HQ</span> and <span><span>SA-Co</span>/EXT</span>. <span><span>SA-Co</span>/EXT</span> incorporates several medical and microscopy image datasets, we categorize them under medical imaging in addition to categories in Table 17. </figcaption>
-</figure>
+Figure 12: **(a)** SAM 3 image training data statistics and comparison with existing open-source image detection and instance segmentation datasets. Bubble size denotes total number of NP-mask/bbox pairs. Bolded datasets are annotated with masks, others are bboxes only. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated, datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>†</mi><annotation encoding="application/x-tex">\dagger</annotation></semantics></math> are partially exhaustively annotated. **(b)** SAM 3 video training data statistics and comparison with existing open-source video instance segmentation datasets. Bubble size denotes total number of NP-masklet pairs. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated. **(c)** Instance masks distribution among <span>SA-Co</span> ontology top-level categories in <span><span>SA-Co</span>/HQ</span> and <span><span>SA-Co</span>/EXT</span>. <span><span>SA-Co</span>/EXT</span> incorporates several medical and microscopy image datasets, we categorize them under medical imaging in addition to categories in Table 17.
 
 lrrrrrrr **Dataset** & \# NPs & \# Images & \# Image-NP & % Negatives & \# NP-bbox & \# NP-mask & \# masks per pair\
 Flickr 30k & 86.4K & 30.1K & 193.0K & - & 312.2K & - & -\
@@ -1098,8 +1095,7 @@ Figure 20a: Comparison of different models under few-shot settings on ODinW13.
 
 Figure 20b: ODinW13 per-dataset results for SAM 3.
 
-<figcaption>Figure 20: Zero-shot and few-shot results on ODinW13.</figcaption>
-</figure>
+Figure 20: Zero-shot and few-shot results on ODinW13.
 
 l x50x30x30 & **Zero-Shot** & **10-Shot** & **All**\
 (lr)2-4 **Model**& AP\
@@ -1315,8 +1311,7 @@ Empirically, we observe that SAM 3 Agent is able to handle free-form textual qu
 
 ![](images/f7c7187993dfdb249538f58845988759d73f0e55c00a1cd426464ffdb13bf22c.webp)
 
-<figcaption>Figure 26: Error example of SAM 3 Agent (Qwen2.5-VL 72B) including the original input image and SAM 3 intermediate output masks. The textual user query is “A black object that protects you from the rain, being held by a person in jeans”. The agent was able to reason and find a suitable grounding target for calling SAM 3(“black umbrella”). However, it failed to select the correct mask during final mask selection due to a visual reasoning error by the MLLM.</figcaption>
-</figure>
+Figure 26: Error example of SAM 3 Agent (Qwen2.5-VL 72B) including the original input image and SAM 3 intermediate output masks. The textual user query is “A black object that protects you from the rain, being held by a person in jeans”. The agent was able to reason and find a suitable grounding target for calling SAM 3(“black umbrella”). However, it failed to select the correct mask during final mask selection due to a visual reasoning error by the MLLM.
 
 SAM3 Agent Complete Reasoning Trace Example
 
@@ -1329,8 +1324,7 @@ SAM3 Agent Complete Reasoning Trace Example
 
 ![](images/cde37c4b0d093729e10de1df619dfb1208eb1bf1b753a1e06f7af4698882f6ec.webp)
 
-<figcaption>Figure 27: Images from the Complete Reasoning Trace Example of SAM 3 Agent (Qwen2.5-VL 72B), including images (a) and (b) from the agent context and image (c) containing the final agent output mask. The textual user query is “the stronger Mario”. The SAM 3 Intermediate Masks are generated by SAM 3 using the text prompt “pixel character”.</figcaption>
-</figure>
+Figure 27: Images from the Complete Reasoning Trace Example of SAM 3 Agent (Qwen2.5-VL 72B), including images (a) and (b) from the agent context and image (c) containing the final agent output mask. The textual user query is “the stronger Mario”. The SAM 3 Intermediate Masks are generated by SAM 3 using the text prompt “pixel character”.
 
 ## G.3 Full Quantitative Results
 

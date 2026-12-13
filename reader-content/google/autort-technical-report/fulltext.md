@@ -538,8 +538,7 @@ Figure 7a: Before
 
 Figure 7b: After optimizing visual diversity
 
-<figcaption>Figure 7: Robot environments before and after adjusting scene based on visual diversity. Note the unconventional arrangement of objects, surfaces, and distractors.</figcaption>
-</figure>
+Figure 7: Robot environments before and after adjusting scene based on visual diversity. Note the unconventional arrangement of objects, surfaces, and distractors.
 
 # F Model Improvement Evaluation Tasks
 

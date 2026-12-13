@@ -87,22 +87,33 @@ Our control-oriented autoencoder (CoAE) addresses both limitations by learning a
 
 CoAE is a framewise 2D autoencoder designed to produce a short spatial token sequence. Given an input frame $o$, its encoder produces $z=\mathcal{E}(o)$. Whereas commonly used video autoencoders downsample each spatial axis by $8\times$ or $16\times$ \[57, 45\], CoAE uses a $64\times$ spatial downsampling factor. At the $256{\times}384$ frame resolution used by the SVP (Section 3.3), this maps each input frame to a $4{\times}6$ grid of 512-channel latents, corresponding to 24 tokens per frame. We initialize CoAE from the 128-channel DC-AE \[11\] by transferring its compatible weights, while expanding the latent width to 512 channels and randomly initializing the newly introduced parameters.
 
-During autoencoder training, a decoder reconstructs the input as $\hat{o}=\mathcal{D}(z)$. We supervise this reconstruction with pixel, perceptual (LPIPS), and adversarial losses: $$\begin{equation}
+During autoencoder training, a decoder reconstructs the input as $\hat{o}=\mathcal{D}(z)$. We supervise this reconstruction with pixel, perceptual (LPIPS), and adversarial losses:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{rec}} =
 \bigl\|\hat{o}-o\bigr\|_2^2
 + \lambda_{\mathrm{perc}}\,
   \mathcal{L}_{\mathrm{perc}}\bigl(\hat{o},o\bigr)
 + \lambda_{\mathrm{gan}}\,
   \mathcal{L}_{\mathrm{gan}}\bigl(\hat{o}\bigr).
-\end{equation}$$ Reconstruction alone does not directly supervise the semantic and spatiotemporal information relevant to action control. Motivated by evidence that representation objectives can improve generative models trained over learned visual tokens \[64, 65\], we align $z$ with three frozen visual teachers. Separate alignment heads $g_k$ map $z$ toward the final-layer representations $G_k(o)$ of the SigLIP 2 vision encoder used by Qwen3.5, V-JEPA 2.1, and DINOv3 \[72, 56, 44, 52\]. These teachers provide complementary language-aligned semantics, spatiotemporal structure, and dense visual features, respectively. The alignment objective is $$\begin{equation}
+\end{equation}
+$$
+
+Reconstruction alone does not directly supervise the semantic and spatiotemporal information relevant to action control. Motivated by evidence that representation objectives can improve generative models trained over learned visual tokens \[64, 65\], we align $z$ with three frozen visual teachers. Separate alignment heads $g_k$ map $z$ toward the final-layer representations $G_k(o)$ of the SigLIP 2 vision encoder used by Qwen3.5, V-JEPA 2.1, and DINOv3 \[72, 56, 44, 52\]. These teachers provide complementary language-aligned semantics, spatiotemporal structure, and dense visual features, respectively. The alignment objective is
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{align}} =
 \sum_{k=1}^{3}
 \lambda_k
 \left(
 1-\cos\bigl(g_k(z),G_k(o)\bigr)
 \right).
-\end{equation}$$ The complete training objective is $\mathcal{L}_{\mathrm{CoAE}}
-=\mathcal{L}_{\mathrm{rec}}+\mathcal{L}_{\mathrm{align}}$. Figure 3 summarizes the architecture and training objectives.
+\end{equation}
+$$
+
+The complete training objective is $\mathcal{L}_{\mathrm{CoAE}}=\mathcal{L}_{\mathrm{rec}}+\mathcal{L}_{\mathrm{align}}$. Figure 3 summarizes the architecture and training objectives.
 
 ![](images/686d2ef26f176f1b110f9b123208ba992df71af4e4905b7f2e65ff34c9088b78.webp)
 
@@ -146,25 +157,40 @@ Our single-step visual planner resolves this limitation by producing a complete 
 
 ### 3.3.2 Multi-Scale Visual Prediction
 
-A useful visual prediction must explain both how the scene changes next and where the task is headed. Dense near-term targets train the SVP to resolve fine motion and interaction dynamics, while sparse far-horizon targets require it to preserve task intent and model longer-term scene evolution. Training at both scales encourages the SVP to connect near-term interaction dynamics with longer-term scene evolution and task intent. The same two scales give the IDM fine temporal resolution over the imminent action chunk and sufficient reach to determine task-level intent. Predicting every frame at control rate over the full horizon, however, would spend most of the token budget on the far horizon, where fine resolution is unnecessary. We therefore adopt the multi-scale temporal design of Act2Goal \[77\]. From the current frame $f_0$, the SVP predicts $N_d$ *dense* frames uniformly strided across the action-execution horizon $H$, and $N_s$ *sparse* frames partitioning the remainder of the clip up to its end frame $f_0 + T$, $$\begin{equation}
+A useful visual prediction must explain both how the scene changes next and where the task is headed. Dense near-term targets train the SVP to resolve fine motion and interaction dynamics, while sparse far-horizon targets require it to preserve task intent and model longer-term scene evolution. Training at both scales encourages the SVP to connect near-term interaction dynamics with longer-term scene evolution and task intent. The same two scales give the IDM fine temporal resolution over the imminent action chunk and sufficient reach to determine task-level intent. Predicting every frame at control rate over the full horizon, however, would spend most of the token budget on the far horizon, where fine resolution is unnecessary. We therefore adopt the multi-scale temporal design of Act2Goal \[77\]. From the current frame $f_0$, the SVP predicts $N_d$ *dense* frames uniformly strided across the action-execution horizon $H$, and $N_s$ *sparse* frames partitioning the remainder of the clip up to its end frame $f_0 + T$,
+
+$$
+\begin{equation}
 \mathcal{F} \;=\; \{\,f_0\,\}
 \;\cup\;
 \underbrace{\Bigl\{\, f_0 + j\,\tfrac{H}{N_d} \,\Bigr\}_{j=1}^{N_d}}_{\text{dense: control}}
 \;\cup\;
 \underbrace{\Bigl\{\, f_0 + H + \Bigl\lfloor k\,\tfrac{T - H}{N_s} \Bigr\rceil \Bigr\}_{k=1}^{N_s}}_{\text{sparse: intent}}.
-\end{equation}$$ The sparse partition is arithmetic and includes the clip end $f_0 + T$ at $k=N_s$, with the reach $T$ set per clip. Default values of $(N_d,N_s,H)$ are given in Appendix B.
+\end{equation}
+$$
+
+The sparse partition is arithmetic and includes the clip end $f_0 + T$ at $k=N_s$, with the reach $T$ set per clip. Default values of $(N_d,N_s,H)$ are given in Appendix B.
 
 ### 3.3.3 Toward Unified Understanding and Generation
 
 Multimodal modeling is increasingly moving toward systems that connect understanding and generation instead of treating them as isolated capabilities \[63, 61\]. This connection is particularly important for a visual planner: an instruction such as “place it behind the red bowl” cannot be resolved from language alone, because its referents and spatial relations depend on the current scene. A common video-generation design, exemplified by Wan \[57\], represents language with a text-only encoder and leaves this scene-specific grounding to the generative backbone.
 
-To provide scene-grounded conditioning, the SVP uses a frozen vision–language model (VLM) as its multimodal understanding component. The VLM jointly processes the current head-view observation $o_{\mathrm{head}}$ and instruction $c$, producing hidden states at each layer, $$\begin{equation}
+To provide scene-grounded conditioning, the SVP uses a frozen vision–language model (VLM) as its multimodal understanding component. The VLM jointly processes the current head-view observation $o_{\mathrm{head}}$ and instruction $c$, producing hidden states at each layer,
+
+$$
+\begin{equation}
 \bigl(h_0,h_1,\ldots,h_L\bigr)
 = \mathrm{VLM}\bigl(o_{\mathrm{head}},c\bigr),
 \qquad h_\ell \in \mathbb{R}^{S\times d}.
-\end{equation}$$ We instantiate this component with Qwen3.5 \[48\]. Only the text-span states $h_\ell[\mathcal{T}]$ are passed to the flow generator, but they have been contextualized by the accompanying image. This keeps the cross-attention sequence text-sized while grounding its content in the observed scene.
+\end{equation}
+$$
 
-Different VLM layers retain different mixtures of lexical, spatial, and visual information. We therefore fuse their text-span states with an input-dependent gate. Writing $g$ for the learned gating network and $\operatorname{Pool}$ for masked token pooling, $$\begin{equation}
+We instantiate this component with Qwen3.5 \[48\]. Only the text-span states $h_\ell[\mathcal{T}]$ are passed to the flow generator, but they have been contextualized by the accompanying image. This keeps the cross-attention sequence text-sized while grounding its content in the observed scene.
+
+Different VLM layers retain different mixtures of lexical, spatial, and visual information. We therefore fuse their text-span states with an input-dependent gate. Writing $g$ for the learned gating network and $\operatorname{Pool}$ for masked token pooling,
+
+$$
+\begin{equation}
 \alpha_\ell
 = \operatorname{softmax}_{\ell}
 \!\left(g\!\left(\operatorname{Pool}
@@ -173,63 +199,118 @@ Different VLM layers retain different mixtures of lexical, spatial, and visual i
 c_{\mathrm{vlm}}
 = \operatorname{LN}\!\left(\sum_{\ell=0}^{L}
 \alpha_\ell h_\ell[\mathcal{T}]\right).
-\end{equation}$$ Every DiT block cross-attends to $c_{\mathrm{vlm}}$, shared across generated views. The two modules retain specialized backbones, but form a single visual-planning pathway: the VLM resolves what the instruction refers to, and the generative DiT predicts how that grounded scene should evolve. The IDM receives neither $c$ nor $c_{\mathrm{vlm}}$ directly, so language affects action through the generated future visual states and does not become a prerequisite for IDM pretraining.
+\end{equation}
+$$
+
+Every DiT block cross-attends to $c_{\mathrm{vlm}}$, shared across generated views. The two modules retain specialized backbones, but form a single visual-planning pathway: the VLM resolves what the instruction refers to, and the generative DiT predicts how that grounded scene should evolve. The IDM receives neither $c$ nor $c_{\mathrm{vlm}}$ directly, so language affects action through the generated future visual states and does not become a prerequisite for IDM pretraining.
 
 ### 3.3.4 Conditional MeanFlow for One-Step Visual Planning
 
-The SVP formulates temporally structured, conditional multi-view visual prediction as a one-step MeanFlow problem \[19, 20\]. The resulting objective maps Gaussian noise to a complete future visual-latent sequence in one differentiable forward pass. For recorded future visual latents $z$ and Gaussian noise $\epsilon\sim\mathcal{N}(0,I)$, the linear trajectory is $z_t=(1-t)z+t\epsilon$, with velocity $v_c=\epsilon-z$, and its average velocity over an interval $[r,t]$ is $$\begin{equation}
+The SVP formulates temporally structured, conditional multi-view visual prediction as a one-step MeanFlow problem \[19, 20\]. The resulting objective maps Gaussian noise to a complete future visual-latent sequence in one differentiable forward pass. For recorded future visual latents $z$ and Gaussian noise $\epsilon\sim\mathcal{N}(0,I)$, the linear trajectory is $z_t=(1-t)z+t\epsilon$, with velocity $v_c=\epsilon-z$, and its average velocity over an interval $[r,t]$ is
+
+$$
+\begin{equation}
 u(z_t,r,t)
 \mathrel{:=}
 \frac{1}{t-r}\int_r^t v(z_\tau,\tau)\,\mathrm{d}\tau,
-\end{equation}$$ which directly relates two points on the same trajectory through $z_r=z_t-(t-r)u(z_t,r,t)$. With $(r,t)=(0,1)$, one forward evaluation of the learned field maps noise to data. Differentiating Eq. (6) with respect to $t$ gives $$\begin{equation}
+\end{equation}
+$$
+
+which directly relates two points on the same trajectory through $z_r=z_t-(t-r)u(z_t,r,t)$. With $(r,t)=(0,1)$, one forward evaluation of the learned field maps noise to data. Differentiating Eq. (6) with respect to $t$ gives
+
+$$
+\begin{equation}
 u(z_t,r,t)
 = v(z_t,t)
 - (t-r)\frac{\mathrm{d}}{\mathrm{d}t}u(z_t,r,t),
-\end{equation}$$ where the total derivative is $$\begin{equation}
+\end{equation}
+$$
+
+where the total derivative is
+
+$$
+\begin{equation}
 \frac{\mathrm{d}}{\mathrm{d}t}u_\theta
 = \partial_z u_\theta\cdot\frac{\mathrm{d}z_t}{\mathrm{d}t}
 + \partial_t u_\theta.
-\end{equation}$$
+\end{equation}
+$$
 
-We optimize this identity with a shared DiT trunk, a mean-velocity head $u_\theta$, and an auxiliary instantaneous-velocity head $v_\theta$. The auxiliary prediction supplies the state tangent in the total derivative, and a single Jacobian–vector product (JVP) yields the compound prediction $$\begin{equation}
+We optimize this identity with a shared DiT trunk, a mean-velocity head $u_\theta$, and an auxiliary instantaneous-velocity head $v_\theta$. The auxiliary prediction supplies the state tangent in the total derivative, and a single Jacobian–vector product (JVP) yields the compound prediction
+
+$$
+\begin{equation}
 V_\theta
 =u_\theta
 +(t-r)\,\operatorname{sg}\!\left[
 \frac{\mathrm{d}u_\theta}{\mathrm{d}t}\right],
-\end{equation}$$ where $\operatorname{sg}[\cdot]$ stops gradients through the JVP correction. The prediction $V_\theta$ is regressed against $v_c$, while $v_\theta$ receives an auxiliary flow-matching loss.
+\end{equation}
+$$
 
-To construct the conditional multi-view trajectory, we keep observed frames fixed and evolve only future frames. Each training frame is encoded by CoAE into a latent $z^{(i)}$ and assigned a binary mask $$\begin{equation}
+where $\operatorname{sg}[\cdot]$ stops gradients through the JVP correction. The prediction $V_\theta$ is regressed against $v_c$, while $v_\theta$ receives an auxiliary flow-matching loss.
+
+To construct the conditional multi-view trajectory, we keep observed frames fixed and evolve only future frames. Each training frame is encoded by CoAE into a latent $z^{(i)}$ and assigned a binary mask
+
+$$
+\begin{equation}
 m_i=
 \begin{cases}
 0, & \text{conditioning frame},\\[2pt]
 1, & \text{future frame to predict}.
 \end{cases}
-\end{equation}$$ Suppressing the view axis, the conditional path is $$\begin{equation}
+\end{equation}
+$$
+
+Suppressing the view axis, the conditional path is
+
+$$
+\begin{equation}
 z_t^{(i)}
 =(1-m_i)z^{(i)}
 +m_i\bigl((1-t)z^{(i)}+t\epsilon^{(i)}\bigr),
 \qquad
 v_c^{(i)}=m_i\bigl(\epsilon^{(i)}-z^{(i)}\bigr).
-\end{equation}$$ Thus, conditioning coordinates remain clean and have zero velocity throughout the path.
+\end{equation}
+$$
 
-For the derivative to remain consistent with this partial trajectory, we mask the predicted state tangent and the per-token interval endpoints, $$\begin{equation}
+Thus, conditioning coordinates remain clean and have zero velocity throughout the path.
+
+For the derivative to remain consistent with this partial trajectory, we mask the predicted state tangent and the per-token interval endpoints,
+
+$$
+\begin{equation}
 \frac{\mathrm{d}z_t}{\mathrm{d}t}
 =m\odot v_\theta(z_t,t),
 \qquad
 (r_i,t_i)=(m_i r,m_i t),
-\end{equation}$$ so conditioning tokens contribute neither an advection tangent nor a time derivative. The masked derivative is computed in one JVP computation. Both heads are supervised only on prediction coordinates, $$\begin{equation}
+\end{equation}
+$$
+
+so conditioning tokens contribute neither an advection tangent nor a time derivative. The masked derivative is computed in one JVP computation. Both heads are supervised only on prediction coordinates,
+
+$$
+\begin{equation}
 \mathcal{L}_u
 =\bigl\|m\odot(V_\theta-v_c)\bigr\|^2,
 \qquad
 \mathcal{L}_v
 =\bigl\|m\odot(v_\theta-v_c)\bigr\|^2.
-\end{equation}$$ Sampling distributions for $(r,t)$, dense/sparse weighting, and stabilization details are given in Appendix B.
+\end{equation}
+$$
 
-At inference, conditioning slots contain their clean latents and prediction slots contain pure noise. A single forward pass at $(r,t)=(0,1)$ gives $$\begin{equation}
+Sampling distributions for $(r,t)$, dense/sparse weighting, and stabilization details are given in Appendix B.
+
+At inference, conditioning slots contain their clean latents and prediction slots contain pure noise. A single forward pass at $(r,t)=(0,1)$ gives
+
+$$
+\begin{equation}
 \hat z^{(i)}
 =z_1^{(i)}
 -m_i\,u_\theta^{(i)}\bigl(z_1,r{=}0,t{=}1\bigr).
-\end{equation}$$ Conditioning frames pass through unchanged, while predicted frames are fully denoised in one forward pass. The resulting future visual latents are differentiable with respect to all trainable flow-generator parameters, providing the explicit world–action interface used in Section 3.4.
+\end{equation}
+$$
+
+Conditioning frames pass through unchanged, while predicted frames are fully denoised in one forward pass. The resulting future visual latents are differentiable with respect to all trainable flow-generator parameters, providing the explicit world–action interface used in Section 3.4.
 
 ## 3.4 World-Action Alignment and KASO
 
@@ -237,7 +318,10 @@ The final part of pretraining first optimizes the IDM, then connects the separat
 
 ### 3.4.1 Inverse Dynamics Model
 
-The IDM translates visual transitions into actions. We denote the CoAE latents of the current multi-view observation by $o$, the future visual latents by $z$, and the current proprioceptive state by $s$. The IDM attends to the future visual latents through cross-attention; the future visual-state sequence spans the dense and sparse portions of the temporal schedule in Section 3.3.2. Conditioned on the future visual-state sequence, the IDM jointly produces a dense control-rate action chunk and sparse actions over the longer horizon. At deployment, the controller executes only the dense action chunk. The sparse actions are auxiliary training targets that encourage the IDM to preserve longer-horizon intent. With $a_t = t\,\varepsilon + (1-t)\,a$ denoting a noised action sequence at flow time $t$, its velocity head $v_\phi$ is trained by $$\begin{equation}
+The IDM translates visual transitions into actions. We denote the CoAE latents of the current multi-view observation by $o$, the future visual latents by $z$, and the current proprioceptive state by $s$. The IDM attends to the future visual latents through cross-attention; the future visual-state sequence spans the dense and sparse portions of the temporal schedule in Section 3.3.2. Conditioned on the future visual-state sequence, the IDM jointly produces a dense control-rate action chunk and sparse actions over the longer horizon. At deployment, the controller executes only the dense action chunk. The sparse actions are auxiliary training targets that encourage the IDM to preserve longer-horizon intent. With $a_t = t\,\varepsilon + (1-t)\,a$ denoting a noised action sequence at flow time $t$, its velocity head $v_\phi$ is trained by
+
+$$
+\begin{equation}
 \ell_{\mathrm{FM}}\bigl(a \,;\, o,\,s,\,z\bigr)
 \;=\;
 \mathbb{E}_{t,\varepsilon}
@@ -245,23 +329,36 @@ The IDM translates visual transitions into actions. We denote the CoAE latents o
 v_\phi\bigl(a_t,t;\,o,s,z\bigr)
 - \bigl(\varepsilon-a\bigr)
 \Bigr\|^2 .
-\end{equation}$$ During separate IDM pretraining, $a$ and the recorded future visual latents $z$ come from the same physical rollout, so they are compatible by construction. During co-training, $a$ remains the action stored in that rollout, whereas the IDM receives generated future visual latents $\hat z$ from the SVP.
+\end{equation}
+$$
+
+During separate IDM pretraining, $a$ and the recorded future visual latents $z$ come from the same physical rollout, so they are compatible by construction. During co-training, $a$ remains the action stored in that rollout, whereas the IDM receives generated future visual latents $\hat z$ from the SVP.
 
 ### 3.4.2 Knowledge Transfer with Conflicting Supervision
 
 GE-Act 2.0 is pretrained in three steps. CoAE is trained first and then frozen, fixing the shared visual latent space. In that space, the SVP is pretrained on instruction–video data and the IDM is pretrained separately on paired recorded future–action data, so neither component requires the other’s annotations. KASO co-training then connects the two pretrained checkpoints through generated futures while retaining their original objectives.
 
-Using these pretrained components, our one-step generator allows the SVP and the IDM to be co-trained directly through a differentiable generator–IDM interface. Let $G_\theta$ denote the one-step generation map in Eq. (14). The generated future and End-to-End Co-training (E2E) objective are $$\begin{equation}
+Using these pretrained components, our one-step generator allows the SVP and the IDM to be co-trained directly through a differentiable generator–IDM interface. Let $G_\theta$ denote the one-step generation map in Eq. (14). The generated future and End-to-End Co-training (E2E) objective are
+
+$$
+\begin{equation}
 \hat z = G_\theta(o,c,\xi),
 \qquad
 \mathcal{L}_{\mathrm{E2E}}
 = \ell_{\mathrm{FM}}(a;o,s,\hat z).
-\end{equation}$$ The action gradient passes through the generated video to update both components. However, optimizing only $\mathcal{L}_{\mathrm{E2E}}$ can overwrite capabilities acquired during separate pretraining. A similar effect has been reported in VLA training, where optimizing only the action objective can degrade pretrained VLM capabilities, motivating the continued use of VLM pretraining objectives during robot training \[14\]. We therefore retain the SVP’s video objective $\mathcal{L}_{\mathrm{SVP}}=\mathcal{L}_u+\mathcal{L}_v$ and the IDM’s recorded-video objective $\mathcal{L}_{\mathrm{IDM}}=\ell_{\mathrm{FM}}(a;o,s,z)$ during co-training. We refer to this variant as E2E with pretraining losses (E2E+PT). Suppressing fixed loss coefficients, $$\begin{equation}
+\end{equation}
+$$
+
+The action gradient passes through the generated video to update both components. However, optimizing only $\mathcal{L}_{\mathrm{E2E}}$ can overwrite capabilities acquired during separate pretraining. A similar effect has been reported in VLA training, where optimizing only the action objective can degrade pretrained VLM capabilities, motivating the continued use of VLM pretraining objectives during robot training \[14\]. We therefore retain the SVP’s video objective $\mathcal{L}_{\mathrm{SVP}}=\mathcal{L}_u+\mathcal{L}_v$ and the IDM’s recorded-video objective $\mathcal{L}_{\mathrm{IDM}}=\ell_{\mathrm{FM}}(a;o,s,z)$ during co-training. We refer to this variant as E2E with pretraining losses (E2E+PT). Suppressing fixed loss coefficients,
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{E2E+PT}}
 = \mathcal{L}_{\mathrm{E2E}}
 + \mathcal{L}_{\mathrm{SVP}}
 + \mathcal{L}_{\mathrm{IDM}}.
-\end{equation}$$
+\end{equation}
+$$
 
 ![](images/f3047fc83770790483cd3544f558bf9c255db36aa4dbf796a8adaf9140b29269.webp)
 
@@ -275,7 +372,10 @@ The remaining conflict arises within the generated co-training pair itself: the 
 
 Manipulation is inherently multimodal: given the same observation $o$ and instruction $c$, the task can still be completed in several different ways. The robot may approach from the left or the right, grasp now or a moment later, or choose among multiple objects that satisfy the instruction. We refer to each behaviorally distinct realization as an *outcome mode*. Under behavior cloning, each demonstration provides action supervision only for the outcome mode realized by its recorded episode, whereas stochastic generation may sample any outcome mode consistent with the same observation and instruction. Consequently, $(a,z)$ share an outcome mode by construction, while an independently generated $\hat z$ and the recorded $a$ need not.
 
-Formally, the dataset provides a joint sample, whereas the generated training pair combines two conditional marginals, $$\begin{align}
+Formally, the dataset provides a joint sample, whereas the generated training pair combines two conditional marginals,
+
+$$
+\begin{align}
 (z,a)
 &\sim p_{\mathrm{data}}(z,a\mid o,s,c),
 &&\text{recorded in the same rollout},
@@ -286,7 +386,10 @@ a \sim p_{\mathrm{data}}(a\mid o,s,c),
 \qquad
 \hat z \perp a \mid (o,s,c),
 &&\text{paired during co-training}.
-\end{align}$$ A generated pair is action-compatible when $\hat z$ and $a$ instantiate the same outcome mode; otherwise the IDM is asked to predict one mode’s action while conditioning on another mode’s future visual states. We call this video–action mismatch **the validity gap**. The conditional independence in Eq. (18) distinguishes the gap from generation error: even if $p_\theta(z\mid o,c)$ matches the true future marginal, better generation makes each sampled $\hat z$ more plausible but does not couple its outcome mode to the recorded action.
+\end{align}
+$$
+
+A generated pair is action-compatible when $\hat z$ and $a$ instantiate the same outcome mode; otherwise the IDM is asked to predict one mode’s action while conditioning on another mode’s future visual states. We call this video–action mismatch **the validity gap**. The conditional independence in Eq. (18) distinguishes the gap from generation error: even if $p_\theta(z\mid o,c)$ matches the true future marginal, better generation makes each sampled $\hat z$ more plausible but does not couple its outcome mode to the recorded action.
 
 #### A Controlled Toy Two-Stage System.
 
@@ -308,7 +411,10 @@ Figure 7: The KASO pipeline. Candidate visual predictions are sampled from the S
 
 Relative to E2E+PT in Eq. (17), KASO changes only the generated-video action branch by applying it to the selected top-$k$ candidates. Comparing E2E+PT with KASO therefore isolates selection, while comparing E2E with E2E+PT isolates the two retained pretraining losses.
 
-To score the candidates, KASO probes the IDM at a fixed high-noise point $t_p$ on its action-flow path. It draws one probe noise $\varepsilon$ and constructs $\tilde a=t_p\varepsilon+(1-t_p)a$; the same $\tilde a$ is then evaluated under the recorded future visual states and under every generated candidate. Sharing the action input and the active IDM parameters leaves the future visual conditioning as the only changing input. For the set $\mathcal{D}$ of dense action tokens, the candidate energy is $$\begin{equation}
+To score the candidates, KASO probes the IDM at a fixed high-noise point $t_p$ on its action-flow path. It draws one probe noise $\varepsilon$ and constructs $\tilde a=t_p\varepsilon+(1-t_p)a$; the same $\tilde a$ is then evaluated under the recorded future visual states and under every generated candidate. Sharing the action input and the active IDM parameters leaves the future visual conditioning as the only changing input. For the set $\mathcal{D}$ of dense action tokens, the candidate energy is
+
+$$
+\begin{equation}
 E_n
 = \frac{1}{|\mathcal{D}|}
 \sum_{i\in\mathcal{D}}
@@ -317,34 +423,39 @@ v_{\phi,i}\bigl(\tilde a,t_p;\,o,s,\hat z_n\bigr)
 -
 v_{\phi,i}\bigl(\tilde a,t_p;\,o,s,z\bigr)
 \Bigr\|_2^2 .
-\end{equation}$$ We average only over dense tokens, which directly cover the action-execution horizon depicted by the near-horizon frames. Probing at high noise is what makes this energy informative. At low noise, $\tilde a\approx a$ and the flow target $\varepsilon-a$ is largely predictable from the action input alone, so the velocity depends only weakly on the future visual conditioning and all candidates receive similar energies. At high noise, $\tilde a$ carries almost no information about $a$, so the velocity must be inferred from $(o,s,\hat z_n)$, and Eq. (19) reduces to the disagreement between the action the IDM reads from the candidate future and the action it reads from the recorded future. A low energy therefore means that the current IDM cannot behaviorally distinguish the candidate from the recorded future, which is the action-compatibility notion introduced above.
+\end{equation}
+$$
 
-Let $\mathcal{S}_k$ contain the indices of the $k$ candidates with the lowest energies. The selected E2E loss is $$\begin{equation}
+We average only over dense tokens, which directly cover the action-execution horizon depicted by the near-horizon frames. Probing at high noise is what makes this energy informative. At low noise, $\tilde a\approx a$ and the flow target $\varepsilon-a$ is largely predictable from the action input alone, so the velocity depends only weakly on the future visual conditioning and all candidates receive similar energies. At high noise, $\tilde a$ carries almost no information about $a$, so the velocity must be inferred from $(o,s,\hat z_n)$, and Eq. (19) reduces to the disagreement between the action the IDM reads from the candidate future and the action it reads from the recorded future. A low energy therefore means that the current IDM cannot behaviorally distinguish the candidate from the recorded future, which is the action-compatibility notion introduced above.
+
+Let $\mathcal{S}_k$ contain the indices of the $k$ candidates with the lowest energies. The selected E2E loss is
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{E2E}}^{\mathrm{sel}}
 = \frac{1}{k}\sum_{n\in\mathcal{S}_k}
 \ell_{\mathrm{FM}}(a;o,s,\hat z_n).
-\end{equation}$$ The full KASO objective retains the same two pretraining losses: $$\begin{equation}
+\end{equation}
+$$
+
+The full KASO objective retains the same two pretraining losses:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{KASO}}
 = \mathcal{L}_{\mathrm{E2E}}^{\mathrm{sel}}
 + \mathcal{L}_{\mathrm{SVP}}
 + \mathcal{L}_{\mathrm{IDM}}.
-\end{equation}$$ We use $k=1$ in our implementation.
+\end{equation}
+$$
+
+We use $k=1$ in our implementation.
 
 Candidate generation and scoring are performed without gradients, while the generation noise for every candidate is retained. After selection, the SVP replays the selected noises with gradients enabled; because generation is a deterministic one-step map of each noise, every replay reconstructs exactly the visual prediction that was scored. The IDM then applies its standard flow-matching objective with a freshly sampled action noise and flow time, and the gradient passes through both the IDM and the SVP via Eq. (14). The update also includes $\mathcal{L}_{\mathrm{SVP}}$ on the recorded video and $\mathcal{L}_{\mathrm{IDM}}$ on recorded action–video pairs. Thus, KASO adapts the IDM to generated inputs, shapes the SVP’s flow generator with the action objective, and continues both pretrained objectives in the same stage.
 
 Selection is recomputed online at every optimizer step using the current SVP and active IDM, so the selected examples track both models as they change. It also relies on a stochastic video generator: without diversity across noise draws, the candidate pool would contain no alternative mode to select. This online resampling distinguishes KASO from offline data-curation pipelines that generate and filter a fixed synthetic dataset before policy training \[34\]. Group size $N$, probe level $t_p$, loss coefficients, and the recorded/generated mixing ratio are given in Appendix B.
 
-SVP flow-generator parameters $\theta$, IDM parameters $\phi$ Current observation latents $o$, proprioceptive state $s$, instruction $c$, recorded future visual latents $z$, recorded action $a$ Group size $N$, selected count $k$, probe noise level $t_p$ *// Pretraining losses on recorded data* Sample video flow times and noise; compute $\mathcal{L}_{\mathrm{SVP}}=\mathcal{L}_u+\mathcal{L}_v$ *Eq. (13)* $\mathcal{L}_{\mathrm{IDM}} \gets
-  \ell_{\mathrm{FM}}(a;\,o,s,z)$ *Eq. (15)* *// Candidate generation without gradients* Draw and retain generation noise $\xi_n$ $\hat z_n \gets$ one-step generation from $(o,c,\xi_n)$ *Eq. (14)* *// Compatibility probe with the active IDM, no gradients* Draw shared probe noise $\varepsilon$; $\tilde a \gets t_p\varepsilon+(1-t_p)a$ $v_{\mathrm{ref}} \gets
-  v_\phi(\tilde a,t_p;\,o,s,z)$ $E_n \gets
-    \|v_\phi(\tilde a,t_p;\,o,s,\hat z_n)
-    -v_{\mathrm{ref}}\|_{\mathrm{dense}}^2$ *Eq. (19)* *// Top-$k$ selection and differentiable replay* $\mathcal{S}_k \gets$ indices of the $k$ smallest energies in $\{E_n\}_{n=1}^N$ $\hat z_n \gets$ replay $\xi_n$ with gradients *// Joint update* $\mathcal{L}_{\mathrm{E2E}}^{\mathrm{sel}} \gets
-  \frac{1}{k}\sum_{n\in\mathcal{S}_k}
-  \ell_{\mathrm{FM}}(a;\,o,s,\hat z_n)$ *Eq. (20)* $\mathcal{L}_{\mathrm{KASO}} \gets
-  \lambda_{\mathrm{E2E}}\mathcal{L}_{\mathrm{E2E}}^{\mathrm{sel}}
-  +\lambda_{\mathrm{SVP}}\mathcal{L}_{\mathrm{SVP}}
-  +\lambda_{\mathrm{IDM}}\mathcal{L}_{\mathrm{IDM}}$ *Eq. (21)* $\theta,\phi \gets \theta,\phi
-  -\alpha\nabla_{\theta,\phi}\mathcal{L}_{\mathrm{KASO}}$
+SVP flow-generator parameters $\theta$, IDM parameters $\phi$ Current observation latents $o$, proprioceptive state $s$, instruction $c$, recorded future visual latents $z$, recorded action $a$ Group size $N$, selected count $k$, probe noise level $t_p$ *// Pretraining losses on recorded data* Sample video flow times and noise; compute $\mathcal{L}_{\mathrm{SVP}}=\mathcal{L}_u+\mathcal{L}_v$ *Eq. (13)* $\mathcal{L}_{\mathrm{IDM}} \gets \ell_{\mathrm{FM}}(a;\,o,s,z)$ *Eq. (15)* *// Candidate generation without gradients* Draw and retain generation noise $\xi_n$ $\hat z_n \gets$ one-step generation from $(o,c,\xi_n)$ *Eq. (14)* *// Compatibility probe with the active IDM, no gradients* Draw shared probe noise $\varepsilon$; $\tilde a \gets t_p\varepsilon+(1-t_p)a$ $v_{\mathrm{ref}} \gets v_\phi(\tilde a,t_p;\,o,s,z)$ $E_n \gets \|v_\phi(\tilde a,t_p;\,o,s,\hat z_n) -v_{\mathrm{ref}}\|_{\mathrm{dense}}^2$ *Eq. (19)* *// Top-$k$ selection and differentiable replay* $\mathcal{S}_k \gets$ indices of the $k$ smallest energies in $\{E_n\}_{n=1}^N$ $\hat z_n \gets$ replay $\xi_n$ with gradients *// Joint update* $\mathcal{L}_{\mathrm{E2E}}^{\mathrm{sel}} \gets \frac{1}{k}\sum_{n\in\mathcal{S}_k} \ell_{\mathrm{FM}}(a;\,o,s,\hat z_n)$ *Eq. (20)* $\mathcal{L}_{\mathrm{KASO}} \gets \lambda_{\mathrm{E2E}}\mathcal{L}_{\mathrm{E2E}}^{\mathrm{sel}} +\lambda_{\mathrm{SVP}}\mathcal{L}_{\mathrm{SVP}} +\lambda_{\mathrm{IDM}}\mathcal{L}_{\mathrm{IDM}}$ *Eq. (21)* $\theta,\phi \gets \theta,\phi -\alpha\nabla_{\theta,\phi}\mathcal{L}_{\mathrm{KASO}}$
 
 ### 3.4.5 Controlled Real-Robot Ablation
 
@@ -819,7 +930,10 @@ The generator $A$ is a time-conditioned velocity field implemented as a tanh MLP
 
 For flow matching, we draw $t\sim\mathcal{U}(0,1)$ and use the linear bridge $x_t=(1-t)\epsilon+t z$ with velocity target $z-\epsilon$. Generated samples are obtained with 48 left-endpoint Euler steps, evaluating the velocity at $t_i=i/48$. Every arm uses AdamW for 7,000 steps with learning rate $2\times10^{-3}$, weight decay $10^{-5}$, batch size 256, and global gradient-norm clipping at 5. The learning rate is halved every 650 steps starting at step 1,900. The pipeline weight $\rho_s$ is zero through step 300, increases linearly to one over the next 300 steps, and remains one thereafter.
 
-Let $\mathcal{L}_{\mathrm{FM}}$ denote the video flow-matching loss, $\mathcal{L}_{\mathrm{real}}=\operatorname{MSE}(B(z),a)$ the IDM loss on recorded pairs, and $\mathcal{L}_{\mathrm{pipe}}=\operatorname{MSE}(B(A(\epsilon)),a)$ the generated-video action loss. The four objectives are $$\begin{align*}
+Let $\mathcal{L}_{\mathrm{FM}}$ denote the video flow-matching loss, $\mathcal{L}_{\mathrm{real}}=\operatorname{MSE}(B(z),a)$ the IDM loss on recorded pairs, and $\mathcal{L}_{\mathrm{pipe}}=\operatorname{MSE}(B(A(\epsilon)),a)$ the generated-video action loss. The four objectives are
+
+$$
+\begin{align*}
 \text{Decoupled Pretraining:}\quad
   & \mathcal{L}_{\mathrm{FM}}+\mathcal{L}_{\mathrm{real}}, \\
 \text{End-to-End Co-training:}\quad
@@ -830,7 +944,10 @@ Let $\mathcal{L}_{\mathrm{FM}}$ denote the video flow-matching loss, $\mathcal{L
 \text{KASO{}:}\quad
   & 0.3\,\mathcal{L}_{\mathrm{FM}}+0.1\,\mathcal{L}_{\mathrm{real}}
     +\rho_s\,\mathcal{L}_{\mathrm{sel}}^{(8)},
-\end{align*}$$ where $\mathcal{L}_{\mathrm{sel}}^{(8)}$ is the pipeline loss restricted to the selected candidate, defined below. Decoupled Pretraining keeps unit weights on both pretraining losses, whereas the connected arms reduce them to $0.3$ and $0.1$; this weighting favors the baseline.
+\end{align*}
+$$
+
+where $\mathcal{L}_{\mathrm{sel}}^{(8)}$ is the pipeline loss restricted to the selected candidate, defined below. Decoupled Pretraining keeps unit weights on both pretraining losses, whereas the connected arms reduce them to $0.3$ and $0.1$; this weighting favors the baseline.
 
 #### Selection and replay.
 

@@ -138,24 +138,11 @@ d^t =
 \right\|_2.
 \end{equation}$$ The divergence timestep $t_{\mathrm{div}}$ is the first timestep within the failed stage at which $d^t$ exceeds the divergence threshold $\delta$. We record this timestep and its corresponding policy state $\hat{s}^{t_{\mathrm{div}}}$ for corrective data generation.
 
-Stage constraints $F_{1:L}$ Divergence threshold $\delta$; corrective trajectory length $H$ Aggregation rounds $J$; expert-data budget per round $B$ Generate initial dataset $\mathbf{D}_0$ using $F_{1:L}$ $\pi_{\theta_0} \gets \operatorname{Train}(\mathbf{D}_0)$ $\mathbf{C}_{j+1} \gets \emptyset$ $\hat{\tau} \gets \operatorname{Rollout}(\pi_{\theta_j})$ $(t_{\mathrm{div}},l) \gets
-                \operatorname{DetectDivergence}(\hat{\tau},F_{1:L},\delta)$ $\tau^{\mathrm{correction}} \gets
-                \operatorname{Plan}(\hat{s}^{t_{\mathrm{div}}},F_{l:L},H)$ $\mathbf{C}_{j+1} \gets
-                \mathbf{C}_{j+1} \cup \tau^{\mathrm{correction}}$ $\mathbf{D}_{j+1} \gets
-        \mathbf{D}_j \cup \mathbf{C}_{j+1}$ $\pi_{\theta_{j+1}} \gets
-        \operatorname{Finetune}(\pi_{\theta_j},\mathbf{D}_{j+1})$ $\operatorname{Finetune}
-    (\pi_{\theta_J},\operatorname{Randomize}(\mathbf{D}_J))$
+Stage constraints $F_{1:L}$ Divergence threshold $\delta$; corrective trajectory length $H$ Aggregation rounds $J$; expert-data budget per round $B$ Generate initial dataset $\mathbf{D}_0$ using $F_{1:L}$ $\pi_{\theta_0} \gets \operatorname{Train}(\mathbf{D}_0)$ $\mathbf{C}_{j+1} \gets \emptyset$ $\hat{\tau} \gets \operatorname{Rollout}(\pi_{\theta_j})$ $(t_{\mathrm{div}},l) \gets \operatorname{DetectDivergence}(\hat{\tau},F_{1:L},\delta)$ $\tau^{\mathrm{correction}} \gets \operatorname{Plan}(\hat{s}^{t_{\mathrm{div}}},F_{l:L},H)$ $\mathbf{C}_{j+1} \gets \mathbf{C}_{j+1} \cup \tau^{\mathrm{correction}}$ $\mathbf{D}_{j+1} \gets \mathbf{D}_j \cup \mathbf{C}_{j+1}$ $\pi_{\theta_{j+1}} \gets \operatorname{Finetune}(\pi_{\theta_j},\mathbf{D}_{j+1})$ $\operatorname{Finetune}(\pi_{\theta_J},\operatorname{Randomize}(\mathbf{D}_J))$
 
 ## 3.3 Automatic Failure Correction
 
-Here, we utilize the motion planning in Sec. 3.1 with the policy failure monitor in Sec. 3.2 to automatically construct corrective data. After the policy failure monitor identifies the earliest divergent step in the failed stage, we use the from-the-middle capability of the keypoint motion planner to correct the failure. Specifically, the simulator is reset to the recorded policy state $\hat{s}^{t_{\mathrm{div}}}$, and the planner executes the remaining keypoint program from the failed stage: $\tau^{\mathrm{correction}}
-=
-\operatorname{Plan}
-\left(
-\hat{s}^{t_{\mathrm{div}}},
-F_{l_{t_{\mathrm{div}}}:L},
-H
-\right).$ The planner therefore takes over directly from the policy-induced OOD state and generates a corrective trajectory toward task completion.
+Here, we utilize the motion planning in Sec. 3.1 with the policy failure monitor in Sec. 3.2 to automatically construct corrective data. After the policy failure monitor identifies the earliest divergent step in the failed stage, we use the from-the-middle capability of the keypoint motion planner to correct the failure. Specifically, the simulator is reset to the recorded policy state $\hat{s}^{t_{\mathrm{div}}}$, and the planner executes the remaining keypoint program from the failed stage: $\tau^{\mathrm{correction}} = \operatorname{Plan}\left(\hat{s}^{t_{\mathrm{div}}}, F_{l_{t_{\mathrm{div}}}:L}, H\right).$ The planner therefore takes over directly from the policy-induced OOD state and generates a corrective trajectory toward task completion.
 
 **Corrective Data Length.** For each detected failure, we use the planner to generate an $H$-step corrective trajectory starting from the identified policy failure state. The corrective horizon $H$ is a key hyperparameter that we study in Sec. 4.4. We repeat this process until a total of $B$ expert action steps are generated for the current aggregation round.
 

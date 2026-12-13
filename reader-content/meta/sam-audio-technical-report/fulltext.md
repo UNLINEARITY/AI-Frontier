@@ -116,15 +116,27 @@ Not all training examples have all three prompt modalities. In such cases, we pr
 
 ## 3.2 Training Objective
 
-**Flow Matching Objective.** At each flow step $t$, the model receives the noisy latent $x_t$ and conditioning set $$c = \{x_{\text{mix}}, c_{\text{text}}, c_{\text{vid}}, c_{\text{span}}\},$$ where $c_\text{text}$ representing text features, $c_\text{vid}$ representing masked video features, and $c_\text{span}$ is the target audio span embedding. The model predicts the velocity field $u(x_t, c, t; \theta)$ used to update $x_t$ toward the clean target-residual representation $$\begin{align}
+**Flow Matching Objective.** At each flow step $t$, the model receives the noisy latent $x_t$ and conditioning set $$c = \{x_{\text{mix}}, c_{\text{text}}, c_{\text{vid}}, c_{\text{span}}\},$$ where $c_\text{text}$ representing text features, $c_\text{vid}$ representing masked video features, and $c_\text{span}$ is the target audio span embedding. The model predicts the velocity field $u(x_t, c, t; \theta)$ used to update $x_t$ toward the clean target-residual representation
+
+$$
+\begin{align}
 \mathcal{L}_{FM} = \|u(x_t,t,c;\theta)-(x_1-(1-\sigma_{min})x_0)\|,
-\end{align}$$ where $x_1$ and $x_0\sim\mathcal{N}(0, 1)$ are respectively target audio and random noise.
+\end{align}
+$$
+
+where $x_1$ and $x_0\sim\mathcal{N}(0, 1)$ are respectively target audio and random noise.
 
 **Audio Representation Alignment.** In order to separate correct sound events based on the user prompt, the model must first infer *what* to extract and *when* it occurs in the mixture. To encourage this behavior, we introduce auxiliary MLP layers following Yu et al. \[137\] that project intermediate joint representations, formed by conditioning the mixture audio with the input prompt, into the embedding space of an external audio event detection (AED) model. We then apply an auxiliary alignment loss that forces these projected representations to match the AED embedding of the ground-truth target audio. By explicitly guiding the hidden states to align with event-level semantics and temporal structure, this objective complements the flow-matching loss and encourages the model to internalize “what and where to extract” during training.
 
-For the alignment objective, we first extract the target audio embedding $a_{tgt} = \text{AED}(x_{tgt}) \in \mathbb{R}^{T \times F}$, where $F$ is the feature dimension of the AED module. Then, with $h_t \in \mathbb{R}^{T \times D}$ being the hidden DiT representation, where $T$ is the input audio length and $D$ is the transformer’s channel dimensionality, we project it to $\hat{a}_t = \phi(h_t) \in \mathbb{R}^{T \times F}$ where $\phi(\cdot)$ is a small MLP. Then, we maximize the cosine similarity between $a_{tgt}$ and $\hat{a}_t$ by minimizing $$\begin{align}
+For the alignment objective, we first extract the target audio embedding $a_{tgt} = \text{AED}(x_{tgt}) \in \mathbb{R}^{T \times F}$, where $F$ is the feature dimension of the AED module. Then, with $h_t \in \mathbb{R}^{T \times D}$ being the hidden DiT representation, where $T$ is the input audio length and $D$ is the transformer’s channel dimensionality, we project it to $\hat{a}_t = \phi(h_t) \in \mathbb{R}^{T \times F}$ where $\phi(\cdot)$ is a small MLP. Then, we maximize the cosine similarity between $a_{tgt}$ and $\hat{a}_t$ by minimizing
+
+$$
+\begin{align}
     \mathcal{L}_{aux} = \mathbb{E}_{t}\left[ 1 - \text{sim}(\hat{a}_t, a_{tgt}) \right],
-\end{align}$$ where $\text{sim}(A,B) = \frac{A \cdot B}{\|A\| \|B\|}$.
+\end{align}
+$$
+
+where $\text{sim}(A,B) = \frac{A \cdot B}{\|A\| \|B\|}$.
 
 We combine both FM loss and aux loss into: $$\mathcal{L} = \mathcal{L}_{FM} + \lambda * \mathcal{L}_{aux}$$ where $\lambda$ is a hyperparameter to control the influence of the alignment loss. We use the AED model in \[57\] to extract the target audio representation $a_{tgt}$. For auxiliary MLP $aux_{\phi}$, we deployed a 3-layer MLP with 2048 hidden dimensions, GeLU activation function, and layer normalization.
 
@@ -140,14 +152,19 @@ Given an audio mixture $x_{\text{mix}}$ and a text prompt $c_\text{text}$, we em
 
 Processing arbitrarily long audio in a single forward pass is infeasible due to GPU memory limits. A naive chunk-wise approach: splitting the mixture into disjoint segments and applying <span class="smallcaps">SAM Audio</span> independently, introduces boundary artifacts and discontinuities, especially for sustained or slowly varying sounds. To ensure temporal coherence, we adopt the *multi-diffusion* approach \[5, 91\] and adapt it for audio separation.
 
-Specifically, we divide the mixture into overlapping windows. For window $j$, we construct window-specific conditioning $c^{(j)}=\bigl\{x_{\mathrm{mix}}^{(j)},\, c_{\mathrm{vid}}^{(j)},\, c_{\mathrm{span}}^{(j)},\, c_{\mathrm{text}}\bigr\}$. At each flow-matching step $t_i$, we solve the ODE in parallel for all windows using the shared time schedule $\{t_i\}$: $\tilde{x}_{t_{i+1}}^{(j)}
-= x_{t_i}^{(j)} + \Delta t_i\, u\!\left(x_{t_i}^{(j)},\, t_i,\, c^{(j)}\right)$.
+Specifically, we divide the mixture into overlapping windows. For window $j$, we construct window-specific conditioning $c^{(j)}=\bigl\{x_{\mathrm{mix}}^{(j)},\, c_{\mathrm{vid}}^{(j)},\, c_{\mathrm{span}}^{(j)},\, c_{\mathrm{text}}\bigr\}$. At each flow-matching step $t_i$, we solve the ODE in parallel for all windows using the shared time schedule $\{t_i\}$: $\tilde{x}_{t_{i+1}}^{(j)} = x_{t_i}^{(j)} + \Delta t_i\, u\!\left(x_{t_i}^{(j)},\, t_i,\, c^{(j)}\right)$.
 
-We then merge the local predictions into the global latent using normalized soft masks: $$x_{t_{i+1}}
+We then merge the local predictions into the global latent using normalized soft masks:
+
+$$
+x_{t_{i+1}}
 = \sum_{j}
 \mathrm{pad}\!\left(m^{(j)} \odot \tilde{x}_{t_{i+1}}^{(j)},\, j\right),
 \qquad
-\sum_j \mathrm{pad}\!\left(m^{(j)},\, j\right) = \mathbf{1},$$ where $m^{(j)}$ is a triangular window applied to segment $j$, and `pad` zero-pads it back to global length.
+\sum_j \mathrm{pad}\!\left(m^{(j)},\, j\right) = \mathbf{1},
+$$
+
+where $m^{(j)}$ is a triangular window applied to segment $j$, and `pad` zero-pads it back to global length.
 
 This iterative procedure allows information to propagate across overlapping regions at every diffusion step, producing smooth, globally coherent long-form separations without boundary artifacts.
 
@@ -165,7 +182,7 @@ The training data for <span class="smallcaps">SAM Audio</span> consists of pairs
 
 Table 1: Overview of training data types used in <span class="smallcaps">SAM Audio</span>. Each row indicates whether the mixture, target, and residual signals originate from real audio () or are synthetic/pseudo-labeled ().
 
-Broadly, our training data come from (1) a large-scale, medium-quality audio–video corpus (about $\sim$1M hours) and (2) a collection of small- to medium-scale high-quality audio datasets (see Table 2). Only a small subset includes ground-truth stems, which can be directly used for model training. The rest are used to construct synthetic mixtures or pseudo-labeled data depending on whether we synthesize the mixture ($x_{\text{mix}}$) or synthesize the target/residual stems ($x_{\text{tgt}}, x_{\text{res}}$).
+Broadly, our training data come from (1) a large-scale, medium-quality audio–video corpus (about ∼1M hours) and (2) a collection of small- to medium-scale high-quality audio datasets (see Table 2). Only a small subset includes ground-truth stems, which can be directly used for model training. The rest are used to construct synthetic mixtures or pseudo-labeled data depending on whether we synthesize the mixture ($x_{\text{mix}}$) or synthesize the target/residual stems ($x_{\text{tgt}}, x_{\text{res}}$).
 
 Table 1 summarizes the three data construction regimes used in <span class="smallcaps">SAM Audio</span>. Each regime differs in whether the mixture, target, and residual signals originate from real recordings or are obtained via synthesis or pseudo-labeling.
 
@@ -283,7 +300,7 @@ During inference, visual prompting allows users to specify a target source by pr
 
 Synthesizing videos for arbitrary audio is challenging, as it requires generating both spatio-temporally coherent frames. We therefore rely exclusively on natural videos with paired audio tracks. Our visual training data construction recipe consists of two complementary components: (a) whole video, (b) visual masks.
 
-**Whole-video.** For most of our training data, we directly use full video clips without relying on explicit segmentation masks, allowing the model to learn weakly supervised associations between visual content and audio events. However, many real-world videos contain sound that is not visually grounded—for example, background music added during post-production or off-screen narrations. Training on such samples can be detrimental, as it encourages spurious associations between visual frames and unrelated audio. To mitigate this, we compute the ImageBind score \[41\] for every video and retain only those exceeding a threshold, biasing the dataset toward diegetic, visually grounded sound sources. This filtering is applied to our $\sim$1M-hour general sound corpus.
+**Whole-video.** For most of our training data, we directly use full video clips without relying on explicit segmentation masks, allowing the model to learn weakly supervised associations between visual content and audio events. However, many real-world videos contain sound that is not visually grounded—for example, background music added during post-production or off-screen narrations. Training on such samples can be detrimental, as it encourages spurious associations between visual frames and unrelated audio. To mitigate this, we compute the ImageBind score \[41\] for every video and retain only those exceeding a threshold, biasing the dataset toward diegetic, visually grounded sound sources. This filtering is applied to our ∼1M-hour general sound corpus.
 
 **Visual mask.** For pseudo-labeled audio–visual data, we explicitly construct a visual mask corresponding to the target sound. Unlike whole-video conditioning, pseudo-labeled clips often contain multiple sounding objects, only a subset of which matches the target audio. We therefore generate masks by prompting SAM3 \[11\] with the target sound’s text caption derived from PLM-Audio (see Figure 3). In practice, we observe substantial variance in mask quality due to factors such as audio–visual mismatch (e.g., the caption describes a sound that is not visually present) and SAM3 prediction errors. Accordingly, the ImageBind-based filtering pipeline described in Section 4.1.3 is critical to ensure that only samples with reliable audio–visual correspondence remain in the final training set.
 
@@ -1076,7 +1093,7 @@ Across multiple studies, we observe:
 
 - **Sharper deltas**: The presence of the tie-breaker leads evaluators to produce *larger* ACR score deltas on average (approximately +0.15 points per item), aligning absolute scores with expressed preference and increasing sensitivity for near-tied comparisons.
 
-- **Lower uncertainty on deltas**: Side-by-side judgment reduces confidence interval (CI) width for differences between models by up to $\sim$20% versus single-stimulus rating, implying $\sim$30% cost savings to achieve the same sensitivity in A/B testing, where CI width is measured by bootstrap.
+- **Lower uncertainty on deltas**: Side-by-side judgment reduces confidence interval (CI) width for differences between models by up to ∼20% versus single-stimulus rating, implying ∼30% cost savings to achieve the same sensitivity in A/B testing, where CI width is measured by bootstrap.
 
 - **Handling time trade-off**: Side-by-side ACR roughly doubles per-item handling time relative to pairwise-only (more questions per item, 2 minute handling vs 1 minute handling for CMOS), but yields both absolute and relative signals in a single assignment.
 
@@ -1439,11 +1456,11 @@ How much do the target sound(s) overlap with the non-target sounds?
 
 - When the target sounds are audible, no non-target sounds are audible at the same time.
 
-- There is some slight overlap (\< 25$\%$) of target sounds with non-target sounds.
+- There is some slight overlap (\< 25%) of target sounds with non-target sounds.
 
 - For about half of their duration the target sounds overlap with one or more non-target sounds.
 
-- Target sounds are overlapped by one or more target sounds for most of their duration ($\sim$75$\%$)
+- Target sounds are overlapped by one or more target sounds for most of their duration (∼75%)
 
 - All target sounds overlap completely with one or more non-target sounds.
 
@@ -1679,7 +1696,7 @@ Table 21: Effect of AED-based representation alignment loss in pre-training
 
 Table 21 reports the effect of incorporating the representation alignment loss during <span class="smallcaps">SAM Audio</span> pre-training. We compare two 3B pre-trained checkpoints: (1) a baseline model without the auxiliary loss, and (2) a model trained with the auxiliary loss using $\lambda = 1.0$. We evaluate both checkpoints on the general SFX test set under text- and visual-prompted separation, as the pre-trained model alone underperforms on specialized domains such as speech and music.
 
-As shown in Table 21, adding the AED-based alignment objective yields consistent improvements in both settings, with a larger gain in the text-prompted case (over 20% relative improvement in text alignment) compared to visual prompting ($\sim$5% relative improvement). This ablation is performed only during pre-training, as we do not apply the auxiliary loss in fine-tuning. We hypothesize that the benefit arises from the noisier audio target in pre-training corpus, where the alignment loss helps the model learn intermediate semantic representations beneficial for separation.
+As shown in Table 21, adding the AED-based alignment objective yields consistent improvements in both settings, with a larger gain in the text-prompted case (over 20% relative improvement in text alignment) compared to visual prompting (∼5% relative improvement). This ablation is performed only during pre-training, as we do not apply the auxiliary loss in fine-tuning. We hypothesize that the benefit arises from the noisier audio target in pre-training corpus, where the alignment loss helps the model learn intermediate semantic representations beneficial for separation.
 
 ## 12.3 Effect of fine-tuning
 

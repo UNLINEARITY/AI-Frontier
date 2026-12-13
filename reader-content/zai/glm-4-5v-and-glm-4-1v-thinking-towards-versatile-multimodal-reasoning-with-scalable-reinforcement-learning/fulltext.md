@@ -610,19 +610,18 @@ In this section, we demonstrate the capabilities and advantages of our model thr
 
 ![](images/c067ba35ae5bff8c6cb223bcac7a85f37c429416e7fc5fe0fd0f8f8a6b738d4f.webp)
 
-</div></td>
+</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p><strong>Prompt:</strong> Please develop a similar-looking UI and provide the complete React component code. <strong>Model Response:</strong> <code>&lt;think&gt;</code>...<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code></p>
+<td style="text-align: left;">**Prompt:** Please develop a similar-looking UI and provide the complete React component code. **Model Response:** <code>&lt;think&gt;</code>...<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code>
 
 ![](images/b92f05fb319503dffd8d3dd336e3cd1cfa5317e50b5d15ee5353c98ba9e8e199.webp)
 
-<p><code>&lt;/answer&gt;</code></p></td>
+<code>&lt;/answer&gt;</code></td>
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 7: A case showing the ability of generating the front-end code from a UI snapshot.</figcaption>
-</figure>
+Figure 7: A case showing the ability of generating the front-end code from a UI snapshot.
 
 ## A.2 Video Description
 
@@ -696,15 +695,14 @@ Figure 18: A case showing the ability of complex spatial reasoning.
 
 ![](images/414f9de2da1ad1547c0071cd47e5c3cfbcc9c10981fe577fc930f8fb2eed7d17.webp)
 
-</div></td>
+</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span><strong>Prompt:</strong> Tell me the position of the couple in the picture. The short-haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress. Answer in [x1,y1,x2,y2] format. <strong>Model Response:</strong> <code>&lt;think&gt;</code> The image contains multiple people. We need to find the specific couple where the short - haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress. First, we scan through all the individuals in the image to identify the person matching the description of the short-haired guy with a pink top and blue shorts. Once we locate him, we then look for the girl in a cyan dress near him. After identifying both of them precisely within the image, we determine their bounding box coordinates in the [x1,y1,x2,y2] format by measuring the left - most (x1), top - most (y1), right - most (x2), and bottom - most (y2) points of their combined area or individual areas if they are separate but clearly associated as a couple.<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code> The position of the couple in the picture, where the short-haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress, is [835,626,931,883]. <code>&lt;/answer&gt;</code> </span></td>
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 19: A case showing the ability of visual grounding.</figcaption>
-</figure>
+Figure 19: A case showing the ability of visual grounding.
 
 ## A.14 Tool Using
 
@@ -714,40 +712,64 @@ Figure 18: A case showing the ability of complex spatial reasoning.
 
 ![](images/82e66e2af5c0627996a94a4d46c243d4facdc0b9bd8b6441b2be69200909769f.webp)
 
-</div></td>
+</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p><strong>System Prompt:</strong></p>
-<p># Tools</p>
-<p>You may call one or more functions to assist with the user query.</p>
-<p>You are provided with function signatures within &lt;tools&gt;&lt;/tools&gt; XML tags: &lt;tools&gt;{"name": "crop", "description": "Crop an image from an image url using the provided crop box and return the cropped image url.", "parameters": {"type": "object", "properties": {"img_url": {"type": "string", "description": "The image url of the target image."}, "box": {"type": "string", "description": "Crop box coordinates in thousandths. - Format: [x1, y1, x2, y2], each in 0-999."}}, "required": ["img_url", "box"]}}&lt;/tools&gt;</p>
-<p>For each function call, output the function name and arguments within the following XML format: &lt;tool_call&gt;{function-name} &lt;arg_key&gt;{arg-key-1}&lt;/arg_key&gt; &lt;arg_value&gt;{arg-value-1}&lt;/arg_value&gt; &lt;arg_key&gt;{arg-key-2}&lt;/arg_key&gt; &lt;arg_value&gt;{arg-value-2}&lt;/arg_value&gt; ... &lt;/tool_call&gt;</p>
-<p><strong>Prompt:</strong></p>
-<p>金牌虾-虾仁玉米水饺的价格是多少？</p>
-<p>&lt;url&gt;img_url_1&lt;/url&gt;</p>
-<p><strong>Model Response:</strong> <code>&lt;think&gt;</code></p>
-<p>用户现在需要找到金牌虾-虾仁玉米水饺的价格。首先看图片里的冷冻柜区域，可能需要放大查看商品标签。先调用crop工具，裁剪冷冻柜部分，特别是右边的冷冻柜，看是否有该商品的价格。先确定区域，冷冻柜在右侧，大概x1=700, y1=300, x2=999, y2=999？不对，看图片，冷冻柜是右侧的玻璃柜，所以先裁剪这个区域。然后看商品上的价格标签。所以先调用crop工具，box设为[700, 300, 999, 999]？或者更准确的，看图片中冷冻柜的位置，可能需要调整。再仔细看，图片右侧的冷冻柜，所以box可以是[630, 280, 999, 999]，这样能包含冷冻柜的商品。然后检查是否有金牌虾-虾仁玉米水饺的价格。所以先调用crop工具，裁剪该区域。</p>
-<p><code>&lt;/think&gt;</code> </p>
-<p>我将调用crop工具，裁剪图片中可能包含“金牌虾-虾仁玉米水饺”价格的区域（冷冻柜区域）以便进一步观察。</p>
-<p>&lt;tool_call&gt;crop&lt;arg_key&gt;img_url&lt;/arg_key&gt;&lt;arg_value&gt;img_url_1&lt;/arg_value&gt;&lt;arg_key&gt;box&lt;/arg_key&gt;&lt;arg_value&gt;[630, 280, 999, 999]&lt;/arg_value&gt;&lt;/tool_call&gt;</p>
-<p><strong>Observation:</strong></p>
-<p>&lt;Observation_Image_1&gt; &lt;url&gt;img_url_2&lt;/url&gt;</p>
-<p><strong>Model Response:</strong> <code>&lt;think&gt;</code></p>
-<p>现在看裁剪后的图片，右侧冷冻柜里有“金牌虾 虾仁玉米水饺”的商品，需要找到对应的价格标签。看图片中该商品的价格，在商品下方或旁边的标签。观察图片，右侧冷冻柜中，金牌虾虾仁玉米水饺的价格标签显示为40.50元？或者再仔细看，可能需要放大该商品区域。所以再调用crop工具，裁剪右侧冷冻柜中金牌虾虾仁玉米水饺的具体区域，比如box为[720, 300, 990, 580]，这样能更清楚看到价格。</p>
-<p><code>&lt;/think&gt;</code> </p>
-<p>我将调用crop工具，进一步裁剪图片中“金牌虾-虾仁玉米水饺”所在的具体区域，以便清晰查看其价格。</p>
-<p>&lt;tool_call&gt;crop&lt;arg_key&gt;img_url&lt;/arg_key&gt;&lt;arg_value&gt;img_url_1&lt;/arg_value&gt;&lt;arg_key&gt;box&lt;/arg_key&gt;&lt;arg_value&gt;[720, 300, 990, 580]&lt;/arg_value&gt;&lt;/tool_call&gt;</p>
-<p><strong>Observation:</strong></p>
-<p>&lt;Observation_Image_2&gt; &lt;url&gt;img_url_3&lt;/url&gt;</p>
-<p><strong>Model Response:</strong> <code>&lt;think&gt;</code></p>
-<p>现在看裁剪后的图片，右侧冷冻柜中“金牌虾 虾仁玉米水饺”的价格标签显示为40.50元。需要确认这个价格是否正确。从图片中可以看到，该商品下方的价格标签是40.50，所以可以确定价格是40.50元。</p>
-<p><code>&lt;/think&gt;</code> </p>
-<p>40.50元</p></td>
+<td style="text-align: left;">**System Prompt:**
+
+\# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within &lt;tools&gt;&lt;/tools&gt; XML tags: &lt;tools&gt;{"name": "crop", "description": "Crop an image from an image url using the provided crop box and return the cropped image url.", "parameters": {"type": "object", "properties": {"img_url": {"type": "string", "description": "The image url of the target image."}, "box": {"type": "string", "description": "Crop box coordinates in thousandths. - Format: [x1, y1, x2, y2], each in 0-999."}}, "required": ["img_url", "box"]}}&lt;/tools&gt;
+
+For each function call, output the function name and arguments within the following XML format: &lt;tool_call&gt;{function-name} &lt;arg_key&gt;{arg-key-1}&lt;/arg_key&gt; &lt;arg_value&gt;{arg-value-1}&lt;/arg_value&gt; &lt;arg_key&gt;{arg-key-2}&lt;/arg_key&gt; &lt;arg_value&gt;{arg-value-2}&lt;/arg_value&gt; ... &lt;/tool_call&gt;
+
+**Prompt:**
+
+金牌虾-虾仁玉米水饺的价格是多少？
+
+&lt;url&gt;img_url_1&lt;/url&gt;
+
+**Model Response:** <code>&lt;think&gt;</code>
+
+用户现在需要找到金牌虾-虾仁玉米水饺的价格。首先看图片里的冷冻柜区域，可能需要放大查看商品标签。先调用crop工具，裁剪冷冻柜部分，特别是右边的冷冻柜，看是否有该商品的价格。先确定区域，冷冻柜在右侧，大概x1=700, y1=300, x2=999, y2=999？不对，看图片，冷冻柜是右侧的玻璃柜，所以先裁剪这个区域。然后看商品上的价格标签。所以先调用crop工具，box设为[700, 300, 999, 999]？或者更准确的，看图片中冷冻柜的位置，可能需要调整。再仔细看，图片右侧的冷冻柜，所以box可以是[630, 280, 999, 999]，这样能包含冷冻柜的商品。然后检查是否有金牌虾-虾仁玉米水饺的价格。所以先调用crop工具，裁剪该区域。
+
+<code>&lt;/think&gt;</code> 
+
+我将调用crop工具，裁剪图片中可能包含“金牌虾-虾仁玉米水饺”价格的区域（冷冻柜区域）以便进一步观察。
+
+&lt;tool_call&gt;crop&lt;arg_key&gt;img_url&lt;/arg_key&gt;&lt;arg_value&gt;img_url_1&lt;/arg_value&gt;&lt;arg_key&gt;box&lt;/arg_key&gt;&lt;arg_value&gt;[630, 280, 999, 999]&lt;/arg_value&gt;&lt;/tool_call&gt;
+
+**Observation:**
+
+&lt;Observation_Image_1&gt; &lt;url&gt;img_url_2&lt;/url&gt;
+
+**Model Response:** <code>&lt;think&gt;</code>
+
+现在看裁剪后的图片，右侧冷冻柜里有“金牌虾 虾仁玉米水饺”的商品，需要找到对应的价格标签。看图片中该商品的价格，在商品下方或旁边的标签。观察图片，右侧冷冻柜中，金牌虾虾仁玉米水饺的价格标签显示为40.50元？或者再仔细看，可能需要放大该商品区域。所以再调用crop工具，裁剪右侧冷冻柜中金牌虾虾仁玉米水饺的具体区域，比如box为[720, 300, 990, 580]，这样能更清楚看到价格。
+
+<code>&lt;/think&gt;</code> 
+
+我将调用crop工具，进一步裁剪图片中“金牌虾-虾仁玉米水饺”所在的具体区域，以便清晰查看其价格。
+
+&lt;tool_call&gt;crop&lt;arg_key&gt;img_url&lt;/arg_key&gt;&lt;arg_value&gt;img_url_1&lt;/arg_value&gt;&lt;arg_key&gt;box&lt;/arg_key&gt;&lt;arg_value&gt;[720, 300, 990, 580]&lt;/arg_value&gt;&lt;/tool_call&gt;
+
+**Observation:**
+
+&lt;Observation_Image_2&gt; &lt;url&gt;img_url_3&lt;/url&gt;
+
+**Model Response:** <code>&lt;think&gt;</code>
+
+现在看裁剪后的图片，右侧冷冻柜中“金牌虾 虾仁玉米水饺”的价格标签显示为40.50元。需要确认这个价格是否正确。从图片中可以看到，该商品下方的价格标签是40.50，所以可以确定价格是40.50元。
+
+<code>&lt;/think&gt;</code> 
+
+40.50元</td>
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 20: A case showing the ability of tool using and visual reasoning.</figcaption>
-</figure>
+Figure 20: A case showing the ability of tool using and visual reasoning.
 
 # B Evaluation Protocols and Instructions
 

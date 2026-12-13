@@ -2,4 +2,24 @@
 
 [Official source](https://docs.x.ai/docs/guides/voice)
 
-Voice Overview | SpaceXSI Docs API Grok BuildGrok BotGrokX Subscription Search ⌘K API Console Products Grok Status Loading... Resources llms.txtDiscordEmail supportTerms and Policies Get Started Overview Quickstart Grok 4.7 Latest Models Pricing Release Notes Text Text Generation Streaming Reasoning Structured Outputs Image Understanding Multi Agent Best Practices Guide Imagine Overview Image Generation Image Editing Multi-Image Editing Image Prompting Guide Video Generation Video Overview New Image-to-Video Reference-to-Video Video Editing Video Extension Voice Overview Speech to Speech Text to Speech Speech to Text New Custom Voices Ephemeral Tokens Files & Collections Files Overview Managing Files Public URLs New Chat with Files Collections Collections via API Collection Metadata Generated Media Tools Overview Function Calling Web Search X Search Code Execution Image Generation Collec
+The SpaceXSI Voice APIs offer a range of powerful voice capabilities, all powered by Grok, with enterprise-grade reliability and sub-second latency.
+
+Real-time speech-to-speech conversations with tool use, powered by Grok.
+
+Generate speech with expressive multilingual voices, speech tags, and telephony codecs.
+
+Transcribe audio to text in 38+ languages with batch and streaming modes.
+
+Build real-time, speech-to-speech voice agents over WebSockets, with low-latency turn-taking and tool use. For client-side apps, use Ephemeral Tokens to connect securely without exposing your API key.
+
+Convert text to spoken audio with a large roster of expressive voices. Inline speech tags (laughter, whispers, pauses) and output formats from high-fidelity MP3 to telephony μ-law. Unary requests or WebSocket streaming.
+
+Transcribe audio files in a single call or stream over WebSocket. The default is grok-voice-transcribe-2.0. 12 audio formats, word-level timestamps, multichannel, speaker diarization, Smart Turn end-of-turn detection, and 38+ languages.
+
+Clone a voice from a short reference clip, then use the resulting voice_id anywhere a built-in voice works:
+
+The custom voice_id also works with the streaming TTS WebSocket and the Speech to Speech realtime API. See the Custom Voices guide for the full API.
+
+When using the Speech to Speech API or Text to Speech, you can choose from the full set of built-in voices. Each has its own personality and tone, and all of them can speak every supported language. Pick the one that best fits your application (eve is the default):
+
+The SpaceXSI Voice APIs are built for production workloads with strict security and compliance requirements. All audio data is processed in real time and never stored or used for training.

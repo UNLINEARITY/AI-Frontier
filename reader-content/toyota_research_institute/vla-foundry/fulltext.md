@@ -207,8 +207,7 @@ Figure 7a: <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> model series
 
 Figure 7b: <span class="smallcaps">Foundry-VLA-1.7B</span> model series
 
-<figcaption>Figure 7: Simulation results on <code>lbm_eval_oss</code> (seen tasks). Aggregate performance increases from ST to MT to FT for the <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> series; <span class="smallcaps">Foundry-VLA-1.7B</span> performance is more mixed; the MT and FT variants are statistically worse than the ST.</figcaption>
-</figure>
+Figure 7: Simulation results on `lbm_eval_oss` (seen tasks). Aggregate performance increases from ST to MT to FT for the <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> series; <span class="smallcaps">Foundry-VLA-1.7B</span> performance is more mixed; the MT and FT variants are statistically worse than the ST.
 
 Figure 8 shows the same models but evaluated on the 3 held-out tasks that are not part of the multi-task dataset. In both multi-task models, we observe some small amount of zero-shot generalization. However, while finetuning the multi-task <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> model results in better performance than the single task variant in aggregate, the same is not true for <span class="smallcaps">Foundry-VLA-1.7B</span>. These results are consistent with the hypothesis that stronger backbones can result in improved policy outcomes.
 
@@ -220,8 +219,7 @@ Figure 8a: <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> model series
 
 Figure 8b: <span class="smallcaps">Foundry-VLA-1.7B</span> model series
 
-<figcaption>Figure 8: Simulation results on <code>lbm_eval_oss</code> (unseen tasks). Both <span class="smallcaps">Foundry-VLA-1.7B</span> and <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> demonstrate non-zero success rates 0-shot from real training to simulated evaluation.</figcaption>
-</figure>
+Figure 8: Simulation results on `lbm_eval_oss` (unseen tasks). Both <span class="smallcaps">Foundry-VLA-1.7B</span> and <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> demonstrate non-zero success rates 0-shot from real training to simulated evaluation.
 
 ### 4.3.3 Data Subset Comparisons
 
@@ -588,8 +586,7 @@ Figure 13a: <span class="smallcaps">Foundry-VLA-1.7B-MT-sim</span> performance o
 
 Figure 13b: Comparison of <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> and <span class="smallcaps">Foundry-VLA-1.7B-MT</span> on unseen tasks.
 
-<figcaption>Figure 13: Simulation results on <code>lbm_eval_oss</code> (unseen tasks). All models demonstrate some non-zero success rates 0-shot.</figcaption>
-</figure>
+Figure 13: Simulation results on `lbm_eval_oss` (unseen tasks). All models demonstrate some non-zero success rates 0-shot.
 
 # 10 Additional Qualitative Simulation Figures
 

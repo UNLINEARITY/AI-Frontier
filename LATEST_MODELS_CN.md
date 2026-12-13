@@ -16,7 +16,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 / 视觉理解 / 语音与音频 | GPT-6.3 Astra | [System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) · [官方介绍](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| 语言与编程 / 视觉理解 / 语音与音频 | GPT-6.3 Astra | [System Card](abstracts/openai/gpt-6-3-astra-system-card.md) · [官方介绍](https://openai.com/index/introducing-gpt-6-3-astra/) |
 | 图像与 3D 生成 | ChatGPT Images 2.6 / GPT-Image-2.6 Sunburst / Flare | [System Card](abstracts/openai/chatgpt-images-2-6-system-card.md) · [官方介绍](https://openai.com/index/introducing-images-2-6/) |
 | 语音与音频 | GPT-Live-1.1 / GPT-Live-1.1 Quip | [System Card](abstracts/openai/gpt-live-1-1-system-card.md) · [官方介绍](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | 语音与音频 | GPT-Transcribe / GPT-Live-Transcribe | [阅读](abstracts/openai/gpt-transcribe-and-live-transcribe.md) · [官方介绍](https://developers.openai.com/api/docs/changelog) |
@@ -57,7 +57,7 @@
 | 语音与音频 | Gemini 3.5 Transcribe / Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 语音与音频 | Gemini 3.8 Flash TTS / Flash-Lite TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 语音与音频 | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
-| 语音与音频 | Magenta RealTime 3 | [官方介绍](https://huggingface.co/google/magenta-realtime-3) |
+| 语音与音频 | Magenta RealTime 3 | [阅读](abstracts/google/magenta-realtime-3-model-card.md) · [官方介绍](https://huggingface.co/google/magenta-realtime-3) |
 | 语言与编程 | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [阅读](abstracts/google/translategemma-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | 表征与检索 | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
 | 表征与检索 | EmbeddingGemma 2 | [阅读](abstracts/google/embeddinggemma-2.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
@@ -113,7 +113,7 @@
 | --- | --- | --- |
 | 语言与编程 / 视觉理解 | Mistral Large 4 | [Technical Report](abstracts/mistral/mistral-large-4-technical-report.md) · [阅读](abstracts/mistral/mistral-large-4.md) · [官方介绍](https://mistral.ai/news/mistral-large-4-oss/) |
 | 语音与音频 | Voxtral Realtime | [Technical Report](abstracts/mistral/voxtral-realtime.md) · [官方介绍](https://arxiv.org/abs/2602.11298) |
-| 语音与音频 | Voxtral Transcribe 3 | [官方介绍](https://mistral.ai/news/voxtral-3/) |
+| 语音与音频 | Voxtral Transcribe 3 | [阅读](abstracts/mistral/voxtral-transcribe-3-deep-dive.md) · [官方介绍](https://mistral.ai/news/voxtral-3/) |
 | 语音与音频 | Voxtral TTS | [Technical Report](abstracts/mistral/voxtral-tts.md) · [官方介绍](https://arxiv.org/abs/2603.25551) |
 | 视觉理解 | Mistral OCR 4.1 | [阅读](abstracts/mistral/mistral-ocr-4-1-model-card.md) · [官方介绍](https://docs.mistral.ai/models/ocr-4-1) |
 | 表征与检索 | Codestral Embed | [阅读](abstracts/mistral/codestral-embed-model-card.md) · [官方介绍](https://docs.mistral.ai/models/codestral-embed-25-05) |
@@ -131,12 +131,12 @@
 | 语言与编程 / 视觉理解 | Nemotron 3.5 Super / Super VL | [Technical Report](abstracts/nvidia/nemotron-3-5-super-and-lightning.md) · [官方介绍](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super/) |
 | 语言与编程 | Nemotron Labs 3 Competitive Coding 550B-A55B | [Technical Report](abstracts/nvidia/nemotron-3-competitive-coding.md) · [官方介绍](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4) |
 | 语音与音频 | Nemotron Labs VoiceChat 11B | [阅读](abstracts/nvidia/nemotron-labs-voicechat-11b.md) · [官方介绍](https://catalog.ngc.nvidia.com/orgs/nim/nvidia/containers/nemotron-labs-voicechat/1.0.0) |
-| 语音与音频 | Nemotron 3.5 Transcribe 30B-A4B | [官方介绍](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
+| 语音与音频 | Nemotron 3.5 Transcribe 30B-A4B | [阅读](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [官方介绍](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | 语音与音频 | MagpieTTS Multilingual 357M v2607 | [阅读](abstracts/nvidia/magpietts-model-card.md) · [官方介绍](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) |
 | 视觉理解 | Nemotron Parse 2.0 | [阅读](abstracts/nvidia/nemotron-parse-2-0-model-card.md) · [官方介绍](https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0) |
 | 表征与检索 | Nemotron 3 Embed 1B / 8B | [官方介绍](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
 | 机器人与具身智能 | GR00T 2 | [Technical Report](abstracts/nvidia/gr00t-2.md) · [官方介绍](https://research.nvidia.com/labs/gear/gr00t-2/) |
-| 机器人与具身智能 | Alpamayo 2 Edge for Robotics | [官方介绍](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics) |
+| 机器人与具身智能 | Alpamayo 2 Edge for Robotics | [阅读](abstracts/nvidia/alpamayo-2-edge-model-card.md) · [官方介绍](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics) |
 | 机器人与具身智能 / 世界模型与仿真 | Cosmos 3 | [Technical Report](abstracts/nvidia/cosmos-3-omnimodal-world-models-for-physical-ai.md) · [官方介绍](https://research.nvidia.com/labs/cosmos-lab/cosmos3/) |
 | 世界模型与仿真 | DreamDojo | [Technical Report](abstracts/nvidia/dreamdojo-technical-report.md) · [官方介绍](https://github.com/NVIDIA/DreamDojo) |
 | 世界模型与仿真 | Cosmos3-Nano-Sim | [Technical Report](abstracts/nvidia/interactive-world-simulation-with-cosmos.md) · [官方介绍](https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation) |
@@ -184,7 +184,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 / 视觉理解 | Kimi K3.1 Pro | [官方介绍](https://www.kimi.com/en/blog/kimi-k3-1-pro) |
+| 语言与编程 / 视觉理解 | Kimi K3.1 Pro | [阅读](abstracts/moonshot/kimi-k3-1-pro.md) · [官方介绍](https://www.kimi.com/en/blog/kimi-k3-1-pro) |
 | 语言与编程 | Kimi K2.8 Preview | [阅读](abstracts/moonshot/kimi-k2-8-preview.md) · [官方介绍](https://www.kimi.com/code/docs/en/kimi-code/whats-new.html) |
 | 语音与音频 | Kimi-Audio | [Technical Report](abstracts/moonshot/kimi-audio-technical-report.md) · [官方介绍](https://github.com/MoonshotAI/Kimi-Audio) |
 
@@ -244,7 +244,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 语言与编程 / 视觉理解 | Hy4 / Hy4 Flash | [System Card](https://github.com/Tencent-Hunyuan/Hy4) · [官方介绍](https://www.tencent.com/tencent-launches-hy4-joining-the-frontier-ranks-of-the-worlds-leading-large-models.html) |
+| 语言与编程 / 视觉理解 | Hy4 / Hy4 Flash | [System Card](https://github.com/Tencent-Hunyuan/Hy4) · [阅读](abstracts/tencent/hy4-system-card.md) · [官方介绍](https://www.tencent.com/tencent-launches-hy4-joining-the-frontier-ranks-of-the-worlds-leading-large-models.html) |
 | 图像与 3D 生成 | HunyuanImage 3.0 | [Technical Report](abstracts/tencent/hunyuan-image-3.md) · [官方介绍](https://github.com/Tencent-Hunyuan/HunyuanImage-3.0) |
 | 视频生成 | HunyuanVideo 1.5 | [Technical Report](abstracts/tencent/hunyuan-video-1-5.md) · [官方介绍](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5) |
 | 语言与编程 | Hy-MT3 | [Technical Report](abstracts/tencent/hy-mt3.md) · [官方介绍](https://arxiv.org/abs/2611.27673) |
@@ -266,11 +266,11 @@
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
 | 语言与编程 / 视觉理解 | Seed2.1 | [Model Card](abstracts/bytedance/seed2-1-model-card.md) · [官方介绍](https://seed.bytedance.com/en/research) |
-| 图像与 3D 生成 | Seedream 5.5 | [官方介绍](https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5) |
+| 图像与 3D 生成 | Seedream 5.5 | [阅读](abstracts/bytedance/seedream-5-5.md) · [官方介绍](https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5) |
 | 视频生成 | Seedance 2.5 | [阅读](abstracts/bytedance/seedance-2-5.md) · [官方介绍](https://seed.bytedance.com/en/seedance2_5) |
 | 语音与音频 | SeedRealtime | [阅读](abstracts/bytedance/seedrealtime.md) · [官方介绍](https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-release) |
 | 语音与音频 | Seed Audio 1.0 | [阅读](abstracts/bytedance/seed-audio-1-0.md) · [官方介绍](https://seed.bytedance.com/en/research) |
-| 语音与音频 | Seed Audio 1.5 | [官方介绍](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
+| 语音与音频 | Seed Audio 1.5 | [阅读](abstracts/bytedance/seed-audio-1-5.md) · [官方介绍](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
 | 机器人与具身智能 | GR-3 | [Technical Report](abstracts/bytedance/gr-3-technical-report.md) · [官方介绍](https://seed.bytedance.com/GR3) |
 | 机器人与具身智能 | GR-RL (specialized policy) | [Technical Report](abstracts/bytedance/gr-rl-technical-report.md) · [官方介绍](https://seed.bytedance.com/en/gr_rl) |
 
@@ -289,7 +289,7 @@
 | 语言与编程 | North Small Translate 1.0 | [Technical Report](abstracts/cohere/north-small-translate.md) · [官方介绍](https://arxiv.org/abs/2609.13916) |
 | 视觉理解 | Parse 5 | [阅读](abstracts/cohere/parse-5-model-card.md) · [官方介绍](https://docs.cohere.com/docs/models) |
 | 表征与检索 | Embed 5 (pro / fast) | [官方介绍](https://docs.cohere.com/v2/changelog/embed-v5) |
-| 表征与检索 | Rerank 5 (pro / fast) | [官方介绍](https://docs.cohere.com/v2/changelog/rerank-v5) |
+| 表征与检索 | Rerank 5 (pro / fast) | [阅读](abstracts/cohere/rerank-5.md) · [官方介绍](https://docs.cohere.com/v2/changelog/rerank-v5) |
 
 <a id="microsoft"></a>
 
@@ -303,12 +303,12 @@
 | 语言与编程 | MAI Code 2 / MAI Code 2 Flash | [Model Card](abstracts/microsoft/mai-code-2-and-mai-code-2-flash-model-card.md) · [官方介绍](https://microsoft.ai/news/microsoft-ignite-2026/) |
 | 视觉理解 | Phi 4 Reasoning Vision | [Technical Report](abstracts/microsoft/phi-4-reasoning-vision.md) · [官方介绍](https://arxiv.org/abs/2603.03975) |
 | 图像与 3D 生成 | MAI-Image-2.7 / 2.7-Flash | [Model Card](abstracts/microsoft/mai-image-2-7-model-card.md) · [官方介绍](https://microsoft.ai/news/introducing-mai-image-2-7/) |
-| 语音与音频 | MAI Realtime 1 | [官方介绍](https://microsoft.ai/models/mai-realtime-1/) |
+| 语音与音频 | MAI Realtime 1 | [阅读](abstracts/microsoft/mai-realtime-1.md) · [官方介绍](https://microsoft.ai/models/mai-realtime-1/) |
 | 语音与音频 | MAI-Transcribe-2.5 | [Model Card](abstracts/microsoft/mai-transcribe-2-5-model-card.md) · [官方介绍](https://microsoft.ai/news/mai-transcribe-2-5/) |
 | 语音与音频 | MAI-Voice-2.1 / Flash | [MAI-Voice-2.1 Model Card](abstracts/microsoft/mai-voice-2-1-model-card.md) · [MAI-Voice-2.1-Flash Model Card](abstracts/microsoft/mai-voice-2-1-flash-model-card.md) · [官方介绍](https://microsoft.ai/models/mai-voice-2-1/) |
 | 机器人与具身智能 | Rho | [Technical Report](abstracts/microsoft/rho-technical-report.md) · [官方介绍](https://github.com/microsoft/rhobotics) |
 | 机器人与具身智能 | Rho-alpha | [阅读](abstracts/microsoft/rho-alpha.md) · [官方介绍](https://www.microsoft.com/en-us/research/story/advancing-ai-for-the-physical-world/) |
-| 专业领域模型 | MAI Cyber 2 Flash | [官方介绍](https://microsoft.ai/news/introducing-mai-cyber-2-flash) |
+| 专业领域模型 | MAI Cyber 2 Flash | [阅读](abstracts/microsoft/mai-cyber-2-flash.md) · [官方介绍](https://microsoft.ai/news/introducing-mai-cyber-2-flash) |
 
 <a id="amazon"></a>
 
@@ -351,7 +351,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | Self-Improvement in the Physical World | [官方介绍](https://skild.ai/blogs/self-improvement-physical-world) |
+| 机器人与具身智能 | Self-Improvement in the Physical World | [阅读](abstracts/skild/self-improvement-physical-world.md) · [官方介绍](https://skild.ai/blogs/self-improvement-physical-world) |
 
 <a id="agibot"></a>
 
@@ -361,7 +361,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | GO-3 Preview | [官方介绍](https://www.agibot.com/news/newsroom/post-133) |
+| 机器人与具身智能 | GO-3 Preview | [阅读](abstracts/agibot/go-3-preview.md) · [官方介绍](https://www.agibot.com/news/newsroom/post-133) |
 | 机器人与具身智能 | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [官方介绍](https://geniereasoner.github.io/GenieReasoner/) |
 | 世界模型与仿真 | Genie Sim 3.0 | [Technical Report](abstracts/agibot/genie-sim-3-0.md) · [官方介绍](https://arxiv.org/abs/2601.02078) |
 
@@ -383,7 +383,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | GEN-1.6 | [官方介绍](https://generalistai.com/blog/gen-1.6) |
+| 机器人与具身智能 | GEN-1.6 | [阅读](abstracts/generalist/gen-1-6.md) · [官方介绍](https://generalistai.com/blog/gen-1.6) |
 
 <a id="toyota_research_institute"></a>
 
@@ -404,7 +404,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 / 世界模型与仿真 | 1XWM (2026 World Model) | [官方介绍](https://www.1x.tech/discover/world-model-self-learning) |
+| 机器人与具身智能 / 世界模型与仿真 | 1XWM (2026 World Model) | [阅读](abstracts/1x/1x-world-model-2026.md) · [官方介绍](https://www.1x.tech/discover/world-model-self-learning) |
 
 <a id="ubtech"></a>
 

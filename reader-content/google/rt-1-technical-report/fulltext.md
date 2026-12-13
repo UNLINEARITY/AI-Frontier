@@ -32,8 +32,7 @@ Figure 1a: RT-1 takes images and natural language instructions and outputs discr
 
 Figure 1b: RT-1’s large-scale, real-world training (130k demonstrations) and evaluation (3000 real-world trials) show impressive generalization, robustness, and ability to learn from diverse data.
 
-<figcaption>Figure 1: A high-level overview of RT-1’s architecture, dataset, and evaluation.</figcaption>
-</figure>
+Figure 1: A high-level overview of RT-1’s architecture, dataset, and evaluation.
 
 The two main challenges lie in assembling the right dataset and designing the right model. While data collection and curation is often the “unsung hero” of many large-scale machine learning projects \[39, 41\], this is especially true in robotics, where datasets are often robot-specific and gathered manually \[5, 9\]. As we will show in our evaluations, good generalization requires datasets that combine both scale and breadth, covering a variety of tasks and settings. At the same time, the tasks in the dataset should be sufficiently well-connected to enable generalization, such that the model can discover the patterns between structural similar tasks and perform new tasks that combine those patterns in novel ways. We utilize a dataset that we gathered over the course of 17 months with a fleet of 13 robots, containing $\sim$130k episodes and over 700 tasks, and we ablate various aspects of this dataset in our evaluation.
 
@@ -431,17 +430,19 @@ We present the Model Card for RT-1 in Fig. 7.
 
 ![](images/22edab45d77d96e2bd53c4b0e06b551ff78d9cfb4aa670bac530df2e1789e2a6.webp)
 
-<p><strong>Ethical Considerations</strong></p>
+**Ethical Considerations**
+
 <ul>
-<li><p>Early research, model has not yet been evaluated for suitability to use outside of its current research setting.</p></li>
-</ul>
-<p><strong>Caveats and Recommendations</strong></p>
-<ul>
-<li><p>While the current model covers only a small portion of possible robotic manipulation tasks, it presents a recipe for scalable robotic learning and an architecture that shows favorable generalization and data absorption properties.</p></li>
+<li>Early research, model has not yet been evaluated for suitability to use outside of its current research setting.</li>
 </ul>
 
-<figcaption>Figure 7: Model Card for RT-1.</figcaption>
-</figure>
+**Caveats and Recommendations**
+
+<ul>
+<li>While the current model covers only a small portion of possible robotic manipulation tasks, it presents a recipe for scalable robotic learning and an architecture that shows favorable generalization and data absorption properties.</li>
+</ul>
+
+Figure 7: Model Card for RT-1.
 
 # C Model and Data
 

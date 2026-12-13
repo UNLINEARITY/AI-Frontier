@@ -343,8 +343,7 @@ Figure 15a: CLIP Score
 
 Figure 15b: FID
 
-<figcaption>Figure 15: Ablation study on position encoding and model structure.</figcaption>
-</figure>
+Figure 15: Ablation study on position encoding and model structure.
 
 ![](images/227b4dab41d623c27d54e8b13e3ebec25b3143d06f50838c8c9e54c38602257d.webp)
 
@@ -354,8 +353,7 @@ Figure 16a: CLIP Score
 
 Figure 16b: FID
 
-<figcaption>Figure 16: Ablation study on different schemes of text encoding.</figcaption>
-</figure>
+Figure 16: Ablation study on different schemes of text encoding.
 
 ![](images/fdc956368b36ac247621c6f9312cc2483c312ee79828e84eb4f31deda234cdd5.webp)
 
@@ -365,8 +363,7 @@ Figure 17a: CLIP Score
 
 Figure 17b: FID
 
-<figcaption>Figure 17: Ablation study on concatenating features of the text encoders.</figcaption>
-</figure>
+Figure 17: Ablation study on concatenating features of the text encoders.
 
 #### Text Encoder
 

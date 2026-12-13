@@ -444,8 +444,7 @@ Figure 6a: Safety Rate Dynamics
 
 Figure 6b: Refusal Rate Dynamics
 
-<figcaption>Figure 6: <strong>Training Dynamics of Guard-Only vs. Hybrid Reward.</strong> (a) Safety Rate and (b) Refusal Rate measured by Qwen3Guard-Gen-4B over training steps.</figcaption>
-</figure>
+Figure 6: **Training Dynamics of Guard-Only vs. Hybrid Reward.** (a) Safety Rate and (b) Refusal Rate measured by Qwen3Guard-Gen-4B over training steps.
 
 The performance of our model, Qwen3-4B-SafeRL, alongside the baseline Qwen3-4B, is summarized in Table 10. Our key findings are as follows:
 

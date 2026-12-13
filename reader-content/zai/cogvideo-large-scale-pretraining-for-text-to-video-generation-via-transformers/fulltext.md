@@ -78,7 +78,7 @@ Although the above method increases the alignment of text and video, the generat
 
 **Generation.** The multi-frame-rate hierarchical generation is a recursive process, illustrated in Figure 2. Specifically, the generation pipeline consists of a sequential generation stage and a recursive interpolation stage:
 
-1)  Sequentially generate $T_{s}$ key frames based on a low frame rate and text. The input sequence is `[{Frame Rate}{Text} [B] {Frame`$1$`} ... {Frame `$T_s$`}]`. In practice, we always set $T_{s}=5$ and the minimum sampling frame rate to 1 fps.
+1)  Sequentially generate $T_{s}$ key frames based on a low frame rate and text. The input sequence is `[{Frame Rate}{Text} [B] {Frame $1$} ... {Frame $T_s$}]`. In practice, we always set $T_{s}=5$ and the minimum sampling frame rate to 1 fps.
 
 2)  Recursively interpolate frames based on the text, frame rate and known frames. In each round of interpolation, we split generated frames into multiple $\lceil \frac{T_s}{2} \rceil$-frame blocks overlapping at the beginning and the end, and interpolate a frame between the successive frames in each block. The input sequence is `[{Frame Rate}{Text} [B] {Frame1} ... {Frame `$T_s$`}]`, where Frame $2i (i=1,2,...,\lfloor \frac{T_s}{2} \rfloor)$ are to be autoregressively generated. By recursively halfing `{Frame Rate}`, we can conduct finer and finer interpolation to generate videos of many frames.
 

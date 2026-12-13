@@ -23,7 +23,7 @@ Large Languages Models (LLMs) trained on massive corpora of texts have shown the
 
 The objective of the scaling laws from Hoffmann et al. \[31\] is to determine how to best scale the dataset and model sizes for a particular *training* compute budget. However, this objective disregards the *inference* budget, which becomes critical when serving a language model at scale. In this context, given a target level of performance, the preferred model is not the fastest to train but the fastest at inference, and although it may be cheaper to train a large model to reach a certain level of performance, a smaller one trained longer will ultimately be cheaper at inference. For instance, although Hoffmann et al. \[31\] recommends training a 10B model on 200B tokens, we find that the performance of a 7B model continues to improve even after 1T tokens.
 
-The focus of this work is to train a series of language models that achieve the best possible performance at various inference budgets, by training on more tokens than what is typically used. The resulting models, called *LLaMA*, ranges from 7B to 65B parameters with competitive performance compared to the best existing LLMs. For instance, LLaMA-13B outperforms GPT-3 on most benchmarks, despite being 10$\times$ smaller. We believe that this model will help democratize the access and study of LLMs, since it can be run on a single GPU. At the higher-end of the scale, our 65B-parameter model is also competitive with the best large language models such as Chinchilla or PaLM-540B.
+The focus of this work is to train a series of language models that achieve the best possible performance at various inference budgets, by training on more tokens than what is typically used. The resulting models, called *LLaMA*, ranges from 7B to 65B parameters with competitive performance compared to the best existing LLMs. For instance, LLaMA-13B outperforms GPT-3 on most benchmarks, despite being 10× smaller. We believe that this model will help democratize the access and study of LLMs, since it can be run on a single GPU. At the higher-end of the scale, our 65B-parameter model is also competitive with the best large language models such as Chinchilla or PaLM-540B.
 
 Unlike Chinchilla, PaLM, or GPT-3, we only use publicly available data, making our work compatible with open-sourcing, while most existing models rely on data which is either not publicly available or undocumented (e.g. “Books – 2TB” or “Social media conversations”). There exist some exceptions, notably OPT \[82\], GPT-NeoX \[5\], BLOOM \[62\] and GLM \[80\], but none that are competitive with PaLM-62B or Chinchilla.
 
@@ -153,11 +153,11 @@ We evaluate LLaMA on free-form generation tasks and multiple choice tasks. In th
 
 We consider eight standard common sense reasoning benchmarks: BoolQ \[14\], PIQA \[4\], SIQA \[61\], HellaSwag \[79\], WinoGrande \[60\], ARC easy and challenge \[15\] and OpenBookQA \[48\]. These datasets include Cloze and Winograd style tasks, as well as multiple choice question answering. We evaluate in the zero-shot setting as done in the language modeling community.
 
-In Table 3, we compare with existing models of various sizes and report numbers from the corresponding papers. First, LLaMA-65B outperforms Chinchilla-70B on all reported benchmarks but BoolQ. Similarly, this model surpasses PaLM-540B everywhere but on BoolQ and WinoGrande. LLaMA-13B model also outperforms GPT-3 on most benchmarks despite being 10$\times$ smaller.
+In Table 3, we compare with existing models of various sizes and report numbers from the corresponding papers. First, LLaMA-65B outperforms Chinchilla-70B on all reported benchmarks but BoolQ. Similarly, this model surpasses PaLM-540B everywhere but on BoolQ and WinoGrande. LLaMA-13B model also outperforms GPT-3 on most benchmarks despite being 10× smaller.
 
 ## 3.2 Closed-book Question Answering
 
-We compare LLaMA to existing large language models on two closed-book question answering benchmarks: Natural Questions \[41\] and TriviaQA \[33\]. For both benchmarks, we report exact match performance in a closed book setting, i.e., where the models do not have access to documents that contain evidence to answer the question. In Table 4, we report performance on NaturalQuestions, and in Table 5, we report on TriviaQA. On both benchmarks, LLaMA-65B achieve state-of-the-arts performance in the zero-shot and few-shot settings. More importantly, the LLaMA-13B is also competitive on these benchmarks with GPT-3 and Chinchilla, despite being 5-10$\times$ smaller. This model runs on a single V100 GPU during inference.
+We compare LLaMA to existing large language models on two closed-book question answering benchmarks: Natural Questions \[41\] and TriviaQA \[33\]. For both benchmarks, we report exact match performance in a closed book setting, i.e., where the models do not have access to documents that contain evidence to answer the question. In Table 4, we report performance on NaturalQuestions, and in Table 5, we report on TriviaQA. On both benchmarks, LLaMA-65B achieve state-of-the-arts performance in the zero-shot and few-shot settings. More importantly, the LLaMA-13B is also competitive on these benchmarks with GPT-3 and Chinchilla, despite being 5-10× smaller. This model runs on a single V100 GPU during inference.
 
 ## 3.3 Reading Comprehension
 
@@ -208,8 +208,8 @@ It is possible to improve the performance on code by finetuning on code-specific
 |           | Params | HumanEval |   MBPP   |          |          |
 | pass@     |        |    @1     |   @100   |    @1    |   @80    |
 | LaMDA     |   137B |   14.0    |   47.3   |   14.8   |   62.4   |
-| PaLM      |     8B |  3.6$^*$  | 18.7$^*$ | 5.0$^*$  | 35.7$^*$ |
-| PaLM      |    62B |   15.9    | 46.3$^*$ |   21.4   | 63.2$^*$ |
+| PaLM      |     8B |  3.6<sup>*</sup>  | 18.7<sup>*</sup> | 5.0<sup>*</sup>  | 35.7<sup>*</sup> |
+| PaLM      |    62B |   15.9    | 46.3<sup>*</sup> |   21.4   | 63.2<sup>*</sup> |
 | PaLM-cont |    62B |   23.7    |    \-    |   31.2   |    \-    |
 | PaLM      |   540B | **26.2**  |   76.2   |   36.8   |   75.0   |
 | LLaMA     |     7B |   10.5    |   36.5   |   17.7   |   56.2   |
@@ -217,7 +217,7 @@ It is possible to improve the performance on code by finetuning on code-specific
 |           |    33B |   21.7    |   70.7   |   30.2   |   73.4   |
 |           |    65B |   23.7    | **79.3** | **37.7** | **76.8** |
 
-Table 8: **Model performance for code generation.** We report the pass@ score on HumanEval and MBPP. HumanEval generations are done in zero-shot and MBBP with 3-shot prompts similar to Austin et al. \[1\]. The values marked with $^*$ are read from figures in Chowdhery et al. \[12\].
+Table 8: **Model performance for code generation.** We report the pass@ score on HumanEval and MBPP. HumanEval generations are done in zero-shot and MBBP with 3-shot prompts similar to Austin et al. \[1\]. The values marked with <sup>*</sup> are read from figures in Chowdhery et al. \[12\].
 
 |            |      | Humanities |   STEM   | Social Sciences |  Other   | Average  |     |
 |:-----------|-----:|:----------:|:--------:|:---------------:|:--------:|:--------:|:---:|
@@ -379,7 +379,7 @@ In the context of neural language models, Jozefowicz et al. \[34\] obtained stat
 
 # 8 Conclusion
 
-In this paper, we presented a series of language models that are released openly, and competitive with state-of-the-art foundation models. Most notably, LLaMA-13B outperforms GPT-3 while being more than 10$\times$ smaller, and LLaMA-65B is competitive with Chinchilla-70B and PaLM-540B. Unlike previous studies, we show that it is possible to achieve state-of-the-art performance by training exclusively on publicly available data, without resorting to proprietary datasets. We hope that releasing these models to the research community will accelerate the development of large language models, and help efforts to improve their robustness and mitigate known issues such as toxicity and bias. Additionally, we observed like Chung et al. \[13\] that finetuning these models on instructions lead to promising results, and we plan to further investigate this in future work. Finally, we plan to release larger models trained on larger pretraining corpora in the future, since we have seen a constant improvement in performance as we were scaling.
+In this paper, we presented a series of language models that are released openly, and competitive with state-of-the-art foundation models. Most notably, LLaMA-13B outperforms GPT-3 while being more than 10× smaller, and LLaMA-65B is competitive with Chinchilla-70B and PaLM-540B. Unlike previous studies, we show that it is possible to achieve state-of-the-art performance by training exclusively on publicly available data, without resorting to proprietary datasets. We hope that releasing these models to the research community will accelerate the development of large language models, and help efforts to improve their robustness and mitigate known issues such as toxicity and bias. Additionally, we observed like Chung et al. \[13\] that finetuning these models on instructions lead to promising results, and we plan to further investigate this in future work. Finally, we plan to release larger models trained on larger pretraining corpora in the future, since we have seen a constant improvement in performance as we were scaling.
 
 # Acknowledgements
 
@@ -643,8 +643,8 @@ Best regards,\
 Honorable Knight\
 Sir George
 
-    (|\textbf{def solve(a: float,b: float, c: float):}|)
-        (|\textbf{"""finds\ real\ roots\ of\ ax\textasciicircum 2+bx+c"""}|)
+    def solve(a: float,b: float, c: float):
+        """finds real roots of ax^2+bx+c"""
         #discriminant
         d = b**2-4*a*c
         if d > 0:

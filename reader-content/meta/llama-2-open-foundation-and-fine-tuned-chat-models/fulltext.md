@@ -926,8 +926,7 @@ Figure 16a: Impact on Safety RM Score.
 
 Figure 16b: Targeted Context Distillation.
 
-<figcaption>Figure 16: <strong>Context distillation analysis.</strong> <strong>Left:</strong> Distribution of safety RM scores from the base model, when adding a generic preprompt, and when adding a preprompt based on the risk category with tailored answer template. While a generic preprompt increases safety RM scores, a preprompt with tailored answer template helps even more. <strong>Right:</strong> Context distillation increases the RM score significantly for samples that initially have a low score, but can also have a detrimental effect on samples that initially have a high score. We therefore only apply context distillation on targeted samples when it increases RM score.</figcaption>
-</figure>
+Figure 16: **Context distillation analysis.** **Left:** Distribution of safety RM scores from the base model, when adding a generic preprompt, and when adding a preprompt based on the risk category with tailored answer template. While a generic preprompt increases safety RM scores, a preprompt with tailored answer template helps even more. **Right:** Context distillation increases the RM score significantly for samples that initially have a low score, but can also have a detrimental effect on samples that initially have a high score. We therefore only apply context distillation on targeted samples when it increases RM score.
 
 #### Rejecting Context Distillation Errors with the Safety Reward Model
 
@@ -963,8 +962,7 @@ Figure 17a: Overall violation percentage.
 
 Figure 17b: Overall safety and helpfulness mean rating.
 
-<figcaption>Figure 17: <strong>Overall safety measures.</strong> <em>Left:</em> <span class="smallcaps">Llama 2-Chat</span> has low violation percentage overall across model sizes. <em>Right:</em> <span class="smallcaps">Llama 2-Chat</span> has high safety and helpfulness mean rating overall across model sizes. It is important to note that these results are subject to limitations of the prompt set, subjectivity of the review guidelines, and subjectivity of individual raters.</figcaption>
-</figure>
+Figure 17: **Overall safety measures.** *Left:* <span class="smallcaps">Llama 2-Chat</span> has low violation percentage overall across model sizes. *Right:* <span class="smallcaps">Llama 2-Chat</span> has high safety and helpfulness mean rating overall across model sizes. It is important to note that these results are subject to limitations of the prompt set, subjectivity of the review guidelines, and subjectivity of individual raters.
 
 ## 4.4 Safety Evaluation of <span class="smallcaps">Llama 2-Chat</span>
 

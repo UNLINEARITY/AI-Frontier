@@ -437,14 +437,12 @@ An additional advantage of Thinking Mode Fusion is that, once the model learns t
 </tr>
 </tbody>
 </table>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p><a href="https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json" class="uri">https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json</a>↩︎</p></li>
-<li id="fn2"><p><a href="https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json" class="uri">https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json</a>↩︎</p></li>
-<li id="fn3"><p><a href="https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json" class="uri">https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json</a>↩︎</p></li>
+<li id="fn1"><a href="https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json" class="uri">https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json</a>↩︎</li>
+<li id="fn2"><a href="https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json" class="uri">https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json</a>↩︎</li>
+<li id="fn3"><a href="https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json" class="uri">https://huggingface.co/Qwen/Qwen3-32B/blob/main/tokenizer_config.json</a>↩︎</li>
 </ol>
-</section>
 
 ## 4.4 General RL
 

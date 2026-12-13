@@ -206,12 +206,10 @@ We employ DPO \[27\] to further optimize models to follow human preferences. By
 </tr>
 </tbody>
 </table>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>https://github.com/mjpost/sacrebleu↩︎</p></li>
+<li id="fn1">https://github.com/mjpost/sacrebleu↩︎</li>
 </ol>
-</section>
 
 # 3 Experiments
 

@@ -661,13 +661,11 @@ The performance on all evaluation sets increases smoothly with scale. At larger 
 
 Figure 11a: **Kolmogorov-Smirnov Distance**
 
-<p> </p>
 ![](images/de9f51cdf67df5ba8cfe43eb10cc4343d05afa1972086a95f74465db3f024100.webp)
 
 Figure 11b: **Histogram Overlap**
 
-<figcaption>Figure 11: <strong>Distributional Comparison of Citations</strong>. Galactica’s citation distribution approaches the ground truth with scale. This is seen through a declining KS distance with scale, and increasing histogram overlap.</figcaption>
-</figure>
+Figure 11: **Distributional Comparison of Citations**. Galactica’s citation distribution approaches the ground truth with scale. This is seen through a declining KS distance with scale, and increasing histogram overlap.
 
 We now turn to look at how well Galactica can model the empirical citation distribution. For this analysis we use the **Contextual Citations** dataset, where prompts are extracted from a paper by taking the context before a citation as the prompt. An example prompt with a model prediction is shown overleaf in Figure 12.
 
@@ -792,7 +790,8 @@ Figure 16b: Gestodene (3033968) on NR-AR
 
 Figure 16c: Mometasone f. (441336) on NR-AR
 
-<p><strong>Negative Examples</strong></p>
+**Negative Examples**
+
 ![](images/ab4a65ae1c8e2fdbe2ef655350e5f49b923ac8a8bad11cb8dad4457c2ae95d10.webp)
 
 Figure 16d: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>-Terpinene (7461) on NR-PPAR-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
@@ -805,8 +804,7 @@ Figure 16e: Bemegride (2310) on NR-AR
 
 Figure 16f: Arecoline (2230) on NR-PPAR-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
 
-<figcaption>Figure 16: <strong>Attention Visualization on Tox21</strong>. The top three molecules are highest confidence positive examples for the 30B model; the bottom three are the highest confidence negatives. We match attention weights from the SMILES with the canonical atom ordering. Danazol and gestodene are known to possess high affinities for the androgen receptor (AR) [79].</figcaption>
-</figure>
+Figure 16: **Attention Visualization on Tox21**. The top three molecules are highest confidence positive examples for the 30B model; the bottom three are the highest confidence negatives. We match attention weights from the SMILES with the canonical atom ordering. Danazol and gestodene are known to possess high affinities for the androgen receptor (AR) [79].
 
 ## 5.7 Biological Understanding
 

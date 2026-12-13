@@ -67,8 +67,7 @@ Figure 2a: Galaxea R1 Lite platform.
 
 Figure 2b: Data collected in diverse scenes.
 
-<figcaption>Figure 2: Galaxea Open-World Dataset is collected by a fleet of robots with identical embodiments, operating across diverse real-world environments.</figcaption>
-</figure>
+Figure 2: Galaxea Open-World Dataset is collected by a fleet of robots with identical embodiments, operating across diverse real-world environments.
 
 ![](images/43c5c829c8e1842a628fdf0c215d4fe88abbe3d4a160d15ea04463056072e8ac.webp)
 
@@ -78,8 +77,7 @@ Figure 3a: Scene distribution.
 
 Figure 3b: Object distribution.
 
-<figcaption>Figure 3: <strong>Data diversity statistics.</strong> <strong>(a)</strong> The distribution of total interaction time is shown across the four primary scene categories: Residential, Retail, Catering, and Office. <strong>(b)</strong> Trajectory counts are presented for a rich collection of object subcategories, which are organized into broader classes like Electronics, Household, and Furniture, showcasing the dataset’s wide range of interactive items.</figcaption>
-</figure>
+Figure 3: **Data diversity statistics.** **(a)** The distribution of total interaction time is shown across the four primary scene categories: Residential, Retail, Catering, and Office. **(b)** Trajectory counts are presented for a rich collection of object subcategories, which are organized into broader classes like Electronics, Household, and Furniture, showcasing the dataset’s wide range of interactive items.
 
 ![](images/e95969454f88236ed55b3f86eef0cc1d334d35f25672b6561820306e1e1bcb47.webp)
 
@@ -89,8 +87,7 @@ Figure 4a: Task duration distribution.
 
 Figure 4b: Task complexity distribution.
 
-<figcaption>Figure 4: <strong>Task statistics.</strong> This figure illustrates the temporal and structural properties of the tasks within the dataset. <strong>(a)</strong> The distribution of task completion times reveals that most tasks are of moderate length, yet the dataset also contains a long tail of complex, long-horizon activities. <strong>(b)</strong> Task complexity, measured by the number of subtasks per task, is shown to vary widely, covering everything from simple actions to intricate multi-step procedures.</figcaption>
-</figure>
+Figure 4: **Task statistics.** This figure illustrates the temporal and structural properties of the tasks within the dataset. **(a)** The distribution of task completion times reveals that most tasks are of moderate length, yet the dataset also contains a long tail of complex, long-horizon activities. **(b)** Task complexity, measured by the number of subtasks per task, is shown to vary widely, covering everything from simple actions to intricate multi-step procedures.
 
 ![](images/c73b3b9be2418ad2fc7f4a80a0eb961426b30e82eebe18ac0825b2a219b79a24.webp)
 
@@ -100,8 +97,7 @@ Figure 5a: Body part usage.
 
 Figure 5b: Skill distribution.
 
-<figcaption>Figure 5: <strong>Embodied behavior statistics.</strong> <strong>(a)</strong> A breakdown of interaction time by body part usage illustrates the variety of motions, from simple ‘Arms Only‘ manipulations to coordinated ‘Whole Body‘ movements. <strong>(b)</strong> The long-tail distribution of skills highlights the dataset’s rich action vocabulary, covering both frequent, fundamental actions (e.g., ‘pick’, ‘place’) and a wide array of more specialized skills.</figcaption>
-</figure>
+Figure 5: **Embodied behavior statistics.** **(a)** A breakdown of interaction time by body part usage illustrates the variety of motions, from simple ‘Arms Only‘ manipulations to coordinated ‘Whole Body‘ movements. **(b)** The long-tail distribution of skills highlights the dataset’s rich action vocabulary, covering both frequent, fundamental actions (e.g., ‘pick’, ‘place’) and a wide array of more specialized skills.
 
 ![](images/a539b156489b30330b339ce6dd1988af5c98923ad20f0095bcdb25c456fd0af2.webp)
 

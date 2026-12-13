@@ -211,8 +211,7 @@ between fidelity and diversity. Interestingly, we find that guiding unCLIP does 
 
 ![](images/3bf8b949e9c0730d46d619ed994f40566cf741c246b283cf1ebf02135a3181cc.webp)
 
-<figcaption>Figure 13: Aesthetic quality evaluations comparing GLIDE and unCLIP using 512 auto-generated artistic prompts. We find that both models benefit from guidance, but unCLIP does not sacrifice recall for aesthetic quality.</figcaption>
-</figure>
+Figure 13: Aesthetic quality evaluations comparing GLIDE and unCLIP using 512 auto-generated artistic prompts. We find that both models benefit from guidance, but unCLIP does not sacrifice recall for aesthetic quality.
 
 # 6 Related Work
 
@@ -236,8 +235,7 @@ Figure 14a: unCLIP
 
 Figure 14b: GLIDE
 
-<figcaption>Figure 14: Samples from unCLIP and GLIDE for the prompt “a red cube on top of a blue cube”.</figcaption>
-</figure>
+Figure 14: Samples from unCLIP and GLIDE for the prompt “a red cube on top of a blue cube”.
 
 ![](images/b8f87942296ab924454ce2d62a5df3ef59fe200acd680389d23b445b29fb5cad.webp)
 
@@ -251,16 +249,11 @@ Figure 16: Samples from unCLIP for the prompt, “A sign that says deep learning
 
 Figure 17a: A high quality photo of a dog playing in a green field next to a lake.
 
-<p><br />
-</p>
-<p><br />
-</p>
 ![](images/f547b074ca14f5205cbd49487d9e9e4c017f3bbd30e6df6bc26a0388a651fea4.webp)
 
 Figure 17b: A high quality photo of Times Square.
 
-<figcaption>Figure 17: unCLIP samples show low levels of detail for some complex scenes.</figcaption>
-</figure>
+Figure 17: unCLIP samples show low levels of detail for some complex scenes.
 
 # 7 Limitations and Risks
 

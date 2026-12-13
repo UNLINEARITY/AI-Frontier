@@ -259,8 +259,7 @@ Figure 8a: GUI grounding on a Windows desktop.
 
 Figure 8b: Object grounding in a product catalog.
 
-<figcaption>Figure 8: Phi-4-reasoning-vision-15B can help navigate computer UIs, grounding interactive elements on desktop interfaces and localizing objects across dense visual layouts.</figcaption>
-</figure>
+Figure 8: Phi-4-reasoning-vision-15B can help navigate computer UIs, grounding interactive elements on desktop interfaces and localizing objects across dense visual layouts.
 
 # 6 Evaluation
 

@@ -825,15 +825,13 @@ In addition to performance on benchmarks, robustness is an important factor in t
 
 ![](images/24b14b4e4709140d505728b93b6ac832be1cc478962f28cb2b384c1647e01ea6.webp)
 
-<figcaption>Figure 13: <strong>Robustness of our pre-trained language models to different design choices in the MMLU benchmark.</strong> <em>Left:</em> Performance for different label variants. <em>Right:</em> Performance for different labels present in few-shot examples. </figcaption>
-</figure>
+Figure 13: **Robustness of our pre-trained language models to different design choices in the MMLU benchmark.** *Left:* Performance for different label variants. *Right:* Performance for different labels present in few-shot examples.
 
 ![](images/f5aa7817c85238b81c6cf6bb1c2d92af2e59b936fa2dbf74f1a27ebdfb538ec9.webp)
 
 ![](images/6793226bb8917d83c2d141c91b0aee2b59a6dd060978bcc0341d9db84893ee51.webp)
 
-<figcaption>Figure 14: <strong>Robustness of our pre-trained language models to different design choices in the MMLU benchmark.</strong> <em>Left:</em> Performance for different answer orders. <em>Right:</em> Performance for different prompt formats.</figcaption>
-</figure>
+Figure 14: **Robustness of our pre-trained language models to different design choices in the MMLU benchmark.** *Left:* Performance for different answer orders. *Right:* Performance for different prompt formats.
 
 - **Few-shot label bias.** Following Zheng et al. \[272\] and Weber et al. \[234\], we investigate the impact of the distribution of labels in four-shot examples. Specifically, we consider settings in which: (1) all few-shot examples have the same label (`A A A A`); (2) all examples have a different label (`A B C D`); and (3) there are only two labels present (`A A B B` and `C C D D`).
 
@@ -849,8 +847,7 @@ Figure 13 presents the results of our experiments studying robustness of model 
 
 ![](images/998107acf5082b1d3448fa5d446549e6cd1ab66d32f8517c7d41af7001385ecf.webp)
 
-<figcaption>Figure 15: <strong>Adversarial versus non-adversarial performance</strong> for question answering, mathematical reasoning, and paraphrase detection benchmarks. <em>Left:</em> Results for pre-trained models. <em>Right:</em> Results for post-trained models.</figcaption>
-</figure>
+Figure 15: **Adversarial versus non-adversarial performance** for question answering, mathematical reasoning, and paraphrase detection benchmarks. *Left:* Results for pre-trained models. *Right:* Results for post-trained models.
 
 ### 5.1.3 Adversarial Benchmarks
 
@@ -1357,8 +1354,7 @@ We evaluate the effect of using two micro-batches in inference workloads of 4,09
 
 ![](images/daf232c36b080ad9e81226a1d35ff3c68c44dc712a70bbb8a19b1ced9f8705aa.webp)
 
-<figcaption>Figure 24: <strong>Effect of micro-batching on inference throughput and latency</strong> during the <em>Left:</em> pre-filling and <em>Right:</em> decoding stage. The numbers in the plot correspond to the (micro-)batch size.</figcaption>
-</figure>
+Figure 24: **Effect of micro-batching on inference throughput and latency** during the *Left:* pre-filling and *Right:* decoding stage. The numbers in the plot correspond to the (micro-)batch size.
 
 ## 6.2 FP8 Quantization
 
@@ -1370,7 +1366,7 @@ We perform experiments leveraging the native FP8 support of H100 GPUs to perform
 
 3.  We use row-wise quantization, computing scaling factors across rows for parameter and activation matrices (see Figure 25). We find this works better than a tensor-wise quantization approach.
 
-*[Figure unavailable in the source: assets/llama3-figure-25.eps]*
+![](images/3ff2f019b7e6a92f.webp)
 
 Figure 25: **Illustration of tensor-wise and row-wise FP8 quantization.** *Right:* Row-wise quantization enables the use of more granular activation factors than *Left:* tensor-wise quantization.
 
@@ -1386,8 +1382,7 @@ Figure 26: **Reward score distribution for Llama 3 405B using BF16 and FP8 infer
 
 ![](images/2fd4cd0c34f8eacbbbf6b65c47c5d8e6c71e54aea8d9ca346438c90b75eb8848.webp)
 
-<figcaption>Figure 27: <strong>Throughput-latency trade-off in FP8 inference with Llama 3 405B</strong> compared with BF16 inference using different pipeline parallelization setups. <em>Left:</em> Results for pre-filling. <em>Right:</em> Results for decoding.</figcaption>
-</figure>
+Figure 27: **Throughput-latency trade-off in FP8 inference with Llama 3 405B** compared with BF16 inference using different pipeline parallelization setups. *Left:* Results for pre-filling. *Right:* Results for decoding.
 
 ![](images/a660259c657ab2a15c79570cd9199e569220d497bbfd20849ef3a7ea69795eba.webp)
 

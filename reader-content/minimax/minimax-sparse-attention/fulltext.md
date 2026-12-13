@@ -278,8 +278,7 @@ Figure 2a: LM loss.
 
 Figure 2b: Gradient norm.
 
-<figcaption>Figure 2: Pretraining dynamics for the experiment model. LM loss and gradient norm are shown for Full Attention and <span class="smallcaps">MSA</span>-PT over 3T training tokens. The inset in (a) zooms in on the final 50B-token window, where the two LM-loss curves remain nearly overlapping.</figcaption>
-</figure>
+Figure 2: Pretraining dynamics for the experiment model. LM loss and gradient norm are shown for Full Attention and <span class="smallcaps">MSA</span>-PT over 3T training tokens. The inset in (a) zooms in on the final 50B-token window, where the two LM-loss curves remain nearly overlapping.
 
 ![](images/bf4446d0a92350efce77604af5977e407641de951bfd477bb6a65417a736e748.webp)
 
@@ -289,8 +288,7 @@ Figure 3a: KL loss.
 
 Figure 3b: Selection recall.
 
-<figcaption>Figure 3: Sparse continued-pretraining dynamics. (a) Average KL loss during <span class="smallcaps">MSA</span>-CPT. The solid segment denotes indexer warmup, and the dashed segment denotes sparse continued pretraining; the vertical dashed line marks the switch between the two stages. (b) Average block recall and score recall of the <span class="smallcaps">MSA</span>-CPT indexer during sparse continued pretraining.</figcaption>
-</figure>
+Figure 3: Sparse continued-pretraining dynamics. (a) Average KL loss during <span class="smallcaps">MSA</span>-CPT. The solid segment denotes indexer warmup, and the dashed segment denotes sparse continued pretraining; the vertical dashed line marks the switch between the two stages. (b) Average block recall and score recall of the <span class="smallcaps">MSA</span>-CPT indexer during sparse continued pretraining.
 
 ## 5.3 Main Results
 
@@ -536,8 +534,7 @@ Figure 5a: Layer 1, four GQA groups. Each group produces a different long-range 
 
 Figure 5b: Layer 18, four GQA groups. Long-range selection sharpens into a few stripes per group; the four groups pick visibly different stripes.
 
-<figcaption>Figure 5: Per-head Index Branch selection probability across query-key pairs. Each panel shows four heads from one layer, corresponding to four different GQA groups. All groups consistently select the local diagonal and the sink column (leftmost), while different groups trace different long-range stripes, revealing group-specific sparse selection patterns.</figcaption>
-</figure>
+Figure 5: Per-head Index Branch selection probability across query-key pairs. Each panel shows four heads from one layer, corresponding to four different GQA groups. All groups consistently select the local diagonal and the sink column (leftmost), while different groups trace different long-range stripes, revealing group-specific sparse selection patterns.
 
 We further examine the attention sink phenomenon in <span class="smallcaps">MSA</span> models. Even without explicitly forcing the indexer to select the first key-value block, we observe that the learned Index Branch naturally assigns high selection probability to the initial block across all layers and heads. Figure 6 shows results for two representative layers (Layer 4 and Layer 24), each with eight sampled heads. Across both layers, every head directs a substantial fraction of its attention mass to the first token. This confirms that attention focal points naturally emerge and are universally present across different heads and layers, even in our sparse attention mechanism.
 

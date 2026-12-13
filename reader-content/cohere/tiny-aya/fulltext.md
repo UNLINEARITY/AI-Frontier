@@ -343,8 +343,7 @@ Figure 11a: Source language Chain of Thought Reasoning
 
 Figure 11b: English Chain of Thought Reasoning
 
-<figcaption>Figure 11: <strong>Impact of test-time reasoning on model performance evaluated on NormAd</strong>. We conduct the analysis in two settings: (a) Local Chain-of-Thought reasoning (conducted in the source language) and (b) English Chain-of-Thought reasoning. Results show a consistent accuracy improvement across the <span class="smallcaps">Tiny Aya</span> variants in both settings, highlighting the models’ capabilities to leverage test-time compute to reach more accurate judgments.</figcaption>
-</figure>
+Figure 11: **Impact of test-time reasoning on model performance evaluated on NormAd**. We conduct the analysis in two settings: (a) Local Chain-of-Thought reasoning (conducted in the source language) and (b) English Chain-of-Thought reasoning. Results show a consistent accuracy improvement across the <span class="smallcaps">Tiny Aya</span> variants in both settings, highlighting the models’ capabilities to leverage test-time compute to reach more accurate judgments.
 
 ### 5.4.2 Cultural Commonsense Reasoning Analysis
 

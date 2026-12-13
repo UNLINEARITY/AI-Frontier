@@ -68,15 +68,13 @@ In the following we discuss “seen” tasks (Section 3.1), “unseen” tasks 
 
 ![](images/ffb9d7d57d802bc0c0079269567951b5b0f87ed8ffe623e125e591c99c684782.webp)
 
-<p>Figure 2: <strong>LBM performance on “seen" tasks in real-world and in simulation without (a) and with (b) distribution shift.</strong> We compare single-task with pretrained LBMs and with LBMs after finetuning. The x-axis labels show the task name, scenario name (for simulation tasks), and the number of demonstrations. Violin plots represent Bayesian posteriors of success rates under a uniform Beta prior and the observed success/failure data; policies labeled with different letters are statistically distinguishable.</p>
-</figure>
+Figure 2: **LBM performance on “seen" tasks in real-world and in simulation without (a) and with (b) distribution shift.** We compare single-task with pretrained LBMs and with LBMs after finetuning. The x-axis labels show the task name, scenario name (for simulation tasks), and the number of demonstrations. Violin plots represent Bayesian posteriors of success rates under a uniform Beta prior and the observed success/failure data; policies labeled with different letters are statistically distinguishable.
 
 ![](images/78d115c6573c61c9243c47542f35414bb590c48dded2cd75d87b64cf9f63ed21.webp)
 
 ![](images/ffb9d7d57d802bc0c0079269567951b5b0f87ed8ffe623e125e591c99c684782.webp)
 
-<p>Figure 2: <strong>LBM performance on “seen" tasks in real-world and in simulation without (a) and with (b) distribution shift.</strong> We compare single-task with pretrained LBMs and with LBMs after finetuning. The x-axis labels show the task name, scenario name (for simulation tasks), and the number of demonstrations. Violin plots represent Bayesian posteriors of success rates under a uniform Beta prior and the observed success/failure data; policies labeled with different letters are statistically distinguishable.</p>
-</figure>
+Figure 2: **LBM performance on “seen" tasks in real-world and in simulation without (a) and with (b) distribution shift.** We compare single-task with pretrained LBMs and with LBMs after finetuning. The x-axis labels show the task name, scenario name (for simulation tasks), and the number of demonstrations. Violin plots represent Bayesian posteriors of success rates under a uniform Beta prior and the observed success/failure data; policies labeled with different letters are statistically distinguishable.
 
 We first analyze LBM performance on a subset of tasks included in the pretraining dataset (i.e., "seen" tasks), with results summarized in Figure 2. We evaluate LBMs that are only pretrained (Figure 2, teal) as well as pretrained LBMs with additional finetuning on individual tasks (Figure 2, maroon). Since these are relatively simple, short-horizon tasks, we do not present task completion results. The top row represents nominal conditions, and the bottom row represents experiments conducted under distribution shift. Details regarding how we systematically created the distribution shift are in Section 4.5.1 for simulation and in Section 4.5.2 for the real world. For "seen" tasks, we expect the pretrained LBM's success rate to be greater than zero since the tasks were in the training data, and we expect the finetuned LBMs to perform better than the single-task baseline, given the information that is encoded as part of the pretraining. In this set of experiments, we find that:
 
@@ -599,8 +597,7 @@ Table S1: Summary of hardware and simulation robots. Data collection and Evaluat
 
 ![](images/04e320613e9298720369d1594bd3206c07e6fdd10479c281b4e635cc7da9834c.webp)
 
-<figcaption>Figure S1: <strong>Camera images from simulated and hardware platforms.</strong> <strong>riverway</strong> is the old platform with 2 wrist cameras and the Franka Hand. <strong>salem</strong> and its counterpart in simulation, <strong>cabot</strong>, belongs to the new platform with 4 wrist cameras and a Schunk gripper. </figcaption>
-</figure>
+Figure S1: **Camera images from simulated and hardware platforms.** **riverway** is the old platform with 2 wrist cameras and the Franka Hand. **salem** and its counterpart in simulation, **cabot**, belongs to the new platform with 4 wrist cameras and a Schunk gripper.
 
 # 8 Simulation evaluation details
 
@@ -682,8 +679,7 @@ We designed the scenarios to be visually ambiguous, meaning policies cannot infe
 
 (b) Distribution Shift (Sim)
 
-<figcaption>Figure S2: <strong>Sample initial conditions</strong> of the <em>PlaceFruitFromBowlIntoBin</em> task from scenario <em>S</em> on <strong>riverway</strong>.</figcaption>
-</figure>
+Figure S2: **Sample initial conditions** of the *PlaceFruitFromBowlIntoBin* task from scenario *S* on **riverway**.
 
 ![](images/38952a68c1a565097b8e1ca26c5c300b5dd6969cabc1d6cba8ff99c55eb6fc44.webp)
 
@@ -693,8 +689,7 @@ We designed the scenarios to be visually ambiguous, meaning policies cannot infe
 
 (b) Distribution Shift (Sim)
 
-<figcaption>Figure S3: <strong>Sample initial conditions</strong> of the <em>PutSpatulaInUtensilCrock</em> task from scenario <em>D</em> on <strong>riverway</strong>.</figcaption>
-</figure>
+Figure S3: **Sample initial conditions** of the *PutSpatulaInUtensilCrock* task from scenario *D* on **riverway**.
 
 ![](images/ddcf56a63d6bf05f1eb6f885af8abccceb49654963b44b0a019572a258eec12a.webp)
 
@@ -704,8 +699,7 @@ We designed the scenarios to be visually ambiguous, meaning policies cannot infe
 
 (b) Distribution Shift (Sim)
 
-<figcaption>Figure S4: <strong>Sample initial conditions</strong> of the <em>PushCoasterToCenterOfTable</em> task from scenario <em>B</em> on <strong>cabot</strong>.</figcaption>
-</figure>
+Figure S4: **Sample initial conditions** of the *PushCoasterToCenterOfTable* task from scenario *B* on **cabot**.
 
 ![](images/5d956c99b0d51f159f874c895b0887fd1aa71f462772efcde5acde328ac2d73e.webp)
 
@@ -715,8 +709,7 @@ We designed the scenarios to be visually ambiguous, meaning policies cannot infe
 
 (b) Distribution Shift (Sim)
 
-<figcaption>Figure S5: <strong>Sample initial conditions</strong> of any task in scenario <em>K</em> on <strong>cabot</strong>. All five tasks (<em>SeparateFruitsVegetablesIntoContainers</em>, <em>PutContainersOnPlate</em>, <em>DumpVegetablesFromSmallToLargeContainer</em>, <em>TurnLargeContainerUpsideDown</em> and <em>PutFruitInLargeContainerAndCoverWithPlate</em>) in this scenario have exactly the same distribution for initial conditions. </figcaption>
-</figure>
+Figure S5: **Sample initial conditions** of any task in scenario *K* on **cabot**. All five tasks (*SeparateFruitsVegetablesIntoContainers*, *PutContainersOnPlate*, *DumpVegetablesFromSmallToLargeContainer*, *TurnLargeContainerUpsideDown* and *PutFruitInLargeContainerAndCoverWithPlate*) in this scenario have exactly the same distribution for initial conditions.
 
 The types of distribution shift in simulation used for each scenario are summarized in Table  S3.
 
@@ -897,8 +890,7 @@ Table S5: Number of demonstrations for real-world evaluation tasks per robot sta
 
 (c) Frames from a successful rollout for the *SetBreakfastTable* task on **hersey**. This task involves sliding open a cabinet door and manipulating objects in the right order: a bowl, a milk cup, a juice cup, a plate, an apple, a banana, a toast, cereal and a spoon. Each object has to be placed on the tray in the right configuration (i.e., the cups should be upright, the cereal has to be poured into the bowl).
 
-<figcaption>Figure S6: <strong>Sample frames from successful long-horizon task rollout videos on hardware.</strong> All of the above are from LBM policies finetuned on the respective tasks. </figcaption>
-</figure>
+Figure S6: **Sample frames from successful long-horizon task rollout videos on hardware.** All of the above are from LBM policies finetuned on the respective tasks.
 
 ## 9.3 Sample real-world initial conditions
 
@@ -936,8 +928,7 @@ Fig. S7 shows one initial condition for each real-world task under nominal condi
 
 (h) CutAppleInSlices
 
-<figcaption>Figure S7: <strong>Initial conditions</strong> for both “seen" tasks (with corresponding quantitative results in Fig. 2) and “unseen" tasks (with corresponding quantitative results in Fig. 4) evaluated on hardware. The subfigure caption denotes the task for which the initial conditions are shown.</figcaption>
-</figure>
+Figure S7: **Initial conditions** for both “seen" tasks (with corresponding quantitative results in Fig. 2) and “unseen" tasks (with corresponding quantitative results in Fig. 4) evaluated on hardware. The subfigure caption denotes the task for which the initial conditions are shown.
 
 ![](images/735b95661600118c3823d70fd73f1c5167de885cda0ae781107105f320a9250f.webp)
 
@@ -951,8 +942,7 @@ Fig. S7 shows one initial condition for each real-world task under nominal condi
 
 ![](images/01fdc0fc59e10bf73135909634a07a69e8621d5701c4c5cfa4192338ae9842a3.webp)
 
-<p>Figure S8: <strong>Samples of initial conditions</strong> for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the <em>PutKiwiInCenterOfTable</em> task. We present overlays of all initial conditions for each condition (b,d,f).</p>
-</figure>
+Figure S8: **Samples of initial conditions** for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the *PutKiwiInCenterOfTable* task. We present overlays of all initial conditions for each condition (b,d,f).
 
 ![](images/735b95661600118c3823d70fd73f1c5167de885cda0ae781107105f320a9250f.webp)
 
@@ -966,8 +956,7 @@ Fig. S7 shows one initial condition for each real-world task under nominal condi
 
 ![](images/01fdc0fc59e10bf73135909634a07a69e8621d5701c4c5cfa4192338ae9842a3.webp)
 
-<p>Figure S8: <strong>Samples of initial conditions</strong> for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the <em>PutKiwiInCenterOfTable</em> task. We present overlays of all initial conditions for each condition (b,d,f).</p>
-</figure>
+Figure S8: **Samples of initial conditions** for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the *PutKiwiInCenterOfTable* task. We present overlays of all initial conditions for each condition (b,d,f).
 
 ![](images/b1c87ee373d2f1cdf09800a515d7db8de88a3e0456bd1db3ddff10e42dde9c53.webp)
 
@@ -981,8 +970,7 @@ Fig. S7 shows one initial condition for each real-world task under nominal condi
 
 ![](images/1834129245e9909ee027c72f5dc327d8b3d6533c02d0210332da64e1174828e5.webp)
 
-<p>Figure S9: <strong>Samples of initial conditions</strong> for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the <em>TurnMugRightsideUp</em> task. We present overlays of all initial conditions for each condition (b,d,f).</p>
-</figure>
+Figure S9: **Samples of initial conditions** for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the *TurnMugRightsideUp* task. We present overlays of all initial conditions for each condition (b,d,f).
 
 ![](images/b1c87ee373d2f1cdf09800a515d7db8de88a3e0456bd1db3ddff10e42dde9c53.webp)
 
@@ -996,8 +984,7 @@ Fig. S7 shows one initial condition for each real-world task under nominal condi
 
 ![](images/1834129245e9909ee027c72f5dc327d8b3d6533c02d0210332da64e1174828e5.webp)
 
-<p>Figure S9: <strong>Samples of initial conditions</strong> for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the <em>TurnMugRightsideUp</em> task. We present overlays of all initial conditions for each condition (b,d,f).</p>
-</figure>
+Figure S9: **Samples of initial conditions** for nominal distribution (a), station distribution shift (c) and object-centric distribution shift (e) for the *TurnMugRightsideUp* task. We present overlays of all initial conditions for each condition (b,d,f).
 
 Fig. S10 shows an overview of the object variation for the real-world experiments, with the objects used under *nominal conditions* shown in the top row and the objects used under *object-centric distribution shift* in the bottom row. Note that for the objects used under distribution shift we vary color, texture as well as shape. The distribution-shift setting is particularly challenging for the tasks involving mugs and coasters, while the tasks involving kiwis have relatively less variation in the manipulands. For the task involving the kiwi, a kiwi was selected randomly from a bin for each IC test bundle.
 
@@ -1099,8 +1086,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 ![](images/5d7a50e9b976abfd8b5bc1235aa78141a604f256c44aac5e1fd26fa69bb7e50c.webp)
 
-<p>Figure S11: <strong>Tiled terminal frames of rollouts from different policies performing <em>PutKiwiInCenterOfTable</em> under nominal conditions.</strong> The single-task policy often missed the kiwi while grasping. The pretrained LBM often manipulates the wrong object, and sometimes suffers from the inability to move. The finetuned LBM suffers heavily from the inability to move and sometimes performs the wrong task. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S11: **Tiled terminal frames of rollouts from different policies performing *PutKiwiInCenterOfTable* under nominal conditions.** The single-task policy often missed the kiwi while grasping. The pretrained LBM often manipulates the wrong object, and sometimes suffers from the inability to move. The finetuned LBM suffers heavily from the inability to move and sometimes performs the wrong task. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/d87131f2cf12beda529fed12bbddab1ea9eba947b3e9d5edeb18fc6c695a5a72.webp)
 
@@ -1110,8 +1096,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 ![](images/5d7a50e9b976abfd8b5bc1235aa78141a604f256c44aac5e1fd26fa69bb7e50c.webp)
 
-<p>Figure S11: <strong>Tiled terminal frames of rollouts from different policies performing <em>PutKiwiInCenterOfTable</em> under nominal conditions.</strong> The single-task policy often missed the kiwi while grasping. The pretrained LBM often manipulates the wrong object, and sometimes suffers from the inability to move. The finetuned LBM suffers heavily from the inability to move and sometimes performs the wrong task. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S11: **Tiled terminal frames of rollouts from different policies performing *PutKiwiInCenterOfTable* under nominal conditions.** The single-task policy often missed the kiwi while grasping. The pretrained LBM often manipulates the wrong object, and sometimes suffers from the inability to move. The finetuned LBM suffers heavily from the inability to move and sometimes performs the wrong task. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/d610e4ccb0328bca9eb8199aab69ddb4c53f92ab08a4e96c0ded616c9977280f.webp)
 
@@ -1121,8 +1106,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 ![](images/122ad6349c7cfb66fd59d79ac9f1f9fae427533df7b1764555e517fde3bad1e6.webp)
 
-<p>Figure S12: <strong>Tiled terminal frames of rollouts from different policies performing <em>PutBananaOnSaucer</em> under nominal conditions.</strong> The single-task policy often fails to grasp the banana or to place it correctly afterwards. The pretrained LBM’s main failure mode is manipulating other objects. The finetuned LBM suffers heavily from the inability to move. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S12: **Tiled terminal frames of rollouts from different policies performing *PutBananaOnSaucer* under nominal conditions.** The single-task policy often fails to grasp the banana or to place it correctly afterwards. The pretrained LBM’s main failure mode is manipulating other objects. The finetuned LBM suffers heavily from the inability to move. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/d610e4ccb0328bca9eb8199aab69ddb4c53f92ab08a4e96c0ded616c9977280f.webp)
 
@@ -1132,8 +1116,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 ![](images/122ad6349c7cfb66fd59d79ac9f1f9fae427533df7b1764555e517fde3bad1e6.webp)
 
-<p>Figure S12: <strong>Tiled terminal frames of rollouts from different policies performing <em>PutBananaOnSaucer</em> under nominal conditions.</strong> The single-task policy often fails to grasp the banana or to place it correctly afterwards. The pretrained LBM’s main failure mode is manipulating other objects. The finetuned LBM suffers heavily from the inability to move. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S12: **Tiled terminal frames of rollouts from different policies performing *PutBananaOnSaucer* under nominal conditions.** The single-task policy often fails to grasp the banana or to place it correctly afterwards. The pretrained LBM’s main failure mode is manipulating other objects. The finetuned LBM suffers heavily from the inability to move. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/9d4e7a74b219a3891931da9947ba2c3e105fb1137aefe2704ae749b141e6f844.webp)
 
@@ -1163,8 +1146,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 (g) *PutKiwiInCenterOfTable* (Real-world - nominal)
 
-<figcaption>Figure S13: <strong>Histogram of robot’s first time of motion</strong> (defined in 4.4.3). Red lines indicate timeout. First column is single-task, second column is pretrained LBM, and third is finetuned LBM. For the three simulation tasks shown here (subplots (a) to (f)), the pretrained and finetuned LBM take significantly longer than single-task to start performing any actions, and in many rollouts, the robot never moved. When LBM policies are tested under distribution shift, they tend to move much sooner than nominal situations. Additionally, in subplot (g) we show the real-world rollouts for the <em>PutKiwiInCenterOfTable</em> task to highlight the differences in execution: in real-world, LBMs do not exhibit the same delays before initiating motion as in simulation.</figcaption>
-</figure>
+Figure S13: **Histogram of robot’s first time of motion** (defined in 4.4.3). Red lines indicate timeout. First column is single-task, second column is pretrained LBM, and third is finetuned LBM. For the three simulation tasks shown here (subplots (a) to (f)), the pretrained and finetuned LBM take significantly longer than single-task to start performing any actions, and in many rollouts, the robot never moved. When LBM policies are tested under distribution shift, they tend to move much sooner than nominal situations. Additionally, in subplot (g) we show the real-world rollouts for the *PutKiwiInCenterOfTable* task to highlight the differences in execution: in real-world, LBMs do not exhibit the same delays before initiating motion as in simulation.
 
 ![](images/a33d6acfab9277a0c86fc82e83f9a9f6106e9cafc27512b01c2dcaf2709beacd.webp)
 
@@ -1174,8 +1156,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 ![](images/f920bb04e88c1f8eed9b6005392c99af74242a30e6b744bd047015273022c0f1.webp)
 
-<p>Figure S14: <strong>Tiled terminal frames of rollouts from different policies performing <em>TurnCupUpsideDown</em> under nominal conditions.</strong> The single-task policy performs reasonably, and its main failure mode is when initiating grasps. The pretrained LBM sometimes performs the wrong tasks. The finetuned LBM suffers from the inability to move, further analyzed in Figure S13. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S14: **Tiled terminal frames of rollouts from different policies performing *TurnCupUpsideDown* under nominal conditions.** The single-task policy performs reasonably, and its main failure mode is when initiating grasps. The pretrained LBM sometimes performs the wrong tasks. The finetuned LBM suffers from the inability to move, further analyzed in Figure S13. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/a33d6acfab9277a0c86fc82e83f9a9f6106e9cafc27512b01c2dcaf2709beacd.webp)
 
@@ -1185,8 +1166,7 @@ For this task, the finetuned LBM performance is worse than the single-task or pr
 
 ![](images/f920bb04e88c1f8eed9b6005392c99af74242a30e6b744bd047015273022c0f1.webp)
 
-<p>Figure S14: <strong>Tiled terminal frames of rollouts from different policies performing <em>TurnCupUpsideDown</em> under nominal conditions.</strong> The single-task policy performs reasonably, and its main failure mode is when initiating grasps. The pretrained LBM sometimes performs the wrong tasks. The finetuned LBM suffers from the inability to move, further analyzed in Figure S13. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S14: **Tiled terminal frames of rollouts from different policies performing *TurnCupUpsideDown* under nominal conditions.** The single-task policy performs reasonably, and its main failure mode is when initiating grasps. The pretrained LBM sometimes performs the wrong tasks. The finetuned LBM suffers from the inability to move, further analyzed in Figure S13. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ## 10.3 Simulation and Real Comparison for PutKiwiInCenterOfTable, TurnMugRightsideUp
 
@@ -1213,8 +1193,7 @@ Table S6: Success rates for real-world “seen" tasks. Sim and Real columns are 
 
 ![](images/90298a99c961159751fd195172532f415a8476e7efa74732f113d2f450fad458.webp)
 
-<p>Figure S15: <strong>Tiled terminal frames of rollouts from different policies performing <em>PutKiwiInCenterOfTable</em> in simulation (left) and on hardware (right) under nominal conditions.</strong> For single-task baselines, the policy in simulation is worse at grasping the kiwi compared to on hardware. The pretrained LBM in both simulation and real-world often performs the wrong task (interacting with the task irrelevant objects). The finetuned LBM in simulation suffers more from delays in initiating motion, and performs the wrong task more often than the real counterpart. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S15: **Tiled terminal frames of rollouts from different policies performing *PutKiwiInCenterOfTable* in simulation (left) and on hardware (right) under nominal conditions.** For single-task baselines, the policy in simulation is worse at grasping the kiwi compared to on hardware. The pretrained LBM in both simulation and real-world often performs the wrong task (interacting with the task irrelevant objects). The finetuned LBM in simulation suffers more from delays in initiating motion, and performs the wrong task more often than the real counterpart. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/26f071ba05d889e1cd6b3ba6bd3dd9d9302bd3d866459e26e340d40e2c2ce02f.webp)
 
@@ -1224,8 +1203,7 @@ Table S6: Success rates for real-world “seen" tasks. Sim and Real columns are 
 
 ![](images/90298a99c961159751fd195172532f415a8476e7efa74732f113d2f450fad458.webp)
 
-<p>Figure S15: <strong>Tiled terminal frames of rollouts from different policies performing <em>PutKiwiInCenterOfTable</em> in simulation (left) and on hardware (right) under nominal conditions.</strong> For single-task baselines, the policy in simulation is worse at grasping the kiwi compared to on hardware. The pretrained LBM in both simulation and real-world often performs the wrong task (interacting with the task irrelevant objects). The finetuned LBM in simulation suffers more from delays in initiating motion, and performs the wrong task more often than the real counterpart. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S15: **Tiled terminal frames of rollouts from different policies performing *PutKiwiInCenterOfTable* in simulation (left) and on hardware (right) under nominal conditions.** For single-task baselines, the policy in simulation is worse at grasping the kiwi compared to on hardware. The pretrained LBM in both simulation and real-world often performs the wrong task (interacting with the task irrelevant objects). The finetuned LBM in simulation suffers more from delays in initiating motion, and performs the wrong task more often than the real counterpart. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/c438f2eec476b0eb2a9e07ccaefdd5f30c9e4dae9587f9c26f18975965bdb51a.webp)
 
@@ -1235,8 +1213,7 @@ Table S6: Success rates for real-world “seen" tasks. Sim and Real columns are 
 
 ![](images/e9ed05a5ad35e3505289385c6d65adffdc367d2b2f72fb3fb12c49978dcb23ef.webp)
 
-<p>Figure S16: <strong>Tiled terminal frames of rollouts from different policies performing <em>TurnMugRightsideUp</em> in simulation (left) and on hardware (right) under nominal conditions.</strong> The real-world single-task baseline much better than the single-task in simulation due to the more generous timeout protocol for real-world eval (see Section 10 for more details). The pretrained LBM performs roughly the same in simulation and on hardware. The finetuned LBM performs much worse in simulation due to delays in initiating motion resulting in timeouts. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S16: **Tiled terminal frames of rollouts from different policies performing *TurnMugRightsideUp* in simulation (left) and on hardware (right) under nominal conditions.** The real-world single-task baseline much better than the single-task in simulation due to the more generous timeout protocol for real-world eval (see Section 10 for more details). The pretrained LBM performs roughly the same in simulation and on hardware. The finetuned LBM performs much worse in simulation due to delays in initiating motion resulting in timeouts. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 ![](images/c438f2eec476b0eb2a9e07ccaefdd5f30c9e4dae9587f9c26f18975965bdb51a.webp)
 
@@ -1246,8 +1223,7 @@ Table S6: Success rates for real-world “seen" tasks. Sim and Real columns are 
 
 ![](images/e9ed05a5ad35e3505289385c6d65adffdc367d2b2f72fb3fb12c49978dcb23ef.webp)
 
-<p>Figure S16: <strong>Tiled terminal frames of rollouts from different policies performing <em>TurnMugRightsideUp</em> in simulation (left) and on hardware (right) under nominal conditions.</strong> The real-world single-task baseline much better than the single-task in simulation due to the more generous timeout protocol for real-world eval (see Section 10 for more details). The pretrained LBM performs roughly the same in simulation and on hardware. The finetuned LBM performs much worse in simulation due to delays in initiating motion resulting in timeouts. The green outline around a rollout indicates success, while the red outline indicates failure.</p>
-</figure>
+Figure S16: **Tiled terminal frames of rollouts from different policies performing *TurnMugRightsideUp* in simulation (left) and on hardware (right) under nominal conditions.** The real-world single-task baseline much better than the single-task in simulation due to the more generous timeout protocol for real-world eval (see Section 10 for more details). The pretrained LBM performs roughly the same in simulation and on hardware. The finetuned LBM performs much worse in simulation due to delays in initiating motion resulting in timeouts. The green outline around a rollout indicates success, while the red outline indicates failure.
 
 # 11 Bayesian analysis for task completion
 
@@ -1281,22 +1257,19 @@ Our hypothesis for why filtering low-motion data from the pretraining data cause
 
 (b) Low-motion data filtered only for finetuned LBM and single-task
 
-<figcaption>Figure S19: <strong>Histogram of robot’s first time of motion</strong> (defined in Section 4.4.3) for 16 simulation “seen" tasks under nominal conditions. Red lines indicate timeout. Each row corresponds to one task. Each subplot has two columns that corresponds to finetuned and pretrained LBMs respectively. Note that all finetuning are trained without low-motion data. After filtering low-motion data from pretraining data, both pretrained and subsequently finetuned LBMs initiate motions much faster.</figcaption>
-</figure>
+Figure S19: **Histogram of robot’s first time of motion** (defined in Section 4.4.3) for 16 simulation “seen" tasks under nominal conditions. Red lines indicate timeout. Each row corresponds to one task. Each subplot has two columns that corresponds to finetuned and pretrained LBMs respectively. Note that all finetuning are trained without low-motion data. After filtering low-motion data from pretraining data, both pretrained and subsequently finetuned LBMs initiate motions much faster.
 
 ![](images/de61a96eb5c902ff55b4af0000046e5fda63bbe9200e64f80ea124cbf6f5ece9.webp)
 
 ![](images/9ecf64d0d15542b941f06b7f5f28a24706d0a5c0d5b67a82f6962aabb64a49f1.webp)
 
-<p>Figure S20: Analyzing the effect of low-motion data in the pretraining dataset. Finetuning and single-task baseline training were done using the filtered dataset. The evaluations are done under nominal conditions on simulation tasks which are seen during training.</p>
-</figure>
+Figure S20: Analyzing the effect of low-motion data in the pretraining dataset. Finetuning and single-task baseline training were done using the filtered dataset. The evaluations are done under nominal conditions on simulation tasks which are seen during training.
 
 ![](images/de61a96eb5c902ff55b4af0000046e5fda63bbe9200e64f80ea124cbf6f5ece9.webp)
 
 ![](images/9ecf64d0d15542b941f06b7f5f28a24706d0a5c0d5b67a82f6962aabb64a49f1.webp)
 
-<p>Figure S20: Analyzing the effect of low-motion data in the pretraining dataset. Finetuning and single-task baseline training were done using the filtered dataset. The evaluations are done under nominal conditions on simulation tasks which are seen during training.</p>
-</figure>
+Figure S20: Analyzing the effect of low-motion data in the pretraining dataset. Finetuning and single-task baseline training were done using the filtered dataset. The evaluations are done under nominal conditions on simulation tasks which are seen during training.
 
 # 13 Additional pretraining dataset details
 
@@ -1331,15 +1304,13 @@ As described in Section 4.4.2, we discovered that some of the datagrams in the t
 
 ![](images/3d4f94d86bc618b27e782db522d303a056e9adf198e7ae6393d220efc105af22.webp)
 
-<p>Figure S21: Comparing pretrained LBMs with and without the normalizer error on “seen" tasks in simulation. The top row is for nominal conditions and the bottom row for distribution shift. This figure adds the corrected pretrained LBM to the results in Figure 2 for easier comparison.</p>
-</figure>
+Figure S21: Comparing pretrained LBMs with and without the normalizer error on “seen" tasks in simulation. The top row is for nominal conditions and the bottom row for distribution shift. This figure adds the corrected pretrained LBM to the results in Figure 2 for easier comparison.
 
 ![](images/45b0bc4d5be2cd72c8129d8b565d7ff37766b73cc4fee6d5a88216041fcf4a5e.webp)
 
 ![](images/3d4f94d86bc618b27e782db522d303a056e9adf198e7ae6393d220efc105af22.webp)
 
-<p>Figure S21: Comparing pretrained LBMs with and without the normalizer error on “seen" tasks in simulation. The top row is for nominal conditions and the bottom row for distribution shift. This figure adds the corrected pretrained LBM to the results in Figure 2 for easier comparison.</p>
-</figure>
+Figure S21: Comparing pretrained LBMs with and without the normalizer error on “seen" tasks in simulation. The top row is for nominal conditions and the bottom row for distribution shift. This figure adds the corrected pretrained LBM to the results in Figure 2 for easier comparison.
 
 [^1]: Due to the Bayesian analysis prior assumptions, the success rate graph appears to have a mean that is greater than 0; the empirical success rate for the single-task baseline of *SetBreakfastTable* is in fact 0.
 

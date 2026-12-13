@@ -79,8 +79,7 @@ Figure 1i: A strawberry mug filled with white sesame seeds. The mug is floating 
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 1: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs. We only include photorealistic images in this figure and leave artistic content to the Appendix, since generating photorealistic images is more challenging from a technical point of view. Fig. 1 and Fig. 2 and Fig. 3 show more samples.</figcaption>
-</figure>
+Figure 1: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs. We only include photorealistic images in this figure and leave artistic content to the Appendix, since generating photorealistic images is more challenging from a technical point of view. Fig. 1 and Fig. 2 and Fig. 3 show more samples.
 
 Imagen comprises a frozen T5-XXL \[52\] encoder to map input text into a sequence of embeddings and a $64\!\times\!64$ image diffusion model, followed by two super-resolution diffusion models for generating $256\!\times\!256$ and $1024\!\times\!1024$ images (see Fig. 4). All diffusion models are conditioned on the text embedding sequence and use classifier-free guidance \[27\]. Imagen relies on new sampling techniques to allow usage of large guidance weights without sample quality degradation observed in prior work, resulting in images with higher fidelity and better image-text alignment than previously possible.
 
@@ -211,8 +210,7 @@ We evaluate Imagen on the COCO validation set using FID score, similar to \[53,
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 3: Comparison between Imagen and DALL-E 2 [54], GLIDE [41], VQ-GAN+CLIP [12] and Latent Diffusion [57] on DrawBench: User preference rates (with 95% confidence intervals) for image-text alignment and image fidelity.</figcaption>
-</figure>
+Figure 3: Comparison between Imagen and DALL-E 2 [54], GLIDE [41], VQ-GAN+CLIP [12] and Latent Diffusion [57] on DrawBench: User preference rates (with 95% confidence intervals) for image-text alignment and image fidelity.
 
 Using DrawBench, we compare Imagen with DALL-E 2 (the public version) \[54\], GLIDE \[41\], [](https://github.com/CompVis/latent-diffusion) \[57\], and [](https://github.com/EleutherAI/vqgan-clip) \[12\]. Fig. 3 shows the human evaluation results for pairwise comparison of Imagen with each of the three models. We report the percentage of time raters prefer Model A, Model B, or are indifferent for both image fidelity and image-text alignment. We aggregate the scores across all the categories and raters. We find the human raters to exceedingly prefer Imagen over all others models in both image-text alignment and image fidelity. We refer the reader to Sec. E for a more detailed category wise comparison and qualitative comparison.
 
@@ -240,8 +238,7 @@ Figure 4b: Impact of U-Net size.
 
 Figure 4c: Impact of thresholding.
 
-<figcaption>Figure 4: Summary of some of the critical findings of Imagen with pareto curves sweeping over different guidance values. See Sec. D for more details.</figcaption>
-</figure>
+Figure 4: Summary of some of the critical findings of Imagen with pareto curves sweeping over different guidance values. See Sec. D for more details.
 
 # 5 Related Work
 
@@ -489,8 +486,7 @@ Figure 1i: A strawberry splashing in the coffee in a mug under the starry sky.
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 1: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.</figcaption>
-</figure>
+Figure 1: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.
 
 ![](images/145f373dbc0d3818ef0d33aab4ecdb8ad0a525db7ebb49bd58acb948ddea1d0d.webp)
 
@@ -544,8 +540,7 @@ Figure 2i: A photo of a person with the head of a cow, wearing a tuxedo and blac
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 2: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.</figcaption>
-</figure>
+Figure 2: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.
 
 ![](images/e3d0a439b68883b69bef480a12e14683c41c5b118e0ca58c84d41f95bc0d169e.webp)
 
@@ -599,8 +594,7 @@ Figure 3i: An art gallery displaying Monet paintings. The art gallery is flooded
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 3: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.</figcaption>
-</figure>
+Figure 3: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.
 
 Figure 4: Visualization of Imagen. Imagen uses a frozen text encoder to encode the input text into text embeddings. A conditional diffusion model maps the text embedding into a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> image. Imagen further utilizes text-conditional super-resolution diffusion models to upsample the image, first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn><mo>→</mo><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">64\times64\rightarrow256\times256</annotation></semantics></math>, and then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn><mo>→</mo><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">256\times256\rightarrow1024\times1024</annotation></semantics></math>.
 
@@ -702,8 +696,7 @@ Figure 5a: Pareto curves comparing various text encoders.
 
 Figure 5b: Comparing T5-XXL and CLIP on DrawBench.
 
-<figcaption>Figure 5: Comparison between text encoders for text-to-image generation. For Fig. 5, we sweep over guidance values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1.25</mn><mo>,</mo><mn>1.5</mn><mo>,</mo><mn>1.75</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 1.25, 1.5, 1.75, 2, 3, 4, 5, 6, 7, 8, 9, 10]</annotation></semantics></math></figcaption>
-</figure>
+Figure 5: Comparison between text encoders for text-to-image generation. For Fig. 5, we sweep over guidance values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1.25</mn><mo>,</mo><mn>1.5</mn><mo>,</mo><mn>1.75</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 1.25, 1.5, 1.75, 2, 3, 4, 5, 6, 7, 8, 9, 10]</annotation></semantics></math>
 
 Figure 6: Training convergence comparison between text encoders for text-to-image generation.
 
@@ -711,8 +704,7 @@ Figure 7a: Alignment
 
 Figure 7b: Fidelity
 
-<figcaption>Figure 7: T5-XXL vs. CLIP text encoder on DrawBench) image-text alignment, and ) image fidelity.</figcaption>
-</figure>
+Figure 7: T5-XXL vs. CLIP text encoder on DrawBench) image-text alignment, and ) image fidelity.
 
 ## D.2 Classifier-free Guidance and the Alignment-Fidelity Trade-off
 
@@ -730,8 +722,7 @@ Figure 9b: Static thresholding.
 
 Figure 9c: Dynamic thresholding.
 
-<figcaption>Figure 9: Thresholding techniques on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math> samples for “A photo of an astronaut riding a horse.” Guidance weights increase from 1 to 5 as we go from top to bottom. No thresholding results in poor images with high guidance weights. Static thresholding is an improvement but still leads to oversaturated samples. Our dynamic thresholding leads to the highest quality images. See Fig. 10 for more qualitative comparison.</figcaption>
-</figure>
+Figure 9: Thresholding techniques on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math> samples for “A photo of an astronaut riding a horse.” Guidance weights increase from 1 to 5 as we go from top to bottom. No thresholding results in poor images with high guidance weights. Static thresholding is an improvement but still leads to oversaturated samples. Our dynamic thresholding leads to the highest quality images. See Fig. 10 for more qualitative comparison.
 
 ![](images/7480cb9ea98e4cb1a67f67e24e99d897bdd7aacc2f51cffe30bb3d2a1b8b67c7.webp)
 
@@ -741,8 +732,7 @@ Figure 10a: Samples using static thresholding.
 
 Figure 10b: Samples using dynamic thresholding (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>99.5</mn></mrow><annotation encoding="application/x-tex">p=99.5</annotation></semantics></math>)
 
-<figcaption>Figure 10: Static vs. dynamic thresholding on non-cherry picked <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math> samples using a guidance weight of 5 for both the base model and the super-resolution model, using the same random seed. The text prompt used for these samples is “A photo of an astronaut riding a horse.” When using high guidance weights, static thresholding often leads to oversaturated samples, while our dynamic thresholding yields more natural looking images.</figcaption>
-</figure>
+Figure 10: Static vs. dynamic thresholding on non-cherry picked <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math> samples using a guidance weight of 5 for both the base model and the super-resolution model, using the same random seed. The text prompt used for these samples is “A photo of an astronaut riding a horse.” When using high guidance weights, static thresholding often leads to oversaturated samples, while our dynamic thresholding yields more natural looking images.
 
 We observe that classifier-free guidance \[27\] is a key contributor to generating samples with strong image-text alignment, this is also consistent with the observations of \[53, 54\]. There is typically a trade-off between image fidelity and image-text alignment, as we iterate over the guidance weight. While previous work has typically used relatively small guidance weights, Imagen uses relatively large guidance weights for all three diffusion models. We found this to yield a good balance of sample quality and alignment. However, naive use of large guidance weights often produces relatively poor results. To enable the effective use of larger guidance we introduce several innovations, as described below.
 
@@ -756,8 +746,7 @@ Figure 11a: Comparison between different values of <math display="inline" xmlns=
 
 Figure 11b: Comparison between training with no noise augmentation “A” vs noise augmentation “B”
 
-<figcaption>Figure 11: CLIP vs FID-10K pareto curves showing the impact of noise augmentation on our <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn><mo>→</mo><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">64\times64 \rightarrow 256\times256</annotation></semantics></math> model. For each study, we sweep over guidance values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 3, 5, 7, 8, 10, 12, 15, 18]</annotation></semantics></math></figcaption>
-</figure>
+Figure 11: CLIP vs FID-10K pareto curves showing the impact of noise augmentation on our <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn><mo>→</mo><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">64\times64 \rightarrow 256\times256</annotation></semantics></math> model. For each study, we sweep over guidance values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>18</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 3, 5, 7, 8, 10, 12, 15, 18]</annotation></semantics></math>
 
 ![](images/e5283af7068148274abe564e18a4dda9a06c07a2ec676176d7cb85fbff589a0a.webp)
 
@@ -826,8 +815,7 @@ Figure 12l:
 </tr>
 </tbody>
 </table>
-<figcaption>Figure 12: Super-resolution variations for some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> generated images. We first generate the 64<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>64 image using “A photo of ... .”. Given generated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> images, we condition both the super-resolution models on different prompts in order to generate different upsampled variations. e.g. for oil painting we condition the super-resolution models on the prompt “An oil painting of ... .”. Through a combination of large guidance weights and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">\mathrm{aug\_level} = 0.3</annotation></semantics></math> for both super-res models we can generate different styles based on the style query through text.</figcaption>
-</figure>
+Figure 12: Super-resolution variations for some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> generated images. We first generate the 64<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>64 image using “A photo of ... .”. Given generated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> images, we condition both the super-resolution models on different prompts in order to generate different upsampled variations. e.g. for oil painting we condition the super-resolution models on the prompt “An oil painting of ... .”. Through a combination of large guidance weights and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">\mathrm{aug\_level} = 0.3</annotation></semantics></math> for both super-res models we can generate different styles based on the style query through text.
 
 ## D.3 Impact of Model Size
 
@@ -841,8 +829,7 @@ Figure 13a: Comparison between different text encoders.
 
 Figure 13b: Comparison between different model sizes.
 
-<figcaption>Figure 13: CLIP vs FID-10K pareto curves for different ablation studies for the base <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> model. For each study, we sweep over guidance values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1.25</mn><mo>,</mo><mn>1.5</mn><mo>,</mo><mn>1.75</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 1.25, 1.5, 1.75, 2, 3, 4, 5, 6, 7, 8, 9, 10]</annotation></semantics></math></figcaption>
-</figure>
+Figure 13: CLIP vs FID-10K pareto curves for different ablation studies for the base <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> model. For each study, we sweep over guidance values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1.25</mn><mo>,</mo><mn>1.5</mn><mo>,</mo><mn>1.75</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 1.25, 1.5, 1.75, 2, 3, 4, 5, 6, 7, 8, 9, 10]</annotation></semantics></math>
 
 ### D.3.2 Comparison of U-Net vs Efficient U-Net
 
@@ -858,15 +845,13 @@ Figure 15a: Alignment
 
 Figure 15b: Fidelity
 
-<figcaption>Figure 15: Imagen vs DALL-E 2 on DrawBench) image-text alignment, and ) image fidelity.</figcaption>
-</figure>
+Figure 15: Imagen vs DALL-E 2 on DrawBench) image-text alignment, and ) image fidelity.
 
 Figure 16a: Alignment
 
 Figure 16b: Fidelity
 
-<figcaption>Figure 16: Imagen vs GLIDE on DrawBench) image-text alignment, and ) image fidelity.</figcaption>
-</figure>
+Figure 16: Imagen vs GLIDE on DrawBench) image-text alignment, and ) image fidelity.
 
 ![](images/af90812ba7ec50b2560e0f6995064b5199893ab497657741dcd843b725ab34b6.webp)
 
@@ -920,15 +905,13 @@ Figure 31a: Implementation for static thresholding.
 
 Figure 31b: Implementation for dynamic thresholding.
 
-<figcaption>Figure 31: Pseudo code implementation comparing static thresholding and dynamic thresholding.</figcaption>
-</figure>
+Figure 31: Pseudo code implementation comparing static thresholding and dynamic thresholding.
 
 Figure 32a: Training using conditioning augmentation.
 
 Figure 32b: Sampling using conditioning augmentation.
 
-<figcaption>Figure 32: Pseudo-code implementation for training and sampling using conditioning augmentation. Text conditioning has not been shown for brevity.</figcaption>
-</figure>
+Figure 32: Pseudo-code implementation for training and sampling using conditioning augmentation. Text conditioning has not been shown for brevity.
 
 # F Implementation Details
 

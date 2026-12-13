@@ -339,10 +339,7 @@ Figure 4a:
 
 Figure 4b:
 
-<p><br />
-</p>
-<figcaption>Figure 4: <strong><span class="smallcaps">Code Llama</span> behavior on long sequences.</strong> <strong>(a)</strong> Perplexity on large source files (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≥</mo><annotation encoding="application/x-tex">\ge</annotation></semantics></math>50 kB) from the validation data from the code dataset. The dashed line marks the fine-tuning context length. Perplexity decreases for up to 100K tokens for all <span class="smallcaps">Code Llama</span> sizes. <strong>(b)</strong> Accuracy on a synthetic key retrieval task, with a context of 16K tokens and comparison to gpt-3.5-turbo. </figcaption>
-</figure>
+Figure 4: **<span class="smallcaps">Code Llama</span> behavior on long sequences.** **(a)** Perplexity on large source files (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≥</mo><annotation encoding="application/x-tex">\ge</annotation></semantics></math>50 kB) from the validation data from the code dataset. The dashed line marks the fine-tuning context length. Perplexity decreases for up to 100K tokens for all <span class="smallcaps">Code Llama</span> sizes. **(b)** Accuracy on a synthetic key retrieval task, with a context of 16K tokens and comparison to gpt-3.5-turbo.
 
 #### Single line completion.
 
@@ -383,8 +380,7 @@ Figure 5b:
 
 Figure 5c:
 
-<figcaption>Figure 5: (a) <strong>Training perplexity of <span class="smallcaps">Code Llama</span> models.</strong> The continued decrease at 500B tokens suggests further training would be beneficial. Results are presented without infilling for 7B and 13B models. (b) <strong>Training losses</strong> of both <span class="smallcaps">Code Llama</span> 7B versus an identical model trained from scratch (c) <strong>MBPP (coding benchmark) vs. Helpfulness</strong> according to the helpfulness reward model from <span class="smallcaps">Llama 2</span> [74].</figcaption>
-</figure>
+Figure 5: (a) **Training perplexity of <span class="smallcaps">Code Llama</span> models.** The continued decrease at 500B tokens suggests further training would be beneficial. Results are presented without infilling for 7B and 13B models. (b) **Training losses** of both <span class="smallcaps">Code Llama</span> 7B versus an identical model trained from scratch (c) **MBPP (coding benchmark) vs. Helpfulness** according to the helpfulness reward model from <span class="smallcaps">Llama 2</span> [74].
 
 <span class="smallcaps">Code Llama</span> is based on the <span class="smallcaps">Llama 2</span> models, which are trained on 2T tokens of text, including only 80B tokens of code. We tune these models on 500B extra tokens, consisting mostly of code (85%). Figure 5a shows the training curves of <span class="smallcaps">Code Llama</span>.
 
@@ -425,18 +421,13 @@ We study the effect of the sampling temperature on the pass@k performance. Speci
 
 ![](images/908c5ee09aee6c00a8b4f464dc5f51c6bc020ce7c8e3686a941d2492e2d4ecf8.webp)
 
-<p><br />
-</p>
 ![](images/ccedb63ac131308f5818f2d1ec1576027bb46b3676ec06a3d976144203ab1554.webp)
 
 ![](images/4ded38409108baa8e0ac75c20bcbd5548a464079bc74839f4aaa3340f3af00c7.webp)
 
 ![](images/01c6388e78e0b09184662dfb8b521d9211e86678216e8aca14dafb0f5e734cf3.webp)
 
-<p><br />
-</p>
-<figcaption>Figure 6: <strong><span class="smallcaps">Code Llama</span> scores different temperature values.</strong> Results are presented for 7B, 13B, and 34B models on HumanEval and MBPP benchmarks. We report Pass@1, Pass@10, and Pass@100 for different temperature values. We use nucleus sampling with p=0.95.</figcaption>
-</figure>
+Figure 6: **<span class="smallcaps">Code Llama</span> scores different temperature values.** Results are presented for 7B, 13B, and 34B models on HumanEval and MBPP benchmarks. We report Pass@1, Pass@10, and Pass@100 for different temperature values. We use nucleus sampling with p=0.95.
 
 # 4 Responsible AI and safety
 
@@ -890,10 +881,7 @@ Figure 9a:
 
 Figure 9b:
 
-<p><br />
-</p>
-<figcaption>Figure 9: <strong>Effect of RoPE base period scaling and breakdown of LCC-balanced code completion.</strong> <strong>(a)</strong> Attention expectations over relative distances between key and value embeddings for different frequency regimes, using the bound derived in [70] for embedding dimensionality 1024. <strong>(b)</strong> Difference in BLEU scores for single line code completion of long context models compared to their respective base models before fine-tuning. Source files consist of Python, Java, and C# code; scores are grouped by file length. LCFT models are prompted with the entire contents of the file, whereas base models are presented with the last 4K tokens only. </figcaption>
-</figure>
+Figure 9: **Effect of RoPE base period scaling and breakdown of LCC-balanced code completion.** **(a)** Attention expectations over relative distances between key and value embeddings for different frequency regimes, using the bound derived in [70] for embedding dimensionality 1024. **(b)** Difference in BLEU scores for single line code completion of long context models compared to their respective base models before fine-tuning. Source files consist of Python, Java, and C# code; scores are grouped by file length. LCFT models are prompted with the entire contents of the file, whereas base models are presented with the last 4K tokens only.
 
 For illustrating the effect of increasing the base period of rotary position embeddings, we plot expectations for attention scores when varying the distance between key and query vectors in Figure 9. Compared to the default base period of 10,000, $\theta=1,000,000$ reduces the decay in attention scores, which helps far-away tokens contribute to the current prediction. Notably, this change in rotation frequencies can be applied to pretrained models, with loss curves stabilizing within a few gradient steps at a low learning rate. While the uniform frequency scaling proposed by \[16\] is motivated by maintaining the overall range of rotations when increasing the context from the sequence length used for pretraining, our modification explicitly addresses the problem of performing attention over long distances.
 

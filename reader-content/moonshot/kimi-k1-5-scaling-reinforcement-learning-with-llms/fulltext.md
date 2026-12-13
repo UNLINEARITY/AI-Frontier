@@ -199,8 +199,7 @@ Figure 3a: System overview
 
 Figure 3b: Partial Rollout
 
-<figcaption>Figure 3: Large Scale Reinforcement Learning Training System for LLM</figcaption>
-</figure>
+Figure 3: Large Scale Reinforcement Learning Training System for LLM
 
 ### 2.6.1 Large Scale Reinforcement Learning Training System for LLM
 

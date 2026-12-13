@@ -121,7 +121,7 @@ r0.47
 
 $\pi_\theta$, $\pi^{\text{int}}$, $D_\pi$, $D_\text{int}$, bonus $b > 0$ <span style="color: NavyBlue">`// Training decoupled critics`</span> Train $Q_{\text{TD}}$ on $D_\pi$ via $\mathcal{L}_{\text{TD}}$ Train $Q_{\text{Opt}}$ on $D_\pi$ via $\mathcal{L}_{\text{Opt}}$ <span style="color: NavyBlue">`// Policy improvement`</span> Update $\pi_\theta$ on $D_\pi$ and $D_\text{int}$ via $\mathcal{L}_{\theta}$ // <span style="color: NavyBlue">`rollout`</span> $\pi_\theta$ $r^\text{bonus}_{t-1} = b$ append $(s_{t-1}, a^{\text{int}}_{t-1})$ to $D_\text{int}$ $r^\text{bonus}_{t-1} = 0$ add $(s_{t-1}, a_{t-1}, r^{\text{task}}_{t-1}, r^\text{bonus}_{t-1}, s_t)$ to $D_\pi$
 
-Practically, we learn a policy $\pi_\theta$, task critic $Q_\text{TD}$, and optimistic critic $Q_\text{Opt}$ using an online off-policy actor–critic algorithm \[27, 32\], though in principle it may improve any RL method. In Algorithm 1, $\pi_\theta$ is rolled out to interact with the environment, while a human or an approximate model supervisor intervenes with corrective actions. $D_\pi$ stores transitions $(s_t, a_t, r^{\text{task}}_t, s_{t+1})$ and bonus reward $r^\text{bonus}_t=b*\mathbbold{1}(\text{intervene})$, while $D_{\text{int}}$ stores intervention state-action pairs $(s_t, a_t)$. Optionally, we can initialize $D_\pi$ and $D_\text{int}$ with a few offline demonstrations to warm-start training \[32\]. The backup critic $Q_\text{TD}$ is updated on $D_\pi$ by minimizing the standard Bellman regression loss, $\mathcal{L}_\text{TD} =
+Practically, we learn a policy $\pi_\theta$, task critic $Q_\text{TD}$, and optimistic critic $Q_\text{Opt}$ using an online off-policy actor–critic algorithm \[27, 32\], though in principle it may improve any RL method. In Algorithm 1, $\pi_\theta$ is rolled out to interact with the environment, while a human or an approximate model supervisor intervenes with corrective actions. $D_\pi$ stores transitions $(s_t, a_t, r^{\text{task}}_t, s_{t+1})$ and bonus reward $r^\text{bonus}_t=b*\mathbbold{1}(\text{intervene})$, while $D_{\text{int}}$ stores intervention state-action pairs $(s_t, a_t)$. Optionally, we can initialize $D_\pi$ and $D_\text{int}$ with a few offline demonstrations to warm-start training \[32\]. The backup critic $Q_\text{TD}$ is updated on $D_\pi$ by minimizing the standard Bellman regression loss, $$\mathcal{L}_\text{TD} =
 \mathop{\mathbb{E}}_{(s,a,r^{\text{task}}_t,s')\sim D_\pi}
 \left[
 Q_{\text{TD}}(s,a)
@@ -131,7 +131,7 @@ r^{\text{task}}_t+\gamma
 \mathop{\mathbb{E}}_{a'\sim\pi_\theta(\cdot|s')}
 Q_{\text{TD}}(s',a')
 \right)
-\right]^2$. For the optimistic critic $Q_\text{Opt}$, we add the optimistic reward $r^\text{bonus}$ but use TD targets from $Q_\text{TD}$, while the actor $\pi_\theta$ objective combines (i) RL policy improvement using $Q_\text{Opt}$ and (ii) maximum likelihood on $D_{\text{int}}$: $$\mathcal{L}_\text{Opt} =
+\right]^2$$. For the optimistic critic $Q_\text{Opt}$, we add the optimistic reward $r^\text{bonus}$ but use TD targets from $Q_\text{TD}$, while the actor $\pi_\theta$ objective combines (i) RL policy improvement using $Q_\text{Opt}$ and (ii) maximum likelihood on $D_{\text{int}}$: $$\mathcal{L}_\text{Opt} =
 \mathop{\mathbb{E}}_{(s,a,r^{\text{task}}_t,r^\text{bonus},s')\sim D_\pi}
 \left[
 Q_{\text{Opt}}(s,a)
@@ -231,8 +231,7 @@ Figure 9b:
 
 Figure 9c:
 
-<figcaption>Figure 9: <strong>Bimanual VLA Fine-Tuning.</strong> (a) Task setups: bag assembly and coffee pouring. (b) Success rates of the base VLA, BC+RL, and <code>Q-OIL</code>. Bag assembly reports bottle pickup and full task completion over 30 evaluation episodes; coffee pouring reports handover and full task completion over 10 episodes. (c) Fraction of training steps under human intervention. </figcaption>
-</figure>
+Figure 9: **Bimanual VLA Fine-Tuning.** (a) Task setups: bag assembly and coffee pouring. (b) Success rates of the base VLA, BC+RL, and `Q-OIL`. Bag assembly reports bottle pickup and full task completion over 30 evaluation episodes; coffee pouring reports handover and full task completion over 10 episodes. (c) Fraction of training steps under human intervention.
 
 We evaluate whether `Q-OIL` can improve a pretrained VLA on two challenging bimanual tasks: bag assembly and coffee pouring (Figure 9). We compare residual `Q-OIL` against the base VLA and the best-performing baseline BC+RL, using EXPO-FT \[44\] for residual policy learning. On both tasks, `Q-OIL` and BC+RL improve substantially over the base VLA on the first subtask, i.e., picking up the bottle or handing over the test tube. However, `Q-OIL` completes the full task far more often ($50\%$ versus $0\%$ on bag assembly and $70\%$ versus $30\%$ on coffee pouring) while requiring fewer human interventions. We hypothesize that `Q-OIL` guides local exploration to correct the most challenging subtask, i.e., stretching the side pocket to insert the bottle or pouring the beans into the beaker, leading to higher success rates with a comparable training interaction budget.
 
@@ -356,8 +355,7 @@ Figure 12a: No Decoupling
 
 Figure 12b: Decoupled Critics
 
-<figcaption>Figure 12: Visualizing the Q-value heatmaps during training across the decoupled and non-decoupled versions of <code>Q-OIL</code>. Using a single critic overestimates the value because of the bonus leakage, while decoupling stabilizes Q-learning, enabling efficient learning from interventions.</figcaption>
-</figure>
+Figure 12: Visualizing the Q-value heatmaps during training across the decoupled and non-decoupled versions of `Q-OIL`. Using a single critic overestimates the value because of the bonus leakage, while decoupling stabilizes Q-learning, enabling efficient learning from interventions.
 
 In Figure 12, we present a toy example to visualize this behavior. The task is to navigate from a fixed start point to a fixed goal in a discrete $20\times20$ grid. We use a simple Q-learning algorithm to learn a policy, with a noisy expert in the loop providing interventions. As training progresses and human interventions occur in Figure 12a, the bonus propagates to all visited states in the grid, leading to value overestimation. The policy extracted from this overestimated value function fails to make progress toward the goal and gets stuck, as shown in Figure 11. With decoupling, the Q-value heatmaps are more stable and better shaped, exhibiting a clear gradient toward the goal. This enables the extraction of an efficient policy that completes the task.
 

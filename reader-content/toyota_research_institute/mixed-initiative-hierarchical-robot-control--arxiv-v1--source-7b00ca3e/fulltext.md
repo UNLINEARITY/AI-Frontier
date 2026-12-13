@@ -81,14 +81,11 @@ Figure 2: **Hybrid trajectory segmentation and annotation.** Illustration on a b
 
 Figure 3a: System 2: one VLM with three modes, all formulated as visual QA problems.
 
-<p><br />
-</p>
 ![](images/d85d1f52c194c1f09ec530545555ec12bda4d3f946dc0d58ca3f408cf8725677.webp)
 
 Figure 3b: System 1: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> (left) adapted to predict progress (right).
 
-<figcaption>Figure 3: <strong>Model architectures of <span class="smallcaps">Mira</span>.</strong> (a) System 2 uses a single VLM shared across Plan, Execution, and Summary Modes. Each mode follows a unified visual question-answering format with a mode-specific system prompt, image or video observations, and a textual query, producing structured reasoning outputs. (b) System 1 extends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> with subgoal-conditioned inputs, including an anchor image and execution metadata. Its flow-matching action expert jointly predicts robot actions and subgoal progress, enabling progress-aware handoffs to System 2.</figcaption>
-</figure>
+Figure 3: **Model architectures of <span class="smallcaps">Mira</span>.** (a) System 2 uses a single VLM shared across Plan, Execution, and Summary Modes. Each mode follows a unified visual question-answering format with a mode-specific system prompt, image or video observations, and a textual query, producing structured reasoning outputs. (b) System 1 extends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> with subgoal-conditioned inputs, including an anchor image and execution metadata. Its flow-matching action expert jointly predicts robot actions and subgoal progress, enabling progress-aware handoffs to System 2.
 
 We introduce <span class="smallcaps">Mira</span>, a hierarchical robot policy that coordinates high-level reasoning, low-level control, and experience reuse through two interacting systems. Given a task goal $g$, the robot receives multi-view observations $o_t$ and proprioceptive state $s_t$, and predicts actions $a_t$. As illustrated in Fig. 1, <span class="smallcaps">Mira</span> consists of a deliberative System 2 that maintains a hierarchical task plan and a reactive System 1 that executes fine-grained subgoals. Unlike conventional VLM-driven hierarchies, <span class="smallcaps">Mira</span> allows System 1 to initiate reasoning based on its own execution progress, rather than relying solely on high-level decisions or fixed intervention intervals.
 

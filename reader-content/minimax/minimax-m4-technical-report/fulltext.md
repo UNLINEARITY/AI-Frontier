@@ -16,12 +16,10 @@ MiniMax<sup>1</sup>
 
 Figure 1: **Overview of MiniMax-M4 agentic performance and serving efficiency.** **(a)** M4 sets a new open-weight state of the art across six core agentic benchmarks, closely approaching frontier proprietary models and surpassing them in certain domains. **(b)** Our architecture enables the 2.7T M4 on Huawei Ascend 950DT to match smaller peer models on NVIDIA’s flagship GPUs. With 0.50<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> GB300’s HBM capacity/bandwidth and 0.13<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> its FP4 peak computation (inset), M4 reaches 1,589 tps/chip at 100 tps/user, matching GB300 peers and beating all GB200 baselines[<sup>1</sup>](#fn1).
 
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>NVIDIA GB200/GB300 data are sourced from <a href="https://inferencex.semianalysis.com">SemiAnalysis InferenceX</a>.↩︎</p></li>
+<li id="fn1">NVIDIA GB200/GB300 data are sourced from <a href="https://inferencex.semianalysis.com">SemiAnalysis InferenceX</a>.↩︎</li>
 </ol>
-</section>
 
 # 1 Introduction
 

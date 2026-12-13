@@ -178,8 +178,7 @@ Figure 4c: Data mixture of Phase 3.
 
 Figure 4d: Data mixture of Phase 4.
 
-<figcaption>Figure 4: Data mixtures for each phase of Nemotron-H pre-training.</figcaption>
-</figure>
+Figure 4: Data mixtures for each phase of Nemotron-H pre-training.
 
 ### 2.2.3 Data Mixture and Ordering
 

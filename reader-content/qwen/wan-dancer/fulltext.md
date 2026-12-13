@@ -262,8 +262,7 @@ Figure 5a: Comparison with X-Dancer [3]. Our approach yields markedly sharper r
 
 Figure 5b: Comparison with MusicInfuser [9]. Unlike MusicInfuser, which is limited to short temporal windows, our framework generates minute-long dance videos with sustained coherence. It also delivers higher spatial resolution, with sharper facial and hand details where baselines often blur, and achieves stronger semantic alignment, ensuring motions strictly follow the text prompts while staying rhythmically synchronized with the audio.
 
-<figcaption>Figure 5: Comparison with X-Dancer [3] and MusicInfuser [9].</figcaption>
-</figure>
+Figure 5: Comparison with X-Dancer [3] and MusicInfuser [9].
 
 We conducted a comprehensive qualitative evaluation comparing our framework against two SOTA baselines: X-Dancer \[3\] and MusicInfuser \[9\].
 
@@ -281,8 +280,7 @@ Figure 6a: Long-Duration Comparison. The top row displays a naive baseline with 
 
 Figure 6b: Ablation on Optical Flow Loss Weight: The top row displays results from a model without optical flow loss weight, leading to motion blur and detail loss during rapid movements. In contrast, the bottom row from our model with optical flow loss shows sharper textures and better structure, particularly in dynamic areas like the hands, minimizing smearing artifacts and enhancing clarity.
 
-<figcaption>Figure 6: Comparisons for long-duration comparison and optical flow loss weight.</figcaption>
-</figure>
+Figure 6: Comparisons for long-duration comparison and optical flow loss weight.
 
 To rigorously evaluate the efficacy of our proposed architecture, we conducted a comprehensive ablation study isolating the contributions of four critical components: long-term temporal coherence mechanisms, optical flow loss weighting, dynamic frame rate injection, and motion speed stratification.
 
@@ -312,8 +310,7 @@ Figure 7a: Dynamic Frame Rate Adaptation: The rows show generation results at 15
 
 Figure 7b: The rows illustrate generation results at slow, medium, and high motion speeds. The slow setting misaligns with the musical tempo, while the high-speed setting creates visual artifacts due to complexity. The medium speed strikes an optimal balance.
 
-<figcaption>Figure 7: Comparisons for dynamic frame rate adaptation and motion speed.</figcaption>
-</figure>
+Figure 7: Comparisons for dynamic frame rate adaptation and motion speed.
 
 ### 4.3.4 Diversity.
 
@@ -331,8 +328,7 @@ Figure 8b: The same music with different reference images. The top and bottom vi
 
 Figure 8c: The same music and reference image are used, but different seeds generate videos in the top and bottom rows.
 
-<figcaption>Figure 8: We assess the generative diversity of our method through controlled experiments by varying the reference image, music input, and random seed..</figcaption>
-</figure>
+Figure 8: We assess the generative diversity of our method through controlled experiments by varying the reference image, music input, and random seed..
 
 # 5 Conclusion
 

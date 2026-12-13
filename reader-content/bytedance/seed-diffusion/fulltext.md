@@ -126,8 +126,7 @@ Figure 2a: The changes of speedup ratio estimated by sampling with a certain blo
 
 Figure 2b: The relative forward time(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>=</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><annotation encoding="application/x-tex">\frac{T(B=b)}{T(B=1)}</annotation></semantics></math>) changes over the different block size(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>)
 
-<figcaption>Figure 2: On-policy Training Dynamics <span class="math inline">$\And$</span> Block-wise Inference Time</figcaption>
-</figure>
+Figure 2: On-policy Training Dynamics <span class="math inline">$\And$</span> Block-wise Inference Time
 
 ## 3.4 Inference and Infrastructure
 

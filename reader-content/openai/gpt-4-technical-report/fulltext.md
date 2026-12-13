@@ -255,8 +255,7 @@ Our rule-based reward models (RBRMs) are a set of zero-shot GPT-4 classifiers. T
 
 ![](images/b82f0bd76b1d1fede858359da74301ca8dc7e29f24c0895b1313bccabafbb423.webp)
 
-<figcaption>Figure 9: Rate of incorrect behavior on sensitive and disallowed prompts. Lower values are better. GPT-4 RLHF has much lower incorrect behavior rate compared to prior models. </figcaption>
-</figure>
+Figure 9: Rate of incorrect behavior on sensitive and disallowed prompts. Lower values are better. GPT-4 RLHF has much lower incorrect behavior rate compared to prior models.
 
 Overall, our model-level interventions increase the difficulty of eliciting bad behavior but doing so is still possible. For example, there still exist “jailbreaks” (e.g., adversarial system messages, see Figure 10 in the System Card for more details) to generate content which violate our usage guidelines. So long as these limitations exist, it’s important to complement them with deployment-time safety techniques like monitoring for abuse as well as a pipeline for fast iterative model improvement.
 

@@ -12,7 +12,8 @@ arxiv_main_tex: main.tex
 
 Hao Yu<sup>\*</sup>, Kang Liu<sup>\*</sup>, Linnan Zhao<sup>\*</sup>, Jiabo Zhan<sup>\*</sup>, Chong Sun<sup>$\dagger$</sup>, Chen Li<sup>$\ddagger$</sup>, Jing LYU
 
-\
+![](images/71f99d583ff39a96.webp)
+
 Figure 1: **WeVisDoc-4B leads the compared end-to-end parsers across all four reported settings.** Bars show scores on OmniDocBench v1.6 and the three PureDocBench robustness tracks; WeVisDoc-2B delivers top-tier end-to-end performance at half the parameter count.
 
 # 1 Introduction
@@ -215,6 +216,20 @@ Content retention and local legibility determine admission; expert disagreement 
 
 ![](images/6ea12f775de591c73f03e5c0001467c30b7e867e288ab77e0fc1d8c55cd4e3b0.webp)
 
+(a) Paper tone, texture, and signal noise
+
+![](images/d3866c6613c21245439d81283e933c057649e5774d9d79c771c260b7c4b6fb43.webp)
+
+(b) Scan bands and partial signal dropout
+
+![](images/e1b86e5ed1bb19bf97ef4de00701c8fbd5e8e394446e1d699fe884c4b6d8ccf1.webp)
+
+(c) Perspective and handheld capture
+
+![](images/db1eb373143693ccd27fea8de5b5426603a0299f43dbe3fc2a379ab8a7cbf978.webp)
+
+(d) Curvature and uneven illumination
+
 Figure 4: Representative appearance transformations. Each cell shows the source page on the left and the transformed view on the right: (a–b) paper, copying, and transmission effects, and (c–d) physical acquisition effects.
 
 Stage I combines the clean-data sampler $q_{\mathrm{clean}}$ from Section 3.2.1 with validated appearance variants. The degraded stream samples a clean record and a transformation that preserves its target. The desired degraded-token share is selected by internal validation; Equation 5 converts the clean and degraded shares into record-selection probabilities, defining $q_1$. Duplicate-group caps limit repeated views, and actual token exposure is monitored separately from record draws.
@@ -295,6 +310,12 @@ Representative failures turn group priorities into data requests, such as Chines
 
 ![](images/ebef59dabf59982fe755120728cb05d4967586875653ed196bae82e456e67bd4.webp)
 
+(a) Handwriting and notes
+
+![](images/93e1466fd71afb8c606803aee0af80f410965de0dfe940b0a27cd39d388f3d71.webp)
+
+(b) Colorful textbooks
+
 Figure 6: Representative groups obtained by global unsupervised clustering. Handwritten pages share ruled-paper texture, stroke organization, and free-form annotation patterns, whereas colorful textbooks are grouped by section frames, worked examples, exercise blocks, diagrams, and illustrated explanations.
 
 ### 3.3.3 Residual-Driven Targeted Data Synthesis
@@ -315,6 +336,20 @@ Synthetic records retain source information and program identifiers, with family
 
 ![](images/19f616eedb0fa3a817fd9054c0e3831cf425ec83326a7935590277f33a713241.webp)
 
+(a) Formula-intensive pages
+
+![](images/0620a020b2b9d6ed7ea9b7b5c9ef50c14db7120bf6159eee4ca48df0822d4b5f.webp)
+
+(b) Table-intensive pages
+
+![](images/efdaffe4aa6f7c9cb7f6a612e188c916acbd493dac399df5ca5df15b03c64152.webp)
+
+(c) Dense examination layouts
+
+![](images/532b2cec800d26a138825f84d73d3ff7877e7fb7131342e8979bfe8b9b8aa798.webp)
+
+(d) Dense newspaper layouts
+
 Figure 7: Representative targeted constructions for diagnosed low-coverage capabilities: (a) formula-rich composition, (b) table-rich composition, (c) multi-region examination structure, and (d) dense newspaper structure.
 
 ### 3.3.4 Training Rebalancing after Targeted Data Addition
@@ -332,7 +367,7 @@ The proposed training token share combines the updated pool composition with the
 \end{equation}$$ Here $\widetilde v_k$ is the unconstrained token-share proposal. The nonnegative coefficients $\alpha_{\mathrm{nat}}$ and $\beta_{\mathrm{alloc}}$ weight the natural token share ($\mathrm{nat}$) and residual-driven allocation ($\mathrm{alloc}$), respectively. To prevent extreme changes, we choose the closest distribution satisfying relative exposure bounds: $$\begin{equation}
 \begin{aligned}
   \boldsymbol v^{\star}
-  &=\underset{\boldsymbol v}{\arg\min}\,
+  &=\underset{\boldsymbol v}{\operatorname{arg\,min}}\,
     \sum_{k\in\mathcal K_+}v_k\log\frac{v_k}{\widetilde v_k},\\
   &\text{subject to }\quad \sum_{k\in\mathcal K_+}v_k=1,\qquad
     \vartheta_{\min}p_k^{\mathrm{tok}}\leq v_k\leq
@@ -707,19 +742,32 @@ Yufeng Zhong, Lei Chen, Xuanle Zhao, Wenkang Han, Liming Zheng, Jing Huang, Deya
 
 The following fixed system prompt is used for document-parsing training and inference across all controlled variants.
 
-enhanced, breakable, listing only, colback=WeChatGreen!3, colframe=WeChatGreen!45, boxrule=0.5pt, arc=1.5mm, left=2.5mm, right=2.5mm, top=2.2mm, bottom=2.2mm, before skip=5pt, after skip=0pt, listing options= basicstyle=, breaklines=true, breakatwhitespace=true, columns=fullflexible, keepspaces=true, showstringspaces=false, aboveskip=0pt, belowskip=0pt You are an AI assistant specialized in converting PDF images to Markdown format. Please follow these instructions for the conversion:
+```text
+You are an AI assistant specialized in converting PDF images to Markdown format. Please follow these instructions for the conversion:
 
-1\. Text Processing: - Accurately recognize all text content in the PDF image without guessing or inferring. - Convert the recognized text into Markdown format. - Maintain the original document structure, including headings, paragraphs, lists, etc.
+1. Text Processing:
+- Accurately recognize all text content in the PDF image without guessing or inferring.
+- Convert the recognized text into Markdown format.
+- Maintain the original document structure, including headings, paragraphs, lists, etc.
 
-2\. Mathematical Formula Processing: - Convert all mathematical formulas to LaTeX format. - Enclose inline formulas with $$. For example: This is an inline formula $E = mc^2$ - Enclose block formulas with $$$$. For example: $$\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+2. Mathematical Formula Processing:
+- Convert all mathematical formulas to LaTeX format.
+- Enclose inline formulas with \( \). For example: This is an inline formula \( E = mc^2 \)
+- Enclose block formulas with \[ \]. For example: \[ \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
 
-3\. Table Processing: - Convert tables to HTML format. - Wrap the entire table with \<table\> and \</table\>.
+3. Table Processing:
+- Convert tables to HTML format.
+- Wrap the entire table with <table> and </table>.
 
-4\. Figure Handling: - Ignore figure content in the PDF image. Do not attempt to describe or convert images.
+4. Figure Handling:
+- Ignore figure content in the PDF image. Do not attempt to describe or convert images.
 
-5\. Output Format: - Ensure the output Markdown document has a clear structure with appropriate line breaks between elements. - For complex layouts, try to maintain the original document’s structure and format as closely as possible.
+5. Output Format:
+- Ensure the output Markdown document has a clear structure with appropriate line breaks between elements.
+- For complex layouts, try to maintain the original document's structure and format as closely as possible.
 
-Please strictly follow these guidelines to ensure accuracy and consistency in the conversion. Your task is to accurately convert the content of the PDF image into Markdown format without adding any extra explanations or comments.
+Please strictly follow these guidelines to ensure accuracy and consistency. Your task is to accurately convert the content of the PDF image into Markdown format without adding any extra explanations or comments.
+```
 
 # B Qualitative Case Studies
 
@@ -729,13 +777,19 @@ For qualitative analysis, pages are ranked within each benchmark split by the St
 
 Figures 9, 10, 11, and 12 present the twelve stage-wise examples. Across these cases, Stage II corrects several failure modes: omitted tabular regions, column-major reading order, unpaired field–value labels, omitted diagram and peripheral content, page-wide or local overuse of table markup, loss of mathematical serialization, and cross-document hallucination. Residual numeric and character-level transcription errors remain in the Real Degraded examples, showing that stronger structural recovery does not eliminate recognition errors under physical acquisition conditions. These observations are consistent with the larger aggregate gains on the degraded PureDocBench tracks in Table 4.
 
-\[BoldFont=FandolHei-Bold.otf\]
+![](images/1db5948c7b8cc1ef.webp)
 
 Figure 9: **OmniDocBench v1.6.** Stage I omits the Sudoku grid in (a), drops a semantic hierarchy in (b), and misses peripheral title and footer text in (c); Stage II restores the corresponding structure and coverage.
 
+![](images/98ed1f682b448f79.webp)
+
 Figure 10: **PureDocBench Clean.** Stage I collapses page hierarchy in (a), reads a 3-column pickup grid in column-major order in (b), and omits both carotid hemodynamics tables in (c). Stage II restores the document hierarchy, intended reading order, and measurement grids.
 
+![](images/c6e37fd6473bedab.webp)
+
 Figure 11: **PureDocBench Digital Degraded.** Stage I loses display-math serialization in (a), extends a table across non-tabular notes in (b), and splits metadata labels from their values in (c). Stage II restores formula serialization and table boundaries and re-pairs the firmware fields.
+
+![](images/b3b15487ca14e06f.webp)
 
 Figure 12: **PureDocBench Real Degraded.** Stage I diverges into unrelated Chinese disclosure text and repeated mathematics in (a), loses formula serialization in (b), and overtabularizes a clinical form in (c). Stage II restores page-consistent newspaper content, mathematical serialization, and linear section structure, while localized recognition errors remain under physical acquisition conditions.
 

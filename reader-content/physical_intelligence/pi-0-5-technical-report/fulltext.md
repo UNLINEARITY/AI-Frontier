@@ -145,8 +145,7 @@ Figure 7a: **Example rollouts.** We visualize an exemplary <math display="inline
 
 Figure 7b: **Quantitative evaluation.** We show the task progress per task and environment averaged over 10 trials. We find that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math>’s performance in the mock evaluation setups is representative of its performance in real homes.
 
-<figcaption>Figure 7: <strong>Evaluation in real homes.</strong> We evaluated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> in three kitchens and three bedrooms in real homes that were not seen during training. We evaluate the tasks ‘items in drawer’, ‘laundry basket’, and ‘dishes in sink,’ and find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> to be successful at these tasks in these completely new, real homes.</figcaption>
-</figure>
+Figure 7: **Evaluation in real homes.** We evaluated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> in three kitchens and three bedrooms in real homes that were not seen during training. We evaluate the tasks ‘items in drawer’, ‘laundry basket’, and ‘dishes in sink,’ and find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0.5</mn></msub><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math> to be successful at these tasks in these completely new, real homes.
 
 To answer Question **(1)**, we evaluated $\pi_{0.5}$ in three real homes that were not present in the training set, using both types of robots. In each of the homes, the robots were instructed to perform a bedroom and kitchen cleaning task. The evaluation rubrics for each task are provided in Appendix A.2 and roughly correspond to the percentage of steps in each task that were completed successfully (e.g., placing half the dishes in the sink corresponds to around 50%). The results in Figure 7 show that $\pi_{0.5}$ was able to consistently succeed on a variety of tasks in each home (we note that, additionally, the model is capable of performing many more tasks than used in our quantitative evaluation). Many of the tasks involve multiple stages (e.g., moving multiple objects) lasting about 2 to 5 minutes. For these trials, the model is provided with a simple high-level command (e.g., “place the dishes in the sink”), and the high-level inference process autonomously determines appropriate steps (e.g., “pick up the cup”). This level of in-the-wild generalization goes significantly beyond the results demonstrated with prior vision-language-action models, both in terms of the degree of novelty that the model must handle, and the task duration and complexity.
 
@@ -516,8 +515,7 @@ Figure 14b: In-distribution objects, dishes in sink
 
 Figure 14c: Out-of-distribution objects, items in drawer
 
-<figcaption>Figure 14: Example initial states of different language following experiments.</figcaption>
-</figure>
+Figure 14: Example initial states of different language following experiments.
 
 ![](images/7198924319f4d6eb7d1f1e6943c144bcc2d5bd1ff7dd1f02b53ab8b24a85c994.webp)
 

@@ -466,8 +466,7 @@ Figure 12c: Different Architecture
 
 Figure 12d:
 
-<figcaption>Figure 12: Training loss curve of different ablations.</figcaption>
-</figure>
+Figure 12: Training loss curve of different ablations.
 
 | Timestep | 100 | 300 | 500 | 700 | 900 |
 |:--:|:--:|:--:|:--:|:--:|:--:|

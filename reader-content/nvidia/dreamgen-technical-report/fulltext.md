@@ -65,8 +65,7 @@ Figure 3a: Inverse Dynamics Model (IDM) [23]
 
 Figure 3b: LAPA [13]
 
-<figcaption>Figure 3: <strong>Extracting Pseudo Actions.</strong> (a) shows the architecture of our IDM model and (b) shows the architecture of our latent action model.</figcaption>
-</figure>
+Figure 3: **Extracting Pseudo Actions.** (a) shows the architecture of our IDM model and (b) shows the architecture of our latent action model.
 
 Figure 3 shows the (a) architecture we use to train the IDM model and the (b) architecture that we use to train the latent action model (LAPA), both used to extract pseudo action labels for the generated videos.
 

@@ -2206,7 +2206,7 @@ Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chun yue L
 
 Tianrui Guan, Fuxiao Liu, Xiyang Wu, Ruiqi Xian, Zongxia Li, Xiaoyu Liu, Xijun Wang, Lichang Chen, Furong Huang, Yaser Yacoob, Dinesh Manocha, and Tianyi Zhou. Hallusionbench: An advanced diagnostic suite for entangled language hallucination & visual illusion in large vision-language models, 2023.
 
-HMMT. Hmmt 2025. <a href=" https://www.hmmt.org" class="uri"> https://www.hmmt.org</a>, 2025.
+HMMT. Hmmt 2025. <https://www.hmmt.org>, 2025.
 
 Wenbin Wang, Liang Ding, Minyan Zeng, Xiabin Zhou, Li Shen, Yong Luo, and Dacheng Tao. Divide, conquer and combine: A training-free framework for high-resolution image perception in multimodal large language models. , 2024.
 
@@ -2530,10 +2530,12 @@ You are an AI assistant specialized in converting PDF images to Markdown format.
 
 1\. Text Processing: - Accurately recognize all text content in the PDF image without guessing or inferring. - Convert the recognized text into Markdown format. - Maintain the original document structure, including headings, paragraphs, lists, etc.
 
-    2. Mathematical Formula Processing:
-    - Convert all mathematical formulas to LaTeX format.
-    - Enclose inline formulas with \( \). For example: This is an inline formula \( E = mc^2 \)
-    - Enclose block formulas with \[ \]. For example: \[ \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
+```text
+2. Mathematical Formula Processing:
+- Convert all mathematical formulas to LaTeX format.
+- Enclose inline formulas with \( \). For example: This is an inline formula \( E = mc^2 \)
+- Enclose block formulas with \[ \]. For example: \[ \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
+```
 
 3\. Table Processing: - Convert tables to HTML format. - Wrap the entire table with \<table\> and \</table\>.
 
@@ -2605,11 +2607,11 @@ Locate {object_name} in this image. Output the point coordinates in JSON format.
 
 For example:
 
-\[
-
-{"point_2d": \[x, y\], "label": "point_1"}
-
-\]
+```
+[
+    {"point_2d": [x, y], "label": "point_1"}
+]
+```
 
 \<image\>
 
@@ -2617,11 +2619,11 @@ For example:
 
 For example:
 
-\[
-
-{"point_2d": \[x, y\], "label": "point_1"}
-
-\]
+```
+[
+    {"point_2d": [x, y], "label": "point_1"}
+]
+```
 
 ## B.7 Multi-Image
 

@@ -291,8 +291,7 @@ Figure 5a: Real vs. <span class="smallcaps">DreamDojo</span> success rates.
 
 Figure 5b: Model-based planning results.
 
-<figcaption>Figure 5: <strong>Downstream applications.</strong> We show evidences that can be readily applied to benefit robot learning in policy evaluation without requiring real-world deployment, as well as for test-time model-based planning.</figcaption>
-</figure>
+Figure 5: **Downstream applications.** We show evidences that can be readily applied to benefit robot learning in policy evaluation without requiring real-world deployment, as well as for test-time model-based planning.
 
 ![](images/6c39bc77571825e669465067894f5badc0984855205c39172e12a6b39b6b4ab2.webp)
 
@@ -388,15 +387,13 @@ Figure 13a: Post-training PSNR curves on In-lab Eval.
 
 Figure 13b: Post-training PSNR curves on EgoDex Eval.
 
-<figcaption>Figure 13: <strong>Post-training PSNR curves using different action conditioning.</strong> Latent action conditioning can achieve comparable performance as high-quality action labels obtained using extra devices. On EgoDex Eval, our approach can also reach a much higher upper bound compared to action-free pretraining and without pretraining.</figcaption>
-</figure>
+Figure 13: **Post-training PSNR curves using different action conditioning.** Latent action conditioning can achieve comparable performance as high-quality action labels obtained using extra devices. On EgoDex Eval, our approach can also reach a much higher upper bound compared to action-free pretraining and without pretraining.
 
 ![](images/091180e2a93077df855364fe5e7c833883bf8fef42db3e2f4e2098b6c4801bf1.webp)
 
 ![](images/b39bca649b82b7448ecb001603bc4e45049a1e208fb50bd9e68fa302a2dcf568.webp)
 
-<figcaption>Figure 14: <strong>Value model estimation.</strong> We visualize the estimated value and the ground-truth value of two representative episodes. Our value model reliably estimates the number of steps remaining to complete the current subtask.</figcaption>
-</figure>
+Figure 14: **Value model estimation.** We visualize the estimated value and the ground-truth value of two representative episodes. Our value model reliably estimates the number of steps remaining to complete the current subtask.
 
 100
 

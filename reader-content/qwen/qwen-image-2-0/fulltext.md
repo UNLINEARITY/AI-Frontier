@@ -305,11 +305,11 @@ t\sim p(t)}
 \Big],
 \end{equation}$$ where $\bm{\xi}$ denotes an independent Gaussian noise vector, $t\in[0,1]$ is the diffusion time sampled from a prescribed distribution $p(t)$ (*e.g.*, a logit-normal distribution), and $\bm{x}_t$ is obtained by linearly interpolating between the conditionally generated clean sample $\bm{x}_{\bm{\theta}}$ and the noise vector $\bm{\xi}$: $$\begin{equation}
 \bm{x}_t=(1-t)\bm{x}_{\bm{\theta}}+t\bm{\xi}.
-\end{equation}$$ Here, $\bm s_{\text{fake}}(\bm{x}_t, t, \bm c)
+\end{equation}$$ Here, $$\bm s_{\text{fake}}(\bm{x}_t, t, \bm c)
 =
-\nabla_{\bm{x}_t}\log p_{\text{fake}, t}(\bm{x}_t \mid \bm c)$ denotes the conditional score function associated with the student-induced distribution at noise level $t$; in practice, this score is estimated by an auxiliary fake score model trained on conditionally generated student samples using a flow-matching objective. Meanwhile, $\bm s_{\text{real}}(\bm{x}_t, t, \bm c)
+\nabla_{\bm{x}_t}\log p_{\text{fake}, t}(\bm{x}_t \mid \bm c)$$ denotes the conditional score function associated with the student-induced distribution at noise level $t$; in practice, this score is estimated by an auxiliary fake score model trained on conditionally generated student samples using a flow-matching objective. Meanwhile, $$\bm s_{\text{real}}(\bm{x}_t, t, \bm c)
 =
-\nabla_{\bm{x}_t}\log p_{\text{real}, t}(\bm{x}_t \mid \bm c)$ denotes the conditional target score provided by the pretrained teacher diffusion model at the same noise level.
+\nabla_{\bm{x}_t}\log p_{\text{real}, t}(\bm{x}_t \mid \bm c)$$ denotes the conditional target score provided by the pretrained teacher diffusion model at the same noise level.
 
 ![](images/9f330dddd1082b8f410199ca470705d2ea84c9bf9a76420b61040b187bbdd5e7.webp)
 

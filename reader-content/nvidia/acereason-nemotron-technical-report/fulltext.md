@@ -10,7 +10,7 @@ arxiv_main_tex: paper.tex
 ---
 # AceReason-Nemotron: Advancing Math and Code Reasoning through Reinforcement Learning
 
-Yang Chen[^1]$^\ddagger$,  Zhuolin Yang$^*$$^\ddagger$,  Zihan Liu,  Chankyu Lee,  Peng Xu, \
+Yang Chen[^1]$^\ddagger$,  Zhuolin Yang$^*$ $^\ddagger$,  Zihan Liu,  Chankyu Lee,  Peng Xu, \
 **Mohammad Shoeybi,  Bryan Catanzaro,  Wei Ping[^2][^3]**
 
 ![](images/ed8b9a29288ca2fff10e455df262a64225d2688e3d8584923edd699ea12d821f.webp)
@@ -799,8 +799,7 @@ Figure 3b:
 
 Figure 3c:
 
-<figcaption>Figure 3: Analysis of RL training: (a) response length during math-RL training, (b) GPU hours for different length extension configurations, and (c) entropy of output logits using on-policy RL training versus off-policy training with Chip-Higher trick.</figcaption>
-</figure>
+Figure 3: Analysis of RL training: (a) response length during math-RL training, (b) GPU hours for different length extension configurations, and (c) entropy of output logits using on-policy RL training versus off-policy training with Chip-Higher trick.
 
 <table>
 <caption>Table 4: Interplay of math-only RL and code-only RL. Math-only RL significantly improves performance on LiveCodeBench v5 and v6. Extended iterations of code-only RL result in minimal or no degradation on AIME 2024 and 2025.</caption>
@@ -914,8 +913,7 @@ We investigate the effects of sequential Math RL and Code RL training stages on 
 
 ![](images/1cb3480bbda9ff54baf7f12fd57d5c6a02161078da1a4c25fec3f70463dab7bf.webp)
 
-<figcaption>Figure 4: Both math-only and code-only RL enhance the performance of AceReason-Nemotron-7B and 14B across all coding problem topics. As expected, math-only RL provides greater gains on math-related coding tasks. </figcaption>
-</figure>
+Figure 4: Both math-only and code-only RL enhance the performance of AceReason-Nemotron-7B and 14B across all coding problem topics. As expected, math-only RL provides greater gains on math-related coding tasks.
 
 Given the observation that both Math-RL and Code-RL enhance code generation ability on coding benchmarks, we are interested to see in detail how these two RL stages improve accuracy on topic-specific coding problems. Specifically, this ablation aims to identify which problem topics benefit the most from Math-RL and the subsequent Code-RL. Motivated by this, we conducted ablation studies on LiveCodeBench v5 dataset, which consists of coding problems from AtCoder and LeetCode platforms. While LeetCode problems come with human-annotated topic tags (e.g., Greedy, Math, DFS), there is no tag on Atcoder problems. To address this, we first extract a set of problem tags from LeetCode. Then, for each AtCoder problem, we query the o4-mini-high model to infer candidate tags given the problem statement and the set of topics. Furthermore, we group all LiveCodeBench v5 problems by their assigned topics and evaluate model performance (avg@8 accuracy) for each topic group.
 
@@ -1086,9 +1084,9 @@ Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Stanley Wei, Hanse
 
 ## A.2 Example of AceReason-Nemotron-14B response to simple query
 
-    (*@\textbf{User: hi}@*)
-    (*@\textbf{Model: }@*)
-    (*@\textbf{<think>}@*)
+    **User: hi**
+    **Model: **
+    **<think>**
     Alright, the user wrote "hi" in the middle of the message. 
 
     Probably just saying hello.
@@ -1098,12 +1096,12 @@ Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Stanley Wei, Hanse
     Maybe ask how I can assist them today.
 
     Keep it open-ended to encourage them to share what they need help with.
-    (*@\textbf{</think>}@*)
-    (*@\textbf{Hello! How can I assist you today?}@*)
+    **</think>**
+    **Hello! How can I assist you today?**
 
-    (*@\textbf{User:}@*) How many strawberries do I need to collect 9 r's?
-    (*@\textbf{Model:}@*)
-    (*@\textbf{<think>}@*)
+    **User:** How many strawberries do I need to collect 9 r's?
+    **Model:**
+    **<think>**
     First, I need to understand what the user is asking. They want to know how many strawberries are needed to collect 9 r's.
 
     I interpret r's as the letter 'r'. Each strawberry is associated with a certain number of 'r's.
@@ -1115,7 +1113,7 @@ Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Stanley Wei, Hanse
     So, nine divided by three equals three.
 
     Therefore, the user needs to collect three strawberries to have nine 'r's.
-    (*@\textbf{</think>}@*)
+    **</think>**
 
     To determine how many strawberries you need to collect **9 "r's**, let's break it down step by step.
 
@@ -1131,9 +1129,9 @@ Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Stanley Wei, Hanse
     - Each **strawberry** contains **3 r's.**
     - To collect **9 r's**, you would need:
       
-      \[
-      \text{Number of strawberries} = \frac{\text{Total r's needed}}{\text{r's per strawberry}} = \frac{9}{3} = 3
-      \]
+      $$
+\text{Number of strawberries} = \frac{\text{Total r's needed}}{\text{r's per strawberry}} = \frac{9}{3} = 3
+      $$
 
     ### Final Answer
     \[
@@ -1146,8 +1144,7 @@ In Figure 9, we show the accuracy on AIME2025 during math RL training. We found
 
 ![](images/856f24f660c6a15ebcd405c01f65ce1f5f1111c0b915ffc109a6fe08d0e9934c.webp)
 
-<figcaption>Figure 9: Model accuracy on AIME2025 during math-only RL training.</figcaption>
-</figure>
+Figure 9: Model accuracy on AIME2025 during math-only RL training.
 
 ![](images/222ce2f3ae844806bc03f5b9abea0c309577659dd665eace83bd3a2bb9030112.webp)
 
@@ -1157,13 +1154,11 @@ Figure 10a: 7B
 
 Figure 10b: 14B
 
-<figcaption>Figure 10: Boxplot of AceReason vs Deepseek-R1-Distill on AIME24/25 over 64 generations.</figcaption>
-</figure>
+Figure 10: Boxplot of AceReason vs Deepseek-R1-Distill on AIME24/25 over 64 generations.
 
 ![](images/a81cb0fdb36629c942142079cac9259408b49942962e7f3e6ec6d3ce6acaf1a2.webp)
 
-<figcaption>Figure 11: Comparison of problem-solving rates after RL training.</figcaption>
-</figure>
+Figure 11: Comparison of problem-solving rates after RL training.
 
 ## A.4 Code-RL Dataset Curation Details
 

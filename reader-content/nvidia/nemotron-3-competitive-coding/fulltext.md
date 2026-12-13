@@ -36,8 +36,7 @@ Figure 1a: General Nano-CC on IOI 2025: SFT and RL improve Score@1, while GenCor
 
 Figure 1b: Competition Ultra-CC surpasses highest human score.
 
-<figcaption>Figure 1: Performance of our pipeline and models on IOI 2025 and IOI 2026.</figcaption>
-</figure>
+Figure 1: Performance of our pipeline and models on IOI 2025 and IOI 2026.
 
 # 2 Competition Settings
 
@@ -80,7 +79,7 @@ We introduce GenCorrect, an iterative test-time compute strategy applied for up 
 - **Generation.** We generate up to 200 candidate solutions in parallel and compile them locally. The first round uses only the problem statement; subsequent rounds additionally use solutions and evaluator feedback from earlier rounds.
 
 - **Diversity selection.** After filtering invalid outputs, we initialize a center set $C$ using a score-blind local heuristic $Q(c)$ and iteratively select the candidate farthest from the existing centers: $$\begin{equation}
-      
+
           c_{\mathrm{next}}
           \in
           \arg\max_{c \notin C}
@@ -91,7 +90,7 @@ We introduce GenCorrect, an iterative test-time compute strategy applied for up 
 - **Execution.** We submit the 10 representatives to the evaluator. For IOI, feedback consists of subtask scores. All filtering and selection for the current round occur before these scores are observed.
 
 - **Refinement.** We accumulate the best score observed for each subtask: $$\begin{equation}
-      
+
       \begin{aligned}
           A_r(t)
           &=
@@ -164,8 +163,7 @@ Figure 7a: Performance during GRPO training. Step 39 is selected using held-out 
 
 Figure 7b: IOI 2025 Score@1 during RL when initialized from different SFT checkpoints.
 
-<figcaption>Figure 7: Normalized performance during reinforcement learning of Nano-CC on multiple benchmarks and when initializing RL from different SFT checkpoints.</figcaption>
-</figure>
+Figure 7: Normalized performance during reinforcement learning of Nano-CC on multiple benchmarks and when initializing RL from different SFT checkpoints.
 
 ## 4.5 Effect of Test-Time Compute
 
@@ -183,8 +181,7 @@ Figure 8a: Mean IOI 2025 score across successive GenCorrect rounds for Nano-CC a
 
 Figure 8b: Mean ICPC 2025 problems solved across successive GenCorrect rounds for Nano-CC and Ultra-CC. Dashed line indicates the gold-medal threshold, and shaded regions show the min–max range from 5 runs per round.
 
-<figcaption>Figure 8: Performance across successive GenCorrect rounds on (a) IOI 2025 and (b) ICPC 2025.</figcaption>
-</figure>
+Figure 8: Performance across successive GenCorrect rounds on (a) IOI 2025 and (b) ICPC 2025.
 
 # 5 IOI 2026
 
@@ -557,11 +554,11 @@ Subtask gaps are determined from the accumulated feedback state $A_r$. Similarit
 
       Choose one target subtask using the best achieved scores so far:
 
-      * a subtask is eligible only if 
+      * a subtask is eligible only if
         achieved_subtask_scores[subtask] < max_subtask_scores[subtask]
-      * choose exactly one eligible target subtask and focus on solving 
+      * choose exactly one eligible target subtask and focus on solving
         that target better
-      * prefer the eligible target with the largest remaining score gap, 
+      * prefer the eligible target with the largest remaining score gap,
         unless another eligible target is clearly easier to improve
       * do not spend effort on subtasks that are already fully achieved
 
@@ -576,7 +573,7 @@ Subtask gaps are determined from the accumulated feedback state $A_r$. Similarit
 
       In your reasoning:
 
-      1. identify which subtasks are still globally unsolved or partially 
+      1. identify which subtasks are still globally unsolved or partially
          solved using achieved_subtask_scores and max_subtask_scores
       2. choose exactly one target subtask
       3. briefly identify any useful ideas from the candidate solutions, if any
@@ -600,7 +597,7 @@ Subtask gaps are determined from the accumulated feedback state $A_r$. Similarit
 
       ## Problem
       {problem}
-     
+
       ## Candidate Solutions From Previous Evaluated Generations
       {candidate_solutions}
 

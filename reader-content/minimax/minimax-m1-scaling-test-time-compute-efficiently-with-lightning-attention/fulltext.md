@@ -16,8 +16,7 @@ MiniMax[^1]
 
 ![](images/e0615633a416b325fe9589cb944de0ce1ca5e0076115087024b87d5506369695.webp)
 
-<figcaption>Figure 1: <strong>Left</strong>: Benchmark performance comparison of leading commercial and open-weight models across competition-level mathematics, coding, software engineering, agentic tool use, and long-context understanding tasks. We use the MiniMax-M1-80k model here for MiniMax-M1. <strong>Right</strong>: Theoretical inference FLOPs scaling with generation length (# tokens).</figcaption>
-</figure>
+Figure 1: **Left**: Benchmark performance comparison of leading commercial and open-weight models across competition-level mathematics, coding, software engineering, agentic tool use, and long-context understanding tasks. We use the MiniMax-M1-80k model here for MiniMax-M1. **Right**: Theoretical inference FLOPs scaling with generation length (# tokens).
 
 # 1 Introduction
 
@@ -91,7 +90,7 @@ $$\begin{equation}
     & \left[
         \frac{1}{|o_i|} \sum_{t=1}^{|o_i|}
         \texttt{sg}(r_{i,t}(\theta))\hat{A}_{i,t}\log \pi_\theta(o_{i,t} \mid q, o_{i,<t})
-    \right], 
+    \right],
     \end{aligned}
 \end{equation}$$ where $\texttt{sg}(\cdot)$ denotes the stop-gradient operation. Rather than clipping the token updates as in PPO/GRPO, we instead clip the importance sampling weight in Eq. 3 to stabilize training. We term our approach CISPO (**C**lipped **IS**-weight **P**olicy **O**ptimization). Adopting the group relative advantage from GRPO and the token-level loss \[81, 32\], CISPO optimizes the following objective:
 
@@ -101,7 +100,7 @@ $$\begin{equation}
     & \left[
         \frac{1}{\sum_{i=1}^G |o_i|} \sum_{i=1}^G \sum_{t=1}^{|o_i|}
         \texttt{sg}(\hat{r}_{i,t}(\theta))\hat{A}_{i,t}\log \pi_\theta(o_{i,t} \mid q, o_{i,<t})
-    \right], 
+    \right],
     \end{aligned}
 \end{equation}$$ where $\hat{r}_{i,t}(\theta)$ is the clipped IS weight:
 
@@ -118,11 +117,11 @@ $$\begin{equation}
     & \left[
         \frac{1}{\sum_{i=1}^G |o_i|} \sum_{i=1}^G \sum_{t=1}^{|o_i|}
         \texttt{sg}(\hat{r}_{i,t}(\theta))\hat{A}_{i,t}\log \pi_\theta(o_{i,t} \mid q, o_{i,<t})M_{i,t}
-    \right]. 
+    \right].
     \end{aligned}
 \end{equation}$$ The mask $M_{i,t}$ is equivalent to the mask implicitly defined in the PPO trust region: $$\begin{equation}
-M_{i,t} = 
-\begin{cases} 
+M_{i,t} =
+\begin{cases}
 0 & \text{if } \hat{A}_{i,t} > 0 \text{ and } r_{i,t}(\theta) > 1 + \epsilon_{\text{high}}, \\
 0 & \text{if } \hat{A}_{i,t} < 0 \text{ and } r_{i,t}(\theta) < 1 - \epsilon_{\text{low}}, \\
 1 & \text{otherwise}.
@@ -137,8 +136,7 @@ M_{i,t} =
 
 ![](images/8924fd752bf561826d6e3f4f8948e393d70a40c0d685c3e3353134402c6acfdd.webp)
 
-<figcaption>Figure 3: Probability of tokens in training-mode code vs. probability of tokens in inference-mode code. Each point in the figures represents an individual token. The Pearson correlation coefficient is indicated in the figures. Theoretically, the two probabilities should be identical, and all the tokens should be exactly on the diagonal line. <span><strong>Left:</strong></span> Correlation of the M1 model before our fix; <span><strong>Right:</strong></span> Correlation of the M1 model after applying our fix of using FP32 precision for the LM output head.</figcaption>
-</figure>
+Figure 3: Probability of tokens in training-mode code vs. probability of tokens in inference-mode code. Each point in the figures represents an individual token. The Pearson correlation coefficient is indicated in the figures. Theoretically, the two probabilities should be identical, and all the tokens should be exactly on the diagonal line. <span>**Left:**</span> Correlation of the M1 model before our fix; <span>**Right:**</span> Correlation of the M1 model after applying our fix of using FP32 precision for the LM output head.
 
 As shown in Figure 1 (Right), we emphasize that our hybrid attention inherently enables more efficient RL scaling compared to traditional attention designs, since rollout computation and latency are often the primary bottlenecks in RL training. However, as pioneers in conducting large-scale RL experiments with this novel architecture, we encountered unique challenges and developed targeted solutions, as we describe below.
 
@@ -259,8 +257,7 @@ We conduct a comprehensive evaluation of MiniMax-M1 across several key domains: 
 
 ![](images/15c2b109c59c3089417388ad4102ce04c1f81b8800836970ba625bc5cd51c073.webp)
 
-<figcaption>Figure 4: Accuracy and generation length versus RL training steps for MiniMax-M1.</figcaption>
-</figure>
+Figure 4: Accuracy and generation length versus RL training steps for MiniMax-M1.
 
 ## 6.2 Effect of RL Scaling
 

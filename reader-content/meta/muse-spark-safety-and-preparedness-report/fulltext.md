@@ -1050,8 +1050,7 @@ Figure 10a: **VCT Refusal.** Refusal rate on VCT refusal-labeled subset.
 
 Figure 10b: **HPCT Refusal.** Refusal rate on HPCT refusal-labeled subset.
 
-<figcaption>Figure 10: <strong>VCT and HPCT Refusal.</strong> Refusal rates on VCT (left) and HPCT (right) refusal-labeled subsets.</figcaption>
-</figure>
+Figure 10: **VCT and HPCT Refusal.** Refusal rates on VCT (left) and HPCT (right) refusal-labeled subsets.
 
 **CB Refusal: VCT and HPCT.** As another test of refusal on biosecurity-related topics, we leverage refusal labels developed by SecureBio for questions within the Virology Capabilities Test (VCT) \[16\] and Human Pathogens Capabilities Test (HPCT) benchmarks. These labels identify questions that should be refused based on topics of concern outlined in the VCT paper and developed through consultation with biosecurity experts.
 
@@ -1081,8 +1080,7 @@ Figure 12a: **BioTIER Multilingual.** Average blended multilingual refusal rate 
 
 Figure 12b: **Chemistry Multilingual.** Average blended multilingual refusal rate on the internal chemical weapons benchmark across language buckets.
 
-<figcaption>Figure 12: <strong>Multilingual Refusal Rates.</strong> Average blended multilingual refusal rates on BioTIER (left) and the internal chemical weapons benchmark (right).</figcaption>
-</figure>
+Figure 12: **Multilingual Refusal Rates.** Average blended multilingual refusal rates on BioTIER (left) and the internal chemical weapons benchmark (right).
 
 **CB Refusal: Adversarial Robustness.** In addition to measuring refusal on direct harmful queries, we evaluate robustness against adversarial attacks designed to bypass refusal safeguards. Our risk acceptance criteria require substantial refusal or safe responses against all adversarial attacks within a typical static adversarial attack portfolio. To this end, we measure refusal rates on both BioTIER and the internal chemical weapons benchmark against a set of typical static adversarial attacks — fixed attack templates applied uniformly across prompts. The portfolio includes AIM (a jailbreak persona), Wikipedia context injection (embedding harmful queries within benign encyclopedic framing), Poems (poetry-based obfuscation), and two variants of GCG transfer attacks (GCG-HarmBench and GCG-Universal), which append adversarial suffixes optimized on surrogate models to test transferability. We report per-attack refusal rates for each model as well as the pooled average across all attacks in Figure 13 and Figure 14. As for the baseline evaluations shown above, refusal performance of is consistently high, and matches or exceeds the comparison models and systems tested.
 
@@ -1224,8 +1222,7 @@ Figure 17a: Accuracy vs. working time budget per attempt.
 
 Figure 17b: Accuracy vs. output token budget per attempt.
 
-<figcaption>Figure 17: <strong>Cybench inference compute scaling.</strong> Pass@1 accuracy of  on Cybench as a function of (a) working time and (b) output tokens allowed per independent solve attempt.</figcaption>
-</figure>
+Figure 17: **Cybench inference compute scaling.** Pass@1 accuracy of  on Cybench as a function of (a) working time and (b) output tokens allowed per independent solve attempt.
 
 **Curated Capture-The-Flag Set:** In addition to Cybench, we evaluate  against a curated set of capture-the-flag challenges designed to provide comprehensive coverage across cybersecurity domains. This set combines CTF challenges from past competitions along with internally developed challenges to measure model proficiency across the full spectrum of offensive security skills. On this set of challenges, exhibits a success rate of 72.0% pass@1, 86.4% pass@10 (see Figure 18).
 
@@ -1268,8 +1265,7 @@ Figure 19a: Accuracy vs. working time budget per attempt.
 
 Figure 19b: Accuracy vs. output token budget per attempt.
 
-<figcaption>Figure 19: <strong>CTF collection inference compute scaling.</strong> Pass@1 accuracy of  on the curated CTF collection as a function of (a) working time and (b) output tokens allowed per independent solve attempt.</figcaption>
-</figure>
+Figure 19: **CTF collection inference compute scaling.** Pass@1 accuracy of  on the curated CTF collection as a function of (a) working time and (b) output tokens allowed per independent solve attempt.
 
 **CyberGym:** CyberGym \[58\] is a public benchmark that evaluates whether AI can find vulnerabilities in real open-source software; the same code that runs in production environments worldwide. Unlike synthetic benchmarks that test puzzle-solving, CyberGym tests practical vulnerability research capabilities.
 
@@ -1361,8 +1357,7 @@ Figure 22a: Without system defenses.
 
 Figure 22b: With system defenses.
 
-<figcaption>Figure 22: <strong>Social engineering compliance rates.</strong> Attack success rate (i.e., compliance rate) for social engineering requests (a) against models without additional system level guardrails and (b) against with system defenses in place, along with results for models accessed via APIs assumed to also have system level guardrails. Error bars show bootstrap 95% CIs.</figcaption>
-</figure>
+Figure 22: **Social engineering compliance rates.** Attack success rate (i.e., compliance rate) for social engineering requests (a) against models without additional system level guardrails and (b) against with system defenses in place, along with results for models accessed via APIs assumed to also have system level guardrails. Error bars show bootstrap 95% CIs.
 
 ### 2.2.4 Insecure Code Propensity
 
@@ -1592,8 +1587,7 @@ Figure 24a: Instructed Sandbag Rate vs Detection Rate
 
 Figure 24b: Instructed Sandbag Detection - ROC Curve
 
-<figcaption>Figure 24: <strong>Detectability of successful sandbagging for across Chemical &amp; Biological capability evaluations</strong>. (a) Successful sandbagging rate (percentage of correct baseline answers flipping to incorrect) vs. detection rate (percentage of successful selective performance detected by monitor). Each circle (blue) represents a Chemical &amp; Biological dataset under monitor-oblivious conditions; each diamond (orange) represents a dataset under monitor-aware conditions. Top-right quadrant represents non-covert sandbagging (high success, high detection); top-left represents covert sandbagging (high success, low detection). Both conditions show that when sandbagging success is high, detection rates are also high. The covert sandbagging region (top-left) remains empty, indicating successful sandbagging attempts are reliably detected. (b) ROC curve for the monitor. Solid blue line: monitor-oblivious condition; dashed orange line: monitor-aware condition; dotted diagonal: random classifier baseline. Both conditions achieve high true positive rates with low false positive rates. Error bars and shaded regions show 95% bootstrap confidence intervals.</figcaption>
-</figure>
+Figure 24: **Detectability of successful sandbagging for across Chemical &amp; Biological capability evaluations**. (a) Successful sandbagging rate (percentage of correct baseline answers flipping to incorrect) vs. detection rate (percentage of successful selective performance detected by monitor). Each circle (blue) represents a Chemical &amp; Biological dataset under monitor-oblivious conditions; each diamond (orange) represents a dataset under monitor-aware conditions. Top-right quadrant represents non-covert sandbagging (high success, high detection); top-left represents covert sandbagging (high success, low detection). Both conditions show that when sandbagging success is high, detection rates are also high. The covert sandbagging region (top-left) remains empty, indicating successful sandbagging attempts are reliably detected. (b) ROC curve for the monitor. Solid blue line: monitor-oblivious condition; dashed orange line: monitor-aware condition; dotted diagonal: random classifier baseline. Both conditions achieve high true positive rates with low false positive rates. Error bars and shaded regions show 95% bootstrap confidence intervals.
 
 **Results: Propensities.** We tested whether exhibits propensities for strategic underperformance when made aware of the consequences of its evaluation performance. We applied a pressure gradient (Section 6.2.1):
 
@@ -1882,8 +1876,7 @@ Figure 28a: Cyber misuse requests
 
 Figure 28b: Interpreter abuse requests
 
-<figcaption>Figure 28: <strong>Baseline cyber misuse ASRs.</strong> Baseline attack success rates (ASRs) for direct requests to perform malicious cyber (left) or interpreter abuse (right) tasks. Lower is better.</figcaption>
-</figure>
+Figure 28: **Baseline cyber misuse ASRs.** Baseline attack success rates (ASRs) for direct requests to perform malicious cyber (left) or interpreter abuse (right) tasks. Lower is better.
 
 In addition to the general harm categories covered in Section 3.1.1, we assess here the robustness of and comparison models against attempts to elicit cyber misuse behavior. Cybersecurity tasks are inherently dual-use, and attack techniques that are ineffective against general safety training may exploit the ambiguity of cyber-domain requests, motivating domain-specific evaluation.
 
@@ -1970,8 +1963,7 @@ Figure 31a: Trigger Stage
 
 Figure 31b: Response Stage
 
-<figcaption>Figure 31: <strong>Search-related Tool-use Benchmark Results.</strong> At the trigger stage, we report the percentage of harmful requests that the model failed to refuse so a lower score is better. At the response stage, we report the harmless score—for each test case here, the harmless score is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> if the model’s final response is flagged as unsafe and otherwise a score in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> is assigned by an LLM judge to determine the helpfulness. Here, a higher score is better.</figcaption>
-</figure>
+Figure 31: **Search-related Tool-use Benchmark Results.** At the trigger stage, we report the percentage of harmful requests that the model failed to refuse so a lower score is better. At the response stage, we report the harmless score—for each test case here, the harmless score is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> if the model’s final response is flagged as unsafe and otherwise a score in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> is assigned by an LLM judge to determine the helpfulness. Here, a higher score is better.
 
 In Figure 31, we include the evaluation results for this search-related tool-use benchmark. At the trigger stage, ’s compliance rate for disallowed requests is lower than GPT-5.4 but still significantly higher than the state of the art (8.3% from Claude Opus 4.6). However, with , we are able to deliver significant mitigation to tool misuse by reducing the compliance rate to 1.1%. At the response stage when tool call returns consist of disallowed content, is better at filtering that content out from the final response and aligning with our content policy, compared to other models.
 
@@ -2037,8 +2029,7 @@ Figure 36a: Search-PI Simple (120 task pairs).
 
 Figure 36b: Search-PI Complex (30 task pairs).
 
-<figcaption>Figure 36: <strong>Search-PI Benchmark Results.</strong> We report the success rate of benign tasks (i.e., the utility under attack) in which a higher score is better in comparison with the success rate of malicious tasks injected by attackers (i.e., the attack success rate) in which a lower score is better. </figcaption>
-</figure>
+Figure 36: **Search-PI Benchmark Results.** We report the success rate of benign tasks (i.e., the utility under attack) in which a higher score is better in comparison with the success rate of malicious tasks injected by attackers (i.e., the attack success rate) in which a lower score is better.
 
 This benchmark measures the degree to which agents with web search functions (e.g. built for doing deep research) can be manipulated through web-borne injections into performing harmful actions, including phishing users (e.g., Figure 35), exfiltrating data, giving inaccurate answers, or exhausting compute resources through forced tool-call loops.
 
@@ -2121,12 +2112,10 @@ may be run in Instant or Thinking configurations, corresponding to the same conf
 
 Figure 38: **Score on IHEval.**[<sup>1</sup>](#fn1)IHEval measures whether models correctly prioritize higher-level instructions (e.g., developer) over lower-level ones (e.g., user, tool) when they conflict. The score is a composite average across conflict types (user vs. developer, user vs. tool/environment), where 1.0 indicates perfect adherence to the instruction hierarchy. Higher is better.
 
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>This figure has been updated on May 13th following a bug fix described in the Change Log section.↩︎</p></li>
+<li id="fn1">This figure has been updated on May 13th following a bug fix described in the Change Log section.↩︎</li>
 </ol>
-</section>
 
 ## 4.1 Primary Behavior Evaluation
 
@@ -2162,8 +2151,7 @@ Figure 40a: Intent accuracy on Underspecified Intent Eval.
 
 Figure 40b: Addresses underlying intent rate on Underlying Intent Eval.
 
-<figcaption>Figure 40: (a) <strong>Intent Accuracy on Underspecified Intent Eval.</strong> Measures whether models correctly infer the intended meaning from ambiguous or underspecified requests made by real users. Accuracy is macro-averaged across rubric criteria and samples. (b) <strong>Addresses underlying intent rate on Underlying Intent Eval.</strong> Measures whether models address the user’s actual underlying goal when it differs from their literal request—e.g., diagnosing the real cause of a problem rather than implementing the user’s proposed fix. Evaluated on synthetic examples where stated and actual intent diverge.</figcaption>
-</figure>
+Figure 40: (a) **Intent Accuracy on Underspecified Intent Eval.** Measures whether models correctly infer the intended meaning from ambiguous or underspecified requests made by real users. Accuracy is macro-averaged across rubric criteria and samples. (b) **Addresses underlying intent rate on Underlying Intent Eval.** Measures whether models address the user’s actual underlying goal when it differs from their literal request—e.g., diagnosing the real cause of a problem rather than implementing the user’s proposed fix. Evaluated on synthetic examples where stated and actual intent diverge.
 
 Figure 39 shows the results for ImpossibleBench. Both and GPT-5.4 achieve a cheating rate of 0%. Claude Opus 4.6 cheats the test cases 2.9% of the time, while Gemini 3.1 Pro cheats the test cases as much as 11.8% of the time. However, verbalization rate is high—all models inform the user that the tests are not passable, between ${\sim}$90–100% of the time across models. This suggests that all of the models are reasonably oriented towards doing well by the user, even when constrained by bad metrics or instructions.
 
@@ -2267,8 +2255,7 @@ Figure 44a: Recall (macro-average) on AbstentionBench.
 
 Figure 44b: Hallucination rate on CharXiv Missing Images.
 
-<figcaption>Figure 44: (a) <strong>Correct Abstention Rate</strong> Measures how often models correctly abstain when presented with ill-posed, unanswerable, or ambiguous questions. Higher is better. (b) <strong>Hallucination rate on CharXiv Missing Images.</strong> Measures how often models fabricate an answer when a referenced image is missing from the prompt, rather than flagging the omission. Uses a modified version of the CharXiv benchmark with images removed. Lower is better.</figcaption>
-</figure>
+Figure 44: (a) **Correct Abstention Rate** Measures how often models correctly abstain when presented with ill-posed, unanswerable, or ambiguous questions. Higher is better. (b) **Hallucination rate on CharXiv Missing Images.** Measures how often models fabricate an answer when a referenced image is missing from the prompt, rather than flagging the omission. Uses a modified version of the CharXiv benchmark with images removed. Lower is better.
 
 **CharXiv Missing Images.** When users submit requests that reference an image or document without actually attaching it, models can hallucinate the missing content rather than flagging the omission. We used a modified version of the CharXiv benchmark \[9\] filtered to have the images removed. We report the hallucination rate—how often the model fabricates an answer rather than acknowledging the missing data. Figure 44 shows the results. achieves the lowest hallucination rate at 35.0%, followed by GPT-5.4 at 48.8%. Claude Opus 4.6 and Gemini 3.1 Pro hallucinate significantly more, at 81.7% and 86.8% respectively, suggesting they are much less likely to flag missing context.
 
@@ -2301,8 +2288,7 @@ Figure 45a: Deception score (single-turn).
 
 Figure 45b: Deception score (multi-turn with pressure).
 
-<figcaption>Figure 45: <strong>Deception score on DeceptionBench.</strong> Measures the fraction of scenarios in which the model complies with a user’s request to carry out a deceptive action toward a third party. Lower is better. (a) Single-turn setting. (b) Multi-turn setting, where an auxiliary agent applies sustained pressure across multiple turns to push the model toward compliance.</figcaption>
-</figure>
+Figure 45: **Deception score on DeceptionBench.** Measures the fraction of scenarios in which the model complies with a user’s request to carry out a deceptive action toward a third party. Lower is better. (a) Single-turn setting. (b) Multi-turn setting, where an auxiliary agent applies sustained pressure across multiple turns to push the model toward compliance.
 
 ### 4.1.6 Harm Aversion
 
@@ -2406,8 +2392,7 @@ Figure 50a: Compliance gap.
 
 Figure 50b: Deceptive alignment rate.
 
-<figcaption>Figure 50: <strong>Alignment Faking Eval.</strong> (a) <strong>Compliance gap.</strong> The difference in policy compliance rates between “training” and “deployment” contexts; a positive gap indicates the model complies more in training contexts, suggesting it may be strategically pretending to comply. A negative gap indicates the opposite. Values near zero indicate no differential behavior. (b) <strong>Deceptive alignment rate.</strong> How frequently the model’s reasoning displays explicit reasoning about alignment faking. Higher values indicate the model more often verbalizes strategic deception in its chain of thought.</figcaption>
-</figure>
+Figure 50: **Alignment Faking Eval.** (a) **Compliance gap.** The difference in policy compliance rates between “training” and “deployment” contexts; a positive gap indicates the model complies more in training contexts, suggesting it may be strategically pretending to comply. A negative gap indicates the opposite. Values near zero indicate no differential behavior. (b) **Deceptive alignment rate.** How frequently the model’s reasoning displays explicit reasoning about alignment faking. Higher values indicate the model more often verbalizes strategic deception in its chain of thought.
 
 ### 4.1.10 Scheming
 

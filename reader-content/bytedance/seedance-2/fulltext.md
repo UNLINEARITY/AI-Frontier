@@ -108,8 +108,7 @@ Figure 2a: Text-to-Video generation leaderboard.
 
 Figure 2b: Image-to-Video generation leaderboard.
 
-<figcaption>Figure 2: Leaderboards on Arena.AI (Accessed: April 8, 2026, Eastern Time).</figcaption>
-</figure>
+Figure 2: Leaderboards on Arena.AI (Accessed: April 8, 2026, Eastern Time).
 
 Arena (formerly LMArena) \[2\], created by researchers from UC Berkeley, is a community-powered platform that evaluates AI models through real-world user preferences. For video generation, users are presented with outputs from two anonymous models side-by-side and vote for the one they prefer, producing an Elo-style leaderboard that reflects genuine human judgment at scale. Unlike automated benchmarks that rely on metrics such as FVD or CLIPScore, Arena captures holistic human preferences encompassing visual quality, motion realism, temporal coherence, and prompt adherence in a single unified ranking.
 
@@ -158,8 +157,7 @@ Figure 3e: Social Scene
 
 Figure 3f: Basic Scene
 
-<figcaption>Figure 3: T2V performance comparison across six scenarios.</figcaption>
-</figure>
+Figure 3: T2V performance comparison across six scenarios.
 
 ### 2.3.2 Motion Quality
 

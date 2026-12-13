@@ -272,7 +272,7 @@ At each iteration, we generate a group of $G$ rollouts from the current policy $
 \Bigg[
 \frac{1}{\sum_{i=1}^{G}|o_i|}\sum_{i=1}^{G}\sum_{t=1}^{|o_i|}
 \hat{A}_{i,t}
-\Bigg], 
+\Bigg],
 ~\text{where}~
     \hat{A}_{i,t} = \frac{r_i - \text{mean}(\{r_i\}_{i=1}^G)}{\text{std}(\{r_i\}_{i=1}^G)} ~\text{for all } t,
 \end{align}$$ and $\{r_i\}_{i=1}^{G}$ denotes the group of G rewards assigned to the sampled responses $\{o\}_{i=1}^G$ for a given question $q$ drawn from the dataset $\mathcal{D}$, verified against the ground-truth answer $a$ in RLVR (e.g., Math RL). For RLHF, $r_i$ is the scalar-output from the reward model for response $o_i$ and question $q$. Details of the reward functions for different domains will be provided in the corresponding subsections.
@@ -295,12 +295,12 @@ One specific approach is to generate a slightly off-topic prompt and use it to o
 
 ### 4.2.2 Training Recipe
 
-We train a scalar-output reward model (RM) on pairwise human preference data using the Bradley–Terry objective \[11\]: $$P_{\text{ BT}}(y^+ \succ y^- \mid x) = 
+We train a scalar-output reward model (RM) on pairwise human preference data using the Bradley–Terry objective \[11\]: $$P_{\text{ BT}}(y^+ \succ y^- \mid x) =
 \frac{\exp(r_\theta(x, y^+))}
-     {\exp(r_\theta(x, y^+)) + \exp(r_\theta(x, y^-))}$$ where $y^+$ is preferred and $y^-$ is dispreferred. Our reward model is initialized with Qwen2.5-72B-Instruct \[104\] with a linear predictor on top of its last hidden layer, and is trained by maximizing the log-likelihood of human preferences: $$\mathcal{L}(\theta) 
-= \mathbb{E}_{(x, y^+, y^-) \sim \mathcal{D}} 
-\left[ 
-    \log P_{\text{ BT}}(y^+ \succ y^- \mid x) 
+     {\exp(r_\theta(x, y^+)) + \exp(r_\theta(x, y^-))}$$ where $y^+$ is preferred and $y^-$ is dispreferred. Our reward model is initialized with Qwen2.5-72B-Instruct \[104\] with a linear predictor on top of its last hidden layer, and is trained by maximizing the log-likelihood of human preferences: $$\mathcal{L}(\theta)
+= \mathbb{E}_{(x, y^+, y^-) \sim \mathcal{D}}
+\left[
+    \log P_{\text{ BT}}(y^+ \succ y^- \mid x)
 \right]$$ For each prompt, two responses—one preferred and one dispreferred—are compared in a contrastive manner, enabling the RM to learn to assign higher scalar scores to preferred responses and lower scores to dispreferred ones. We treat this scalar score as a proxy metric for the “quality” of the model’s response. The training hyperparameters are as follows: batch size 256, learning rate 2e-6, AdamW optimizer \[56\], and 1 epoch. Note that we also experimented with longer training schedules, but found that a single epoch yielded the best results.
 
 #### RM evaluation:
@@ -407,7 +407,7 @@ Another approach is to design a reward function in IF-RL that jointly accounts f
 We combine signals from both the rule-based instruction-following verifier and the human preference reward model, achieving the best of both worlds. For a given prompt $q$ and a group of generated response $\{o_i\}_{i=1}^G$, the reward for each response $o_i$ is defined as, $$r_i = \begin{cases}
 R_{\text{ IF}}(o_i) + \text{sigmoid}(\hat{R}_{\text{ RM}}(o_i)), & \text{if } R_{\text{ IF}}(o_i) = 1 \\
 0, & \text{otherwise}
-\end{cases}, 
+\end{cases},
 \text{therein~} \hat{R}_{\text{ RM}}(o_i)
 = \frac{R_{\text{ RM}}(o_i) - \text{mean}(\{R_{\text{ RM}}(o_i) \}_{i=1}^G)}{\text{std}(\{R_{\text{ RM}}(o_i) \}_{i=1}^G)}$$ where $R_{\text{ IF}}(o_i) \in \{0, 1\}$ refers to the binary reward from instruction-following verifier, $\hat{R}_{\text{ RM}}(o_i)$ is the group-normalized reward (mean = 0, standard deviation = 1) from the same reward model used in the RLHF stage. The sigmoid function is applied to $\hat{R}_{\text{ RM}}$ to scale its values to the range $(0, 1)$, ensuring it is on the same scale as $R_{\text{ IF}}$ before aggregation.
 
@@ -707,8 +707,7 @@ We further analyze Code-RL training through the following ablations:
 
 ![](images/06a0b3fc0d1083691de2e6c5a7d3d07e67945d7041f7d52cebc1fa4d9aab5160.webp)
 
-<figcaption>Figure 6: <strong>(Left)</strong> Average Token Entropy <strong>(Right)</strong> Model accuracy curves of our 8B <em>unified</em> model during Code RL training under different temperatures {0.6, 0.8, 1.0}. Training with high temperature yields better model accuracy but may suffer from training instability.</figcaption>
-</figure>
+Figure 6: **(Left)** Average Token Entropy **(Right)** Model accuracy curves of our 8B *unified* model during Code RL training under different temperatures {0.6, 0.8, 1.0}. Training with high temperature yields better model accuracy but may suffer from training instability.
 
 ## 5.2 The Role of Training Temperature in Code RL
 
@@ -803,8 +802,7 @@ Figure 11a: Nemotron-Cascade-8B
 
 Figure 11b: Nemotron-Cascade-14B-Thinking
 
-<figcaption>Figure 11: Ablation studies on code localization. The retrieval-based method uses NV-Embed-Code, while the generation-based method prompts the model to reason and generate the final ranking list (see Appendix C.2).</figcaption>
-</figure>
+Figure 11: Ablation studies on code localization. The retrieval-based method uses NV-Embed-Code, while the generation-based method prompts the model to reason and generate the final ranking list (see Appendix C.2).
 
 To evaluate code localization performance, we measure recall at various cutoffs (top-$k$). Specifically, a localization is considered successful (recall = 1) for a instance if all ground-truth files requiring fixes appear within the top-$k$ retrieved candidates; otherwise, the recall is defined as 0 for this instance. Figure 11 illustrates the performance of different approaches for code localization on the SWE-bench Verified benchmark.
 
@@ -864,8 +862,7 @@ Figure 12a: Nemotron-Cascade-8B
 
 Figure 12b: Nemotron-Cascade-14B-Thinking
 
-<figcaption>Figure 12: Ablation studies on test-time-scaling (TTS) that our best@k approach and majority voting can substantially boost resolve rate on SWE-bench Verified.</figcaption>
-</figure>
+Figure 12: Ablation studies on test-time-scaling (TTS) that our best@k approach and majority voting can substantially boost resolve rate on SWE-bench Verified.
 
 Figure 12 presents results for (a) Nemotron-Cascade-8B and (b) Nemotron-Cascade-14B-Thinking evaluated on SWE-bench Verified using test-time scaling (TTS) combined with our patch-validation pipeline. As shown in Figure 12, we plot pass@$k$, majority@$k$, and best@$k$ across $k \in {2, 4, 8, 12, 16, 24, 32}$. Pass@$k$ improves monotonically with increasing $k$, while majority voting grows more slowly and saturates earlier. Best@$k$ consistently outperforms majority@$k$ by a clear margin, demonstrating the effectiveness of our patch-validation pipeline. For Nemotron-Cascade-14B-Thinking, the improvements are more pronounced across all metrics, reflecting stronger reasoning ability and greater diversity in generated repair patches. Overall, both Nemotron-Cascade-8B and Nemotron-Cascade-14B-Thinking benefit substantially from the TTS strategy, with the 14B model achieving results competitive with larger open-weight models such as DeepSWE \[57\] (resolve rate: 52.4% by performing TTS with execution-based verifier). These gains demonstrate that downstream filtering and validation remain powerful mechanisms for boosting patch-repair performance without modifying model weights.
 

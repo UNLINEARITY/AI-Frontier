@@ -152,8 +152,7 @@ Figure 3b: Data mixture of Phase 2.
 
 Figure 3c: Data mixture of Phase 3.
 
-<figcaption>Figure 3: Data mixtures for each phase of pre-training.</figcaption>
-</figure>
+Figure 3: Data mixtures for each phase of pre-training.
 
 ### 2.3.1 Multilingual Data Ablation Study
 
@@ -386,8 +385,7 @@ Figure 5a:
 
 Figure 5b:
 
-<figcaption>Figure 5: Comparison of budget control before truncation training (a) and after truncation training was included (b). For all plots above the x-axis indicates the budget assigned for thinking tokens.</figcaption>
-</figure>
+Figure 5: Comparison of budget control before truncation training (a) and after truncation training was included (b). For all plots above the x-axis indicates the budget assigned for thinking tokens.
 
 Figure 5 shows our models budget control behavior. Apart from just presenting the accuracy of the model at various budgets, we also inspect if the model generations are well-formatted at various budgets. We inspect for two kinds of failure modes:
 

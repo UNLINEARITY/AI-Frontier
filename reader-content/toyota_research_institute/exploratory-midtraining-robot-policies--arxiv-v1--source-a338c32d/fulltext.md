@@ -38,19 +38,29 @@ We use $\beta$-<span class="smallcaps">Data</span> to *midtrain* a pretrained ro
 
 We consider solving tasks specified in natural language $l\in\mathcal L$, with the robot low-level action space denoted by $\mathcal A$. At timestep $t$, the robot receives an observation $s_t$, consisting of image observations and proprioceptive states, and executes an action $a_t\in\mathcal A$. The policy predicts an action chunk $a_{t:t+H-1} = (a_t,\ldots,a_{t+H-1})$ of $H$ actions rather than a single action. Because many behaviors of interest in this work depend on previous attempts and failures, we train history-conditioned policies. We denote the action history at timestep $t$ by $h_t = (a_{0:t-1})$, and write a policy with learned parameters $\theta$ as $a_{t:t+H-1}\sim\pi_\theta(\cdot|s_t,h_t,l)$. Our implementation uses the $W=120$ most recent actions, $\bar h_t=(a_{\max(0,t-W)},\ldots,a_{t-1})$, expressed relative to the current state (Section 4).
 
-Executing a policy for $T$ timesteps produces a trajectory $\tau=(s_0,a_0,\ldots,s_T)$. Each task $l$ induces a binary success function $r_l(\tau) \in \{0,1\}$ indicating completion at the end of the rollout. We also measure task progress, a “dense” metric quantifying the amount of progress made by the rollout trajectory (Appendix C). Imitation learning trains $\pi_\theta$ on a dataset $\mathcal{D}_{\mathrm{demo}}$ of demonstrations. A demonstration can be written as $(\tau_i,l_i)$ with $\tau_i = (s^i_0,a^i_0,\ldots,s^i_{T_i})$, where the human controls the robot toward successful completion of instruction $l_i$. Such trajectories may be collected through teleoperation or other forms of human-generated behavior data, but in each case predominantly consist of goal-directed behavior produced by competent human operators. For a dataset $\mathcal D$ of such demonstrations, we write the log-loss form of behavioral cloning as $\mathcal{L}_{\mathrm{BC}}(\theta;\mathcal{D})
-    =
-    -\mathbb{E}_{(\tau,l)\sim\mathcal{D}}
-    \left[
-        \sum_t
-        \log \pi_\theta
-        (a_{t:t+H-1} | s_t, h_t, \tilde l_t)
-    \right].$ For **subtask-conditioned** training, $\tilde l_t$ is the local-outcome annotation of the segment containing timestep $t$; for full-task conditioning, $\tilde l_t=l$ throughout the rollout. The log-loss expression describes behavioral cloning conceptually; our implementation on top of a flow-matching pretrained policy instead minimizes its standard conditional flow-matching objective. In this work, we ask how data should be collected so that a robot policy acquires broad coverage over low-level behaviors, rather than primarily reproducing expert execution.
+Executing a policy for $T$ timesteps produces a trajectory $\tau=(s_0,a_0,\ldots,s_T)$. Each task $l$ induces a binary success function $r_l(\tau) \in \{0,1\}$ indicating completion at the end of the rollout. We also measure task progress, a “dense” metric quantifying the amount of progress made by the rollout trajectory (Appendix C). Imitation learning trains $\pi_\theta$ on a dataset $\mathcal{D}_{\mathrm{demo}}$ of demonstrations. A demonstration can be written as $(\tau_i,l_i)$ with $\tau_i = (s^i_0,a^i_0,\ldots,s^i_{T_i})$, where the human controls the robot toward successful completion of instruction $l_i$. Such trajectories may be collected through teleoperation or other forms of human-generated behavior data, but in each case predominantly consist of goal-directed behavior produced by competent human operators. For a dataset $\mathcal D$ of such demonstrations, we write the log-loss form of behavioral cloning as
 
-**Online finetuning.** Policies that exhibit broader behavioral coverage should provide a better initialization for autonomous online improvement on previously unseen tasks. Given a downstream task $l^\star$ and an initial policy $\pi_{\theta_0}$, we perform filtered behavioral cloning (filtered BC) over successive rounds. At round $k$, we roll out the current policy $\pi_{\theta_k}$ on $l^\star$ until it produces $n_s$ successful trajectories $\tau_k^{(1)}, \cdots, \tau_k^{(n_s)}$. We add these trajectories to an online success buffer, $\mathcal{D}^{(k)}_{\mathrm{on}}
-    =
-    \mathcal{D}^{(k-1)}_{\mathrm{on}}
-    \cup \{\tau_k^{(1)}, \cdots, \tau_k^{(n_s)}\},$ and update the policy using behavioral cloning. Following standard practice, we retain a fraction of the original offline data during each update \[24, 31\] to regularize the policy and mitigate forgetting. We describe our procedure for online finetuning in Section 6, with simulation replay and optimization details in Appendices E and G, and the real-world protocol in Appendix J.
+$$
+\mathcal{L}_{\mathrm{BC}}(\theta;\mathcal{D})
+=
+-\mathbb{E}_{(\tau,l)\sim\mathcal{D}}
+\left[
+\sum_t
+\log \pi_\theta
+(a_{t:t+H-1} | s_t, h_t, \tilde l_t)
+\right].
+$$
+
+For **subtask-conditioned** training, $\tilde l_t$ is the local-outcome annotation of the segment containing timestep $t$; for full-task conditioning, $\tilde l_t=l$ throughout the rollout. The log-loss expression describes behavioral cloning conceptually; our implementation on top of a flow-matching pretrained policy instead minimizes its standard conditional flow-matching objective. In this work, we ask how data should be collected so that a robot policy acquires broad coverage over low-level behaviors, rather than primarily reproducing expert execution.
+
+**Online finetuning.** Policies that exhibit broader behavioral coverage should provide a better initialization for autonomous online improvement on previously unseen tasks. Given a downstream task $l^\star$ and an initial policy $\pi_{\theta_0}$, we perform filtered behavioral cloning (filtered BC) over successive rounds. At round $k$, we roll out the current policy $\pi_{\theta_k}$ on $l^\star$ until it produces $n_s$ successful trajectories $\tau_k^{(1)}, \cdots, \tau_k^{(n_s)}$. We add these trajectories to an online success buffer,
+
+$$
+\mathcal{D}^{(k)}_{\mathrm{on}} = \mathcal{D}^{(k-1)}_{\mathrm{on}}
+\cup \{\tau_k^{(1)}, \cdots, \tau_k^{(n_s)}\},
+$$
+
+and update the policy using behavioral cloning. Following standard practice, we retain a fraction of the original offline data during each update \[24, 31\] to regularize the policy and mitigate forgetting. We describe our procedure for online finetuning in Section 6, with simulation replay and optimization details in Appendices E and G, and the real-world protocol in Appendix J.
 
 ### 3 Environments, Tasks, and Robot Setups
 

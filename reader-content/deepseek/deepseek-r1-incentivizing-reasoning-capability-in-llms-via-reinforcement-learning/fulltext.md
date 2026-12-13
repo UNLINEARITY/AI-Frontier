@@ -788,8 +788,7 @@ Figure 15: The comparison of DeepSeek-V3 and DeepSeek-R1 across MMLU categories.
 
 Figure 16: The comparison of DeepSeek-V3 and DeepSeek-R1 across MMLU-Pro categories.
 
-<figcaption>Figure 16: The comparison of DeepSeek-V3 and DeepSeek-R1 across MMLU-Pro categories.</figcaption>
-</figure>
+Figure 16: The comparison of DeepSeek-V3 and DeepSeek-R1 across MMLU-Pro categories.
 
 Since both DeepSeek-R1 and DeepSeek-V3 share a common base architecture, namely DeepSeek-V3-Base, a critical question naturally arises: which specific dimensions are enhanced through the application of different post-training techniques? To address this, we first compare the R1 family of models with DeepSeek-V3 and DeepSeek-V3-Base, as summarized in Table 12. Notably, DeepSeek-R1 demonstrates significant improvements in competitive programming and mathematical reasoning tasks, as evidenced by superior performance on benchmarks such as LiveCodeBench and AIME 2024. These enhancements in reasoning capabilities also translate into higher scores on the Arena-Hard evaluation suite. Furthermore, DeepSeek-R1 exhibits stronger long-context understanding, as indicated by its improved accuracy on the FRAMES benchmark. In contrast, DeepSeek-V3 shows a relative advantage in instruction-following capabilities, suggesting different optimization priorities between the two models.
 

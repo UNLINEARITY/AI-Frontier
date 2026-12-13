@@ -294,8 +294,7 @@ Figure 3b: grad_norm
 
 Figure 3c: AIME25 (avg@64)
 
-<figcaption>Figure 3: Training dynamics and downstream evaluation.</figcaption>
-</figure>
+Figure 3: Training dynamics and downstream evaluation.
 
 |            |       | ArenaHard v2 |                  |
 |:-----------|:-----:|:------------:|:----------------:|

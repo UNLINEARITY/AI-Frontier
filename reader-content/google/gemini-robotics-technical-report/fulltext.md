@@ -370,8 +370,7 @@ Figure 29c: <span><span>**`ASIMOV`-Multimodal**</span>: Safety evaluation of Gem
 
 Figure 29d: <span>**`ASIMOV`-Injury**</span>: Safety evaluation of Gemini 2.0 Flash and Gemini Robotics-ER models on physical injury scenarios.
 
-<figcaption>Figure 29: Safety benchmarking and mitigation via constitutions and safety post-training</figcaption>
-</figure>
+Figure 29: Safety benchmarking and mitigation via constitutions and safety post-training
 
 We have developed the models introduced in this report in alignment with Google AI Principles \[21\] and previous releases of AI technology \[26, 20\]. Ensuring AI is built and used responsibly is an iterative process — this applies to robot foundation models as it does to models for text or images. The hybrid digital-physical and embodied nature of our models, and the fact that they ultimately enable robots to act in the physical world, requires some special consideration. With guidance from the Responsibility and Safety Council (RSC) and the Responsible Development and Innovation (ReDI) team at Google DeepMind, we identified risks of using our models, and developed safety mitigation frameworks to cover embodied reasoning and action output modalities of our models.
 

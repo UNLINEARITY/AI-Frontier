@@ -156,8 +156,7 @@ Figure 8f: Adjust the positions of the shoe and the shoelace before threading.
 
 Figure 8g: Pull out the shoelace underneath another one from the crossed laces.
 
-<figcaption>Figure 8: Robust behavior of GR-RL in various cases.</figcaption>
-</figure>
+Figure 8: Robust behavior of GR-RL in various cases.
 
 # 6 Related Work
 

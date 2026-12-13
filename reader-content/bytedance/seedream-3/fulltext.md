@@ -16,12 +16,10 @@ ByteDance Seed
 
 Figure 1: Seedream 3.0 demonstrates outstanding performance across all evaluation aspects. Due to missing data, the Portrait result of Imagen 3 and overall result of Seedream 2.0 are represented by the average values of other models. In addition, Seedream 3.0 ranks first at Artificial Analysis Text to Image Model Leaderboard with an Arena ELO score of 1158 at 17.0K Appearances at the time of publication[<sup>1</sup>](#fn1).
 
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>https://www.doubao.com/chat/create-image↩︎</p></li>
+<li id="fn1">https://www.doubao.com/chat/create-image↩︎</li>
 </ol>
-</section>
 
 ![](images/6b1b42572ca75a719108944c7f3e0deb99af5fb5fc59dfd71d94a0ae3364e0b2.webp)
 

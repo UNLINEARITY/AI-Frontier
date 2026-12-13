@@ -88,12 +88,12 @@ The agent predicts an intermediate reasoning output $r_t$ and an executable acti
     \left(
     I,o_t,h_t
     \right),
-\end{equation}$$ where $h_t =
+\end{equation}$$ where $$h_t =
     \left(
     o_1,r_1,\mathbf{a}_1,
     \ldots,
     o_{t-1},r_{t-1},\mathbf{a}_{t-1}
-    \right)$ denotes the preceding interaction history.
+    \right)$$ denotes the preceding interaction history.
 
 Notably, one model decision step may produce either a single action or an ordered sequence of actions: $$\begin{equation}
     \mathbf{a}_t =

@@ -64,8 +64,7 @@ This richer supervision enables scaling the contrastive objective to cover *more
 
 ![](images/7a0a6463c7cd7c7011aab143cb6a5191dc764da9c26e142f40fa13327775d8eb.webp)
 
-<figcaption>Figure 4: EnCLAP and CoNeTTE captions often provide complementary information and the confidence scores reflect the accuracy reasonably, making them favorable to combine with an LLM. Video captions provide strong context. Together this provides strong audio and visual cues for LLM rewriting. </figcaption>
-</figure>
+Figure 4: EnCLAP and CoNeTTE captions often provide complementary information and the confidence scores reflect the accuracy reasonably, making them favorable to combine with an LLM. Video captions provide strong context. Together this provides strong audio and visual cues for LLM rewriting.
 
 Fig. 4 shows the captions for EnCLAP, CoNeTTE, and our internal video captioning model. We find that (1) EnCLAP and CoNeTTE tend to make different errors, which are reflected in the confidence scores of a CLAP-based model, and (2) video captions can provide useful text context, e.g. TV-show, to help disambiguate audio events and improve caption quality. With these observations, we prompt an LLM to combine information from audio and video captions along with discretized confidence scores (low/medium/high) to rewrite audio, visual, and audio–visual caption. Summarizing the visual captions also reduces some LLM decoding errors present in raw video captions. In a small-scale blind subjective evaluation on $\sim$50 utterances, LLM audio captions are strictly better than EnCLAP on **65.2%** of utterances, similar on **28.3%**, and worse only on **6.5%**.
 
@@ -77,8 +76,7 @@ Figure 5a: Improved Video Captions
 
 Figure 5b: Improved Audio Captions
 
-<figcaption>Figure 5: <span>Data Engine: Stage-2 Improved Captions:</span> We improve both the audio and visual captions in the second stage. For the visual captions, we use PLM [83] to generate the video captions and an LLM to summarize the first stage and PLM captions. For audio captions, we follow the PLM recipe [83] to train a PLM-AV model to generate three different audio caption variants focused on audio events, caption, and acoustic environment.</figcaption>
-</figure>
+Figure 5: Data Engine: Stage-2 Improved Captions: We improve both the audio and visual captions in the second stage. For the visual captions, we use PLM [83] to generate the video captions and an LLM to summarize the first stage and PLM captions. For audio captions, we follow the PLM recipe [83] to train a PLM-AV model to generate three different audio caption variants focused on audio events, caption, and acoustic environment.
 
 **Stage-2: Improved Audio and Visual Captions.** Fig. 5 shows the second stage pipeline to fuse and improve the audio and visual captions from the first stage. To improve video captions, we utilize the video data engine- a PLM-based model \[83\] used in PE \[82\] that focused on fine-grained spatial-temporal visual events. This model processes video metadata along with 32 sampled frames to produce fine-grained video captions. Next, we employ Llama 3.1 (8B) \[61\] to summarize both the stage-1 output and the fine-grained PLM captions, resulting in the final improved video captions. Similarly, for audio captions, we follow the PLM recipe \[83\] to train an early version of PLM-AV, a multimodal LLM with a PE$_\text{AV}$ trained on stage-1 synthetic captions as the audio-visual encoder and Llama \[61\] as the text decoder. We focus on improving audio understanding with additional visual context.
 
@@ -88,8 +86,7 @@ Furthermore, we include speech-related attributes–transcript, language ID (LI
 
 ![](images/2436967647fd16c4a3e5efddbbbcaea306355d59e1ead037e4b924e9b7123161.webp)
 
-<figcaption>Figure 6: Examples of Audio, Video, and Audio–Visual captions generated using the data engine.</figcaption>
-</figure>
+Figure 6: Examples of Audio, Video, and Audio–Visual captions generated using the data engine.
 
 ## 2.2 PE$_\text{AV}$ Model and Training
 
@@ -115,8 +112,7 @@ We then prepend a learnable token and process the sequence with a shallow Transf
 \mathbf{e}^{av} = \text{T}_{av}(\tilde{\mathbf{e}}^{av}) \in \mathbb{R}^{L_a \times C_e}
 \end{align*}$$
 
-To compute the contrastive loss, we extract the \[CLS\] outputs from each encoder—text, audio, video, and audio–video. For captions, we use three separate text projection heads for audio, video, and audio–visual captions, yielding $\mathbf{h}^{t_a},\mathbf{h}^{t_v},\mathbf{h}^{t_{av}}$, while the audio, video, and audio–video encoders are projected to $\mathbf{h}^a,
-\mathbf{h}^v, \mathbf{h}^{av}$ in the same shared embedding space. Here, all $\mathbf{h}$ vectors are in $\mathbb{R}^{C_h}$ where $C_h$ is the dimension of the shared embedding space set to $1024$ for all model variants.
+To compute the contrastive loss, we extract the \[CLS\] outputs from each encoder—text, audio, video, and audio–video. For captions, we use three separate text projection heads for audio, video, and audio–visual captions, yielding $\mathbf{h}^{t_a},\mathbf{h}^{t_v},\mathbf{h}^{t_{av}}$, while the audio, video, and audio–video encoders are projected to $\mathbf{h}^a, \mathbf{h}^v, \mathbf{h}^{av}$ in the same shared embedding space. Here, all $\mathbf{h}$ vectors are in $\mathbb{R}^{C_h}$ where $C_h$ is the dimension of the shared embedding space set to $1024$ for all model variants.
 
 In addition, to enable text-conditioned cross-modal retrieval (V+T$\rightarrow$A, A+T$\rightarrow$V)—where the text supplies cues or intent that may be missing in the raw query—we compose the query modality with text to form jointly encoded features. Specifically, given class embeddings $\mathbf{c}^{a}$, $\mathbf{c}^{v}$, and $\mathbf{c}^{t}$ for audio, video, and text, we perform channel concatenation with text and project to the shared space to obtain $$\begin{align*}
 \mathbf{h}^{vt} &= \text{Proj}\big(\text{ChannelConcat}(\mathbf{c}^{v}, \mathbf{c}^{t})\big) \in \mathbb{R}^{C_h}, \\
@@ -618,32 +614,27 @@ Fig. 7 and 8 demonstrate qualitative video$\rightarrow$text and text$\rightarro
 
 ![](images/ce18539f0b09c1b61c431e52b4849559ea483f7b79050467e672e39353f9606b.webp)
 
-<figcaption>Figure 7: Video-caption <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Video retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.</figcaption>
-</figure>
+Figure 7: Video-caption <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Video retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.
 
 ![](images/a49718847be6182f782336c0a939924c22255e023249c19f6237b58b278a49f3.webp)
 
-<figcaption>Figure 8: Video <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Video-caption retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.</figcaption>
-</figure>
+Figure 8: Video <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Video-caption retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.
 
 Next, the following examples demonstrate PE$_\text{AV}$’s novel capability to extract and relate multiple modalities. Fig. 9 showcases joint audio+text$\rightarrow$video retrieval results. The additional audio context helps break the ties of the video and retrieve the corresponding video correctly compared with using either text or audio as the query. Moreover, in Fig. 10, retrieval based solely on video or audio omits key information. E.g., “audio $\rightarrow$ text” is unsuccessful because the visual cue of “car” is challenging to extract from the audio. By leveraging joint multimodal retrieval, PE$_\text{AV}$ incorporates both audio and video context, enabling it to correctly identify the top-1 result.
 
 ![](images/9ea432ef341997fb7ec289ce67c75ffe287204f01912c7baf42c44b4e77ebf31.webp)
 
-<figcaption>Figure 9: T <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Video retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded. </figcaption>
-</figure>
+Figure 9: T <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Video retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.
 
 ![](images/11d28df69b38d4f5d7cb29b9264fc082652337e3b1c28a261c495d217896a87c.webp)
 
-<figcaption>Figure 10: A/V/AV <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> AV-caption retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.</figcaption>
-</figure>
+Figure 10: A/V/AV <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> AV-caption retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. Ground truth (if present) is bolded.
 
 Furthermore, Fig. 11 demonstrates the speech $\rightarrow$ audio caption/transcript retrieval capabilities. First, when the audio caption is perturbed (similar and wrong examples), the retrieval score decreases, indicating the success of identifying the correct speaker, speaking style, and recording environment. In the second section, we replace some words in the correct transcript with similar-sounding words and find slightly lower scores. In contrast, rewriting the transcript with different words while preserving meaning significantly decreases scores, implying that PE$_\text{AV}$ captures pronunciation more than meaning in speech. Moreover, completely irrelevant transcripts lead to even worse scores. The final section shows the case in which both the caption and the transcript are present in the retrieved text. The highest score is achieved when both the caption and the transcript are correct, indicating that providing more textual information helps retrieve the desired speech signal. Finally, we replace the captions and transcripts with incorrect ones and find that incorrect transcripts decrease scores the most. The results reveal transcripts have a higher impact on the score than audio descriptions, offering more accurate retrieval between speech and text when the transcript is presented. Overall, the results strongly suggest the usefulness of PE$_\text{AV}$ for speech-related tasks.
 
 ![](images/dfb34755d72c0309c9df332743ce7e3a132be4a189df7a2a7e7e13f72f07d2c8.webp)
 
-<figcaption>Figure 11: Speech <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Audio-caption and transcript retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. The scores indicate the embedding similarity scores between the [CLS-A] and [CLS-AT]. </figcaption>
-</figure>
+Figure 11: Speech <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Audio-caption and transcript retrieval results from PE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">AV</mtext></msub><annotation encoding="application/x-tex">_\text{AV}</annotation></semantics></math>. The scores indicate the embedding similarity scores between the [CLS-A] and [CLS-AT].
 
 ## 4.5 Implementation Details
 
@@ -1193,8 +1184,7 @@ Figure 13a: Default implementation with all-gather for each loss computation
 
 Figure 13b: Efficient implementation with fewer all-gather
 
-<figcaption>Figure 13: <strong>Efficient implementation for SigLIP scaling.</strong> <em>Left:</em> Naïve computation involves <strong>two</strong> <code>all_gather</code> calls per loss pair which makes it hard to scale as the number of loss terms increase. <em>Right:</em> Our approach concatenates the first terms across all pairs along the batch axis (and likewise for the second terms), performs a <strong>single</strong> <code>all_gather</code> independent of the number of pairs, then splits by batch sizes before computing losses. This reduces collectives and improves throughput; in our setup (4 pairs, 8 nodes) we observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>40–50% speedup. </figcaption>
-</figure>
+Figure 13: **Efficient implementation for SigLIP scaling.** *Left:* Naïve computation involves **two** `all_gather` calls per loss pair which makes it hard to scale as the number of loss terms increase. *Right:* Our approach concatenates the first terms across all pairs along the batch axis (and likewise for the second terms), performs a **single** `all_gather` independent of the number of pairs, then splits by batch sizes before computing losses. This reduces collectives and improves throughput; in our setup (4 pairs, 8 nodes) we observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>40–50% speedup.
 
 Batch-wise concat/split is far cheaper than multiple cross-node collectives, yielding fewer synchronizations and better bandwidth utilization; in practice (4 pairs, 8 nodes) this reduces step time by approximately 40–50%.
 

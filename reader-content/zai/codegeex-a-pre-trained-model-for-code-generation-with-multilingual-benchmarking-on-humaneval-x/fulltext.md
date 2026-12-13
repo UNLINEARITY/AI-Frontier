@@ -11,7 +11,7 @@ arxiv_main_tex: 0_main.tex
 # CodeGeeX: A Pre-Trained Model for Code Generation with Multilingual Benchmarking on HumanEval-X
 
 \
-**Qinkai Zheng$^{\mathsection\circ}$$^*$, Xiao Xia$^{\mathsection}$ , Xu Zou$^{\mathsection}$, Yuxiao Dong$^{\mathsection}$ , Shan Wang$^{\circ}$, Yufei Xue$^{\circ}$, Zihan Wang$^{\mathsection}$,\
+**Qinkai Zheng$^{\mathsection\circ*}$, Xiao Xia$^{\mathsection}$ , Xu Zou$^{\mathsection}$, Yuxiao Dong$^{\mathsection}$ , Shan Wang$^{\circ}$, Yufei Xue$^{\circ}$, Zihan Wang$^{\mathsection}$,\
 **Lei Shen$^{\circ}$, Andi Wang$^{\circ}$, Yang Li$^{\circ}$, Teng Su$^{\diamond}$, Zhilin Yang$^{\mathsection\dagger}$, Jie Tang$^{\mathsection\dagger}$\
 \
 Tsinghua University$^{\mathsection}$, Zhipu.AI$^{\circ}$, Huawei$^{\diamond}$****
@@ -881,8 +881,7 @@ Table 6: Results of **code translation** task in HumanEval-X.
 
 ![](images/643b3ce0763b801564523282c8e45d8dca409a49f1c3cbb9d15498f6557f6bab.webp)
 
-<figcaption>Figure 7: <strong>Left</strong>: the proportions of running results of four models for each language. <strong>Right</strong>: the average result ratios across four models, with lines representing minimum and maximum values. For each model and each language, we study 200 samples generated under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">t=0.8</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">p=0.95</annotation></semantics></math>.</figcaption>
-</figure>
+Figure 7: **Left**: the proportions of running results of four models for each language. **Right**: the average result ratios across four models, with lines representing minimum and maximum values. For each model and each language, we study 200 samples generated under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">t=0.8</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">p=0.95</annotation></semantics></math>.
 
  7 shows the proportions of running results of four models. For all languages, the most common error type is wrong answer, with ratio ranging from 0.44 to 0.75 except for Go, showing that code generation models at the current stage mainly suffer from incorrect code logic rather than semantics. Go samples have a high syntax error rate, which may be due to Go having strict restrictions on syntax and forbidding unused variables and imports, failing to compile many logically correct codes. CodeGeeX has less rate to generate code that produces runtime, syntax, or semantic errors.
 

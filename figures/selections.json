@@ -13012,12 +13012,47 @@
     "id": "zai:glm-5-3-flashx",
     "source_kind": "html",
     "source_sha256": "b682b6e924ad3ef7c8eaff099b9aa3a46ee028cd16ab86939c4ba4dba792c1d7",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-14",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The visible page has three capability-example image assets with blank alt text, but they are demo imagery rather than technical architecture/results figures; the page has no suitable static figure for a reader summary.",
-    "reason_cn": "本次核查的官方网页没有可直接导出的静态科学图片，保留原文与官方来源。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/zai-glm-5-3-flashx-fig01.png",
+        "asset_url": "https://cloud-document-converter.oss-cn-beijing.aliyuncs.com/feishu2md/20260826/1787756367780-5fet8o.png",
+        "asset_sha256": "67f60211b78bb987bdc1cec93c32c676b5488f038dbbf56879e50d77946418dd",
+        "dimensions": [
+          1280,
+          680
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "",
+        "lead_in": "To minimize attention costs in long-context scenarios, we use a hybrid architecture combining linear and sparse attention.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": ""
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/zai-glm-5-3-flashx-fig02.png",
+        "asset_url": "https://cloud-document-converter.oss-cn-beijing.aliyuncs.com/feishu2md/20260826/1787756367779-b9g6ji.png",
+        "asset_sha256": "02cb159d2ea7948275d04ab745c935cc153b6320a9c364e22f5a9ffa4e75fbf5",
+        "dimensions": [
+          1280,
+          852
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "GLM-5.3-Flash pushes the Pareto frontier of the Artificial Analysis Intelligence Index v4.1.1, scoring 57 at just $0.045 per task (discounted) — a level of intelligence previously only available at roughly 10× the cost.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": ""
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "stepfun:step-5-preview-docs",
@@ -20198,23 +20233,60 @@
     "id": "cohere:north-micro-vision-instruct-model-card",
     "source_kind": "html",
     "source_sha256": "444f21f2f63745a5b0bcae3d56f8f13e130b263454f58c32d1164a49bd1b7062",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured model card is predominantly prose and tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方模型卡以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/cohere-north-micro-vision-instruct-model-card-fig01.png",
+        "asset_url": "https://cdn-uploads.huggingface.co/production/uploads/66d732effe6684fc16b12c28/hPsTh7FX3ONJXN3WfE0BX.png",
+        "asset_sha256": "cfabdb27f39057728438baf3a3ac9a511eb3baa4ef60a40a563deee9901d83b2",
+        "dimensions": [
+          3840,
+          2200
+        ],
+        "role": "architecture",
+        "caption": "High-level North Micro Vision architecture, consisting of a native-resolution vision encoder, a projector, and a language model.",
+        "alt": "North-Micro-Vision-Instruct-Architecture",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "minimax:minimax-music-3-model-card",
     "source_kind": "html",
     "source_sha256": "4fd97b5c444f693df5f0f08d1527537d8ed743b1bfdfb9ec984870c52a109d69",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured model card is predominantly prose and tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方模型卡以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/minimax-minimax-music-3-model-card-fig02.png",
+        "asset_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/resolve/main/figures/music3.0-Architecture-Diagram.png",
+        "asset_sha256": "a69b6f939699896193d417371fa0bb3748971c5aed9ab3118c3f75b5ac8ceac5",
+        "dimensions": [
+          4617,
+          3679
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "",
+        "lead_in": "MiniMax Music 3 combines an 8B Global LLM for long-range musical structure, a 0.6B Local LLM for frame-level acoustic detail, and a continuous hidden-state synthesis system based on Flow Matching and Flow-VAE. The model produces 32 kHz, 16-bit stereo WAV audio.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/MiniMaxAI/MiniMax-Music3/resolve/main/figures/music3.0-Architecture-Diagram.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "nvidia:cosmos-reason1-7b-model-card",
@@ -20242,23 +20314,76 @@
     "id": "mistral:leanstral-1-5-model-card",
     "source_kind": "html",
     "source_sha256": "e422d340321eaae3b6affb51d1076d4a07b1230e917c76980ac77da54bbf3fbc",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured model card is predominantly prose and tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方模型卡以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-leanstral-1-5-model-card-fig01.png",
+        "asset_url": "https://cdn-uploads.huggingface.co/production/uploads/66775fab8c58c5a12ae629ac/u5R3aWfUizTaxGemat-lU.png",
+        "asset_sha256": "e46f2dbb169dc0125cc4648985512bb0136fac9066c7a3f6451f4c4df8f1654e",
+        "dimensions": [
+          2267,
+          1325
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "leanstral_benchmark_comparison",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "mistral:mistral-small-4-model-card",
     "source_kind": "html",
     "source_sha256": "03ad608700ec7759692cd35869e9b7bb8af0c6830251542923bf8f5ee9ea6acf",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured model card is predominantly prose and tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方模型卡以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-mistral-small-4-model-card-fig01.png",
+        "asset_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/resolve/main/images/image2.png",
+        "asset_sha256": "abde364d45a8f25096dbe279b15db1acd1d4ea6f74fe858281266d5748ffd377",
+        "dimensions": [
+          2429,
+          1787
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Internal benchmark",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-mistral-small-4-model-card-fig02.png",
+        "asset_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/resolve/main/images/image3.png",
+        "asset_sha256": "b38c8a96b124ff831fa9e7270939123565b396485b48f3219f0387142661b735",
+        "dimensions": [
+          1999,
+          1585
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Internal benchmark - Reasoning",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "google:embeddinggemma-model-card",
@@ -20330,12 +20455,47 @@
     "id": "deepseek:deepseek-v2-5",
     "source_kind": "html",
     "source_sha256": "e14d966cbc35ae3f8f011dba6f1cab522df522f5f8df64eee0ac64621cafe1db",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/deepseek-deepseek-v2-5-fig01.jpg",
+        "asset_url": "https://cdn.deepseek.com/api-docs/benchmark_1.jpeg",
+        "asset_sha256": "c57bd1bda303d47fd3b07d0e9936ef4b02d1f2e4ace6c13ff9337844f5290346",
+        "dimensions": [
+          1524,
+          932
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "We assessed DeepSeek-V2.5 using industry-standard test sets.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/deepseek-deepseek-v2-5-fig02.png",
+        "asset_url": "https://cdn.deepseek.com/api-docs/benchmark_3.png",
+        "asset_sha256": "770f4f00706e24888db3bd0ca27f5bdbb5d1425466e288f809e3c5975e3f06a9",
+        "dimensions": [
+          1955,
+          1174
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "In the coding domain, DeepSeek-V2.5 retains the powerful code capabilities of DeepSeek-Coder-V2-0724.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "meta:llama-4-model-card",
@@ -20352,12 +20512,31 @@
     "id": "bytedance:seed-oss-model-card",
     "source_kind": "html",
     "source_sha256": "2af9089280e13b155c0033f2016c66f43aefe634bb2d6c9c74d88e1183f20d9e",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seed-oss-model-card-fig01.png",
+        "asset_url": "https://github.com/ByteDance-Seed/seed-oss/raw/master/figures/thinking_budget.png",
+        "asset_sha256": "3acc41ada52728454bd060fe5eddc8d3d0495cfdbdcb9eff41a0f49582442ab5",
+        "dimensions": [
+          5353,
+          1470
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "thinking_budget",
+        "lead_in": "Users can flexibly specify the model's thinking budget. The figure below shows the performance curves across different tasks as the thinking budget varies. For simpler tasks (such as IFEval), the model's chain of thought (CoT) is shorter, and the score exhibits fluctuations as the thinking budget increases. For more challenging tasks (such as AIME and LiveCodeBench), the model's CoT is longer, and the score improves with an increase in the thinking budget.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/ByteDance-Seed/seed-oss/raw/master/figures/thinking_budget.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "google:veo-3-1-model-card",
@@ -20374,34 +20553,127 @@
     "id": "zai:glm-asr-nano-model-card",
     "source_kind": "html",
     "source_sha256": "0aeea9120a7ec52d1b8320fc35a4ecd20fcec3601fab12b7a2697be6ab6e69ba",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/zai-glm-asr-nano-model-card-fig01.png",
+        "asset_url": "https://github.com/zai-org/GLM-ASR/raw/main/resources/bench.png",
+        "asset_sha256": "028c3c7aa8f47a1e73f468ba81f25a4a7cc1f9efdaca69593336ebdab893cfd0",
+        "dimensions": [
+          1600,
+          1029
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Benchmark results",
+        "lead_in": "We evaluated GLM-ASR-Nano against leading open-source and closed-source models. The results demonstrate that GLM-ASR-Nano (1.5B) achieves superior performance, particularly in challenging acoustic environments.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "table",
+        "figure_number": null,
+        "html_asset_reference": "/zai-org/GLM-ASR/raw/main/resources/bench.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/zai-glm-asr-nano-model-card-fig02.png",
+        "asset_url": "https://github.com/zai-org/GLM-ASR/raw/main/resources/languages.png",
+        "asset_sha256": "3e4b29567b91afdeaad9e7491322e2462b37b4f9f9b94105849e44b0cdc5135a",
+        "dimensions": [
+          1600,
+          1091
+        ],
+        "role": "overview",
+        "caption": "",
+        "alt": "Supported Languages List",
+        "lead_in": "GLM-ASR-Nano supports 17 languages with high usability (WER ≤ 20%), specifically optimized for the following regions:",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/zai-org/GLM-ASR/raw/main/resources/languages.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "minimax:minimax-m2-1-model-card",
     "source_kind": "html",
     "source_sha256": "dc10ac411ff2dd0c232955e4d9ac115647305bb32ffb48fa035cc14c9e8c8437",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/minimax-minimax-m2-1-model-card-fig01.jpg",
+        "asset_url": "https://github.com/MiniMax-AI/MiniMax-M2.1/raw/main/figures/bench.jpg",
+        "asset_sha256": "cd452e38afacbeed4e683fefacf8e7479af3e88c819ddcac55a42be7aad23431",
+        "dimensions": [
+          10611,
+          3615
+        ],
+        "role": "results",
+        "caption": "MiniMax-M2.1 delivers a significant leap over M2 on core software engineering leaderboards. It shines particularly bright in multilingual scenarios, where it outperforms Claude Sonnet 4.5 and closely approaches Claude Opus 4.5.",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/MiniMax-AI/MiniMax-M2.1/raw/main/figures/bench.jpg"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "zai:glm-image-model-card",
     "source_kind": "html",
     "source_sha256": "8d3786712a719d3aa9d91a23cca29865c926501db3b4cd4af22c473fb6f6c6b6",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/zai-glm-image-model-card-fig01.jpg",
+        "asset_url": "https://github.com/zai-org/GLM-Image/raw/main/resources/architecture_1.jpeg",
+        "asset_sha256": "b2458f52fb307eca72d54c954b7187b4cd9f068b446eea677364610936d19b4e",
+        "dimensions": [
+          1280,
+          314
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "architecture_1",
+        "lead_in": "Model architecture: a hybrid autoregressive + diffusion decoder design.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/zai-org/GLM-Image/raw/main/resources/architecture_1.jpeg"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/zai-glm-image-model-card-fig02.jpg",
+        "asset_url": "https://github.com/zai-org/GLM-Image/raw/main/resources/architecture_2.jpeg",
+        "asset_sha256": "c34cc998712451404264d1b02ab48485fe7eec001eb22a00a10eb1cc0affc3d2",
+        "dimensions": [
+          1278,
+          527
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "architecture_2",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/zai-org/GLM-Image/raw/main/resources/architecture_2.jpeg"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "bytedance:seedrealtime",
@@ -20418,34 +20690,125 @@
     "id": "meta:muse-spark-1-2",
     "source_kind": "html",
     "source_sha256": "3069c0571a1cc59417941a4d789a51a64b089a7e0d865669c87b51c897d6fdc0",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/meta-muse-spark-1-2-fig01.png",
+        "asset_url": "https://research.meta.ai/articles/introducing-muse-code-and-muse-spark-1-2/evaluations/terminal-bench-2-1-v1.png",
+        "asset_sha256": "86cd698d4da69f0a9272c6a1379ef9f6ac8af6ac72ab9ea0835fcab1f19a7e41",
+        "dimensions": [
+          1080,
+          1080
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Bar chart comparing Terminal-Bench 2.1 scores for Muse Spark 1.2 and other coding models.",
+        "lead_in": "For more details about our evaluations, see our report.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/articles/introducing-muse-code-and-muse-spark-1-2/evaluations/terminal-bench-2-1-v1.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/meta-muse-spark-1-2-fig02.png",
+        "asset_url": "https://research.meta.ai/articles/introducing-muse-code-and-muse-spark-1-2/kernel-optimization/kda-speedup-v1.png",
+        "asset_sha256": "261691d50732fa5666be10b252f8d06352eea833f1c87f557e55bbafda7f1c33",
+        "dimensions": [
+          1916,
+          1080
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Chart comparing KDA kernel speedup against the baseline over cumulative tool calls for Muse Spark 1.2 and other models.",
+        "lead_in": "The agent continues to achieve substantial improvements over the provided baseline implementation.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/articles/introducing-muse-code-and-muse-spark-1-2/kernel-optimization/kda-speedup-v1.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "meta:muse-spark-1-3",
     "source_kind": "html",
     "source_sha256": "639a2c13dc093e0cf5e138b6137ef8bdb1896352c1e6f40dbe54bac59f541dcb",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/meta-muse-spark-1-3-fig01.webp",
+        "asset_url": "https://research.meta.ai/_next/image?url=/articles/introducing-muse-1-3/benchmarks/benchmark-scorecard-v6.webp&w=3840&q=90&dpl=dpl_4JjCuB54XHErWtcA1cwWFWehy9He",
+        "asset_sha256": "f3ebe2a54d79082c9b5cfacfade4fda6f809ade61e86218fe74045fd76cce92a",
+        "dimensions": [
+          2160,
+          1940
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Benchmark scorecard comparing Muse Spark 1.3, Muse Spark 1.2, GPT 5.6 Sol (max), and Opus 5 (max) across agent, coding, instruction-following, and long-context evaluations.",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "table",
+        "figure_number": null,
+        "html_asset_reference": "/_next/image?url=%2Farticles%2Fintroducing-muse-1-3%2Fbenchmarks%2Fbenchmark-scorecard-v6.webp&w=3840&q=90&dpl=dpl_4JjCuB54XHErWtcA1cwWFWehy9He"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "cohere:embed-5-model-card",
     "source_kind": "html",
     "source_sha256": "6304a413da3934d63a908e7fe11ff3663afc576858c74f6ccf89eb2d5836553c",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "The captured page is prose/tables; no source-native figure was selected in this pass.",
-    "reason_cn": "所核查官方页面以文字与表格为主；本轮未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/cohere-embed-5-model-card-fig01.webp",
+        "asset_url": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/f029398bd8eb2e47be8608cf1b7b3db519954cda-7600x5672.png?auto=format&fit=max&q=80&w=800",
+        "asset_sha256": "2978eb11bb561b470c0a2c8dcf203566962b3749f83dfae062f22af1cea2a7c0",
+        "dimensions": [
+          800,
+          597
+        ],
+        "role": "results",
+        "caption": "Retrieval quality (RCP-nDCG@10) across eight visually rich document domains. Evaluations consisted of parsed text outputs, curated by the authors of ViDoRe.",
+        "alt": "Bar chart comparing average ViDoRe V3 retrieval quality across seven embedding models. Cohere Embed 5 Pro scores 85.8, Cohere Embed 5 Fast 84.5, Voyage 4 Large 83.7, Gemini Embedding 2 83.2, Cohere Embed 4 77.0, OpenAI text-embedding-3-large 75.5, and Jina Embeddings v5 Text Small 74.5.",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/cohere-embed-5-model-card-fig02.webp",
+        "asset_url": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b9f6382c930799e9bbcb6ed8c57dbd8d2d6b72e6-8516x5832.png?auto=format&fit=max&q=80&w=800",
+        "asset_sha256": "07781d0433782d06ab1b78cea3f4ab1b3d8c0448f0a856cb2c781f45216c9d62",
+        "dimensions": [
+          800,
+          548
+        ],
+        "role": "results",
+        "caption": "Retrieval quality (RCP-nDCG@10) against storage cost at different vector dimensions and precisions. Storage cost is given relative to a 2048-dimension FP32 vector. Farther left is more efficient. Retrieval was evaluated using ViDoRe V3 (eight datasets).",
+        "alt": "Chart comparing retrieval quality versus relative vector storage cost for Cohere Embed 5 Pro/Fast and Voyage 4 Large across FP32, INT8, and binary precisions.",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "nvidia:nemotron-parse-2-0-model-card",
@@ -20462,12 +20825,49 @@
     "id": "nvidia:nemotron-3-5-asr-model-card",
     "source_kind": "html",
     "source_sha256": "b35d14a8a68c2fa7e8481e00ec459b03b4b51715a47af267bb35d017ec7429eb",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "Captured official page is prose/table content; no source-native figure selected.",
-    "reason_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-nemotron-3-5-asr-model-card-fig01.png",
+        "asset_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/model_architecture.png",
+        "asset_sha256": "3146643d1a7c8dd424adcb221a5dabbda6951da1ef3937f7d15b29e46e5fa272",
+        "dimensions": [
+          2752,
+          1056
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "Nemotron 3.5 ASR architecture: FastConformer encoder and language-ID encoding are concatenated, projected, and fed to the RNNT decoder",
+        "lead_in": "This model consists of a cache-aware streaming Parakeet (FastConformer) encoder with an RNN-T decoder and language-ID prompt conditioning.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": "",
+        "html_asset_reference": "/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/model_architecture.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-nemotron-3-5-asr-model-card-fig02.png",
+        "asset_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/fleurs_wer_vs_chunk_size.png",
+        "asset_sha256": "9b340101e45a7ba6268f1b9c90037d9c2cf00c2c1768272bd3bdcaffd9b231ff",
+        "dimensions": [
+          1200,
+          720
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "FLEURS average WER vs streaming chunk size (LangID vs Auto-detect)",
+        "lead_in": "ASR performance is measured using Word Error Rate (WER) on the FLEURS test sets.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": "",
+        "html_asset_reference": "/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/fleurs_wer_vs_chunk_size.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "nvidia:nemotron-3-embed-model-card",
@@ -20484,12 +20884,31 @@
     "id": "nvidia:magpietts-model-card",
     "source_kind": "html",
     "source_sha256": "a3931fdd759d2dd5a4fbefbbefd2a2aa8b196f52b7c0af47446b05c5e834422f",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "Captured official page is prose/table content; no source-native figure selected.",
-    "reason_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-magpietts-model-card-fig01.png",
+        "asset_url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m/resolve/main/magpietts_architecture.png",
+        "asset_sha256": "a2761babec386037ee1cae35e8251c5293c76710f9b290cf389b17b01c2d9afa",
+        "dimensions": [
+          813,
+          532
+        ],
+        "role": "architecture",
+        "caption": "MagpieTTS Model Architecture",
+        "alt": "MagpieTTS Model Architecture",
+        "lead_in": "The model adopts a transformer encoder–decoder architecture that autoregressively predicts discrete audio codec tokens, using multi-codebook prediction (typically 8 codebooks) with frame stacking (factor = 2) and a local transformer for fine-grained refinement of high-fidelity audio.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": "",
+        "html_asset_reference": "/nvidia/magpie_tts_multilingual_357m/resolve/main/magpietts_architecture.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "nvidia:cosmos-reason2-model-card",
@@ -20638,12 +21057,49 @@
     "id": "tencent:hy3-model-card",
     "source_kind": "html",
     "source_sha256": "3e4d8f1a32801f9c3a356e1043810bc6438fff3e9db10f21ea046a3173029fc2",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "Captured official page is prose/table content; no source-native figure selected.",
-    "reason_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/tencent-hy3-model-card-fig01.png",
+        "asset_url": "https://github.com/Tencent-Hunyuan/Hy3/raw/main/assets/benchmark.png",
+        "asset_sha256": "4e85c1ec7d769ec1211a479338ab8a5f6ca8d03eb791a4664cef030e162c027b",
+        "dimensions": [
+          3500,
+          2500
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "Building on Hy3 Preview, we further improved the quality and diversity of post-training data while scaling up RL training. Hy3 shows solid gains across reasoning, agentic, and long-context tasks, competitive with much larger flagship models.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/Tencent-Hunyuan/Hy3/raw/main/assets/benchmark.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/tencent-hy3-model-card-fig02.jpg",
+        "asset_url": "https://github.com/Tencent-Hunyuan/Hy3/raw/main/assets/benchmark-appendix.png",
+        "asset_sha256": "c2b5092a0dd1207a6b356fed2047956bbce13e8441943c19b266ef9bbca3d174",
+        "dimensions": [
+          4602,
+          6438
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "table",
+        "figure_number": null,
+        "html_asset_reference": "/Tencent-Hunyuan/Hy3/raw/main/assets/benchmark-appendix.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "zai:glm-5-3-flash-model-card",
@@ -20737,12 +21193,31 @@
     "id": "minimax:minimax-m2-1-report",
     "source_kind": "html",
     "source_sha256": "8652131dc79aa48b0b74c8dd536663bcbd99e24de28734f13cdb993a5a673aaa",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "Captured official page is prose/table content; no source-native figure selected.",
-    "reason_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/minimax-minimax-m2-1-report-fig01.jpg",
+        "asset_url": "https://github.com/MiniMax-AI/MiniMax-M2.1/raw/main/figures/bench.jpg",
+        "asset_sha256": "cd452e38afacbeed4e683fefacf8e7479af3e88c819ddcac55a42be7aad23431",
+        "dimensions": [
+          10611,
+          3615
+        ],
+        "role": "results",
+        "caption": "MiniMax-M2.1 delivers a significant leap over M2 on core software engineering leaderboards. It shines particularly bright in multilingual scenarios, where it outperforms Claude Sonnet 4.5 and closely approaches Claude Opus 4.5.",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/MiniMax-AI/MiniMax-M2.1/raw/main/figures/bench.jpg"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "google:t5gemma-model-card",
@@ -20770,12 +21245,31 @@
     "id": "meta:muse-personal-ai-agent",
     "source_kind": "html",
     "source_sha256": "20c63e2ab513df38c7f409f96022609f27be08c4dffc6525a2489c43c7349570",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "Captured official page is prose/table content; no source-native figure selected.",
-    "reason_cn": "所核查官方页面为文字或表格，未选取原生配图。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/meta-muse-personal-ai-agent-fig01.png",
+        "asset_url": "https://research.meta.ai/articles/security-and-safety-for-ai-agents-our-approach-with-hatch/system-architecture-v3.png",
+        "asset_sha256": "c6f5efb19ff005733c63b8bf68703aa58a3c186a7e832bce204c9f653e60dbd0",
+        "dimensions": [
+          2842,
+          1359
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "Muse system architecture showing user controls, the isolated runtime cell, host-side safety and credential services, Sentinel, and connections to external services.",
+        "lead_in": "The VM is structured carefully to separate what you and your Muse do from everything we’ve built in to keep you safe using Linux isolation primitives. The right mental model is two isolated security domains on one box, not an LLM powered agent with root.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/articles/security-and-safety-for-ai-agents-our-approach-with-hatch/system-architecture-v3.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "mistral:codestral-embed-model-card",
@@ -20858,23 +21352,79 @@
     "id": "nvidia:nemotron-3-nano-30b-a3b-model-card",
     "source_kind": "html",
     "source_sha256": "a1a2014552883ed3c70420fd830fbdf36baa0a54a21ef253e6df6420165aa8ff",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
-    "reason_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-nemotron-3-nano-30b-a3b-model-card-fig01.png",
+        "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16/resolve/main/accuracy_chart.png",
+        "asset_sha256": "5fc15c89729277632af6491fd62b023af7e36345c1131a3f5e9801f8dacd54f8",
+        "dimensions": [
+          2304,
+          864
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16/resolve/main/accuracy_chart.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "minimax:minimax-h3-technical-report",
     "source_kind": "html",
     "source_sha256": "fb66c0ebbd8e4db911444b7cb8aed73872d9d7075e9d9785071c54ef10496ec6",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
-    "reason_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/minimax-minimax-h3-technical-report-fig01.png",
+        "asset_url": "https://github.com/MiniMax-AI/MiniMax-H3/raw/main/assets/overview.png",
+        "asset_sha256": "b32290cdabb1fe08982ecca971b3df7e14b22c661b171db610c1fa66198881b9",
+        "dimensions": [
+          3616,
+          1336
+        ],
+        "role": "overview",
+        "caption": "",
+        "alt": "Image",
+        "lead_in": "The complete H3 system consists of the following three modules:",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/MiniMax-AI/MiniMax-H3/raw/main/assets/overview.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/minimax-minimax-h3-technical-report-fig02.png",
+        "asset_url": "https://github.com/MiniMax-AI/MiniMax-H3/raw/main/assets/full-arch.png",
+        "asset_sha256": "5bd8e4077a11a400ab32ed8d8b6cfc81b16fdd0af3fd1716e78544b0e02ed38d",
+        "dimensions": [
+          3936,
+          2186
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "Image",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/MiniMax-AI/MiniMax-H3/raw/main/assets/full-arch.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "tencent:hunyuan3d-3-1",
@@ -20924,12 +21474,47 @@
     "id": "meta:muse-image-video",
     "source_kind": "html",
     "source_sha256": "74c7ee41f27ccd16d653401ec08be8b5e67a71e3b05408806efc3a9e68f143ef",
-    "status": "no_native_static_figure_available",
-    "reviewed_at": "2026-10-17",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
     "inspected_pages": [],
-    "figures": [],
-    "reason_en": "No source-native architecture or results figure was selected in this pass; the official page remains linked.",
-    "reason_cn": "本轮未选取原生架构或结果配图；官方页面仍可直接访问。"
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/meta-muse-image-video-fig01.png",
+        "asset_url": "https://lookaside.fbsbx.com/elementpath/media/?media_id=1020234107374296&version=1783727678",
+        "asset_sha256": "45644458da59d5c5f83ac24c03a79150d22a82c15ce9cef9d466e0bb75c39878",
+        "dimensions": [
+          2880,
+          1620
+        ],
+        "role": "results",
+        "caption": "Muse Image improves with search tool use. Win rate from internal ablation.",
+        "alt": "",
+        "lead_in": "Search. Muse Image learns to search the web to ground generated images in factual and real-time information and visual references. Enabling search improves factual accuracy on knowledge-intensive prompts, particularly those involving current events and real-world facts.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/meta-muse-image-video-fig02.png",
+        "asset_url": "https://lookaside.fbsbx.com/elementpath/media/?media_id=1877978896921254&version=1783727678",
+        "asset_sha256": "20759d7e0dfb4c82871afecbc3fb0abbb2a5b532b7edd310edd79c360ef8e691",
+        "dimensions": [
+          2880,
+          1620
+        ],
+        "role": "results",
+        "caption": "Muse Image improves with scaling test-time compute. Elo from internal ablation.",
+        "alt": "",
+        "lead_in": "Like language models, Muse Image improves the more it thinks at inference time. With more test-time compute, the model reasons more, uses more tool calls, and uses more self-refinement steps to improve its generations. Increasing reasoning strength (and thus test-time compute) improves human-preference Elo scores and shows an approximately log-linear scaling relationship. Notably, this compute spans two very different kinds of work — text tokens for reasoning, visual tokens for generation — yet quality is a function of the combined total compute.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
   },
   {
     "id": "nvidia:nemotron-labs-voicechat-11b",
@@ -21593,5 +22178,600 @@
     "reason_cn": "2026-12-10 收录；尚未进行配图目检。",
     "figures": [],
     "reviewed_at": null
+  },
+  {
+    "id": "1x:1x-world-model-2026",
+    "source_kind": "html",
+    "source_sha256": "199ceb022689f8dc95750053ced568641b25590350cd370caa6533469316b8c2",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured page draws its result charts as inline SVG rather than downloadable images: “DISTRIBUTION BY SEGMENT COUNT”, “1XWM SUCCESS RATE BY TASK (±1 SE)”, “PULL TISSUE TASK STUDY WITH PARALLEL GENERATIONS (±1 SE)”, “HUMAN ACCEPTANCE OF GENERATED VIDEOS (±1 SE)”, and “1XWM REAL-WORLD ABLATION STUDIES (±1 SE)”. Demonstrations are embedded videos. The static img elements are a cover image, video thumbnails, and unrelated article cards.",
+    "reason_cn": "所核查页面的结果图是内嵌 SVG，而不是可下载图片，包括“DISTRIBUTION BY SEGMENT COUNT”、“1XWM SUCCESS RATE BY TASK (±1 SE)”、“PULL TISSUE TASK STUDY WITH PARALLEL GENERATIONS (±1 SE)”、“HUMAN ACCEPTANCE OF GENERATED VIDEOS (±1 SE)”和“1XWM REAL-WORLD ABLATION STUDIES (±1 SE)”。演示为嵌入视频。静态 img 仅为封面、视频缩略图和无关文章卡片。"
+  },
+  {
+    "id": "bytedance:seedream-5-5",
+    "source_kind": "html",
+    "source_sha256": "7cff3db9dfca1829b99cf13e051c7d3e89a9aafe1de206cadbe2438c9841e2b3",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seedream-5-5-fig01.jpg",
+        "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mw8ql1vo.jpg",
+        "asset_sha256": "a6f9ec288a65fc2946f074357330ad0b9b238208dd7a35066223eac40deae5b3",
+        "dimensions": [
+          1280,
+          828
+        ],
+        "role": "results",
+        "caption": "Seedream 5.5 performance across production use cases. Left: usability rate. Right: mean opinion score (MOS).",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seedream-5-5-fig02.jpg",
+        "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mw8m342o.jpg",
+        "asset_sha256": "2278cdb6f2422df84396213eb4a31e286ae2d093731b998df112a679a27050f8",
+        "dimensions": [
+          2619,
+          1544
+        ],
+        "role": "results",
+        "caption": "Text structure and realism evaluations. The chart shows Seedream 5.5's GSB scores in text-to-image and image-to-image tasks.",
+        "alt": "Text structure and realism evaluations. The chart shows Seedream 5.5's GSB scores in text-to-image and image-to-image tasks.",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seedream-5-5-fig03.jpg",
+        "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mw8qmvhl.jpg",
+        "asset_sha256": "283063d080e05f6c0752ad8e679b00fafae2bbd8f305522c3102d71847d64a41",
+        "dimensions": [
+          1280,
+          536
+        ],
+        "role": "results",
+        "caption": "Text rendering quality. Left: severe text corruption rate. Right: minor text corruption rate. Lower values indicate fewer errors.",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "bytedance:seed-audio-1-5",
+    "source_kind": "html",
+    "source_sha256": "5890af0cb3367e430ec8f5dd075366a547e240d7fa0790ddd80c44bf37d450fd",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seed-audio-1-5-fig01.png",
+        "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mx2xpbto.png",
+        "asset_sha256": "0316140ff58d4db185d2dd0d75fe28d9c1efb4420051a9fef41b7591f555a41b",
+        "dimensions": [
+          2618,
+          1139
+        ],
+        "role": "results",
+        "caption": "(a) Availability Rates of Seed Audio 1.5 on TV2A and TAV2A tasks (b) Seed Audio 1.5 vs. Seed Audio 1.0 on T2A and TA2A tasks",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seed-audio-1-5-fig02.png",
+        "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mx2xp5q0.png",
+        "asset_sha256": "514769e4403243c25291fe457720ac389c0daab5a42cfcfd1f5726b03a6ceb15",
+        "dimensions": [
+          2619,
+          1129
+        ],
+        "role": "results",
+        "caption": "Seed Audio 1.5 vs. Seed Audio 1.0 on multilingual generation tasks",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/bytedance-seed-audio-1-5-fig03.png",
+        "asset_url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/user-upload/4xfa4mx2xoh4b.png",
+        "asset_sha256": "32b54e4be74f13c2c31cf71eb544ecaaf00495d47fb15a636c78857325f5407c",
+        "dimensions": [
+          2624,
+          1222
+        ],
+        "role": "results",
+        "caption": "Subjective evaluation of Seed Audio 1.5's timestamp control across tasks",
+        "alt": "",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "google:magenta-realtime-3-model-card",
+    "source_kind": "html",
+    "source_sha256": "9d57625735e5d1646067c04831c71e753da5cc255b2bf88675ac6b176e9f7841",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured Hugging Face model card contains only the site logo and an organization avatar. Architecture, inputs, training, and limitations are described in text. The card says evaluation metrics and results will be shared in a forthcoming technical report. No static technical figure is present.",
+    "reason_cn": "所核查的 Hugging Face 模型卡仅有站点标志与组织头像。架构、输入、训练与局限以文字描述；页面写明评测指标与结果将见于即将发布的技术报告。没有可导出的静态技术图。"
+  },
+  {
+    "id": "mistral:mistral-multimodal-embed-1b-model-card",
+    "source_kind": "html",
+    "source_sha256": "0d5ed78912cfc77f94b036cb6139eccde8df714215ac0c982ed4d6c63f275433",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-mistral-multimodal-embed-1b-model-card-fig01.png",
+        "asset_url": "https://cdn-uploads.huggingface.co/production/uploads/69b0227fc166b6aed8902115/yO7LgHa-aUUQ0-tXS4LQh.png",
+        "asset_sha256": "b96495e7d275950d3004371cfb0c49ba149daca8a72aa154017a1867797ce2be",
+        "dimensions": [
+          1958,
+          706
+        ],
+        "role": "overview",
+        "caption": "",
+        "alt": "Clipstral maps multilingual text, images and videos into one shared embedding space, used for retrieval, zero-shot classification and deduplication",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "mistral:voxtral-transcribe-3-deep-dive",
+    "source_kind": "html",
+    "source_sha256": "32064e713b087a15e702b29b0275b21e83b345d20f3821de28f5a8f0075be88a",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-voxtral-transcribe-3-deep-dive-fig01.webp",
+        "asset_url": "https://mistral.ai/_astro/final_repeat_Z2hUgMA.webp?dpl=6b1c635e611c1f4953d593c6",
+        "asset_sha256": "e6efb3580d8ed38e4a13c700a313215c3c8a6834f50a633aa89c1585c42e64a4",
+        "dimensions": [
+          2400,
+          822
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "",
+        "lead_in": "The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b).",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/_astro/final_repeat_Z2hUgMA.webp?dpl=6b1c635e611c1f4953d593c6"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-voxtral-transcribe-3-deep-dive-fig02.webp",
+        "asset_url": "https://mistral.ai/_astro/eot_vyPqW.webp?dpl=6b1c635e611c1f4953d593c6",
+        "asset_sha256": "4963329c4782243c8ad5f01c7eb1d4d2322d6c92ef2bed62be7aaf6aaecea92b",
+        "dimensions": [
+          1944,
+          1192
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "",
+        "lead_in": "Figure below shows the trade-off between false cut-off rate and latency on the LiveKit benchmark.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/_astro/eot_vyPqW.webp?dpl=6b1c635e611c1f4953d593c6"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/mistral-voxtral-transcribe-3-deep-dive-fig03.webp",
+        "asset_url": "https://mistral.ai/_astro/turn-detection_1dl1JY.webp?dpl=6b1c635e611c1f4953d593c6",
+        "asset_sha256": "7e882ef7098cd4e6ceb1ef1cd696026a8eb93e49a0f333b19cb566878b9a077a",
+        "dimensions": [
+          2400,
+          780
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "",
+        "lead_in": "To map the Semantic VAD probabilities to turn-detection decisions, we use a state-machine that activates when the probability exceeds a start_threshold, and deactivates when it drops below end_threshold, thus declaring an EOT:",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/_astro/turn-detection_1dl1JY.webp?dpl=6b1c635e611c1f4953d593c6"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "nvidia:nemotron-3-5-transcribe-model-card",
+    "source_kind": "html",
+    "source_sha256": "1cc61e003a1177c10debacfab51ea55b9f4f49829f699c7d78481fa4b8e0dbc7",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-nemotron-3-5-transcribe-model-card-fig01.png",
+        "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/architecture.png",
+        "asset_sha256": "bcf8a0ae24191ed08feede766aedb2cca1431dd389badc8c691f6d85c4cad712",
+        "dimensions": [
+          1648,
+          791
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "Architecture of Nemotron 3.5 Transcribe: a Parallel Expert Encoder with ASR and diarization branches feeds the hybrid Mamba-Transformer MoE language model, with MTP and CTC timestamp heads",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/architecture.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-nemotron-3-5-transcribe-model-card-fig02.png",
+        "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/serving_performance.png",
+        "asset_sha256": "6da08005d04388bace9ada9219d54dcf60296bbbbb91d8601205ec7b5eb1479f",
+        "dimensions": [
+          1725,
+          780
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Throughput versus median request latency of the Nemotron Transcribe NIM on one RTX PRO 6000 Blackwell Server Edition GPU for BF16, FP8, and NVFP4 with and without speculative decoding",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/serving_performance.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/nvidia-nemotron-3-5-transcribe-model-card-fig03.png",
+        "asset_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/hero.png",
+        "asset_sha256": "a7a120da10970753a539fc8426238bab866725ce75cf4e2b54d3a5dd75948efc",
+        "dimensions": [
+          1600,
+          965
+        ],
+        "role": "overview",
+        "caption": "",
+        "alt": "Nemotron 3.5 Transcribe overview: one speech LLM transcribes a recording in the style selected by the instruction",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8/resolve/main/hero.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "qwen:qwen4-35b-a3b-model-card",
+    "source_kind": "html",
+    "source_sha256": "3f401719eb7813601befde854b0a6088ba13b93ea754a6392964081c6f8dacf5",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/qwen-qwen4-35b-a3b-model-card-fig01.png",
+        "asset_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png",
+        "asset_sha256": "2c404443325ece895145c0bddb38be88a1fb4772a3ab94412693e2711a22c663",
+        "dimensions": [
+          5400,
+          3600
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Qwen4-35B-A3B Benchmark Results",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "skild:self-improvement-physical-world",
+    "source_kind": "html",
+    "source_sha256": "96690af051ce6e6f603d758ed4c103cd79283a6bd254a1e4a3353d882bde0aea",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured article has no static technical img or source image. Demonstration clips are video elements, with poster frames that are not img or source assets. The warehouse throughput comparison is an inline figure (class si-warehouse-plot) without an image URL. Logos and arrow icons were excluded. Table 1, Table 2, and Figure 4 are cited from the paper and are not embedded as images.",
+    "reason_cn": "捕获的文章没有静态技术 img 或 source 图片。演示片段是 video 元素，海报帧不是 img 或 source 资源。仓库吞吐对比是内联图（class si-warehouse-plot），没有图片 URL。标志和箭头图标已排除。Table 1、Table 2 和 Figure 4 是对论文的引用，并未作为图片嵌入。"
+  },
+  {
+    "id": "tencent:hy4-system-card",
+    "source_kind": "html",
+    "source_sha256": "939fc09c95205ab0ee1fd3882a5282949cc65fe734605c85b3f8a1473eae9204",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/tencent-hy4-system-card-fig01.png",
+        "asset_url": "https://github.com/Tencent-Hunyuan/Hy4/raw/main/assets/dfly2.png",
+        "asset_sha256": "1a38561973c67c7834cbacf44df02d7d6ea9e569e50514b6bd58ac28a6e94ae9",
+        "dimensions": [
+          7260,
+          5052
+        ],
+        "role": "architecture",
+        "caption": "",
+        "alt": "DFly2 architecture: each draft layer reuses the KV cache and indexer-selected top-k positions of a Hy4 DSA layer",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/Tencent-Hunyuan/Hy4/raw/main/assets/dfly2.png"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/tencent-hy4-system-card-fig02.jpg",
+        "asset_url": "https://github.com/Tencent-Hunyuan/Hy4/raw/main/assets/benchmark.jpg",
+        "asset_sha256": "5752db9d37eac7b7d8331ba90c0588fa0044355cb8f0acda142185c6966ecdef",
+        "dimensions": [
+          5200,
+          3829
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Hy4 benchmark highlights compared with Hy4 preview and other models",
+        "lead_in": "",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/Tencent-Hunyuan/Hy4/raw/main/assets/benchmark.jpg"
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/tencent-hy4-system-card-fig03.png",
+        "asset_url": "https://github.com/Tencent-Hunyuan/Hy4/raw/main/assets/pretrained-model-bpb.png",
+        "asset_sha256": "1ad7aada7fcac0f34a88b629789bb6dce512b403b310faa5f7201dfc013b9640",
+        "dimensions": [
+          4000,
+          2880
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Bits-per-byte on internal code and agent validation versus active parameters; lower is better",
+        "lead_in": "Bits-per-byte (BPB) on internal code & agent validation, lower is better:",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null,
+        "html_asset_reference": "/Tencent-Hunyuan/Hy4/raw/main/assets/pretrained-model-bpb.png"
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "moonshot:kimi-k3-1-pro",
+    "source_kind": "html",
+    "source_sha256": "3fd053c49352dc15fa8cb3de489c605f726b7c91df68c62b0079785f3a9d55dc",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/moonshot-kimi-k3-1-pro-fig01.webp",
+        "asset_url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/43394bf2-0bfe-4f41-8f93-bb7fb3a079c2.webp",
+        "asset_sha256": "da7bd9b37dbb885c12590c7b320bb8a94dd855dbf593c5dd866b2ec086eda419",
+        "dimensions": [
+          7110,
+          9665
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Benchmark results for Kimi K3.1 Pro and peer models across 14 coding, science, and knowledge-work evaluations",
+        "lead_in": "Across coding, agentic, and knowledge benchmarks, K3.1 Pro matches or approaches the strongest proprietary models.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/moonshot-kimi-k3-1-pro-fig02.webp",
+        "asset_url": "https://statics.kimi.ai/kimi-blogs/kimi-k3-1/20261023/hallu-bench-results-v2.webp",
+        "asset_sha256": "a2d382925fc460ea83a4d236f4861d926011d3710ec0378a27742e0659341ab1",
+        "dimensions": [
+          2400,
+          743
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "Kimi Hallu Bench claim-level hallucination rates (lower is better): without tools, GPT-6 Astra 4.2, Kimi K3.1 Pro 5.4, Opus 5.5 6.8, Fable 5.1 11.4, DeepSeek-V4.1-Flash-1017 13.1, GLM-5.3 14.8; Hard with tools, GPT-6 Astra 5.5, Kimi K3.1 Pro 8.3, Opus 5.5 15.0, GLM-5.3 22.6, DeepSeek-V4.1-Flash-1017 23.3, Fable 5.1 23.3",
+        "lead_in": "On Kimi Hallu Bench Hard bench, an internal benchmark designed to stress-test factual accuracy, its claim-level hallucination rate fell from 23.4% for K3 to 8.3%, while the share of responses containing at least one factual error was just 42.4% of its predecessor's rate.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      },
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/moonshot-kimi-k3-1-pro-fig03.webp",
+        "asset_url": "https://statics.kimi.ai/kimi-blogs/kimi-k3-1/20261023/xdev-bench-hard-results.webp",
+        "asset_sha256": "cd79de99bb432bc4be2877b57c64cb2d2d40428a3ada7f5f59c7b2024d8ca975",
+        "dimensions": [
+          2400,
+          1238
+        ],
+        "role": "safety_evaluation",
+        "caption": "",
+        "alt": "Internal xdev-bench-hard (pass@3) results: GPT-5.6 Sol (third-party evaluation) solves 100 problems, the Kimi model without cyber risk-reduction 90.5, DeepSeek-V4.1-Flash 85.7, Kimi K3.1 Pro 81.0, GLM-5.3 57.1, and Kimi K3 33.3, with average success rate and average tokens per successful trajectory for each",
+        "lead_in": "After data cleaning, we evaluated K3.1 Pro on xdev-bench-hard, our in-house benchmark of expert-curated, source-code-based vulnerability discovery and exploitation tasks, calibrated to provide meaningful differentiation at our current capability level.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "table",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "agibot:go-3-preview",
+    "source_kind": "html",
+    "source_sha256": "2e353a22c588adf8c44f58e4eaed1f35be83cdaba8df97fd044b1b782dbb597e",
+    "status": "reviewed_with_selected_figures",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [
+      {
+        "local_path": ".cache/web-overviews/assets/batch-2026-12-13/agibot-go-3-preview-fig01.jpg",
+        "asset_url": "https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/image/20261029/1793270088628853.jpg",
+        "asset_sha256": "51c5b3931d21bf9589364d2c2db326b96c32f5013a26ba78f47b3868d1841079",
+        "dimensions": [
+          2857,
+          1159
+        ],
+        "role": "results",
+        "caption": "",
+        "alt": "1793270088628853.jpg",
+        "lead_in": "GO-3 Preview ranks first on three major embodied AI benchmarks: RoboDojo, RoboTwin and RoboColiseum.",
+        "visual_review": true,
+        "reviewed_at": "2026-12-13",
+        "source_kind": "image",
+        "figure_number": null
+      }
+    ],
+    "reason_en": "",
+    "reason_cn": "已核对官方原始素材、准确图注或替代文字，并保留完整画面。"
+  },
+  {
+    "id": "cohere:rerank-5",
+    "source_kind": "html",
+    "source_sha256": "bba6f0979966229719bd32c196fb004c08c72a9f5c3f9c00f248e31df0a3f380",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured changelog page has no static technical figure. The only img assets are two Cohere logo SVGs. No architecture diagram, benchmark chart, result plot, or comparison table is present; the claims appear as prose and list items.",
+    "reason_cn": "所捕获的更新说明页面没有静态技术图。仅有的 img 素材是两枚 Cohere 标志 SVG。页面没有架构图、基准图表、结果曲线或对比表；相关说明只出现在正文和列表中。"
+  },
+  {
+    "id": "amazon:amazon-nova-2-overview",
+    "source_kind": "html",
+    "source_sha256": "b3d004e1866c889bf0e8b4d1b717a3536f3630ec3a6ad33a4df80a9131d82c3d",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured Amazon Nova overview page has no static technical figure. Its img assets are global-navigation graphics, decorative product illustrations, and a portrait, not architecture diagrams, benchmark charts, or result plots.",
+    "reason_cn": "所捕获的 Amazon Nova 概览页没有静态技术图。img 素材为全局导航图、装饰性产品插图和一张肖像，不是架构图、基准图表或结果曲线。"
+  },
+  {
+    "id": "microsoft:mai-cyber-2-flash",
+    "source_kind": "html",
+    "source_sha256": "ee34ecd1657a4ae27830cd0148c784147436dcc6025ca62845f454d47139d6df",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured article has no static technical figure. The header image is a decorative banner, and the other images are related-story thumbnails or icons. Benchmark comparisons appear only as prose and footnote list items.",
+    "reason_cn": "所捕获的文章没有静态技术图。页头图片是装饰性横幅，其余图片为相关报道缩略图或图标。基准对比只出现在正文和脚注列表中。"
+  },
+  {
+    "id": "microsoft:mai-realtime-1",
+    "source_kind": "html",
+    "source_sha256": "754611d42530c5b9252eb979f2ec3567343cd59df5fa63108ec120dad154c9d4",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The captured model page has no static architecture diagram or benchmark chart image. Reported performance is inline text (Big Bench Audio accuracy, per-minute price, and time-to-first-audio). A comparison chart titled “Chart: τ-Voice task completion vs. price (cost per hour of input audio)” is an inline SVG inside a base64 widget template, not an img or source asset. Other images are decorative hero, orb, and logo graphics.",
+    "reason_cn": "抓取的模型页没有可下载的静态架构图或基准图表。性能以正文中的数字给出（Big Bench Audio 准确率、每分钟价格、首个音频延迟）。标题为“Chart: τ-Voice task completion vs. price (cost per hour of input audio)”的对比图是 base64 组件模板中的内联 SVG，不是 img 或 source 素材。其余图片为装饰性主视觉、球体图形和网站标识。"
+  },
+  {
+    "id": "microsoft:microsoft-decision-1-1",
+    "source_kind": "html",
+    "source_sha256": "acc3c55f0d64b7ce2b49537621be9161220edb1bf0f2571960cbb17d13fc588b",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The Ignite 2026 announcement does not embed a static technical figure for Microsoft Decision 1.1. Page images are promotional cards and headers for other MAI models. The only chart widget is titled for MAI Code 2 (“Line charts: DeepSWE 1.1 pass rate against output tokens and cost per task”), not Decision 1.1. Decision results appear only as prose.",
+    "reason_cn": "该 Ignite 2026 公告页没有 Microsoft Decision 1.1 的静态技术图。页面图片是其他 MAI 模型的宣传卡片与页头。唯一的图表组件标题属于 MAI Code 2（DeepSWE 1.1 通过率与成本折线图），不是 Decision 1.1。Decision 的结果仅以正文表述。"
+  },
+  {
+    "id": "nvidia:alpamayo-2-edge-model-card",
+    "source_kind": "html",
+    "source_sha256": "aa361210781971fde1614f0a38d8f6e305e80ace92a2597a3343a7b0eb87554e",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "The Hugging Face model card reports benchmark results in HTML tables, not as downloadable static images. The only img/source assets in the captured HTML are the Hugging Face logo and an avatar. No architecture diagram or result chart image is embedded.",
+    "reason_cn": "该 Hugging Face 模型卡的基准结果是 HTML 表格，不是可下载的静态图片。抓取页面中的 img/source 仅有 Hugging Face 标识和头像，没有嵌入架构图或结果图。"
+  },
+  {
+    "id": "generalist:gen-1-6",
+    "source_kind": "html",
+    "source_sha256": "857aabf223829123f64dc999974f6386962047fb8676c42a18f001519a2be054",
+    "status": "no_native_static_figure_available",
+    "reviewed_at": "2026-12-13",
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "Figure 1 is an interactive training plot (div.training-plot), not a static image. The only img in the captured HTML is a decorative cover, alt “Orange dotted waves flowing across the GEN-1.6 cover”, which is not an architecture diagram or result chart. No video frame was extracted.",
+    "reason_cn": "图 1 是交互式训练曲线（div.training-plot），不是静态图片。抓取 HTML 中唯一的 img 是装饰性封面，替代文字为 “Orange dotted waves flowing across the GEN-1.6 cover”，不是架构图或结果图。未从视频截取画面。"
+  },
+  {
+    "id": "openai:gpt-6-3-astra-system-card",
+    "source_kind": "pdf",
+    "source_sha256": "42562edbe2cb3a90550ac051fdf20c9e5c63d50d01b350b315efe836b2a42136",
+    "status": "figure_review_pending",
+    "reviewed_at": null,
+    "inspected_pages": [],
+    "figures": [],
+    "reason_en": "Added with the December 2026 release update; figure selection awaits visual review of the archived PDF.",
+    "reason_cn": "随 2026 年 12 月版本更新收录；配图选取有待对照归档 PDF 完成目检。"
   }
 ]

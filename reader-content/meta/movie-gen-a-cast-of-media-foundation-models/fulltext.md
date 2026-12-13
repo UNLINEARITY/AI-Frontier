@@ -473,8 +473,7 @@ We present here results and ablations from important design decisions for the te
 
 ![](images/ce80e189e319646d6c31fead64d8c7a787843fd64ff8890acb325d8aedf1d453.webp)
 
-<figcaption>Figure 16: <strong>Real (left) and TAE reconstructed (right) videos.</strong> The TAE compresses the video by a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> across each of the three spatiotemporal dimensions. We observe that the reconstructions from the TAE maintain visual detail present in the original videos. </figcaption>
-</figure>
+Figure 16: **Real (left) and TAE reconstructed (right) videos.** The TAE compresses the video by a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">8\times</annotation></semantics></math> across each of the three spatiotemporal dimensions. We observe that the reconstructions from the TAE maintain visual detail present in the original videos.
 
 **Quantitative metrics.** Table 11 compares our TAE against a baseline frame-wise autoencoder that does not perform any temporal compression. Our baseline also produces a 8 channel latent space as is standard for autoencoders used for frame-wise encoding in prior work \[10, 57\]. On video data, we observe that the TAE achieves a competitive performance to the frame-wise encoder while achieving a $8\times$ higher temporal compression. On images, the TAE outperforms the frame-wise model, an improvement that can be attributed to the increased channel size of the latent (8 vs. 16) \[30\].
 
@@ -1281,8 +1280,7 @@ As we increase the conditioned audio quality, the predicted audio quality scores
 
 ![](images/5337dcf093212fa5f45a8fe9e3aa772427ca939d92c6de2331069d035cccdd36.webp)
 
-<figcaption>Figure 33: <strong><span class="smallcaps">Movie Gen Audio</span> audio quality control ablations with objective tests</strong></figcaption>
-</figure>
+Figure 33: **<span class="smallcaps">Movie Gen Audio</span> audio quality control ablations with objective tests**
 
 **Text prompt: control SFX and music styles** Figure 34 and Figure 42 in the appendix present examples of audio event and music style control through text prompts. We observe in Figure 34 that text is particularly useful for dictating what *unseen* sound events should be generated. On the other hand, Figure 42 shows that text prompts can effectively control the music style, rendering different emotions for the same video.
 

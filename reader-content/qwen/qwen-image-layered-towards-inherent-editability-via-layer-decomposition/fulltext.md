@@ -125,8 +125,7 @@ Figure 5a: Distribution of Layer Counts
 
 Figure 5b: Category Distribution
 
-<figcaption>Figure 5: Statistics of the processed multilayer image dataset. (a) Distribution of layer counts before and after merging. (b) Category distribution in the final dataset. </figcaption>
-</figure>
+Figure 5: Statistics of the processed multilayer image dataset. (a) Distribution of layer counts before and after merging. (b) Category distribution in the final dataset.
 
 Due to the scarcity of high-quality multilayer images, previous studies \[49, 15, 18, 36\] have largely relied on either synthetic data \[38\] or simple graphic design datasets (e.g. , Crello \[44\]), which typically lack complex layouts or semi-transparent layers. To bridge this gap, we developed a data pipeline to filter and annotate multilayer images derived from real world PSD (Photoshop Document) files.
 

@@ -42,8 +42,7 @@ Figure 2b: GR-Dexter is capable of grasping unseen objects.
 
 Figure 2c: GR-Dexter follows unseen language instructions.
 
-<figcaption>Figure 2: <strong>Capabilities.</strong> GR-Dexter robustly completes long-horizon daily tasks. It also learns to grasp unseen objects, and follow unseen, abstract language instructions.</figcaption>
-</figure>
+Figure 2: **Capabilities.** GR-Dexter robustly completes long-horizon daily tasks. It also learns to grasp unseen objects, and follow unseen, abstract language instructions.
 
 ![](images/7fbcc47ae936e11881986cfbb6e8cfb9b0a4d822a527588bbc4400d565290afe.webp)
 
@@ -53,8 +52,7 @@ Figure 3a: ByteDexter V2 DoF distribution and tactile sensors.
 
 Figure 3b: ByteDexter V2 scores 10 in the Kapandji test
 
-<figcaption>Figure 3: <strong>The ByteDexter V2 hand.</strong> We show the DoF distribution, tactile fingertips, and the thumb’s opposition capability.</figcaption>
-</figure>
+Figure 3: **The ByteDexter V2 hand.** We show the DoF distribution, tactile fingertips, and the thumb’s opposition capability.
 
 # 2 ByteDexter Robotic Hand
 

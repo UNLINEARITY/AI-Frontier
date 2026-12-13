@@ -532,19 +532,11 @@ Zhang, Y., Park, D. S., Han, W., Qin, J., Gulati, A., Shor, J., Jansen, A., Xu,
 
 - **Rev16**: We use a subset of 16 files from the 30 podcast episodes in [Rev.AI’s Podcast Transcription Benchmark](https://www.rev.ai/blog/podcast-transcription-benchmark-part-1/), after finding that there are multiple cases where a significant portion of the audio and the labels did not match, mostly on the parts introducing the sponsors. We selected 16 episodes that do not have this error, whose “file number”s are:
 
-  <div class="center">
-
   `3 4 9 10 11 14 17 18 20 21 23 24 26 27 29 32`
-
-  </div>
 
 - **Kincaid46**: This dataset consists of 46 audio files and the corresponding transcripts compiled in the blog article [\<Which automatic transcription service is the most accurate - 2018\>](https://medium.com/descript/which-automatic-transcription-service-is-the-most-accurate-2018-2e859b23ed19) by Jason Kincaid. We used the 46 audio files and reference transcripts from the Airtable widget in the article. For the human transcription benchmark in the paper, we use a subset of 25 examples from this data, whose “Ref ID”s are:
 
-  <div class="center">
-
   `2 4 5 8 9 10 12 13 14 16 19 21 23 25 26 28 29 30 33 35 36 37 42 43 45`
-
-  </div>
 
 - **Earnings-21** \[18\] and **Earnings-22**: We used the files available in the [speech-datasets repository](https://github.com/revdotcom/speech-datasets), as of their 202206 version.
 

@@ -47,8 +47,7 @@ Figure 2b: 3D keypoint matching (NAVI)
 
 Figure 2c: OOD classif. (ObjectNet)
 
-<figcaption>Figure 2: Performance of the DINOv3 family of models, compared to other families of self- or weakly-supervised models, on different benchmarks. DINOv3 significantly surpasses others on dense benchmarks, including models that leverage mask annotation priors such as AM-RADIO [86].</figcaption>
-</figure>
+Figure 2: Performance of the DINOv3 family of models, compared to other families of self- or weakly-supervised models, on different benchmarks. DINOv3 significantly surpasses others on dense benchmarks, including models that leverage mask annotation priors such as AM-RADIO [86].
 
 #### Strong & Versatile Foundational Models
 
@@ -120,8 +119,7 @@ Input
 
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4096</mn><mo>×</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">4096 \times 4096</annotation></semantics></math>
 
-<figcaption>Figure 4: DINOv3 at very high resolution. We visualize dense features of DINOv3 by mapping the first three components of a PCA computed over the feature space to RGB. To focus the PCA on the subject, we mask the feature maps via background subtraction. With increasing resolution, DINOv3 produces crisp features that stay semantically meaningful. We visualize more PCAs in Sec. 6.1.1. </figcaption>
-</figure>
+Figure 4: DINOv3 at very high resolution. We visualize dense features of DINOv3 by mapping the first three components of a PCA computed over the feature space to RGB. To focus the PCA on the subject, we mask the feature maps via background subtraction. With increasing resolution, DINOv3 produces crisp features that stay semantically meaningful. We visualize more PCAs in Sec. 6.1.1.
 
 A broad range of modern vision applications consume *dense features* of pre-trained transformers, including multi-modal models \[120, 14\], generative models \[229, 223\], 3D understanding \[199\], video understanding \[116, 207\], and robotics \[56, 104\]. On top of that, traditional vision tasks such as detection, segmentation, or depth estimation require accurate local descriptors. To enhance the quality of SSL-trained local descriptors, a substantial body of work focuses on developing *local SSL losses*. Examples include leveraging spatio-temporal consistency in videos, e.g. using point track loops as training signal \[94\], exploiting the spatial alignment between different crops of the same image \[141, 11\], or enforcing consistency between neighboring patches \[230\]. Darcet et al. \[47\] show that predicting clustered local patches leads to improved dense representations. DetCon \[88\] and ORL \[215\] perform contrastive learning on region proposals but assume that such proposals exist *a priori*; this assumption is relaxed by approaches such as ODIN \[89\] and SlotCon \[210\]. Without changing the training objective, Darcet et al. \[46\] show that adding register tokens to the input sequence greatly improves dense feature maps, and recent works find this can be done without model training \[98, 37\].
 
@@ -232,8 +230,7 @@ Figure 7b: DINO global loss
 
 Figure 7c: Gram loss
 
-<figcaption>Figure 7: Evolution trough the training iterations of the patch-level iBOT loss, the global loss DINO (applied to the global crops) and the newly introduced Gram loss. We <span style="background-color: White!90!Tan">highlight</span> the iterations of the refinement step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{L}_\mathrm{Ref}</annotation></semantics></math> which uses the Gram objective. </figcaption>
-</figure>
+Figure 7: Evolution trough the training iterations of the patch-level iBOT loss, the global loss DINO (applied to the global crops) and the newly introduced Gram loss. We <span style="background-color: White!90!Tan">highlight</span> the iterations of the refinement step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{L}_\mathrm{Ref}</annotation></semantics></math> which uses the Gram objective.
 
 Throughout our experiments, we have identified a relative independence between learning strong discriminative features and maintaining local consistency, as observed in the lack of correlation between global and dense performance. While combining the global DINO loss with the local iBOT loss has begun to address this issue, we observe that the balance is unstable, with global representation dominating as training progresses. Building on this insight, we propose a novel solution that explicitly leverages this independence.
 
@@ -259,8 +256,7 @@ Figure 8b: ADE20k
 
 Figure 8c: ObjectNet
 
-<figcaption>Figure 8: Evolution of the results on different benchmarks after applying our proposed <em>Gram anchoring</em> method. We visualize results when continuing the original training with our refinement step, noted ‘<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{L}_\mathrm{Ref}</annotation></semantics></math>’. We also plot results obtained when using higher-resolution features for the Gram objective as introduced in following Sec. 4.3 and noted ‘<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{L}_\mathrm{HRef}</annotation></semantics></math>’. We <span style="background-color: White!90!Tan">highlight</span> the iterations which use the Gram objective. </figcaption>
-</figure>
+Figure 8: Evolution of the results on different benchmarks after applying our proposed *Gram anchoring* method. We visualize results when continuing the original training with our refinement step, noted ‘<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{L}_\mathrm{Ref}</annotation></semantics></math>’. We also plot results obtained when using higher-resolution features for the Gram objective as introduced in following Sec. 4.3 and noted ‘<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{L}_\mathrm{HRef}</annotation></semantics></math>’. We <span style="background-color: White!90!Tan">highlight</span> the iterations which use the Gram objective.
 
 ## 4.3 Leveraging Higher-Resolution Features
 
@@ -276,8 +272,7 @@ Figure 9a: Gram matrices at different input resolutions.
 
 Figure 9b: Ablation of Gram teachers and resolutions.
 
-<figcaption>Figure 9: Quantitative and qualitative study of the impact of high-resolution Gram. We show (a) the improved cosine maps after down-sampling the high-resolution maps into smaller ones, and (b) the quantitative improvements brought by varying the training iteration and the resolution of the Gram teacher. </figcaption>
-</figure>
+Figure 9: Quantitative and qualitative study of the impact of high-resolution Gram. We show (a) the improved cosine maps after down-sampling the high-resolution maps into smaller ones, and (b) the quantitative improvements brought by varying the training iteration and the resolution of the Gram teacher.
 
 ![](images/4526db44b2f3d043866a1dd17511e5536c4a5c9400b71a3da426d9e9341c6f33.webp)
 
@@ -311,8 +306,7 @@ Figure 11c: ADE20k
 
 Figure 11d: DAVIS
 
-<figcaption>Figure 11: Effect of high resolution adaptation. Results before (‘Pre-HR’) and after (‘Post-HR’) resolution scaling (Sec. 5.1) on (a) linear classification on ImageNet, (b) applied OOD to ObjectNet, (c) linear semantic segmentation on ADE20k, and (d) segmentation tracking on DAVIS at different evaluation resolutions.</figcaption>
-</figure>
+Figure 11: Effect of high resolution adaptation. Results before (‘Pre-HR’) and after (‘Post-HR’) resolution scaling (Sec. 5.1) on (a) linear classification on ImageNet, (b) applied OOD to ObjectNet, (c) linear semantic segmentation on ADE20k, and (d) segmentation tracking on DAVIS at different evaluation resolutions.
 
 ## 5.2 Model Distillation
 
@@ -424,8 +418,7 @@ DINOv2 w/reg
 
 DINOv3
 
-<figcaption>Figure 13: Comparison of dense features. We compare several vision backbones by projecting their dense outputs using PCA and mapping them to RGB. From left to right: SigLIP 2 ViT-g/16, PEspatial ViT-G/14, DINOv2 ViT-g/14 with registers, DINOv3 ViT-7B/16. Images are forwarded at resolution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1280</mn><mo>×</mo><mn>960</mn></mrow><annotation encoding="application/x-tex">1280{\times}960</annotation></semantics></math> for models using patch 16 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1120</mn><mo>×</mo><mn>840</mn></mrow><annotation encoding="application/x-tex">1120{\times}840</annotation></semantics></math> for patch 14, i.e. all feature maps have size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>×</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">80{\times}60</annotation></semantics></math>. </figcaption>
-</figure>
+Figure 13: Comparison of dense features. We compare several vision backbones by projecting their dense outputs using PCA and mapping them to RGB. From left to right: SigLIP 2 ViT-g/16, PEspatial ViT-G/14, DINOv2 ViT-g/14 with registers, DINOv3 ViT-7B/16. Images are forwarded at resolution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1280</mn><mo>×</mo><mn>960</mn></mrow><annotation encoding="application/x-tex">1280{\times}960</annotation></semantics></math> for models using patch 16 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1120</mn><mo>×</mo><mn>840</mn></mrow><annotation encoding="application/x-tex">1120{\times}840</annotation></semantics></math> for patch 14, i.e. all feature maps have size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>×</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">80{\times}60</annotation></semantics></math>.
 
 ### 6.1.2 Dense Linear Probing
 
@@ -546,8 +539,7 @@ Frame 90
 
 Frame 120
 
-<figcaption>Figure 15: Segmentation tracking example. Given the ground-truth instance segmentation masks for the initial frame, we propagate the instance labels to subsequent frames according to patch similarity in the feature space of DINOv3. The input resolution is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2048</mn><mo>×</mo><mn>1536</mn></mrow><annotation encoding="application/x-tex">2048{\times}1536</annotation></semantics></math> pixels, resulting in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><mo>×</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">128{\times}96</annotation></semantics></math> patches. </figcaption>
-</figure>
+Figure 15: Segmentation tracking example. Given the ground-truth instance segmentation masks for the initial frame, we propagate the instance labels to subsequent frames according to patch similarity in the feature space of DINOv3. The input resolution is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2048</mn><mo>×</mo><mn>1536</mn></mrow><annotation encoding="application/x-tex">2048{\times}1536</annotation></semantics></math> pixels, resulting in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><mo>×</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">128{\times}96</annotation></semantics></math> patches.
 
 ### 6.1.6 Video Classification
 
@@ -816,8 +808,7 @@ Figure 16a: DINOv3 family of models.
 
 Figure 16b: ViT-H+ v.s. ViT-7B.
 
-<figcaption>Figure 16: (a) Presentation of the distilled models’ characteristics. CNX stands for ConvNeXT. We present per model the number of parameters and the GFLOPs estimated on images of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">512\times512</annotation></semantics></math>. (b) We compare DINOv3 ViT-H+ to its 7B-sized teacher; despite having almost 10<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> less parameters, the ViT-H+ is close to DINOv3 7B in performance. </figcaption>
-</figure>
+Figure 16: (a) Presentation of the distilled models’ characteristics. CNX stands for ConvNeXT. We present per model the number of parameters and the GFLOPs estimated on images of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">256\times256</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">512\times512</annotation></semantics></math>. (b) We compare DINOv3 ViT-H+ to its 7B-sized teacher; despite having almost 10<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> less parameters, the ViT-H+ is close to DINOv3 7B in performance.
 
 ## 7.1 A Vision Transformer for Every Use Case
 
@@ -1513,8 +1504,7 @@ Figure 20a: Visualization of patch norms by outlier strategy. The bottom two row
 
 Figure 20b: Quantitative ablation.
 
-<figcaption>Figure 20: Impact of the different strategies to mitigate the presence of high-norm patch outliers, evaluated both (a) qualitatively and (b) quantitatively. We produce results with a 7B model trained with our recipe for 150k iterations, without any high-norm handling strategy ‘<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⌀</mi><annotation encoding="application/x-tex">\varnothing</annotation></semantics></math>’, when using four register tokens [46], or the attention bias and value gating strategies [1]. In (a, first row), we plot the distribution of the output patch norms (sorted by ascending values) computed for three images. We also visualize the output patch norms per image (bottom two rows), with the same colormap–min and max values are computed per image over the different outlier strategies. </figcaption>
-</figure>
+Figure 20: Impact of the different strategies to mitigate the presence of high-norm patch outliers, evaluated both (a) qualitatively and (b) quantitatively. We produce results with a 7B model trained with our recipe for 150k iterations, without any high-norm handling strategy ‘<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⌀</mi><annotation encoding="application/x-tex">\varnothing</annotation></semantics></math>’, when using four register tokens [46], or the attention bias and value gating strategies [1]. In (a, first row), we plot the distribution of the output patch norms (sorted by ascending values) computed for three images. We also visualize the output patch norms per image (bottom two rows), with the same colormap–min and max values are computed per image over the different outlier strategies.
 
 #### Integrating Biases in the Attention Mechanism
 
@@ -1584,8 +1574,7 @@ Figure 21d: Tracking (DAVIS)
 
 Figure 21e: 3D Corr. Estimation (NAVI)
 
-<figcaption>Figure 21: Results on five benchmarks using features from intermediate layers of DINOv3 7B. Evaluations (a-c) use a linear layer (see Sec. 6.1.2 and Sec. 6.2.1), while (d, e) use a non-parametric approach (see Sec. 6.1.3 and Sec. 6.1.5). </figcaption>
-</figure>
+Figure 21: Results on five benchmarks using features from intermediate layers of DINOv3 7B. Evaluations (a-c) use a linear layer (see Sec. 6.1.2 and Sec. 6.2.1), while (d, e) use a non-parametric approach (see Sec. 6.1.3 and Sec. 6.1.5).
 
 ## B.3 Additional Results to Main Results Section
 

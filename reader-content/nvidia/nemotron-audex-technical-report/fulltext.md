@@ -183,8 +183,7 @@ Figure 2c: Text-to-Speech Templates. We use the **&lt;audiogen&gt;** placeholder
 
 Figure 2d: Text-to-Audio Templates. We use the **&lt;audiogen&gt;** placeholders in data manifests and replace these with the actual audio codec tokens after loading the `base64`-decoded representations (see Section 4.5).
 
-<figcaption>Figure 2: Templates for (a) text-only chats (see tool-calling templates in Yang et al. [162]), (b) audio question-answering, which includes audio understanding, speech recognition, and speech translation, (c) text-to-speech synthesis, and (d) text-to-audio synthesis.</figcaption>
-</figure>
+Figure 2: Templates for (a) text-only chats (see tool-calling templates in Yang et al. [162]), (b) audio question-answering, which includes audio understanding, speech recognition, and speech translation, (c) text-to-speech synthesis, and (d) text-to-audio synthesis.
 
 ## 4.3 Training Loss and Classifier-Free Guidance
 
@@ -442,8 +441,7 @@ Figure 4a: FD<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 
 Figure 4b: WER (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math>) vs CFG value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> on the Seed-TTS-Eval benchmark.
 
-<figcaption>Figure 4: The Effect of CFG Value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> on TTA and TTS. CFG is required to achieve good TTA quality, and the optimal range is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\lambda\in[3,5]</annotation></semantics></math>. CFG is not necessary for good TTS quality, although using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\lambda\approx1.5</annotation></semantics></math> may lead to slightly better WER than not using CFG while doubling the inference budget.</figcaption>
-</figure>
+Figure 4: The Effect of CFG Value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> on TTA and TTS. CFG is required to achieve good TTA quality, and the optimal range is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\lambda\in[3,5]</annotation></semantics></math>. CFG is not necessary for good TTS quality, although using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\lambda\approx1.5</annotation></semantics></math> may lead to slightly better WER than not using CFG while doubling the inference budget.
 
 ## 5.3 Results on Audio Understanding, ASR, and AST
 
@@ -862,8 +860,7 @@ max width=
 
 Table 17: Comparison of Audio Warmup Methods.
 
-<figcaption>Figure 5: Audio Gen. SFT Results between Freezing and Unfreezing Text Embeddings in Audio Warmup. </figcaption>
-</figure>
+Figure 5: Audio Gen. SFT Results between Freezing and Unfreezing Text Embeddings in Audio Warmup.
 
 ## C.2 Text Data Blending Ratios
 
@@ -871,13 +868,11 @@ In this section, we ablate the blending ratios for text data and investigate how
 
 In Figure 6, we compare two text blending ratios: 0.56 vs 0.69 in the Audio Gen. + Audio Und. SFT stage. If the text blending ratio is 0.56 (close to 0.59 in the Audio Gen. SFT stage), there is considerable degradation on text evaluation. This is potentially because in the Audio Gen. + Audio Und. SFT stage, there are many audio-text pairs with text outputs; in contrast, in the Audio Gen. SFT stage, there is no text output for audio tasks, and therefore, we need a higher text blending ratio in the Audio Gen. + Audio Und. SFT stage to maintain the text quality.
 
-<figcaption>Figure 6: Comparison of Text Data Blending Ratios (0.56 vs 0.69) in the Audio Gen. + Audio Und. SFT Stage.</figcaption>
-</figure>
+Figure 6: Comparison of Text Data Blending Ratios (0.56 vs 0.69) in the Audio Gen. + Audio Und. SFT Stage.
 
 In Figure 7, we demonstrate the text benchmark evaluations of the single-stage consolidated SFT model through the training progress. We begin with a text blending ratio of 0.75 (marked in <span style="color: c0">blue</span>), but observe significant cliff of the text evaluation results around 50%-60% of training (marked in <span style="color: c5">red</span>). We re-started from the checkpoint before the cliff (the last blue point) with different random seeds and observed cliff again around 60%-80% of training. We therefore increase the text blending ratio to 0.88 (marked in <span style="color: c3">green</span>), re-start from the last blue point, and observe mild or no text degradations. We conclude that the single-stage consolidated SFT requires a significantly higher text blending ratio to keep the text quality, and this still does not alleviate the long-context issue discussed in Section 4.4.2.
 
-<figcaption>Figure 7: Comparison of Text Data Blending Ratios (0.75 vs 0.88) in the Single-Stage Consolidated SFT Stage.</figcaption>
-</figure>
+Figure 7: Comparison of Text Data Blending Ratios (0.75 vs 0.88) in the Single-Stage Consolidated SFT Stage.
 
 ## C.3 CFG Values and Hyper-parameters for TTS and TTA
 
@@ -889,8 +884,7 @@ Figure 8b: FD<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 
 Figure 8c: FD<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="normal">openl3</mtext></msub><annotation encoding="application/x-tex">_\text{openl3}</annotation></semantics></math> vs Top-k on Song Describer at different temperature <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo>,</mo><mn>1.0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">t\in\{0.6,0.8,1.0\}</annotation></semantics></math>.
 
-<figcaption>Figure 8: Comparisons across different inference hyperparameters for text-to-audio generation. </figcaption>
-</figure>
+Figure 8: Comparisons across different inference hyperparameters for text-to-audio generation.
 
 Figure 9a: WER vs CFG <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> on Seed-TTS-Eval (Top-k <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">=80</annotation></semantics></math>, temperature <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">t=0.1</annotation></semantics></math>)
 
@@ -898,10 +892,7 @@ Figure 9b: WER vs Top-k on Seed-TTS-Eval at different temperature <math display=
 
 Figure 9c: WER vs Temperature <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> on Seed-TTS-Eval at different Top-k <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>20</mn><mo>,</mo><mn>40</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>160</mn><mo>,</mo><mn>320</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\in\{20,40,80,160,320\}</annotation></semantics></math>.
 
-<figcaption>Figure 9: Comparisons across different inference hyperparameters for text-to-speech generation. </figcaption>
-</figure>
-
-  
+Figure 9: Comparisons across different inference hyperparameters for text-to-speech generation.
 
 # D Additional Details for ASR and AST Evaluations
 

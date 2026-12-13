@@ -169,8 +169,7 @@ Figure 2a: Visualizing codebook patterns for stereo models with two possible int
 
 Figure 2b: Memorization results for the first codebook tokens on 5-second audio generations, considering exact (solid line) and 80% partial (dashed line) matches when prompted with extracts of varying duration from the train set.
 
-<figcaption>Figure 2: Stereo codebooks (left) and memorization results (right)</figcaption>
-</figure>
+Figure 2: Stereo codebooks (left) and memorization results (right)
 
 |  | <span class="smallcaps">MusicCaps</span> Test Set |  |  |
 |:---|:---|:--:|:--:|
@@ -408,8 +407,7 @@ Table A.3: We test replacing EnCodec with DAC \[47\] using their implementation
 
 D-Adaptation is a novel automated way of selecting the overall learning rate of the Adam optimizer, i.e. its $\alpha$ parameter, dynamically throughout the training, introduced by Defazio and Mishchenko \[25\]. We observed improved convergence for the 300M parameter model, although for larger models, e.g. 1.5B and 3.3B, we observed the automated rule led to deteriorated performance, both on the train and validation set. Further investigation is required to better understand the effect of D-Adaptation, and whether it can scale to the largest model. The convergence for both methods can be observed on the train and validation set in Figure A.4.
 
-<figcaption>Figure A.4: Comparison of Adam and Adam with D-Adaptation [25]. While D-Adaptation provided consistent gains for the 300M parameters model, we observed worse convergence both on the train (left) and validation (right) set for the 1.5B parameters model. </figcaption>
-</figure>
+Figure A.4: Comparison of Adam and Adam with D-Adaptation \[25\]. While D-Adaptation provided consistent gains for the 300M parameters model, we observed worse convergence both on the train (left) and validation (right) set for the 1.5B parameters model.
 
 [^1]: [www.shutterstock.com/music](https://www.shutterstock.com/music) and [www.pond5.com](https://www.pond5.com)
 

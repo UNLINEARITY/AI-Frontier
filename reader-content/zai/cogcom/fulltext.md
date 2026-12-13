@@ -427,11 +427,11 @@ In this section, we further introduce the details of CoM data production, with t
 
 We provide the pseudocode of the CoM synthesis algorithm to clearly explain the process of data generation, thereby facilitating understanding and reproduction 1.
 
-$\begin{cases}
+$$\begin{cases}
                                    Manipulations: \{f_i: x\rightarrow y \,|\, f_i\in \mathcal{M}\} \\
                                    Linguistic\ Annotator: \Psi_L \quad \textcolor{lightgray}{// We\ use\ GPT4\ in\ this\ work}\\
                                    Visual\ Annotator: \Psi_V  \quad \textcolor{lightgray}{// We\ use\ PaddleOCR\ and\ GroundingDINO\ in\ this\ work}
-                               \end{cases}$ Image $I$, Question $Q$, Answer $A$ <span style="color: lightgray">// Linguistic Annotation</span> Prompt $\Psi_L$ with guideline $P^L$ to generate reasoning steps: $$\begin{align}
+                               \end{cases}$$ Image $I$, Question $Q$, Answer $A$ <span style="color: lightgray">// Linguistic Annotation</span> Prompt $\Psi_L$ with guideline $P^L$ to generate reasoning steps: $$\begin{align}
                \varsigma = \Psi_L(Q|P^L), \quad where \begin{cases}
                                                     \varsigma=(steps_1, steps_2, ...) \\
                                                      steps_i=(f_i, desc_i)

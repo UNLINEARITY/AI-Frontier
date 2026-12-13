@@ -116,8 +116,7 @@ Figure 11b: An ablation with `Chameleon`-7B with and without `QK-Norm`.
 
 Figure 12c: An ablation with `Chameleon`-7B with and without `dropout`.
 
-<figcaption>Figure 13: Output norm and training loss curves for <code>Chameleon</code> models under various settings.</figcaption>
-</figure>
+Figure 13: Output norm and training loss curves for `Chameleon` models under various settings.
 
 The softmax operation appears in two places in transformers: the core attention mechanism and the softmax over the logits. As inspired by Dehghani et al. \[15\] and Wortsman et al. \[63\], we first deviate from the Llama architecture by using query-key normalization (QK-Norm). QK-Norm directly controls the norm growth of input to the softmax by applying layer norm to the query and key vectors within the attention. In Figure 11, we show training loss curves for `Chameleon``-7B` with and without QK-Norm, and the latter diverges after approximately 20% of a training epoch.
 
@@ -133,8 +132,7 @@ Figure 16c: Training loss curve with image generation disabled does not suffer f
 
 Figure 17d: For `Chameleon``-34B`, using `dropout` does not fix divergences, both with and without norm-reordering.
 
-<figcaption>Figure 18: Training loss curves for <code>Chameleon</code> models under various settings.</figcaption>
-</figure>
+Figure 18: Training loss curves for `Chameleon` models under various settings.
 
 We found that to stabilize `Chameleon``-7B` by controlling norm growth, it was necessary to introduce dropout after the attention and feed-forward layers, in addition to QK-norm (see Figure 12). However, this recipe was not enough to stabilitize, `Chameleon``-34B`, which required an additional re-ordering of the norms. Specifically, we use the strategy of normalization proposed in Liu et al. et al. \[36, 37\], within the transformer block. The benefit of the Swin transformer normalization strategy is that it bounds the norm growth of the feedforward block, which can become additionally problematic given the multiplicate nature of the SwiGLU activation function. If $h$ represents the hidden vector at time-step $t$ after self-attention is applied to input $x$, $$\begin{align*}
     \textbf{Chameleon-34B:} \quad & h = x + \text{attention\_norm}(\text{attention}(x)) \\
@@ -207,8 +205,7 @@ Figure 22d: Visual Chat
 
 Figure 23e: Interleaved Text/Image Generation
 
-<figcaption>Figure 24: Example alignment data for different categories.</figcaption>
-</figure>
+Figure 24: Example alignment data for different categories.
 
 We inherit the `Text` SFT dataset from LLaMa-2 \[60\] and the `Code` SFT from CodeLLaMa \[47\]. For the `Image Generation` SFT dataset, we curate highly aesthetic images by applying and filtering each image in our licensed data, with an aesthetic classifier from Schuhmann et al. \[52\]. We first select images rated as at least six from the aesthetic classifier and then select the top 64K images closest in size and aspect ratio to $512\times512$ (the native resolution of our image tokenizer).
 
@@ -271,8 +268,7 @@ Figure 26a: The prompt task fulfillment rates.
 
 Figure 27b: Chameleon vs. the baselines: Gemini+, GPT-4V+, Gemini, GPT-4V.
 
-<figcaption>Figure 28: Performance of <code>Chameleon</code> vs baselines, on mixed-modal understanding and generation on a set of diverse and natural prompts from human annotators.</figcaption>
-</figure>
+Figure 28: Performance of `Chameleon` vs baselines, on mixed-modal understanding and generation on a set of diverse and natural prompts from human annotators.
 
 On task fulfillment, we ask annotators whether the response *fulfills*, *partially fulfills*, or *does not fulfill* the task described in the prompt. As shown in Figure 26, much more of `Chameleon`’s responses are considered to have completely fulfilled the tasks: 55.2% for `Chameleon` vs. 37.6% of Gemini+ and 44.7% of GPT-4V+. When judging the original responses of Gemini and GPT-4V, the annotators consider much fewer prompts to be fully fulfilled: Gemini completely fulfills 17.6% of the tasks and GPT-4V 23.1%. We suspect that because all the prompts expect mixed-modal output, the text-only responses from Gemini and GPT-4V might be viewed as only partially completing the tasks by the annotators.
 

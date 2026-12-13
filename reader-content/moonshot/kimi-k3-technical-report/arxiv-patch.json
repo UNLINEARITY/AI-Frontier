@@ -1,0 +1,9 @@
+{
+  "patterns": [
+    {
+      "find": "\\\\documentclass\\[tikz,border=0pt\\]\\{standalone\\}.*?\\\\end\\{document\\}",
+      "replace": "",
+      "flags": "s"
+    }
+  ]
+}

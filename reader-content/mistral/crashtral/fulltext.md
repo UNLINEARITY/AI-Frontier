@@ -130,8 +130,7 @@ Figure 3a: Hilbert curve vs. geodesic patching
 
 Figure 3b: Geodesic patching of the hood
 
-<figcaption>Figure 3: Patching strategies. (a) Space-filling curves, in our case Hilbert curve on each part, can lead to non-contiguous patches on the surface, whereas the geodesic patching guarantees contiguity by construction. (b) Geodesic patching cuts each part recursively between distant poles until every patch has at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">K=128</annotation></semantics></math> elements; the full algorithm is given in Section A.2.</figcaption>
-</figure>
+Figure 3: Patching strategies. (a) Space-filling curves, in our case Hilbert curve on each part, can lead to non-contiguous patches on the surface, whereas the geodesic patching guarantees contiguity by construction. (b) Geodesic patching cuts each part recursively between distant poles until every patch has at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">K=128</annotation></semantics></math> elements; the full algorithm is given in Section A.2.
 
 #### Multi-scale prediction.
 
@@ -190,8 +189,7 @@ Figure 5a: Total number of nodes.
 
 Figure 5b: The ten public base vehicles.
 
-<figcaption>Figure 5: (a) Total number of nodes of our dataset and of the public crash datasets, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mtext mathvariant="normal">sims</mtext></msub><msub><mi>N</mi><mtext mathvariant="normal">nodes</mtext></msub><mo>×</mo><msub><mi>N</mi><mtext mathvariant="normal">frames</mtext></msub></mrow><annotation encoding="application/x-tex">\sum_{\text{sims}} N_\text{nodes} \times N_\text{frames}</annotation></semantics></math>, on a logarithmic scale: the number of mesh nodes summed over all output frames of all simulations, i.e. the trainable degrees of freedom divided by three (one displacement vector per node and frame). We count our frames and CarCrashNet’s at a 5 ms stride; CarCrashNet does not report the duration of its full-vehicle simulations, which we take equal to that of our runs of the same vehicle. SHIFT-Crash is counted at its native 10 ms output. (b) The ten public base vehicles, colored by vehicle category (<span style="color: suv">SUV</span> / <span style="color: pickup">Pickup</span> / <span style="color: large">Large vehicle</span> / <span style="color: small">Small vehicle</span>), with the number of nodes (shells, solids and beams) of the stock model.</figcaption>
-</figure>
+Figure 5: (a) Total number of nodes of our dataset and of the public crash datasets, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mtext mathvariant="normal">sims</mtext></msub><msub><mi>N</mi><mtext mathvariant="normal">nodes</mtext></msub><mo>×</mo><msub><mi>N</mi><mtext mathvariant="normal">frames</mtext></msub></mrow><annotation encoding="application/x-tex">\sum_{\text{sims}} N_\text{nodes} \times N_\text{frames}</annotation></semantics></math>, on a logarithmic scale: the number of mesh nodes summed over all output frames of all simulations, i.e. the trainable degrees of freedom divided by three (one displacement vector per node and frame). We count our frames and CarCrashNet’s at a 5 ms stride; CarCrashNet does not report the duration of its full-vehicle simulations, which we take equal to that of our runs of the same vehicle. SHIFT-Crash is counted at its native 10 ms output. (b) The ten public base vehicles, colored by vehicle category (<span style="color: suv">SUV</span> / <span style="color: pickup">Pickup</span> / <span style="color: large">Large vehicle</span> / <span style="color: small">Small vehicle</span>), with the number of nodes (shells, solids and beams) of the stock model.
 
 #### Load case, solver, and validation.
 
@@ -209,8 +207,7 @@ Figure 6b: Wheelbase at <math display="inline" xmlns="http://www.w3.org/1998/Mat
 
 Figure 6c: The six thickness zones.
 
-<figcaption>Figure 6: Geometry and thickness variations on <span style="color: large">Large 2</span> vehicle geometry. (a) The arrows show the dimension that each axis changes. (b) The morphed mesh is colored by the nodal displacement, and the dashed line is the outline of the baseline mesh. (c) Part groups with thickness variations for the <span style="color: large">Large 2</span> vehicle geometry. Five part groups follow the frontal load path. The sixth groups the remaining structural parts, shown translucent. All parts of a group share the same thickness scaling factor.</figcaption>
-</figure>
+Figure 6: Geometry and thickness variations on <span style="color: large">Large 2</span> vehicle geometry. (a) The arrows show the dimension that each axis changes. (b) The morphed mesh is colored by the nodal displacement, and the dashed line is the outline of the baseline mesh. (c) Part groups with thickness variations for the <span style="color: large">Large 2</span> vehicle geometry. Five part groups follow the frontal load path. The sixth groups the remaining structural parts, shown translucent. All parts of a group share the same thickness scaling factor.
 
 r0.42 ![](images/8bd770d0d7f2eeb1323de927e14f8b842a38a08f16af9c8be9d062d41de993ff.webp)
 

@@ -32,8 +32,6 @@ Physical AI is an AI system equipped with sensors and actuators: the sensors all
 
 ![](images/01652b14aab3eb47a83070cda40b6e4c167e5d640ad25f2b93bc7c4b0ff2df60.webp)
 
-<p><br />
-</p>
 ![](images/814aacf68aaf9bc8fa657b0a115aad19eecfe8a043334f056299284a4ec480a6.webp)
 
 ![](images/d4a39affe7a0daff82a478a35feef2041c95cae921ba577e6ea40ab669049e61.webp)
@@ -46,14 +44,11 @@ Physical AI is an AI system equipped with sensors and actuators: the sensors all
 
 ![](images/e101fdb42e149f9f627e29cd64a0bad0906f16ca7aa7a3fd02b26923698a4948.webp)
 
-<p><br />
-</p>
 ![](images/959128b3fb9ea3a50e127d45ff7c14d657d72a432d431aa5e6753f6392d7fecb.webp)
 
 ![](images/699072f8923f7cb08c011ddd91fadfe013ac8a2d850cbe14f7185a1f013c8cc3.webp)
 
-<figcaption>Figure 1: <strong>Cosmos World Foundation Models</strong>. Pre-trained Cosmos WFMs generate high-quality 3D consistent videos with accurate physics. The Cosmos suite of models includes both diffusion and autoregressive transformer models, which are trained using continuous and discrete latent representations of videos, respectively. Post-training these WFMs with specialized datasets enables them to be utilized in a wide range of Physical AI setups. Specifically, we present models with camera controllability, models capable of instruction-following for robotic manipulation, and models for autonomous driving scenarios. To check full videos and more video examples, please visit our <a href="https://research.nvidia.com/labs/dir/cosmos1/">website</a>.</figcaption>
-</figure>
+Figure 1: **Cosmos World Foundation Models**. Pre-trained Cosmos WFMs generate high-quality 3D consistent videos with accurate physics. The Cosmos suite of models includes both diffusion and autoregressive transformer models, which are trained using continuous and discrete latent representations of videos, respectively. Post-training these WFMs with specialized datasets enables them to be utilized in a wide range of Physical AI setups. Specifically, we present models with camera controllability, models capable of instruction-following for robotic manipulation, and models for autonomous driving scenarios. To check full videos and more video examples, please visit our <a href="https://research.nvidia.com/labs/dir/cosmos1/">website</a>.
 
 ![](images/78317c6f9e421abc2fa37b006195b1584d60fb48cb5e353883a27891b887ba36.webp)
 
@@ -278,8 +273,7 @@ Figure 7a: Continuous tokens
 
 Figure 7b: Discrete tokens
 
-<figcaption>Figure 7: <strong>Visualization of continuous and discrete tokenizers</strong>. Tokens along spatial (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>H</mi><msub><mi>s</mi><mrow><mi>H</mi><mi>W</mi></mrow></msub></mfrac><mo>×</mo><mfrac><mi>W</mi><msub><mi>s</mi><mrow><mi>H</mi><mi>W</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{H}{s_{HW}} \times \frac{W}{s_{HW}}</annotation></semantics></math>) and temporal (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mi>T</mi><msub><mi>s</mi><mi>T</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">1+\frac{T}{s_{T}}</annotation></semantics></math>) dimensions, with a spatial compression factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>H</mi><mi>W</mi></mrow></msub><annotation encoding="application/x-tex">s_{HW}</annotation></semantics></math> and a temporal compression factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>T</mi></msub><annotation encoding="application/x-tex">s_{T}</annotation></semantics></math>. The first temporal token represents the first input frame, enabling joint image (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>) and video (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math>) tokenization in a shared latent space. Left: Continuous latent embeddings with an embedding size of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. Right: Quantized indices, each color representing a discrete latent code.</figcaption>
-</figure>
+Figure 7: **Visualization of continuous and discrete tokenizers**. Tokens along spatial (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>H</mi><msub><mi>s</mi><mrow><mi>H</mi><mi>W</mi></mrow></msub></mfrac><mo>×</mo><mfrac><mi>W</mi><msub><mi>s</mi><mrow><mi>H</mi><mi>W</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{H}{s_{HW}} \times \frac{W}{s_{HW}}</annotation></semantics></math>) and temporal (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mi>T</mi><msub><mi>s</mi><mi>T</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">1+\frac{T}{s_{T}}</annotation></semantics></math>) dimensions, with a spatial compression factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>H</mi><mi>W</mi></mrow></msub><annotation encoding="application/x-tex">s_{HW}</annotation></semantics></math> and a temporal compression factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>T</mi></msub><annotation encoding="application/x-tex">s_{T}</annotation></semantics></math>. The first temporal token represents the first input frame, enabling joint image (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>) and video (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math>) tokenization in a shared latent space. Left: Continuous latent embeddings with an embedding size of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. Right: Quantized indices, each color representing a discrete latent code.
 
 Tokenizers come in two types: continuous and discrete (see Fig. 7 for illustrations). Continuous tokenizers encode visual data into continuous latent embeddings, as in latent diffusion models like Stable Diffusion \[167\] or VideoLDM \[13\]. These embeddings are suitable for models that generate data by sampling from continuous distributions. Discrete tokenizers encode visual data into discrete latent codes, mapping them into quantized indices, as seen in autoregressive transformers such as VideoPoet \[100\]. This discrete representation is necessary for models such as GPT that are trained with the cross-entropy loss. Fig. 7 illustrates the two types of tokens.
 
@@ -313,8 +307,7 @@ Figure 8a: Continuous tokenizers
 
 Figure 8b: Discrete tokenizers
 
-<figcaption>Figure 8: <strong>Comparison of continuous (left) and discrete (right) tokenizers in terms of spatio-temporal compression rate (log scale) versus reconstruction quality (PSNR)</strong>. Each solid point represents a tokenizer configuration, illustrating the trade-off between compression rate and quality. Notably, our tokenizer demonstrates an excellent compression-quality trade-off, delivering superior quality even at higher compression rates compared to other methods. The evaluation was performed on the DAVIS dataset. We calculate the PSNR of image tokenizers on all the individual frames.</figcaption>
-</figure>
+Figure 8: **Comparison of continuous (left) and discrete (right) tokenizers in terms of spatio-temporal compression rate (log scale) versus reconstruction quality (PSNR)**. Each solid point represents a tokenizer configuration, illustrating the trade-off between compression rate and quality. Notably, our tokenizer demonstrates an excellent compression-quality trade-off, delivering superior quality even at higher compression rates compared to other methods. The evaluation was performed on the DAVIS dataset. We calculate the PSNR of image tokenizers on all the individual frames.
 
 As shown in Fig. 8, our evaluation results demonstrate Cosmos Tokenizer significantly outperforms existing tokenizers by a large margin—for instance, achieving a +4 dB PSNR improvement in reconstruction quality on DAVIS videos. It runs up to $12\times$ faster and can encode videos up to 8 seconds at 1080p and 10 seconds at 720p in one shot without running out of memory on a single NVIDIA A100 GPU with 80GB memory.
 
@@ -338,8 +331,7 @@ Figure 9a: Temporal Causality: Illustration of the temporal causality mechanism,
 
 Figure 9b: Network Architecture: The encoder-decoder network structure includes a 3D Haar wavelet, causal residual, causal downsampling, and causal spatio-temporal attention blocks. The decoder mirrors the encoder’s structure, replacing downsampling with upsampling.
 
-<figcaption>Figure 9: <strong>Overall Cosmos Tokenizer architecture illustrating the integration of temporal causality and an encoder-decoder structure</strong>. Temporal causality (left) processes sequential inputs, while the encoder-decoder (right) leverages wavelet transforms and causal operations to capture spatial and temporal dependencies in the data.</figcaption>
-</figure>
+Figure 9: **Overall Cosmos Tokenizer architecture illustrating the integration of temporal causality and an encoder-decoder structure**. Temporal causality (left) processes sequential inputs, while the encoder-decoder (right) leverages wavelet transforms and causal operations to capture spatial and temporal dependencies in the data.
 
 We employ the vanilla autoencoder (AE) formulation to model the continuous tokenizer’s latent space. For discrete tokenizers, we adopt the Finite-Scalar-Quantization (FSQ) \[132\] as the latent space quantizer. The latent dimension for the continuous tokenizers is $16$, whereas for the discrete tokenizers, it is $6$, which represents the number of the FSQ levels, which are $(8,8,8,5,5,5)$. This configuration corresponds to a vocabulary size of $64{,}000$.
 
@@ -1032,105 +1024,75 @@ We also provide visual comparisons in Fig. 20. While CamCo struggles to generat
 
 ![](images/03ef05fccef5554752891754b6729345899034152142f77af902dee9ac43c148.webp)
 
-<p><br />
-</p>
 ![](images/b7a122cac0cb6afb91db15ee59df745ff8dda3099956a0e2edec43266335b0fa.webp)
 
 ![](images/74e2b61f4eb4dd38e0c76faa82f42686d77fdae6f473a7e05ea680eafa39c738.webp)
 
 ![](images/adb879f5aabf6174a1a9df5f00f2ced9447081b9daab4a8bc1ea1a93a404cab6.webp)
 
-<p><br />
-</p>
 ![](images/b7a122cac0cb6afb91db15ee59df745ff8dda3099956a0e2edec43266335b0fa.webp)
 
 ![](images/f39efbeb67c127f538987b301483ce87ee78eeac02fd0e60b8c6ee5039c37c5a.webp)
 
 ![](images/404f91741fce1ac134d3a008d857e99f35e101f7178d0ab76b1b54802d52a82d.webp)
 
-<p><br />
-</p>
 ![](images/b7a122cac0cb6afb91db15ee59df745ff8dda3099956a0e2edec43266335b0fa.webp)
 
 ![](images/d4a39affe7a0daff82a478a35feef2041c95cae921ba577e6ea40ab669049e61.webp)
 
 ![](images/c1af25f22b950cedd00db0282ba1e6821a960949a875cc60bfc4db8698706485.webp)
 
-<p><br />
-</p>
 
-<p><br />
-</p>
 ![](images/2eec370de99ef9de40b98663d6f23df15d562b4af25c884d7ef6fd00142986c1.webp)
 
 ![](images/cdca0c2a281d6d1b25bdf11b048f86b2b3f2c031156d95e3a7c2b487c4a82b10.webp)
 
 ![](images/64a712e949a910619a1d522eb0e509eba05f71955b36c78de03269e21eaed337.webp)
 
-<p><br />
-</p>
 ![](images/2eec370de99ef9de40b98663d6f23df15d562b4af25c884d7ef6fd00142986c1.webp)
 
 ![](images/74e2b61f4eb4dd38e0c76faa82f42686d77fdae6f473a7e05ea680eafa39c738.webp)
 
 ![](images/0362f38c060fa4a818cb36228ac00ea725a1f3f828a075319073a33e99866b9e.webp)
 
-<p><br />
-</p>
 ![](images/2eec370de99ef9de40b98663d6f23df15d562b4af25c884d7ef6fd00142986c1.webp)
 
 ![](images/f39efbeb67c127f538987b301483ce87ee78eeac02fd0e60b8c6ee5039c37c5a.webp)
 
 ![](images/14bedf22f52b9e7d777d1f31cfe6a61ec20401ac6bb5470635650ee35585240d.webp)
 
-<p><br />
-</p>
 ![](images/2eec370de99ef9de40b98663d6f23df15d562b4af25c884d7ef6fd00142986c1.webp)
 
 ![](images/d4a39affe7a0daff82a478a35feef2041c95cae921ba577e6ea40ab669049e61.webp)
 
 ![](images/f48bf3570be618c69037e13a91530c56b34c70704f47e0d1bd4d61a2b708001c.webp)
 
-<p><br />
-</p>
 
-<p><br />
-</p>
 ![](images/c9fd7ac0cbaca1d02c8f6eecc44aa31c3e92fa0a7c2c6e03288bd1b7609685fb.webp)
 
 ![](images/cdca0c2a281d6d1b25bdf11b048f86b2b3f2c031156d95e3a7c2b487c4a82b10.webp)
 
 ![](images/ca7bd24f204b6c336941747355da3dff409bf68aec67da9f947bf36c4e66f17d.webp)
 
-<p><br />
-</p>
 ![](images/c9fd7ac0cbaca1d02c8f6eecc44aa31c3e92fa0a7c2c6e03288bd1b7609685fb.webp)
 
 ![](images/74e2b61f4eb4dd38e0c76faa82f42686d77fdae6f473a7e05ea680eafa39c738.webp)
 
 ![](images/114e8b9c72ab95b5f1c001b6ae4ac05ce5f43775b1bdc88109a1392037469a6f.webp)
 
-<p><br />
-</p>
 ![](images/c9fd7ac0cbaca1d02c8f6eecc44aa31c3e92fa0a7c2c6e03288bd1b7609685fb.webp)
 
 ![](images/f39efbeb67c127f538987b301483ce87ee78eeac02fd0e60b8c6ee5039c37c5a.webp)
 
 ![](images/4a321612776e7874a5efb430d77f3df9f66b39bf67426981f2fae4d678349fb2.webp)
 
-<p><br />
-</p>
 ![](images/c9fd7ac0cbaca1d02c8f6eecc44aa31c3e92fa0a7c2c6e03288bd1b7609685fb.webp)
 
 ![](images/d4a39affe7a0daff82a478a35feef2041c95cae921ba577e6ea40ab669049e61.webp)
 
 ![](images/ebeb809577a9a668308984b4c2a10b389e18d1e3931393e7996d5d6977da7a55.webp)
 
-<p><br />
-</p>
-
-<figcaption>Figure 21: <strong>Cosmos-Predict1-7B-Video2World-Sample-CameraCond results with joystick control</strong>. For each input frame (left-most column), we apply 4 different camera trajectories created with joystick-like control: <em>moving forward</em>, <em>moving backward</em>, <em>rotating left</em>, and <em>rotating right</em>. We visualize frames 14, 28, 42, and 57 from the generated videos. </figcaption>
-</figure>
+Figure 21: **Cosmos-Predict1-7B-Video2World-Sample-CameraCond results with joystick control**. For each input frame (left-most column), we apply 4 different camera trajectories created with joystick-like control: *moving forward*, *moving backward*, *rotating left*, and *rotating right*. We visualize frames 14, 28, 42, and 57 from the generated videos.
 
 ![](images/2950c4da3b5ba3796e945fe00b44444a676744f42874289372c7821797a4a7c8.webp)
 
@@ -1170,8 +1132,7 @@ Figure 23a: Cosmos-Predict1-7B-Video2World-Sample-Instruction vs. VideoLDM-Instr
 
 Figure 23b: Cosmos-Predict1-5B-Video2World-Sample-Instruction vs. VideoLDM-Instruction.
 
-<figcaption>Figure 23: <strong>Human evaluation results for instruction-based video prediction on Cosmos-1X dataset</strong>. The results show that compared with the baseline model (VideoLDM-instruction), our fine-tuned models (Cosmos-Predict1-7B-Video2World-Sample-Instruction and Cosmos-Predict1-5B-Video2World-Sample-Instruction) have higher preferences in the four evaluation dimensions.</figcaption>
-</figure>
+Figure 23: **Human evaluation results for instruction-based video prediction on Cosmos-1X dataset**. The results show that compared with the baseline model (VideoLDM-instruction), our fine-tuned models (Cosmos-Predict1-7B-Video2World-Sample-Instruction and Cosmos-Predict1-5B-Video2World-Sample-Instruction) have higher preferences in the four evaluation dimensions.
 
 ![](images/0bd4ab54dad7284b46af0a671622220fed7e046a9a82b7e65d2ba5442fbd1b3c.webp)
 

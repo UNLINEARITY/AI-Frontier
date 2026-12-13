@@ -250,8 +250,7 @@ Figure 2a: Elo rankings of models on the Chinese human-likeness test set under h
 
 Figure 2b: Head-to-head results for StepAudio 3 Gen against baseline models on the Chinese human-likeness test set.
 
-<figcaption>Figure 2: Human evaluation on the Chinese human-likeness test set.</figcaption>
-</figure>
+Figure 2: Human evaluation on the Chinese human-likeness test set.
 
 Figure 2 further presents direct head-to-head results between StepAudio 3 Gen and five leading commercial TTS systems, with 100 comparisons per opponent. StepAudio 3 Gen achieves an aggregate win rate of 82.0%, with win rates ranging from 73.0% to 90.0% across individual opponents, maintaining a clear majority in every matchup. As preference in this evaluation is defined by the overall perceived human-likeness of the generated speech, these results demonstrate a consistent advantage of StepAudio 3 Gen across all five competing systems.
 
@@ -282,8 +281,7 @@ Figure 3a: Elo rankings of models on the voice design task under blind human eva
 
 Figure 3b: Head-to-head results for StepAudio 3 Gen against baseline models on the voice design task.
 
-<figcaption>Figure 3: Human evaluation on the voice design task.</figcaption>
-</figure>
+Figure 3: Human evaluation on the voice design task.
 
 **Human Preference Evaluation on Voice Design.** We conduct a blind human preference evaluation on the voice design task to assess the models’ instruction-following capability. We employ an Elo-based battle mechanism to evaluate five models with voice design capabilities. A total of 490 head-to-head comparisons covering both Chinese and English were conducted across all models, with Elo scores dynamically calculated based on match outcomes. As shown in Figure 3, StepAudio 3 Gen ranks first with an Elo score of 1668.5, demonstrating superior human preference performance on the voice design task compared to current mainstream models. Figure 3 further presents direct head-to-head results for StepAudio 3 Gen against baseline models on the voice design task. StepAudio 3 Gen achieves an aggregate win rate of 75.5%, with win rates ranging from 65.3% to 85.7% across individual opponents. As preference in this evaluation is defined by overall listening impression and instruction-following quality, these results demonstrate a consistent advantage of StepAudio 3 Gen on the voice design task.
 

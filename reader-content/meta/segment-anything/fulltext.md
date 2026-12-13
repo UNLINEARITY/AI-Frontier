@@ -747,41 +747,31 @@ For comparison, the ground truth masks from each dataset were also submitted for
 
 Figure 18a: LVIS v0.5 [17]
 
-<p> </p>
 ![](images/28c6758de6c5ced84fc346a9835b399019fb59342042be883dd37a48a63157c4.webp)
 
 Figure 18b: VISOR [28, 27]
 
-<p><br />
-</p>
 ![](images/f0d9ac139fdc35aeeca290a66f77dcd7f75b0491508b235ec7ee377cde53a09a.webp)
 
 Figure 18c: DRAM [24]
 
-<p> </p>
 ![](images/a4e9d4bc4a6fd1e0240c97a4e7746c2536ee1797b7fbd8ef3c9c7f2e329f2918.webp)
 
 Figure 18d: IBD [17]
 
-<p><br />
-</p>
 ![](images/8e498be609ee903c5ed065bbead811488a592208a0e7672275f090ca6ebb608e.webp)
 
 Figure 18e: NDD20 [100]
 
-<p> </p>
 ![](images/6a7634ae53d77410ac0f1dc797e472eb5325856c56af2adb56eb4912bd361133.webp)
 
 Figure 18f: OVIS [81]
 
-<p><br />
-</p>
 ![](images/4643b738c27273ab068bc3f64f23ae624f3238ce1f29928f277ed71ee6c1ec43.webp)
 
 Figure 18g: iShape [111]
 
-<figcaption>Figure 18: Mask quality rating distributions by dataset from our human evaluation study.</figcaption>
-</figure>
+Figure 18: Mask quality rating distributions by dataset from our human evaluation study.
 
 For each dataset, these jobs were inserted with random ordering into a queue from which 30 annotators drew jobs. In initial testing of the review study, we provided each job to five different annotators and found reasonable consistency in scores: the average standard deviation in score over the five annotators was 0.83. Additionally, the annotation company deployed quality assurance testers who spot checked a fraction of results for extreme departures from the guidelines. Thus for our experiments each job (i.e. , rating one mask in one image) was completed by only a single annotator. Average time spent per annotator per job was 90 seconds, longer than our initial target of 30 seconds, but still sufficiently fast to collect a large number of ratings on each of the 7 selected datasets.
 

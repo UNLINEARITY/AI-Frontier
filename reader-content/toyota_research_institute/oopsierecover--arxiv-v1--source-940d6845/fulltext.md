@@ -59,10 +59,7 @@ Figure 2: **<span class="smallcaps">OopsieRecover</span>: From semantic interven
 
 During VLA execution, a human can intervene, taking control when the robot’s behavior requires correction, providing a corrective action sequence and the correction semantics $\ell_i^H$, and returning control to the VLA when the situation has been corrected \[6\]. For intervention episode $i$, we record all observations and actions as an intervention record $\mathcal{I}_i$, which also includes, when the episode continues after the human returns control, the base-policy window $W^{i}_{\pi_{\text{base}}}$: the $K$ VLA-controlled steps immediately following the correction. Within an intervention, we distinguish the human-controlled window, $W_{\mathrm{human}}^i$, from a pre-intervention window, $W_{\mathrm{pre}}^i$, the $K$ steps immediately preceding human takeover \[11, 13, 7\]. The pre-intervention window, though part of autonomous execution, provides evidence for the failing behavior that prompted the intervention, while the human-controlled window provides a preferred continuation from the reached state.
 
-After $n$ interventions, the accumulated intervention dataset is $\mathcal D_n =
-    \left\{
-        (\mathcal I_i,\ell_i^H,c_i, T)
-    \right\}_{i=1}^{n}$. where $c_i$ denotes the human-provided correction type, a semantic category capturing the underlying corrective behavior. For each correction type $c$, we group the corresponding records as $$\begin{equation}
+After $n$ interventions, the accumulated intervention dataset is $\mathcal D_n = \left\{ (\mathcal I_i,\ell_i^H,c_i, T) \right\}_{i=1}^{n}$. where $c_i$ denotes the human-provided correction type, a semantic category capturing the underlying corrective behavior. For each correction type $c$, we group the corresponding records as $$\begin{equation}
     \mathcal D_c =
     \left\{
         (\mathcal I_i,\ell_i^H) :
@@ -103,13 +100,7 @@ We prompt a VLM with the task language instruction $T$, the correction semantic 
 
 Given the grounded scene entities, we now want to generate a gated cost. In order to generate a reasonable gate and correction cost, we need the VLM to understand how the correction-relevant entities evolved over time during the pre-intervention and human-correction windows. To obtain grounded point sets throughout the pre-intervention and human correction trajectories, we track the identified regions across frames and resample pixels before projecting them into 3D at each timestep. This avoids computationally expensive and noisy tracking of individual 3D points while preserving correspondence with semantic regions identified by the VLM.
 
-Let $\mathcal{P}_t^{(j)}$ denote the point set corresponding to entity $j$ at timestep $t$. Rather than providing the full sequence of point sets to the VLM, we summarize their temporal evolution using all their centroids $\mathbf{x}_t^{(j)}
-=
-\operatorname{centroid}\!\left(\mathcal{P}_t^{(j)}\right)$ over time $\mathcal{X}_{\mathrm{pre}}^{(j)}
-=
-\left\{
-\mathbf{x}_t^{(j)}
-\right\}_{t=t_0}^{t_1}$. We denote the collection of these trajectories by $\mathcal{X}_{\mathrm{pre}}$. They provide a compact representation of the temporal evolution of the relevant scene entities while retaining their semantic correspondence across time.
+Let $\mathcal{P}_t^{(j)}$ denote the point set corresponding to entity $j$ at timestep $t$. Rather than providing the full sequence of point sets to the VLM, we summarize their temporal evolution using all their centroids $\mathbf{x}_t^{(j)} = \operatorname{centroid}\!\left(\mathcal{P}_t^{(j)}\right)$ over time $\mathcal{X}_{\mathrm{pre}}^{(j)} = \left\{ \mathbf{x}_t^{(j)} \right\}_{t=t_0}^{t_1}$. We denote the collection of these trajectories by $\mathcal{X}_{\mathrm{pre}}$. They provide a compact representation of the temporal evolution of the relevant scene entities while retaining their semantic correspondence across time.
 
 We prompt the VLM with the task instruction $T$, correction description $\ell_H$, the semantic entity labels $e$ and pre-intervention & human-correction centroid trajectories $\mathcal{X}_{\mathrm{pre}}$. The VLM synthesizes a grounded, executable cost $C^c$ with the gate, correction, and task-specific terms in Eq. (2). The resulting corrective program is treated as an abductive interpretation of the intervention.
 
@@ -158,10 +149,7 @@ and, when the corresponding base policy’s execution window is available, $\bar
     \tau_{\mathrm{gate}}^c.
 \end{equation}$$ This checks whether the calibrated trigger would activate on at least one state preceding the human intervention. Both checks concern consistency with recorded behavior; they do not guarantee that the program captures the intended correction in every possible situation.
 
-If the verification criteria are satisfied, the gated cost is accepted. Otherwise, we refine it using $\left(
-        T,\ell_H,\mathcal{X}_{\mathrm{fail}},
-        C^c,\mathcal{V}
-    \right)$, where $\mathcal{X}_{\mathrm{fail}}$ is the motion of the point sets in the failed segment, and $\mathcal{V}$ contains the verification evidence, including ranking failures, trigger failures, and gate-calibration failures.
+If the verification criteria are satisfied, the gated cost is accepted. Otherwise, we refine it using $\left( T,\ell_H,\mathcal{X}_{\mathrm{fail}}, C^c,\mathcal{V} \right)$, where $\mathcal{X}_{\mathrm{fail}}$ is the motion of the point sets in the failed segment, and $\mathcal{V}$ contains the verification evidence, including ranking failures, trigger failures, and gate-calibration failures.
 
 **Refinement.** An unsuccessful verification doesn’t mean starting over, it signals which part of the proposal could be wrong. We decompose refinement into two decisions, made sequentially within a single VLM pass: which terms need fixing, and what kind of fix each needs. First, the VLM determines which cost terms require refinement: $C_{\mathrm{gate}}$, $C_{\mathrm{correction}}$, or both. Second, for each selected term, it determines whether to modify its parameters, its logical structure, or both. The VLM then generates a revised gated-cost based on these decisions and the available evidence. We repeat verification and refinement until all criteria are satisfied or a maximum refinement budget $B$ is exhausted. If the budget is exhausted without passing both checks, we retain the parameters and logic from the final round. When multiple corrections share the same type, verification is performed jointly across correction episodes: the ranking and trigger checks are evaluated for each episode and combined using a logical AND ($\land$), such that failure on any episode causes the verification round to fail and triggers further refinement. The gating threshold is calibrated jointly across episodes via Equation 4, yielding a single threshold that must satisfy the trigger check Equation 6 for every correction of that type.
 

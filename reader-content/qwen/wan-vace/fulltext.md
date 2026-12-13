@@ -10,7 +10,7 @@ arxiv_main_tex: main.tex
 ---
 # VACE: All-in-One Video Creation and Editing
 
-Zeyinzi JiangZhen Han$^*$ Chaojie Mao$^*$$^\dagger$ Jingfeng Zhang Yulin Pan Yu Liu\
+Zeyinzi JiangZhen Han$^*$ Chaojie Mao$^*$ $^\dagger$ Jingfeng Zhang Yulin Pan Yu Liu\
 \
 Tongyi Lab, Alibaba Group\
 
@@ -605,8 +605,7 @@ Figure 5c: Context adapter configurations.
 
 Figure 5d: Concept decouple setting.
 
-<figcaption>Figure 5: <strong>Ablation Studies</strong> of the <span><code>VACE</code></span> regarding structures, hyperparameters, and module configurations.</figcaption>
-</figure>
+Figure 5: **Ablation Studies** of the `VACE` regarding structures, hyperparameters, and module configurations.
 
 To better understand the impact of different independent modules on a unified video generation framework, we conducted a series of systematic comparative experiments based on the LTX-Video model to achieve a better model structure and configuration. To accurately assess the different experimental settings, we sample 250 data points for each task as a validation set and calculate the training loss, reflecting the model’s training progress through the mean curve changes of different tasks.
 

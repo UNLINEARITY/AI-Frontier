@@ -181,8 +181,7 @@ Figure 4b: Background Disruption
 
 Figure 4c: Texture Disruption
 
-<figcaption>Figure 4: (a) For the <em>Square</em> task, we vary the stick’s position from fixed to a random position inside a rectangle. (b) For the <em>StackThree</em> task, we substitute the tabletop background with a gray background. (c) For the <em>ThreePieceAssembly</em> task, we substitute the red base with a dark wooden base. </figcaption>
-</figure>
+Figure 4: (a) For the *Square* task, we vary the stick’s position from fixed to a random position inside a rectangle. (b) For the *StackThree* task, we substitute the tabletop background with a gray background. (c) For the *ThreePieceAssembly* task, we substitute the red base with a dark wooden base.
 
 ## 4.4 Generalization to Novel Tasks
 

@@ -130,8 +130,7 @@ Figure 5a:
 
 Figure 5b:
 
-<figcaption>Figure 5: Examples of MHR mesh fitting results. (a) Multi-view mesh fitting. Source: EgoExo4D [12]. (b) Scan-based mesh fitting. Source: Re:Interhand [31].</figcaption>
-</figure>
+Figure 5: Examples of MHR mesh fitting results. (a) Multi-view mesh fitting. Source: EgoExo4D [12]. (b) Scan-based mesh fitting. Source: Re:Interhand [31].
 
 ## 6.2 Single-Image Mesh Fitting
 

@@ -199,8 +199,7 @@ Figure 5a: The left panel shows continuous performance improvements, while the r
 
 Figure 5b: An asymmetric learning dynamic in style preference mitigation. The model rapidly fits majority-style (Chosen Longer) data while gradually incorporating minority-style instances (Chosen Shorter), maintaining performance on the former (Chosen Longer) throughout the training process.
 
-<figcaption>Figure 5b: An asymmetric learning dynamic in style preference mitigation. The model rapidly fits majority-style (Chosen Longer) data while gradually incorporating minority-style instances (Chosen Shorter), maintaining performance on the former (Chosen Longer) throughout the training process.</figcaption>
-</figure>
+Figure 5b: An asymmetric learning dynamic in style preference mitigation. The model rapidly fits majority-style (Chosen Longer) data while gradually incorporating minority-style instances (Chosen Shorter), maintaining performance on the former (Chosen Longer) throughout the training process.
 
 Our previous analysis revealed style preference in subjective evaluation, showing increasing distortion in evaluation results as training scale and model size expand. To investigate the underlying causes of this amplified distortion, we analyze the influence of stylistic factors during WorldPM’s training process.
 

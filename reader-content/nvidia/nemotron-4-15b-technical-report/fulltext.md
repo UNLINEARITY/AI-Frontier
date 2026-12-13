@@ -29,8 +29,7 @@ As demonstrated in Figure 1, Nemotron-4 15B exhibits high downstream accuracies 
 
 ![](images/a98aaecc28bb7859ece02ecc3cafebdeb907a56f6d99a25fe2183c28e170d2b4.webp)
 
-<figcaption>Figure 1: Comparison of Nemotron-4 15B across seven evaluation areas against similarly sized models. The composition of tasks that form each evaluation area can be found, along with more detailed evaluation results, in Section 3</figcaption>
-</figure>
+Figure 1: Comparison of Nemotron-4 15B across seven evaluation areas against similarly sized models. The composition of tasks that form each evaluation area can be found, along with more detailed evaluation results, in Section 3
 
 |                    |           |                 |           |          |            |     |
 |:------------------:|:---------:|:---------------:|:---------:|:--------:|:----------:|:---:|

@@ -14,19 +14,19 @@ Hyra Team
 
 **Abstract**
 
-Inverse folding designs amino-acid sequences for a given protein backbone, and screening needs many candidates that are both diverse and well folded. We present , a 1.96-million-parameter backbone-conditioned graph network with an encoder–decoder architecture, trained by Hyra 2.0, the research agent developed by our team: pretrained with random-order autoregressive sequence modeling, followed by structure-reward reinforcement learning. At inference, a grouped draft-and-rewrite sampler that uses separate draft and rewrite temperatures improves refolding TM-score at matched diversity. An optimized implementation with BF16 numerics designs 128 sequences for a 402-residue backbone in 50.6 ms on a single NVIDIA H20 GPU, about 52$\times$ faster than the reference sampler, and an exact FP32 path that returns the reference sequences is 8.7$\times$ faster. Across five benchmark datasets and seven dataset–predictor combinations,  reaches a higher average scTM than all ten external baselines at comparable or higher sequence diversity, with large margins over ProteinMPNN and ProteinZero V2. The same default setting supports de novo backbones, pocket-constrained libraries, enzyme redesign with the catalytic site kept, and loop redesign. We have released our code and model at <https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyinv>.
+Inverse folding designs amino-acid sequences for a given protein backbone, and screening needs many candidates that are both diverse and well folded. We present HyInv, a 1.96-million-parameter backbone-conditioned graph network with an encoder–decoder architecture, trained by Hyra 2.0, the research agent developed by our team: pretrained with random-order autoregressive sequence modeling, followed by structure-reward reinforcement learning. At inference, a grouped draft-and-rewrite sampler that uses separate draft and rewrite temperatures improves refolding TM-score at matched diversity. An optimized implementation with BF16 numerics designs 128 sequences for a 402-residue backbone in 50.6 ms on a single NVIDIA H20 GPU, about 52$\times$ faster than the reference sampler, and an exact FP32 path that returns the reference sequences is 8.7$\times$ faster. Across five benchmark datasets and seven dataset–predictor combinations, HyInv reaches a higher average scTM than all ten external baselines at comparable or higher sequence diversity, with large margins over ProteinMPNN and ProteinZero V2. The same default setting supports de novo backbones, pocket-constrained libraries, enzyme redesign with the catalytic site kept, and loop redesign. We have released our code and model at <https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyinv>.
 
 ![](images/5704be963a90527b2e9bb5c337d7eeff3d8a38d10ac29bc0b8969810f9c87480.webp)
 
-Figure 1: ** designs sequences that fold like the input backbone, and does so fast.** **a,** scTM against design speed on CATH4.3 test (ESMFold2) for  and ten published baselines; speed is the time to design 128 sequences for a 402-residue backbone on one NVIDIA H20 (logarithmic axis). scTM is measured on sequences from the reference sampler, which the exact FP32 path (open circle) reproduces; the BF16 path (filled) is faster still (Section 4). **b,** The same default setting applied to four single-chain design tasks (ribbons: designs in blue, input backbones in gray; the highest-scTM designs sare shown; pocket: the backbone shown, mean pass rate over twelve backbones, 43%). **c,** Separate draft and rewrite temperatures give a higher scTM than plain sampling at equal diversity (development panel; star: ). **d,** Cumulative inference optimizations reduce the time for 128 designs from 2.6 s to about 51 ms.
+Figure 1: **HyInv designs sequences that fold like the input backbone, and does so fast.** **a,** scTM against design speed on CATH4.3 test (ESMFold2) for HyInv and ten published baselines; speed is the time to design 128 sequences for a 402-residue backbone on one NVIDIA H20 (logarithmic axis). scTM is measured on sequences from the reference sampler, which the exact FP32 path (open circle) reproduces; the BF16 path (filled) is faster still (Section 4). **b,** The same default setting applied to four single-chain design tasks (ribbons: designs in blue, input backbones in gray; the highest-scTM designs sare shown; pocket: the backbone shown, mean pass rate over twelve backbones, 43%). **c,** Separate draft and rewrite temperatures give a higher scTM than plain sampling at equal diversity (development panel; star: HyInv). **d,** Cumulative inference optimizations reduce the time for 128 designs from 2.6 s to about 51 ms.
 
 # 1 Introduction
 
 Inverse folding designs amino-acid sequences that fold into a given backbone, and it underlies scaffold design, enzyme engineering and the construction of sequence libraries for screening. Screening needs many diverse candidates rather than one best sequence, so a model is useful in proportion to the diversity it offers at a given structural quality. ProteinMPNN made inverse folding routine \[3\], language-model-assisted and parallel decoders extended it \[7, 6, 16, 12\], and ProteinZero showed the value of reinforcement learning (RL) against a structure predictor \[13\]. The structural consistency of designed sequences can be evaluated using scTM, the TM-score \[14\] between their predicted structures and the input backbones. We use ESMFold2 \[5\] as the primary structure predictor. Evaluation at a single sampling temperature can obscure the trade-off between structural consistency and sequence diversity, so we compare models at comparable diversity.
 
-We present , a 1.96-million-parameter message-passing graph network \[8, 3\] with an encoder–decoder architecture, trained by Hyra 2.0, the research agent developed by our team, in two stages: pretraining by maximizing sequence likelihood under a random residue decoding order on natural and predicted structures, and subsequent RL \[10\] primarily rewarded by predicted structural self-consistency on a pool of 50,000 backbones filtered against the benchmark datasets with a homology mask. At inference time, we introduce a draft-and-rewrite sampler that generates an initial sequence at a higher temperature and then refines it through groupwise resampling at a lower temperature, leading to a higher scTM while preserving diversity. An optimized implementation makes sampling fast enough to screen libraries in seconds.
+We present HyInv, a 1.96-million-parameter message-passing graph network \[8, 3\] with an encoder–decoder architecture, trained by Hyra 2.0, the research agent developed by our team, in two stages: pretraining by maximizing sequence likelihood under a random residue decoding order on natural and predicted structures, and subsequent RL \[10\] primarily rewarded by predicted structural self-consistency on a pool of 50,000 backbones filtered against the benchmark datasets with a homology mask. At inference time, we introduce a draft-and-rewrite sampler that generates an initial sequence at a higher temperature and then refines it through groupwise resampling at a lower temperature, leading to a higher scTM while preserving diversity. An optimized implementation makes sampling fast enough to screen libraries in seconds.
 
-Figure 1 summarizes the results. Averaged over the benchmark panels and structure predictors,  has a higher scTM than each of the ten external baselines, at comparable or higher sequence diversity; the average margin is $+0.013$ over ProteinMPNN and $+0.008$ over ProteinZero V2 (Figure 1a, Section 5). Separate draft and rewrite temperatures raise scTM at equal diversity (Figure 1c). An optimized implementation designs 128 sequences for a 402-residue backbone in 50.6 ms, 52.1$\times$ faster than the reference sampler (Figure 1d), and the same default setting serves four single-chain design tasks (Figure 1b).
+Figure 1 summarizes the results. Averaged over the benchmark panels and structure predictors, HyInv has a higher scTM than each of the ten external baselines, at comparable or higher sequence diversity; the average margin is $+0.013$ over ProteinMPNN and $+0.008$ over ProteinZero V2 (Figure 1a, Section 5). Separate draft and rewrite temperatures raise scTM at equal diversity (Figure 1c). An optimized implementation designs 128 sequences for a 402-residue backbone in 50.6 ms, 52.1$\times$ faster than the reference sampler (Figure 1d), and the same default setting serves four single-chain design tasks (Figure 1b).
 
 Our contributions are:
 
@@ -36,19 +36,21 @@ Our contributions are:
 
 - **Inference optimization.** We implement batched inference across sequences that enables 52$\times$ faster sampling with BF16 numerics (Section 4).
 
-- **Comprehensive benchmark evaluation and computational design case studies.** We report a five-panel comparative evaluation in which  achieves the highest scTM at a comparable or higher diversity relative to ten baselines, and study four applications spanning practical tasks (Sections 5–6).
+- **Comprehensive benchmark evaluation and computational design case studies.** We report a five-panel comparative evaluation in which HyInv achieves the highest scTM at a comparable or higher diversity relative to ten baselines, and study four applications spanning practical tasks (Sections 5–6).
 
 # 2 HyInv
 
- is a small graph network that maps a backbone to sequences, trained first by supervision on natural structures and then by reinforcement learning against a structure predictor (Figure 2).
+HyInv is a small graph network that maps a backbone to sequences, trained first by supervision on natural structures and then by reinforcement learning against a structure predictor (Figure 2).
 
 ## 2.1 Architecture
 
- follows the message-passing encoder–decoder of ProteinMPNN \[3, 8\] and has 1,957,573 parameters. The input is the N, C$\alpha$, C and O coordinates of $L$ residues. Each residue is connected to its 48 nearest neighbors, and edges carry rotation- and translation-invariant distance features. The encoder has 4 layers of width 128 and runs once per backbone; the decoder has 3 layers of the same width. At inference the model needs neither a protein language model, a structure predictor nor an alignment.
+HyInv follows the message-passing encoder–decoder of ProteinMPNN \[3, 8\] and has 1,957,573 parameters. The input is the N, C$\alpha$, C and O coordinates of $L$ residues. Each residue is connected to its 48 nearest neighbors, and edges carry rotation- and translation-invariant distance features. The encoder has 4 layers of width 128 and runs once per backbone; the decoder has 3 layers of the same width. At inference the model needs neither a protein language model, a structure predictor nor an alignment.
 
 The decoder takes a partially masked sequence as input and predicts amino acid distributions at masked positions, conditioned on the backbone and the observed sequence context. During sampling, the observed context consists of fixed or previously sampled amino acid identities supplied to the decoder at the current step. With a random order this is an ordinary autoregressive model, which is the objective of both training stages, and any partially masked sequence is a legal input, which is what the sampler of Section 3 uses. Fixed residues retain their specified amino acid identities and remain unmasked throughout sampling.
 
-Figure 2: **Framework of .** **a,** The graph model: backbone features, an encoder that runs once per backbone, and a decoder that predicts amino acid distributions at masked positions using the observed sequence context. **b,** Structure-reward RL: sample candidates for a backbone, fold them with ESMFold2, score them against the input backbone with TM-align, and update the policy with a leave-one-out advantage and a KL penalty to the supervised checkpoint.
+![](images/b6c03e3ab852b90d.webp)
+
+Figure 2: **Framework of HyInv.** **a,** The graph model: backbone features, an encoder that runs once per backbone, and a decoder that predicts amino acid distributions at masked positions using the observed sequence context. **b,** Structure-reward RL: sample candidates for a backbone, fold them with ESMFold2, score them against the input backbone with TM-align, and update the policy with a leave-one-out advantage and a KL penalty to the supervised checkpoint.
 
 ## 2.2 Supervised stage
 
@@ -56,35 +58,37 @@ The network is trained from scratch on 627,945 sequences with structures, 76,787
 
 ## 2.3 Structure-reward RL
 
-The RL stage rewards sequences whose predicted structure matches the input backbone. For a backbone $\bb$ and a candidate sequence $\aa$ the reward is $$\begin{equation}
-\rew(\bb,\aa)=0.95\,\mathrm{scTM}(\bb,\aa)+0.05\,s(\bb,\aa),
+The RL stage rewards sequences whose predicted structure matches the input backbone. For a backbone $\bm{x}$ and a candidate sequence $\bm{a}$ the reward is $$\begin{equation}
+r(\bm{x},\bm{a})=0.95\,\mathrm{scTM}(\bm{x},\bm{a})+0.05\,s(\bm{x},\bm{a}),
 \end{equation}$$ where scTM comes from ESMFold2 \[5\] and $s\in[0,1]$ is a small stability-proxy term computed with fixed ProteinMPNN weights (Appendix C). Native sequence recovery is not rewarded. Boltz2 and Protenix2 are not part of the reward; they serve as independent predictors in the evaluation (Section 5).
 
 Each update samples 32 candidates for each of 256 backbones from the policy and scores them with ESMFold2. The advantage of a candidate is its reward minus the mean reward of the other candidates of the same backbone \[10\], with a KL penalty to the supervised checkpoint (Appendix C). The 50,000 training backbones were filtered against the benchmark panels with a same-source homology mask. The final checkpoint is update 640; on the development panel and with plain sampling, its scTM at equal diversity is higher than that of the supervised checkpoint by $+0.0133$ (Section 5.4).
 
 # 3 Sampling
 
- draws designs with a draft-and-rewrite sampler in which the draft and the rewrite use different temperatures, which gives a higher scTM at equal diversity.
+HyInv draws designs with a draft-and-rewrite sampler in which the draft and the rewrite use different temperatures, which gives a higher scTM at equal diversity.
 
 ## 3.1 Draft and rewrite
 
-Because the decoder of Section 2.1 accepts a partially masked sequence, a sampler specifies which positions to sample and at what temperature. The sampler encodes the backbone once and splits the positions at random into $\Rrounds=8$ fixed groups $G_0,\dots,G_{\Rrounds-1}$ of equal size (Figure 3a). In the *draft*, non-fixed positions start masked and round $r$ samples group $G_r$ conditioned on the observed sequence context. In the *rewrite*, round $r$ masks the non-fixed positions in $G_r$, keeps all other positions unmasked, and resamples that group. Generation requires one forward pass through the encoder and 16 forward passes through the decoder (Algorithm 1 in Appendix E).
+Because the decoder of Section 2.1 accepts a partially masked sequence, a sampler specifies which positions to sample and at what temperature. The sampler encodes the backbone once and splits the positions at random into $R=8$ fixed groups $G_0,\dots,G_{R-1}$ of equal size (Figure 3a). In the *draft*, non-fixed positions start masked and round $r$ samples group $G_r$ conditioned on the observed sequence context. In the *rewrite*, round $r$ masks the non-fixed positions in $G_r$, keeps all other positions unmasked, and resamples that group. Generation requires one forward pass through the encoder and 16 forward passes through the decoder (Algorithm 1 in Appendix E).
 
-Figure 3: **Draft-and-rewrite sampling with decoupled temperatures.** **a,** The positions are split into fixed groups (colors); a blind draft samples one group per round at the draft temperature <span class="math inline">$\Tdraft$</span>, and the rewrite masks and resamples one group per round, with all other positions unmasked, at the rewrite temperature <span class="math inline">$\Trewrite$</span>. **b,** Schematic of the effect: at equal diversity, decoupled temperatures give a higher scTM than plain sampling; measured curves are in Figure 1c and Section 5.4.
+![](images/aa5f7bd6c7f14f0b.webp)
+
+Figure 3: **Draft-and-rewrite sampling with decoupled temperatures.** **a,** The positions are split into fixed groups (colors); a blind draft samples one group per round at the draft temperature $T_{\mathrm{d}}$, and the rewrite masks and resamples one group per round, with all other positions unmasked, at the rewrite temperature $T_{\mathrm{r}}$. **b,** Schematic of the effect: at equal diversity, decoupled temperatures give a higher scTM than plain sampling; measured curves are in Figure 1c and Section 5.4.
 
 ## 3.2 Decoupled temperatures
 
-Sampling at a single temperature trades scTM for diversity.  separates the two roles: the draft is sampled at a warm temperature $\Tdraft$, which sets the overall arrangement of the sequence, and the rewrite resamples each group at a cooler temperature $\Trewrite$, which makes every position consistent with its final context. At equal diversity this gives a higher scTM than plain sampling at one temperature (Figure 1c): $+0.0078$ on CATH4.3 test and $+0.0131$ on RecentPDB, measured on an earlier checkpoint of the same run (Appendix E). The  default is the final checkpoint (update 640) with $\Tdraft=0.6$ and $\Trewrite=0.34$, fixed on the development panel and used for every result in this report.
+Sampling at a single temperature trades scTM for diversity. HyInv separates the two roles: the draft is sampled at a warm temperature $T_{\mathrm{d}}$, which sets the overall arrangement of the sequence, and the rewrite resamples each group at a cooler temperature $T_{\mathrm{r}}$, which makes every position consistent with its final context. At equal diversity this gives a higher scTM than plain sampling at one temperature (Figure 1c): $+0.0078$ on CATH4.3 test and $+0.0131$ on RecentPDB, measured on an earlier checkpoint of the same run (Appendix E). The HyInv default is the final checkpoint (update 640) with $T_{\mathrm{d}}=0.6$ and $T_{\mathrm{r}}=0.34$, fixed on the development panel and used for every result in this report.
 
 # 4 Efficient inference
 
- designs 128 sequences for a 402-residue backbone in 50.6 ms on one NVIDIA H20, 52.1$\times$ faster than the reference implementation of the sampler and 57$\times$ faster than ProteinMPNN (Table 1, Figure 4).
+HyInv designs 128 sequences for a 402-residue backbone in 50.6 ms on one NVIDIA H20, 52.1$\times$ faster than the reference implementation of the sampler and 57$\times$ faster than ProteinMPNN (Table 1, Figure 4).
 
 Screening needs many candidates for one backbone, and sampling a design costs one encoder pass and 16 decoder passes (Section 3.1), so the speed is set by how cheaply many candidates share these passes. We reimplemented the sampler without changing the number of passes (Figure 1d). Candidates of one request share a backbone, so the encoder state, the structure terms of the decoder and the first draft round are computed once for all of them. The edge and node updates of every round run in a few fused kernels with BF16 operands with FP32 accumulation, so edge activations never reach memory, and each round is captured in a CUDA graph with its random numbers drawn ahead of time. An exact FP32 variant returns the reference sequences. A library of 10,000 sequences for one backbone takes 2.11 s (4,740 sequences per second).
 
 ![](images/ed791251dcdcfaed24ab79f8c7e4e47b3ab13c41c3e44682113882f8cc940829.webp)
 
-Figure 4: **Inference time of  and the baselines.** **a,** Time to design 128 sequences for a 402-residue backbone on one NVIDIA H20 (logarithmic axis); baselines run with their released code at their published temperature. **b,** Latency of one request against the number of candidates.
+Figure 4: **Inference time of HyInv and the baselines.** **a,** Time to design 128 sequences for a 402-residue backbone on one NVIDIA H20 (logarithmic axis); baselines run with their released code at their published temperature. **b,** Latency of one request against the number of candidates.
 
 #### Quality.
 
@@ -112,27 +116,27 @@ One setting is used throughout: the final checkpoint (update 640) with draft tem
 
 ## 5.2 Comparison with published baselines
 
-Figure 5 compares scTM.  has the highest scTM in all seven panel–predictor columns, and its average is 0.875, against 0.867 for ProteinZero V2 (ESM2) and 0.863 for ProteinMPNN. The margin is smallest over ProteinZero V2 (ESM2) ($+0.008$) and largest over DPLM-2 3B ($+0.062$). Per panel (Figure 6, Table 2),  is above ProteinMPNN on every panel and comparable to or higher than ProteinZero V2; a star marks a clearly positive difference. These gains come at comparable or higher diversity (0.331 on CATH4.3 test against 0.314 for ProteinMPNN and 0.315 for ProteinZero V2; on RecentPDB  is 0.015 below ProteinZero V2) and with native recovery close to the baselines. Parallel decoders (PiFold, CMLM, LM-Design, DPLM-2) sample at much lower diversity and have the lowest scTM.
+Figure 5 compares scTM. HyInv has the highest scTM in all seven panel–predictor columns, and its average is 0.875, against 0.867 for ProteinZero V2 (ESM2) and 0.863 for ProteinMPNN. The margin is smallest over ProteinZero V2 (ESM2) ($+0.008$) and largest over DPLM-2 3B ($+0.062$). Per panel (Figure 6, Table 2), HyInv is above ProteinMPNN on every panel and comparable to or higher than ProteinZero V2; a star marks a clearly positive difference. These gains come at comparable or higher diversity (0.331 on CATH4.3 test against 0.314 for ProteinMPNN and 0.315 for ProteinZero V2; on RecentPDB HyInv is 0.015 below ProteinZero V2) and with native recovery close to the baselines. Parallel decoders (PiFold, CMLM, LM-Design, DPLM-2) sample at much lower diversity and have the lowest scTM.
 
 ![](images/385fe08f15826d12cfc7ba72ad06791797faf2987ac4fe2029cadbade7803d0c.webp)
 
-Figure 5: **scTM of  and ten published baselines.** **a,** Four test panels with ESMFold2. **b,** RecentPDB with ESMFold2, Boltz2 and Protenix2, and the average over the seven columns. Methods are sorted by average scTM and the dashed line marks . At the right of each panel: scTM of  and its difference to ProteinMPNN and ProteinZero V2; a star marks a clearly positive difference (Appendix A). Native: scTM of the native sequences.
+Figure 5: **scTM of HyInv and ten published baselines.** **a,** Four test panels with ESMFold2. **b,** RecentPDB with ESMFold2, Boltz2 and Protenix2, and the average over the seven columns. Methods are sorted by average scTM and the dashed line marks HyInv. At the right of each panel: scTM of HyInv and its difference to ProteinMPNN and ProteinZero V2; a star marks a clearly positive difference (Appendix A). Native: scTM of the native sequences.
 
 ![](images/f2853b5ccc2e2d1e232c6d2e9757d27551f6c86f265335890a8056b44f6f05e7.webp)
 
-Figure 6: ** minus baseline.** **a,** Difference in scTM on the five panels (ESMFold2) and in the average over the seven columns; darker is larger, a star marks a clearly positive difference. **b,** The same difference on RecentPDB under three structure predictors.
+Figure 6: **HyInv minus baseline.** **a,** Difference in scTM on the five panels (ESMFold2) and in the average over the seven columns; darker is larger, a star marks a clearly positive difference. **b,** The same difference on RecentPDB under three structure predictors.
 
 ## 5.3 Independent structure predictors
 
-ESMFold2 is also the reward predictor of RL, so RecentPDB is folded in addition by Boltz2 and Protenix2, which never enter training.  has the highest scTM under both (Figure 6b; one panel, protocol in Appendix A).
+ESMFold2 is also the reward predictor of RL, so RecentPDB is folded in addition by Boltz2 and Protenix2, which never enter training. HyInv has the highest scTM under both (Figure 6b; one panel, protocol in Appendix A).
 
 ## 5.4 Ablation study
 
-We vary one component of  at a time. *Sampler.* Draft-and-rewrite sampling gives a higher scTM than plain sampling at equal diversity on the development panel and on both held-out panels (Figure 7). *Temperature.* A higher rewrite temperature moves  along its curve toward more diversity and slightly lower scTM; the default sits at development diversity 0.30. *Reinforcement learning.* RL raises scTM at fixed diversity from 0.839 to 0.852 with plain sampling ($+0.0133$, Figure 8a). *Decoding rounds.* All 16 passes give the best scTM at fixed diversity; fewer rounds are faster at lower scTM (Figure 8b). *Numerics.* The exact FP32 path and the BF16 path differ in scTM at fixed diversity by $-0.0001$ on the development panel (Figure 8c).
+We vary one component of HyInv at a time. *Sampler.* Draft-and-rewrite sampling gives a higher scTM than plain sampling at equal diversity on the development panel and on both held-out panels (Figure 7). *Temperature.* A higher rewrite temperature moves HyInv along its curve toward more diversity and slightly lower scTM; the default sits at development diversity 0.30. *Reinforcement learning.* RL raises scTM at fixed diversity from 0.839 to 0.852 with plain sampling ($+0.0133$, Figure 8a). *Decoding rounds.* All 16 passes give the best scTM at fixed diversity; fewer rounds are faster at lower scTM (Figure 8b). *Numerics.* The exact FP32 path and the BF16 path differ in scTM at fixed diversity by $-0.0001$ on the development panel (Figure 8c).
 
 ![](images/0b5f5fb125e33ce3d2b7dd79bf4eb9d0597b2a0d6f09c881b53dc856d0342c99.webp)
 
-Figure 7: **Draft-and-rewrite sampling at equal diversity.** **a,** Development panel, final checkpoint: plain sampling (gray) and draft-and-rewrite (blue), four temperatures each; star: , open circle: plain sampling at equal diversity. **b, c,** CATH4.3 test and RecentPDB against ProteinMPNN at three temperatures (dashed) and ProteinZero V2; the extra blue point is a higher rewrite temperature.
+Figure 7: **Draft-and-rewrite sampling at equal diversity.** **a,** Development panel, final checkpoint: plain sampling (gray) and draft-and-rewrite (blue), four temperatures each; star: HyInv, open circle: plain sampling at equal diversity. **b, c,** CATH4.3 test and RecentPDB against ProteinMPNN at three temperatures (dashed) and ProteinZero V2; the extra blue point is a higher rewrite temperature.
 
 ![](images/7f645b8ed2f4a4aa293db03fcc1ea271b110295ed9d7ace2c91db1e987312579.webp)
 
@@ -140,19 +144,19 @@ Figure 8: **Reinforcement learning, decoding rounds and numerics.** **a,** Devel
 
 # 6 Applications
 
-The same  default setting serves four single-chain design tasks without task-specific tuning. All structures shown are ESMFold2 predictions of  designs; protocols and selection rules are in Appendix G.
+The same HyInv default setting serves four single-chain design tasks without task-specific tuning. All structures shown are ESMFold2 predictions of HyInv designs; protocols and selection rules are in Appendix G.
 
 #### De novo backbones.
 
-On 74 de novo backbones,  yields more designs that are both novel (below 30% identity to known natural sequences) and foldable (scTM of at least 0.9) than ProteinMPNN or ProteinZero V2 at matched diversity, with and without a filter on sequence composition (entropy of at least 3.5 bits, hydrophobic fraction 0.25–0.55, longest homopolymer run at most 6), since low-complexity sequences can be folded to a high scTM (Figure 9): 0.68 unfiltered and 0.38 filtered per backbone, against 0.47 and 0.05 for ProteinMPNN and 0.45 and 0.11 for ProteinZero V2.
+On 74 de novo backbones, HyInv yields more designs that are both novel (below 30% identity to known natural sequences) and foldable (scTM of at least 0.9) than ProteinMPNN or ProteinZero V2 at matched diversity, with and without a filter on sequence composition (entropy of at least 3.5 bits, hydrophobic fraction 0.25–0.55, longest homopolymer run at most 6), since low-complexity sequences can be folded to a high scTM (Figure 9): 0.68 unfiltered and 0.38 filtered per backbone, against 0.47 and 0.05 for ProteinMPNN and 0.45 and 0.11 for ProteinZero V2.
 
 ![](images/098410aed3d8703195e9d7f44f22f5923fad996923e814c247fa46fe53c014ca.webp)
 
-Figure 9: **De novo backbones.** **a,**  designs (blue ribbons) on the input backbones (gray); the best design of each of four backbones. **b,** Novel and foldable designs per backbone at matched diversity, without (light) and with (dark) the composition filter (entropy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">\ge3.5</annotation></semantics></math> bits, hydrophobic fraction 0.25–0.55, homopolymer run <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\le6</annotation></semantics></math>).
+Figure 9: **De novo backbones.** **a,** HyInv designs (blue ribbons) on the input backbones (gray); the best design of each of four backbones. **b,** Novel and foldable designs per backbone at matched diversity, without (light) and with (dark) the composition filter (entropy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">\ge3.5</annotation></semantics></math> bits, hydrophobic fraction 0.25–0.55, homopolymer run <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\le6</annotation></semantics></math>).
 
 #### Pocket-constrained libraries.
 
-With the 15 ligand-contacting residues fixed,  redesigns the rest of a 148-residue binder into diverse sequences that keep the pocket: 373 of 384 designs pass on this backbone, which is shown for display (the mean pass rate over twelve pocket backbones is 43%; Figure 10).
+With the 15 ligand-contacting residues fixed, HyInv redesigns the rest of a 148-residue binder into diverse sequences that keep the pocket: 373 of 384 designs pass on this backbone, which is shown for display (the mean pass rate over twelve pocket backbones is 43%; Figure 10).
 
 ![](images/eca2bb2508eb975e7c1a43e432aebdded64993eb0ed08933f579c4d53b466fda.webp)
 
@@ -160,15 +164,15 @@ Figure 10: **Pocket-constrained sequence library.** **a,** A design with the poc
 
 #### Enzymes with the catalytic site kept.
 
-With the catalytic residues fixed,  redesigns TEM-1 $\beta$-lactamase, subtilisin and PETase and keeps the predicted catalytic geometry at the level of the natural sequence (Figure 11).
+With the catalytic residues fixed, HyInv redesigns TEM-1 $\beta$-lactamase, subtilisin and PETase and keeps the predicted catalytic geometry at the level of the natural sequence (Figure 11).
 
 ![](images/7b527f5a23d513a7d3b2bcf419a1094846eed62fde255e82c64621f0d11d0b13.webp)
 
-Figure 11: **Enzymes with fixed catalytic residues.** **a,** Designs (blue) over the experimental structures (gray), catalytic residues in red. **b,** Catalytic site of the design (blue) and of the experiment (orange). **c,** Median heavy-atom RMSD of the catalytic residues for 128 designs of  and of ProteinMPNN and for the natural sequence. In a and b, the design with the highest scTM of 128. The enzymes are known proteins: the figure shows that the catalytic geometry is kept.
+Figure 11: **Enzymes with fixed catalytic residues.** **a,** Designs (blue) over the experimental structures (gray), catalytic residues in red. **b,** Catalytic site of the design (blue) and of the experiment (orange). **c,** Median heavy-atom RMSD of the catalytic residues for 128 designs of HyInv and of ProteinMPNN and for the natural sequence. In a and b, the design with the highest scTM of 128. The enzymes are known proteins: the figure shows that the catalytic geometry is kept.
 
 #### Loop redesign.
 
- redesigns loop windows of 16 to 25 residues in a fixed context, with the window within 0.5 Å to 1.8 Å of the experimental structure (Figure 12).
+HyInv redesigns loop windows of 16 to 25 residues in a fixed context, with the window within 0.5 Å to 1.8 Å of the experimental structure (Figure 12).
 
 ![](images/0d1bee5366785fb15b76ec2d7f99c8c2b8ea7129a42f4baee91c7c2930034c3a.webp)
 
@@ -176,7 +180,7 @@ Figure 12: **Loop redesign.** The four highest-scTM designs of 128 (colored tub
 
 # 7 Conclusion
 
- is a 1.96-million-parameter graph network trained with random-order supervision and structure-reward reinforcement learning, deployed with a draft-and-rewrite sampler whose draft and rewrite temperatures are set separately. On five benchmark panels, one of them under three structure predictors, it reaches a higher average scTM than all ten external baselines at comparable or higher sequence diversity, and an optimized implementation designs 128 sequences for a 402-residue backbone in 50.6 ms. The same default setting supports de novo backbones, pocket-constrained libraries, enzyme redesign and loop redesign.  targets single-chain backbones; designing for multi-chain interfaces and membrane environments is a natural next step.
+HyInv is a 1.96-million-parameter graph network trained with random-order supervision and structure-reward reinforcement learning, deployed with a draft-and-rewrite sampler whose draft and rewrite temperatures are set separately. On five benchmark panels, one of them under three structure predictors, it reaches a higher average scTM than all ten external baselines at comparable or higher sequence diversity, and an optimized implementation designs 128 sequences for a 402-residue backbone in 50.6 ms. The same default setting supports de novo backbones, pocket-constrained libraries, enzyme redesign and loop redesign. HyInv targets single-chain backbones; designing for multi-chain interfaces and membrane environments is a natural next step.
 
 # Author Information
 
@@ -239,7 +243,7 @@ Table 3: **Evaluation panels.**
 
 - ESMFold2 \[5\] runs with its fused backend, 3 recycling loops, 50 diffusion steps and one structure per sequence, in FP32 with TF32 off; the input is the designed sequence with sequence-derived templates only, and native coordinates enter only through TM-align. The accelerated folder of Appendix C serves only the RL reward.
 
-- scTM, recovery and diversity come from the scoring run; pLDDT, scRMSD and lDDT (Appendix B) come from a second fold of the same sequences with the confidence head on, whose scTM agrees with the scoring run to on average over cells. The reported scTM is always the scoring value.
+- scTM, recovery and diversity come from the scoring run; pLDDT, scRMSD and lDDT (Appendix B) come from a second fold of the same sequences with the confidence head on, whose scTM agrees with the scoring run to 0.0003 on average over 69 cells. The reported scTM is always the scoring value.
 
 - Fold seeds derive from the chain identifier on the development panel; on the public panels with $K=2$ designs per chain they are the seeds recorded with the baseline samples, so comparisons with baseline sequences share the folding randomness. For $K=4$ they are hashes of a base seed, the chain and the batch chunk.
 
@@ -248,7 +252,7 @@ Table 3: **Evaluation panels.**
 #### Scores.
 
 For a chain with valid-site set $\mathcal V$ and designs $a^{1},\dots,a^{K}$, scTM is the mean TM-align score \[15\] of the predicted against the native C$\alpha$ trace at $\mathcal V$, normalized by $|\mathcal V|$ and clipped at one, and the diversity is $$\begin{equation}
-\Div \;=\; \frac{2}{K(K-1)}\sum_{j<k}\frac{1}{|\mathcal V|}\sum_{i\in\mathcal V}\mathbb 1\!\left[a^{j}_i\neq a^{k}_i\right].
+D \;=\; \frac{2}{K(K-1)}\sum_{j<k}\frac{1}{|\mathcal V|}\sum_{i\in\mathcal V}\mathbb 1\!\left[a^{j}_i\neq a^{k}_i\right].
 \end{equation}$$ Panel values are macro-averages over chains. Diversity is counted at valid sites for every method: baseline sequences carry X at invalid sites, and counting them as identical would lower their diversity (ProteinMPNN on CATH4.3 test: 0.290 at all sites, 0.314 at valid sites).
 
 #### Paired differences and intervals.
@@ -258,8 +262,8 @@ A paired difference is the macro-average of the per-chain scTM difference betwee
 #### Scores at equal diversity.
 
 A sampler family is evaluated at a grid of rewrite temperatures, giving points of diversity and scTM on the same chains. The scTM at fixed diversity $D$ is the value at $D$ of the least-squares quadratic fit $s=\alpha+\beta d+\gamma d^{2}$, $$\begin{equation}
-\SaD \;=\; \alpha+\beta D+\gamma D^{2},
-\end{equation}$$ with no extrapolation. The gain of a setting is its $\SaD$ minus that of the unmodified sampler of the same checkpoint on the same panel, with an interval from 1,000 draws in which all points of all curves are recomputed from one cluster resample. The grids are $\{0.3,0.4,0.5,0.7\}$ for the unmodified sampler, $\{0.1,0.2,0.3,0.5\}$ for the decoupled sampler at $\Tdraft=0.6$ and $\{0.3,0.4,0.5,0.7\}$ at $\Tdraft=0.3$; on the held-out panels $D$ is the development value times the ratio of the panel to the development diversity of the unmodified sampler. HyInv has diversity above ProteinMPNN with a clear interval on CATH4.3 test and CATH4.2 test and above ProteinZero V2 (ESM2) on CATH4.3 test and CATH4.2 test, and 0.015 below ProteinZero V2 (ESM2) on RecentPDB; at the slope of the development curve (0.07 scTM per unit of diversity) the largest offset, 0.016, is worth at most 0.0011 scTM, so the comparisons are close to, but not exactly at, equal diversity.
+\mathrm{S}@D \;=\; \alpha+\beta D+\gamma D^{2},
+\end{equation}$$ with no extrapolation. The gain of a setting is its $\mathrm{S}@D$ minus that of the unmodified sampler of the same checkpoint on the same panel, with an interval from 1,000 draws in which all points of all curves are recomputed from one cluster resample. The grids are $\{0.3,0.4,0.5,0.7\}$ for the unmodified sampler, $\{0.1,0.2,0.3,0.5\}$ for the decoupled sampler at $T_{\mathrm{d}}=0.6$ and $\{0.3,0.4,0.5,0.7\}$ at $T_{\mathrm{d}}=0.3$; on the held-out panels $D$ is the development value times the ratio of the panel to the development diversity of the unmodified sampler. HyInv has diversity above ProteinMPNN with a clear interval on CATH4.3 test and CATH4.2 test and above ProteinZero V2 (ESM2) on CATH4.3 test and CATH4.2 test, and 0.015 below ProteinZero V2 (ESM2) on RecentPDB; at the slope of the development curve (0.07 scTM per unit of diversity) the largest offset, 0.016, is worth at most 0.0011 scTM, so the comparisons are close to, but not exactly at, equal diversity.
 
 #### Checkpoint and sampler setting.
 
@@ -321,9 +325,9 @@ s(a)=\tfrac12-\tfrac12\tanh\!\frac{\Delta(a)}{0.593\,N\,0.5}\in(0,1).
 
 The advantage of a candidate $i$ of a backbone uses all $n=32$ candidates of that backbone \[10\], $$\begin{equation}
 A_i=\frac{1}{0.1}\Bigl(r_i-\frac{1}{n-1}\sum_{j\neq i}r_j\Bigr),
-\end{equation}$$ which removes most of the dependence on how hard a backbone is, without a learned value network. With $\ell_i=\frac{1}{L_i}\sum_{t}\log\pitheta^{\Troll}(a_{i,t}\mid c_{i,t})$ the length-normalized log-likelihood of candidate $i$ along its sampling order, $c_{i,t}=(\bb,\aa_{i,<t})$ the sampled context and $L_i$ the number of valid positions, the loss of one backbone, with the advantage of Eq. (5), is $$\begin{equation}
-\mathcal L(\theta)=\frac1n\sum_{i=1}^{n}\Bigl[-A_i\,\ell_i+\beta\,\frac{1}{L_i}\sum_{t}\mathrm{KL}\bigl(\pitheta^{\Troll}(\cdot\mid c_{i,t})\,\big\Vert\,\piref^{\Troll}(\cdot\mid c_{i,t})\bigr)\Bigr],
-\end{equation}$$ where $\piref$ is the fixed supervised checkpoint and $\beta$ is the KL coefficient of Table 4.
+\end{equation}$$ which removes most of the dependence on how hard a backbone is, without a learned value network. With $\ell_i=\frac{1}{L_i}\sum_{t}\log\pi_\theta^{T_{\mathrm{RL}}}(a_{i,t}\mid c_{i,t})$ the length-normalized log-likelihood of candidate $i$ along its sampling order, $c_{i,t}=(\bm{x},\bm{a}_{i,<t})$ the sampled context and $L_i$ the number of valid positions, the loss of one backbone, with the advantage of Eq. (5), is $$\begin{equation}
+\mathcal L(\theta)=\frac1n\sum_{i=1}^{n}\Bigl[-A_i\,\ell_i+\beta\,\frac{1}{L_i}\sum_{t}\mathrm{KL}\bigl(\pi_\theta^{T_{\mathrm{RL}}}(\cdot\mid c_{i,t})\,\big\Vert\,\pi_{\mathrm{ref}}^{T_{\mathrm{RL}}}(\cdot\mid c_{i,t})\bigr)\Bigr],
+\end{equation}$$ where $\pi_{\mathrm{ref}}$ is the fixed supervised checkpoint and $\beta$ is the KL coefficient of Table 4.
 
 #### Optimization and parallel execution.
 
@@ -381,26 +385,25 @@ Figure 16: **scTM against diversity on every panel.** Gray: published baselines 
 
 # E Sampler details
 
-    [float=!htbp,captionpos=t,language=hysampler,mathescape=true,basicstyle=,aboveskip=4pt,belowskip=4pt,
-      caption={\textbf{Draft-and-rewrite sampling with fixed groups.} The draft temperature $\Tdraft$ and the rewrite temperature
-      $\Trewrite$ are independent; $\Tdraft\to0$ replaces the draft by the argmax. Top-$p$ and min-$p$ optionally truncate each softmax.},label={alg:rewrite}]
-    Input: backbone $\bb$ with $L$ positions, model, seed $s$, groups $\Rrounds$, temperatures $\Tdraft$, $\Trewrite$
-    $c \leftarrow$ Encode($\bb$)                                     # once per backbone
-    $\sigma \leftarrow$ RandomPermutation(hash($s$, id($\bb$)), $L$)       # independent of structure and weights
-    $G_r \leftarrow \{\sigma_k : \lfloor k\Rrounds/L \rfloor = r\}$, $r = 0,\dots,\Rrounds-1$  # equal-size groups
+Algorithm 1: **Draft-and-rewrite sampling with fixed groups.** The draft temperature $T_{\mathrm{d}}$ and the rewrite temperature $T_{\mathrm{r}}$ are independent; $T_{\mathrm{d}}\to0$ replaces the draft by the argmax. Top-$p$ and min-$p$ optionally truncate each softmax.
+
+    Input: backbone $\bm{x}$ with $L$ positions, model, seed $s$, groups $R$, temperatures $T_{\mathrm{d}}$, $T_{\mathrm{r}}$
+    $c \leftarrow$ Encode($\bm{x}$)                                     # once per backbone
+    $\sigma \leftarrow$ RandomPermutation(hash($s$, id($\bm{x}$)), $L$)       # independent of structure and weights
+    $G_r \leftarrow \{\sigma_k : \lfloor kR/L \rfloor = r\}$, $r = 0,\dots,R-1$  # equal-size groups
     $a \leftarrow$ (MASK, ..., MASK)
-    for $r = 0,\dots,\Rrounds-1$:                                   # blind draft
+    for $r = 0,\dots,R-1$:                                   # blind draft
         $u \leftarrow$ Decode($c$, $a$)
-        for $i \in G_r$: $a_i \sim \mathrm{softmax}(u_i/\Tdraft)$
-    for $r = 0,\dots,\Rrounds-1$:                                   # rewrite
+        for $i \in G_r$: $a_i \sim \mathrm{softmax}(u_i/T_{\mathrm{d}})$
+    for $r = 0,\dots,R-1$:                                   # rewrite
         $\tilde a \leftarrow a$ with $\tilde a_i =$ MASK for $i \in G_r$
         $u \leftarrow$ Decode($c$, $\tilde a$)
-        for $i \in G_r$: $a_i \sim \mathrm{softmax}(u_i/\Trewrite)$
+        for $i \in G_r$: $a_i \sim \mathrm{softmax}(u_i/T_{\mathrm{r}})$
     return $a$
 
 #### Procedure and groups.
 
-Algorithm 1 gives the procedure for one backbone. The encoder runs once; the decoder runs on all $L$ sites in each of the $2\Rrounds=16$ passes, although only the sites of one group need new logits in a pass. Without fixed residues, the draft starts from the all-masked state, so no sequence information enters before the first token is drawn. A generator seeded by a SHA-256 hash of the seed and the chain identifier draws a uniformly random permutation of the sites, and the $k$-th site of the permutation receives group $\lfloor kR/L\rfloor$: groups are equal in size up to one site, independent of structure, sequence and weights, and unchanged by padding or batching; draft round $r$ and rewrite round $r$ use the same group. The decoder accepts a partially masked state: each masked position is predicted using the backbone and the observed amino acid identities as sequence context. For fixed groups the log-probability of a trajectory is the sum of the per-site conditionals of the draft and the rewrite rounds, $\log P(\tau)=\sum_{r}\sum_{i\in G_r}\big(\log p^{\mathrm d}_r(a^{\mathrm d}_i)+\log p^{\mathrm r}_r(a_i)\big)$, because the schedule does not depend on sampled tokens. RL does not use this sampler: its rollouts are serial and its replay is one causal pass (Appendix C).
+Algorithm 1 gives the procedure for one backbone. The encoder runs once; the decoder runs on all $L$ sites in each of the $2R=16$ passes, although only the sites of one group need new logits in a pass. Without fixed residues, the draft starts from the all-masked state, so no sequence information enters before the first token is drawn. A generator seeded by a SHA-256 hash of the seed and the chain identifier draws a uniformly random permutation of the sites, and the $k$-th site of the permutation receives group $\lfloor kR/L\rfloor$: groups are equal in size up to one site, independent of structure, sequence and weights, and unchanged by padding or batching; draft round $r$ and rewrite round $r$ use the same group. The decoder accepts a partially masked state: each masked position is predicted using the backbone and the observed amino acid identities as sequence context. For fixed groups the log-probability of a trajectory is the sum of the per-site conditionals of the draft and the rewrite rounds, $\log P(\tau)=\sum_{r}\sum_{i\in G_r}\big(\log p^{\mathrm d}_r(a^{\mathrm d}_i)+\log p^{\mathrm r}_r(a_i)\big)$, because the schedule does not depend on sampled tokens. RL does not use this sampler: its rollouts are serial and its replay is one causal pass (Appendix C).
 
 #### Random streams, truncation and fixed residues.
 
@@ -408,7 +411,7 @@ Tokens are drawn by multinomial draws from the tempered distribution, with a sep
 
 #### Confirmation of the decoupled draft.
 
-Table 8 gives the gain over the unmodified sampler of the same checkpoint at equal diversity. The settings were chosen on the development panel (Appendix A) and confirmed on CATH4.3 test and RecentPDB with new draws and fold seeds, on the checkpoint at update 288. The gain of the decoupled draft at $\Tdraft=0.6$ is positive on all three panels with an interval that excludes zero (RecentPDB is the smallest panel and has the widest interval), and larger than that of top-$p$ or min-$p$ truncation. With the unmodified sampler at the same development diversity, the final checkpoint differs from ProteinMPNN by $+0.0082$ on CATH4.3 test and from ProteinZero V2 (ESM2) by $+0.0016$ on CATH4.3 test and $-0.0034$ on RecentPDB (point estimates), so both the RL-trained checkpoint and the sampler contribute to the differences of Section 5.
+Table 8 gives the gain over the unmodified sampler of the same checkpoint at equal diversity. The settings were chosen on the development panel (Appendix A) and confirmed on CATH4.3 test and RecentPDB with new draws and fold seeds, on the checkpoint at update 288. The gain of the decoupled draft at $T_{\mathrm{d}}=0.6$ is positive on all three panels with an interval that excludes zero (RecentPDB is the smallest panel and has the widest interval), and larger than that of top-$p$ or min-$p$ truncation. With the unmodified sampler at the same development diversity, the final checkpoint differs from ProteinMPNN by $+0.0082$ on CATH4.3 test and from ProteinZero V2 (ESM2) by $+0.0016$ on CATH4.3 test and $-0.0034$ on RecentPDB (point estimates), so both the RL-trained checkpoint and the sampler contribute to the differences of Section 5.
 
 # F Efficiency details
 
@@ -446,15 +449,15 @@ The applications of Section 6 use the HyInv default setting (the final checkpoi
 
 #### De novo backbones.
 
-de novo backbones in clusters of 30% sequence identity, none with a hit that passes the homology rule below, with 4 designs per backbone; the control is a set of length-matched native chains. A design is *foldable* if its ESMFold2 scTM is at least 0.9 and *novel* if its sequence identity to the nearest UniRef50 sequence and to the nearest sequence of the pretraining library is below 0.3; the yield is the number of novel-and-foldable designs per backbone. Both readings are reported, fixed before designs were generated: the yield of all designs, and the yield of designs that pass a composition filter (sequence entropy at least 3.5 bits, hydrophobic fraction (AVILMFWY) between 0.25 and 0.55, longest homopolymer run at most 6), which excludes low-complexity sequences that a structure predictor can fold to a high scTM. The filter lowers the yield of ProteinMPNN and ProteinZero V2 more than that of HyInv; the unfiltered yield of ProteinMPNN is 0.47 to 0.53 over its three lowest temperatures, which span the diversity of HyInv, and  is above both baselines in both readings. HyInv is compared with ProteinMPNN and ProteinZero V2 over their temperature grids, interpolating each curve at the HyInv diversity without extrapolating by more than 0.05; the resampling unit is the cluster of 30% identity.
+74 de novo backbones in 58 clusters of 30% sequence identity, none with a hit that passes the homology rule below, with 4 designs per backbone; the control is a set of 193 length-matched native chains. A design is *foldable* if its ESMFold2 scTM is at least 0.9 and *novel* if its sequence identity to the nearest UniRef50 sequence and to the nearest sequence of the pretraining library is below 0.3; the yield is the number of novel-and-foldable designs per backbone. Both readings are reported, fixed before designs were generated: the yield of all designs, and the yield of designs that pass a composition filter (sequence entropy at least 3.5 bits, hydrophobic fraction (AVILMFWY) between 0.25 and 0.55, longest homopolymer run at most 6), which excludes low-complexity sequences that a structure predictor can fold to a high scTM. The filter lowers the yield of ProteinMPNN and ProteinZero V2 more than that of HyInv; the unfiltered yield of ProteinMPNN is 0.47 to 0.53 over its three lowest temperatures, which span the diversity of HyInv, and HyInv is above both baselines in both readings. HyInv is compared with ProteinMPNN and ProteinZero V2 over their temperature grids, interpolating each curve at the HyInv diversity without extrapolating by more than 0.05; the resampling unit is the cluster of 30% identity.
 
 #### Pocket-constrained libraries.
 
-ligand-pocket backbones: ten chosen by rule (length range, complete backbone atoms, a non-solvent ligand with at least eight residues within 4 Å, no hit that passes the homology rule), in hash order, and two single cases chosen earlier. Residues within 4 Å of the ligand keep their native identity (the pinned-position wrapper of the sampler for HyInv, a mask on the free positions for the baselines, so retention is a check of the code and not a result), and designs are made per backbone and cell. A design passes if its scTM is at least and its site C$\alpha$ RMSD at most  Å; the endpoint is the number of different sequences, after clustering at 50% identity, among the passing designs of a plate of or designs ( random plates per cell), against ProteinMPNN at the temperature whose diversity at the free positions is closest to that of HyInv. Controls are the native refold, a random substitution with the same number of mutations and HyInv with nothing pinned.
+12 ligand-pocket backbones: ten chosen by rule (length range, complete backbone atoms, a non-solvent ligand with at least eight residues within 4 Å, no hit that passes the homology rule), in hash order, and two single cases chosen earlier. Residues within 4 Å of the ligand keep their native identity (the pinned-position wrapper of the sampler for HyInv, a mask on the free positions for the baselines, so retention is a check of the code and not a result), and 384 designs are made per backbone and cell. A design passes if its scTM is at least 0.90 and its site C$\alpha$ RMSD at most 1.0 Å; the endpoint is the number of different sequences, after clustering at 50% identity, among the passing designs of a plate of 96 or 384 designs (200 random plates per cell), against ProteinMPNN at the temperature whose diversity at the free positions is closest to that of HyInv. Controls are the native refold, a random substitution with the same number of mutations and HyInv with nothing pinned.
 
 #### Loop and window redesign and named enzymes.
 
-One loop (the longest coil run) or one window of 30% of the chain is redesigned with the rest of the sequence fixed, on backbones chosen by rule and on named enzymes (TEM-1 $\beta$-lactamase, subtilisin, lysozyme, PETase) whose catalytic residues are fixed too; designs per backbone and region, in total. A design succeeds if its whole-chain scTM is at least 0.9 and the C$\alpha$ RMSD of the redesigned region after fitting the unchanged context is at most 1.5 Å; the catalytic-site RMSD is the heavy-atom RMSD of the pinned catalytic residues after the same fit. The success rate is read only where the native refold meets the criterion on a majority of backbones. Comparators are ProteinMPNN at the temperature matched to the diversity of the redesigned region, ProteinZero V2 and the native refold. The named enzymes are homologous to the training data and chosen for display: they illustrate the preservation of a fixed geometry, not the design of new enzymes. Figure 11 reports the catalytic-site RMSD of three of them (TEM-1 $\beta$-lactamase, subtilisin and PETase).
+One loop (the longest coil run) or one window of 30% of the chain is redesigned with the rest of the sequence fixed, on 8 backbones chosen by rule and on 4 named enzymes (TEM-1 $\beta$-lactamase, subtilisin, lysozyme, PETase) whose catalytic residues are fixed too; 128 designs per backbone and region, 24,672 in total. A design succeeds if its whole-chain scTM is at least 0.9 and the C$\alpha$ RMSD of the redesigned region after fitting the unchanged context is at most 1.5 Å; the catalytic-site RMSD is the heavy-atom RMSD of the pinned catalytic residues after the same fit. The success rate is read only where the native refold meets the criterion on a majority of backbones. Comparators are ProteinMPNN at the temperature matched to the diversity of the redesigned region, ProteinZero V2 and the native refold. The named enzymes are homologous to the training data and chosen for display: they illustrate the preservation of a fixed geometry, not the design of new enzymes. Figure 11 reports the catalytic-site RMSD of three of them (TEM-1 $\beta$-lactamase, subtilisin and PETase).
 
 #### Homology of the panels.
 
@@ -468,7 +471,7 @@ Monomers are folded with ESMFold2 in the recipe of Appendix A with one fold see
 
 #### Release.
 
-We will release the  model weights and inference code at <https://github.com/Tencent-Hunyuan/hyra-results/tree/main>.
+We will release the HyInv model weights and inference code at <https://github.com/Tencent-Hunyuan/hyra-results/tree/main>.
 
 #### Reproducibility.
 

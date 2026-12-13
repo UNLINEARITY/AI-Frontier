@@ -2,4 +2,6 @@
 
 [Official source](https://developers.openai.com/api/docs/models/gpt-realtime-translate)
 
-Streaming speech-to-speech translation model CompareTry in Playground Performance Highest Speed Very fast Price $0.034 Price Input Audio Output Audio, Text GPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences.
+GPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens.
+
+Snapshots let you lock in a specific version of the model so that performance and behavior remain consistent.

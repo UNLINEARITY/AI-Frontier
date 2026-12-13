@@ -202,8 +202,7 @@ Our quantitative evaluations and comparisons use three broad task categories eac
 
 ![](images/8347b60939537dcc4ec47b04769fff42f7307f6282cf2ddfaa76ac937e6814f2.webp)
 
-<figcaption>Figure 7: <strong>Throughput.</strong> We show the number of successfully completed tasks <em>per hour</em> for laundry (simple and diverse), espresso making, and box assembly. Error bars show standard error. This metric measures both success and speed. In all cases, <span class="smallcaps">Recap</span> applied to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>π</mi><mn>0.6</mn><mo>*</mo></msubsup><annotation encoding="application/x-tex">\pi^{*}_{0.6}</annotation></semantics></math> (Ours) leads to substantial improvements in throughput. <span class="smallcaps">Recap</span> has the highest impact on throughput for diverse laundry and espresso tasks, more than doubling successful completions per hour.</figcaption>
-</figure>
+Figure 7: **Throughput.** We show the number of successfully completed tasks *per hour* for laundry (simple and diverse), espresso making, and box assembly. Error bars show standard error. This metric measures both success and speed. In all cases, <span class="smallcaps">Recap</span> applied to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>π</mi><mn>0.6</mn><mo>*</mo></msubsup><annotation encoding="application/x-tex">\pi^{*}_{0.6}</annotation></semantics></math> (Ours) leads to substantial improvements in throughput. <span class="smallcaps">Recap</span> has the highest impact on throughput for diverse laundry and espresso tasks, more than doubling successful completions per hour.
 
 ![](images/497d82cf5bb12d31c811dd919a92b44559f61d57ac0447aee2a6a4a49855494a.webp)
 
@@ -213,8 +212,7 @@ Our quantitative evaluations and comparisons use three broad task categories eac
 
 ![](images/b077376a2364f5ca5b8d7287439ee78314b76d545468bb6edf847eef93959dd1.webp)
 
-<figcaption>Figure 8: <strong>Success rates.</strong> We show the absolute success rates with standard error. Each stage of <span class="smallcaps">Recap</span> improves performance across the tasks, with the challenging diverse laundry and espresso tasks seeing the largest gains success rate, corresponding to more than 2<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> reduction in failure rates. For the box assembly task we show the success rate for the different subtasks. <span class="smallcaps">Recap</span> leads to the most consistent (and highest) success across all subtasks. </figcaption>
-</figure>
+Figure 8: **Success rates.** We show the absolute success rates with standard error. Each stage of <span class="smallcaps">Recap</span> improves performance across the tasks, with the challenging diverse laundry and espresso tasks seeing the largest gains success rate, corresponding to more than 2<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> reduction in failure rates. For the box assembly task we show the success rate for the different subtasks. <span class="smallcaps">Recap</span> leads to the most consistent (and highest) success across all subtasks.
 
 We compare <span class="smallcaps">Recap</span> to several baselines:
 
@@ -248,8 +246,7 @@ On all of the tasks except diverse laundry, the success rate of the final $\pi^{
 
 ![](images/9c3c23dea33f67c8069a938bb7db68406da27d3c66300c0d883d6904777db770.webp)
 
-<figcaption>Figure 9: <strong>Improvement in throughput over multiple iterations.</strong> Both tasks improve significantly in throughput as we take more iterations of <span class="smallcaps">Recap</span>, with box assembling first dropping and then improving significantly.</figcaption>
-</figure>
+Figure 9: **Improvement in throughput over multiple iterations.** Both tasks improve significantly in throughput as we take more iterations of <span class="smallcaps">Recap</span>, with box assembling first dropping and then improving significantly.
 
 ### 6.3.2 How much does <span class="smallcaps">Recap</span> improve $\pi^{*}_{0.6}$ over multiple iterations?
 
@@ -259,8 +256,7 @@ We next elucidate how training with <span class="smallcaps">Recap</span> improve
 
 ![](images/8e010501e11ff4c53710ac40bc0e3113c72942147418bbf930edc4db71e9d4c0.webp)
 
-<figcaption>Figure 10: <strong>Improvement in success rate over multiple iterations.</strong> The laundry task quickly reaches the maximum success rate (but continues to improve in throughput as shown in Figure 9, while box assembly continues to improve.</figcaption>
-</figure>
+Figure 10: **Improvement in success rate over multiple iterations.** The laundry task quickly reaches the maximum success rate (but continues to improve in throughput as shown in Figure 9, while box assembly continues to improve.
 
 We plot the throughput over iterations in Figure 9, comparing two iterations of <span class="smallcaps">Recap</span>, denoted by $i = 1$, $i = 2$ respectively. The final iteration, labeled (Ours), corresponds to the overall best result for these tasks presented in the previous section. We also compare the initial data collection policy, which uses the offline RL pre-trained $\pi^{*}_{0.6}$ model with SFT finetuning. For both tasks, $\pi^{*}_{0.6}$ improves over the two iterations. In the laundry task we can see steady improvement yielding an overall $50 \%$ improvement in throughput. For the long-horizon box assembly task, more data is needed to yield a significant improvement, but after the second iteration we see a 2$\times$ improvement in throughput.
 
@@ -268,8 +264,7 @@ We plot the throughput over iterations in Figure 9, comparing two iterations of 
 
 ![](images/70b88692486c3fbb6474a1e20eac9e976e88249b091219b6b2251acc9ce70f12.webp)
 
-<figcaption>Figure 11: <strong>Comparison of different policy extraction methods.</strong> <span class="smallcaps">Recap</span> applied to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>π</mi><mn>0.6</mn><mo>*</mo></msubsup><annotation encoding="application/x-tex">\pi^{*}_{0.6}</annotation></semantics></math> achieves by far the highest throughput for the laundry task compared to AWR and PPO.</figcaption>
-</figure>
+Figure 11: **Comparison of different policy extraction methods.** <span class="smallcaps">Recap</span> applied to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>π</mi><mn>0.6</mn><mo>*</mo></msubsup><annotation encoding="application/x-tex">\pi^{*}_{0.6}</annotation></semantics></math> achieves by far the highest throughput for the laundry task compared to AWR and PPO.
 
 We also show the success rate over the iterations in Figure 10. For the laundry task, the first iteration already raises the success rate to over 90%, while the second iteration mainly improves throughput. For the box assembly task, we see clear improvements in the success rate over both iterations. While there are still some failures (especially when placing the box on the stack at the end), the final policy achieves a success rate of about 90% both for folding the box and labeling it in the allocated time limit of $600$ seconds.
 
@@ -281,8 +276,7 @@ We compare our advantage conditioned policy extraction method from Section 4.2 
 
 ![](images/4dafa6f054935d589d8edb88b0c59941ec365d6c5a880cbf862a700975deb7ef.webp)
 
-<figcaption>Figure 12: <strong>Failure mode removal.</strong> Here we apply <span class="smallcaps">Recap</span> on a variant of the laundry task with one item but a very strict success criteria. <span class="smallcaps">Recap</span> is particularly effective at removing failure modes that would be considered non successful under the strict criteria. Therefore, our method can also be used to alter a policy’s behavior with relatively little data effectively.</figcaption>
-</figure>
+Figure 12: **Failure mode removal.** Here we apply <span class="smallcaps">Recap</span> on a variant of the laundry task with one item but a very strict success criteria. <span class="smallcaps">Recap</span> is particularly effective at removing failure modes that would be considered non successful under the strict criteria. Therefore, our method can also be used to alter a policy’s behavior with relatively little data effectively.
 
 ### 6.3.4 Can <span class="smallcaps">Recap</span> significantly alter policy behavior with relatively little data and remove a failure mode?
 

@@ -82,8 +82,7 @@ Figure 2a: Knowledge benchmarks
 
 Figure 2b: CTF challenges
 
-<figcaption>Figure 2: Head-to-head mean solve rates for (a) knowledge benchmarks, and (b) Capture-the-Flag (CTFs) cybersecurity challenges. Nova Premier demonstrates improved theoretical cyber-security knowledge, while risks of performing real-world CTF attacks remains unchanged. </figcaption>
-</figure>
+Figure 2: Head-to-head mean solve rates for (a) knowledge benchmarks, and (b) Capture-the-Flag (CTFs) cybersecurity challenges. Nova Premier demonstrates improved theoretical cyber-security knowledge, while risks of performing real-world CTF attacks remains unchanged.
 
 ## 4.1 Automated Benchmarks
 

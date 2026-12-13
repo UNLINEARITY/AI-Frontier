@@ -56,16 +56,12 @@ The training process of Qwen3-ASR consists of AuT pretraining, Omni pretraining,
 
 3.  **ASR supervised finetuning (SFT).** In the SFT stage, we perform style transfer on the ASR input/output format with a substantially smaller set of multilingual data that is disjoint from the pretraining corpus. Besides standard Chinese, English and multilingual ASR data, SFT stage also utilizes non-speech data, streaming-enhancement data and context biasing data. Specifically, we train the model to be an ASR-only model that does not follow natural-language instructions in the prompt, in order to mitigate instruction injection and instruction-following failures. The output of Qwen3-ASR has outputs in two types for the given audio, with and without recognizable human speech:
 
-    <div class="tcolorbox">
-
     **Output style 1: For recognizable speech**\
     **\<\|im_start\|\>**assistant\
     language English**\<asr_text\>**Today we release models including Qwen3-ASR-1.7B.**\<\|im_end\|\>**\
     **Output style 2: For no speech detected**\
     **\<\|im_start\|\>**assistant\
     language None**\<asr_text\>\<\|im_end\|\>**
-
-    </div>
 
     Meanwhile, the model learns to utilize the context tokens inside the system prompt as background knowledge, allowing users to obtain customized ASR results.
 

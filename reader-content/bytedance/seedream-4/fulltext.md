@@ -92,12 +92,10 @@ To further explore the fine-grained capabilities of Seedream 4.0, we provide bot
 
 Figure 3: Results from the Artificial Analysis Arena[<sup>1</sup>](#fn1): Seedream 4.0 leads in both the Text-to-Image and Image Editing tracks.
 
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Data as of 17:00 (Beijing Time), September 18. <a href="https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard" class="uri">https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard</a>↩︎</p></li>
+<li id="fn1">Data as of 17:00 (Beijing Time), September 18. <a href="https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard" class="uri">https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard</a>↩︎</li>
 </ol>
-</section>
 
 ## 3.1 Comprehensive Human Evaluation
 

@@ -48,8 +48,7 @@ Figure 1a: SFT data mixture.
 
 Figure 1b: RL data mixture.
 
-<figcaption>Figure 1: Language distribution in the TranslateGemma data mixtures measured as model tokens.</figcaption>
-</figure>
+Figure 1: Language distribution in the TranslateGemma data mixtures measured as model tokens.
 
 The final proportion of languages for the SFT and RL phases can be found in Figure 1. For <span data-acronym-label="rl" data-acronym-form="singular+short">rl</span> we used the same translation data as for SFT, except for GATITOS and SMOL that were used in SFT only. We provide the full list of languages that were included in training in Appendix C.
 

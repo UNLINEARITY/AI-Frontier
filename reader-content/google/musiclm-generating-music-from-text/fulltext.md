@@ -114,8 +114,7 @@ Conditioning on $\mulanAudio$ during training has two main advantages. First, it
 
 ![](images/b72634286c165c101306543f2e242174664c68081a18e76fc350387c6b7592c6.webp)
 
-<figcaption>Figure 2: Left: During training we extract the audio tokens, semantic tokens, and acoustic tokens from the <em>audio-only</em> training set. In the semantic modeling stage, we predict semantic tokens using audio tokens as conditioning. In the subsequent acoustic modeling stage, we predict acoustic tokens, given both audio tokens and semantic tokens. Each stage is modeled as a sequence-to-sequence task using decoder-only Transformers. Right: During inference, we use text tokens computed from the text prompt as conditioning signal and convert the generated audio tokens to waveforms using the SoundStream decoder.</figcaption>
-</figure>
+Figure 2: Left: During training we extract the audio tokens, semantic tokens, and acoustic tokens from the *audio-only* training set. In the semantic modeling stage, we predict semantic tokens using audio tokens as conditioning. In the subsequent acoustic modeling stage, we predict acoustic tokens, given both audio tokens and semantic tokens. Each stage is modeled as a sequence-to-sequence task using decoder-only Transformers. Right: During inference, we use text tokens computed from the text prompt as conditioning signal and convert the generated audio tokens to waveforms using the SoundStream decoder.
 
 We combine the discrete audio representations presented above with to achieve text-conditioned music generation. For this, we propose a hierarchical sequence-to-sequence modeling task, where each stage is modeled autoregressively by a separate decoder-only Transformer. The proposed approach is illustrated in Fig. 2.
 

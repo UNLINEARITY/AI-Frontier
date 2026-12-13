@@ -830,23 +830,23 @@ Done: Indicate the completion of a task. Parameters: \[\]\
 \*ARGS\*: The input of the action.\
 \*RESULT\*: Action results.\
 \*RETURN\*: Reply based on action results. Your task is: What’s a good restaurant in San Diego?\
-\*[Figure unavailable in the source: Screenshot_1]* The screen shows the email setup page, which is not relevant to finding a restaurant. Possible actions are to exit the em ail setup and navigate to a search engine or map application where I can look up restaurants in San Diego. \*FUNCTION\*: Home \*ARGS\*: {}\
-\*RESULT\*: \*[Figure unavailable in the source: Screenshot_2]*\
+[Screenshot_1] The screen shows the email setup page, which is not relevant to finding a restaurant. Possible actions are to exit the em ail setup and navigate to a search engine or map application where I can look up restaurants in San Diego. \*FUNCTION\*: Home \*ARGS\*: {}\
+\*RESULT\*: [Screenshot_2]\
 \*RETURN\*: The screen shows the home screen with various apps, including Google Chrome and Maps which could be used to search for a restaurant in San Diego. Possible actions are to tap on the Google Chrome app to open it and then use it to search for a good restaurant in San Diego.\
 \*FUNCTION\*: Click \*ARGS\*: {"point": "(687, 792)"}\
-\*RESULT\*: \*[Figure unavailable in the source: Screenshot_4]*\
+\*RESULT\*: [Screenshot_4]\
 \*RETURN\*: The current screen shows search results for skateboards, which is not related to the query about finding a good restaurant in San Diego. Possible actions are to click on the Google search bar at the top of the screen and enter the correct search term "good restaurant in San Diego" to find relevant information.\
 \*FUNCTION\*: Click \*ARGS\*: {"point": " (596, 213)"}\
-\*RESULT\*: \*[Figure unavailable in the source: Screenshot_6]*\
+\*RESULT\*: [Screenshot_6]\
 \*RETURN\*: The current screen shows search suggestions related to skateboard speeds, which is not relevant to the query about finding a good restaurant in San Diego. Possible actions are to click on the "X" button to he correct query for finding a good restaurant in San Diego.\
 \*FUNCTION\*: Click \*ARGS\*: {"point": "(927, 135)"}\
-\*RESULT\*: \*[Figure unavailable in the source: Screenshot_8]*\
+\*RESULT\*: [Screenshot_8]\
 \*RETURN\*: The screen shows the Google search bar with a list of previous searches, none of which are related to finding a restauran t in San Diego. Possible actions are to type "good restaurant in San Diego" into the search bar and then press enter to perform the search.\
 \*FUNCTION\*: Type \*ARGS\*: {"text": "What’s a good restaurant in San Diego?"}\
-\*RESULT\*: \*[Figure unavailable in the source: Screenshot_9]*\
+\*RESULT\*: [Screenshot_9]\
 \*RETURN\*: The screen shows a list of search suggestions related to finding good restaurants in San Diego, indicating that the user has typed in a query but not yet executed it. Possible actions are to select one of the suggested searches or press enter on the keyboard to execute the current search and view the results.\
 \*FUNCTION\*: Enter \*ARGS\*: {}\
-\*RESULT\*: \*[Figure unavailable in the source: Screenshot_10]*\
+\*RESULT\*: [Screenshot_10]\
 \*RETURN\*: The screen shows a list of top-rated restaurants in San Diego with details such as ratings, price range, and opening hours. Possible actions are to stop and set the query as completed.\
 \*FUNCTION\*: Done \*ARGS\*: {}
 
@@ -866,16 +866,16 @@ Stand: Stop to get a new card. Parameters: \[\]\
 \*RETURN\*: Reply based on action results.
 
 You are a blackjack player. You are observing the current game state in the image. With the given functions, your goal is to dealer by getting as close to 21 points as possible without exceeding it.\
-\*[Figure unavailable in the source: Screenshot_1]*
+[Screenshot_1]
 
 I have 8 points, and the dealer has 10 points. I should hit.\
 \*FUNCTION\*: Hit \*ARGS\*: {}\
 \*RESULT\*:\
-\*[Figure unavailable in the source: Screenshot_2]*\
+[Screenshot_2]\
 \*RETURN\*: I have 15 points, and the dealer has 10 points. I should hit.\
 \*FUNCTION\*: Hit \*ARGS\*: {}\
 \*RESULT\*:\
-\*[Figure unavailable in the source: Screenshot_3]*\
+[Screenshot_3]\
 \*RETURN\*: I have 17 points, and the dealer has 10 points. I should stand.\
 \*FUNCTION\*: Stand \*ARGS\*: {}\
 \*RESULT\*: Dealer Card: Q, 5, Q. The total point of dealer is 25 \> 21.\

@@ -32,8 +32,7 @@ Figure 1b: **Less Compute**
 
 Figure 1c: **Strong Performance**
 
-<figcaption>Figure 1: <strong>Intermediate fusion for efficient VLA policies.</strong> Our fusion strategy (top-right) strategically prunes VLM layers while enhancing Flow Transformer capacity in parameter-constrained settings. This approach informs FLOWER, a novel, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>950</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">950M</annotation></semantics></math> VLA that achieves competitive performance across 10 benchmarks using only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1\%</annotation></semantics></math> of the pretraining compute of models like OpenVLA [1], while maintaining a small memory footprint across diverse embodiments and action spaces (bottom).</figcaption>
-</figure>
+Figure 1: **Intermediate fusion for efficient VLA policies.** Our fusion strategy (top-right) strategically prunes VLM layers while enhancing Flow Transformer capacity in parameter-constrained settings. This approach informs FLOWER, a novel, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>950</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">950M</annotation></semantics></math> VLA that achieves competitive performance across 10 benchmarks using only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1\%</annotation></semantics></math> of the pretraining compute of models like OpenVLA [1], while maintaining a small memory footprint across diverse embodiments and action spaces (bottom).
 
 Generalist robotic manipulation policies that execute diverse tasks across different embodiments remain a key goal in robotics. Recent advances in <span data-acronym-label="il" data-acronym-form="singular+short">il</span> have made significant progress toward this vision, particularly along the direction of generalist <span data-acronym-label="vla" data-acronym-form="singular+short">vla</span> Policies \[2, 1, 3\]. <span data-acronym-label="vla" data-acronym-form="plural+short">vlas</span> fine‑tune pretrained <span data-acronym-label="vlm" data-acronym-form="plural+short">vlms</span> to generate robot actions from free-form language commands \[2, 1, 3\]. These models commonly adopt discrete \[4, 1, 5, 6\] or diffusion‑based objectives \[7, 8, 9\] for action prediction. In particular, diffusion‑ and flow‑based action generation excel at modeling complex, multimodal action distributions and have been successfully adopted for <span data-acronym-label="vla" data-acronym-form="plural+short">vlas</span> \[8, 7, 10\]. While <span data-acronym-label="vla" data-acronym-form="plural+short">vlas</span> offer many advantages, they have a major limitation: Current <span data-acronym-label="vla" data-acronym-form="plural+short">vlas</span> such as OpenVLA \[1\] and RDT‑1B \[8\] contain several billion parameters and they require a lot of compute for pretraining, fine‑tuning and real‑robot deployment. This barrier limits access to more diverse research in the field.
 
@@ -51,7 +50,7 @@ To address generalization, recent methods incorporate large pretrained <span dat
 
 Efforts to reduce model size and finetuning overhead include using smaller <span data-acronym-label="vlm" data-acronym-form="singular+short">vlm</span> backbones or alternative fusion strategies. TinyVLA attaches a compact diffusion head to a lightweight <span data-acronym-label="vlm" data-acronym-form="singular+short">vlm</span> with a late-fusion approach and no pretraining \[19\]. Fusion strategies range from early fusion, that merges raw <span data-acronym-label="vlm" data-acronym-form="singular+short">vlm</span> outputs with the action generator at the input stage, to late fusion, where modalities are processed separately and combined only after independent streams \[19, 8, 20, 21\]. In contrast, intermediate fusion (our contribution) injects mid-level <span data-acronym-label="vlm" data-acronym-form="singular+short">vlm</span> tokens into the Flow Transformer, allowing selective pruning of the <span data-acronym-label="vlm" data-acronym-form="singular+short">vlm</span> while preserving semantic richness. While DeerVLA \[22\] has explored early exit strategies for continuous action prediction <span data-acronym-label="vla" data-acronym-form="plural+short">vlas</span>, <span data-acronym-label="flore" data-acronym-form="singular+short">flore</span> significantly surpasses it across benchmarks by wide margins thanks to our novel flow-based fusion design. Beyond model architecture, the choice of data sources and automated data collection are key to pretraining robust policies. Concurrent work has also explored intermediate-fusion \[9\] without any ablation and insights on the impact. <span data-acronym-label="flore" data-acronym-form="singular+short">flore</span> advances efficient <span data-acronym-label="vla" data-acronym-form="plural+short">vlas</span> using intermediate-modality fusion and global-adaln conditioning, enabling faster training and inference while achieving SoTA performance on diverse benchmarks.
 
-# 3 Method 
+# 3 Method
 
 We learn an efficient, generalist policy $\pi_\theta$ that generates actions conditioned on state $s_t$, text goal tokens $g_t$, and meta-embodiment information $e_i$. This task is challenging due to heterogeneity in action spaces (varying degrees-of-freedom, control modes), observation spaces (different sensors), and task specifications (diverse language goals). Given trajectories from multiple embodiments, we learn a unified policy that generalizes across robots, tasks, and observation formats by maximizing $\mathcal{L}_{\mathrm{IL}} = \mathbb{E}_{(s,a,g,e)\sim\mathcal{D}}[\log\pi_\theta(a\mid s,g,e)]$.
 
@@ -165,8 +164,7 @@ Figure 6a: **Real World Results** for different Generalist Policies finetuned on
 
 Figure 6b: **Generalization Results** comparing FLOWER and OpenVLA across different scenarios.
 
-<figcaption>Figure 6: <strong>Real World Results for Multi-Task and Generalization Experiments</strong></figcaption>
-</figure>
+Figure 6: **Real World Results for Multi-Task and Generalization Experiments**
 
 ## 4.3 Real-World Evaluation and Generalization
 
@@ -644,8 +642,7 @@ Figure 8a: Unseen Objects for Generalization Experiments
 
 Figure 8b: Cluttered Scene with Distractors
 
-<figcaption>Figure 8: <strong>Generalization Experiments:</strong> Examples of unseen objects (left) and cluttered scenes (right) used to test the adaptability of the policies in our real-world setting. All the tested objects are not included in the training dataset.</figcaption>
-</figure>
+Figure 8: **Generalization Experiments:** Examples of unseen objects (left) and cluttered scenes (right) used to test the adaptability of the policies in our real-world setting. All the tested objects are not included in the training dataset.
 
 | **Task** | **SR/R** | **Octo** | **OpenVLA** | **CrossFormer** | **FLOWER** |
 |:---|:--:|:--:|:--:|:--:|:--:|

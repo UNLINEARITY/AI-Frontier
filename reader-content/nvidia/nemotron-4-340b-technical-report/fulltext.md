@@ -40,8 +40,7 @@ Figure 2b: Nemotron-4-340B-Instruct
 
 Figure 3c: Nemotron-4-340B-Reward
 
-<figcaption>Figure 4: Comparison of Nemotron-4-340B-Base, Nemotron-4-340B-Instruct and Nemotron-4-340B-Reward. See detailed evaluation results in Section 2.4, Section 3.4, and Section 3.1, respectively.</figcaption>
-</figure>
+Figure 4: Comparison of Nemotron-4-340B-Base, Nemotron-4-340B-Instruct and Nemotron-4-340B-Reward. See detailed evaluation results in Section 2.4, Section 3.4, and Section 3.1, respectively.
 
 To support the ongoing development of LLMs across the community, we introduce Nemotron-4-340B-Base, Nemotron-4-340B-Instruct, and Nemotron-4-340B-Reward, which are released as open access models with a permissive license. Figure 4 highlights the accuracy of the Nemotron-4 340B model family across selected tasks. Specifically, we show that Nemotron-4-340B-Base is competitive with open access base models like Llama-3 70B \[39\], Mixtral 8x22B \[42\] and the recently released Qwen-2 72B model on commonsense reasoning tasks like ARC-Challenge, MMLU, and the BigBench Hard benchmark. Nemotron-4-340B-Instruct surpasses the corresponding instruct models \[39, 42, 51\] in terms of instruction following and chat capabilities. Nemotron-4-340B-Reward achieves top accuracy on RewardBench \[3\] as of the time of publication, surpassing even proprietary models such as GPT-4o-0513 and Gemini 1.5 Pro-0514. We release our reward model in order to support the ongoing development of LLMs in the community.
 

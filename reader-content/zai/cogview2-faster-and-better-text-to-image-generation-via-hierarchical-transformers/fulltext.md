@@ -64,9 +64,9 @@ Based on the analysis above, we present a simpler and more general language mode
 
 The crucial step in CogLM is to sample $k$ *mask regions* $R=\{[l_0, r_0], ..., [l_k, r_k]\}$ according to various strategies. In practice, the following two strategies are used:
 
-- (Text-to-Image GPT) The input sequence is $\mathbf{x}=[\mathbf{t}\ \colorbox{lightgreen}{\texttt{[BOI]}\ $\mathbf{im}$}]$. We mask all the image tokens, which is similar to the pretraining task of CogView \[3\].
+- (Text-to-Image GPT) The input sequence is $\mathbf{x}=[\mathbf{t}\ \texttt{[BOI]}\ \mathbf{im}]$. We mask all the image tokens, which is similar to the pretraining task of CogView \[3\].
 
-- (A Combination of Mask Prediction and Image Captioning) The input sequence is $\mathbf{x}=[im_0\ ...\ \colorbox{lightgreen}{$im_i\ ...\ im_j$}\ ...\ im_{N^2}\ \colorbox{lightgreen}{\texttt{[BOE/C]}\ $\mathbf{t}$}]$, where `[BOE],[BOC]` are separators meaning beginning-of-English and beginning-of-Chinese used for the corresponding language. we mask random patches and the text tokens. Ideally, the two tasks should be separated; but we combine them together for training efficiency.
+- (A Combination of Mask Prediction and Image Captioning) The input sequence is $\mathbf{x}=[im_0\ ...\ im_i\ ...\ im_j\ ...\ im_{N^2}\ \texttt{[BOE/C]}\ \mathbf{t}]$, where `[BOE],[BOC]` are separators meaning beginning-of-English and beginning-of-Chinese used for the corresponding language. we mask random patches and the text tokens. Ideally, the two tasks should be separated; but we combine them together for training efficiency.
 
 Instead of replacing the tokens in the mask regions as `[MASK]`, we make no change in the input but build an attention mask $A$ based on the mask regions. All tokens outside mask regions are seen as *context* and can be attended to by all other tokens. A token in mask regions can only be attended to by the tokens in mask regions and behind it. Specifically,
 

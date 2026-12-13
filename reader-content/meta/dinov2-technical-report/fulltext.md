@@ -209,8 +209,7 @@ Figure 5a: Comparison on individual metrics
 
 Figure 5b: Averaged metrics on 8 vision tasks
 
-<figcaption>Figure 5: <strong>Effectiveness of knowledge distillation.</strong> Comparison between a ViT-L trained from scratch or distilled from DINOv2 using ViT-g/14. For reference, we also report the performance of the ViT-g/14 teacher. We show that a ViT-L model distilled from a frozen ViT-g outperforms a the same model trained from scratch on all benchmarks, sometimes even outperforming the distillation target. </figcaption>
-</figure>
+Figure 5: **Effectiveness of knowledge distillation.** Comparison between a ViT-L trained from scratch or distilled from DINOv2 using ViT-g/14. For reference, we also report the performance of the ViT-g/14 teacher. We show that a ViT-L model distilled from a frozen ViT-g outperforms a the same model trained from scratch on all benchmarks, sometimes even outperforming the distillation target.
 
 ## 6.6 Impact of Resolution
 

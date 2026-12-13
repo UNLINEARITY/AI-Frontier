@@ -158,8 +158,7 @@ Figure 6: Filtered and kept image of the Web Search Data with the classifier.
 </tbody>
 </table>
 
-<figcaption>Table 1: The applications distribution of the search queries. These applications are derived from an internal statistical list of the most frequently used applications on Windows.</figcaption>
-</figure>
+Table 1: The applications distribution of the search queries. These applications are derived from an internal statistical list of the most frequently used applications on Windows.
 
 ## 3.3 Web Search Data
 
@@ -395,8 +394,7 @@ Figure 9: Data distribution.
 </tbody>
 </table>
 
-<figcaption>Table 5: Data ablation experiments. "Bing" refers to our BingSearch dataset, "CC" denotes the CommonCrawl dataset, and "CC" and "CC-re" represent the datasets before and after applying our proposed re-sampling technique, respectively.</figcaption>
-</figure>
+Table 5: Data ablation experiments. "Bing" refers to our BingSearch dataset, "CC" denotes the CommonCrawl dataset, and "CC" and "CC-re" represent the datasets before and after applying our proposed re-sampling technique, respectively.
 
 ![](images/4d2f77d357a97d377355dda60f467370ed0323745859fc156a333173106d67fe.webp)
 
@@ -540,8 +538,7 @@ Figure 11: <span style="color: SkyBlue"><math display="inline" xmlns="http://www
 </tbody>
 </table>
 
-<figcaption>Table 7: Results of different post-training algorithms which further optimized a pre-trained model that had reached saturation. To our surprise, we found that for purely perceptual tasks, DPO could still enhance the results of the pre-trained model. However, this conclusion primarily stems from data-level adaptability and robustness, which is fundamentally different from the mechanisms of LLM reasoning.</figcaption>
-</figure>
+Table 7: Results of different post-training algorithms which further optimized a pre-trained model that had reached saturation. To our surprise, we found that for purely perceptual tasks, DPO could still enhance the results of the pre-trained model. However, this conclusion primarily stems from data-level adaptability and robustness, which is fundamentally different from the mechanisms of LLM reasoning.
 
 In Table 7, we present the results of various algorithms, including the top-performing variants of DPO. The results indicate that RL can consistently outperform SFT in purely perceptual tasks, even when starting from a highly optimized pre-trained checkpoint, which is a non-trivial conclusion. As previously mentioned, purely perceptual tasks lack text-level reasoning, exploration, and reflection. While existing studies \[66, 67, 68\] have shown that reinforcement learning can enhance models that are either not pre-trained or insufficiently pre-trained, this improvement likely stems from mechanisms similar to those used by SFT. It remains uncertain whether reinforcement learning is beneficial for a model that has been pre-trained to its maximum potential.
 
@@ -563,8 +560,7 @@ We have set up the training settings for the scaling experiments by integrating 
 
 Figure 12: Training and evaluation curves for Phi-Ground-4B-16C.
 
-<figcaption>Figure 12: Training and evaluation curves for Phi-Ground-4B-16C.</figcaption>
-</figure>
+Figure 12: Training and evaluation curves for Phi-Ground-4B-16C.
 
 #### Scaling effect of parameters-computation trade-off.
 

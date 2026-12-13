@@ -209,8 +209,7 @@ Figure 5g: <span>Towel: Bowl <math display="inline" xmlns="http://www.w3.org/199
 
 Figure 5h: <span>Block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Drawer + Close</span>
 
-<figcaption>Figure 5: <strong>DROID environment- and object-level zero-shot evaluation tasks.</strong> After DROID post-training, we evaluate G0.5 on 10 manipulation tasks across 8 held-out scene setups and previously unseen physical object instances on a Franka Research 3 robot arm. Tasks cover object placement, color-conditioned target selection, small-aperture insertion, deformable object manipulation, spatial displacement, and multi-step sequential execution.</figcaption>
-</figure>
+Figure 5: **DROID environment- and object-level zero-shot evaluation tasks.** After DROID post-training, we evaluate G0.5 on 10 manipulation tasks across 8 held-out scene setups and previously unseen physical object instances on a Franka Research 3 robot arm. Tasks cover object placement, color-conditioned target selection, small-aperture insertion, deformable object manipulation, spatial displacement, and multi-step sequential execution.
 
 ### 5.1.2 Quantitative Results
 
@@ -391,8 +390,7 @@ Figure 7e: R1-Pro: Folding Carton
 
 Figure 7f: R1-Pro: Box Transfer and Stacking
 
-<figcaption>Figure 7: <strong>Overview of real-world fine-tuning evaluation settings.</strong> We evaluate four manipulation tasks instantiated as six task-embodiment settings across R1-Pro and R1-Lite. The R1-Pro settings include towel folding, carton folding, and box transfer and stacking, while the R1-Lite settings include towel folding, carton folding, and pencil-case packing. Towel folding and carton folding are shared across both embodiments, enabling cross-embodiment comparison under the same task objectives.</figcaption>
-</figure>
+Figure 7: **Overview of real-world fine-tuning evaluation settings.** We evaluate four manipulation tasks instantiated as six task-embodiment settings across R1-Pro and R1-Lite. The R1-Pro settings include towel folding, carton folding, and box transfer and stacking, while the R1-Lite settings include towel folding, carton folding, and pencil-case packing. Towel folding and carton folding are shared across both embodiments, enabling cross-embodiment comparison under the same task objectives.
 
 - **Folding Towel.** This task is evaluated on both R1-Lite and R1-Pro. The robot is required to 1) grasp a towel from a basket, 2) lift and unfold the towel through coordinated bimanual motion, 3) flatten the towel on the tabletop, 4) fold the towel into a predefined configuration, and 5) place the folded towel into a designated target area. This task is challenging because towels exhibit highly deformable and unstable geometric states during manipulation. Small errors in grasping or tension control can accumulate throughout the folding process, leading to misalignment, incomplete folds, or entanglement. Successful execution therefore requires accurate dual-arm coordination, continuous shape regulation, and long-horizon manipulation of deformable objects.
 

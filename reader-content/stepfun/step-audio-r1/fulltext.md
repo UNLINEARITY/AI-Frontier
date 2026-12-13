@@ -213,8 +213,7 @@ Figure 4a: Mean reward evolution
 
 Figure 4b: Reasoning token count
 
-<figcaption>Figure 4: Impact of format rewards on audio reasoning training. (a) Format rewards enable faster and more stable convergence to high reward values. (b) Without format rewards, models exhibit systematic reasoning collapse, reducing generated tokens from 3000 to below 1500.</figcaption>
-</figure>
+Figure 4: Impact of format rewards on audio reasoning training. (a) Format rewards enable faster and more stable convergence to high reward values. (b) Without format rewards, models exhibit systematic reasoning collapse, reducing generated tokens from 3000 to below 1500.
 
 **Format Rewards Prevent Reasoning Collapse.** Figure 4 reveals a striking phenomenon that explains the performance difference. Without format rewards, the model exhibits systematic collapse of reasoning length: starting from approximately 3000 tokens in early iterations, it progressively decays to below 1500 tokens by iteration 60, with a particularly sharp decline after iteration 30. In contrast, the model with format rewards maintains substantially longer and more stable reasoning chains throughout training, consistently generating 2300-2800 tokens even in later iterations. This 50-80% increase in reasoning length is not merely superficial verbosity—the accompanying performance improvements on MMAU confirm that these extended deliberations contain meaningful acoustic analysis.
 
@@ -232,8 +231,7 @@ Figure 5a: Mean reward evolution
 
 Figure 5b: Reasoning token count
 
-<figcaption>Figure 5: Impact of data selection strategies on audio reasoning training. (a) Training on moderately difficult problems (correct passed) achieves higher and more stable rewards compared to failed problems, which collapse after iteration 50. (b) Moderately difficult problems sustain reasoning generation (2300-2800 tokens) , while failed problems show a progressive decline, settling around 1800-2000 tokens by iteration 60.</figcaption>
-</figure>
+Figure 5: Impact of data selection strategies on audio reasoning training. (a) Training on moderately difficult problems (correct passed) achieves higher and more stable rewards compared to failed problems, which collapse after iteration 50. (b) Moderately difficult problems sustain reasoning generation (2300-2800 tokens) , while failed problems show a progressive decline, settling around 1800-2000 tokens by iteration 60.
 
 We discover that careful data curation proves more critical than dataset volume for audio reasoning tasks. Through comparing three data selection strategies, we reveal what constitutes effective training data for MGRD.
 

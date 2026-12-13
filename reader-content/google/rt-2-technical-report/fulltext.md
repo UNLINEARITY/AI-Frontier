@@ -118,8 +118,7 @@ Figure 6a: Performance comparison on various emergent skill evaluations (Figure�
 
 Figure 6b: Ablations of RT-2-PaLI-X showcasing the impact of parameter count and training strategy on generalization.
 
-<figcaption>Figure 6: Quantitative performance of RT-2 across (6) emergent skills and (6) size and training ablations. Appendix Tables 4 and 5 detail the full numerical results.</figcaption>
-</figure>
+Figure 6: Quantitative performance of RT-2 across (6) emergent skills and (6) size and training ablations. Appendix Tables 4 and 5 detail the full numerical results.
 
 ## 4.3 How does the generalization vary with parameter count and other design decisions?
 

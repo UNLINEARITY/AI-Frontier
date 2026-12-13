@@ -298,8 +298,7 @@ Figure 10a: Interaction turns scaling for BrowseComp.
 
 Figure 10b: Reward in the simulated environment.
 
-<figcaption>Figure 10: Detailed analysis on interaction scaling and simulated environments.</figcaption>
-</figure>
+Figure 10: Detailed analysis on interaction scaling and simulated environments.
 
 **Super-human Level Synthetic Data.** To validate the effectiveness of our synthetic data, we conducted a statistical analysis of the SFT dataset. Over **20%** of the samples exceed 32k tokens and involve more than 10 tool invocations. This demonstrates the high complexity and richness of our synthetic data. Such high-quality, cold-start data provides the model with a strong foundation for deep reasoning and research capabilities, serving as an excellent initialization for the RL phase. During reinforcement learning, we leverage automated data curation to make more effective use of the synthetic data.
 

@@ -911,8 +911,7 @@ Figure 16c: Robot policy rollout for task “Put the sausage to hotdog” for Ma
 
 Figure 16d: Robot policy rollout for task “Pick up the mushroom to the pot” for Magma model. (<span style="color: lightgreen">Success</span>)
 
-<figcaption>Figure 16: <strong>Comparison between OpenVLA (top two rows) and Magma (bottom two rows) for real robot manipulation task.</strong> The two robot policies starts with the same initial stage and asked to perform exactly the same task. The whole task requires precise spatial understanding and planning for the model. For both tasks, OpenVLA failed to accomplish while our model successfully handle.</figcaption>
-</figure>
+Figure 16: **Comparison between OpenVLA (top two rows) and Magma (bottom two rows) for real robot manipulation task.** The two robot policies starts with the same initial stage and asked to perform exactly the same task. The whole task requires precise spatial understanding and planning for the model. For both tasks, OpenVLA failed to accomplish while our model successfully handle.
 
 We further show the real robot manipulation rollout for OpenVLA and Magma model. As discussed in our main paper, our model exhibits much better generalization ability to different real robot manipulation tasks. In Fig. 16, we qualitatively show how two models handle a complicated task of “Pick up the sausage and put it inside the hotdog”. Thanks to the proposed pretraining techniques, our Magma model can not only precisely pick up the sausage but also move smoothly to the top of the hotdog, demonstrating superior spatial understanding and reasoning capability compared with the counterpart.
 

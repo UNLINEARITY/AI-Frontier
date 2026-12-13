@@ -1455,42 +1455,42 @@ LT-Swap comprises three complementary tasks. Each example is a quadruplet $(S_1,
 
 - **WordSwap (WS; semantics)**: Two target words from the same part of speech and nonzero frequency bin are placed in separate contexts in which they are semantically appropriate. Exchanging the targets yields sentences that remain syntactically well formed but become semantically anomalous. For example,
 
-  <div class="flushleft">
+  
 
-  $\begin{aligned}
+  $$\begin{aligned}
       &\qquad S_1: \text{``The \textit{cat} is sleeping on the mat.''}
       && S_1^{*}: \text{``The \textit{boat} is sleeping on the mat.''} \\
       &\qquad S_2: \text{``The \textit{boat} is sailing on the sea.''}
       && S_2^{*}: \text{``The \textit{cat} is sailing on the sea.''}
-  \end{aligned}$
+  \end{aligned}$$
 
-  </div>
+  
 
 - **InflectionSwap (IS; morphosyntax)**: Two inflected forms of the same lemma, such as the bare and present-participle forms of a verb, are placed in contexts that license their respective forms. Exchanging them creates morphosyntactic violations while holding the underlying lemma fixed. For example,
 
-  <div class="flushleft">
+  
 
-  $\begin{aligned}
+  $$\begin{aligned}
       &\qquad S_1: \text{``He couldn't \textit{sleep} last night.''}
       && S_1^{*}: \text{``He couldn't \textit{sleeping} last night.''} \\
       &\qquad S_2: \text{``The baby was \textit{sleeping} peacefully.''}
       && S_2^{*}: \text{``The baby was \textit{sleep} peacefully.''}
-  \end{aligned}$
+  \end{aligned}$$
 
-  </div>
+  
 
 - **AgreementSwap (AS; syntax)**: Singular and plural target forms are exchanged between contexts, breaking a targeted agreement relation. The task covers subject-verb, antecedent-anaphor, and determiner-noun agreement, with short- and long-distance variants where applicable. For example, a subject-verb agreement quadruplet is:
 
-  <div class="flushleft">
+  
 
-  $\begin{aligned}
+  $$\begin{aligned}
       &\qquad S_1: \text{``The \textit{strategist} analyzes.''}
       && S_1^{*}: \text{``The \textit{strategists} analyzes.''} \\
       &\qquad S_2: \text{``The \textit{strategists} analyze.''}
       && S_2^{*}: \text{``The \textit{strategist} analyze.''}
-  \end{aligned}$
+  \end{aligned}$$
 
-  </div>
+  
 
 #### Benchmark construction.
 

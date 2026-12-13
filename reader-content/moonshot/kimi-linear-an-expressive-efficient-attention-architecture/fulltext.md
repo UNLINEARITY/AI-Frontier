@@ -25,8 +25,7 @@ To support further research, we open-source the KDA kernel and vLLM implementati
 
 (b)
 
-<figcaption>Figure 1: (a) Performance vs. acceleration. With strict fair comparisons with 1.4T training tokens, on MMLU-Pro (4k context length, red stars), Kimi Linear leads performance (51.0) at similar speed. On RULER (128k context length, blue circles), it is Pareto-optimal, achieving top performance (84.3) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.98</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.98\times</annotation></semantics></math> acceleration. (b) Time per output token (TPOT) vs. decoding length. Kimi Linear (blue line) maintains a low TPOT, matching GDN-H and outperforming MLA at long sequences. This enables larger batches, yielding a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.3</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6.3\times</annotation></semantics></math> faster TPOT (1.84ms vs. 11.48ms) than MLA at 1M tokens. </figcaption>
-</figure>
+Figure 1: (a) Performance vs. acceleration. With strict fair comparisons with 1.4T training tokens, on MMLU-Pro (4k context length, red stars), Kimi Linear leads performance (51.0) at similar speed. On RULER (128k context length, blue circles), it is Pareto-optimal, achieving top performance (84.3) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.98</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.98\times</annotation></semantics></math> acceleration. (b) Time per output token (TPOT) vs. decoding length. Kimi Linear (blue line) maintains a low TPOT, matching GDN-H and outperforming MLA at long sequences. This enables larger batches, yielding a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.3</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">6.3\times</annotation></semantics></math> faster TPOT (1.84ms vs. 11.48ms) than MLA at 1M tokens.
 
 # 1 Introduction
 
@@ -181,8 +180,7 @@ We start by evaluating KDA against other competing linear attention methods on t
 
 (c) Stack
 
-<figcaption>Figure 4: Results on synthetic tasks: palindrome, multi query associative recall, and the state tracking.</figcaption>
-</figure>
+Figure 4: Results on synthetic tasks: palindrome, multi query associative recall, and the state tracking.
 
 #### Palindrome
 
@@ -391,8 +389,7 @@ We evaluate the long-context performance of Kimi Linear against three baseline m
 
 (c)
 
-<figcaption>Figure 6: The training and test accuracy curves for Kimi Linear@1.4T and MLA@1.4T during Math RL training. Kimi Linear consistently outperforms the full attention baseline by a sizable margin during the whole RL process. </figcaption>
-</figure>
+Figure 6: The training and test accuracy curves for Kimi Linear@1.4T and MLA@1.4T during Math RL training. Kimi Linear consistently outperforms the full attention baseline by a sizable margin during the whole RL process.
 
 To compare the RL convergence properties of Kimi Linear and MLA, we conduct RLVR using the in-house mathematics training set from , and evaluate on mathematics test sets (e.g., AIME 2025, MATH500), while keeping the algorithm and all hyperparameters identical to ensure a fair comparison of performance.
 
@@ -406,8 +403,7 @@ As shown in Figure 6, Kimi Linear demonstrates better efficiency compared to MLA
 
 (b)
 
-<figcaption>Figure 7: (a) The prefilling time of MLA (full attention), hybrid GDN-H and our Kimi Linear. (b) The time per output token (TPOT) for MLA, GDN-H and Kimi Linear during decoding. (We use batch size = 1 here for tests.) </figcaption>
-</figure>
+Figure 7: (a) The prefilling time of MLA (full attention), hybrid GDN-H and our Kimi Linear. (b) The time per output token (TPOT) for MLA, GDN-H and Kimi Linear during decoding. (We use batch size = 1 here for tests.)
 
 #### Prefilling & Decoding speed
 
@@ -455,8 +451,7 @@ Listing 8a: PyTorch-style pseudo code for chunkwise DPLR.
 
 Listing 8b: PyTorch-style pseudo code for chunkwise KDA.
 
-<figcaption>Listing 8b: PyTorch-style pseudo code for chunkwise KDA. </figcaption>
-</figure>
+Listing 8b: PyTorch-style pseudo code for chunkwise KDA.
 
 ## 6.2 Relation to DPLR
 
@@ -464,12 +459,7 @@ Listing 8b: PyTorch-style pseudo code for chunkwise KDA.
 
 While the DPLR structure introduces richer model interactions and can potentially enhance recall through its key–value update rule, it also suffers from a notable limitation: high computational cost and poor parallelizability. These drawbacks make DPLR inherently slower in large-scale or real-time scenarios, where maintaining parameter efficiency becomes a crucial design challenge.
 
-To address this issue, KDA introduces a constrained variant of DPLR, where Eq. 1 can be rewritten as $\mathbf{S}_t = \left(
-    \textcolor{brickred}{\operatorname{Diag}\!\left(\bm{\alpha}_t \right)} 
-    - \beta_t \bm{k}_t \bm{k}_t^{\top} 
-      \textcolor{brickred}{\operatorname{Diag}\!\left(\bm{\alpha}_t \right)}
-\right)\mathbf{S}_{t-1} 
-+ \beta_t \bm{k}_t \bm{v}_t^{\top}$ with the correspondence between the two given by: $$\mathbf{S}_t = (\mathbf{D} - \bm{a}_t \bm{b}_t^{\top}) \mathbf{S}_{t-1} + \bm{k}_t \bm{v}_t^{\top}, \mathrm{s.t.},\;\; \mathbf{D} = \textcolor{brickred}{\operatorname{Diag}\!\left(\bm{\alpha}_t \right)}, 
+To address this issue, KDA introduces a constrained variant of DPLR, where Eq. 1 can be rewritten as $\mathbf{S}_t = \left( \textcolor{brickred}{\operatorname{Diag}\!\left(\bm{\alpha}_t \right)} - \beta_t \bm{k}_t \bm{k}_t^{\top} \textcolor{brickred}{\operatorname{Diag}\!\left(\bm{\alpha}_t \right)} \right)\mathbf{S}_{t-1} + \beta_t \bm{k}_t \bm{v}_t^{\top}$ with the correspondence between the two given by: $$\mathbf{S}_t = (\mathbf{D} - \bm{a}_t \bm{b}_t^{\top}) \mathbf{S}_{t-1} + \bm{k}_t \bm{v}_t^{\top}, \mathrm{s.t.},\;\; \mathbf{D} = \textcolor{brickred}{\operatorname{Diag}\!\left(\bm{\alpha}_t \right)}, 
 \bm{a}_t = \beta_t \bm{k}_t,
 \bm{b}_t = \bm{k}_t \odot\textcolor{brickred}{\bm{\alpha}_t}.$$ Furthermore, by sharing $\textcolor{brickred}{\bm{\alpha}_t}$, we can factor it out as in Eq. 1, enabling a fine-grained multiplicative decay over $\mathbf{S}_t$ in a manner similar to GLA , followed by a Householder-style transformation like DeltaNet  for efficient state updating. We provide a side-by-side comparison of the chunkwise PyTorch-style pseudocode implementations for DPLR and KDA in Listing 8a and Listing 8b.The key improvements are highlighted below:
 
@@ -509,14 +499,11 @@ width=1, center
 | Mamba2 | $-{\beta_t}\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\alpha_t}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
 | GLA | $-\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\operatorname{Diag}(\boldsymbol{\alpha}_t)}\mathbf{S}_{t-1}+\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
 | HGRN2 | $-\left\langle\mathbf{S}_{t-1}^\top \textcolor{brickred}{(\mathbf{1-\boldsymbol{\alpha}}_t)}, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\operatorname{Diag}(\boldsymbol{\alpha}_t)}\mathbf{S}_{t-1}+\textcolor{brickred}{(\mathbf{\bm{1}-\boldsymbol{\alpha}}_t)}\boldsymbol{v}_t^\top$ |
-| Longhorn | $\frac{1}{2}\left\|\mathbf{S}_{t-1}^\top \boldsymbol{k}_t-\boldsymbol{v}_t \right\|^2_{\operatorname{Diag}(\bm{\beta}_t)}$ | $\mathbf{S}_t = {\left(\mathbf{I}
-                    -\frac{\bm{\beta}_t}{\bm{1}+\bm{\beta}_t\bm{k}_t^\intercal\bm{k}_t}\bm{k}_t\bm{k}_t^\intercal\right)}\mathbf{S}_{t-1}+{\beta_t}\bm{k}_t\bm{v}_t^\intercal$ |
-| Comba | $\frac{{\beta_t}}{2}\left\|\mathbf{S}_{t-1}^\top \boldsymbol{k}_t -\boldsymbol{v}_t\right\|^2+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\alpha_t}
-                -\beta_t\boldsymbol{k}_t\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| Longhorn | $\frac{1}{2}\left\|\mathbf{S}_{t-1}^\top \boldsymbol{k}_t-\boldsymbol{v}_t \right\|^2_{\operatorname{Diag}(\bm{\beta}_t)}$ | $\mathbf{S}_t = {\left(\mathbf{I} -\frac{\bm{\beta}_t}{\bm{1}+\bm{\beta}_t\bm{k}_t^\intercal\bm{k}_t}\bm{k}_t\bm{k}_t^\intercal\right)}\mathbf{S}_{t-1}+{\beta_t}\bm{k}_t\bm{v}_t^\intercal$ |
+| Comba | $\frac{{\beta_t}}{2}\left\|\mathbf{S}_{t-1}^\top \boldsymbol{k}_t -\boldsymbol{v}_t\right\|^2+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\alpha_t} -\beta_t\boldsymbol{k}_t\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
 | RWKV7 | $\frac{1}{2}\left\|\mathbf{S}_{t-1} ^\top\tilde{\boldsymbol{k}}_t-\boldsymbol{v}_t\right\|^2+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}-\left(\bm{b}_s\odot\hat{\bm{k}}_s\right)\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\boldsymbol{k}}_t\boldsymbol{v}_t^\top$ |
 | GDN | $\frac{{\beta_t}}{2}\left\|\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} \boldsymbol{k}_t-\boldsymbol{v}_t\right\|^2$ | $\mathbf{S}_t = {\left(\mathbf{I}-{\beta}_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\alpha_t}}\mathbf{S}_{t-1}+{\beta}_t\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| **KDA** (ours) | $\frac{\beta_t}{2}\left\|\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} {\boldsymbol{k}_t}-\boldsymbol{v}_t\right\|^2$ | $\mathbf{S}_t = \left(\mathbf{I}
-                -\beta_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| **KDA** (ours) | $\frac{\beta_t}{2}\left\|\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} {\boldsymbol{k}_t}-\boldsymbol{v}_t\right\|^2$ | $\mathbf{S}_t = \left(\mathbf{I} -\beta_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
 
 Table 7: An overview of different attention mechanisms through the lens of state updating rules and their learning objective under the TTT framework . We ignore all normalizer terms and activation/kernel functions for brevity.
 
@@ -579,7 +566,7 @@ Jiaxi Hu$^2$\
 Fanqing Meng\
 Chengyin Liu\
 Xin Men\
-Songlin Yang$^\#$$^3$\
+Songlin Yang$^\#$ $^3$\
 Zhiyuan Li\
 Wentao Li\
 Enzhe Lu\
@@ -623,7 +610,7 @@ Wenhao Wu\
 Yuhao Wu\
 Longyu Guan\
 Jiawen Tao\
-Guohong Fu$^\#$$^1$\
+Guohong Fu$^\#$ $^1$\
 Xinran Xu\
 Yuzhi Wang\
 Guokun Lai\

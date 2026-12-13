@@ -549,8 +549,7 @@ Figure 13d: Toast out of Toaster
 
 Figure 13e: Laundry Folding
 
-<figcaption>Figure 13: Sampled initial configurations of evaluation tasks.</figcaption>
-</figure>
+Figure 13: Sampled initial configurations of evaluation tasks.
 
 Below, we describe all evaluation tasks and training datasets used in our experiments. We detail the distribution of initial conditions and scoring criteria.
 

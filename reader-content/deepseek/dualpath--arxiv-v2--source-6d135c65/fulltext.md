@@ -121,8 +121,7 @@ Figure 4a: PE Read Path
 
 Figure 4b: DE Read Path
 
-<figcaption>Figure 4: Dual-path loading illustration. The scheduler dynamically distributes data traffic between the two paths.</figcaption>
-</figure>
+Figure 4: Dual-path loading illustration. The scheduler dynamically distributes data traffic between the two paths.
 
 ## 4.1 Dual-Path Loading
 

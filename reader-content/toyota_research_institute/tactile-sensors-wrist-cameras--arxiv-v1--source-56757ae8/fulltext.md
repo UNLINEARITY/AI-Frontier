@@ -71,8 +71,7 @@ Figure 1h:
 
 Figure 1i:
 
-<figcaption>Figure 1: <strong>System and evaluation tasks.</strong> Two FlexiTac pads are mounted on the inner gripper surfaces and recorded alongside scene, egocentric, and wrist RGB observations. Panels – show tasks T1–T6, spanning placement, fine alignment, occluded retrieval, and sustained contact.</figcaption>
-</figure>
+Figure 1: **System and evaluation tasks.** Two FlexiTac pads are mounted on the inner gripper surfaces and recorded alongside scene, egocentric, and wrist RGB observations. Panels – show tasks T1–T6, spanning placement, fine alignment, occluded retrieval, and sustained contact.
 
 Experiments use a YAM robotic platform equipped with scene, egocentric, and wrist RGB cameras (Fig. 1). Throughout this paper, without wrist vision means that scene and egocentric images are retained and only wrist images are omitted. Two FlexiTac \[4\] piezoresistive arrays are mounted on the inner surfaces of the TPU compliant gripper fingers (Fig. 1, Appendix A). Tactile sensing is recorded at approximately $99$ Hz and RGB observations at approximately $30$ Hz using a shared clock.
 
@@ -177,8 +176,7 @@ Figure 2a: TPU gripper design with sensor slots
 
 Figure 2b: Single arm CAD with electronics mounts
 
-<figcaption>Figure 2: Customized station design</figcaption>
-</figure>
+Figure 2: Customized station design
 
 # B Training and Evaluation Details
 

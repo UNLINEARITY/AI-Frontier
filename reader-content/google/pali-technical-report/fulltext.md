@@ -496,12 +496,10 @@ We tune a threshold on the image and alt-text pairs’ score, and retain only th
 
 Figure 4: The WebLI dataset. Top: Sampled images[<sup>1</sup>](#fn1) associated with multilingual alt-text (available) and OCR (computed using publicly available API ). Bottom left/middle: Statistics of recognized languages from alt-text/OCR. Bottom right: Image-text pair counts, compared against other large-scale vision-language datasets.
 
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>The second image is by jopradier (<a href="https://www.geneanet.org/cartes-postales/view/6573969">original</a>), used under the <a href="https://www.creativecommons.org/licenses/by-nc-sa/2.0/fr/deed.en">CC BY-NC-SA 2.0 license</a>. Remaining images are also used with permissions.↩︎</p></li>
+<li id="fn1">The second image is by jopradier (<a href="https://www.geneanet.org/cartes-postales/view/6573969">original</a>), used under the <a href="https://www.creativecommons.org/licenses/by-nc-sa/2.0/fr/deed.en">CC BY-NC-SA 2.0 license</a>. Remaining images are also used with permissions.↩︎</li>
 </ol>
-</section>
 
 # C Additional experimental results
 

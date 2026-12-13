@@ -20,14 +20,7 @@ Kimi K2 achieves state-of-the-art performance among open-source non-thinking mod
 
 ![](images/fd2206d93acff4eaf0ed7145e68437f43e25de93afb7e5c2d4e8fb4a5fc898fc.webp)
 
-Figure 1: Kimi K2 main results.[<sup>1</sup>](#fn1)
-
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr />
-<ol>
-<li id="fn1"><p>All models evaluated above are non-thinking models. For SWE-bench Multilingual, we evaluated only Claude 4 Sonnet because the cost of Claude 4 Opus was prohibitive.↩︎</p></li>
-</ol>
-</section>
+Figure 1: Kimi K2 main results.[^modelcard]
 
 # 1 Introduction
 
@@ -248,8 +241,7 @@ Figure 8a: Synthesizing tool specs, agents and tasks
 
 Figure 8b: Generating agent trajectories
 
-<figcaption>Figure 8: Data synthesis pipeline for tool use. (a) Tool specs are from both real-world tools and LLMs; agents and tasks are the generated from the tool repo. (b) Multi-agent pipeline to generate and filter trajectories with tool calling.</figcaption>
-</figure>
+Figure 8: Data synthesis pipeline for tool use. (a) Tool specs are from both real-world tools and LLMs; agents and tasks are the generated from the tool repo. (b) Multi-agent pipeline to generate and filter trajectories with tool calling.
 
 ![](images/b85d3c886316ccc59ef554de24b5cf81778782e16e79c9f7cdeb27633669b5da.webp)
 
@@ -259,8 +251,7 @@ Figure 9a: t-SNE visualization of real MCP tools, colored by their original sour
 
 Figure 9b: t-SNE visualization of synthetic tools, colored by pre-defined domain categories
 
-<figcaption>Figure 9: t-SNE visualizations of tool embeddings. (a) Real-world MCP tools exhibit natural clustering based on their original source categories. (b) Synthetic tools are organized into pre-defined domain categories, providing systematic coverage of the tool space. Together, they ensure comprehensive representation across different tool functionalities.</figcaption>
-</figure>
+Figure 9: t-SNE visualizations of tool embeddings. (a) Real-world MCP tools exhibit natural clustering based on their original source categories. (b) Synthetic tools are organized into pre-defined domain categories, providing systematic coverage of the tool space. Together, they ensure comprehensive representation across different tool functionalities.
 
 There are three stages in our data synthesis pipeline, depicted in Fig. 8.
 
@@ -1085,8 +1076,7 @@ Figure 13b: A PCIE bounded three-stage pipeline
 
 Figure 13c: Fixed two-stage pipeline
 
-<figcaption>Figure 13: pipeline for RL weight update</figcaption>
-</figure>
+Figure 13: pipeline for RL weight update
 
 The *checkpoint engine* manages three equal-size device buffers on each GPU: an H2D buffer for loading the offloaded model parameters, and two IPC buffers for GPU-to-GPU broadcast. The IPC buffers are shared to inference engines, allowing it to directly access the same physical memory. These three buffers allow us to arrange the three steps in a pipeline.
 
@@ -1115,3 +1105,5 @@ By overlapping H2D, Broadcast, and Reload weights, we can obtain a high bandwidt
 [^6]: <https://github.com/noamgat/lm-format-enforcer>
 
 [^7]: <https://lmarena.ai/leaderboard/text>
+
+[^modelcard]: All models evaluated above are non-thinking models. For SWE-bench Multilingual, we evaluated only Claude 4 Sonnet because the cost of Claude 4 Opus was prohibitive.

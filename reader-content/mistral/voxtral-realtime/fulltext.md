@@ -192,8 +192,7 @@ Figure 3b: French
 
 Figure 3c: German
 
-<figcaption>Figure 3: <strong>Ablation of delay-conditioning mechanisms.</strong> Word error-rate on three languages from the FLEURS dataset as a function of training progress. Ada RMS-Norm consistently improves convergence speed and final accuracy compared to alternative conditioning strategies.</figcaption>
-</figure>
+Figure 3: **Ablation of delay-conditioning mechanisms.** Word error-rate on three languages from the FLEURS dataset as a function of training progress. Ada RMS-Norm consistently improves convergence speed and final accuracy compared to alternative conditioning strategies.
 
 ## 6.2 Word Grouping
 
@@ -211,8 +210,7 @@ Figure 4b: French
 
 Figure 4c: German
 
-<figcaption>Figure 4: <strong>Ablation of target construction schemes.</strong> Word error-rate on three languages from the FLEURS dataset as a function of training progress. Inserting a single word-boundary token <code>[W]</code> per-group better preserves the capabilities of the pre-trained language decoder than inserting a <code>[W]</code> per-word.</figcaption>
-</figure>
+Figure 4: **Ablation of target construction schemes.** Word error-rate on three languages from the FLEURS dataset as a function of training progress. Inserting a single word-boundary token `[W]` per-group better preserves the capabilities of the pre-trained language decoder than inserting a `[W]` per-word.
 
 ## 6.3 Left-Padding
 
