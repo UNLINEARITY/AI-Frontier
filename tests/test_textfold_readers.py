@@ -238,6 +238,10 @@ class TextFoldSourceTests(unittest.TestCase):
         self.assertEqual(doc['meta']['id'], 'lab:model')
         self.assertTrue(doc['units'])
         self.assertTrue(all(unit['lad']['model'] == 'local' for unit in doc['units'].values()))
+        from bs4 import BeautifulSoup
+        body = BeautifulSoup(''.join(b.get('html', '') for b in doc['blocks']), 'html.parser')
+        self.assertEqual((body.img['width'], body.img['height']), ('24', '12'))
+        self.assertEqual(body.img['src'], '../../' + record['images'][0]['site_path'])
         self.assertTrue((pages / record['images'][0]['site_path']).is_file())
 
     def test_build_rejects_images_outside_the_package_directory(self):

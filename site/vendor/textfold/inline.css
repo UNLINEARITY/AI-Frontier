@@ -2,7 +2,7 @@
 :host {
   display: block; --col: 100%; --sans: var(--face); --serif: var(--face);
   --surface: var(--bg); --card: var(--surface-2); color: var(--ink);
-  font: var(--step-body) / 1.62 var(--face); letter-spacing: -.005em;
+  font: var(--step-body) / 1.62 var(--face); letter-spacing: normal;
 }
 :host([data-theme="light"]), :host([data-theme="dark"]) { --surface: var(--bg); }
 .reader-shell { background: none; color: inherit; font: inherit; margin: 0; padding: 0; }
@@ -22,7 +22,7 @@
 .fbody table, .raw table { display: block; max-width: 100%; overflow-x: auto; }
 /* MinerU also emits pictures inside raw paragraphs, outside figure.fbody. */
 .doc img, figure.fig .fbody img {
-  display: block; width: auto; max-width: 100% !important; height: auto !important;
+  display: block; max-width: 100% !important; height: auto !important;
   margin-inline: auto; object-fit: contain;
 }
 .raw:has(img), .fbody { overflow-wrap: anywhere; }
@@ -38,32 +38,111 @@
 footer.zoom {
   position: fixed; inset: auto 0 var(--reader-toolbar-lift, 0px); z-index: 30;
   display: flex; justify-content: center; pointer-events: none;
-  padding: 0 max(12px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom)) + 3px);
+  padding: 0 max(12px, env(safe-area-inset-right)) calc(max(14px, env(safe-area-inset-bottom)) + 4px) max(12px, env(safe-area-inset-left));
   background: none; gap: 0; box-shadow: none;
 }
 .zoombar {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: var(--reader-fold-width, 318px);
   max-width: 100%; padding: 3px; border-radius: 999px; pointer-events: auto;
   background: transparent; border: 1px solid var(--line); box-shadow: none;
 }
 .zoombar button {
-  min-height: 30px; padding: 0 13px; border-radius: 999px; white-space: nowrap;
-  font: 500 13px / 30px var(--face); letter-spacing: -.005em; color: var(--muted);
+  min-width: 0; min-height: 32px; padding: 0; border-radius: 999px; white-space: nowrap;
+  font: 500 13px / 32px var(--face); letter-spacing: -.005em; color: var(--muted);
+  cursor: pointer; transition: color .14s, background-color .14s;
 }
-.zoombar button:hover { color: var(--ink); }
+@media (hover: hover) {
+  .zoombar:not(.dragging) button:not(.on):hover { color: var(--ink); background: var(--card); }
+}
 .zoombar button.on { color: var(--accent); font-weight: 600; }
-/* The level is a clear capsule outlined in the accent. TextFold moves it frame by frame
-   with the zoom itself, so it carries no transition of its own: no lag, no fly-in. */
+/* Equal segments let the thumb move on the compositor without measuring text. */
 .zthumb {
-  top: 3px; bottom: 3px; box-sizing: border-box; border-radius: 999px; box-shadow: none;
-  background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1.5px solid var(--accent);
-  transition: scale .2s cubic-bezier(.3, 1.4, .5, 1);
+  left: 3px; top: 3px; bottom: 3px; width: calc((100% - 6px) / 5); border-radius: 999px; box-shadow: none;
+  background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid var(--accent);
+  will-change: transform; transition: scale .16s ease-out;
 }
-:host([data-theme="dark"]) .zthumb, :host([data-theme="light"]) .zthumb { background: color-mix(in srgb, var(--accent) 13%, transparent); }
-.zoombar.dragging .zthumb { box-shadow: none; scale: .96; }
+:host([data-theme="dark"]) .zthumb, :host([data-theme="light"]) .zthumb { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.zoombar.gliding .zthumb { transition: transform .26s cubic-bezier(.22,.75,.22,1), scale .16s ease-out; }
+.zoombar.dragging .zthumb { box-shadow: none; scale: .975; }
 .zoombar .sep { display: none; }
 .zoom .backpill { display: none; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) {
-  .zoombar button { padding: 0 9px; font-size: 12px; }
   .doc:not([data-level="0"]) .hd { margin-top: 30px; }
 }
+
+/* Compact views share the site's accent and give each keyword a tap target. */
+.doc .u.is-local .dot { --beat: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.doc[data-level="0"] .chunk:not(.empty) { border-radius: 8px; box-shadow: none; }
+.doc .u[data-l="0"] { min-height: 24px; font-weight: 500; }
+@media (pointer: coarse) {
+  .doc .u[data-l="0"] { min-height: 32px; }
+}
+/* Include top and bottom margins in each section's measured height. */
+.doc .chunk { display: flow-root; scroll-margin-top: 5rem; }
+.doc:not([data-level="0"]) .chunk > .body > :last-child { margin-bottom: 0; }
+@media screen {
+  .doc .chunk.fold-reserved > * { display: none !important; }
+}
+@media print {
+  .doc .chunk { height: auto !important; }
+}
+.doc:not([data-level="0"]) .chunk > .hd {
+  color: var(--ink); font-size: 1.1rem; line-height: 1.3; font-weight: 640;
+  letter-spacing: -.012em; margin: 1.35em 0 .55em; overflow-wrap: anywhere;
+}
+.doc:not([data-level="0"]) .chunk.l2 > .hd {
+  font-size: clamp(1.45rem, 2vw, 1.85rem); letter-spacing: -.025em;
+  border-top: 1px solid var(--line); padding-top: .8em;
+}
+.doc:not([data-level="0"]) .chunk.l3 > .hd { font-size: 1.24rem; }
+.doc .chunk .hd .num { font-variant-numeric: tabular-nums; color: var(--accent); }
+.doc .body { line-height: 1.68; overflow-wrap: anywhere; }
+/* Local levels are prefixes of the same paragraph. Never change the line
+   breaking model when a paragraph comes into view or is selected. */
+.doc .tk, .doc .wg { display: inline; white-space: normal; }
+.doc .u:not([data-l="4"]) .fold-rest,
+.doc .u:is([data-l="0"], [data-l="1"]) .fold-sentence,
+.doc .u[data-l="0"] .fold-focus { display: none; }
+.doc .u[data-l="3"] :is(.fold-focus, .fold-sentence) { color: var(--ink); }
+.doc .u[data-l="2"] .fold-focus { color: var(--ink); font-weight: 560; }
+/* Padding, colours and role markers otherwise start transitions in every
+   section of a long document, even far outside the viewport. */
+.doc :is(.chunk, .u, .dot, .fbody) { transition: none; }
+.doc .raw :is(ul,ol) { padding-inline-start: 1.4em; }
+.doc .raw li { margin-block: .32em; }
+.doc :is(.raw,.fbody) table:not(.ltx_equation) { border-collapse: collapse; font-size: .93rem; overflow-wrap: normal; }
+.doc :is(.raw,.fbody) :is(th,td) { padding: .48em .7em; border-bottom: 1px solid var(--line); }
+.doc :is(.raw,.fbody) th { background: var(--card); }
+/* Keep one source of vertical spacing around display math. */
+.doc .fold-display { display: block; }
+.doc .eq, .doc .fold-display {
+  max-width: 100%; overflow-x: auto; margin: .55em 0; padding: .15em 0;
+}
+.doc .u:has(+ .eq) { margin-bottom: 0; }
+.doc .eq table { width: 100%; border-spacing: 0; border-collapse: collapse; }
+.doc .eq td { padding: 0; }
+.doc .eq :is(.ltx_eqn_center_padleft, .ltx_eqn_center_padright):empty { display: none; }
+.doc .eq .ltx_align_center { width: 100%; text-align: center; }
+.doc :is(.eq, .fold-display) .katex-display { width: max-content; min-width: 100%; margin: 0; }
+.doc .katex-display > .katex > .katex-html:has(> .tag) { padding-inline: 3em; }
+.doc .eqn-num::before { content: none; }
+.doc .eqn-num { color: var(--muted); font: 500 .8em var(--face); font-variant-numeric: tabular-nums; }
+.doc .u:has(+ ul.list) { margin-bottom: .5em; }
+.doc ul.list { margin-block: .5em .85em; }
+.doc ul.list > li.u:is([data-l="4"], [data-l="3"]) { margin: 0 0 .65em 1.45em; }
+.doc li.u .mk { color: var(--accent); font-weight: 600; text-align: right; right: calc(100% + .65em); left: auto; }
+.doc .raw :is(ul,ol) > li::marker { color: var(--accent); font-weight: 600; }
+/* Anchor KaTeX's absolute accessibility layer to the formula. It must
+   scroll with its table or equation, without widening the entire page. */
+.doc .katex { position: relative; font-size: 1.06em; overflow-wrap: normal; letter-spacing: normal; }
+.doc .tk.at:has(.katex, math), .doc .tr .katex:not(.katex-display > .katex), .doc .native-math {
+  display: inline-block; position: relative; max-width: 100%; overflow-x: auto; vertical-align: middle;
+}
+.doc[data-level="4"] .chunk > .hd.repeated-title { display: none; }
+.doc button[data-citation] {
+  display: inline; padding: 0; border: 0; background: transparent; color: var(--accent);
+  font: inherit; font-weight: 600; cursor: pointer; vertical-align: baseline;
+}
+.doc button[data-citation]:hover { text-decoration: underline; }
+.doc .bib .ltx_bibitem { line-height: 1.6; margin-bottom: 14px; overflow-wrap: anywhere; }

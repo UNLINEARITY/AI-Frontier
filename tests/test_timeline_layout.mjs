@@ -101,3 +101,62 @@ test('short views fan same-day variants evenly around the axis without moving th
   assert.ok(Math.max(...wide.items.map(p => Math.abs(p.offset))) < close.items.at(-1).offset);
   for (const point of close.items) assert.equal(point.x, 450);
 });
+
+test('a fixed-scale pan keeps existing labels in their lanes as a new model enters', () => {
+  const rows = [0, 1, 4, 7, 10].map(n => model('Model ' + n, n * day));
+  const width = 920, height = 340;
+  const initial = scatter(rows, [day, 11 * day], width, height);
+  const names = labelPositions(initial.items, width, height);
+  const shifted = scatter(rows, [0, 10 * day], width, height);
+  const after = labelPositions(shifted.items, width, height, names);
+  assert.ok(!names.has('Model 0') && after.has('Model 0'));
+  for (const item of shifted.items.slice(2, 4)) {
+    const old = names.get(item.name), next = after.get(item.name);
+    assert.equal(next.top, old.top);
+    assert.ok(Math.abs(next.left - old.left - (width - 56) / 10) < .01);
+    if (next.leader) assert.equal(next.leader.left, item.x);
+  }
+  const back = labelPositions(initial.items, width, height, after);
+  for (const [name, box] of names) assert.ok(Math.abs(back.get(name).left - box.left) < .01);
+});
+
+test('panning through a busy interval keeps names visible and clear of neighbouring dots', () => {
+  const rows = Array.from({length: 160}, (_, i) => model('Model ' + i, Math.floor(i / 3) * day));
+  for (const width of [350, 1240]) {
+    let names;
+    for (let i = 0; i < 22; i++) {
+      const {items} = scatter(rows, [i * day, (i + 30) * day], width, 350);
+      names = labelPositions(items, width, 350, names);
+      assert.ok(names.size > 0);
+      const boxes = [...names.values()];
+      for (const [index, a] of boxes.entries()) {
+        assert.ok(a.left >= 10 && a.right <= width - 10);
+        for (const b of boxes.slice(index + 1)) {
+          assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+        }
+        for (const p of items) {
+          assert.ok(p.x + p.radius <= a.left || p.x - p.radius >= a.right ||
+            p.y + p.radius <= a.top || p.y - p.radius >= a.bottom);
+        }
+      }
+    }
+  }
+});
+
+test('panning keeps release heights and sizes fixed as neighbours cross either edge', () => {
+  const rows = Array.from({length: 180}, (_, i) => model('Release ' + i, Math.floor(i / 3) * day));
+  for (const width of [350, 1240]) {
+    const seen = new Map();
+    for (let step = 0; step <= 48; step++) {
+      const start = step * day / 4;
+      const {items} = scatter(rows, [start, start + 30 * day], width, 350);
+      for (const p of items) {
+        assert.ok(p.time >= start && p.time <= start + 30 * day);
+        const shape = [p.y, p.radius, p.hitRadius];
+        if (seen.has(p.name)) assert.deepEqual(shape, seen.get(p.name));
+        seen.set(p.name, shape);
+        assert.ok(Math.abs(p.x - 28 - (p.time - start) * (width - 56) / (30 * day)) < 1e-8);
+      }
+    }
+  }
+});

@@ -161,8 +161,8 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
     by_pdf = {r['local_path']: r for r in catalog}
     fulltexts = load_textfold_index(root, catalog)
     full_by_pdf, full_documents = {}, {}
+    copy_static_assets(ROOT, output)
     if fulltexts:
-        copy_static_assets(root, output)
         for record in fulltexts.values():
             doc = load_document(root, record)
             full_documents[record['id']] = (write_static_reader(root, output, record, doc), doc['chunks'])

@@ -21,11 +21,25 @@
     }
     return lines;
   }
+  // Pack the whole filtered series once per scale. Cropping before packing
+  // would change neighbours and move entire columns as the window pans.
+  let packed;
   function scatter(items, range, width, height, padding = 28) {
-    const axis = (height + 20) / 2, limit = Math.min(axis - 72, height - 52 - axis);
     const scale = (width - 2 * padding) / (range[1] - range[0]);
-    const visible = items.filter(item => item.time >= range[0] && item.time <= range[1]).sort((a, b) => a.time - b.time);
-    const points = visible.map(item => ({...item, x: padding + (item.time - range[0]) * scale}));
+    if (packed?.source !== items || packed.scale !== scale || packed.height !== height) {
+      packed = {source: items, scale, height, ...pack(items, scale, height)};
+    }
+    const visible = [];
+    for (const point of packed.items) {
+      if (point.time < range[0] || point.time > range[1]) continue;
+      visible.push({...point, x: padding + (point.time - range[0]) * scale});
+    }
+    return {items: visible, axis: packed.axis};
+  }
+  function pack(items, scale, height) {
+    const axis = (height + 20) / 2, limit = Math.min(axis - 72, height - 52 - axis);
+    const sorted = [...items].sort((a, b) => a.time - b.time);
+    const points = sorted.map(item => ({...item, x: (item.time - sorted[0].time) * scale}));
     // Estimate the space per release in a small strip. A busy week should not
     // shrink markers years away. All variants on a date share the same radius.
     let left = 0, right = 0;
@@ -104,10 +118,36 @@
     }
     return {items: points, axis};
   }
-  function labelPositions(items, width, height) {
+  function labelPositions(items, width, height, previous) {
     const boxes = [], labels = new Map();
     const overlaps = (a, b) => a.left < b.right + 5 && a.right + 5 > b.left &&
       a.top < b.bottom + 4 && a.bottom + 4 > b.top;
+    function place(item, left, top, end, offsetX = left - item.x) {
+      const box = {left, top, right: left + item.textWidth, bottom: top + item.lines.length * 18};
+      if (left < 10 || box.right > width - 10 || top < 58 || box.bottom > height - 42) return false;
+      if (boxes.some(b => overlaps(box, b) || (b.leader && overlaps(box, b.leader)))) return false;
+      if (items.some(other => other.x + other.radius + 3 > left && other.x - other.radius - 3 < box.right &&
+          other.y + other.radius + 3 > top && other.y - other.radius - 3 < box.bottom)) return false;
+      if (end !== undefined) {
+        const leader = {left: item.x, right: item.x, top: Math.min(item.y, end), bottom: Math.max(item.y, end)};
+        if (boxes.some(b => overlaps(leader, b) || (b.leader && overlaps(leader, b.leader)))) return false;
+        box.leader = leader;
+        box.end = end;
+      }
+      // Retain the original offset when a label briefly meets the frame.
+      box.offsetX = offsetX; box.y = item.y;
+      boxes.push(box); labels.set(item.link || item.name, box);
+      return true;
+    }
+    // During a pan, translate existing names with their dots before finding
+    // space for new arrivals. Recheck collisions as neighbours enter at the edges.
+    if (previous) for (const item of items) {
+      const old = previous.get(item.link || item.name);
+      if (!old) continue;
+      const dy = item.y - old.y;
+      const left = Math.max(10, Math.min(width - item.textWidth - 10, item.x + old.offsetX));
+      place(item, left, old.top + dy, old.leader ? old.end + dy : undefined, old.offsetX);
+    }
     // Distribute names across time instead of preferring a publisher or a flagship tier.
     const order = [];
     function visit(start, end) {
@@ -117,6 +157,7 @@
     }
     if (items.length) {order.push(items.at(-1)); if (items.length > 1) order.push(items[0]); visit(1, items.length - 2);}
     for (const item of order) {
+      if (labels.has(item.link || item.name)) continue;
       const w = item.textWidth, h = item.lines.length * 18;
       const left = Math.max(12, Math.min(width - w - 12, item.x - w / 2));
       const candidates = [];
@@ -149,20 +190,7 @@
         const end = top < item.y ? top + h + 3 : top - 3;
         if (Math.abs(item.y - end) > item.radius + 4) candidates.push({left, top, end});
       }
-      for (const {left, top, end} of candidates) {
-        const box = {left, top, right: left + w, bottom: top + h};
-        if (left < 10 || box.right > width - 10 || top < 58 || box.bottom > height - 42) continue;
-        if (boxes.some(b => overlaps(box, b) || (b.leader && overlaps(box, b.leader)))) continue;
-        if (items.some(other => other.x + other.radius + 3 > left && other.x - other.radius - 3 < box.right &&
-            other.y + other.radius + 3 > top && other.y - other.radius - 3 < box.bottom)) continue;
-        if (end !== undefined) {
-          const leader = {left: item.x, right: item.x, top: Math.min(item.y, end), bottom: Math.max(item.y, end)};
-          if (boxes.some(b => overlaps(leader, b) || (b.leader && overlaps(leader, b.leader)))) continue;
-          box.leader = leader;
-          box.end = end;
-        }
-        boxes.push(box); labels.set(item.link || item.name, box); break;
-      }
+      for (const {left, top, end} of candidates) if (place(item, left, top, end)) break;
     }
     return labels;
   }

@@ -17,11 +17,14 @@ Only the five-level control stays fixed at the bottom of the viewport. A shadow
 root isolates document styles; it creates no frame or independent scroll area.
 Original site navigation remains outside that root. Source images and KaTeX
 URLs resolve against the shared site assets for both language routes.
-Inline zoom uses the native continuous position, drag and snap motion in the
-document itself. Its paragraph anchor stays in the page scroll; browser scroll
-anchoring is disabled on these pages. The selected level is kept across article
-and language navigation in local storage. Responsive image sizing covers both
-figure bodies and raw OCR paragraphs.
+
+The embedded reader keeps the original text and typeset formulas in place.
+Scrolling never converts paragraphs into individual word boxes. Dragging the
+detail control moves the thumb continuously. Changing levels animates visible
+blocks around the current paragraph. On repeat visits to a level, offscreen
+sections use their measured heights while layout finishes. A change of column
+width, fonts or image dimensions invalidates those measurements. The selected
+level persists across articles and languages in local storage.
 
 `reader.js`, `reader.css`, `template.html`, `site-overrides.css`, `theme.js` and `inline.*`
 contain local modifications. TextFold's Apache license and attribution are in

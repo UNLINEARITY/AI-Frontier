@@ -40,7 +40,7 @@ REFERENCES = re.compile(r"^(references|bibliography|works cited|literature( cite
                         r"список литературы|литература)$", re.I)
 
 
-def normalize(html, resolve_img=None, sizes=False):
+def normalize(html, resolve_img=None, sizes=False, *, image_sizes=None):
     """Semantic HTML -> the HTML parse.parse reads. resolve_img(src) gives where the page finds an image (img/...) or
     None when it cannot be had; without it, images are left out. sizes: keep an image's width and height in pixels, as
     a Markdown file's author wrote them (a README's small logo); other sources' images are fetched at another size."""
@@ -54,7 +54,7 @@ def normalize(html, resolve_img=None, sizes=False):
     if sizes:   # the Markdown path (a README, a document, a web page, a converted PDF): its tables that are not data
         _unfold_tables(soup, root)
     _loose_images(soup, root)
-    _images(soup, root, resolve_img)
+    _images(soup, root, resolve_img, image_sizes)
     _tables(soup, root)
     for el in root.find_all(["blockquote", "div", "section", "article", "main", "header", "footer", "aside"]):
         if not _ours(el):
@@ -271,7 +271,7 @@ def _loose_images(soup, root):
             p.append(n.extract())
 
 
-def _images(soup, root, resolve_img):
+def _images(soup, root, resolve_img, image_sizes):
     for p in root.find_all("p"):
         img = _lone_img(p)
         if img is None:
@@ -293,6 +293,11 @@ def _images(soup, root, resolve_img):
         where = resolve_img(img.get("src", "")) if resolve_img and img.get("src") else None
         if where:
             img["src"] = where
+            # AI Frontier: use the package's intrinsic size after figure and
+            # caption detection, independently of author-supplied attributes.
+            if image_sizes and where in image_sizes:
+                width, height = image_sizes[where]
+                img["width"], img["height"] = str(int(width)), str(int(height))
         else:   # an image the document names but that could not be had: its name stays, as a placeholder
             ph = soup.new_tag("span", attrs={"class": "pf-missing"})
             ph.string = "🖼 " + ((img.get("alt") or "").strip() or img.get("src", "").split("/")[-1].split("?")[0] or "image")

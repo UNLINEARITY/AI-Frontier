@@ -68,7 +68,11 @@ def build_document(record, path):
     # export pipeline's behaviour, where take_title's title return is discarded
     # and only the document's single H1 is lifted out of the body.
     _, source_html = markdown.take_title(source_html, {}, path.name)
-    normalized = semantic.normalize(source_html, resolve_img=image_resolver(folder, record))
+    # Use the exported dimensions. A late image must not move the passage
+    # being read, even if the user opened a section before the image arrived.
+    dimensions = {a['site_path']: (a['width'], a['height']) for a in record.get('images', [])
+                  if a.get('site_path') and a.get('width') and a.get('height')}
+    normalized = semantic.normalize(source_html, resolve_img=image_resolver(folder, record), image_sizes=dimensions)
     meta = dict(record['doc_meta'])
     meta['id'] = record['id']
     meta['source'] = {'kind': 'markdown', 'name': path.name}

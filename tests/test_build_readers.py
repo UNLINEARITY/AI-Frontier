@@ -33,6 +33,34 @@ class ReaderTests(unittest.TestCase):
     def build(self, figures=None):
         return build_readers(self.root, self.output, {'pdfs/model.pdf': self.summary}, figures or {}, self.catalog)
 
+    def test_markdown_math_preserves_tex_and_leaves_code_literal(self):
+        self.markdown.write_text(r"""# Model
+
+## Methods
+
+**Loss** $x_i^2$ and \(a_b\). Literal `$z$`.
+
+$$
+\frac{a_i}{b_j}
+$$
+
+| Name | Value |
+| --- | --- |
+| Ratio | $r_i$ |
+""")
+        self.build()
+        for prefix in ('', 'cn/'):
+            page = (self.output / (prefix + 'abstracts/lab/model.html')).read_text()
+            self.assertIn('<strong>Loss</strong>', page)
+            self.assertIn('<code>$z$</code>', page)
+            for tex in ('x_i^2', 'a_b', 'r_i'):
+                self.assertIn(f'<span class="reader-math">{tex}</span>', page)
+            self.assertIn('<div class="reader-math">', page)
+            self.assertIn(r'\frac{a_i}{b_j}', page)
+            self.assertIn('<table>', page)
+            self.assertIn('katex.min.js', page)
+        self.assertTrue((self.output / 'assets/textfold/katex/katex.min.css').is_file())
+
     def test_shared_markdown_and_language_links(self):
         self.assertEqual(self.build(), (2, 0))
         en = (self.output / 'abstracts/lab/model.html').read_text()

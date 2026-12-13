@@ -24,6 +24,7 @@
   let view = [...full], target = [...full], width = frame.clientWidth, height = svg.clientHeight, axis = 180, animation = 0;
   let lastWindow = '';
   let activeNode = null, visibleItems = [], filterVersion = 0, scopeKey = '', motionTimer = 0;
+  let names, nameLayout = '';
   const pointers = new Map();
   let gesture = null, suppressClickUntil = 0, urlTimer = 0;
   const params = new URLSearchParams(location.search);
@@ -50,10 +51,16 @@
   function updateURL() {clearTimeout(urlTimer); urlTimer = setTimeout(persistURL, 150);}
   function settle() {clearTimeout(motionTimer); delete section.dataset.moving; render();}
   function setWindow(start, end, animate = false, duration = 300) {
+    const next = constrain(start, end);
+    // A pan against a boundary (including the entire 1× view) changes
+    // nothing. Leave the existing names, guide and date range in place.
+    if (names && next[0] === view[0] && next[1] === view[1] &&
+        next[0] === target[0] && next[1] === target[1]) return;
     cancelAnimationFrame(animation);
-    target = constrain(start, end); updateURL(); hideGuide();
+    target = next; updateURL(); hideGuide();
     clearTimeout(motionTimer);
-    if (!reducedMotion.matches) section.dataset.moving = 'true';
+    const scaling = Math.abs((target[1] - target[0]) - (view[1] - view[0])) > 1;
+    if (!reducedMotion.matches) section.dataset.moving = scaling ? 'zoom' : 'pan';
     if (!animate || reducedMotion.matches) {
       section.setAttribute('aria-busy', 'false'); view = [...target];
       if (reducedMotion.matches) delete section.dataset.moving;
@@ -87,23 +94,38 @@
     const text = guide.querySelector('text'); text.setAttribute('x', left + 51); text.setAttribute('y', height - 20); text.textContent = dateText(time);
   }
   function hideGuide() {guide.setAttribute('hidden', '');}
-  function showTooltip(item) {
+  const marker = element('circle', {r: 6});
+  guide.append(marker);
+  function showTooltip(item, inspecting = false) {
     activeNode?.link.removeAttribute('aria-describedby'); activeNode?.stem.classList.remove('is-active'); activeNode = item;
     item.stem.classList.add('is-active'); section.dataset.active = 'true';
-    traceKin(item.model.vendor);
+    section.toggleAttribute('data-inspecting', inspecting);
+    traceKin(inspecting ? '' : item.model.vendor);
     document.querySelector('#timeline-tooltip-publisher').textContent = `${label(item.model)} · ${vendorTotals.get(item.model.vendor)} ${section.dataset.kinLabel}`;
     document.querySelector('#timeline-tooltip-model').textContent = item.model.model;
     const time = document.querySelector('#timeline-tooltip-date');
     time.textContent = item.model.release_date; time.dateTime = item.model.release_date;
     const logo = document.querySelector('#timeline-tooltip-logo'); logo.hidden = !item.model.logo;
-    if (item.model.logo) logo.src = section.dataset.prefix + item.model.logo;
+    const src = section.dataset.prefix + item.model.logo;
+    if (item.model.logo && logo.getAttribute('src') !== src) logo.src = src;
     tooltip.hidden = false; item.link.setAttribute('aria-describedby', 'timeline-tooltip');
     showGuide(item.model.time); positionTooltip();
   }
-  function hideTooltip() {activeNode?.link.removeAttribute('aria-describedby'); activeNode?.stem.classList.remove('is-active'); activeNode = null; delete section.dataset.active; tooltip.hidden = true; hideGuide(); traceKin('');}
+  function hideTooltip() {
+    activeNode?.link.removeAttribute('aria-describedby'); activeNode?.stem.classList.remove('is-active');
+    activeNode = null; delete section.dataset.active; delete section.dataset.inspecting;
+    tooltip.hidden = true; hideGuide(); traceKin('');
+  }
   function positionTooltip() {
     if (!activeNode) return;
-    tooltip.style.left = `${Math.max(8, Math.min(width - tooltip.offsetWidth - 8, activeNode.x + 14))}px`;
+    const inspecting = section.hasAttribute('data-inspecting');
+    const w = tooltip.offsetWidth, x = inspecting ? activeNode.x - w / 2 : activeNode.x + 14;
+    tooltip.style.left = `${Math.max(8, Math.min(width - w - 8, x))}px`;
+    if (inspecting) {
+      marker.setAttribute('cx', activeNode.x); marker.setAttribute('cy', activeNode.y);
+      tooltip.style.top = '32px';
+      return;
+    }
     const top = activeNode.y > height / 2 ? activeNode.y - tooltip.offsetHeight - 24 : activeNode.y + 24;
     tooltip.style.top = `${Math.max(8, Math.min(height - tooltip.offsetHeight - 44, top))}px`;
   }
@@ -121,7 +143,9 @@
     const item = {model, link, stem, leader, hit, name, x: 0, y: 0, time: model.time, lines, textWidth: Math.max(...lines.map(measure))};
     link.timelineItem = item;
     link.addEventListener('pointerenter', () => {if (!gesture) showTooltip(item);});
-    link.addEventListener('pointerleave', () => {if (document.activeElement !== link) hideTooltip();});
+    link.addEventListener('pointerleave', () => {
+      if (!gesture?.moved && activeNode === item && document.activeElement !== link) hideTooltip();
+    });
     link.addEventListener('focus', () => {
       if (model.time < target[0] || model.time > target[1]) {
         const span = target[1] - target[0]; setWindow(model.time - span / 2, model.time + span / 2);
@@ -147,6 +171,7 @@
     const key = `${filterVersion}:${width.toFixed(2)}`;
     if (scopeKey === key) return;
     scopeKey = key;
+    names = null;
     visibleItems = nodes.filter(item => matches(item.model));
     // Keep the brush stationary during zoom and pan.
     section.dataset.density = visibleItems.length < 9 ? 'sparse' : 'dense';
@@ -170,7 +195,10 @@
       item.link.style.display = item.stem.style.display = onScreen.has(item.link) ? '' : 'none';
       item.leader.style.display = 'none';
     }
-    const names = section.dataset.moving ? new Map() : layout.labelPositions(arrangement.items, width, height);
+    const key = `${scopeKey}:${height}:${Math.round(view[1] - view[0])}`;
+    names = section.dataset.moving === 'zoom' ? null :
+      layout.labelPositions(arrangement.items, width, height, key === nameLayout ? names : null);
+    nameLayout = key;
     for (const position of arrangement.items) {
       const item = position.link.timelineItem;
       item.x = position.x; item.y = position.y;
@@ -179,7 +207,7 @@
       item.stem.setAttribute('x1', 0); item.stem.setAttribute('x2', 0); item.stem.setAttribute('y1', 0); item.stem.setAttribute('y2', axis - item.y);
       item.link.querySelector('.timeline-dot').setAttribute('r', position.radius);
       item.link.dataset.smallDot = String(position.radius < 2.4);
-      const box = names.get(item.link);
+      const box = names?.get(item.link);
       item.name.style.display = box ? '' : 'none'; item.link.dataset.labelVisible = String(Boolean(box));
       if (box?.leader) {
         item.leader.style.display = '';
@@ -371,12 +399,13 @@
     return constrain(Math.max(earliest - extra, end - maximumSpan()), end);
   }
   function interrupt() {
+    const moving = section.dataset.moving;
     cancelAnimationFrame(animation);
     clearTimeout(motionTimer);
     delete section.dataset.moving;
     target = [...view];
     section.setAttribute('aria-busy', 'false');
-    requestAnimationFrame(() => {if (!section.dataset.moving) render();});
+    if (moving === 'zoom') requestAnimationFrame(() => {if (!section.dataset.moving) render();});
   }
   for (const control of document.querySelectorAll('.timeline-tools button')) control.addEventListener('click', interrupt);
   document.querySelector('#timeline-in').addEventListener('click', () => zoom(2));
@@ -447,11 +476,32 @@
     if (event.target.closest('a')) return;
     event.preventDefault(); interrupt(); zoom(event.shiftKey ? .5 : 2, event.clientX - frame.getBoundingClientRect().left);
   });
+  // Pointer capture sends moves to the plot, even when crossing a model.
+  // At full extent use horizontal dragging to inspect releases instead of
+  // trying to translate an immovable window. Keep same-day dots selectable.
+  function modelAt(event) {
+    return document.elementFromPoint(event.clientX, event.clientY)?.closest('.timeline-node')?.timelineItem;
+  }
+  function inspectRelease(event) {
+    const bounds = svg.getBoundingClientRect();
+    const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+    if (x < 0 || y < 0 || x > bounds.width || y > bounds.height) {hideTooltip(); return;}
+    let item = modelAt(event);
+    if (!item) {
+      let nearest = Infinity;
+      for (const point of visibleItems) {
+        const distance = (point.x - x) ** 2 + ((point.y - y) / 4) ** 2;
+        if (distance < nearest) {nearest = distance; item = point;}
+      }
+    }
+    if (item && (item !== activeNode || !section.hasAttribute('data-inspecting'))) showTooltip(item, true);
+  }
   svg.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
+    suppressClickUntil = 0;
     interrupt(); pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
     const positions = [...pointers.values()];
-    gesture = {start: [...target], x: event.clientX, y: event.clientY, moved: false,
+    gesture = {start: [...target], x: event.clientX, y: event.clientY, moved: false, model: event.target.closest('a')?.timelineItem,
       distance: positions.length === 2 ? Math.hypot(positions[1].x - positions[0].x, positions[1].y - positions[0].y) : 0,
       center: positions.length === 2 ? (positions[0].x + positions[1].x) / 2 - frame.getBoundingClientRect().left : 0};
   });
@@ -468,24 +518,41 @@
       const ratio = (center - padding) / Math.max(1, width - 2 * padding), anchor = timeAt(gesture.center, gesture.start);
       const span = (gesture.start[1] - gesture.start[0]) * gesture.distance / distance;
       setWindow(anchor - ratio * span, anchor + (1 - ratio) * span); gesture.moved = true;
+      hideTooltip();
     } else {
       const movement = event.clientX - gesture.x;
-      if (!gesture.moved && Math.abs(movement) < 5) return;
-      if (!gesture.moved && event.pointerType === 'touch' && Math.abs(movement) < Math.abs(event.clientY - gesture.y)) return;
+      const vertical = Math.abs(event.clientY - gesture.y), inspect = isFull(gesture.start);
+      if (!gesture.moved && Math.abs(movement) < 5 && (!inspect || vertical < 5)) return;
+      if (!gesture.moved && event.pointerType === 'touch' && Math.abs(movement) < vertical) return;
       gesture.moved = true;
-      const shift = -movement / Math.max(1, width - 2 * padding) * (gesture.start[1] - gesture.start[0]);
-      setWindow(gesture.start[0] + shift, gesture.start[1] + shift);
+      if (inspect) inspectRelease(event);
+      else {
+        const shift = -movement / Math.max(1, width - 2 * padding) * (gesture.start[1] - gesture.start[0]);
+        setWindow(gesture.start[0] + shift, gesture.start[1] + shift);
+        const item = gesture.model;
+        if (item && item.time >= view[0] && item.time <= view[1]) {
+          if (item !== activeNode || !section.hasAttribute('data-inspecting')) showTooltip(item, true);
+        } else if (activeNode) hideTooltip();
+      }
     }
-    hideTooltip(); svg.classList.add('is-dragging'); svg.setPointerCapture(event.pointerId);
+    svg.classList.add('is-dragging');
+    if (!svg.hasPointerCapture(event.pointerId)) svg.setPointerCapture(event.pointerId);
   });
   svg.addEventListener('pointerleave', () => {if (!activeNode) hideGuide();});
   function endGesture(event) {
-    if (gesture?.moved) suppressClickUntil = performance.now() + 200;
+    if (gesture?.moved) {
+      suppressClickUntil = performance.now() + 200;
+      const hovered = event.type === 'pointerup' && event.pointerType === 'mouse' && modelAt(event);
+      if (hovered) showTooltip(hovered); else hideTooltip();
+    } else if (event.type === 'pointercancel') hideTooltip();
     pointers.delete(event.pointerId); gesture = null; svg.classList.remove('is-dragging');
     if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
     if (urlTimer) persistURL();
   }
   svg.addEventListener('pointerup', endGesture); svg.addEventListener('pointercancel', endGesture);
+  svg.addEventListener('lostpointercapture', event => {
+    if (event.target === svg && pointers.has(event.pointerId)) endGesture(event);
+  });
   addEventListener('pointerup', event => {if (pointers.has(event.pointerId)) endGesture(event);});
   document.addEventListener('click', event => {if (urlTimer && event.target.closest('a[href]')) persistURL();}, true);
   svg.addEventListener('click', event => {if (event.detail > 0 && performance.now() < suppressClickUntil) event.preventDefault();}, true);

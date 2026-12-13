@@ -29,6 +29,25 @@ const results = pages.map(page => {
     if (!image) throw new Error(`Unregistered Markdown image: ${href}`);
     return `<a class="inline-image" href="${escape(image.full)}" data-preview="{{asset_prefix}}${escape(image.preview)}" data-title="${escape(text)}"><img src="{{asset_prefix}}${escape(image.preview)}" width="${image.width}" height="${image.height}" alt="${escape(text)}" loading="lazy" decoding="async"></a>`;
   };
-  return new Marked({renderer, gfm:true}).parse(page.markdown);
+  // Tokenize before emphasis and backslash escapes alter TeX. Marked still
+  // owns code fences and code spans, so examples remain literal.
+  const md = new Marked({renderer, gfm:true});
+  const formula = (level, pattern) => ({
+    name: 'formula_' + level, level,
+    start(src) { if (level === "block") return; return src.search(/\$|\\[\[(]/); },
+    tokenizer(src) {
+      const match = pattern.exec(src);
+      if (match) return {type: 'formula_' + level, raw: match[0], tex: match.slice(1).find(Boolean)};
+    },
+    renderer(token) {
+      const tag = level === 'block' ? 'div' : 'span';
+      return `<${tag} class="reader-math">${escape(token.tex)}</${tag}>`;
+    }
+  });
+  md.use({extensions: [
+    formula('block', /^(?:\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])[ \t]*(?:\n|$)/),
+    formula('inline', /^(?:\$(?![\s$])((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)|\\\((.+?)\\\))/)
+  ]});
+  return md.parse(page.markdown);
 });
 process.stdout.write(JSON.stringify(results));

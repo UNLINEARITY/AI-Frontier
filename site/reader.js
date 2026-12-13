@@ -124,16 +124,23 @@ for (const homeLink of document.querySelectorAll('[data-reader-home]')) homeLink
 const toolbar = document.querySelector('.reader-toolbar');
 if (toolbar) {
   const bar = toolbar.querySelector('.reader-toolbar-bar');
-  const foldBar = () => document.querySelector('[data-textfold-inline]')?.shadowRoot?.querySelector('.zoombar');
+  const ghost = toolbar.querySelector('.reader-fold-ghost');
+  if (ghost) {
+    try {
+      const saved = localStorage.getItem('af-reading-level');
+      if (/^[0-4]$/.test(saved)) {
+        [...ghost.children].forEach((button, i) => button.classList.toggle('on', i === 4 - Number(saved)));
+      }
+    } catch { /* Storage is optional. */ }
+  }
   let frame = 0;
   function fitToolbar() {
     frame = 0;
     // The slot already has the control's width: a still copy holds it from the first frame.
-    const room = document.documentElement.clientWidth - 24;
-    for (const mode of ['row', 'stacked']) {
-      toolbar.dataset.mode = mode;
-      if (mode === 'stacked' || bar.getBoundingClientRect().width <= room) break;
-    }
+    const style = getComputedStyle(toolbar);
+    const room = toolbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    toolbar.dataset.mode = 'row';
+    if (bar.getBoundingClientRect().width > room) toolbar.dataset.mode = 'stacked';
     // Stacked: the control rises by one row (36px) plus the row gap (2px) to sit in the top row.
     document.documentElement.style.setProperty('--reader-toolbar-lift', toolbar.dataset.mode === 'stacked' ? '38px' : '0px');
   }
@@ -142,8 +149,156 @@ if (toolbar) {
   addEventListener('ai-frontier-reader-ready', () => {
     toolbar.dataset.foldReady = '';
     schedule();
-    const fold = foldBar();
-    if (fold) new ResizeObserver(schedule).observe(fold);
+  });
+  addEventListener('ai-frontier-reader-error', () => {
+    ghost?.remove();
+    schedule();
   });
   fitToolbar();
 }
+
+// The top-level Markdown reader uses the same bundled fonts as full reports.
+for (const node of document.querySelectorAll('.markdown-body .reader-math')) {
+  try {
+    window.katex.render(node.textContent, node, {
+      displayMode: node.tagName === 'DIV', trust: false, strict: 'ignore', maxSize: 20
+    });
+  } catch { /* Preserve the escaped source for unsupported notation. */ }
+}
+
+// Short web reports have no TextFold chapters. Index their actual headings.
+const article = document.querySelector('.markdown-body');
+const headings = article?.querySelectorAll('h2, h3, h4');
+if (headings?.length > 1) {
+  const toc = document.createElement('details');
+  toc.className = 'reader-toc';
+  toc.id = 'contents';
+  const summary = document.createElement('summary');
+  summary.textContent = document.documentElement.lang.startsWith('zh') ? '目录 ' : 'Contents ';
+  const count = document.createElement('span');
+  count.textContent = '(' + headings.length + ')';
+  summary.append(count);
+  const list = document.createElement('ol');
+  headings.forEach((heading, i) => {
+    heading.id ||= 'section-' + (i + 1);
+    const row = document.createElement('li'), link = document.createElement('a');
+    row.className = 'toc-depth-' + (Number(heading.tagName.slice(1)) - 1);
+    link.href = '#' + heading.id;
+    link.textContent = heading.textContent;
+    row.append(link);
+    list.append(row);
+  });
+  toc.append(summary, list);
+  article.before(toc);
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+// Keep navigation in reach without moving the article when the outline opens.
+const zhReader = document.documentElement.lang.startsWith('zh');
+const readerText = (en, zh) => zhReader ? zh : en;
+const outline = document.querySelector('.reader-toc');
+const actions = document.createElement('div');
+actions.className = 'reading-actions';
+actions.dataset.pagingIgnore = '';
+document.querySelector('.reader-head').after(actions);
+if (outline) {
+  actions.append(outline);
+  outline.addEventListener('click', event => {
+    if (event.target.closest('a')) outline.open = false;
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!outline.contains(event.target)) outline.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && outline.open) {
+      outline.open = false;
+      outline.querySelector('summary').focus();
+    }
+  });
+}
+function readingButton(parent, label, handler) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', handler);
+  parent.append(button);
+  return button;
+}
+const panel = document.createElement('dialog');
+panel.className = 'reading-panel';
+panel.setAttribute('aria-labelledby', 'reading-panel-title');
+document.body.append(panel);
+function openReadingPanel(title) {
+  const heading = document.createElement('h2');
+  heading.id = 'reading-panel-title';
+  heading.textContent = title;
+  panel.replaceChildren(heading);
+  readingButton(panel, readerText('Close', '关闭'), () => panel.close());
+  panel.showModal();
+}
+panel.addEventListener('click', e => {
+  if (e.target === panel) {
+    const r = panel.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) panel.close();
+  }
+});
+const sourceLink = document.querySelector('.reader-tool--source');
+if (sourceLink) {
+  const label = readerText('Cite report', '引用报告');
+  readingButton(actions, label, () => {
+    openReadingPanel(label);
+    const field = document.createElement('textarea');
+    field.readOnly = true;
+    field.rows = 5;
+    field.setAttribute('aria-label', label);
+    field.value = [document.querySelector('.reader-head h1').textContent,
+      document.querySelector('.reader-facts dd')?.textContent, sourceLink.href].filter(Boolean).join('\n');
+    panel.append(field);
+    const copy = readingButton(panel, readerText('Copy citation', '复制引用'), async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        copy.textContent = readerText('Copied', '已复制');
+      } catch { field.select(); copy.textContent = readerText('Select and copy', '已选中，请手动复制'); }
+    });
+  });
+}
+addEventListener('ai-frontier-reader-ready', () => {
+  const root = document.querySelector('#fulltext').shadowRoot;
+  const entries = [...root.querySelectorAll('.bib .ltx_bibitem')];
+  if (!entries.length) return;
+  const title = readerText('References', '参考文献');
+  function showReferences(selected) {
+    openReadingPanel(title);
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.placeholder = readerText('Author, title or year', '搜索作者、标题或年份');
+    input.setAttribute('aria-label', input.placeholder);
+    const list = document.createElement('ul');
+    const rows = entries.map(entry => {
+      const row = document.createElement('li');
+      row.textContent = entry.textContent.trim();
+      list.append(row);
+      return row;
+    });
+    panel.append(input, list);
+    input.oninput = () => {
+      const term = input.value.trim().toLowerCase();
+      rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(term); });
+    };
+    if (selected) {
+      const row = rows[entries.indexOf(selected)];
+      row.classList.add('selected-reference');
+      list.scrollTop = row.offsetTop;
+    } else input.focus();
+  }
+  readingButton(actions, title, () => showReferences());
+  root.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-citation]');
+    if (!trigger) return;
+    const selected = root.getElementById(trigger.dataset.citation);
+    if (entries.includes(selected)) {
+      e.stopPropagation();
+      showReferences(selected);
+    }
+  }, true);
+}, {once:true});

@@ -1,6 +1,7 @@
 // Modified from TextFold 0.10.x for AI Frontier's static, local-fold reader.
 // Original TextFold copyright Xia Chen; Apache-2.0. See LICENSE and NOTICE.
-// TextFold: the paper at five zoom levels, morphing word by word.
+// The inline reader keeps native text runs and moves visible blocks. The
+// standalone reader retains TextFold's original word-by-word motion below.
 // Level 4 Full · 3 Brief (the author's key sentences) · 2 Key (written: takeaway and reason) · 1 Takeaway · 0 Topic.
 // (Until v0.9 the reader called 3 "Key" and 2 "Brief"; the code's comments still say so.) Every visible piece
 // (word, formula, dot, heading, figure) is an element with a data-id that
@@ -201,6 +202,20 @@
     if (fig) fig.dataset.l = L;
     el._mode = hot ? 'tok' : 'txt';
     el._stale = false;
+    // The local ladder consists of nested prefixes of the source. Keep the
+    // same text nodes (including typeset atoms) at every detail level. Only
+    // annotations and generated/translated ladders need arbitrary pieces.
+    const u = U[uid];
+    if (inlineRoot && !hot && u.lad.model === 'local' && !trOf(u) && !notesOf.has(uid)) {
+      el.dataset.l = L;
+      if (!el._folded) {
+        el._tx.innerHTML = textHtml(uid, 4, u);
+        if (el._tx.querySelector('.texsrc')) texify(el._tx);
+        el._folded = true;
+      }
+      return;
+    }
+    el._folded = false;
     drawUnit(uid, L, el, spans.get(uid), hot);
   }
   // the drawing itself, into the unit's element (or a copy of it: the keyframes' sandbox)
@@ -233,13 +248,19 @@
   }
 
   // the same pieces as text: runs of equal styling become one span, formulas stay as they are
-  function textHtml(uid, L) {
+  function textHtml(uid, L, fold = null) {
     const pcs = pieces(uid, L);
+    const start = fold?.sents[0][0];
     let html = '', run = null, buf = '';
     const flush = () => { if (buf) html += run ? `<span class="${run}">${buf}</span>` : buf; buf = ''; };
     pcs.forEach((p, n) => {
       const t = p.tok || {};
-      const cls = p.gap ? 'tr gap' : `tr${p.lead ? ' lead' : ''}${p.kept ? ' kept' : ''}${t.f ? ' ' + t.f : ''}${p.hl === 1 ? ' hl' : p.hl === 2 ? ' hl hls' : ''}`;
+      // Keep punctuation and spacing from the source. The boundaries are
+      // token indices from local_ladder, not word counts inferred in JS.
+      const style = !fold ? (p.lead ? ' lead' : '')
+        : !p.lead ? ' fold-rest' : p.i - start < fold.lad.topic.length ? ' lead'
+        : p.i - start < fold.lad.tn ? ' fold-focus' : ' fold-sentence';
+      const cls = p.gap ? 'tr gap' : `tr${style}${p.kept ? ' kept' : ''}${t.f ? ' ' + t.f : ''}${p.hl === 1 ? ' hl' : p.hl === 2 ? ' hl hls' : ''}`;
       if (cls !== run) { flush(); run = cls; }
       buf += p.gap ? '…' : t.a ? A[t.a].html : t.x ? `<span class="texsrc">${esc(t.x)}</span>` : esc(t.t);
       if (n < pcs.length - 1 && (p.gap || t.s || pcs[n + 1].gap)) {
@@ -498,6 +519,7 @@
   const redraw = (x) => { if (typeof x === 'string') renderUnit(x, false); else { x.dataset.l = level; x._stale = false; } };
   const elOf = (x) => (typeof x === 'string' ? unitEl.get(x) : x);
   function renderAll(hot = null, band = null) {
+    if (inlineRoot) hot = band = null;
     staleQ = [];
     for (const uid of unitEl.keys()) {
       if (hot && hot.has(uid)) renderUnit(uid, true);
@@ -615,8 +637,8 @@
   function anchorAt(x, y) {
     let el = document.elementFromPoint(x, y);
     el = el && el.closest('.u, .hd, figure.fig, .chunk');
-    if (el && el.matches('figure.fig')) el = el.querySelector('.u') || el;
-    if (el && el.matches('.chunk')) el = el.querySelector('.hd');
+    if (!inlineRoot && el?.matches('figure.fig')) el = el.querySelector('.u') || el;
+    if (el && el.matches('.chunk')) el = inlineRoot ? null : el.querySelector('.hd');
     if (!el || !docEl.contains(el)) {
       let best = null, bd = Infinity;
       for (const u of unitEl.values()) {
@@ -629,7 +651,8 @@
     }
     if (!el) return null;
     const r = el.getBoundingClientRect();
-    return { el, y, frac: r.height ? Math.min(1, Math.max(0, (y - r.top) / r.height)) : 0 };
+    const frac = r.height ? Math.min(1, Math.max(0, (y - r.top) / r.height)) : 0;
+    return { el, y: inlineRoot ? r.top + frac * r.height : y, frac };
   }
 
   // Motion from `before` (a snapshot) to the page as it is now. Timed: it plays at once (a paragraph opening,
@@ -688,6 +711,7 @@
 
   // a timed change: everything near the reader moves at once
   function morph(mutate, anchor) {
+    if (inlineRoot) return moveInline(mutate, anchor);
     document.documentElement.classList.add('morphing');
     clearFocus();
     if (reduced) { mutate(); settle(anchor); done(); return; }
@@ -715,7 +739,117 @@
     if (!anchor || !anchor.el.isConnected) return;
     const r = visibleRect(anchor.el);
     if (!r) return;
-    window.scrollBy({ top: r.top + anchor.frac * r.height - anchor.y, behavior: 'instant' });
+    const delta = r.top + anchor.frac * r.height - anchor.y;
+    if (inlineRoot) {
+      // WebKit can round a fractional scroll again after a drag ends. A
+      // pixel on a keyword chip can represent a full line in the article.
+      const top = Math.round((scrollY + delta) * devicePixelRatio) / devicePixelRatio;
+      window.scrollTo({ top, behavior: 'instant' });
+    } else window.scrollBy({ top: delta, behavior: 'instant' });
+  }
+
+  // Inline reports share the page's scroll position. Commit a level once,
+  // in one layout, and animate just the visible paragraphs. No text is
+  // replaced on scroll or at the end of an animation. Retarget from the
+  // current visual rectangles if a second gesture interrupts the first one.
+  let inlinePin = null, inlineMotion = [], inlineSections;
+  const sectionSizes = new Map();
+  const boxSelector = '.u:not(figcaption), .hd, .stake, .box-h, figure.fig, .eq, .raw';
+  function inlineRects(map, sizes) {
+    inlineSections ??= docEl.querySelectorAll('.chunks > .chunk, .chunks > .front, .bib');
+    const rects = new Map();
+    const top = docEl.getBoundingClientRect().top;
+    for (const section of inlineSections) {
+      const r = visibleRect(section);
+      if (sizes && r && section.classList.contains('chunk')) sizes.set(section, { top: r.top - top, height: r.height });
+      if (reduced || !near(r, 48)) continue;
+      if (map || section.classList.contains('bib')) rects.set(section, r);
+      else for (const box of section.querySelectorAll(boxSelector)) {
+        const b = visibleRect(box);
+        if (near(b, 48)) rects.set(box, b);
+      }
+    }
+    return rects;
+  }
+
+  // While returning to a measured level, leave one screen on either side
+  // of the reader live. Offscreen sections reserve their *exact* height
+  // while the browser lays out their contents in batches. Never guess a
+  // height, and leave no placeholders or scroll-driven redraws at rest.
+  let reserved = [], revealFrame = 0;
+  function revealSections(all = false) {
+    cancelAnimationFrame(revealFrame);
+    const count = all ? reserved.length : Math.ceil(inlineSections.length / 12);
+    for (const section of reserved.splice(0, count)) {
+      section.classList.remove('fold-reserved');
+      section.style.height = '';
+    }
+    if (reserved.length) revealFrame = requestAnimationFrame(() => revealSections());
+  }
+  function resetInlineSizes() {
+    inlinePin = null;
+    revealSections(true);
+    sectionSizes.clear();
+  }
+  function reserveSections(sizes, anchor) {
+    if (!sizes || reduced || !anchor) return;
+    const pin = sizes.get(anchor.el.closest('.chunk'));
+    if (!pin && anchor.el !== docEl) return;
+    const top = pin?.top ?? 0;
+    for (const [section, r] of sizes) {
+      if (r.top + r.height >= top - innerHeight && r.top <= top + (pin?.height ?? 0) + innerHeight) continue;
+      section.style.height = r.height + 'px';
+      section.classList.add('fold-reserved');
+      reserved.push(section);
+    }
+    if (reserved.length) revealFrame = requestAnimationFrame(() => revealSections());
+  }
+  function moveInline(mutate, anchor, to = level) {
+    const map = !level || !to;
+    const changing = level !== to;
+    const measure = changing && !reduced && !localLevel.size && !sectionSizes.has(level) &&
+      !notesOf.size && document.fonts?.status === 'loaded';
+    const sizes = measure ? new Map() : null;
+    const before = inlineRects(map, sizes);
+    if (sizes) sectionSizes.set(level, sizes);
+    for (const motion of inlineMotion) motion.cancel();
+    inlineMotion = [];
+    clearFocus();
+    revealSections(true);
+    if (changing) reserveSections(sectionSizes.get(to), anchor);
+    mutate();
+    settle(anchor);
+    if (changing || !pinInPlace()) inlinePin = { anchor, y: scrollY, width: innerWidth, height: innerHeight };
+    if (!reduced) animateInline(before, inlineRects(to === 0), map);
+  }
+
+  function animateInline(before, after, map) {
+    const focus = innerHeight * .38;
+    const rows = Array.from(after, ([el, rect]) => {
+      const old = before.get(el);
+      // The keyword grid has multiple columns. Move its rows together.
+      if (map) return { el, rect, y: level === 0 ? 10 : -10, opacity: .55 };
+      const dy = old ? old.top - rect.top : rect.top < focus ? -14 : 14;
+      const y = Math.max(-40, Math.min(40, dy));
+      const opacity = !old ? .38 : dy !== y || Math.abs(old.height - rect.height) > 1 ? .7 : 1;
+      return { el, rect, y, opacity };
+    });
+    // Work outwards from the reading line. Each pair keeps at least half
+    // its final gap, even at the start of the motion. With one easing curve
+    // this also holds at every intermediate frame, without clipping text.
+    if (!map) {
+      const pivot = Math.max(0, rows.findIndex(row => row.rect.bottom >= focus));
+      const slack = i => Math.max(0, (rows[i].rect.top - rows[i - 1].rect.bottom) / 2);
+      for (let i = pivot; i > 0; i--) rows[i - 1].y = Math.min(rows[i - 1].y, rows[i].y + slack(i));
+      for (let i = pivot + 1; i < rows.length; i++) rows[i].y = Math.max(rows[i].y, rows[i - 1].y - slack(i));
+    }
+    for (const { el, y, opacity } of rows) {
+      if (opacity === 1 && Math.abs(y) < .5) continue;
+      inlineMotion.push(el.animate([
+        { transform: `translate3d(0,${y}px,0)`, opacity },
+        { transform: 'translate3d(0,0,0)', opacity: 1 }
+      ], { duration: holding ? 160 : 240, easing: 'cubic-bezier(.22,.75,.22,1)' }));
+    }
   }
 
   // ── zoom as a position, not a jump ───────────────────────────────────
@@ -728,8 +862,15 @@
   let pos = 4, goal = 4, tr = null, rafId = 0, lastT = 0, holding = false, snapTimer = 0;
   let aimLevel = null, aimAnchor = null, gesturePoint = null;
   const progress = () => (tr ? (pos - tr.from) / (tr.to - tr.from) : 0);
+  function pinInPlace() {
+    return inlinePin && Math.abs(inlinePin.y - scrollY) <= 1 &&
+      inlinePin.width === innerWidth && inlinePin.height === innerHeight;
+  }
   function anchorNow() {
+    if (inlineRoot && !aimAnchor && !gesturePoint && pinInPlace()) return inlinePin.anchor;
     const a = aimAnchor || (gesturePoint ? anchorAt(gesturePoint.x, gesturePoint.y) : defaultAnchor());
+    // Keep this point in the original paragraph for the whole pinch.
+    if (inlineRoot) gesturePoint = null;
     aimAnchor = null;
     return a;
   }
@@ -805,6 +946,7 @@
   }
   function tick(now) {
     rafId = 0;
+    if (inlineRoot) return tickInline(now);
     const dt = lastT ? Math.min(50, now - lastT) : 16;
     lastT = now;
     pos = reduced ? goal : pos + (goal - pos) * (1 - Math.exp(-dt / (holding ? 45 : 95)));   // follows the hand closely, settles softly
@@ -814,10 +956,41 @@
     if (pos !== goal) rafId = requestAnimationFrame(tick);
     else { lastT = 0; rest(); }
   }
+  // The thumb follows every pointer sample. Give the compositor the first
+  // frame on clicks, and skip segments a fast drag only passes through.
+  let pendingLevel = null, previewAt = 0;
+  function tickInline(now) {
+    const to = Math.round(goal);
+    if (pos !== goal) {
+      pos = goal;
+      bar.classList.toggle('gliding', !holding && !reduced);
+      placeThumb();
+    }
+    if (to !== level || (aimLevel !== null && localLevel.size)) {
+      if (!reduced && pendingLevel !== to) {
+        pendingLevel = to;
+        previewAt = now + (holding ? 42 : 0);
+        kick();
+        return;
+      }
+      if (holding && now < previewAt) { kick(); return; }
+      const start = performance.now();
+      moveInline(() => {
+        setLevelAttr(to);
+        localLevel.clear();
+        renderAll();
+      }, anchorNow(), to);
+      perf('prepare', start);
+      updateBar();
+    }
+    pendingLevel = aimLevel = aimAnchor = null;
+    if (!holding) gesturePoint = null;
+  }
   const kick = () => { if (!rafId) rafId = requestAnimationFrame(tick); };
   function release() {   // the hand let go: spring to the level it was heading for
     holding = false;
-    if (stage) { const d = pos - stage.last; goal = Math.max(0, Math.min(4, Math.abs(d) > 0.3 ? stage.last + Math.sign(d) : stage.last)); }
+    if (inlineRoot) goal = Math.round(goal);
+    else if (stage) { const d = pos - stage.last; goal = Math.max(0, Math.min(4, Math.abs(d) > 0.3 ? stage.last + Math.sign(d) : stage.last)); }
     else if (tr) { const t = progress(); goal = t > 0.3 ? tr.to : tr.from; } else goal = Math.round(goal);
     if (inlineRoot) store.set('af-reading-level', String(goal));
     kick();
@@ -862,7 +1035,15 @@
     if (!selbar.hidden) hideSelbar();
     if (popNote) closeNote();
     L = Math.max(0, Math.min(4, Math.round(L)));
-    if (inlineRoot) store.set('af-reading-level', String(L));
+    if (inlineRoot) {
+      clearTimeout(snapTimer);
+      holding = false;
+      gesturePoint = null;
+      aimAnchor = anchor || null;
+      goal = aimLevel = L;
+      kick();
+      return;
+    }
     if (busy && !tr && !stage) { queued = () => setLevel(L, anchor); return; }
     if (stage) { aimLevel = L; holding = false; goal = L; kick(); return; }   // the stage plays on to L
     if (tr) { if (progress() > 0.5) { scrub(1); finish(); } else revert(); pos = goal = level; }
@@ -883,6 +1064,7 @@
   // after a pause in scrolling, what is on screen becomes tokens, so the next zoom starts without that work
   let hydrateTimer = 0;
   function hydrateSoon() {
+    if (inlineRoot) return;
     clearTimeout(hydrateTimer);
     hydrateTimer = setTimeout(() => { if (!busy && !reduced) hydrate(200); }, 220);
   }
@@ -1478,6 +1660,11 @@
     rest();
   }
   addEventListener('scroll', () => {
+    if (inlineRoot) {
+      // A page jump or a fast scroll may overtake the short reveal.
+      if (reserved.length && Math.abs(scrollY - inlinePin.y) > innerHeight / 2) revealSections(true);
+      return;
+    }
     lastScrollT = performance.now();
     if (stage && Math.abs(scrollY - stage.sy) > 1) snapNow();
     if (!busy) { hydrateSoon(); warmSoon(200); }   // a fifth of a second still: the reader stopped there
@@ -1493,6 +1680,7 @@
     if (D.app) history.replaceState(null, '', `?lang=${encodeURIComponent(l)}${location.hash}`);
     const hot = unitsNear(innerHeight * 1.5, innerHeight * 1.5);
     const band = level === 0 ? null : bandAround(defaultAnchor(), { 4: 30, 3: 45, 2: 60, 1: 150 }[level], hot);
+    if (inlineRoot) resetInlineSizes();
     morph(() => { lang = l; applyLang(); renderAll(hot, band); }, defaultAnchor());
   }
 
@@ -1502,7 +1690,7 @@
     const r = el.getBoundingClientRect();
     morph(() => {
       if (localLevel.has(uid)) localLevel.delete(uid); else localLevel.set(uid, 4);
-      renderUnit(uid, true);
+      renderUnit(uid, !inlineRoot);
     }, { el, y: r.top, frac: 0 });
   }
 
@@ -1510,7 +1698,7 @@
     const col = docEl.getBoundingClientRect();
     // At the top of an inline article the title is still on screen. Keep it
     // there instead of pulling the first paragraph up to the viewport anchor.
-    if (inlineRoot && col.top > innerHeight * .38) return { el: docEl, y: col.top, frac: 0 };
+    if (inlineRoot && (scrollY < 1 || col.top > innerHeight * .38)) return { el: docEl, y: col.top, frac: 0 };
     return anchorAt(col.left + Math.min(col.width / 2, 260), innerHeight * 0.38);
   }
 
@@ -1807,6 +1995,7 @@
   }
   // what a change of notes redraws: the units, their margin, the keyframes (which hold the marks)
   function notesChanged(uids) {
+    if (inlineRoot) resetInlineSizes();
     for (const uid of new Set(uids)) {
       if (uid.startsWith('§')) {   // a section: its heading's mark, its summary's marks, its margins
         const sc = secs.get(uid.slice(1));
@@ -1940,7 +2129,9 @@
   document.body.append(selbar);
   let selAnchors = null;
   function showSelbar() {
-    if (busy || stage) return;
+    // This toolbar is hidden in the embedded reader. Preserve the browser's
+    // native selection instead of rebuilding the selected paragraph as words.
+    if (inlineRoot || busy || stage) return;
     const anchors = selectionAnchors();
     if (!anchors) { hideSelbar(); return; }
     selAnchors = anchors;
@@ -3280,6 +3471,10 @@ math { font-size: 1.05em; }
     geom = barButtons().map((b) => { const r = b.getBoundingClientRect(); return { l: +b.dataset.l, left: r.left - bars.left, width: r.width, centre: r.left + r.width / 2 }; });
   }
   function placeThumb() {
+    if (inlineRoot) {
+      thumb.style.transform = `translate3d(${(4 - pos) * 100}%,0,0)`;
+      return;
+    }
     if (!geom) measureBar();
     const i = 4 - pos, lo = Math.max(0, Math.min(4, Math.floor(i))), hi = Math.min(4, lo + 1), f = i - lo;
     const a = geom[lo], b = geom[hi];
@@ -3300,27 +3495,43 @@ math { font-size: 1.05em; }
   }
   let drag = null;
   bar.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || (busy && !tr && !stage)) return;
+    if (e.button !== 0 || drag || (busy && !tr && !stage)) return;
     bar.setPointerCapture(e.pointerId);
     bar.classList.add('dragging');
     measureBar();
-    drag = { x0: e.clientX, moved: false };
+    drag = { id: e.pointerId, x0: e.clientX, moved: false, button: e.target.closest('button') };
     clearTimeout(snapTimer);
   });
   bar.addEventListener('pointermove', (e) => {
-    if (!drag) return;
+    if (drag?.id !== e.pointerId) return;
     if (!drag.moved && Math.abs(e.clientX - drag.x0) > 3) { drag.moved = true; holding = true; aimLevel = null; gesturePoint = null; }
     if (drag.moved) { goal = posAt(e.clientX); kick(); }
   });
   const endDrag = (e) => {
-    if (!drag) return;
-    const moved = drag.moved;
+    if (drag?.id !== e.pointerId) return;
+    const { moved, button } = drag;
     drag = null;
     bar.classList.remove('dragging');
-    if (moved) release(); else setLevel(Math.round(posAt(e.clientX)));   // a click on a label
+    if (e.type !== 'pointerup') {
+      if (moved || holding) release();
+      return;
+    }
+    if (moved) { goal = posAt(e.clientX); release(); }
+    else setLevel(button ? +button.dataset.l : Math.round(posAt(e.clientX)));
   };
   bar.addEventListener('pointerup', endDrag);
   bar.addEventListener('pointercancel', endDrag);
+  bar.addEventListener('lostpointercapture', endDrag);
+  if (inlineRoot) bar.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const current = +e.target.dataset.l;
+    const next = { ArrowLeft: current + 1, ArrowRight: current - 1, Home: 4, End: 0 }[e.key];
+    if (!Number.isFinite(next)) return;
+    e.preventDefault();
+    const L = Math.max(0, Math.min(4, next));
+    bar.querySelector(`button[data-l="${L}"]`).focus({ preventScroll: true });
+    setLevel(L);
+  });
   bar.setAttribute('role', inlineRoot ? 'group' : 'slider');
   if (inlineRoot) bar.setAttribute('aria-label', ui === 'zh' ? '阅读详细程度' : 'Reading detail');
   else {
@@ -3328,7 +3539,11 @@ math { font-size: 1.05em; }
     bar.setAttribute('aria-valuemax', '4');
   }
   function updateBar() {
-    barButtons().forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.l === level)));
+    barButtons().forEach((b) => {
+      const active = +b.dataset.l === level;
+      b.setAttribute('aria-pressed', String(active));
+      if (inlineRoot) b.classList.toggle('on', active);
+    });
     if (inlineRoot) store.set('af-reading-level', String(level));
     if (!inlineRoot) {
       bar.setAttribute('aria-valuenow', String(level));
@@ -3449,8 +3664,9 @@ math { font-size: 1.05em; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape' && (popNote || !selbar.hidden)) { closeNote(); hideSelbar(); e.preventDefault(); return; }
     if (e.key === 'Escape' && rolePinned) { legendFocus(null, true); e.preventDefault(); return; }
-    if (e.key === '-' || e.key === '_') setLevel(level - 1);
-    else if (e.key === '=' || e.key === '+') setLevel(level + 1);
+    const from = inlineRoot ? Math.round(goal) : level;
+    if (e.key === '-' || e.key === '_') setLevel(from - 1);
+    else if (e.key === '=' || e.key === '+') setLevel(from + 1);
     else if (/^[1-5]$/.test(e.key)) setLevel(BAR[+e.key - 1]);
     else if (e.key === 'l' && AVAIL.length > 1) setLang(AVAIL[(AVAIL.indexOf(lang) + 1) % AVAIL.length]);
     else if (e.key === 'Escape' && !langMenu.hidden) closeLangMenu();
@@ -3489,6 +3705,7 @@ math { font-size: 1.05em; }
 
   let relayoutTimer = null;
   function relayout() {
+    if (inlineRoot) return;   // the site's reader has no margin notes
     clearTimeout(relayoutTimer);
     relayoutTimer = setTimeout(() => { const t0 = performance.now(); layoutSides(); perf('sides', t0); }, 30);
   }
@@ -3496,6 +3713,21 @@ math { font-size: 1.05em; }
 
   // ── start ────────────────────────────────────────────────────────────
   build();
+  if (inlineRoot) {
+    // Font swaps, late figure dimensions and reflow invalidate all levels.
+    let width = innerWidth, column = docEl.clientWidth;
+    const resized = () => {
+      if (width === innerWidth && column === docEl.clientWidth) return;
+      width = innerWidth;
+      column = docEl.clientWidth;
+      resetInlineSizes();
+    };
+    new ResizeObserver(resized).observe(docEl);
+    addEventListener('resize', resized);
+    document.fonts?.addEventListener('loadingdone', resetInlineSizes);
+    docEl.addEventListener('load', resetInlineSizes, true);
+    docEl.addEventListener('error', resetInlineSizes, true);
+  }
   for (const [c, hd, st] of headEls) secs.set(c.id, { c, sec: hd.parentNode, hd, st });
   IDS = [...order.keys()];
   {   // a heading's place in reading order: the first unit after it
