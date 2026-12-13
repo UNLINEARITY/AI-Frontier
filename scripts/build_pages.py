@@ -500,6 +500,7 @@ def build(output):
             'nav_labs': '厂商' if chinese else 'Publishers',
             'nav_models': '模型' if chinese else 'Models',
             'nav_label': '主导航' if chinese else 'Main navigation',
+            'nav_explore_href': 'index.html#explore', 'nav_explore': '技术探索' if chinese else 'Explore',
             'nav_publishers_href': '#publishers', 'nav_timeline_href': '#timeline', 'nav_reports_href': 'reports.html',
             'nav_home': '首页' if chinese else 'Home', 'skip_href': '#publishers',
             'report_return_hint': '在顶部继续向上滑，返回刚才的首页位置。' if chinese else 'Scroll up past the top to return to where you left the home page.',
@@ -539,7 +540,9 @@ def build(output):
         }
         values['hero_curves'] = hero_curves()
         values['hero_heading'] = hero_heading(html.unescape(values['tagline']), chinese)
-        page = template
+        page = template.replace('{{nav_explore_href}}', '#explore').replace(
+            '</head>', '<link rel="stylesheet" href="{{prefix}}explore.css">'
+            '<script type="module" src="{{prefix}}explore.mjs"></script></head>')
         for key, value in values.items():
             page = page.replace('{{' + key + '}}', value)
         target = output / ('cn/index.html' if chinese else 'index.html')
@@ -580,6 +583,17 @@ def build(output):
         for key, value in report_values.items():
             report_page = report_page.replace('{{' + key + '}}', value)
         (output / ('cn/reports.html' if chinese else 'reports.html')).write_text(report_page, encoding='utf-8')
+        # Keep bookmarked term queries working after moving Explore to the homepage.
+        legacy = ('<!doctype html><html lang="' + values['lang'] + '"><meta charset="utf-8">'
+                  '<title>' + values['nav_explore'] + '</title>'
+                  '<script>location.replace("index.html"+location.search+"#explore")</script>'
+                  '<a href="index.html#explore">' + values['nav_explore'] + '</a></html>')
+        (target.parent / 'explore.html').write_text(legacy, encoding='utf-8')
+    (output / 'terms').mkdir(exist_ok=True)
+    for name in ('wordcloud.json', 'documents.json', 'term-details.json'):
+        shutil.copyfile(ROOT / 'terms' / name, output / 'terms' / name)
+    for name in ('explore.css', 'explore.mjs', 'terms.mjs'):
+        shutil.copyfile(ROOT / 'site' / name, output / name)
     for name in ('style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js', 'reader.js', 'timeline-layout.js', 'timeline.js'):
         shutil.copyfile(ROOT / 'site' / name, output / name)
     (output / 'assets').mkdir(exist_ok=True)

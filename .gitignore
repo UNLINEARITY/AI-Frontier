@@ -12,3 +12,12 @@ node_modules/
 .taste-skill/
 /ocr
 /arxiv-sources/
+/temp
+
+# Private maintenance notes and local agent entry points
+/docs/
+/AGENTS.md
+/agent.md
+/.agents/skills/*/SKILL.md
+/.agents/skills/*/agents/
+/terms/README.md

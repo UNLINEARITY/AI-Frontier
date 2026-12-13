@@ -1,0 +1,1343 @@
+{
+  "schema_version": 1,
+  "description": "Evidence-backed official publication dates supplementing catalog.csv / sources.json for undated reports and official web model cards. Never substitutes scrape/retrieval dates or future dates; items without verifiable official dates remain unknown.",
+  "reviewed_at": "2026-12-13",
+  "dates": {
+    "agibot:go-3-preview": {
+      "published_date": "2026-10-29",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.agibot.com/news/newsroom/post-133",
+      "evidence_quote": "Official newsroom post for GO-3 Preview is dated October 29, 2026; local HTML time tag matches 2026-10-29."
+    },
+    "amazon:amazon-nova-2-overview": {
+      "published_date": "2025-12-02",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/",
+      "evidence_quote": "What's New, posted Dec 2, 2025: 'Today AWS announces Amazon Nova 2' including Nova 2 Lite and Nova 2 Pro (Preview). The Nova overview page itself has no printed publication date."
+    },
+    "amazon:amazon-nova-premier-model-card": {
+      "published_date": "2025-04-30",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://aws.amazon.com/blogs/aws/amazon-nova-premier-our-most-capable-model-for-complex-tasks-and-teacher-for-model-distillation/",
+      "evidence_quote": "AWS News Blog byline '30 APR 2025' announces general availability of Amazon Nova Premier; Amazon Science hosts 'Amazon Nova Premier: Technical report and model card' (2025). The Bedrock HTML card's 'Model launch date: Oct 31, 2025' and 'EOL September 14, 2026' are lifecycle fields, not first publication; 'Oct 2024' matches a knowledge-cutoff citation, not this card's date."
+    },
+    "amazon:nova-2-5-sonic": {
+      "published_date": "2026-10-05",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
+      "evidence_quote": "Service card: 'This Service Card applies to the release of Amazon Nova 2.5 Sonic that is current as of October 5, 2026.' What's New is posted Oct 5, 2026, the same day."
+    },
+    "amazon:nova-act-service-card": {
+      "published_date": "2025-12-02",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf",
+      "evidence_quote": "AWS AI Service Card PDF states it applies to Amazon Nova Act as of December 2, 2025, matching the Nova Act general-availability announcement that day."
+    },
+    "bytedance:seed-oss-model-card": {
+      "published_date": "2025-08-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://github.com/ByteDance-Seed/seed-oss/blob/master/MODEL_CARD.md",
+      "evidence_quote": "MODEL_CARD.md: 'Release Date: Aug 20, 2025.' README news line: '[2025/08/20] We release Seed-OSS-36B-Base ... and Seed-OSS-36B-Instruct.'"
+    },
+    "bytedance:seed2-0-model-card": {
+      "published_date": "2026-02-14",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://seed.bytedance.com/en/seed_model_portfolio",
+      "evidence_quote": "Seed model portfolio lists 'Seed2.0 Feb 14, 2026 Model card.' Launch blog is dated 'Feb 14, 2026 # Seed 2.0 Official Launch.' PDF 'Feb 16, 2026' is an LMSYS ranking as-of date, not the card publication date; arXiv submission 2026-06-30 is later."
+    },
+    "bytedance:seed2-1-model-card": {
+      "published_date": "2026-06-23",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity",
+      "evidence_quote": "Official blog is dated Jun 23, 2026: 'Seed2.1 Officially Released.' Portfolio lists 'Seed2.1 Jun 23, 2026 Model card.' The PDF pages 1-2 have no printed publication date."
+    },
+    "bytedance:seedance-2-5": {
+      "published_date": "2026-07-31",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+      "evidence_quote": "Official Seed announcement page is dated July 31, 2026 and introduces Seedance 2.5 as launching that day. The product page seedance2_5 itself has no printed date."
+    },
+    "bytedance:seedrealtime": {
+      "published_date": "2026-08-05",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction",
+      "evidence_quote": "Official blog post is dated August 5, 2026; local printed date sample matches 2026-08-05."
+    },
+    "bytedance:seedream-5-0-pro": {
+      "published_date": "2026-07-08",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+      "evidence_quote": "Official Seed blog dated July 8, 2026 introduces Seedream 5.0 Pro. The product page seedream5_0_pro itself has no printed date."
+    },
+    "cohere:cohere-transcribe-arabic-model-card": {
+      "published_date": "2026-07-07",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.cohere.com/v1/changelog/transcribe-arabic",
+      "evidence_quote": "Cohere changelog announces Cohere Transcribe Arabic on July 7, 2026; Hugging Face time tag on the model card is 2026-07-07."
+    },
+    "cohere:cohere-transcribe-model-card": {
+      "published_date": "2026-03-26",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://cohere.com/blog/transcribe",
+      "evidence_quote": "Cohere blog and Hugging Face release post date Cohere Transcribe (cohere-transcribe-03-2026) to March 26, 2026. Local time tag 2026-06-04 is a later update, not first publication."
+    },
+    "cohere:command-a-plus-model-card": {
+      "published_date": "2026-05-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.cohere.com/v2/changelog/command-a-plus-05-2026",
+      "evidence_quote": "Cohere changelog dated May 20, 2026 announces Command A+; Hugging Face model-card time tag is 2026-05-20."
+    },
+    "cohere:embed-5-model-card": {
+      "published_date": "2026-09-30",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://cohere.com/blog/embed-5",
+      "evidence_quote": "Official blog 'Embed 5: Frontier Embedding Models for Enterprise' is dated September 30, 2026; local HTML meta date matches 2026-09-30."
+    },
+    "cohere:north-micro-vision-instruct-model-card": {
+      "published_date": "2026-08-12",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/blog/CohereLabs/meet-north-micro-vision-instruct",
+      "evidence_quote": "Cohere Labs Hugging Face post: 'Published August 12, 2026' and 'Today we are releasing North-Micro-Vision-Instruct.' Local model-card time tag is 2026-08-12."
+    },
+    "cohere:north-mini-code-1-0-model-card": {
+      "published_date": "2026-06-09",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.cohere.com/changelog/north-mini-code-1-0",
+      "evidence_quote": "Cohere release notes dated June 9, 2026: 'Announcing Cohere's North Mini Code.' Local time tag 2026-06-18 is a later repository update, not first publication."
+    },
+    "cohere:parse-5-model-card": {
+      "published_date": "2026-08-27",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://docs.cohere.com/v1/changelog/parse",
+      "evidence_quote": "Cohere changelog dated August 27, 2026 says 'Today we are releasing Cohere Parse' (parse-v5.0). The docs.cohere.com/docs/parse page itself has no printed publication date."
+    },
+    "cohere:rerank-4-model-card": {
+      "published_date": "2025-12-11",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://docs.cohere.com/changelog/rerank-v4.0",
+      "evidence_quote": "Changelog: \"December 11, 2025 … Cohere's Rerank v4.0 Model is Here!\" Blog cohere.com/blog/rerank-4 is also dated Dec 11, 2025. The docs.rerank page itself has no printed Rerank 4 date (its MDX createdAt is 2024-02-29 for the older rerank docs)."
+    },
+    "cohere:rerank-5": {
+      "published_date": "2026-10-21",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://cohere.com/blog/rerank-5",
+      "evidence_quote": "Blog prints \"Oct 21, 2026 # Introducing Rerank 5\". Official changelog docs.cohere.com/changelog/rerank-v5 announces the same Rerank 5 release that day."
+    },
+    "deepseek:deepseek-v2-5": {
+      "published_date": "2024-09-05",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.deepseek.com/en/news/deepseek-v2-5/",
+      "evidence_quote": "Official news page dates the DeepSeek-V2.5 announcement to September 5, 2024; registered URL slug is news0905. Local snapshot prints \"Sep 2024\"; the other sample \"Jan 2024\" is not the post date."
+    },
+    "deepseek:deepseek-v3-2-exp-technical-report": {
+      "published_date": "2025-09-29",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.deepseek.com/en/news/v3-2-exp/",
+      "evidence_quote": "Official news: \"News September 29, 2025 # Introducing DeepSeek-V3.2-Exp\". GitHub repo deepseek-ai/DeepSeek-V3.2-Exp created 2025-09-29T03:25:13Z. PDF pages 1-2 had no printed publication date."
+    },
+    "figure:helix-2-5": {
+      "published_date": "2026-09-17",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+      "evidence_quote": "Post heading prints \"September 17, 2026\". Local HTML time tag is 2026-09-17."
+    },
+    "generalist:gen-1-5": {
+      "published_date": "2026-08-19",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://generalistai.com/blog/gen-1.5",
+      "evidence_quote": "Local snapshot prints \"August 19, 2026\" on GEN-1.5: Embodied Foundation Models are One-Shot Learners; search of the official blog confirms that publication date."
+    },
+    "generalist:gen-1-6": {
+      "published_date": "2026-12-08",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://generalistai.com/blog/gen-1.6",
+      "evidence_quote": "Local HTML time tag is 2026-12-08. Official blog GEN-1.6 / Accelerating Pretraining is dated December 8, 2026."
+    },
+    "google:codegemma-model-card": {
+      "published_date": "2024-04-09",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/gemma-family-expands-with-models-tailored-for-developers-and-researchers/",
+      "evidence_quote": "Google Developers Blog: \"APRIL 9, 2024\" CodeGemma announcement. HF release post \"Published April 9, 2024\". DeepMind model-card index \"Updated 25 February 2025\" is a later revision, not first publication. Card page itself has no printed date."
+    },
+    "google:diffusiongemma-model-card": {
+      "published_date": "2026-06-10",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/",
+      "evidence_quote": "Launch post: \"Jun 10, 2026 … Today, we’re introducing DiffusionGemma\". DeepMind model-card index: \"DiffusionGemma | Updated 10 June 2026\", matching the launch rather than a later edit."
+    },
+    "google:embeddinggemma-2": {
+      "published_date": "2026-10-06",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://gemma.ai/models/releases/",
+      "evidence_quote": "Gemma release log: \"October 6, 2026 - Release of EmbeddingGemma 2\". DeepMind model-card index: \"EmbeddingGemma 2 | Updated 6 October 2026\"."
+    },
+    "google:embeddinggemma-model-card": {
+      "published_date": "2025-09-04",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://gemma.ai/models/releases/",
+      "evidence_quote": "Gemma release log and Introducing EmbeddingGemma date the first release to September 4, 2025. DeepMind index \"Updated 25 September 2025\" is a later revision, not first publication."
+    },
+    "google:functiongemma-model-card": {
+      "published_date": "2025-12-18",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://blog.google/innovation-and-ai/technology/developers-tools/functiongemma/",
+      "evidence_quote": "Blog: \"Dec 18, 2025 We’re releasing a specialized version of our Gemma 3 270M model\". Gemma releases log: \"December 18, 2025 - Release of FunctionGemma in 270M parameter size\". DeepMind \"Updated 14 January 2026\" is later."
+    },
+    "google:gemini-2-0-flash-lite-model-card": {
+      "published_date": "2025-04-10",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf",
+      "evidence_quote": "PDF header: \"Model card published April 10, 2025\". Matches local printed date. DeepMind index \"Updated 10 April 2025\" is the same day, not a later revision."
+    },
+    "google:gemini-2-0-flash-model-card": {
+      "published_date": "2025-04-15",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Model-Card.pdf",
+      "evidence_quote": "PDF header: \"Model card published April 15, 2025\". Matches local printed date."
+    },
+    "google:gemini-2-5-computer-use-model-card": {
+      "published_date": "2025-10-07",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf",
+      "evidence_quote": "PDF: \"Model card published/updated OCT 07, 2025\" and \"Published: October 7, 2025\". Launch post is also dated Oct 07, 2025. Matches local clues."
+    },
+    "google:gemini-2-5-deep-think-model-card": {
+      "published_date": "2025-08-01",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf",
+      "evidence_quote": "PDF cover: \"Model card published/updated AUG 01, 2025\". Rollout post \"Try Deep Think in the Gemini app\" is dated Aug 01, 2025, so this stamp is the card's publication, not a later revision. Matches local clues."
+    },
+    "google:gemini-2-5-flash-lite-model-card": {
+      "published_date": "2025-09-26",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf",
+      "evidence_quote": "PDF: \"Model card published/updated SEP 26, 2025\" and \"Published: September 26, 2025\". September 25, 2025 in local clues is the preview announcement, not the card date."
+    },
+    "google:gemini-3-1-flash-audio-flash-live-tts-model-card": {
+      "published_date": "2026-03-26",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "medium",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-audio/",
+      "evidence_quote": "Card text prints \"Published: March 2026, Updated: April 2026\" (local clues match both months). DeepMind's model-card page is dated March 26, 2026. April 2026 is the update, not first publication. Day precision rests on the page date, not a day printed in the card text."
+    },
+    "google:gemini-3-1-flash-image-model-card": {
+      "published_date": "2026-02-26",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-image/",
+      "evidence_quote": "Official card page: \"Published 26 February 2026\" and \"Published: February 2026\"; index lists Updated 26 February 2026. Matches local PDF month and the 26 Feb 2026 Nano Banana 2 post."
+    },
+    "google:gemini-3-1-flash-lite-image-model-card": {
+      "published_date": "2026-06-30",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite-image/",
+      "evidence_quote": "Official card page: \"Published 30 June 2026\"; index Updated 30 June 2026; PDF prints June 2026. Cloud model-availability date 23 June 2026 is not the card date."
+    },
+    "google:gemini-3-1-flash-lite-model-card": {
+      "published_date": "2026-03-03",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/",
+      "evidence_quote": "Official card page: \"Published 3 March 2026\" and \"Published: March 2026\"; index updated 3 March 2026; blog dated Mar 03, 2026. Local PDF \"May 2026\" is a later \"Updated\" line, not first publication."
+    },
+    "google:gemini-3-1-pro-model-card": {
+      "published_date": "2026-02-19",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+      "evidence_quote": "Official card page: \"Published 19 February 2026\" and \"Published: February 2026\"; index Updated 19 February 2026; matches the 19 Feb 2026 Gemini 3.1 Pro announcement."
+    },
+    "google:gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card": {
+      "published_date": "2026-08-26",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-5-audio/",
+      "evidence_quote": "Official card page: \"Published 26 August 2026\" and \"Published: August 2026\"; index Updated 26 August 2026; Gemini 3.5 Transcribe post dated Aug 26, 2026."
+    },
+    "google:gemini-3-5-flash-lite-model-card": {
+      "published_date": "2026-07-21",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+      "evidence_quote": "Official card page marked \"Published 21 July 2026\"; PDF \"Published: July 2026\"; index updated 21 July 2026."
+    },
+    "google:gemini-3-5-flash-model-card": {
+      "published_date": "2026-05-19",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-5-flash/",
+      "evidence_quote": "Official card page marked \"Published 19 May 2026\"; index updated 19 May 2026; local PDF prints May 2026."
+    },
+    "google:gemini-3-6-flash-model-card": {
+      "published_date": "2026-07-21",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+      "evidence_quote": "Official card page: \"Published 21 July 2026\" and \"Published: July 2026\"; index Updated 21 July 2026."
+    },
+    "google:gemini-3-7-flash-model-card": {
+      "published_date": "2026-08-13",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+      "evidence_quote": "Official card page: \"Published 13 August 2026\" and \"Published: August 2026\"; index Updated 13 August 2026."
+    },
+    "google:gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card": {
+      "published_date": "2026-09-15",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
+      "evidence_quote": "Official card page: \"Published 15 September 2026\"; PDF \"Published: September 2026\". Index \"Updated 24 September 2026\" is a later update, not first publication."
+    },
+    "google:gemini-3-8-flash-model-card": {
+      "published_date": "2026-09-02",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+      "evidence_quote": "Official card page: \"Published 2 September 2026\" and \"Published: September, 2026\"; index Updated 2 September 2026. Local PDF date sample was empty."
+    },
+    "google:gemini-3-flash-model-card": {
+      "published_date": "2025-12-17",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/",
+      "evidence_quote": "DeepMind model-card index: \"Gemini 3 Flash | Updated 17 December 2025\". PDF prints December 2025. Introducing Gemini 3 Flash is dated 17 December 2025."
+    },
+    "google:gemini-3-pro-image-model-card": {
+      "published_date": "2025-11-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/",
+      "evidence_quote": "Index: \"Gemini 3 Pro Image | Updated 20 November 2025\". PDF prints model card published November 2025. Nano Banana Pro announcement is dated Nov 20, 2025."
+    },
+    "google:gemini-3-pro-model-card": {
+      "published_date": "2025-11-18",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://deepmind.google/models/model-cards/",
+      "evidence_quote": "Index: \"Gemini 3 Pro | Updated 18 November 2025\"; Gemini 3 announced 18 November 2025. Current PDF prints \"Model Release: November 2025\" and \"Last Updated: May 2026\" (revision, not first publication). No printed card day of 18 November was verified on the PDF."
+    },
+    "google:gemini-omni-flash-model-card": {
+      "published_date": "2026-05",
+      "date_precision": "month",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-omni-flash/",
+      "evidence_quote": "Card prints \"Initially Published: May 2026, Last Updated: August 2026\". Page header \"Published 27 August 2026\" and index Updated 27 August 2026 are the update, not first publication. No initial day is printed."
+    },
+    "google:gemini-robotics-1-5-technical-report": {
+      "published_date": "2025-09-25",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+      "evidence_quote": "DeepMind blog dated 25 September 2025 announces the report. Official PDF has no printed publication date (copyright 2025 only). arXiv:2510.03342 v1 was submitted 2 October 2025, so the PDF bytes may be a later revision."
+    },
+    "google:gemini-robotics-er-1-6-model-card": {
+      "published_date": "2026-04-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-robotics-er-1-6/",
+      "evidence_quote": "Official card page: \"Published 20 April 2026\" and \"Published: April 2026\"; index Updated 20 April 2026. The product blog is dated 14 April 2026 and is not the card date."
+    },
+    "google:gemini-robotics-er-2-model-card": {
+      "published_date": "2026-07-30",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-robotics-er-2/",
+      "evidence_quote": "Official card page: \"Published 30 July 2026\" and \"Published: July 2026\"; index Updated 30 July 2026; launch post dated Jul 30, 2026."
+    },
+    "google:gemini-robotics-on-device-2-model-card": {
+      "published_date": "2026-07-30",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "medium",
+      "evidence_url": "https://deepmind.google/models/model-cards/gemini-robotics-on-device-2/",
+      "evidence_quote": "Official model-card page header: \"Published 30 July 2026\"; page body also says \"Published: July 2026\". The local PDF instead prints \"Updated: July 12, 2026\", so the day is taken from the official page, not the PDF update stamp."
+    },
+    "google:gemini-robotics-on-device-model-card": {
+      "published_date": "2025-06-30",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "medium",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Robotics-On-Device-Model-Card.pdf",
+      "evidence_quote": "PDF page 1 prints \"Model card updated 06/30/2025\" (matches local clue). No separate earlier card publication date was found; the June 24, 2025 DeepMind post is the model announcement, not this card's printed date."
+    },
+    "google:gemma-1-model-card": {
+      "published_date": "2024-02-21",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/",
+      "evidence_quote": "Launch post prints \"Feb 21, 2024\". Gemma release log: initial Gemma 2B/7B on February 21, 2024. Model-card HTML has no separate printed date."
+    },
+    "google:gemma-3-model-card": {
+      "published_date": "2025-03-12",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+      "evidence_quote": "Public introduction post prints \"Mar 12, 2025\". Gemma release log instead says \"March 10, 2025 - Release of Gemma 3\". Card page has no printed date; March 12 is the public post date, not a resolved card timestamp. DeepMind index \"Updated August 14, 2025\" is the 270M revision."
+    },
+    "google:gemma-3n-model-card": {
+      "published_date": "2025-06-26",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/",
+      "evidence_quote": "Developer guide dated June 26, 2025 announces the full release of Gemma 3n. Gemma release log: \"June 26, 2025 - Release of Gemma 3n in E2B and E4B sizes\". May 20, 2025 was the earlier preview, not this card's full release."
+    },
+    "google:gemma-4-model-card": {
+      "published_date": "2026-04-02",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+      "evidence_quote": "Launch post prints \"Apr 02, 2026\" (\"Today, we are introducing Gemma 4\"). DeepMind model-card index: \"Gemma 4 | Updated 2 April 2026\". Gemma release log says \"March 31, 2026 - Release of Gemma 4\". Card HTML has no printed date; April 2 is the public card/post date, not a resolved first-byte timestamp."
+    },
+    "google:genie-3": {
+      "published_date": "2025-08-05",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+      "evidence_quote": "DeepMind blog \"Genie 3: A new frontier for world models\" published August 5, 2025. Local HTML meta date is 2025-08-05."
+    },
+    "google:imagen-4-model-card": {
+      "published_date": "2025-05-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Imagen-4-Model-Card.pdf",
+      "evidence_quote": "Local PDF prints \"May 20, 2025\". DeepMind model-card index lists Imagen 4 as \"Updated 20 May 2025\", the same day as the Vertex AI announcement of Imagen 4."
+    },
+    "google:lyria-3-5-model-card": {
+      "published_date": "2026-07-29",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/lyria-3-5/",
+      "evidence_quote": "Official page: \"Published 29 July 2026\" and \"Updated: July 2026\". Index: \"Lyria 3.5 | Updated 29 July 2026\". Local PDF only prints \"July 2026\"."
+    },
+    "google:lyria-3-model-card": {
+      "published_date": "2026-02-18",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/lyria-3/",
+      "evidence_quote": "Official page: \"Published: 18 February 2026\" and \"Updated: March 2026\". Local PDF \"Model card updated March 2026\" is the later revision, not first publication."
+    },
+    "google:magenta-realtime-3-model-card": {
+      "published_date": "2026-12-08",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://magenta.tensorflow.org/magenta-realtime-3",
+      "evidence_quote": "Magenta launch post is dated December 8, 2026. HF google/magenta-realtime-3 commits are labeled Dec 7 (initial commit and model-card update the same day). Local time tags 2025-08-06 and 2025-08-07 are cited papers (Live Music Models / SpectroStream), not the card date."
+    },
+    "google:medgemma-1-5-model-card": {
+      "published_date": "2026-01-13",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/",
+      "evidence_quote": "Research blog dated January 13, 2026: \"We are updating our open MedGemma model\" (MedGemma 1.5). Gemma release notes and the HF card list the 4B multimodal model as created/released Jan 13, 2026. The developers model-card page had no date in local_clues."
+    },
+    "google:medgemma-model-card": {
+      "published_date": "2025-05-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1",
+      "evidence_quote": "MedGemma 1 model card records May 20, 2025 as the initial release of the 4B multimodal and 27B text-only models (HF mirror: \"May 20, 2025: Initial Release\"). July 9, 2025 is a later 27B multimodal/bug-fix note on the same card, not first publication."
+    },
+    "google:paligemma-1-model-card": {
+      "published_date": "2024-05-14",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/en/gemma-family-and-toolkit-expansion-io-2024/",
+      "evidence_quote": "\"Introducing PaliGemma, Gemma 2, and an Upgraded Responsible AI Toolkit\" was published May 14, 2024. The ai.google.dev model-card page has no printed date in local_clues; the card was published with that release."
+    },
+    "google:paligemma-2-model-card": {
+      "published_date": "2024-12-05",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/en/introducing-paligemma-2-powerful-vision-language-models-simple-fine-tuning/",
+      "evidence_quote": "Official post header: \"Introducing PaliGemma 2: Powerful Vision-Language Models, Simple Fine-Tuning DEC. 5, 2024\". The model-card-2 page itself had no printed date in local_clues."
+    },
+    "google:recurrentgemma-model-card": {
+      "published_date": "2024-04-09",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/gemma-family-expands-with-models-tailored-for-developers-and-researchers/",
+      "evidence_quote": "\"Gemma Family Expands with Models Tailored for Developers and Researchers APRIL 9, 2024\" introduced RecurrentGemma. gemma.ai releases lists the initial RecurrentGemma release as April 9, 2024. The model-card page had no printed date in local_clues."
+    },
+    "google:recurrentgemma-moving-past-transformers-for-efficient-open-language-models": {
+      "published_date": "2024-04-09",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://developers.googleblog.com/gemma-family-expands-with-models-tailored-for-developers-and-researchers/",
+      "evidence_quote": "Google Developers Blog, \"Gemma Family Expands with Models Tailored for Developers and Researchers\", dated APRIL 9, 2024, announces RecurrentGemma with the technical report. Local PDF pages 1-2 had no extracted date. arXiv:2404.07839 was submitted April 11, 2024."
+    },
+    "google:shieldgemma-1-technical-report": {
+      "published_date": "2024-07-31",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://arxiv.org/abs/2407.21772",
+      "evidence_quote": "Local report prints \"31 Jul 2024\". arXiv:2407.21772 (ShieldGemma: Generative AI Content Moderation Based on Gemma) was submitted July 31, 2024. Gemma release history lists the initial ShieldGemma release on that date."
+    },
+    "google:shieldgemma-2-model-card": {
+      "published_date": "2025-03",
+      "date_precision": "month",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://gemma.ai/models/releases/",
+      "evidence_quote": "Day is disputed on official pages: gemma.ai releases says \"March 10, 2025 — Release of ShieldGemma 2\"; blog.google Gemma 3 (Mar 12, 2025) and developers.googleblog.com \"Safer and Multimodal\" (MARCH 12, 2025) announce the launch. The model-card page has no printed date."
+    },
+    "google:t5gemma-model-card": {
+      "published_date": "2025-07-09",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/en/t5gemma/",
+      "evidence_quote": "T5Gemma announcement and gemma.ai releases both date the release July 9, 2025. The HF README for google/t5gemma-2b-2b-ul2 has no publication-date field. Ignored html_time_tag 2025-04-08 (technical-report date, not this card)."
+    },
+    "google:translategemma-model-card": {
+      "published_date": "2026-01-15",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/",
+      "evidence_quote": "\"TranslateGemma: A new suite of open translation models Jan 15, 2026 Today, we're introducing TranslateGemma.\" gemma.ai releases: January 15, 2026. HF README has no date field; did not use time tags 2026-01-13 or 2026-07-21."
+    },
+    "google:txgemma-model-card": {
+      "published_date": "2025-03-25",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.googleblog.com/introducing-txgemma-open-models-improving-therapeutics-development/",
+      "evidence_quote": "\"Introducing TxGemma: Open models to improve therapeutics development\" published March 25, 2025. The model card separately lists \"Model created: 2025-03-18\", which is not the public publication date."
+    },
+    "google:veo-3-1-lite-model-card": {
+      "published_date": "2026-04-08",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://deepmind.google/models/model-cards/veo-3-1-lite/",
+      "evidence_quote": "Official page: \"Published 8 April 2026\" and \"Published: April 2026\". Index: \"Veo 3.1 Lite | Updated 8 April 2026\". A March 31, 2026 build post is the product announcement, not this card date."
+    },
+    "google:veo-3-1-model-card": {
+      "published_date": "2025-10-15",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://blog.google/innovation-and-ai/products/veo-updates-flow/",
+      "evidence_quote": "Official post \"Introducing Veo 3.1 and advanced capabilities in Flow\" published October 15, 2025. Matches local html_meta_dates 2025-10-15."
+    },
+    "google:veo-3-model-card": {
+      "published_date": "2025-05-23",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Veo-3-Model-Card.pdf",
+      "evidence_quote": "Official PDF distinguishes first publication May 23, 2025 from last updated January 13, 2026. Both dates appear in the local PDF sample; January 13, 2026 is the update, not first publication."
+    },
+    "meta:llama-2-model-card": {
+      "published_date": "2023-07-18",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama2/LICENSE",
+      "evidence_quote": "Llama 2 license: \"Llama 2 Version Release Date: July 18, 2023\". llama-models README launch date 7/18/2023. Meta blog \"Meta and Microsoft Introduce the Next Generation of Llama\" is the same day. The GitHub model card itself has no separate printed publication date."
+    },
+    "meta:llama-3-1-model-card": {
+      "published_date": "2024-07-23",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://ai.meta.com/blog/meta-llama-3-1/",
+      "evidence_quote": "Meta blog \"Introducing Llama 3.1\" is dated July 23, 2024. Hugging Face cards copied from the model card state \"Model Release Date: July 23, 2024\". README launch date 7/23/2024."
+    },
+    "meta:llama-3-2-model-card": {
+      "published_date": "2024-09-25",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/",
+      "evidence_quote": "Meta blog \"Llama 3.2: Revolutionizing edge AI and vision...\" is dated September 25, 2024. License: \"Llama 3.2 Version Release Date: September 25, 2024\". Hugging Face model-card text: \"Model Release Date: Sept 25, 2024\"."
+    },
+    "meta:llama-3-2-vision-model-card": {
+      "published_date": "2024-09-25",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md",
+      "evidence_quote": "MODEL_CARD_VISION.md prints \"Model Release Date: Sept 25, 2024\". Same-day Meta Llama 3.2 announcement covers the 11B and 90B vision models."
+    },
+    "meta:llama-3-3-model-card": {
+      "published_date": "2024-12-06",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md",
+      "evidence_quote": "GitHub Llama 3.3 model card: \"Model Release Date — 70B Instruct: December 6, 2024\". License: \"Llama 3.3 Version Release Date: December 6, 2024.\""
+    },
+    "meta:llama-3-model-card": {
+      "published_date": "2024-04-18",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md",
+      "evidence_quote": "Llama 3 MODEL_CARD.md lists Model Release Date April 18, 2024. Meta blog \"Introducing Meta Llama 3\" is dated April 18, 2024. README launch date 4/18/2024."
+    },
+    "meta:llama-4-model-card": {
+      "published_date": "2025-04-05",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "evidence_quote": "Meta blog \"The Llama 4 herd\" is dated April 5, 2025. Official model card prints \"Model Release Date: April 5, 2025.\""
+    },
+    "meta:muse-glimmer-30b-model-card": {
+      "published_date": "2026-08-10",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+      "evidence_quote": "Hugging Face card prints \"Model Release Date: August 2026\". Official announcement \"Introducing Muse Glimmer\" (research.meta.ai) and Hugging Face blog are dated August 10, 2026. Local time tag 2026-08-10 matches; 2025-04-17 and 2026-02-05 are not this release."
+    },
+    "meta:muse-image-video": {
+      "published_date": "2026-07-07",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+      "evidence_quote": "Official Meta AI post \"Introducing Muse Image and Muse Video\" is dated July 7, 2026. The separate about.fb.com Muse Image news post is also dated July 7, 2026."
+    },
+    "meta:muse-personal-ai-agent": {
+      "published_date": "2026-09-08",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
+      "evidence_quote": "Local snapshot of this page prints \"September 8, 2026\" (meta and time tags 2026-09-08). Search confirms the same slug, \"How We Built Safety Into Muse,\" published September 8, 2026."
+    },
+    "meta:muse-spark-1-1-evaluation-report": {
+      "published_date": "2026-07-09",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://research.meta.ai/blog/introducing-muse-spark-meta-model-api",
+      "evidence_quote": "Evaluation report prints \"Date: July 9, 2026\". Same-day official post: \"July 9, 2026 · 10 minute read. Today, we're excited to introduce Muse Spark 1.1.\""
+    },
+    "meta:muse-spark-1-2": {
+      "published_date": "2026-08-05",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
+      "evidence_quote": "Official post byline: \"August 5, 2026 · 4 minute read. Today, we're excited to announce Muse Code (beta) and Muse Spark 1.2.\""
+    },
+    "meta:muse-spark-1-3": {
+      "published_date": "2026-09-02",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+      "evidence_quote": "Official post byline: \"September 2, 2026 · 3 minute read. We're excited to release Muse Spark 1.3.\""
+    },
+    "meta:muse-voice-transcribe": {
+      "published_date": "2026-09-01",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://research.meta.ai/blog/introducing-muse-voice-transcribe",
+      "evidence_quote": "Official post byline: \"September 1, 2026 · 3 minute read. Today, we're excited to release Muse Voice Transcribe.\""
+    },
+    "meta:muse-wonder": {
+      "published_date": "2026-10-12",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://research.meta.ai/blog/muse-wonder",
+      "evidence_quote": "Official post byline: \"October 12, 2026 · 6 minute read. Today, we're excited to introduce the Muse Wonder series.\""
+    },
+    "microsoft:mai-code-1-1-flash-model-card": {
+      "published_date": "2026-08-11",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://blog.github.com/changelog/2026-08-11-mai-code-1-1-flash-available-in-github-copilot/",
+      "evidence_quote": "GitHub changelog: \"MAI-Code-1.1-Flash available in GitHub Copilot\" dated August 11, 2026. Card pages print \"August 11, 2026\"; official data summary says \"Last update: 11 August 2026\". Not confirmed as a separate \"Date:\" publication line (March–August 2026 on the card is the training window)."
+    },
+    "microsoft:mai-cyber-1-flash-model-card": {
+      "published_date": "2026-07-27",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://microsoft.ai/pdf/MAI-Cyber-1-Flash-Model-Card.pdf",
+      "evidence_quote": "Card pages print \"27 July 2026\". Official data summary: \"Last update: 27 July 2026\" and \"Model release date: 27 July 2026\". A later Microsoft news post, \"Introducing MAI Cyber 1 Flash inside MDASH,\" is dated Aug 13, 2026 and is not used as the card date."
+    },
+    "microsoft:mai-cyber-2-flash": {
+      "published_date": "2026-11-17",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/",
+      "evidence_quote": "Official news byline: \"MAI Cyber 2 Flash: Leading security. Lower cost. Nov 17, 2026.\" The 2026-10-27 time tag on the snapshot is a different post (MAI Cyber 1.1 Flash)."
+    },
+    "microsoft:mai-image-2-6-model-card": {
+      "published_date": "2026-09-04",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://microsoft.ai/pdf/MAI-Image-2.6-Model-Card.pdf",
+      "evidence_quote": "PDF header: \"MAI-Image-2.6 / MAI-Image-2.6-Flash Model Card. Date: 4 September 2026.\" Other printed dates (Aug 14, 2026; July 22, 2026; April 17, 2026) are model-release or evaluation dates, not the card date. Foundry post is also Sep 04, 2026."
+    },
+    "microsoft:mai-realtime-1": {
+      "published_date": "2026-11-17",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://microsoft.ai/news/introducing-mai-realtime-1/",
+      "evidence_quote": "Official announcement byline: \"MAI Realtime 1: Leading voice AI at $0.01 per audio minute. Nov 17, 2026.\" Model page HTML meta date is also 2026-11-17; no separate printed byline was confirmed on the model page body."
+    },
+    "microsoft:mai-transcribe-2-model-card": {
+      "published_date": "2026-09-03",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://microsoft.ai/pdf/MAI-Transcribe-2-Model-Card.pdf",
+      "evidence_quote": "PDF header: \"MAI-Transcribe-2 Model Card. Date: September 3, 2026.\" Foundry catalog version is also 2026-09-03."
+    },
+    "microsoft:mai-transcribe-2-streaming-model-card": {
+      "published_date": "2026-10-01",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://microsoft.ai/news/our-first-streaming-transcription-model/",
+      "evidence_quote": "Card prints \"Last updated: October 1st, 2026\", not a first-publication line. Same-day official post: \"Our first streaming transcription model. Oct 1, 2026\" and \"today's launch\" of MAI Transcribe 2 Streaming."
+    },
+    "microsoft:mai-voice-2-1-flash-model-card": {
+      "published_date": "2026-10-01",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://microsoft.ai/pdf/MAI-Voice-2.1-Flash-Model-Card-Memo.pdf",
+      "evidence_quote": "PDF prints \"Last updated: October 1, 2026\". The Oct 1, 2026 Microsoft post says \"we're also announcing two new voice models\" (MAI Voice 2.1 and MAI Voice 2.1 Flash) on that day."
+    },
+    "microsoft:mai-voice-2-1-model-card": {
+      "published_date": "2026-10-01",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://microsoft.ai/pdf/MAI-Voice-2.1-Model-Card-Memo.pdf",
+      "evidence_quote": "PDF prints \"Last updated: October 1, 2026\". Announced the same day in the Oct 1, 2026 Microsoft post. Foundry \"Version: 2026-09-19\" is a version label and was not used."
+    },
+    "microsoft:mai-voice-2-flash": {
+      "published_date": "2026-07-23",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://microsoft.ai/news/introducing-mai-image-2-5-pro-and-mai-voice-2-flash/",
+      "evidence_quote": "Official post byline: \"Introducing MAI-Image-2.5-Pro and MAI-Voice-2-Flash. July 23, 2026.\" Matches snapshot meta date 2026-07-23."
+    },
+    "microsoft:mai-voice-2-model-card": {
+      "published_date": "2026-06-02",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://microsoft.ai/pdf/MAI-Voice-2-Model-Card.PDF",
+      "evidence_quote": "Local PDF pages 1-2 print \"June 2, 2026\"; Microsoft's MAI-Voice-2 announcement is the same day (microsoft.ai/news/mai-voice-2/)."
+    },
+    "microsoft:rho-alpha": {
+      "published_date": "2026-01-21",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.microsoft.com/en-us/research/story/advancing-ai-for-the-physical-world/",
+      "evidence_quote": "Official research story byline: \"Advancing AI for the Physical World. January 21, 2026.\" The page introduces Rho-alpha. Matches snapshot meta date 2026-01-21."
+    },
+    "minimax:minimax-h3-model-card": {
+      "published_date": "2026-08-03",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.minimax.io/news/minimax-h3-open-source",
+      "evidence_quote": "Official open-source news and HF commit summaries date the MiniMax-H3 weights/card to August 3, 2026. The July 31, 2026 research post is the earlier product announcement, not this HF card. Local time tag 2026-08-09 is a later update."
+    },
+    "minimax:minimax-m2-1-model-card": {
+      "published_date": "2025-12-23",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.minimax.io/news/minimax-m21",
+      "evidence_quote": "Official news page is dated \"2025.12.23\" and announces the MiniMax-M2.1 open-source handoff. GitHub repo creation timestamp is 2025-12-22T09:11:13Z, which is not the printed release date."
+    },
+    "minimax:minimax-m3-model-card": {
+      "published_date": "2026-06",
+      "date_precision": "month",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.minimax.io/blog/minimax-m3",
+      "evidence_quote": "MiniMax announced M3 on June 1, 2026. The HF card itself has no printed date; local time tags are 2026-06-11 and 2026-08-15, and commit summaries say README initial commit June 12, 2026. Day is not unique, so only the month is recorded."
+    },
+    "minimax:minimax-music-3-model-card": {
+      "published_date": "2026-08-13",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model",
+      "evidence_quote": "MiniMax research index/blog dates the Music 3.0 open-weights release to 2026-08-13. Unverified HF API summaries also claim repo createdAt 2026-08-07; that timestamp was not fetched, so confidence stays medium."
+    },
+    "minimax:minimax-speech-2-8": {
+      "published_date": "2026-01-23",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.minimax.io/news/minimax-speech-28",
+      "evidence_quote": "Local HTML meta date 2026-01-23 matches the official Speech 2.8 news page, which searches date to January 23, 2026."
+    },
+    "mistral:codestral-embed-model-card": {
+      "published_date": "2025-05-28",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://mistral.ai/news/codestral-embed",
+      "evidence_quote": "Local HTML meta date 2025-05-28 matches Mistral's Codestral Embed news post, dated May 28, 2025."
+    },
+    "mistral:devstral-2-model-card": {
+      "published_date": "2025-12-09",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://mistral.ai/news/devstral-2-vibe-cli/",
+      "evidence_quote": "Blog: \"December 9, 2025 By Mistral Today, we're releasing Devstral 2\". Legal lifecycle also lists Devstral 2 release date December 9, 2025. HF time tag 2026-10-14 is a later update."
+    },
+    "mistral:leanstral-1-5-model-card": {
+      "published_date": "2026-07-02",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://mistral.ai/news/leanstral-1-5/",
+      "evidence_quote": "Blog is dated \"July 2, 2026\" and says Leanstral 1.5 is open-sourced on Hugging Face. Legal lifecycle release date is July 2, 2026. A labs release-notes URL is dated 2026-06-30 and is not used as the public card date."
+    },
+    "mistral:mistral-large-3-model-card": {
+      "published_date": "2025-12-02",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://mistral.ai/news/mistral-3/",
+      "evidence_quote": "\"December 2, 2025 By Mistral Today, we announce Mistral 3\" including Mistral Large 3. Docs list Released 2025-12-02. HF time tag 2026-10-09 is a later update."
+    },
+    "mistral:mistral-large-4": {
+      "published_date": "2026-10-06",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://mistral.ai/news/mistral-large-4/",
+      "evidence_quote": "Page prints \"October 6, 2026 By Mistral\" and \"Today, we're launching a public preview of Mistral Large 4.\" Local meta date is 2026-10-06. The October 29, 2026 production release is a later lifecycle event, not this preview page."
+    },
+    "mistral:mistral-medium-3-5-model-card": {
+      "published_date": "2026-04-28",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://docs.mistral.ai/resources/release-notes/2026-04-28-mistral-medium-3-5-release",
+      "evidence_quote": "Release notes index: \"April 28, 2026 Models Mistral Medium 3.5 released\" (open weights). Legal lifecycle lists April 29, 2026, so the day is medium confidence. HF time tag 2026-10-09 is a later update."
+    },
+    "mistral:mistral-ocr-4-1-model-card": {
+      "published_date": "2026-07-16",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://docs.mistral.ai/resources/release-notes/2026-07-16-ocr-4-1-release",
+      "evidence_quote": "Official release-notes URL is titled \"Mistral OCR 4.1 released\" and is dated 2026-07-16. The docs model page itself has no printed date in local clues. A later note says OCR 4.1 became generally available on August 31, 2026."
+    },
+    "mistral:mistral-small-4-model-card": {
+      "published_date": "2026-03-16",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://mistral.ai/news/mistral-small-4/",
+      "evidence_quote": "\"March 16, 2026 By Mistral Today, we are announcing Mistral Small 4.\" Legal lifecycle release date is March 16, 2026. HF time tag 2026-10-14 is a later update."
+    },
+    "moonshot:kimi-k2-8-preview": {
+      "published_date": "2026-09-11",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "evidence_quote": "Kimi Code what's-new is repeatedly cited as dating the K2.8 Preview rollout to September 11, 2026. The dated heading was not extracted as a raw page passage in this pass, so confidence is medium."
+    },
+    "moonshot:kimi-k3-1-pro": {
+      "published_date": "2026-10-24",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.kimi.com/news/kimi-k3-1-pro",
+      "evidence_quote": "Official Chinese news page prints \"2026-10-24\" above the Kimi K3.1 Pro launch. Kimi research index lists \"Kimi K3.1 Pro 2026-10-24\". Kimi Code what's-new separately says the Code rollout was October 23, 2026."
+    },
+    "moonshot:kimi-k3-technical-report": {
+      "published_date": "2026-07-27",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://arxiv.org/abs/2607.24653",
+      "evidence_quote": "arXiv abs page snippet: \"Submitted 2026-07-27\". GitHub MoonshotAI/Kimi-K3 was created 2026-07-27T16:02:11Z. PDF pages 1-2 print \"July 23, 2026\", which matches in-document evaluation/leaderboard dating, not the posting date."
+    },
+    "nvidia:alpamayo-2-edge-model-card": {
+      "published_date": "2026-12-03",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+      "evidence_quote": "NVIDIA technical blog is dated \"Dec 03, 2026\" and introduces Alpamayo 2 Edge for robotics. A Dec 1, 2026 newsroom post also names the robotics use case. HF time tag 2026-12-10 is a later update, so the day is medium confidence."
+    },
+    "nvidia:cosmos-reason1-7b-model-card": {
+      "published_date": "2025-05-17",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/Cosmos-Reason1-7B",
+      "evidence_quote": "Model card Release Date field: Github 05/17/2025 and Huggingface initial release 05/17/2025; later card updates 06/10/2025 and 08/01/2025 are not the first publication."
+    },
+    "nvidia:cosmos-reason2-model-card": {
+      "published_date": "2025-12-19",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://github.com/nvidia-cosmos/cosmos-reason2/blob/main/README.md",
+      "evidence_quote": "README News: \"[December 19, 2025] We have released the Cosmos-Reason2 models and code\"; GitHub release v1.0.0 is the same day."
+    },
+    "nvidia:gr00t-n1-7": {
+      "published_date": "2026-04-18",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/NVIDIA/Isaac-GR00T/releases/tag/n1.7-release",
+      "evidence_quote": "GitHub release n1.7-release (\"Early Access n1.7 release\") is dated April 18, 2026 14:45. NVIDIA forum and Hugging Face blog announce early access on April 17, 2026; day is therefore not unique."
+    },
+    "nvidia:magpietts-model-card": {
+      "published_date": "2026-07-21",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m/blob/main/README.md",
+      "evidence_quote": "Official README: \"July 21, 2026: MagpieTTS v2607 was released with support for 3 new languages (Arabic, Korean, Portuguese).\" Title is the v2607 card, not the earlier repo listing."
+    },
+    "nvidia:nemotron-3-5-asr-model-card": {
+      "published_date": "2026-06-04",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "evidence_quote": "Model README Release Date: \"Hugging Face 06/04/2026\". Matches local HTML time tag 2026-06-04."
+    },
+    "nvidia:nemotron-3-5-lightning": {
+      "published_date": "2026-08-11",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/README.md",
+      "evidence_quote": "BF16 model card Release Date: August 11, 2026 (also listed for Build.NVIDIA.com, version 1.0-preview). Local time tag 2026-08-14 is a later page timestamp, not the printed release date."
+    },
+    "nvidia:nemotron-3-5-transcribe-model-card": {
+      "published_date": "2026-10-28",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+      "evidence_quote": "FP8 card Release Date lists Build.Nvidia.com, Github, Hugging Face, and NGC all as 10/28/2026. Later local time tags 2026-11-10 and 2026-11-13 are not the printed release date."
+    },
+    "nvidia:nemotron-3-embed-model-card": {
+      "published_date": "2026-07-16",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16/blob/main/README.md",
+      "evidence_quote": "Model card Release Date: \"07/16/2026 via https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16\". Matches local HTML time tag 2026-07-16."
+    },
+    "nvidia:nemotron-3-nano-30b-a3b-model-card": {
+      "published_date": "2025-12-15",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+      "evidence_quote": "BF16 model card Release Date: \"December 15, 2025 via Hugging Face\". NIM reference also lists Hugging Face 12/15/2025. Local time tags from 2025-12-17 are later page activity."
+    },
+    "nvidia:nemotron-labs-voicechat-11b": {
+      "published_date": "2026-07-16",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://catalog.ngc.nvidia.com/orgs/nim/nvidia/models/nemotron-labs-voicechat/-",
+      "evidence_quote": "NGC models page (this item's URL) lists Release Date: July 16, 2026. The separate containers page says July 21, 2026 and is not used."
+    },
+    "nvidia:nemotron-parse-2-0-model-card": {
+      "published_date": "2026-08-03",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0",
+      "evidence_quote": "README Release Date section: \"Hugging Face — August 3, 2026\". Local HTML time tag 2026-10-13 is a later page timestamp, not the printed release date."
+    },
+    "nvidia:nvidia-nemotron-nano-v2-vl": {
+      "published_date": "2025-11-07",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "medium",
+      "evidence_url": "https://research.nvidia.com/labs/adlr/files/NVIDIA-Nemotron-Nano-V2-VL-report.pdf",
+      "evidence_quote": "NVIDIA report PDF first page is dated 2025-11-7. arXiv:2511.03929 v1 was submitted 2025-11-06 and v2 is 2025-11-07; PDF date matches v2, not the first submission."
+    },
+    "openai:gpt-4o-mini-tts": {
+      "published_date": "2025-03-20",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://openai.com/index/introducing-our-next-generation-audio-models/",
+      "evidence_quote": "OpenAI blog dated March 20, 2025 launched gpt-4o-mini-tts; API changelog the same day: \"Mar 20 - Added gpt-4o-mini-tts ... to the Audio API.\" Model docs page itself has no separate printed date."
+    },
+    "openai:gpt-5-6-cyber": {
+      "published_date": "2026-08-07",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://developers.openai.com/api/docs/changelog",
+      "evidence_quote": "OpenAI API changelog August 7, 2026 entry covers gpt-5.6-cyber / Daybreak Red access. Model docs page has no separate printed publication date."
+    },
+    "openai:gpt-realtime-translate": {
+      "published_date": "2026-05-07",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/",
+      "evidence_quote": "OpenAI post \"Advancing voice intelligence with new models in the API\" is dated May 7, 2026 and introduces gpt-realtime-translate. Model docs page has no separate printed date."
+    },
+    "openai:gpt-transcribe-and-live-transcribe": {
+      "published_date": "2026-07-28",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://developers.openai.com/api/docs/changelog",
+      "evidence_quote": "Official changelog (this item's URL) heading July 28, 2026 introduces gpt-transcribe and gpt-live-transcribe. Community forum post is July 29, 2026 and is not the changelog date. July 29 changelog entry is the Terraform provider, not these models."
+    },
+    "openai:improving-image-generation-with-better-captions": {
+      "published_date": "2023-09-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://openai.com/index/dall-e-3/",
+      "evidence_quote": "Official DALL·E 3 page prints September 20, 2023; the paper shipped with that post. TechCrunch same-day URL is 2023/09/20. Reuters wire is dated 2023-09-21 and is not used."
+    },
+    "qwen:qwen-audio-3-0-tts-flash": {
+      "published_date": "2026-07-14",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.bailian.console.aliyun.com/zh/model-studio/newly-released-models",
+      "evidence_quote": "Aliyun/Bailian newly-released-models listing places 2026-07-14 immediately above Qwen-Audio-3.0-TTS-Flash (also in this page's local printed dates). A July 20 developer-community article is not the official listing date."
+    },
+    "qwen:qwen-audio-3-0-tts-plus": {
+      "published_date": "2026-07-14",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "evidence_quote": "Alibaba Model Studio newly-released-models lists qwen-audio-3.0-tts-plus under 2026-07-14. The local snapshot also contains 2026-07-14 among other model dates; that date is the listing for this model, not a page-wide date."
+    },
+    "qwen:qwen-image-2-1": {
+      "published_date": "2026-09-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://github.com/QwenLM/Qwen-Image-2.1",
+      "evidence_quote": "Official Qwen-Image-2.1 README News and qwen.ai/blog?id=qwen-image-2.1 both date the Qwen-Image-2.1 release to 2026-09-20."
+    },
+    "qwen:qwen-image-2-1-pro": {
+      "published_date": "2026-10-09",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://github.com/QwenLM/Qwen-Image-2.1",
+      "evidence_quote": "Qwen README and Alibaba Cloud blog say Qwen-Image-2.1-Pro and Turbo APIs went live on 2026-10-09. Some readings of newly-released-models place the global Pro listing on 2026-10-10; third-party 2026-10-02 was rejected."
+    },
+    "qwen:qwen-mt-uni": {
+      "published_date": "2026-09-16",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "evidence_quote": "Model Studio newly-released-models heading pairs 2026-09-16 with qwen-mt-uni. Local printed-date sample stops at 2026-07-17 and does not contain this later listing."
+    },
+    "qwen:qwen3-8-max": {
+      "published_date": "2026-08-03",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-8-max",
+      "evidence_quote": "Alibaba Cloud press room and Model Studio notice date Qwen3.8-Max availability to August 3, 2026. qwen.ai blog header is 2026/08/02. Local 2026-09-02 is the snapshot id qwen3.8-max-2026-09-02, not the page publication date."
+    },
+    "qwen:qwen3-8-omni-flash": {
+      "published_date": "2026-09-17",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+      "evidence_quote": "This item's newly-released-models page heads qwen3.8-omni-flash with 2026-09-17. The Qwen blog and Alibaba news post are dated 2026-09-18. A later 2026-12-07 model-info update is not first publication."
+    },
+    "qwen:qwen3-8-omni-flash-realtime": {
+      "published_date": "2026-09-21",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+      "evidence_quote": "newly-released-models heads qwen3.8-omni-flash-realtime with 2026-09-21. The 2026-09-18 Omni-Flash blog introduces Realtime, but the Model Studio listing date for this model is 2026-09-21."
+    },
+    "qwen:qwen3-8-technical-report": {
+      "published_date": "2026-08-12",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://github.com/QwenLM/Qwen3.8",
+      "evidence_quote": "README News: 2026-08-12 Qwen3.8-2.4T-A95B open release; 2026-08-14 Qwen3.8-27B. Repo created 2025-09-11 is an older series repository, not this release."
+    },
+    "qwen:wan3-0-video-prime": {
+      "published_date": "2026-08-23",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.aliyun.com/product/news/30378",
+      "evidence_quote": "Aliyun product news 30378 prints 新功能/规格 2026.08.23 and says Wan3.0 Video API is officially open. The API reference page itself has no printed publication date. A community post dated 2026-08-24 is not the product announcement."
+    },
+    "skild:s1": {
+      "published_date": "2026-08-18",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://www.skild.ai/blogs",
+      "evidence_quote": "Official Skild blog index dates Introducing S1: In-Context Learning for Robotics to Skild AI Team, Aug 18, 2026. The post page snapshot has no printed date."
+    },
+    "stepfun:step-3-7-flash-model-card": {
+      "published_date": "2026-05-29",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.stepfun.com/news/step-3-7-flash",
+      "evidence_quote": "StepFun news: 2026年5月29日, 今天，我们正式发布并开源 Step 3.7 Flash. Hugging Face time tag 2026-05-30 does not match the announcement and was not used."
+    },
+    "stepfun:step-5-preview-docs": {
+      "published_date": "2026-09-20",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.stepfun.com/news/step-5-preview",
+      "evidence_quote": "StepFun news and product page date the Step 5 Preview product and API release to 2026-09-20. The docs page itself has no printed date. Open weights were planned for 2026-10-15, which is not this preview."
+    },
+    "stepfun:stepaudio-3-asr-max": {
+      "published_date": "2026-09-15",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.stepfun.com/news/stepaudio-3",
+      "evidence_quote": "StepFun news: 2026年9月15日, 今天，我们正式发布 Step Audio 3 系列, including StepAudio 3 ASR. The docs page has no separate printed date."
+    },
+    "tencent:hunyuan3d-3-1": {
+      "published_date": "2026-01-16",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://cloud.tencent.com/document/product/1804/120694",
+      "evidence_quote": "Tencent Cloud product dynamics: 2026-01-16 新增混元生3D 3.1, higher geometry/texture and up to eight views. Item URL 120696 was not itself quoted with a date; Jan 20/Jan 28 claims were not this dynamics row."
+    },
+    "tencent:hy3-model-card": {
+      "published_date": "2026-07-06",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.tencent.com/en-us/articles/2202386.html",
+      "evidence_quote": "Tencent official article: 7月6日，腾讯正式发布混元 Hy3. Contemporary reports use the same day (Caixin URL 2026-07-06). The GitHub README does not print this date."
+    },
+    "tencent:hy4-preview": {
+      "published_date": "2026-08-28",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://www.tencent.com/zh-cn/tencent-releases-and-open-sources-tencent-hy4-preview/",
+      "evidence_quote": "Tencent release page and hunyuan.tencent.com/research/hy4-preview date Hy4 preview to 2026-08-28 / August 28, 2026. The GitHub repo is the item URL but does not print the date."
+    },
+    "xai:grok-4-fast-model-card": {
+      "published_date": "2025-09-19",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://data.x.ai/2025-09-19-grok-4-fast-model-card.pdf",
+      "evidence_quote": "PDF header and local clue: \"Last updated: September 19, 2025.\" Official filename is 2025-09-19-grok-4-fast-model-card.pdf; same-day Grok 4 Fast announcement."
+    },
+    "xai:grok-4-model-card": {
+      "published_date": "2025-08-20",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://data.x.ai/2025-08-20-grok-4-model-card.pdf",
+      "evidence_quote": "PDF header and local clue: \"Last updated: August 20, 2025.\" Filename 2025-08-20-grok-4-model-card.pdf. This is the card date, not the July 9, 2025 model launch."
+    },
+    "xai:grok-code-fast-1-model-card": {
+      "published_date": "2025-08-26",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://data.x.ai/2025-08-26-grok-code-fast-1-model-card.pdf",
+      "evidence_quote": "PDF header and local clue: \"Last updated: August 26, 2025.\" Public news post is August 28, 2025 and is a different document."
+    },
+    "xai:grok-imagine-image-2-0": {
+      "published_date": "2026-08-07",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://grok.com/news/grok-imagine-image-2",
+      "evidence_quote": "Grok news: 7 Aug 2026, Imagine Image 2.0 generally available as grok-imagine-image-2.0. Docs meta 2026-10-08 is a later page timestamp; printed 2026-03-02 and 2026-05-30 belong to other models."
+    },
+    "xai:grok-imagine-video-1-5": {
+      "published_date": "2026-06-16",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://grok.com/news/grok-imagine-video-1-5",
+      "evidence_quote": "Grok news 16 Jun 2026: Imagine Video 1.5 generally available as grok-imagine-video-1.5. Preview was 3 Jun 2026; references update was 31 Jul 2026. Docs alias 2026-05-30 and meta 2026-10-08 are not the GA date."
+    },
+    "xai:grok-voice-think-fast-2": {
+      "published_date": "2026-07-29",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://x.ai/news/grok-voice-think-fast-2",
+      "evidence_quote": "Local snapshot prints \"Jul 29, 2026\" with html time tag 2026-07-29. Official post \"Introducing Grok Voice 2.0\" / \"Introducing Grok Voice Think Fast 2.0\" is dated July 29, 2026."
+    },
+    "xai:grok-voice-transcribe-2-0": {
+      "published_date": "2026-09-17",
+      "date_precision": "day",
+      "date_basis": "report_published",
+      "confidence": "high",
+      "evidence_url": "https://docs.x.ai/developers/release-notes",
+      "evidence_quote": "Release notes: \"September 17 — Grok Voice Transcribe 2.0; grok-voice-transcribe-2.0 is now available.\" The separate news post https://x.ai/news/grok-voice-transcribe-2 is dated September 18, 2026. Local sample dates 2026-03-02 and 2026-05-30 are other entries."
+    },
+    "zai:glm-5-3-flash-model-card": {
+      "published_date": "2026-08-26",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "high",
+      "evidence_url": "https://z.ai/blog/glm-5.3-flash",
+      "evidence_quote": "Official blog dated 2026-08-26: \"We introduce GLM-5.3-Flash\" and weights available. docs.z.ai release notes list \"2026-08-26 GLM-5.3-Flash\". HF time tags 2026-02-17 and 2026-08-27 are not an unambiguous card date."
+    },
+    "zai:glm-5-3-flashx": {
+      "published_date": "2026-09-18",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://www.sina.cn/news/detail/5344499014567104.html",
+      "evidence_quote": "Zhipu/Z.ai official Weibo, 2026-09-18: \"今日起，我们正式推出GLM-5.3-FlashX\". The docs page itself has no printed date. The 2026-08-26 release-notes date is GLM-5.3-Flash, not FlashX."
+    },
+    "zai:glm-image-model-card": {
+      "published_date": "2026-01-14",
+      "date_precision": "day",
+      "date_basis": "official_release_page",
+      "confidence": "medium",
+      "evidence_url": "https://z.ai/blog/glm-image",
+      "evidence_quote": "Official English post \"GLM-Image\" is dated 2026-01-14. Chinese research listing shows 2026/01/13. GitHub repo creation (~2026-01-08/09) predates the public post and is not used."
+    }
+  }
+}

@@ -18,6 +18,7 @@ function applyTheme(preference, animate = true) {
   if (animate && !reducedMotion.matches && document.startViewTransition && document.documentElement.dataset.theme !== theme) {
     themeTransition?.skipTransition();
     themeTransition = document.startViewTransition(update);
+    themeTransition.ready.catch(() => {});
     themeTransition.finished.catch(() => {});
   }
   else update();
