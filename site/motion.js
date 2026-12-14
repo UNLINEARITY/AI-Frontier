@@ -10,6 +10,7 @@
     ['.section-heading', 'heading', .38],
     ['.publisher-grid', 'tiles', .5],
     ['.timeline-section', 'timeline', .55],
+    ['.ui-plot', 'cadence', .46],
     ['.stats', 'stats', .5],
     ['.proof-table', 'rows', .45],
     ['.showcase', 'showcase', .5],
@@ -25,7 +26,7 @@
     element.dataset.m = kind;
     // Children receive their order so CSS can stagger them without inline styles.
     const parts = kind === 'tiles' ? element.children : kind === 'rows' ? element.querySelectorAll('tbody tr')
-      : kind === 'stats' ? element.querySelectorAll('.ui-plot rect') : [];
+      : kind === 'cadence' ? element.querySelectorAll('rect') : [];
     [...parts].forEach((part, index) => {part.style.setProperty('--i', index); part.style.setProperty('--n', parts.length);});
     if (kind === 'tiles') {
       const columns = () => getComputedStyle(element).gridTemplateColumns.split(' ').length;
@@ -52,8 +53,10 @@
       const top = bounds.top + scrollY;
       // Progress runs from "top reaches the bottom edge" to "top has travelled
       // a share of the viewport", but never past where the page can scroll.
-      const start = top - height, wanted = top - height * (1 - unit.travel);
-      const end = Math.max(start + 1, Math.min(wanted, maximum));
+      // Start when the baseline enters, so growth is visible on short screens.
+      const offset = unit.kind === 'cadence' ? bounds.height * .83 : 0;
+      const start = top + offset - height, wanted = start + height * unit.travel;
+      const end = Math.max(start + 1, Math.min(wanted, maximum - (unit.kind === 'cadence' ? 40 : 0)));
       return {start, end};
     });
     stagger(); measured = true;
@@ -72,7 +75,7 @@
       const progress = Math.max(0, Math.min(1, (y - start) / (end - start)));
       if (Math.abs(progress - unit.last) < .001) return;
       unit.last = progress; write(unit.element, '--p', progress);
-      if (unit.kind === 'stats' && progress > .55) countOnce();
+      if (unit.kind === 'stats' && progress > .55 && unit.element.offsetHeight) countOnce();
     });
     write(root, '--x', Math.max(0, Math.min(1, y / (height * .75))));
   }

@@ -53,14 +53,20 @@
 .xp-cloud.moving { cursor:grabbing }
 .xp-cloud.moving .xp-word { pointer-events:none }
 .xp-cloud-foot { display:flex; align-items:center; justify-content:center; position:relative; min-height:28px }
-#xp-center { position:absolute; right:0; width:32px; height:32px; color:var(--muted); font-size:20px }
-#xp-center:hover { color:var(--accent) }
+#xp-center,#xp-locate { position:absolute; display:grid; place-items:center; padding:0; right:0; width:32px; height:32px; color:var(--muted); font-size:20px }
+#xp-locate { right:36px; color:var(--accent) }
+#xp-locate svg { width:19px; height:19px }
+#xp-locate:disabled { opacity:.35; cursor:default }
+#peek { max-width:calc(100% - 144px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#xp-title-locate { font:inherit; color:inherit; letter-spacing:inherit; text-align:left; padding:0; max-width:100% }
+#xp-center:hover,#xp-title-locate:hover,#xp-title-locate:focus-visible { color:var(--accent) }
+#xp-locate:enabled:hover { background:var(--accent-soft); border-radius:50% }
 .xp-kicker strong,#peek,.xp-stat b,#point,#more,.xp-chip:hover,.xp-bar[aria-pressed=true],#sources a:hover { color:var(--accent) }
 #inspect .xp-name { font-size:clamp(25px,2.4vw,40px); line-height:1.14; letter-spacing:-.04em; margin:12px 0 4px; overflow-wrap:anywhere }
 .xp-stat b { font-size:21px }
 @media(min-width:851px) {
-  #plot:has(> .xp-cloud) { display:flex; flex-direction:column; max-height:clamp(480px,40vw,590px) }
-  .xp-cloud { flex:1 1 350px; height:auto; min-height:350px }
+  /* A longer definition must not rearrange the words under the pointer. */
+  .xp-cloud { height:clamp(452px,37vw,562px) }
 }
 .xp-name span[lang=en] { display:block; margin:6px 0; font-size:16px; line-height:1.3; font-weight:500; letter-spacing:normal; color:var(--muted) }
 #definition { color:var(--ink); font-size:15px; font-weight:600; line-height:1.65; margin:9px 0 16px }

@@ -73,7 +73,7 @@ export function mountCloud(el, onMove) {
   canvas.setAttribute('aria-hidden','true');
   el.prepend(canvas);
   const ctx=canvas.getContext('2d');
-  let ratio,accent,hovered,related;
+  let ratio,accent,hovered,related,dragged=false;
   function colors() {
     const style=getComputedStyle(el);
     accent=style.getPropertyValue('--accent').trim();
@@ -81,8 +81,8 @@ export function mountCloud(el, onMove) {
     for(const w of words)w.color='color-mix(in srgb,'+ink+','+accent+' '+w.tone+'%)';
   }
   function draw(w,cx,cy,sx,sy,slope,curve,depth) {
-    const strong=w.id===hovered || w.selected;
-    ctx.globalAlpha=strong?1:depth*(related && !related.has(w.id) ? .3 : 1);
+    const strong=w.selected || (!related && w.id===hovered);
+    ctx.globalAlpha=strong?1:!related?depth:related.has(w.id) ? .86:.48*depth+.08;
     ctx.fillStyle=strong?accent:w.color;
     const x=ratio*cx, y=ratio*cy;
     const scale=ratio*sx*w.width/w.natural;
@@ -116,7 +116,7 @@ export function mountCloud(el, onMove) {
       ctx.fillRect(-w.natural/2+4,base+3,w.natural-8,1.8);
     }
   }
-  function paint() {
+  function paint(updateTargets=true) {
     const a=width/2,b=height/2;
     ctx.resetTransform();
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -127,7 +127,7 @@ export function mountCloud(el, onMove) {
       const dx=horizontal.project(w.x-panX), dy=vertical.project(w.y-panY);
       const half=w.width/2;
       const visible=Math.abs(dx)<a*1.18+half && Math.abs(dy)<b*1.66+w.height;
-      if(!moving && w.visible!==visible) {
+      if(updateTargets && !moving && w.visible!==visible) {
         w.button.hidden=!visible;
         w.visible=visible;
       }
@@ -143,7 +143,7 @@ export function mountCloud(el, onMove) {
       draw(w,a+cx,b+cy,scaleX,scaleY,slope,curve,depth);
       // Keep native keyboard and pointer targets. Their positions only need
       // updating when the surface stops, never during drag or inertia.
-      if(!moving) {
+      if(updateTargets && !moving) {
         const d=cx*cx+cy*cy;
         if(d<distance){nearest=w;distance=d;}
         w.button.style.transform='translate('+(a+cx-half)+'px,'+(b+cy-w.height/2)+'px) skewY('+Math.atan(slope)+'rad) scale('+scaleX+','+scaleY+')';
@@ -205,9 +205,29 @@ export function mountCloud(el, onMove) {
     panX=horizontal.pan(panX-dx);
     panY=vertical.pan(panY-dy);
   }
+  let pressedWord;
+  // Pointer capture also sends the click following a drag to the background.
+  el.addEventListener('click',e=>{
+    if(!e.detail)return;
+    const word=pressedWord;
+    pressedWord=null;
+    if(dragged) e.stopPropagation();
+    else if(word && word!==e.target) {
+      // A tap during inertia starts on the canvas container, even if the
+      // pointer is over a word. Dispatch once through the native word button.
+      e.stopPropagation();
+      word.click();
+    }
+  },true);
   el.onpointerdown=e=>{
-    if(!e.isPrimary || e.button!==0 || words.length===1)return;
+    if(!e.isPrimary || e.button!==0)return;
+    dragged=false;
+    pressedWord=null;
+    if(words.length===1)return;
+    const inMotion=moving;
     stop();
+    const hit=inMotion?document.elementFromPoint(e.clientX,e.clientY):e.target;
+    if(hit?.matches('.xp-word') && el.contains(hit))pressedWord=hit;
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,vx:0,vy:0};
   };
   el.onpointermove=e=>{
@@ -217,6 +237,7 @@ export function mountCloud(el, onMove) {
     if(!moving && Math.hypot(dx,dy)<6)return;
     if(!moving) {
       moving=true;
+      dragged=true;
       el.setPointerCapture(e.pointerId);
       el.classList.add('moving');
       onMove();
@@ -232,6 +253,7 @@ export function mountCloud(el, onMove) {
     const p=pointer;
     if(!p || p.id!==e.pointerId)return;
     pointer=null;
+    if(e.type==='pointercancel')pressedWord=null;
     if(!moving)return;
     cancelAnimationFrame(frame);
     frame=0;
@@ -271,15 +293,40 @@ export function mountCloud(el, onMove) {
   layout();
   return {
     reset:()=>focusWord(0),
-    hover(id,near) {
-      if(!hovered && !id)return;
-      hovered=id;
-      related=near;
-      if(!moving)paint();
+    locate(id) {
+      const word=words.find(w=>w.id===id);
+      if(!word)return;
+      stop();
+      const x=panX,y=panY,start=performance.now();
+      const dx=horizontal.project(word.x-x),dy=vertical.project(word.y-y);
+      for(const w of words)w.button.tabIndex=w===word?0:-1;
+      moving=true;
+      el.classList.add('moving');
+      function center(now) {
+        const t=reduced.matches?1:clamp((now-start)/320,0,1);
+        const progress=1-(1-t)**3;
+        panX=x+dx*progress;
+        panY=y+dy*progress;
+        if(t===1){stop();return;}
+        paint();
+        frame=requestAnimationFrame(center);
+      }
+      center(start);
     },
-    refresh(){
-      for(const w of words)w.selected=w.button.getAttribute('aria-pressed')==='true';
-      paint();
+    hover(id) {
+      if(hovered===id)return;
+      hovered=id;
+      if(!moving && !related)paint(false);
+    },
+    refresh(id,near){
+      related=near;
+      for(const w of words) {
+        const selected=w.id===id;
+        if(w.selected===selected)continue;
+        w.selected=selected;
+        w.button.setAttribute('aria-pressed',selected);
+      }
+      paint(false);
     },
     destroy(){cancelAnimationFrame(frame);theme.disconnect();observer.disconnect();}
   };

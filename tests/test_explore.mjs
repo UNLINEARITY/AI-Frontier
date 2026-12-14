@@ -97,6 +97,17 @@ test('curved cloud pans without selecting, supports wraparound and resets', {ski
     const first=cloud.locator('.xp-word').first();
     const center=await first.boundingBox();
     assert.ok(Math.abs(center.x+center.width/2-box.x-box.width/2)<2);
+    // A click while the locator is animating used to clear the selection.
+    assert.equal(await page.locator('.xp-cloud-foot #xp-locate + #xp-center').count(),1);
+    await page.click('#xp-title-locate');
+    await page.mouse.click(center.x+center.width/2,center.y+center.height/2);
+    assert.equal(await first.getAttribute('aria-pressed'),'true');
+    const second=cloud.locator('.xp-word').nth(1);
+    await second.click();
+    assert.equal(await second.getAttribute('aria-pressed'),'true');
+    assert.equal(await first.getAttribute('aria-pressed'),'false');
+    assert.equal((await cloud.boundingBox()).height,box.height);
+    await first.click();
     const title=await page.innerText('.xp-name');
     const other=await cloud.locator('.xp-word').nth(1).boundingBox();
     await page.mouse.move(other.x+other.width/2,other.y+other.height/2);
@@ -107,6 +118,26 @@ test('curved cloud pans without selecting, supports wraparound and resets', {ski
     assert.equal(await page.innerText('.xp-name'),title);
     const after=await first.boundingBox();
     assert.ok(!after || Math.abs(after.x-center.x)>40);
+    assert.equal(await first.getAttribute('aria-pressed'),'true');
+    await page.click('#xp-locate');
+    await page.waitForFunction(()=>!document.querySelector('.xp-cloud').classList.contains('moving'));
+    const located=await first.boundingBox();
+    assert.ok(Math.abs(located.x-center.x)<2 && Math.abs(located.y-center.y)<2);
+    await page.selectOption('#year','2025');
+    await page.click('#xp-locate');
+    await page.waitForFunction(()=>!document.querySelector('.xp-cloud').classList.contains('moving'));
+    const blank=await cloud.evaluate(el=>{
+      const box=el.getBoundingClientRect();
+      for(let y=20;y<box.height;y+=4)for(let x=20;x<box.width;x+=4){
+        if(document.elementFromPoint(box.left+x,box.top+y)===el)return {x,y};
+      }
+    });
+    assert.ok(blank);
+    await cloud.click({position:blank});
+    assert.equal(await cloud.locator('[aria-pressed=true]').count(),0);
+    assert.equal(await page.inputValue('#year'),'2025');
+    assert.equal(await page.innerText('.xp-name'),title);
+    await page.selectOption('#year','');
     await page.click('#xp-center');
     await page.keyboard.press('ArrowLeft');
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),ids.at(-1));

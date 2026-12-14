@@ -72,8 +72,8 @@ function start() {
       <button id="xp-help" aria-label="${t('How to explore','使用说明')}" aria-controls="xp-guide" aria-expanded="false">?</button>
     </div></div>
     <div id="xp-guide" hidden><strong id="totals"></strong>
-    <p>${t('Drag in any direction to browse all terms. Select one to see its trend and reports. Larger type means more documents mention it. Hover to highlight frequent pairings. Switch views for rankings, curated lineages or publisher comparisons.',
-    '向任意方向拖动可循环浏览全部术语，点选查看趋势和报告。字号越大，提及该词的文档越多。悬停可查看常一起出现的词。切换上方视图可查看排行、技术谱系或厂商对比。')}</p>
+    <p>${t('Drag in any direction to browse all terms. Select one to see its trend and reports. Larger type means more documents mention it. Select a word to highlight related terms. Click the detail title to center it or empty space in the cloud to clear highlights. Switch views for rankings, curated lineages or publisher comparisons.',
+    '向任意方向拖动可循环浏览全部术语，点选查看趋势和报告。字号越大，提及该词的文档越多。点选后相关词也会高亮。点击详情标题可居中定位，点击词云空白处可取消高亮。切换上方视图可查看排行、技术谱系或厂商对比。')}</p>
     <p>${t('Mention rate counts documents, not adoption. The solid line follows the term, the dashed line compares full texts or another term. Select a year on the chart to filter reports. Trends span all years, excluding undated documents. Some dates come from official launch pages.',
     '提及率按文档计数，不代表采用率。实线为所选术语，虚线对比仅全文或另一术语。点图中年份筛选报告，趋势保留全部年份。日期未知的文档不参与趋势，部分日期取自官方发布页。')}</p></div>
     <form id="filters">
@@ -147,7 +147,7 @@ function start() {
     else markMode(tab);
     drag=null;
   };
-  let cloud;
+  let cloud,focused;
   let initial=true;
   const arr = id => $(id).value ? [$(id).value] : [];
   function save() {
@@ -188,6 +188,7 @@ function start() {
     items=items.filter(x=>x.df>0);
     current=pinned||items[0];
     selected=current?.id;
+    if(focused!==selected || !current?.df)focused=null;
     $('#totals').textContent=t(`${items.length} terms  /  ${N} documents`,`${items.length} 个术语  /  ${N} 篇文档`);
     const count=controls.filter(([id])=>$('#'+id).value).length+Number($('#bench').checked);
     $('#refine').textContent=t('Filters','筛选')+(count?' · '+count:'');
@@ -210,7 +211,7 @@ function start() {
     if(tab===0) {
       const words=items.map((x,i)=>`<button class="xp-word" data-id="${x.id}" tabindex="${i===0?0:-1}" style="--size:${Math.sqrt(x.df/items[0].df)};--tone:${byId.get(x.id)[5]%3}" aria-label="${esc(name(x.id))}">${esc(name(x.id))}</button>`);
       plot.innerHTML=`<div class="xp-cloud" role="group" aria-label="${t('Drag to explore terms','拖动浏览术语')}">${words.join('')}</div>
-        <div class="xp-cloud-foot"><span id="peek"></span><button id="xp-center" aria-label="${t('Center most frequent term','回到高频词中心')}" title="${t('Center most frequent term','回到高频词中心')}">◎</button></div>`;
+        <div class="xp-cloud-foot"><span id="peek"></span><button id="xp-locate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button><button id="xp-center" aria-label="${t('Center most frequent term','回到高频词中心')}" title="${t('Center most frequent term','回到高频词中心')}">◎</button></div>`;
       cloud=mountCloud($('.xp-cloud'),()=>plot.onpointerleave());
       $('#xp-center').onclick=()=>cloud.reset();
     } else if(tab===1) {
@@ -232,13 +233,14 @@ function start() {
       plot.innerHTML=`<p>${esc(name(current.id))} · ${t('Across publishers','跨厂商提及率')}</p><div class="xp-list">${counts.filter(x=>x.n).sort((a,b)=>b.hits/b.n-a.hits/a.n||b.n-a.n).map((x,i)=>bar('',i+1,x.label,x.hits,x.n)).join('')}</div>`;
     }
     highlight();
-    cloud?.refresh();
+
   }
   function bar(id,i,label,n,total) {
     const tag=id?'button':'div';
     return `<${tag} class="xp-bar" data-id="${id}" style="--fill:${pct(n/total)}"><small>${String(i).padStart(2,'0')}</small><span>${esc(label)}</span><small>${n}/${total}</small><b>${pct(n/total)}</b></${tag}>`;
   }
   function highlight() {
+    if(cloud)return cloud.refresh(focused,focused?neighbors(focused):null);
     for(const b of plot.querySelectorAll('button[data-id]')) b.setAttribute('aria-pressed',b.dataset.id===selected);
   }
   function peek(x) {
@@ -257,7 +259,15 @@ function start() {
     const trend=m.trend_classes[subsetTrend.trendClass];
     const english=zh && /\p{Script=Han}/u.test(x.labelZh)
       ? x.labelEn.replace(/\s*\(([^()]+)\)$/, (suffix,abbr)=>x.labelZh.includes(abbr)?'':suffix) : '';
-    inspect.innerHTML=`<h3 class="xp-name">${esc(x[zh?'labelZh':'labelEn'])}${english?`<span lang="en">${esc(english)}</span>`:''}</h3>
+    const label=`${esc(x[zh?'labelZh':'labelEn'])}${english?`<span lang="en">${esc(english)}</span>`:''}`;
+    const locate=t('Center in word cloud','在词云中定位');
+    if(cloud) {
+      const button=$('#xp-locate');
+      button.disabled=!x.df;
+      button.title=locate+' · '+name(x.id);
+      button.setAttribute('aria-label',button.title);
+    }
+    inspect.innerHTML=`<h3 class="xp-name">${cloud && x.df?`<button id="xp-title-locate" title="${locate}">${label}</button>`:label}</h3>
       <div class="xp-stat"><b>${pct(x.rate)}</b> ${x.df} / ${N} ${t('documents','篇文档')} · ${trend[zh?1:0]}</div>
       <div id="definition"></div>
       <div class="xp-legend"><span>${t('Mention rate','提及率')}</span> <select id="compare" aria-label="${t('Compare with','对比术语')}">
@@ -337,12 +347,14 @@ function start() {
     function showDetails() {
       if(!info.isConnected)return;
       const d=details.terms[x.id];
+
       $('#definition').textContent=d['definition_'+lang]||'';
       $('#related').innerHTML=d.top_cooccurrences.slice(0,4).map(([i])=>chip(wc.terms[i][0])).join('');
     }
     if(details)showDetails();
     else loadDetails().then(()=>{
       if(!info.isConnected)return;
+      if(cloud && focused)highlight();
       showDetails();
       if(tab===2)drawPlot();
     }).catch(error=>{
@@ -364,6 +376,9 @@ function start() {
     if(!id) {if(e.target.closest('.xp-cloud'))plot.onpointerleave();return;}
     if(e.pointerType==='touch'||e.target.closest('.moving'))return;
     peek(items.find(x=>x.id===id));
+    cloud?.hover(id);
+  };
+  function neighbors(id) {
     const near=new Set();
     const pairs=new Map();
     const idx=byId.get(id);
@@ -373,14 +388,28 @@ function start() {
       for(const [i] of terms) pairs.set(i,(pairs.get(i)||0)+1);
     }
     for(const [i] of [...pairs].sort((a,b)=>b[1]-a[1]).slice(0,8))near.add(wc.terms[i][0]);
-    cloud?.hover(id,near);
-  };
+    for(const [i] of details?.terms[id]?.top_cooccurrences.slice(0,4)||[])near.add(wc.terms[i][0]);
+    return near;
+  }
   plot.onpointerleave=()=>{
     if($('#peek'))$('#peek').textContent='';
     cloud?.hover();
   };
   main.addEventListener('click',e=>{
     const b=e.target.closest('button');
+    if(!b && e.target.closest('.xp-cloud')) {
+      focused=null;
+      plot.onpointerleave();
+      highlight();
+      return;
+    }
+    if(b?.id==='xp-locate' || b?.id==='xp-title-locate') {
+      focused=selected;
+      highlight();
+      cloud.locate(selected);
+      if(matchMedia('(max-width: 850px)').matches)plot.scrollIntoView({block:'nearest'});
+      return;
+    }
     if(!b && filter.years.length && !e.target.closest('a,button,input,select,label,summary,#chart,.xp-cloud,#family') &&
         (e.target===inspect || e.target===plot || e.target===main || e.target.matches('.xp-grid,#point,.xp-cloud-foot'))) {
       $('#year').value='';
@@ -388,13 +417,13 @@ function start() {
     }
     if(!b)return;
     if(b.dataset.id) {
-      selected=b.dataset.id;
+      focused=selected=b.dataset.id;
       if(b.classList.contains('xp-word')) {
         current=items.find(x=>x.id===selected);
         limit=3;
         if(compare===selected)compare='';
         highlight();
-        cloud.refresh();
+
         save();
         showTerm();
         if(matchMedia('(max-width: 850px)').matches)inspect.scrollIntoView({block:'nearest'});
