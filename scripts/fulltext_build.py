@@ -57,7 +57,7 @@ def image_resolver(folder, record):
     return resolve
 
 
-def build_document(record, path):
+def build_document(record, path, *, image_urls=None):
     """The complete reader document for one fulltext.md, as write_static_reader expects."""
     folder = Path(path).parent
     fields, body = read_fulltext(path)
@@ -72,7 +72,24 @@ def build_document(record, path):
     # being read, even if the user opened a section before the image arrived.
     dimensions = {a['site_path']: (a['width'], a['height']) for a in record.get('images', [])
                   if a.get('site_path') and a.get('width') and a.get('height')}
-    normalized = semantic.normalize(source_html, resolve_img=image_resolver(folder, record), image_sizes=dimensions)
+    resolve_local = image_resolver(folder, record)
+    # Optional, pre-verified URLs apply only to indexed images in this document.
+    # Resolve locally first so a remote URL never bypasses the checksum gate.
+    overrides = {}
+    if image_urls:
+        for asset in record.get('images', []):
+            url = image_urls.get(asset['sha256'])
+            if url:
+                local = asset['site_path']
+                overrides[local] = url
+                if local in dimensions:
+                    dimensions[url] = dimensions[local]
+
+    def resolve_image(src):
+        local = resolve_local(src)
+        return overrides.get(local, local)
+
+    normalized = semantic.normalize(source_html, resolve_img=resolve_image, image_sizes=dimensions)
     meta = dict(record['doc_meta'])
     meta['id'] = record['id']
     meta['source'] = {'kind': 'markdown', 'name': path.name}
