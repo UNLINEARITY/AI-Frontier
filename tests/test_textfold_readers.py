@@ -408,6 +408,17 @@ class TextFoldSourceTests(unittest.TestCase):
         self.assertTrue(rendered.startswith('## References\n\n[1] '))
         self.assertIn('2401.00001', rendered)
 
+        from unittest.mock import patch
+        with patch.object(af, 'run_pandoc', side_effect=FileNotFoundError('pandoc')):
+            fallback_rendered = af.render_bibliography_block(
+                '\\begin{thebibliography}{1}\n'
+                '\\bibitem{k} Author. 2024. \\href {https://arxiv.org/abs/2401.00001} {Paper Title}.\n'
+                '\\end{thebibliography}',
+                ROOT,
+            )
+        self.assertTrue(fallback_rendered.startswith('## References\n\n[1] '))
+        self.assertIn('2401.00001', fallback_rendered)
+
         biblatex = (
             '\\entry{demo2025}{article}{}{}\n'
             '  \\name{author}{1}{}{%\n'

@@ -1412,7 +1412,10 @@ def render_bibliography_block(bbl_block, source_dir):
         cleaned = re.sub(r'(\\href\{[^{}]*\})\s+\{', r'\1{', cleaned)
         marked.append(f'\\par\\noindent AIFRONTIERBIBITEM{idx}~~{cleaned}')
     joined = '\n\n'.join(marked)
-    md, _ = run_pandoc(joined, source_dir, '', timeout=30)
+    try:
+        md, _ = run_pandoc(joined, source_dir, '', timeout=30)
+    except FileNotFoundError:
+        md = ''
     if not md.strip():
         return _fallback_render_bbl_items(items_tex)
     md = re.sub(r'^#\s*$', '', md, flags=re.M)
