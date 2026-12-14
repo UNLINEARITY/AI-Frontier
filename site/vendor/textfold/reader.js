@@ -435,12 +435,47 @@
   // idempotent): figure.fig and .raw blocks live outside .u and survive level
   // changes and re-renders, so a failed, retried or loaded image keeps its state.
   const IMG_FALLBACK = {
-    en: { fail: 'Image could not load', retry: 'Retry', source: 'Official source ↗' },
-    zh: { fail: '图片未能加载', retry: '重试', source: '查看原文 ↗' },
+    en: { fail: 'Image could not load', slow: 'Still loading…', retry: 'Retry', source: 'Official source ↗' },
+    zh: { fail: '图片未能加载', slow: '加载较慢…', retry: '重试', source: '查看原文 ↗' },
   };
   const imgFallbackText = () => IMG_FALLBACK[ui] || IMG_FALLBACK.en;
+  const imgSaveData = () => Boolean(navigator.connection && navigator.connection.saveData);
+  const imgWarmObserver = typeof IntersectionObserver !== 'undefined'
+    ? new IntersectionObserver((entries) => {
+        if (imgSaveData()) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target;
+          img.loading = 'eager';
+          imgWarmObserver.unobserve(img);
+        }
+      }, { root: null, rootMargin: '1000px 0px' })
+    : null;
+  const imgSlowObserver = typeof IntersectionObserver !== 'undefined'
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target.querySelector('img');
+          if (img) armSlowTimer(img);
+          imgSlowObserver.unobserve(entry.target);
+        }
+      }, { threshold: 0.05 })
+    : null;
+  function clearSlowTimer(img) {
+    if (img._slowTimer) { clearTimeout(img._slowTimer); img._slowTimer = 0; }
+  }
+  function armSlowTimer(img) {
+    clearSlowTimer(img);
+    if (img.naturalWidth || img.dataset.imgState === 'error') return;
+    img._slowTimer = setTimeout(() => {
+      img._slowTimer = 0;
+      const wrap = img.closest('.fig-img-wrap');
+      if (!wrap || wrap.dataset.imgState !== 'loading' || img.naturalWidth) return;
+      renderImgSlowHint(wrap, img);
+    }, 8000);
+  }
   function enhanceImages() {
-    let seenFig = false;   // only the paper's first rendered figure loads eagerly
+    let seenFig = false;   // only the paper's first rendered figure loads eagerly with high priority
     for (const img of docEl.querySelectorAll('figure.fig .fbody img, .raw img')) {
       if (img.dataset.imgBound) { if (img.closest('figure.fig')) seenFig = true; continue; }
       img.dataset.imgBound = '1';
@@ -462,27 +497,58 @@
       }
       img.dataset.srcBase = img.getAttribute('src') || '';
       const inFig = !!img.closest('figure.fig');
-      img.loading = inFig && !seenFig ? 'eager' : 'lazy';
+      const isFirstFig = inFig && !seenFig;
+      img.loading = isFirstFig ? 'eager' : 'lazy';
+      if (isFirstFig) img.fetchPriority = 'high';
+      else if (imgWarmObserver && !imgSaveData()) imgWarmObserver.observe(img);
       if (inFig) seenFig = true;
       img.addEventListener('error', () => { if (img.dataset.imgState !== 'error') showImgFallback(img); });
       img.addEventListener('load', () => { if (img.naturalWidth) hideImgFallback(img); });
-      if (cachedFail) showImgFallback(img);
+      if (cachedFail) {
+        showImgFallback(img);
+      } else if (!(img.complete && img.naturalWidth > 0)) {
+        wrap.dataset.imgState = 'loading';
+        if (isFirstFig) armSlowTimer(img);
+        else if (imgSlowObserver) imgSlowObserver.observe(wrap);
+      }
     }
   }
   function showImgFallback(img) {
+    clearSlowTimer(img);
+    imgWarmObserver?.unobserve(img);
     img.dataset.imgState = 'error';
     const wrap = img.closest('.fig-img-wrap');
     if (!wrap) return;
+    imgSlowObserver?.unobserve(wrap);
+    wrap.querySelector('.fig-slow')?.remove();
     wrap.dataset.imgState = 'error';
     renderImgFallback(wrap, img);
   }
   // success (or a retry under way): back to the picture and its zoom
   function hideImgFallback(img) {
+    clearSlowTimer(img);
+    imgWarmObserver?.unobserve(img);
     delete img.dataset.imgState;
     const wrap = img.closest('.fig-img-wrap');
     if (!wrap) return;
+    imgSlowObserver?.unobserve(wrap);
     delete wrap.dataset.imgState;
     wrap.querySelector('.fig-fallback')?.remove();
+    wrap.querySelector('.fig-slow')?.remove();
+  }
+  function appendImgControls(container, img) {
+    const t = imgFallbackText();
+    const retry = h('button', 'fig-retry', esc(t.retry));
+    retry.type = 'button';
+    retry.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); retryImg(img); });
+    container.append(retry);
+    if ((D.meta.abs_url || '').startsWith('https://')) {   // only the verified original source
+      const a = h('a', 'fig-source', esc(t.source));
+      a.href = D.meta.abs_url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      container.append(a);
+    }
   }
   // the fallback renders over the reserved box, in the interface's language
   // (applyLang re-renders the ones on screen when the language toggles)
@@ -490,20 +556,17 @@
     const t = imgFallbackText();
     const box = wrap.querySelector('.fig-fallback') || h('span', 'fig-fallback');
     box.setAttribute('role', 'status');
-    box.replaceChildren();
-    const label = h('span', 'fig-fb-label', esc(t.fail));
-    const retry = h('button', 'fig-retry', esc(t.retry));
-    retry.type = 'button';
-    retry.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); retryImg(img); });
-    box.append(label, retry);
-    if ((D.meta.abs_url || '').startsWith('https://')) {   // only the verified original source
-      const a = h('a', 'fig-source', esc(t.source));
-      a.href = D.meta.abs_url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      box.append(a);
-    }
+    box.replaceChildren(h('span', 'fig-fb-label', esc(t.fail)));
+    appendImgControls(box, img);
     if (!box.parentElement) wrap.append(box);
+  }
+  function renderImgSlowHint(wrap, img) {
+    const t = imgFallbackText();
+    const pill = wrap.querySelector('.fig-slow') || h('span', 'fig-slow');
+    pill.setAttribute('role', 'status');
+    pill.replaceChildren(h('span', 'fig-fb-label', esc(t.slow)));
+    appendImgControls(pill, img);
+    if (!pill.parentElement) wrap.append(pill);
   }
   // one fetch per click: a one-shot retry query on the canonical base URL kept
   // in data-src-base, so the browser cannot answer the new request from its
@@ -512,6 +575,11 @@
     const base = img.dataset.srcBase || img.getAttribute('src') || '';
     if (!base) return;
     hideImgFallback(img);
+    const wrap = img.closest('.fig-img-wrap');
+    if (wrap) {
+      wrap.dataset.imgState = 'loading';
+      armSlowTimer(img);
+    }
     const attempts = (+img.dataset.imgAttempts || 0) + 1;
     img.dataset.imgAttempts = String(attempts);
     const sep = base.includes('?') ? '&' : '?';
@@ -566,10 +634,15 @@
     document.getElementById('back').textContent = `← ${t.back}`;
     for (const uid of unitEl.keys()) renderSide(uid);
     notesForLang();
-    // a failed image's fallback follows the interface's language
+    // failed/slow image overlays follow the interface's language
     docEl.querySelectorAll('.fig-img-wrap[data-img-state="error"]').forEach((wrap) => {
       const img = wrap.querySelector('img');
       if (img) renderImgFallback(wrap, img);
+    });
+    docEl.querySelectorAll('.fig-img-wrap[data-img-state="loading"] .fig-slow').forEach((pill) => {
+      const wrap = pill.closest('.fig-img-wrap');
+      const img = wrap && wrap.querySelector('img');
+      if (img) renderImgSlowHint(wrap, img);
     });
     if (window.DRApp) window.DRApp.onLang(lang, ui);
   }

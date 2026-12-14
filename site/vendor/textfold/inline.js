@@ -30,6 +30,13 @@
     if (!response.ok) throw new Error(`Reader asset ${response.status}`);
     return response;
   }
+  function preloadScript(name) {
+    const href = new URL(name, assets).href;
+    if ([...document.head.querySelectorAll('link[rel="preload"]')].some(el => el.href === href)) return;
+    const link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'script'; link.href = href;
+    document.head.append(link);
+  }
   function script(name) {
     return new Promise((resolve, reject) => {
       const element = document.createElement('script');
@@ -467,6 +474,8 @@
   }).observe(host, {attributes: true, attributeFilter: ['class']});
   (async () => {
     try {
+      preloadScript('i18n.js');
+      preloadScript('reader.js');
       const [shell, base, overrides, inline, data] = await Promise.all([
         get(new URL('inline.html', assets)).then(r => r.text()),
         get(new URL('reader.css', assets)).then(r => r.text()),

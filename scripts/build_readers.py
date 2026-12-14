@@ -391,9 +391,18 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             prefix = '../' * (len(path.parts) - 1)
             home = prefix + ('cn/index.html' if chinese else 'index.html')
             fulltext = full_by_pdf.get(report.get('source_pdf'))
-            contents, fulltext_section = '', ''
+            contents, fulltext_section, preload_links = '', '', ''
             if fulltext:
                 full_path, chunks = full_documents[fulltext['id']]
+                tfd_href = prefix + str(Path(full_path).with_suffix('.tfd'))
+                preload_links = (
+                    '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>'
+                    '<link rel="dns-prefetch" href="https://raw.githubusercontent.com">'
+                    f'<link rel="preload" href="{escape(tfd_href)}" as="fetch" crossorigin>'
+                    f'<link rel="preload" href="{escape(prefix)}assets/textfold/inline.js" as="script">'
+                    f'<link rel="preload" href="{escape(prefix)}assets/textfold/i18n.js" as="script">'
+                    f'<link rel="preload" href="{escape(prefix)}assets/textfold/reader.js" as="script">'
+                )
                 entries = []
                 for chunk in chunks:
                     heading = ' '.join(filter(None, [chunk.get('num'), chunk.get('title')]))
@@ -406,7 +415,7 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                             f'<span>({len(chunks)})</span></summary><ol>{"".join(entries)}</ol></details>')
                 fulltext_section = (
                     f'<section id="fulltext" class="textfold-inline" data-textfold-inline '
-                    f'data-ui="{t("en", "zh")}" data-document="{escape(prefix + str(Path(full_path).with_suffix(".tfd")))}" '
+                    f'data-ui="{t("en", "zh")}" data-document="{escape(tfd_href)}" '
                     f'data-assets="{escape(prefix)}assets/textfold/" aria-label="{t("Full text", "全文")}" aria-busy="true">'
                     f'<p class="textfold-loading">{t("Loading full text…", "正在载入全文…")}</p>'
                     f'<noscript><p><a href="{escape(fulltext["source_url"])}">'
@@ -426,7 +435,7 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                     f'<article class="markdown-body" id="summary">{SOURCE_LINE.sub("", body.replace("{{asset_prefix}}", prefix), count=1)}</article>',
                 'vendor': vendor,
                 'reader_class': ' reader--fulltext' if fulltext else '',
-                'reader_contents': contents, 'fulltext_section': fulltext_section,
+                'reader_contents': contents, 'fulltext_section': fulltext_section, 'preload_links': preload_links,
                 'reader_notice': reader_notice((fulltext or report).get('source_url') or report.get('source_url'),
                                                license_code, chinese, bool(fulltext)),
                 'reader_nav': reader_navigation(reader_nav.get(report['id']) if reader_nav else None, prefix, chinese),

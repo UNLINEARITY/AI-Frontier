@@ -286,6 +286,49 @@ $$
         self.assertIn('mailto:unlinearity@gmail.com', page)
         self.assertNotIn('{{reader_notice}}', page)
 
+    def test_fulltext_reader_emits_preconnect_and_preloads_while_summary_omits_them(self):
+        self.build()
+        summary_html = (self.output / 'abstracts/lab/model.html').read_text()
+        self.assertNotIn('rel="preconnect"', summary_html)
+        self.assertNotIn('rel="preload"', summary_html)
+
+        import json
+        folder = self.root / 'reader-content/lab/model'
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / 'fulltext.md').write_text('---\nid: lab:model\n---\n# Model\n\n## Intro\n\nBody text.\n')
+        record = {
+            'id': 'lab:model', 'vendor': 'lab', 'title': 'Model <test>', 'version': 'arxiv-v1',
+            'source_pdf': 'pdfs/model.pdf', 'source_sha256': 'source',
+            'source_url': 'https://example.org/model',
+            'document_path': 'reader-content/lab/model/fulltext.md',
+            'images': [],
+            'doc_meta': {
+                'id': 'lab:model', 'title': 'Model <test>', 'authors': [], 'date': '2026-01-01',
+                'version': 'arxiv-v1', 'abs_url': 'https://example.org/model',
+                'html_url': 'https://example.org/model',
+                'source': {'kind': 'markdown', 'name': 'fulltext.md'}, 'source_sha256': 'source',
+                'label': 'Model <test>', 'license': '', 'langs': ['en'], 'stale': [], 'versions': {},
+                'local': True, 'ai_generated': False, 'folding': 'first-sentence',
+            },
+        }
+        (self.root / 'reader-content/index.json').write_text(json.dumps({'schema_version': 1, 'reports': [record]}))
+        (self.root / 'site/vendor/textfold').mkdir(parents=True, exist_ok=True)
+        (self.root / 'site/vendor/textfold/template.html').write_text(
+            (ROOT / 'site/vendor/textfold/template.html').read_text())
+
+        ft_out = self.root / 'ft_output'
+        build_readers(self.root, ft_out, {'pdfs/model.pdf': self.summary}, {}, self.catalog)
+        en_ft = (ft_out / 'abstracts/lab/model.html').read_text()
+        self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>', en_ft)
+        self.assertIn('<link rel="dns-prefetch" href="https://raw.githubusercontent.com">', en_ft)
+        self.assertIn('<link rel="preload" href="../../fold/lab/model.tfd" as="fetch" crossorigin>', en_ft)
+        for name in ('inline.js', 'i18n.js', 'reader.js'):
+            self.assertIn(f'<link rel="preload" href="../../assets/textfold/{name}" as="script">', en_ft)
+
+        standalone = (ft_out / 'fold/lab/model.html').read_text()
+        self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>', standalone)
+        self.assertIn('<link rel="preload" href="model.tfd" as="fetch" crossorigin>', standalone)
+
 
 if __name__ == '__main__':
     unittest.main()

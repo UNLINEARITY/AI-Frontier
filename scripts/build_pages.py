@@ -13,6 +13,7 @@ from build_readers import build_readers, reader_path
 from archive_reports import DOCUMENT_TYPES, MODEL_CATEGORIES, VENDORS
 from model_groups import CATEGORY_GROUPS, TAG_TO_GROUP, model_groups
 from model_timeline import timeline_models
+from textfold_sources import load_textfold_index
 from textfold_static import copy_static_assets
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -233,15 +234,17 @@ def related_research_section(entries, reports, sources, summaries, web_readers, 
     )
 
 
-def model_card(model, target, labels, current_keys, chinese, prefix):
+def model_card(model, target, labels, current_keys, chinese, prefix, fulltext_tfds=None):
     categories = [key for key in CATEGORY_GROUPS if key in model.get('categories', [])]
     category_text = ' / '.join(CATEGORY_GROUPS[key][int(chinese)] for key in categories)
     search = ' '.join([model['model'], labels[model['vendor']]] + model.get('search_aliases', []))
     current = (model['vendor'], model['model'].casefold()) in current_keys
     date = model['release_date']
     date_markup = f'<time datetime="{date}">{date}</time>' if date else ('日期待确认' if chinese else 'Date unconfirmed')
+    tfd_rel = (fulltext_tfds or {}).get(target, '')
+    tfd_attr = f' data-tfd="{escape(prefix + tfd_rel)}"' if tfd_rel else ''
     return (f'<article class="card model-row" data-vendor="{model["vendor"]}" data-category="{escape(" ".join(categories))}" '
-            f'data-frontier="{int(current)}" data-date="{date}" data-title="{escape(model["model"])}" data-search="{escape(search)}">'
+            f'data-frontier="{int(current)}" data-date="{date}" data-title="{escape(model["model"])}" data-search="{escape(search)}"{tfd_attr}>'
             f'<div class="card-heading"><div class="publisher">{publisher_mark(model["vendor"], prefix)}'
             f'<span>{escape(labels[model["vendor"]])}</span></div></div>'
             f'<h2><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(model["model"])}'
@@ -582,6 +585,12 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
         entry['categories'] = model['categories']
         entry['frontier'] = (model['vendor'], model['model'].casefold()) in current_keys
     if page_targets:
+        fulltext_tfd_by_reader_path = {}
+        for rec in load_textfold_index(ROOT, reports).values():
+            summary = summaries.get(rec.get('source_pdf', ''))
+            if summary:
+                vendor_id, slug_id = rec['id'].split(':', 1)
+                fulltext_tfd_by_reader_path[reader_path(summary)] = f'fold/{vendor_id}/{slug_id}.tfd'
         # Real fragments for the showcase: the newest archived document, and a reader that has a figure.
         showcase_report = reports[0]
         showcase_reader, showcase_figure = None, None
@@ -620,8 +629,10 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                     r['title'], r['vendor'], VENDORS[r['vendor']], labels[r['vendor']],
                     r['version'], date, *linked_models
                 ]))
-                cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(card_search)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
-            model_cards = '\n'.join(model_card(model, entry['href'], labels, current_keys, chinese, prefix)
+                tfd_rel = fulltext_tfd_by_reader_path.get(target, '')
+                tfd_attr = f' data-tfd="{escape(prefix + tfd_rel)}"' if tfd_rel else ''
+                cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(card_search)}"{tfd_attr}><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
+            model_cards = '\n'.join(model_card(model, entry['href'], labels, current_keys, chinese, prefix, fulltext_tfd_by_reader_path)
                                     for model, entry in zip(timeline, timeline_data))
             publisher_options = ''.join(f'<option value="{v}">{escape(label)}</option>' for v, label in labels.items())
             type_options = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in DOCUMENT_TYPES.items())

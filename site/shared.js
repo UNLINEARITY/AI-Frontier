@@ -257,3 +257,65 @@ window.frontierPullReturn = function setupPullReturn({destination, onTrigger, is
   addEventListener('touchcancel', reset);
   return {reset};
 };
+
+// Low-priority hover/focus prefetch for local reading pages and their gzip TFD payloads.
+(() => {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+  const prefetched = new Set();
+  let inFlight = 0;
+  let timer = 0;
+  let activeAnchor = null;
+
+  function prefetchUrl(url) {
+    if (!url || prefetched.has(url)) return Promise.resolve();
+    prefetched.add(url);
+    return fetch(url, {priority: 'low'}).catch(() => {});
+  }
+
+  function schedule(anchor) {
+    if (!anchor) return;
+    let url;
+    try { url = new URL(anchor.href, location.href); } catch { return; }
+    if (url.origin !== location.origin || !url.pathname.includes('/abstracts/') ||
+        !url.pathname.endsWith('.html') || url.pathname === location.pathname) return;
+    if (prefetched.size >= 12 || inFlight >= 1) return;
+    clearTimeout(timer);
+    activeAnchor = anchor;
+    timer = setTimeout(() => {
+      if (activeAnchor !== anchor || inFlight >= 1 || prefetched.size >= 12) return;
+      const tfdHolder = anchor.dataset.tfd ? anchor : anchor.closest('[data-tfd]');
+      let tfdUrl = '';
+      if (tfdHolder?.dataset.tfd) {
+        try { tfdUrl = new URL(tfdHolder.dataset.tfd, location.href).href; } catch { tfdUrl = ''; }
+      }
+      inFlight += 1;
+      Promise.all([
+        prefetchUrl(url.href),
+        tfdUrl ? prefetchUrl(tfdUrl) : Promise.resolve(),
+      ]).finally(() => { inFlight = Math.max(0, inFlight - 1); });
+    }, 120);
+  }
+
+  function cancel(anchor) {
+    if (activeAnchor === anchor) { clearTimeout(timer); activeAnchor = null; }
+  }
+
+  document.addEventListener('pointerenter', event => {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (target) schedule(target);
+  }, {capture: true, passive: true});
+  document.addEventListener('pointerleave', event => {
+    const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (target) cancel(target);
+  }, {capture: true, passive: true});
+  document.addEventListener('focusin', event => {
+    const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (target) schedule(target);
+  }, {capture: true});
+  document.addEventListener('focusout', event => {
+    const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (target) cancel(target);
+  }, {capture: true});
+})();

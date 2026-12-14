@@ -253,6 +253,21 @@ class ShellTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '--assets-only'):
                 build(output, assets_only=True, only=['home'])
 
+    def test_image_loading_outline_and_card_tfd_prefetch_metadata(self):
+        from build_pages import model_card
+        for rel in ('site/vendor/textfold/inline.css', 'site/vendor/textfold/site-overrides.css'):
+            css = (ROOT / rel).read_text()
+            self.assertIn('.fig-img-wrap[data-img-state="loading"]', css)
+            self.assertIn('.fig-slow', css)
+            self.assertIn('outline: 1px solid var(--line);', css)
+        model = {'model': 'Demo', 'vendor': 'openai', 'release_date': '2026-01-01', 'categories': ['language']}
+        labels = {'openai': 'OpenAI'}
+        with_tfd = model_card(model, 'abstracts/openai/demo.html', labels, set(), False, '',
+                              {'abstracts/openai/demo.html': 'fold/openai/demo.tfd'})
+        without_tfd = model_card(model, 'abstracts/openai/demo.html', labels, set(), True, '../', {})
+        self.assertIn('data-tfd="fold/openai/demo.tfd"', with_tfd)
+        self.assertNotIn('data-tfd=', without_tfd)
+
 
 if __name__ == '__main__':
     unittest.main()
