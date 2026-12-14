@@ -96,7 +96,7 @@ We review sources and frontier model selections manually. See [known coverage ga
 
 If AI Frontier helps you find and read reports, consider giving the project a **Star** on GitHub.
 
-Original reports, source passages, figures, and publisher marks remain subject to their authors' and publishers' rights and terms. This repository does not relicense them.
+Original project code and build scripts are licensed under the [MIT License](LICENSE). Original reports, source passages, figures, publisher marks, and bundled components remain subject to [NOTICE.md](NOTICE.md) and their respective authors' and publishers' rights and terms; this repository does not relicense them.
 
 ## Rights and takedown
 

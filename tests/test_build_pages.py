@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from archive_reports import VENDORS
-from build_pages import (ICON_FILES, RESEARCH_KINDS, SITE_URL, build_reader_meta, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
-                         reader_sequence, related_research_section, timeline_date_range, write_not_found, write_robots, write_sitemap)
+from build_pages import (ICON_FILES, RESEARCH_KINDS, SITE_URL, build, build_reader_meta, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
+                         reader_sequence, related_research_section, resolve_only_targets, timeline_date_range, write_not_found, write_robots, write_sitemap)
 from model_timeline import timeline_models
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -203,6 +203,55 @@ class ShellTests(unittest.TestCase):
             self.assertIn('<span class="research-kind">', html)
             self.assertIn(research[0]['title'], html)
         self.assertIn('{{related_research}}', (ROOT / 'site/models.html').read_text())
+
+    def test_repository_license_and_directory_notices_exist(self):
+        self.assertIn('MIT License', (ROOT / 'LICENSE').read_text())
+        for rel in ('NOTICE.md', 'reader-content/NOTICE.md', 'figures/NOTICE.md', 'abstracts/NOTICE.md'):
+            text = (ROOT / rel).read_text()
+            self.assertIn('unlinearity@gmail.com', text)
+            self.assertIn('Rights+or+Takedown+Request', text)
+            self.assertNotIn('.pdf)', text)
+
+    def test_reader_keeps_sticky_header_and_hides_textfold_credit(self):
+        css = (ROOT / 'site/style.css').read_text()
+        self.assertNotIn('body:has(.reader) > header { position: relative;', css)
+        self.assertIn('--reader-header-height', css)
+        self.assertIn('top: var(--reader-header-height, 72px);', css)
+        for rel in ('site/vendor/textfold/inline.css', 'site/vendor/textfold/site-overrides.css'):
+            textfold_css = (ROOT / rel).read_text()
+            self.assertIn('.madewith', textfold_css)
+            self.assertIn('.local-fold-note', textfold_css)
+            self.assertIn('display: none !important;', textfold_css)
+        reader_js = (ROOT / 'site/vendor/textfold/reader.js').read_text()
+        self.assertNotIn('local-fold-note', reader_js)
+        self.assertNotIn('madewith', reader_js)
+
+    def test_resolve_only_targets_and_assets_only_sync(self):
+        readers = {
+            'deepseek:deepseek-v4': {},
+            'openai:shared': {},
+            'meta:shared': {},
+        }
+        pages, reports = resolve_only_targets(['deepseek:deepseek-v4,home', 'openai/shared'], readers)
+        self.assertEqual(pages, {'home'})
+        self.assertEqual(reports, ['deepseek:deepseek-v4', 'openai:shared'])
+        pages, reports = resolve_only_targets(['deepseek-v4', 'pages'], readers)
+        self.assertEqual(pages, {'home', 'models', 'reports'})
+        self.assertEqual(reports, ['deepseek:deepseek-v4'])
+        with self.assertRaisesRegex(ValueError, 'Ambiguous slug'):
+            resolve_only_targets(['shared'], readers)
+        with self.assertRaisesRegex(ValueError, 'Unknown --only target'):
+            resolve_only_targets(['nonexistent'], readers)
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            build(output, assets_only=True)
+            self.assertTrue((output / 'style.css').is_file())
+            self.assertTrue((output / 'reader.js').is_file())
+            self.assertTrue((output / 'assets/textfold/inline.css').is_file())
+            self.assertTrue((output / 'assets/textfold/inline.js').is_file())
+            self.assertFalse((output / 'index.html').exists())
+            with self.assertRaisesRegex(ValueError, '--assets-only'):
+                build(output, assets_only=True, only=['home'])
 
 
 if __name__ == '__main__':

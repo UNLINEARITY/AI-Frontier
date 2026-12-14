@@ -12,6 +12,7 @@ from build_readers import build_readers, reader_path
 from archive_reports import DOCUMENT_TYPES, MODEL_CATEGORIES, VENDORS
 from model_groups import CATEGORY_GROUPS, TAG_TO_GROUP, model_groups
 from model_timeline import timeline_models
+from textfold_static import copy_static_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
@@ -21,6 +22,13 @@ SITE_URL = 'https://unlinearity.github.io/AI-Frontier'
 ICON_FILES = ('favicon.svg', 'favicon-light.svg', 'favicon-dark.svg', 'favicon.ico', 'apple-touch-icon.png')
 TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡', 'system_card': '系统卡'}
 MARKS = {v: {'qwen': 'alibaba', 'amazon': 'aws'}.get(v, v) for v in VENDORS}
+SITE_ASSETS = (
+    'explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs',
+    'style.css', 'app.js', 'models.js', 'reports.js', 'motion.js',
+    'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js',
+    'search.js', 'reader.js', 'timeline-layout.js', 'timeline.js',
+)
+PAGE_TARGETS = frozenset({'home', 'models', 'reports'})
 
 NOT_FOUND_PAGE = """<!doctype html>
 <html lang="en">
@@ -429,7 +437,64 @@ def build_reader_meta(timeline, coverage, history, readers):
     return reader_meta
 
 
-def build(output):
+def copy_site_assets(output):
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    for name in SITE_ASSETS:
+        shutil.copyfile(ROOT / 'site' / name, output / name)
+    copy_static_assets(ROOT, output)
+
+
+def resolve_only_targets(raw_targets, readers):
+    tokens = []
+    for item in raw_targets:
+        for part in str(item).split(','):
+            token = part.strip()
+            if token:
+                tokens.append(token)
+    if not tokens:
+        raise ValueError('At least one target is required for --only')
+    by_slug = {}
+    for rid in readers:
+        _, slug = rid.split(':', 1)
+        by_slug.setdefault(slug, []).append(rid)
+    page_targets, report_ids = set(), []
+    seen_reports = set()
+    for token in tokens:
+        if token == 'pages':
+            page_targets.update(PAGE_TARGETS)
+        elif token in PAGE_TARGETS:
+            page_targets.add(token)
+        elif token in readers:
+            if token not in seen_reports:
+                report_ids.append(token)
+                seen_reports.add(token)
+        elif '/' in token and token.replace('/', ':', 1) in readers:
+            rid = token.replace('/', ':', 1)
+            if rid not in seen_reports:
+                report_ids.append(rid)
+                seen_reports.add(rid)
+        elif token in by_slug:
+            matches = by_slug[token]
+            if len(matches) != 1:
+                raise ValueError(f'Ambiguous slug {token!r}; use one of: {", ".join(sorted(matches))}')
+            rid = matches[0]
+            if rid not in seen_reports:
+                report_ids.append(rid)
+                seen_reports.add(rid)
+        else:
+            raise ValueError(f'Unknown --only target {token!r}; expected vendor:slug, unique slug, or one of: home, models, reports, pages')
+    return page_targets, report_ids
+
+
+def build(output, *, assets_only=False, only=None):
+    output = Path(output)
+    if assets_only and only:
+        raise ValueError('--assets-only cannot be combined with --only')
+    if assets_only:
+        copy_site_assets(output)
+        print(f'Synced static site and TextFold assets in {output}')
+        return
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader((ROOT / 'catalog.csv').open(encoding='utf-8', newline='')))
     reports = sorted((r for r in rows if r['status'] == 'archived'),
@@ -438,6 +503,12 @@ def build(output):
     sources = {(s['vendor'], s['slug']): s for s in json.loads((ROOT / 'sources.json').read_text())}
     summary_file = ROOT / 'abstracts/index.json'
     readers = {r['id']: r for r in json.loads(summary_file.read_text())['reports']} if summary_file.exists() else {}
+    if only is not None:
+        page_targets, report_ids = resolve_only_targets(only, readers)
+        partial = True
+    else:
+        page_targets, report_ids = set(PAGE_TARGETS), None
+        partial = False
     summaries = {r['source_pdf']: r for r in readers.values() if r.get('source_pdf')}
     web_readers = {(r['vendor'], name): r for r in readers.values() if r.get('source_kind') == 'html' for name in r['models']}
     history = json.loads((ROOT / 'model-history.json').read_text())
@@ -480,9 +551,16 @@ def build(output):
                 report_licenses[entry['id']] = lic
             if entry.get('catalog_pdf'):
                 report_licenses[entry['catalog_pdf']] = lic
-    reader_count, preview_count = build_readers(
-        ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses
-    )
+    if not partial:
+        reader_count, preview_count = build_readers(
+            ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses
+        )
+    elif report_ids:
+        reader_count, preview_count = build_readers(
+            ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses, only_ids=report_ids
+        )
+    else:
+        reader_count, preview_count = 0, 0
     brand = json.loads((ROOT / '.github/brand.json').read_text())
     models = [m for m in coverage['models'] if m.get('lifecycle', 'active') == 'active'
               and (m.get('latest_categories') or m.get('frontier_categories'))]
@@ -490,257 +568,280 @@ def build(output):
     for model, entry in zip(timeline, timeline_data):
         entry['categories'] = model['categories']
         entry['frontier'] = (model['vendor'], model['model'].casefold()) in current_keys
-    # Real fragments for the showcase: the newest archived document, and a reader that has a figure.
-    showcase_report = reports[0]
-    showcase_reader, showcase_figure = None, None
-    for report in reports:
-        summary = summaries.get(report['local_path'])
-        if not summary:
-            continue
-        figures_for = figure_reports.get(summary['id'], {}).get('figures') or []
-        if figures_for:
-            showcase_reader, showcase_figure = summary, figures_for[0]
-            break
-    if showcase_reader is None:
-        raise ValueError('No reading page with a figure is available for the showcase section')
-    timeline_template = (ROOT / 'site/timeline.html').read_text()
-    template = (ROOT / 'site/template.html').read_text().replace('{{model_timeline}}', timeline_template)
-    directory_template = (ROOT / 'site/models.html').read_text()
-    reports_template = (ROOT / 'site/reports.html').read_text()
-    for chinese in (False, True):
-        labels = dict(VENDORS)
-        if not chinese:
-            labels['zai'] = 'Z.ai / Zhipu AI'
-        prefix = '../' if chinese else ''
-        def mark(vendor):
-            return publisher_mark(vendor, prefix)
-        cards = []
-        for r in reports:
-            date = r['published_date'] or ('日期待确认' if chinese else 'Date unconfirmed')
-            kind = DOCUMENT_TYPES[r['document_type']][0]
-            badge = '' if kind.casefold() in r['title'].casefold() else f'<span class="document-badge" data-kind="{r["document_type"]}">{kind}</span>'
-            revision = f" · {r['version']}" if r['version'].startswith('arxiv-') else ''
-            target = report_target(r, summaries)
-            summary = summaries.get(r['local_path'])
-            slug = summary['id'].split(':', 1)[1] if summary else slug_by_title.get((r['vendor'], r['title']), '')
-            linked_models = list(dict.fromkeys(report_search_terms.get((r['vendor'], slug), [])))
-            card_search = ' '.join(filter(None, [
-                r['title'], r['vendor'], VENDORS[r['vendor']], labels[r['vendor']],
-                r['version'], date, *linked_models
-            ]))
-            cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(card_search)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
-        model_cards = '\n'.join(model_card(model, entry['href'], labels, current_keys, chinese, prefix)
-                                for model, entry in zip(timeline, timeline_data))
-        publisher_options = ''.join(f'<option value="{v}">{escape(label)}</option>' for v, label in labels.items())
-        type_options = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in DOCUMENT_TYPES.items())
-        category_options = ''.join(f'<option value="{gid}">{escape(CATEGORY_GROUPS[gid][int(chinese)])}</option>' for gid in CATEGORY_GROUPS)
-        values = {
-            'lang': 'zh-CN' if chinese else 'en', 'prefix': '../' if chinese else '',
-            'name': escape(brand['name']), 'tagline': escape(brand.get('hero_line_cn' if chinese else 'hero_line', brand['tagline_cn' if chinese else 'tagline'])),
-            'intro': '原始报告，前沿模型。从语言与多模态 AI，到机器人与世界模型。' if chinese else 'Original reports. Frontier models. From language and multimodal AI to robotics and world models.',
-            'switch': '../index.html' if chinese else 'cn/index.html', 'switch_label': '切换至 English' if chinese else 'Switch to 中文',
-            'switch_compact': '中 → EN' if chinese else 'EN → 中',
-            'repository': REPOSITORY, 'star': '给项目点个 Star' if chinese else 'Star on GitHub',
-            'date_range': timeline_date_range(timeline),
-            'report_count': str(len(reports)), 'publisher_count': str(len(VENDORS)), 'model_count': str(len(models)),
-            'reports': '原始报告' if chinese else 'Original reports', 'publishers': '厂商' if chinese else 'Publishers',
-            'report_unit': '份报告' if chinese else 'reports', 'lab_unit': '家厂商' if chinese else 'publishers',
-            'models': '前沿模型' if chinese else 'Frontier models', 'updated': ('更新于：' if chinese else 'Updated: ') + coverage.get('updated_at', coverage['checked_at']),
-            'search': '搜索报告、模型或厂商' if chinese else 'Search reports, models, or publishers',
-            'all_publishers': '全部厂商' if chinese else 'All publishers', 'all_types': '全部文档类型' if chinese else 'All document types',
-            'all_categories': '全部模型类别' if chinese else 'All model categories',
-            'publisher_options': publisher_options, 'type_options': type_options, 'category_options': category_options,
-            'timeline_data': json.dumps(timeline_data, ensure_ascii=False).replace('<', '\\u003c'),
-            'home_filter': ('<select id="timeline-lab" aria-label="' + ('按厂商筛选时间线' if chinese else 'Filter timeline by publisher')
-                            + '"><option value="">' + ('全部厂商' if chinese else 'All publishers') + '</option>'
-                            + publisher_options + '</select>'),
-            'models_label': '个模型' if chinese else 'models',
-            'open_directory': '进入模型库' if chinese else 'Open models',
-            'preview_timeline': '在时间线查看' if chinese else 'Show on timeline',
-            'archive_info': '收录统计与来源' if chinese else 'Archive statistics and sources',
-            'timeline_title': '模型时间线' if chinese else 'Model timeline',
-            'timeline_search': '搜索时间线中的模型或厂商' if chinese else 'Find a model or publisher on the timeline',
-            'timeline_pan': '拖动浏览时间线' if chinese else 'Drag to explore the timeline',
-            'timeline_help': '时间线操作帮助' if chinese else 'Timeline controls',
-            'return_help': '返回首页帮助' if chinese else 'How to return home',
-            'timeline_gesture': '按真实时间间隔排布 · 拖动平移 · 双击或双指缩放 · 悬停查看同一厂商' if chinese else 'Spaced by real time · Drag to pan · Double-click or pinch to zoom · Hover to trace a publisher',
-            'timeline_expand': '切换大图模式' if chinese else 'Toggle large chart',
-            'timeline_zoom_in': '放大时间线' if chinese else 'Zoom in',
-            'timeline_zoom_out': '缩小时间线' if chinese else 'Zoom out',
-            'timeline_fit': '全览' if chinese else 'Fit all',
-            'timeline_overview_label': '全局模型时间线' if chinese else 'All model releases',
-            'timeline_window_label': '可见时间范围' if chinese else 'Visible time window',
-            'timeline_start_label': '起始日期' if chinese else 'Start date',
-            'timeline_end_label': '结束日期' if chinese else 'End date',
-            'timeline_overview_help': '拖动选区平移，拖动两端缩放；方向键调整，双击全览。' if chinese else 'Drag the window to pan or its ends to zoom. Use arrow keys to adjust; double-click to fit all.',
-            'timeline_latest': '最新' if chinese else 'Latest',
-            'timeline_span_label': '时间范围' if chinese else 'Time span',
-            'timeline_span_all': '全部' if chinese else 'All',
-            'timeline_span_2y': '2 年' if chinese else '2Y',
-            'timeline_span_1y': '1 年' if chinese else '1Y',
-            'timeline_span_6m': '6 个月' if chinese else '6M',
-            'timeline_span_3m': '3 个月' if chinese else '3M',
-            'timeline_undated': '日期待确认' if chinese else 'Date unconfirmed',
-            'timeline_empty': '当前范围内没有已确认日期的模型' if chinese else 'No dated models in this view',
-            'timeline_count_label': '个模型' if chinese else 'models',
-            'timeline_count': str(len(timeline)),
-            'undated_scope_option': ('<option value="undated">' + ('日期待确认' if chinese else 'Date unconfirmed') + '</option>') if any(not model['release_date'] for model in timeline) else '',
-            'model_list_label': '模型列表' if chinese else 'Model list',
-            'timeline_list_href': 'models.html', 'timeline_list_attrs': ' data-model-entry', 'timeline_list_arrow': '→',
-            'all_models_link': f'浏览全部 {len(timeline)} 个模型' if chinese else f'Browse all {len(timeline)} models',
-            'cards': '\n'.join(cards), 'empty': '未找到匹配结果，请调整搜索或筛选条件。' if chinese else 'No matches. Try a different search or filter.',
-            'footer': '从原始报告走向技术洞察。' if chinese else 'From original reports to technical insight.',
-            'footer_rights': (
-                f'第三方报告、图片与厂商标识归原权利人所有。版权或下架联系：'
-                f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
-                f'<a href="{TAKEDOWN_URL}" target="_blank" rel="noopener">GitHub Issue</a>。'
-                if chinese else
-                f"Third-party reports, figures and marks remain their publishers' property. Rights or takedown: "
-                f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
-                f'<a href="{TAKEDOWN_URL}" target="_blank" rel="noopener">GitHub Issue</a>.'
-            ),
-            'results': '条结果' if chinese else 'results',
-            'explore': '探索报告' if chinese else 'Explore the archive',
-            'browse_labs': '按厂商浏览' if chinese else 'Browse by publisher',
-            'publisher_hint': '柱高按各厂商独立缩放。滑过柱形图或用左右键对比同一季度。' if chinese else
-                              'Bars scale per publisher. Hover or use the arrow keys to compare quarterly releases.',
-            'clear': '清除筛选' if chinese else 'Clear filters',
-            'sort_label': '排序' if chinese else 'Sort',
-            'newest': '日期：由新到旧' if chinese else 'Date: newest first',
-            'oldest': '日期：由旧到新' if chinese else 'Date: oldest first',
-            'alphabetical': '标题：A–Z' if chinese else 'Title: A–Z',
-            'theme_label': '外观' if chinese else 'Appearance',
-            'light_theme': '浅色' if chinese else 'Light',
-            'dark_theme': '深色' if chinese else 'Dark',
-            'system_theme': '跟随系统' if chinese else 'System',
-            'top': '回到顶部' if chinese else 'Back to top',
-            'skip': '跳到内容' if chinese else 'Skip to content',
-            'evidence': '原始文档 · 清晰分类 · 来源可追溯' if chinese else 'Original documents · Clear categories · Traceable sources',
-            'page_title': ('AI Frontier — 官方前沿 AI 报告、核心原图与模型发布时间线' if chinese else
-                           'AI Frontier — official frontier AI reports, core figures and a model timeline'),
-            'description': (f'来自 {len(VENDORS)} 家厂商的 {len(reports)} 份官方技术报告、模型卡与系统卡，附原文概要、核心原图，以及 {len(timeline)} 个模型的发布时间线。'
-                            if chinese else
-                            f'{len(reports)} official technical reports, model cards and system cards from {len(VENDORS)} publishers, '
-                            f'with source summaries, core figures and a release timeline of {len(timeline)} models.'),
-            'nav_reports': '报告' if chinese else 'Reports',
-            'nav_timeline': '时间线' if chinese else 'Timeline',
-            'nav_labs': '厂商' if chinese else 'Publishers',
-            'nav_models': '模型' if chinese else 'Models',
-            'nav_label': '主导航' if chinese else 'Main navigation',
-            'nav_explore_href': 'index.html#explore', 'nav_explore': '技术探索' if chinese else 'Explore',
-            'nav_publishers_href': '#publishers', 'nav_timeline_href': '#timeline', 'nav_reports_href': 'reports.html',
-            'nav_home': '首页' if chinese else 'Home', 'skip_href': '#publishers',
-            'report_return_hint': '在顶部继续向上滑，返回刚才的首页位置。' if chinese else 'Scroll up past the top to return to where you left the home page.',
-            'publisher_tiles': publisher_tiles(timeline, reports, labels, chinese, prefix),
-            'dated_models': str(sum(1 for model in timeline if model['release_date'])),
-            'dated_label': '个模型已有发布日期' if chinese else 'models with a release date',
-            'stat_plate': cadence_plate(timeline, chinese),
-            'stat_plate_caption': '按季度的模型发布数，取自档案自己记录的日期' if chinese else
-                                  "models per quarter, from the archive's own recorded dates",
-            'reader_count': str(len(readers)),
-            'reader_label': '篇含原文概要与核心原图的报告' if chinese else 'reports with an original-language summary and core figures',
-            'figure_count': str(sum(len(record.get('figures') or []) for record in figure_reports.values())),
-            'figure_label': '张核心原图，附印刷版图注与页码' if chinese else 'core figures with their printed captions and page numbers',
-            'showcase_label': '收进来什么，读的人拿到什么' if chinese else 'What arrives and what a reader gets',
-            'showcase_in_title': '收进来的' if chinese else 'What arrives',
-            'showcase_in_lead': '官方文档按发布时的原样登记：标题、发布方、类型、日期、修订版本，以及发布方自己的链接。' if chinese else
-                                "Official documents are filed exactly as published: title, publisher, type, date, revision, and the publisher's own link.",
-            'showcase_input': showcase_input(showcase_report, chinese),
-            'showcase_out_title': '读的人拿到什么' if chinese else 'What a reader gets',
-            'showcase_out_lead': '原文段落、带印刷版图注与页码的核心原图，以及并排的官方来源。' if chinese else
-                                 'The original passage, the core figures with their printed captions and page numbers, and the official source beside them.',
-            'showcase_output': showcase_output(showcase_reader, showcase_figure, chinese),
-            'proof_title': '每份文档来自哪里' if chinese else 'Where every document comes from',
-            'proof_lead': '官方来源、日期、修订与校验值逐份记录。' if chinese else 'Official sources, dates, revisions and checksums are recorded per document.',
-            'proof_publisher': '厂商' if chinese else 'Publisher',
-            'proof_reports': '报告' if chinese else 'Reports',
-            'proof_models': '前沿模型' if chinese else 'Frontier models',
-            'proof_latest': '最新一份' if chinese else 'Newest',
-            'proof_source': '档案目录' if chinese else 'Collection',
-            'proof_rows': proof_table(reports, models, readers, chinese),
-            'proof_note': ('原始 PDF 保留在发布方；本站保留官方链接、记录的日期与修订，以及已校验文件的校验值。' if chinese else
-                           'Original PDFs stay with their publishers; this archive keeps the official link, the recorded date and revision, '
-                           'and a checksum of the file it verified.'),
-            'cta_title': '少了一份报告，或发现了更新的修订？' if chinese else 'A missing report, or a newer revision?',
-            'cta_lead': '把发布方的官方链接发来，核实后收录。' if chinese else "Send the publisher's official link and it will be verified and added.",
-            'cta_action': '补充报告或提交更正' if chinese else 'Suggest a report or correction',
-        }
-        values['hero_curves'] = hero_curves()
-        values['hero_heading'] = hero_heading(html.unescape(values['tagline']), chinese)
-        page = template.replace('{{nav_explore_href}}', '#explore').replace(
-            '</head>', '<link rel="stylesheet" href="{{prefix}}explore.css">'
-            '<script type="module" src="{{prefix}}explore.mjs"></script></head>')
-        for key, value in values.items():
-            page = page.replace('{{' + key + '}}', value)
-        target = output / ('cn/index.html' if chinese else 'index.html')
-        target.parent.mkdir(exist_ok=True)
-        target.write_text(page, encoding='utf-8')
-        directory_values = dict(values, home_filter='', page_title='模型 — AI Frontier' if chinese else 'Models — AI Frontier',
-                                description=f'浏览 {len(timeline)} 个历史与当前模型，阅读概要原文与核心图片。' if chinese else
-                                            f'Browse {len(timeline)} historical and current models, with original summaries and core figures.',
-                                switch='../models.html' if chinese else 'cn/models.html',
-                                directory_title='模型' if chinese else 'Models',
-                                directory_intro='历史与当前模型，直接阅读原文或访问官方来源。' if chinese else
-                                                'Historical and current models. Read the original report or visit the official source.',
-                                directory_search='搜索模型或厂商' if chinese else 'Search models or publishers',
-                                directory_scope='模型范围' if chinese else 'Model scope',
-                                all_models='全部模型' if chinese else 'All models', model_cards=model_cards,
-                                related_research=related_research_section(
-                                    related_entries, reports, sources, summaries, web_readers, labels, chinese, prefix
-                                ),
-                                nav_publishers_href='index.html#publishers', nav_timeline_href='#timeline', timeline_list_href='#model-list', timeline_list_attrs='', timeline_list_arrow='↓',
-                                nav_reports_href='reports.html', skip_href='#collection')
-        header = template.split('<main>', 1)[0].replace('data-page="home"', 'data-page="models"')
-        group_data = json.dumps({'tagToGroup': TAG_TO_GROUP}, ensure_ascii=False).replace('<', '\\u003c')
-        header = header.replace('src="{{prefix}}app.js"', 'src="{{prefix}}models.js"').replace(
-            '<script src="{{prefix}}models.js" defer>',
-            f'<script type="application/json" id="group-data">{group_data}</script><script src="{{{{prefix}}}}models.js" defer>')
-        footer = template[template.index('<footer>'):]
-        directory_page = directory_template.replace('{{page_header}}', header).replace('{{page_footer}}', footer).replace('{{model_timeline}}', timeline_template)
-        for key, value in directory_values.items():
-            directory_page = directory_page.replace('{{' + key + '}}', value)
-        (output / ('cn/models.html' if chinese else 'models.html')).write_text(directory_page, encoding='utf-8')
-        report_values = dict(values, page_title='原始报告 — AI Frontier' if chinese else 'Original reports — AI Frontier',
-                             description=f'浏览来自 {len(VENDORS)} 家厂商的 {len(reports)} 份官方报告。' if chinese else
-                                         f'Browse {len(reports)} official reports from {len(VENDORS)} publishers.',
-                             switch='../reports.html' if chinese else 'cn/reports.html',
-                             nav_publishers_href='index.html#publishers', nav_timeline_href='models.html#timeline',
-                             nav_reports_href='reports.html', skip_href='#collection')
-        report_header = template.split('<main>', 1)[0].replace('data-page="home"', 'data-page="reports"')
-        report_header = report_header.replace('src="{{prefix}}app.js"', 'src="{{prefix}}reports.js"').replace(
-            '<script src="{{prefix}}timeline-layout.js" defer></script><script src="{{prefix}}timeline.js" defer></script>', '')
-        report_page = reports_template.replace('{{page_header}}', report_header).replace('{{page_footer}}', footer)
-        for key, value in report_values.items():
-            report_page = report_page.replace('{{' + key + '}}', value)
-        (output / ('cn/reports.html' if chinese else 'reports.html')).write_text(report_page, encoding='utf-8')
-        # Keep bookmarked term queries working after moving Explore to the homepage.
-        legacy = ('<!doctype html><html lang="' + values['lang'] + '"><meta charset="utf-8">'
-                  '<title>' + values['nav_explore'] + '</title>'
-                  '<script>location.replace("index.html"+location.search+"#explore")</script>'
-                  '<a href="index.html#explore">' + values['nav_explore'] + '</a></html>')
-        (target.parent / 'explore.html').write_text(legacy, encoding='utf-8')
-    (output / 'terms').mkdir(exist_ok=True)
-    for name in ('wordcloud.json', 'documents.json', 'term-details.json'):
-        shutil.copyfile(ROOT / 'terms' / name, output / 'terms' / name)
-    for name in ('explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs'):
-        shutil.copyfile(ROOT / 'site' / name, output / name)
-    for name in ('style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js', 'search.js', 'reader.js', 'timeline-layout.js', 'timeline.js'):
-        shutil.copyfile(ROOT / 'site' / name, output / name)
-    (output / 'assets').mkdir(exist_ok=True)
-    shutil.copytree(ROOT / 'assets/vendors', output / 'assets/vendors', dirs_exist_ok=True)
-    for icon in ICON_FILES:
-        source = ROOT / 'assets/branding' / icon
-        if not source.is_file():
-            raise FileNotFoundError(f'Missing branding icon: {source}')
-        shutil.copyfile(source, output / icon)
-    write_robots(output)
-    write_sitemap(output, readers)
-    write_not_found(output)
-    (output / '.nojekyll').touch()
-    print(f'Built {reader_count} reading pages and {preview_count} figure previews; {len(reports)} reports and {len(models)} frontier entries in {output}')
+    if page_targets:
+        # Real fragments for the showcase: the newest archived document, and a reader that has a figure.
+        showcase_report = reports[0]
+        showcase_reader, showcase_figure = None, None
+        for report in reports:
+            summary = summaries.get(report['local_path'])
+            if not summary:
+                continue
+            figures_for = figure_reports.get(summary['id'], {}).get('figures') or []
+            if figures_for:
+                showcase_reader, showcase_figure = summary, figures_for[0]
+                break
+        if showcase_reader is None:
+            raise ValueError('No reading page with a figure is available for the showcase section')
+        timeline_template = (ROOT / 'site/timeline.html').read_text()
+        template = (ROOT / 'site/template.html').read_text().replace('{{model_timeline}}', timeline_template)
+        directory_template = (ROOT / 'site/models.html').read_text()
+        reports_template = (ROOT / 'site/reports.html').read_text()
+        for chinese in (False, True):
+            labels = dict(VENDORS)
+            if not chinese:
+                labels['zai'] = 'Z.ai / Zhipu AI'
+            prefix = '../' if chinese else ''
+            def mark(vendor):
+                return publisher_mark(vendor, prefix)
+            cards = []
+            for r in reports:
+                date = r['published_date'] or ('日期待确认' if chinese else 'Date unconfirmed')
+                kind = DOCUMENT_TYPES[r['document_type']][0]
+                badge = '' if kind.casefold() in r['title'].casefold() else f'<span class="document-badge" data-kind="{r["document_type"]}">{kind}</span>'
+                revision = f" · {r['version']}" if r['version'].startswith('arxiv-') else ''
+                target = report_target(r, summaries)
+                summary = summaries.get(r['local_path'])
+                slug = summary['id'].split(':', 1)[1] if summary else slug_by_title.get((r['vendor'], r['title']), '')
+                linked_models = list(dict.fromkeys(report_search_terms.get((r['vendor'], slug), [])))
+                card_search = ' '.join(filter(None, [
+                    r['title'], r['vendor'], VENDORS[r['vendor']], labels[r['vendor']],
+                    r['version'], date, *linked_models
+                ]))
+                cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(card_search)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
+            model_cards = '\n'.join(model_card(model, entry['href'], labels, current_keys, chinese, prefix)
+                                    for model, entry in zip(timeline, timeline_data))
+            publisher_options = ''.join(f'<option value="{v}">{escape(label)}</option>' for v, label in labels.items())
+            type_options = ''.join(f'<option value="{k}">{v[0]}</option>' for k, v in DOCUMENT_TYPES.items())
+            category_options = ''.join(f'<option value="{gid}">{escape(CATEGORY_GROUPS[gid][int(chinese)])}</option>' for gid in CATEGORY_GROUPS)
+            values = {
+                'lang': 'zh-CN' if chinese else 'en', 'prefix': '../' if chinese else '',
+                'name': escape(brand['name']), 'tagline': escape(brand.get('hero_line_cn' if chinese else 'hero_line', brand['tagline_cn' if chinese else 'tagline'])),
+                'intro': '原始报告，前沿模型。从语言与多模态 AI，到机器人与世界模型。' if chinese else 'Original reports. Frontier models. From language and multimodal AI to robotics and world models.',
+                'switch': '../index.html' if chinese else 'cn/index.html', 'switch_label': '切换至 English' if chinese else 'Switch to 中文',
+                'switch_compact': '中 → EN' if chinese else 'EN → 中',
+                'repository': REPOSITORY, 'star': '给项目点个 Star' if chinese else 'Star on GitHub',
+                'date_range': timeline_date_range(timeline),
+                'report_count': str(len(reports)), 'publisher_count': str(len(VENDORS)), 'model_count': str(len(models)),
+                'reports': '原始报告' if chinese else 'Original reports', 'publishers': '厂商' if chinese else 'Publishers',
+                'report_unit': '份报告' if chinese else 'reports', 'lab_unit': '家厂商' if chinese else 'publishers',
+                'models': '前沿模型' if chinese else 'Frontier models', 'updated': ('更新于：' if chinese else 'Updated: ') + coverage.get('updated_at', coverage['checked_at']),
+                'search': '搜索报告、模型或厂商' if chinese else 'Search reports, models, or publishers',
+                'all_publishers': '全部厂商' if chinese else 'All publishers', 'all_types': '全部文档类型' if chinese else 'All document types',
+                'all_categories': '全部模型类别' if chinese else 'All model categories',
+                'publisher_options': publisher_options, 'type_options': type_options, 'category_options': category_options,
+                'timeline_data': json.dumps(timeline_data, ensure_ascii=False).replace('<', '\\u003c'),
+                'home_filter': ('<select id="timeline-lab" aria-label="' + ('按厂商筛选时间线' if chinese else 'Filter timeline by publisher')
+                                + '"><option value="">' + ('全部厂商' if chinese else 'All publishers') + '</option>'
+                                + publisher_options + '</select>'),
+                'models_label': '个模型' if chinese else 'models',
+                'open_directory': '进入模型库' if chinese else 'Open models',
+                'preview_timeline': '在时间线查看' if chinese else 'Show on timeline',
+                'archive_info': '收录统计与来源' if chinese else 'Archive statistics and sources',
+                'timeline_title': '模型时间线' if chinese else 'Model timeline',
+                'timeline_search': '搜索时间线中的模型或厂商' if chinese else 'Find a model or publisher on the timeline',
+                'timeline_pan': '拖动浏览时间线' if chinese else 'Drag to explore the timeline',
+                'timeline_help': '时间线操作帮助' if chinese else 'Timeline controls',
+                'return_help': '返回首页帮助' if chinese else 'How to return home',
+                'timeline_gesture': '按真实时间间隔排布 · 拖动平移 · 双击或双指缩放 · 悬停查看同一厂商' if chinese else 'Spaced by real time · Drag to pan · Double-click or pinch to zoom · Hover to trace a publisher',
+                'timeline_expand': '切换大图模式' if chinese else 'Toggle large chart',
+                'timeline_zoom_in': '放大时间线' if chinese else 'Zoom in',
+                'timeline_zoom_out': '缩小时间线' if chinese else 'Zoom out',
+                'timeline_fit': '全览' if chinese else 'Fit all',
+                'timeline_overview_label': '全局模型时间线' if chinese else 'All model releases',
+                'timeline_window_label': '可见时间范围' if chinese else 'Visible time window',
+                'timeline_start_label': '起始日期' if chinese else 'Start date',
+                'timeline_end_label': '结束日期' if chinese else 'End date',
+                'timeline_overview_help': '拖动选区平移，拖动两端缩放；方向键调整，双击全览。' if chinese else 'Drag the window to pan or its ends to zoom. Use arrow keys to adjust; double-click to fit all.',
+                'timeline_latest': '最新' if chinese else 'Latest',
+                'timeline_span_label': '时间范围' if chinese else 'Time span',
+                'timeline_span_all': '全部' if chinese else 'All',
+                'timeline_span_2y': '2 年' if chinese else '2Y',
+                'timeline_span_1y': '1 年' if chinese else '1Y',
+                'timeline_span_6m': '6 个月' if chinese else '6M',
+                'timeline_span_3m': '3 个月' if chinese else '3M',
+                'timeline_undated': '日期待确认' if chinese else 'Date unconfirmed',
+                'timeline_empty': '当前范围内没有已确认日期的模型' if chinese else 'No dated models in this view',
+                'timeline_count_label': '个模型' if chinese else 'models',
+                'timeline_count': str(len(timeline)),
+                'undated_scope_option': ('<option value="undated">' + ('日期待确认' if chinese else 'Date unconfirmed') + '</option>') if any(not model['release_date'] for model in timeline) else '',
+                'model_list_label': '模型列表' if chinese else 'Model list',
+                'timeline_list_href': 'models.html', 'timeline_list_attrs': ' data-model-entry', 'timeline_list_arrow': '→',
+                'all_models_link': f'浏览全部 {len(timeline)} 个模型' if chinese else f'Browse all {len(timeline)} models',
+                'cards': '\n'.join(cards), 'empty': '未找到匹配结果，请调整搜索或筛选条件。' if chinese else 'No matches. Try a different search or filter.',
+                'footer': '从原始报告走向技术洞察。' if chinese else 'From original reports to technical insight.',
+                'footer_rights': (
+                    f'第三方报告、图片与厂商标识归原权利人所有。版权或下架联系：'
+                    f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
+                    f'<a href="{TAKEDOWN_URL}" target="_blank" rel="noopener">GitHub Issue</a>。'
+                    if chinese else
+                    f"Third-party reports, figures and marks remain their publishers' property. Rights or takedown: "
+                    f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
+                    f'<a href="{TAKEDOWN_URL}" target="_blank" rel="noopener">GitHub Issue</a>.'
+                ),
+                'results': '条结果' if chinese else 'results',
+                'explore': '探索报告' if chinese else 'Explore the archive',
+                'browse_labs': '按厂商浏览' if chinese else 'Browse by publisher',
+                'publisher_hint': '柱高按各厂商独立缩放。滑过柱形图或用左右键对比同一季度。' if chinese else
+                                  'Bars scale per publisher. Hover or use the arrow keys to compare quarterly releases.',
+                'clear': '清除筛选' if chinese else 'Clear filters',
+                'sort_label': '排序' if chinese else 'Sort',
+                'newest': '日期：由新到旧' if chinese else 'Date: newest first',
+                'oldest': '日期：由旧到新' if chinese else 'Date: oldest first',
+                'alphabetical': '标题：A–Z' if chinese else 'Title: A–Z',
+                'theme_label': '外观' if chinese else 'Appearance',
+                'light_theme': '浅色' if chinese else 'Light',
+                'dark_theme': '深色' if chinese else 'Dark',
+                'system_theme': '跟随系统' if chinese else 'System',
+                'top': '回到顶部' if chinese else 'Back to top',
+                'skip': '跳到内容' if chinese else 'Skip to content',
+                'evidence': '原始文档 · 清晰分类 · 来源可追溯' if chinese else 'Original documents · Clear categories · Traceable sources',
+                'page_title': ('AI Frontier — 官方前沿 AI 报告、核心原图与模型发布时间线' if chinese else
+                               'AI Frontier — official frontier AI reports, core figures and a model timeline'),
+                'description': (f'来自 {len(VENDORS)} 家厂商的 {len(reports)} 份官方技术报告、模型卡与系统卡，附原文概要、核心原图，以及 {len(timeline)} 个模型的发布时间线。'
+                                if chinese else
+                                f'{len(reports)} official technical reports, model cards and system cards from {len(VENDORS)} publishers, '
+                                f'with source summaries, core figures and a release timeline of {len(timeline)} models.'),
+                'nav_reports': '报告' if chinese else 'Reports',
+                'nav_timeline': '时间线' if chinese else 'Timeline',
+                'nav_labs': '厂商' if chinese else 'Publishers',
+                'nav_models': '模型' if chinese else 'Models',
+                'nav_label': '主导航' if chinese else 'Main navigation',
+                'nav_explore_href': 'index.html#explore', 'nav_explore': '技术探索' if chinese else 'Explore',
+                'nav_publishers_href': '#publishers', 'nav_timeline_href': '#timeline', 'nav_reports_href': 'reports.html',
+                'nav_home': '首页' if chinese else 'Home', 'skip_href': '#publishers',
+                'report_return_hint': '在顶部继续向上滑，返回刚才的首页位置。' if chinese else 'Scroll up past the top to return to where you left the home page.',
+                'publisher_tiles': publisher_tiles(timeline, reports, labels, chinese, prefix),
+                'dated_models': str(sum(1 for model in timeline if model['release_date'])),
+                'dated_label': '个模型已有发布日期' if chinese else 'models with a release date',
+                'stat_plate': cadence_plate(timeline, chinese),
+                'stat_plate_caption': '按季度的模型发布数，取自档案自己记录的日期' if chinese else
+                                      "models per quarter, from the archive's own recorded dates",
+                'reader_count': str(len(readers)),
+                'reader_label': '篇含原文概要与核心原图的报告' if chinese else 'reports with an original-language summary and core figures',
+                'figure_count': str(sum(len(record.get('figures') or []) for record in figure_reports.values())),
+                'figure_label': '张核心原图，附印刷版图注与页码' if chinese else 'core figures with their printed captions and page numbers',
+                'showcase_label': '收进来什么，读的人拿到什么' if chinese else 'What arrives and what a reader gets',
+                'showcase_in_title': '收进来的' if chinese else 'What arrives',
+                'showcase_in_lead': '官方文档按发布时的原样登记：标题、发布方、类型、日期、修订版本，以及发布方自己的链接。' if chinese else
+                                    "Official documents are filed exactly as published: title, publisher, type, date, revision, and the publisher's own link.",
+                'showcase_input': showcase_input(showcase_report, chinese),
+                'showcase_out_title': '读的人拿到什么' if chinese else 'What a reader gets',
+                'showcase_out_lead': '原文段落、带印刷版图注与页码的核心原图，以及并排的官方来源。' if chinese else
+                                     'The original passage, the core figures with their printed captions and page numbers, and the official source beside them.',
+                'showcase_output': showcase_output(showcase_reader, showcase_figure, chinese),
+                'proof_title': '每份文档来自哪里' if chinese else 'Where every document comes from',
+                'proof_lead': '官方来源、日期、修订与校验值逐份记录。' if chinese else 'Official sources, dates, revisions and checksums are recorded per document.',
+                'proof_publisher': '厂商' if chinese else 'Publisher',
+                'proof_reports': '报告' if chinese else 'Reports',
+                'proof_models': '前沿模型' if chinese else 'Frontier models',
+                'proof_latest': '最新一份' if chinese else 'Newest',
+                'proof_source': '档案目录' if chinese else 'Collection',
+                'proof_rows': proof_table(reports, models, readers, chinese),
+                'proof_note': ('原始 PDF 保留在发布方；本站保留官方链接、记录的日期与修订，以及已校验文件的校验值。' if chinese else
+                               'Original PDFs stay with their publishers; this archive keeps the official link, the recorded date and revision, '
+                               'and a checksum of the file it verified.'),
+                'cta_title': '少了一份报告，或发现了更新的修订？' if chinese else 'A missing report, or a newer revision?',
+                'cta_lead': '把发布方的官方链接发来，核实后收录。' if chinese else "Send the publisher's official link and it will be verified and added.",
+                'cta_action': '补充报告或提交更正' if chinese else 'Suggest a report or correction',
+            }
+            page_dir = output / 'cn' if chinese else output
+            page_dir.mkdir(exist_ok=True)
+            footer = template[template.index('<footer>'):]
+            if 'home' in page_targets:
+                values['hero_curves'] = hero_curves()
+                values['hero_heading'] = hero_heading(html.unescape(values['tagline']), chinese)
+                page = template.replace('{{nav_explore_href}}', '#explore').replace(
+                    '</head>', '<link rel="stylesheet" href="{{prefix}}explore.css">'
+                    '<script type="module" src="{{prefix}}explore.mjs"></script></head>')
+                for key, value in values.items():
+                    page = page.replace('{{' + key + '}}', value)
+                (page_dir / 'index.html').write_text(page, encoding='utf-8')
+                # Keep bookmarked term queries working after moving Explore to the homepage.
+                legacy = ('<!doctype html><html lang="' + values['lang'] + '"><meta charset="utf-8">'
+                          '<title>' + values['nav_explore'] + '</title>'
+                          '<script>location.replace("index.html"+location.search+"#explore")</script>'
+                          '<a href="index.html#explore">' + values['nav_explore'] + '</a></html>')
+                (page_dir / 'explore.html').write_text(legacy, encoding='utf-8')
+            if 'models' in page_targets:
+                directory_values = dict(values, home_filter='', page_title='模型 — AI Frontier' if chinese else 'Models — AI Frontier',
+                                        description=f'浏览 {len(timeline)} 个历史与当前模型，阅读概要原文与核心图片。' if chinese else
+                                                    f'Browse {len(timeline)} historical and current models, with original summaries and core figures.',
+                                        switch='../models.html' if chinese else 'cn/models.html',
+                                        directory_title='模型' if chinese else 'Models',
+                                        directory_intro='历史与当前模型，直接阅读原文或访问官方来源。' if chinese else
+                                                        'Historical and current models. Read the original report or visit the official source.',
+                                        directory_search='搜索模型或厂商' if chinese else 'Search models or publishers',
+                                        directory_scope='模型范围' if chinese else 'Model scope',
+                                        all_models='全部模型' if chinese else 'All models', model_cards=model_cards,
+                                        related_research=related_research_section(
+                                            related_entries, reports, sources, summaries, web_readers, labels, chinese, prefix
+                                        ),
+                                        nav_publishers_href='index.html#publishers', nav_timeline_href='#timeline', timeline_list_href='#model-list', timeline_list_attrs='', timeline_list_arrow='↓',
+                                        nav_reports_href='reports.html', skip_href='#collection')
+                header = template.split('<main>', 1)[0].replace('data-page="home"', 'data-page="models"')
+                group_data = json.dumps({'tagToGroup': TAG_TO_GROUP}, ensure_ascii=False).replace('<', '\\u003c')
+                header = header.replace('src="{{prefix}}app.js"', 'src="{{prefix}}models.js"').replace(
+                    '<script src="{{prefix}}models.js" defer>',
+                    f'<script type="application/json" id="group-data">{group_data}</script><script src="{{{{prefix}}}}models.js" defer>')
+                directory_page = directory_template.replace('{{page_header}}', header).replace('{{page_footer}}', footer).replace('{{model_timeline}}', timeline_template)
+                for key, value in directory_values.items():
+                    directory_page = directory_page.replace('{{' + key + '}}', value)
+                (page_dir / 'models.html').write_text(directory_page, encoding='utf-8')
+            if 'reports' in page_targets:
+                report_values = dict(values, page_title='原始报告 — AI Frontier' if chinese else 'Original reports — AI Frontier',
+                                     description=f'浏览来自 {len(VENDORS)} 家厂商的 {len(reports)} 份官方报告。' if chinese else
+                                                 f'Browse {len(reports)} official reports from {len(VENDORS)} publishers.',
+                                     switch='../reports.html' if chinese else 'cn/reports.html',
+                                     nav_publishers_href='index.html#publishers', nav_timeline_href='models.html#timeline',
+                                     nav_reports_href='reports.html', skip_href='#collection')
+                report_header = template.split('<main>', 1)[0].replace('data-page="home"', 'data-page="reports"')
+                report_header = report_header.replace('src="{{prefix}}app.js"', 'src="{{prefix}}reports.js"').replace(
+                    '<script src="{{prefix}}timeline-layout.js" defer></script><script src="{{prefix}}timeline.js" defer></script>', '')
+                report_page = reports_template.replace('{{page_header}}', report_header).replace('{{page_footer}}', footer)
+                for key, value in report_values.items():
+                    report_page = report_page.replace('{{' + key + '}}', value)
+                (page_dir / 'reports.html').write_text(report_page, encoding='utf-8')
+    copy_site_assets(output)
+    if not partial:
+        (output / 'terms').mkdir(exist_ok=True)
+        for name in ('wordcloud.json', 'documents.json', 'term-details.json'):
+            shutil.copyfile(ROOT / 'terms' / name, output / 'terms' / name)
+        (output / 'assets').mkdir(exist_ok=True)
+        shutil.copytree(ROOT / 'assets/vendors', output / 'assets/vendors', dirs_exist_ok=True)
+        for icon in ICON_FILES:
+            source = ROOT / 'assets/branding' / icon
+            if not source.is_file():
+                raise FileNotFoundError(f'Missing branding icon: {source}')
+            shutil.copyfile(source, output / icon)
+        write_robots(output)
+        write_sitemap(output, readers)
+        write_not_found(output)
+        (output / '.nojekyll').touch()
+        print(f'Built {reader_count} reading pages and {preview_count} figure previews; {len(reports)} reports and {len(models)} frontier entries in {output}')
+    else:
+        if page_targets:
+            (output / 'terms').mkdir(exist_ok=True)
+            for name in ('wordcloud.json', 'documents.json', 'term-details.json'):
+                shutil.copyfile(ROOT / 'terms' / name, output / 'terms' / name)
+            (output / 'assets').mkdir(exist_ok=True)
+            if not (output / 'assets/vendors').exists():
+                shutil.copytree(ROOT / 'assets/vendors', output / 'assets/vendors', dirs_exist_ok=True)
+            for icon in ICON_FILES:
+                target_icon = output / icon
+                if not target_icon.is_file():
+                    source = ROOT / 'assets/branding' / icon
+                    if not source.is_file():
+                        raise FileNotFoundError(f'Missing branding icon: {source}')
+                    shutil.copyfile(source, target_icon)
+        print(f'Partial build in {output}: {reader_count} reading pages, {preview_count} figure previews, pages={sorted(page_targets)}, assets synced')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / '.cache/pages')
-    build(parser.parse_args().output)
+    parser.add_argument('--assets-only', action='store_true', help='Only sync static CSS/JS/TextFold assets into output')
+    parser.add_argument('--only', action='append', default=[], help='Rebuild only specific target(s): vendor:slug, unique slug, home, models, reports, or pages')
+    args = parser.parse_args()
+    if args.assets_only and args.only:
+        parser.error('--assets-only cannot be combined with --only')
+    build(args.output, assets_only=args.assets_only, only=args.only or None)

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from textfold_sources import checksum, load_document, load_textfold_index, prepare_document  # noqa: E402
 from fulltext_build import build_document, read_fulltext  # noqa: E402
 from textfold_static import write_static_reader  # noqa: E402
+from build_readers import build_readers  # noqa: E402
 
 
 class TextFoldSourceTests(unittest.TestCase):
@@ -420,6 +421,51 @@ class TextFoldSourceTests(unittest.TestCase):
         synth = af.parse_biblatex_bbl(biblatex)
         self.assertIsNotNone(synth)
         self.assertEqual(len(af.parse_bbl(synth)), 1)
+
+    def test_blockquote_hr_and_fold_notice_preserved(self):
+        self.ocr.write_text(
+            '# Model report\n\n'
+            '## 1 Introduction\n\n'
+            '> Quoted architectural note.\n\n---\n\n'
+            'Main body paragraph.\n',
+            encoding='utf-8',
+        )
+        record = self.prepare()
+        doc = build_document(record, self.root / record['document_path'])
+        self.assertTrue(any(b.get('k') == 'raw' and 'ltx_quote' in b.get('html', '') for b in doc['blocks']))
+        self.assertTrue(any(b.get('k') == 'raw' and 'ltx_hr' in b.get('html', '') for b in doc['blocks']))
+
+        self.install_static_reader()
+        output = self.root / 'site-out'
+        rel = write_static_reader(self.root, output, record, doc, license_code='nonexclusive-distrib/1.0')
+        fold_html = (output / rel).read_text(encoding='utf-8')
+        self.assertIn('class="fold-rights-notice"', fold_html)
+        self.assertIn('arXiv non-exclusive distribution license', fold_html)
+        self.assertIn('mailto:unlinearity@gmail.com', fold_html)
+        self.assertIn('Rights+or+Takedown+Request', fold_html)
+
+    def test_scoped_index_and_reader_build_preserve_unselected_outputs(self):
+        record = self.prepare()
+        self.write_index(record)
+        rows = [self.row]
+        self.assertEqual(load_textfold_index(self.root, rows, only_ids={'other:id'}), {})
+        loaded = load_textfold_index(self.root, rows, only_ids={record['id']})
+        self.assertEqual(list(loaded), [record['id']])
+
+        self.install_static_reader()
+        output = self.root / 'site-out'
+        kept_fig = output / 'assets/figures/kept.txt'
+        kept_fig.parent.mkdir(parents=True, exist_ok=True)
+        kept_fig.write_text('keep', encoding='utf-8')
+        summaries = {record['id']: {**self.summary, 'markdown_path': 'abstracts/lab/model.md'}}
+        count, previews = build_readers(self.root, output, summaries, {}, rows, only_ids=[record['id']])
+        self.assertEqual((count, previews), (2, 0))
+        self.assertEqual(kept_fig.read_text(encoding='utf-8'), 'keep')
+        self.assertTrue((output / 'abstracts/lab/model.html').is_file())
+        self.assertTrue((output / 'cn/abstracts/lab/model.html').is_file())
+        self.assertTrue((output / 'fold/lab/model.html').is_file())
+        with self.assertRaisesRegex(ValueError, 'Unknown report id'):
+            build_readers(self.root, output, summaries, {}, rows, only_ids=['missing:id'])
 
 
 if __name__ == '__main__':

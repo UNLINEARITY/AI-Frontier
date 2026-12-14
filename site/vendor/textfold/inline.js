@@ -165,6 +165,7 @@
       opening.classList.add('repeated-title');
     }
     host.querySelector('.textfold-loading')?.remove();
+    for (const node of root.querySelectorAll('.madewith, .local-fold-note')) node.remove();
     if (location.hash) scrollToSection(decodeURIComponent(location.hash.slice(1)));
     setupCitationsAndBibliography();
   }, {once: true});

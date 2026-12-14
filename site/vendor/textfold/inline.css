@@ -6,7 +6,7 @@
 }
 :host([data-theme="light"]), :host([data-theme="dark"]) { --surface: var(--bg); }
 .reader-shell { background: none; color: inherit; font: inherit; margin: 0; padding: 0; }
-.topbar, .paper-head, .selbar, .chatbtn, .chat, .peek, .side, .lside { display: none !important; }
+.topbar, .paper-head, .selbar, .chatbtn, .chat, .peek, .side, .lside, .madewith, .local-fold-note { display: none !important; }
 .doc, .doc[data-level="0"] { max-width: 100%; margin: 0; padding: 0; }
 .chunk { border: 0; border-radius: 0; }
 .u[data-l="4"], .u[data-l="3"], .u.abstract[data-l="4"], .u.abstract[data-l="3"] {
@@ -28,10 +28,6 @@
 .raw:has(img), .fbody { overflow-wrap: anywhere; }
 .raw > p:has(img) { text-align: center; }
 .fbody svg, .raw svg { max-width: 100%; height: auto; }
-.madewith { margin: 32px 0 0; text-align: left; font-size: var(--step-small); }
-.madewith svg { display: none; }
-.madewith a { display: inline; font-size: inherit; color: var(--muted); }
-.local-fold-note { margin-top: 8px; }
 /* The detail control sits inside the page's own bottom toolbar: the page draws the
    bar and leaves a slot of this control's width. The control is a capsule track with
    a raised capsule thumb that follows the zoom position (and the finger). */
@@ -79,7 +75,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   .doc .u[data-l="0"] { min-height: 32px; }
 }
 /* Include top and bottom margins in each section's measured height. */
-.doc .chunk { display: flow-root; scroll-margin-top: 5rem; }
+.doc .chunk { display: flow-root; scroll-margin-top: calc(var(--reader-header-height, 72px) + 56px); }
 .doc:not([data-level="0"]) .chunk > .body > :last-child { margin-bottom: 0; }
 @media screen {
   .doc .chunk.fold-reserved > * { display: none !important; }
@@ -98,6 +94,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .doc:not([data-level="0"]) .chunk.l3 > .hd { font-size: 1.24rem; }
 .doc .chunk .hd .num { font-variant-numeric: tabular-nums; color: var(--accent); }
 .doc .body { line-height: 1.68; overflow-wrap: anywhere; }
+.doc div.u[data-l="4"], .doc div.u[data-l="3"] {
+  text-align: justify; text-justify: inter-ideograph; hyphens: auto;
+}
+figure.fig figcaption.u[data-l="4"], figure.fig figcaption.u[data-l="3"] {
+  font-family: var(--face); font-size: var(--step-small); line-height: 1.55;
+  color: var(--muted); margin-top: 8px; text-align: left;
+}
+figure.fig figcaption .flabel { color: var(--ink); font-weight: 650; }
 /* Local levels are prefixes of the same paragraph. Never change the line
    breaking model when a paragraph comes into view or is selected. */
 .doc .tk, .doc .wg { display: inline; white-space: normal; }
@@ -111,9 +115,25 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .doc :is(.chunk, .u, .dot, .fbody) { transition: none; }
 .doc .raw :is(ul,ol) { padding-inline-start: 1.4em; }
 .doc .raw li { margin-block: .32em; }
-.doc :is(.raw,.fbody) table:not(.ltx_equation) { border-collapse: collapse; font-size: .93rem; overflow-wrap: normal; }
+.doc .raw blockquote.ltx_quote {
+  border-inline-start: 2px solid var(--accent); margin: 1.2em 0;
+  padding-inline-start: 1em; color: var(--muted);
+}
+.doc .raw blockquote.ltx_quote p:last-child { margin-bottom: 0; }
+.doc .raw hr.ltx_hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .88em; background: var(--card); padding: .12em .3em; border-radius: 4px;
+}
+.doc .raw pre code { padding: 0; background: none; font-size: inherit; }
+.doc :is(.raw,.fbody) table:not(.ltx_equation) {
+  border-collapse: collapse; font-size: .93rem; overflow-wrap: normal; font-variant-numeric: tabular-nums;
+}
 .doc :is(.raw,.fbody) :is(th,td) { padding: .48em .7em; border-bottom: 1px solid var(--line); }
 .doc :is(.raw,.fbody) th { background: var(--card); }
+.doc :is(.raw,.fbody) .ltx_align_center { text-align: center; }
+.doc :is(.raw,.fbody) .ltx_align_right { text-align: right; }
+.doc :is(.raw,.fbody) .ltx_align_left { text-align: left; }
 /* Keep one source of vertical spacing around display math. */
 .doc .fold-display { display: block; }
 .doc .eq, .doc .fold-display {

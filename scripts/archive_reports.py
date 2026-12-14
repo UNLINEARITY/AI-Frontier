@@ -339,15 +339,17 @@ def readme_notes(chinese):
          "欢迎提交 Issue 或 Pull Request，附上报告标题、发布机构、官方链接和核对过的日期或版本。"),
         ("If AI Frontier helps you find and read reports, consider giving the project a **Star** on GitHub.",
          "如果 AI Frontier 帮你更方便地查找和阅读报告，欢迎在 GitHub 上给项目一个 **Star**。"),
-        ("Original reports, source passages, figures, and publisher marks remain subject to their authors' and publishers' rights and terms. "
-         "This repository does not relicense them.",
-         "原始报告、原文摘要、原图及厂商标识的版权与使用条款归原权利人所有，本仓库不另行授权这些第三方内容。"),
+        ("Original project code and build scripts are licensed under the [MIT License](LICENSE). "
+         "Original reports, source passages, figures, publisher marks, and bundled components remain subject to "
+         "[NOTICE.md](NOTICE.md) and their respective authors' and publishers' rights and terms; this repository does not relicense them.",
+         "本项目原创代码与构建脚本采用 [MIT 许可证](LICENSE)。"
+         "原始报告、原文摘要、原图、厂商标识及内置第三方组件的权利与使用条款见 [NOTICE.md](NOTICE.md) 并归各自权利人所有，本仓库不另行授权。"),
         ("## Rights and takedown", "## 版权声明与下架通道"),
         ("If you are a rights holder and have concerns about any indexed passage, formatted text, figure, or mark, "
          "please contact [unlinearity@gmail.com](mailto:unlinearity@gmail.com) or open a "
          "[Rights or Takedown Request](https://github.com/UNLINEARITY/AI-Frontier/issues/new?title=Rights+or+Takedown+Request). "
          "Verified requests are reviewed and removed promptly.",
-         "如原权利人对本站收录的原文段落、排版文本、图片或标识有任何异议，请通过邮箱 [unlinearity@gmail.com](mailto:unlinearity@gmail.com) "
+         "如原权利人对本站收录的原文段落、文本提取与转换内容、图片或标识有任何异议，请通过邮箱 [unlinearity@gmail.com](mailto:unlinearity@gmail.com) "
          "或提交 [版权或下架请求 Issue](https://github.com/UNLINEARITY/AI-Frontier/issues/new?title=Rights+or+Takedown+Request) 联系我们，核实后会尽快处理并移除。"),
     ]
     return [part for pair in sections for part in ("", pair[int(chinese)])]

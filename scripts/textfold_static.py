@@ -15,6 +15,48 @@ from urllib.parse import urlsplit
 _ID = re.compile(r"^([a-z0-9][a-z0-9_-]*):([a-z0-9][a-z0-9_-]*)$")
 _IMAGE_PATH = re.compile(r"(?<![/:])assets/textfold-images/")
 _READER_KEYS = ("meta", "atoms", "units", "chunks", "blocks", "bib", "edges", "alias")
+_REPOSITORY = "https://github.com/UNLINEARITY/AI-Frontier"
+_RIGHTS_EMAIL = "unlinearity@gmail.com"
+_TAKEDOWN_URL = f"{_REPOSITORY}/issues/new?title=Rights+or+Takedown+Request"
+_LICENSE_META = {
+    "by/4.0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "cc_adapt"),
+    "by-sa/4.0": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", "cc_adapt"),
+    "by-nc-sa/4.0": ("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/", "cc_adapt"),
+    "by-nc-nd/4.0": ("CC BY-NC-ND 4.0", "https://creativecommons.org/licenses/by-nc-nd/4.0/", "cc_nd"),
+    "nonexclusive-distrib/1.0": ("arXiv non-exclusive distribution license", "https://arxiv.org/licenses/nonexclusive-distrib/1.0/", "arxiv_nonexclusive"),
+}
+
+
+def static_rights_notice(source_url: str, license_code: str = "") -> str:
+    """Rights, license provenance, and takedown bar for standalone fold/ pages."""
+    parts = [
+        html.escape(
+            "Text extracted, formatted, and adapted for web reading from the official source. "
+            "Original content and its license remain with the respective rights holders."
+        )
+    ]
+    if license_code in _LICENSE_META:
+        label, url, kind = _LICENSE_META[license_code]
+        link = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{html.escape(label)}</a>'
+        if kind == "arxiv_nonexclusive":
+            parts.append(
+                f"Original license: {link}. This license grants arXiv distribution rights; "
+                "rights in the original text and figures remain with their respective rights holders."
+            )
+        elif kind == "cc_adapt":
+            parts.append(
+                f"Original license: {link} (adapted for web reading from the official source; "
+                "original attribution and license apply, not relicensed)."
+            )
+        else:
+            parts.append(f"Original license: {link} (retained under its original terms, not relicensed).")
+    if source_url:
+        parts.append(f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener">Official source ↗</a>')
+    parts.append(
+        f'Rights or takedown: <a href="mailto:{_RIGHTS_EMAIL}">{_RIGHTS_EMAIL}</a> · '
+        f'<a href="{html.escape(_TAKEDOWN_URL, quote=True)}" target="_blank" rel="noopener">GitHub Issue</a>'
+    )
+    return f'<aside class="fold-rights-notice" aria-label="Rights and source notice"><p>{" ".join(parts)}</p></aside>'
 
 
 def _safe_record_id(record: dict[str, Any]) -> tuple[str, str]:
@@ -46,7 +88,7 @@ def copy_static_assets(root: Path, output: Path) -> None:
     shutil.copytree(source / "katex", target / "katex", dirs_exist_ok=True)
 
 
-def write_static_reader(root: Path, output: Path, record: dict[str, Any], doc: dict[str, Any]) -> str:
+def write_static_reader(root: Path, output: Path, record: dict[str, Any], doc: dict[str, Any], license_code: str = "") -> str:
     """Write one TextFold reader page and return its path relative to Pages output.
 
     ``output`` is the built site root. The native payload is embedded as safe JSON;
@@ -85,7 +127,8 @@ def write_static_reader(root: Path, output: Path, record: dict[str, Any], doc: d
     if parts.scheme != "https" or not parts.netloc:
         source_url = ""
     page = (template.replace("{{TITLE}}", title).replace("{{DATA_URL}}", data_name)
-            .replace("{{SOURCE_URL}}", html.escape(source_url, quote=True)))
+            .replace("{{SOURCE_URL}}", html.escape(source_url, quote=True))
+            .replace("{{RIGHTS_NOTICE}}", static_rights_notice(source_url, license_code)))
 
     relative = f"fold/{vendor}/{slug}.html"
     destination = output / relative

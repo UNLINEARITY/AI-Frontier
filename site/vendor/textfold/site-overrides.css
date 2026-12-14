@@ -20,10 +20,23 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI"
 .chunk, .u { min-width: 0; }
 .u[data-l="0"] { max-width: 100%; box-sizing: border-box; }
 .u[data-l="0"] .tx { display: block; min-width: 0; max-width: 100%; overflow-x: auto; }
-.doc { padding-bottom: 170px; }
-.madewith { text-align: center; }
-.local-fold-note { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+.doc { padding-bottom: 36px; }
+.doc div.u[data-l="4"], .doc div.u[data-l="3"] {
+  text-align: justify; text-justify: inter-ideograph; hyphens: auto;
+}
+.doc .raw blockquote.ltx_quote {
+  border-inline-start: 2px solid var(--accent); margin: 1.2em 0;
+  padding-inline-start: 1em; color: var(--muted);
+}
+.doc .raw hr.ltx_hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.madewith, .local-fold-note { display: none !important; }
 .reader-error { max-width: var(--col); margin: 12px auto; padding: 0 24px; color: var(--muted); }
+.fold-rights-notice {
+  max-width: var(--col); margin: 16px auto 150px; padding: 14px 16px;
+  border-radius: 8px; background: var(--card); border: 1px solid var(--line);
+}
+.fold-rights-notice p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.fold-rights-notice a { color: var(--accent); }
 .static .chatbtn, .static .chat, .static .np-acts [data-act="ask"],
 .static .np-ask, .static .np-send, .static .np-stop { display: none !important; }
 @media (max-width: 600px) {

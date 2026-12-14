@@ -96,11 +96,11 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 如果 AI Frontier 帮你更方便地查找和阅读报告，欢迎在 GitHub 上给项目一个 **Star**。
 
-原始报告、原文摘要、原图及厂商标识的版权与使用条款归原权利人所有，本仓库不另行授权这些第三方内容。
+本项目原创代码与构建脚本采用 [MIT 许可证](LICENSE)。原始报告、原文摘要、原图、厂商标识及内置第三方组件的权利与使用条款见 [NOTICE.md](NOTICE.md) 并归各自权利人所有，本仓库不另行授权。
 
 ## 版权声明与下架通道
 
-如原权利人对本站收录的原文段落、排版文本、图片或标识有任何异议，请通过邮箱 [unlinearity@gmail.com](mailto:unlinearity@gmail.com) 或提交 [版权或下架请求 Issue](https://github.com/UNLINEARITY/AI-Frontier/issues/new?title=Rights+or+Takedown+Request) 联系我们，核实后会尽快处理并移除。
+如原权利人对本站收录的原文段落、文本提取与转换内容、图片或标识有任何异议，请通过邮箱 [unlinearity@gmail.com](mailto:unlinearity@gmail.com) 或提交 [版权或下架请求 Issue](https://github.com/UNLINEARITY/AI-Frontier/issues/new?title=Rights+or+Takedown+Request) 联系我们，核实后会尽快处理并移除。
 
 ## 致谢
 

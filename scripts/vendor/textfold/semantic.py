@@ -56,11 +56,14 @@ def normalize(html, resolve_img=None, sizes=False, *, image_sizes=None):
     _loose_images(soup, root)
     _images(soup, root, resolve_img, image_sizes)
     _tables(soup, root)
+    for bq in root.find_all("blockquote"):
+        if not bq.find("blockquote") and not bq.find_parent("blockquote"):
+            bq["class"] = [c for c in bq.get("class", []) if c != "ltx_quote"] + ["ltx_quote"]
     for el in root.find_all(["blockquote", "div", "section", "article", "main", "header", "footer", "aside"]):
         if not _ours(el):
             el.unwrap()   # a quotation's paragraphs are read like any other; containers carry nothing of their own
     for el in root.find_all("hr"):
-        el.decompose()
+        el["class"] = ["ltx_hr"]
     for el in root.find_all(INLINE_SPAN):
         el.name = "span"
     _lists(soup, root)

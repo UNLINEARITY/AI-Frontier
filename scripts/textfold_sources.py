@@ -309,7 +309,7 @@ def prepare_document(root, row, summary=None, output_root=None):
     return record
 
 
-def load_textfold_index(root, catalog):
+def load_textfold_index(root, catalog, only_ids=None):
     """Validate published packages; deliberately never read OCR sources or PDFs."""
     root = Path(root)
     index = root / 'reader-content/index.json'
@@ -319,8 +319,11 @@ def load_textfold_index(root, catalog):
     if data.get('schema_version') != 1:
         raise ValueError('Unsupported TextFold index schema')
     by_pdf = {row['local_path']: row for row in catalog}
+    only_set = set(only_ids) if only_ids is not None else None
     result = {}
     for record in data['reports']:
+        if only_set is not None and record['id'] not in only_set:
+            continue
         row = by_pdf.get(record['source_pdf'])
         if not row or record['source_sha256'] != row['sha256']:
             raise ValueError(f'Stale TextFold source checksum: {record["id"]}')

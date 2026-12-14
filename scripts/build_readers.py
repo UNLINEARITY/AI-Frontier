@@ -20,11 +20,16 @@ REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
 RIGHTS_EMAIL = 'unlinearity@gmail.com'
 TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
 LICENSE_INFO = {
-    'by/4.0': ('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', True),
-    'by-sa/4.0': ('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', True),
-    'by-nc-sa/4.0': ('CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', True),
-    'by-nc-nd/4.0': ('CC BY-NC-ND 4.0', 'https://creativecommons.org/licenses/by-nc-nd/4.0/', False),
-    'nonexclusive-distrib/1.0': ('arXiv non-exclusive', 'https://arxiv.org/licenses/nonexclusive-distrib/1.0/', False),
+    'by/4.0': ('CC BY 4.0', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', 'cc_adapt'),
+    'by-sa/4.0': ('CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'cc_adapt'),
+    'by-nc-sa/4.0': ('CC BY-NC-SA 4.0', 'CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', 'cc_adapt'),
+    'by-nc-nd/4.0': ('CC BY-NC-ND 4.0', 'CC BY-NC-ND 4.0', 'https://creativecommons.org/licenses/by-nc-nd/4.0/', 'cc_nd'),
+    'nonexclusive-distrib/1.0': (
+        'arXiv non-exclusive distribution license',
+        'arXiv 非独占分发许可',
+        'https://arxiv.org/licenses/nonexclusive-distrib/1.0/',
+        'arxiv_nonexclusive',
+    ),
 }
 RENDERER = Path(__file__).resolve().parents[1] / 'site/render-markdown.mjs'
 
@@ -124,7 +129,8 @@ def reader_header(report, row, meta, home, prefix, chinese, license_code=''):
     if version.startswith('arxiv-'):
         facts.append((t('Version', '版本'), escape(version.replace('arxiv-', 'arXiv ')), '', ''))
     if license_code in LICENSE_INFO:
-        lic_label, lic_url, _ = LICENSE_INFO[license_code]
+        en_label, cn_label, lic_url, _ = LICENSE_INFO[license_code]
+        lic_label = cn_label if chinese else en_label
         facts.append((
             t('License', '许可证'),
             f'<a href="{escape(lic_url)}" target="_blank" rel="noopener">{escape(lic_label)}</a>',
@@ -144,27 +150,35 @@ def reader_notice(source_url, license_code, chinese, fulltext=False):
     t = lambda en, cn: cn if chinese else en
     provenance = (
         t(
-            'Formatted from the official source for web reading; original rights remain with the authors and publisher.',
-            '本页由官方来源转换排版以便在线阅读，原文与图片的版权归原作者及发布方所有。',
+            'Text extracted, formatted, and adapted for web reading from the official source. '
+            'Original content and its license remain with the respective rights holders.',
+            '本页基于官方原文进行文本提取、格式转换与阅读适配。原始内容及其许可归各自权利人所有。',
         )
         if fulltext else
         t(
-            'Original passage and figures from the official source; original rights remain with the authors and publisher.',
-            '本页仅展示来自官方来源的原文段落与核心原图，版权归原作者及发布方所有。',
+            'Original passage and figures from the official source. '
+            'Original content and its license remain with the respective rights holders.',
+            '本页展示来自官方来源的原文段落与核心原图。原始内容及其许可归各自权利人所有。',
         )
     )
     parts = [escape(provenance)]
     if license_code in LICENSE_INFO:
-        lic_label, lic_url, cc_adapt = LICENSE_INFO[license_code]
+        en_label, cn_label, lic_url, kind = LICENSE_INFO[license_code]
+        lic_label = cn_label if chinese else en_label
         lic_link = f'<a href="{escape(lic_url)}" target="_blank" rel="noopener">{escape(lic_label)}</a>'
-        if cc_adapt:
+        if kind == 'arxiv_nonexclusive':
             parts.append(
-                f'{t("Source license:", "来源许可：")} {lic_link} '
-                f'{t("(formatted for web display; original license applies, not relicensed).", "（仅做网页排版转换，适用原许可，本仓库不另行授权）。")}'
+                f'{t("Original license:", "原文许可：")} {lic_link}{t(".", "。")}'
+                f' {t("This license grants arXiv distribution rights; rights in the original text and figures remain with their respective rights holders.", "该许可授予 arXiv 分发权；原文及图片的相关权利由各自权利人保留。")}'
+            )
+        elif kind == 'cc_adapt':
+            parts.append(
+                f'{t("Original license:", "原文许可：")} {lic_link} '
+                f'{t("(adapted for web reading from the official source; original attribution and license apply, not relicensed).", "（基于官方原文进行文本提取、格式转换与阅读适配，保留原署名与原许可，本仓库不另行授权）。")}'
             )
         else:
             parts.append(
-                f'{t("Source license:", "来源许可：")} {lic_link} '
+                f'{t("Original license:", "原文许可：")} {lic_link} '
                 f'{t("(retained under its original terms, not relicensed).", "（按原条款保留，本仓库不另行授权）。")}'
             )
     if source_url:
@@ -257,16 +271,29 @@ def reader_toolbar(nav, report, source_url, prefix, home, chinese, fulltext=Fals
             f'<div class="reader-tools reader-tools--end">{end}</div></div></nav>')
 
 
-def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None, report_licenses=None):
+def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None, report_licenses=None, only_ids=None):
     template = (root / 'site/reader.html').read_text()
     by_pdf = {r['local_path']: r for r in catalog}
-    fulltexts = load_textfold_index(root, catalog)
+    if only_ids is not None:
+        selected_ids = set(only_ids)
+        missing = sorted(selected_ids - set(summaries))
+        if missing:
+            raise ValueError(f'Unknown report id(s): {", ".join(missing)}')
+        selected_summaries = {rid: summaries[rid] for rid in summaries if rid in selected_ids}
+    else:
+        selected_ids = None
+        selected_summaries = summaries
+    fulltexts = load_textfold_index(root, catalog, only_ids=selected_ids)
     full_by_pdf, full_documents = {}, {}
     copy_static_assets(ROOT, output)
     if fulltexts:
         for record in fulltexts.values():
             doc = load_document(root, record)
-            full_documents[record['id']] = (write_static_reader(root, output, record, doc), doc['chunks'])
+            rec_license = (report_licenses or {}).get(record['id']) or (report_licenses or {}).get(record.get('source_pdf'), '')
+            full_documents[record['id']] = (
+                write_static_reader(root, output, record, doc, rec_license),
+                doc['chunks'],
+            )
             full_by_pdf[record['source_pdf']] = record
             for asset in record['images']:
                 if asset.get('recovery') and not asset.get('visual_review'):
@@ -274,13 +301,15 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                 target = (output / asset['site_path']).resolve()
                 if not target.is_relative_to((output / 'assets/textfold-images').resolve()):
                     raise ValueError('TextFold image target escapes the website assets')
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(package_path(root, asset['path']), target)
+                source_image = package_path(root, asset['path'])
+                if selected_ids is None or not target.is_file() or target.stat().st_size != source_image.stat().st_size:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source_image, target)
     figures_out = output / 'assets/figures'
-    if figures_out.exists():
+    if selected_ids is None and figures_out.exists():
         shutil.rmtree(figures_out)
     articles, reports, rendered_indices, previews = [], [], [], {}
-    for report in summaries.values():
+    for report in selected_summaries.values():
         if report.get('source_kind') == 'html':
             from web_sources import validate_summary
             validate_summary(root, report)
