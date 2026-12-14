@@ -36,28 +36,43 @@
 #filters button { padding:8px; color:var(--accent) }
 .xp-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(350px,1fr); margin-top:16px; gap:2.4vw }
 #inspect { border-left:1px solid var(--line); padding-left:2.4vw; min-width:0; scroll-margin-top:150px }
+#plot { min-width:0 }
 .xp-cloud {
-  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; align-content:center;
-  gap:10px 18px; padding:12px 0; min-height:320px; container-type:inline-size;
+  position:relative; overflow:clip; container-type:inline-size; height:320px; isolation:isolate;
+  touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);
+  mask-composite:intersect;
 }
 .xp-cloud .xp-word {
-  font-size:calc(11px + 5.3cqw * var(--size) * var(--size)); font-weight:calc(450 + 280 * var(--size));
-  line-height:1.1; letter-spacing:-.035em; max-width:100%; overflow-wrap:anywhere;
-  color:color-mix(in srgb,var(--ink),var(--accent) calc(36% * var(--tone)));
-  transition:opacity .18s,color .18s,scale .18s;
+  position:absolute; top:0; left:0; width:max-content; padding:0; white-space:nowrap;
+  font-size:calc(16px + min(5cqw,40px) * var(--size) * var(--size)); font-weight:calc(450 + 260 * var(--size));
+  line-height:1.14; letter-spacing:-.03em; color:transparent; transition:none;
 }
-.xp-word.dim { opacity:.28 }
-.xp-word:hover,.xp-word:focus-visible,.xp-word[aria-pressed=true] { color:var(--accent); scale:1.045; opacity:1 }
-.xp-word[aria-pressed=true] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.13em }
+.xp-cloud canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.xp-cloud .xp-word:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.xp-cloud.moving { cursor:grabbing }
+.xp-cloud.moving .xp-word { pointer-events:none }
+.xp-cloud-foot { display:flex; align-items:center; justify-content:center; position:relative; min-height:28px }
+#xp-center { position:absolute; right:0; width:32px; height:32px; color:var(--muted); font-size:20px }
+#xp-center:hover { color:var(--accent) }
 .xp-kicker strong,#peek,.xp-stat b,#point,#more,.xp-chip:hover,.xp-bar[aria-pressed=true],#sources a:hover { color:var(--accent) }
 #inspect .xp-name { font-size:clamp(25px,2.4vw,40px); line-height:1.14; letter-spacing:-.04em; margin:12px 0 4px; overflow-wrap:anywhere }
 .xp-stat b { font-size:21px }
-#definition,#plot article p { color:var(--muted); font-size:14px; line-height:1.65; margin:9px 0 16px }
+@media(min-width:851px) {
+  #plot:has(> .xp-cloud) { display:flex; flex-direction:column; max-height:clamp(480px,40vw,590px) }
+  .xp-cloud { flex:1 1 350px; height:auto; min-height:350px }
+}
+.xp-name span[lang=en] { display:block; margin:6px 0; font-size:16px; line-height:1.3; font-weight:500; letter-spacing:normal; color:var(--muted) }
+#definition { color:var(--ink); font-size:15px; font-weight:600; line-height:1.65; margin:9px 0 16px }
+#plot article p { color:var(--muted); font-size:14px; line-height:1.65; margin:9px 0 16px }
 .xp-legend span:first-child { color:var(--accent) }
 .xp-legend button { margin-left:auto; color:var(--ink); padding:4px }
 #chart { position:relative }
 #chart svg { display:block; width:100% }
-#chart button { position:absolute; top:0; bottom:0; translate:-50% }
+#chart button { position:absolute; width:clamp(22px,7%,32px); aspect-ratio:1; translate:-50% -50%; border-radius:50% }
+#chart text[data-year] { cursor:pointer }
+#chart .chosen text,#chart text[data-year]:hover { fill:var(--accent); font-weight:700 }
+#chart .chosen circle { stroke:var(--bg); stroke-width:2px }
 #chart button:hover,#chart button:focus-visible { background:var(--accent-soft) }
 #point { text-align:center; min-height:24px; white-space:pre-wrap }
 #related { margin:10px 0 20px }
@@ -79,7 +94,7 @@
   .xp-grid { grid-template-columns:100%; gap:8px }
   #inspect { border:0; padding:0 }
   #filters select { flex-basis:28%; max-width:none }
-  .xp-cloud { min-height:0; gap:9px 12px; padding:22px 0 }
+  .xp-cloud { height:clamp(268px,78vw,320px) }
   #sources a { flex-wrap:wrap }
 }
 #compare {

@@ -15,6 +15,17 @@ test('Explore filters, trends, routes and responsive layout', {skip:!engine,time
       await page.setViewportSize({width,height:900});
       await page.goto(origin+'/'+prefix+'index.html');
       await page.click('[data-section="explore"]');
+      await page.waitForSelector('#definition:not(:empty)');
+      assert.ok(await page.isVisible('#definition'));
+      assert.ok(await page.isVisible('#related button'));
+      assert.equal(await page.isVisible('#sources'),false);
+      assert.equal(await page.isVisible('.xp-name [lang=en]'),!!prefix);
+      await page.click('#chart [data-p="0"]');
+      assert.equal(await page.inputValue('#year'),'2022');
+      assert.equal(await page.locator('#chart .chosen').count(),1);
+      await page.locator('#chart').click({position:{x:60,y:6}});
+      assert.equal(await page.inputValue('#year'),'');
+      assert.equal(await page.locator('#chart .chosen').count(),0);
       await page.click('#xp-info summary');
       await page.waitForSelector('#sources a',{timeout:5000});
       assert.match(await page.innerText('.xp-stat'),/273.*667/);
@@ -56,9 +67,77 @@ test('Explore filters, trends, routes and responsive layout', {skip:!engine,time
       await page.waitForURL(url=>url.pathname===(prefix?'/index.html':'/cn/index.html') && url.hash==='#explore');
       await page.evaluate(()=>window.frontierArrival);
       assert.equal(await page.inputValue('#family'),'2');
+      await page.waitForSelector('#definition:not(:empty)');
+      assert.ok(await page.isVisible('#definition'));
+      assert.ok(await page.isVisible('#related button'));
+      assert.equal(await page.isVisible('#sources'),false);
       await page.click('#xp-info summary');
       await page.waitForSelector('#sources a',{timeout:5000});
     }
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
+});
+
+test('curved cloud pans without selecting, supports wraparound and resets', {skip:!engine,timeout:50000},async()=>{
+  const browser=await createRequire(import.meta.url)('playwright')[engine].launch();
+  try {
+    const page=await browser.newPage({viewport:{width:1280,height:950}});
+    const origin='http://127.0.0.1:8765';
+    await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+    await page.goto(origin+'/cn/#explore');
+    const cloud=page.locator('.xp-cloud');
+    await cloud.waitFor();
+    const ids=await cloud.locator('.xp-word').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
+    const expected=await page.evaluate(async()=>{
+      const data=await (await fetch('../terms/wordcloud.json')).json();
+      return data.terms.filter(t=>!t[6] && t[9]>0).map(t=>t[0]).sort();
+    });
+    assert.deepEqual([...ids].sort(),expected);
+    const box=await cloud.boundingBox();
+    const first=cloud.locator('.xp-word').first();
+    const center=await first.boundingBox();
+    assert.ok(Math.abs(center.x+center.width/2-box.x-box.width/2)<2);
+    const title=await page.innerText('.xp-name');
+    const other=await cloud.locator('.xp-word').nth(1).boundingBox();
+    await page.mouse.move(other.x+other.width/2,other.y+other.height/2);
+    await page.mouse.down();
+    await page.mouse.move(box.x+box.width-20,box.y+30,{steps:8});
+    await page.mouse.up();
+    await page.waitForFunction(()=>!document.querySelector('.xp-cloud').classList.contains('moving'));
+    assert.equal(await page.innerText('.xp-name'),title);
+    const after=await first.boundingBox();
+    assert.ok(!after || Math.abs(after.x-center.x)>40);
+    await page.click('#xp-center');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),ids.at(-1));
+    await page.keyboard.press('Enter');
+    assert.equal(await cloud.locator('[aria-pressed=true]').getAttribute('data-id'),ids.at(-1));
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),ids[0]);
+    await page.selectOption('#trend','emerging');
+    assert.equal(await cloud.locator('.xp-word').count(),36);
+  } finally {await browser.close();}
+});
+
+test('word cloud distributes seam spacing evenly and wraps offscreen',async()=>{
+  const {arrange}=await import('../site/curved-cloud.mjs');
+  for(const width of [360,740]){
+    const words=Array.from({length:487},(_,i)=>({width:45+(i*37)%150,height:16+Math.floor(32/(1+i/10))}));
+    const {horizontal,vertical}=arrange(words,width,320);
+    assert.equal(words[0].x,0);
+    assert.equal(words[0].y,0);
+    for(const axis of [horizontal,vertical]) {
+      assert.ok(axis.period>0);
+      for(const v of [-32,0,87])assert.ok(Math.abs(axis.project(v+axis.period)-v)<1e-6);
+    }
+    for(const y of new Set(words.map(w=>w.y))) {
+      const row=words.filter(w=>w.y===y).sort((a,b)=>a.x-b.x);
+      const gaps=row.map((w,i)=>{
+        const next=row[(i+1)%row.length];
+        return next.x-w.x+(i===row.length-1?horizontal.period:0)-(w.width+next.width)/2;
+      });
+      assert.ok(Math.min(...gaps)>15);
+      assert.ok(Math.max(...gaps)-Math.min(...gaps)<1e-6);
+    }
+  }
 });

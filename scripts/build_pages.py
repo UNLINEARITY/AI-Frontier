@@ -592,7 +592,7 @@ def build(output):
     (output / 'terms').mkdir(exist_ok=True)
     for name in ('wordcloud.json', 'documents.json', 'term-details.json'):
         shutil.copyfile(ROOT / 'terms' / name, output / 'terms' / name)
-    for name in ('explore.css', 'explore.mjs', 'terms.mjs'):
+    for name in ('explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs'):
         shutil.copyfile(ROOT / 'site' / name, output / name)
     for name in ('style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js', 'reader.js', 'timeline-layout.js', 'timeline.js'):
         shutil.copyfile(ROOT / 'site' / name, output / name)

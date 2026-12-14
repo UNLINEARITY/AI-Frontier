@@ -1,3 +1,4 @@
+import {mountCloud} from './curved-cloud.mjs';
 import {classifyPeriodTrend, aggregateTerms, assertVersionSync, buildTermTimeSeries, filterDocIndices, getTermHitReports} from './terms.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -15,11 +16,18 @@ const get = async (name, version='') => {
   return response.json();
 };
 const retry = `<button onclick="location.reload()">${t('Unable to load · Retry','加载失败 · 重试')} ↻</button>`;
-let wc, docs, details, pending;
-async function loadMore() {
-  if (!pending) pending = Promise.all(['documents','term-details'].map(name=>get(name,wc.data_version)))
-    .then(([d,x])=>{assertVersionSync(wc,d,x); docs=d; details=x;});
-  return pending;
+let wc, details, detailsRequest, reportsRequest;
+function loadDetails() {
+  return detailsRequest ??= get('term-details',wc.data_version).then(data=>{
+    assertVersionSync(wc,null,data);
+    details=data;
+  });
+}
+function loadReports() {
+  return reportsRequest ??= get('documents',wc.data_version).then(data=>{
+    assertVersionSync(wc,data);
+    return data;
+  });
 }
 // Do not fetch the corpus while the reader is still at the hero.
 if (!params.has('term') && location.hash !== '#explore') {
@@ -64,8 +72,8 @@ function start() {
       <button id="xp-help" aria-label="${t('How to explore','使用说明')}" aria-controls="xp-guide" aria-expanded="false">?</button>
     </div></div>
     <div id="xp-guide" hidden><strong id="totals"></strong>
-    <p>${t('Choose a term to see its trend and reports. Larger type means more documents mention it. Hover to highlight frequent pairings. Switch views for rankings, curated lineages or publisher comparisons.',
-    '点选术语查看趋势和报告。字号越大，提及该词的文档越多。悬停可查看常一起出现的词。切换上方视图可查看排行、技术谱系或厂商对比。')}</p>
+    <p>${t('Drag in any direction to browse all terms. Select one to see its trend and reports. Larger type means more documents mention it. Hover to highlight frequent pairings. Switch views for rankings, curated lineages or publisher comparisons.',
+    '向任意方向拖动可循环浏览全部术语，点选查看趋势和报告。字号越大，提及该词的文档越多。悬停可查看常一起出现的词。切换上方视图可查看排行、技术谱系或厂商对比。')}</p>
     <p>${t('Mention rate counts documents, not adoption. The solid line follows the term, the dashed line compares full texts or another term. Select a year on the chart to filter reports. Trends span all years, excluding undated documents. Some dates come from official launch pages.',
     '提及率按文档计数，不代表采用率。实线为所选术语，虚线对比仅全文或另一术语。点图中年份筛选报告，趋势保留全部年份。日期未知的文档不参与趋势，部分日期取自官方发布页。')}</p></div>
     <form id="filters">
@@ -139,6 +147,7 @@ function start() {
     else markMode(tab);
     drag=null;
   };
+  let cloud;
   let initial=true;
   const arr = id => $(id).value ? [$(id).value] : [];
   function save() {
@@ -157,7 +166,7 @@ function start() {
   function render() {
     filter={groups:arr('#group'),vendors:arr('#vendor'),years:arr('#year'),layers:arr('#layer'),
       corpusScope:$('#scope').value||'all',includeBenchmarks:$('#bench').checked};
-    ({items,N}=aggregateTerms(wc,filter));
+    ({items,N}=aggregateTerms(wc,{...filter,includeZeroDf:!!filter.years.length}));
     const q=$('#query').value.trim().toLowerCase();
     items=items.filter(x=>byId.get(x.id).slice(0,5).join(' ').toLowerCase().includes(q));
     const trend=$('#trend').value;
@@ -174,7 +183,10 @@ function start() {
         ...periods.flatMap(p=>[p.counts.get(x.id)||0,p.n]),m.trend_thresholds
       ).trendClass===trend);
     }
-    current=items.find(x=>x.id===selected)||items[0];
+    // A year with zero mentions is still meaningful for the selected term.
+    const pinned=items.find(x=>x.id===selected);
+    items=items.filter(x=>x.df>0);
+    current=pinned||items[0];
     selected=current?.id;
     $('#totals').textContent=t(`${items.length} terms  /  ${N} documents`,`${items.length} 个术语  /  ${N} 篇文档`);
     const count=controls.filter(([id])=>$('#'+id).value).length+Number($('#bench').checked);
@@ -183,31 +195,24 @@ function start() {
     if(compare===selected || !byId.has(compare)) compare='';
     save();
     initial=false;
+    cloud?.destroy();
+    cloud=null;
     if(!current) {
       plot.innerHTML=`<p>${t('No matches','暂无匹配')} · <button form="filters" type="reset">${t('Reset','重置')}</button></p>`;
       inspect.replaceChildren();
       return;
     }
-    drawPlot();
+    if(items.length || tab>=2)drawPlot();
+    else plot.innerHTML=`<p>${t('No mentions this year','本年度暂无提及')} · <button id="all-years">${t('All years','全部年份')}</button></p>`;
     showTerm();
   }
   function drawPlot() {
-    const old=new Map([...plot.querySelectorAll('.xp-word')].map(b=>[b.dataset.id,b.getBoundingClientRect()]));
     if(tab===0) {
-      const top=items.slice(0,30);
-      if(!top.includes(current)) top[top.length-1]=current;
-      const words=top.map((x,i)=>{
-        const weight=Math.sqrt(x.df/top[0].df);
-        return `<button class="xp-word" data-id="${x.id}" style="--size:${weight};--tone:${byId.get(x.id)[5]%3};order:${i%2?i:-i}" title="${esc(x[zh?'labelZh':'labelEn'])} · ${pct(x.rate)}">${esc(name(x.id))}</button>`;
-      });
-      plot.innerHTML=`<div class="xp-cloud">${words.join('')}</div><span id="peek" aria-live="polite"></span>`;
-
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        for(const b of plot.querySelectorAll('.xp-word')) {
-          const a=old.get(b.dataset.id), r=b.getBoundingClientRect();
-          b.animate([{transform:a?`translate(${a.x-r.x}px,${a.y-r.y}px)`:'scale(.92)',opacity:.25},{transform:'none',opacity:1}],{duration:340,easing:'ease-out'});
-        }
-      }
+      const words=items.map((x,i)=>`<button class="xp-word" data-id="${x.id}" tabindex="${i===0?0:-1}" style="--size:${Math.sqrt(x.df/items[0].df)};--tone:${byId.get(x.id)[5]%3}" aria-label="${esc(name(x.id))}">${esc(name(x.id))}</button>`);
+      plot.innerHTML=`<div class="xp-cloud" role="group" aria-label="${t('Drag to explore terms','拖动浏览术语')}">${words.join('')}</div>
+        <div class="xp-cloud-foot"><span id="peek"></span><button id="xp-center" aria-label="${t('Center most frequent term','回到高频词中心')}" title="${t('Center most frequent term','回到高频词中心')}">◎</button></div>`;
+      cloud=mountCloud($('.xp-cloud'),()=>plot.onpointerleave());
+      $('#xp-center').onclick=()=>cloud.reset();
     } else if(tab===1) {
       plot.innerHTML=`<div class="xp-list">${items.map((x,i)=>bar(x.id,i+1,x[zh?'labelZh':'labelEn'],x.df,N)).join('')}</div>`;
     } else if(tab===2) {
@@ -227,6 +232,7 @@ function start() {
       plot.innerHTML=`<p>${esc(name(current.id))} · ${t('Across publishers','跨厂商提及率')}</p><div class="xp-list">${counts.filter(x=>x.n).sort((a,b)=>b.hits/b.n-a.hits/a.n||b.n-a.n).map((x,i)=>bar('',i+1,x.label,x.hits,x.n)).join('')}</div>`;
     }
     highlight();
+    cloud?.refresh();
   }
   function bar(id,i,label,n,total) {
     const tag=id?'button':'div';
@@ -249,21 +255,26 @@ function start() {
     const overlay=compare?buildTermTimeSeries(wc,compare,filter,{granularity}).series:
       filter.corpusScope==='all'?buildTermTimeSeries(wc,x.id,{...filter,corpusScope:'fulltext'},{granularity}).series:null;
     const trend=m.trend_classes[subsetTrend.trendClass];
-    inspect.innerHTML=`<h3 class="xp-name">${esc(x[zh?'labelZh':'labelEn'])}</h3>
+    const english=zh && /\p{Script=Han}/u.test(x.labelZh)
+      ? x.labelEn.replace(/\s*\(([^()]+)\)$/, (suffix,abbr)=>x.labelZh.includes(abbr)?'':suffix) : '';
+    inspect.innerHTML=`<h3 class="xp-name">${esc(x[zh?'labelZh':'labelEn'])}${english?`<span lang="en">${esc(english)}</span>`:''}</h3>
       <div class="xp-stat"><b>${pct(x.rate)}</b> ${x.df} / ${N} ${t('documents','篇文档')} · ${trend[zh?1:0]}</div>
+      <div id="definition"></div>
       <div class="xp-legend"><span>${t('Mention rate','提及率')}</span> <select id="compare" aria-label="${t('Compare with','对比术语')}">
         <option value="">${filter.corpusScope==='all'?t('┄ Full text','┄ 仅全文'):t('Compare…','对比术语…')}</option>
         ${wc.terms.filter(r=>r[0]!==selected).map(([id])=>`<option value="${id}">${esc(name(id))}</option>`).join('')}</select>
       <button id="period">${half?t('Half-year','半年'):t('Year','年度')} ⇄</button></div>
       <div id="chart"></div><div id="point"></div>
-      <details id="xp-info"><summary>${t('Term details & reports','术语详情与报告')} <span>${x.df}</span></summary>
-        <div id="definition"></div><div id="related"></div><div id="sources">…</div>
+      <div id="related"></div>
+      <details id="xp-info"><summary>${t('Reports','相关报告')} <span>${x.df}</span></summary>
+        <div id="sources">…</div>
       </details>`;
     const info=$('#xp-info');
+    info.hidden=!x.df;
     info.ontoggle=()=>{
       if(!info.open)return;
-      loadMore().then(()=>{
-        if(current===x && info.isConnected)populate();
+      loadReports().then(docs=>{
+        if(current===x && info.isConnected && info.open)populateReports(docs);
       }).catch(error=>{console.error(error);if(info.isConnected)$('#sources').innerHTML=retry;});
     };
     $('#compare').value=compare;
@@ -279,36 +290,67 @@ function start() {
         return `C${mid} ${Y(rows[i-1].rate)} ${mid} ${Y(s.rate)} ${X(i)} ${Y(s.rate)}`;
       }).join(' ');
     }
-    $('#chart').innerHTML=`<svg viewBox="0 0 400 142" aria-hidden="true">
+    const yearOf=s=>s.bucket.slice(0,4);
+    const active=s=>filter.years.includes(yearOf(s));
+    const chart=$('#chart');
+    const readout=$('#point');
+    const setYear=year=>{
+      $('#year').value=year;
+      render();
+    };
+    if($('#all-years'))$('#all-years').onclick=()=>setYear('');
+    chart.innerHTML=`<svg viewBox="0 0 400 142" aria-hidden="true">
       <path stroke="var(--line)" d="M17 14H383M17 63H383M17 112H383"/>
       ${overlay?`<path d="${path(overlay)}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.6"/>`:''}
       <path d="${path(series)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
-      ${series.map((s,i)=>`<g>${s.rate===null?'':`<circle cx="${X(i)}" cy="${Y(s.rate)}" r="${filter.years.includes(s.bucket.slice(0,4))?6:3.5}" fill="var(--accent)"/>`}
-      <text x="${X(i)}" y="133" text-anchor="middle" fill="var(--muted)" font-size="11">${half?s.bucket.slice(2).replace('-',''):s.bucket}</text></g>`).join('')}</svg>
-      ${series.map((s,i)=>`<button data-p="${i}" aria-label="${s.bucket} ${pct(s.rate)}" style="left:${X(i)/4}%;width:${Math.min(8,90/series.length)}%"></button>`).join('')}`;
+      ${series.map((s,i)=>`<g class="${active(s)?'chosen':''}">
+        ${active(s)?`<rect x="${X(i)-17}" y="4" width="34" height="137" rx="6" fill="var(--accent-soft)"/>
+          <path stroke="var(--accent)" stroke-dasharray="3 3" d="M${X(i)} 6V118"/>`:''}
+        ${s.rate===null?'':`<circle cx="${X(i)}" cy="${Y(s.rate)}" r="${active(s)?6:3.5}" fill="var(--accent)"/>`}
+        <text data-year="${i}" x="${X(i)}" y="133" text-anchor="middle" fill="var(--muted)" font-size="11">${half?s.bucket.slice(2).replace('-',''):s.bucket}</text></g>`).join('')}</svg>
+      ${series.map((s,i)=>`<button data-p="${i}" aria-pressed="${active(s)}" aria-label="${s.bucket} ${pct(s.rate)}" style="left:${X(i)/4}%;top:${Y(s.rate??0)/1.42}%"></button>`).join('')}`;
+    const restore=()=>{
+      readout.textContent=`${filter.years[0]||t('All years','全部年份')}   ${x.df}/${N} · ${pct(x.rate)}`;
+    };
     const point=i=>{
       const s=series[i];
-      $('#point').textContent=`${s.bucket}   ${s.df}/${s.N} · ${pct(s.rate)}${overlay?'   ┄ '+pct(overlay[i].rate):''}`;
+      readout.textContent=`${s.bucket}   ${s.df}/${s.N} · ${pct(s.rate)}${overlay?'   ┄ '+pct(overlay[i].rate):''}`;
     };
-    const active=series.findLastIndex(s=>s.inActiveRange && s.N);
-    point(active<0?series.length-1:active);
-    $('#point').title=t(`Undated: ${missingDateN}`,`日期未知：${missingDateN}`);
-    for(const b of inspect.querySelectorAll('[data-p]')) {
-      b.onfocus=b.onpointerenter=()=>point(+b.dataset.p);
-      b.onclick=()=>{
-        const y=series[+b.dataset.p].bucket.slice(0,4);
-        $('#year').value=filter.years.includes(y)?'':y;
-        render();
-      };
+    restore();
+    readout.title=t(`Undated: ${missingDateN}`,`日期未知：${missingDateN}`);
+    for(const node of chart.querySelectorAll('[data-p],[data-year]')) {
+      const i=Number(node.dataset.p??node.dataset.year);
+      node.onfocus=node.onpointerenter=()=>point(i);
+      node.onblur=node.onpointerleave=restore;
     }
-    if(tab===2 && !details) loadMore().then(()=>{
-      if(tab===2 && current===x)drawPlot();
-    }).catch(error=>{console.error(error);plot.innerHTML=retry;});
+    chart.onclick=e=>{
+      const index=e.target.dataset.p??e.target.dataset.year;
+      if(index===undefined) {
+        if(filter.years.length)setYear('');
+        else restore();
+        return;
+      }
+      const s=series[index];
+      setYear(active(s)?'':yearOf(s));
+      if(e.detail===0)$('#chart [data-p="'+index+'"]')?.focus({preventScroll:true});
+    };
+    function showDetails() {
+      if(!info.isConnected)return;
+      const d=details.terms[x.id];
+      $('#definition').textContent=d['definition_'+lang]||'';
+      $('#related').innerHTML=d.top_cooccurrences.slice(0,4).map(([i])=>chip(wc.terms[i][0])).join('');
+    }
+    if(details)showDetails();
+    else loadDetails().then(()=>{
+      if(!info.isConnected)return;
+      showDetails();
+      if(tab===2)drawPlot();
+    }).catch(error=>{
+      console.error(error);
+      if(info.isConnected)$('#definition').innerHTML=retry;
+    });
   }
-  function populate() {
-    const d=details.terms[selected];
-    $('#definition').textContent=d['definition_'+lang]||'';
-    $('#related').innerHTML=d.top_cooccurrences.slice(0,4).map(([i])=>chip(wc.terms[i][0])).join('');
+  function populateReports(docs) {
     const {reports}=getTermHitReports(wc,docs,selected,filter,{lang,siteRoot:root.href});
     function list() {
       $('#sources').innerHTML=reports.slice(0,limit).map(r=>`<a href="${esc(r.url)}"><span>${esc(r.title)}</span><small>${r.publishedDate||'—'} · ×${r.tf} ${r.kind==='reader'?'→':'↗'}</small></a>`).join('')+
@@ -319,7 +361,8 @@ function start() {
   }
   plot.onpointerover=e=>{
     const id=e.target.closest('.xp-word')?.dataset.id;
-    if(!id)return;
+    if(!id) {if(e.target.closest('.xp-cloud'))plot.onpointerleave();return;}
+    if(e.pointerType==='touch'||e.target.closest('.moving'))return;
     peek(items.find(x=>x.id===id));
     const near=new Set();
     const pairs=new Map();
@@ -330,17 +373,33 @@ function start() {
       for(const [i] of terms) pairs.set(i,(pairs.get(i)||0)+1);
     }
     for(const [i] of [...pairs].sort((a,b)=>b[1]-a[1]).slice(0,8))near.add(wc.terms[i][0]);
-    for(const b of plot.querySelectorAll('.xp-word')) b.classList.toggle('dim',near.size>0&&b.dataset.id!==id&&!near.has(b.dataset.id));
+    cloud?.hover(id,near);
   };
   plot.onpointerleave=()=>{
     if($('#peek'))$('#peek').textContent='';
-    for(const b of plot.querySelectorAll('.dim'))b.classList.remove('dim');
+    cloud?.hover();
   };
   main.addEventListener('click',e=>{
     const b=e.target.closest('button');
+    if(!b && filter.years.length && !e.target.closest('a,button,input,select,label,summary,#chart,.xp-cloud,#family') &&
+        (e.target===inspect || e.target===plot || e.target===main || e.target.matches('.xp-grid,#point,.xp-cloud-foot'))) {
+      $('#year').value='';
+      render();
+    }
     if(!b)return;
     if(b.dataset.id) {
       selected=b.dataset.id;
+      if(b.classList.contains('xp-word')) {
+        current=items.find(x=>x.id===selected);
+        limit=3;
+        if(compare===selected)compare='';
+        highlight();
+        cloud.refresh();
+        save();
+        showTerm();
+        if(matchMedia('(max-width: 850px)').matches)inspect.scrollIntoView({block:'nearest'});
+        return;
+      }
       if(!items.some(x=>x.id===selected)) {
         const target=selected;
         form.reset();

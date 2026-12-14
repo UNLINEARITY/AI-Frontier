@@ -18,7 +18,7 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 ### 技术探索
 
-点选词云中的术语，实线显示各时期提到该词的文档占比。虚线默认只统计有全文的文档，也可以换成另一个术语进行对比。展开图表下方的「术语详情与报告」，即可查看原文中这个词的具体含义。
+点选词云中的术语，实线显示各时期提到该词的文档占比。虚线默认只统计有全文的文档，也可以换成另一个术语进行对比。术语释义默认显示，展开图表下方的「相关报告」即可查看原文。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/explore-cn-dark.png"><img src="assets/screenshots/explore-cn-light.png" width="100%" alt="技术探索"></picture>
 
@@ -55,6 +55,8 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 ## 按厂商浏览
 
 点击厂商名称，按类型查看报告和官方来源。目录按首次发表日期从新到旧排列，表中数量仅统计已归档报告。
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/publishers-cn-dark.png"><img src="assets/screenshots/publishers-cn-light.png" width="100%" alt="厂商矩阵与各厂商的报告和模型数量"></picture>
 
 | 厂商 | 技术报告 | 模型卡 | 系统卡 | 报告总数 |
 | --- | ---: | ---: | ---: | ---: |

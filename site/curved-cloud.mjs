@@ -1,0 +1,286 @@
+// Lay out measured word boxes on a repeating plane. Positions stay fixed while
+// panning. Only draw the patch under the lens.
+const wrap = (value, period) => value - Math.round(value / period) * period;
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+
+export function arrange(words, width, height) {
+  const area = words.reduce((sum,w)=>sum+(w.width+18)*(w.height+9),0);
+  const aspect = width / height;
+  const span = Math.max(width*1.55, Math.sqrt(area*aspect));
+  const rows = [];
+  let top=0, bottom=0;
+  for(const [index,word] of words.entries()) {
+    // Fill the corners of the repeating tile with less frequent terms.
+    const radial=clamp((1-index/words.length)*3,0,1);
+    const half = (word.width+16)/2;
+    // Choose the nearest available slot, including a fresh row above or below.
+    let row, x, best=Infinity;
+    for(const r of rows) {
+      const px = r.right<=-r.left ? r.right+half : r.left-half;
+
+      const cost = Math.hypot(px/aspect,r.y*radial);
+      if(cost<best) { row=r; x=px; best=cost; }
+    }
+    const h=word.height+10;
+    const y=!rows.length ? 0 : bottom<=-top ? bottom+h/2 : top-h/2;
+    if(!row || (Math.abs(y)<best && Math.abs(y)<span/(2*aspect))) {
+      row={y,left:0,right:0,words:[]};
+      rows.push(row);
+      top=Math.min(top,y-h/2);
+      bottom=Math.max(bottom,y+h/2);
+      x=0;
+    }
+    row.left=Math.min(row.left,x-half);
+    row.right=Math.max(row.right,x+half);
+    row.words.push(word);
+    word.x=x;
+    word.y=row.y;
+  }
+  // Share one circumference across rows. Distribute each short row's
+  // spare width over every gap, including the one across the wrap boundary.
+  const circumference=Math.max(...rows.map(r=>r.right-r.left));
+  // A label must clear the far edge before its center wraps. Include the
+  // widest glyph run in the inverse projection of the viewport.
+  const repeatX=circumference>Math.max(width*1.7,width*1.18+Math.max(...words.map(w=>w.width)));
+  if(repeatX) {
+    for(const row of rows) {
+      row.words.sort((a,b)=>a.x-b.x);
+      const origin=row.words.findIndex(w=>w.x===0);
+      const gap=(circumference-(row.right-row.left))/row.words.length;
+      row.words.forEach((word,i)=>{word.x+=(i-origin)*gap;});
+    }
+  }
+  // Small result sets fit without repetition. Bound the pan on any axis
+  // that cannot hide a full seam beyond the viewport.
+  function axis(lo,hi,size,repeat) {
+    const span=hi-lo;
+    if(repeat)return {period:span,project:v=>wrap(v,span),pan:v=>wrap(v,span)};
+    const inset=Math.min(span/2,size*.36);
+    return {project:v=>v, pan:v=>clamp(v,lo+inset,hi-inset)};
+  }
+  return {
+    horizontal:repeatX ? axis(0,circumference,width,true)
+      : axis(Math.min(...rows.map(r=>r.left)),Math.max(...rows.map(r=>r.right)),width,false),
+    vertical:axis(top,bottom,height,bottom-top>height*1.66+2*Math.max(...words.map(w=>w.height)))
+  };
+}
+
+export function mountCloud(el, onMove) {
+  const words=Array.from(el.children,button=>({button,label:button.textContent,id:button.dataset.id,tone:36*Number(button.style.getPropertyValue("--tone"))}));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let width, height, horizontal, vertical, panX=0, panY=0, frame, pointer, moving=false;
+  const canvas=document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  el.prepend(canvas);
+  const ctx=canvas.getContext('2d');
+  let ratio,accent,hovered,related;
+  function colors() {
+    const style=getComputedStyle(el);
+    accent=style.getPropertyValue('--accent').trim();
+    const ink=style.getPropertyValue('--ink').trim();
+    for(const w of words)w.color='color-mix(in srgb,'+ink+','+accent+' '+w.tone+'%)';
+  }
+  function draw(w,cx,cy,sx,sy,slope,curve,depth) {
+    const strong=w.id===hovered || w.selected;
+    ctx.globalAlpha=strong?1:depth*(related && !related.has(w.id) ? .3 : 1);
+    ctx.fillStyle=strong?accent:w.color;
+    const x=ratio*cx, y=ratio*cy;
+    const scale=ratio*sx*w.width/w.natural;
+    ctx.setTransform(scale,scale*slope,0,ratio*sy,x,y);
+    ctx.font=w.font;
+    ctx.letterSpacing=w.spacing;
+    const base=w.height*.27;
+    // Use a single draw for short, near-flat runs. On longer curves, position
+    // each grapheme on the same parabola as the rest of the row.
+    if(w.width<width*.13) {
+      ctx.fillText(w.label,0,base);
+    } else {
+      if(!w.glyphs) {
+        const glyphs=Array.from(w.label);
+        let cursor=-ctx.measureText(w.label).width/2;
+        w.glyphs=glyphs.map(g=>{
+          const advance=ctx.measureText(g).width;
+          const pos=cursor+advance/2;
+          cursor+=advance;
+          return [g,pos,2*pos/w.natural];
+        });
+      }
+      for(const [g,pos,u] of w.glyphs) {
+        const tangent=slope+4*curve*u*ratio*sy/(w.natural*scale);
+        ctx.setTransform(scale,scale*tangent,0,ratio*sy,x+pos*scale,y+pos*scale*slope+curve*u*u*ratio*sy);
+        ctx.fillText(g,0,base);
+      }
+    }
+    if(w.selected) {
+      ctx.setTransform(scale,scale*slope,0,ratio*sy,x,y);
+      ctx.fillRect(-w.natural/2+4,base+3,w.natural-8,1.8);
+    }
+  }
+  function paint() {
+    const a=width/2,b=height/2;
+    ctx.resetTransform();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const project=(v,r)=>Math.atan(.66*v/r)*r/.66;
+    const bend=x=>1-.19*(x/a)**2;
+    let nearest, distance=Infinity;
+    for(const w of words) {
+      const dx=horizontal.project(w.x-panX), dy=vertical.project(w.y-panY);
+      const half=w.width/2;
+      const visible=Math.abs(dx)<a*1.18+half && Math.abs(dy)<b*1.66+w.height;
+      if(!moving && w.visible!==visible) {
+        w.button.hidden=!visible;
+        w.visible=visible;
+      }
+      if(!visible)continue;
+      const left=project(dx-half,a),right=project(dx+half,a);
+      const cx=(left+right)/2,y=project(dy,b),cy=y*bend(cx);
+      const sx=(right-left)/w.width;
+      const sy=bend(cx)/(1+(.66*dy/b)**2);
+      const scaleY=Math.min(sy,Math.sqrt(sx)),scaleX=Math.min(sx,Math.sqrt(sy));
+      const slope=-.38*y*cx/(a*a);
+      const curve=-.19*y*(half*scaleX/a)**2/scaleY;
+      const depth=clamp(1-.34*(cx/a)**2-.26*(cy/b)**2,.35,1);
+      draw(w,a+cx,b+cy,scaleX,scaleY,slope,curve,depth);
+      // Keep native keyboard and pointer targets. Their positions only need
+      // updating when the surface stops, never during drag or inertia.
+      if(!moving) {
+        const d=cx*cx+cy*cy;
+        if(d<distance){nearest=w;distance=d;}
+        w.button.style.transform='translate('+(a+cx-half)+'px,'+(b+cy-w.height/2)+'px) skewY('+Math.atan(slope)+'rad) scale('+scaleX+','+scaleY+')';
+      }
+    }
+    if(nearest && el.querySelector('[tabindex="0"]')?.hidden) {
+      el.querySelector('[tabindex="0"]').tabIndex=-1;
+      nearest.button.tabIndex=0;
+    }
+  }
+  function layout() {
+    if(!el.clientWidth || (width===el.clientWidth && height===el.clientHeight))return;
+    width=el.clientWidth;
+    height=el.clientHeight;
+    ratio=Math.min(devicePixelRatio,2);
+    canvas.width=Math.round(width*ratio);
+    canvas.height=Math.round(height*ratio);
+    ctx.textAlign='center';
+    colors();
+    const anchor=words.find(w=>w.button.tabIndex===0)||words[0];
+    for(const w of words) {
+      w.button.hidden=false;
+      w.button.textContent=w.label;
+      w.button.style.width='';
+      w.button.style.height='';
+      w.glyphs=null;
+      w.visible=null;
+    }
+    for(const w of words) {
+      w.natural=w.button.offsetWidth+8;
+      w.width=Math.min(width*.88,w.natural);
+      const css=getComputedStyle(w.button);
+      w.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+      w.spacing=css.letterSpacing;
+      w.height=w.button.offsetHeight;
+    }
+    for(const w of words) {
+      w.button.style.width=w.width+'px';
+      w.button.style.height=w.height+'px';
+    }
+    ({horizontal,vertical}=arrange(words,width,height));
+    panX=horizontal.pan(anchor.x);
+    panY=vertical.pan(anchor.y);
+    paint();
+  }
+  const theme=new MutationObserver(()=>{colors();paint();});
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  const observer=new ResizeObserver(layout);
+  observer.observe(el);
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame=0;
+    const finish=moving;
+    moving=false;
+    el.classList.remove('moving');
+    if(finish)paint();
+  }
+  function move(dx,dy) {
+    panX=horizontal.pan(panX-dx);
+    panY=vertical.pan(panY-dy);
+  }
+  el.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0 || words.length===1)return;
+    stop();
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,vx:0,vy:0};
+  };
+  el.onpointermove=e=>{
+    const p=pointer;
+    if(!p || p.id!==e.pointerId || !e.buttons)return;
+    const dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(!moving && Math.hypot(dx,dy)<6)return;
+    if(!moving) {
+      moving=true;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('moving');
+      onMove();
+    }
+    const dt=Math.max(8,e.timeStamp-p.time);
+    p.vx=.45*p.vx+.55*dx/dt;
+    p.vy=.45*p.vy+.55*dy/dt;
+    p.x=e.clientX;p.y=e.clientY;p.time=e.timeStamp;
+    move(dx,dy);
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});
+  };
+  el.onpointercancel=el.onpointerup=e=>{
+    const p=pointer;
+    if(!p || p.id!==e.pointerId)return;
+    pointer=null;
+    if(!moving)return;
+    cancelAnimationFrame(frame);
+    frame=0;
+    if(e.type==='pointercancel' || reduced.matches || e.timeStamp-p.time>90) {stop();return;}
+    let last=performance.now();
+    const speed=Math.max(1,Math.hypot(p.vx,p.vy)/1.8);
+    p.vx/=speed;p.vy/=speed;
+    function coast(now) {
+      const dt=clamp(now-last,1,38);
+      last=now;
+      const friction=Math.exp(-dt/175);
+      const travel=175*(1-friction);
+      move(p.vx*travel,p.vy*travel);
+      p.vx*=friction;p.vy*=friction;
+      paint();
+      if(Math.hypot(p.vx,p.vy)>.025) frame=requestAnimationFrame(coast);
+      else stop();
+    }
+    frame=requestAnimationFrame(coast);
+  };
+
+  function focusWord(i) {
+    stop();
+    const word=words[i];
+    panX=horizontal.pan(word.x);panY=vertical.pan(word.y);
+    paint();
+    for(const w of words)w.button.tabIndex=w===word?0:-1;
+    word.button.focus({preventScroll:true});
+  }
+  el.onkeydown=e=>{
+    const i=words.findIndex(w=>w.button===e.target);
+    const next={Home:0,End:words.length-1,ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-1,ArrowDown:i+1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();
+    focusWord((next+words.length)%words.length);
+  };
+  layout();
+  return {
+    reset:()=>focusWord(0),
+    hover(id,near) {
+      if(!hovered && !id)return;
+      hovered=id;
+      related=near;
+      if(!moving)paint();
+    },
+    refresh(){
+      for(const w of words)w.selected=w.button.getAttribute('aria-pressed')==='true';
+      paint();
+    },
+    destroy(){cancelAnimationFrame(frame);theme.disconnect();observer.disconnect();}
+  };
+}

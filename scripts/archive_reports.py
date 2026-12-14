@@ -265,6 +265,11 @@ def render_model_coverage(rows):
         (ROOT / target).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
+def picture(base, alt, width, ext):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}-dark.{ext}">'
+            f'<img src="{base}-light.{ext}" width="{width}" alt="{alt}"></picture>')
+
+
 def readme_intro(brand, report_count, publisher_count, chinese):
     home = brand["homepage_url"] + ("cn/" if chinese else "")
     locale = "cn" if chinese else "en"
@@ -272,10 +277,6 @@ def readme_intro(brand, report_count, publisher_count, chinese):
 
     def text(en, cn):
         return cn if chinese else en
-
-    def picture(base, alt, width, ext):
-        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}-dark.{ext}">'
-                f'<img src="{base}-light.{ext}" width="{width}" alt="{alt}"></picture>')
 
     icon = picture("assets/branding/favicon", "", 42, "svg")
     lines = [
@@ -301,9 +302,9 @@ def readme_intro(brand, report_count, publisher_count, chinese):
         ("explore", text("Explore techniques", "技术探索"),
          text("Select a term in the word cloud to see how often it appears across reports. The solid line shows the share "
               "of documents that mention it. The dashed line shows the same measure for full texts, or you can choose a second term. "
-              "Open the report list below the chart to check how authors use each term.",
+              "The definition appears above the chart. Expand Reports below it to read the source material.",
               "点选词云中的术语，实线显示各时期提到该词的文档占比。虚线默认只统计有全文的文档，也可以换成另一个术语进行对比。"
-              "展开图表下方的「术语详情与报告」，即可查看原文中这个词的具体含义。")),
+              "术语释义默认显示，展开图表下方的「相关报告」即可查看原文。")),
     ]:
         preview = picture(f"assets/screenshots/{key}-{locale}", title, "100%", "png")
         lines += [f"### {title}", "", caption, "", preview, ""]
@@ -402,9 +403,11 @@ def render(rows):
     lines += ["## Browse by publisher", "",
               "Select a publisher to see its reports by type, with links to official sources. "
               "Reports appear in reverse order of first publication. Counts include archived reports only.", "",
+              picture("assets/screenshots/publishers-en", "Publisher matrix showing report and model counts", "100%", "png"), "",
               "| Publisher | Technical Reports | Model Cards | System Cards | Total reports |", "| --- | ---: | ---: | ---: | ---: |"]
     cn_lines += ["## 按厂商浏览", "",
                  "点击厂商名称，按类型查看报告和官方来源。目录按首次发表日期从新到旧排列，表中数量仅统计已归档报告。", "",
+                 picture("assets/screenshots/publishers-cn", "厂商矩阵与各厂商的报告和模型数量", "100%", "png"), "",
                  "| 厂商 | 技术报告 | 模型卡 | 系统卡 | 报告总数 |", "| --- | ---: | ---: | ---: | ---: |"]
     type_labels_cn = {"technical_report": "技术报告", "model_card": "模型卡", "system_card": "系统卡"}
     for vendor, label in VENDORS.items():

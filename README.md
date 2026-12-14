@@ -18,7 +18,7 @@ Search for a model, publisher, or report title. To follow a model family, select
 
 ### Explore techniques
 
-Select a term in the word cloud to see how often it appears across reports. The solid line shows the share of documents that mention it. The dashed line shows the same measure for full texts, or you can choose a second term. Open the report list below the chart to check how authors use each term.
+Select a term in the word cloud to see how often it appears across reports. The solid line shows the share of documents that mention it. The dashed line shows the same measure for full texts, or you can choose a second term. The definition appears above the chart. Expand Reports below it to read the source material.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/explore-en-dark.png"><img src="assets/screenshots/explore-en-light.png" width="100%" alt="Explore techniques"></picture>
 
@@ -55,6 +55,8 @@ These are typical distinctions, not rigid boundaries. Documents can overlap or c
 ## Browse by publisher
 
 Select a publisher to see its reports by type, with links to official sources. Reports appear in reverse order of first publication. Counts include archived reports only.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/publishers-en-dark.png"><img src="assets/screenshots/publishers-en-light.png" width="100%" alt="Publisher matrix showing report and model counts"></picture>
 
 | Publisher | Technical Reports | Model Cards | System Cards | Total reports |
 | --- | ---: | ---: | ---: | ---: |
