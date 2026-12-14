@@ -6,9 +6,9 @@ Reusable assets for READMEs, GitHub Pages, and project introductions.
 
 ## Project identity
 
-![AI Frontier horizontal banner](branding/ai-frontier-banner.png)
+[<img src="branding/favicon-light.svg" width="72" alt="Light"> Light SVG](branding/favicon-light.svg)
 
-[Download the banner PNG](branding/ai-frontier-banner.png) · 2172 × 724 pixels
+[<img src="branding/favicon-dark.svg" width="72" alt="Dark"> Dark SVG](branding/favicon-dark.svg)
 
 ## Publisher and product icons
 

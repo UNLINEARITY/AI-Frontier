@@ -265,31 +265,122 @@ def render_model_coverage(rows):
         (ROOT / target).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
+def readme_intro(brand, report_count, publisher_count, chinese):
+    home = brand["homepage_url"] + ("cn/" if chinese else "")
+    locale = "cn" if chinese else "en"
+    suffix = "_CN" if chinese else ""
+
+    def text(en, cn):
+        return cn if chinese else en
+
+    def picture(base, alt, width, ext):
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}-dark.{ext}">'
+                f'<img src="{base}-light.{ext}" width="{width}" alt="{alt}"></picture>')
+
+    icon = picture("assets/branding/favicon", "", 42, "svg")
+    lines = [
+        f"# {icon} {brand['name']}", "",
+        text("[中文](README_CN.md)", "[English](README.md)") +
+        f" · [{text('Website', '在线浏览')}]({home}) · [{text('Frontier models', '前沿模型')}](LATEST_MODELS{suffix}.md)"
+        f" · [{text('Full catalog', '完整索引')}](catalog.csv)", "",
+        f"**{brand['tagline_cn' if chinese else 'tagline']}**", "",
+        text("AI Frontier brings together official technical reports, model cards, and system cards from publishers, "
+             "model repositories, and arXiv. Follow language and multimodal models, robotics and VLA, embodied reasoning, and world models.",
+             "AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告、模型卡与系统卡，"
+             "覆盖语言与多模态模型、机器人与 VLA、具身推理和世界模型。"), "",
+        text(f"**{report_count} reports · {publisher_count} publishers · Since 2022**",
+             f"**{report_count} 份报告 · {publisher_count} 家厂商 · 2022 年起**"), "",
+    ]
+    lines += [text("## Using the archive", "## 如何使用资料库"), ""]
+    for key, title, caption in [
+        ("timeline", text("Model timeline", "模型时间线"),
+         text("Search for a model, publisher, or report title. To follow a model family, select its publisher and narrow "
+              "the date range on the timeline. Drag across the points to see model names and release dates.",
+              "在首页输入模型名、厂商名或报告标题即可搜索。想跟踪一个模型家族，可以先选厂商，再缩小时间范围，"
+              "沿时间线拖动查看模型名称和发布日期。")),
+        ("explore", text("Explore techniques", "技术探索"),
+         text("Select a term in the word cloud to see how often it appears across reports. The solid line shows the share "
+              "of documents that mention it. The dashed line shows the same measure for full texts, or you can choose a second term. "
+              "Open the report list below the chart to check how authors use each term.",
+              "点选词云中的术语，实线显示各时期提到该词的文档占比。虚线默认只统计有全文的文档，也可以换成另一个术语进行对比。"
+              "展开图表下方的「术语详情与报告」，即可查看原文中这个词的具体含义。")),
+    ]:
+        preview = picture(f"assets/screenshots/{key}-{locale}", title, "100%", "png")
+        lines += [f"### {title}", "", caption, "", preview, ""]
+    levels = text(["Full", "Lead", "Gist", "Skim", "Peek"], ["全文", "首句", "重点", "速读", "关键词"])
+    shots = [picture(f"assets/screenshots/level{i}-{locale}", label, "100%", "png")
+             for i, label in enumerate(levels)]
+    lines += [text("### Five reading levels", "### 五档阅读"), "",
+              text("In reports with full text, use the table of contents to find a section, then slide the control at the bottom. "
+                   "Peek gives a keyword overview. Skim shows paragraph openings. Gist highlights the opening words of each first sentence, "
+                   "and Lead shows those sentences without emphasis. Switch back to Full to check qualifications, equations, and figures before citing a passage.",
+                   "打开提供全文的报告，用目录定位章节，再滑动底部的档位条。「关键词」便于浏览章节结构，「速读」展示段落开头，"
+                   "「重点」突出首句中的起始词语，「首句」则完整显示各段第一句。引用前请切回「全文」，核对上下文、限定条件和相关图表。"), "",
+              f"**{levels[0]}**", "", shots[0], ""]
+    for i in (1, 3):
+        lines += [f"| {levels[i]} | {levels[i+1]} |", "| --- | --- |",
+                  f"| {shots[i]} | {shots[i+1]} |", ""]
+    lines += [text("[Browse summaries and figures](abstracts/README.md)",
+                   "[浏览概要原文与核心图片](abstracts/README_CN.md)"), ""]
+    return lines
+
+
+def readme_notes(chinese):
+    sections = [
+        ("## Coverage and contributions", "## 收录范围与补充方式"),
+        ("We review sources and frontier model selections manually. See [known coverage gaps](GAPS.md) (in Chinese) for outstanding items. "
+         "To suggest a missing report, a correction, or a newer revision, open an issue or pull request with the title, publisher, "
+         "official URL, and the date or version you checked.",
+         "报告来源和前沿模型清单由人工核对，尚未覆盖的内容见[待补清单](GAPS.md)。如发现遗漏、错误或更新版本，"
+         "欢迎提交 Issue 或 Pull Request，附上报告标题、发布机构、官方链接和核对过的日期或版本。"),
+        ("If AI Frontier helps you find and read reports, consider giving the project a **Star** on GitHub.",
+         "如果 AI Frontier 帮你更方便地查找和阅读报告，欢迎在 GitHub 上给项目一个 **Star**。"),
+        ("Original reports remain subject to their publishers’ terms and the rights of their copyright holders. "
+         "This repository does not relicense them.",
+         "原始报告的版权及使用条款归原权利人所有，本仓库不另行授权这些报告。"),
+    ]
+    return [part for pair in sections for part in ("", pair[int(chinese)])]
+
+
+def acknowledgements(chinese):
+    def text(en, cn):
+        return cn if chinese else en
+
+    groups = [
+        (text("Document conversion", "文档转换"),
+         "[MinerU](https://github.com/opendatalab/MinerU), [Pandoc](https://pandoc.org/), "
+         "[pypdf](https://github.com/py-pdf/pypdf), [pdfminer.six](https://github.com/pdfminer/pdfminer.six), "
+         "[PyMuPDF](https://github.com/pymupdf/PyMuPDF), [Pillow](https://python-pillow.org/)"),
+        (text("Reader", "阅读器"),
+         text("This site uses [TextFold](https://github.com/chenxiachan/textfold) by Xia Chen. "
+              "We adapted it for static pages, bilingual controls, and equation layout at all five reading levels.",
+              "本站使用了 Xia Chen 开发的 [TextFold](https://github.com/chenxiachan/textfold)，"
+              "并针对静态页面、中英文界面和五档阅读下的公式排版进行了适配。")),
+        (text("HTML and Markdown", "网页与 Markdown 解析"),
+         "[Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/), [lxml](https://lxml.de/), "
+         "[Marked](https://github.com/markedjs/marked), [markdown-it-py](https://github.com/executablebooks/markdown-it-py), "
+         "[mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins)"),
+        (text("Mathematical notation", "公式排版"),
+         "[KaTeX](https://katex.org/), [latex2mathml](https://github.com/roniemartinez/latex2mathml)"),
+        (text("Testing and publishing", "测试与发布"),
+         "[pytest](https://pytest.org/), [Playwright](https://playwright.dev/), "
+         "[GitHub Actions](https://github.com/features/actions), [GitHub Pages](https://pages.github.com/)"),
+    ]
+    lines = ["", text("## Acknowledgements", "## 致谢"), "",
+             text("We thank the authors and publishers who share their reports, and the maintainers of the projects below.",
+                  "感谢公开报告的作者和发布机构，也感谢以下项目的开发者与维护者。"), ""]
+    for label, credit in groups:
+        lines.append(f"- **{label}** · " + (credit.replace(", ", "、") if chinese else credit))
+    return lines
+
+
 def render(rows):
     render_model_coverage(rows)
     archived = [row for row in rows if row["status"] == "archived"]
     publisher_count = len(VENDORS)
     brand = json.loads((ROOT / ".github" / "brand.json").read_text(encoding="utf-8"))
-    lines = [f"# {brand['name']}", "", "[中文](README_CN.md)", "", "![AI Frontier](assets/branding/ai-frontier-banner.png)", "", f"**{brand['tagline']}**", "",
-             f"[Website]({brand['homepage_url']}) · [Frontier models](LATEST_MODELS.md) · [Full catalog](catalog.csv)", "",
-             "An open research archive for understanding how frontier AI models are built, evaluated, and deployed. "
-             "Coverage spans language and multimodal models, robotics and VLA, embodied reasoning, and world models. "
-             "We bring official technical reports, model cards, and system cards into one place, "
-             "and are building toward readable sources, grounded technical analysis, and ongoing release tracking.", "",
-             f"**{len(archived)} reports · {publisher_count} publishers · 2022 onward**", "",
-             "**Available today:** official report indexes, a searchable bilingual website with source reading pages and figure previews, and [frontier report summaries with core figures](abstracts/README.md). "
-             "Reading pages also include contents and foldable OCR full text with figures, tables, and formulas, powered by [TextFold](https://github.com/chenxiachan/textfold). "
-             "Structured analysis and automated tracking are the next stages.", "",
-             "**Star AI Frontier to keep the sources close and follow the archive as it grows.**", ""]
-    cn_lines = [f"# {brand['name']}", "", "[英文版](README.md)", "", "![AI Frontier](assets/branding/ai-frontier-banner.png)", "", f"**{brand['tagline_cn']}**", "",
-                f"[在线浏览]({brand['homepage_url']}cn/) · [前沿模型](LATEST_MODELS_CN.md) · [完整索引](catalog.csv)", "",
-                "一个帮助研究者、工程师和 AI 技术读者理解模型如何训练、评测与部署的开放研究资料库。"
-                "覆盖语言与多模态模型、机器人与 VLA、具身推理以及世界模型。"
-                "我们把散落在官网、模型仓库和 arXiv 的官方技术报告、模型卡与系统卡集中整理，"
-                "并逐步推进可读原文、基于来源的技术分析与模型发布追踪。", "",
-                f"**{len(archived)} 份报告 · {publisher_count} 家厂商 · 2022 年起**", "",
-                "**当前已提供：**官方报告索引、可搜索且支持站内原文阅读与图片预览的双语网站，以及[前沿报告的概要原文与核心图片](abstracts/README_CN.md)。阅读页结合 [TextFold](https://github.com/chenxiachan/textfold) 提供目录、可折叠 OCR 全文、图片、表格和公式。结构化分析与自动跟进是接下来的建设阶段。", "",
-                "**Star 收藏 AI Frontier，把原始资料留在手边，也关注它如何逐步成为技术研究入口。**", ""]
+    lines = readme_intro(brand, len(archived), publisher_count, False)
+    cn_lines = readme_intro(brand, len(archived), publisher_count, True)
     type_counts = {kind: sum(row["document_type"] == kind for row in archived) for kind in DOCUMENT_TYPES}
     lines += ["## Choose the right document", "",
               "Looking for implementation details, model boundaries, or deployment safety? Start with the corresponding document type.", "",
@@ -304,20 +395,16 @@ def render(rows):
                  "想看技术实现、模型使用边界，还是产品部署安全？从对应类型开始。", "",
                  "| 类型 | 主要对象 | 重点 | 常见内容 | 报告数量 |",
                  "| --- | --- | --- | --- | ---: |",
-                 f"| [Technical Report](reports/technical-reports_CN.md) | 模型/训练方法 | 技术实现与实验 | 架构、数据、训练、后训练、推理、benchmark | {type_counts['technical_report']} |",
+                 f"| [Technical Report](reports/technical-reports_CN.md) | 模型/训练方法 | 技术实现与实验 | 架构、数据、训练、后训练、推理、基准评测 | {type_counts['technical_report']} |",
                  f"| [Model Card](reports/model-cards_CN.md) | 单个模型 | 模型说明与使用边界 | 能力、限制、适用场景、不适用场景、评测、安全信息 | {type_counts['model_card']} |",
-                 f"| [System Card](reports/system-cards_CN.md) | 完整产品/系统 | 风险、安全、部署表现 | red teaming、危险能力评估、越狱、安全 mitigations、部署限制 | {type_counts['system_card']} |", "",
+                 f"| [System Card](reports/system-cards_CN.md) | 完整产品/系统 | 风险、安全、部署表现 | 红队测试、危险能力评估、越狱、风险缓解措施、部署限制 | {type_counts['system_card']} |", "",
                  "这是常见区分，文档内容可能交叉，也可能覆盖整个模型家族；分类以官方命名与文档主要用途为准。", ""]
     lines += ["## Browse by publisher", "",
-              "Pick a lab to find its reports and official source links. "
-              "Each publisher has separate Technical Report, Model Card, and System Card folders. "
-              "Each directory is ordered by recorded first publication date, newest first.", "",
-              "Click a count to open that publisher's collection for the document type. Counts include indexed reports.", "",
+              "Select a publisher to see its reports by type, with links to official sources. "
+              "Reports appear in reverse order of first publication. Counts include archived reports only.", "",
               "| Publisher | Technical Reports | Model Cards | System Cards | Total reports |", "| --- | ---: | ---: | ---: | ---: |"]
     cn_lines += ["## 按厂商浏览", "",
-                 "点击厂商名称，查看报告与官方来源。每家厂商下按 Technical Report、Model Card、System Card 设独立子目录，"
-                 "目录按已记录的首次发布日期从新到旧排列。", "",
-                 "点击数量可进入该厂商对应类型的目录，数量仅统计已收录报告。", "",
+                 "点击厂商名称，按类型查看报告和官方来源。目录按首次发表日期从新到旧排列，表中数量仅统计已归档报告。", "",
                  "| 厂商 | 技术报告 | 模型卡 | 系统卡 | 报告总数 |", "| --- | ---: | ---: | ---: | ---: |"]
     type_labels_cn = {"technical_report": "技术报告", "model_card": "模型卡", "system_card": "系统卡"}
     for vendor, label in VENDORS.items():
@@ -329,11 +416,8 @@ def render(rows):
         for chinese, root_lines in [(False, lines), (True, cn_lines)]:
             readme = "README_CN.md" if chinese else "README.md"
             publisher = label if chinese else english_label
-            count_links = []
-            for kind, (_, filename) in DOCUMENT_TYPES.items():
-                count = sum(row["document_type"] == kind for row in good)
-                count_links.append(f"[{count}](pdfs/{vendor}/{Path(filename).stem}/{readme})")
-            root_lines.append(f"| [{publisher}](pdfs/{vendor}/{readme}) | {' | '.join(count_links)} | {len(good)} |")
+            counts = [str(sum(row["document_type"] == kind for row in good)) for kind in DOCUMENT_TYPES]
+            root_lines.append(f"| [{publisher}](pdfs/{vendor}/{readme}) | {' | '.join(counts)} | {len(good)} |")
             detail = [f"# {publisher}", ""]
             if chinese:
                 detail += ["[首页](../../README_CN.md) · [前沿模型](../../LATEST_MODELS_CN.md) · [英文版](README.md)", "",
@@ -418,60 +502,10 @@ def render(rows):
             detail += ["", "版本、抓取日期与文件校验信息见 [catalog.csv](../catalog.csv)。" if chinese else
                        "Versions, retrieval dates, and verification details: [catalog.csv](../catalog.csv).", ""]
             (report_directory / target).write_text("\n".join(detail), encoding="utf-8")
-    lines += ["", "## Why follow AI Frontier?", "",
-              "- **Go straight to the source.** Official publisher reports and links, together in one index.",
-              "- **Compare across labs.** Find training methods, evaluation results, and safety disclosures "
-              "across technical reports and model cards.",
-              "- **Trace what changed.** Publication dates and revisions are recorded separately; "
-              "the latest verified revision is retained locally for duplicate reports.", "",
-              "The [full catalog](catalog.csv) includes dates, versions, sources, and file verification details. "
-              "Known omissions and uncertain dates are listed in [coverage and gaps](GAPS.md) "
-              "(currently maintained in Chinese). Publisher and document-type directories have separate English and Chinese READMEs; "
-              "report titles and original PDFs retain their source language.", "",
-              "## Help build the reference shelf", "",
-              "Found a missing report, a newer revision, or a broken link? "
-              "Open an issue or pull request with the report title, publisher, and official source. "
-              "A single good source link helps make the collection more useful for everyone.", "",
-              "If this archive saves you a search, give it a **Star** or share it with someone reading AI papers.", "",
-              "## From sources to insight", "",
-              "The original reports are the foundation. The longer-term goal is a research workflow "
-              "that helps readers follow releases, inspect technical evidence, and understand what changed.", "",
-              "| Stage | What it helps you do | Status |", "| --- | --- | --- |",
-              "| Original sources | Find official reports, source links, dates, and archived revisions | Available |",
-              "| Readable sources | Read summaries and foldable OCR full text, navigate sections, and inspect figures, tables, and formulas | Available |",
-              "| Technical analysis | Examine architecture, data, training, post-training, inference, and evaluation details with source references | Planned |",
-              "| Continuous tracking | Follow new model releases and report revisions through automated monitoring and update histories | Planned |", "",
-              "The bilingual website makes the archive searchable. Sources and frontier selections are curated manually.", "",
-              "## Scope and attribution", "",
-              "This growing collection covers official model and model-family reports from 2022 onward, "
-              "including technical reports, model cards, and system cards. Sources are publisher websites, "
-              "official repositories, and author-submitted arXiv papers. Coverage is not yet exhaustive. "
-              "For arXiv entries, the recorded first publication date is the first submission date; "
-              "unknown dates are left unspecified.", "",
-              "Original reports are available from their publishers. Copyrights and terms of use remain "
-              "with the original rights holders; this repository does not relicense the reports.", ""]
-    cn_lines += ["", "## 为什么值得持续关注？", "",
-                 "- **直接读原文。** 官方报告与来源集中整理，减少在官网、仓库和论文页面之间来回查找。",
-                 "- **横向看技术。** 对照不同厂商披露的训练方法、评测结果与安全信息，为自己的研究和判断找到依据。",
-                 "- **核对版本。** 首次发布与修订日期分别记录，重复报告在本地保留最新核验版本。", "",
-                 "[完整索引](catalog.csv) 提供日期、版本、来源及文件校验信息；"
-                 "[覆盖范围与待补清单](GAPS.md) 公开记录遗漏、未确认日期和待核对范围。", "",
-                 "## 一起把资料库补齐", "",
-                 "发现遗漏报告、新修订版本或失效链接？欢迎通过 Issue 或 Pull Request 提供报告标题、厂商和官方来源。"
-                 "一条可靠的线索，就能帮助更多人找到原始材料。", "",
-                 "如果它帮你省下了一次搜索，欢迎 **Star**，也可以分享给正在读 AI 论文的朋友。", "",
-                 "## 从原始资料走向技术洞察", "",
-                 "原始报告是基础。我们希望逐步建立一条研究路径，帮助读者跟进发布、核对技术证据、理解模型发生了什么变化。", "",
-                 "| 阶段 | 帮助你做什么 | 状态 |", "| --- | --- | --- |",
-                 "| 原始资料 | 查找官方报告、来源链接、日期与归档版本 | 已提供 |",
-                 "| 可读原文 | 阅读概要与可折叠 OCR 全文，通过目录定位章节，查看图片、表格和公式 | 已提供 |",
-                 "| 技术分析 | 结合原文出处，研究架构、数据、训练、后训练、推理与评测细节 | 计划中 |",
-                 "| 持续跟进 | 通过自动监测与更新记录，追踪新模型发布及报告修订 | 计划中 |", "",
-                 "双语网站提供报告搜索与筛选。来源和前沿模型清单由人工核对与维护。", "",
-                 "## 收录范围与版权", "",
-                 "收录 2022 年起模型及模型家族的官方技术报告、模型卡与系统卡，来源包括厂商官网、官方仓库和作者提交的 arXiv 论文。"
-                 "资料库仍在补齐，不代表已穷尽所有历史报告。arXiv 条目以首次提交日作为已记录的首次发布日期，未知日期不作推测。", "",
-                 "原始报告请通过官方来源获取，版权及使用条款归原权利人所有，本仓库不另行授权这些报告。", ""]
+    lines += readme_notes(False)
+    cn_lines += readme_notes(True)
+    lines += acknowledgements(False)
+    cn_lines += acknowledgements(True)
     (ROOT / "README.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     (ROOT / "README_CN.md").write_text("\n".join(cn_lines).rstrip() + "\n", encoding="utf-8")
     gaps = ["# 待补齐清单", "", "本清单区分已发现的缺口和首轮尚未覆盖的范围；不把未核对的资料标为已收齐。", "",

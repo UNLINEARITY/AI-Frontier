@@ -6,9 +6,9 @@
 
 ## 项目标识
 
-![AI Frontier 横版标识](branding/ai-frontier-banner.png)
+[<img src="branding/favicon-light.svg" width="72" alt="浅色"> 浅色 SVG](branding/favicon-light.svg)
 
-[下载横版 PNG](branding/ai-frontier-banner.png) · 2172 × 724 像素
+[<img src="branding/favicon-dark.svg" width="72" alt="深色"> 深色 SVG](branding/favicon-dark.svg)
 
 ## 厂商与产品图标
 

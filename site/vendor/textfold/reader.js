@@ -339,17 +339,6 @@
   }
 
   const paperHead = h('header', 'paper-head');
-  {   // the mark and the name in the bar lead home in the app; on a page saved or published, to where TextFold is
-    const brand = document.querySelector('.topbar .brand'), home = h('a', 'brand-home');
-    home.href = D.app ? '/' : REPO;
-    if (!D.app) { home.target = '_blank'; home.rel = 'noopener'; }
-    home.append(...[...brand.children].filter((x) => x.tagName !== 'A'));
-    brand.prepend(home);
-  }
-  const madeWith = D.app ? null : h('div', 'madewith');   // and such a page ends with the mark
-  if (madeWith) docEl.after(madeWith);
-  const madeLabel = () => { if (madeWith) madeWith.innerHTML = `<a href="${REPO}" target="_blank" rel="noopener">${LOGO}<span>${esc(T[ui].sv_madewith)}</span></a>${D.meta.local ? `<p class="local-fold-note">${ui === 'zh' ? '折叠内容摘取自原文首句。' : 'Folds use opening sentences from the original text.'}</p>` : ''}`; };
-  madeLabel();
   // where a paper comes from, in a few words: arXiv:2201.11903v6, or a document's file name
   const sourceName = (m) => m.static ? (ui === 'zh' ? '官方报告' : 'Official report') : (m.label || `arXiv:${m.id}${m.version || ''}`);
   function build() {
@@ -2932,11 +2921,9 @@
 </head>
 <body>
 <div class="wrap">
-<a class="brand" href="${REPO}">${LOGO}<span>${BRAND}</span></a>
 <header><h1>${esc(m.title)}</h1>${(m.authors || []).length ? `<p class="by">${esc(m.authors.map(flipName).join(', '))}</p>` : ''}
 <p class="src">${src}${lic} · ${esc(t.n_notes)} · ${new Date().toISOString().slice(0, 10)}</p></header>
 <main>${math(body)}</main>
-<footer><a href="${REPO}">${LOGO}<span>${esc(t.sv_madewith)}</span></a></footer>
 </div>
 </body>
 </html>
@@ -2974,7 +2961,6 @@ math { font-size: 1.05em; }
 
   // the paragraph's marks and cards follow the language
   function notesForLang() {
-    madeLabel();
     for (const key of notesOf.keys()) renderNoteCards(key);
     updateNotesBtn();
     chatLabel();
