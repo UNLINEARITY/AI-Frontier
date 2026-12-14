@@ -87,7 +87,8 @@ def reader_header(report, row, meta, home, prefix, chinese, license_code=''):
             if (ROOT / f'assets/vendors/{mark}.svg').is_file() else '')
     kind = (row or {}).get('document_type') or report.get('document_type')
     kind_label = (TYPE_LABELS_CN.get(kind) if chinese else DOCUMENT_TYPES.get(kind, ('',))[0]) if kind else t('Official web page', '官方网页')
-    facts = [(t('Publisher', '厂商'), f'{logo}<span>{escape(publisher)}</span>', '', ''),
+    publisher_href = f'{prefix}{"cn/" if chinese else ""}models.html?publisher={quote(vendor)}'
+    facts = [(t('Publisher', '厂商'), f'<a class="reader-publisher-link" href="{escape(publisher_href)}">{logo}<span>{escape(publisher)}</span></a>', '', ''),
              (t('Document', '文档类型'), escape(kind_label), '', '')]
     released, published = (meta or {}).get('date'), (row or {}).get('published_date')
     releases = _deduped_releases(meta)

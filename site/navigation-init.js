@@ -20,7 +20,9 @@
       for (const tile of document.querySelectorAll('.publisher-grid .publisher-tile')) {
         tile.toggleAttribute('data-journey-focus', tile.dataset.publisher === journey.publisher);
       }
-      scrollTo({top: Math.max(0, y), behavior: 'instant'});
+      const current = section?.querySelector('[data-journey-focus]');
+      const bottom = current ? current.getBoundingClientRect().bottom + scrollY + 24 : 0;
+      scrollTo({top: Math.max(0, y, bottom - innerHeight), behavior: 'instant'});
     }
     if (journey.kind === 'home-return') scrollTo({top: journey.y || 0, behavior: 'instant'});
   }

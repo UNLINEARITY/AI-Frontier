@@ -196,11 +196,104 @@ if (headings?.length > 1) {
 // Keep navigation in reach without moving the article when the outline opens.
 const zhReader = document.documentElement.lang.startsWith('zh');
 const readerText = (en, zh) => zhReader ? zh : en;
+const readerOriginKey = 'ai-frontier-reader-origin';
+const isReaderPath = pathname => /\/abstracts\/[^/]+\/[^/]+\.html$/.test(pathname) || /\/read\/[^/]+\/[^/]+\/?$/.test(pathname);
+const homeAnchor = document.querySelector('header .brand') || document.querySelector('[data-reader-home]');
+const langBase = new URL('.', homeAnchor ? homeAnchor.href : location.href);
+const pathMatch = /\/abstracts\/([^/]+)\/[^/]+\.html$/.exec(location.pathname);
+const vendorSlug = pathMatch ? decodeURIComponent(pathMatch[1]) : '';
+const publisherModelsUrl = vendorSlug
+  ? new URL(`models.html?publisher=${encodeURIComponent(vendorSlug)}`, langBase).href
+  : new URL('models.html', langBase).href;
+
+const publisherCell = document.querySelector('.reader-facts > div:first-child dd');
+const publisherName = publisherCell?.textContent?.trim() || '';
+if (publisherCell && vendorSlug && !publisherCell.querySelector('a')) {
+  const publisherLink = document.createElement('a');
+  publisherLink.className = 'reader-publisher-link';
+  publisherLink.href = publisherModelsUrl;
+  while (publisherCell.firstChild) publisherLink.append(publisherCell.firstChild);
+  publisherCell.append(publisherLink);
+}
+
+function inferOriginPage(pathname) {
+  if (/\/models\.html$/.test(pathname)) return 'models';
+  if (/\/reports\.html$/.test(pathname)) return 'reports';
+  if (/\/(?:index\.html)?$/.test(pathname)) return 'home';
+  return '';
+}
+
+function readOriginState() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(readerOriginKey) || 'null');
+    if (!saved || Date.now() - saved.at >= 86400000) return null;
+    const url = new URL(saved.url);
+    if (url.origin !== location.origin || isReaderPath(url.pathname)) return null;
+    return {url: url.href, pathname: url.pathname, search: url.search, y: Number.isFinite(saved.y) ? saved.y : 0, page: saved.page || inferOriginPage(url.pathname)};
+  } catch { return null; }
+}
+
+function resolveReturnTarget() {
+  const savedOrigin = readOriginState();
+  try {
+    if (document.referrer) {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin && !isReaderPath(ref.pathname)) {
+        if (savedOrigin && savedOrigin.pathname === ref.pathname && savedOrigin.search === ref.search) {
+          return {url: savedOrigin.url, y: savedOrigin.y, canBack: history.length > 1, kind: 'back', page: savedOrigin.page};
+        }
+        const page = inferOriginPage(ref.pathname);
+        try {
+          sessionStorage.setItem(readerOriginKey, JSON.stringify({url: ref.href, y: 0, page, at: Date.now()}));
+        } catch { /* Storage is optional. */ }
+        return {url: ref.href, y: 0, canBack: history.length > 1, kind: 'back', page};
+      }
+    }
+  } catch { /* Invalid referrer. */ }
+  if (savedOrigin) {
+    return {url: savedOrigin.url, y: savedOrigin.y, canBack: false, kind: 'back', page: savedOrigin.page};
+  }
+  return {url: publisherModelsUrl, y: 0, canBack: false, kind: 'publisher', page: 'models'};
+}
+
+let returning = false;
+function returnFromReader(target = resolveReturnTarget()) {
+  if (returning) return;
+  returning = true;
+  const targetUrl = new URL(target.url, location.href);
+  document.documentElement.dataset.journey = 'home-return';
+  try {
+    sessionStorage.setItem(journeyKey, JSON.stringify({kind: 'home-return', to: targetUrl.pathname, y: target.y || 0, at: Date.now()}));
+  } catch { /* Storage is optional. */ }
+  if (target.canBack) history.back();
+  else location.assign(targetUrl.href);
+}
+
 const outline = document.querySelector('.reader-toc');
 const actions = document.createElement('div');
 actions.className = 'reading-actions';
 actions.dataset.pagingIgnore = '';
 document.querySelector('.reader-head').after(actions);
+
+const initialTarget = resolveReturnTarget();
+const returnLink = document.createElement('a');
+returnLink.className = 'reader-return';
+returnLink.href = initialTarget.url;
+returnLink.textContent = initialTarget.kind === 'back'
+  ? readerText('↑ Back', '↑ 返回')
+  : (publisherName ? `↑ ${publisherName}` : readerText('↑ Models', '↑ 厂商模型'));
+const returnTooltip = initialTarget.kind === 'back'
+  ? readerText('Return to previous page', '返回上一页')
+  : readerText(`Open ${publisherName || 'publisher'} models (or scroll up at top)`, `前往 ${publisherName || '该厂商'} 模型页（在页面顶部继续向上滑亦可进入）`);
+returnLink.title = returnTooltip;
+returnLink.setAttribute('aria-label', returnTooltip);
+returnLink.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  returnFromReader();
+});
+actions.append(returnLink);
+
 if (outline) {
   actions.append(outline);
   outline.addEventListener('click', event => {
@@ -216,6 +309,22 @@ if (outline) {
     }
   });
 }
+
+// The gesture follows the current document, even after paging across labs.
+const publisherTarget = vendorSlug ? {
+  url: publisherModelsUrl, y: 0, canBack: false,
+} : initialTarget;
+window.frontierPullReturn?.({
+  destination: publisherName || readerText('Publisher', '厂商'),
+  isBlocked: () => readerIsBusy() || Boolean(outline?.open),
+  onTrigger: () => {
+    const origin = new URL(initialTarget.url);
+    const sameLab = origin.pathname === new URL(publisherModelsUrl).pathname &&
+      origin.searchParams.get('publisher') === vendorSlug;
+    returnFromReader(sameLab ? initialTarget : publisherTarget);
+  },
+});
+addEventListener('pageshow', () => { returning = false; });
 function readingButton(parent, label, handler) {
   const button = document.createElement('button');
   button.type = 'button';
