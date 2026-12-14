@@ -304,6 +304,45 @@ class TextFoldSourceTests(unittest.TestCase):
         rebuilt = load_textfold_index(self.root, [row])['lab:model']
         self.assertEqual(rebuilt['document_path'], record['document_path'])
 
+    def test_build_readers_skips_unused_figure_previews_on_fulltext_pages_but_keeps_checksum_check(self):
+        from build_readers import build_readers
+
+        self.install_static_reader()
+        (self.root / 'abstracts/lab').mkdir(parents=True)
+        md_path = self.root / 'abstracts/lab/model.md'
+        md_path.write_text('# Model report\n\n## Abstract\n\nOpening passage.\n')
+        fig_png = self.root / 'figures/lab/model/figure-01.png'
+        fig_png.parent.mkdir(parents=True)
+        Image.new('RGB', (400, 200), 'white').save(fig_png)
+        fig_sha = hashlib.sha256(fig_png.read_bytes()).hexdigest()
+
+        record = self.prepare()
+        self.write_index(record)
+        row = dict(self.row, status='archived')
+        summary = dict(self.summary, vendor='lab', document_type='technical_report',
+                       markdown_path='abstracts/lab/model.md', models=['Model'], pages=[1])
+        figures = {
+            'lab:model': dict(
+                source_sha256=self.row['sha256'],
+                figures=[dict(png_path='figures/lab/model/figure-01.png', pdf_path='figures/lab/model/figure-01.pdf',
+                              png_sha256='bad_sha', figure_number='1', role='architecture',
+                              caption='Cap', page=1, png_dpi=600)],
+            )
+        }
+        pages = self.root / 'pages'
+        with self.assertRaisesRegex(ValueError, 'Figure checksum mismatch'):
+            build_readers(self.root, pages, {self.pdf_rel: summary}, figures, [row])
+
+        figures['lab:model']['figures'][0]['png_sha256'] = fig_sha
+        stale = pages / 'assets/figures/stale/old.webp'
+        stale.parent.mkdir(parents=True, exist_ok=True)
+        stale.write_bytes(b'stale')
+        reader_count, preview_count = build_readers(self.root, pages, {self.pdf_rel: summary}, figures, [row])
+        self.assertEqual((reader_count, preview_count), (2, 0))
+        self.assertFalse((pages / 'assets/figures').exists())
+        self.assertTrue((pages / 'fold/lab/model.html').is_file())
+        self.assertTrue((pages / 'fold/lab/model.tfd').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -521,7 +521,9 @@ def render(rows):
             note = row["notes"].replace("|", "\\|").replace("\n", " ")
             if not row["published_date"]:
                 note = f"首次发布日期未确认。{note}"
-            gaps.append(f"| {VENDORS[row['vendor']]} | {row['title']} | {row['status']} | {note or '首次发布日期未确认'}；[来源]({row['source_url']}) |")
+            vendor_name = VENDORS[row["vendor"]].replace("|", "\\|").replace("\n", " ")
+            title = row["title"].replace("|", "\\|").replace("\n", " ")
+            gaps.append(f"| {vendor_name} | {title} | {row['status']} | {note or '首次发布日期未确认'}；[来源]({row['source_url']}) |")
     coverage = ROOT / "coverage-notes.md"
     if coverage.exists():
         gaps += ["", "## 首轮覆盖说明", "", coverage.read_text(encoding="utf-8").strip()]

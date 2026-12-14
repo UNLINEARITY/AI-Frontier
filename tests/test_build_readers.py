@@ -200,6 +200,61 @@ $$
         with self.assertRaises(subprocess.CalledProcessError):
             self.build()
 
+    def test_multi_date_shared_report_header_and_vendor_slug_lookup(self):
+        from build_readers import reader_header
+        row = dict(document_type='technical_report', published_date='2026-06-01', pages=12, version='arxiv-v1')
+        # 2 models on different dates: both rendered inline with distinct dates and Report date preserved.
+        meta_two = {
+            'date': '2026-05-31',
+            'releases': [
+                {'model': 'Cosmos 3 Edge', 'date': '2026-07-20'},
+                {'model': 'Cosmos 3', 'date': '2026-05-31'},
+            ],
+            'groups': ['world'],
+        }
+        en_two = reader_header(self.summary, row, meta_two, '../../index.html', '../../', False)
+        cn_two = reader_header(self.summary, row, meta_two, '../../../cn/index.html', '../../../', True)
+        self.assertIn('Cosmos 3 <time datetime="2026-05-31">(2026-05-31)</time>', en_two)
+        self.assertIn('Cosmos 3 Edge <time datetime="2026-07-20">(2026-07-20)</time>', en_two)
+        self.assertNotIn('reader-releases-more', en_two)
+        self.assertIn('<dt>Models released</dt>', en_two)
+        self.assertIn('<dt>Report date</dt><dd><time datetime="2026-06-01">2026-06-01</time></dd>', en_two)
+        self.assertIn('<dt>模型发布</dt>', cn_two)
+
+        # >3 models: 3 visible (including earliest and latest dates) + remaining folded in <details>.
+        meta_many = {
+            'date': '2024-12-03',
+            'releases': [
+                {'model': 'Nova Canvas', 'date': '2024-12-03'},
+                {'model': 'Nova Lite', 'date': '2024-12-03'},
+                {'model': 'Nova Micro', 'date': '2024-12-03'},
+                {'model': 'Nova Pro', 'date': '2024-12-03'},
+                {'model': 'Nova Premier', 'date': '2025-04-30'},
+            ],
+            'groups': ['language'],
+        }
+        en_many = reader_header(self.summary, row, meta_many, '../../index.html', '../../', False)
+        self.assertIn('Nova Canvas <time datetime="2024-12-03">(2024-12-03)</time>', en_many)
+        self.assertIn('Nova Premier <time datetime="2025-04-30">(2025-04-30)</time>', en_many)
+        self.assertIn('<details class="reader-releases-more"><summary>+2 more</summary>', en_many)
+        self.assertIn('<li>Nova Micro <time datetime="2024-12-03">(2024-12-03)</time></li>', en_many)
+
+        # Single-date report preserves original compact single <time> output.
+        meta_one = {'date': '2026-06-01', 'releases': [{'model': 'Solo', 'date': '2026-06-01'}], 'groups': ['language']}
+        en_one = reader_header(self.summary, row, meta_one, '../../index.html', '../../', False)
+        self.assertIn('<dt>Model released</dt><dd><time datetime="2026-06-01">2026-06-01</time></dd>', en_one)
+        self.assertNotIn('Report date', en_one)
+
+        # build_readers keys reader_meta by vendor:slug (no cross-vendor collision) with bare slug fallback.
+        build_readers(self.root, self.output, {'pdfs/model.pdf': self.summary}, {}, self.catalog,
+                      {'lab:model': meta_two, 'other:model': meta_one})
+        page = (self.output / 'abstracts/lab/model.html').read_text()
+        self.assertIn('Cosmos 3 Edge', page)
+        build_readers(self.root, self.output, {'pdfs/model.pdf': self.summary}, {}, self.catalog,
+                      {'model': meta_one})
+        fallback_page = (self.output / 'abstracts/lab/model.html').read_text()
+        self.assertIn('<dt>Model released</dt><dd><time datetime="2026-06-01">2026-06-01</time></dd>', fallback_page)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -48,6 +48,21 @@ TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡',
 SOURCE_LINE = re.compile(r'^\s*<h1[^>]*>.*?</h1>\s*(?:<p>\s*<a [^>]*>[^<]*</a>\s*</p>\s*)?', re.S)
 
 
+def _deduped_releases(meta):
+    seen, releases = set(), []
+    for item in (meta or {}).get('releases', []):
+        model_name = (item.get('model') or '').strip()
+        release_date = (item.get('date') or '').strip()
+        if not model_name or not release_date:
+            continue
+        key = (model_name, release_date)
+        if key not in seen:
+            seen.add(key)
+            releases.append({'model': model_name, 'date': release_date})
+    releases.sort(key=lambda item: (item['date'], item['model'].casefold()))
+    return releases
+
+
 def reader_header(report, row, meta, home, prefix, chinese):
     """Title first, then the facts a reader looks for: who published it, what it is, when."""
     t = lambda en, cn: cn if chinese else en
@@ -58,20 +73,51 @@ def reader_header(report, row, meta, home, prefix, chinese):
             if (ROOT / f'assets/vendors/{mark}.svg').is_file() else '')
     kind = (row or {}).get('document_type') or report.get('document_type')
     kind_label = (TYPE_LABELS_CN.get(kind) if chinese else DOCUMENT_TYPES.get(kind, ('',))[0]) if kind else t('Official web page', '官方网页')
-    facts = [(t('Publisher', '厂商'), f'{logo}<span>{escape(publisher)}</span>'), (t('Document', '文档类型'), escape(kind_label))]
+    facts = [(t('Publisher', '厂商'), f'{logo}<span>{escape(publisher)}</span>', '', ''),
+             (t('Document', '文档类型'), escape(kind_label), '', '')]
     released, published = (meta or {}).get('date'), (row or {}).get('published_date')
-    if released:
-        facts.append((t('Model released', '模型发布'), f'<time datetime="{released}">{released}</time>'))
-    if published and published != released:
-        facts.append((t('Report date', '报告日期'), f'<time datetime="{published}">{published}</time>'))
+    releases = _deduped_releases(meta)
+    distinct_dates = {item['date'] for item in releases}
+    if len(distinct_dates) > 1:
+        if len(releases) <= 3:
+            visible, hidden = releases, []
+        else:
+            visible_indices = (0, 1, len(releases) - 1)
+            visible = [releases[i] for i in visible_indices]
+            hidden = [item for i, item in enumerate(releases) if i not in visible_indices]
+        sep = ' <span class="reader-meta-sep" aria-hidden="true">·</span> '
+        visible_html = sep.join(
+            f'<span class="reader-release-item">{escape(item["model"])} <time datetime="{escape(item["date"])}">({escape(item["date"])})</time></span>'
+            for item in visible
+        )
+        more_html = ''
+        if hidden:
+            items_html = ''.join(
+                f'<li>{escape(item["model"])} <time datetime="{escape(item["date"])}">({escape(item["date"])})</time></li>'
+                for item in hidden
+            )
+            more_label = f'+{len(hidden)} ' + t('more', '个模型')
+            more_html = (f'<details class="reader-releases-more"><summary>{escape(more_label)}</summary>'
+                         f'<ul class="reader-releases-list">{items_html}</ul></details>')
+        facts.append((t('Models released', '模型发布'), visible_html + more_html, 'reader-fact--releases', 'reader-releases-dd'))
+        if published:
+            facts.append((t('Report date', '报告日期'), f'<time datetime="{published}">{published}</time>', '', ''))
+    else:
+        if released:
+            facts.append((t('Model released', '模型发布'), f'<time datetime="{released}">{released}</time>', '', ''))
+        if published and published != released:
+            facts.append((t('Report date', '报告日期'), f'<time datetime="{published}">{published}</time>', '', ''))
     if (meta or {}).get('groups'):
-        facts.append((t('Category', '分类'), '<span>' + escape(' / '.join(CATEGORY_GROUPS[g][1 if chinese else 0] for g in meta['groups'])) + '</span>'))
+        facts.append((t('Category', '分类'), '<span>' + escape(' / '.join(CATEGORY_GROUPS[g][1 if chinese else 0] for g in meta['groups'])) + '</span>', '', ''))
     if (row or {}).get('pages'):
-        facts.append((t('Length', '篇幅'), escape(f'{row["pages"]} ' + t('pages', '页'))))
+        facts.append((t('Length', '篇幅'), escape(f'{row["pages"]} ' + t('pages', '页')), '', ''))
     version = (row or {}).get('version', '')
     if version.startswith('arxiv-'):
-        facts.append((t('Version', '版本'), escape(version.replace('arxiv-', 'arXiv '))))
-    items = ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts)
+        facts.append((t('Version', '版本'), escape(version.replace('arxiv-', 'arXiv ')), '', ''))
+    items = ''.join(
+        f'<div{" class=\"" + row_cls + "\"" if row_cls else ""}><dt>{label}</dt><dd{" class=\"" + dd_cls + "\"" if dd_cls else ""}>{value}</dd></div>'
+        for label, value, row_cls, dd_cls in facts
+    )
     return (f'<div class="reader-head" id="document-header">'
             f'<h1>{escape(report["title"])}</h1>'
             f'<dl class="reader-facts">{items}</dl></div>')
@@ -175,7 +221,10 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                     raise ValueError('TextFold image target escapes the website assets')
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(package_path(root, asset['path']), target)
-    articles, reports, previews = [], [], {}
+    figures_out = output / 'assets/figures'
+    if figures_out.exists():
+        shutil.rmtree(figures_out)
+    articles, reports, rendered_indices, previews = [], [], [], {}
     for report in summaries.values():
         if report.get('source_kind') == 'html':
             from web_sources import validate_summary
@@ -191,11 +240,14 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             from web_sources import validate_figures
             validate_figures(root, report, selected)
         markdown_path = root / report['markdown_path']
+        has_fulltext = report.get('source_pdf') in full_by_pdf
         images = {}
         for figure in selected['figures'] if selected else []:
             source = root / figure['png_path']
             if hashlib.sha256(source.read_bytes()).hexdigest() != figure['png_sha256']:
                 raise ValueError(f'Figure checksum mismatch: {source}')
+            if has_fulltext:
+                continue
             relative = Path('assets') / Path(figure['png_path']).with_suffix('.webp')
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -207,14 +259,20 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             href = Path(os.path.relpath(source, markdown_path.parent)).as_posix()
             images[href] = dict(preview=relative.as_posix(), width=size[0], height=size[1],
                                 full=REPOSITORY + '/raw/refs/heads/main/' + quote(figure['png_path']))
-        articles.append(dict(markdown=markdown_path.read_text(), markdown_path=report['markdown_path'],
-                             repository=REPOSITORY, images=images))
+        if not has_fulltext:
+            rendered_indices.append(len(reports))
+            articles.append(dict(markdown=markdown_path.read_text(), markdown_path=report['markdown_path'],
+                                 repository=REPOSITORY, images=images))
         reports.append(report)
-    rendered = json.loads(subprocess.run(['node', str(RENDERER)], input=json.dumps(articles),
-                                        text=True, capture_output=True, check=True).stdout)
-    for report, body in zip(reports, rendered, strict=True):
+    bodies = [''] * len(reports)
+    if articles:
+        rendered = json.loads(subprocess.run(['node', str(RENDERER)], input=json.dumps(articles),
+                                             text=True, capture_output=True, check=True).stdout)
+        for idx, body in zip(rendered_indices, rendered, strict=True):
+            bodies[idx] = body
+    for report, body in zip(reports, bodies, strict=True):
         vendor, slug = report['id'].split(':', 1)
-        meta = (reader_meta or {}).get(slug, {})
+        meta = (reader_meta or {}).get(report['id']) or (reader_meta or {}).get(slug, {})
         for chinese in (False, True):
             t = lambda en, cn: cn if chinese else en
             path = Path(('cn/' if chinese else '') + reader_path(report))

@@ -1,4 +1,6 @@
 const cards = [...document.querySelectorAll('.card')];
+const {normalize, tokenize, matches: matchTokens} = globalThis.frontierSearch;
+for (const card of cards) card.searchTerms = normalize(card.dataset.search);
 const search = document.querySelector('#search');
 const vendor = document.querySelector('#vendor');
 const type = document.querySelector('#type');
@@ -24,12 +26,12 @@ function filter() {
     const rect = card.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < innerHeight) previousPositions.set(card, rect);
   }
-  const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const terms = tokenize(search.value);
   grid.toggleAttribute('data-single-publisher', Boolean(vendor.value));
   let count = 0;
   for (const card of cards) {
     const visible = (!vendor.value || card.dataset.vendor === vendor.value) &&
-      terms.every(term => card.dataset.search.toLocaleLowerCase().includes(term)) &&
+      matchTokens(card.searchTerms, terms) &&
       (!type.value || card.dataset.type === type.value);
     card.hidden = !visible;
     if (visible) {

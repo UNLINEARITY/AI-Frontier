@@ -167,8 +167,16 @@ function start() {
     filter={groups:arr('#group'),vendors:arr('#vendor'),years:arr('#year'),layers:arr('#layer'),
       corpusScope:$('#scope').value||'all',includeBenchmarks:$('#bench').checked};
     ({items,N}=aggregateTerms(wc,{...filter,includeZeroDf:!!filter.years.length}));
-    const q=$('#query').value.trim().toLowerCase();
-    items=items.filter(x=>byId.get(x.id).slice(0,5).join(' ').toLowerCase().includes(q));
+    const fallbackNormalize = s => String(s ?? '').normalize('NFKC').toLocaleLowerCase().replaceAll('π', 'pi').replace(/[^\p{L}\p{N}]/gu, '');
+    const searchApi = globalThis.frontierSearch || {
+      normalize: fallbackNormalize,
+      tokenize: q => String(q ?? '').trim().split(/\s+/).map(fallbackNormalize).filter(Boolean),
+      matches: (h, ts) => ts.every(tok => h.includes(tok)),
+    };
+    const qTokens = searchApi.tokenize($('#query').value);
+    if (qTokens.length) {
+      items = items.filter(x => searchApi.matches(searchApi.normalize(byId.get(x.id).slice(0, 5).join(' ')), qTokens));
+    }
     const trend=$('#trend').value;
     if(trend) {
       // Aggregate each era once, using the same non-time filters as the chart.

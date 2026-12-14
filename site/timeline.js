@@ -101,7 +101,7 @@
     item.stem.classList.add('is-active'); section.dataset.active = 'true';
     section.toggleAttribute('data-inspecting', inspecting);
     traceKin(inspecting ? '' : item.model.vendor);
-    document.querySelector('#timeline-tooltip-publisher').textContent = `${label(item.model)} · ${vendorTotals.get(item.model.vendor)} ${section.dataset.kinLabel}`;
+    document.querySelector('#timeline-tooltip-publisher').textContent = label(item.model);
     document.querySelector('#timeline-tooltip-model').textContent = item.model.model;
     const time = document.querySelector('#timeline-tooltip-date');
     time.textContent = item.model.release_date; time.dateTime = item.model.release_date;
@@ -157,8 +157,6 @@
   });
   const kin = new Map();
   for (const item of nodes) {if (!kin.has(item.model.vendor)) kin.set(item.model.vendor, []); kin.get(item.model.vendor).push(item);}
-  const vendorTotals = new Map();
-  for (const model of data) vendorTotals.set(model.vendor, (vendorTotals.get(model.vendor) || 0) + 1);
   let kinVendor = '';
   function traceKin(vendor) {
     if (vendor === kinVendor) return;

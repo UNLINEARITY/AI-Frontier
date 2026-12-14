@@ -6,7 +6,7 @@
   const grid = document.querySelector('#cards'), clear = document.querySelector('#clear'), result = document.querySelector('#result-count');
   const focus = document.querySelector('#publisher-focus'), choices = document.querySelector('#publisher-choices').content;
   const params = new URLSearchParams(location.search);
-  const normalize = text => text.normalize('NFKC').toLocaleLowerCase().replaceAll('π', 'pi').replace(/[^\p{L}\p{N}]/gu, '');
+  const {normalize, tokenize} = globalThis.frontierSearch;
   let tagToGroup = {};
   try { tagToGroup = JSON.parse(document.querySelector('#group-data')?.textContent || '{}').tagToGroup || {}; }
   catch { tagToGroup = {}; }
@@ -79,7 +79,7 @@
   }
   function filter(event) {
     const publisherChanged = displayedPublisher !== publisher.value;
-    terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    terms = tokenize(search.value);
     renderFocus(); filterRows();
     persistWindow(windowRange?.from, windowRange?.to, windowRange?.full ?? true);
     if (event) document.dispatchEvent(new CustomEvent('frontier:filters', {detail: {publisherChanged, fit: event.target !== sort}}));

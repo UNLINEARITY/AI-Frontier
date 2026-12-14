@@ -201,6 +201,38 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual(text.count(model), 1)
             self.assertNotIn("Latest model", text)
 
+    def test_gaps_escapes_pipes_in_titles_and_notes(self):
+        row = {
+            "vendor": "openai",
+            "title": "Model A | Detailed Report",
+            "slug": "model-a",
+            "document_type": "technical_report",
+            "published_date": "",
+            "source_updated_date": "",
+            "version": "",
+            "source_url": "https://example.org/model-a",
+            "pdf_url": "",
+            "status": "missing_pdf",
+            "local_path": "",
+            "sha256": "",
+            "size_bytes": "",
+            "pages": "",
+            "retrieved_at": "",
+            "notes": "Pipe | in note",
+        }
+        (self.root / ".github").mkdir()
+        (self.root / ".github/brand.json").write_text((Path(__file__).resolve().parents[1] / ".github/brand.json").read_text())
+        (self.root / "sources.json").write_text("[]")
+        (self.root / "model-coverage.json").write_text(json.dumps(dict(checked_at="2026-10-03", models=[])))
+        archive.render([row])
+        gaps = (self.root / "GAPS.md").read_text()
+        self.assertIn("Model A \\| Detailed Report", gaps)
+        self.assertIn("Pipe \\| in note", gaps)
+        for line in gaps.splitlines():
+            if "Model A" in line:
+                unescaped = [i for i, ch in enumerate(line) if ch == "|" and (i == 0 or line[i - 1] != "\\")]
+                self.assertEqual(len(unescaped), 5)
+
 
 if __name__ == "__main__":
     unittest.main()

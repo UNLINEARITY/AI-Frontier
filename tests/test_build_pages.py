@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_pages import (ICON_FILES, SITE_URL, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
-                         reader_sequence, write_not_found, write_robots, write_sitemap)
+from build_pages import (ICON_FILES, SITE_URL, build_reader_meta, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
+                         reader_sequence, timeline_date_range, write_not_found, write_robots, write_sitemap)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -144,6 +144,33 @@ class ShellTests(unittest.TestCase):
             self.assertIn(f'href="{SITE_URL}/"', page)
             self.assertIn(f'href="{SITE_URL}/cn/"', page)
             self.assertIn('noindex', page)
+
+    def test_timeline_date_range_and_reader_meta_by_vendor_slug(self):
+        timeline = [
+            dict(vendor='google', model='LaMDA', release_date='2021-05-18', categories=['language'], report_slugs=[]),
+            dict(vendor='nvidia', model='Cosmos 3', release_date='2026-05-31', categories=['world'], report_slugs=['shared']),
+            dict(vendor='nvidia', model='Cosmos 3 Edge', release_date='2026-07-20', categories=['world'], report_slugs=['shared']),
+            dict(vendor='openai', model='Other Model', release_date='2025-01-02', categories=['language'], report_slugs=['shared']),
+        ]
+        self.assertEqual(timeline_date_range(timeline), '2021 — 2026')
+        meta = build_reader_meta(timeline, {'models': []}, {'models': []}, {})
+        self.assertEqual(meta['nvidia:shared']['date'], '2026-05-31')
+        self.assertEqual(
+            meta['nvidia:shared']['releases'],
+            [{'model': 'Cosmos 3', 'date': '2026-05-31'}, {'model': 'Cosmos 3 Edge', 'date': '2026-07-20'}],
+        )
+        self.assertEqual(
+            meta['openai:shared']['releases'],
+            [{'model': 'Other Model', 'date': '2025-01-02'}],
+        )
+
+    def test_timeline_tooltip_keeps_publisher_without_model_count(self):
+        timeline_html = (ROOT / 'site/timeline.html').read_text()
+        timeline_js = (ROOT / 'site/timeline.js').read_text()
+        self.assertIn('id="timeline-tooltip-publisher"', timeline_html)
+        self.assertNotIn('data-kin-label', timeline_html)
+        self.assertNotIn('kinLabel', timeline_js)
+        self.assertNotIn('vendorTotals', timeline_js)
 
 
 if __name__ == '__main__':

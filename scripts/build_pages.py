@@ -319,6 +319,56 @@ def proof_table(reports, models, readers, chinese):
     return ''.join(rows)
 
 
+def timeline_date_range(timeline):
+    years = [model['release_date'][:4] for model in timeline if model.get('release_date')]
+    return f'{min(years)} — {max(years)}' if years else ''
+
+
+def build_reader_meta(timeline, coverage, history, readers):
+    reader_meta = {}
+
+    def attach(report_id, record):
+        tag_groups = {TAG_TO_GROUP.get(t, t) for t in record.get('groups', [])
+                      + record.get('categories', []) + record.get('latest_categories', []) + record.get('frontier_categories', [])}
+        released = record.get('release_date', '') or ''
+        slot = reader_meta.setdefault(report_id, {'date': '', 'releases': [], 'groups': []})
+        if released and (not slot['date'] or released < slot['date']):
+            slot['date'] = released
+        model_name = record.get('model', '')
+        if released and model_name:
+            entry = {'model': model_name, 'date': released}
+            if entry not in slot['releases']:
+                slot['releases'].append(entry)
+        for group in CATEGORY_GROUPS:
+            if group in tag_groups and group not in slot['groups']:
+                slot['groups'].append(group)
+
+    for model in timeline:
+        for slug in model.get('report_slugs', []):
+            attach(f"{model['vendor']}:{slug}", model)
+
+    records = history.get('models', []) + coverage['models']
+    for record in records:
+        for slug in record.get('report_slugs', []):
+            report_id = f"{record['vendor']}:{slug}"
+            if report_id not in reader_meta:
+                attach(report_id, record)
+
+    # Official web pages name their models rather than a report slug.
+    by_model = {(record['vendor'], record['model']): record for record in records}
+    for model in timeline:
+        by_model[(model['vendor'], model['model'])] = model
+    for reader in readers.values():
+        if reader.get('source_kind') == 'html' and reader['id'] not in reader_meta:
+            for name in reader.get('models') or []:
+                if (reader['vendor'], name) in by_model:
+                    attach(reader['id'], by_model[(reader['vendor'], name)])
+
+    for slot in reader_meta.values():
+        slot['releases'].sort(key=lambda item: (item['date'], item['model'].casefold()))
+    return reader_meta
+
+
 def build(output):
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader((ROOT / 'catalog.csv').open(encoding='utf-8', newline='')))
@@ -347,29 +397,16 @@ def build(output):
     reader_nav = reader_sequence(timeline_data, readers)
     figure_file = ROOT / 'figures/index.json'
     figure_reports = {r['id']: r for r in json.loads(figure_file.read_text())['reports']} if figure_file.exists() else {}
-    reader_meta = {}
-    def attach(slug, record):
-        tag_groups = {TAG_TO_GROUP.get(t, t) for t in record.get('groups', [])
-                      + record.get('latest_categories', []) + record.get('frontier_categories', [])}
-        released = record.get('release_date', '')
-        slot = reader_meta.setdefault(slug, {'date': '', 'groups': []})
-        if released and (not slot['date'] or released < slot['date']):
-            slot['date'] = released
-        for group in CATEGORY_GROUPS:
-            if group in tag_groups and group not in slot['groups']:
-                slot['groups'].append(group)
-    records = history.get('models', []) + coverage['models']
-    for record in records:
-        for slug in record.get('report_slugs', []):
-            attach(slug, record)
-    # Official web pages name their models rather than a report slug.
-    by_model = {(record['vendor'], record['model']): record for record in records}
-    for reader in readers.values():
-        slug = reader['id'].split(':', 1)[1]
-        if reader.get('source_kind') == 'html' and slug not in reader_meta:
-            for name in reader.get('models') or []:
-                if (reader['vendor'], name) in by_model:
-                    attach(slug, by_model[(reader['vendor'], name)])
+    reader_meta = build_reader_meta(timeline, coverage, history, readers)
+    report_search_terms = {}
+    for model in timeline:
+        terms = [model['model'], *model.get('search_aliases', [])]
+        for slug in model.get('report_slugs', []):
+            report_search_terms.setdefault((model['vendor'], slug), []).extend(terms)
+    for (vendor, slug), source in sources.items():
+        if source.get('reading_models'):
+            report_search_terms.setdefault((vendor, slug), []).extend(source['reading_models'])
+    slug_by_title = {(s['vendor'], s['title']): s['slug'] for s in sources.values()}
     reader_count, preview_count = build_readers(ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav)
     brand = json.loads((ROOT / '.github/brand.json').read_text())
     models = [m for m in coverage['models'] if m.get('lifecycle', 'active') == 'active'
@@ -409,7 +446,14 @@ def build(output):
             badge = '' if kind.casefold() in r['title'].casefold() else f'<span class="document-badge" data-kind="{r["document_type"]}">{kind}</span>'
             revision = f" · {r['version']}" if r['version'].startswith('arxiv-') else ''
             target = report_target(r, summaries)
-            cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(r["title"] + " " + labels[r["vendor"]] + " " + date)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
+            summary = summaries.get(r['local_path'])
+            slug = summary['id'].split(':', 1)[1] if summary else slug_by_title.get((r['vendor'], r['title']), '')
+            linked_models = list(dict.fromkeys(report_search_terms.get((r['vendor'], slug), [])))
+            card_search = ' '.join(filter(None, [
+                r['title'], r['vendor'], VENDORS[r['vendor']], labels[r['vendor']],
+                r['version'], date, *linked_models
+            ]))
+            cards.append(f'<article class="card" data-view="reports" data-vendor="{r["vendor"]}" data-type="{r["document_type"]}" data-category="" data-date="{r["published_date"]}" data-title="{escape(r["title"])}" data-search="{escape(card_search)}"><div class="card-heading"><div class="publisher">{mark(r["vendor"])}<span>{escape(labels[r["vendor"]])}</span></div></div>{badge}<h3><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(r["title"])}{card_link_mark(target)}{card_link_hint(target, chinese)}</a></h3><p class="date">{escape(date + revision)} · {r["pages"]} {"页" if chinese else "pages"}</p></article>')
         model_cards = '\n'.join(model_card(model, entry['href'], labels, current_keys, chinese, prefix)
                                 for model, entry in zip(timeline, timeline_data))
         publisher_options = ''.join(f'<option value="{v}">{escape(label)}</option>' for v, label in labels.items())
@@ -422,7 +466,7 @@ def build(output):
             'switch': '../index.html' if chinese else 'cn/index.html', 'switch_label': '切换至 English' if chinese else 'Switch to 中文',
             'switch_compact': '中 → EN' if chinese else 'EN → 中',
             'repository': REPOSITORY, 'star': '给项目点个 Star' if chinese else 'Star on GitHub',
-            'date_range': f"{min(r['published_date'][:4] for r in reports if r['published_date'])} — {max(r['published_date'][:4] for r in reports if r['published_date'])}",
+            'date_range': timeline_date_range(timeline),
             'report_count': str(len(reports)), 'publisher_count': str(len(VENDORS)), 'model_count': str(len(models)),
             'reports': '原始报告' if chinese else 'Original reports', 'publishers': '厂商' if chinese else 'Publishers',
             'report_unit': '份报告' if chinese else 'reports', 'lab_unit': '家厂商' if chinese else 'publishers',
@@ -461,7 +505,6 @@ def build(output):
             'timeline_span_1y': '1 年' if chinese else '1Y',
             'timeline_span_6m': '6 个月' if chinese else '6M',
             'timeline_span_3m': '3 个月' if chinese else '3M',
-            'timeline_kin_label': '个模型' if chinese else 'models',
             'timeline_undated': '日期待确认' if chinese else 'Date unconfirmed',
             'timeline_empty': '当前范围内没有已确认日期的模型' if chinese else 'No dated models in this view',
             'timeline_count_label': '个模型' if chinese else 'models',
@@ -594,7 +637,7 @@ def build(output):
         shutil.copyfile(ROOT / 'terms' / name, output / 'terms' / name)
     for name in ('explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs'):
         shutil.copyfile(ROOT / 'site' / name, output / name)
-    for name in ('style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js', 'reader.js', 'timeline-layout.js', 'timeline.js'):
+    for name in ('style.css', 'app.js', 'models.js', 'reports.js', 'motion.js', 'navigation.js', 'navigation-init.js', 'theme-init.js', 'shared.js', 'search.js', 'reader.js', 'timeline-layout.js', 'timeline.js'):
         shutil.copyfile(ROOT / 'site' / name, output / name)
     (output / 'assets').mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'assets/vendors', output / 'assets/vendors', dirs_exist_ok=True)

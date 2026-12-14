@@ -139,18 +139,18 @@
   const form = document.querySelector('.quick-find');
   const query = form.querySelector('input');
   const results = document.querySelector('#quick-results');
-  const normal = s => s.normalize('NFKC').toLowerCase().replaceAll('π', 'pi').replace(/[^\p{L}\p{N}]/gu, '');
+  const {normalize, tokenize, matches: matchTokens} = globalThis.frontierSearch;
   const index = releases.map(model => ({
-    model, name: normal(model.model),
-    terms: [model.model, ...model.aliases, model.publisher_en, model.publisher_cn].map(normal)
+    model, name: normalize(model.model),
+    haystack: normalize([model.model, ...model.aliases, model.vendor, model.publisher_en, model.publisher_cn].join(' '))
   }));
   function suggest() {
     results.replaceChildren();
-    const value = query.value.trim(), term = normal(value);
-    results.hidden = !term;
-    if (!term) return;
-    const rank = row => row.name === term ? 0 : row.name.startsWith(term) ? 1 : 2;
-    const matches = index.filter(row => row.terms.some(t => t.includes(term))).sort((a,b) =>
+    const value = query.value.trim(), tokens = tokenize(value), compact = normalize(value);
+    results.hidden = !tokens.length;
+    if (!tokens.length) return;
+    const rank = row => row.name === compact ? 0 : row.name.startsWith(compact) ? 1 : 2;
+    const matches = index.filter(row => matchTokens(row.haystack, tokens)).sort((a,b) =>
       rank(a) - rank(b) || (b.model.release_date || '').localeCompare(a.model.release_date || ''));
     for (const {model} of matches.slice(0, 4)) {
       const link = document.createElement('a'), label = document.createElement('small');
