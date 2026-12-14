@@ -3,6 +3,7 @@
 import argparse
 import ast
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -18,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from web_sources import validate_summary, validate_figures, verify_snapshot
 from textfold_sources import load_textfold_index, load_document
+from textfold_static import _READER_KEYS, _rebase_images
+from asset_lock import (DEFAULT_LOCK_PATH, inspect_tfd_images, load_compat_paths, load_lock,
+                        resolve_report_urls)
 
 SHA = re.compile(r'^[0-9a-f]{64}$')
 MD_LINK = re.compile(r'!?\[[^\]\n]*\]\(([^\s\)]+)\)')
@@ -42,7 +46,25 @@ def repository_pdf(url):
             and parsed.path.lower().endswith('.pdf'))
 
 
-def validate(root, site=None, local_pdfs=False):
+def emitted_images(document, urls):
+    """Image srcs exactly as write_static_reader embeds them in one .tfd payload.
+
+    Rebuilds the serialized reader payload in memory (reader fields, HTML-safe
+    JSON escaping, image rebasing) so the built site is compared against the
+    local baseline document through the same inspection used on the actual
+    bytes. Local references keep their ``../../`` rebase; locked references are
+    replaced by their exact assets-lock URL. Zero network access.
+    """
+    payload = {key: document[key] for key in _READER_KEYS if key in document}
+    encoded = json.dumps(_rebase_images(payload), ensure_ascii=False,
+                         separators=(',', ':')).replace('<', '\\u003c')
+    local = inspect_tfd_images(gzip.compress(encoded.encode('utf-8'), mtime=0))
+    remote = {'../../' + path: url for path, url in urls.items()}
+    return [remote.get(src, src) for src in local]
+
+
+def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock=None,
+             prune_unreferenced=False, compat_paths=None):
     root = root.resolve()
     site = site.resolve() if site else None
     errors = []
@@ -206,20 +228,54 @@ def validate(root, site=None, local_pdfs=False):
             require(name not in {'log.md', 'git-log.md', 'assets/branding/prompt.md', 'assets/branding/metadata.json'}
                     and not name.startswith('.cache/') and 'node_modules/' not in name, f'Private/cache file entered Git: {name}')
     if site:
-        for record in load_textfold_index(root, list(catalog.values())).values():
+        lock = None
+        if assets_mode == 'locked':
+            lock_path = Path(assets_lock) if assets_lock is not None else root / DEFAULT_LOCK_PATH
+            if not lock_path.is_absolute():
+                lock_path = root / lock_path
+            lock = load_lock(lock_path)
+        compat_path = Path(compat_paths) if compat_paths else None
+        if compat_path is not None and not compat_path.is_absolute():
+            compat_path = root / compat_path
+        compat = load_compat_paths(compat_path)
+        records = load_textfold_index(root, list(catalog.values()))
+        documents, baselines, referenced = {}, {}, set()
+        for record_id, record in records.items():
             document = load_document(root, record)
+            documents[record_id] = document
             expected_images = {image['site_path'] for image in record['images']}
             require(all(src in expected_images for src in document.get('images', [])),
-                    f'Unregistered TextFold image: {record["id"]}')
-            vendor, slug = record['id'].split(':', 1)
-            native = site / 'fold' / vendor / (slug + '.html')
-            require(native.is_file() and native.with_suffix('.tfd').is_file(),
-                    f'Missing TextFold static reader or payload: {record["id"]}')
+                    f'Unregistered TextFold image: {record_id}')
+            referenced.update(document.get('images', []))
             for image in record['images']:
                 require(not image.get('recovery') or image.get('visual_review'),
                         f'Unreviewed TextFold recovery: {image["path"]}')
-                require((site / image['site_path']).is_file(),
-                        f'Missing TextFold website image: {image["site_path"]}')
+            try:
+                baselines[record_id] = resolve_report_urls(root, record, lock) if lock is not None else {}
+            except ValueError as error:
+                require(False, f'Invalid assets lock entry: {record_id}: {error}')
+        for record_id, record in records.items():
+            if record_id not in baselines:
+                continue
+            urls = baselines[record_id]
+            vendor, slug = record_id.split(':', 1)
+            native = site / 'fold' / vendor / (slug + '.html')
+            require(native.is_file() and native.with_suffix('.tfd').is_file(),
+                    f'Missing TextFold static reader or payload: {record_id}')
+            tfd = native.with_suffix('.tfd')
+            actual = inspect_tfd_images(tfd.read_bytes()) if tfd.is_file() else []
+            require(actual == emitted_images(documents[record_id], urls),
+                    f'TextFold payload image mismatch: {record_id}')
+            for image in record['images']:
+                site_path = image['site_path']
+                if (site_path in compat or (site_path in referenced and site_path not in urls)
+                        or (not prune_unreferenced and site_path not in urls)):
+                    published = site / site_path
+                    require(published.is_file() and sha(published) == image['sha256'],
+                            f'Missing/changed TextFold website image: {site_path}')
+                else:
+                    require((root / image['path']).is_file() and sha(root / image['path']) == image['sha256'],
+                            f'TextFold source asset removed from repository: {image["path"]}')
         require((site / 'index.html').is_file() and (site / 'cn/index.html').is_file(), 'Both language homepages are required')
         require(not any(p.suffix.lower() == '.pdf' for p in site.rglob('*') if p.is_file()), 'Pages artifact contains a PDF')
         for path in site.rglob('*.html'):
@@ -253,11 +309,21 @@ if __name__ == '__main__':
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--site', type=Path)
     parser.add_argument('--local-pdfs', action='store_true')
+    parser.add_argument('--assets-mode', choices=('local', 'locked'), default='local',
+                        help='local: reader images ship as local site files; locked: remote object URLs from the assets lock')
+    parser.add_argument('--assets-lock', type=Path,
+                        help=f'Assets lock path (default: {DEFAULT_LOCK_PATH} under --root in locked mode)')
+    parser.add_argument('--prune-unreferenced', action='store_true',
+                        help='Allow registered images without a reader reference to be absent from the site')
+    parser.add_argument('--compat-paths', type=Path,
+                        help='Compatibility list of site paths that must stay local and byte-identical')
     args = parser.parse_args()
     root = args.root.resolve()
     site = (root / args.site).resolve() if args.site else None
     try:
-        errors, counts = validate(root, site, args.local_pdfs)
+        errors, counts = validate(root, site, args.local_pdfs, assets_mode=args.assets_mode,
+                                  assets_lock=args.assets_lock, prune_unreferenced=args.prune_unreferenced,
+                                  compat_paths=args.compat_paths)
     except (ValueError, OSError, KeyError) as error:
         parser.exit(1, f'Validation could not complete: {error}\n')
     for error in errors:

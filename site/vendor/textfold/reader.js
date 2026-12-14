@@ -410,6 +410,7 @@
         target.append(e);
       }
     }
+    enhanceImages();   // reserve the images' boxes before anything measures or paints them
     if (D.bib) {
       const bib = h('details', 'bib'); bib.dataset.id = 'bib';
       bib.append(h('summary'), h('div', null, D.bib));
@@ -420,6 +421,101 @@
     for (const el of docEl.querySelectorAll('.u, .eq, .raw, .front, figure.fig')) {
       if (el.dataset.u && order.has(el.dataset.u)) lastPos = order.get(el.dataset.u); else el._pos = lastPos;
     }
+  }
+
+  // ── AI Frontier · reader images (Gate 1) ─────────────────────────────
+  // Both entry points — the inline shadow-root reader and the standalone fold
+  // page — render through build(), so this behavior is shared. Every figure or
+  // raw-paragraph image is wrapped in a reserved aspect-ratio box sized from its
+  // intrinsic width/height attributes, decoded async and fetched lazy below the
+  // fold (the paper's first figure stays eager: it is on screen already). A
+  // failed fetch shows a localized manual retry and the verified original source
+  // inside the reserved box: zero layout shift, no automatic retry loop. All
+  // state sits on the wrapper and the img (dataset.imgBound keeps enhancement
+  // idempotent): figure.fig and .raw blocks live outside .u and survive level
+  // changes and re-renders, so a failed, retried or loaded image keeps its state.
+  const IMG_FALLBACK = {
+    en: { fail: 'Image could not load', retry: 'Retry', source: 'Official source ↗' },
+    zh: { fail: '图片未能加载', retry: '重试', source: '查看原文 ↗' },
+  };
+  const imgFallbackText = () => IMG_FALLBACK[ui] || IMG_FALLBACK.en;
+  function enhanceImages() {
+    let seenFig = false;   // only the paper's first rendered figure loads eagerly
+    for (const img of docEl.querySelectorAll('figure.fig .fbody img, .raw img')) {
+      if (img.dataset.imgBound) { if (img.closest('figure.fig')) seenFig = true; continue; }
+      img.dataset.imgBound = '1';
+      // A failure is certain only once a fetch attempt has finished (complete,
+      // no pixels); an untouched lazy image must not be flagged before it even
+      // starts loading — read the state before this image is deferred.
+      const cachedFail = !!img.getAttribute('src') && img.complete && img.naturalWidth === 0 && img.loading !== 'lazy';
+      img.decoding = 'async';
+      let wrap = img.parentElement;
+      if (!wrap || !wrap.classList.contains('fig-img-wrap')) {
+        wrap = h('span', 'fig-img-wrap');
+        img.replaceWith(wrap);
+        wrap.append(img);
+      }
+      const w = img.getAttribute('width'), hgt = img.getAttribute('height');
+      if (parseFloat(w) > 0 && parseFloat(hgt) > 0) {
+        wrap.style.aspectRatio = `${w} / ${hgt}`;
+        wrap.style.maxWidth = `${parseFloat(w)}px`;
+      }
+      img.dataset.srcBase = img.getAttribute('src') || '';
+      const inFig = !!img.closest('figure.fig');
+      img.loading = inFig && !seenFig ? 'eager' : 'lazy';
+      if (inFig) seenFig = true;
+      img.addEventListener('error', () => { if (img.dataset.imgState !== 'error') showImgFallback(img); });
+      img.addEventListener('load', () => { if (img.naturalWidth) hideImgFallback(img); });
+      if (cachedFail) showImgFallback(img);
+    }
+  }
+  function showImgFallback(img) {
+    img.dataset.imgState = 'error';
+    const wrap = img.closest('.fig-img-wrap');
+    if (!wrap) return;
+    wrap.dataset.imgState = 'error';
+    renderImgFallback(wrap, img);
+  }
+  // success (or a retry under way): back to the picture and its zoom
+  function hideImgFallback(img) {
+    delete img.dataset.imgState;
+    const wrap = img.closest('.fig-img-wrap');
+    if (!wrap) return;
+    delete wrap.dataset.imgState;
+    wrap.querySelector('.fig-fallback')?.remove();
+  }
+  // the fallback renders over the reserved box, in the interface's language
+  // (applyLang re-renders the ones on screen when the language toggles)
+  function renderImgFallback(wrap, img) {
+    const t = imgFallbackText();
+    const box = wrap.querySelector('.fig-fallback') || h('span', 'fig-fallback');
+    box.setAttribute('role', 'status');
+    box.replaceChildren();
+    const label = h('span', 'fig-fb-label', esc(t.fail));
+    const retry = h('button', 'fig-retry', esc(t.retry));
+    retry.type = 'button';
+    retry.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); retryImg(img); });
+    box.append(label, retry);
+    if ((D.meta.abs_url || '').startsWith('https://')) {   // only the verified original source
+      const a = h('a', 'fig-source', esc(t.source));
+      a.href = D.meta.abs_url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      box.append(a);
+    }
+    if (!box.parentElement) wrap.append(box);
+  }
+  // one fetch per click: a one-shot retry query on the canonical base URL kept
+  // in data-src-base, so the browser cannot answer the new request from its
+  // failed-request cache — and no retry happens without the reader asking
+  function retryImg(img) {
+    const base = img.dataset.srcBase || img.getAttribute('src') || '';
+    if (!base) return;
+    hideImgFallback(img);
+    const attempts = (+img.dataset.imgAttempts || 0) + 1;
+    img.dataset.imgAttempts = String(attempts);
+    const sep = base.includes('?') ? '&' : '?';
+    img.src = attempts > 0 ? `${base}${sep}retry=${attempts}` : base;
   }
 
   // everything that is text in the chrome or depends on the language but is not a unit
@@ -470,6 +566,11 @@
     document.getElementById('back').textContent = `← ${t.back}`;
     for (const uid of unitEl.keys()) renderSide(uid);
     notesForLang();
+    // a failed image's fallback follows the interface's language
+    docEl.querySelectorAll('.fig-img-wrap[data-img-state="error"]').forEach((wrap) => {
+      const img = wrap.querySelector('img');
+      if (img) renderImgFallback(wrap, img);
+    });
     if (window.DRApp) window.DRApp.onLang(lang, ui);
   }
 
@@ -3582,6 +3683,7 @@ math { font-size: 1.05em; }
   document.body.append(lightbox);
   let lightboxFrom = null;
   function openLightbox(pic) {
+    if (pic.tagName.toLowerCase() === 'img' && (pic.dataset.imgState === 'error' || !pic.naturalWidth)) return;   // a failed or not-yet-loaded picture has nothing to enlarge
     const fig = pic.closest('figure.fig'), cap = fig && fig.querySelector('figcaption');
     const shown = pic.cloneNode(true);
     shown.removeAttribute('style');
@@ -3662,6 +3764,9 @@ math { font-size: 1.05em; }
   });
   docEl.addEventListener('click', (e) => {
     const pic = e.target.closest('figure.fig .fbody img, figure.fig .fbody svg');
+    // a failed or still-loading picture stays put: no blank lightbox, no fold
+    // either — the fallback's own retry button and source link handle their clicks
+    if (pic && pic.tagName.toLowerCase() === 'img' && (pic.dataset.imgState === 'error' || !pic.naturalWidth)) return;
     if (pic && !String(getSelection()).length) { e.preventDefault(); openLightbox(pic.closest('svg') || pic); return; }
     const card = e.target.closest('.ncard');
     if (card) { e.preventDefault(); const n = notes.find((x) => x.id === card.dataset.note); if (n) openNote(n); return; }

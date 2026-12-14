@@ -263,3 +263,77 @@ test('display equations stay centered and keep separate numbers across folds', {
     assert.deepEqual(await tags.allTextContents(), sequence);
   }
 });
+
+// The remote-image failure path: interception only, no live GitHub request.
+test('a broken remote image keeps its reserved box, offers one retry and restores zoom', {skip: !engine}, async t => {
+  const page = await localPage(t, {viewport: {width: 1280, height: 880}});
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAPAAAACMCAIAAADN17N/AAABkklEQVR4nO3SQQ3AIADAQJgSBCAeiTNBQtLcKeij86w9oOJ7HQA3GZoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQ5NiaFIMTYqhSTE0KYYmxdCkGJoUQzNKfnCrAhQxP08VAAAAAElFTkSuQmCC', 'base64');
+  const requests = new Map();
+  // The first fetch of a reader image fails with 404; only an explicit retry
+  // gets a second request, which is fulfilled with a valid PNG.
+  await page.route(origin + '/assets/textfold-images/**', async route => {
+    const parsed = new URL(route.request().url());
+    parsed.searchParams.delete('retry');
+    const url = parsed.href;
+    const count = (requests.get(url) || 0) + 1;
+    requests.set(url, count);
+    if (count === 1) await route.fulfill({status: 404, contentType: 'text/plain', body: 'gone'});
+    else await route.fulfill({status: 200, contentType: 'image/png', body: png});
+  });
+  await page.goto(origin + article, {waitUntil: 'domcontentloaded'});
+  await page.locator('#zoombar button').first().waitFor();
+  const host = page.locator('#fulltext');
+  const wrap = host.locator('.fig-img-wrap').first();
+  await wrap.scrollIntoViewIfNeeded();
+  const fallback = wrap.locator('.fig-fallback');
+  await fallback.waitFor({state: 'visible'});
+  assert.ok(await wrap.locator('.fig-retry').isVisible());
+  const image = wrap.locator('img');
+  const url = await image.evaluate(node => node.currentSrc || node.src);
+  const state = () => wrap.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    return {y: scrollY, top: box.top, height: box.height};
+  });
+  const lightboxState = () => page.evaluate(() => {
+    const element = document.querySelector('#fulltext');
+    const box = element.shadowRoot && element.shadowRoot.querySelector('.lightbox');
+    return element.classList.contains('lb-open') || document.documentElement.classList.contains('lb-open')
+      || (!!box && !box.hidden);
+  });
+  const broken = await state();
+  assert.ok(broken.height >= 40, `reserved box collapsed to ${broken.height}px`);
+  // A failed image must not open the lightbox.
+  await image.click();
+  await page.waitForTimeout(200);
+  assert.ok(!await lightboxState());
+  // No automatic retry loop, and no movement while the failure stands.
+  await page.waitForTimeout(500);
+  const standing = await state();
+  assert.equal(requests.get(url), 1);
+  assert.ok(Math.abs(standing.y - broken.y) <= 1 && Math.abs(standing.top - broken.top) <= 1);
+  assert.ok(standing.height >= 40);
+  // The retry button re-requests the same URL exactly once; it is fulfilled.
+  await wrap.locator('.fig-retry').click();
+  await fallback.waitFor({state: 'detached'});
+  const restored = wrap.locator('img');
+  await restored.evaluate(node => node.decode());
+  assert.equal(requests.get(url), 2);
+  const healed = await state();
+  assert.ok(Math.abs(healed.y - broken.y) <= 1 && Math.abs(healed.top - broken.top) <= 1);
+  assert.ok(healed.height >= 40);
+  // Zoom is restored: the recovered image opens the lightbox again.
+  await restored.click();
+  await page.waitForFunction(() => {
+    const element = document.querySelector('#fulltext');
+    const box = element.shadowRoot && element.shadowRoot.querySelector('.lightbox');
+    return element.classList.contains('lb-open') || document.documentElement.classList.contains('lb-open')
+      || (!!box && !box.hidden);
+  });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => {
+    const element = document.querySelector('#fulltext');
+    const box = element.shadowRoot && element.shadowRoot.querySelector('.lightbox');
+    return !element.classList.contains('lb-open') && !document.documentElement.classList.contains('lb-open')
+      && (!box || !!box.hidden);
+  });
+});

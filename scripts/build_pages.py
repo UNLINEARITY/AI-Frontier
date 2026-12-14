@@ -4,6 +4,7 @@ import csv
 import html
 import json
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -15,6 +16,8 @@ from model_timeline import timeline_models
 from textfold_static import copy_static_assets
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from asset_lock import DEFAULT_LOCK_PATH, load_compat_paths, load_lock  # noqa: E402
 REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
 RIGHTS_EMAIL = 'unlinearity@gmail.com'
 TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
@@ -487,7 +490,8 @@ def resolve_only_targets(raw_targets, readers):
     return page_targets, report_ids
 
 
-def build(output, *, assets_only=False, only=None):
+def build(output, *, assets_only=False, only=None, assets_mode='local', assets_lock=None,
+          prune_unreferenced=False, compat_paths=None):
     output = Path(output)
     if assets_only and only:
         raise ValueError('--assets-only cannot be combined with --only')
@@ -495,6 +499,12 @@ def build(output, *, assets_only=False, only=None):
         copy_site_assets(output)
         print(f'Synced static site and TextFold assets in {output}')
         return
+    if assets_mode == 'locked':
+        # Fail fast on a missing or invalid lock before building anything.
+        lock_data = load_lock(assets_lock or (ROOT / DEFAULT_LOCK_PATH))
+    else:
+        lock_data = None
+    compat_set = load_compat_paths(Path(compat_paths) if compat_paths else None)
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader((ROOT / 'catalog.csv').open(encoding='utf-8', newline='')))
     reports = sorted((r for r in rows if r['status'] == 'archived'),
@@ -553,11 +563,14 @@ def build(output, *, assets_only=False, only=None):
                 report_licenses[entry['catalog_pdf']] = lic
     if not partial:
         reader_count, preview_count = build_readers(
-            ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses
+            ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses,
+            assets_lock=lock_data, prune_unreferenced=prune_unreferenced, compat_paths=compat_set
         )
     elif report_ids:
         reader_count, preview_count = build_readers(
-            ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses, only_ids=report_ids
+            ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses,
+            only_ids=report_ids, assets_lock=lock_data, prune_unreferenced=prune_unreferenced,
+            compat_paths=compat_set
         )
     else:
         reader_count, preview_count = 0, 0
@@ -841,7 +854,17 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=ROOT / '.cache/pages')
     parser.add_argument('--assets-only', action='store_true', help='Only sync static CSS/JS/TextFold assets into output')
     parser.add_argument('--only', action='append', default=[], help='Rebuild only specific target(s): vendor:slug, unique slug, home, models, reports, or pages')
+    parser.add_argument('--assets-mode', choices=('local', 'locked'), default='local',
+                        help="Serve reader images from local copies or from the asset lock's recorded URLs")
+    parser.add_argument('--assets-lock', type=Path, default=ROOT / DEFAULT_LOCK_PATH,
+                        help='Asset lock file used with --assets-mode locked')
+    parser.add_argument('--prune-unreferenced', action='store_true',
+                        help='Skip copying reader images no reader references')
+    parser.add_argument('--compat-paths', type=Path, default=None,
+                        help='JSON list or {"compat_paths": [...]} of image site paths that must always stay local')
     args = parser.parse_args()
     if args.assets_only and args.only:
         parser.error('--assets-only cannot be combined with --only')
-    build(args.output, assets_only=args.assets_only, only=args.only or None)
+    build(args.output, assets_only=args.assets_only, only=args.only or None,
+          assets_mode=args.assets_mode, assets_lock=args.assets_lock,
+          prune_unreferenced=args.prune_unreferenced, compat_paths=args.compat_paths)

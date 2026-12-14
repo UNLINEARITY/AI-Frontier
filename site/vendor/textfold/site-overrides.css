@@ -45,3 +45,29 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI"
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ── Reader images: a reserved aspect-ratio box per picture (standalone fold
+   page), with a localized failure fallback (manual retry + verified original
+   source) inside it. The box is sized by the img's intrinsic width/height
+   attributes, so a failed or late image never moves the passage being read. ── */
+.fig-img-wrap { position: relative; display: block; width: 100%; max-width: 100%; margin-inline: auto; box-sizing: border-box; }
+.fig-img-wrap[data-img-state="error"] img { opacity: 0; pointer-events: none; }
+.fig-img-wrap[data-img-state="error"] {
+  background: var(--surface, var(--card)); border: 1px solid var(--line); border-radius: 6px; min-height: 72px;
+}
+.fig-fallback {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 10px; text-align: center; font: 500 12.5px / 1.45 var(--sans, system-ui); color: var(--muted);
+}
+.fig-fb-label { max-width: 100%; overflow-wrap: anywhere; }
+.fig-retry, .fig-source {
+  font: 600 12.5px / 1 var(--sans, system-ui); color: var(--accent); cursor: pointer;
+  background: none; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 5px; padding: 5px 11px; white-space: nowrap; text-decoration: none;
+}
+.fig-retry:hover, .fig-source:hover { border-color: var(--accent); }
+/* Level-1 thumbnails are 64 px wide: keep only the retry control. */
+figure.fig[data-l="1"] .fig-fallback, .raw[data-l="1"] .fig-fallback { gap: 4px; padding: 3px; }
+figure.fig[data-l="1"] :is(.fig-fb-label, .fig-source), .raw[data-l="1"] :is(.fig-fb-label, .fig-source) { display: none; }
+figure.fig[data-l="1"] .fig-retry, .raw[data-l="1"] .fig-retry { padding: 3px 8px; font-size: 11px; }

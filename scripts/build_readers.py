@@ -6,11 +6,15 @@ import re
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
 from archive_reports import DOCUMENT_TYPES, VENDORS
 from model_groups import CATEGORY_GROUPS
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from asset_lock import load_compat_paths, resolve_report_urls  # noqa: E402
 
 from PIL import Image
 from textfold_sources import load_document, load_textfold_index, package_path
@@ -272,7 +276,13 @@ def reader_toolbar(nav, report, source_url, prefix, home, chinese, fulltext=Fals
             f'<div class="reader-tools reader-tools--end">{end}</div></div></nav>')
 
 
-def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None, report_licenses=None, only_ids=None):
+def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None,
+                  report_licenses=None, only_ids=None, assets_lock=None, prune_unreferenced=False,
+                  compat_paths=None):
+    if compat_paths and not isinstance(compat_paths, (str, Path)):
+        compat = set(compat_paths or ())
+    else:
+        compat = load_compat_paths(Path(compat_paths) if compat_paths else None)
     template = (root / 'site/reader.html').read_text()
     by_pdf = {r['local_path']: r for r in catalog}
     if only_ids is not None:
@@ -289,20 +299,36 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
     copy_static_assets(ROOT, output)
     if fulltexts:
         for record in fulltexts.values():
-            doc = load_document(root, record)
+            urls = resolve_report_urls(root, record, assets_lock) if assets_lock is not None else {}
+            doc = load_document(root, record, image_urls=urls or None)
             rec_license = (report_licenses or {}).get(record['id']) or (report_licenses or {}).get(record.get('source_pdf'), '')
             full_documents[record['id']] = (
                 write_static_reader(root, output, record, doc, rec_license),
                 doc['chunks'],
             )
             full_by_pdf[record['source_pdf']] = record
+            # Local requirements for this record: the site paths its reader still
+            # embeds, plus the explicit compatibility paths shared by the summary
+            # and figure consumers.
+            referenced = set(doc.get('local_images', []))
             for asset in record['images']:
                 if asset.get('recovery') and not asset.get('visual_review'):
                     raise ValueError(f'Unreviewed TextFold recovered table: {asset["path"]}')
-                target = (output / asset['site_path']).resolve()
+                site_path = asset['site_path']
+                target = (output / site_path).resolve()
                 if not target.is_relative_to((output / 'assets/textfold-images').resolve()):
                     raise ValueError('TextFold image target escapes the website assets')
                 source_image = package_path(root, asset['path'])
+                # A registered image is published locally when it is an explicit
+                # compatibility path, when this reader references it without a locked
+                # URL, or when unreferenced assets are not being pruned. A skipped
+                # asset keeps any file already present, so partial --only builds and
+                # earlier full builds stay self-consistent, and copies still respect
+                # the --only size check.
+                if not (site_path in compat
+                        or (site_path in referenced and site_path not in urls)
+                        or (not prune_unreferenced and site_path not in urls)):
+                    continue
                 if selected_ids is None or not target.is_file() or target.stat().st_size != source_image.stat().st_size:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(source_image, target)

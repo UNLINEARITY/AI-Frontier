@@ -73,20 +73,25 @@ def build_document(record, path, *, image_urls=None):
     dimensions = {a['site_path']: (a['width'], a['height']) for a in record.get('images', [])
                   if a.get('site_path') and a.get('width') and a.get('height')}
     resolve_local = image_resolver(folder, record)
-    # Optional, pre-verified URLs apply only to indexed images in this document.
-    # Resolve locally first so a remote URL never bypasses the checksum gate.
+    # Optional, pre-verified URLs are keyed by site path and apply only to indexed
+    # images in this document. Resolve locally first so a remote URL never bypasses
+    # the checksum gate.
     overrides = {}
     if image_urls:
-        for asset in record.get('images', []):
-            url = image_urls.get(asset['sha256'])
-            if url:
-                local = asset['site_path']
-                overrides[local] = url
-                if local in dimensions:
-                    dimensions[url] = dimensions[local]
+        registered = {a['site_path']: a for a in record.get('images', []) if a.get('site_path')}
+        for site_path, url in image_urls.items():
+            if site_path not in registered:
+                raise ValueError(f'Unknown image site_path for {record["id"]}: {site_path}')
+            overrides[site_path] = url
+            if site_path in dimensions:
+                dimensions[url] = dimensions[site_path]
+
+    referenced_local_images = []
 
     def resolve_image(src):
         local = resolve_local(src)
+        if local not in referenced_local_images:
+            referenced_local_images.append(local)
         return overrides.get(local, local)
 
     normalized = semantic.normalize(source_html, resolve_img=resolve_image, image_sizes=dimensions)
@@ -107,4 +112,8 @@ def build_document(record, path, *, image_urls=None):
     else:
         provenance['ocr_sha256'] = fields.get('ocr_sha256', '') or record.get('ocr_sha256', '')
     doc['provenance'] = provenance
+    # Referenced local site paths, in first-seen order, so the site build knows
+    # which package images still need local copies. textfold_static only
+    # serializes _READER_KEYS, so this never bloats the published .tfd.
+    doc['local_images'] = referenced_local_images
     return doc

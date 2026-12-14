@@ -340,7 +340,7 @@ def load_textfold_index(root, catalog, only_ids=None):
     return result
 
 
-def load_document(root, record):
+def load_document(root, record, *, image_urls=None):
     """Build the reading document from its editable fulltext.md."""
     from fulltext_build import build_document
-    return build_document(record, package_path(Path(root), record['document_path']))
+    return build_document(record, package_path(Path(root), record['document_path']), image_urls=image_urls)
