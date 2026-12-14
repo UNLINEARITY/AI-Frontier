@@ -267,7 +267,7 @@ addEventListener('ai-frontier-reader-ready', () => {
   const entries = [...root.querySelectorAll('.bib .ltx_bibitem')];
   if (!entries.length) return;
   const title = readerText('References', '参考文献');
-  function showReferences(selected) {
+  function showReferences() {
     openReadingPanel(title);
     const input = document.createElement('input');
     input.type = 'search';
@@ -276,7 +276,16 @@ addEventListener('ai-frontier-reader-ready', () => {
     const list = document.createElement('ul');
     const rows = entries.map(entry => {
       const row = document.createElement('li');
-      row.textContent = entry.textContent.trim();
+      const tag = entry.querySelector('.ltx_tag_bibitem');
+      const body = entry.querySelector('.bib-body');
+      if (tag) row.append(tag.cloneNode(true), ' ');
+      if (body) {
+        row.append(body.cloneNode(true));
+      } else {
+        const clone = entry.cloneNode(true);
+        clone.querySelector('.bib-back')?.remove();
+        row.textContent = clone.textContent.trim();
+      }
       list.append(row);
       return row;
     });
@@ -285,20 +294,7 @@ addEventListener('ai-frontier-reader-ready', () => {
       const term = input.value.trim().toLowerCase();
       rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(term); });
     };
-    if (selected) {
-      const row = rows[entries.indexOf(selected)];
-      row.classList.add('selected-reference');
-      list.scrollTop = row.offsetTop;
-    } else input.focus();
+    input.focus();
   }
-  readingButton(actions, title, () => showReferences());
-  root.addEventListener('click', e => {
-    const trigger = e.target.closest('[data-citation]');
-    if (!trigger) return;
-    const selected = root.getElementById(trigger.dataset.citation);
-    if (entries.includes(selected)) {
-      e.stopPropagation();
-      showReferences(selected);
-    }
-  }, true);
+  readingButton(actions, `${title} (${entries.length})`, () => showReferences());
 }, {once:true});

@@ -597,159 +597,157 @@ We would like to thank Trevor Cai, Jack Rae, Sebastian Borgeaud, Mia Glaese, Rom
 
 The datasets used in the experiments have been made available for download on [GitHub](https://github.com/deepmind/code_contests).
 
-75
+## References
 
-urlstyle
+[1] Albert Ziegler. Research recitation: A first look at rote learning in GitHub Copilot suggestions. <https://docs.github.com/en/github/copilot/research-recitation>, 2021. Accessed: 2022-01-13.
 
-Albert Ziegler. Research recitation: A first look at rote learning in GitHub Copilot suggestions. <https://docs.github.com/en/github/copilot/research-recitation>, 2021. Accessed: 2022-01-13.
+[2] M. Allamanis. The adverse effects of code duplication in machine learning models of code. In *Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software*, pages 143–153, 2019.
 
-M. Allamanis. The adverse effects of code duplication in machine learning models of code. In *Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software*, pages 143–153, 2019.
+[3] J. Austin, A. Odena, M. Nye, M. Bosma, H. Michalewski, D. Dohan, E. Jiang, C. Cai, M. Terry, Q. Le, et al. Program synthesis with large language models. *arXiv preprint arXiv:2108.07732*, 2021.
 
-J. Austin, A. Odena, M. Nye, M. Bosma, H. Michalewski, D. Dohan, E. Jiang, C. Cai, M. Terry, Q. Le, et al. Program synthesis with large language models. *arXiv preprint arXiv:2108.07732*, 2021.
+[4] G. A. Aye, S. Kim, and H. Li. Learning autocompletion from real-world datasets. In *2021 IEEE/ACM 43rd International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)*, pages 131–139. IEEE, 2021.
 
-G. A. Aye, S. Kim, and H. Li. Learning autocompletion from real-world datasets. In *2021 IEEE/ACM 43rd International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)*, pages 131–139. IEEE, 2021.
+[5] M. Balog, A. L. Gaunt, M. Brockschmidt, S. Nowozin, and D. Tarlow. DeepCoder: Learning to write programs. *arXiv preprint arXiv:1611.01989*, 2016.
 
-M. Balog, A. L. Gaunt, M. Brockschmidt, S. Nowozin, and D. Tarlow. DeepCoder: Learning to write programs. *arXiv preprint arXiv:1611.01989*, 2016.
+[6] S. Borgeaud, A. Mensch, J. Hoffmann, T. Cai, E. Rutherford, K. Millican, G. van den Driessche, J.-B. Lespiau, B. Damoc, A. Clark, D. de Las Casas, A. Guy, J. Menick, R. Ring, T. Hennigan, S. Huang, L. Maggiore, C. Jones, A. Cassirer, A. Brock, M. Paganini, G. Irving, O. Vinyals, S. Osindero, K. Simonyan, J. W. Rae, E. Elsen, and L. Sifre. Improving language models by retrieving from trillions of tokens, 2021.
 
-S. Borgeaud, A. Mensch, J. Hoffmann, T. Cai, E. Rutherford, K. Millican, G. van den Driessche, J.-B. Lespiau, B. Damoc, A. Clark, D. de Las Casas, A. Guy, J. Menick, R. Ring, T. Hennigan, S. Huang, L. Maggiore, C. Jones, A. Cassirer, A. Brock, M. Paganini, G. Irving, O. Vinyals, S. Osindero, K. Simonyan, J. W. Rae, E. Elsen, and L. Sifre. Improving language models by retrieving from trillions of tokens, 2021.
+[7] J. Bradbury, R. Frostig, P. Hawkins, M. J. Johnson, C. Leary, D. Maclaurin, G. Necula, A. Paszke, J. VanderPlas, S. Wanderman-Milne, and Q. Zhang. : composable transformations of Python+NumPy programs, 2018. URL <http://github.com/google/jax>.
 
-J. Bradbury, R. Frostig, P. Hawkins, M. J. Johnson, C. Leary, D. Maclaurin, G. Necula, A. Paszke, J. VanderPlas, S. Wanderman-Milne, and Q. Zhang. : composable transformations of Python+NumPy programs, 2018. URL <http://github.com/google/jax>.
+[8] T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, et al. Language models are few-shot learners. *arXiv preprint arXiv:2005.14165*, 2020.
 
-T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, et al. Language models are few-shot learners. *arXiv preprint arXiv:2005.14165*, 2020.
+[9] M. Bruch, M. Monperrus, and M. Mezini. Learning from examples to improve code completion systems. In *Proceedings of the 7th joint meeting of the European software engineering conference and the ACM SIGSOFT symposium on the foundations of software engineering*, pages 213–222, 2009.
 
-M. Bruch, M. Monperrus, and M. Mezini. Learning from examples to improve code completion systems. In *Proceedings of the 7th joint meeting of the European software engineering conference and the ACM SIGSOFT symposium on the foundations of software engineering*, pages 213–222, 2009.
+[10] E. Caballero, OpenAI, and I. Sutskever. , 8 2016. URL <https://github.com/ethancaballero/description2code>.
 
-E. Caballero, OpenAI, and I. Sutskever. , 8 2016. URL <https://github.com/ethancaballero/description2code>.
+[11] N. Carlini, F. Tramer, E. Wallace, M. Jagielski, A. Herbert-Voss, K. Lee, A. Roberts, T. Brown, D. Song, U. Erlingsson, et al. Extracting training data from large language models. In *30th USENIX Security Symposium (USENIX Security 21)*, pages 2633–2650, 2021.
 
-N. Carlini, F. Tramer, E. Wallace, M. Jagielski, A. Herbert-Voss, K. Lee, A. Roberts, T. Brown, D. Song, U. Erlingsson, et al. Extracting training data from large language models. In *30th USENIX Security Symposium (USENIX Security 21)*, pages 2633–2650, 2021.
+[12] M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. d. O. Pinto, J. Kaplan, H. Edwards, Y. Burda, N. Joseph, G. Brockman, et al. Evaluating large language models trained on code. *arXiv preprint arXiv:2107.03374*, 2021.
 
-M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. d. O. Pinto, J. Kaplan, H. Edwards, Y. Burda, N. Joseph, G. Brockman, et al. Evaluating large language models trained on code. *arXiv preprint arXiv:2107.03374*, 2021.
+[13] C. B. Clement, D. Drain, J. Timcheck, A. Svyatkovskiy, and N. Sundaresan. : multi-mode translation of natural language and Python code with transformers. *arXiv preprint arXiv:2010.03150*, 2020.
 
-C. B. Clement, D. Drain, J. Timcheck, A. Svyatkovskiy, and N. Sundaresan. : multi-mode translation of natural language and Python code with transformers. *arXiv preprint arXiv:2010.03150*, 2020.
+[14] K. Cobbe, V. Kosaraju, M. Bavarian, J. Hilton, R. Nakano, C. Hesse, and J. Schulman. Training verifiers to solve math word problems. *arXiv preprint arXiv:2110.14168*, 2021.
 
-K. Cobbe, V. Kosaraju, M. Bavarian, J. Hilton, R. Nakano, C. Hesse, and J. Schulman. Training verifiers to solve math word problems. *arXiv preprint arXiv:2110.14168*, 2021.
+[15] R. Dabre and A. Fujita. Softmax tempering for training neural machine translation models. *arXiv prepring arXiv:2009.09372*, 2020.
 
-R. Dabre and A. Fujita. Softmax tempering for training neural machine translation models. *arXiv prepring arXiv:2009.09372*, 2020.
+[16] J. Devlin, J. Uesato, S. Bhupatiraju, R. Singh, A.-r. Mohamed, and P. Kohli. RobustFill: Neural program learning under noisy I/O. In *International conference on machine learning*, pages 990–998. PMLR, 2017.
 
-J. Devlin, J. Uesato, S. Bhupatiraju, R. Singh, A.-r. Mohamed, and P. Kohli. RobustFill: Neural program learning under noisy I/O. In *International conference on machine learning*, pages 990–998. PMLR, 2017.
+[17] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. : Pre-training of deep bidirectional transformers for language understanding. *arXiv preprint arXiv:1810.04805*, 2018.
 
-J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. : Pre-training of deep bidirectional transformers for language understanding. *arXiv preprint arXiv:1810.04805*, 2018.
+[18] I. Drori and N. Verma. Solving linear algebra by program synthesis. *arXiv preprint arXiv:2111.08171*, 2021.
 
-I. Drori and N. Verma. Solving linear algebra by program synthesis. *arXiv preprint arXiv:2111.08171*, 2021.
+[19] A. Ebtekar. How to interpret contest ratings. <https://codeforces.com/blog/entry/68288>, 2021. Accessed: 2021-12-04.
 
-A. Ebtekar. How to interpret contest ratings. <https://codeforces.com/blog/entry/68288>, 2021. Accessed: 2021-12-04.
+[20] S. Edunov, M. Ott, M. Auli, and D. Grangier. Understanding back-translation at scale. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages 489–500, Brussels, Belgium, Oct.-Nov. 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/D18-1045>.
 
-S. Edunov, M. Ott, M. Auli, and D. Grangier. Understanding back-translation at scale. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages 489–500, Brussels, Belgium, Oct.-Nov. 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/D18-1045>.
+[21] Facebook Hacker Cup. Facebook hacker cup. <https://www.facebook.com/codingcompetitions/hacker-cup>, 2021. Accessed: 2021-12-09.
 
-Facebook Hacker Cup. Facebook hacker cup. <https://www.facebook.com/codingcompetitions/hacker-cup>, 2021. Accessed: 2021-12-09.
+[22] A. Fan, M. Lewis, and Y. Dauphin. Hierarchical neural story generation. In *Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2018.
 
-A. Fan, M. Lewis, and Y. Dauphin. Hierarchical neural story generation. In *Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2018.
+[23] Z. Feng, D. Guo, D. Tang, N. Duan, X. Feng, M. Gong, L. Shou, B. Qin, T. Liu, D. Jiang, et al. : a pre-trained model for programming and natural languages. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: Findings*, pages 1536–1547, 2020.
 
-Z. Feng, D. Guo, D. Tang, N. Duan, X. Feng, M. Gong, L. Shou, B. Qin, T. Liu, D. Jiang, et al. : a pre-trained model for programming and natural languages. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: Findings*, pages 1536–1547, 2020.
+[24] J. Ganitkevitch, B. Van Durme, and C. Callison-Burch. : The paraphrase database. In *Proceedings of the 2013 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 758–764, Atlanta, Georgia, June 2013. Association for Computational Linguistics. URL <https://aclanthology.org/N13-1092>.
 
-J. Ganitkevitch, B. Van Durme, and C. Callison-Burch. : The paraphrase database. In *Proceedings of the 2013 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 758–764, Atlanta, Georgia, June 2013. Association for Computational Linguistics. URL <https://aclanthology.org/N13-1092>.
+[25] D. Gershgorn. GitHub’s automatic coding tool rests on untested legal ground. <https://www.theverge.com/2021/7/7/22561180/github-copilot-legal-copyright-fair-use-public-code>, 2021. Accessed: 2022-01-10.
 
-D. Gershgorn. GitHub’s automatic coding tool rests on untested legal ground. <https://www.theverge.com/2021/7/7/22561180/github-copilot-legal-copyright-fair-use-public-code>, 2021. Accessed: 2022-01-10.
+[26] Google Code Jam. Google Code Jam. <https://codingcompetitions.withgoogle.com/codejam>, 2021. Accessed: 2021-12-09.
 
-Google Code Jam. Google Code Jam. <https://codingcompetitions.withgoogle.com/codejam>, 2021. Accessed: 2021-12-09.
+[27] C. C. Green. Application of theorem proving to problem solving. In *IJCAI*, 1969.
 
-C. C. Green. Application of theorem proving to problem solving. In *IJCAI*, 1969.
+[28] S. Gulwani. Automating string processing in spreadsheets using input-output examples. *ACM Sigplan Notices*, 46 (1): 317–330, 2011.
 
-S. Gulwani. Automating string processing in spreadsheets using input-output examples. *ACM Sigplan Notices*, 46 (1): 317–330, 2011.
+[29] S. Gulwani, O. Polozov, R. Singh, et al. Program synthesis. *Foundations and Trends® in Programming Languages*, 4 (1-2): 1–119, 2017.
 
-S. Gulwani, O. Polozov, R. Singh, et al. Program synthesis. *Foundations and Trends® in Programming Languages*, 4 (1-2): 1–119, 2017.
+[30] D. Guo, A. Svyatkovskiy, J. Yin, N. Duan, M. Brockschmidt, and M. Allamanis. Learning to generate code sketches. *arXiv preprint arXiv:2106.10158*, 2021.
 
-D. Guo, A. Svyatkovskiy, J. Yin, N. Duan, M. Brockschmidt, and M. Allamanis. Learning to generate code sketches. *arXiv preprint arXiv:2106.10158*, 2021.
+[31] D. Hendrycks, S. Basart, S. Kadavath, M. Mazeika, A. Arora, E. Guo, C. Burns, S. Puranik, H. He, D. Song, et al. Measuring coding challenge competence with APPS. *arXiv preprint arXiv:2105.09938*, 2021.
 
-D. Hendrycks, S. Basart, S. Kadavath, M. Mazeika, A. Arora, E. Guo, C. Burns, S. Puranik, H. He, D. Song, et al. Measuring coding challenge competence with APPS. *arXiv preprint arXiv:2105.09938*, 2021.
+[32] T. Hennigan, T. Cai, T. Norman, and I. Babuschkin. aiku: Sonnet for JAX, 2020. URL <http://github.com/deepmind/dm-haiku>.
 
-T. Hennigan, T. Cai, T. Norman, and I. Babuschkin. aiku: Sonnet for JAX, 2020. URL <http://github.com/deepmind/dm-haiku>.
+[33] A. Hindle, E. T. Barr, Z. Su, M. Gabel, and P. Devanbu. On the naturalness of software. In *Proceedings of the 34th International Conference on Software Engineering*, pages 837–847, 2012.
 
-A. Hindle, E. T. Barr, Z. Su, M. Gabel, and P. Devanbu. On the naturalness of software. In *Proceedings of the 34th International Conference on Software Engineering*, pages 837–847, 2012.
+[34] A. Holtzman, J. Buys, L. Du, M. Forbes, and Y. Choi. The curious case of neural text degeneration. In *Proceedings of the $7^{th}$ International Conference on Learning Representations (ICLR)*, 2019.
 
-A. Holtzman, J. Buys, L. Du, M. Forbes, and Y. Choi. The curious case of neural text degeneration. In *Proceedings of the $7^{th}$ International Conference on Learning Representations (ICLR)*, 2019.
+[35] U. Hölzle. Meeting our match: Buying 100 percent renewable energy. <https://www.blog.google/outreach-initiatives/environment/meeting-our-match-buying-100-percent-renewable-energy/>, 2018. Accessed: 2022-01-10.
 
-U. Hölzle. Meeting our match: Buying 100 percent renewable energy. <https://www.blog.google/outreach-initiatives/environment/meeting-our-match-buying-100-percent-renewable-energy/>, 2018. Accessed: 2022-01-10.
+[36] P.-S. Huang, R. Stanforth, J. Welbl, C. Dyer, D. Yogatama, S. Gowal, K. Dvijotham, and P. Kohli. Achieving verified robustness to symbol substitutions via interval bound propagation. In *Empirical Methods in Natural Language Processing (EMNLP)*, pages 4081–4091, 2019.
 
-P.-S. Huang, R. Stanforth, J. Welbl, C. Dyer, D. Yogatama, S. Gowal, K. Dvijotham, and P. Kohli. Achieving verified robustness to symbol substitutions via interval bound propagation. In *Empirical Methods in Natural Language Processing (EMNLP)*, pages 4081–4091, 2019.
+[37] ICPC. International collegiate programming contest. <https://cse.umn.edu/cs/icpc>, 2021. Accessed: 2021-12-04.
 
-ICPC. International collegiate programming contest. <https://cse.umn.edu/cs/icpc>, 2021. Accessed: 2021-12-04.
+[38] ICPC Factsheet. factsheet. <https://icpc.global/worldfinals/pdf/Factsheet.pdf>, 2020. Accessed: 2021-12-04.
 
-ICPC Factsheet. factsheet. <https://icpc.global/worldfinals/pdf/Factsheet.pdf>, 2020. Accessed: 2021-12-04.
+[39] ICPC Rules. rules. <https://icpc.global/worldfinals/rules>, 2021. Accessed: 2021-12-09.
 
-ICPC Rules. rules. <https://icpc.global/worldfinals/rules>, 2021. Accessed: 2021-12-09.
+[40] IOI. International olympiad in informatics. <https://ioinformatics.org/>, 2021. Accessed: 2021-12-04.
 
-IOI. International olympiad in informatics. <https://ioinformatics.org/>, 2021. Accessed: 2021-12-04.
+[41] N. P. Jouppi, D. H. Yoon, M. Ashcraft, M. Gottscho, T. B. Jablin, G. Kurian, J. Laudon, S. Li, P. Ma, X. Ma, et al. Ten lessons from three generations shaped Google’s TPUv4i. In *2021 ACM/IEEE 48th Annual International Symposium on Computer Architecture (ISCA)*, pages 1–14. IEEE, 2021.
 
-N. P. Jouppi, D. H. Yoon, M. Ashcraft, M. Gottscho, T. B. Jablin, G. Kurian, J. Laudon, S. Li, P. Ma, X. Ma, et al. Ten lessons from three generations shaped Google’s TPUv4i. In *2021 ACM/IEEE 48th Annual International Symposium on Computer Architecture (ISCA)*, pages 1–14. IEEE, 2021.
+[42] J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei. Scaling laws for neural language models. *arXiv preprint arXiv:2001.08361*, 2020.
 
-J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei. Scaling laws for neural language models. *arXiv preprint arXiv:2001.08361*, 2020.
+[43] D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. *arXiv preprint arXiv:1412.6980*, 2014.
 
-D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. *arXiv preprint arXiv:1412.6980*, 2014.
+[44] T. Kudo and J. Richardson. Sentencepiece: A simple and language independent subword tokenizer and detokenizer for neural text processing. *arXiv preprint arXiv:1808.06226*, 2018.
 
-T. Kudo and J. Richardson. Sentencepiece: A simple and language independent subword tokenizer and detokenizer for neural text processing. *arXiv preprint arXiv:1808.06226*, 2018.
+[45] S. Kulal, P. Pasupat, K. Chandra, M. Lee, O. Padon, A. Aiken, and P. S. Liang. Spoc: Search-based pseudocode to code. *Advances in Neural Information Processing Systems*, 32, 2019.
 
-S. Kulal, P. Pasupat, K. Chandra, M. Lee, O. Padon, A. Aiken, and P. S. Liang. Spoc: Search-based pseudocode to code. *Advances in Neural Information Processing Systems*, 32, 2019.
+[46] W. Ling, P. Blunsom, E. Grefenstette, K. M. Hermann, T. Kočiský, F. Wang, and A. Senior. Latent predictor networks for code generation. In *Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics*, pages 599–609, 2016. URL <https://aclanthology.org/P16-1057>.
 
-W. Ling, P. Blunsom, E. Grefenstette, K. M. Hermann, T. Kočiský, F. Wang, and A. Senior. Latent predictor networks for code generation. In *Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics*, pages 599–609, 2016. URL <https://aclanthology.org/P16-1057>.
+[47] I. Loshchilov and F. Hutter. Decoupled weight decay regularization. *arXiv preprint arXiv:1711.05101*, 2017.
 
-I. Loshchilov and F. Hutter. Decoupled weight decay regularization. *arXiv preprint arXiv:1711.05101*, 2017.
+[48] Z. Manna and R. J. Waldinger. Toward automatic program synthesis. *Commun. ACM*, 14 (3): 151–165, mar 1971. ISSN 0001-0782. . URL <https://doi.org/10.1145/362566.362568>.
 
-Z. Manna and R. J. Waldinger. Toward automatic program synthesis. *Commun. ACM*, 14 (3): 151–165, mar 1971. ISSN 0001-0782. . URL <https://doi.org/10.1145/362566.362568>.
+[49] N. D. Matsakis and F. S. Klock. The Rust language. *ACM SIGAda Ada Letters*, 34 (3): 103–104, 2014.
 
-N. D. Matsakis and F. S. Klock. The Rust language. *ACM SIGAda Ada Letters*, 34 (3): 103–104, 2014.
+[50] P. McKenzie. Falsehoods programmers believe about names. <https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/>, 2010. Accessed: 2022-01-10.
 
-P. McKenzie. Falsehoods programmers believe about names. <https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/>, 2010. Accessed: 2022-01-10.
+[51] M. Mirzayanov. Codeforces: Results of 2020. <https://codeforces.com/blog/entry/89502>, 2020. Accessed: 2021-12-04.
 
-M. Mirzayanov. Codeforces: Results of 2020. <https://codeforces.com/blog/entry/89502>, 2020. Accessed: 2021-12-04.
+[52] V. Murali, L. Qi, S. Chaudhuri, and C. Jermaine. Neural sketch learning for conditional program generation. *arXiv preprint arXiv:1703.05698*, 2017.
 
-V. Murali, L. Qi, S. Chaudhuri, and C. Jermaine. Neural sketch learning for conditional program generation. *arXiv preprint arXiv:1703.05698*, 2017.
+[53] Y. Nandwani, D. Jindal, Mausam, and P. Singla. Neural learning of one-of-many solutions for combinatorial problems in structured output spaces. In *International Conference on Learning Representations*, 2021.
 
-Y. Nandwani, D. Jindal, Mausam, and P. Singla. Neural learning of one-of-many solutions for combinatorial problems in structured output spaces. In *International Conference on Learning Representations*, 2021.
+[54] R. Y. Pang and H. He. Text generation by learning from demonstrations. *arXiv preprint arXiv:2009.07839*, 2020.
 
-R. Y. Pang and H. He. Text generation by learning from demonstrations. *arXiv preprint arXiv:2009.07839*, 2020.
+[55] H. Pearce, B. Ahmad, B. Tan, B. Dolan-Gavitt, and R. Karri. An empirical cybersecurity evaluation of GitHub Copilot’s code contributions. *CoRR*, abs/2108.09293, 2021. URL <https://arxiv.org/abs/2108.09293>.
 
-H. Pearce, B. Ahmad, B. Tan, B. Dolan-Gavitt, and R. Karri. An empirical cybersecurity evaluation of GitHub Copilot’s code contributions. *CoRR*, abs/2108.09293, 2021. URL <https://arxiv.org/abs/2108.09293>.
+[56] R. Puri, D. S. Kung, G. Janssen, W. Zhang, G. Domeniconi, V. Zolotov, J. Dolby, J. Chen, M. Choudhury, L. Decker, et al. Project CodeNet: A large-scale AI for code dataset for learning a diversity of coding tasks. *arXiv preprint arXiv:2105.12655*, 2021.
 
-R. Puri, D. S. Kung, G. Janssen, W. Zhang, G. Domeniconi, V. Zolotov, J. Dolby, J. Chen, M. Choudhury, L. Decker, et al. Project CodeNet: A large-scale AI for code dataset for learning a diversity of coding tasks. *arXiv preprint arXiv:2105.12655*, 2021.
+[57] A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, I. Sutskever, et al. Language models are unsupervised multitask learners. *OpenAI blog*, 1 (8): 9, 2019.
 
-A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, I. Sutskever, et al. Language models are unsupervised multitask learners. *OpenAI blog*, 1 (8): 9, 2019.
+[58] J. W. Rae, S. Borgeaud, T. Cai, K. Millican, J. Hoffmann, F. Song, J. Aslanides, S. Henderson, R. Ring, S. Young, et al. Scaling language models: Methods, analysis & insights from training Gopher. *arXiv preprint arXiv:2112.11446*, 2021.
 
-J. W. Rae, S. Borgeaud, T. Cai, K. Millican, J. Hoffmann, F. Song, J. Aslanides, S. Henderson, R. Ring, S. Young, et al. Scaling language models: Methods, analysis & insights from training Gopher. *arXiv preprint arXiv:2112.11446*, 2021.
+[59] V. Raychev, M. Vechev, and E. Yahav. Code completion with statistical language models. In *Proceedings of the 35th ACM SIGPLAN Conference on Programming Language Design and Implementation*, pages 419–428, 2014.
 
-V. Raychev, M. Vechev, and E. Yahav. Code completion with statistical language models. In *Proceedings of the 35th ACM SIGPLAN Conference on Programming Language Design and Implementation*, pages 419–428, 2014.
+[60] S. Ren, D. Guo, S. Lu, L. Zhou, S. Liu, D. Tang, N. Sundaresan, M. Zhou, A. Blanco, and S. Ma. CodeBLEU: a method for automatic evaluation of code synthesis. *arXiv preprint arXiv:2009.10297*, 2020.
 
-S. Ren, D. Guo, S. Lu, L. Zhou, S. Liu, D. Tang, N. Sundaresan, M. Zhou, A. Blanco, and S. Ma. CodeBLEU: a method for automatic evaluation of code synthesis. *arXiv preprint arXiv:2009.10297*, 2020.
+[61] M. Resnick, J. Maloney, A. Monroy-Hernández, N. Rusk, E. Eastmond, K. Brennan, A. Millner, E. Rosenbaum, J. Silver, B. Silverman, et al. Scratch: programming for all. *Communications of the ACM*, 52 (11): 60–67, 2009.
 
-M. Resnick, J. Maloney, A. Monroy-Hernández, N. Rusk, E. Eastmond, K. Brennan, A. Millner, E. Rosenbaum, J. Silver, B. Silverman, et al. Scratch: programming for all. *Communications of the ACM*, 52 (11): 60–67, 2009.
+[62] R. Robbes and M. Lanza. How program history can improve code completion. In *2008 23rd IEEE/ACM International Conference on Automated Software Engineering*, pages 317–326. IEEE, 2008.
 
-R. Robbes and M. Lanza. How program history can improve code completion. In *2008 23rd IEEE/ACM International Conference on Automated Software Engineering*, pages 317–326. IEEE, 2008.
+[63] N. Shazeer. Fast transformer decoding: One write-head is all you need. *arXiv preprint arXiv:1911.02150*, 2019.
 
-N. Shazeer. Fast transformer decoding: One write-head is all you need. *arXiv preprint arXiv:1911.02150*, 2019.
+[64] A. Solar-Lezama. *Program synthesis by sketching*. University of California, Berkeley, 2008.
 
-A. Solar-Lezama. *Program synthesis by sketching*. University of California, Berkeley, 2008.
+[65] N. Sussman. Falsehoods programmers believe about time. <https://infiniteundo.com/post/25326999628/falsehoods-programmers-believe-about-time>, 2017. Accessed: 2022-01-10.
 
-N. Sussman. Falsehoods programmers believe about time. <https://infiniteundo.com/post/25326999628/falsehoods-programmers-believe-about-time>, 2017. Accessed: 2022-01-10.
+[66] I. Sutskever, O. Vinyals, and Q. V. Le. Sequence to sequence learning with neural networks. In *Advances in neural information processing systems*, pages 3104–3112, 2014.
 
-I. Sutskever, O. Vinyals, and Q. V. Le. Sequence to sequence learning with neural networks. In *Advances in neural information processing systems*, pages 3104–3112, 2014.
+[67] A. Svyatkovskiy, S. K. Deng, S. Fu, and N. Sundaresan. IntelliCode compose: Code generation using transformer. In *Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering*, pages 1433–1443, 2020.
 
-A. Svyatkovskiy, S. K. Deng, S. Fu, and N. Sundaresan. IntelliCode compose: Code generation using transformer. In *Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering*, pages 1433–1443, 2020.
+[68] M. Tandy. Falsehoods programmers believe about addresses. <https://www.mjt.me.uk/posts/falsehoods-programmers-believe-about-addresses/>, 2013. Accessed: 2022-01-10.
 
-M. Tandy. Falsehoods programmers believe about addresses. <https://www.mjt.me.uk/posts/falsehoods-programmers-believe-about-addresses/>, 2013. Accessed: 2022-01-10.
+[69] L. Tang, E. Ke, N. Singh, N. Verma, and I. Drori. Solving probability and statistics problems by program synthesis. *arXiv preprint arXiv:2111.08267*, 2021.
 
-L. Tang, E. Ke, N. Singh, N. Verma, and I. Drori. Solving probability and statistics problems by program synthesis. *arXiv preprint arXiv:2111.08267*, 2021.
+[70] D. Trivedi, J. Zhang, S.-H. Sun, and J. J. Lim. Learning to synthesize programs as interpretable and generalizable policies. In *Advances in neural information processing systems*, 2021.
 
-D. Trivedi, J. Zhang, S.-H. Sun, and J. J. Lim. Learning to synthesize programs as interpretable and generalizable policies. In *Advances in neural information processing systems*, 2021.
+[71] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all you need. In *Advances in neural information processing systems*, pages 5998–6008, 2017.
 
-A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all you need. In *Advances in neural information processing systems*, pages 5998–6008, 2017.
+[72] O. Vinyals, I. Babuschkin, W. M. Czarnecki, M. Mathieu, A. Dudzik, J. Chung, D. H. Choi, R. Powell, T. Ewalds, P. Georgiev, et al. Grandmaster level in StarCraft II using multi-agent reinforcement learning. *Nature*, 575 (7782): 350–354, 2019.
 
-O. Vinyals, I. Babuschkin, W. M. Czarnecki, M. Mathieu, A. Dudzik, J. Chung, D. H. Choi, R. Powell, T. Ewalds, P. Georgiev, et al. Grandmaster level in StarCraft II using multi-agent reinforcement learning. *Nature*, 575 (7782): 350–354, 2019.
+[73] L. Weidinger, J. Mellor, M. Rauh, C. Griffin, J. Uesato, P. Huang, M. Cheng, M. Glaese, B. Balle, A. Kasirzadeh, Z. Kenton, S. Brown, W. Hawkins, T. Stepleton, C. Biles, A. Birhane, J. Haas, L. Rimell, L. A. Hendricks, W. S. Isaac, S. Legassick, G. Irving, and I. Gabriel. Ethical and social risks of harm from language models. *CoRR*, abs/2112.04359, 2021. URL <https://arxiv.org/abs/2112.04359>.
 
-L. Weidinger, J. Mellor, M. Rauh, C. Griffin, J. Uesato, P. Huang, M. Cheng, M. Glaese, B. Balle, A. Kasirzadeh, Z. Kenton, S. Brown, W. Hawkins, T. Stepleton, C. Biles, A. Birhane, J. Haas, L. Rimell, L. A. Hendricks, W. S. Isaac, S. Legassick, G. Irving, and I. Gabriel. Ethical and social risks of harm from language models. *CoRR*, abs/2112.04359, 2021. URL <https://arxiv.org/abs/2112.04359>.
+[74] P. Yin and G. Neubig. A syntactic neural model for general-purpose code generation. In *Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics*, pages 440–450, 2017.
 
-P. Yin and G. Neubig. A syntactic neural model for general-purpose code generation. In *Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics*, pages 440–450, 2017.
-
-M. Zavershynskyi, A. Skidanov, and I. Polosukhin. : Natural program synthesis dataset. *arXiv preprint arXiv:1807.03168*, 2018.
+[75] M. Zavershynskyi, A. Skidanov, and I. Polosukhin. : Natural program synthesis dataset. *arXiv preprint arXiv:1807.03168*, 2018.
 
 ### 10 Appendix
 

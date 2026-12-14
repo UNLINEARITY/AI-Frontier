@@ -395,246 +395,246 @@ Figure 13: **Post-training PSNR curves using different action conditioning.** La
 
 Figure 14: **Value model estimation.** We visualize the estimated value and the ground-truth value of two representative episodes. Our value model reliably estimates the number of steps remaining to complete the current subtask.
 
-100
+## References
 
-Arslan Ali, Junjie Bai, Maciej Bala, Yogesh Balaji, Aaron Blakeman, Tiffany Cai, Jiaxin Cao, Tianshi Cao, Elizabeth Cha, Yu-Wei Chao, et al. . , 2025.
+[1] Arslan Ali, Junjie Bai, Maciej Bala, Yogesh Balaji, Aaron Blakeman, Tiffany Cai, Jiaxin Cao, Tianshi Cao, Elizabeth Cha, Yu-Wei Chao, et al. . , 2025.
 
-Eloi Alonso, Adam Jelley, Vincent Micheli, Anssi Kanervisto, Amos Storkey, Tim Pearce, and François Fleuret. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
+[2] Eloi Alonso, Adam Jelley, Vincent Micheli, Anssi Kanervisto, Amos Storkey, Tim Pearce, and François Fleuret. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
 
-Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. . , 2025.
+[3] Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. . , 2025.
 
-Amir Bar, Gaoyue Zhou, Danny Tran, Trevor Darrell, and Yann LeCun. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2025.
+[4] Amir Bar, Gaoyue Zhou, Danny Tran, Trevor Darrell, and Yann LeCun. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2025.
 
-Hongzhe Bi, Lingxuan Wu, Tianwei Lin, Hengkai Tan, Zhizhong Su, Hang Su, and Jun Zhu. . In *Proc. of the Conf. on Artificial Intelligence (AAAI)*, 2025.
+[5] Hongzhe Bi, Lingxuan Wu, Tianwei Lin, Hengkai Tan, Zhizhong Su, Hang Su, and Jun Zhu. . In *Proc. of the Conf. on Artificial Intelligence (AAAI)*, 2025.
 
-Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox, Fengyuan Hu, Spencer Huang, et al. . , 2025.
+[6] Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox, Fengyuan Hu, Spencer Huang, et al. . , 2025.
 
-Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. . , 2024.
+[7] Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. . , 2024.
 
-Jake Bruce, Michael Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2024.
+[8] Jake Bruce, Michael Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2024.
 
-Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xuan Hu, Xu Huang, et al. . , 2025.
+[9] Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xuan Hu, Xu Huang, et al. . , 2025.
 
-Qingwen Bu, Yanting Yang, Jisong Cai, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, and Hongyang Li. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[10] Qingwen Bu, Yanting Yang, Jisong Cai, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, and Hongyang Li. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-Jiahang Cao, Yize Huang, Hanzhong Guo, Rui Zhang, Mu Nan, Weijian Mai, Jiaxu Wang, Hao Cheng, Jingkai Sun, Gang Han, et al. . , 2025.
+[11] Jiahang Cao, Yize Huang, Hanzhong Guo, Rui Zhang, Mu Nan, Weijian Mai, Jiaxu Wang, Hao Cheng, Jingkai Sun, Gang Han, et al. . , 2025.
 
-Xiaoyu Chen, Junliang Guo, Tianyu He, Chuheng Zhang, Pushi Zhang, Derek Cathera Yang, Li Zhao, and Jiang Bian. . , 2024.
+[12] Xiaoyu Chen, Junliang Guo, Tianyu He, Chuheng Zhang, Pushi Zhang, Derek Cathera Yang, Li Zhao, and Jiang Bian. . , 2024.
 
-Boyuan Chen, Tianyuan Zhang, Haoran Geng, Kiwhan Song, Caiyi Zhang, Peihao Li, William Freeman, Jitendra Malik, Pieter Abbeel, Russ Tedrake, et al. . , 2025.
+[13] Boyuan Chen, Tianyuan Zhang, Haoran Geng, Kiwhan Song, Caiyi Zhang, Peihao Li, William Freeman, Jitendra Malik, Pieter Abbeel, Russ Tedrake, et al. . , 2025.
 
-Xiaoyu Chen, Hangxing Wei, Pushi Zhang, Chuheng Zhang, Kaixin Wang, Yanjiang Guo, Rushuai Yang, Yucen Wang, Xinquan Xiao, Li Zhao, et al. . , 2025.
+[14] Xiaoyu Chen, Hangxing Wei, Pushi Zhang, Chuheng Zhang, Kaixin Wang, Yanjiang Guo, Rushuai Yang, Yucen Wang, Xinquan Xiao, Li Zhao, et al. . , 2025.
 
-Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. . , 2025.
+[15] Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. . , 2025.
 
-Justin Cui, Jie Wu, Ming Li, Tao Yang, Xiaojie Li, Rui Wang, Andrew Bai, Yuanhao Ban, and Cho-Jui Hsieh. . , 2025.
+[16] Justin Cui, Jie Wu, Ming Li, Tao Yang, Xiaojie Li, Rui Wang, Andrew Bai, Yuanhao Ban, and Cho-Jui Hsieh. . , 2025.
 
-Maximilian Du and Shuran Song. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[17] Maximilian Du and Shuran Song. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yihang Qiu, Andreas Geiger, Jun Zhang, and Hongyang Li. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
+[18] Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yihang Qiu, Andreas Geiger, Jun Zhang, and Hongyang Li. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
 
-Shenyuan Gao, Siyuan Zhou, Yilun Du, Jun Zhang, and Chuang Gan. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2025.
+[19] Shenyuan Gao, Siyuan Zhou, Yilun Du, Jun Zhang, and Chuang Gan. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2025.
 
-Quentin Garrido, Tushar Nagarajan, Basile Terver, Nicolas Ballas, Yann LeCun, and Michael Rabbat. . , 2026.
+[20] Quentin Garrido, Tushar Nagarajan, Basile Terver, Nicolas Ballas, Yann LeCun, and Michael Rabbat. . , 2026.
 
-Raktim Gautam Goswami, Amir Bar, David Fan, Tsung-Yen Yang, Gaoyue Zhou, Prashanth Krishnamurthy, Michael Rabbat, Farshad Khorrami, and Yann LeCun. . , 2025.
+[21] Raktim Gautam Goswami, Amir Bar, David Fan, Tsung-Yen Yang, Gaoyue Zhou, Prashanth Krishnamurthy, Michael Rabbat, Farshad Khorrami, and Yann LeCun. . , 2025.
 
-Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, and Chelsea Finn. . , 2025.
+[22] Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, and Chelsea Finn. . , 2025.
 
-Junliang Guo, Yang Ye, Tianyu He, Haoyu Wu, Yushu Jiang, Tim Pearce, and Jiang Bian. . , 2025.
+[23] Junliang Guo, Yang Ye, Tianyu He, Haoyu Wu, Yushu Jiang, Tim Pearce, and Jiang Bian. . , 2025.
 
-David Ha and Jürgen Schmidhuber. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2018.
+[24] David Ha and Jürgen Schmidhuber. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2018.
 
-Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap. . , 2025.
+[25] Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap. . , 2025.
 
-Danijar Hafner, Wilson Yan, and Timothy Lillicrap. . , 2025.
+[26] Danijar Hafner, Wilson Yan, and Timothy Lillicrap. . , 2025.
 
-Jonathan Ho and Tim Salimans. . , 2022.
+[27] Jonathan Ho and Tim Salimans. . , 2022.
 
-Daniel Ho, Jack Monas, Juntao Ren, and Christina Yu. , 2025.
+[28] Daniel Ho, Jack Monas, Juntao Ren, and Christina Yu. , 2025.
 
-Yicong Hong, Yiqun Mei, Chongjian Ge, Yiran Xu, Yang Zhou, Sai Bi, Yannick Hold-Geoffroy, Mike Roberts, Matthew Fisher, Eli Shechtman, et al. . , 2025.
+[29] Yicong Hong, Yiqun Mei, Chongjian Ge, Yiran Xu, Yang Zhou, Sai Bi, Yannick Hold-Geoffroy, Mike Roberts, Matthew Fisher, Eli Shechtman, et al. . , 2025.
 
-Ryan Hoque, Peide Huang, David Yoon, Mouli Sivapurapu, and Jian Zhang. . , 2025.
+[30] Ryan Hoque, Peide Huang, David Yoon, Mouli Sivapurapu, and Jian Zhang. . , 2025.
 
-Alain Hore and Djemel Ziou. . In *Proc. of the International Conf. on Pattern Recognition (ICPR)*, 2010.
+[31] Alain Hore and Djemel Ziou. . In *Proc. of the International Conf. on Pattern Recognition (ICPR)*, 2010.
 
-Edward Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen, et al. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2022.
+[32] Edward Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen, et al. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2022.
 
-Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. . , 2023.
+[33] Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. . , 2023.
 
-Yafei Hu, Quanting Xie, Vidhi Jain, Jonathan Francis, Jay Patrikar, Nikhil Keetha, Seungchan Kim, Yaqi Xie, Tianyi Zhang, Hao-Shu Fang, et al. . , 2023.
+[34] Yafei Hu, Quanting Xie, Vidhi Jain, Jonathan Francis, Jay Patrikar, Nikhil Keetha, Seungchan Kim, Yaqi Xie, Tianyi Zhang, Hao-Shu Fang, et al. . , 2023.
 
-Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[35] Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Xun Huang. , 2025.
+[36] Xun Huang. , 2025.
 
-Siqiao Huang, Jialong Wu, Qixing Zhou, Shangchen Miao, and Mingsheng Long. . , 2025.
+[37] Siqiao Huang, Jialong Wu, Qixing Zhou, Shangchen Miao, and Mingsheng Long. . , 2025.
 
-Arnav Kumar Jain, Vibhakar Mohta, Subin Kim, Atiksh Bhardwaj, Juntao Ren, Yunhai Feng, Sanjiban Choudhury, and Gokul Swamy. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[38] Arnav Kumar Jain, Vibhakar Mohta, Subin Kim, Atiksh Bhardwaj, Juntao Ren, Yunhai Feng, Sanjiban Choudhury, and Gokul Swamy. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Joel Jang, Seonghyeon Ye, Zongyu Lin, Jiannan Xiang, Johan Bjorck, Yu Fang, Fengyuan Hu, Spencer Huang, Kaushil Kundalia, Yen-Chen Lin, et al. . In *Proc. Conf. on Robot Learning (CoRL)*, 2025.
+[39] Joel Jang, Seonghyeon Ye, Zongyu Lin, Jiannan Xiang, Johan Bjorck, Yu Fang, Fengyuan Hu, Spencer Huang, Kaushil Kundalia, Yen-Chen Lin, et al. . In *Proc. Conf. on Robot Learning (CoRL)*, 2025.
 
-Yuxin Jiang, Shengcong Chen, Siyuan Huang, Liliang Chen, Pengfei Zhou, Yue Liao, Xindong He, Chiming Liu, Hongsheng Li, Maoqing Yao, et al. . , 2025.
+[40] Yuxin Jiang, Shengcong Chen, Siyuan Huang, Liliang Chen, Pengfei Zhou, Yue Liao, Xindong He, Chiming Liu, Hongsheng Li, Maoqing Yao, et al. . , 2025.
 
-Zhennan Jiang, Kai Liu, Yuxin Qin, Shuai Tian, Yupeng Zheng, Mingcai Zhou, Chao Yu, Haoran Li, and Dongbin Zhao. . , 2025.
+[41] Zhennan Jiang, Kai Liu, Yuxin Qin, Shuai Tian, Yupeng Zheng, Mingcai Zhou, Chao Yu, Haoran Li, and Dongbin Zhao. . , 2025.
 
-Anssi Kanervisto, Dave Bignell, Linda Yilin Wen, Martin Grayson, Raluca Georgescu, Sergio Valcarcel Macua, Shan Zheng Tan, Tabish Rashid, Tim Pearce, Yuhan Cao, et al. . , 2025.
+[42] Anssi Kanervisto, Dave Bignell, Linda Yilin Wen, Martin Grayson, Raluca Georgescu, Sergio Valcarcel Macua, Shan Zheng Tan, Tabish Rashid, Tim Pearce, Yuhan Cao, et al. . , 2025.
 
-Simar Kareer, Karl Pertsch, James Darpinian, Judy Hoffman, Danfei Xu, Sergey Levine, Chelsea Finn, and Suraj Nair. . , 2025.
+[43] Simar Kareer, Karl Pertsch, James Darpinian, Judy Hoffman, Danfei Xu, Sergey Levine, Chelsea Finn, and Suraj Nair. . , 2025.
 
-Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, et al. . , 2024.
+[44] Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, et al. . , 2024.
 
-Seung Wook Kim, Yuhao Zhou, Jonah Philion, Antonio Torralba, and Sanja Fidler. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2020.
+[45] Seung Wook Kim, Yuhao Zhou, Jonah Philion, Antonio Torralba, and Sanja Fidler. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2020.
 
-Seung Wook Kim, Jonah Philion, Antonio Torralba, and Sanja Fidler. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2021.
+[46] Seung Wook Kim, Jonah Philion, Antonio Torralba, and Sanja Fidler. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2021.
 
-Diederik Kingma and Max Welling. . , 2013.
+[47] Diederik Kingma and Max Welling. . , 2013.
 
-Lingdong Kong, Wesley Yang, Jianbiao Mei, Youquan Liu, Ao Liang, Dekai Zhu, Dongyue Lu, Wei Yin, Xiaotao Hu, Mingkai Jia, et al. . , 2025.
+[48] Lingdong Kong, Wesley Yang, Jianbiao Mei, Youquan Liu, Ao Liang, Dekai Zhu, Dongyue Lu, Wei Yin, Xiaotao Hu, Mingkai Jia, et al. . , 2025.
 
-Yann LeCun. . , 2022.
+[49] Yann LeCun. . , 2022.
 
-Xuanlin Li, Kyle Hsu, Jiayuan Gu, Karl Pertsch, Oier Mees, Homer Rich Walke, Chuyuan Fu, Ishikaa Lunawat, Isabel Sieh, Sean Kirmani, et al. . , 2024.
+[50] Xuanlin Li, Kyle Hsu, Jiayuan Gu, Karl Pertsch, Oier Mees, Homer Rich Walke, Chuyuan Fu, Ishikaa Lunawat, Isabel Sieh, Sean Kirmani, et al. . , 2024.
 
-Qixiu Li, Yu Deng, Yaobo Liang, Lin Luo, Lei Zhou, Chengtang Yao, Lingqi Zeng, Zhiyuan Feng, Huizhi Liang, Sicheng Xu, et al. . , 2025.
+[51] Qixiu Li, Yu Deng, Yaobo Liang, Lin Luo, Lei Zhou, Chengtang Yao, Lingqi Zeng, Zhiyuan Feng, Huizhi Liang, Sicheng Xu, et al. . , 2025.
 
-Shuang Li, Yihuai Gao, Dorsa Sadigh, and Shuran Song. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[52] Shuang Li, Yihuai Gao, Dorsa Sadigh, and Shuran Song. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-Hengtao Li, Pengxiang Ding, Runze Suo, Yihao Wang, Zirui Ge, Dongyuan Zang, Kexian Yu, Mingyang Sun, Hongyin Zhang, Donglin Wang, et al. . , 2025.
+[53] Hengtao Li, Pengxiang Ding, Runze Suo, Yihao Wang, Zirui Ge, Dongyuan Zang, Kexian Yu, Mingyang Sun, Hongyin Zhang, Donglin Wang, et al. . , 2025.
 
-Yaxuan Li, Yichen Zhu, Junjie Wen, Chaomin Shen, and Yi Xu. . , 2025.
+[54] Yaxuan Li, Yichen Zhu, Junjie Wen, Chaomin Shen, and Yi Xu. . , 2025.
 
-Anthony Liang, Pavel Czempin, Matthew Hong, Yutai Zhou, Erdem Biyik, and Stephen Tu. . , 2025.
+[55] Anthony Liang, Pavel Czempin, Matthew Hong, Yutai Zhou, Erdem Biyik, and Stephen Tu. . , 2025.
 
-Shanchuan Lin, Ceyuan Yang, Hao He, Jianwen Jiang, Yuxi Ren, Xin Xia, Yang Zhao, Xuefeng Xiao, and Lu Jiang. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[56] Shanchuan Lin, Ceyuan Yang, Hao He, Jianwen Jiang, Yuxi Ren, Xin Xia, Yang Zhao, Xuefeng Xiao, and Lu Jiang. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. . , 2022.
+[57] Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. . , 2022.
 
-Vincent Liu, Ademi Adeniji, Haotian Zhan, Siddhant Haldar, Raunaq Bhirangi, Pieter Abbeel, and Lerrel Pinto. . , 2025.
+[58] Vincent Liu, Ademi Adeniji, Haotian Zhan, Siddhant Haldar, Raunaq Bhirangi, Pieter Abbeel, and Lerrel Pinto. . , 2025.
 
-Kunhao Liu, Wenbo Hu, Jiale Xu, Ying Shan, and Shijian Lu. . , 2025.
+[59] Kunhao Liu, Wenbo Hu, Jiale Xu, Ying Shan, and Shijian Lu. . , 2025.
 
-Mingyu Liu, Jiuhe Shu, Hui Chen, Zeju Li, Canyu Zhao, Jiange Yang, Shenyuan Gao, Hao Chen, and Chunhua Shen. . , 2025.
+[60] Mingyu Liu, Jiuhe Shu, Hui Chen, Zeju Li, Canyu Zhao, Jiange Yang, Shenyuan Gao, Hao Chen, and Chunhua Shen. . , 2025.
 
-Ilya Loshchilov and Frank Hutter. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2019.
+[61] Ilya Loshchilov and Frank Hutter. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2019.
 
-Hao Luo, Yicheng Feng, Wanpeng Zhang, Sipeng Zheng, Ye Wang, Haoqi Yuan, Jiazheng Liu, Chaoyi Xu, Qin Jin, and Zongqing Lu. . , 2025.
+[62] Hao Luo, Yicheng Feng, Wanpeng Zhang, Sipeng Zheng, Ye Wang, Haoqi Yuan, Jiazheng Liu, Chaoyi Xu, Qin Jin, and Zongqing Lu. . , 2025.
 
-Russell Mendonca, Shikhar Bahl, and Deepak Pathak. . In *Proc. Robotics: Science and Systems (RSS)*, 2023.
+[63] Russell Mendonca, Shikhar Bahl, and Deepak Pathak. . In *Proc. Robotics: Science and Systems (RSS)*, 2023.
 
-Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al. . , 2023.
+[64] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al. . , 2023.
 
-Jack Parker-Holder, Philip Ball, Jake Bruce, Vibhavari Dasagi, Kristian Holsheimer, Christos Kaplanis, Alexandre Moufarek, Guy Scully, Jeremy Shar, Jimmy Shi, et al. , 2024.
+[65] Jack Parker-Holder, Philip Ball, Jake Bruce, Vibhavari Dasagi, Kristian Holsheimer, Christos Kaplanis, Alexandre Moufarek, Guy Scully, Jeremy Shar, Jimmy Shi, et al. , 2024.
 
-Philip Ball, Jakob Bauer, Frank Belletti, Bethanie Brownfield, Ariel Ephrat, Shlomi Fruchter, Agrim Gupta, Kristian Holsheimer, Aleksander Holynski, Jiri Hron, et al. , 2025.
+[66] Philip Ball, Jakob Bauer, Frank Belletti, Bethanie Brownfield, Ariel Ephrat, Shlomi Fruchter, Agrim Gupta, Kristian Holsheimer, Aleksander Holynski, Jiri Hron, et al. , 2025.
 
-Georgios Pavlakos, Dandan Shan, Ilija Radosavovic, Angjoo Kanazawa, David Fouhey, and Jitendra Malik. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
+[67] Georgios Pavlakos, Dandan Shan, Ilija Radosavovic, Angjoo Kanazawa, David Fouhey, and Jitendra Malik. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
 
-William Peebles and Saining Xie. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2023.
+[68] William Peebles and Saining Xie. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2023.
 
-Han Qi, Haocheng Yin, Aris Zhu, Yilun Du, and Heng Yang. . , 2025.
+[69] Han Qi, Haocheng Yin, Aris Zhu, Yilun Du, and Heng Yang. . , 2025.
 
-Ri-Zhao Qiu, Shiqi Yang, Xuxin Cheng, Chaitanya Chawla, Jialong Li, Tairan He, Ge Yan, David Yoon, Ryan Hoque, Lars Paulsen, et al. . In *Proc. Conf. on Robot Learning (CoRL)*, 2025.
+[70] Ri-Zhao Qiu, Shiqi Yang, Xuxin Cheng, Chaitanya Chawla, Jialong Li, Tairan He, Ge Yan, David Yoon, Ryan Hoque, Lars Paulsen, et al. . In *Proc. Conf. on Robot Learning (CoRL)*, 2025.
 
-Julian Quevedo, Percy Liang, and Sherry Yang. . , 2025.
+[71] Julian Quevedo, Percy Liang, and Sherry Yang. . , 2025.
 
-Jonathan Richens, Tom Everitt, and David Abel. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2025.
+[72] Jonathan Richens, Tom Everitt, and David Abel. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2025.
 
-Javier Romero, Dimitrios Tzionas, and Michael J Black. . , 2022.
+[73] Javier Romero, Dimitrios Tzionas, and Michael J Black. . , 2022.
 
-Lloyd Russell, Anthony Hu, Lorenzo Bertoni, George Fedoseev, Jamie Shotton, Elahe Arani, and Gianluca Corrado. . , 2025.
+[74] Lloyd Russell, Anthony Hu, Lorenzo Bertoni, George Fedoseev, Jamie Shotton, Elahe Arani, and Gianluca Corrado. . , 2025.
 
-Dominik Schmidt and Minqi Jiang. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2024.
+[75] Dominik Schmidt and Minqi Jiang. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2024.
 
-Younggyo Seo, Kimin Lee, Stephen James, and Pieter Abbeel. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2022.
+[76] Younggyo Seo, Kimin Lee, Stephen James, and Pieter Abbeel. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2022.
 
-Joonghyuk Shin, Zhengqi Li, Richard Zhang, Jun-Yan Zhu, Jaesik Park, Eli Shechtman, and Xun Huang. . , 2025.
+[77] Joonghyuk Shin, Zhengqi Li, Richard Zhang, Jun-Yan Zhu, Jaesik Park, Eli Shechtman, and Xun Huang. . , 2025.
 
-Wenqiang Sun, Fangyun Wei, Jinjing Zhao, Xi Chen, Zilong Chen, Hongyang Zhang, Jun Zhang, and Yan Lu. . , 2025.
+[78] Wenqiang Sun, Fangyun Wei, Jinjing Zhao, Xi Chen, Zilong Chen, Hongyang Zhang, Jun Zhang, and Yan Lu. . , 2025.
 
-Wenqiang Sun, Haiyu Zhang, Haoyuan Wang, Junta Wu, Zehan Wang, Zhenwei Wang, Yunhong Wang, Jun Zhang, Tengfei Wang, and Chunchao Guo. . , 2025.
+[79] Wenqiang Sun, Haiyu Zhang, Haoyuan Wang, Junta Wu, Zehan Wang, Zhenwei Wang, Yunhong Wang, Jun Zhang, Tengfei Wang, and Chunchao Guo. . , 2025.
 
-Richard S Sutton. . , 1991.
+[80] Richard S Sutton. . , 1991.
 
-Gemini Robotics Team, Coline Devin, Yilun Du, Debidatta Dwibedi, Ruiqi Gao, Abhishek Jindal, Thomas Kipf, Sean Kirmani, Fangchen Liu, Anirudha Majumdar, et al. . , 2025.
+[81] Gemini Robotics Team, Coline Devin, Yilun Du, Debidatta Dwibedi, Ruiqi Gao, Abhishek Jindal, Thomas Kipf, Sean Kirmani, Fangchen Liu, Anirudha Majumdar, et al. . , 2025.
 
-Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. . , 2025.
+[82] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. . , 2025.
 
-Robbyant Team, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, et al. . , 2026.
+[83] Robbyant Team, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, et al. . , 2026.
 
-Wei-Cheng Tseng, Jinwei Gu, Qinsheng Zhang, Hanzi Mao, Ming-Yu Liu, Florian Shkurti, and Lin Yen-Chen. . , 2025.
+[84] Wei-Cheng Tseng, Jinwei Gu, Qinsheng Zhang, Hanzi Mao, Ming-Yu Liu, Florian Shkurti, and Lin Yen-Chen. . , 2025.
 
-Dani Valevski, Yaniv Leviathan, Moab Arar, and Shlomi Fruchter. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2025.
+[85] Dani Valevski, Yaniv Leviathan, Moab Arar, and Shlomi Fruchter. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2025.
 
-Chen Wang, Haochen Shi, Weizhuo Wang, Ruohan Zhang, Li Fei-Fei, and C Karen Liu. . In *Proc. Robotics: Science and Systems (RSS)*, 2024.
+[86] Chen Wang, Haochen Shi, Weizhuo Wang, Ruohan Zhang, Li Fei-Fei, and C Karen Liu. . In *Proc. Robotics: Science and Systems (RSS)*, 2024.
 
-Xiang Wang, Shiwei Zhang, Hangjie Yuan, Zhiwu Qing, Biao Gong, Yingya Zhang, Yujun Shen, Changxin Gao, and Nong Sang. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
+[87] Xiang Wang, Shiwei Zhang, Hangjie Yuan, Zhiwu Qing, Biao Gong, Yingya Zhang, Yujun Shen, Changxin Gao, and Nong Sang. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
 
-Yucen Wang, Fengming Zhang, De-Chuan Zhan, Li Zhao, Kaixin Wang, and Jiang Bian. . , 2025.
+[88] Yucen Wang, Fengming Zhang, De-Chuan Zhan, Li Zhao, Kaixin Wang, and Jiang Bian. . , 2025.
 
-Lirui Wang, Kevin Zhao, Chaoqi Liu, and Xinlei Chen. . , 2025.
+[89] Lirui Wang, Kevin Zhao, Chaoqi Liu, and Xinlei Chen. . , 2025.
 
-Yuang Wang, Chao Wen, Haoyu Guo, Sida Peng, Minghan Qin, Hujun Bao, Xiaowei Zhou, and Ruizhen Hu. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2025.
+[90] Yuang Wang, Chao Wen, Haoyu Guo, Sida Peng, Minghan Qin, Hujun Bao, Xiaowei Zhou, and Ruizhen Hu. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2025.
 
-Wenming Weng, Ruoyu Feng, Yanhui Wang, Qi Dai, Chunyu Wang, Dacheng Yin, Zhiyuan Zhao, Kai Qiu, Jianmin Bao, Yuhui Yuan, et al. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
+[91] Wenming Weng, Ruoyu Feng, Yanhui Wang, Qi Dai, Chunyu Wang, Dacheng Yin, Zhiyuan Zhao, Kai Qiu, Jianmin Bao, Yuhui Yuan, et al. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
 
-Thaddäus Wiedemer, Yuxuan Li, Paul Vicol, Shixiang Shane Gu, Nick Matarese, Kevin Swersky, Been Kim, Priyank Jaini, and Robert Geirhos. . , 2025.
+[92] Thaddäus Wiedemer, Yuxuan Li, Paul Vicol, Shixiang Shane Gu, Nick Matarese, Kevin Swersky, Been Kim, Priyank Jaini, and Robert Geirhos. . , 2025.
 
-Jialong Wu, Haoyu Ma, Chaoyi Deng, and Mingsheng Long. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
+[93] Jialong Wu, Haoyu Ma, Chaoyi Deng, and Mingsheng Long. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
 
-Jialong Wu, Shaofeng Yin, Ningya Feng, Xu He, Dong Li, Jianye Hao, and Mingsheng Long. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
+[94] Jialong Wu, Shaofeng Yin, Ningya Feng, Xu He, Dong Li, Jianye Hao, and Mingsheng Long. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
 
-Yilin Wu, Ran Tian, Gokul Swamy, and Andrea Bajcsy. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[95] Yilin Wu, Ran Tian, Gokul Swamy, and Andrea Bajcsy. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-Junjin Xiao, Yandan Yang, Xinyuan Chang, Ronghan Chen, Feng Xiong, Mu Xu, Wei-Shi Zheng, and Qing Zhang. . , 2025.
+[96] Junjin Xiao, Yandan Yang, Xinyuan Chang, Ronghan Chen, Feng Xiong, Mu Xu, Wei-Shi Zheng, and Qing Zhang. . , 2025.
 
-Yajat Yadav, Zhiyuan Zhou, Andrew Wagenmaker, Karl Pertsch, and Sergey Levine. . , 2025.
+[97] Yajat Yadav, Zhiyuan Zhou, Andrew Wagenmaker, Karl Pertsch, and Sergey Levine. . , 2025.
 
-Mengjiao Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Dale Schuurmans, and Pieter Abbeel. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2024.
+[98] Mengjiao Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Dale Schuurmans, and Pieter Abbeel. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2024.
 
-Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
+[99] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
 
-Sherry Yang, Jacob Walker, Jack Parker-Holder, Yilun Du, Jake Bruce, Andre Barreto, Pieter Abbeel, and Dale Schuurmans. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2024.
+[100] Sherry Yang, Jacob Walker, Jack Parker-Holder, Yilun Du, Jake Bruce, Andre Barreto, Pieter Abbeel, and Dale Schuurmans. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2024.
 
-Ruihan Yang, Qinxi Yu, Yecheng Wu, Rui Yan, Borui Li, An-Chieh Cheng, Xueyan Zou, Yunhao Fang, Xuxin Cheng, Ri-Zhao Qiu, et al. . , 2025.
+[101] Ruihan Yang, Qinxi Yu, Yecheng Wu, Rui Yan, Borui Li, An-Chieh Cheng, Xueyan Zou, Yunhao Fang, Xuxin Cheng, Ri-Zhao Qiu, et al. . , 2025.
 
-Jiange Yang, Yansong Shi, Haoyi Zhu, Mingyu Liu, Kaijing Ma, Yating Wang, Gangshan Wu, Tong He, and Limin Wang. . , 2025.
+[102] Jiange Yang, Yansong Shi, Haoyi Zhu, Mingyu Liu, Kaijing Ma, Yating Wang, Gangshan Wu, Tong He, and Limin Wang. . , 2025.
 
-Jiazhi Yang, Kashyap Chitta, Shenyuan Gao, Long Chen, Yuqian Shao, Xiaosong Jia, Hongyang Li, Andreas Geiger, Xiangyu Yue, and Li Chen. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[103] Jiazhi Yang, Kashyap Chitta, Shenyuan Gao, Long Chen, Yuqian Shao, Xiaosong Jia, Hongyang Li, Andreas Geiger, Xiangyu Yue, and Li Chen. . In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Seonghyeon Ye, Joel Jang, Byeongguk Jeon, Sejune Joo, Jianwei Yang, Baolin Peng, Ajay Mandlekar, Reuben Tan, Yu-Wei Chao, Bill Yuchen Lin, et al. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2025.
+[104] Seonghyeon Ye, Joel Jang, Byeongguk Jeon, Sejune Joo, Jianwei Yang, Baolin Peng, Ajay Mandlekar, Reuben Tan, Yu-Wei Chao, Bill Yuchen Lin, et al. . In *Proc. of the International Conf. on Learning Representations (ICLR)*, 2025.
 
-Deheng Ye, Fangyun Zhou, Jiacheng Lv, Jianqi Ma, Jun Zhang, Junyan Lv, Junyou Li, Minwen Deng, Mingyu Yang, Qiang Fu, et al. . , 2025.
+[105] Deheng Ye, Fangyun Zhou, Jiacheng Lv, Jianqi Ma, Jun Zhang, Junyan Lv, Junyou Li, Minwen Deng, Mingyu Yang, Qiang Fu, et al. . , 2025.
 
-Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. , 2026.
+[106] Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. , 2026.
 
-Tianwei Yin, Michaël Gharbi, Richard Zhang, Eli Shechtman, Fredo Durand, William Freeman, and Taesung Park. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
+[107] Tianwei Yin, Michaël Gharbi, Richard Zhang, Eli Shechtman, Fredo Durand, William Freeman, and Taesung Park. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2024.
 
-Tianwei Yin, Qiang Zhang, Richard Zhang, William Freeman, Fredo Durand, Eli Shechtman, and Xun Huang. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2025.
+[108] Tianwei Yin, Qiang Zhang, Richard Zhang, William Freeman, Fredo Durand, Eli Shechtman, and Xun Huang. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2025.
 
-Jiwen Yu, Yiran Qin, Haoxuan Che, Quande Liu, Xintao Wang, Pengfei Wan, Di Zhang, Kun Gai, Hao Chen, and Xihui Liu. . , 2025.
+[109] Jiwen Yu, Yiran Qin, Haoxuan Che, Quande Liu, Xintao Wang, Pengfei Wan, Di Zhang, Kun Gai, Hao Chen, and Xihui Liu. . , 2025.
 
-Lukas Zbinden, Nigel Nelson, Juo-Tung Chen, Xinhao Chen, Ji Woong, Mahdi Azizian, Axel Krieger, Sean Huver, et al. . , 2025.
+[110] Lukas Zbinden, Nigel Nelson, Juo-Tung Chen, Xinhao Chen, Ji Woong, Mahdi Azizian, Axel Krieger, Sean Huver, et al. . , 2025.
 
-Richard Zhang, Phillip Isola, Alexei Efros, Eli Shechtman, and Oliver Wang. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2018.
+[111] Richard Zhang, Phillip Isola, Alexei Efros, Eli Shechtman, and Oliver Wang. . In *Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)*, 2018.
 
-Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2023.
+[112] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2023.
 
-Lixuan Zhang, Meina Kan, Shiguang Shan, and Xilin Chen. . In *Proc. of the European Conf. on Computer Vision (ECCV)*, 2024.
+[113] Lixuan Zhang, Meina Kan, Shiguang Shan, and Xilin Chen. . In *Proc. of the European Conf. on Computer Vision (ECCV)*, 2024.
 
-Ke Zhang, Yiqun Mei, Jiacong Xu, and Vishal M Patel. . , 2025.
+[114] Ke Zhang, Yiqun Mei, Jiacong Xu, and Vishal M Patel. . , 2025.
 
-Chuheng Zhang, Tim Pearce, Pushi Zhang, Kaixin Wang, Xiaoyu Chen, Wei Shen, Li Zhao, and Jiang Bian. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[115] Chuheng Zhang, Tim Pearce, Pushi Zhang, Kaixin Wang, Xiaoyu Chen, Wei Shen, Li Zhao, and Jiang Bian. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Jiahui Zhang, Ze Huang, Chun Gu, Zipei Ma, and Li Zhang. . , 2025.
+[116] Jiahui Zhang, Ze Huang, Chun Gu, Zipei Ma, and Li Zhang. . , 2025.
 
-Ruijie Zheng, Jing Wang, Scott Reed, Johan Bjorck, Yu Fang, Fengyuan Hu, Joel Jang, Kaushil Kundalia, Zongyu Lin, Loic Magne, et al. . In *Proc. Conf. on Robot Learning (CoRL)*, 2025.
+[117] Ruijie Zheng, Jing Wang, Scott Reed, Johan Bjorck, Yu Fang, Fengyuan Hu, Joel Jang, Kaushil Kundalia, Zongyu Lin, Loic Magne, et al. . In *Proc. Conf. on Robot Learning (CoRL)*, 2025.
 
-Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2025.
+[118] Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. . In *Proc. of the International Conf. on Machine learning (ICML)*, 2025.
 
-Fangqi Zhu, Hongtao Wu, Song Guo, Yuxiao Liu, Chilam Cheang, and Tao Kong. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2025.
+[119] Fangqi Zhu, Hongtao Wu, Song Guo, Yuxiao Liu, Chilam Cheang, and Tao Kong. . In *Proc. of the IEEE International Conf. on Computer Vision (ICCV)*, 2025.
 
-Chuning Zhu, Raymond Yu, Siyuan Feng, Benjamin Burchfiel, Paarth Shah, and Abhishek Gupta. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[120] Chuning Zhu, Raymond Yu, Siyuan Feng, Benjamin Burchfiel, Paarth Shah, and Abhishek Gupta. . In *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-Fangqi Zhu, Zhengyang Yan, Zicong Hong, Quanxin Shou, Xiao Ma, and Song Guo. . , 2025.
+[121] Fangqi Zhu, Zhengyang Yan, Zicong Hong, Quanxin Shou, Xiao Ma, and Song Guo. . , 2025.

@@ -252,37 +252,35 @@ We thank the following people for their invaluable contributions to the Nemotron
 
 **Leadership.** Andrew Tao, Bita Darvish Rouhani, Boris Ginsburg, Bryan Catanzaro, Carlo del Mundo, Eileen Long, Eric Chung, Jane Polak Scowcroft, Jan Kautz, Jian Zhang, Joey Conway, Jonathan Cohen, Kari Briski, Mohammad Shoeybi, Mostofa Patwary, Oleksii Kuchaiev, Oluwatobi Olabiyi, Pavlo Molchanov, Ran El-Yaniv, Ran Zilberstein, Yonatan Geifman, Yejin Choi
 
-14
+## References
 
-urlstyle
+[1] Mengzhao Chen, Chaoyi Zhang, Jing Liu, Yutao Zeng, Zeyue Xue, Zhiheng Liu, Yunshui Li, Jin Ma, Jie Huang, Xun Zhou, and Ping Luo. , 2025. URL <https://arxiv.org/abs/2505.14302>.
 
-Mengzhao Chen, Chaoyi Zhang, Jing Liu, Yutao Zeng, Zeyue Xue, Zhiheng Liu, Yunshui Li, Jin Ma, Jie Huang, Xun Zhou, and Ping Luo. , 2025. URL <https://arxiv.org/abs/2505.14302>.
+[2] Tri Dao and Albert Gu. , 2024. URL <https://arxiv.org/abs/2405.21060>.
 
-Tri Dao and Albert Gu. , 2024. URL <https://arxiv.org/abs/2405.21060>.
+[3] DeepSeek-AI. , 2025.
 
-DeepSeek-AI. , 2025.
+[4] DeepSeek-AI. , 2025. URL <https://arxiv.org/abs/2412.19437>.
 
-DeepSeek-AI. , 2025. URL <https://arxiv.org/abs/2412.19437>.
+[5] Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Roziere, David Lopez-Paz, and Gabriel Synnaeve. . In *International Conference on Machine Learning*, pp. 15706–15734. PMLR, 2024.
 
-Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Roziere, David Lopez-Paz, and Gabriel Synnaeve. . In *International Conference on Machine Learning*, pp. 15706–15734. PMLR, 2024.
+[6] Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, and Boris Ginsburg. *arXiv preprint arXiv:2404.06654*, 2024.
 
-Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, and Boris Ginsburg. *arXiv preprint arXiv:2404.06654*, 2024.
+[7] Yaniv Leviathan, Matan Kalman, and Yossi Matias. . In *Proceedings of the 40th International Conference on Machine Learning*, pp. 19274–19286, 2023.
 
-Yaniv Leviathan, Matan Kalman, and Yossi Matias. . In *Proceedings of the 40th International Conference on Machine Learning*, pp. 19274–19286, 2023.
+[8] NVIDIA. . *arXiv preprint arXiv:2508.14444*, 2025.
 
-NVIDIA. . *arXiv preprint arXiv:2508.14444*, 2025.
+[9] NVIDIA. , 2025. URL <https://arxiv.org/abs/2504.03624>.
 
-NVIDIA. , 2025. URL <https://arxiv.org/abs/2504.03624>.
+[10] NVIDIA. , 2025. URL <https://arxiv.org/abs/2509.25149>.
 
-NVIDIA. , 2025. URL <https://arxiv.org/abs/2509.25149>.
+[11] NVIDIA Corporation. *NVIDIA Blackwell Ultra Datasheet*. NVIDIA Corporation, March 2025. URL <https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-ultra-datasheet?ncid=no-ncid>. Accessed: 2025-12-09.
 
-NVIDIA Corporation. *NVIDIA Blackwell Ultra Datasheet*. NVIDIA Corporation, March 2025. URL <https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-ultra-datasheet?ncid=no-ncid>. Accessed: 2025-12-09.
+[12] Krishna C Puvvada, Faisal Ladhak, Santiago Akle Serano, Cheng-Ping Hsieh, Shantanu Acharya, Somshubra Majumdar, Fei Jia, Samuel Kriman, Simeng Sun, Dima Rekesh, and Boris Ginsburg. . In Christos Christodoulopoulos, Tanmoy Chakraborty, Carolyn Rose, and Violet Peng (eds.), *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, pp. 2424–2438, Suzhou, China, November 2025. Association for Computational Linguistics. ISBN 979-8-89176-332-6. . URL <https://aclanthology.org/2025.emnlp-main.123/>.
 
-Krishna C Puvvada, Faisal Ladhak, Santiago Akle Serano, Cheng-Ping Hsieh, Shantanu Acharya, Somshubra Majumdar, Fei Jia, Samuel Kriman, Simeng Sun, Dima Rekesh, and Boris Ginsburg. . In Christos Christodoulopoulos, Tanmoy Chakraborty, Carolyn Rose, and Violet Peng (eds.), *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, pp. 2424–2438, Suzhou, China, November 2025. Association for Computational Linguistics. ISBN 979-8-89176-332-6. . URL <https://aclanthology.org/2025.emnlp-main.123/>.
+[13] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo. , 2024. URL <https://arxiv.org/abs/2402.03300>.
 
-Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo. , 2024. URL <https://arxiv.org/abs/2402.03300>.
-
-Roger Waleffe, Wonmin Byeon, Duncan Riach, Brandon Norick, Vijay Korthikanti, Tri Dao, Albert Gu, Ali Hatamizadeh, Sudhakar Singh, Deepak Narayanan, Garvit Kulshreshtha, Vartika Singh, Jared Casper, Jan Kautz, Mohammad Shoeybi, and Bryan Catanzaro. , 2024. URL <https://arxiv.org/abs/2406.07887>.
+[14] Roger Waleffe, Wonmin Byeon, Duncan Riach, Brandon Norick, Vijay Korthikanti, Tri Dao, Albert Gu, Ali Hatamizadeh, Sudhakar Singh, Deepak Narayanan, Garvit Kulshreshtha, Vartika Singh, Jared Casper, Jan Kautz, Mohammad Shoeybi, and Bryan Catanzaro. , 2024. URL <https://arxiv.org/abs/2406.07887>.
 
 [^1]: <https://github.com/NVIDIA-NeMo/RL>
 

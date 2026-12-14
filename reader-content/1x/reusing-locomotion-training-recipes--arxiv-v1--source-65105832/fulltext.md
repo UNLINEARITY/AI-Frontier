@@ -416,56 +416,56 @@ We introduced a body-aligned virtual joint interface that maps shared policy act
 
 This study considered only legged velocity-tracking locomotion, with three seeds per configuration and hardware validation on a single platform. Future work will extend the interface to the arms, waist, and torso and investigate whole-body motion imitation and retargeting, enabling both training recipes and body-aligned reference motions to be reused across heterogeneous humanoids.
 
-10
+## References
 
-Nico Bohlinger, Grzegorz Czechmanowski, Maciej Piotr Krupka, Piotr Kicki, Krzysztof Walas, Jan Peters, and Davide Tateo. One policy to run them all: An end-to-end learning approach to multi-embodiment locomotion. In *Proceedings of the 8th Conference on Robot Learning*, volume 270 of *Proceedings of Machine Learning Research*, pages 3356–3378. PMLR, 2025.
+[1] Nico Bohlinger, Grzegorz Czechmanowski, Maciej Piotr Krupka, Piotr Kicki, Krzysztof Walas, Jan Peters, and Davide Tateo. One policy to run them all: An end-to-end learning approach to multi-embodiment locomotion. In *Proceedings of the 8th Conference on Robot Learning*, volume 270 of *Proceedings of Machine Learning Research*, pages 3356–3378. PMLR, 2025.
 
-Helei Duan, Jeremy Dao, Kevin Green, Taylor Apgar, Alan Fern, and Jonathan Hurst. Learning task space actions for bipedal locomotion. In *2021 IEEE International Conference on Robotics and Automation (ICRA)*, pages 1276–1282. IEEE, 2021.
+[2] Helei Duan, Jeremy Dao, Kevin Green, Taylor Apgar, Alan Fern, and Jonathan Hurst. Learning task space actions for bipedal locomotion. In *2021 IEEE International Conference on Robotics and Automation (ICRA)*, pages 1276–1282. IEEE, 2021.
 
-Julian Eßer, Shivesh Kumar, Heiner Peters, Vinzenz Bargsten, José de Gea Fernández, Carlos Mastalli, Olivier Stasse, and Frank Kirchner. Design, analysis and control of the series-parallel hybrid RH5 humanoid robot. In *2020 IEEE-RAS 20th International Conference on Humanoid Robots (Humanoids)*, pages 400–407. IEEE, 2021.
+[3] Julian Eßer, Shivesh Kumar, Heiner Peters, Vinzenz Bargsten, José de Gea Fernández, Carlos Mastalli, Olivier Stasse, and Frank Kirchner. Design, analysis and control of the series-parallel hybrid RH5 humanoid robot. In *2020 IEEE-RAS 20th International Conference on Humanoid Robots (Humanoids)*, pages 400–407. IEEE, 2021.
 
-Konrad Fründ, Anton Leonhard Shu, Florian Christoph Loeffl, and Christian Ott. A guideline for humanoid leg design with oblique axes for bipedal locomotion. In *2022 IEEE-RAS 21st International Conference on Humanoid Robots (Humanoids)*, pages 60–66. IEEE, 2022.
+[4] Konrad Fründ, Anton Leonhard Shu, Florian Christoph Loeffl, and Christian Ott. A guideline for humanoid leg design with oblique axes for bipedal locomotion. In *2022 IEEE-RAS 21st International Conference on Humanoid Robots (Humanoids)*, pages 60–66. IEEE, 2022.
 
-Xinyang Gu, Yen-Jen Wang, and Jianyu Chen. Humanoid-gym: Reinforcement learning for humanoid robot with zero-shot sim2real transfer, 2024. 2024 Workshop on Agile Robotics.
+[5] Xinyang Gu, Yen-Jen Wang, and Jianyu Chen. Humanoid-gym: Reinforcement learning for humanoid robot with zero-shot sim2real transfer, 2024. 2024 Workshop on Agile Robotics.
 
-Agrim Gupta, Linxi Fan, Surya Ganguli, and Li Fei-Fei. Metamorph: Learning universal controllers with transformers. In *International Conference on Learning Representations*, 2022.
+[6] Agrim Gupta, Linxi Fan, Surya Ganguli, and Li Fei-Fei. Metamorph: Learning universal controllers with transformers. In *International Conference on Learning Representations*, 2022.
 
-Wenlong Huang, Igor Mordatch, and Deepak Pathak. One policy to control them all: Shared modular policies for agent-agnostic control. In *Proceedings of the 37th International Conference on Machine Learning*, volume 119 of *Proceedings of Machine Learning Research*, pages 4455–4464. PMLR, 2020.
+[7] Wenlong Huang, Igor Mordatch, and Deepak Pathak. One policy to control them all: Shared modular policies for agent-agnostic control. In *Proceedings of the 37th International Conference on Machine Learning*, volume 119 of *Proceedings of Machine Learning Research*, pages 4455–4464. PMLR, 2020.
 
-Jemin Hwangbo, Joonho Lee, Alexey Dosovitskiy, Dario Bellicoso, Vassilios Tsounis, Vladlen Koltun, and Marco Hutter. Learning agile and dynamic motor skills for legged robots. , 4(26):eaau5872, 2019.
+[8] Jemin Hwangbo, Joonho Lee, Alexey Dosovitskiy, Dario Bellicoso, Vassilios Tsounis, Vladlen Koltun, and Marco Hutter. Learning agile and dynamic motor skills for legged robots. , 4(26):eaau5872, 2019.
 
-Donghyeon Kim, Glen Berseth, Mathew Schwartz, and Jaeheung Park. Torque-based deep reinforcement learning for task-and-robot agnostic learning on bipedal robots using sim-to-real transfer. , 8(10):6251–6258, 2023.
+[9] Donghyeon Kim, Glen Berseth, Mathew Schwartz, and Jaeheung Park. Torque-based deep reinforcement learning for task-and-robot agnostic learning on bipedal robots using sim-to-real transfer. , 8(10):6251–6258, 2023.
 
-Ashish Kumar, Zipeng Fu, Deepak Pathak, and Jitendra Malik. : Rapid motor adaptation for legged robots. In *Robotics: Science and Systems XVII*, 2021.
+[10] Ashish Kumar, Zipeng Fu, Deepak Pathak, and Jitendra Malik. : Rapid motor adaptation for legged robots. In *Robotics: Science and Systems XVII*, 2021.
 
-Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun, and Marco Hutter. Learning quadrupedal locomotion over challenging terrain. , 5(47):eabc5986, 2020.
+[11] Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun, and Marco Hutter. Learning quadrupedal locomotion over challenging terrain. , 5(47):eabc5986, 2020.
 
-Victor Lutz, Ludovic de Matteis, Virgile Batto, and Nicolas Mansard. Control of humanoid robots with parallel mechanisms using differential actuation models, 2025.
+[12] Victor Lutz, Ludovic de Matteis, Virgile Batto, and Nicolas Mansard. Control of humanoid robots with parallel mechanisms using differential actuation models, 2025.
 
-Takahiro Miki, Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun, and Marco Hutter. Learning robust perceptive locomotion for quadrupedal robots in the wild. , 7(62):eabk2822, 2022.
+[13] Takahiro Miki, Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun, and Marco Hutter. Learning robust perceptive locomotion for quadrupedal robots in the wild. , 7(62):eabk2822, 2022.
 
-Xue Bin Peng, Pieter Abbeel, Sergey Levine, and Michiel van de Panne. : Example-guided deep reinforcement learning of physics-based character skills. , 37(4):143:1–143:14, 2018.
+[14] Xue Bin Peng, Pieter Abbeel, Sergey Levine, and Michiel van de Panne. : Example-guided deep reinforcement learning of physics-based character skills. , 37(4):143:1–143:14, 2018.
 
-Ilija Radosavovic, Tete Xiao, Bike Zhang, Trevor Darrell, Jitendra Malik, and Koushil Sreenath. Real-world humanoid locomotion with reinforcement learning. , 9(89):eadi9579, 2024.
+[15] Ilija Radosavovic, Tete Xiao, Bike Zhang, Trevor Darrell, Jitendra Malik, and Koushil Sreenath. Real-world humanoid locomotion with reinforcement learning. , 9(89):eadi9579, 2024.
 
-Nikita Rudin, David Hoeller, Philipp Reist, and Marco Hutter. Learning to walk in minutes using massively parallel deep reinforcement learning. In *Proceedings of the 5th Conference on Robot Learning*, volume 164 of *Proceedings of Machine Learning Research*, pages 91–100. PMLR, 2022.
+[16] Nikita Rudin, David Hoeller, Philipp Reist, and Marco Hutter. Learning to walk in minutes using massively parallel deep reinforcement learning. In *Proceedings of the 5th Conference on Robot Learning*, volume 164 of *Proceedings of Machine Learning Research*, pages 91–100. PMLR, 2022.
 
-John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy optimization algorithms, 2017.
+[17] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy optimization algorithms, 2017.
 
-Jonah Siekmann, Kevin Green, John Warila, Alan Fern, and Jonathan Hurst. Blind bipedal stair traversal via sim-to-real reinforcement learning. In *Robotics: Science and Systems XVII*, 2021.
+[18] Jonah Siekmann, Kevin Green, John Warila, Alan Fern, and Jonathan Hurst. Blind bipedal stair traversal via sim-to-real reinforcement learning. In *Robotics: Science and Systems XVII*, 2021.
 
-Sait Sovukluk, Johannes Englsberger, and Christian Ott. Whole body control formulation for humanoid robots with closed/parallel kinematic chains: Kangaroo case study. In *2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pages 10390–10396. IEEE, 2023.
+[19] Sait Sovukluk, Johannes Englsberger, and Christian Ott. Whole body control formulation for humanoid robots with closed/parallel kinematic chains: Kangaroo case study. In *2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pages 10390–10396. IEEE, 2023.
 
-Jie Tan, Tingnan Zhang, Erwin Coumans, Atil Iscen, Yunfei Bai, Danijar Hafner, Steven Bohez, and Vincent Vanhoucke. Sim-to-real: Learning agile locomotion for quadruped robots. In *Robotics: Science and Systems XIV*, 2018.
+[20] Jie Tan, Tingnan Zhang, Erwin Coumans, Atil Iscen, Yunfei Bai, Danijar Hafner, Steven Bohez, and Vincent Vanhoucke. Sim-to-real: Learning agile locomotion for quadruped robots. In *Robotics: Science and Systems XIV*, 2018.
 
-Emanuel Todorov, Tom Erez, and Yuval Tassa. Mujoco: A physics engine for model-based control. In *2012 IEEE/RSJ international conference on intelligent robots and systems*, pages 5026–5033. IEEE, 2012.
+[21] Emanuel Todorov, Tom Erez, and Yuval Tassa. Mujoco: A physics engine for model-based control. In *2012 IEEE/RSJ international conference on intelligent robots and systems*, pages 5026–5033. IEEE, 2012.
 
-Brandon Trabucco, Mariano Phielipp, and Glen Berseth. : Learning transferable polices by inferring agent morphology. In *Proceedings of the 39th International Conference on Machine Learning*, volume 162 of *Proceedings of Machine Learning Research*, pages 21677–21691. PMLR, 2022.
+[22] Brandon Trabucco, Mariano Phielipp, and Glen Berseth. : Learning transferable polices by inferring agent morphology. In *Proceedings of the 39th International Conference on Machine Learning*, volume 162 of *Proceedings of Machine Learning Research*, pages 21677–21691. PMLR, 2022.
 
-Unitree Robotics. : Reinforcement learning environments for unitree robots. GitHub repository, accessed July 23, 2026.
+[23] Unitree Robotics. : Reinforcement learning environments for unitree robots. GitHub repository, accessed July 23, 2026.
 
-Tingwu Wang, Renjie Liao, Jimmy Ba, and Sanja Fidler. : Learning structured policy with graph neural networks. In *International Conference on Learning Representations*, 2018.
+[24] Tingwu Wang, Renjie Liao, Jimmy Ba, and Sanja Fidler. : Learning structured policy with graph neural networks. In *International Conference on Learning Representations*, 2018.
 
-Zhaoming Xie, Patrick Clary, Jeremy Dao, Pedro Morais, Jonathan Hurst, and Michiel van de Panne. Learning locomotion skills for Cassie: Iterative design and sim-to-real. In *Proceedings of the Conference on Robot Learning*, volume 100 of *Proceedings of Machine Learning Research*, pages 317–329. PMLR, 2020.
+[25] Zhaoming Xie, Patrick Clary, Jeremy Dao, Pedro Morais, Jonathan Hurst, and Michiel van de Panne. Learning locomotion skills for Cassie: Iterative design and sim-to-real. In *Proceedings of the Conference on Robot Learning*, volume 100 of *Proceedings of Machine Learning Research*, pages 317–329. PMLR, 2020.
 
-Zheng Xiong, Jacob Beck, and Shimon Whiteson. Universal morphology control via contextual modulation. In *Proceedings of the 40th International Conference on Machine Learning*, volume 202 of *Proceedings of Machine Learning Research*, pages 38286–38300. PMLR, 2023.
+[26] Zheng Xiong, Jacob Beck, and Shimon Whiteson. Universal morphology control via contextual modulation. In *Proceedings of the 40th International Conference on Machine Learning*, volume 202 of *Proceedings of Machine Learning Research*, pages 38286–38300. PMLR, 2023.

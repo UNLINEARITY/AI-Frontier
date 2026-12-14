@@ -17,6 +17,15 @@ from textfold_sources import load_document, load_textfold_index, package_path
 from textfold_static import copy_static_assets, write_static_reader
 
 REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
+RIGHTS_EMAIL = 'unlinearity@gmail.com'
+TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
+LICENSE_INFO = {
+    'by/4.0': ('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', True),
+    'by-sa/4.0': ('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', True),
+    'by-nc-sa/4.0': ('CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/', True),
+    'by-nc-nd/4.0': ('CC BY-NC-ND 4.0', 'https://creativecommons.org/licenses/by-nc-nd/4.0/', False),
+    'nonexclusive-distrib/1.0': ('arXiv non-exclusive', 'https://arxiv.org/licenses/nonexclusive-distrib/1.0/', False),
+}
 RENDERER = Path(__file__).resolve().parents[1] / 'site/render-markdown.mjs'
 
 
@@ -63,7 +72,7 @@ def _deduped_releases(meta):
     return releases
 
 
-def reader_header(report, row, meta, home, prefix, chinese):
+def reader_header(report, row, meta, home, prefix, chinese, license_code=''):
     """Title first, then the facts a reader looks for: who published it, what it is, when."""
     t = lambda en, cn: cn if chinese else en
     vendor = report.get('vendor') or report['id'].split(':', 1)[0]
@@ -114,6 +123,13 @@ def reader_header(report, row, meta, home, prefix, chinese):
     version = (row or {}).get('version', '')
     if version.startswith('arxiv-'):
         facts.append((t('Version', '版本'), escape(version.replace('arxiv-', 'arXiv ')), '', ''))
+    if license_code in LICENSE_INFO:
+        lic_label, lic_url, _ = LICENSE_INFO[license_code]
+        facts.append((
+            t('License', '许可证'),
+            f'<a href="{escape(lic_url)}" target="_blank" rel="noopener">{escape(lic_label)}</a>',
+            '', '',
+        ))
     items = ''.join(
         f'<div{" class=\"" + row_cls + "\"" if row_cls else ""}><dt>{label}</dt><dd{" class=\"" + dd_cls + "\"" if dd_cls else ""}>{value}</dd></div>'
         for label, value, row_cls, dd_cls in facts
@@ -121,6 +137,45 @@ def reader_header(report, row, meta, home, prefix, chinese):
     return (f'<div class="reader-head" id="document-header">'
             f'<h1>{escape(report["title"])}</h1>'
             f'<dl class="reader-facts">{items}</dl></div>')
+
+
+def reader_notice(source_url, license_code, chinese, fulltext=False):
+    """Provenance, licensing, and takedown notice shown at the end of each reading page."""
+    t = lambda en, cn: cn if chinese else en
+    provenance = (
+        t(
+            'Formatted from the official source for web reading; original rights remain with the authors and publisher.',
+            '本页由官方来源转换排版以便在线阅读，原文与图片的版权归原作者及发布方所有。',
+        )
+        if fulltext else
+        t(
+            'Original passage and figures from the official source; original rights remain with the authors and publisher.',
+            '本页仅展示来自官方来源的原文段落与核心原图，版权归原作者及发布方所有。',
+        )
+    )
+    parts = [escape(provenance)]
+    if license_code in LICENSE_INFO:
+        lic_label, lic_url, cc_adapt = LICENSE_INFO[license_code]
+        lic_link = f'<a href="{escape(lic_url)}" target="_blank" rel="noopener">{escape(lic_label)}</a>'
+        if cc_adapt:
+            parts.append(
+                f'{t("Source license:", "来源许可：")} {lic_link} '
+                f'{t("(formatted for web display; original license applies, not relicensed).", "（仅做网页排版转换，适用原许可，本仓库不另行授权）。")}'
+            )
+        else:
+            parts.append(
+                f'{t("Source license:", "来源许可：")} {lic_link} '
+                f'{t("(retained under its original terms, not relicensed).", "（按原条款保留，本仓库不另行授权）。")}'
+            )
+    if source_url:
+        parts.append(f'<a href="{escape(source_url)}" target="_blank" rel="noopener">{escape(t("Official source", "官方来源"))} ↗</a>')
+    contact = (
+        f'{t("Rights or takedown:", "版权或下架联系：")} '
+        f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
+        f'<a href="{escape(TAKEDOWN_URL)}" target="_blank" rel="noopener">GitHub Issue</a>'
+    )
+    parts.append(contact)
+    return f'<aside class="reader-notice" aria-label="{escape(t("Rights and source notice", "来源与版权说明"))}"><p>{" ".join(parts)}</p></aside>'
 
 
 def reader_navigation(nav, prefix, chinese):
@@ -202,7 +257,7 @@ def reader_toolbar(nav, report, source_url, prefix, home, chinese, fulltext=Fals
             f'<div class="reader-tools reader-tools--end">{end}</div></div></nav>')
 
 
-def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None):
+def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None, report_licenses=None):
     template = (root / 'site/reader.html').read_text()
     by_pdf = {r['local_path']: r for r in catalog}
     fulltexts = load_textfold_index(root, catalog)
@@ -273,6 +328,7 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
     for report, body in zip(reports, bodies, strict=True):
         vendor, slug = report['id'].split(':', 1)
         meta = (reader_meta or {}).get(report['id']) or (reader_meta or {}).get(slug, {})
+        license_code = (report_licenses or {}).get(report['id']) or (report_licenses or {}).get(report.get('source_pdf'), '')
         for chinese in (False, True):
             t = lambda en, cn: cn if chinese else en
             path = Path(('cn/' if chinese else '') + reader_path(report))
@@ -308,13 +364,15 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                 'switch_compact': t('EN → 中', '中 → EN'),
                 'title': escape(report['title']), 'description': escape(report['title']),
                 'reader_head': reader_header(report,
-                                             by_pdf.get(report.get('source_pdf')), meta, home, prefix, chinese),
+                                             by_pdf.get(report.get('source_pdf')), meta, home, prefix, chinese, license_code),
                 # The summary keeps its own passage; its title and source line now live in the header.
                 'reader_body': '' if fulltext else
                     f'<article class="markdown-body" id="summary">{SOURCE_LINE.sub("", body.replace("{{asset_prefix}}", prefix), count=1)}</article>',
                 'vendor': vendor,
                 'reader_class': ' reader--fulltext' if fulltext else '',
                 'reader_contents': contents, 'fulltext_section': fulltext_section,
+                'reader_notice': reader_notice((fulltext or report).get('source_url') or report.get('source_url'),
+                                               license_code, chinese, bool(fulltext)),
                 'reader_nav': reader_navigation(reader_nav.get(report['id']) if reader_nav else None, prefix, chinese),
                 'reader_toolbar': reader_toolbar(reader_nav.get(report['id']) if reader_nav else None, report,
                                                  (fulltext or report).get('source_url') or report.get('source_url'), prefix, home, chinese,

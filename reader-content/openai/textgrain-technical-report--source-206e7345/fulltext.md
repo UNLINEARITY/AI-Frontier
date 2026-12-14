@@ -385,7 +385,7 @@ We describe representative watermarks through the OT formulation in (6). Their c
 #### Gumbel-max.
 
 The Gumbel-max watermark selects a token by adding keyed Gumbel noise to its log NTP probability and taking the largest value \[1\]. Let the keyed pseudorandomness $\Xi=\boldsymbol Z=(Z_w)_{w\in\mathcal V}$ consist of $|\mathcal V|$ independent standard Gumbel variables, whose distribution function is $F_G(z)=\exp\{-\exp(-z)\}$. The token selection rule is $$\begin{equation}
-    
+
     W_{\mathrm{next}}=\mathcal S_{\mathrm{Gum}}(\boldsymbol P,\boldsymbol Z)
     =\operatorname*{arg\,max}_{w\in\mathcal V}\{\log P_w+Z_w\}.
 \end{equation}$$ Taking expectation over $\boldsymbol Z$ recovers the NTP distribution $\boldsymbol P$ \[57\]. At a fixed prefix, fixing $\boldsymbol Z$ determines the next token $W_{\mathrm{next}}$, leaving zero conditional sampling entropy. Its average is therefore also zero: $H_\pi(W_{\mathrm{next}}\mid\boldsymbol Z)=0$. Detection reconstructs the observed token’s Gumbel value $Z_{W_{\mathrm{next}}}$ and sums $-\log\{1-F_G(Z_{W_{\mathrm{next}}})\}$ across different positions. Large sums provide evidence of watermarking \[1, 23\].
@@ -818,7 +818,7 @@ In each round, verification uses fresh independent uniforms $U_{1:K}\sim\operato
 This assumption excludes reusing keyed randomness at repeated contexts.
 
 Under Theorem 5, for every $n\geq1$, repeated application of Algorithm 3 preserves the watermarked target sequence distribution: $$\begin{equation}
-    
+
     \mathbb{P}_{\rm SD}(W_{1:n}=w_{1:n}\mid\Xi_{1:n}^{\rm d}=\xi_{1:n}^{\rm d},\Xi_{1:n}^{\rm t}=\xi_{1:n}^{\rm t})
     =\prod_{t=1}^n Q_t^{\rm t}(w_t\mid w_{<t},\xi_t^{\rm t}).
 \end{equation}$$ Here SD denotes speculative sampling, and $w_{<t}$ denotes the tokens generated before $w_t$.
@@ -1216,205 +1216,203 @@ Under $H_1$, write $\varepsilon_t=Y_t-\mathbb E_1(Y_t\mid\mathcal F_{t-1})$ and 
 *Proof of Theorem 3.* By Theorem 7, dividing the probability of $w_{1:t}=(w_{<t},w)$ by that of $w_{<t}$ gives $$\mathbb{P}_{\rm SD}(W_t=w\mid W_{<t}=w_{<t},\Xi_{1:t}^{\rm d}=\xi_{1:t}^{\rm d},\Xi_{1:t}^{\rm t}=\xi_{1:t}^{\rm t})
 =Q_t^{\rm t}(w\mid w_{<t},\xi_t^{\rm t}).$$ The two conditional distributions therefore have the same entropy. This holds for every choice of $\xi_{1:t}^{\rm d}$, since the right-hand side does not depend on the draft pseudorandom values. Taking expectations over the pseudorandomness conditional on $W_{<t}=w_{<t}$ also gives the same average retained entropy. Independence across positions ensures that conditioning on $W_{<t}=w_{<t}$ does not change the distribution of $\Xi_t^{\rm t}$. ◻
 
-98
+## References
 
-urlstyle
+[1] Scott Aaronson. Watermarking of large language models. <https://simons.berkeley.edu/talks/scott-aaronson-ut-austin-openai-2023-08-17>, August 2023.
 
-Scott Aaronson. Watermarking of large language models. <https://simons.berkeley.edu/talks/scott-aaronson-ut-austin-openai-2023-08-17>, August 2023.
+[2] Jason Altschuler, Jonathan Weed, and Philippe Rigollet. Near-linear time approximation algorithms for optimal transport via sinkhorn iteration. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
 
-Jason Altschuler, Jonathan Weed, and Philippe Rigollet. Near-linear time approximation algorithms for optimal transport via sinkhorn iteration. In *Advances in Neural Information Processing Systems*, volume 30, 2017.
+[3] Jose H. Blanchet, T. Tony Cai, Xiang Li, Hao Liu, Qi Long, and Weijie J. Su. Optimal watermark localization in mixed-source large language model texts. *arXiv preprint arXiv:2608.14906*, 2026.
 
-Jose H. Blanchet, T. Tony Cai, Xiang Li, Hao Liu, Qi Long, and Weijie J. Su. Optimal watermark localization in mixed-source large language model texts. *arXiv preprint arXiv:2608.14906*, 2026.
+[4] Soham Bonnerjee, Subhrajyoty Roy, and Sayar Karmakar. Fast segmentation of watermarked texts from large language models through an epidemic change-point framework. *arXiv preprint arXiv:2509.21160*, 2025. URL <https://arxiv.org/abs/2509.21160>.
 
-Soham Bonnerjee, Subhrajyoty Roy, and Sayar Karmakar. Fast segmentation of watermarked texts from large language models through an epidemic change-point framework. *arXiv preprint arXiv:2509.21160*, 2025. URL <https://arxiv.org/abs/2509.21160>.
+[5] T Tony Cai, Xiang Li, Qi Long, Weijie J Su, and Garrett G Wen. Optimal detection for language watermarks with pseudorandom collision. *arXiv preprint arXiv:2510.22007*, 2025.
 
-T Tony Cai, Xiang Li, Qi Long, Weijie J Su, and Garrett G Wen. Optimal detection for language watermarks with pseudorandom collision. *arXiv preprint arXiv:2510.22007*, 2025.
+[6] Zhongze Cai, Shang Liu, Hanzhao Wang, Huaiyang Zhong, and Xiaocheng Li. Towards better statistical understanding of watermarking LLMs. *Journal of the American Statistical Association*, 121 (553): 247–258, 2026. .
 
-Zhongze Cai, Shang Liu, Hanzhao Wang, Huaiyang Zhong, and Xiaocheng Li. Towards better statistical understanding of watermarking LLMs. *Journal of the American Statistical Association*, 121 (553): 247–258, 2026. .
+[7] Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau, Laurent Sifre, and John Jumper. Accelerating large language model decoding with speculative sampling. *arXiv preprint arXiv:2302.01318*, 2023. .
 
-Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau, Laurent Sifre, and John Jumper. Accelerating large language model decoding with speculative sampling. *arXiv preprint arXiv:2302.01318*, 2023. .
+[8] Ruibo Chen, Yihan Wu, Junfeng Guo, and Heng Huang. Improved unbiased watermark for large language models. In *Annual Meeting of the Association for Computational Linguistics*, pages 20587–20601, Vienna, Austria, July 2025. Association for Computational Linguistics. . URL <https://aclanthology.org/2025.acl-long.1005/>.
 
-Ruibo Chen, Yihan Wu, Junfeng Guo, and Heng Huang. Improved unbiased watermark for large language models. In *Annual Meeting of the Association for Computational Linguistics*, pages 20587–20601, Vienna, Austria, July 2025. Association for Computational Linguistics. . URL <https://aclanthology.org/2025.acl-long.1005/>.
+[9] Xuyang Chen, Xiang Li, Yangxinyu Xie, and Qi Long. Selective disclosure watermarking for large language models. In *International Conference on Machine Learning*, 2026.
 
-Xuyang Chen, Xiang Li, Yangxinyu Xie, and Qi Long. Selective disclosure watermarking for large language models. In *International Conference on Machine Learning*, 2026.
+[10] Miranda Christ and Sam Gunn. Pseudorandom error-correcting codes. In *Annual International Cryptology Conference*, pages 325–347. Springer, 2024.
 
-Miranda Christ and Sam Gunn. Pseudorandom error-correcting codes. In *Annual International Cryptology Conference*, pages 325–347. Springer, 2024.
+[11] Miranda Christ, Sam Gunn, and Or Zamir. Undetectable watermarks for language models. In *Conference on Learning Theory*, pages 1125–1139. PMLR, 2024.
 
-Miranda Christ, Sam Gunn, and Or Zamir. Undetectable watermarks for language models. In *Conference on Learning Theory*, pages 1125–1139. PMLR, 2024.
+[12] Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. . *arXiv preprint arXiv:2110.14168*, 2021. URL <https://arxiv.org/abs/2110.14168>.
 
-Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. . *arXiv preprint arXiv:2110.14168*, 2021. URL <https://arxiv.org/abs/2110.14168>.
+[13] Roberto Cominetti and Jaime San Martín. Asymptotic analysis of the exponential penalty trajectory in linear programming. *Mathematical Programming*, 67: 169–187, 1994. .
 
-Roberto Cominetti and Jaime San Martín. Asymptotic analysis of the exponential penalty trajectory in linear programming. *Mathematical Programming*, 67: 169–187, 1994. .
+[14] Thomas M. Cover and Joy A. Thomas. *Elements of Information Theory*. Wiley, Hoboken, NJ, 2nd edition, 2006.
 
-Thomas M. Cover and Joy A. Thomas. *Elements of Information Theory*. Wiley, Hoboken, NJ, 2nd edition, 2006.
+[15] Marco Cuturi. Sinkhorn distances: Lightspeed computation of optimal transport. In *Advances in Neural Information Processing Systems*, volume 26. Curran Associates, Inc., 2013.
 
-Marco Cuturi. Sinkhorn distances: Lightspeed computation of optimal transport. In *Advances in Neural Information Processing Systems*, volume 26. Curran Associates, Inc., 2013.
+[16] Datacurve. : Measuring frontier coding agents on original, long-horizon engineering tasks. Benchmark, version 1.1, 2026. URL <https://deepswe.datacurve.ai/>.
 
-Datacurve. : Measuring frontier coding agents on original, long-horizon engineering tasks. Benchmark, version 1.1, 2026. URL <https://deepswe.datacurve.ai/>.
+[17] Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, et al. Scalable watermarking for identifying large language model outputs. *Nature*, 634 (8035): 818–823, 2024. .
 
-Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, et al. Scalable watermarking for identifying large language model outputs. *Nature*, 634 (8035): 818–823, 2024. .
+[18] Arnaud Dessein, Nicolas Papadakis, and Jean-Luc Rouas. Regularized optimal transport and the rot mover’s distance. *Journal of Machine Learning Research*, 19 (15): 1–53, 2018.
 
-Arnaud Dessein, Nicolas Papadakis, and Jean-Luc Rouas. Regularized optimal transport and the rot mover’s distance. *Journal of Machine Learning Research*, 19 (15): 1–53, 2018.
+[19] Simone Di Marino and Augusto Gerolin. Optimal transport losses and Sinkhorn algorithm with general convex regularization. *arXiv preprint arXiv:2007.00976*, 2020.
 
-Simone Di Marino and Augusto Gerolin. Optimal transport losses and Sinkhorn algorithm with general convex regularization. *arXiv preprint arXiv:2007.00976*, 2020.
+[20] Stephan Eckstein and Marcel Nutz. Convergence rates for regularized optimal transport via quantization. *Mathematics of Operations Research*, 49 (2): 1223–1240, 2024. .
 
-Stephan Eckstein and Marcel Nutz. Convergence rates for regularized optimal transport via quantization. *Mathematics of Operations Research*, 49 (2): 1223–1240, 2024. .
+[21] European Commission. Guidelines on transparency obligations for providers and deployers of AI systems, July 2026. URL <https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems>. Published 20 July 2026. Guidance on Article 50 of the AI Act.
 
-European Commission. Guidelines on transparency obligations for providers and deployers of AI systems, July 2026. URL <https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems>. Published 20 July 2026. Guidance on Article 50 of the AI Act.
+[22] Angela Fan, Yacine Jernite, Ethan Perez, David Grangier, Jason Weston, and Michael Auli. . *arXiv preprint arXiv:1907.09190*, 2019. URL <https://arxiv.org/abs/1907.09190>.
 
-Angela Fan, Yacine Jernite, Ethan Perez, David Grangier, Jason Weston, and Michael Auli. . *arXiv preprint arXiv:1907.09190*, 2019. URL <https://arxiv.org/abs/1907.09190>.
+[23] Pierre Fernandez, Antoine Chaffin, Karim Tit, Vivien Chappelier, and Teddy Furon. Three bricks to consolidate watermarks for large language models. In *IEEE International Workshop on Information Forensics and Security*, pages 91–99. IEEE, 2023.
 
-Pierre Fernandez, Antoine Chaffin, Karim Tit, Vivien Chappelier, and Teddy Furon. Three bricks to consolidate watermarks for large language models. In *IEEE International Workshop on Information Forensics and Security*, pages 91–99. IEEE, 2023.
+[24] Jiayi Fu, Xuandong Zhao, Ruihan Yang, Yuansen Zhang, Jiangjie Chen, and Yanghua Xiao. umbelSoft: Diversified language model watermarking via the GumbelMax-trick. In *Annual Meeting of the Association for Computational Linguistics*, pages 5791–5808, Bangkok, Thailand, August 2024. Association for Computational Linguistics. .
 
-Jiayi Fu, Xuandong Zhao, Ruihan Yang, Yuansen Zhang, Jiangjie Chen, and Yanghua Xiao. umbelSoft: Diversified language model watermarking via the GumbelMax-trick. In *Annual Meeting of the Association for Computational Linguistics*, pages 5791–5808, Bangkok, Thailand, August 2024. Association for Computational Linguistics. .
+[25] Atefeh Gilani, Sajani Vithana, Carol Xuan Long, Oliver Kosut, Lalitha Sankar, and Flavio P. Calmon. : Distortion-free multi-byte LLM watermark via optimal transport. *arXiv preprint arXiv:2602.07235*, 2026. URL <https://arxiv.org/abs/2602.07235>.
 
-Atefeh Gilani, Sajani Vithana, Carol Xuan Long, Oliver Kosut, Lalitha Sankar, and Flavio P. Calmon. : Distortion-free multi-byte LLM watermark via optimal transport. *arXiv preprint arXiv:2602.07235*, 2026. URL <https://arxiv.org/abs/2602.07235>.
+[26] Thibaud Gloaguen, Robin Staab, Nikola Jovanović, and Martin Vechev. A unified framework for LLM watermarks. *arXiv preprint arXiv:2602.06754*, 2026. URL <https://arxiv.org/abs/2602.06754>.
 
-Thibaud Gloaguen, Robin Staab, Nikola Jovanović, and Martin Vechev. A unified framework for LLM watermarks. *arXiv preprint arXiv:2602.06754*, 2026. URL <https://arxiv.org/abs/2602.06754>.
+[27] Peter Hall and Christopher C. Heyde. *Martingale Limit Theory and Its Application*. Academic Press, New York, 1980.
 
-Peter Hall and Christopher C. Heyde. *Martingale Limit Theory and Its Application*. Academic Press, New York, 1980.
+[28] Haiyun He, Yepeng Liu, Ziqiao Wang, Yongyi Mao, and Yuheng Bu. Theoretically grounded framework for LLM watermarking: A distribution-adaptive approach. In *Advances in Neural Information Processing Systems*, volume 38, pages 114528–114564, 2025.
 
-Haiyun He, Yepeng Liu, Ziqiao Wang, Yongyi Mao, and Yuheng Bu. Theoretically grounded framework for LLM watermarking: A distribution-adaptive approach. In *Advances in Neural Information Processing Systems*, volume 38, pages 114528–114564, 2025.
+[29] Weiqing He, Xiang Li, Tianqi Shang, Li Shen, Weijie J. Su, and Qi Long. On the empirical power of goodness-of-fit tests in watermark detection. In *Advances in Neural Information Processing Systems*, volume 38, 2025.
 
-Weiqing He, Xiang Li, Tianqi Shang, Li Shen, Weijie J. Su, and Qi Long. On the empirical power of goodness-of-fit tests in watermark detection. In *Advances in Neural Information Processing Systems*, volume 38, 2025.
+[30] Weiqing He, Xiang Li, Li Shen, Weijie Su, and Qi Long. Improving the trade-off between watermark strength and speculative sampling efficiency for language models. In *International Conference on Learning Representations*, 2026.
 
-Weiqing He, Xiang Li, Li Shen, Weijie Su, and Qi Long. Improving the trade-off between watermark strength and speculative sampling efficiency for language models. In *International Conference on Learning Representations*, 2026.
+[31] Rebecca Soskin Hicks, Mikhail Trofimov, Dominick Lim, Rahul K. Arora, Foivos Tsimpourlas, Preston Bowman, Michael Sharman, Chi Tong, Kavin Karthik, Arnav Dugar, Akshay Jagadeesh, Khaled Saab, Johannes Heidecke, Ashley Alexander, Nate Gross, and Karan Singhal. : Evaluating large language models on real clinician chats. Technical report, OpenAI, 2026. URL <https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf>.
 
-Rebecca Soskin Hicks, Mikhail Trofimov, Dominick Lim, Rahul K. Arora, Foivos Tsimpourlas, Preston Bowman, Michael Sharman, Chi Tong, Kavin Karthik, Arnav Dugar, Akshay Jagadeesh, Khaled Saab, Johannes Heidecke, Ashley Alexander, Nate Gross, and Karan Singhal. : Evaluating large language models on real clinician chats. Technical report, OpenAI, 2026. URL <https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf>.
+[32] Ari Holtzman, Jan Buys, Li Du, Maxwell Forbes, and Yejin Choi. The curious case of neural text degeneration. In *International Conference on Learning Representations*, 2020.
 
-Ari Holtzman, Jan Buys, Li Du, Maxwell Forbes, and Yejin Choi. The curious case of neural text degeneration. In *International Conference on Learning Representations*, 2020.
+[33] Abe Hou, Jingyu Zhang, Tianxing He, Yichen Wang, Yung-Sung Chuang, Hongwei Wang, Lingfeng Shen, Benjamin Van Durme, Daniel Khashabi, and Yulia Tsvetkov. : A semantic watermark with paraphrastic robustness for text generation. In *Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, volume 1, pages 4067–4082, 2024.
 
-Abe Hou, Jingyu Zhang, Tianxing He, Yichen Wang, Yung-Sung Chuang, Hongwei Wang, Lingfeng Shen, Benjamin Van Durme, Daniel Khashabi, and Yulia Tsvetkov. : A semantic watermark with paraphrastic robustness for text generation. In *Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, volume 1, pages 4067–4082, 2024.
+[34] Zhengmian Hu and Heng Huang. Accelerated speculative sampling based on tree Monte Carlo. In *International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 19216–19251. PMLR, 2024. URL <https://proceedings.mlr.press/v235/hu24f.html>.
 
-Zhengmian Hu and Heng Huang. Accelerated speculative sampling based on tree Monte Carlo. In *International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 19216–19251. PMLR, 2024. URL <https://proceedings.mlr.press/v235/hu24f.html>.
+[35] Zhengmian Hu and Heng Huang. Inevitable trade-off between watermark strength and speculative sampling efficiency for language models. In *Advances in Neural Information Processing Systems*, 2024.
 
-Zhengmian Hu and Heng Huang. Inevitable trade-off between watermark strength and speculative sampling efficiency for language models. In *Advances in Neural Information Processing Systems*, 2024.
+[36] Zhengmian Hu, Lichang Chen, Xidong Wu, Yihan Wu, Hongyang Zhang, and Heng Huang. Unbiased watermark for large language models. In *International Conference on Learning Representations*, volume 2024, pages 45408–45436, 2024. URL <https://openreview.net/forum?id=uWVC5FVidc>.
 
-Zhengmian Hu, Lichang Chen, Xidong Wu, Yihan Wu, Hongyang Zhang, and Heng Huang. Unbiased watermark for large language models. In *International Conference on Learning Representations*, volume 2024, pages 45408–45436, 2024. URL <https://openreview.net/forum?id=uWVC5FVidc>.
+[37] Baihe Huang, Banghua Zhu, Hanlin Zhu, Jason Lee, Jiantao Jiao, and Michael Jordan. Towards optimal statistical watermarking. In *Socially Responsible Language Modelling Research*, 2023. URL <https://openreview.net/forum?id=Fc2FaS9mYJ>.
 
-Baihe Huang, Banghua Zhu, Hanlin Zhu, Jason Lee, Jiantao Jiao, and Michael Jordan. Towards optimal statistical watermarking. In *Socially Responsible Language Modelling Research*, 2023. URL <https://openreview.net/forum?id=Fc2FaS9mYJ>.
+[38] Baihe Huang, Eric Xu, Kannan Ramchandran, Jiantao Jiao, and Michael I Jordan. Towards anytime-valid statistical watermarking. *arXiv preprint arXiv:2602.17608*, 2026.
 
-Baihe Huang, Eric Xu, Kannan Ramchandran, Jiantao Jiao, and Michael I Jordan. Towards anytime-valid statistical watermarking. *arXiv preprint arXiv:2602.17608*, 2026.
+[39] Jiahao Huo, Shuliang Liu, Bin Wang, Junyan Zhang, Yibo Yan, Aiwei Liu, Xuming Hu, and Mingxun Zhou. : Towards robust and distortion-free semantic-level watermarking with channel constraints. In *International Conference on Learning Representations*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/2d8911db9ecedf866015091b28946e15-Abstract-Conference.html>.
 
-Jiahao Huo, Shuliang Liu, Bin Wang, Junyan Zhang, Yibo Yan, Aiwei Liu, Xuming Hu, and Mingxun Zhou. : Towards robust and distortion-free semantic-level watermarking with channel constraints. In *International Conference on Learning Representations*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/2d8911db9ecedf866015091b28946e15-Abstract-Conference.html>.
+[40] Mingjia Huo, Sai Ashish Somayajula, Youwei Liang, Ruisi Zhang, Farinaz Koushanfar, and Pengtao Xie. Token-specific watermarking with enhanced detectability and semantic coherence for large language models. In *International Conference on Machine Learning*, 2024.
 
-Mingjia Huo, Sai Ashish Somayajula, Youwei Liang, Ruisi Zhang, Farinaz Koushanfar, and Pengtao Xie. Token-specific watermarking with enhanced detectability and semantic coherence for large language models. In *International Conference on Machine Learning*, 2024.
+[41] Wenlong Ji, Weizhe Yuan, Emily Getzen, Kyunghyun Cho, Michael I. Jordan, Song Mei, Jason Weston, Weijie J. Su, Jing Xu, and Linjun Zhang. An overview of large language models for statisticians. *The American Statistician*, 2026. . URL <https://doi.org/10.1080/00031305.2026.2657480>.
 
-Wenlong Ji, Weizhe Yuan, Emily Getzen, Kyunghyun Cho, Michael I. Jordan, Song Mei, Jason Weston, Weijie J. Su, Jing Xu, and Linjun Zhang. An overview of large language models for statisticians. *The American Statistician*, 2026. . URL <https://doi.org/10.1080/00031305.2026.2657480>.
+[42] John Kirchenbauer, Jonas Geiping, Yuxin Wen, Jonathan Katz, Ian Miers, and Tom Goldstein. A watermark for large language models. In *International Conference on Machine Learning*, volume 202, pages 17061–17084, 2023.
 
-John Kirchenbauer, Jonas Geiping, Yuxin Wen, Jonathan Katz, Ian Miers, and Tom Goldstein. A watermark for large language models. In *International Conference on Machine Learning*, volume 202, pages 17061–17084, 2023.
+[43] John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, and Tom Goldstein. On the reliability of watermarks for large language models. In *International Conference on Learning Representations*, 2024.
 
-John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, and Tom Goldstein. On the reliability of watermarks for large language models. In *International Conference on Learning Representations*, 2024.
+[44] Rohith Kuditipudi, John Thickstun, Tatsunori Hashimoto, and Percy Liang. Robust distortion-free watermarks for language models. *Transactions on Machine Learning Research*, 2024. ISSN 2835-8856. URL <https://openreview.net/forum?id=FpaCL1MO2C>.
 
-Rohith Kuditipudi, John Thickstun, Tatsunori Hashimoto, and Percy Liang. Robust distortion-free watermarks for language models. *Transactions on Machine Learning Research*, 2024. ISSN 2835-8856. URL <https://openreview.net/forum?id=FpaCL1MO2C>.
+[45] Solomon Kullback and Richard A. Leibler. On information and sufficiency. *The Annals of Mathematical Statistics*, 22 (1): 79–86, 1951. .
 
-Solomon Kullback and Richard A. Leibler. On information and sufficiency. *The Annals of Mathematical Statistics*, 22 (1): 79–86, 1951. .
+[46] Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In *International Conference on Machine Learning*, volume 202 of *Proceedings of Machine Learning Research*, pages 19274–19286. PMLR, 2023. URL <https://proceedings.mlr.press/v202/leviathan23a.html>.
 
-Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In *International Conference on Machine Learning*, volume 202 of *Proceedings of Machine Learning Research*, pages 19274–19286. PMLR, 2023. URL <https://proceedings.mlr.press/v202/leviathan23a.html>.
+[47] Junlong Li, Wenshuo Zhao, Jian Zhao, Weihao Zeng, Haoze Wu, Xiaochen Wang, Rui Ge, Yuxuan Cao, Yuzhen Huang, Wei Liu, Junteng Liu, Zhaochen Su, Yiyang Guo, Fan Zhou, Lueyang Zhang, Juan Michelini, Xingyao Wang, Xiang Yue, Shuyan Zhou, Graham Neubig, and Junxian He. The tool decathlon: Benchmarking language agents for diverse, realistic, and long-horizon task execution. In *International Conference on Learning Representations*, 2026. URL <https://openreview.net/forum?id=z53s5p0qhf>.
 
-Junlong Li, Wenshuo Zhao, Jian Zhao, Weihao Zeng, Haoze Wu, Xiaochen Wang, Rui Ge, Yuxuan Cao, Yuzhen Huang, Wei Liu, Junteng Liu, Zhaochen Su, Yiyang Guo, Fan Zhou, Lueyang Zhang, Juan Michelini, Xingyao Wang, Xiang Yue, Shuyan Zhou, Graham Neubig, and Junxian He. The tool decathlon: Benchmarking language agents for diverse, realistic, and long-horizon task execution. In *International Conference on Learning Representations*, 2026. URL <https://openreview.net/forum?id=z53s5p0qhf>.
+[48] Xiang Li, Feng Ruan, Huiyuan Wang, Qi Long, and Weijie J Su. A statistical framework of watermarks for large language models: Pivot, detection efficiency and optimal rules. *The Annals of Statistics*, 53 (1): 322–351, 2025. .
 
-Xiang Li, Feng Ruan, Huiyuan Wang, Qi Long, and Weijie J Su. A statistical framework of watermarks for large language models: Pivot, detection efficiency and optimal rules. *The Annals of Statistics*, 53 (1): 322–351, 2025. .
+[49] Xiang Li, Garrett G. Wen, Weiqing He, Jiayuan Wu, Qi Long, and Weijie J. Su. Optimal estimation of watermark proportions in hybrid AI-human texts. *arXiv preprint arXiv:2506.22343*, 2025.
 
-Xiang Li, Garrett G. Wen, Weiqing He, Jiayuan Wu, Qi Long, and Weijie J. Su. Optimal estimation of watermark proportions in hybrid AI-human texts. *arXiv preprint arXiv:2506.22343*, 2025.
+[50] Xiang Li, Feng Ruan, Huiyuan Wang, Qi Long, and Weijie J. Su. Robust detection of watermarks for large language models under human edits. *Journal of the Royal Statistical Society Series B: Statistical Methodology*, 88 (2): 491–515, 2026. .
 
-Xiang Li, Feng Ruan, Huiyuan Wang, Qi Long, and Weijie J. Su. Robust detection of watermarks for large language models under human edits. *Journal of the Royal Statistical Society Series B: Statistical Methodology*, 88 (2): 491–515, 2026. .
+[51] Xiaoyu Li, Zheng Gao, Xiaoyan Feng, Jiaojiao Jiang, Yulei Sui, and Jiankun Hu. Watermark forensics for generative models: An information-theoretic perspective. *arXiv preprint arXiv:2607.13003*, 2026. URL <https://arxiv.org/abs/2607.13003>.
 
-Xiaoyu Li, Zheng Gao, Xiaoyan Feng, Jiaojiao Jiang, Yulei Sui, and Jiankun Hu. Watermark forensics for generative models: An information-theoretic perspective. *arXiv preprint arXiv:2607.13003*, 2026. URL <https://arxiv.org/abs/2607.13003>.
+[52] Xingchi Li, Guanxun Li, and Xianyang Zhang. Segmenting watermarked texts from language models. In *Advances in Neural Information Processing Systems*, 2024.
 
-Xingchi Li, Guanxun Li, and Xianyang Zhang. Segmenting watermarked texts from language models. In *Advances in Neural Information Processing Systems*, 2024.
+[53] Jiacheng Liang, Zian Wang, Lauren Hong, Shouling Ji, and Ting Wang. Watermark under fire: A robustness evaluation of LLM watermarking. In *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, 2025. URL <https://arxiv.org/abs/2411.13425>.
 
-Jiacheng Liang, Zian Wang, Lauren Hong, Shouling Ji, and Ting Wang. Watermark under fire: A robustness evaluation of LLM watermarking. In *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, 2025. URL <https://arxiv.org/abs/2411.13425>.
+[54] Aiwei Liu, Leyi Pan, Yijian Lu, Jingjing Li, Xuming Hu, Xi Zhang, Lijie Wen, Irwin King, Hui Xiong, and Philip S. Yu. A survey of text watermarking in the era of large language models. *ACM Computing Surveys*, 57 (2), 2024. .
 
-Aiwei Liu, Leyi Pan, Yijian Lu, Jingjing Li, Xuming Hu, Xi Zhang, Lijie Wen, Irwin King, Hui Xiong, and Philip S. Yu. A survey of text watermarking in the era of large language models. *ACM Computing Surveys*, 57 (2), 2024. .
+[55] Yepeng Liu and Yuheng Bu. Adaptive text watermark for large language models. In *International Conference on Machine Learning*, 2024.
 
-Yepeng Liu and Yuheng Bu. Adaptive text watermark for large language models. In *International Conference on Machine Learning*, 2024.
+[56] Carol Xuan Long, Dor Tsur, Claudio Mayrink Verdun, Hsiang Hsu, Haim Permuter, and Flavio P Calmon. Optimized couplings for watermarking large language models. In *IEEE International Symposium on Information Theory*, pages 1–6. IEEE, 2025. .
 
-Carol Xuan Long, Dor Tsur, Claudio Mayrink Verdun, Hsiang Hsu, Haim Permuter, and Flavio P Calmon. Optimized couplings for watermarking large language models. In *IEEE International Symposium on Information Theory*, pages 1–6. IEEE, 2025. .
+[57] Chris J Maddison, Daniel Tarlow, and Tom Minka. A\* sampling. In *Advances in Neural Information Processing Systems*, volume 27, 2014.
 
-Chris J Maddison, Daniel Tarlow, and Tom Minka. A\* sampling. In *Advances in Neural Information Processing Systems*, volume 27, 2014.
+[58] Gonzalo Mena, David Belanger, Scott Linderman, and Jasper Snoek. Learning latent permutations with Gumbel–Sinkhorn networks. In *International Conference on Learning Representations*, 2018. URL <https://openreview.net/forum?id=Byt3oJ-0W>.
 
-Gonzalo Mena, David Belanger, Scott Linderman, and Jasper Snoek. Learning latent permutations with Gumbel–Sinkhorn networks. In *International Conference on Learning Representations*, 2018. URL <https://openreview.net/forum?id=Byt3oJ-0W>.
+[59] Driss Mentagui. Robust optimization: Stabilization methods and well-posedness in mathematical programming and saddle point problems. *Serdica Mathematical Journal*, 44 (3–4): 243–302, 2018. URL <https://www.math.bas.bg/serdica/2018/2018-243-302.pdf>.
 
-Driss Mentagui. Robust optimization: Stabilization methods and well-posedness in mathematical programming and saddle point problems. *Serdica Mathematical Journal*, 44 (3–4): 243–302, 2018. URL <https://www.math.bas.bg/serdica/2018/2018-243-302.pdf>.
+[60] George A. Miller. : A lexical database for english. *Communications of the ACM*, 38 (11): 39–41, 1995. .
 
-George A. Miller. : A lexical database for english. *Communications of the ACM*, 38 (11): 39–41, 1995. .
+[61] Marcel Nutz. Introduction to entropic optimal transport, 2022. URL <https://www.math.columbia.edu/~mnutz/docs/EOT_lecture_notes.pdf>. Lecture notes, Columbia University. Version of December 5, 2022.
 
-Marcel Nutz. Introduction to entropic optimal transport, 2022. URL <https://www.math.columbia.edu/~mnutz/docs/EOT_lecture_notes.pdf>. Lecture notes, Columbia University. Version of December 5, 2022.
+[62] OpenAI. : Long context multiple needle in a haystack benchmark. Dataset, 2025. URL <https://huggingface.co/datasets/openai/mrcr>.
 
-OpenAI. : Long context multiple needle in a haystack benchmark. Dataset, 2025. URL <https://huggingface.co/datasets/openai/mrcr>.
+[63] OpenAI. , 2025. URL <https://openai.com/index/gpt-oss-model-card/>.
 
-OpenAI. , 2025. URL <https://openai.com/index/gpt-oss-model-card/>.
+[64] OpenAI. system card. Technical report, OpenAI, July 2026. URL <https://deploymentsafety.openai.com/gpt-5-6>.
 
-OpenAI. system card. Technical report, OpenAI, July 2026. URL <https://deploymentsafety.openai.com/gpt-5-6>.
+[65] OpenAI. system card. Technical report, OpenAI, September 2026. URL <https://deploymentsafety.openai.com/gpt-6-astra>.
 
-OpenAI. system card. Technical report, OpenAI, September 2026. URL <https://deploymentsafety.openai.com/gpt-6-astra>.
+[66] Fabio Petroni, Aleksandra Piktus, Angela Fan, Patrick Lewis, Majid Yazdani, Nicola De Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin, Jean Maillard, Vassilis Plachouras, Tim Rocktäschel, and Sebastian Riedel. : a benchmark for knowledge intensive language tasks. In *Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 2523–2544, 2021. . URL <https://aclanthology.org/2021.naacl-main.200/>.
 
-Fabio Petroni, Aleksandra Piktus, Angela Fan, Patrick Lewis, Majid Yazdani, Nicola De Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin, Jean Maillard, Vassilis Plachouras, Tim Rocktäschel, and Sebastian Riedel. : a benchmark for knowledge intensive language tasks. In *Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 2523–2544, 2021. . URL <https://aclanthology.org/2021.naacl-main.200/>.
+[67] Gabriel Peyré and Marco Cuturi. Computational optimal transport: With applications to data science. *Foundations and Trends in Machine Learning*, 11 (5-6): 355–607, 2019. .
 
-Gabriel Peyré and Marco Cuturi. Computational optimal transport: With applications to data science. *Foundations and Trends in Machine Learning*, 11 (5-6): 355–607, 2019. .
+[68] Julien Piet, Chawin Sitawarin, Vivian Fang, Norman Mu, and David A. Wagner. Mark my words: Analyzing and evaluating language model watermarks. In *IEEE Conference on Secure and Trustworthy Machine Learning*, pages 68–91. IEEE, 2025.
 
-Julien Piet, Chawin Sitawarin, Vivian Fang, Norman Mu, and David A. Wagner. Mark my words: Analyzing and evaluating language model watermarks. In *IEEE Conference on Secure and Trustworthy Machine Learning*, pages 68–91. IEEE, 2025.
+[69] Matt Post. A call for clarity in reporting BLEU scores. In *Proceedings of the Third Conference on Machine Translation: Research Papers*, pages 186–191, Belgium, Brussels, October 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/W18-6319/>.
 
-Matt Post. A call for clarity in reporting BLEU scores. In *Proceedings of the Third Conference on Machine Translation: Research Papers*, pages 186–191, Belgium, Brussels, October 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/W18-6319/>.
+[70] Qwen Team. and Qwen3-0.6B model cards. <https://huggingface.co/Qwen/Qwen3-8B>, 2025. Draft model: <https://huggingface.co/Qwen/Qwen3-0.6B>. Accessed 5 November 2026.
 
-Qwen Team. and Qwen3-0.6B model cards. <https://huggingface.co/Qwen/Qwen3-8B>, 2025. Draft model: <https://huggingface.co/Qwen/Qwen3-0.6B>. Accessed 5 November 2026.
+[71] Qwen Team. model card. <https://huggingface.co/Qwen/Qwen3.5-27B>, 2026. Accessed 23 September 2026.
 
-Qwen Team. model card. <https://huggingface.co/Qwen/Qwen3.5-27B>, 2026. Accessed 23 September 2026.
+[72] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. . *arXiv preprint arXiv:2311.12022*, 2023. URL <https://arxiv.org/abs/2311.12022>.
 
-David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. . *arXiv preprint arXiv:2311.12022*, 2023. URL <https://arxiv.org/abs/2311.12022>.
+[73] Tom Sander, Hongyan Chang, Sylvestre-Alvise Rebuffi, Tomáš Souček, Tuan Tran, Valeriu Lacatusu, Alexandre Mourachko, Surya Parimi, Christophe Ropers, Rashel Moritz, Vanessa Stark, Hady Elsahar, and Pierre Fernandez. : A localized LLM watermark for provenance & distillation protection. *arXiv preprint arXiv:2605.12456v2*, 2026. URL <https://arxiv.org/abs/2605.12456v2>.
 
-Tom Sander, Hongyan Chang, Sylvestre-Alvise Rebuffi, Tomáš Souček, Tuan Tran, Valeriu Lacatusu, Alexandre Mourachko, Surya Parimi, Christophe Ropers, Rashel Moritz, Vanessa Stark, Hady Elsahar, and Pierre Fernandez. : A localized LLM watermark for provenance & distillation protection. *arXiv preprint arXiv:2605.12456v2*, 2026. URL <https://arxiv.org/abs/2605.12456v2>.
+[74] Filippo Santambrogio. *Optimal Transport for Applied Mathematicians: Calculus of Variations, PDEs, and Modeling*, volume 87 of *Progress in Nonlinear Differential Equations and Their Applications*. Birkhäuser, Cham, 2015. .
 
-Filippo Santambrogio. *Optimal Transport for Applied Mathematicians: Calculus of Variations, PDEs, and Modeling*, volume 87 of *Progress in Nonlinear Differential Equations and Their Applications*. Birkhäuser, Cham, 2015. .
+[75] Bernhard Schmitzer. Stabilized sparse scaling algorithms for entropy regularized transport problems. *SIAM Journal on Scientific Computing*, 41 (3): A1443–A1481, 2019. .
 
-Bernhard Schmitzer. Stabilized sparse scaling algorithms for entropy regularized transport problems. *SIAM Journal on Scientific Computing*, 41 (3): A1443–A1481, 2019. .
+[76] N. Smirnov. Table for estimating the goodness of fit of empirical distributions. *The Annals of Mathematical Statistics*, 19 (2): 279–281, 1948. .
 
-N. Smirnov. Table for estimating the goodness of fit of empirical distributions. *The Annals of Mathematical Statistics*, 19 (2): 279–281, 1948. .
+[77] Weijie Su, Ruodu Wang, and Zinan Zhao. Online LLM watermark detection via e-processes. *arXiv preprint arXiv:2602.14286*, 2026. URL <https://arxiv.org/abs/2602.14286>.
 
-Weijie Su, Ruodu Wang, and Zinan Zhao. Online LLM watermark detection via e-processes. *arXiv preprint arXiv:2602.14286*, 2026. URL <https://arxiv.org/abs/2602.14286>.
+[78] Ziteng Sun, Uri Mendlovic, Yaniv Leviathan, Asaf Aharoni, Jae Hun Ro, Ahmad Beirami, and Ananda Theertha Suresh. Block verification accelerates speculative decoding. In *International Conference on Learning Representations*, 2025.
 
-Ziteng Sun, Uri Mendlovic, Yaniv Leviathan, Asaf Aharoni, Jae Hun Ro, Ahmad Beirami, and Ananda Theertha Suresh. Block verification accelerates speculative decoding. In *International Conference on Learning Representations*, 2025.
+[79] Bahar Taşkesen, Soroosh Shafieezadeh-Abadeh, and Daniel Kuhn. Semi-discrete optimal transport: hardness, regularization and numerical solution. *Mathematical Programming*, 199: 1033–1106, 2023. .
 
-Bahar Taşkesen, Soroosh Shafieezadeh-Abadeh, and Daniel Kuhn. Semi-discrete optimal transport: hardness, regularization and numerical solution. *Mathematical Programming*, 199: 1033–1106, 2023. .
+[80] Dávid Terjék and Diego González-Sánchez. Optimal transport with $f$-divergence regularization and generalized Sinkhorn algorithm. In Gustau Camps-Valls, Francisco J. R. Ruiz, and Isabel Valera, editors, *International Conference on Artificial Intelligence and Statistics*, volume 151 of *Proceedings of Machine Learning Research*, pages 5135–5165. PMLR, March 2022.
 
-Dávid Terjék and Diego González-Sánchez. Optimal transport with $f$-divergence regularization and generalized Sinkhorn algorithm. In Gustau Camps-Valls, Francisco J. R. Ruiz, and Isabel Valera, editors, *International Conference on Artificial Intelligence and Statistics*, volume 151 of *Proceedings of Machine Learning Research*, pages 5135–5165. PMLR, March 2022.
+[81] Dor Tsur, Carol Long, Claudio Mayrink Verdun, Sajani Vithana, Hsiang Hsu, Richard Chen, Haim Permuter, and Flavio Calmon. : Distortion-free LLM watermarks for low-entropy distributions. In *Advances in Neural Information Processing Systems*, volume 38, pages 118653–118705. Curran Associates, Inc., 2025. .
 
-Dor Tsur, Carol Long, Claudio Mayrink Verdun, Sajani Vithana, Hsiang Hsu, Richard Chen, Haim Permuter, and Flavio Calmon. : Distortion-free LLM watermarks for low-entropy distributions. In *Advances in Neural Information Processing Systems*, volume 38, pages 118653–118705. Curran Associates, Inc., 2025. .
+[82] Aad W Van der Vaart. *Asymptotic Statistics*, volume 3. Cambridge University Press, 1998.
 
-Aad W Van der Vaart. *Asymptotic Statistics*, volume 3. Cambridge University Press, 1998.
+[83] Cédric Villani. *Optimal Transport: Old and New*, volume 338 of *Grundlehren der Mathematischen Wissenschaften*. Springer, Berlin, Heidelberg, 2009. .
 
-Cédric Villani. *Optimal Transport: Old and New*, volume 338 of *Grundlehren der Mathematischen Wissenschaften*. Springer, Berlin, Heidelberg, 2009. .
+[84] Jonathan Weed. An explicit analysis of the entropic penalty in linear programming. In *Proceedings of the 31st Conference on Learning Theory*, volume 75 of *Proceedings of Machine Learning Research*, pages 1841–1855. PMLR, 2018. URL <https://proceedings.mlr.press/v75/weed18a.html>.
 
-Jonathan Weed. An explicit analysis of the entropic penalty in linear programming. In *Proceedings of the 31st Conference on Learning Theory*, volume 75 of *Proceedings of Machine Learning Research*, pages 1841–1855. PMLR, 2018. URL <https://proceedings.mlr.press/v75/weed18a.html>.
+[85] Jason Wei, Zhiqiang Sun, Spencer Papay, Scott McKinney, Jeffrey Han, Isa Fulford, Hyung Won Chung, Alex Tachard Passos, William Fedus, and Amelia Glaese. : A simple yet challenging benchmark for browsing agents. Technical report, OpenAI, 2025. URL <https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf>.
 
-Jason Wei, Zhiqiang Sun, Spencer Papay, Scott McKinney, Jeffrey Han, Isa Fulford, Hyung Won Chung, Alex Tachard Passos, William Fedus, and Amelia Glaese. : A simple yet challenging benchmark for browsing agents. Technical report, OpenAI, 2025. URL <https://cdn.openai.com/pdf/5e10f4ab-d6f7-442e-9508-59515c65e35d/browsecomp.pdf>.
+[86] Edwin B. Wilson. Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22 (158): 209–212, 1927. .
 
-Edwin B. Wilson. Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22 (158): 209–212, 1927. .
+[87] Yihan Wu, Zhengmian Hu, Junfeng Guo, Hongyang Zhang, and Heng Huang. A resilient and accessible distribution-preserving watermark for large language models. In *International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 53443–53470, 2024.
 
-Yihan Wu, Zhengmian Hu, Junfeng Guo, Hongyang Zhang, and Heng Huang. A resilient and accessible distribution-preserving watermark for large language models. In *International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 53443–53470, 2024.
+[88] Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu, Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao Yu. : Benchmarking multimodal agents for open-ended tasks in real computer environments. In *Advances in Neural Information Processing Systems*, volume 37, 2024. URL <https://arxiv.org/abs/2404.07972>.
 
-Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu, Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao Yu. : Benchmarking multimodal agents for open-ended tasks in real computer environments. In *Advances in Neural Information Processing Systems*, volume 37, 2024. URL <https://arxiv.org/abs/2404.07972>.
+[89] Yangxinyu Xie, Xiang Li, Tanwi Mallick, Weijie Su, and Ruixun Zhang. Debiasing watermarks for large language models via maximal coupling. *Journal of the American Statistical Association*, 120 (551): 1424–1436, 2025. .
 
-Yangxinyu Xie, Xiang Li, Tanwi Mallick, Weijie Su, and Ruixun Zhang. Debiasing watermarks for large language models via maximal coupling. *Journal of the American Statistical Association*, 120 (551): 1424–1436, 2025. .
+[90] Jiahao Xu, Rui Hu, Olivera Kotevska, and Zikai Zhang. ark: Reliable multi-bit watermarking for LLM-generated texts. In *Annual Meeting of the Association for Computational Linguistics*, pages 14747–14763, San Diego, California, United States, 2026. Association for Computational Linguistics. . URL <https://aclanthology.org/2026.acl-long.672/>.
 
-Jiahao Xu, Rui Hu, Olivera Kotevska, and Zikai Zhang. ark: Reliable multi-bit watermarking for LLM-generated texts. In *Annual Meeting of the Association for Computational Linguistics*, pages 14747–14763, San Diego, California, United States, 2026. Association for Computational Linguistics. . URL <https://aclanthology.org/2026.acl-long.672/>.
+[91] Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan. : A benchmark for tool-agent-user interaction in real-world domains. *arXiv preprint arXiv:2406.12045*, 2024. URL <https://arxiv.org/abs/2406.12045>.
 
-Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan. : A benchmark for tool-agent-user interaction in real-world domains. *arXiv preprint arXiv:2406.12045*, 2024. URL <https://arxiv.org/abs/2406.12045>.
+[92] KiYoon Yoo, Wonhyuk Ahn, Jiho Jang, and Nojun Kwak. Robust multi-bit natural language watermarking through invariant features. In *Annual Meeting of the Association for Computational Linguistics*, 2023.
 
-KiYoon Yoo, Wonhyuk Ahn, Jiho Jang, and Nojun Kwak. Robust multi-bit natural language watermarking through invariant features. In *Annual Meeting of the Association for Computational Linguistics*, 2023.
+[93] Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, Yu Su, Wenhu Chen, and Graham Neubig. : A more robust multi-discipline multimodal understanding benchmark. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 15134–15186, 2025. . URL <https://aclanthology.org/2025.acl-long.736/>.
 
-Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, Yu Su, Wenhu Chen, and Graham Neubig. : A more robust multi-discipline multimodal understanding benchmark. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 15134–15186, 2025. . URL <https://aclanthology.org/2025.acl-long.736/>.
+[94] Hanlin Zhang, Benjamin L Edelman, Danilo Francati, Daniele Venturi, Giuseppe Ateniese, and Boaz Barak. Watermarks in the sand: Impossibility of strong watermarking for language models. In *International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 58851–58880. PMLR, 2024.
 
-Hanlin Zhang, Benjamin L Edelman, Danilo Francati, Daniele Venturi, Giuseppe Ateniese, and Boaz Barak. Watermarks in the sand: Impossibility of strong watermarking for language models. In *International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 58851–58880. PMLR, 2024.
+[95] Xuandong Zhao, Prabhanjan Vijendra Ananth, Lei Li, and Yu-Xiang Wang. Provable robust watermarking for AI-generated text. In *International Conference on Learning Representations*, 2024.
 
-Xuandong Zhao, Prabhanjan Vijendra Ananth, Lei Li, and Yu-Xiang Wang. Provable robust watermarking for AI-generated text. In *International Conference on Learning Representations*, 2024.
+[96] Xuandong Zhao, Sam Gunn, Miranda Christ, Jaiden Fairoze, Andres Fabrega, Nicholas Carlini, Sanjam Garg, Sanghyun Hong, Milad Nasr, Florian Tramer, Somesh Jha, Lei Li, Yu-Xiang Wang, and Dawn Song. : Watermarking for AI-generated content. In *IEEE Symposium on Security and Privacy*, 2025. URL <https://arxiv.org/abs/2411.18479>.
 
-Xuandong Zhao, Sam Gunn, Miranda Christ, Jaiden Fairoze, Andres Fabrega, Nicholas Carlini, Sanjam Garg, Sanghyun Hong, Milad Nasr, Florian Tramer, Somesh Jha, Lei Li, Yu-Xiang Wang, and Dawn Song. : Watermarking for AI-generated content. In *IEEE Symposium on Security and Privacy*, 2025. URL <https://arxiv.org/abs/2411.18479>.
+[97] Xuandong Zhao, Chenwen Liao, Yu-Xiang Wang, and Lei Li. Efficiently identifying watermarked segments in mixed-source texts. In *Annual Meeting of the Association for Computational Linguistics*, pages 6304–6316, Vienna, Austria, July 2025. Association for Computational Linguistics. .
 
-Xuandong Zhao, Chenwen Liao, Yu-Xiang Wang, and Lei Li. Efficiently identifying watermarked segments in mixed-source texts. In *Annual Meeting of the Association for Computational Linguistics*, pages 6304–6316, Vienna, Austria, July 2025. Association for Computational Linguistics. .
-
-Yaoming Zhu, Sidi Lu, Lei Zheng, Jiaxian Guo, Weinan Zhang, Jun Wang, and Yong Yu. Texygen: A benchmarking platform for text generation models. In *International ACM SIGIR Conference on Research and Development in Information Retrieval*, pages 1097–1100. ACM, 2018. .
+[98] Yaoming Zhu, Sidi Lu, Lei Zheng, Jiaxian Guo, Weinan Zhang, Jun Wang, and Yong Yu. Texygen: A benchmarking platform for text generation models. In *International ACM SIGIR Conference on Research and Development in Information Retrieval*, pages 1097–1100. ACM, 2018. .
 
 [^1]: This assumption means that, when the key is drawn randomly from its prescribed distribution, distinct contexts generate independent draws, while repeated contexts reuse the same values. The partition, cost table and column selection use distinct input labels in the keyed pseudorandom construction, so their outputs are treated as mutually independent under this idealization. See Theorem 2.
 

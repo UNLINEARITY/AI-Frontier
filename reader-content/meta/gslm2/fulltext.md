@@ -609,253 +609,251 @@ AI-assisted code was manually inspected by at least one author, compared against
 
 We document our methods and experimental procedures throughout the main paper, appendices, and supplementary materials. Section 2 presents the proposed method and training procedure. Section 3.1 provides a concise overview of the experimental settings, while Appendices B.2 and B.3 provide further implementation details, including model configurations, optimization settings, computational resources, and experimental hyperparameters. Appendix B.1 identifies the source datasets and explains the preprocessing procedures. Appendix B.4 describes the public benchmarks used in our experiments, details our benchmark-construction process (including translation, filtering, speech synthesis, and quality control), and specifies the evaluation protocols, metrics, prompts, and model versions. Appendices C.1 and C.2 provide additional analyses supporting our hyperparameter choices across multiple components of the method. To assess the statistical reliability of our findings, Appendix C.4 quantifies statistical uncertainty in model comparisons using confidence intervals and assesses variability across encoder training runs with different random seeds. The supplementary materials include anonymized source code, configuration files, prompts, and data-processing and evaluation scripts used in the main experiments. We release code, model checkpoints, and derived benchmark artifacts, as permitted by the applicable licenses. For artifacts that cannot be redistributed, we will provide scripts and instructions to reconstruct them.
 
-122
+## References
 
-urlstyle
+[1] Abdelrahman Abouelenin, Atabak Ashfaq, Adam Atkinson, Hany Awadalla, Nguyen Bach, Jianmin Bao, Alon Benhaim, Martin Cai, Vishrav Chaudhary, Congcong Chen, et al. technical report: Compact yet powerful multimodal language models via mixture-of-LoRAs. *arXiv preprint arXiv:2503.01743*, 2025.
 
-Abdelrahman Abouelenin, Atabak Ashfaq, Adam Atkinson, Hany Awadalla, Nguyen Bach, Jianmin Bao, Alon Benhaim, Martin Cai, Vishrav Chaudhary, Congcong Chen, et al. technical report: Compact yet powerful multimodal language models via mixture-of-LoRAs. *arXiv preprint arXiv:2503.01743*, 2025.
+[2] Robin Algayres, Mohamed Salah Zaiem, Benoı̂t Sagot, and Emmanuel Dupoux. Evaluating the reliability of acoustic speech embeddings. In *Proceedings of Interspeech*, pp. 4621–4625, 2020.
 
-Robin Algayres, Mohamed Salah Zaiem, Benoı̂t Sagot, and Emmanuel Dupoux. Evaluating the reliability of acoustic speech embeddings. In *Proceedings of Interspeech*, pp. 4621–4625, 2020.
+[3] Robin Algayres, Yossi Adi, Tu Anh Nguyen, Jade Copet, Gabriel Synnaeve, Benoit Sagot, and Emmanuel Dupoux. Generative spoken language model based on continuous word-sized audio tokens. In *Proceedings of EMNLP*, pp. 3008–3028, 2023.
 
-Robin Algayres, Yossi Adi, Tu Anh Nguyen, Jade Copet, Gabriel Synnaeve, Benoit Sagot, and Emmanuel Dupoux. Generative spoken language model based on continuous word-sized audio tokens. In *Proceedings of EMNLP*, pp. 3008–3028, 2023.
+[4] Robin Algayres, Charles-Éric Saint-James, Mahi Luthra, Jiayi Shen, Youssef Benchekroun, Dongyan Lin, Rashel Moritz, Juan Pino, and Emmanuel Dupoux. : benchmarking language models’ abilities on rare words. In *Findings of EMNLP*, pp. 11231–11251, 2025.
 
-Robin Algayres, Charles-Éric Saint-James, Mahi Luthra, Jiayi Shen, Youssef Benchekroun, Dongyan Lin, Rashel Moritz, Juan Pino, and Emmanuel Dupoux. : benchmarking language models’ abilities on rare words. In *Findings of EMNLP*, pp. 11231–11251, 2025.
+[5] Keyu An, Qian Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Yue Gu, Ting He, Hangrui Hu, Kai Hu, et al. : Voice understanding and generation foundation models for natural interaction between humans and LLMs. *arXiv preprint arXiv:2407.04051*, 2024.
 
-Keyu An, Qian Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Yue Gu, Ting He, Hangrui Hu, Kai Hu, et al. : Voice understanding and generation foundation models for natural interaction between humans and LLMs. *arXiv preprint arXiv:2407.04051*, 2024.
+[6] Mahmoud Assran, Mathilde Caron, Ishan Misra, Piotr Bojanowski, Florian Bordes, Pascal Vincent, Armand Joulin, Mike Rabbat, and Nicolas Ballas. Masked siamese networks for label-efficient learning. In *Proceedings of ECCV*, pp. 456–473, 2022.
 
-Mahmoud Assran, Mathilde Caron, Ishan Misra, Piotr Bojanowski, Florian Bordes, Pascal Vincent, Armand Joulin, Mike Rabbat, and Nicolas Ballas. Masked siamese networks for label-efficient learning. In *Proceedings of ECCV*, pp. 456–473, 2022.
+[7] Alan Baade, Puyuan Peng, and David Harwath. : Learning coarse semantic units for speech language models. In *Proceedings of ICLR*, volume 2025, pp. 15577–15598, 2025.
 
-Alan Baade, Puyuan Peng, and David Harwath. : Learning coarse semantic units for speech language models. In *Proceedings of ICLR*, volume 2025, pp. 15577–15598, 2025.
+[8] Alexei Baevski, Yuhao Zhou, Abdelrahman Mohamed, and Michael Auli. wav2vec 2.0: A framework for self-supervised learning of speech representations. In *Proceedings of NeurIPS*, pp. 12449–12460, 2020.
 
-Alexei Baevski, Yuhao Zhou, Abdelrahman Mohamed, and Michael Auli. wav2vec 2.0: A framework for self-supervised learning of speech representations. In *Proceedings of NeurIPS*, pp. 12449–12460, 2020.
+[9] Alexei Baevski, Wei-Ning Hsu, Qiantong Xu, Arun Babu, Jiatao Gu, and Michael Auli. data2vec: A general framework for self-supervised learning in speech, vision and language. In *Proceedings of ICML*, pp. 1298–1312, 2022.
 
-Alexei Baevski, Wei-Ning Hsu, Qiantong Xu, Arun Babu, Jiatao Gu, and Michael Auli. data2vec: A general framework for self-supervised learning in speech, vision and language. In *Proceedings of ICML*, pp. 1298–1312, 2022.
+[10] Alexei Baevski, Arun Babu, Wei-Ning Hsu, and Michael Auli. Efficient self-supervised learning with contextualized target representations for vision, speech and language. In *Proceedings of ICML*, pp. 1416–1429, 2023.
 
-Alexei Baevski, Arun Babu, Wei-Ning Hsu, and Michael Auli. Efficient self-supervised learning with contextualized target representations for vision, speech and language. In *Proceedings of ICML*, pp. 1416–1429, 2023.
+[11] Loı̈c Barrault, Yu-An Chung, Mariano Coria Meglioli, David Dale, Ning Dong, Mark Duppenthaler, Paul-Ambroise Duquenne, Brian Ellis, Hady Elsahar, Justin Haaheim, et al. Seamless: Multilingual expressive and streaming speech translation. *arXiv preprint arXiv:2312.05187*, 2023.
 
-Loı̈c Barrault, Yu-An Chung, Mariano Coria Meglioli, David Dale, Ning Dong, Mark Duppenthaler, Paul-Ambroise Duquenne, Brian Ellis, Hady Elsahar, Justin Haaheim, et al. Seamless: Multilingual expressive and streaming speech translation. *arXiv preprint arXiv:2312.05187*, 2023.
+[12] Zalán Borsos, Raphaël Marinier, Damien Vincent, Eugene Kharitonov, Olivier Pietquin, Matt Sharifi, Dominik Roblek, Olivier Teboul, David Grangier, Marco Tagliasacchi, et al. : a language modeling approach to audio generation. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 31: 2523–2533, 2023.
 
-Zalán Borsos, Raphaël Marinier, Damien Vincent, Eugene Kharitonov, Olivier Pietquin, Matt Sharifi, Dominik Roblek, Olivier Teboul, David Grangier, Marco Tagliasacchi, et al. : a language modeling approach to audio generation. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 31: 2523–2533, 2023.
+[13] Xavier Bouthillier, Pierre Delaunay, Mirko Bronzi, Assya Trofimov, Brennan Nichyporuk, Justin Szeto, Nazanin Mohammadi Sepahvand, Edward Raff, Kanika Madan, Vikram Voleti, et al. Accounting for variance in machine learning benchmarks. *Proceedings of MLSys*, pp. 747–769, 2021.
 
-Xavier Bouthillier, Pierre Delaunay, Mirko Bronzi, Assya Trofimov, Brennan Nichyporuk, Justin Szeto, Nazanin Mohammadi Sepahvand, Edward Raff, Kanika Madan, Vikram Voleti, et al. Accounting for variance in machine learning benchmarks. *Proceedings of MLSys*, pp. 747–769, 2021.
+[14] Hervé Bredin. pyannote.audio 2.1 speaker diarization pipeline: principle, benchmark, and recipe. In *Proceedings of Interspeech*, pp. 1983–1987, 2023.
 
-Hervé Bredin. pyannote.audio 2.1 speaker diarization pipeline: principle, benchmark, and recipe. In *Proceedings of Interspeech*, pp. 1983–1987, 2023.
+[15] Michael A Carlin, Samuel Thomas, Aren Jansen, and Hynek Hermansky. Rapid evaluation of speech representations for spoken term discovery. In *Proceedings of Interspeech*, pp. 821–824, 2011.
 
-Michael A Carlin, Samuel Thomas, Aren Jansen, and Hynek Hermansky. Rapid evaluation of speech representations for spoken term discovery. In *Proceedings of Interspeech*, pp. 821–824, 2011.
+[16] Heng-Jui Chang, Alexander H. Liu, and James Glass. Self-supervised fine-tuning for improved content representations by speaker-invariant clustering. In *Proceedings of Interspeech*, pp. 2983–2987, 2023.
 
-Heng-Jui Chang, Alexander H. Liu, and James Glass. Self-supervised fine-tuning for improved content representations by speaker-invariant clustering. In *Proceedings of Interspeech*, pp. 2983–2987, 2023.
+[17] Heng-Jui Chang, Saurabhchand Bhati, James Glass, and Alexander H Liu. : Universal speech and audio representation via distillation. In *Proceedings of ASRU*, pp. 1–8, 2025.
 
-Heng-Jui Chang, Saurabhchand Bhati, James Glass, and Alexander H Liu. : Universal speech and audio representation via distillation. In *Proceedings of ASRU*, pp. 1–8, 2025.
+[18] Heng-Jui Chang, Hongyu Gong, Changhan Wang, James Glass, and Yu-An Chung. : A speaker-invariant speech tokenizer for spoken language models. In *Proceedings of Interspeech*, pp. 5723–5727, 2025.
 
-Heng-Jui Chang, Hongyu Gong, Changhan Wang, James Glass, and Yu-An Chung. : A speaker-invariant speech tokenizer for spoken language models. In *Proceedings of Interspeech*, pp. 5723–5727, 2025.
+[19] Li-Wei Chen, Takuya Higuchi, Zakaria Aldeneh, Ahmed Hussen Abdelaziz, and Alexander Rudnicky. A variational framework for improving naturalness in generative spoken language models. In *Proceedings of ICML*, pp. 8226–8244, 2025.
 
-Li-Wei Chen, Takuya Higuchi, Zakaria Aldeneh, Ahmed Hussen Abdelaziz, and Alexander Rudnicky. A variational framework for improving naturalness in generative spoken language models. In *Proceedings of ICML*, pp. 8226–8244, 2025.
+[20] Sanyuan Chen, Chengyi Wang, Zhengyang Chen, Yu Wu, Shujie Liu, Zhuo Chen, Jinyu Li, Naoyuki Kanda, Takuya Yoshioka, Xiong Xiao, et al. : Large-scale self-supervised pre-training for full stack speech processing. *IEEE Journal of Selected Topics in Signal Processing*, 16 (6): 1505–1518, 2022.
 
-Sanyuan Chen, Chengyi Wang, Zhengyang Chen, Yu Wu, Shujie Liu, Zhuo Chen, Jinyu Li, Naoyuki Kanda, Takuya Yoshioka, Xiong Xiao, et al. : Large-scale self-supervised pre-training for full stack speech processing. *IEEE Journal of Selected Topics in Signal Processing*, 16 (6): 1505–1518, 2022.
+[21] William Chen, Wangyou Zhang, Yifan Peng, Xinjian Li, Jinchuan Tian, Jiatong Shi, Xuankai Chang, Soumi Maiti, Karen Livescu, and Shinji Watanabe. Towards robust speech representation learning for thousands of languages. In *Proceedings of EMNLP*, pp. 10205–10224, 2024.
 
-William Chen, Wangyou Zhang, Yifan Peng, Xinjian Li, Jinchuan Tian, Jiatong Shi, Xuankai Chang, Soumi Maiti, Karen Livescu, and Shinji Watanabe. Towards robust speech representation learning for thousands of languages. In *Proceedings of EMNLP*, pp. 10205–10224, 2024.
+[22] Cheol Jun Cho, Nicholas Lee, Akshat Gupta, Dhruv Agarwal, Ethan Chen, Alan Black, and Gopala Anumanchipalli. Sylber: Syllabic embedding representation of speech from raw audio. In *Proceedings of ICLR*, pp. 22012–22038, 2025.
 
-Cheol Jun Cho, Nicholas Lee, Akshat Gupta, Dhruv Agarwal, Ethan Chen, Alan Black, and Gopala Anumanchipalli. Sylber: Syllabic embedding representation of speech from raw audio. In *Proceedings of ICLR*, pp. 22012–22038, 2025.
+[23] Ju-Chieh Chou, Jiawei Zhou, and Karen Livescu. : Joint learning of linguistic and acoustic information for spoken language modeling. In *Proceedings of ASRU*, pp. 1–7, 2025.
 
-Ju-Chieh Chou, Jiawei Zhou, and Karen Livescu. : Joint learning of linguistic and acoustic information for spoken language modeling. In *Proceedings of ASRU*, pp. 1–7, 2025.
+[24] Jade Copet, Felix Kreuk, Itai Gat, Tal Remez, David Kant, Gabriel Synnaeve, Yossi Adi, and Alexandre Défossez. Simple and controllable music generation. In *Proceedings of NeurIPS*, pp. 47704–47720, 2023.
 
-Jade Copet, Felix Kreuk, Itai Gat, Tal Remez, David Kant, Gabriel Synnaeve, Yossi Adi, and Alexandre Défossez. Simple and controllable music generation. In *Proceedings of NeurIPS*, pp. 47704–47720, 2023.
+[25] Santiago Cuervo and Ricard Marxer. Scaling properties of speech language models. In *Proceedings of EMNLP*, pp. 351–361, 2024.
 
-Santiago Cuervo and Ricard Marxer. Scaling properties of speech language models. In *Proceedings of EMNLP*, pp. 351–361, 2024.
+[26] Junbo Cui, Bokai Xu, Chongyi Wang, Tianyu Yu, Weiyue Sun, Yingjing Xu, Tianran Wang, Zhihui He, Wenshuo Ma, Tianchi Cai, et al. 4.5: Towards real-time full-duplex omni-modal interaction. *arXiv preprint arXiv:2604.27393*, 2026.
 
-Junbo Cui, Bokai Xu, Chongyi Wang, Tianyu Yu, Weiyue Sun, Yingjing Xu, Tianran Wang, Zhihui He, Wenshuo Ma, Tianchi Cai, et al. 4.5: Towards real-time full-duplex omni-modal interaction. *arXiv preprint arXiv:2604.27393*, 2026.
+[27] Alexandre Défossez, Jade Copet, Gabriel Synnaeve, and Yossi Adi. High fidelity neural audio compression. *Transactions on Machine Learning Research*, 2023.
 
-Alexandre Défossez, Jade Copet, Gabriel Synnaeve, and Yossi Adi. High fidelity neural audio compression. *Transactions on Machine Learning Research*, 2023.
+[28] Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez, Hervé Jégou, Edouard Grave, and Neil Zeghidour. Moshi: a speech-text foundation model for real-time dialogue. *arXiv preprint arXiv:2410.00037*, 2024.
 
-Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez, Hervé Jégou, Edouard Grave, and Neil Zeghidour. Moshi: a speech-text foundation model for real-time dialogue. *arXiv preprint arXiv:2410.00037*, 2024.
+[29] Amala Sanjay Deshmukh, Kateryna Chumachenko, Tuomas Rintamaki, Matthieu Le, Tyler Poon, Danial Mohseni Taheri, Ilia Karmanov, Guilin Liu, Jarno Seppanen, Arushi Goel, et al. : efficient and open multimodal intelligence. *arXiv preprint arXiv:2604.24954*, 2026.
 
-Amala Sanjay Deshmukh, Kateryna Chumachenko, Tuomas Rintamaki, Matthieu Le, Tyler Poon, Danial Mohseni Taheri, Ilia Karmanov, Guilin Liu, Jarno Seppanen, Arushi Goel, et al. : efficient and open multimodal intelligence. *arXiv preprint arXiv:2604.24954*, 2026.
+[30] Zhihao Du, Yuxuan Wang, Qian Chen, Xian Shi, Xiang Lv, Tianyu Zhao, Zhifu Gao, Yexin Yang, Changfeng Gao, Hui Wang, Fan Yu, Huadai Liu, Zhengyan Sheng, Yue Gu, Chong Deng, Wen Wang, Shiliang Zhang, Zhijie Yan, and Jingren Zhou. 2: Scalable streaming speech synthesis with large language models. *arXiv preprint arXiv:2412.10117*, 2024.
 
-Zhihao Du, Yuxuan Wang, Qian Chen, Xian Shi, Xiang Lv, Tianyu Zhao, Zhifu Gao, Yexin Yang, Changfeng Gao, Hui Wang, Fan Yu, Huadai Liu, Zhengyan Sheng, Yue Gu, Chong Deng, Wen Wang, Shiliang Zhang, Zhijie Yan, and Jingren Zhou. 2: Scalable streaming speech synthesis with large language models. *arXiv preprint arXiv:2412.10117*, 2024.
+[31] Nicolas Dufour, Alexei A Efros, and Patrick Pérez. The FID lottery: Quantifying hidden randomness in generative-model evaluation. *arXiv preprint arXiv:2606.20536*, 2026.
 
-Nicolas Dufour, Alexei A Efros, and Patrick Pérez. The FID lottery: Quantifying hidden randomness in generative-model evaluation. *arXiv preprint arXiv:2606.20536*, 2026.
+[32] Emmanuel Dupoux, Yann LeCun, and Jitendra Malik. Why AI systems don’t learn and what to do about it: Lessons on autonomous learning from cognitive science. *arXiv preprint arXiv:2603.15381*, 2026.
 
-Emmanuel Dupoux, Yann LeCun, and Jitendra Malik. Why AI systems don’t learn and what to do about it: Lessons on autonomous learning from cognitive science. *arXiv preprint arXiv:2603.15381*, 2026.
+[33] Fangxiaoyu Feng, Yinfei Yang, Daniel Cer, Naveen Arivazhagan, and Wei Wang. Language-agnostic BERT sentence embedding. In *Proceedings of ACL*, pp. 878–891, 2022.
 
-Fangxiaoyu Feng, Yinfei Yang, Daniel Cer, Naveen Arivazhagan, and Wei Wang. Language-agnostic BERT sentence embedding. In *Proceedings of ACL*, pp. 878–891, 2022.
+[34] Gemma Team. Gemma 4 technical report. *arXiv preprint arXiv:2607.02770*, 2026.
 
-Gemma Team. Gemma 4 technical report. *arXiv preprint arXiv:2607.02770*, 2026.
+[35] Sreyan Ghosh, Arushi Goel, Jaehyeon Kim, Sonal Kumar, Zhifeng Kong, Sang-gil Lee, Chao-Han Yang, Ramani Duraiswami, Dinesh Manocha, Rafael Valle, et al. Audio Flamingo 3: Advancing audio intelligence with fully open large audio language models. In *Proceedings of NeurIPS*, pp. 41819–41886, 2026.
 
-Sreyan Ghosh, Arushi Goel, Jaehyeon Kim, Sonal Kumar, Zhifeng Kong, Sang-gil Lee, Chao-Han Yang, Ramani Duraiswami, Dinesh Manocha, Rafael Valle, et al. Audio Flamingo 3: Advancing audio intelligence with fully open large audio language models. In *Proceedings of NeurIPS*, pp. 41819–41886, 2026.
+[36] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al. The Llama 3 herd of models. *arXiv preprint arXiv:2407.21783*, 2024.
 
-Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al. The Llama 3 herd of models. *arXiv preprint arXiv:2407.21783*, 2024.
+[37] Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre Richemond, Elena Buchatskaya, Carl Doersch, Bernardo Avila Pires, Zhaohan Guo, Mohammad Gheshlaghi Azar, et al. Bootstrap your own latent: A new approach to self-supervised learning. In *Proceedings of NeurIPS*, pp. 21271–21284, 2020.
 
-Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre Richemond, Elena Buchatskaya, Carl Doersch, Bernardo Avila Pires, Zhaohan Guo, Mohammad Gheshlaghi Azar, et al. Bootstrap your own latent: A new approach to self-supervised learning. In *Proceedings of NeurIPS*, pp. 21271–21284, 2020.
+[38] Anmol Gulati, James Qin, Chung-Cheng Chiu, Niki Parmar, Yu Zhang, Jiahui Yu, Wei Han, Shibo Wang, Zhengdong Zhang, Yonghui Wu, et al. Conformer: Convolution-augmented transformer for speech recognition. In *Proceedings of Interspeech*, pp. 5036–5040, 2020.
 
-Anmol Gulati, James Qin, Chung-Cheng Chiu, Niki Parmar, Yu Zhang, Jiahui Yu, Wei Han, Shibo Wang, Zhengdong Zhang, Yonghui Wu, et al. Conformer: Convolution-augmented transformer for speech recognition. In *Proceedings of Interspeech*, pp. 5036–5040, 2020.
+[39] Haohan Guo, Fenglong Xie, Kun Xie, Dongchao Yang, Dake Guo, Xixin Wu, and Helen Meng. : A semantic-ordered multi-stream speech codec for efficient language model based text-to-speech synthesis. In *Proceedings of SLT*, pp. 645–651, 2024.
 
-Haohan Guo, Fenglong Xie, Kun Xie, Dongchao Yang, Dake Guo, Xixin Wu, and Helen Meng. : A semantic-ordered multi-stream speech codec for efficient language model based text-to-speech synthesis. In *Proceedings of SLT*, pp. 645–651, 2024.
+[40] Michael Hassid, Tal Remez, Tu Anh Nguyen, Itai Gat, Alexis Conneau, Felix Kreuk, Jade Copet, Alexandre Defossez, Gabriel Synnaeve, Emmanuel Dupoux, et al. Textually pretrained speech language models. In *Proceedings of NeurIPS*, pp. 63483–63501, 2023.
 
-Michael Hassid, Tal Remez, Tu Anh Nguyen, Itai Gat, Alexis Conneau, Felix Kreuk, Jade Copet, Alexandre Defossez, Gabriel Synnaeve, Emmanuel Dupoux, et al. Textually pretrained speech language models. In *Proceedings of NeurIPS*, pp. 63483–63501, 2023.
+[41] Haorui He, Zengqiang Shang, Chaoren Wang, Xuyuan Li, Yicheng Gu, Hua Hua, Liwei Liu, Chen Yang, Jiaqi Li, Peiyang Shi, et al. Emilia: An extensive, multilingual, and diverse speech dataset for large-scale speech generation. In *Proceedings of SLT*, pp. 885–890. IEEE, 2024.
 
-Haorui He, Zengqiang Shang, Chaoren Wang, Xuyuan Li, Yicheng Gu, Hua Hua, Liwei Liu, Chen Yang, Jiaqi Li, Peiyang Shi, et al. Emilia: An extensive, multilingual, and diverse speech dataset for large-scale speech generation. In *Proceedings of SLT*, pp. 885–890. IEEE, 2024.
+[42] Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup, and David Meger. Deep reinforcement learning that matters. In *Proceedings of AAAI*, 2018.
 
-Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup, and David Meger. Deep reinforcement learning that matters. In *Proceedings of AAAI*, 2018.
+[43] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, and Abdelrahman Mohamed. : Self-supervised speech representation learning by masked prediction of hidden units. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 29: 3451–3460, 2021.
 
-Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, and Abdelrahman Mohamed. : Self-supervised speech representation learning by masked prediction of hidden units. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 29: 3451–3460, 2021.
+[44] He Huang, Taejin Park, Kunal Dhawan, Ivan Medennikov, Krishna C Puvvada, Nithin Rao Koluguri, Weiqing Wang, Jagadeesh Balam, and Boris Ginsburg. : Self-supervised fast Conformer as all-purpose seasoning to speech processing tasks. In *Proceedings of ICASSP*, pp. 1–5, 2025.
 
-He Huang, Taejin Park, Kunal Dhawan, Ivan Medennikov, Krishna C Puvvada, Nithin Rao Koluguri, Weiqing Wang, Jagadeesh Balam, and Boris Ginsburg. : Self-supervised fast Conformer as all-purpose seasoning to speech processing tasks. In *Proceedings of ICASSP*, pp. 1–5, 2025.
+[45] Jeff Hwang, Moto Hira, Caroline Chen, Xiaohui Zhang, Zhaoheng Ni, Guangzhi Sun, Pingchuan Ma, Ruizhe Huang, Vineel Pratap, Yuekai Zhang, et al. 2.1: Advancing speech recognition, self-supervised learning, and audio processing components for PyTorch. In *Proceedings of ASRU*, pp. 1–9, 2023.
 
-Jeff Hwang, Moto Hira, Caroline Chen, Xiaohui Zhang, Zhaoheng Ni, Guangzhi Sun, Pingchuan Ma, Ruizhe Huang, Vineel Pratap, Yuekai Zhang, et al. 2.1: Advancing speech recognition, self-supervised learning, and audio processing components for PyTorch. In *Proceedings of ASRU*, pp. 1–9, 2023.
+[46] Keith Ito and Linda Johnson. The LJ speech dataset. <https://keithito.com/LJ-Speech-Dataset/>, 2017.
 
-Keith Ito and Linda Johnson. The LJ speech dataset. <https://keithito.com/LJ-Speech-Dataset/>, 2017.
+[47] Nat Jeffries, Evan King, Manjunath Kudlur, Guy Nicholson, James Wang, and Pete Warden. Moonshine: Speech recognition for live transcription and voice commands. *arXiv preprint arXiv:2410.15608*, 2024.
 
-Nat Jeffries, Evan King, Manjunath Kudlur, Guy Nicholson, James Wang, and Pete Warden. Moonshine: Speech recognition for live transcription and voice commands. *arXiv preprint arXiv:2410.15608*, 2024.
+[48] Jaap Jumelet, Leonie Weissweiler, Joakim Nivre, and Arianna Bisazza. 1.0: A massively multilingual benchmark of linguistic minimal pairs. *Transactions of the Association for Computational Linguistics*, 14: 193–216, 2026.
 
-Jaap Jumelet, Leonie Weissweiler, Joakim Nivre, and Arianna Bisazza. 1.0: A massively multilingual benchmark of linguistic minimal pairs. *Transactions of the Association for Computational Linguistics*, 14: 193–216, 2026.
+[49] Jacob Kahn, Morgane Riviere, Weiyi Zheng, Evgeny Kharitonov, Qiantong Xu, Pierre-Emmanuel Mazaré, Julien Karadayi, Vitaliy Liptchinsky, Ronan Collobert, Christian Fuegen, et al. : A benchmark for ASR with limited or no supervision. In *Proceedings of ICASSP*, pp. 7669–7673, 2020.
 
-Jacob Kahn, Morgane Riviere, Weiyi Zheng, Evgeny Kharitonov, Qiantong Xu, Pierre-Emmanuel Mazaré, Julien Karadayi, Vitaliy Liptchinsky, Ronan Collobert, Christian Fuegen, et al. : A benchmark for ASR with limited or no supervision. In *Proceedings of ICASSP*, pp. 7669–7673, 2020.
+[50] Shunsuke Kando, Yusuke Miyao, and Shinnosuke Takamichi. Exploring the effect of segmentation and vocabulary size on speech tokenization for speech language models. In *Proceedings of Interspeech*, pp. 5728–5732, 2025.
 
-Shunsuke Kando, Yusuke Miyao, and Shinnosuke Takamichi. Exploring the effect of segmentation and vocabulary size on speech tokenization for speech language models. In *Proceedings of Interspeech*, pp. 5728–5732, 2025.
+[51] Wei Kang, Xiaoyu Yang, Zengwei Yao, Fangjun Kuang, Yifan Yang, Liyong Guo, Long Lin, and Daniel Povey. Libriheavy: A 50,000 hours ASR corpus with punctuation casing and context. In *Proceedings of ICASSP*, pp. 10991–10995, 2024.
 
-Wei Kang, Xiaoyu Yang, Zengwei Yao, Fangjun Kuang, Yifan Yang, Liyong Guo, Long Lin, and Daniel Povey. Libriheavy: A 50,000 hours ASR corpus with punctuation casing and context. In *Proceedings of ICASSP*, pp. 10991–10995, 2024.
+[52] Emmanuel Keuleers and Marc Brysbaert. Wuggy: A multilingual pseudoword generator. *Behavior research methods*, 42 (3): 627–633, 2010.
 
-Emmanuel Keuleers and Marc Brysbaert. Wuggy: A multilingual pseudoword generator. *Behavior research methods*, 42 (3): 627–633, 2010.
+[53] Eugene Kharitonov, Ann Lee, Adam Polyak, Yossi Adi, Jade Copet, Kushal Lakhotia, Tu Anh Nguyen, Morgane Riviere, Abdelrahman Mohamed, Emmanuel Dupoux, et al. Text-free prosody-aware generative spoken language modeling. In *Proceedings of ACL*, pp. 8666–8681, 2022.
 
-Eugene Kharitonov, Ann Lee, Adam Polyak, Yossi Adi, Jade Copet, Kushal Lakhotia, Tu Anh Nguyen, Morgane Riviere, Abdelrahman Mohamed, Emmanuel Dupoux, et al. Text-free prosody-aware generative spoken language modeling. In *Proceedings of ACL*, pp. 8666–8681, 2022.
+[54] Sameer Khurana, Dominik Klement, Antoine Laurent, Dominik Boboš, Juraj Novosad, Peter Gazdik, Ellen Zhang, Zili Huang, Amir Hussein, Ricard Marxer, Yoshiki Masuyama, Ryo Aihara, Chiori Hori, François G. Germain, Gordon Wichern, and Jonathan Le Roux. Factorized RVQ-GAN for disentangled speech tokenization. In *Proceedings of Interspeech*, pp. 3514–3518, 2025.
 
-Sameer Khurana, Dominik Klement, Antoine Laurent, Dominik Boboš, Juraj Novosad, Peter Gazdik, Ellen Zhang, Zili Huang, Amir Hussein, Ricard Marxer, Yoshiki Masuyama, Ryo Aihara, Chiori Hori, François G. Germain, Gordon Wichern, and Jonathan Le Roux. Factorized RVQ-GAN for disentangled speech tokenization. In *Proceedings of Interspeech*, pp. 3514–3518, 2025.
+[55] Seungone Kim, Juyoung Suk, Shayne Longpre, Bill Yuchen Lin, Jamin Shin, Sean Welleck, Graham Neubig, Moontae Lee, Kyungjae Lee, and Minjoon Seo. Prometheus 2: An open source language model specialized in evaluating other language models. In *Proceedings of EMNLP*, pp. 4334–4353, 2024.
 
-Seungone Kim, Juyoung Suk, Shayne Longpre, Bill Yuchen Lin, Jamin Shin, Sean Welleck, Graham Neubig, Moontae Lee, Kyungjae Lee, and Minjoon Seo. Prometheus 2: An open source language model specialized in evaluating other language models. In *Proceedings of EMNLP*, pp. 4334–4353, 2024.
+[56] KimiTeam. technical report. *arXiv preprint arXiv:2504.18425*, 2025.
 
-KimiTeam. technical report. *arXiv preprint arXiv:2504.18425*, 2025.
+[57] Jungil Kong, Jaehyeon Kim, and Jaekyoung Bae. : Generative adversarial networks for efficient and high fidelity speech synthesis. In *Proceedings of NeurIPS*, pp. 17022–17033, 2020.
 
-Jungil Kong, Jaehyeon Kim, and Jaekyoung Bae. : Generative adversarial networks for efficient and high fidelity speech synthesis. In *Proceedings of NeurIPS*, pp. 17022–17033, 2020.
+[58] Taku Kudo. Subword regularization: Improving neural network translation models with multiple subword candidates. In *Proceedings of ACL*, pp. 66–75, 2018.
 
-Taku Kudo. Subword regularization: Improving neural network translation models with multiple subword candidates. In *Proceedings of ACL*, pp. 66–75, 2018.
+[59] Tom Labiausse, Laurent Mazaré, Edouard Grave, Alexandre Défossez, and Neil Zeghidour. High-fidelity simultaneous speech-to-speech translation. In *Proceedings of ICML*, pp. 32116–32129, 2025.
 
-Tom Labiausse, Laurent Mazaré, Edouard Grave, Alexandre Défossez, and Neil Zeghidour. High-fidelity simultaneous speech-to-speech translation. In *Proceedings of ICML*, pp. 32116–32129, 2025.
+[60] Kushal Lakhotia, Eugene Kharitonov, Wei-Ning Hsu, Yossi Adi, Adam Polyak, Benjamin Bolte, Tu-Anh Nguyen, Jade Copet, Alexei Baevski, Abdelrahman Mohamed, et al. On generative spoken language modeling from raw audio. *Transactions of the Association for Computational Linguistics*, 9: 1336–1354, 2021.
 
-Kushal Lakhotia, Eugene Kharitonov, Wei-Ning Hsu, Yossi Adi, Adam Polyak, Benjamin Bolte, Tu-Anh Nguyen, Jade Copet, Alexei Baevski, Abdelrahman Mohamed, et al. On generative spoken language modeling from raw audio. *Transactions of the Association for Computational Linguistics*, 9: 1336–1354, 2021.
+[61] Marvin Lavechin, Marianne Métais, Hadrien Titeux, Alodie Boissonnet, Jade Copet, Morgane Rivière, Elika Bergelson, Alejandrina Cristia, Emmanuel Dupoux, and Hervé Bredin. Brouhaha: Multi-task training for voice activity detection, speech-to-noise ratio, and C50 room acoustics estimation. In *Proceedings of ASRU*, pp. 1–7, 2023.
 
-Marvin Lavechin, Marianne Métais, Hadrien Titeux, Alodie Boissonnet, Jade Copet, Morgane Rivière, Elika Bergelson, Alejandrina Cristia, Emmanuel Dupoux, and Hervé Bredin. Brouhaha: Multi-task training for voice activity detection, speech-to-noise ratio, and C50 room acoustics estimation. In *Proceedings of ASRU*, pp. 1–7, 2023.
+[62] Yann LeCun. A path towards autonomous machine intelligence version 0.9.2, 2022-06-27. *Open Review*, 62 (1): 1–62, 2022.
 
-Yann LeCun. A path towards autonomous machine intelligence version 0.9.2, 2022-06-27. *Open Review*, 62 (1): 1–62, 2022.
+[63] Doyup Lee, Chiheon Kim, Saehoon Kim, Minsu Cho, and Wook-Shin Han. Autoregressive image generation using residual quantization. In *Proceedings of CVPR*, pp. 11513–11522, 2022.
 
-Doyup Lee, Chiheon Kim, Saehoon Kim, Minsu Cho, and Wook-Shin Han. Autoregressive image generation using residual quantization. In *Proceedings of CVPR*, pp. 11513–11522, 2022.
+[64] Guan-Ting Lin, Prashanth Gurunath Shivakumar, Aditya Gourav, Yile Gu, Ankur Gandhe, Hung-yi Lee, and Ivan Bulyko. : Textless spoken language models with reinforcement learning from AI feedback. In *Proceedings of ACL*, pp. 20395–20411, 2025.
 
-Guan-Ting Lin, Prashanth Gurunath Shivakumar, Aditya Gourav, Yile Gu, Ankur Gandhe, Hung-yi Lee, and Ivan Bulyko. : Textless spoken language models with reinforcement learning from AI feedback. In *Proceedings of ACL*, pp. 20395–20411, 2025.
+[65] Alexander H Liu, Heng-Jui Chang, Michael Auli, Wei-Ning Hsu, and James Glass. : Self-distillation and online clustering for self-supervised speech representation learning. In *Proceedings of NeurIPS*, pp. 58346–58362, 2023.
 
-Alexander H Liu, Heng-Jui Chang, Michael Auli, Wei-Ning Hsu, and James Glass. : Self-distillation and online clustering for self-supervised speech representation learning. In *Proceedings of NeurIPS*, pp. 58346–58362, 2023.
+[66] Alexander H Liu, Andy Ehrenberg, Andy Lo, Clément Denoix, Corentin Barreau, Guillaume Lample, Jean-Malo Delignon, Khyathi Raghavi Chandu, Patrick von Platen, Pavankumar Reddy Muddireddy, et al. Voxtral. *arXiv preprint arXiv:2507.13264*, 2025.
 
-Alexander H Liu, Andy Ehrenberg, Andy Lo, Clément Denoix, Corentin Barreau, Guillaume Lample, Jean-Malo Delignon, Khyathi Raghavi Chandu, Patrick von Platen, Pavankumar Reddy Muddireddy, et al. Voxtral. *arXiv preprint arXiv:2507.13264*, 2025.
+[67] Haohe Liu, Xuenan Xu, Yi Yuan, Mengyue Wu, Wenwu Wang, and Mark D Plumbley. : An ultra low bitrate semantic audio codec for general sound. *IEEE Journal of Selected Topics in Signal Processing*, 18 (8): 1448–1461, 2024.
 
-Haohe Liu, Xuenan Xu, Yi Yuan, Mengyue Wu, Wenwu Wang, and Mark D Plumbley. : An ultra low bitrate semantic audio codec for general sound. *IEEE Journal of Selected Topics in Signal Processing*, 18 (8): 1448–1461, 2024.
+[68] Yen-Ju Lu, Yashesh Gaur, Wei Zhou, Benjamin Muller, Jesus Villalba, Najim Dehak, Luke Zettlemoyer, Gargi Ghosh, Mike Lewis, Srini Iyer, and Duc Le. Latent speech-text Transformer. In *Proceedings of ICLR*, pp. 60387–60404, 2026.
 
-Yen-Ju Lu, Yashesh Gaur, Wei Zhou, Benjamin Muller, Jesus Villalba, Najim Dehak, Luke Zettlemoyer, Gargi Ghosh, Mike Lewis, Srini Iyer, and Duc Le. Latent speech-text Transformer. In *Proceedings of ICLR*, pp. 60387–60404, 2026.
+[69] Tianze Luo, Zixin Wang, Kaizhi Qian, Yang Zhang, and Chuang Gan. : A bi-level speech-language model for the joint modeling of discrete and continuous tokens. In *AAAI 2026 Workshop on Audio-Centric AI*, 2026.
 
-Tianze Luo, Zixin Wang, Kaizhi Qian, Yang Zhang, and Chuang Gan. : A bi-level speech-language model for the joint modeling of discrete and continuous tokens. In *AAAI 2026 Workshop on Audio-Centric AI*, 2026.
+[70] Gallil Maimon, Avishai Elmakies, and Yossi Adi. Slamming: Training a speech language model on one GPU in a day. In *Findings of ACL*, pp. 12201–12216, 2025.
 
-Gallil Maimon, Avishai Elmakies, and Yossi Adi. Slamming: Training a speech language model on one GPU in a day. In *Findings of ACL*, pp. 12201–12216, 2025.
+[71] Gallil Maimon, Michael Hassid, Amit Roth, and Yossi Adi. Scaling analysis of interleaved speech-text language models. In *Proceedings of COLM*, 2025.
 
-Gallil Maimon, Michael Hassid, Amit Roth, and Yossi Adi. Scaling analysis of interleaved speech-text language models. In *Proceedings of COLM*, 2025.
+[72] Soumi Maiti, Yifan Peng, Shukjae Choi, Jee-weon Jung, Xuankai Chang, and Shinji Watanabe. : Unified decoder-only models for consolidating speech recognition, synthesis and speech, text continuation tasks. In *Proceedings of ICASSP*, pp. 13326–13330, 2024.
 
-Soumi Maiti, Yifan Peng, Shukjae Choi, Jee-weon Jung, Xuankai Chang, and Shinji Watanabe. : Unified decoder-only models for consolidating speech recognition, synthesis and speech, text continuation tasks. In *Proceedings of ICASSP*, pp. 13326–13330, 2024.
+[73] Nasrin Mostafazadeh, Nathanael Chambers, Xiaodong He, Devi Parikh, Dhruv Batra, Lucy Vanderwende, Pushmeet Kohli, and James Allen. A corpus and cloze evaluation for deeper understanding of commonsense stories. In *Proceedings of NAACL-HLT*, pp. 839–849, 2016.
 
-Nasrin Mostafazadeh, Nathanael Chambers, Xiaodong He, Devi Parikh, Dhruv Batra, Lucy Vanderwende, Pushmeet Kohli, and James Allen. A corpus and cloze evaluation for deeper understanding of commonsense stories. In *Proceedings of NAACL-HLT*, pp. 839–849, 2016.
+[74] Tu Anh Nguyen, Maureen de Seyssel, Patricia Rozé, Morgane Rivière, Evgeny Kharitonov, Alexei Baevski, Ewan Dunbar, and Emmanuel Dupoux. The zero resource speech benchmark 2021: Metrics and baselines for unsupervised spoken language modeling. *arXiv preprint arXiv:2011.11588*, 2020.
 
-Tu Anh Nguyen, Maureen de Seyssel, Patricia Rozé, Morgane Rivière, Evgeny Kharitonov, Alexei Baevski, Ewan Dunbar, and Emmanuel Dupoux. The zero resource speech benchmark 2021: Metrics and baselines for unsupervised spoken language modeling. *arXiv preprint arXiv:2011.11588*, 2020.
+[75] Tu Anh Nguyen, Benoit Sagot, and Emmanuel Dupoux. Are discrete units necessary for spoken language modeling? *IEEE Journal of Selected Topics in Signal Processing*, 16: 1415–1423, 2022.
 
-Tu Anh Nguyen, Benoit Sagot, and Emmanuel Dupoux. Are discrete units necessary for spoken language modeling? *IEEE Journal of Selected Topics in Signal Processing*, 16: 1415–1423, 2022.
+[76] Tu Anh Nguyen, Eugene Kharitonov, Jade Copet, Yossi Adi, Wei-Ning Hsu, Ali Elkahky, Paden Tomasello, Robin Algayres, Benoit Sagot, Abdelrahman Mohamed, et al. Generative spoken dialogue language modeling. *Transactions of the Association for Computational Linguistics*, 11: 250–266, 2023.
 
-Tu Anh Nguyen, Eugene Kharitonov, Jade Copet, Yossi Adi, Wei-Ning Hsu, Ali Elkahky, Paden Tomasello, Robin Algayres, Benoit Sagot, Abdelrahman Mohamed, et al. Generative spoken dialogue language modeling. *Transactions of the Association for Computational Linguistics*, 11: 250–266, 2023.
+[77] Tu-Anh Nguyen, Benjamin Muller, Bokai Yu, Marta R Costa-jussà, Maha Elbayad, Sravya Popuri, Christophe Ropers, Paul-Ambroise Duquenne, Robin Algayres, Ruslan Mavlyutov, et al. : Interleaved spoken and written language model. *Transactions of the Association for Computational Linguistics*, 13: 30–52, 2025.
 
-Tu-Anh Nguyen, Benjamin Muller, Bokai Yu, Marta R Costa-jussà, Maha Elbayad, Sravya Popuri, Christophe Ropers, Paul-Ambroise Duquenne, Robin Algayres, Ruslan Mavlyutov, et al. : Interleaved spoken and written language model. *Transactions of the Association for Computational Linguistics*, 13: 30–52, 2025.
+[78] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy V. Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Mido Assran, Nicolas Ballas, Wojciech Galuba, Russell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herve Jegou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski. v2: Learning robust visual features without supervision. *Transactions on Machine Learning Research*, 2024. ISSN 2835-8856.
 
-Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy V. Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, Mido Assran, Nicolas Ballas, Wojciech Galuba, Russell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herve Jegou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski. v2: Learning robust visual features without supervision. *Transactions on Machine Learning Research*, 2024. ISSN 2835-8856.
+[79] Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. Librispeech: an ASR corpus based on public domain audio books. In *Proceedings of ICASSP*, pp. 5206–5210, 2015.
 
-Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. Librispeech: an ASR corpus based on public domain audio books. In *Proceedings of ICASSP*, pp. 5206–5210, 2015.
+[80] Ankita Pasad, Ju-Chieh Chou, and Karen Livescu. Layer-wise analysis of a self-supervised speech representation model. In *Proceedings of ASRU*, pp. 914–921, 2021.
 
-Ankita Pasad, Ju-Chieh Chou, and Karen Livescu. Layer-wise analysis of a self-supervised speech representation model. In *Proceedings of ASRU*, pp. 914–921, 2021.
+[81] Ankita Pasad, Chung-Ming Chien, Shane Settle, and Karen Livescu. What do self-supervised speech models know about words? *Transactions of the Association for Computational Linguistics*, 12: 372–391, 2024.
 
-Ankita Pasad, Chung-Ming Chien, Shane Settle, and Karen Livescu. What do self-supervised speech models know about words? *Transactions of the Association for Computational Linguistics*, 12: 372–391, 2024.
+[82] Yifan Peng, Jinchuan Tian, William Chen, Siddhant Arora, Brian Yan, Yui Sudo, Muhammad Shakeel, Kwanghee Choi, Jiatong Shi, Xuankai Chang, Jee weon Jung, and Shinji Watanabe. v3.1: Better and faster open Whisper-style speech models based on E-Branchformer. In *Interspeech*, pp. 352–356, 2024.
 
-Yifan Peng, Jinchuan Tian, William Chen, Siddhant Arora, Brian Yan, Yui Sudo, Muhammad Shakeel, Kwanghee Choi, Jiatong Shi, Xuankai Chang, Jee weon Jung, and Shinji Watanabe. v3.1: Better and faster open Whisper-style speech models based on E-Branchformer. In *Interspeech*, pp. 352–356, 2024.
+[83] Maxime Poli, Emmanuel Chemla, and Emmanuel Dupoux. fastabx: A library for efficient computation of ABX discriminability. *arXiv preprint arXiv:2505.02692*, 2025.
 
-Maxime Poli, Emmanuel Chemla, and Emmanuel Dupoux. fastabx: A library for efficient computation of ABX discriminability. *arXiv preprint arXiv:2505.02692*, 2025.
+[84] Maxime Poli, Mahi Luthra, Youssef Benchekroun, Yosuke Higuchi, Martin Gleize, Jiayi Shen, Robin Algayres, Yu-An Chung, Mido Assran, Juan Pino, and Emmanuel Dupoux. : Learning fast and stable linguistic units for spoken language models without supervision. *Transactions on Machine Learning Research*, 2025.
 
-Maxime Poli, Mahi Luthra, Youssef Benchekroun, Yosuke Higuchi, Martin Gleize, Jiayi Shen, Robin Algayres, Yu-An Chung, Mido Assran, Juan Pino, and Emmanuel Dupoux. : Learning fast and stable linguistic units for spoken language models without supervision. *Transactions on Machine Learning Research*, 2025.
+[85] Maxime Poli, Manel Khentout, Angelo Ortiz Tandazo, Ewan Dunbar, Emmanuel Chemla, and Emmanuel Dupoux. : Benchmarking the unsupervised discovery of phoneme inventories with discrete speech units. In *Proceedings of Interspeech*, 2026.
 
-Maxime Poli, Manel Khentout, Angelo Ortiz Tandazo, Ewan Dunbar, Emmanuel Chemla, and Emmanuel Dupoux. : Benchmarking the unsupervised discovery of phoneme inventories with discrete speech units. In *Proceedings of Interspeech*, 2026.
+[86] Adam Polyak, Yossi Adi, Jade Copet, Eugene Kharitonov, Kushal Lakhotia, Wei-Ning Hsu, Abdelrahman Mohamed, and Emmanuel Dupoux. Speech resynthesis from discrete disentangled self-supervised representations. In *Proceedings of Interspeech*, pp. 3615–3619, 2021.
 
-Adam Polyak, Yossi Adi, Jade Copet, Eugene Kharitonov, Kushal Lakhotia, Wei-Ning Hsu, Abdelrahman Mohamed, and Emmanuel Dupoux. Speech resynthesis from discrete disentangled self-supervised representations. In *Proceedings of Interspeech*, pp. 3615–3619, 2021.
+[87] Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, Sayani Kundu, Ali Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam Fazel-Zarandi, et al. Scaling speech technology to 1,000+ languages. *Journal of Machine Learning Research*, 25 (97): 1–52, 2024.
 
-Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, Sayani Kundu, Ali Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam Fazel-Zarandi, et al. Scaling speech technology to 1,000+ languages. *Journal of Machine Learning Research*, 25 (97): 1–52, 2024.
+[88] Ivan Provilkov, Dmitrii Emelianenko, and Elena Voita. -dropout: Simple and effective subword regularization. In *Proceedings of ACL*, pp. 1882–1892, 2020.
 
-Ivan Provilkov, Dmitrii Emelianenko, and Elena Voita. -dropout: Simple and effective subword regularization. In *Proceedings of ACL*, pp. 1882–1892, 2020.
+[89] Krishna C. Puvvada, Piotr Żelasko, He Huang, Oleksii Hrinchuk, Nithin Rao Koluguri, Kunal Dhawan, Somshubra Majumdar, Elena Rastorgueva, Zhehuai Chen, Vitaly Lavrukhin, Jagadeesh Balam, and Boris Ginsburg. Less is more: Accurate speech recognition & translation without web-scale data. In *Proceedings of Interspeech*, pp. 3964–3968, 2024.
 
-Krishna C. Puvvada, Piotr Żelasko, He Huang, Oleksii Hrinchuk, Nithin Rao Koluguri, Kunal Dhawan, Somshubra Majumdar, Elena Rastorgueva, Zhehuai Chen, Vitaly Lavrukhin, Jagadeesh Balam, and Boris Ginsburg. Less is more: Accurate speech recognition & translation without web-scale data. In *Proceedings of Interspeech*, pp. 3964–3968, 2024.
+[90] Kaizhi Qian, Yang Zhang, Heting Gao, Junrui Ni, Cheng-I Lai, David Cox, Mark Hasegawa-Johnson, and Shiyu Chang. : An improved self-supervised speech representation by disentangling speakers. In *Proceedings of ICML*, pp. 18003–18017, 2022.
 
-Kaizhi Qian, Yang Zhang, Heting Gao, Junrui Ni, Cheng-I Lai, David Cox, Mark Hasegawa-Johnson, and Shiyu Chang. : An improved self-supervised speech representation by disentangling speakers. In *Proceedings of ICML*, pp. 18003–18017, 2022.
+[91] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. Robust speech recognition via large-scale weak supervision. In *Proceedings of ICML*, pp. 28492–28518, 2023.
 
-Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. Robust speech recognition via large-scale weak supervision. In *Proceedings of ICML*, pp. 28492–28518, 2023.
+[92] Jason Ramapuram, Eeshan Gunesh Dhekane, Amitis Shidani, Dan Busbridge, Bogdan Mazoure, Zijin Gu, Russ Webb, Tatiana Likhomanenko, and Navdeep Jaitly. Scaling properties of continuous diffusion spoken language models. *arXiv preprint arXiv:2604.24416*, 2026.
 
-Jason Ramapuram, Eeshan Gunesh Dhekane, Amitis Shidani, Dan Busbridge, Bogdan Mazoure, Zijin Gu, Russ Webb, Tatiana Likhomanenko, and Navdeep Jaitly. Scaling properties of continuous diffusion spoken language models. *arXiv preprint arXiv:2604.24416*, 2026.
+[93] Dima Rekesh, Nithin Rao Koluguri, Samuel Kriman, Somshubra Majumdar, Vahid Noroozi, He Huang, Oleksii Hrinchuk, Krishna Puvvada, Ankur Kumar, Jagadeesh Balam, et al. Fast Conformer with linearly scalable attention for efficient speech recognition. In *Proceedings of ASRU*, pp. 1–8, 2023.
 
-Dima Rekesh, Nithin Rao Koluguri, Samuel Kriman, Somshubra Majumdar, Vahid Noroozi, He Huang, Oleksii Hrinchuk, Krishna Puvvada, Ankur Kumar, Jagadeesh Balam, et al. Fast Conformer with linearly scalable attention for efficient speech recognition. In *Proceedings of ASRU*, pp. 1–8, 2023.
+[94] Yi Ren, Chenxu Hu, Xu Tan, Tao Qin, Sheng Zhao, Zhou Zhao, and Tie-Yan Liu. 2: Fast and high-quality end-to-end text to speech. In *Proceedings of ICLR*, 2021.
 
-Yi Ren, Chenxu Hu, Xu Tan, Tao Qin, Sheng Zhao, Zhou Zhao, and Tie-Yan Liu. 2: Fast and high-quality end-to-end text to speech. In *Proceedings of ICLR*, 2021.
+[95] Rajarshi Roy, Jonathan Raiman, Sang-gil Lee, Teodor-Dumitru Ene, Robert Kirby, Sungwon Kim, Jaehyeon Kim, and Bryan Catanzaro. : Voice and role control for full duplex conversational speech models. In *Proceedings of ICASSP*, pp. 16137–16141, 2026.
 
-Rajarshi Roy, Jonathan Raiman, Sang-gil Lee, Teodor-Dumitru Ene, Robert Kirby, Sungwon Kim, Jaehyeon Kim, and Bryan Catanzaro. : Voice and role control for full duplex conversational speech models. In *Proceedings of ICASSP*, pp. 16137–16141, 2026.
+[96] Takaaki Saeki, Detai Xin, Wataru Nakata, Tomoki Koriyama, Shinnosuke Takamichi, and Hiroshi Saruwatari. : UTokyo-SaruLab system for VoiceMOS challenge 2022. In *Proceedings of Interspeech*, pp. 4521–4525, 2022.
 
-Takaaki Saeki, Detai Xin, Wataru Nakata, Tomoki Koriyama, Shinnosuke Takamichi, and Hiroshi Saruwatari. : UTokyo-SaruLab system for VoiceMOS challenge 2022. In *Proceedings of Interspeech*, pp. 4521–4525, 2022.
+[97] Thomas Schatz. *ABX-discriminability measures and applications*. PhD thesis, Université Paris 6 (UPMC), 2016.
 
-Thomas Schatz. *ABX-discriminability measures and applications*. PhD thesis, Université Paris 6 (UPMC), 2016.
+[98] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words with subword units. In *Proceedings of ACL*, pp. 1715–1725, 2016.
 
-Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words with subword units. In *Proceedings of ACL*, pp. 1715–1725, 2016.
+[99] Gaofei Shen, Afra Alishahi, Arianna Bisazza, and Grzegorz Chrupała. Wave to syntax: Probing spoken language models for syntax. In *Proceedings of Interspeech*, pp. 1259–1263, 2023.
 
-Gaofei Shen, Afra Alishahi, Arianna Bisazza, and Grzegorz Chrupała. Wave to syntax: Probing spoken language models for syntax. In *Proceedings of Interspeech*, pp. 1259–1263, 2023.
+[100] Jiatong Shi, Hirofumi Inaguma, Xutai Ma, Ilia Kulikov, and Anna Sun. Multi-resolution HuBERT: Multi-resolution speech self-supervised learning with masked unit prediction. In *Proceedings of ICLR*, volume 2024, pp. 25421–25457, 2024.
 
-Jiatong Shi, Hirofumi Inaguma, Xutai Ma, Ilia Kulikov, and Anna Sun. Multi-resolution HuBERT: Multi-resolution speech self-supervised learning with masked unit prediction. In *Proceedings of ICLR*, volume 2024, pp. 25421–25457, 2024.
+[101] Jiatong Shi, Xutai Ma, Hirofumi Inaguma, Anna Sun, and Shinji Watanabe. : Multi-layer multi-residual multi-stream discrete speech representation from self-supervised learning model. In *Proceedings of Interspeech*, pp. 2569–2573, 2024.
 
-Jiatong Shi, Xutai Ma, Hirofumi Inaguma, Anna Sun, and Shinji Watanabe. : Multi-layer multi-residual multi-stream discrete speech representation from self-supervised learning model. In *Proceedings of Interspeech*, pp. 2569–2573, 2024.
+[102] Amitay Sicherman and Yossi Adi. Analysing discrete self supervised speech representation for spoken language modeling. In *Proceedings of ICASSP*, pp. 1–5, 2023.
 
-Amitay Sicherman and Yossi Adi. Analysing discrete self supervised speech representation for spoken language modeling. In *Proceedings of ICASSP*, pp. 1–5, 2023.
+[103] Issa Sugiura, Shuhei Kurita, Yusuke Oda, and Ryuichiro Higashinaka. : Speech language models with interleaved semantic and acoustic tokens. *arXiv preprint arXiv:2509.14882*, 2025.
 
-Issa Sugiura, Shuhei Kurita, Yusuke Oda, and Ryuichiro Higashinaka. : Speech language models with interleaved semantic and acoustic tokens. *arXiv preprint arXiv:2509.14882*, 2025.
+[104] Liang-Hsuan Tseng, Yi-Chang Chen, Kuan Lee, Da-Shan Shiu, and Hung-yi Lee. : Text-aligned speech tokenization and embedding for spoken language modeling. In *Proceedings of ICLR*, volume 2026, pp. 125293–125314, 2026.
 
-Liang-Hsuan Tseng, Yi-Chang Chen, Kuan Lee, Da-Shan Shiu, and Hung-yi Lee. : Text-aligned speech tokenization and embedding for spoken language modeling. In *Proceedings of ICLR*, volume 2026, pp. 125293–125314, 2026.
+[105] Arnon Turetzky and Yossi Adi. : Language model aware speech tokenization. *arXiv preprint arXiv:2409.03701*, 2024.
 
-Arnon Turetzky and Yossi Adi. : Language model aware speech tokenization. *arXiv preprint arXiv:2409.03701*, 2024.
+[106] Nicol Visser and Herman Kamper. Spoken language modeling with duration-penalized self-supervised units. In *Proceedings of Interspeech*, pp. 1968–1972, 2025.
 
-Nicol Visser and Herman Kamper. Spoken language modeling with duration-penalized self-supervised units. In *Proceedings of Interspeech*, pp. 1968–1972, 2025.
+[107] Nicol Visser, Simon Malan, Danel Slabbert, and Herman Kamper. : Simple zero-resource syllable tokenization for spoken language modeling. In *Proceedings of Interspeech*, 2026.
 
-Nicol Visser, Simon Malan, Danel Slabbert, and Herman Kamper. : Simple zero-resource syllable tokenization for spoken language modeling. In *Proceedings of Interspeech*, 2026.
+[108] Changhan Wang, Morgane Riviere, Ann Lee, Anne Wu, Chaitanya Talnikar, Daniel Haziza, Mary Williamson, Juan Pino, and Emmanuel Dupoux. : A large-scale multilingual speech corpus for representation learning, semi-supervised learning and interpretation. In *Proceedings of ACL-IJCNLP*, pp. 993–1003, 2021.
 
-Changhan Wang, Morgane Riviere, Ann Lee, Anne Wu, Chaitanya Talnikar, Daniel Haziza, Mary Williamson, Juan Pino, and Emmanuel Dupoux. : A large-scale multilingual speech corpus for representation learning, semi-supervised learning and interpretation. In *Proceedings of ACL-IJCNLP*, pp. 993–1003, 2021.
+[109] Xinyi Wang, Sebastian Ruder, and Graham Neubig. Multi-view subword regularization. In *Proceedings of NAACL-HLT*, pp. 473–482, 2021.
 
-Xinyi Wang, Sebastian Ruder, and Graham Neubig. Multi-view subword regularization. In *Proceedings of NAACL-HLT*, pp. 473–482, 2021.
+[110] Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu Wang, and Samuel R Bowman. : The benchmark of linguistic minimal pairs for English. *Transactions of the Association for Computational Linguistics*, 8: 377–392, 2020.
 
-Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu Wang, and Samuel R Bowman. : The benchmark of linguistic minimal pairs for English. *Transactions of the Association for Computational Linguistics*, 8: 377–392, 2020.
+[111] Dan Wells, Hao Tang, and Korin Richmond. Phonetic analysis of self-supervised representations of English speech. In *Proceedings of Interspeech*, pp. 3583–3587, 2022.
 
-Dan Wells, Hao Tang, and Korin Richmond. Phonetic analysis of self-supervised representations of English speech. In *Proceedings of Interspeech*, pp. 3583–3587, 2022.
+[112] Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. technical report. *arXiv preprint arXiv:2503.20215*, 2025.
 
-Jin Xu, Zhifang Guo, Jinzheng He, Hangrui Hu, Ting He, Shuai Bai, Keqin Chen, Jialin Wang, Yang Fan, Kai Dang, et al. technical report. *arXiv preprint arXiv:2503.20215*, 2025.
+[113] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, et al. technical report. *arXiv preprint arXiv:2509.17765*, 2025.
 
-Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, et al. technical report. *arXiv preprint arXiv:2509.17765*, 2025.
+[114] Dongchao Yang, Jinchuan Tian, Xu Tan, Rongjie Huang, Songxiang Liu, Xuankai Chang, Jiatong Shi, Sheng Zhao, Jiang Bian, Zhou Zhao, et al. : An audio foundation model toward universal audio generation. *arXiv preprint arXiv:2310.00704*, 2023.
 
-Dongchao Yang, Jinchuan Tian, Xu Tan, Rongjie Huang, Songxiang Liu, Xuankai Chang, Jiatong Shi, Sheng Zhao, Jiang Bian, Zhou Zhao, et al. : An audio foundation model toward universal audio generation. *arXiv preprint arXiv:2310.00704*, 2023.
+[115] Shu-wen Yang, Po-Han Chi, Yung-Sung Chuang, Cheng-I Jeff Lai, Kushal Lakhotia, Yist Y Lin, Andy T Liu, Jiatong Shi, Xuankai Chang, Guan-Ting Lin, et al. : Speech processing universal performance benchmark. In *Proceedings of Interspeech*, pp. 1194–1198, 2021.
 
-Shu-wen Yang, Po-Han Chi, Yung-Sung Chuang, Cheng-I Jeff Lai, Kushal Lakhotia, Yist Y Lin, Andy T Liu, Jiatong Shi, Xuankai Chang, Guan-Ting Lin, et al. : Speech processing universal performance benchmark. In *Proceedings of Interspeech*, pp. 1194–1198, 2021.
+[116] Zhen Ye, Peiwen Sun, Jiahe Lei, Hongzhan Lin, Xu Tan, Zheqi Dai, Qiuqiang Kong, Jianyi Chen, Jiahao Pan, Qifeng Liu, et al. Codec does matter: Exploring the semantic shortcoming of codec for audio language model. In *Proceedings of AAAI*, pp. 25697–25705, 2025.
 
-Zhen Ye, Peiwen Sun, Jiahe Lei, Hongzhan Lin, Xu Tan, Zheqi Dai, Qiuqiang Kong, Jianyi Chen, Jiahao Pan, Qifeng Liu, et al. Codec does matter: Exploring the semantic shortcoming of codec for audio language model. In *Proceedings of AAAI*, pp. 25697–25705, 2025.
+[117] Neil Zeghidour, Alejandro Luebs, Ahmed Omran, Jan Skoglund, and Marco Tagliasacchi. : An end-to-end neural audio codec. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 30: 495–507, 2021.
 
-Neil Zeghidour, Alejandro Luebs, Ahmed Omran, Jan Skoglund, and Marco Tagliasacchi. : An end-to-end neural audio codec. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 30: 495–507, 2021.
+[118] Dong Zhang, Gang Wang, Jinlong Xue, Kai Fang, Liang Zhao, Rui Ma, Shuhuai Ren, Shuo Liu, Tao Guo, Weiji Zhuang, et al. : Audio language models are few-shot learners. *arXiv preprint arXiv:2512.23808*, 2025.
 
-Dong Zhang, Gang Wang, Jinlong Xue, Kai Fang, Liang Zhao, Rui Ma, Shuhuai Ren, Shuo Liu, Tao Guo, Weiji Zhuang, et al. : Audio language models are few-shot learners. *arXiv preprint arXiv:2512.23808*, 2025.
+[119] Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, et al. : Open pre-trained Transformer language models. *arXiv preprint arXiv:2205.01068*, 2022.
 
-Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, et al. : Open pre-trained Transformer language models. *arXiv preprint arXiv:2205.01068*, 2022.
+[120] Xin Zhang, Dong Zhang, Shimin Li, Yaqian Zhou, and Xipeng Qiu. : Unified speech tokenizer for speech language models. In *Proceedings of ICLR*, volume 2024, pp. 31798–31818, 2024.
 
-Xin Zhang, Dong Zhang, Shimin Li, Yaqian Zhou, and Xipeng Qiu. : Unified speech tokenizer for speech language models. In *Proceedings of ICLR*, volume 2024, pp. 31798–31818, 2024.
+[121] Jinghao Zhou, Chen Wei, Huiyu Wang, Wei Shen, Cihang Xie, Alan Yuille, and Tao Kong. Image BERT pre-training with online tokenizer. In *Proceedings of ICLR*, 2022.
 
-Jinghao Zhou, Chen Wei, Huiyu Wang, Wei Shen, Cihang Xie, Alan Yuille, and Tao Kong. Image BERT pre-training with online tokenizer. In *Proceedings of ICLR*, 2022.
-
-Yongxin Zhu, Dan Su, Liqiang He, Linli Xu, and Dong Yu. Generative pre-trained speech language model with efficient hierarchical Transformer. In *Proceedings of ACL*, pp. 1764–1775, 2024.
+[122] Yongxin Zhu, Dan Su, Liqiang He, Linli Xu, and Dong Yu. Generative pre-trained speech language model with efficient hierarchical Transformer. In *Proceedings of ACL*, pp. 1764–1775, 2024.
 
 # A Additional Related Work
 
@@ -1455,8 +1453,6 @@ LT-Swap comprises three complementary tasks. Each example is a quadruplet $(S_1,
 
 - **WordSwap (WS; semantics)**: Two target words from the same part of speech and nonzero frequency bin are placed in separate contexts in which they are semantically appropriate. Exchanging the targets yields sentences that remain syntactically well formed but become semantically anomalous. For example,
 
-  
-
   $$\begin{aligned}
       &\qquad S_1: \text{``The \textit{cat} is sleeping on the mat.''}
       && S_1^{*}: \text{``The \textit{boat} is sleeping on the mat.''} \\
@@ -1464,11 +1460,7 @@ LT-Swap comprises three complementary tasks. Each example is a quadruplet $(S_1,
       && S_2^{*}: \text{``The \textit{cat} is sailing on the sea.''}
   \end{aligned}$$
 
-  
-
 - **InflectionSwap (IS; morphosyntax)**: Two inflected forms of the same lemma, such as the bare and present-participle forms of a verb, are placed in contexts that license their respective forms. Exchanging them creates morphosyntactic violations while holding the underlying lemma fixed. For example,
-
-  
 
   $$\begin{aligned}
       &\qquad S_1: \text{``He couldn't \textit{sleep} last night.''}
@@ -1477,11 +1469,7 @@ LT-Swap comprises three complementary tasks. Each example is a quadruplet $(S_1,
       && S_2^{*}: \text{``The baby was \textit{sleep} peacefully.''}
   \end{aligned}$$
 
-  
-
 - **AgreementSwap (AS; syntax)**: Singular and plural target forms are exchanged between contexts, breaking a targeted agreement relation. The task covers subject-verb, antecedent-anaphor, and determiner-noun agreement, with short- and long-distance variants where applicable. For example, a subject-verb agreement quadruplet is:
-
-  
 
   $$\begin{aligned}
       &\qquad S_1: \text{``The \textit{strategist} analyzes.''}
@@ -1489,8 +1477,6 @@ LT-Swap comprises three complementary tasks. Each example is a quadruplet $(S_1,
       &\qquad S_2: \text{``The \textit{strategists} analyze.''}
       && S_2^{*}: \text{``The \textit{strategist} analyze.''}
   \end{aligned}$$
-
-  
 
 #### Benchmark construction.
 
@@ -2714,7 +2700,7 @@ For each metric, we first compute the sample variance across runs separately at 
 Fixing the SLM seed controls seeded random choices, such as weight initialization and data ordering, but does not necessarily guarantee full determinism during SLM training. We estimate $\sigma_{\mathsf{res}}$ as the sample standard deviation across the eight fixed-seed repetitions in Exp. (3), obtaining a nonzero estimate for every reported metric ($\sigma_{\mathsf{res}} > 0$). The observed variance $\sigma_{\mathsf{enc,obs}}^2$ in Exp. (1) therefore includes both encoder variation and residual variation from SLM retraining. Under an additive variance model, we estimate the encoder component by subtracting the residual variance: $$\begin{equation}
     \sigma_\mathsf{enc}^2 = \sigma_{\mathsf{enc,obs}}^2 - \sigma_\mathsf{res}^2.
 \end{equation}$$ The SLM-training variance $\sigma_\mathsf{slm}^2$ observed in Exp. (2) also includes both variation across SLM seeds and residual variation. Retaining both contributions, we estimate the pooled standard deviation for independent encoder and SLM retraining as $$\begin{equation}
-    
+
     \sigma_\mathsf{tot} = \left(
         \sigma_{\mathsf{enc}}^2 + \sigma_{\mathsf{slm}}^2
     \right)^{1/2},

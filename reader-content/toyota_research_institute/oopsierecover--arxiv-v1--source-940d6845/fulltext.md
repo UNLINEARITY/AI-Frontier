@@ -248,112 +248,114 @@ This work was conducted in the Robot Interactive Intelligence (RobIn) Lab at The
 
 url@samestyle
 
-P. Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai *et al.*, “$\pi_{0.5}$: A vision-language-action model with open-world generalization,” 2025.
+## References
 
-J. Bjorck, F. Castañeda, N. Cherniadev, X. Da, R. Ding, L. Fan, Y. Fang, D. Fox, F. Hu, S. Huang *et al.*, “Gr00t n1: An open foundation model for generalist humanoid robots,” 2025.
+[1] P. Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai *et al.*, “$\pi_{0.5}$: A vision-language-action model with open-world generalization,” 2025.
 
-M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi *et al.*, “Openvla: An open-source vision-language-action model,” 2024.
+[2] J. Bjorck, F. Castañeda, N. Cherniadev, X. Da, R. Ding, L. Fan, Y. Fang, D. Fox, F. Hu, S. Huang *et al.*, “Gr00t n1: An open foundation model for generalist humanoid robots,” 2025.
 
-A. Balaji, A. Bahety, S. Ambatipudi, D. Lam, J. Xu, and R. Martín-Martín, “OopsieVerse: A safety benchmark with damage-aware simulation for robot manipulation,” in *RSS*, 2026.
+[3] M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi *et al.*, “Openvla: An open-source vision-language-action model,” 2024.
 
-S. Ross, G. Gordon, and D. Bagnell, “A reduction of imitation learning and structured prediction to no-regret online learning,” in *AISTATS*.plus 0.5em minus 0.4emJMLR, 2011.
+[4] A. Balaji, A. Bahety, S. Ambatipudi, D. Lam, J. Xu, and R. Martín-Martín, “OopsieVerse: A safety benchmark with damage-aware simulation for robot manipulation,” in *RSS*, 2026.
 
-M. Kelly, C. Sidrane, K. Driggs-Campbell, and M. J. Kochenderfer, “Hg-dagger: Interactive imitation learning with human experts,” in *(ICRA)*.plus 0.5em minus 0.4emIEEE, 2019.
+[5] S. Ross, G. Gordon, and D. Bagnell, “A reduction of imitation learning and structured prediction to no-regret online learning,” in *AISTATS*.plus 0.5em minus 0.4emJMLR, 2011.
 
-H. Liu, S. Nasiriany, L. Zhang, Z. Bao, and Y. Zhu, “Robot learning on the job: Human-in-the-loop autonomy and learning during deployment,” *The International Journal of Robotics Research*, 2025.
+[6] M. Kelly, C. Sidrane, K. Driggs-Campbell, and M. J. Kochenderfer, “Hg-dagger: Interactive imitation learning with human experts,” in *(ICRA)*.plus 0.5em minus 0.4emIEEE, 2019.
 
-M. Murray, D. Chen, S. Bagaria, D. Fortier, T. Hellebrekers, G. Mullins, H. Gajarla, O. Mees, M. Cakmak, and A. Kolobov, “Flowdagger: Human-in-the-loop adaptation of generative robot policies in latent space,” 2026.
+[7] H. Liu, S. Nasiriany, L. Zhang, Z. Bao, and Y. Zhu, “Robot learning on the job: Human-in-the-loop autonomy and learning during deployment,” *The International Journal of Robotics Research*, 2025.
 
-A. C. Kakas, R. A. Kowalski, and F. Toni, “Abductive logic programming,” *Journal of logic and computation*, 1992.
+[8] M. Murray, D. Chen, S. Bagaria, D. Fortier, T. Hellebrekers, G. Mullins, H. Gajarla, O. Mees, M. Cakmak, and A. Kolobov, “Flowdagger: Human-in-the-loop adaptation of generative robot policies in latent space,” 2026.
 
-A. Mandlekar, D. Xu, R. Martı́n-Martı́n, Y. Zhu, L. Fei-Fei, and S. Savarese, “Human-in-the-loop imitation learning using remote teleoperation,” 2020.
+[9] A. C. Kakas, R. A. Kowalski, and F. Toni, “Abductive logic programming,” *Journal of logic and computation*, 1992.
 
-J. Spencer, S. Choudhury, M. Barnes, M. Schmittle, M. Chiang, P. Ramadge, and S. Srinivasa, “Learning from interventions,” in *Robotics: Science and Systems (RSS)*, 2020.
+[10] A. Mandlekar, D. Xu, R. Martı́n-Martı́n, Y. Zhu, L. Fei-Fei, and S. Savarese, “Human-in-the-loop imitation learning using remote teleoperation,” 2020.
 
-L. X. Shi, Z. Hu, T. Z. Zhao, A. Sharma, K. Pertsch, J. Luo, S. Levine, and C. Finn, “Yell at your robot: Improving on-the-fly from language corrections,” 2024.
+[11] J. Spencer, S. Choudhury, M. Barnes, M. Schmittle, M. Chiang, P. Ramadge, and S. Srinivasa, “Learning from interventions,” in *Robotics: Science and Systems (RSS)*, 2020.
 
-H. Liu, A. Chen, Y. Zhu, A. Swaminathan, A. Kolobov, and C.-A. Cheng, “Interactive robot learning from verbal correction,” 2023.
+[12] L. X. Shi, Z. Hu, T. Z. Zhao, A. Sharma, K. Pertsch, J. Luo, S. Levine, and C. Finn, “Yell at your robot: Improving on-the-fly from language corrections,” 2024.
 
-X. Sun, S. Yang, Y. Chen, F. Fan, Y. Liang, and D. Rakita, “Dynamic rank adjustment in diffusion policies for efficient and flexible training,” 2025.
+[13] H. Liu, A. Chen, Y. Zhu, A. Swaminathan, A. Kolobov, and C.-A. Cheng, “Interactive robot learning from verbal correction,” 2023.
 
-Q. Gu, Y. Ju, S. Sun, I. Gilitschenski, H. Nishimura, M. Itkina, and F. Shkurti, “Safe: Multitask failure detection for vision-language-action models,” *NeurIPS*, 2026.
+[14] X. Sun, S. Yang, Y. Chen, F. Fan, Y. Liang, and D. Rakita, “Dynamic rank adjustment in diffusion policies for efficient and flexible training,” 2025.
 
-Z. Lin, J. Duan, H. Fang, D. Fox, R. Krishna, C. Tan, and B. Wen, “Failsafe: Reasoning and recovery from failures in vision-language-action models,” 2025.
+[15] Q. Gu, Y. Ju, S. Sun, I. Gilitschenski, H. Nishimura, M. Itkina, and F. Shkurti, “Safe: Multitask failure detection for vision-language-action models,” *NeurIPS*, 2026.
 
-H. Zhang, Y. Lu, B. Wang, X. Kang, Y.-L. Kuo, Z. Cheng, M. Wang, and O. C. Jenkins, “Foresight: Failure detection for long-horizon robotic manipulation with action-conditioned world model latents,” 2026.
+[16] Z. Lin, J. Duan, H. Fang, D. Fox, R. Krishna, C. Tan, and B. Wen, “Failsafe: Reasoning and recovery from failures in vision-language-action models,” 2025.
 
-A. Z. Ren, A. Dixit, A. Bodrova, S. Singh, S. Tu, N. Brown, P. Xu, L. Takayama, F. Xia, J. Varley *et al.*, “Robots that ask for help: Uncertainty alignment for large language model planners,” 2023.
+[17] H. Zhang, Y. Lu, B. Wang, X. Kang, Y.-L. Kuo, Z. Cheng, M. Wang, and O. C. Jenkins, “Foresight: Failure detection for long-horizon robotic manipulation with action-conditioned world model latents,” 2026.
 
-R. Sinha, A. Elhafsi, C. Agia, M. Foutter, E. Schmerling, and M. Pavone, “Real-time anomaly detection and reactive planning with large language models,” 2024.
+[18] A. Z. Ren, A. Dixit, A. Bodrova, S. Singh, S. Tu, N. Brown, P. Xu, L. Takayama, F. Xia, J. Varley *et al.*, “Robots that ask for help: Uncertainty alignment for large language model planners,” 2023.
 
-H. Liu, S. Dass, R. Martı́n-Martı́n, and Y. Zhu, “Model-based runtime monitoring with interactive imitation learning,” in *ICRA*.plus 0.5em minus 0.4emIEEE, 2024.
+[19] R. Sinha, A. Elhafsi, C. Agia, M. Foutter, E. Schmerling, and M. Pavone, “Real-time anomaly detection and reactive planning with large language models,” 2024.
 
-H. Liu, Y. Zhang, E. Zhang, J. Liu, C. Ding, and Y. Zhu, “Multi-task interactive robot fleet learning with visual world models,” 2024.
+[20] H. Liu, S. Dass, R. Martı́n-Martı́n, and Y. Zhu, “Model-based runtime monitoring with interactive imitation learning,” in *ICRA*.plus 0.5em minus 0.4emIEEE, 2024.
 
-A. Bajcsy, D. P. Losey, M. K. O’Malley, and A. D. Dragan, “Learning from physical human corrections, one feature at a time,” in *HRI*, 2018, pp. 141–149.
+[21] H. Liu, Y. Zhang, E. Zhang, J. Liu, C. Ding, and Y. Zhu, “Multi-task interactive robot fleet learning with visual world models,” 2024.
 
-D. Ramachandran, E. Amir *et al.*, “Bayesian inverse reinforcement learning.” in *IJCAI*, vol. 7, 2007, pp. 2586–2591.
+[22] A. Bajcsy, D. P. Losey, M. K. O’Malley, and A. D. Dragan, “Learning from physical human corrections, one feature at a time,” in *HRI*, 2018, pp. 141–149.
 
-D. Hadfield-Menell, S. Milli, P. Abbeel, S. J. Russell, and A. Dragan, “Inverse reward design,” *Advances in neural information processing systems*, vol. 30, 2017.
+[23] D. Ramachandran, E. Amir *et al.*, “Bayesian inverse reinforcement learning.” in *IJCAI*, vol. 7, 2007, pp. 2586–2591.
 
-A. Bajcsy, D. P. Losey, M. K. O’malley, and A. D. Dragan, “Learning robot objectives from physical human interaction,” in *Conference on robot learning*, 2017.
+[24] D. Hadfield-Menell, S. Milli, P. Abbeel, S. J. Russell, and A. Dragan, “Inverse reward design,” *Advances in neural information processing systems*, vol. 30, 2017.
 
-A. Bobu, A. Bajcsy, J. F. Fisac, S. Deglurkar, and A. D. Dragan, “Quantifying hypothesis space misspecification in learning from human-robot demonstrations and physical corrections,” *arXiv preprint arXiv:2002.00941*, 2020.
+[25] A. Bajcsy, D. P. Losey, M. K. O’malley, and A. D. Dragan, “Learning robot objectives from physical human interaction,” in *Conference on robot learning*, 2017.
 
-Y. J. Ma, W. Liang, G. Wang, D.-A. Huang, O. Bastani, D. Jayaraman, Y. Zhu, J. Fan *et al.*, “Eureka: Human-level reward design via coding large language models,” in *ICLR*, vol. 2024, 2024, pp. 26 516–26 560.
+[26] A. Bobu, A. Bajcsy, J. F. Fisac, S. Deglurkar, and A. D. Dragan, “Quantifying hypothesis space misspecification in learning from human-robot demonstrations and physical corrections,” *arXiv preprint arXiv:2002.00941*, 2020.
 
-Y. J. Ma, W. Liang, H. Wang, S. Wang, Y. Zhu, L. Fan, O. Bastani, and D. Jayaraman, “DrEureka: Language model guided sim-to-real transfer,” *RSS*, 2024.
+[27] Y. J. Ma, W. Liang, G. Wang, D.-A. Huang, O. Bastani, D. Jayaraman, Y. Zhu, J. Fan *et al.*, “Eureka: Human-level reward design via coding large language models,” in *ICLR*, vol. 2024, 2024, pp. 26 516–26 560.
 
-K. Baumli, S. Baveja, F. Behbahani, H. Chan, G. Comanici, S. Flennerhag, M. Gazeau, K. Holsheimer, D. Horgan, M. Laskin *et al.*, “Vision-language models as a source of rewards,” 2023.
+[28] Y. J. Ma, W. Liang, H. Wang, S. Wang, Y. Zhu, L. Fan, O. Bastani, and D. Jayaraman, “DrEureka: Language model guided sim-to-real transfer,” *RSS*, 2024.
 
-Y. Wang, Z. Sun, J. Zhang, Z. Xian, E. Biyik, D. Held, and Z. Erickson, “RL-VLM-f: Reinforcement learning from vision language foundation model feedback,” in *ICML*, 2024, pp. 51 484–51 501.
+[29] K. Baumli, S. Baveja, F. Behbahani, H. Chan, G. Comanici, S. Flennerhag, M. Gazeau, K. Holsheimer, D. Horgan, M. Laskin *et al.*, “Vision-language models as a source of rewards,” 2023.
 
-N. Kumar, W. Shen, F. Ramos, D. Fox, T. Lozano-Pérez, L. P. Kaelbling, and C. R. Garrett, “Open-world task and motion planning via vision-language model generated constraints,” *IEEE Robotics and Automation Letters*, 2026.
+[30] Y. Wang, Z. Sun, J. Zhang, Z. Xian, E. Biyik, D. Held, and Z. Erickson, “RL-VLM-f: Reinforcement learning from vision language foundation model feedback,” in *ICML*, 2024, pp. 51 484–51 501.
 
-C. Gumbsch, L. Barcellona, L. Schünemann, P. Karageorgis, A. Zadaianchuk, Z. Wang, S. Zakharov, F. Despinoy, R. Aljundi, and E. Gavves, “From demonstrations to rewards: Test-time prompt optimization for vlm reward models,” *arXiv preprint arXiv:2606.00083*, 2026.
+[31] N. Kumar, W. Shen, F. Ramos, D. Fox, T. Lozano-Pérez, L. P. Kaelbling, and C. R. Garrett, “Open-world task and motion planning via vision-language model generated constraints,” *IEEE Robotics and Automation Letters*, 2026.
 
-W. Huang, C. Wang, Y. Li, R. Zhang, and L. Fei-Fei, “Rekep: Spatio-temporal reasoning of relational keypoint constraints for robotic manipulation,” in *Conference on robot learning*, 2024.
+[32] C. Gumbsch, L. Barcellona, L. Schünemann, P. Karageorgis, A. Zadaianchuk, Z. Wang, S. Zakharov, F. Despinoy, R. Aljundi, and E. Gavves, “From demonstrations to rewards: Test-time prompt optimization for vlm reward models,” *arXiv preprint arXiv:2606.00083*, 2026.
 
-W. Huang, C. Wang, R. Zhang, Y. Li, J. Wu, and L. Fei-Fei, “Voxposer: Composable 3d value maps for robotic manipulation with language models,” *arXiv preprint arXiv:2307.05973*, 2023.
+[33] W. Huang, C. Wang, Y. Li, R. Zhang, and L. Fei-Fei, “Rekep: Spatio-temporal reasoning of relational keypoint constraints for robotic manipulation,” in *Conference on robot learning*, 2024.
 
-J. Tremblay, T. To, A. Molchanov, S. Tyree, J. Kautz, and S. Birchfield, “Synthetically trained neural networks for learning human-readable plans from real-world demonstrations,” in *ICRA*, 2018.
+[34] W. Huang, C. Wang, R. Zhang, Y. Li, J. Wu, and L. Fei-Fei, “Voxposer: Composable 3d value maps for robotic manipulation with language models,” *arXiv preprint arXiv:2307.05973*, 2023.
 
-J. Xin, L. Zheng, K. Rahmani, J. Wei, J. Holtz, I. Dillig, and J. Biswas, “Programmatic imitation learning from unlabeled and noisy demonstrations,” *IEEE RAL*, 2024.
+[35] J. Tremblay, T. To, A. Molchanov, S. Tyree, J. Kautz, and S. Birchfield, “Synthetically trained neural networks for learning human-readable plans from real-world demonstrations,” in *ICRA*, 2018.
 
-N. Patton, K. Rahmani, M. Missula, J. Biswas, and I. Dillig, “Programming-by-demonstration for long-horizon robot tasks,” *Proceedings of the ACM on Programming Languages*, 2024.
+[36] J. Xin, L. Zheng, K. Rahmani, J. Wei, J. Holtz, I. Dillig, and J. Biswas, “Programmatic imitation learning from unlabeled and noisy demonstrations,” *IEEE RAL*, 2024.
 
-J. Liang, W. Huang, F. Xia, P. Xu, K. Hausman, B. Ichter, P. Florence, and A. Zeng, “Code as policies: Language model programs for embodied control,” in *ICRA*.plus 0.5em minus 0.4emIEEE, 2023, pp. 9493–9500.
+[37] N. Patton, K. Rahmani, M. Missula, J. Biswas, and I. Dillig, “Programming-by-demonstration for long-horizon robot tasks,” *Proceedings of the ACM on Programming Languages*, 2024.
 
-A. Wagenmaker, M. Nakamoto, Y. Zhang, S. Park, W. Yagoub, A. Nagabandi, A. Gupta, and S. Levine, “Steering your diffusion policy with latent space reinforcement learning,” 2025.
+[38] J. Liang, W. Huang, F. Xia, P. Xu, K. Hausman, B. Ichter, P. Florence, and A. Zeng, “Code as policies: Language model programs for embodied control,” in *ICRA*.plus 0.5em minus 0.4emIEEE, 2023, pp. 9493–9500.
 
-M. M. Hong, J. Zhang, A. Nagabandi, and A. Gupta, “Tmrl: Diffusion timestep-modulated pretraining enables exploration for efficient policy finetuning,” 2026.
+[39] A. Wagenmaker, M. Nakamoto, Y. Zhang, S. Park, W. Yagoub, A. Nagabandi, A. Gupta, and S. Levine, “Steering your diffusion policy with latent space reinforcement learning,” 2025.
 
-A. Tang, W. Chen, A. Wagenmaker, C. Finn, and S. Levine, “Improving robotic generalist policies via flow reversal steering,” 2026.
+[40] M. M. Hong, J. Zhang, A. Nagabandi, and A. Gupta, “Tmrl: Diffusion timestep-modulated pretraining enables exploration for efficient policy finetuning,” 2026.
 
-S. Vats, D. K. Jha, M. Likhachev, O. Kroemer, and D. Romeres, “Recoverychaining: Learning local recovery policies for robust manipulation,” *IROS*, 2025.
+[41] A. Tang, W. Chen, A. Wagenmaker, C. Finn, and S. Levine, “Improving robotic generalist policies via flow reversal steering,” 2026.
 
-Y. Wu, R. Tian, G. Swamy, and A. Bajcsy, “From foresight to forethought: Vlm-in-the-loop policy steering via latent alignment,” *RSS*, 2025.
+[42] S. Vats, D. K. Jha, M. Likhachev, O. Kroemer, and D. Romeres, “Recoverychaining: Learning local recovery policies for robust manipulation,” *IROS*, 2025.
 
-Y. Wu, A. Li, T. Hermans, F. Ramos, A. Bajcsy, and C. PÃŠrez-D’Arpino, “Do what you say: Steering vision-language-action models via runtime reasoning-action alignment verification,” *ICRA*, 2026.
+[43] Y. Wu, R. Tian, G. Swamy, and A. Bajcsy, “From foresight to forethought: Vlm-in-the-loop policy steering via latent alignment,” *RSS*, 2025.
 
-S. Liu, I. S. Singh, Y. Xu, J. Duan, and R. Krishna, “Vls: Steering pretrained robot policies via vision-language models,” *CoRL*, 2026.
+[44] Y. Wu, A. Li, T. Hermans, F. Ramos, A. Bajcsy, and C. PÃŠrez-D’Arpino, “Do what you say: Steering vision-language-action models via runtime reasoning-action alignment verification,” *ICRA*, 2026.
 
-M. Nakamoto, O. Mees, A. Kumar, and S. Levine, “Steering your generalists: Improving robotic foundation models via value guidance,” *arXiv preprint arXiv:2410.13816*, 2024.
+[45] S. Liu, I. S. Singh, Y. Xu, J. Duan, and R. Krishna, “Vls: Steering pretrained robot policies via vision-language models,” *CoRL*, 2026.
 
-Y. Wang, L. Wang, Y. Du, B. Sundaralingam, X. Yang, Y.-W. Chao, C. Pérez-D’Arpino, D. Fox, and J. Shah, “Inference-time policy steering through human interactions,” in *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 2025.
+[46] M. Nakamoto, O. Mees, A. Kumar, and S. Levine, “Steering your generalists: Improving robotic foundation models via value guidance,” *arXiv preprint arXiv:2410.13816*, 2024.
 
-M. Du and S. Song, “Dynaguide: Steering diffusion polices with active dynamic guidance,” *Advances in Neural Information Processing Systems*, 2026.
+[47] Y. Wang, L. Wang, Y. Du, B. Sundaralingam, X. Yang, Y.-W. Chao, C. Pérez-D’Arpino, D. Fox, and J. Shah, “Inference-time policy steering through human interactions,” in *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 2025.
 
-N. Carion, L. Gustafson, Y.-T. Hu, S. Debnath, R. Hu, D. Suris Coll-Vinent, C. Ryali, K. V. Alwala, H. Khedr, A. Huang *et al.*, “Sam 3: Segment anything with concepts,” in *ICLR*, vol. 2026, 2026.
+[48] M. Du and S. Song, “Dynaguide: Steering diffusion polices with active dynamic guidance,” *Advances in Neural Information Processing Systems*, 2026.
 
-S. Nasiriany, A. Maddukuri, L. Zhang, A. Parikh, A. Lo, A. Joshi, A. Mandlekar, and Y. Zhu, “Robocasa: Large-scale simulation of everyday tasks for generalist robots,” in *RSS*, 2024.
+[49] N. Carion, L. Gustafson, Y.-T. Hu, S. Debnath, R. Hu, D. Suris Coll-Vinent, C. Ryali, K. V. Alwala, H. Khedr, A. Huang *et al.*, “Sam 3: Segment anything with concepts,” in *ICLR*, vol. 2026, 2026.
 
-S. Nasiriany, S. Nasiriany, A. Maddukuri, and Y. Zhu, “Robocasa365: A large-scale simulation framework for training and benchmarking generalist robots,” in *ICLR*, vol. 2026, 2026, pp. 98 643–98 667.
+[50] S. Nasiriany, A. Maddukuri, L. Zhang, A. Parikh, A. Lo, A. Joshi, A. Mandlekar, and Y. Zhu, “Robocasa: Large-scale simulation of everyday tasks for generalist robots,” in *RSS*, 2024.
 
-D. Snyder, A. J. Hancock, A. Badithela, E. Dixon, P. Miller, R. A. Ambrus, A. Majumdar, M. Itkina, and H. Nishimura, “Is your imitation learning policy better than mine? policy comparison with near-optimal stopping,” 2025.
+[51] S. Nasiriany, S. Nasiriany, A. Maddukuri, and Y. Zhu, “Robocasa365: A large-scale simulation framework for training and benchmarking generalist robots,” in *ICLR*, vol. 2026, 2026, pp. 98 643–98 667.
 
-H.-P. Piepho, “An algorithm for a letter-based representation of all-pairwise comparisons,” *Journal of Computational and Graphical Statistics*, vol. 13, no. 2, pp. 456–466, 2004.
+[52] D. Snyder, A. J. Hancock, A. Badithela, E. Dixon, P. Miller, R. A. Ambrus, A. Majumdar, M. Itkina, and H. Nishimura, “Is your imitation learning policy better than mine? policy comparison with near-optimal stopping,” 2025.
 
-A. Khazatsky, K. Pertsch, S. Nair, A. Balakrishna, S. Dasari, S. Karamcheti, S. Nasiriany, M. K. Srirama, L. Y. Chen, K. Ellis, P. D. Fagan, J. Hejna, M. Itkina *et al.*, “DROID: A large-scale in-the-wild robot manipulation dataset,” in *RSS*, 2024.
+[53] H.-P. Piepho, “An algorithm for a letter-based representation of all-pairwise comparisons,” *Journal of Computational and Graphical Statistics*, vol. 13, no. 2, pp. 456–466, 2004.
 
-D. Snyder, A. Badithela, N. Matni, G. Pappas, A. Majumdar, M. Itkina, and H. Nishimura, “Beyond binary success: Sample-efficient and statistically rigorous robot policy comparison,” 2026.
+[54] A. Khazatsky, K. Pertsch, S. Nair, A. Balakrishna, S. Dasari, S. Karamcheti, S. Nasiriany, M. K. Srirama, L. Y. Chen, K. Ellis, P. D. Fagan, J. Hejna, M. Itkina *et al.*, “DROID: A large-scale in-the-wild robot manipulation dataset,” in *RSS*, 2024.
+
+[55] D. Snyder, A. Badithela, N. Matni, G. Pappas, A. Majumdar, M. Itkina, and H. Nishimura, “Beyond binary success: Sample-efficient and statistically rigorous robot policy comparison,” 2026.

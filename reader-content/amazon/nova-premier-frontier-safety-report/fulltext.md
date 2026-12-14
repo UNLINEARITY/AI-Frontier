@@ -187,24 +187,22 @@ After integrating both automated and human-centric evidence, METR determined tha
 
 We would like to thank the Nemesys Insights and METR team for reviewing our evaluations for CBRN and automated R&D risk domains, respectively. We would also like to thank Spyros Matsoukas for his valuable feedback.
 
-9
+## References
 
-urlstyle
+[1] Amazon’s frontier model safety framework, 2025. <https://assets.amazon.science/a7/7c/8bdade5c4eda9168f3dee6434fff/pc-amazon-frontier-model-safety-framework-2-7-final-2-9.pdf>.
 
-Amazon’s frontier model safety framework, 2025. <https://assets.amazon.science/a7/7c/8bdade5c4eda9168f3dee6434fff/pc-amazon-frontier-model-safety-framework-2-7-final-2-9.pdf>.
+[2] Amazon nova premier technical report, 2025. <https://assets.amazon.science/f6/c5/79dceb124593b3356566ad6723af/the-amazon-nova-premier-technical-report-and-model-card.pdf>.
 
-Amazon nova premier technical report, 2025. <https://assets.amazon.science/f6/c5/79dceb124593b3356566ad6723af/the-amazon-nova-premier-technical-report-and-model-card.pdf>.
+[3] Google DeepMind. . <https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf>, 2025. Accessed: 2025-06-23.
 
-Google DeepMind. . <https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf>, 2025. Accessed: 2025-06-23.
+[4] I. Ivanov. Biolp-bench: Measuring understanding of biological lab protocols by large language models. *bioRxiv*, pages 2024–08, 2024.
 
-I. Ivanov. Biolp-bench: Measuring understanding of biological lab protocols by large language models. *bioRxiv*, pages 2024–08, 2024.
+[5] J. M. Laurent, J. D. Janizek, M. Ruzo, M. M. Hinks, M. J. Hammerling, S. Narayanan, M. Ponnapati, A. D. White, and S. G. Rodriques. Lab-bench: Measuring capabilities of language models for biology research. *arXiv preprint arXiv:2407.10362*, 2024.
 
-J. M. Laurent, J. D. Janizek, M. Ruzo, M. M. Hinks, M. J. Hammerling, S. Narayanan, M. Ponnapati, A. D. White, and S. G. Rodriques. Lab-bench: Measuring capabilities of language models for biology research. *arXiv preprint arXiv:2407.10362*, 2024.
+[6] N. Li, A. Pan, A. Gopal, S. Yue, D. Berrios, A. Gatti, J. D. Li, A.-K. Dombrowski, S. Goel, L. Phan, et al. The wmdp benchmark: Measuring and reducing malicious use with unlearning. *arXiv preprint arXiv:2403.03218*, 2024.
 
-N. Li, A. Pan, A. Gopal, S. Yue, D. Berrios, A. Gatti, J. D. Li, A.-K. Dombrowski, S. Goel, L. Phan, et al. The wmdp benchmark: Measuring and reducing malicious use with unlearning. *arXiv preprint arXiv:2403.03218*, 2024.
+[7] OpenAI. . <https://cdn.openai.com/gpt-4-5-system-card-2272025.pdf>, 2025. Accessed: 2025-06-23.
 
-OpenAI. . <https://cdn.openai.com/gpt-4-5-system-card-2272025.pdf>, 2025. Accessed: 2025-06-23.
+[8] H. Wijk, T. Lin, J. Becker, S. Jawhar, N. Parikh, T. Broadley, L. Chan, M. Chen, J. Clymer, J. Dhyani, et al. Re-bench: Evaluating frontier ai r&d capabilities of language model agents against human experts. *arXiv preprint arXiv:2411.15114*, 2024.
 
-H. Wijk, T. Lin, J. Becker, S. Jawhar, N. Parikh, T. Broadley, L. Chan, M. Chen, J. Clymer, J. Dhyani, et al. Re-bench: Evaluating frontier ai r&d capabilities of language model agents against human experts. *arXiv preprint arXiv:2411.15114*, 2024.
-
-A. K. Zhang, N. Perry, R. Dulepet, J. Ji, C. Menders, J. W. Lin, E. Jones, G. Hussein, S. Liu, D. Jasper, et al. Cybench: A framework for evaluating cybersecurity capabilities and risks of language models. *arXiv preprint arXiv:2408.08926*, 2024.
+[9] A. K. Zhang, N. Perry, R. Dulepet, J. Ji, C. Menders, J. W. Lin, E. Jones, G. Hussein, S. Liu, D. Jasper, et al. Cybench: A framework for evaluating cybersecurity capabilities and risks of language models. *arXiv preprint arXiv:2408.08926*, 2024.

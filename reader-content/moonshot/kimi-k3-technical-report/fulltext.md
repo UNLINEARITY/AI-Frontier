@@ -1506,6 +1506,312 @@ Reasoning effort is exposed as a global option message of type `thinking-effort`
 
 More broadly, this is the common implementation of all option messages: `tool_choice`, `response_format`, and `thinking-effort` are each translated into a short natural-language instruction placed in context, rather than into dedicated special syntax. Because the pre-trained model already follows such instructions well, new options can be introduced with little or no additional training—a direct embodiment of the low-alignment-tax design principle stated above.
 
+## References
+
+Kimi Team, Yu Zhang, Zongyu Lin, Xingcheng Yao, Jiaxi Hu, Fanqing Meng, Chengyin Liu, Xin Men, et al. Kimi Linear: An Expressive, Efficient Attention Architecture. 2025. arXiv:2510.26692.
+
+Kimi Team. Attention Residuals. 2026.
+
+Kimi Team. Kimi K2: Open Agentic Intelligence. 2025. arXiv:2507.20534.
+
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, et al. Scaling Laws for Neural Language Models. 2020. arXiv:2001.08361.
+
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, et al. Training Compute-Optimal Large Language Models. 2022. arXiv:2203.15556.
+
+OpenAI. Learning to Reason with LLMs. *://openai.com/index/learning-to-reason-with-llms/*, 2024.
+
+OpenAI. Introducing OpenAI o3 and o4-mini. 2025. <https://openai.com/index/introducing-o3-and-o4-mini/>
+
+Anthropic. Claude’s Extended Thinking. *://www.anthropic.com/research/visible-extended-thinking*, 2025.
+
+Anthropic. Introducing Claude 4. *://www.anthropic.com/news/claude-4*, 2025.
+
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang, Qihao Zhu, Runxin Xu, Ruoyu Zhang, et al. DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning. *Nature*, 2025. doi:10.1038/s41586-025-09422-z. <http://dx.doi.org/10.1038/s41586-025-09422-z>
+
+Kimi Team. Kimi k1.5: Scaling Reinforcement Learning with LLMs. 2025. arXiv:2501.12599.
+
+Kimi Team. Kimi K2.5: Visual Agentic Intelligence. *arXiv preprint arXiv:2602.02276*, 2026.
+
+Aohan Zeng, Xin Lv, Zhenyu Hou, Zhengxiao Du, Qinkai Zheng, Bin Chen, Da Yin, Chendi Ge, et al. GLM-5: from Vibe Coding to Agentic Engineering. 2026. arXiv:2602.15763.
+
+DeepSeek-AI. DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence. *arXiv preprint arXiv:2606.19348*, 2026.
+
+Xiaomi MiMo Team. MiMo-V2.5-Pro. *://huggingface.co/collections/XiaomiMiMo/mimo-v25*, 2026.
+
+Thinking Machines Lab. Inkling: Our Open-Weights Model. *://thinkingmachines.ai/news/introducing-inkling/*, 2026.
+
+Kevin Lu, Thinking Machines Lab. On-policy distillation. *Thinking Machines Lab: Connectionism*, 2025. <https://thinkingmachines.ai/blog/on-policy-distillation/>
+
+B. Xiao, B. Xia, B. Yang, B. Gao, B. Shen, C. Zhang, C. He, C. Lou, et al. MiMo-V2-Flash Technical Report. *arXiv preprint arXiv:2601.02780*, 2026.
+
+Imanol Schlag, Kazuki Irie, Jürgen Schmidhuber. Linear Transformers Are Secretly Fast Weight Programmers. *Proceedings of ICML*, 2021. <https://proceedings.mlr.press/v139/schlag21a.html>
+
+Songlin Yang, Jan Kautz, Ali Hatamizadeh. Gated Delta Networks: Improving Mamba2 with Delta Rule. *Proceedings of ICLR*, 2025. <https://openreview.net/forum?id=r8H7xhYPwz>
+
+Songlin Yang, Bailin Wang, Yu Zhang, Yikang Shen, Yoon Kim. Parallelizing Linear Transformers with the Delta Rule over Sequence Length. *Proceedings of NeurIPS*, 2024.
+
+Songlin Yang, Bailin Wang, Yikang Shen, Rameswar Panda, Yoon Kim. Gated Linear Attention Transformers with Hardware-Efficient Training. *Proceedings of ICML*, 2024.
+
+Tri Dao, Albert Gu. Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality. *CoRR*, 2024. arXiv:2405.21060. doi:10.48550/ARXIV.2405.21060.
+
+Zhen Qin, Songlin Yang, Weixuan Sun, Xuyang Shen, Dong Li, Weigao Sun, Yiran Zhong. HGRN2: Gated Linear RNNs with State Expansion. 2024. arXiv:2404.07904.
+
+Soham De, Samuel L. Smith, Anushan Fernando, Aleksandar Botev, George Cristian-Muraru, Albert Gu, Ruba Haroun, Leonard Berrada, et al. Griffin: Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models. 2024. arXiv:2402.19427.
+
+Bo Peng, Ruichong Zhang, Daniel Goldstein, Eric Alcaide, Xingjian Du, Haowen Hou, Jiaju Lin, Jiaxing Liu, et al. RWKV-7 "Goose" with Expressive Dynamic State Evolution. 2025. arXiv:2503.14456.
+
+Biao Zhang, Rico Sennrich. Root mean square layer normalization. *Advances in NeurIPS*, 2019.
+
+Zihan Qiu, Zekun Wang, Bo Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men, Le Yu, et al. Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free. 2025. arXiv:2505.06708.
+
+DeepSeek-AI. DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model. 2024. arXiv:2405.04434.
+
+Bowen Peng, Jeffrey Quesnelle, Honglu Fan, Enrico Shippole. Yarn: Efficient context window extension of large language models. *arXiv preprint arXiv:2309.00071*, 2023.
+
+Haiquan Qiu, Quanming Yao. Why Low-Precision Transformer Training Fails: An Analysis on Flash Attention. *International Conference on Learning Representations (ICLR)*, 2026. arXiv:2510.04212.
+
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun. Deep Residual Learning for Image Recognition. 2015. arXiv:1512.03385.
+
+Dzmitry Bahdanau, Kyunghyun Cho, Yoshua Bengio. Neural Machine Translation by Jointly Learning to Align and Translate. 2014. arXiv:1409.0473.
+
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, Illia Polosukhin. Attention is All you Need. *Advances in NeurIPS*, 2017. <https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf>
+
+Angelos Katharopoulos, Apoorv Vyas, Nikolaos Pappas, FranFleuret. Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention. *Proceedings of ICML*, 2020. <https://proceedings.mlr.press/v119/katharopoulos20a.html>
+
+Maxim Milakov, Natalia Gimelshein. Online normalizer calculation for softmax. 2018. arXiv:1805.02867.
+
+Venmugil Elango, Nidhi Bhatia, Roger Waleffe, Rasoul Shafipour, Tomer Asida, Abhinav Khattar, Nave Assaf, Maximilian Golub, et al. LatentMoE: Toward Optimal Accuracy per FLOP and Parameter in Mixture of Experts. 2026. arXiv:2601.18089.
+
+Damai Dai, Chengqi Deng, Chenggang Zhao, R. X. Xu, Huazuo Gao, Deli Chen, Jiashi Li, Wangding Zeng, et al. DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models. 2024. arXiv:2401.06066.
+
+Yann N. Dauphin, Angela Fan, Michael Auli, David Grangier. Language Modeling with Gated Convolutional Networks. *Proceedings of the 34th International Conference on Machine Learning*, 2017. <https://proceedings.mlr.press/v70/dauphin17a.html>
+
+Noam Shazeer. GLU Variants Improve Transformer. 2020. arXiv:2002.05202.
+
+Peijie Jiang, Yuqi Feng, Cunyin Peng, Qian Zhao, Jia Liu, Kunlong Chen, Zhiqiang Zhang, Jun Zhou. PowLU: An Activation Function for Stable Pre-Training of LLMs. 2026. arXiv:2605.25704.
+
+William Fedus, Barret Zoph, Noam Shazeer. Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity. *Journal of Machine Learning Research*, 2022.
+
+DeepSeek-AI, Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, et al. DeepSeek-V3 Technical Report. 2024. arXiv:2412.19437.
+
+Ailin Huang, Ang Li, Aobo Kong, others. Step 3.5 Flash: Open Frontier-Level Intelligence with 11B Active Parameters. *arXiv preprint arXiv:2602.10604*, 2026.
+
+Jianlin Su. Travels in MoE: 6. Promoting Load Balance via Optimal Assignment. 2026. <https://spaces.ac.cn/archives/11619>
+
+Hanchi Sun, Yixin Liu, Yonghui Wu, Lichao Sun. Expert Threshold Routing for Autoregressive Language Modeling with Dynamic Computation Allocation and Load Balancing. 2026. arXiv:2603.11535.
+
+Kimi Team. Kimi-vl technical report. *arXiv preprint arXiv:2504.07491*, 2025.
+
+Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, Jeremy Bernstein. Muon: An Optimizer for Hidden Layers in Neural Networks. 2024. <https://kellerjordan.github.io/posts/muon/>
+
+Jianlin Su. Muon Optimizer Guide: Quick Start and Key Details. 2025. <https://kexue.fm/archives/11416>
+
+Shengding Hu, Yuge Tu, Xu Han, others. MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies. 2024. arXiv:2404.06395.
+
+Bita Darvish Rouhani, Ritchie Zhao, Ankit More, Mathew Hall, Alireza Khodamoradi, Summer Deng, others. Microscaling Data Formats for Deep Learning. *arXiv preprint arXiv:2310.10537*, 2023. arXiv:2310.10537.
+
+Benoit Jacob, Skirmantas Kligys, Bo Chen, Menglong Zhu, Matthew Tang, Andrew Howard, Hartwig Adam, Dmitry Kalenichenko. Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference. *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2018.
+
+Yuhui Li, Fangyun Wei, Chao Zhang, Hongyang Zhang. EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test. 2025. arXiv:2503.01840.
+
+Alexander Samarin, Sergei Krutikov, Anton Shevtsov, Sergei Skvortsov, Filipp Fisin, Alexander Golubev. LK Losses: Direct Acceptance Rate Optimization for Speculative Decoding. 2026. arXiv:2602.23881.
+
+Kimi CLI. 2026. <https://www.kimi.com/code>
+
+Claude Code. 2026. <https://docs.anthropic.com/en/docs/claude-code>
+
+Codex. 2026. <https://github.com/openai/codex>
+
+OpenClaw. 2026. <https://docs.openclaw.ai/>
+
+Hermes Agent. 2026. <https://hermes-agent.nousresearch.com/docs/>
+
+Songlin Yang, Yu Zhang. FLA: A Triton-Based Library for Hardware-Efficient Implementations of Linear Attention Mechanism. 2024. <https://github.com/fla-org/flash-linear-attention>
+
+Benjamin F. Spector, Simran Arora, Aaryan Singhal, Arjun Parthasarathy, Daniel Y. Fu, Christopher Ré. ThunderKittens: Simple, Fast, and Adorable Kernels. *The Thirteenth International Conference on Learning Representations*, 2025. <https://openreview.net/forum?id=0fJfVOSUra>
+
+Lei Wang, Yu Cheng, Yining Shi, Zhengju Tang, Zhiwen Mo, Wenhao Xie, Lingxiao Ma, Yuqing Xia, et al. TileLang: A Composable Tiled Programming Model for AI Systems. *arXiv preprint arXiv:2504.17577*, 2025. <https://arxiv.org/abs/2504.17577>
+
+Yutian Chen, Zhiyuan Li, Yucheng Wang, Ming Wei. FlashKDA: Flash Kimi Delta Attention. 2026. <https://github.com/MoonshotAI/FlashKDA>
+
+Yaoyu Wang. Context Parallelism for DeltaNet. 2025. <https://yywangcs.notion.site/DeltaNet-2a9fc9f5d8058013a498f34e0b25bd52>
+
+Hao Liu, Matei Zaharia, Pieter Abbeel. Ring Attention with Blockwise Transformers for Near-Infinite Context. 2023. arXiv:2310.01889.
+
+Weigao Sun, Zhen Qin, Dong Li, Xuyang Shen, Yu Qiao, Yiran Zhong. Linear Attention Sequence Parallelism. 2024. arXiv:2404.02882.
+
+Weigao Sun, Disen Lan, Yiran Zhong, Xiaoye Qu, Yu Cheng. LASP-2: Rethinking Sequence Parallelism for Linear Attention and Its Hybrid. 2025. arXiv:2502.07563.
+
+Eric Martin, Chris Cundy. Parallelizing Linear Recurrent Neural Nets Over Sequence Length. *Proceedings of ICLR*, 2018. <https://openreview.net/forum?id=HyUNwulC->
+
+Yanping Huang, Youlong Cheng, Ankur Bapna, Orhan Firat, Dehao Chen, Mia Chen, HyoukJoong Lee, Jiquan Ngiam, et al. Gpipe: Efficient training of giant neural networks using pipeline parallelism. *Advances in neural information processing systems*, 2019.
+
+Deepak Narayanan, Mohammad Shoeybi, Jared Casper, Patrick LeGresley, Mostofa Patwary, Vijay Korthikanti, Dmitri Vainbrand, Prethvi Kashinkunti, et al. Efficient large-scale language model training on gpu clusters using megatron-lm. *Proceedings of the international conference for high performance computing, networking, storage and analysis*, 2021.
+
+Dmitry Lepikhin, HyoukJoong Lee, Yuanzhong Xu, Dehao Chen, Orhan Firat, Yanping Huang, Maxim Krikun, Noam Shazeer, et al. Gshard: Scaling giant models with conditional computation and automatic sharding. *arXiv preprint arXiv:2006.16668*, 2020.
+
+Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, Yuxiong He. Zero: Memory optimizations toward training trillion parameter models. *SC20: International Conference for High Performance Computing, Networking, Storage and Analysis*, 2020.
+
+Sam Ade Jacobs, Masahiro Tanaka, Chengming Zhang, Minjia Zhang, Shuaiwen Leon Song, Samyam Rajbhandari, Yuxiong He. DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models. 2023. arXiv:2309.14509.
+
+Chenggang Zhao, Shangyan Zhou, Liyue Zhang, Chengqi Deng, Zhean Xu, Yuxuan Liu, Kuai Yu, Jiashi Li, et al. DeepEP: an efficient expert-parallel communication library. *GitHub*, 2025.
+
+Zijie Yan, Hongxiao Bai, Xin Yao, Dennis Liu, Tong Liu, Hongbin Liu, Pingtian Li, Evan Wu, et al. Scalable Training of Mixture-of-Experts Models with Megatron Core. 2026. arXiv:2603.07685.
+
+Xinming Wei, Chao Jin, Tuo Dai, Yinmin Zhong, Shan Yu, Chengxu Yang, Bingyang Wu, Zili Zhang, et al. UltraEP: Unleash MoE Training and Inference on Rack-Scale Nodes with Near-Optimal Load Balancing. 2026. arXiv:2606.04101.
+
+Wentao Guo, Mayank Mishra, Xinle Cheng, Ion Stoica, Tri Dao. SonicMoE: Accelerating MoE with IO and Tile-aware Optimizations. 2025. arXiv:2512.14080.
+
+Ruoyu Qin, Zheming Li, Weiran He, Mingxing Zhang, Yongwei Wu, Weimin Zheng, Xinran Xu. Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving. 2024. arXiv:2407.00079.
+
+Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, et al. Muon is Scalable for LLM Training. 2025. arXiv:2502.16982.
+
+Weiqi Feng, Yangrui Chen, Shaoyu Wang, Yanghua Peng, Haibin Lin, Minlan Yu. Optimus: Accelerating Large-Scale Multi-Modal LLM Training by Bubble Exploitation. *2025 USENIX Annual Technical Conference (USENIX ATC 25)*, 2025. <https://www.usenix.org/conference/atc25/presentation/feng>
+
+Alexandru Agache, Marc Brooker, Alexandra Iordache, Anthony Liguori, Rolf Neugebauer, Phil Piwonka, Diana-Maria Popa. Firecracker: Lightweight Virtualization for Serverless Applications. *17th USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2020.
+
+Huiba Li, Yifan Yuan, Rui Du, Kai Ma, Lanzheng Liu, Windsor Hsu. DADI: Block-Level Image Service for Agile and Elastic Application Deployment. *2020 USENIX Annual Technical Conference (USENIX ATC)*, 2020.
+
+Dao AI Lab. ReplaySSM: Cache SSM Inputs, Not State. *://tridao.me/blog/2026/replayssm/*, 2026.
+
+Better MoE Model Inference with Warp Decode. 2026. <https://cursor.com/blog/warp-decode>
+
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, Samuel R Bowman. Gpqa: A graduate-level google-proof q&a benchmark. *First Conference on Language Modeling*, 2024.
+
+Artificial Analysis. 2026. <https://artificialanalysis.ai/>
+
+Artificial Analysis Long Context Reasoning (AA-LCR). 2026. <https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning>
+
+Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang, Chen Bo Calvin Zhang, Mohamed Shaaban, et al. Humanity’s Last Exam. 2025. arXiv:2501.14249.
+
+DeepSWE Benchmark. 2026. <https://deepswe.datacurve.ai/>
+
+ProgramBench. 2026. <https://www.vals.ai/benchmarks/programbench>
+
+Mike A Merrill, Alexander G Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich, Lin Shi, Jeong Yeon Shin, et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. *arXiv preprint arXiv:2601.11868*, 2026.
+
+FrontierSWE. 2026. <https://www.frontierswe.com/>
+
+SWE Marathon. 2026. <https://www.swe-marathon.org/>
+
+PostTrainBench. 2026. <https://posttrainbench.com/>
+
+Bohan Lyu, Yucheng Yang, Siqiao Huang, Jiaru Zhang, Qixin Xu, Xinghan Li, Xinyang Han, Yicheng Zhang, et al. MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI. 2026. arXiv:2605.08678.
+
+Minyang Tian, Luyu Gao, Shizhuo Dylan Zhang, Xinan Chen, Cunwei Fan, Xuefei Guo, Roland Haas, Pan Ji, et al. SciCode: A Research Coding Benchmark Curated by Scientists. 2024. arXiv:2407.13168.
+
+Jason Wei, Zhiqing Sun, Spencer Papay, Scott McKinney, Jeffrey Han, Isa Fulford, Hyung Won Chung, Alex Tachard Passos, et al. BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents. 2025. arXiv:2504.12516.
+
+Nikhita Vedula, Marcus Collins, Eugene Agichtein, Oleg Rokhlenko. DeepSearchQA: Bridging the Comprehensiveness Gap for Deep Research Agents. 2025. <https://storage.googleapis.com/deepmind-media/DeepSearchQA/DeepSearchQA_benchmark_paper.pdf>
+
+Manasi Sharma, Chen Bo Calvin Zhang, Chaithanya Bandi, Clinton Wang, Ankit Aich, Huy Nghiem, Tahseen Rabbani, Ye Htet, et al. ResearchRubrics: A Benchmark of Prompts and Rubrics For Evaluating Deep Research Agents. *The Fourteenth International Conference on Learning Representations*, 2026. <https://openreview.net/forum?id=ErnvfmSX0P>
+
+Junlong Li, Wenshuo Zhao, Jian Zhao, Weihao Zeng, Haoze Wu, Xiaochen Wang, Rui Ge, Yuxuan Cao, et al. The Tool Decathlon: Benchmarking Language Agents for Diverse, Realistic, and Long-Horizon Task Execution. 2025. arXiv:2510.25726.
+
+Zijian Wu, Xiangyan Liu, Xinyuan Zhang, Lingjun Chen, Fanqing Meng, Lingxiao Du, Yiran Zhao, Fanshi Zhang, et al. MCPMark: A benchmark for stress-testing realistic and comprehensive mcp use. *arXiv preprint arXiv:2509.24002*, 2025.
+
+Chaithanya Bandi, Razvan-Gabriel Dumitru, Ben Hertzberg, Divyansh Agarwal, Geobio Boo, Tejas Polakam, Sami Hassaan, Jeff Da, et al. MCP-Atlas: A Large-Scale Benchmark for Tool-Use Competency with Real MCP Servers. 2026. arXiv:2602.00933.
+
+Daniel Shepard, Robin Salimans. AutomationBench. 2026. arXiv:2604.18934.
+
+Yuetai Li, Yichen Feng, Zhangchen Xu, Zixian Ma, Kaiyuan Zheng, Fengqing Jiang, Xinghua Sun, Rulin Shao, et al. JobBench: Aligning Agent Work With Human Will. 2026. arXiv:2605.26329.
+
+Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Grace Kim, Michele Wang, Olivia Watkins, Simón Posada Fishman, Marwan Aljubeh, et al. GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. 2025. arXiv:2510.04374.
+
+AA-Briefcase: Agentic Knowledge Work Benchmark. 2026. <https://artificialanalysis.ai/evaluations/aa-briefcase>
+
+Agents’ Last Exam. 2026. <https://agents-last-exam.org/leaderboard>
+
+Yiyou Sun, Xinyang Han, Weichen Zhang, Yuanbo Pang, Tianyu Wang, Yuhan Cao, Yixiao Huang, Chris Duroiu, et al. Agents’ Last Exam. 2026. arXiv:2606.05405.
+
+Bertie Vidgen, Austin Mann, Abby Fennelly, John Wright Stanly, Lucas Rothman, Marco Burstein, Julien Benchek, David Ostrofsky, et al. APEX-Agents. 2026. arXiv:2601.14242.
+
+Krista Opsahl-Ong, Arnav Singhvi, Jasmine Collins, Ivan Zhou, Cindy Wang, Ashutosh Baheti, Owen Oertell, Jacob Portes, et al. OfficeQA Pro: An Enterprise Benchmark for End-to-End Grounded Reasoning. 2026. arXiv:2603.08655.
+
+Jian Zhu, Yuzheng Zhang, Zeyao Ma, Bohan Zhang, Armin Schoepf, Daniel Woloch, Peter Yiliu Wang, Guangyu Robert Yang, et al. SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflows. 2026. arXiv:2606.29955.
+
+Tianbao Xie, Mengqi Yuan, Danyang Zhang, Xinzhuang Xiong, Zhennan Shen, Zilong Zhou, Xinyuan Wang, Yanxu Chen, et al. Introducing OSWorld-Verified. *xlang.ai*, 2025. <https://xlang.ai/blog/osworld-verified>
+
+Mengqi Yuan, Zilong Zhou, Xinzhuang Xiong, Weiming Wu, Jiayang Sun, Jiamin Song, Kaiqian Cui, Bowen Wang, et al. OSWorld2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks. 2026. arXiv:2606.29537.
+
+Kean Shi, Zihang Li, Tianyi Ma, Zengji Tu, Jialong Wu, Xinbo Xu, Qingyao Yang, Ruoyu Wu, et al. SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to Solve Professional Workflows?. 2026. arXiv:2605.15777.
+
+$\tau^3$-Banking. 2026. <https://taubench.com/blog/tau-knowledge.html>
+
+Harvey LAB: Legal Agent Benchmark. 2026. <https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark>
+
+CorpFin v2. 2026. <https://www.vals.ai/benchmarks/corp_fin_v2>
+
+Finance Agent v2. 2026. <https://www.vals.ai/benchmarks/fabv2>
+
+Legal Research Bench. 2026. <https://www.vals.ai/benchmarks/legal_research>
+
+Runjie Zhou, Youbo Shao, Haoyu Lu, Bowei Xing, Tongtong Bai, Yujie Chen, Jie Zhao, Lin Sui, et al. WorldVQA: Measuring Atomic World Knowledge in Multimodal Large Language Models. 2026. arXiv:2602.02537.
+
+Linke Ouyang, Yuan Qu, Hongbin Zhou, Jiawei Zhu, Rui Zhang, Qunshu Lin, Bin Wang, Zhiyuan Zhao, et al. OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations. 2025. arXiv:2412.07626.
+
+Kimi Team. PerceptionBench: Evaluating Atomic Visual Perception in Multimodal Large Language Models. 2026. arXiv:2607.24957.
+
+Chaoyou Fu, Yuhan Dai, Yongdong Luo, Lei Li, Shuhuai Ren, Renrui Zhang, Zihan Wang, Chenyu Zhou, et al. Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis. 2024. arXiv:2405.21075.
+
+Yilun Zhao, Haowei Zhang, Lujing Xie, Tongyan Hu, Guo Gan, Yitao Long, Zhiyuan Hu, Weiyuan Chen, et al. MMVU: Measuring Expert-Level Multi-Discipline Video Understanding. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2025.
+
+Liang Chen, Weichu Xie, Yiyan Liang, Hongfeng He, Hans Zhao, Zhibo Yang, Zhiqi Huang, Haoning Wu, et al. BabyVision: Visual Reasoning Beyond Language. 2026. arXiv:2601.06521.
+
+Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, et al. MMMU-Pro: A More Robust Multi-discipline Multimodal Understanding Benchmark. 2024. arXiv:2409.02813.
+
+Zirui Wang, Mengzhou Xia, Luxi He, Howard Chen, Yitao Liu, Richard Zhu, Kaiqu Liang, Xindi Wu, et al. CharXiv: Charting Gaps in Realistic Chart Understanding in Multimodal LLMs. 2024. arXiv:2406.18521.
+
+Ke Wang, Junting Pan, Weikang Shi, Zimu Lu, Houxing Ren, Aojun Zhou, Mingjie Zhan, Hongsheng Li. Measuring Multimodal Mathematical Reasoning with MATH-Vision Dataset. *Advances in NeurIPS*, 2024. doi:10.52202/079017-3014. <https://proceedings.neurips.cc/paper_files/paper/2024/file/ad0edc7d5fa1a783f063646968b7315b-Paper-Datasets_and_Benchmarks_Track.pdf>
+
+Jonathan Roberts, Mohammad Reza Taesiri, Ansh Sharma, Akash Gupta, Samuel Roberts, Ioana Croitoru, Simion-Vlad Bogolin, Jialu Tang, et al. ZeroBench: An Impossible Visual Benchmark for Contemporary Large Multimodal Models. 2025. arXiv:2502.09696.
+
+Claude Fable 5. 2026. <https://www.anthropic.com/news/claude-fable-5-mythos-5>
+
+GPT-5.6 Sol. 2026. <https://openai.com/index/previewing-gpt-5-6-sol/>
+
+Claude Opus 4.8. 2026. <https://www.anthropic.com/news/claude-opus-4-8>
+
+GPT-5.5. 2026. <https://openai.com/index/introducing-gpt-5-5/>
+
+GLM-5.2. 2026. <https://z.ai/blog/glm-5.2>
+
+Vals AI. 2026. <https://www.vals.ai/>
+
+The Tool Decathlon: Benchmarking Language Agents for Diverse, Realistic, and Long-Horizon Task Execution. <https://toolathlon.xyz/introduction>
+
+JobBench: Aligning Agent Work with Human Will. <https://job-bench.github.io/>
+
+UK AI Security Institute, U.S. Center for AI Standards, Innovation. Preliminary Assessment of Kimi K3’s Cyber Capabilities. *://www.aisi.gov.uk/blog/preliminary-assessment-of-kimi-k3s-cyber-capabilities*, 2026.
+
+LMArena Leaderboard. 2026. <https://lmarena.ai/leaderboard>
+
+Claude Sonnet 5. 2026. <https://www-cdn.anthropic.com/283ef97c476cf442c91d9a37d5b214242a55bb92/Claude%20Sonnet%205%20System%20Card.pdf>
+
+Claude Sonnet 5. 2026. <https://www.anthropic.com/news/claude-sonnet-5>
+
+Philippe Tillet, Hsiang-Tsung Kung, David Cox. Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations. *Proceedings of the 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages (MAPL)*, 2019.
+
+Chris Lattner, Mehdi Amini, Uday Bondhugula, Albert Cohen, Andy Davis, Jacques Pienaar, River Riddle, Tatiana Shpeisman, et al. MLIR: Scaling Compiler Infrastructure for Domain Specific Computation. *2021 IEEE/ACM International Symposium on Code Generation and Optimization (CGO)*, 2021. doi:10.1109/CGO51591.2021.9370308.
+
+Adam Paszke, others. PyTorch: An Imperative Style, High-Performance Deep Learning Library. 2019. arXiv:1912.01703.
+
+NCCL: The NVIDIA Collective Communications Library. 2026. <https://developer.nvidia.com/nccl>
+
+Jason Ansel, Edward Z. Yang, Horace He, Natalia Gimelshein, Animesh Jain, others. PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation. *Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)*, 2024. doi:10.1145/3620665.3640366.
+
+cuBLAS. 2026. <https://developer.nvidia.com/cublas>
+
+Inc. Nangate. Nangate 45nm Open Cell Library. *://si2.org/open-cell-library/*, 2010.
+
+Kimi Team. Kimi K3: Open Frontier Intelligence. <https://www.kimi.com/blog/kimi-k3>
+
+Mike Lewis, Shruti Bhosale, Tim Dettmers, Naman Goyal, Luke Zettlemoyer. BASE Layers: Simplifying Training of Large, Sparse Models. *Proceedings of ICML*, 2021.
+
+Yuan Sun. Binary-Integer-Programming Based Algorithm for Expert Load Balancing in Mixture-of-Experts Models. 2025. arXiv:2502.15451.
+
+OpenAI Harmony Response Format. 2025. <https://github.com/openai/harmony>
+
 [^1]: <https://huggingface.co/moonshotai/Kimi-K3>
 
 [^2]: The construction builds on DeltaNet context parallelism . The KDA implementation is available in [FLA PR #691](https://github.com/fla-org/flash-linear-attention/pull/691).

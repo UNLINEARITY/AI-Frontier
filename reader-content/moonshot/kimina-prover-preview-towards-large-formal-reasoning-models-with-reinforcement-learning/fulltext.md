@@ -995,4 +995,70 @@ theorem aime_1987_p5 (x y : ℤ) (h₀ : y ^ 2 + 3 * (x ^ 2 * y ^ 2) = 30 * x ^ 
 
 The reasoning contains a logical gap when trying to prove $x^2 \leq 4$. Although correctly showing that $x=\pm3$ and $x=\pm4$ lead to non-integer values for $y$, it fails to address whether larger values of $x$ could satisfy the equation. The model mistakenly assumed that solving the cases for $n=3$ and $n=4$ would resolve all cases for $n>2$. This **incomplete case analysis** pattern hinders the model from solving problems correctly.
 
+## References
+
+Claude 3.7 Sonnet System Card. *://anthropic.com/claude-3-7-sonnet-system-card*, 2025.
+
+Zhangir Azerbayev, Bartosz Piotrowski, Hailey Schoelkopf, Edward W. Ayers, Dragomir Radev, Jeremy Avigad. ProofNet: Autoformalizing and Formally Proving Undergraduate-Level Mathematics. 2023.
+
+AI achieves silver-medal standard solving International Mathematical Olympiad problems. 2024.
+
+DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. 2025.
+
+Emily First, Markus N. Rabe, Talia Ringer, Yuriy Brun. Baldur: Whole-Proof Generation and Repair with Large Language Models. 2023.
+
+Yinya Huang, Xiaohan Lin, Zhengying Liu, Qingxing Cao, Huajian Xin, Haiming Wang, Zhenguo Li, Linqi Song et al. MUSTARD: Mastering Uniform Synthesis of Theorem and Proof Data. 2024.
+
+Albert Q. Jiang et al. Draft, Sketch, and Prove: Guiding Formal Theorem Provers with Informal Proofs. 2023.
+
+Albert Q. Jiang, Wenda Li, Mateja Jamnik. Multilingual Mathematical Autoformalization. 2023.
+
+Kimi k1.5: Scaling reinforcement learning with llms. *arXiv preprint arXiv:2501.12599*, 2025.
+
+Guillaume Lample, Timothee Lacroix, Marie-Anne Lachaux, Aurelien Rodriguez, Amaury Hayat, Thibaut Lavril, Gabriel Ebner, Xavier Martinet et al. HyperTree Proof Search for Neural Theorem Proving. *Advances in Neural Information Processing Systems*, 2022.
+
+A read-eval-print-loop for Lean 4. *GitHub repository*, 2023.
+
+Jia Li, Edward Beeching, Lewis Tunstall, Ben Lipkin, Roman Soletskyi, Shengyi Costa Huang, Kashif Rasul, Longhui Yu et al. NuminaMath. *://github.com/project-numina/aimo-progress-prize/blob/main/report/numina_dataset.pdf*, 2024.
+
+Yang Li, Dong Du, Linfeng Song, Chen Li, Weikang Wang, Tao Yang, Haitao Mi. HunyuanProver: A Scalable Data Synthesis Framework and Guided Tree Search for Automated Theorem Proving. 2025.
+
+Haohan Lin, Zhiqing Sun, Sean Welleck, Yiming Yang. Lean-STaR: Learning to Interleave Thinking and Proving. *The Thirteenth International Conference on Learning Representations*, 2025.
+
+Yong Lin, Shange Tang, Bohan Lyu, Jiayun Wu, Hongzhou Lin, Kaiyu Yang, Jia Li, Mengzhou Xia et al. Goedel-Prover: A Frontier Model for Open-Source Automated Theorem Proving. 2025.
+
+Leonardo de Moura, Sebastian Ullrich. The Lean 4 Theorem Prover and Programming Language. *Automated Deduction – CADE 28: 28th International Conference on Automated Deduction, Virtual Event, July 12–15, 2021, Proceedings*, 2021.
+
+Tobias Nipkow, Lawrence C Paulson, Markus Wenzel. Isabelle/HOL: a proof assistant for higher-order logic. 2002.
+
+Numina Lean Server: Technical Report. *arXiv preprint forthcoming*, 2025.
+
+Aaron OpenAI, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Aleksander Madry et al. OpenAI o1 System Card. 2024.
+
+Stanislas Polu, Jesse Michael Han, Kunhao Zheng, Mantas Baksys, Igor Babuschkin, Ilya Sutskever. Formal Mathematics Statement Curriculum Learning. 2022.
+
+Qwen2.5: A Party of Foundation Models. 2024.
+
+David Renshaw. Compfiles: Catalog Of Math Problems Formalized In Lean. *://github.com/dwrensha/compfiles*, 2024.
+
+George Tsoukalas, Jasper Lee, John Jennings, Jimmy Xin, Michelle Ding, Michael Jennings, Amitayush Thakur, Swarat Chaudhuri et al. PutnamBench: Evaluating Neural Theorem-Provers on the Putnam Mathematical Competition. 2024.
+
+Haiming Wang et al. Dt-solver: Automated theorem proving with dynamic-tree sampling guided by proof-level value function. *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2023.
+
+Haiming Wang, Huajian Xin, Zhengying Liu, Wenda Li, Yinya Huang, Jianqiao Lu, Zhicheng Yang, Jing Tang et al. Proving Theorems Recursively. 2024.
+
+Haiming Wang, Huajian Xin, Chuanyang Zheng, Lin Li, Zhengying Liu, Qingxing Cao, Yinya Huang, Jing Xiong et al. LEGO-Prover: Neural Theorem Proving with Growing Libraries. 2023.
+
+Ruida Wang, Rui Pan, Yuxin Li, Jipeng Zhang, Yizhen Jia, Shizhe Diao, Renjie Pi, Junjie Hu et al. MA-LoT: Multi-Agent Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving. 2025.
+
+Zijian Wu, Suozhi Huang, Zhejian Zhou, Huaiyuan Ying, Jiayu Wang, Dahua Lin, Kai Chen. InternLM2.5-StepProver: Advancing Automated Theorem Proving via Expert Iteration on Large-Scale LEAN Problems. 2024.
+
+Huajian Xin, Z. Z. Ren, Junxiao Song, Zhihong Shao, Wanjia Zhao, Haocheng Wang, Bo Liu, Liyue Zhang et al. DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search. 2024.
+
+Ran Xin, Chenguang Xi, Jie Yang, Feng Chen, Hang Wu, Xia Xiao, Yifan Sun, Shen Zheng et al. BFS-Prover: Scalable Best-First Tree Search for LLM-based Automatic Theorem Proving. 2025.
+
+Jingyuan Zhang, Qi Wang, Xingguang Ji, Yahui Liu, Yang Yue, Fuzheng Zhang, Di Zhang, Guorui Zhou et al. Leanabell-Prover: Posttraining Scaling in Formal Reasoning. 2025.
+
+Kunhao Zheng, Jesse Michael Han, Stanislas Polu. MiniF2F: a cross-system benchmark for formal Olympiad-level mathematics. 2022.
+
 [^1]: <https://github.com/MoonshotAI/Kimina-Prover-Preview>

@@ -345,150 +345,150 @@ The Authors acknowledge John Subosits for helpful feedback on the manuscript and
 
 Claude is used for code prototyping, refactoring, and running experiments. ChatGPT is used to fix syntax and grammar errors of the main text.
 
-10
+## References
 
-Ross Girshick. Fast r-cnn. In *Proceedings of the 2015 IEEE International Conference on Computer Vision (ICCV)*, ICCV ’15, page 1440–1448, USA, 2015. IEEE Computer Society.
+[1] Ross Girshick. Fast r-cnn. In *Proceedings of the 2015 IEEE International Conference on Computer Vision (ICCV)*, ICCV ’15, page 1440–1448, USA, 2015. IEEE Computer Society.
 
-Xiaqing Pan, Nicholas Charron, Yongqian Yang, Scott Peters, Thomas Whelan, Chen Kong, Omkar Parkhi, Richard Newcombe, and Yuheng Carl Ren. . In *2023 IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 20076–20086, Los Alamitos, CA, USA, October 2023. IEEE Computer Society.
+[2] Xiaqing Pan, Nicholas Charron, Yongqian Yang, Scott Peters, Thomas Whelan, Chen Kong, Omkar Parkhi, Richard Newcombe, and Yuheng Carl Ren. . In *2023 IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 20076–20086, Los Alamitos, CA, USA, October 2023. IEEE Computer Society.
 
-Wenxin Liu, David Caruso, Eddy Ilg, Jing Dong, Anastasios I. Mourikis, Kostas Daniilidis, Vijay Kumar, and Jakob Engel. Tlio: Tight learned inertial odometry. , 5(4):5653–5660, 2020.
+[3] Wenxin Liu, David Caruso, Eddy Ilg, Jing Dong, Anastasios I. Mourikis, Kostas Daniilidis, Vijay Kumar, and Jakob Engel. Tlio: Tight learned inertial odometry. , 5(4):5653–5660, 2020.
 
-Michael Bloesch, Sammy Omari, Marco Hutter, and Roland Siegwart. Robust visual inertial odometry using a direct EKF-based approach. In *IEEE/RSJ Intelligent Robots and Systems (IROS)*, pages 298–304, 2015.
+[4] Michael Bloesch, Sammy Omari, Marco Hutter, and Roland Siegwart. Robust visual inertial odometry using a direct EKF-based approach. In *IEEE/RSJ Intelligent Robots and Systems (IROS)*, pages 298–304, 2015.
 
-Ronald Clark, Sen Wang, Hongkai Wen, Andrew Markham, and Niki Trigoni. Vinet: Visual-inertial odometry as a sequence-to-sequence learning problem. , 31(1), Feb. 2017.
+[5] Ronald Clark, Sen Wang, Hongkai Wen, Andrew Markham, and Niki Trigoni. Vinet: Visual-inertial odometry as a sequence-to-sequence learning problem. , 31(1), Feb. 2017.
 
-Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for autonomous driving. , abs/1903.11027, 2019.
+[6] Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for autonomous driving. , abs/1903.11027, 2019.
 
-Christian Forster, Luca Carlone, Frank Dellaert, and Davide Scaramuzza. On-manifold preintegration for real-time visual–inertial odometry. , 33(1):1–21, 2017.
+[7] Christian Forster, Luca Carlone, Frank Dellaert, and Davide Scaramuzza. On-manifold preintegration for real-time visual–inertial odometry. , 33(1):1–21, 2017.
 
-Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we ready for autonomous driving? the kitti vision benchmark suite. In *Conference on Computer Vision and Pattern Recognition (CVPR)*, 2012.
+[8] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we ready for autonomous driving? the kitti vision benchmark suite. In *Conference on Computer Vision and Pattern Recognition (CVPR)*, 2012.
 
-Yiyi Liao, Jun Xie, and Andreas Geiger. -360: A novel dataset and benchmarks for urban scene understanding in 2d and 3d. , 2022.
+[9] Yiyi Liao, Jun Xie, and Andreas Geiger. -360: A novel dataset and benchmarks for urban scene understanding in 2d and 3d. , 2022.
 
-Carlos Campos, Richard Elvira, Juan J. Gómez Rodríguez, Jose M. M. Montiel, and Juan D. Tardós. : An accurate open-source library for visual, visual-inertial and multi-map SLAM. <https://github.com/UZ-SLAMLab/ORB_SLAM3>, 2020.
+[10] Carlos Campos, Richard Elvira, Juan J. Gómez Rodríguez, Jose M. M. Montiel, and Juan D. Tardós. : An accurate open-source library for visual, visual-inertial and multi-map SLAM. <https://github.com/UZ-SLAMLab/ORB_SLAM3>, 2020.
 
-Antoni Rosinol, Marcus Abate, Yun Chang, and Luca Carlone. Kimera: an open-source library for real-time metric-semantic localization and mapping. In *IEEE International Conference on Robotics and Automation (ICRA)*, pages 1689–1696, 2020.
+[11] Antoni Rosinol, Marcus Abate, Yun Chang, and Luca Carlone. Kimera: an open-source library for real-time metric-semantic localization and mapping. In *IEEE International Conference on Robotics and Automation (ICRA)*, pages 1689–1696, 2020.
 
-Tong Qin, Shaozu Cao, Jie Pan, Peiliang Li, and Shaojie Shen. : An optimization-based multi-sensor state estimator. <https://github.com/HKUST-Aerial-Robotics/VINS-Fusion>, 2019.
+[12] Tong Qin, Shaozu Cao, Jie Pan, Peiliang Li, and Shaojie Shen. : An optimization-based multi-sensor state estimator. <https://github.com/HKUST-Aerial-Robotics/VINS-Fusion>, 2019.
 
-Tong Qin, Peiliang Li, and Shaojie Shen. : A robust and versatile monocular visual-inertial state estimator. <https://github.com/HKUST-Aerial-Robotics/VINS-Mono>, 2018.
+[13] Tong Qin, Peiliang Li, and Shaojie Shen. : A robust and versatile monocular visual-inertial state estimator. <https://github.com/HKUST-Aerial-Robotics/VINS-Mono>, 2018.
 
-Michael Bloesch, Michael Burri, Sammy Omari, Marco Hutter, and Roland Siegwart. Iterated extended Kalman filter based visual-inertial odometry using direct photometric feedback. , 36(10):1053–1072, 2017.
+[14] Michael Bloesch, Michael Burri, Sammy Omari, Marco Hutter, and Roland Siegwart. Iterated extended Kalman filter based visual-inertial odometry using direct photometric feedback. , 36(10):1053–1072, 2017.
 
-Yohann Cabon, Naila Murray, and Martin Humenberger. Virtual kitti 2, 2020.
+[15] Yohann Cabon, Naila Murray, and Martin Humenberger. Virtual kitti 2, 2020.
 
-Carlos Campos, Richard Elvira, Juan J Gómez Rodrı́guez, José MM Montiel, and Juan D Tardós. Orb-slam3: An accurate open-source library for visual, visual–inertial, and multimap slam. , 37(6):1874–1890, 2021.
+[16] Carlos Campos, Richard Elvira, Juan J Gómez Rodrı́guez, José MM Montiel, and Juan D Tardós. Orb-slam3: An accurate open-source library for visual, visual–inertial, and multimap slam. , 37(6):1874–1890, 2021.
 
-Lin-Zhuo Chen, Jian Gao, Shangzhan Zhang, Yihang Chen, Ka Leong Cheng, Yipengjing Sun, Liangxiao Hu, Nan Xue, Xing Zhu, Yujun Shen, Yao Yao, and Yinghao Xu. Lingbot-map: Geometric context transformer for streaming 3d reconstruction, 2026.
+[17] Lin-Zhuo Chen, Jian Gao, Shangzhan Zhang, Yihang Chen, Ka Leong Cheng, Yipengjing Sun, Liangxiao Hu, Nan Xue, Xing Zhu, Yujun Shen, Yao Yao, and Yinghao Xu. Lingbot-map: Geometric context transformer for streaming 3d reconstruction, 2026.
 
-Xingyu Chen, Yue Chen, Yuliang Xiu, Andreas Geiger, and Anpei Chen. Ttt3r: 3d reconstruction as test-time training. In *International Conference on Learning Representations*, volume 2026, pages 50694–50718, 2026.
+[18] Xingyu Chen, Yue Chen, Yuliang Xiu, Andreas Geiger, and Anpei Chen. Ttt3r: 3d reconstruction as test-time training. In *International Conference on Learning Representations*, volume 2026, pages 50694–50718, 2026.
 
-Chong Cheng, Peilin Tao, Nanjie Yao, Guanzhi Ding, Xianda Chen, Yuansen Du, Xiaoyang Guo, Wei Yin, Weiqiang Ren, Qian Zhang, Zhengqing Chen, and Hao Wang. Horizonstream: Long-horizon attention for streaming 3d reconstruction, 2026.
+[19] Chong Cheng, Peilin Tao, Nanjie Yao, Guanzhi Ding, Xianda Chen, Yuansen Du, Xiaoyang Guo, Wei Yin, Weiqiang Ren, Qian Zhang, Zhengqing Chen, and Hao Wang. Horizonstream: Long-horizon attention for streaming 3d reconstruction, 2026.
 
-Chong Cheng, Xianda Chen, Tao Xie, Wei Yin, Weiqiang Ren, Qian Zhang, Xiaoyang Guo, and Hao Wang. Longstream: Long-sequence streaming autoregressive visual geometry. , 2026.
+[20] Chong Cheng, Xianda Chen, Tao Xie, Wei Yin, Weiqiang Ren, Qian Zhang, Xiaoyang Guo, and Hao Wang. Longstream: Long-sequence streaming autoregressive visual geometry. , 2026.
 
-Haotong Lin, Sili Chen, Jun Hao Liew, Donny Y. Chen, Zhenyu Li, Guang Shi, Jiashi Feng, and Bingyi Kang. Depth anything 3: Recovering the visual space from any views. , 2025.
+[21] Haotong Lin, Sili Chen, Jun Hao Liew, Donny Y. Chen, Zhenyu Li, Guang Shi, Jiashi Feng, and Bingyi Kang. Depth anything 3: Recovering the visual space from any views. , 2025.
 
-Franck Djeumou, Thomas Jonathan Lew, Nan Ding, Michael Thompson, Makoto Suminaka, Marcus Greiff, and John Subosits. One model to drift them all: Physics-informed conditional diffusion model for driving at the limits. In *8th Annual Conference on Robot Learning*, 2024.
+[22] Franck Djeumou, Thomas Jonathan Lew, Nan Ding, Michael Thompson, Makoto Suminaka, Marcus Greiff, and John Subosits. One model to drift them all: Physics-informed conditional diffusion model for driving at the limits. In *8th Annual Conference on Robot Learning*, 2024.
 
-Jia Deng Zachary Teed, Lahav Lipson. . <https://github.com/princeton-vl/DPVO>, 2025.
+[23] Jia Deng Zachary Teed, Lahav Lipson. . <https://github.com/princeton-vl/DPVO>, 2025.
 
-Jia Deng Zachary Teed. . <https://github.com/princeton-vl/droid-slam>, 2025.
+[24] Jia Deng Zachary Teed. . <https://github.com/princeton-vl/droid-slam>, 2025.
 
-Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud. Dust3r: Geometric 3d vision made easy. In *CVPR*, 2024.
+[25] Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud. Dust3r: Geometric 3d vision made easy. In *CVPR*, 2024.
 
-Jonas Frey, Turcan Tuna, Frank Fu, Katharine Patterson, Tianao Xu, Maurice Fallon, Cesar Cadena, and Marco Hutter. Grandtour: A legged robotics dataset in the wild for multi-modal perception and state estimation. , 2026.
+[26] Jonas Frey, Turcan Tuna, Frank Fu, Katharine Patterson, Tianao Xu, Maurice Fallon, Cesar Cadena, and Marco Hutter. Grandtour: A legged robotics dataset in the wild for multi-modal perception and state estimation. , 2026.
 
-Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel Urtasun. Vision meets robotics: The KITTI dataset. , 32(11):1231–1237, 2013.
+[27] Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel Urtasun. Vision meets robotics: The KITTI dataset. , 32(11):1231–1237, 2013.
 
-Alan Gray. Getting started with CUDA graphs, 2019. NVIDIA Technical Blog.
+[28] Alan Gray. Getting started with CUDA graphs, 2019. NVIDIA Technical Blog.
 
-Michael Grupp. evo: Python package for the evaluation of odometry and slam. <https://github.com/MichaelGrupp/evo>, 2017.
+[29] Michael Grupp. evo: Python package for the evaluation of odometry and slam. <https://github.com/MichaelGrupp/evo>, 2017.
 
-Jiarong Han, Jincheng Xiong, Yuzhou Liu, Linzhe Shi, Changjie Wu, Ning Guo, Mu Xu, Hang Zhang, and Ming Qian. Revisiting local context for long-horizon streaming 3d reconstruction. , 2026.
+[30] Jiarong Han, Jincheng Xiong, Yuzhou Liu, Linzhe Shi, Changjie Wu, Ning Guo, Mu Xu, Hang Zhang, and Ming Qian. Revisiting local context for long-horizon streaming 3d reconstruction. , 2026.
 
-Michael Kaess, Hordur Johannsson, Richard Roberts, Viorela Ila, John J Leonard, and Frank Dellaert. isam2: Incremental smoothing and mapping using the bayes tree. , 31(2):216–235, 2012.
+[31] Michael Kaess, Hordur Johannsson, Richard Roberts, Viorela Ila, John J Leonard, and Frank Dellaert. isam2: Incremental smoothing and mapping using the bayes tree. , 31(2):216–235, 2012.
 
-Nikhil Keetha, Norman Müller, Johannes Schönberger, Lorenzo Porzi, Yuchen Zhang, Tobias Fischer, Arno Knapitsch, Duncan Zauss, Ethan Weber, Nelson Antunes, Jonathon Luiten, Manuel Lopez-Antequera, Samuel Rota Bulò, Christian Richardt, Deva Ramanan, Sebastian Scherer, and Peter Kontschieder. Mapanything: Universal feed-forward metric 3d reconstruction, 2026.
+[32] Nikhil Keetha, Norman Müller, Johannes Schönberger, Lorenzo Porzi, Yuchen Zhang, Tobias Fischer, Arno Knapitsch, Duncan Zauss, Ethan Weber, Nelson Antunes, Jonathon Luiten, Manuel Lopez-Antequera, Samuel Rota Bulò, Christian Richardt, Deva Ramanan, Sebastian Scherer, and Peter Kontschieder. Mapanything: Universal feed-forward metric 3d reconstruction, 2026.
 
-Alexander Korovko, Dmitry Slepichev, Alexander Efitorov, Aigul Dzhumamuratova, Viktor Kuznetsov, Hesam Rabeti, Joydeep Biswas, and Soha Pouya. cuvslam: Cuda accelerated visual odometry and mapping. , 2025.
+[33] Alexander Korovko, Dmitry Slepichev, Alexander Efitorov, Aigul Dzhumamuratova, Viktor Kuznetsov, Hesam Rabeti, Joydeep Biswas, and Soha Pouya. cuvslam: Cuda accelerated visual odometry and mapping. , 2025.
 
-Yunus Bilge Kurt, Ahmet Akman, and Aydın Alatan. Causal transformer for fusion and pose estimation in deep visual inertial odometry. , 2024.
+[34] Yunus Bilge Kurt, Ahmet Akman, and Aydın Alatan. Causal transformer for fusion and pose estimation in deep visual inertial odometry. , 2024.
 
-Yushi Lan, Yihang Luo, Fangzhou Hong, Shangchen Zhou, Honghua Chen, Zhaoyang Lyu, Shuai Yang, Bo Dai, Chen Change Loy, and Xingang Pan. Stream3r: Scalable sequential 3d reconstruction with causal transformer, 2025.
+[35] Yushi Lan, Yihang Luo, Fangzhou Hong, Shangchen Zhou, Honghua Chen, Zhaoyang Lyu, Shuai Yang, Bo Dai, Chen Change Loy, and Xingang Pan. Stream3r: Scalable sequential 3d reconstruction with causal transformer, 2025.
 
-Inha Lee, Dongjae Jeong, Junhee Lee, and Kyungdon Joo. Unisim-slam: Feed-forward slam with unified sim (3) optimization. In *European Conference on Computer Vision*, pages 20–38. Springer, 2026.
+[36] Inha Lee, Dongjae Jeong, Junhee Lee, and Kyungdon Joo. Unisim-slam: Feed-forward slam with unified sim (3) optimization. In *European Conference on Computer Vision*, pages 20–38. Springer, 2026.
 
-Vincent Leroy, Yohann Cabon, and Jérôme Revaud. Grounding image matching in 3d with mast3r. In *European conference on computer vision*, pages 71–91. Springer, 2024.
+[37] Vincent Leroy, Yohann Cabon, and Jérôme Revaud. Grounding image matching in 3d with mast3r. In *European conference on computer vision*, pages 71–91. Springer, 2024.
 
-Mingyang Li and Anastasios I Mourikis. High-precision, consistent EKF-based visual-inertial odometry. , 32(6):690–711, 2013.
+[38] Mingyang Li and Anastasios I Mourikis. High-precision, consistent EKF-based visual-inertial odometry. , 32(6):690–711, 2013.
 
-Ernesto Lozano, Alberto Jaenal, and Javier Civera. Vi3: Grounding pretrained 3d foundation models with inertial cues, 2026.
+[39] Ernesto Lozano, Alberto Jaenal, and Javier Civera. Vi3: Grounding pretrained 3d foundation models with inertial cues, 2026.
 
-Dominic Maggio, Hyungtae Lim, and Luca Carlone. : Dense slam optimized on the $sl(4)$ manifold. In *NeurIPS*, 2025.
+[40] Dominic Maggio, Hyungtae Lim, and Luca Carlone. : Dense slam optimized on the $sl(4)$ manifold. In *NeurIPS*, 2025.
 
-Dominic Maggio and Luca Carlone. 2.0: Real time dense feed-forward scene reconstruction. In *Proc. Robotics: Science and Systems*, 2026.
+[41] Dominic Maggio and Luca Carlone. 2.0: Real time dense feed-forward scene reconstruction. In *Proc. Robotics: Science and Systems*, 2026.
 
-Riku Murai, Eric Dexheimer, and Andrew J Davison. Mast3r-slam: Real-time dense slam with 3d reconstruction priors. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 16695–16705. IEEE, 2025.
+[42] Riku Murai, Eric Dexheimer, and Andrew J Davison. Mast3r-slam: Real-time dense slam with 3d reconstruction priors. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 16695–16705. IEEE, 2025.
 
-Lingni Ma, Yuting Ye, Fangzhou Hong, Vladimir Guzov, Yifeng Jiang, Rowan Postyeni, Luis Pesqueira, Alexander Gamino, Vijay Baiyya, Hyo Jin Kim, Kevin Bailey, David Soriano Fosas, C. Karen Liu, Ziwei Liu, Jakob Engel, Renzo De Nardi, and Richard Newcombe. Nymeria: A massive collection of multimodal egocentric daily motion in the wild. In *the 18th European Conference on Computer Vision (ECCV)*, 2024.
+[43] Lingni Ma, Yuting Ye, Fangzhou Hong, Vladimir Guzov, Yifeng Jiang, Rowan Postyeni, Luis Pesqueira, Alexander Gamino, Vijay Baiyya, Hyo Jin Kim, Kevin Bailey, David Soriano Fosas, C. Karen Liu, Ziwei Liu, Jakob Engel, Renzo De Nardi, and Richard Newcombe. Nymeria: A massive collection of multimodal egocentric daily motion in the wild. In *the 18th European Conference on Computer Vision (ECCV)*, 2024.
 
-Daniel DeTone, Federica Bogo, Eric-Tuan Le, Duncan Frost, Julian Straub, Yawar Siddiqui, Yuting Ye, Jakob Engel, Richard Newcombe, and Lingni Ma. Nymeriaplus: Enriching nymeria dataset with additional annotations and data, 2026.
+[44] Daniel DeTone, Federica Bogo, Eric-Tuan Le, Duncan Frost, Julian Straub, Yawar Siddiqui, Yuting Ye, Jakob Engel, Richard Newcombe, and Lingni Ma. Nymeriaplus: Enriching nymeria dataset with additional annotations and data, 2026.
 
-Stefan Leutenegger, Simon Lynen, Michael Bosse, Roland Siegwart, and Paul Timothy Furgale. . <https://github.com/ethz-mrl/okvis2>, 2022.
+[45] Stefan Leutenegger, Simon Lynen, Michael Bosse, Roland Siegwart, and Paul Timothy Furgale. . <https://github.com/ethz-mrl/okvis2>, 2022.
 
-Youqi Pan, Wugen Zhou, Yingdian Cao, and Hongbin Zha. Adaptive vio: Deep visual-inertial odometry with online continual learning. In *2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 18019–18028. IEEE, 2024.
+[46] Youqi Pan, Wugen Zhou, Yingdian Cao, and Hongbin Zha. Adaptive vio: Deep visual-inertial odometry with online continual learning. In *2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 18019–18028. IEEE, 2024.
 
-Xiongfeng Peng, Zhihua Liu, Weiming Li, Ping Tan, Soon Yong Cho, and Qiang Wang. Dvi-slam: A dual visual inertial slam network. In *2024 IEEE International Conference on Robotics and Automation (ICRA)*, pages 12020–12026. IEEE, 2024.
+[47] Xiongfeng Peng, Zhihua Liu, Weiming Li, Ping Tan, Soon Yong Cho, and Qiang Wang. Dvi-slam: A dual visual inertial slam network. In *2024 IEEE International Conference on Robotics and Automation (ICRA)*, pages 12020–12026. IEEE, 2024.
 
-Yuheng Qiu, Can Xu, Yutian Chen, Shibo Zhao, Junyi Geng, and Sebastian Scherer. Airio: Learning inertial odometry with enhanced imu feature observability. , 10(9):9368–9375, 2025.
+[48] Yuheng Qiu, Can Xu, Yutian Chen, Shibo Zhao, Junyi Geng, and Sebastian Scherer. Airio: Learning inertial odometry with enhanced imu feature observability. , 10(9):9368–9375, 2025.
 
-Yuheng Qiu, Yutian Chen, Carlton Cort, Weison Huang, Shibo Zhao, Pieter Abbeel, Rocky Duan, Koushil Sreenath, C. Karen Liu, Carmelo Sferrazza, Junyi Geng, Sebastian Scherer, and Guanya Shi. Self-supervised inertial odometry. , 2026.
+[49] Yuheng Qiu, Yutian Chen, Carlton Cort, Weison Huang, Shibo Zhao, Pieter Abbeel, Rocky Duan, Koushil Sreenath, C. Karen Liu, Carmelo Sferrazza, Junyi Geng, Sebastian Scherer, and Guanya Shi. Self-supervised inertial odometry. , 2026.
 
-Jin Rhee, Yuhao Zhang, Frank Dellaert, and Maurice Fallon. Foundationvio: Enforcing metric scale in feed-forward visual-inertial odometry, 2026.
+[50] Jin Rhee, Yuhao Zhang, Frank Dellaert, and Maurice Fallon. Foundationvio: Enforcing metric scale in feed-forward visual-inertial odometry, 2026.
 
-Xuesong Shi, Dongjiang Li, Pengpeng Zhao, Qinbin Tian, Yuxin Tian, Qiwei Long, Chunhao Zhu, Jingwei Song, Fei Qiao, Le Song, Yangquan Guo, Zhigang Wang, Yimin Zhang, Baoxing Qin, Wei Yang, Fangshi Wang, Rosa H. M. Chan, and Qi She. Are we ready for service robots? the OpenLORIS-Scene datasets for lifelong SLAM. In *2020 International Conference on Robotics and Automation (ICRA)*, pages 3139–3145, 2020.
+[51] Xuesong Shi, Dongjiang Li, Pengpeng Zhao, Qinbin Tian, Yuxin Tian, Qiwei Long, Chunhao Zhu, Jingwei Song, Fei Qiao, Le Song, Yangquan Guo, Zhigang Wang, Yimin Zhang, Baoxing Qin, Wei Yang, Fangshi Wang, Rosa H. M. Chan, and Qi She. Are we ready for service robots? the OpenLORIS-Scene datasets for lifelong SLAM. In *2020 International Conference on Robotics and Automation (ICRA)*, pages 3139–3145, 2020.
 
-Matthew Sivaprakasam, Parv Maheshwari, Mateo Guaman Castro, Samuel Triest, Micah Nye, Steve Willits, Andrew Saba, Wenshan Wang, and Sebastian Scherer. Tartandrive 2.0: More modalities and better infrastructure to further self-supervised learning research in off-road driving tasks. In *2024 IEEE International Conference on Robotics and Automation (ICRA)*, pages 12606–12606. IEEE, 2024.
+[52] Matthew Sivaprakasam, Parv Maheshwari, Mateo Guaman Castro, Samuel Triest, Micah Nye, Steve Willits, Andrew Saba, Wenshan Wang, and Sebastian Scherer. Tartandrive 2.0: More modalities and better infrastructure to further self-supervised learning research in off-road driving tasks. In *2024 IEEE International Conference on Robotics and Automation (ICRA)*, pages 12606–12606. IEEE, 2024.
 
-Yifu Tao, Miguel Ángel Muñoz-Bañón, Lintong Zhang, Jiahao Wang, Lanke Frank Tarimo Fu, and Maurice Fallon. The oxford spires dataset: Benchmarking large-scale lidar-visual localisation, reconstruction and radiance field methods. , 2025.
+[53] Yifu Tao, Miguel Ángel Muñoz-Bañón, Lintong Zhang, Jiahao Wang, Lanke Frank Tarimo Fu, and Maurice Fallon. The oxford spires dataset: Benchmarking large-scale lidar-visual localisation, reconstruction and radiance field methods. , 2025.
 
-Dominic Maggio, Hyungtae Lim, and Luca Carlone. . <https://github.com/MIT-SPARK/VGGT-SLAM>, 2026.
+[54] Dominic Maggio, Hyungtae Lim, and Luca Carlone. . <https://github.com/MIT-SPARK/VGGT-SLAM>, 2026.
 
-Hengyi Wang and Lourdes Agapito. 3d reconstruction with spatial memory. In *2025 International Conference on 3D Vision (3DV)*, pages 78–89. IEEE, 2025.
+[55] Hengyi Wang and Lourdes Agapito. 3d reconstruction with spatial memory. In *2025 International Conference on 3D Vision (3DV)*, pages 78–89. IEEE, 2025.
 
-Qianqian Wang, Yifei Zhang, Aleksander Holynski, Alexei A Efros, and Angjoo Kanazawa. Continuous 3d perception model with persistent state. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 10510–10522. IEEE, 2025.
+[56] Qianqian Wang, Yifei Zhang, Aleksander Holynski, Alexei A Efros, and Angjoo Kanazawa. Continuous 3d perception model with persistent state. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 10510–10522. IEEE, 2025.
 
-Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang, Yang Zhou, Zizun Li, Junyi Chen, Jiangmiao Pang, Chunhua Shen, and Tong He. $\pi^3$: Permutation-equivariant visual geometry learning. , 2025.
+[57] Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang, Yang Zhou, Zizun Li, Junyi Chen, Jiangmiao Pang, Chunhua Shen, and Tong He. $\pi^3$: Permutation-equivariant visual geometry learning. , 2025.
 
-Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. Vggt: Visual geometry grounded transformer. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 5294–5306. IEEE, 2025.
+[58] Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. Vggt: Visual geometry grounded transformer. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 5294–5306. IEEE, 2025.
 
-Jianyuan Wang, Minghao Chen, Shangzhan Zhang, Nikita Karaev, Johannes Schönberger, Patrick Labatut, Piotr Bojanowski, David Novotny, Andrea Vedaldi, and Christian Rupprecht. Vggt-$\omega$. In *Conference on Computer Vision and Pattern Recognition 2026*, 2026.
+[59] Jianyuan Wang, Minghao Chen, Shangzhan Zhang, Nikita Karaev, Johannes Schönberger, Patrick Labatut, Piotr Bojanowski, David Novotny, Andrea Vedaldi, and Christian Rupprecht. Vggt-$\omega$. In *Conference on Computer Vision and Pattern Recognition 2026*, 2026.
 
-Jianyuan Wang, Minghao Chen, Shangzhan Zhang, Nikita Karaev, Johannes Schönberger, Patrick Labatut, Piotr Bojanowski, David Novotny, Andrea Vedaldi, and Christian Rupprecht. Vggt-$\omega$, 2026.
+[60] Jianyuan Wang, Minghao Chen, Shangzhan Zhang, Nikita Karaev, Johannes Schönberger, Patrick Labatut, Piotr Bojanowski, David Novotny, Andrea Vedaldi, and Christian Rupprecht. Vggt-$\omega$, 2026.
 
-Runze Wang, Yuxuan Song, Youcheng Cai, and Ligang Liu. Stac: Plug-and-play spatio-temporal aware cache compression for streaming 3d reconstruction. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 7567–7576, June 2026.
+[61] Runze Wang, Yuxuan Song, Youcheng Cai, and Ligang Liu. Stac: Plug-and-play spatio-temporal aware cache compression for streaming 3d reconstruction. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 7567–7576, June 2026.
 
-Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. : Visual Geometry Grounded Transformer. In *CVPR*, pages 5294–5306, 2025.
+[62] Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. : Visual Geometry Grounded Transformer. In *CVPR*, pages 5294–5306, 2025.
 
-Wenhui Wei, Yangfan Zhou, Yimin Hu, Zhi Li, Sen Wang, Xin Liu, and Jiadong Li. Botvio: A lightweight transformer-based visual–inertial odometry for robotics. , 41:3760–3778, 2025.
+[63] Wenhui Wei, Yangfan Zhou, Yimin Hu, Zhi Li, Sen Wang, Xin Liu, and Jiadong Li. Botvio: A lightweight transformer-based visual–inertial odometry for robotics. , 41:3760–3778, 2025.
 
-Yuqi Wu, Wenzhao Zheng, Jie Zhou, and Jiwen Lu. Point3r: Streaming 3d reconstruction with explicit spatial pointer memory. , 38:69675–69699, 2026.
+[64] Yuqi Wu, Wenzhao Zheng, Jie Zhou, and Jiwen Lu. Point3r: Streaming 3d reconstruction with explicit spatial pointer memory. , 38:69675–69699, 2026.
 
-Zhuang Xiong, Chen Zhang, Qingshan Xu, and Wenbing Tao. Vggt-motion: Motion-aware calibration-free monocular slam for long-range consistency. , 2026.
+[65] Zhuang Xiong, Chen Zhang, Qingshan Xu, and Wenbing Tao. Vggt-motion: Motion-aware calibration-free monocular slam for long-range consistency. , 2026.
 
-Nan Yang, Lukas von Stumberg, Rui Wang, and Daniel Cremers. : Deep depth, deep pose and deep uncertainty for monocular visual odometry. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 1281–1292, 2020.
+[66] Nan Yang, Lukas von Stumberg, Rui Wang, and Daniel Cremers. : Deep depth, deep pose and deep uncertainty for monocular visual odometry. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 1281–1292, 2020.
 
-Jie Yin, Ang Li, Tao Li, Wenxian Yu, and Danping Zou. M2dgr: A multi-sensor and multi-scenario slam dataset for ground robots. , 7(2):2266–2273, 2021.
+[67] Jie Yin, Ang Li, Tao Li, Wenxian Yu, and Danping Zou. M2dgr: A multi-sensor and multi-scenario slam dataset for ground robots. , 7(2):2266–2273, 2021.
 
-Shuai Yuan, Yantai Yang, Xiaotian Yang, Xupeng Zhang, Zhonghao Zhao, Lingming Zhang, and Zhipeng Zhang. Infinitevggt: Visual geometry grounded transformer for endless streams. , 2026.
+[68] Shuai Yuan, Yantai Yang, Xiaotian Yang, Xupeng Zhang, Zhonghao Zhao, Lingming Zhang, and Zhipeng Zhang. Infinitevggt: Visual geometry grounded transformer for endless streams. , 2026.
 
-Yuhao Zhang, Yifu Tao, Frank Dellaert, and Maurice Fallon. Scarf-slam: Scale-consistent reconstruction with feed-forward models and classical visual slam. , 2026.
+[69] Yuhao Zhang, Yifu Tao, Frank Dellaert, and Maurice Fallon. Scarf-slam: Scale-consistent reconstruction with feed-forward models and classical visual slam. , 2026.
 
-Shibo Zhao, Sifan Zhou, Raphael Blanchard, Yuheng Qiu, Wenshan Wang, and Sebastian Scherer. Tartan imu: A light foundation model for inertial positioning in robotics. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 22520–22529. IEEE, 2025.
+[70] Shibo Zhao, Sifan Zhou, Raphael Blanchard, Yuheng Qiu, Wenshan Wang, and Sebastian Scherer. Tartan imu: A light foundation model for inertial positioning in robotics. In *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 22520–22529. IEEE, 2025.
 
-Yuxuan Zhou, Xingxing Li, Shengyu Li, Xuanbin Wang, Shaoquan Feng, and Yuxuan Tan. Dba-fusion: Tightly integrating deep dense visual bundle adjustment with multiple sensors for large-scale localization and mapping. , 9(7):6138–6145, 2024.
+[71] Yuxuan Zhou, Xingxing Li, Shengyu Li, Xuanbin Wang, Shaoquan Feng, and Yuxuan Tan. Dba-fusion: Tightly integrating deep dense visual bundle adjustment with multiple sensors for large-scale localization and mapping. , 9(7):6138–6145, 2024.
 
-Yuxuan Zhou, Xingxing Li, Shengyu Li, Zhuohao Yan, Chunxi Xia, and Shaoquan Feng. Mast3r-fusion: Integrating feed-forward visual model with imu, gnss for high-functionality slam. , 2025.
+[72] Yuxuan Zhou, Xingxing Li, Shengyu Li, Zhuohao Yan, Chunxi Xia, and Shaoquan Feng. Mast3r-fusion: Integrating feed-forward visual model with imu, gnss for high-functionality slam. , 2025.
 
-Dong Zhuo, Wenzhao Zheng, Jiahe Guo, Yuqi Wu, Jie Zhou, and Jiwen Lu. Streaming visual geometry transformer. In *International Conference on Learning Representations*, volume 2026, pages 88055–88072, 2026.
+[73] Dong Zhuo, Wenzhao Zheng, Jiahe Guo, Yuqi Wu, Jie Zhou, and Jiwen Lu. Streaming visual geometry transformer. In *International Conference on Learning Representations*, volume 2026, pages 88055–88072, 2026.

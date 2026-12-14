@@ -342,6 +342,84 @@ class TextFoldSourceTests(unittest.TestCase):
         self.assertFalse((pages / 'assets/figures').exists())
         self.assertTrue((pages / 'fold/lab/model.html').is_file())
         self.assertTrue((pages / 'fold/lab/model.tfd').is_file())
+        self.assertTrue((pages / 'assets/textfold/citations.js').is_file())
+
+    def test_semantic_references_preserve_numbering_bib_classes_and_links(self):
+        sys.path.insert(0, str(ROOT / 'scripts/vendor'))
+        from textfold import markdown as tf_md, parse as tf_parse, semantic as tf_sem
+
+        for heading in ('## 6 References', '## References'):
+            md = (
+                f'# Paper\n\nBody [1] and [2].\n\n{heading}\n\n'
+                '[1] Alice Smith. Vision Model. arXiv:2501.01234. https://example.org/one.\n\n'
+                '[2] Bob Jones. Speech Model. doi:10.1000/xyz123.\n'
+            )
+            raw_html, _ = tf_md.to_html(md)
+            doc = tf_parse.parse(tf_sem.normalize(raw_html), {'id': 'lab:ref', 'title': 'Ref'})
+            self.assertIn('id="bib1"', doc['bib'])
+            self.assertIn('data-num="1"', doc['bib'])
+            self.assertIn('<span class="ltx_tag_bibitem">[1]</span>', doc['bib'])
+            self.assertIn('<span class="bib-body">', doc['bib'])
+            self.assertIn('class="bib-link bib-arxiv" href="https://arxiv.org/abs/2501.01234"', doc['bib'])
+            self.assertIn('class="bib-link" href="https://example.org/one"', doc['bib'])
+            self.assertIn('class="bib-link bib-doi" href="https://doi.org/10.1000/xyz123"', doc['bib'])
+
+        # Ordered list ("1. ...") and dot-numbered paragraphs both produce data-num & [N] tags
+        ol_html, _ = tf_md.to_html('# Paper\n\n## Bibliography\n\n1. First Author. Title.\n2. Second Author. Title.\n')
+        ol_doc = tf_parse.parse(tf_sem.normalize(ol_html), {'id': 'lab:ol', 'title': 'OL'})
+        self.assertIn('data-num="1"', ol_doc['bib'])
+        self.assertIn('<span class="ltx_tag_bibitem">[2]</span>', ol_doc['bib'])
+
+    def test_repair_references_span_detection_and_bibliography_rendering(self):
+        import arxiv_fulltext as af
+        import repair_references as rr
+
+        long_author = 'Consortium Author, ' * 110  # >2000 chars consortium citation
+        paras = [
+            '# Acknowledgements',
+            'We thank everyone for feedback.',
+            '100',
+            'urlstyle',
+            'Alpha One, Beta Two. Initial foundation work. In *ICLR*, 2024.',
+            f'{long_author}Gamma Three. Large consortium benchmark. *arXiv preprint arXiv:2402.00001*, 2024.',
+            'Delta Four, Epsilon Five. Follow-up evaluation. In *NeurIPS*, 2025.',
+            'Zeta Six, Eta Seven. Final reference entry. *arXiv preprint arXiv:2503.00002*, 2025.',
+            '# Appendix',
+            'Extra tables here.',
+        ]
+        bbl = (
+            '\\begin{thebibliography}{4}\n'
+            '\\bibitem{a} Alpha One, Beta Two. Initial foundation work. ICLR 2024.\n'
+            '\\bibitem{b} Consortium Author. Large consortium benchmark. arXiv:2402.00001.\n'
+            '\\bibitem{c} Delta Four, Epsilon Five. Follow-up evaluation. NeurIPS 2025.\n'
+            '\\bibitem{d} Zeta Six, Eta Seven. Final reference entry. arXiv:2503.00002.\n'
+            '\\end{thebibliography}'
+        )
+        span = rr.find_swallowed_bib_span(paras, 4, bbl, use_anchors=True)
+        self.assertEqual(span, (2, 8))
+
+        rendered = af.render_bibliography_block(
+            '\\begin{thebibliography}{1}\n'
+            '\\bibitem{k} Author. 2024. \\href {https://arxiv.org/abs/2401.00001} {Paper Title}.\n'
+            '\\end{thebibliography}',
+            ROOT,
+        )
+        self.assertTrue(rendered.startswith('## References\n\n[1] '))
+        self.assertIn('2401.00001', rendered)
+
+        biblatex = (
+            '\\entry{demo2025}{article}{}{}\n'
+            '  \\name{author}{1}{}{%\n'
+            '    {{family={Doe}, given={Jane}}}%\n'
+            '  }\n'
+            '  \\field{title}{BibLaTeX Support}\n'
+            '  \\field{journaltitle}{arXiv:2501.00009}\n'
+            '  \\field{year}{2025}\n'
+            '\\endentry'
+        )
+        synth = af.parse_biblatex_bbl(biblatex)
+        self.assertIsNotNone(synth)
+        self.assertEqual(len(af.parse_bbl(synth)), 1)
 
 
 if __name__ == '__main__':

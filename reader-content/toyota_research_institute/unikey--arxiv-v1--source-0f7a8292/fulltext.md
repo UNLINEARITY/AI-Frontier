@@ -371,3 +371,95 @@ We train policies in simulation with domain randomization and evaluate them on t
 ![](images/87f15f0edbc78c72754d6205ce22425a1737cf9393a6c792b41030ec3eda6faf.webp)
 
 Figure 9: **Sim-to-real rollout comparison.** Representative simulated and real-world executions of *Hang Mug*, *Arrange Table*, and *Flip &amp; Arrange Shoe*, shown from top to bottom. For each task, the simulated sequence is followed by its real-world counterpart. Within each sequence, external-camera views appear above wrist-camera views. Time progresses from left to right, showing corresponding manipulation stages across sim and real.
+
+## References
+
+Tony Z Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn. Learning fine-grained bimanual manipulation with low-cost hardware. *arXiv preprint arXiv:2304.13705*, 2023.
+
+Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin Burchfiel, Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. *Proceedings of Robotics: Science and Systems (RSS)*, 2023.
+
+Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, et al. $\pi_0.5$: a Vision-Language-Action Model with Open-World Generalization. *arXiv preprint arXiv:2504.16054*, 2025.
+
+Stéphane Ross, Geoffrey Gordon, Drew Bagnell. A reduction of imitation learning and structured prediction to no-regret online learning. *Proceedings of the fourteenth international conference on artificial intelligence and statistics*, 2011.
+
+Tianxing Chen, Zanxin Chen, Baijun Chen, Zijian Cai, Yibin Liu, Zixuan Li, Qiwei Liang, Xianliang Lin, et al. Robotwin 2.0: A scalable data generator and benchmark with strong domain randomization for robust bimanual robotic manipulation. *arXiv preprint arXiv:2506.18088*, 2025.
+
+Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, et al. $\pi_0$: A Vision-Language-Action Flow Model for General Robot Control. *arXiv preprint arXiv:2410.24164*, 2024.
+
+Physical Intelligence, Ali Amin, Raichelle Aniceto, Ashwin Balakrishna, Kevin Black, Ken Conley, Grace Connors, James Darpinian, et al. $\pi_0.6^*$: a VLA That Learns From Experience. *arXiv preprint arXiv:2511.14759*, 2025.
+
+Jean Mercat, Sedrick Keh, Kushal Arora, Isabella Huang, Paarth Shah, Haruki Nishimura, Shun Iwase, Katherine Liu. VLA Foundry: A Unified Framework for Training Vision-Language-Action Models. 2026.
+
+Jiakai Zhang, Kyunghyun Cho. Query-Efficient Imitation Learning for End-to-End Simulated Driving. *Proceedings of the Thirty-First AAAI Conference on Artificial Intelligence*, 2017. doi:10.1609/aaai.v31i1.10857.
+
+Ryan Hoque, Ashwin Balakrishna, Ellen Novoseller, Albert Wilcox, Daniel S. Brown, Ken Goldberg. ThriftyDAgger: Budget-Aware Novelty and Risk Gating for Interactive Imitation Learning. *Proceedings of the 5th Conference on Robot Learning*, 2022.
+
+Kunal Menda, Katherine Driggs-Campbell, Mykel J Kochenderfer. Ensembledagger: A bayesian approach to safe imitation learning. *2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2019.
+
+Michael Kelly, Chelsea Sidrane, Katherine Driggs-Campbell, Mykel J Kochenderfer. Hg-dagger: Interactive imitation learning with human experts. *2019 International Conference on Robotics and Automation (ICRA)*, 2019.
+
+Xiaoyu Zhang, Matthew Chang, Pranav Kumar, Saurabh Gupta. Diffusion meets dagger: Supercharging eye-in-hand imitation learning. *arXiv preprint arXiv:2402.17768*, 2024.
+
+Guangqi Jiang, Haoran Chang, Ri-Zhao Qiu, Yutong Liang, Mazeyu Ji, Jiyue Zhu, Zhao Dong, Xueyan Zou, et al. Gsworld: Closed-loop photo-realistic simulation suite for robotic manipulation. *arXiv preprint arXiv:2510.20813*, 2025.
+
+Lucas Manuelli, Wei Gao, Peter Florence, Russ Tedrake. kpam: Keypoint affordances for category-level robotic manipulation. *The International Symposium of Robotics Research*, 2019.
+
+Jacky Liang, Wenlong Huang, Fei Xia, Peng Xu, Karol Hausman, Brian Ichter, Pete Florence, Andy Zeng. Code as policies: Language model programs for embodied control. *2023 IEEE International conference on robotics and automation (ICRA)*, 2023.
+
+Xiaolin Fang, Bo-Ruei Huang, Jiayuan Mao, Jasmine Shone, Joshua B Tenenbaum, Tomás Lozano-Pérez, Leslie Pack Kaelbling. Kalm: Keypoint abstraction using large models for object-relative imitation learning. *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 2025.
+
+Fangchen Liu, Kuan Fang, Pieter Abbeel, Sergey Levine. Moka: Open-world robotic manipulation through mark-based visual prompting. *arXiv preprint arXiv:2403.03174*, 2024.
+
+Wenlong Huang, Chen Wang, Yunzhu Li, Ruohan Zhang, Li Fei-Fei. Rekep: Spatio-temporal reasoning of relational keypoint constraints for robotic manipulation. *arXiv preprint arXiv:2409.01652*, 2024.
+
+Yashraj Narang, Kier Storey, Iretiayo Akinola, Miles Macklin, Philipp Reist, Lukasz Wawrzyniak, Yunrong Guo, Adam Moravanszky, et al. Factory: Fast contact for robotic assembly. *arXiv preprint arXiv:2205.03532*, 2022.
+
+Shivansh Patel, Xinchen Yin, Wenlong Huang, Shubham Garg, Hooshang Nayyeri, Li Fei-Fei, Svetlana Lazebnik, Yunzhu Li. A real-to-sim-to-real approach to robotic manipulation with vlm-generated iterative keypoint rewards. *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 2025.
+
+Enshen Zhou, Qi Su, Cheng Chi, Zhizheng Zhang, Zhongyuan Wang, Tiejun Huang, Lu Sheng, He Wang. Code-as-monitor: Constraint-aware visual programming for reactive and proactive robotic failure detection. *2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2025.
+
+Emanuel Todorov, Tom Erez, Yuval Tassa. Mujoco: A physics engine for model-based control. *2012 IEEE/RSJ international conference on intelligent robots and systems*, 2012.
+
+NVIDIA. NVIDIA Isaac Sim. *://developer.nvidia.com/isaac-sim*, 2024.
+
+Fanbo Xiang, Yuzhe Qin, Kaichun Mo, Yikuan Xia, Hao Zhu, Fangchen Liu, Minghua Liu, Hanxiao Jiang, et al. SAPIEN: A SimulAted Part-based Interactive ENvironment. *The IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2020.
+
+Viktor Makoviychuk, Lukasz Wawrzyniak, Yunrong Guo, Michelle Lu, Kier Storey, Miles Macklin, David Hoeller, Nikita Rudin, et al. Isaac gym: High performance gpu-based physics simulation for robot learning. *arXiv preprint arXiv:2108.10470*, 2021.
+
+Ajay Mandlekar, Soroush Nasiriany, Bowen Wen, Iretiayo Akinola, Yashraj Narang, Linxi Fan, Yuke Zhu, Dieter Fox. Mimicgen: A data generation system for scalable robot learning using human demonstrations. *arXiv preprint arXiv:2310.17596*, 2023.
+
+Caelan Garrett, Ajay Mandlekar, Bowen Wen, Dieter Fox. Skillmimicgen: Automated demonstration generation for efficient skill learning and deployment. *arXiv preprint arXiv:2410.18907*, 2024.
+
+Zhenyu Jiang, Yuqi Xie, Kevin Lin, Zhenjia Xu, Weikang Wan, Ajay Mandlekar, Linxi Jim Fan, Yuke Zhu. Dexmimicgen: Automated data generation for bimanual dexterous manipulation via imitation learning. *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 2025.
+
+Lirui Wang, Yiyang Ling, Zhecheng Yuan, Mohit Shridhar, Chen Bao, Yuzhe Qin, Bailin Wang, Huazhe Xu, et al. Gensim: Generating robotic simulation tasks via large language models. *International Conference on Learning Representations*, 2024.
+
+Pu Hua, Minghuan Liu, Annabella Macaluso, Yunfeng Lin, Weinan Zhang, Huazhe Xu, Lirui Wang. Gensim2: Scaling robot data generation with multi-modal and reasoning llms. *arXiv preprint arXiv:2410.03645*, 2024.
+
+Kaifeng Zhang, Shuo Sha, Hanxiao Jiang, Matthew Loper, Hyunjong Song, Guangyan Cai, Zhuo Xu, Xiaochen Hu, et al. Real-to-sim robot policy evaluation with gaussian splatting simulation of soft-body interactions. *arXiv preprint arXiv:2511.04665*, 2025.
+
+Arhan Jain, Mingtong Zhang, Kanav Arora, William Chen, Marcel Torne, Muhammad Zubair Irshad, Sergey Zakharov, Yue Wang, et al. PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies. 2025. arXiv:2512.16881.
+
+Justin Yu, Letian Fu, Huang Huang, Karim El-Refai, Rares Andrei Ambrus, Richard Cheng, Muhammad Zubair Irshad, Ken Goldberg. Real2Render2Real: Scaling Robot Data Without Dynamics Simulation or Robot Hardware. 2025. arXiv:2505.09601.
+
+Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, Pieter Abbeel. Domain randomization for transferring deep neural networks from simulation to the real world. *2017 IEEE/RSJ international conference on intelligent robots and systems (IROS)*, 2017.
+
+Abhay Deshpande, Maya Guru, Rose Hendrix, Snehal Jauhri, Ainaz Eftekhar, Rohun Tripathi, Max Argus, Jordi Salvador, et al. MolmoB0T: Large-Scale Simulation Enables Zero-Shot Manipulation. *arXiv preprint arXiv:2603.16861*, 2026.
+
+Tairan He, Zi Wang, Haoru Xue, Qingwei Ben, Zhengyi Luo, Wenli Xiao, Ye Yuan, Xingye Da, et al. Viral: Visual sim-to-real at scale for humanoid loco-manipulation. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, 2026.
+
+Fereshteh Sadeghi, Sergey Levine. Cad2rl: Real single-image flight without a single real image. *arXiv preprint arXiv:1611.04201*, 2016.
+
+Ilge Akkaya, Marcin Andrychowicz, Maciek Chociej, Mateusz Litwin, Bob McGrew, Arthur Petron, Alex Paino, Matthias Plappert, et al. Solving rubik’s cube with a robot hand. *arXiv preprint arXiv:1910.07113*, 2019.
+
+Xue Bin Peng, Marcin Andrychowicz, Wojciech Zaremba, Pieter Abbeel. Sim-to-real transfer of robotic control with dynamics randomization. *2018 IEEE international conference on robotics and automation (ICRA)*, 2018.
+
+OpenAI: Marcin Andrychowicz, Bowen Baker, Maciek Chociej, Rafal Jozefowicz, Bob McGrew, Jakub Pachocki, Arthur Petron, Matthias Plappert, et al. Learning dexterous in-hand manipulation. *The International Journal of Robotics Research*, 2020.
+
+Yang Xiang, DY Sun, Wei Fan, XG Gong. Generalized simulated annealing algorithm and its application to the Thomson model. *Physics Letters A*, 1997.
+
+Dieter Kraft. A software package for sequential quadratic programming. *Forschungsbericht- Deutsche Forschungs- und Versuchsanstalt fur Luft- und Raumfahrt*, 1988.
+
+Remi Cadene, Simon Alibert, Alexander Soare, Quentin Gallouedec, others. LeRobot: State-of-the-art Machine Learning for Real-World Robotics in PyTorch. *://github.com/huggingface/lerobot*, 2024.
+
+Physical Intelligence. OpenPI: Open-Source Models and Code for Robot Learning. *://github.com/Physical-Intelligence/openpi*, 2025.

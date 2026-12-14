@@ -298,117 +298,119 @@ The authors thank Paarth Shah, Eric Cousineau, Aykut Onol, and Katherine Liu for
 
 url@samestyle
 
-C. Chi, Z. Xu, S. Feng, E. Cousineau, Y. Du, B. Burchfiel, R. Tedrake, and S. Song, “Diffusion policy: Visuomotor policy learning via action diffusion,” in *Proc. Robotics: Science and Systems (RSS)*, 2023.
+## References
 
-M. Reuss, M. Li, X. Jia, and R. Lioutikov, “Goal-conditioned imitation learning using score-based diffusion policies,” in *Proc. Robotics: Science and Systems (RSS)*, 2023.
+[1] C. Chi, Z. Xu, S. Feng, E. Cousineau, Y. Du, B. Burchfiel, R. Tedrake, and S. Song, “Diffusion policy: Visuomotor policy learning via action diffusion,” in *Proc. Robotics: Science and Systems (RSS)*, 2023.
 
-J. Barreiros, A. Beaulieu, A. Bhat, R. Cory, E. Cousineau, H. Dai, C.-H. Fang, K. Hashimoto, M. Z. Irshad, M. Itkina *et al.*, “A careful examination of large behavior models for multitask dexterous manipulation,” *Science Robotics*, 2026.
+[2] M. Reuss, M. Li, X. Jia, and R. Lioutikov, “Goal-conditioned imitation learning using score-based diffusion policies,” in *Proc. Robotics: Science and Systems (RSS)*, 2023.
 
-Physical Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, M. Y. Galliker, D. Ghosh, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, D. LeBlanc, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, A. Z. Ren, L. X. Shi, L. Smith, J. T. Springenberg, K. Stachowicz, J. Tanner, Q. Vuong, H. Walke, A. Walling, H. Wang, L. Yu, and U. Zhilinsky, “$\pi_{0.5}$: A vision-language-action model with open-world generalization,” *arXiv:2504.16054*, 2025.
+[3] J. Barreiros, A. Beaulieu, A. Bhat, R. Cory, E. Cousineau, H. Dai, C.-H. Fang, K. Hashimoto, M. Z. Irshad, M. Itkina *et al.*, “A careful examination of large behavior models for multitask dexterous manipulation,” *Science Robotics*, 2026.
 
-J. Bjorck, F. Castañeda, N. Cherniadev, X. Da, R. Ding, L. Fan, Y. Fang, D. Fox, F. Hu, S. Huang *et al.*, “Gr00t n1: An open foundation model for generalist humanoid robots,” *arXiv:2503.14734*, 2025.
+[4] Physical Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, M. Y. Galliker, D. Ghosh, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, D. LeBlanc, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, A. Z. Ren, L. X. Shi, L. Smith, J. T. Springenberg, K. Stachowicz, J. Tanner, Q. Vuong, H. Walke, A. Walling, H. Wang, L. Yu, and U. Zhilinsky, “$\pi_{0.5}$: A vision-language-action model with open-world generalization,” *arXiv:2504.16054*, 2025.
 
-Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le, “Flow matching for generative modeling,” in *Proc. International Conference on Learning Representations (ICLR)*, 2023.
+[5] J. Bjorck, F. Castañeda, N. Cherniadev, X. Da, R. Ding, L. Fan, Y. Fang, D. Fox, F. Hu, S. Huang *et al.*, “Gr00t n1: An open foundation model for generalist humanoid robots,” *arXiv:2503.14734*, 2025.
 
-J. Jia, G. Li, X. Chen, T. An, Y. Hu, J. Li, X. Guo, and J. Yang, “Action-to-action flow matching,” in *Proc. Robotics: Science and Systems (RSS)*, 2026.
+[6] Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le, “Flow matching for generative modeling,” in *Proc. International Conference on Learning Representations (ICLR)*, 2023.
 
-K. Chen, E. Lim, K. Lin, Y. Chen, and H. Soh, “Don’t start from scratch: Behavioral refinement via interpolant-based policy diffusion,” in *Proc. Robotics: Science and Systems (RSS)*, 2024.
+[7] J. Jia, G. Li, X. Chen, T. An, Y. Hu, J. Li, X. Guo, and J. Yang, “Action-to-action flow matching,” in *Proc. Robotics: Science and Systems (RSS)*, 2026.
 
-Z. Dong, Y. Liu, Y. Li, H. Zhao, and J. Hao, “Conditioning matters: Training diffusion policies is faster than you think,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2026.
+[8] K. Chen, E. Lim, K. Lin, Y. Chen, and H. Soh, “Don’t start from scratch: Behavioral refinement via interpolant-based policy diffusion,” in *Proc. Robotics: Science and Systems (RSS)*, 2024.
 
-J. Chang, R. Mei, W. Ke, and X. Xu, “Efficientflow: Efficient equivariant flow policy learning for embodied ai,” in *Proc. AAAI Conference on Artificial Intelligence (AAAI)*, 2026.
+[9] Z. Dong, Y. Liu, Y. Li, H. Zhao, and J. Hao, “Conditioning matters: Training diffusion policies is faster than you think,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2026.
 
-B. Liu, Y. Zhu, C. Gao, Y. Feng, Q. Liu, Y. Zhu, and P. Stone, “LIBERO: Benchmarking knowledge transfer for lifelong robot learning,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
+[10] J. Chang, R. Mei, W. Ke, and X. Xu, “Efficientflow: Efficient equivariant flow policy learning for embodied ai,” in *Proc. AAAI Conference on Artificial Intelligence (AAAI)*, 2026.
 
-T. Yu, D. Quillen, Z. He, R. Julian, K. Hausman, C. Finn, and S. Levine, “Meta-world: A benchmark and evaluation for multi-task and meta reinforcement learning,” in *Proc. Conference on Robot Learning (CoRL)*, 2020.
+[11] B. Liu, Y. Zhu, C. Gao, Y. Feng, Q. Liu, Y. Zhu, and P. Stone, “LIBERO: Benchmarking knowledge transfer for lifelong robot learning,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
 
-A. Rajeswaran, V. Kumar, A. Gupta, G. Vezzani, J. Schulman, E. Todorov, and S. Levine, “Learning complex dexterous manipulation with deep reinforcement learning and demonstrations,” in *Proc. Robotics: Science and Systems (RSS)*, 2018.
+[12] T. Yu, D. Quillen, Z. He, R. Julian, K. Hausman, C. Finn, and S. Levine, “Meta-world: A benchmark and evaluation for multi-task and meta reinforcement learning,” in *Proc. Conference on Robot Learning (CoRL)*, 2020.
 
-K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, L. X. Shi, J. Tanner, Q. Vuong, A. Walling, H. Wang, and U. Zhilinsky, “$\pi_0$: A vision-language-action flow model for general robot control,” in *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[13] A. Rajeswaran, V. Kumar, A. Gupta, G. Vezzani, J. Schulman, E. Todorov, and S. Levine, “Learning complex dexterous manipulation with deep reinforcement learning and demonstrations,” in *Proc. Robotics: Science and Systems (RSS)*, 2018.
 
-J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2020.
+[14] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, L. X. Shi, J. Tanner, Q. Vuong, A. Walling, H. Wang, and U. Zhilinsky, “$\pi_0$: A vision-language-action flow model for general robot control,” in *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-Y. Feng, J. Zheng, Z. Wang, D. Liu, J. Li, J. Pang, T. Wang, and X. Zhan, “Demystifying action space design for robotic manipulation policies,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
+[15] J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2020.
 
-F. Lin, Y. Hu, P. Sheng, C. Wen, J. You, and Y. Gao, “Data scaling laws in imitation learning for robotic manipulation,” in *Proc. International Conference on Learning Representations (ICLR)*, 2025.
+[16] Y. Feng, J. Zheng, Z. Wang, D. Liu, J. Li, J. Pang, T. Wang, and X. Zhan, “Demystifying action space design for robotic manipulation policies,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
 
-F. Lin, K. Arora, J. Mercat, H. Nishimura, P. Shah, C. Xu, M. Zhang, M. Zolotas, M. Angeles, O. Pfannenstiehl, A. Beaulieu, and J. Barreiros, “A systematic study of data modalities and strategies for co-training large behavior models for robot manipulation,” in *Proc. Robotics: Science and Systems (RSS)*, 2026.
+[17] F. Lin, Y. Hu, P. Sheng, C. Wen, J. You, and Y. Gao, “Data scaling laws in imitation learning for robotic manipulation,” in *Proc. International Conference on Learning Representations (ICLR)*, 2025.
 
-J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are features in deep neural networks?” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2014.
+[18] F. Lin, K. Arora, J. Mercat, H. Nishimura, P. Shah, C. Xu, M. Zhang, M. Zolotas, M. Angeles, O. Pfannenstiehl, A. Beaulieu, and J. Barreiros, “A systematic study of data modalities and strategies for co-training large behavior models for robot manipulation,” in *Proc. Robotics: Science and Systems (RSS)*, 2026.
 
-K. He, R. Girshick, and P. Dollár, “Rethinking ImageNet pre-training,” in *Proc. International Conference on Computer Vision (ICCV)*, 2019.
+[19] J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are features in deep neural networks?” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2014.
 
-I. Radosavovic, T. Xiao, S. James, P. Abbeel, J. Malik, and T. Darrell, “Real-world robot learning with masked visual pre-training,” in *Proc. Conference on Robot Learning (CoRL)*, 2022.
+[20] K. He, R. Girshick, and P. Dollár, “Rethinking ImageNet pre-training,” in *Proc. International Conference on Computer Vision (ICCV)*, 2019.
 
-S. Nair, A. Rajeswaran, V. Kumar, C. Finn, and A. Gupta, “R3M: A universal visual representation for robot manipulation,” in *Proc. Conference on Robot Learning (CoRL)*, 2022.
+[21] I. Radosavovic, T. Xiao, S. James, P. Abbeel, J. Malik, and T. Darrell, “Real-world robot learning with masked visual pre-training,” in *Proc. Conference on Robot Learning (CoRL)*, 2022.
 
-L. Wang, X. Chen, J. Zhao, and K. He, “Scaling proprioceptive-visual learning with heterogeneous pre-trained transformers,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
+[22] S. Nair, A. Rajeswaran, V. Kumar, C. Finn, and A. Gupta, “R3M: A universal visual representation for robot manipulation,” in *Proc. Conference on Robot Learning (CoRL)*, 2022.
 
-K. You, Y. Liu, J. Wang, and M. Long, “LogME: Practical assessment of pre-trained models for transfer learning,” in *Proc. International Conference on Machine Learning (ICML)*, 2021.
+[23] L. Wang, X. Chen, J. Zhao, and K. He, “Scaling proprioceptive-visual learning with heterogeneous pre-trained transformers,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2024.
 
-J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei, “Scaling laws for neural language models,” *arXiv:2001.08361*, 2020.
+[24] K. You, Y. Liu, J. Wang, and M. Long, “LogME: Practical assessment of pre-trained models for transfer learning,” in *Proc. International Conference on Machine Learning (ICML)*, 2021.
 
-R. Schaeffer, B. Miranda, and S. Koyejo, “Are emergent abilities of large language models a mirage?” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
+[25] J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei, “Scaling laws for neural language models,” *arXiv:2001.08361*, 2020.
 
-L. Theis, A. van den Oord, and M. Bethge, “A note on the evaluation of generative models,” in *Proc. International Conference on Learning Representations (ICLR)*, 2016.
+[26] R. Schaeffer, B. Miranda, and S. Koyejo, “Are emergent abilities of large language models a mirage?” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
 
-C. Chiang, K.-H. Tu, J.-W. Liao, C.-F. Chou, and T.-W. Ke, “COT-FM: Cluster-wise optimal transport flow matching,” in *Proc. Conference on Computer Vision and Pattern Recognition (CVPR)*, 2026.
+[27] L. Theis, A. van den Oord, and M. Bethge, “A note on the evaluation of generative models,” in *Proc. International Conference on Learning Representations (ICLR)*, 2016.
 
-E. Su, T. Westenbroek, A. Nagabandi, and A. Gupta, “RFS: Reinforcement learning with residual flow steering for dexterous manipulation,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
+[28] C. Chiang, K.-H. Tu, J.-W. Liao, C.-F. Chou, and T.-W. Ke, “COT-FM: Cluster-wise optimal transport flow matching,” in *Proc. Conference on Computer Vision and Pattern Recognition (CVPR)*, 2026.
 
-Z. Liu, M. Pan, Z. Wang, K. Zhu, H. Lu, H. Zhang, J. Wang, and Y. Shi, “Sample from what you see: Visuomotor policy learning via diffusion bridge with observation-embedded stochastic differential equation,” *arXiv:2512.07212*, 2025.
+[29] E. Su, T. Westenbroek, A. Nagabandi, and A. Gupta, “RFS: Reinforcement learning with residual flow steering for dexterous manipulation,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
 
-K. Nguyen and M. N. Vu, “XFlowMP: Task-conditioned motion fields for generative robot planning with schrödinger bridges,” *arXiv:2512.00022*, 2025.
+[30] Z. Liu, M. Pan, Z. Wang, K. Zhu, H. Lu, H. Zhang, J. Wang, and Y. Shi, “Sample from what you see: Visuomotor policy learning via diffusion bridge with observation-embedded stochastic differential equation,” *arXiv:2512.07212*, 2025.
 
-A. Wagenmaker, M. Nakamoto, Y. Zhang, S. Park, W. Yagoub, A. Nagabandi, A. Gupta, and S. Levine, “Steering your diffusion policy with latent space reinforcement learning,” in *Proc. Conference on Robot Learning (CoRL)*, 2025.
+[31] K. Nguyen and M. N. Vu, “XFlowMP: Task-conditioned motion fields for generative robot planning with schrödinger bridges,” *arXiv:2512.00022*, 2025.
 
-O. Patil, O. Biza, T. Weng, K. Schmeckpeper, W. Thomason, X. Zhang, R. Walters, N. Gopalan, S. Castro, and E. Rosen, “You’ve got a golden ticket: Improving generative robot policies with a single noise vector,” *arXiv:2603.15757*, 2026.
+[32] A. Wagenmaker, M. Nakamoto, Y. Zhang, S. Park, W. Yagoub, A. Nagabandi, A. Gupta, and S. Levine, “Steering your diffusion policy with latent space reinforcement learning,” in *Proc. Conference on Robot Learning (CoRL)*, 2025.
 
-H. Zhang, Y. Sun, and H. Xiong, “Goldenstart: Q-guided priors and entropy control for distilling flow policies,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
+[33] O. Patil, O. Biza, T. Weng, K. Schmeckpeper, W. Thomason, X. Zhang, R. Walters, N. Gopalan, S. Castro, and E. Rosen, “You’ve got a golden ticket: Improving generative robot policies with a single noise vector,” *arXiv:2603.15757*, 2026.
 
-J. Li, Y. Cong, Y. Wang, H. Xia, S. Huang, Y. Zhang, N. Xu, and G. Dai, “STEP: Warm-started visuomotor policies with spatiotemporal consistency prediction,” *arXiv:2602.08245*, 2026.
+[34] H. Zhang, Y. Sun, and H. Xiong, “Goldenstart: Q-guided priors and entropy control for distilling flow policies,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
 
-S. Jiang, X. Fang, N. Roy, T. Lozano-Pérez, L. P. Kaelbling, and S. Ancha, “Streaming flow policy: Simplifying diffusion/flow-matching policies by treating action trajectories as flow trajectories,” in *Proc. Conference on Robot Learning (CoRL)*, 2025.
+[35] J. Li, Y. Cong, Y. Wang, H. Xia, S. Huang, Y. Zhang, N. Xu, and G. Dai, “STEP: Warm-started visuomotor policies with spatiotemporal consistency prediction,” *arXiv:2602.08245*, 2026.
 
-Z. Li, R. Yang, R. Chen, Z. Luo, and L. Chen, “ADPro: A test-time adaptive diffusion policy via manifold-constrained denoising and task-aware initialization for robotic manipulation,” *arXiv:2508.06266*, 2025.
+[36] S. Jiang, X. Fang, N. Roy, T. Lozano-Pérez, L. P. Kaelbling, and S. Ancha, “Streaming flow policy: Simplifying diffusion/flow-matching policies by treating action trajectories as flow trajectories,” in *Proc. Conference on Robot Learning (CoRL)*, 2025.
 
-S. Odonchimed, T. Matsushima, S. Holk, Y. Iwasawa, and Y. Matsuo, “Retrieve-augmented generation for speeding up diffusion policy without additional training,” *arXiv:2507.21452*, 2025.
+[37] Z. Li, R. Yang, R. Chen, Z. Luo, and L. Chen, “ADPro: A test-time adaptive diffusion policy via manifold-constrained denoising and task-aware initialization for robotic manipulation,” *arXiv:2508.06266*, 2025.
 
-J. Pari, N. M. M. Shafiullah, S. P. Arunachalam, and L. Pinto, “The surprising effectiveness of representation learning for visual imitation,” in *Proc. Robotics: Science and Systems (RSS)*, 2022.
+[38] S. Odonchimed, T. Matsushima, S. Holk, Y. Iwasawa, and Y. Matsuo, “Retrieve-augmented generation for speeding up diffusion policy without additional training,” *arXiv:2507.21452*, 2025.
 
-C. He, X. Liu, G. M. Sznaier Camps, J. Bruno, G. A. Sartoretti, and M. Schwager, “Demystifying robot diffusion policies: Action memorization and a simple lookup table alternative,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
+[39] J. Pari, N. M. M. Shafiullah, S. P. Arunachalam, and L. Pinto, “The surprising effectiveness of representation learning for visual imitation,” in *Proc. Robotics: Science and Systems (RSS)*, 2022.
 
-K. Chen, C. Li, C. Tu, J. Pan, Y. Ma, W. Chen, Z. Zhou, X. Xu, S. James, C.-W. Fu, R. Xiong, P. Abbeel, Y.-H. Liu, and Q. Dou, “A retrieval-augmented framework enabling vlm spatial awareness for object-centric robot manipulation,” *Science Robotics*, 2026.
+[40] C. He, X. Liu, G. M. Sznaier Camps, J. Bruno, G. A. Sartoretti, and M. Schwager, “Demystifying robot diffusion policies: Action memorization and a simple lookup table alternative,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
 
-D. Gao, B. Zhao, A. Lee, I. Chuang, H. Zhou, H. Wang, Z. Zhao, J. Zhang, and I. Soltani, “VITA: Vision-to-action flow matching policy,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
+[41] K. Chen, C. Li, C. Tu, J. Pan, Y. Ma, W. Chen, Z. Zhou, X. Xu, S. James, C.-W. Fu, R. Xiong, P. Abbeel, Y.-H. Liu, and Q. Dou, “A retrieval-augmented framework enabling vlm spatial awareness for object-centric robot manipulation,” *Science Robotics*, 2026.
 
-D. Snyder, A. J. Hancock, A. Badithela, E. Dixon, P. Miller, R. A. Ambrus, A. Majumdar, M. Itkina, and H. Nishimura, “Is your imitation learning policy better than mine? policy comparison with near-optimal stopping,” in *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[42] D. Gao, B. Zhao, A. Lee, I. Chuang, H. Zhou, H. Wang, Z. Zhao, J. Zhang, and I. Soltani, “VITA: Vision-to-action flow matching policy,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
 
-B. L. Welch, “The generalization of ‘Student’s’ problem when several different population variances are involved,” *Biometrika*, 1947.
+[43] D. Snyder, A. J. Hancock, A. Badithela, E. Dixon, P. Miller, R. A. Ambrus, A. Majumdar, M. Itkina, and H. Nishimura, “Is your imitation learning policy better than mine? policy comparison with near-optimal stopping,” in *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-H.-P. Piepho, “An algorithm for a letter-based representation of all-pairwise comparisons,” *Journal of Computational and Graphical Statistics*, 2004.
+[44] B. L. Welch, “The generalization of ‘Student’s’ problem when several different population variances are involved,” *Biometrika*, 1947.
 
-T. L. Lai, “Nearly optimal sequential tests of composite hypotheses,” *The Annals of Statistics*, 1988.
+[45] H.-P. Piepho, “An algorithm for a letter-based representation of all-pairwise comparisons,” *Journal of Computational and Graphical Statistics*, 2004.
 
-H. Kress-Gazit, K. Hashimoto, N. Kuppuswamy, P. Shah, P. Horgan, G. Richardson, S. Feng, and B. Burchfiel, “Robot learning as an empirical science: Best practices for policy evaluation,” *arXiv:2409.09491*, 2024.
+[46] T. L. Lai, “Nearly optimal sequential tests of composite hypotheses,” *The Annals of Statistics*, 1988.
 
-R. Tedrake and the Drake Development Team, “Drake: Model-based design and verification for robotics,” <https://drake.mit.edu>, 2019.
+[47] H. Kress-Gazit, K. Hashimoto, N. Kuppuswamy, P. Shah, P. Horgan, G. Richardson, S. Feng, and B. Burchfiel, “Robot learning as an empirical science: Best practices for policy evaluation,” *arXiv:2409.09491*, 2024.
 
-S. Nasiriany, S. Nasiriany, A. Maddukuri, and Y. Zhu, “RoboCasa365: A large-scale simulation framework for training and benchmarking generalist robots,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
+[48] R. Tedrake and the Drake Development Team, “Drake: Model-based design and verification for robotics,” <https://drake.mit.edu>, 2019.
 
-E. Todorov, T. Erez, and Y. Tassa, “MuJoCo: A physics engine for model-based control,” in *Proc. IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2012.
+[49] S. Nasiriany, S. Nasiriany, A. Maddukuri, and Y. Zhu, “RoboCasa365: A large-scale simulation framework for training and benchmarking generalist robots,” in *Proc. International Conference on Learning Representations (ICLR)*, 2026.
 
-C. Xu, T. K. Nguyen, E. Dixon, C. Rodriguez, P. Miller, R. Lee, P. Shah, R. A. Ambrus, H. Nishimura, and M. Itkina, “Can we detect failures without failure data? uncertainty-aware runtime failure detection for imitation learning policies,” in *Proc. Robotics: Science and Systems (RSS)*, 2025.
+[50] E. Todorov, T. Erez, and Y. Tassa, “MuJoCo: A physics engine for model-based control,” in *Proc. IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2012.
 
-Q. Gu, Y. Ju, S. Sun, I. Gilitschenski, H. Nishimura, M. Itkina, and F. Shkurti, “SAFE: Multitask failure detection for vision-language-action models,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[51] C. Xu, T. K. Nguyen, E. Dixon, C. Rodriguez, P. Miller, R. Lee, P. Shah, R. A. Ambrus, H. Nishimura, and M. Itkina, “Can we detect failures without failure data? uncertainty-aware runtime failure detection for imitation learning policies,” in *Proc. Robotics: Science and Systems (RSS)*, 2025.
 
-C. V. Nguyen, T. Hassner, M. Seeger, and C. Archambeau, “LEEP: A new measure to evaluate transferability of learned representations,” in *Proc. International Conference on Machine Learning (ICML)*, 2020.
+[52] Q. Gu, Y. Ju, S. Sun, I. Gilitschenski, H. Nishimura, M. Itkina, and F. Shkurti, “SAFE: Multitask failure detection for vision-language-action models,” in *Proc. Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-Y. Bao, Y. Li, S.-L. Huang, L. Zhang, L. Zheng, A. Zamir, and L. Guibas, “An information-theoretic approach to transferability in task transfer learning,” in *Proc. IEEE International Conference on Image Processing (ICIP)*, 2019.
+[53] C. V. Nguyen, T. Hassner, M. Seeger, and C. Archambeau, “LEEP: A new measure to evaluate transferability of learned representations,” in *Proc. International Conference on Machine Learning (ICML)*, 2020.
 
-C. Lyle, Z. Zheng, E. Nikishin, B. Avila Pires, R. Pascanu, and W. Dabney, “Understanding plasticity in neural networks,” in *Proc. International Conference on Machine Learning (ICML)*, 2023.
+[54] Y. Bao, Y. Li, S.-L. Huang, L. Zhang, L. Zheng, A. Zamir, and L. Guibas, “An information-theoretic approach to transferability in task transfer learning,” in *Proc. IEEE International Conference on Image Processing (ICIP)*, 2019.
 
-J. Frankle, G. K. Dziugaite, D. M. Roy, and M. Carbin, “Linear mode connectivity and the lottery ticket hypothesis,” in *Proc. International Conference on Machine Learning (ICML)*, 2020.
+[55] C. Lyle, Z. Zheng, E. Nikishin, B. Avila Pires, R. Pascanu, and W. Dabney, “Understanding plasticity in neural networks,” in *Proc. International Conference on Machine Learning (ICML)*, 2023.
+
+[56] J. Frankle, G. K. Dziugaite, D. M. Roy, and M. Carbin, “Linear mode connectivity and the lottery ticket hypothesis,” in *Proc. International Conference on Machine Learning (ICML)*, 2020.
 
 # 10 Prior Formulations
 

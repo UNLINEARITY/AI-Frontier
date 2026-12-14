@@ -53,133 +53,109 @@ Motivated by this gap, <span style="color: black"> we focus on the pre-training 
 <td style="text-align: left;">HOMIE + IL [19]</td>
 <td style="text-align: center;">vision</td>
 <td style="text-align: center;">single arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;">✗ ✗ <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✓</td>
 </tr>
 <tr>
 <td style="text-align: left;">AMO + IL [3]</td>
 <td style="text-align: center;">vision</td>
 <td style="text-align: center;">single arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> ✗ <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✓</td>
 </tr>
 <tr>
 <td style="text-align: left;">FALCON + Planner [12]</td>
 <td style="text-align: center;">vision</td>
 <td style="text-align: center;">dual arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span> <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
 <td style="text-align: center;"><span style="color: black">MoCap input, object pose</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mtext mathvariant="normal">R</mtext><mn>2</mn></msup><msup><mtext mathvariant="normal">S</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{R}^2\text{S}^2</annotation></semantics></math> [35]</td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
+<td style="text-align: center;">✗</td>
 <td style="text-align: center;">dual arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> ✗ <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
 <td style="text-align: center;"><span style="color: black">MoCap input</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">LeVERB [25]</td>
 <td style="text-align: center;">vision, text</td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span> <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
 </tr>
 <tr>
 <td style="text-align: left;">HITTER [18]</td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
+<td style="text-align: center;">✗</td>
 <td style="text-align: center;">single arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> ✗ <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
 <td style="text-align: center;"><span style="color: black">MoCap input</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">Humanoid-VLA [20]</td>
 <td style="text-align: center;">vision, text</td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> ✗ ✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✓</td>
 </tr>
 <tr>
 <td style="text-align: left;">GR00T [15]</td>
 <td style="text-align: center;">vision, text</td>
 <td style="text-align: center;">dual arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;">✗ ✗ ✗</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
 </tr>
 <tr>
 <td style="text-align: left;">Being-0 [6]</td>
 <td style="text-align: center;">vision, text</td>
 <td style="text-align: center;">dual arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> ✗ ✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✓</td>
 <td style="text-align: center;"><span style="color: black">GPT4o, detector</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">LBM [8]</td>
 <td style="text-align: center;">vision, text</td>
 <td style="text-align: center;">dual arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;">✗ <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span> <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
 <td style="text-align: center;"><span style="color: black">MoCap data</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">HEAD [17]</td>
 <td style="text-align: center;">vision</td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span><span style="color: red!85!black"></span></span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: red!85!black"></span></td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span> ✗</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
 <td style="text-align: center;"><span style="color: black">navigation goal</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WholeBodyVLA (Ours)</strong></td>
 <td style="text-align: center;">vision, text</td>
 <td style="text-align: center;">dual arm</td>
-<td style="text-align: center;"><div class="tabular">
-<p><span>@L L L@</span> (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span>; &amp; (b) [inner sep=0pt, minimum width=, minimum height=] <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span>;</p>
-</div></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
-<td style="text-align: center;"><span style="color: green!70!black"></span></td>
+<td style="text-align: center;"><span>![image](images/67b42b81e55a76d7c3de8e68bd816c814f98518edbbdbc60229ad17c84bbbdbe.webp)</span> <span>![image](images/354ee5b9ba342b7b28224682c9fb2b7c6878217497e841d831d5f82d13ffb2c1.webp)</span> <span>![image](images/1613cff847b110c55e3d203f740076568c2d138bff909840d7e7ad7982dfc15c.webp)</span></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
 </tr>
 </tbody>
 </table>
@@ -325,93 +301,93 @@ We present WholeBodyVLA, a VLA enabling humanoid robots to perform large-space l
 
 This work is supported by the JC STEM Lab of Autonomous Intelligent Systems funded by The Hong Kong Jockey Club Charities Trust. We also gratefully acknowledge the hardware modification support and generous research sponsorship from Agibot Inc. . We would like to express our sincere gratitude to Hanfu Gai, Yixuan Pan, Yichao Zhong, Chuanchun Lin, Xiangchao Shi, Kun Wang, Minghao Zhang, Hexing Ai and the rest of the members from OpenDriveLab and Agibot X-Lab for their discussions and support throughout this work. We would also like to thank Xingge Qiao, Ziqi Dai and Zhihao Sun for their assistance with video shooting.
 
-10
+## References
 
-Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xu Huang, Shu Jiang, et al. : A large-scale manipulation platform for scalable and intelligent embodied systems. In *IROS*, 2025.
+[1] Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xu Huang, Shu Jiang, et al. : A large-scale manipulation platform for scalable and intelligent embodied systems. In *IROS*, 2025.
 
-Jiyuan Shi, Xinzhe Liu, Dewei Wang, Ouyang Lu, Sören Schwertfeger, Fuchun Sun, Chenjia Bai, and Xuelong Li. Adversarial locomotion and motion imitation for humanoid policy learning. , 2025.
+[2] Jiyuan Shi, Xinzhe Liu, Dewei Wang, Ouyang Lu, Sören Schwertfeger, Fuchun Sun, Chenjia Bai, and Xuelong Li. Adversarial locomotion and motion imitation for humanoid policy learning. , 2025.
 
-Jialong Li, Xuxin Cheng, Tianshu Huang, Shiqi Yang, Rizhao Qiu, and Xiaolong Wang. : Adaptive motion optimization for hyper-dexterous humanoid whole-body control. In *RSS*, 2025.
+[3] Jialong Li, Xuxin Cheng, Tianshu Huang, Shiqi Yang, Rizhao Qiu, and Xiaolong Wang. : Adaptive motion optimization for hyper-dexterous humanoid whole-body control. In *RSS*, 2025.
 
-Tairan He, Jiawei Gao, Wenli Xiao, Yuanhang Zhang, Zi Wang, Jiashun Wang, Zhengyi Luo, Guanqi He, Nikhil Sobanbabu, Chaoyi Pan, Zeji Yi, Guannan Qu, Kris Kitani, Jessica Hodgins, Linxi "Jim" Fan, Yuke Zhu, Changliu Liu, and Guanya Shi. : Aligning simulation and real-world physics for learning agile humanoid whole-body skills. In *RSS*, 2025.
+[4] Tairan He, Jiawei Gao, Wenli Xiao, Yuanhang Zhang, Zi Wang, Jiashun Wang, Zhengyi Luo, Guanqi He, Nikhil Sobanbabu, Chaoyi Pan, Zeji Yi, Guannan Qu, Kris Kitani, Jessica Hodgins, Linxi "Jim" Fan, Yuke Zhu, Changliu Liu, and Guanya Shi. : Aligning simulation and real-world physics for learning agile humanoid whole-body skills. In *RSS*, 2025.
 
-Huayi Wang, Zirui Wang, Junli Ren, Qingwei Ben, Tao Huang, Weinan Zhang, and Jiangmiao Pang. : Learning agile humanoid locomotion on sparse footholds. In *RSS*, 2025.
+[5] Huayi Wang, Zirui Wang, Junli Ren, Qingwei Ben, Tao Huang, Weinan Zhang, and Jiangmiao Pang. : Learning agile humanoid locomotion on sparse footholds. In *RSS*, 2025.
 
-Haoqi Yuan, Yu Bai, Yuhui Fu, Bohan Zhou, Yicheng Feng, Xinrun Xu, Yi Zhan, Börje F Karlsson, and Zongqing Lu. Being-0: A humanoid robotic agent with vision-language models and modular skills. , 2025.
+[6] Haoqi Yuan, Yu Bai, Yuhui Fu, Bohan Zhou, Yicheng Feng, Xinrun Xu, Yi Zhan, Börje F Karlsson, and Zongqing Lu. Being-0: A humanoid robotic agent with vision-language models and modular skills. , 2025.
 
-Takara E Truong, Qiayuan Liao, Xiaoyu Huang, Guy Tevet, C Karen Liu, and Koushil Sreenath. : From motion tracking to versatile humanoid control via guided diffusion. , 2025.
+[7] Takara E Truong, Qiayuan Liao, Xiaoyu Huang, Guy Tevet, C Karen Liu, and Koushil Sreenath. : From motion tracking to versatile humanoid control via guided diffusion. , 2025.
 
-Boston Dynamics. Large behavior models help atlas find new footing. <https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/>, 2025.
+[8] Boston Dynamics. Large behavior models help atlas find new footing. <https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/>, 2025.
 
-Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al. : Learning robust visual features without supervision. , 2024.
+[9] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al. : Learning robust visual features without supervision. , 2024.
 
-Xuxin Cheng, Yandong Ji, Junming Chen, Ruihan Yang, Ge Yang, and Xiaolong Wang. Expressive whole-body control for humanoid robots. In *RSS*, 2024.
+[10] Xuxin Cheng, Yandong Ji, Junming Chen, Ruihan Yang, Ge Yang, and Xiaolong Wang. Expressive whole-body control for humanoid robots. In *RSS*, 2024.
 
-Mazeyu Ji, Xuanbin Peng, Fangchen Liu, Jialong Li, Ge Yang, Xuxin Cheng, and Xiaolong Wang. : Advanced expressive humanoid whole-body control. , 2024.
+[11] Mazeyu Ji, Xuanbin Peng, Fangchen Liu, Jialong Li, Ge Yang, Xuxin Cheng, and Xiaolong Wang. : Advanced expressive humanoid whole-body control. , 2024.
 
-Yuanhang Zhang, Yifu Yuan, Prajwal Gurunath, Tairan He, Shayegan Omidshafiei, Ali-akbar Agha-mohammadi, Marcell Vazquez-Chanlatte, Liam Pedersen, and Guanya Shi. : Learning force-adaptive humanoid loco-manipulation. , 2025.
+[12] Yuanhang Zhang, Yifu Yuan, Prajwal Gurunath, Tairan He, Shayegan Omidshafiei, Ali-akbar Agha-mohammadi, Marcell Vazquez-Chanlatte, Liam Pedersen, and Guanya Shi. : Learning force-adaptive humanoid loco-manipulation. , 2025.
 
-Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. Genie: Generative interactive environments. In *ICML*, 2024.
+[13] Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. Genie: Generative interactive environments. In *ICML*, 2024.
 
-Zixuan Chen, Mazeyu Ji, Xuxin Cheng, Xuanbin Peng, Xue Bin Peng, and Xiaolong Wang. : General motion tracking for humanoid whole-body control. , 2025.
+[14] Zixuan Chen, Mazeyu Ji, Xuxin Cheng, Xuanbin Peng, Xue Bin Peng, and Xiaolong Wang. : General motion tracking for humanoid whole-body control. , 2025.
 
-Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox, Fengyuan Hu, Spencer Huang, et al. : An open foundation model for generalist humanoid robots. , 2025.
+[15] Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox, Fengyuan Hu, Spencer Huang, et al. : An open foundation model for generalist humanoid robots. , 2025.
 
-Tairan He, Zhengyi Luo, Wenli Xiao, Chong Zhang, Kris Kitani, Changliu Liu, and Guanya Shi. Learning human-to-humanoid real-time whole-body teleoperation. In *IROS*, 2024.
+[16] Tairan He, Zhengyi Luo, Wenli Xiao, Chong Zhang, Kris Kitani, Changliu Liu, and Guanya Shi. Learning human-to-humanoid real-time whole-body teleoperation. In *IROS*, 2024.
 
-Sirui Chen, Yufei Ye, Zi-Ang Cao, Jennifer Lew, Pei Xu, and C Karen Liu. Hand-eye autonomous delivery: Learning humanoid navigation, locomotion and reaching. In *CoRL*, 2025.
+[17] Sirui Chen, Yufei Ye, Zi-Ang Cao, Jennifer Lew, Pei Xu, and C Karen Liu. Hand-eye autonomous delivery: Learning humanoid navigation, locomotion and reaching. In *CoRL*, 2025.
 
-Zhi Su, Bike Zhang, Nima Rahmanian, Yuman Gao, Qiayuan Liao, Caitlin Regan, Koushil Sreenath, and S Shankar Sastry. : A humanoid table tennis robot via hierarchical planning and learning. , 2025.
+[18] Zhi Su, Bike Zhang, Nima Rahmanian, Yuman Gao, Qiayuan Liao, Caitlin Regan, Koushil Sreenath, and S Shankar Sastry. : A humanoid table tennis robot via hierarchical planning and learning. , 2025.
 
-Qingwei Ben, Feiyu Jia, Jia Zeng, Junting Dong, Dahua Lin, and Jiangmiao Pang. : Humanoid loco-manipulation with isomorphic exoskeleton cockpit. In *RSS*, 2025.
+[19] Qingwei Ben, Feiyu Jia, Jia Zeng, Junting Dong, Dahua Lin, and Jiangmiao Pang. : Humanoid loco-manipulation with isomorphic exoskeleton cockpit. In *RSS*, 2025.
 
-Pengxiang Ding, Jianfei Ma, Xinyang Tong, Binghong Zou, Xinxin Luo, Yiguo Fan, Ting Wang, Hongchao Lu, Panzhong Mo, Jinxin Liu, et al. : Towards universal humanoid control with visual integration. , 2025.
+[20] Pengxiang Ding, Jianfei Ma, Xinyang Tong, Binghong Zou, Xinxin Luo, Yiguo Fan, Ting Wang, Hongchao Lu, Panzhong Mo, Jinxin Liu, et al. : Towards universal humanoid control with visual integration. , 2025.
 
-Zipeng Fu, Qingqing Zhao, Qi Wu, Gordon Wetzstein, and Chelsea Finn. : Humanoid shadowing and imitation from humans. In *CoRL*, 2025.
+[21] Zipeng Fu, Qingqing Zhao, Qi Wu, Gordon Wetzstein, and Chelsea Finn. : Humanoid shadowing and imitation from humans. In *CoRL*, 2025.
 
-Xiaoyu Chen, Junliang Guo, Tianyu He, Chuheng Zhang, Pushi Zhang, Derek Cathera Yang, Li Zhao, and Jiang Bian. : Image-goal representations are the atomic control units for foundation models in embodied ai. , 2024.
+[22] Xiaoyu Chen, Junliang Guo, Tianyu He, Chuheng Zhang, Pushi Zhang, Derek Cathera Yang, Li Zhao, and Jiang Bian. : Image-goal representations are the atomic control units for foundation models in embodied ai. , 2024.
 
-Weiji Xie, Jinrui Han, Jiakun Zheng, Huanyu Li, Xinzhe Liu, Jiyuan Shi, Weinan Zhang, Chenjia Bai, and Xuelong Li. : Physics-based humanoid whole-body control for learning highly-dynamic skills. , 2025.
+[23] Weiji Xie, Jinrui Han, Jiakun Zheng, Huanyu Li, Xinzhe Liu, Jiyuan Shi, Weinan Zhang, Chenjia Bai, and Xuelong Li. : Physics-based humanoid whole-body control for learning highly-dynamic skills. , 2025.
 
-Seonghyeon Ye, Joel Jang, Byeongguk Jeon, Sejune Joo, Jianwei Yang, Baolin Peng, Ajay Mandlekar, Reuben Tan, Yu-Wei Chao, Bill Yuchen Lin, et al. Latent action pretraining from videos. In *ICLR*, 2025.
+[24] Seonghyeon Ye, Joel Jang, Byeongguk Jeon, Sejune Joo, Jianwei Yang, Baolin Peng, Ajay Mandlekar, Reuben Tan, Yu-Wei Chao, Bill Yuchen Lin, et al. Latent action pretraining from videos. In *ICLR*, 2025.
 
-Haoru Xue, Xiaoyu Huang, Dantong Niu, Qiayuan Liao, Thomas Kragerud, Jan Tommy Gravdahl, Xue Bin Peng, Guanya Shi, Trevor Darrell, Koushil Screenath, et al. : Humanoid whole-body control with latent vision-language instruction. , 2025.
+[25] Haoru Xue, Xiaoyu Huang, Dantong Niu, Qiayuan Liao, Thomas Kragerud, Jan Tommy Gravdahl, Xue Bin Peng, Guanya Shi, Trevor Darrell, Koushil Screenath, et al. : Humanoid whole-body control with latent vision-language instruction. , 2025.
 
-Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. : Low-rank adaptation of large language models. In *ICLR*, 2022.
+[26] Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. : Low-rank adaptation of large language models. In *ICLR*, 2022.
 
-Tairan He, Zhengyi Luo, Xialin He, Wenli Xiao, Chong Zhang, Weinan Zhang, Kris M Kitani, Changliu Liu, and Guanya Shi. : Universal and dexterous human-to-humanoid whole-body teleoperation and learning. In *CoRL*, 2025.
+[27] Tairan He, Zhengyi Luo, Xialin He, Wenli Xiao, Chong Zhang, Weinan Zhang, Kris M Kitani, Changliu Liu, and Guanya Shi. : Universal and dexterous human-to-humanoid whole-body teleoperation and learning. In *CoRL*, 2025.
 
-Xuxin Cheng, Jialong Li, Shiqi Yang, Ge Yang, and Xiaolong Wang. : Teleoperation with immersive active visual feedback. In *CoRL*, 2025.
+[28] Xuxin Cheng, Jialong Li, Shiqi Yang, Ge Yang, and Xiaolong Wang. : Teleoperation with immersive active visual feedback. In *CoRL*, 2025.
 
-Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Foster, Grace Lam, Pannag Sanketi, et al. : An open-source vision-language-action model. In *CoRL*, 2024.
+[29] Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Foster, Grace Lam, Pannag Sanketi, et al. : An open-source vision-language-action model. In *CoRL*, 2024.
 
-Moo Jin Kim, Chelsea Finn, and Percy Liang. Fine-tuning vision-language-action models: Optimizing speed and success. , 2025.
+[30] Moo Jin Kim, Chelsea Finn, and Percy Liang. Fine-tuning vision-language-action models: Optimizing speed and success. , 2025.
 
-Abhishek Padalkar, Acorn Pooley, Ajinkya Jain, Alex Bewley, Alex Herzog, Alex Irpan, Alexander Khazatsky, Anant Rai, Anikait Singh, Anthony Brohan, et al. : Robotic learning datasets and RT-X models. In *ICRA*, 2024.
+[31] Abhishek Padalkar, Acorn Pooley, Ajinkya Jain, Alex Bewley, Alex Herzog, Alex Irpan, Alexander Khazatsky, Anant Rai, Anikait Singh, Anthony Brohan, et al. : Robotic learning datasets and RT-X models. In *ICRA*, 2024.
 
-Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. ${}_{\mbox{0}}$: A vision-language-action flow model for general robot control. , 2024.
+[32] Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. ${}_{\mbox{0}}$: A vision-language-action flow model for general robot control. , 2024.
 
-Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, et al. ${}_{0.5}$: a vision-language-action model with open-world generalization. , 2025.
+[33] Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, et al. ${}_{0.5}$: a vision-language-action model with open-world generalization. , 2025.
 
-Peter Anderson, Qi Wu, Damien Teney, Jake Bruce, Mark Johnson, Niko Sünderhauf, Ian Reid, Stephen Gould, and Anton Van Den Hengel. Vision-and-language navigation: Interpreting visually-grounded navigation instructions in real environments. In *CVPR*, 2018.
+[34] Peter Anderson, Qi Wu, Damien Teney, Jake Bruce, Mark Johnson, Niko Sünderhauf, Ian Reid, Stephen Gould, and Anton Van Den Hengel. Vision-and-language navigation: Interpreting visually-grounded navigation instructions in real environments. In *CVPR*, 2018.
 
-Zhikai Zhang, Chao Chen, Han Xue, Jilong Wang, Sikai Liang, Yun Liu, Zongzhang Zhang, He Wang, and Li Yi. Unleashing humanoid reaching potential via real-world-ready skill space. , 2025.
+[35] Zhikai Zhang, Chao Chen, Han Xue, Jilong Wang, Sikai Liang, Yun Liu, Zongzhang Zhang, He Wang, and Li Yi. Unleashing humanoid reaching potential via real-world-ready skill space. , 2025.
 
-Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu. : a diffusion foundation model for bimanual manipulation. In *ICLR*, 2025.
+[36] Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu. : a diffusion foundation model for bimanual manipulation. In *ICLR*, 2025.
 
-Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Xi Chen, Krzysztof Choromanski, Tianli Ding, Danny Driess, Avinava Dubey, Chelsea Finn, et al. : Vision-language-action models transfer web knowledge to robotic control. In *CoRL*, 2023.
+[37] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Xi Chen, Krzysztof Choromanski, Tianli Ding, Danny Driess, Avinava Dubey, Chelsea Finn, et al. : Vision-language-action models transfer web knowledge to robotic control. In *CoRL*, 2023.
 
-Alexander Ku, Peter Anderson, Roma Patel, Eugene Ie, and Jason Baldridge. Room-across-room: Multilingual vision-and-language navigation with dense spatiotemporal grounding. , 2020.
+[38] Alexander Ku, Peter Anderson, Roma Patel, Eugene Ie, and Jason Baldridge. Room-across-room: Multilingual vision-and-language navigation with dense spatiotemporal grounding. , 2020.
 
-Yitang Li, Yuanhang Zhang, Wenli Xiao, Chaoyi Pan, Haoyang Weng, Guanqi He, Tairan He, and Guanya Shi. Learning gentle humanoid locomotion and end-effector stabilization control. , 2025.
+[39] Yitang Li, Yuanhang Zhang, Wenli Xiao, Chaoyi Pan, Haoyang Weng, Guanqi He, Tairan He, and Guanya Shi. Learning gentle humanoid locomotion and end-effector stabilization control. , 2025.
 
-Yanjie Ze, Zixuan Chen, João Pedro Araújo, Zi ang Cao, Xue Bin Peng, Jiajun Wu, and C. Karen Liu. : Teleoperated whole-body imitation system. , 2025.
+[40] Yanjie Ze, Zixuan Chen, João Pedro Araújo, Zi ang Cao, Xue Bin Peng, Jiajun Wu, and C. Karen Liu. : Teleoperated whole-body imitation system. , 2025.
 
-Wandong Sun, Luying Feng, Baoshi Cao, Yang Liu, Yaochu Jin, and Zongwu Xie. : A unified and fine-grained controller for humanoid loco-manipulation. , 2025.
+[41] Wandong Sun, Luying Feng, Baoshi Cao, Yang Liu, Yaochu Jin, and Zongwu Xie. : A unified and fine-grained controller for humanoid loco-manipulation. , 2025.
 
-Qingwen Bu, Yanting Yang, Jisong Cai, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, and Hongyang Li. : Learning to act anywhere with task-centric latent actions. In *RSS*, 2025.
+[42] Qingwen Bu, Yanting Yang, Jisong Cai, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, and Hongyang Li. : Learning to act anywhere with task-centric latent actions. In *RSS*, 2025.
 
-Aaron Van Den Oord, Oriol Vinyals, et al. Neural discrete representation learning. In *NeurIPS*, 2017.
+[43] Aaron Van Den Oord, Oriol Vinyals, et al. Neural discrete representation learning. In *NeurIPS*, 2017.
 
 **
 

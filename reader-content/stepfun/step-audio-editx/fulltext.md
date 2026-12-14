@@ -270,6 +270,72 @@ Background noise and silence segments in prompt audio can substantially influenc
 
 In this work, we present Step-Audio‑EditX, an LLM-based audio model trained on large-margin data and enhanced through reinforcement learning. The model enables zero-shot TTS, iterative editing of emotion and speaking style, and paralinguistic editing. We have identified that the capabilities of LLMs and the use of large-margin data, which have often been overlooked in previous studies, allow the model to overcome the limitations of audio representations. Furthermore, the proposed framework can be easily extended to a variety of tasks, including dialect editing, accent editing, vocal editing, and imitation. Finally, it should be noted that our audio editing process is not strictly conventional "editing" in the traditional sense. Instead, it functions as a form of conditional regeneration or transfer. For tasks that require partial modifications while preserving the rest of the content, our approach provides a straightforward yet effective mask-based editing method by reconstructing paired data to ensure only specific portions of the edited tokens differ from the original sequence.
 
+## References
+
+Sanyuan Chen, Chengyi Wang, Yu Wu, Ziqiang Zhang, Long Zhou, Shujie Liu, Zhuo Chen, Yanqing Liu, et al. Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers. *IEEE Transactions on Audio, Speech and Language Processing*, 2025. doi:10.1109/TASLPRO.2025.3530270.
+
+Sanyuan Chen, Shujie Liu, Long Zhou, Yanqing Liu, Xu Tan, Jinyu Li, Sheng Zhao, Yao Qian, et al. VALL-E 2: Neural Codec Language Models are Human Parity Zero-Shot Text to Speech Synthesizers. *CoRR*, 2024.
+
+Lingwei Meng, Long Zhou, Shujie Liu, Sanyuan Chen, Bing Han, Shujie Hu, Yanqing Liu, Jinyu Li, et al. Autoregressive Speech Synthesis without Vector Quantization. *CoRR*, 2024.
+
+Yuancheng Wang, Haoyue Zhan, Liwei Liu, Ruihong Zeng, Haotian Guo, Jiachen Zheng, Qiang Zhang, Shunsi Zhang, et al. MaskGCT: Zero-Shot Text-to-Speech with Masked Generative Codec Transformer. *CoRR*, 2024.
+
+Xinsheng Wang, Mingqi Jiang, Ziyang Ma, Ziyu Zhang, Songxiang Liu, Linqin Li, Zheng Liang, Qixi Zheng, et al. Spark-tts: An efficient llm-based text-to-speech model with single-stream decoupled speech tokens. *arXiv preprint arXiv:2503.01710*, 2025.
+
+Matthew Le, Apoorv Vyas, Bowen Shi, Brian Karrer, Leda Sari, Rashel Moritz, Mary Williamson, Vimal Manohar, et al. Voicebox: Text-guided multilingual universal speech generation at scale. *Advances in neural information processing systems*, 2024.
+
+Yiwei Guo, Chenpeng Du, Ziyang Ma, Xie Chen, Kai Yu. VoiceFlow: Efficient Text-to-Speech with Rectified Flow Matching. *CoRR*, 2023. arXiv:2309.05027. doi:10.48550/ARXIV.2309.05027.
+
+Shivam Mehta, Ruibo Tu, Jonas Beskow, Éva Székely, Gustav Eje Henter. Matcha-TTS: A Fast TTS Architecture with Conditional Flow Matching. *ICASSP*, 2024.
+
+Philip Anastassiou, Jiawei Chen, Jitong Chen, Yuanzhe Chen, Zhuo Chen, Ziyi Chen, Jian Cong, Lelai Deng, et al. Seed-TTS: A Family of High-Quality Versatile Speech Generation Models. *CoRR*, 2024.
+
+Yushen Chen, Zhikang Niu, Ziyang Ma, Keqi Deng, Chunhui Wang, Jian Zhao, Kai Yu, Xie Chen. F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching. *CoRR*, 2024.
+
+Xiaohui Sun, Ruitong Xiao, Jianye Mo, Bowen Wu, Qun Yu, Baoxun Wang. F5R-TTS: Improving Flow Matching based Text-to-Speech with Group Relative Policy Optimization. *arXiv preprint arXiv:2504.02407*, 2025.
+
+Zhihao Du, Qian Chen, Shiliang Zhang, Kai Hu, Heng Lu, Yexin Yang, Hangrui Hu, Siqi Zheng, et al. CosyVoice: A Scalable Multilingual Zero-shot Text-to-speech Synthesizer based on Supervised Semantic Tokens. *CoRR*, 2024.
+
+Haohan Guo, Kun Liu, Feiyu Shen, Yi-Chen Wu, Feng-Long Xie, Kun Xie, Kaituo Xu. FireRedTTS: A Foundation Text-To-Speech Framework for Industry-Level Generative Speech Applications. *CoRR*, 2024.
+
+Zhihao Du, Yuxuan Wang, Qian Chen, Xian Shi, Xiang Lv, Tianyu Zhao, Zhifu Gao, Yexin Yang, et al. Cosyvoice 2: Scalable streaming speech synthesis with large language models. *arXiv preprint arXiv:2412.10117*, 2024.
+
+Kun Xie, Feiyu Shen, Junjie Li, Fenglong Xie, Xu Tang, Yao Hu. FireRedTTS-2: Towards Long Conversational Speech Generation for Podcast and Chatbot. 2025. arXiv:2509.02020.
+
+Xiangyu Zhang, Daijiao Liu, Hexin Liu, Qiquan Zhang, Hanyu Meng, Leibny Paola Garcia Perera, EngSiong Chng, Lina Yao. Speaking in Wavelet Domain: A Simple and Efficient Approach to Speed up Speech Diffusion Model. *Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing*, 2024.
+
+Zhihao Du, Changfeng Gao, Yuxuan Wang, Fan Yu, Tianyu Zhao, Hao Wang, Xiang Lv, Hui Wang, et al. CosyVoice 3: Towards In-the-wild Speech Generation via Scaling-up and Post-training. 2025. arXiv:2505.17589.
+
+Dongya Jia, Zhuo Chen, Jiawei Chen, Chenpeng Du, Jian Wu, Jian Cong, Xiaobin Zhuang, Chumin Li, et al. DiTAR: Diffusion Transformer Autoregressive Modeling for Speech Generation. *arXiv preprint arXiv:2502.03930*, 2025.
+
+Wei Deng, Siyi Zhou, Jingchen Shu, Jinchao Wang, Lu Wang. IndexTTS: An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System. *arXiv preprint arXiv:2502.05512*, 2025.
+
+Zeqian Ju, Yuancheng Wang, Kai Shen, Xu Tan, Detai Xin, Dongchao Yang, Eric Liu, Yichong Leng, et al. NaturalSpeech 3: Zero-Shot Speech Synthesis with Factorized Codec and Diffusion Models. *ICML*, 2024.
+
+Tao Li, Xinsheng Wang, Qicong Xie, Zhichao Wang, Lei Xie. Cross-speaker emotion disentangling and transfer for end-to-end speech synthesis. 2022. arXiv:2109.06733.
+
+Ha-Yeong Choi, Sang-Hoon Lee, Seong-Whan Lee. DDDM-VC: Decoupled Denoising Diffusion Models with Disentangled Representation and Prior Mixup for Verified Robust Voice Conversion. 2023. arXiv:2305.15816.
+
+Philip Anastassiou, Zhenyu Tang, Kainan Peng, Dongya Jia, Jiaxin Li, Ming Tu, Yuping Wang, Yuxuan Wang, et al. VoiceShop: A Unified Speech-to-Speech Framework for Identity-Preserving Zero-Shot Voice Editing. *ArXiv*, 2024. <https://api.semanticscholar.org/CorpusID:269032883>
+
+Dongya Jia, Qiao Tian, Kainan Peng, Jiaxin Li, Yuan-Jui Chen, Mingbo Ma, Yuping Wang, Yuxuan Wang. Zero-Shot Accent Conversion using Pseudo Siamese Disentanglement Network. *Interspeech*, 2022. <https://api.semanticscholar.org/CorpusID:254564036>
+
+Ailin Huang et al. Step-Audio: Unified Understanding and Generation in Intelligent Speech Interaction. 2025. arXiv:2502.11946.
+
+Sang-gil Lee, Wei Ping, Boris Ginsburg, Bryan Catanzaro, Sungroh Yoon. BigVGAN: A Universal Neural Vocoder with Large-Scale Training. 2023. arXiv:2206.04658.
+
+Huan Liao, Qinke Ni, Yuancheng Wang, Yiheng Lu, Haoyue Zhan, Pengyuan Xie, Qiang Zhang, Zhizheng Wu. NVSpeech: An Integrated and Scalable Pipeline for Human-Like Speech Modeling with Paralinguistic Vocalizations. *arXiv preprint arXiv:2508.04195*, 2025.
+
+Linhan Ma, Dake Guo, Kun Song, Yuepeng Jiang, Shuai Wang, Liumeng Xue, Weiming Xu, Huan Zhao, et al. WenetSpeech4TTS: A 12,800-hour Mandarin TTS Corpus for Large Speech Generation Model Benchmark. 2024. arXiv:2406.05763.
+
+Wenbin Wang, Yang Song, Sanjay Jha. GLOBE: A High-quality English Corpus with Global Accents for Zero-shot Speaker Adaptive Text-to-Speech. 2024. arXiv:2406.14875.
+
+J. Kahn, M. Riviere, W. Zheng, E. Kharitonov, Q. Xu, P.E. Mazare, J. Karadayi, V. Liptchinsky, et al. Libri-Light: A Benchmark for ASR with Limited or No Supervision. *ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2020. doi:10.1109/icassp40776.2020.9052942. <http://dx.doi.org/10.1109/ICASSP40776.2020.9052942>
+
+cbagwell mansr robs rrt uklauer. SoX-Sound eXchange. *GitHub repository*, 2024.
+
+Silero Team. Silero VAD: pre-trained enterprise-grade Voice Activity Detector (VAD), Number Detector and Language Classifier. *GitHub repository*, 2024.
+
 [^1]: https://blog.google/products/gemini/gemini-2-5-pro-latest-preview/
 
 [^2]: https://platform.openai.com/docs/guides/text-to-speech

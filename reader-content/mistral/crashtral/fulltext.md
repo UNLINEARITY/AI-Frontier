@@ -1209,175 +1209,175 @@ Accuracy on the target is insensitive to most choices: replay fraction, LoRA ran
 
 Table 20: Fine-tuning strategy ablation on <span style="color: pickup">**Pickup 3**</span> (100 training simulations, 2,500 updates). Trajectory and crush-phase L2 on the 522 test simulations; von Mises (VM) stress and plastic strain relative L2 on 32 validation simulations. Ours: mean $\pm$ std over 3 seeds.
 
-10
+## References
 
-Benedikt Alkin, Maurits Bleeker, Richard Kurle, Tobias Kronlachner, Reinhard Sonnleitner, Matthias Dorfer, and Johannes Brandstetter. : Scaling neural CFD surrogates for high-fidelity automotive aerodynamics simulations via anchored-branched universal physics transformers. , 2025.
+[1] Benedikt Alkin, Maurits Bleeker, Richard Kurle, Tobias Kronlachner, Reinhard Sonnleitner, Matthias Dorfer, and Johannes Brandstetter. : Scaling neural CFD surrogates for high-fidelity automotive aerodynamics simulations via anchored-branched universal physics transformers. , 2025.
 
-Yinbo Chen, Sifei Liu, and Xiaolong Wang. Learning continuous image representation with local implicit image function. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 8624–8634, 2021.
+[2] Yinbo Chen, Sifei Liu, and Xiaolong Wang. Learning continuous image representation with local implicit image function. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 8624–8634, 2021.
 
-Niklas Muennighoff, Alexander M. Rush, Boaz Barak, Teven Le Scao, Nouamane Tazi, Aleksandra Piktus, Sampo Pyysalo, Thomas Wolf, and Colin Raffel. Scaling data-constrained language models. In Alice Oh, Tristan Naumann, Amir Globerson, Kate Saenko, Moritz Hardt, and Sergey Levine, editors, *Advances in Neural Information Processing Systems*, volume 36, pages 50358–50376, 2023.
+[3] Niklas Muennighoff, Alexander M. Rush, Boaz Barak, Teven Le Scao, Nouamane Tazi, Aleksandra Piktus, Sampo Pyysalo, Thomas Wolf, and Colin Raffel. Scaling data-constrained language models. In Alice Oh, Tristan Naumann, Amir Globerson, Kate Saenko, Moritz Hardt, and Sergey Levine, editors, *Advances in Neural Information Processing Systems*, volume 36, pages 50358–50376, 2023.
 
-William Peebles and Saining Xie. Scalable diffusion models with transformers. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 4172–4182, 2023.
+[4] William Peebles and Saining Xie. Scalable diffusion models with transformers. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 4172–4182, 2023.
 
-Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568:127063, 2024.
+[5] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568:127063, 2024.
 
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. . In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, editors, *Advances in Neural Information Processing Systems*, volume 30. Curran Associates, Inc., 2017.
+[6] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. . In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, editors, *Advances in Neural Information Processing Systems*, volume 30. Curran Associates, Inc., 2017.
 
-Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In *International Conference on Learning Representations*, 2021.
+[7] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In *International Conference on Learning Representations*, 2021.
 
-Xiaoyang Wu, Li Jiang, Peng-Shuai Wang, Zhijian Liu, Xihui Liu, Yu Qiao, Wanli Ouyang, Tong He, and Hengshuang Zhao. Point transformer V3: Simpler, faster, stronger. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 4840–4851, 2024.
+[8] Xiaoyang Wu, Li Jiang, Peng-Shuai Wang, Zhijian Liu, Xihui Liu, Yu Qiao, Wanli Ouyang, Tong He, and Hengshuang Zhao. Point transformer V3: Simpler, faster, stronger. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 4840–4851, 2024.
 
-Josh Abramson, Jonas Adler, Jack Dunger, Richard Evans, Tim Green, Alexander Pritzel, Olaf Ronneberger, Lindsay Willmore, Andrew J. Ballard, Joshua Bambrick, Sebastian W. Bodenstein, David A. Evans, Chia-Chun Hung, Michael O’Neill, David Reiman, Kathryn Tunyasuvunakool, Zachary Wu, Akvilė Žemgulytė, Eirini Arvaniti, Charles Beattie, Ottavia Bertolli, Alex Bridgland, Alexey Cherepanov, Miles Congreve, Alexander I. Cowen-Rivers, Andrew Cowie, Michael Figurnov, Fabian B. Fuchs, Hannah Gladman, Rishub Jain, Yousuf A. Khan, Caroline M. R. Low, Kuba Perlin, Anna Potapenko, Pascal Savy, Sukhdeep Singh, Adrian Stecula, Ashok Thillaisundaram, Catherine Tong, Sergei Yakneen, Ellen D. Zhong, Michal Zielinski, Augustin Žídek, Victor Bapst, Pushmeet Kohli, Max Jaderberg, Demis Hassabis, and John M. Jumper. Accurate structure prediction of biomolecular interactions with AlphaFold 3. , 630(8016):493–500, 2024.
+[9] Josh Abramson, Jonas Adler, Jack Dunger, Richard Evans, Tim Green, Alexander Pritzel, Olaf Ronneberger, Lindsay Willmore, Andrew J. Ballard, Joshua Bambrick, Sebastian W. Bodenstein, David A. Evans, Chia-Chun Hung, Michael O’Neill, David Reiman, Kathryn Tunyasuvunakool, Zachary Wu, Akvilė Žemgulytė, Eirini Arvaniti, Charles Beattie, Ottavia Bertolli, Alex Bridgland, Alexey Cherepanov, Miles Congreve, Alexander I. Cowen-Rivers, Andrew Cowie, Michael Figurnov, Fabian B. Fuchs, Hannah Gladman, Rishub Jain, Yousuf A. Khan, Caroline M. R. Low, Kuba Perlin, Anna Potapenko, Pascal Savy, Sukhdeep Singh, Adrian Stecula, Ashok Thillaisundaram, Catherine Tong, Sergei Yakneen, Ellen D. Zhong, Michal Zielinski, Augustin Žídek, Victor Bapst, Pushmeet Kohli, Max Jaderberg, Demis Hassabis, and John M. Jumper. Accurate structure prediction of biomolecular interactions with AlphaFold 3. , 630(8016):493–500, 2024.
 
-OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, et al. technical report. , 2023.
+[10] OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, et al. technical report. , 2023.
 
-Benedikt Alkin, Andreas Fürst, Simon Schmid, Lukas Gruber, Markus Holzleitner, and Johannes Brandstetter. Universal physics transformers: A framework for efficiently scaling neural operators. In A. Globerson, L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang, editors, *Advances in Neural Information Processing Systems*, volume 37, pages 25152–25194. Curran Associates, Inc., 2024.
+[11] Benedikt Alkin, Andreas Fürst, Simon Schmid, Lukas Gruber, Markus Holzleitner, and Johannes Brandstetter. Universal physics transformers: A framework for efficiently scaling neural operators. In A. Globerson, L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang, editors, *Advances in Neural Information Processing Systems*, volume 37, pages 25152–25194. Curran Associates, Inc., 2024.
 
-F. X. C. Andrade, M. Feucht, A. Haufe, and F. Neukamm. An incremental stress state dependent damage model for ductile failure prediction. , 200(1–2):127–150, 2016.
+[12] F. X. C. Andrade, M. Feucht, A. Haufe, and F. Neukamm. An incremental stress state dependent damage model for ductile failure prediction. , 200(1–2):127–150, 2016.
 
-Victor André, Miguel Costas, Magnus Langseth, and David Morin. Neural network modelling of mechanical joints for the application in large-scale crash analyses. , 177:104490, 2023.
+[13] Victor André, Miguel Costas, Magnus Langseth, and David Morin. Neural network modelling of mechanical joints for the application in large-scale crash analyses. , 177:104490, 2023.
 
-Neil Ashton, Johannes Brandstetter, and Siddhartha Mishra. Fluid intelligence: A forward look on AI foundation models in computational fluid dynamics. , 2025.
+[14] Neil Ashton, Johannes Brandstetter, and Siddhartha Mishra. Fluid intelligence: A forward look on AI foundation models in computational fluid dynamics. , 2025.
 
-Sigurd Aune, David Morin, Magnus Langseth, Odd Sture Hopperstad, and Arild Holm Clausen. Modelling of welded aluminium connections in large-scale analyses. , 201:112034, 2024.
+[15] Sigurd Aune, David Morin, Magnus Langseth, Odd Sture Hopperstad, and Arild Holm Clausen. Modelling of welded aluminium connections in large-scale analyses. , 201:112034, 2024.
 
-Klaus-Jürgen Bathe. . K.J. Bathe, Watertown, MA, second edition, 2014.
+[16] Klaus-Jürgen Bathe. . K.J. Bathe, Watertown, MA, second edition, 2014.
 
-Ted Belytschko, Jerry I. Lin, and Chen-Shyh Tsay. Explicit algorithms for the nonlinear dynamics of shells. , 42(2):225–251, 1984.
+[17] Ted Belytschko, Jerry I. Lin, and Chen-Shyh Tsay. Explicit algorithms for the nonlinear dynamics of shells. , 42(2):225–251, 1984.
 
-Ted Belytschko and Mark O. Neal. Contact-impact by the pinball algorithm with penalty and Lagrangian methods. , 31(3):547–572, 1991.
+[18] Ted Belytschko and Mark O. Neal. Contact-impact by the pinball algorithm with penalty and Lagrangian methods. , 31(3):547–572, 1991.
 
-Ted Belytschko, Wing Kam Liu, Brian Moran, and Khalil I. Elkhodary. . Wiley, second edition, 2014.
+[19] Ted Belytschko, Wing Kam Liu, Brian Moran, and Khalil I. Elkhodary. . Wiley, second edition, 2014.
 
-David J. Benson. Computational methods in Lagrangian and Eulerian hydrocodes. , 99(2–3):235–394, 1992.
+[20] David J. Benson. Computational methods in Lagrangian and Eulerian hydrocodes. , 99(2–3):235–394, 1992.
 
-Cristian Bodnar, Wessel P. Bruinsma, Ana Lucic, Megan Stanley, Anna Allen, Johannes Brandstetter, Patrick Garvan, Maik Riechert, Jonathan A. Weyn, Haiyu Dong, Jayesh K. Gupta, Kit Thambiratnam, Alexander T. Archibald, Chun-Chieh Wu, Elizabeth Heider, Max Welling, Richard E. Turner, and Paris Perdikaris. A foundation model for the Earth system. , 641(8065):1180–1187, 2025.
+[21] Cristian Bodnar, Wessel P. Bruinsma, Ana Lucic, Megan Stanley, Anna Allen, Johannes Brandstetter, Patrick Garvan, Maik Riechert, Jonathan A. Weyn, Haiyu Dong, Jayesh K. Gupta, Kit Thambiratnam, Alexander T. Archibald, Chun-Chieh Wu, Elizabeth Heider, Max Welling, Richard E. Turner, and Paris Perdikaris. A foundation model for the Earth system. , 641(8065):1180–1187, 2025.
 
-Mohamed Elrefaie, Dule Shu, Matthew Klenk, and Faez Ahmed. : A large-scale dataset and hierarchical neural solver for data-driven structural crash simulation. , 2026.
+[22] Mohamed Elrefaie, Dule Shu, Matthew Klenk, and Faez Ahmed. : A large-scale dataset and hierarchical neural solver for data-driven structural crash simulation. , 2026.
 
-Center for Collision Safety and Analysis (CCSA), George Mason University. Finite element models, 2026. Archived 15 November 2026: <https://web.archive.org/web/20261115002021/https://www.ccsa.gmu.edu/models/>.
+[23] Center for Collision Safety and Analysis (CCSA), George Mason University. Finite element models, 2026. Archived 15 November 2026: <https://web.archive.org/web/20261115002021/https://www.ccsa.gmu.edu/models/>.
 
-Paul Du Bois, Clifford C. Chou, Bahig B. Fileta, Tawfik B. Khalil, Albert I. King, Hikmat F. Mahmood, Harold J. Mertz, and Jac Wismans. . American Iron and Steel Institute, Southfield, MI, 2004. Sponsored by the Automotive Applications Committee.
+[24] Paul Du Bois, Clifford C. Chou, Bahig B. Fileta, Tawfik B. Khalil, Albert I. King, Hikmat F. Mahmood, Harold J. Mertz, and Jac Wismans. . American Iron and Steel Institute, Southfield, MI, 2004. Sponsored by the Automotive Applications Committee.
 
-J. Effelsberg, A. Haufe, M. Feucht, F. Neukamm, and P. Du Bois. On parameter identification for the GISSMO damage model. In *12th International LS-DYNA Users Conference*, 2012.
+[25] J. Effelsberg, A. Haufe, M. Feucht, F. Neukamm, and P. Du Bois. On parameter identification for the GISSMO damage model. In *12th International LS-DYNA Users Conference*, 2012.
 
-Euro NCAP. Crash protection virtual testing protocol. Protocol Version 1.0.2, European New Car Assessment Programme, December 2025. Implementation January 2026.
+[26] Euro NCAP. Crash protection virtual testing protocol. Protocol Version 1.0.2, European New Car Assessment Programme, December 2025. Implementation January 2026.
 
-European New Car Assessment Programme (Euro NCAP). Euro NCAP car – overall assessment protocol. Protocol Version 10.1, Euro NCAP, Leuven, Belgium, July 2026. Accessed 2026-12-02.
+[27] European New Car Assessment Programme (Euro NCAP). Euro NCAP car – overall assessment protocol. Protocol Version 10.1, Euro NCAP, Leuven, Belgium, July 2026. Accessed 2026-12-02.
 
-Euro NCAP. Data acquisition and injury calculation, crash protection technical bulletin CP 005. European New Car Assessment Programme, November 2026. Version 1.5, November 2026, implementation 1 January 2026.
+[28] Euro NCAP. Data acquisition and injury calculation, crash protection technical bulletin CP 005. European New Car Assessment Programme, November 2026. Version 1.5, November 2026, implementation 1 January 2026.
 
-Euro NCAP. Crash protection – frontal impact protocol. European New Car Assessment Programme, July 2026. Version 1.2, July 2026, implementation January 2026.
+[29] Euro NCAP. Crash protection – frontal impact protocol. European New Car Assessment Programme, July 2026. Version 1.2, July 2026, implementation January 2026.
 
-Jianguang Fang, Guangyong Sun, Na Qiu, Nam H. Kim, and Qing Li. On design optimization for structural crashworthiness and its state of the art. , 55(3):1091–1119, 2017.
+[30] Jianguang Fang, Guangyong Sun, Na Qiu, Nam H. Kim, and Qing Li. On design optimization for structural crashworthiness and its state of the art. , 55(3):1091–1119, 2017.
 
-National Highway Traffic Safety Administration. Federal motor vehicle safety standard No. 204: Steering control rearward displacement. CFR § 571.204, Electronic Code of Federal Regulations, 2026. eCFR, up to date as of 30 November 2026 (section last amended 6 July 2026).
+[31] National Highway Traffic Safety Administration. Federal motor vehicle safety standard No. 204: Steering control rearward displacement. CFR § 571.204, Electronic Code of Federal Regulations, 2026. eCFR, up to date as of 30 November 2026 (section last amended 6 July 2026).
 
-National Highway Traffic Safety Administration. Federal motor vehicle safety standard No. 208: Occupant crash protection. CFR § 571.208, Electronic Code of Federal Regulations, 2026. eCFR, up to date as of 30 November 2026 (section last amended 10 April 2026).
+[32] National Highway Traffic Safety Administration. Federal motor vehicle safety standard No. 208: Occupant crash protection. CFR § 571.208, Electronic Code of Federal Regulations, 2026. eCFR, up to date as of 30 November 2026 (section last amended 10 April 2026).
 
-Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, et al. Gemini: A family of highly capable multimodal models. , 2023.
+[33] Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, et al. Gemini: A family of highly capable multimodal models. , 2023.
 
-Corey Adams, Rishikesh Ranade, Sheel Nidhan, Mohammad Amin Nabian, Deepak Akhare, Ram Cherukuri, and Sanjay Choudhry. : Learning physics on irregular domains using multi-scale geometry aware physics attention transformer. , 2025.
+[34] Corey Adams, Rishikesh Ranade, Sheel Nidhan, Mohammad Amin Nabian, Deepak Akhare, Ram Cherukuri, and Sanjay Choudhry. : Learning physics on irregular domains using multi-scale geometry aware physics attention transformer. , 2025.
 
-Eitan Grinspun, Anil N Hirani, Mathieu Desbrun, and Peter Schröder. Discrete shells. In *Proceedings of the 2003 ACM SIGGRAPH/Eurographics symposium on Computer animation*, pages 62–67, 2003.
+[35] Eitan Grinspun, Anil N Hirani, Mathieu Desbrun, and Peter Schröder. Discrete shells. In *Proceedings of the 2003 ACM SIGGRAPH/Eurographics symposium on Computer animation*, pages 62–67, 2003.
 
-Lianshui Guo, Andrés Tovar, Charles L. Penninger, and John E. Renaud. Strain-based topology optimisation for crashworthiness using hybrid cellular automata. , 16(3):239–252, 2011.
+[36] Lianshui Guo, Andrés Tovar, Charles L. Penninger, and John E. Renaud. Strain-based topology optimisation for crashworthiness using hybrid cellular automata. , 16(3):239–252, 2011.
 
-Maximilian Herde, Bogdan Raonić, Tobias Rohner, Roger Käppeli, Roberto Molinaro, Emmanuel De Bezenac, and Siddhartha Mishra. Poseidon: Efficient foundation models for pdes. , 37:72525–72624, 2024.
+[37] Maximilian Herde, Bogdan Raonić, Tobias Rohner, Roger Käppeli, Roberto Molinaro, Emmanuel De Bezenac, and Siddhartha Mishra. Poseidon: Efficient foundation models for pdes. , 37:72525–72624, 2024.
 
-Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Oriol Vinyals, Jack W. Rae, and Laurent Sifre. Training compute-optimal large language models. In *Advances in Neural Information Processing Systems*, volume 35, pages 30016–30030, 2022.
+[38] Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Oriol Vinyals, Jack W. Rae, and Laurent Sifre. Training compute-optimal large language models. In *Advances in Neural Information Processing Systems*, volume 35, pages 30016–30030, 2022.
 
-Benjamin Holzschuh, Georg Kohl, Florian Redinger, and Nils Thuerey. : Highly scalable 3D neural surrogates for physics simulations with global context. In *The Fourteenth International Conference on Learning Representations*, 2026.
+[39] Benjamin Holzschuh, Georg Kohl, Florian Redinger, and Nils Thuerey. : Highly scalable 3D neural surrogates for physics simulations with global context. In *The Fourteenth International Conference on Learning Representations*, 2026.
 
-Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. : Low-rank adaptation of large language models. In *The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022*. OpenReview.net, 2022.
+[40] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. : Low-rank adaptation of large language models. In *The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022*. OpenReview.net, 2022.
 
-Insurance Institute for Highway Safety. Whiplash prevention evaluation test protocol (version II). Test protocol, Insurance Institute for Highway Safety, Ruckersville, VA, August 2026. Supersedes Version I (December 2025). Protocols index: <https://www.iihs.org/ratings/about-our-tests/test-protocols-and-technical-information>.
+[41] Insurance Institute for Highway Safety. Whiplash prevention evaluation test protocol (version II). Test protocol, Insurance Institute for Highway Safety, Ruckersville, VA, August 2026. Supersedes Version I (December 2025). Protocols index: <https://www.iihs.org/ratings/about-our-tests/test-protocols-and-technical-information>.
 
-International Organization for Standardization. Road vehicles – objective rating metric for non-ambiguous signals. Technical Specification ISO/TS 18571:2024, ISO, Geneva, May 2024. Second edition; cancels and replaces ISO/TS 18571:2014.
+[42] International Organization for Standardization. Road vehicles – objective rating metric for non-ambiguous signals. Technical Specification ISO/TS 18571:2024, ISO, Geneva, May 2024. Second edition; cancels and replaces ISO/TS 18571:2014.
 
-Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, et al. . , 2023.
+[43] Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, et al. . , 2023.
 
-John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin Žídek, Anna Potapenko, Alex Bridgland, Clemens Meyer, Simon A. A. Kohl, Andrew J. Ballard, Andrew Cowie, Bernardino Romera-Paredes, Stanislav Nikolov, Rishub Jain, Jonas Adler, Trevor Back, Stig Petersen, David Reiman, Ellen Clancy, Michal Zielinski, Martin Steinegger, Michalina Pacholska, Tamas Berghammer, Sebastian Bodenstein, David Silver, Oriol Vinyals, Andrew W. Senior, Koray Kavukcuoglu, Pushmeet Kohli, and Demis Hassabis. Highly accurate protein structure prediction with AlphaFold. , 596(7873):583–589, 2021.
+[44] John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin Žídek, Anna Potapenko, Alex Bridgland, Clemens Meyer, Simon A. A. Kohl, Andrew J. Ballard, Andrew Cowie, Bernardino Romera-Paredes, Stanislav Nikolov, Rishub Jain, Jonas Adler, Trevor Back, Stig Petersen, David Reiman, Ellen Clancy, Michal Zielinski, Martin Steinegger, Michalina Pacholska, Tamas Berghammer, Sebastian Bodenstein, David Silver, Oriol Vinyals, Andrew W. Senior, Koray Kavukcuoglu, Pushmeet Kohli, and Demis Hassabis. Highly accurate protein structure prediction with AlphaFold. , 596(7873):583–589, 2021.
 
-Wolfgang Kabsch. A solution for the best rotation to relate two sets of vectors. , 32(5):922–923, 1976.
+[45] Wolfgang Kabsch. A solution for the best rotation to relate two sets of vectors. , 32(5):922–923, 1976.
 
-Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models. , abs/2001.08361, 2020.
+[46] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models. , abs/2001.08361, 2020.
 
-Honglae Kim, Seokmoo Hong, and Naksoo Kim. Design and computational efficiency of a GPU-resident integrated execution pipeline for explicit large-deformation finite element analysis. , 10(6):197, 2026.
+[47] Honglae Kim, Seokmoo Hong, and Naksoo Kim. Design and computational efficiency of a GPU-resident integrated execution pipeline for explicit large-deformation finite element analysis. , 10(6):197, 2026.
 
-Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Dollár, and Ross Girshick. Segment anything. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 3992–4003, 2023.
+[48] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Dollár, and Ross Girshick. Segment anything. In *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 3992–4003, 2023.
 
-Corina Klug, Martin Schachner, Andre Eggers, Jakub Galazka, Simon Gargallo, Cristian Jimenez, Jessica Kirch, Ines Levallois, Uwe Lobenwein, Norman Meissner, Victor Pardede, Bengt Pipkorn, James Ellway, and Michiel van Ratingen. virtual testing – crashworthiness. In *Proceedings of the 27th International Technical Conference on the Enhanced Safety of Vehicles (ESV)*, 2023. Paper No. 23-0284.
+[49] Corina Klug, Martin Schachner, Andre Eggers, Jakub Galazka, Simon Gargallo, Cristian Jimenez, Jessica Kirch, Ines Levallois, Uwe Lobenwein, Norman Meissner, Victor Pardede, Bengt Pipkorn, James Ellway, and Michiel van Ratingen. virtual testing – crashworthiness. In *Proceedings of the 27th International Technical Conference on the Enhanced Safety of Vehicles (ESV)*, 2023. Paper No. 23-0284.
 
-Kenshiro Kondo and Mitsuhiro Makino. Crash simulation of large-number-of-elements car model by LS-DYNA on highly parallel computers. , 44(4):467–474, October 2008.
+[50] Kenshiro Kondo and Mitsuhiro Makino. Crash simulation of large-number-of-elements car model by LS-DYNA on highly parallel computers. , 44(4):467–474, October 2008.
 
-Lars Kübler, Simon Gargallo, and Konrad Elsäßer. Frontal crash pulse assessment with application to occupant safety. , 111(6):12–17, 2009.
+[51] Lars Kübler, Simon Gargallo, and Konrad Elsäßer. Frontal crash pulse assessment with application to occupant safety. , 111(6):12–17, 2009.
 
-Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Wirnsberger, Meire Fortunato, Ferran Alet, Suman Ravuri, Timo Ewalds, Zach Eaton-Rosen, Weihua Hu, et al. Learning skillful medium-range global weather forecasting. , 382(6677):1416–1421, 2023.
+[52] Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Wirnsberger, Meire Fortunato, Ferran Alet, Suman Ravuri, Timo Ewalds, Zach Eaton-Rosen, Weihua Hu, et al. Learning skillful medium-range global weather forecasting. , 382(6677):1416–1421, 2023.
 
-Simon Lang, Mihai Alexe, Matthew Chantry, Jesper Dramsch, Florian Pinault, Baudouin Raoult, Mariana CA Clare, Christian Lessig, Michael Maier-Gerber, Linus Magnusson, et al. Aifs–ecmwf’s data-driven forecasting system. , 2024.
+[53] Simon Lang, Mihai Alexe, Matthew Chantry, Jesper Dramsch, Florian Pinault, Baudouin Raoult, Mariana CA Clare, Christian Lessig, Michael Maier-Gerber, Linus Magnusson, et al. Aifs–ecmwf’s data-driven forecasting system. , 2024.
 
-Riddhiman Raut. : Bringing physics AI to full-vehicle crashworthiness prediction. Luminary (Luminary Cloud, Inc.) blog, April 2026. Published 14 April 2026.
+[54] Riddhiman Raut. : Bringing physics AI to full-vehicle crashworthiness prediction. Luminary (Luminary Cloud, Inc.) blog, April 2026. Published 14 April 2026.
 
-Michael McCabe, Payel Mukhopadhyay, Tanya Marwah, Bruno Regaldo-Saint Blancard, Francois Rozet, Cristiana Diaconu, Lucas Meyer, Kaze WK Wong, Hadi Sotoudeh, Alberto Bietti, et al. Walrus: A cross-domain foundation model for continuum dynamics. , 2025.
+[55] Michael McCabe, Payel Mukhopadhyay, Tanya Marwah, Bruno Regaldo-Saint Blancard, Francois Rozet, Cristiana Diaconu, Lucas Meyer, Kaze WK Wong, Hadi Sotoudeh, Alberto Bietti, et al. Walrus: A cross-domain foundation model for continuum dynamics. , 2025.
 
-Amil Merchant, Simon Batzner, Samuel S. Schoenholz, Muratahan Aykol, Gowoon Cheon, and Ekin Dogus Cubuk. Scaling deep learning for materials discovery. , 624(7990):80–85, 2023.
+[56] Amil Merchant, Simon Batzner, Samuel S. Schoenholz, Muratahan Aykol, Gowoon Cheon, and Ekin Dogus Cubuk. Scaling deep learning for materials discovery. , 624(7990):80–85, 2023.
 
-Mikel M. Iparraguirre, Iciar Alfaro, David Gonzalez, and Elias Cueto. : Scalable mesh-based learned simulation for solid mechanics. , 2026.
+[57] Mikel M. Iparraguirre, Iciar Alfaro, David Gonzalez, and Elias Cueto. : Scalable mesh-based learned simulation for solid mechanics. , 2026.
 
-Mohammad Amin Nabian, Sudeep Chavare, Deepak Akhare, Rishikesh Ranade, Ram Cherukuri, and Srinivas Tadepalli. Automotive crash dynamics modeling accelerated with machine learning. In *SAE Technical Paper Series*, number 2026-01-0568. SAE International, 2026. SAE Technical Paper 2026-01-0568; preprint arXiv:2510.15201.
+[58] Mohammad Amin Nabian, Sudeep Chavare, Deepak Akhare, Rishikesh Ranade, Ram Cherukuri, and Srinivas Tadepalli. Automotive crash dynamics modeling accelerated with machine learning. In *SAE Technical Paper Series*, number 2026-01-0568. SAE International, 2026. SAE Technical Paper 2026-01-0568; preprint arXiv:2510.15201.
 
-National Highway Traffic Safety Administration (NHTSA). Crash simulation vehicle models, 2026.
+[59] National Highway Traffic Safety Administration (NHTSA). Crash simulation vehicle models, 2026.
 
-National Highway Traffic Safety Administration. Laboratory test procedure for New Car Assessment Program full frontal rigid barrier impact testing. Technical report, U.S. Department of Transportation, Office of Crashworthiness Standards, Washington, DC, May 2018. Docket NHTSA-2015-0046-0014.
+[60] National Highway Traffic Safety Administration. Laboratory test procedure for New Car Assessment Program full frontal rigid barrier impact testing. Technical report, U.S. Department of Transportation, Office of Crashworthiness Standards, Washington, DC, May 2018. Docket NHTSA-2015-0046-0014.
 
-Larsgunnar Nilsson, Karl Schweizerhof, Brian Wainscott, and John O. Hallquist. Crashworthiness and metal forming: Simulations on massively parallel computers using the explicit finite element program LS-DYNA3D. , 9(2), December 1995. Proceedings of the 18th SPEEDUP Workshop, Zurich, 21–22 September 1995.
+[61] Larsgunnar Nilsson, Karl Schweizerhof, Brian Wainscott, and John O. Hallquist. Crashworthiness and metal forming: Simulations on massively parallel computers using the explicit finite element program LS-DYNA3D. , 9(2), December 1995. Proceedings of the 18th SPEEDUP Workshop, Zurich, 21–22 September 1995.
 
-Lars Olovsson, Kjell Simonsson, and Mattias Unosson. Selective mass scaling for explicit finite element analyses. , 63(10):1436–1445, 2005.
+[62] Lars Olovsson, Kjell Simonsson, and Mattias Unosson. Selective mass scaling for explicit finite element analyses. , 63(10):1436–1445, 2005.
 
-Altair Engineering. : Open-source explicit finite element solver, 2022. GNU AGPL v3. Original repository (github.com/OpenRadioss/OpenRadioss) removed when the project was discontinued on 1 October 2026; community continuation: OpenCourant, <https://github.com/OpenCourant/OpenCourant>.
+[63] Altair Engineering. : Open-source explicit finite element solver, 2022. GNU AGPL v3. Original repository (github.com/OpenRadioss/OpenRadioss) removed when the project was discontinued on 1 October 2026; community continuation: OpenCourant, <https://github.com/OpenCourant/OpenCourant>.
 
-Kedar S. Pandya, Vincent Grolleau, Christian C. Roth, and Dirk Mohr. Fracture response of resistance spot welded dual phase steel sheets: Experiments and modeling. , 187:105869, 2020.
+[64] Kedar S. Pandya, Vincent Grolleau, Christian C. Roth, and Dirk Mohr. Fracture response of resistance spot welded dual phase steel sheets: Experiments and modeling. , 187:105869, 2020.
 
-Baskar Ponnusamy. High-fidelity numerical framework for crashworthiness evaluation of passenger car body structures under full-frontal impact. , 16(1):10563, 2026.
+[65] Baskar Ponnusamy. High-fidelity numerical framework for crashworthiness evaluation of passenger car body structures under full-frontal impact. , 16(1):10563, 2026.
 
-Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. High-resolution image synthesis with latent diffusion models. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 10674–10685, 2022.
+[66] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. High-resolution image synthesis with latent diffusion models. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 10674–10685, 2022.
 
-SAE International. Instrumentation for impact test – part 1 – electronic instrumentation. Recommended Practice J211/1_202208, SAE International, Warrendale, PA, August 2022. Revised August 2022; first issued October 1970.
+[67] SAE International. Instrumentation for impact test – part 1 – electronic instrumentation. Recommended Practice J211/1_202208, SAE International, Warrendale, PA, August 2022. Revised August 2022; first issued October 1970.
 
-F. Seeger, M. Feucht, Th. Frank, B. Keding, and A. Haufe. An investigation on spot weld modelling for crash simulation with LS-DYNA. In *4. LS-DYNA Anwenderforum*, pages B–I–1–B–I–12, Bamberg, Germany, 2005. DYNAmore GmbH.
+[68] F. Seeger, M. Feucht, Th. Frank, B. Keding, and A. Haufe. An investigation on spot weld modelling for crash simulation with LS-DYNA. In *4. LS-DYNA Anwenderforum*, pages B–I–1–B–I–12, Bamberg, Germany, 2005. DYNAmore GmbH.
 
-Barbara G. Simpson, Minjie Zhu, Akiri Seki, and Michael Scott. Challenges in GPU-accelerated nonlinear dynamic analysis for structural systems. , 149(3):04022253, 2023.
+[69] Barbara G. Simpson, Minjie Zhu, Akiri Seki, and Michael Scott. Challenges in GPU-accelerated nonlinear dynamic analysis for structural systems. , 149(3):04022253, 2023.
 
-Jan Hagnberger and Mathias Niepert. : Scalable mesh-free aerodynamic simulations from raw geometries using a transformer-based surrogate model. In Tong Zhang, Miroslav Dudik, Martin Jaggi, Alekh Agarwal, Sharon Li, Dale Schuurmans, Jerry Zhu, Felix Berkenkamp, Hanze Dong, and Alberto Bietti, editors, *Proceedings of the 43rd International Conference on Machine Learning*, volume 306 of *Proceedings of Machine Learning Research*, pages 39376–39420. PMLR, 06–11 Jul 2026.
+[70] Jan Hagnberger and Mathias Niepert. : Scalable mesh-free aerodynamic simulations from raw geometries using a transformer-based surrogate model. In Tong Zhang, Miroslav Dudik, Martin Jaggi, Alekh Agarwal, Sharon Li, Dale Schuurmans, Jerry Zhu, Felix Berkenkamp, Hanze Dong, and Alberto Bietti, editors, *Proceedings of the 43rd International Conference on Machine Learning*, volume 306 of *Proceedings of Machine Learning Research*, pages 39376–39420. PMLR, 06–11 Jul 2026.
 
-Haixu Wu, Huakun Luo, Haowen Wang, Jianmin Wang, and Mingsheng Long. Transolver: A fast transformer solver for PDEs on general geometries. In Ruslan Salakhutdinov, Zico Kolter, Katherine Heller, Adrian Weller, Nuria Oliver, Jonathan Scarlett, and Felix Berkenkamp, editors, *Proceedings of the 41st International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 53681–53705. PMLR, 21–27 Jul 2024.
+[71] Haixu Wu, Huakun Luo, Haowen Wang, Jianmin Wang, and Mingsheng Long. Transolver: A fast transformer solver for PDEs on general geometries. In Ruslan Salakhutdinov, Zico Kolter, Katherine Heller, Adrian Weller, Nuria Oliver, Jonathan Scarlett, and Felix Berkenkamp, editors, *Proceedings of the 41st International Conference on Machine Learning*, volume 235 of *Proceedings of Machine Learning Research*, pages 53681–53705. PMLR, 21–27 Jul 2024.
 
-Huakun Luo, Haixu Wu, Hang Zhou, Lanxiang Xing, Yichen Di, Jianmin Wang, and Mingsheng Long. Transolver++: An accurate neural solver for PDEs on million-scale geometries. In Aarti Singh, Maryam Fazel, Daniel Hsu, Simon Lacoste-Julien, Felix Berkenkamp, Tegan Maharaj, Kiri Wagstaff, and Jerry Zhu, editors, *Proceedings of the 42nd International Conference on Machine Learning*, volume 267 of *Proceedings of Machine Learning Research*, pages 41432–41449. PMLR, 13–19 Jul 2025.
+[72] Huakun Luo, Haixu Wu, Hang Zhou, Lanxiang Xing, Yichen Di, Jianmin Wang, and Mingsheng Long. Transolver++: An accurate neural solver for PDEs on million-scale geometries. In Aarti Singh, Maryam Fazel, Daniel Hsu, Simon Lacoste-Julien, Felix Berkenkamp, Tegan Maharaj, Kiri Wagstaff, and Jerry Zhu, editors, *Proceedings of the 42nd International Conference on Machine Learning*, volume 267 of *Proceedings of Machine Learning Research*, pages 41432–41449. PMLR, 13–19 Jul 2025.
 
-Hang Zhou, Haixu Wu, Haonan Shangguan, Yuezhou Ma, Huikun Weng, Jianmin Wang, and Mingsheng Long. Transolver-3: Scaling up transformer solvers to industrial-scale geometries. In Tong Zhang, Miroslav Dudik, Martin Jaggi, Alekh Agarwal, Sharon Li, Dale Schuurmans, Jerry Zhu, Felix Berkenkamp, Hanze Dong, and Alberto Bietti, editors, *Proceedings of the 43rd International Conference on Machine Learning*, volume 306 of *Proceedings of Machine Learning Research*, pages 166009–166030. PMLR, 06–11 Jul 2026.
+[73] Hang Zhou, Haixu Wu, Haonan Shangguan, Yuezhou Ma, Huikun Weng, Jianmin Wang, and Mingsheng Long. Transolver-3: Scaling up transformer solvers to industrial-scale geometries. In Tong Zhang, Miroslav Dudik, Martin Jaggi, Alekh Agarwal, Sharon Li, Dale Schuurmans, Jerry Zhu, Felix Berkenkamp, Hanze Dong, and Alberto Bietti, editors, *Proceedings of the 43rd International Conference on Machine Learning*, volume 306 of *Proceedings of Machine Learning Research*, pages 166009–166030. PMLR, 06–11 Jul 2026.
 
-United Nations Economic Commission for Europe. Regulation No. 137 – uniform provisions concerning the approval of passenger cars in the event of a frontal collision with focus on the restraint system. E/ECE/324/Rev.2/Add.136/Rev.2 – E/ECE/TRANS/505/Rev.2/Add.136/Rev.2, as amended by Amend.1–5, 2024. Revision 2 (12 September 2023); 03 series of amendments in force since 15 June 2024 (Rev.2/Amend.5, 29 July 2024). 04 series of amendments (ECE/TRANS/WP.29/2024/119) adopted November 2024, in force 12 June 2025; Supplement 1 to the 04 series (ECE/TRANS/WP.29/2026/68) adopted June 2026.
+[74] United Nations Economic Commission for Europe. Regulation No. 137 – uniform provisions concerning the approval of passenger cars in the event of a frontal collision with focus on the restraint system. E/ECE/324/Rev.2/Add.136/Rev.2 – E/ECE/TRANS/505/Rev.2/Add.136/Rev.2, as amended by Amend.1–5, 2024. Revision 2 (12 September 2023); 03 series of amendments in force since 15 June 2024 (Rev.2/Amend.5, 29 July 2024). 04 series of amendments (ECE/TRANS/WP.29/2024/119) adopted November 2024, in force 12 June 2025; Supplement 1 to the 04 series (ECE/TRANS/WP.29/2026/68) adopted June 2026.
 
-United Nations Economic Commission for Europe. Regulation No. 94 – uniform provisions concerning the approval of vehicles with regard to the protection of the occupants in the event of a frontal collision. E/ECE/324/Rev.1/Add.93/Rev.4 – E/ECE/TRANS/505/Rev.1/Add.93/Rev.4, as amended by Amend.1–3, 2024. Revision 4 (29 December 2022); 05 series of amendments in force since 15 June 2024 (Rev.4/Amend.3, 25 September 2024; authentic text ECE/TRANS/WP.29/2023/107). Supplements 1 and 2 to the 05 series adopted November 2024 and June 2026 (ECE/TRANS/WP.29/2024/132, ECE/TRANS/WP.29/2026/65).
+[75] United Nations Economic Commission for Europe. Regulation No. 94 – uniform provisions concerning the approval of vehicles with regard to the protection of the occupants in the event of a frontal collision. E/ECE/324/Rev.1/Add.93/Rev.4 – E/ECE/TRANS/505/Rev.1/Add.93/Rev.4, as amended by Amend.1–3, 2024. Revision 4 (29 December 2022); 05 series of amendments in force since 15 June 2024 (Rev.4/Amend.3, 25 September 2024; authentic text ECE/TRANS/WP.29/2023/107). Supplements 1 and 2 to the 05 series adopted November 2024 and June 2026 (ECE/TRANS/WP.29/2024/132, ECE/TRANS/WP.29/2026/65).
 
-Anoop Upendran, Joseph Knuth, Giri Krishnappa, and Arunsankar Punnaiappan. A procedure for validation of a full e-vehicle CAE model with physical tests for passive safety applications. In *Symposium on International Automotive Technology (SIAT 2026)*, number 2026-26-0411 in SAE Technical Paper Series. SAE International, 2026.
+[76] Anoop Upendran, Joseph Knuth, Giri Krishnappa, and Arunsankar Punnaiappan. A procedure for validation of a full e-vehicle CAE model with physical tests for passive safety applications. In *Symposium on International Automotive Technology (SIAT 2026)*, number 2026-26-0411 in SAE Technical Paper Series. SAE International, 2026.
 
-Yannis Voet, Espen Sande, and Annalisa Buffa. A theoretical analysis of mass scaling techniques. , 76(2):469–492, 2025.
+[77] Yannis Voet, Espen Sande, and Annalisa Buffa. A theoretical analysis of mass scaling techniques. , 76(2):469–492, 2025.
 
-Shen R. Wu and Lei Gu. . Wiley, Hoboken, NJ, 2012.
+[78] Shen R. Wu and Lei Gu. . Wiley, Hoboken, NJ, 2012.
 
-Ying Yang, Guangyao Zhao, and Jianwei Di. Analysis of vehicle’s frontal crash based on structures’ section forces. In *2006 7th International Conference on Computer-Aided Industrial Design and Conceptual Design (CAIDCD)*, pages 1–4, Hangzhou, China, 2006. IEEE.
+[79] Ying Yang, Guangyao Zhao, and Jianwei Di. Analysis of vehicle’s frontal crash based on structures’ section forces. In *2006 7th International Conference on Computer-Aided Industrial Design and Conceptual Design (CAIDCD)*, pages 1–4, Hangzhou, China, 2006. IEEE.
 
-Han Yang, Chenxi Hu, Yichi Zhou, Xixian Liu, Yu Shi, Jielan Li, Guanzhi Li, Zekun Chen, Shuizhou Chen, Claudio Zeni, Matthew Horton, Robert Pinsler, Andrew Fowler, Daniel Zügner, Tian Xie, Jake Smith, Lixin Sun, Qian Wang, Lingyu Kong, Chang Liu, Hongxia Hao, and Ziheng Lu. : A deep learning atomistic model across elements, temperatures and pressures, 2024.
+[80] Han Yang, Chenxi Hu, Yichi Zhou, Xixian Liu, Yu Shi, Jielan Li, Guanzhi Li, Zekun Chen, Shuizhou Chen, Claudio Zeni, Matthew Horton, Robert Pinsler, Andrew Fowler, Daniel Zügner, Tian Xie, Jake Smith, Lixin Sun, Qian Wang, Lingyu Kong, Chang Liu, Hongxia Hao, and Ziheng Lu. : A deep learning atomistic model across elements, temperatures and pressures, 2024.
 
-Claudio Zeni, Robert Pinsler, Daniel Zügner, Andrew Fowler, Matthew Horton, Xiang Fu, Zilong Wang, Aliaksandra Shysheya, Jonathan Crabbé, Shoko Ueda, Roberto Sordillo, Lixin Sun, Jake Smith, Bichlien Nguyen, Hannes Schulz, Sarah Lewis, Chin-Wei Huang, Ziheng Lu, Yichi Zhou, Han Yang, Hongxia Hao, Jielan Li, Chunlei Yang, Wenjie Li, Ryota Tomioka, and Tian Xie. A generative model for inorganic materials design. , 639(8055):624–632, 2025.
+[81] Claudio Zeni, Robert Pinsler, Daniel Zügner, Andrew Fowler, Matthew Horton, Xiang Fu, Zilong Wang, Aliaksandra Shysheya, Jonathan Crabbé, Shoko Ueda, Roberto Sordillo, Lixin Sun, Jake Smith, Bichlien Nguyen, Hannes Schulz, Sarah Lewis, Chin-Wei Huang, Ziheng Lu, Yichi Zhou, Han Yang, Hongxia Hao, Jielan Li, Chunlei Yang, Wenjie Li, Ryota Tomioka, and Tian Xie. A generative model for inorganic materials design. , 639(8055):624–632, 2025.
 
-Zhi-Hua Zhong. . Oxford Science Publications. Oxford University Press, Oxford, 1993.
+[82] Zhi-Hua Zhong. . Oxford Science Publications. Oxford University Press, Oxford, 1993.
 
-Juner Zhu, Tomasz Wierzbicki, and Wei Li. A review of safety-focused mechanical modeling of commercial lithium-ion batteries. , 378:153–168, 2018.
+[83] Juner Zhu, Tomasz Wierzbicki, and Wei Li. A review of safety-focused mechanical modeling of commercial lithium-ion batteries. , 378:153–168, 2018.
 
-Thomas Zink, Frank Burbulla, and Thomas Böhlke. Numerical calibration of stress-state-dependent regularization for ductile failure in shell elements. , 339:114124, 2026.
+[84] Thomas Zink, Frank Burbulla, and Thomas Böhlke. Numerical calibration of stress-state-dependent regularization for ductile failure in shell elements. , 339:114124, 2026.
 
 [^1]: \[23\]
 

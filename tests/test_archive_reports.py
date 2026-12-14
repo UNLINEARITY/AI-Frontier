@@ -233,6 +233,20 @@ class ArchiveTests(unittest.TestCase):
                 unescaped = [i for i, ch in enumerate(line) if ch == "|" and (i == 0 or line[i - 1] != "\\")]
                 self.assertEqual(len(unescaped), 5)
 
+    def test_readme_renders_rights_and_takedown_channels(self):
+        (self.root / ".github").mkdir()
+        (self.root / ".github/brand.json").write_text((Path(__file__).resolve().parents[1] / ".github/brand.json").read_text())
+        (self.root / "sources.json").write_text("[]")
+        (self.root / "model-coverage.json").write_text(json.dumps(dict(checked_at="2026-10-03", models=[])))
+        archive.render([])
+        en = (self.root / "README.md").read_text()
+        cn = (self.root / "README_CN.md").read_text()
+        self.assertIn("## Rights and takedown", en)
+        self.assertIn("## 版权声明与下架通道", cn)
+        for text in (en, cn):
+            self.assertIn("mailto:unlinearity@gmail.com", text)
+            self.assertIn("Rights+or+Takedown+Request", text)
+
 
 if __name__ == "__main__":
     unittest.main()

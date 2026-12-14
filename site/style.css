@@ -775,7 +775,9 @@ footer { background: var(--bg); padding: clamp(32px, 4vw, 56px) var(--gutter) 32
 .footer-inner { max-width: 1680px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px; }
 .footer-brand { font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; }
 footer p { color: var(--muted); font-size: var(--step-small); max-width: 40ch; margin-top: 8px; }
+footer p.footer-rights { max-width: 68ch; font-size: .84rem; line-height: 1.5; }
 footer a { color: var(--accent); font-size: var(--step-small); }
+footer p.footer-rights a { font-size: inherit; }
 
 /* Arrives with the reader, leaves with the top of the page. */
 #back-top {
@@ -812,6 +814,7 @@ body:has(.reader) .header-inner { max-width: 1000px; }
   font-size: .76rem; font-weight: 650; color: var(--muted); letter-spacing: .08em; text-transform: uppercase;
 }
 .reader-facts dd { display: flex; align-items: center; gap: 7px; margin: 0; font-size: .98rem; line-height: 1.4; font-weight: 550; font-variant-numeric: tabular-nums; }
+.reader-facts dd a { color: var(--accent); }
 .reader-facts div.reader-fact--releases { flex: 1 1 100%; }
 .reader-facts dd.reader-releases-dd { flex-wrap: wrap; column-gap: 8px; row-gap: 4px; align-items: baseline; }
 .reader-release-item time { color: var(--muted); font-weight: 450; }
@@ -896,6 +899,9 @@ div.reader-math .katex-html:has(> .tag) { padding-inline: 3em; }
 .reader-pager-title { font-size: var(--step-body); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .reader-pager-meta { color: var(--muted); font-size: var(--step-small); font-variant-numeric: tabular-nums; }
 .reader-pager-link:hover .reader-pager-meta { color: inherit; }
+.reader-notice { margin-top: 28px; padding: 14px 16px; background: var(--surface); border-radius: var(--radius); }
+.reader-notice p { margin: 0; color: var(--muted); font-size: var(--step-small); line-height: 1.6; }
+.reader-notice a { color: var(--accent); }
 /* The slot and the live control in the reader shadow root share one size.
    Keep the grid fixed while the selected label changes in either language. */
 body:has(.reader-toolbar) {

@@ -74,7 +74,7 @@ jobs:
       - name: Check exploration data and browser aggregation
         run: |
           python scripts/build_terms.py --check
-          node --test tests/test_terms_contract.mjs tests/test_explore.mjs tests/test_page_motion.mjs tests/test_timeline_layout.mjs tests/test_search.mjs
+          node --test tests/test_terms_contract.mjs tests/test_explore.mjs tests/test_page_motion.mjs tests/test_timeline_layout.mjs tests/test_search.mjs tests/test_citations.mjs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - run: python scripts/build_pages.py --output _site

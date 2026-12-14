@@ -295,65 +295,65 @@ Complete results: Appendix [sec:D], Tables D1–D9 and Figures D1–D9.
 
 **Evaluation value.** A central contribution is the connection between real-data-driven calibration and measurable simulation behavior. Task outcomes establish whether an interaction succeeds; motion, torque and object observations characterize how closely its physical response follows reality. Evaluating both distinguishes successful execution from trajectory alignment and makes model differences actionable for simulator development. By organizing paired task evaluation alongside targeted physical diagnostics, Genie Sim Benchmark provides an evidence-led approach to assessing and improving simulation fidelity for robot manipulation.
 
-2
+## References
 
-99 Li et al. Evaluating Real-World Robot Manipulation Policies in Simulation. 2024. [Link $\nearrow$](https://arxiv.org/abs/2405.05941)
+[1] 99 Li et al. Evaluating Real-World Robot Manipulation Policies in Simulation. 2024. [Link $\nearrow$](https://arxiv.org/abs/2405.05941)
 
-Acosta, Yang and Posa. Validating Robotics Simulators on Real-World Impacts. 2022 version. [Link $\nearrow$](https://arxiv.org/abs/2110.00541)
+[2] Acosta, Yang and Posa. Validating Robotics Simulators on Real-World Impacts. 2022 version. [Link $\nearrow$](https://arxiv.org/abs/2110.00541)
 
-Mehta et al. A User’s Guide to Calibrating Robotic Simulators. CoRL 2020 / PMLR 2021. [Link $\nearrow$](https://proceedings.mlr.press/v155/mehta21a.html)
+[3] Mehta et al. A User’s Guide to Calibrating Robotic Simulators. CoRL 2020 / PMLR 2021. [Link $\nearrow$](https://proceedings.mlr.press/v155/mehta21a.html)
 
-Kadian et al. Sim2Real Predictivity: Does Evaluation in Simulation Predict Real-World Performance? 2019 preprint. [Link $\nearrow$](https://arxiv.org/abs/1912.06321)
+[4] Kadian et al. Sim2Real Predictivity: Does Evaluation in Simulation Predict Real-World Performance? 2019 preprint. [Link $\nearrow$](https://arxiv.org/abs/1912.06321)
 
-Manda Robotics. Comparing physics engines for robotics simulation. October 5, 2026. [Link $\nearrow$](https://mandarobotics.com/blog/comparing-physics-engines/index.html)
+[5] Manda Robotics. Comparing physics engines for robotics simulation. October 5, 2026. [Link $\nearrow$](https://mandarobotics.com/blog/comparing-physics-engines/index.html)
 
-Manda Robotics. Understanding the Limits of Open-Source General Robotics Policies. September 17, 2026. [Link $\nearrow$](https://mandarobotics.com/blog/state-of-robot-policies/index.html)
+[6] Manda Robotics. Understanding the Limits of Open-Source General Robotics Policies. September 17, 2026. [Link $\nearrow$](https://mandarobotics.com/blog/state-of-robot-policies/index.html)
 
-He et al. RigPI: Dynamic Parameter Identification of Rigid Body via VLM-Seeded Differentiable Simulation. 2026, v2. [Link $\nearrow$](https://arxiv.org/abs/2606.25212v2)
+[7] He et al. RigPI: Dynamic Parameter Identification of Rigid Body via VLM-Seeded Differentiable Simulation. 2026, v2. [Link $\nearrow$](https://arxiv.org/abs/2606.25212v2)
 
-K. Chen et al. RoboSimStudio: An Interactive Toolkit for Human and Agent Rapid Real2Sim of Robot Manipulation Tasks. arXiv:2610.18835v2, 2026. [Link $\nearrow$](https://arxiv.org/abs/2610.18835v2)
+[8] K. Chen et al. RoboSimStudio: An Interactive Toolkit for Human and Agent Rapid Real2Sim of Robot Manipulation Tasks. arXiv:2610.18835v2, 2026. [Link $\nearrow$](https://arxiv.org/abs/2610.18835v2)
 
-LeggedManip_Lab. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/zzzJie-Robot/LeggedManip_Lab)
+[9] LeggedManip_Lab. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/zzzJie-Robot/LeggedManip_Lab)
 
-DISCOVERSE. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/discoverse-dev/DISCOVERSE)
+[10] DISCOVERSE. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/discoverse-dev/DISCOVERSE)
 
-SIM1: Physics-Aligned Simulator as Zero-Shot Data Scaler in Deformable Worlds. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/InternRobotics/SIM1)
+[11] SIM1: Physics-Aligned Simulator as Zero-Shot Data Scaler in Deformable Worlds. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/InternRobotics/SIM1)
 
-P. M. Wensing, S. Kim and J.-J. Slotine. Linear Matrix Inequalities for Physically-Consistent Inertial Parameter Identification: A Statistical Perspective on the Mass Distribution. IEEE Robotics and Automation Letters, 3(1):60–67, 2018. [Link $\nearrow$](https://doi.org/10.1109/LRA.2017.2729659)
+[12] P. M. Wensing, S. Kim and J.-J. Slotine. Linear Matrix Inequalities for Physically-Consistent Inertial Parameter Identification: A Statistical Perspective on the Mass Distribution. IEEE Robotics and Automation Letters, 3(1):60–67, 2018. [Link $\nearrow$](https://doi.org/10.1109/LRA.2017.2729659)
 
-C. D. Sousa and R. Cortesão. Physical feasibility of robot base inertial parameter identification: A linear matrix inequality approach. The International Journal of Robotics Research, 33(6):931–944, 2014. [Link $\nearrow$](https://doi.org/10.1177/0278364913514870)
+[13] C. D. Sousa and R. Cortesão. Physical feasibility of robot base inertial parameter identification: A linear matrix inequality approach. The International Journal of Robotics Research, 33(6):931–944, 2014. [Link $\nearrow$](https://doi.org/10.1177/0278364913514870)
 
-J. Swevers, C. Ganseman, D. B. Tükel, J. De Schutter and H. Van Brussel. Optimal robot excitation and identification. IEEE Transactions on Robotics and Automation, 13(5):730–740, 1997. [Link $\nearrow$](https://doi.org/10.1109/70.631234)
+[14] J. Swevers, C. Ganseman, D. B. Tükel, J. De Schutter and H. Van Brussel. Optimal robot excitation and identification. IEEE Transactions on Robotics and Automation, 13(5):730–740, 1997. [Link $\nearrow$](https://doi.org/10.1109/70.631234)
 
-P. M. Wensing, G. Niemeyer and J.-J. E. Slotine. A geometric characterization of observability in inertial parameter identification. The International Journal of Robotics Research, 2024. [Link $\nearrow$](https://doi.org/10.1177/02783649241258215)
+[15] P. M. Wensing, G. Niemeyer and J.-J. E. Slotine. A geometric characterization of observability in inertial parameter identification. The International Journal of Robotics Research, 2024. [Link $\nearrow$](https://doi.org/10.1177/02783649241258215)
 
-T. Lee, P. M. Wensing and F. C. Park. Geometric Robot Dynamic Identification: A Convex Programming Approach. IEEE Transactions on Robotics, 36(2):348–365, 2020. [Link $\nearrow$](https://doi.org/10.1109/TRO.2019.2926491)
+[16] T. Lee, P. M. Wensing and F. C. Park. Geometric Robot Dynamic Identification: A Convex Programming Approach. IEEE Transactions on Robotics, 36(2):348–365, 2020. [Link $\nearrow$](https://doi.org/10.1109/TRO.2019.2926491)
 
-dynamic_calibration. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/shamilmamedov/dynamic_calibration)
+[17] dynamic_calibration. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/shamilmamedov/dynamic_calibration)
 
-figaroh-plus. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/thanhndv212/figaroh-plus)
+[18] figaroh-plus. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/thanhndv212/figaroh-plus)
 
-PACE. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/leggedrobotics/pace-sim2real)
+[19] PACE. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/leggedrobotics/pace-sim2real)
 
-BAM. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/Rhoban/bam)
+[20] BAM. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/Rhoban/bam)
 
-M. Gautier and S. Briot. New method for global identification of the joint drive gains of robots using a known payload mass. IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 3728–3733, 2011. [Link $\nearrow$](https://doi.org/10.1109/IROS.2011.6094519)
+[21] M. Gautier and S. Briot. New method for global identification of the joint drive gains of robots using a known payload mass. IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 3728–3733, 2011. [Link $\nearrow$](https://doi.org/10.1109/IROS.2011.6094519)
 
-A. Jubien and M. Gautier. Global identification of spring balancer, dynamic parameters and drive gains of heavy industrial robots. IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 1355–1360, 2013. [Link $\nearrow$](https://doi.org/10.1109/IROS.2013.6696525)
+[22] A. Jubien and M. Gautier. Global identification of spring balancer, dynamic parameters and drive gains of heavy industrial robots. IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 1355–1360, 2013. [Link $\nearrow$](https://doi.org/10.1109/IROS.2013.6696525)
 
-S. Briot and M. Gautier. Global identification of joint drive gains and dynamic parameters of parallel robots. Multibody System Dynamics, 33(1):3–26, 2015. [Link $\nearrow$](https://doi.org/10.1007/s11044-013-9403-6)
+[23] S. Briot and M. Gautier. Global identification of joint drive gains and dynamic parameters of parallel robots. Multibody System Dynamics, 33(1):3–26, 2015. [Link $\nearrow$](https://doi.org/10.1007/s11044-013-9403-6)
 
-M. Gautier and S. Briot. Global identification of joint drive gains and dynamic parameters of robots. Journal of Dynamic Systems, Measurement, and Control, 136(5):051025, 2014. [Link $\nearrow$](https://doi.org/10.1115/1.4027506)
+[24] M. Gautier and S. Briot. Global identification of joint drive gains and dynamic parameters of robots. Journal of Dynamic Systems, Measurement, and Control, 136(5):051025, 2014. [Link $\nearrow$](https://doi.org/10.1115/1.4027506)
 
-C. D. Sousa and R. Cortesão. Physically feasible dynamic parameter identification of the 7-DOF WAM robot. IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 2868–2873, 2013. [Link $\nearrow$](https://doi.org/10.1109/IROS.2013.6696762)
+[25] C. D. Sousa and R. Cortesão. Physically feasible dynamic parameter identification of the 7-DOF WAM robot. IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 2868–2873, 2013. [Link $\nearrow$](https://doi.org/10.1109/IROS.2013.6696762)
 
-RPNA. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/pwensing/RPNA)
+[26] RPNA. Software repository. Accessed 20 October 2026. [Link $\nearrow$](https://github.com/pwensing/RPNA)
 
-Genie Sim Benchmark. Platform specification: scope, capability dimensions and evaluation workflow. Unpublished project documentation; accessed 22 October 2026.
+[27] Genie Sim Benchmark. Platform specification: scope, capability dimensions and evaluation workflow. Unpublished project documentation; accessed 22 October 2026.
 
-Yin et al. Genie Sim 3.0: A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot. arXiv:2601.02078, 2026, v4. [Link $\nearrow$](https://arxiv.org/abs/2601.02078v4)
+[28] Yin et al. Genie Sim 3.0: A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot. arXiv:2601.02078, 2026, v4. [Link $\nearrow$](https://arxiv.org/abs/2601.02078v4)
 
-Physical Intelligence et al. $\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization. arXiv:2504.16054, 2025. [Link $\nearrow$](https://arxiv.org/abs/2504.16054)
+[29] Physical Intelligence et al. $\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization. arXiv:2504.16054, 2025. [Link $\nearrow$](https://arxiv.org/abs/2504.16054)
 
 # 6 Task inventory and pairing coverage
 

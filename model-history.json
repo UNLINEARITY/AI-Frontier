@@ -5375,13 +5375,6 @@
   "coverage_aliases": [
     {
       "vendor": "openai",
-      "coverage_model": "GPT-5.6 August safety update",
-      "models": [
-        "GPT-5.6"
-      ]
-    },
-    {
-      "vendor": "openai",
       "coverage_model": "GPT-Live / GPT-Live mini",
       "models": [
         "GPT-Live",
@@ -5475,13 +5468,6 @@
         "Gemini 3.5 Transcribe Live"
       ],
       "shared_reports": true
-    },
-    {
-      "vendor": "google",
-      "coverage_model": "Gemini 3.1 Flash Lite Image",
-      "models": [
-        "Nano Banana 2 Lite"
-      ]
     },
     {
       "vendor": "google",

@@ -181,92 +181,94 @@ This study was determined to be exempt from review by the Stanford University In
 
 url@samestyle
 
-R. M. Murray, Z. Li, and S. S. Sastry, *A Mathematical Introduction to Robotic Manipulation*.plus 0.5em minus 0.4emBoca Raton, FL: CRC Press, 1994.
+## References
 
-S. J. Qin and T. A. Badgwell, “A survey of industrial model predictive control technology,” *Control Engineering Practice*, vol. 11, no. 7, pp. 733–764, 2003.
+[1] R. M. Murray, Z. Li, and S. S. Sastry, *A Mathematical Introduction to Robotic Manipulation*.plus 0.5em minus 0.4emBoca Raton, FL: CRC Press, 1994.
 
-Q. Le Lidec, W. Jallet, L. Montaut, I. Laptev, C. Schmid, and J. Carpentier, “Contact models in robotics: A comparative analysis,” *IEEE Transactions on Robotics*, vol. 40, pp. 3716–3733, 2024.
+[2] S. J. Qin and T. A. Badgwell, “A survey of industrial model predictive control technology,” *Control Engineering Practice*, vol. 11, no. 7, pp. 733–764, 2003.
 
-J. Collins, S. Chand, A. Vanderkop, and D. Howard, “A review of physics simulators for robotic applications,” *IEEE Access*, vol. 9, pp. 51 416–51 431, 2021.
+[3] Q. Le Lidec, W. Jallet, L. Montaut, I. Laptev, C. Schmid, and J. Carpentier, “Contact models in robotics: A comparative analysis,” *IEEE Transactions on Robotics*, vol. 40, pp. 3716–3733, 2024.
 
-A. Nagabandi, K. Konoglie, S. Levine, and V. Kumar, “Deep Dynamics Models for Learning Dexterous Manipulation,” in *Conference on Robot Learning (CoRL)*, 2019.
+[4] J. Collins, S. Chand, A. Vanderkop, and D. Howard, “A review of physics simulators for robotic applications,” *IEEE Access*, vol. 9, pp. 51 416–51 431, 2021.
 
-B. Ai, S. Tian, H. Shi, Y. Wang, T. Pfaff, C. Tan, H. I. Christensen, H. Su, J. Wu, and Y. Li, “A review of learning-based dynamics models for robotic manipulation,” *Science Robotics*, vol. 10, no. 106, p. eadt1497, 2025. \[Online\]. Available: <https://www.science.org/doi/abs/10.1126/scirobotics.adt1497>
+[5] A. Nagabandi, K. Konoglie, S. Levine, and V. Kumar, “Deep Dynamics Models for Learning Dexterous Manipulation,” in *Conference on Robot Learning (CoRL)*, 2019.
 
-Y. Li, J. Wu, R. Tedrake, J. B. Tenenbaum, and A. Torralba, “Learning particle dynamics for manipulating rigid bodies, deformable objects, and fluids,” in *ICLR*, 2019.
+[6] B. Ai, S. Tian, H. Shi, Y. Wang, T. Pfaff, C. Tan, H. I. Christensen, H. Su, J. Wu, and Y. Li, “A review of learning-based dynamics models for robotic manipulation,” *Science Robotics*, vol. 10, no. 106, p. eadt1497, 2025. \[Online\]. Available: <https://www.science.org/doi/abs/10.1126/scirobotics.adt1497>
 
-M. J. Kim, Y. Gao, T.-Y. Lin, Y.-C. Lin, Y. Ge, G. Lam, P. Liang, S. Song, M.-Y. Liu, C. Finn, and J. Gu, “Cosmos policy: Fine-tuning video models for visuomotor control and planning,” *arXiv preprint arXiv:2601.16163*, 2026.
+[7] Y. Li, J. Wu, R. Tedrake, J. B. Tenenbaum, and A. Torralba, “Learning particle dynamics for manipulating rigid bodies, deformable objects, and fluids,” in *ICLR*, 2019.
 
-Z. Zhu, X. Wang, W. Zhao, C. Min, N. Deng, M. Dou, Y. Wang, B. Shi, K. Wang, C. Zhang, Y. You, Z. Zhang, D. Zhao, L. Xiao, J. Zhao, J. Lu, and G. Huang, “Is sora a world simulator? a comprehensive survey on general world models and beyond,” *arXiv preprint arXiv:2405.03520*, 2024.
+[8] M. J. Kim, Y. Gao, T.-Y. Lin, Y.-C. Lin, Y. Ge, G. Lam, P. Liang, S. Song, M.-Y. Liu, C. Finn, and J. Gu, “Cosmos policy: Fine-tuning video models for visuomotor control and planning,” *arXiv preprint arXiv:2601.16163*, 2026.
 
-A. Mandlekar, J. Booher, M. Spero, A. Tung, A. Gupta, Y. Zhu, A. Garg, S. Savarese, and L. Fei-Fei, “Scaling robot supervision to hundreds of hours with roboturk: Robotic manipulation dataset through human reasoning and dexterity,” in *2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*.plus 0.5em minus 0.4emIEEE, 2019, pp. 1048–1055.
+[9] Z. Zhu, X. Wang, W. Zhao, C. Min, N. Deng, M. Dou, Y. Wang, B. Shi, K. Wang, C. Zhang, Y. You, Z. Zhang, D. Zhao, L. Xiao, J. Zhao, J. Lu, and G. Huang, “Is sora a world simulator? a comprehensive survey on general world models and beyond,” *arXiv preprint arXiv:2405.03520*, 2024.
 
-S. Mirchandani, D. D. Yuan, K. Burns, M. S. Islam, T. Z. Zhao, C. Finn, and D. Sadigh, “Robocrowd: Scaling robot data collection through crowdsourcing,” in *International Conference on Robotics and Automation (ICRA)*, May 2025.
+[10] A. Mandlekar, J. Booher, M. Spero, A. Tung, A. Gupta, Y. Zhu, A. Garg, S. Savarese, and L. Fei-Fei, “Scaling robot supervision to hundreds of hours with roboturk: Robotic manipulation dataset through human reasoning and dexterity,” in *2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*.plus 0.5em minus 0.4emIEEE, 2019, pp. 1048–1055.
 
-Z. Sun and S. Song, “Latent policy barrier: Learning robust visuomotor policies by staying in-distribution,” 2026. \[Online\]. Available: <https://arxiv.org/abs/2508.05941>
+[11] S. Mirchandani, D. D. Yuan, K. Burns, M. S. Islam, T. Z. Zhao, C. Finn, and D. Sadigh, “Robocrowd: Scaling robot data collection through crowdsourcing,” in *International Conference on Robotics and Automation (ICRA)*, May 2025.
 
-C. Finn and S. Levine, “Deep visual foresight for planning robot motion,” in *IEEE International Conference on Robotics and Automation (ICRA)*.plus 0.5em minus 0.4emIEEE, 2017.
+[12] Z. Sun and S. Song, “Latent policy barrier: Learning robust visuomotor policies by staying in-distribution,” 2026. \[Online\]. Available: <https://arxiv.org/abs/2508.05941>
 
-Y. Wang, Y. Li, K. Driggs-Campbell, L. Fei-Fei, and J. Wu, “Dynamic-Resolution Model Learning for Object Pile Manipulation,” in *Proceedings of Robotics: Science and Systems*, Daegu, Republic of Korea, July 2023.
+[13] C. Finn and S. Levine, “Deep visual foresight for planning robot motion,” in *IEEE International Conference on Robotics and Automation (ICRA)*.plus 0.5em minus 0.4emIEEE, 2017.
 
-D. Driess, Z. Huang, Y. Li, R. Tedrake, and M. Toussaint, “Learning multi-object dynamics with compositional neural radiance fields,” in *Proc. of the Annual Conf. on Robot Learning (CoRL)*, ser. Proceedings of Machine Learning Research, vol. 205.plus 0.5em minus 0.4emPMLR, 14–18 Dec 2023, pp. 1755–1768.
+[14] Y. Wang, Y. Li, K. Driggs-Campbell, L. Fei-Fei, and J. Wu, “Dynamic-Resolution Model Learning for Object Pile Manipulation,” in *Proceedings of Robotics: Science and Systems*, Daegu, Republic of Korea, July 2023.
 
-D. Hafner, T. Lillicrap, I. Fischer, R. Villegas, D. Ha, H. Lee, and J. Davidson, “Learning latent dynamics for planning from pixels,” *arXiv preprint arXiv:1811.04551*, 2018.
+[15] D. Driess, Z. Huang, Y. Li, R. Tedrake, and M. Toussaint, “Learning multi-object dynamics with compositional neural radiance fields,” in *Proc. of the Annual Conf. on Robot Learning (CoRL)*, ser. Proceedings of Machine Learning Research, vol. 205.plus 0.5em minus 0.4emPMLR, 14–18 Dec 2023, pp. 1755–1768.
 
-J. Xu, E. Heiden, I. Akinola, D. Fox, M. Macklin, and Y. Narang, “Neural robot dynamics,” in *9th Annual Conference on Robot Learning*, 2025.
+[16] D. Hafner, T. Lillicrap, I. Fischer, R. Villegas, D. Ha, H. Lee, and J. Davidson, “Learning latent dynamics for planning from pixels,” *arXiv preprint arXiv:1811.04551*, 2018.
 
-Qwen Team, “Qwen3-vl technical report,” *arXiv preprint arXiv:2511.21631*, 2025.
+[17] J. Xu, E. Heiden, I. Akinola, D. Fox, M. Macklin, and Y. Narang, “Neural robot dynamics,” in *9th Annual Conference on Robot Learning*, 2025.
 
-Gemini 2.5 Team, “Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2507.06261>
+[18] Qwen Team, “Qwen3-vl technical report,” *arXiv preprint arXiv:2511.21631*, 2025.
 
-D. Tran, R. Martín-Martín, and K. Grauman, “Egoexo-wm: Unlocking exo video for ego world models,” 2026.
+[19] Gemini 2.5 Team, “Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2507.06261>
 
-A. Bardes, Q. Garrido, J. Ponce, M. Rabbat, Y. LeCun, M. Assran, and N. Ballas, “Revisiting feature prediction for learning visual representations from video,” *arXiv:2404.08471*, 2024.
+[20] D. Tran, R. Martín-Martín, and K. Grauman, “Egoexo-wm: Unlocking exo video for ego world models,” 2026.
 
-Team Wan *et al.*, “Wan: Open and advanced large-scale video generative models,” *arXiv preprint arXiv:2503.20314*, 2025.
+[21] A. Bardes, Q. Garrido, J. Ponce, M. Rabbat, Y. LeCun, M. Assran, and N. Ballas, “Revisiting feature prediction for learning visual representations from video,” *arXiv:2404.08471*, 2024.
 
-T. Brooks, B. Peebles, C. Holmes, W. DePue, Y. Guo, L. Jing, D. Schnurr, J. Taylor, T. Luhman, E. Luhman, C. Ng, R. Wang, and A. Ramesh, “Video generation models as world simulators,” 2024. \[Online\]. Available: <https://openai.com/research/video-generation-models-as-world-simulators>
+[22] Team Wan *et al.*, “Wan: Open and advanced large-scale video generative models,” *arXiv preprint arXiv:2503.20314*, 2025.
 
-J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, “Imagenet: A large-scale hierarchical image database,” in *2009 IEEE Conference on Computer Vision and Pattern Recognition*, 2009, pp. 248–255.
+[23] T. Brooks, B. Peebles, C. Holmes, W. DePue, Y. Guo, L. Jing, D. Schnurr, J. Taylor, T. Luhman, E. Luhman, C. Ng, R. Wang, and A. Ramesh, “Video generation models as world simulators,” 2024. \[Online\]. Available: <https://openai.com/research/video-generation-models-as-world-simulators>
 
-K. Crowston, “Amazon mechanical turk: A research tool for organizations and information systems scholars,” in *Shaping the Future of ICT Research. Methods and Approaches*, A. Bhattacherjee and B. Fitzgerald, Eds.plus 0.5em minus 0.4emSpringer Berlin Heidelberg, 2012, pp. 210–221.
+[24] J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, “Imagenet: A large-scale hierarchical image database,” in *2009 IEEE Conference on Computer Vision and Pattern Recognition*, 2009, pp. 248–255.
 
-Prolific, “Prolific,” <https://www.prolific.com>, 2026, online participant recruitment platform.
+[25] K. Crowston, “Amazon mechanical turk: A research tool for organizations and information systems scholars,” in *Shaping the Future of ICT Research. Methods and Approaches*, A. Bhattacherjee and B. Fitzgerald, Eds.plus 0.5em minus 0.4emSpringer Berlin Heidelberg, 2012, pp. 210–221.
 
-R. Vaish, K. Wyngarden, J. Chen, B. Cheung, and M. S. Bernstein, “Twitch crowdsourcing: Crowd contributions in short bursts of time,” in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*.plus 0.5em minus 0.4emACM, 2014, pp. 3645–3654.
+[26] Prolific, “Prolific,” <https://www.prolific.com>, 2026, online participant recruitment platform.
 
-V. Liu, A. Adeniji, H. Zhan, R. Bhirangi, P. Abbeel, and L. Pinto, “Egozero: Robot learning from smart glasses,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2505.20290>
+[27] R. Vaish, K. Wyngarden, J. Chen, B. Cheung, and M. S. Bernstein, “Twitch crowdsourcing: Crowd contributions in short bursts of time,” in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*.plus 0.5em minus 0.4emACM, 2014, pp. 3645–3654.
 
-S. Kareer, D. Patel, R. Punamiya, P. Mathur, S. Cheng, C. Wang, J. Hoffman, and D. Xu, “Egomimic: Scaling imitation learning via egocentric video,” 2024. \[Online\]. Available: <https://arxiv.org/abs/2410.24221>
+[28] V. Liu, A. Adeniji, H. Zhan, R. Bhirangi, P. Abbeel, and L. Pinto, “Egozero: Robot learning from smart glasses,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2505.20290>
 
-C. Chi, Z. Xu, C. Pan, E. Cousineau, B. Burchfiel, S. Feng, R. Tedrake, and S. Song, “Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots,” in *Proceedings of Robotics: Science and Systems (RSS)*, 2024.
+[29] S. Kareer, D. Patel, R. Punamiya, P. Mathur, S. Cheng, C. Wang, J. Hoffman, and D. Xu, “Egomimic: Scaling imitation learning via egocentric video,” 2024. \[Online\]. Available: <https://arxiv.org/abs/2410.24221>
 
-M. Du, J. Grannen, S. Song, and D. Sadigh, “Will people enjoy a robot trainer? a case study with snoopie the pacerbot,” in *IEEE International Conference on Robotics and Automation (ICRA)*, 2026.
+[30] C. Chi, Z. Xu, C. Pan, E. Cousineau, B. Burchfiel, S. Feng, R. Tedrake, and S. Song, “Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots,” in *Proceedings of Robotics: Science and Systems (RSS)*, 2024.
 
-P. Liu, Y. Orru, C. Paxton, N. M. M. Shafiullah, and L. Pinto, “Ok-robot: What really matters in integrating open-knowledge models for robotics,” *arXiv preprint arXiv:2401.12202*, 2024.
+[31] M. Du, J. Grannen, S. Song, and D. Sadigh, “Will people enjoy a robot trainer? a case study with snoopie the pacerbot,” in *IEEE International Conference on Robotics and Automation (ICRA)*, 2026.
 
-Z. Fu, T. Z. Zhao, and C. Finn, “Mobile aloha: Learning bimanual mobile manipulation with low-cost whole-body teleoperation,” in *Conference on Robot Learning (CoRL)*, 2024.
+[32] P. Liu, Y. Orru, C. Paxton, N. M. M. Shafiullah, and L. Pinto, “Ok-robot: What really matters in integrating open-knowledge models for robotics,” *arXiv preprint arXiv:2401.12202*, 2024.
 
-Physical Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess *et al.*, “$\pi_{0.5}$: a vision-language-action model with open-world generalization,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2504.16054>
+[33] Z. Fu, T. Z. Zhao, and C. Finn, “Mobile aloha: Learning bimanual mobile manipulation with low-cost whole-body teleoperation,” in *Conference on Robot Learning (CoRL)*, 2024.
 
-N. M. M. Shafiullah, A. Rai, H. Etukuru, Y. Liu, I. Misra, S. Chintala, and L. Pinto, “On bringing robots home,” *arXiv preprint arXiv:2311.16098*, 2023.
+[34] Physical Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess *et al.*, “$\pi_{0.5}$: a vision-language-action model with open-world generalization,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2504.16054>
 
-J. Grannen, M. Pan, K. Llontop, C. Ho, M. Zolotas, J. Bohg, and D. Sadigh, “Robot-powered data flywheels: Deploying robots in the wild for continual data collection and foundation model adaptation,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2511.19647>
+[35] N. M. M. Shafiullah, A. Rai, H. Etukuru, Y. Liu, I. Misra, S. Chintala, and L. Pinto, “On bringing robots home,” *arXiv preprint arXiv:2311.16098*, 2023.
 
-G. Jocher, J. Qiu, and A. Chaurasia, “Ultralytics YOLO,” Jan. 2023. \[Online\]. Available: <https://github.com/ultralytics/ultralytics>
+[36] J. Grannen, M. Pan, K. Llontop, C. Ho, M. Zolotas, J. Bohg, and D. Sadigh, “Robot-powered data flywheels: Deploying robots in the wild for continual data collection and foundation model adaptation,” 2025. \[Online\]. Available: <https://arxiv.org/abs/2511.19647>
 
-U. Robotics, “Sports services interfaces,” 2026. \[Online\]. Available: <https://support.unitree.com/home/en/developer/sports_services>
+[37] G. Jocher, J. Qiu, and A. Chaurasia, “Ultralytics YOLO,” Jan. 2023. \[Online\]. Available: <https://github.com/ultralytics/ultralytics>
 
-L. Medeiros, “Language segment-anything,” <https://github.com/luca-medeiros/lang-segment-anything>, 2023.
+[38] U. Robotics, “Sports services interfaces,” 2026. \[Online\]. Available: <https://support.unitree.com/home/en/developer/sports_services>
 
-A. W. Harley, Y. You, X. Sun, Y. Zheng, N. Raghuraman, Y. Gu, S. Liang, W.-H. Chu, A. Dave, P. Tokmakov, S. You, R. Ambrus, K. Fragkiadaki, and L. J. Guibas, “AllTracker: Efficient dense point tracking at high resolution,” in *ICCV*, 2025.
+[39] L. Medeiros, “Language segment-anything,” <https://github.com/luca-medeiros/lang-segment-anything>, 2023.
 
-P. Li, T. Xiang, E. Mao, S. Wei, X. Chen, A. Masood, F.-F. Li, and E. Adeli, “Quantiphy: A quantitative benchmark evaluating physical reasoning abilities of vision-language models,” *arXiv preprint arXiv:2512.19526*, 2025.
+[40] A. W. Harley, Y. You, X. Sun, Y. Zheng, N. Raghuraman, Y. Gu, S. Liang, W.-H. Chu, A. Dave, P. Tokmakov, S. You, R. Ambrus, K. Fragkiadaki, and L. J. Guibas, “AllTracker: Efficient dense point tracking at high resolution,” in *ICCV*, 2025.
 
-E. J. Hu, yelong shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen, “LoRA: Low-rank adaptation of large language models,” in *International Conference on Learning Representations*, 2022. \[Online\]. Available: <https://openreview.net/forum?id=nZeVKeeFYf9>
+[41] P. Li, T. Xiang, E. Mao, S. Wei, X. Chen, A. Masood, F.-F. Li, and E. Adeli, “Quantiphy: A quantitative benchmark evaluating physical reasoning abilities of vision-language models,” *arXiv preprint arXiv:2512.19526*, 2025.
 
-N.-E. Sun, Y.-C. Lin, S.-P. Chuang, T.-H. Hsu, D.-R. Yu, H.-Y. Chung, and T.-U. Ik, “Tracknetv2: Efficient shuttlecock tracking network,” in *Proceedings of the 2020 International Conference on Pervasive Artificial Intelligence (ICPAI)*.plus 0.5em minus 0.4emIEEE, 2020.
+[42] E. J. Hu, yelong shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen, “LoRA: Low-rank adaptation of large language models,” in *International Conference on Learning Representations*, 2022. \[Online\]. Available: <https://openreview.net/forum?id=nZeVKeeFYf9>
 
-A. Piergiovanni and M. S. Ryoo, “Fine-grained activity recognition in baseball videos,” in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR) Workshops*, June 2018.
+[43] N.-E. Sun, Y.-C. Lin, S.-P. Chuang, T.-H. Hsu, D.-R. Yu, H.-Y. Chung, and T.-U. Ik, “Tracknetv2: Efficient shuttlecock tracking network,” in *Proceedings of the 2020 International Conference on Pervasive Artificial Intelligence (ICPAI)*.plus 0.5em minus 0.4emIEEE, 2020.
 
-K. Soomro, A. R. Zamir, and M. Shah, “Ucf101: A dataset of 101 human actions classes from videos in the wild,” 2012. \[Online\]. Available: <https://arxiv.org/abs/1212.0402>
+[44] A. Piergiovanni and M. S. Ryoo, “Fine-grained activity recognition in baseball videos,” in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR) Workshops*, June 2018.
+
+[45] K. Soomro, A. R. Zamir, and M. Shah, “Ucf101: A dataset of 101 human actions classes from videos in the wild,” 2012. \[Online\]. Available: <https://arxiv.org/abs/1212.0402>

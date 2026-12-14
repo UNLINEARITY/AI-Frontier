@@ -403,64 +403,62 @@ For explicit planning, the MoE model uses ABC-CoT to express an intermediate arr
 
 Complex arrangements, very long temporal dependencies, vocal naturalness, and high-frequency reconstruction remain areas for improvement. Future work will strengthen adherence to symbolic musical plans alongside the tokenizer and latent renderer, extending ABC-based control while improving long-form coherence and acoustic quality.
 
-29
+## References
 
-urlstyle
+[1] Zach Evans, Julian D. Parker, CJ Carr, Zack Zukowski, Josiah Taylor, and Jordi Pons. Long-form music generation with latent diffusion. *arXiv preprint arXiv:2404.10301*, 2024. URL <https://arxiv.org/abs/2404.10301>.
 
-Zach Evans, Julian D. Parker, CJ Carr, Zack Zukowski, Josiah Taylor, and Jordi Pons. Long-form music generation with latent diffusion. *arXiv preprint arXiv:2404.10301*, 2024. URL <https://arxiv.org/abs/2404.10301>.
+[2] Ziqian Ning, Huakang Chen, Yuepeng Jiang, Chunbo Hao, Guobin Ma, Shuai Wang, Jixun Yao, and Lei Xie. : Blazingly fast and embarrassingly simple end-to-end full-length song generation with latent diffusion. *arXiv preprint arXiv:2503.01183*, 2025. URL <https://arxiv.org/abs/2503.01183>.
 
-Ziqian Ning, Huakang Chen, Yuepeng Jiang, Chunbo Hao, Guobin Ma, Shuai Wang, Jixun Yao, and Lei Xie. : Blazingly fast and embarrassingly simple end-to-end full-length song generation with latent diffusion. *arXiv preprint arXiv:2503.01183*, 2025. URL <https://arxiv.org/abs/2503.01183>.
+[3] Junmin Gong, Sean Zhao, Sen Wang, Shengyuan Xu, and Joe Guo. : A step towards music generation foundation model. *arXiv preprint arXiv:2506.00045*, 2025. URL <https://arxiv.org/abs/2506.00045>.
 
-Junmin Gong, Sean Zhao, Sen Wang, Shengyuan Xu, and Joe Guo. : A step towards music generation foundation model. *arXiv preprint arXiv:2506.00045*, 2025. URL <https://arxiv.org/abs/2506.00045>.
+[4] Ye Bai, Haonan Chen, Jitong Chen, Zhuo Chen, Yi Deng, Xiaohong Dong, Lamtharn Hantrakul, Weituo Hao, Qingqing Huang, Zhongyi Huang, et al. : A unified framework for high quality and controlled music generation. *arXiv preprint arXiv:2409.09214*, 2024. URL <https://arxiv.org/abs/2409.09214>.
 
-Ye Bai, Haonan Chen, Jitong Chen, Zhuo Chen, Yi Deng, Xiaohong Dong, Lamtharn Hantrakul, Weituo Hao, Qingqing Huang, Zhongyi Huang, et al. : A unified framework for high quality and controlled music generation. *arXiv preprint arXiv:2409.09214*, 2024. URL <https://arxiv.org/abs/2409.09214>.
+[5] Chong Zhang, Yukun Ma, Qian Chen, Wen Wang, Shengkui Zhao, Zexu Pan, Hao Wang, Chongjia Ni, Trung Hieu Nguyen, Kun Zhou, Yidi Jiang, Chaohong Tan, Zhifu Gao, Zhihao Du, and Bin Ma. : Integrating super resolution and large language model for high-fidelity long-form music generation. *arXiv preprint arXiv:2503.00084*, 2025. URL <https://arxiv.org/abs/2503.00084>.
 
-Chong Zhang, Yukun Ma, Qian Chen, Wen Wang, Shengkui Zhao, Zexu Pan, Hao Wang, Chongjia Ni, Trung Hieu Nguyen, Kun Zhou, Yidi Jiang, Chaohong Tan, Zhifu Gao, Zhihao Du, and Bin Ma. : Integrating super resolution and large language model for high-fidelity long-form music generation. *arXiv preprint arXiv:2503.00084*, 2025. URL <https://arxiv.org/abs/2503.00084>.
+[6] Jin Xu, Kangdi Wang, Ruibin Yuan, Shun Lei, Xiong Wang, Xize Cheng, Xueyao Zhang, Yang Zhang, Yiheng Chen, Yongqi Wang, et al. technical report. *arXiv preprint arXiv:2607.11699*, 2026. URL <https://arxiv.org/abs/2607.11699>.
 
-Jin Xu, Kangdi Wang, Ruibin Yuan, Shun Lei, Xiong Wang, Xize Cheng, Xueyao Zhang, Yang Zhang, Yiheng Chen, Yongqi Wang, et al. technical report. *arXiv preprint arXiv:2607.11699*, 2026. URL <https://arxiv.org/abs/2607.11699>.
+[7] Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, and Xuerui Yang. : Pushing the boundaries of open-source music generation. *arXiv preprint arXiv:2602.00744*, 2026. URL <https://arxiv.org/abs/2602.00744>.
 
-Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, and Xuerui Yang. : Pushing the boundaries of open-source music generation. *arXiv preprint arXiv:2602.00744*, 2026. URL <https://arxiv.org/abs/2602.00744>.
+[8] Junyu Dai, Xinyue Fan, Weiqin Li, Xiangang Li, Yunjia Li, Bin Ma, Yukun Ma, Chongjia Ni, Yufei Shi, Biao Tian, Haoxu Wang, Menglin Wu, Jianwei Yu, Huaicheng Zhang, Han Zhao, Shengkui Zhao, and Haina Zhu. Pushing the frontier of full-song generation: Hierarchical autoregressive planning meets flow-matching rendering. *arXiv preprint arXiv:2607.20253*, 2026. URL <https://arxiv.org/abs/2607.20253>.
 
-Junyu Dai, Xinyue Fan, Weiqin Li, Xiangang Li, Yunjia Li, Bin Ma, Yukun Ma, Chongjia Ni, Yufei Shi, Biao Tian, Haoxu Wang, Menglin Wu, Jianwei Yu, Huaicheng Zhang, Han Zhao, Shengkui Zhao, and Haina Zhu. Pushing the frontier of full-song generation: Hierarchical autoregressive planning meets flow-matching rendering. *arXiv preprint arXiv:2607.20253*, 2026. URL <https://arxiv.org/abs/2607.20253>.
+[9] Max W. Y. Lam, Yijin Xing, Weiya You, Jingcheng Wu, Zongyu Yin, Fuqiang Jiang, Hangyu Liu, Feng Liu, Xingda Li, Wei-Tsung Lu, Hanyu Chen, Tong Feng, Tianwei Zhao, Chien-Hung Liu, Xuchen Song, Yang Li, and Yahui Zhou. Analyzable chain-of-musical-thought prompting for high-fidelity music generation. *arXiv preprint arXiv:2503.19611*, 2025. URL <https://arxiv.org/abs/2503.19611>.
 
-Max W. Y. Lam, Yijin Xing, Weiya You, Jingcheng Wu, Zongyu Yin, Fuqiang Jiang, Hangyu Liu, Feng Liu, Xingda Li, Wei-Tsung Lu, Hanyu Chen, Tong Feng, Tianwei Zhao, Chien-Hung Liu, Xuchen Song, Yang Li, and Yahui Zhou. Analyzable chain-of-musical-thought prompting for high-fidelity music generation. *arXiv preprint arXiv:2503.19611*, 2025. URL <https://arxiv.org/abs/2503.19611>.
+[10] Or Tal, Alon Ziv, Itai Gat, Felix Kreuk, and Yossi Adi. Joint audio and symbolic conditioning for temporally controlled text-to-music generation. *arXiv preprint arXiv:2406.10970*, 2024. URL <https://arxiv.org/abs/2406.10970>.
 
-Or Tal, Alon Ziv, Itai Gat, Felix Kreuk, and Yossi Adi. Joint audio and symbolic conditioning for temporally controlled text-to-music generation. *arXiv preprint arXiv:2406.10970*, 2024. URL <https://arxiv.org/abs/2406.10970>.
+[11] Bing Han, Junyu Dai, Weituo Hao, Xinyan He, Dong Guo, Jitong Chen, Yuxuan Wang, Yanmin Qian, and Xuchen Song. : An instruction guided music edit and remix framework with latent diffusion models. *arXiv preprint arXiv:2308.14360*, 2023. URL <https://arxiv.org/abs/2308.14360>.
 
-Bing Han, Junyu Dai, Weituo Hao, Xinyan He, Dong Guo, Jitong Chen, Yuxuan Wang, Yanmin Qian, and Xuchen Song. : An instruction guided music edit and remix framework with latent diffusion models. *arXiv preprint arXiv:2308.14360*, 2023. URL <https://arxiv.org/abs/2308.14360>.
+[12] Ruibin Yuan, Hanfeng Lin, Yi Wang, Zeyue Tian, Shangda Wu, Tianhao Shen, Ge Zhang, Yuhang Wu, Cong Liu, Ziya Zhou, et al. : Understanding and generating music intrinsically with LLM. *arXiv preprint arXiv:2402.16153*, 2024. URL <https://arxiv.org/abs/2402.16153>.
 
-Ruibin Yuan, Hanfeng Lin, Yi Wang, Zeyue Tian, Shangda Wu, Tianhao Shen, Ge Zhang, Yuhang Wu, Cong Liu, Ziya Zhou, et al. : Understanding and generating music intrinsically with LLM. *arXiv preprint arXiv:2402.16153*, 2024. URL <https://arxiv.org/abs/2402.16153>.
+[13] Shuangrui Ding, Zihan Liu, Xiaoyi Dong, Pan Zhang, Rui Qian, Conghui He, Dahua Lin, and Jiaqi Wang. : A large language model for lyric and melody composition in song generation. *arXiv preprint arXiv:2402.17645*, 2024. URL <https://arxiv.org/abs/2402.17645v1>.
 
-Shuangrui Ding, Zihan Liu, Xiaoyi Dong, Pan Zhang, Rui Qian, Conghui He, Dahua Lin, and Jiaqi Wang. : A large language model for lyric and melody composition in song generation. *arXiv preprint arXiv:2402.17645*, 2024. URL <https://arxiv.org/abs/2402.17645v1>.
+[14] Jiaqi Li, Xiaolong Lin, Zhekai Li, Shixi Huang, Yuancheng Wang, Chaoren Wang, Zhenpeng Zhan, and Zhizheng Wu. : A low-frame-rate, semantically-enhanced neural audio codec for speech generation. *arXiv preprint arXiv:2505.13000*, 2025.
 
-Jiaqi Li, Xiaolong Lin, Zhekai Li, Shixi Huang, Yuancheng Wang, Chaoren Wang, Zhenpeng Zhan, and Zhizheng Wu. : A low-frame-rate, semantically-enhanced neural audio codec for speech generation. *arXiv preprint arXiv:2505.13000*, 2025.
+[15] MiniMax AI. . <https://huggingface.co/MiniMaxAI/MiniMax-Music3>, 2026. Official model card.
 
-MiniMax AI. . <https://huggingface.co/MiniMaxAI/MiniMax-Music3>, 2026. Official model card.
+[16] Anmol Gulati, James Qin, Chung-Cheng Chiu, Niki Parmar, Yu Zhang, Jiahui Yu, Wei Han, Shibo Wang, Zhengdong Zhang, Yonghui Wu, and Ruoming Pang. : Convolution-augmented transformer for speech recognition. In *Proceedings of Interspeech*, pages 5036–5040, 2020.
 
-Anmol Gulati, James Qin, Chung-Cheng Chiu, Niki Parmar, Yu Zhang, Jiahui Yu, Wei Han, Shibo Wang, Zhengdong Zhang, Yonghui Wu, and Ruoming Pang. : Convolution-augmented transformer for speech recognition. In *Proceedings of Interspeech*, pages 5036–5040, 2020.
+[17] Kaituo Xu, Yan Jia, Kai Huang, Junjie Chen, Wenpeng Li, Kun Liu, Feng-Long Xie, Xu Tang, and Yao Hu. : A state-of-the-art industrial-grade all-in-one automatic speech recognition system. *arXiv preprint arXiv:2603.10420*, 2026. URL <https://arxiv.org/pdf/2603.10420>.
 
-Kaituo Xu, Yan Jia, Kai Huang, Junjie Chen, Wenpeng Li, Kun Liu, Feng-Long Xie, Xu Tang, and Yao Hu. : A state-of-the-art industrial-grade all-in-one automatic speech recognition system. *arXiv preprint arXiv:2603.10420*, 2026. URL <https://arxiv.org/pdf/2603.10420>.
+[18] Alexandre Défossez, Nicolas Usunier, Léon Bottou, and Francis Bach. Music source separation in the waveform domain. *arXiv preprint arXiv:1911.13254*, 2019. URL <https://arxiv.org/abs/1911.13254>.
 
-Alexandre Défossez, Nicolas Usunier, Léon Bottou, and Francis Bach. Music source separation in the waveform domain. *arXiv preprint arXiv:1911.13254*, 2019. URL <https://arxiv.org/abs/1911.13254>.
+[19] Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, Sayani Kundu, Ali Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam Fazel-Zarandi, Alexei Baevski, Yossi Adi, Xiaohui Zhang, Wei-Ning Hsu, Alexis Conneau, and Michael Auli. Scaling speech technology to 1,000+ languages. *arXiv preprint arXiv:2305.13516*, 2023. URL <https://arxiv.org/abs/2305.13516>.
 
-Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, Sayani Kundu, Ali Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam Fazel-Zarandi, Alexei Baevski, Yossi Adi, Xiaohui Zhang, Wei-Ning Hsu, Alexis Conneau, and Michael Auli. Scaling speech technology to 1,000+ languages. *arXiv preprint arXiv:2305.13516*, 2023. URL <https://arxiv.org/abs/2305.13516>.
+[20] Kai-Tuo Xu, Feng-Long Xie, Xu Tang, and Yao Hu. : Open-source industrial-grade mandarin speech recognition models from encoder-decoder to llm integration. *arXiv preprint arXiv:2501.14350*, 2025. URL <https://arxiv.org/abs/2501.14350>.
 
-Kai-Tuo Xu, Feng-Long Xie, Xu Tang, and Yao Hu. : Open-source industrial-grade mandarin speech recognition models from encoder-decoder to llm integration. *arXiv preprint arXiv:2501.14350*, 2025. URL <https://arxiv.org/abs/2501.14350>.
+[21] Max Bain, Jaesung Huh, Tengda Han, and Andrew Zisserman. : Time-accurate speech transcription of long-form audio. *arXiv preprint arXiv:2303.00747*, 2023. URL <https://arxiv.org/abs/2303.00747>.
 
-Max Bain, Jaesung Huh, Tengda Han, and Andrew Zisserman. : Time-accurate speech transcription of long-form audio. *arXiv preprint arXiv:2303.00747*, 2023. URL <https://arxiv.org/abs/2303.00747>.
+[22] Chunbo Hao, Ruibin Yuan, Jixun Yao, Qixin Deng, Xinyi Bai, Yanbo Wang, Wei Xue, and Lei Xie. : Scaling music structure analysis with heterogeneous supervision. *arXiv preprint arXiv:2510.02797*, 2025. URL <https://arxiv.org/abs/2510.02797>.
 
-Chunbo Hao, Ruibin Yuan, Jixun Yao, Qixin Deng, Xinyi Bai, Yanbo Wang, Wei Xue, and Lei Xie. : Scaling music structure analysis with heterogeneous supervision. *arXiv preprint arXiv:2510.02797*, 2025. URL <https://arxiv.org/abs/2510.02797>.
+[23] Chung-Cheng Chiu, James Qin, Yu Zhang, Jiahui Yu, and Yonghui Wu. Self-supervised learning with random-projection quantizer for speech recognition. In *Proceedings of the 39th International Conference on Machine Learning*, volume 162 of *Proceedings of Machine Learning Research*, pages 3915–3924. PMLR, 2022. URL <https://proceedings.mlr.press/v162/chiu22a.html>.
 
-Chung-Cheng Chiu, James Qin, Yu Zhang, Jiahui Yu, and Yonghui Wu. Self-supervised learning with random-projection quantizer for speech recognition. In *Proceedings of the 39th International Conference on Machine Learning*, volume 162 of *Proceedings of Machine Learning Research*, pages 3915–3924. PMLR, 2022. URL <https://proceedings.mlr.press/v162/chiu22a.html>.
+[24] Rui Lin, Zhiyue Wu, Jiahe Le, Kangdi Wang, Weixiong Chen, Junyu Dai, and Tao Jiang. : Dual-track semantic music tokenizer for vocal-accompaniment generation. *arXiv preprint arXiv:2511.20224*, 2025. URL <https://arxiv.org/abs/2511.20224v1>.
 
-Rui Lin, Zhiyue Wu, Jiahe Le, Kangdi Wang, Weixiong Chen, Junyu Dai, and Tao Jiang. : Dual-track semantic music tokenizer for vocal-accompaniment generation. *arXiv preprint arXiv:2511.20224*, 2025. URL <https://arxiv.org/abs/2511.20224v1>.
+[25] Dapeng Wu, Shun Lei, Wei Tan, Guangzheng Li, Yunzhe Wang, Huaicheng Zhang, Lishi Zuo, and Zhiyong Wu. : A fine-grained multi-aspect benchmark for song quality assessment. *arXiv preprint arXiv:2604.25937*, 2026.
 
-Dapeng Wu, Shun Lei, Wei Tan, Guangzheng Li, Yunzhe Wang, Huaicheng Zhang, Lishi Zuo, and Zhiyong Wu. : A fine-grained multi-aspect benchmark for song quality assessment. *arXiv preprint arXiv:2604.25937*, 2026.
+[26] Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. *Advances in neural information processing systems*, 36: 53728–53741, 2023.
 
-Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. *Advances in neural information processing systems*, 36: 53728–53741, 2023.
+[27] Andros Tjandra, Yi-Chiao Wu, Baishan Guo, John Hoffman, Brian Ellis, Apoorv Vyas, Bowen Shi, Sanyuan Chen, Matt Le, Nick Zacharov, Carleigh Wood, Ann Lee, and Wei-Ning Hsu. : Unified automatic quality assessment for speech, music, and sound. *arXiv preprint arXiv:2502.05139*, 2025.
 
-Andros Tjandra, Yi-Chiao Wu, Baishan Guo, John Hoffman, Brian Ellis, Apoorv Vyas, Bowen Shi, Sanyuan Chen, Matt Le, Nick Zacharov, Carleigh Wood, Ann Lee, and Wei-Ning Hsu. : Unified automatic quality assessment for speech, music, and sound. *arXiv preprint arXiv:2502.05139*, 2025.
+[28] Haina Zhu, Yizhi Zhou, Hangting Chen, Jianwei Yu, Ziyang Ma, Rongzhi Gu, Yi Luo, Wei Tan, and Xie Chen. : Self-supervised music representation learning with mel residual vector quantization. *arXiv preprint arXiv:2501.01108*, 2025.
 
-Haina Zhu, Yizhi Zhou, Hangting Chen, Jianwei Yu, Ziyang Ma, Rongzhi Gu, Yi Luo, Wei Tan, and Xie Chen. : Self-supervised music representation learning with mel residual vector quantization. *arXiv preprint arXiv:2501.01108*, 2025.
-
-Artificial Analysis. Music generation benchmarking methodology and vocals leaderboard. <https://artificialanalysis.ai/music/methodology>, 2026. Vocals leaderboard available at <https://artificialanalysis.ai/music/leaderboard/vocals>; accessed 24 August 2026.
+[29] Artificial Analysis. Music generation benchmarking methodology and vocals leaderboard. <https://artificialanalysis.ai/music/methodology>, 2026. Vocals leaderboard available at <https://artificialanalysis.ai/music/leaderboard/vocals>; accessed 24 August 2026.

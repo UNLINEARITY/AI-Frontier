@@ -140,9 +140,99 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   display: inline-block; position: relative; max-width: 100%; overflow-x: auto; vertical-align: middle;
 }
 .doc[data-level="4"] .chunk > .hd.repeated-title { display: none; }
-.doc button[data-citation] {
-  display: inline; padding: 0; border: 0; background: transparent; color: var(--accent);
-  font: inherit; font-weight: 600; cursor: pointer; vertical-align: baseline;
+.doc button[data-citation],
+.doc button.cite-ref {
+  display: inline; padding: 0 1px; border: 0; background: transparent; color: var(--accent);
+  font: inherit; font-weight: 600; font-variant-numeric: tabular-nums;
+  cursor: pointer; vertical-align: baseline; text-underline-offset: 2px;
 }
-.doc button[data-citation]:hover { text-decoration: underline; }
-.doc .bib .ltx_bibitem { line-height: 1.6; margin-bottom: 14px; overflow-wrap: anywhere; }
+.doc button[data-citation]:hover,
+.doc button.cite-ref:hover { text-decoration: underline; }
+.doc button.cite-return-hit {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 3px;
+}
+
+/* Keep bottom References accessible at every reading level, collapsed by default. */
+.doc:not([data-level="4"]) .bib { display: block; }
+.doc .bib {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-family: var(--face); font-size: var(--step-small); color: var(--ink-2);
+}
+.doc .bib > summary {
+  list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-family: var(--face); font-size: clamp(1.05rem, 1.3vw, 1.2rem); font-weight: 640;
+  color: var(--ink); cursor: pointer; padding: 6px 0;
+}
+.doc .bib > summary::-webkit-details-marker { display: none; }
+.doc .bib > summary::after {
+  content: '+'; margin-inline-start: auto; font-weight: 500; color: var(--muted);
+}
+.doc .bib[open] > summary::after { content: '−'; }
+.doc .bib .bib-total { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.doc .bib-toolbar {
+  display: flex; align-items: center; gap: 12px; margin: 12px 0 16px;
+}
+.doc .bib-search {
+  flex: 1 1 220px; min-width: 0; padding: 7px 11px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); font: var(--step-small) / 1.4 var(--face);
+}
+.doc .bib-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.doc .bib-count { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.doc .bib .ltx_biblist { list-style: none; margin: 0; padding: 0; }
+.doc .bib .ltx_bibitem {
+  display: grid; grid-template-columns: 3.3em minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline;
+  padding: 5px 6px; margin-bottom: 6px; border-radius: 5px;
+  line-height: 1.58; overflow-wrap: anywhere;
+}
+.doc .bib .ltx_bibitem[hidden] { display: none; }
+.doc .bib .ltx_tag_bibitem {
+  color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; margin-right: 0;
+}
+.doc .bib .bib-body { min-width: 0; }
+.doc .bib .bib-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.doc .bib .bib-back {
+  padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px;
+  background: transparent; color: var(--muted); font: 500 12px / 1.2 var(--face); cursor: pointer;
+}
+.doc .bib .bib-back:hover { color: var(--accent); border-color: var(--accent); }
+.doc .bib .ltx_bibitem.is-target {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Academic citation popover */
+.cite-popover {
+  position: fixed; z-index: 60; width: min(440px, calc(100vw - 24px));
+  max-height: min(360px, calc(100vh - 24px)); overflow-y: auto;
+  padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 6px; background: var(--surface); color: var(--ink);
+  font: var(--step-small) / 1.5 var(--face);
+}
+.cite-popover-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line-2);
+}
+.cite-popover-label { font-weight: 600; font-size: 12.5px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.cite-popover-close {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  font-size: 16px; line-height: 1; padding: 2px 5px; border-radius: 4px;
+}
+.cite-popover-close:hover { color: var(--ink); background: var(--card); }
+.cite-popover-list { display: flex; flex-direction: column; gap: 8px; }
+.cite-popover-entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; }
+.cite-popover-num { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cite-popover-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.cite-popover-actions {
+  display: flex; justify-content: flex-end; gap: 8px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-2);
+}
+.cite-popover-btn {
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--card); color: var(--ink); font: 500 12px / 1.3 var(--face); cursor: pointer;
+}
+.cite-popover-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cite-popover-jump { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+@media (prefers-reduced-motion: reduce) {
+  .doc button.cite-return-hit, .doc .bib .ltx_bibitem.is-target { transition: none !important; }
+}

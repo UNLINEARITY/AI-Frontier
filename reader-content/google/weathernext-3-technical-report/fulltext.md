@@ -280,123 +280,123 @@ We also thank ECMWF and NOAA for providing invaluable datasets to the research c
 
 This document is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF).
 
-10
+## References
 
-Shreya Agrawal, Mohammed Alewi Hassen, Emmanuel Asiedu Brempong, Boris Babenko, Fred Zyda, Olivia Graham, Di Li, Samier Merchant, Santiago Hincapie Potes, Tyler Russell, et al. An operational deep learning system for satellite-based high-resolution global nowcasting. , 2025.
+[1] Shreya Agrawal, Mohammed Alewi Hassen, Emmanuel Asiedu Brempong, Boris Babenko, Fred Zyda, Olivia Graham, Di Li, Samier Merchant, Santiago Hincapie Potes, Tyler Russell, et al. An operational deep learning system for satellite-based high-resolution global nowcasting. , 2025.
 
-Ferran Alet, Adarsh Keshav Jeewajee, Maria Bauza Villalonga, Alberto Rodriguez, Tomas Lozano-Perez, and Leslie Kaelbling. Graph element networks: adaptive, structured computation and memory. In *international conference on machine learning*, pages 212–222. PMLR, 2019.
+[2] Ferran Alet, Adarsh Keshav Jeewajee, Maria Bauza Villalonga, Alberto Rodriguez, Tomas Lozano-Perez, and Leslie Kaelbling. Graph element networks: adaptive, structured computation and memory. In *international conference on machine learning*, pages 212–222. PMLR, 2019.
 
-Ferran Alet, Ilan Price, Andrew El-Kadi, Dominic Masters, Stratis Markou, Tom R Andersson, Jacklynn Stott, Remi Lam, Matthew Willson, Alvaro Sanchez-Gonzalez, et al. Skillful joint probabilistic weather forecasting from marginals. , 2025.
+[3] Ferran Alet, Ilan Price, Andrew El-Kadi, Dominic Masters, Stratis Markou, Tom R Andersson, Jacklynn Stott, Remi Lam, Matthew Willson, Alvaro Sanchez-Gonzalez, et al. Skillful joint probabilistic weather forecasting from marginals. , 2025.
 
-Ferran Alet, Tom R Andersson, Ilan Price, Stratis Markou, Andrew El-Kadi, Dominic Masters, Amy Li, Samier Merchant, Natalie Williams, Gregory Thornton, et al. Operational tropical cyclone forecasting with ai. , pages 1–3, 2026.
+[4] Ferran Alet, Tom R Andersson, Ilan Price, Stratis Markou, Andrew El-Kadi, Dominic Masters, Amy Li, Samier Merchant, Natalie Williams, Gregory Thornton, et al. Operational tropical cyclone forecasting with ai. , pages 1–3, 2026.
 
-Marcin Andrychowicz, Lasse Espeholt, Di Li, Samier Merchant, Alexander Merose, Fred Zyda, Shreya Agrawal, and Nal Kalchbrenner. Deep learning for day forecasts from sparse observations. , 2023.
+[5] Marcin Andrychowicz, Lasse Espeholt, Di Li, Samier Merchant, Alexander Merose, Fred Zyda, Shreya Agrawal, and Nal Kalchbrenner. Deep learning for day forecasts from sparse observations. , 2023.
 
-Peter Bauer, Alan Thorpe, and Gilbert Brunet. The quiet revolution of numerical weather prediction. , 525(7567):47–55, 2015.
+[6] Peter Bauer, Alan Thorpe, and Gilbert Brunet. The quiet revolution of numerical weather prediction. , 525(7567):47–55, 2015.
 
-Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian. Accurate medium-range global weather forecasting with 3d neural networks. , 619(7970):533–538, 2023.
+[7] Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi Tian. Accurate medium-range global weather forecasting with 3d neural networks. , 619(7970):533–538, 2023.
 
-Philippe Bougeault, Zoltan Toth, Craig Bishop, Barbara Brown, David Burridge, De Hui Chen, Beth Ebert, Manuel Fuentes, Thomas M Hamill, Ken Mylne, et al. The thorpex interactive grand global ensemble. , 91(8):1059–1072, 2010.
+[8] Philippe Bougeault, Zoltan Toth, Craig Bishop, Barbara Brown, David Burridge, De Hui Chen, Beth Ebert, Manuel Fuentes, Thomas M Hamill, Ken Mylne, et al. The thorpex interactive grand global ensemble. , 91(8):1059–1072, 2010.
 
-Salva Rühling Cachay, Duncan Watson-Parris, and Rose Yu. U-cast: A surprisingly simple and efficient frontier probabilistic ai weather forecaster. , 2026.
+[9] Salva Rühling Cachay, Duncan Watson-Parris, and Rose Yu. U-cast: A surprisingly simple and efficient frontier probabilistic ai weather forecaster. , 2026.
 
-John P. Cangialosi and Jon Martinez. National hurricane center forecast verification report: 2025 hurricane season. Technical report, National Hurricane Center (NHC), 2026.
+[10] John P. Cangialosi and Jon Martinez. National hurricane center forecast verification report: 2025 hurricane season. Technical report, National Hurricane Center (NHC), 2026.
 
-Jeffrey J. Danielson and Dean B. Gesch. Global multi-resolution terrain elevation data 2010 (GMTED2010). Technical Report 2011-1073, U.S. Geological Survey, 2011.
+[11] Jeffrey J. Danielson and Dean B. Gesch. Global multi-resolution terrain elevation data 2010 (GMTED2010). Technical Report 2011-1073, U.S. Geological Survey, 2011.
 
-Cristiana Diaconu, Jonas Scholz, Aliaksandra Shysheya, Stratis Markou, Payel Mukhopadhyay, Miles Cranmer, and Richard E Turner. Otter weather: Skillful and computationally efficient medium-range weather forecasting. , 2026.
+[12] Cristiana Diaconu, Jonas Scholz, Aliaksandra Shysheya, Stratis Markou, Payel Mukhopadhyay, Miles Cranmer, and Richard E Turner. Otter weather: Skillful and computationally efficient medium-range weather forecasting. , 2026.
 
-Thomas Haiden, Martin Janousek, Frédéric Vitart, Fernando Prates, Michael Maier-Gerber, Cathy Wing Yi Li, and Matthieu Chevallier. Evaluation of ecmwf forecasts, 09/2025 2025.
+[13] Thomas Haiden, Martin Janousek, Frédéric Vitart, Fernando Prates, Michael Maier-Gerber, Cathy Wing Yi Li, and Matthieu Chevallier. Evaluation of ecmwf forecasts, 09/2025 2025.
 
-ECMWF. Implementation of AIFS v2. , 187:16–22, 2026.
+[14] ECMWF. Implementation of AIFS v2. , 187:16–22, 2026.
 
-ECMWF. . <https://confluence.ecmwf.int/spaces/DAC/pages/272310483/Dissemination+schedule>, 2026. Accessed: 2026-09-02.
+[15] ECMWF. . <https://confluence.ecmwf.int/spaces/DAC/pages/272310483/Dissemination+schedule>, 2026. Accessed: 2026-09-02.
 
-ECMWF. , 2023. Available under Creative Commons Attribution 4.0 International (CC BY 4.0).
+[16] ECMWF. , 2023. Available under Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-Christopher AT Ferro, David S Richardson, and Andreas P Weigel. On the effect of ensemble size on the discrete and continuous ranked probability scores. , 15(1):19–24, 2008.
+[17] Christopher AT Ferro, David S Richardson, and Andreas P Weigel. On the effect of ensemble size on the discrete and continuous ranked probability scores. , 15(1):19–24, 2008.
 
-Eric Freeman, Scott D. Woodruff, Steven J. Worley, Sandra J. Lubker, Elizabeth C. Kent, William E. Angel, David I. Berry, Philip Flick, Reynolds Freeman, Peter G. Hutchins, Ronald Kolper, Richard W. Reynolds, and Shawn R. Smith. : A major update to the historical marine climate record. , 37(5):2211–2232, 2017.
+[18] Eric Freeman, Scott D. Woodruff, Steven J. Worley, Sandra J. Lubker, Elizabeth C. Kent, William E. Angel, David I. Berry, Philip Flick, Reynolds Freeman, Peter G. Hutchins, Ronald Kolper, Richard W. Reynolds, and Shawn R. Smith. : A major update to the historical marine climate record. , 37(5):2211–2232, 2017.
 
-Yarin Gal and Zoubin Ghahramani. Dropout as a bayesian approximation: Representing model uncertainty in deep learning. In *international conference on machine learning*, pages 1050–1059. PMLR, 2016.
+[19] Yarin Gal and Zoubin Ghahramani. Dropout as a bayesian approximation: Representing model uncertainty in deep learning. In *international conference on machine learning*, pages 1050–1059. PMLR, 2016.
 
-Harry R Glahn and Dale A Lowry. The use of model output statistics (mos) in objective weather forecasting. , 11(8):1203–1211, 1972.
+[20] Harry R Glahn and Dale A Lowry. The use of model output statistics (mos) in objective weather forecasting. , 11(8):1203–1211, 1972.
 
-W Brier Glenn et al. Verification of forecasts expressed in terms of probability. , 78(1):1–3, 1950.
+[21] W Brier Glenn et al. Verification of forecasts expressed in terms of probability. , 78(1):1–3, 1950.
 
-Tilmann Gneiting, Adrian E Raftery, Anton H Westveld III, and Tom Goldman. Calibrated probabilistic forecasting using ensemble model output statistics and minimum crps estimation. , 133(5):1098–1118, 2005.
+[22] Tilmann Gneiting, Adrian E Raftery, Anton H Westveld III, and Tom Goldman. Calibrated probabilistic forecasting using ensemble model output statistics and minimum crps estimation. , 133(5):1098–1118, 2005.
 
-Mircea Grecu, William S. Olson, Stephen Joseph Munchak, Sarah Ringerud, Liang Liao, Ziad Haddad, Bartie L. Kelley, and Steven F. McLaughlin. The gpm combined algorithm. , 33(10):2225 – 2245, 2016.
+[23] Mircea Grecu, William S. Olson, Stephen Joseph Munchak, Sarah Ringerud, Liang Liao, Ziad Haddad, Bartie L. Kelley, and Steven F. McLaughlin. The gpm combined algorithm. , 33(10):2225 – 2245, 2016.
 
-Aayush Gupta, Akshay Subramaniam, Michael S Pritchard, Karthik Kashinath, Sergey Frolov, Kelsey Lieberman, Christopher Miller, Nicholas Silverman, and Noah D Brenowitz. Healda: Highlighting the importance of initial errors in end-to-end ai weather forecasts. , 2026.
+[24] Aayush Gupta, Akshay Subramaniam, Michael S Pritchard, Karthik Kashinath, Sergey Frolov, Kelsey Lieberman, Christopher Miller, Nicholas Silverman, and Noah D Brenowitz. Healda: Highlighting the importance of initial errors in end-to-end ai weather forecasts. , 2026.
 
-Hans Hersbach, Bill Bell, Paul Berrisford, Shoji Hirahara, András Horányi, Joaquín Muñoz-Sabater, Julien Nicolas, Carole Peubey, Raluca Radu, Dinand Schepers, Adrian Simmons, Cornel Soci, Saleh Abdalla, Xavier Abellan, Gianpaolo Balsamo, Peter Bechtold, Gionata Biavati, Jean Bidlot, Massimo Bonavita, Giovanna De Chiara, Per Dahlgren, Dick Dee, Michail Diamantakis, Rossana Dragani, Johannes Flemming, Richard Forbes, Manuel Fuentes, Alan Geer, Leopold Haimberger, Sean Healy, Robin J. Hogan, Elías Hólm, Marta Janisková, Sarah Keeley, Patrick Laloyaux, Philippe Lopez, Cristina Lupu, Gabor Radnoti, Patricia de Rosnay, Iryna Rozum, Freja Vamborg, Sebastien Villaume, and Jean-Noël Thépaut. The ERA5 global reanalysis. , 146(730):1999–2049, 2020.
+[25] Hans Hersbach, Bill Bell, Paul Berrisford, Shoji Hirahara, András Horányi, Joaquín Muñoz-Sabater, Julien Nicolas, Carole Peubey, Raluca Radu, Dinand Schepers, Adrian Simmons, Cornel Soci, Saleh Abdalla, Xavier Abellan, Gianpaolo Balsamo, Peter Bechtold, Gionata Biavati, Jean Bidlot, Massimo Bonavita, Giovanna De Chiara, Per Dahlgren, Dick Dee, Michail Diamantakis, Rossana Dragani, Johannes Flemming, Richard Forbes, Manuel Fuentes, Alan Geer, Leopold Haimberger, Sean Healy, Robin J. Hogan, Elías Hólm, Marta Janisková, Sarah Keeley, Patrick Laloyaux, Philippe Lopez, Cristina Lupu, Gabor Radnoti, Patricia de Rosnay, Iryna Rozum, Freja Vamborg, Sebastien Villaume, and Jean-Noël Thépaut. The ERA5 global reanalysis. , 146(730):1999–2049, 2020.
 
-Timothy David Hewson and Fatima Maria Pillosu. A low-cost post-processing technique improves weather forecasts around the world. , 2(1):132, 2021.
+[26] Timothy David Hewson and Fatima Maria Pillosu. A low-cost post-processing technique improves weather forecasts around the world. , 2(1):132, 2021.
 
-George J Huffman, David T Bolvin, D Braithwaite, K Hsu, R Joyce, C Kidd, E Nelkin, and P Xie. Nasa global precipitation measurement (gpm) integrated multi-satellite retrievals for gpm (imerg) version 07. , 47, 2023.
+[27] George J Huffman, David T Bolvin, D Braithwaite, K Hsu, R Joyce, C Kidd, E Nelkin, and P Xie. Nasa global precipitation measurement (gpm) integrated multi-satellite retrievals for gpm (imerg) version 07. , 47, 2023.
 
-Research Data Archive at NCAR and NOAA NCEI. . NSF National Center for Atmospheric Research and NOAA, 2016.
+[28] Research Data Archive at NCAR and NOAA NCEI. . NSF National Center for Atmospheric Research and NOAA, 2016.
 
-Bruce Ingleby. Global assimilation of air temperature, humidity, wind and pressure from surface stations. , 141(687):504–517, 2015.
+[29] Bruce Ingleby. Global assimilation of air temperature, humidity, wind and pressure from surface stations. , 141(687):504–517, 2015.
 
-Magnus Sikora Ingstad, Mariana CA Clare, Olav Ersland, Vera Gahlen, Håvard Homleid Haugen, Ophélia Miralles, Even M Nordhagen, Thomas N Nipen, Ivar A Seierstad, John Bjørnar Bremnes, et al. Hourglass: A probabilistic data-driven temporal downscaler for global and regional weather forecasting. , 2026.
+[30] Magnus Sikora Ingstad, Mariana CA Clare, Olav Ersland, Vera Gahlen, Håvard Homleid Haugen, Ophélia Miralles, Even M Nordhagen, Thomas N Nipen, Ivar A Seierstad, John Bjørnar Bremnes, et al. Hourglass: A probabilistic data-driven temporal downscaler for global and regional weather forecasting. , 2026.
 
-Kenneth R. Knapp, Michael C. Kruk, David H. Levinson, Howard J. Diamond, and Charles J. Neumann. The International Best Track Archive for Climate Stewardship (IBTrACS): Unifying tropical cyclone data. , 91(3):363–376, 2010.
+[31] Kenneth R. Knapp, Michael C. Kruk, David H. Levinson, Howard J. Diamond, and Charles J. Neumann. The International Best Track Archive for Climate Stewardship (IBTrACS): Unifying tropical cyclone data. , 91(3):363–376, 2010.
 
-J. Gahtan, K. R. Knapp, C. J. Schreck, H. J. Diamond, J. P. Kossin, and M. C. Kruk. International best track archive for climate stewardship (ibtracs) project, version 4r01. NOAA National Centers for Environmental Information. doi:10.25921/82ty-9e16, 2024.
+[32] J. Gahtan, K. R. Knapp, C. J. Schreck, H. J. Diamond, J. P. Kossin, and M. C. Kruk. International best track archive for climate stewardship (ibtracs) project, version 4r01. NOAA National Centers for Environmental Information. doi:10.25921/82ty-9e16, 2024.
 
-Dmitrii Kochkov, Janni Yuval, Ian Langmore, Peter Norgaard, Jamie Smith, Griffin Mooers, Milan Klöwer, James Lottes, Stephan Rasp, Peter Düben, et al. Neural general circulation models for weather and climate. , 632(8027):1060–1066, 2024.
+[33] Dmitrii Kochkov, Janni Yuval, Ian Langmore, Peter Norgaard, Jamie Smith, Griffin Mooers, Milan Klöwer, James Lottes, Stephan Rasp, Peter Düben, et al. Neural general circulation models for weather and climate. , 632(8027):1060–1066, 2024.
 
-Jean Kossaifi, Nikola Kovachki, Morteza Mardani, Daniel Leibovici, Suman Ravuri, Ira Shokar, Edoardo Calvello, Mohammad Shoaib Abbas, Peter Harrington, Ashay Subramaniam, et al. Demystifying data-driven probabilistic medium-range weather forecasting. , 2026.
+[34] Jean Kossaifi, Nikola Kovachki, Morteza Mardani, Daniel Leibovici, Suman Ravuri, Ira Shokar, Edoardo Calvello, Mohammad Shoaib Abbas, Peter Harrington, Ashay Subramaniam, et al. Demystifying data-driven probabilistic medium-range weather forecasting. , 2026.
 
-Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Wirnsberger, Meire Fortunato, Ferran Alet, Suman Ravuri, Timo Ewalds, Zach Eaton-Rosen, Weihua Hu, et al. Learning skillful medium-range global weather forecasting. , 382(6677):1416–1421, 2023.
+[35] Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Wirnsberger, Meire Fortunato, Ferran Alet, Suman Ravuri, Timo Ewalds, Zach Eaton-Rosen, Weihua Hu, et al. Learning skillful medium-range global weather forecasting. , 382(6677):1416–1421, 2023.
 
-Simon Lang, Martin Leutbecher, and Pedro Maciel. A multi-scale loss formulation for learning a probabilistic model with proper score optimisation. , 2025.
+[36] Simon Lang, Martin Leutbecher, and Pedro Maciel. A multi-scale loss formulation for learning a probabilistic model with proper score optimisation. , 2025.
 
-Simon Lang, Mihai Alexe, Mariana CA Clare, Christopher Roberts, Rilwan Adewoyin, Zied Ben Bouallègue, Matthew Chantry, Jesper Dramsch, Peter D Dueben, Sara Hahner, et al. Aifs-crps: ensemble forecasting using a model trained with a loss function based on the continuous ranked probability score. , 2(1):18, 2026.
+[37] Simon Lang, Mihai Alexe, Mariana CA Clare, Christopher Roberts, Rilwan Adewoyin, Zied Ben Bouallègue, Matthew Chantry, Jesper Dramsch, Peter D Dueben, Sara Hahner, et al. Aifs-crps: ensemble forecasting using a model trained with a loss function based on the continuous ranked probability score. , 2(1):18, 2026.
 
-David A Lavers, Adrian Simmons, Freja Vamborg, and Mark J Rodwell. An evaluation of era5 precipitation for climate monitoring. , 148(748):3152–3165, 2022.
+[38] David A Lavers, Adrian Simmons, Freja Vamborg, and Mark J Rodwell. An evaluation of era5 precipitation for climate monitoring. , 148(748):3152–3165, 2022.
 
-Katie Lean and Niels Bormann. Using model cloud information to reassign low-level atmospheric motion vectors in the ecmwf assimilation system. , 62(3):361–376, 2023.
+[39] Katie Lean and Niels Bormann. Using model cloud information to reassign low-level atmospheric motion vectors in the ecmwf assimilation system. , 62(3):361–376, 2023.
 
-Ronghua Liu, Xiaolei Zhang, Wei Wang, Yun Wang, Huageng Liu, Meihong Ma, and Guoqiang Tang. Global-scale era5 product precipitation and temperature evaluation. , 166:112481, 2024.
+[40] Ronghua Liu, Xiaolei Zhang, Wei Wang, Yun Wang, Huageng Liu, Meihong Ma, and Guoqiang Tang. Global-scale era5 product precipitation and temperature evaluation. , 166:112481, 2024.
 
-SNMR Moazami and MR Najafi. A comprehensive evaluation of gpm-imerg v06 and mrms with hourly ground-based precipitation observations across canada. , 594:125929, 2021.
+[41] SNMR Moazami and MR Najafi. A comprehensive evaluation of gpm-imerg v06 and mrms with hourly ground-based precipitation observations across canada. , 594:125929, 2021.
 
-Allan H Murphy and Robert L Winkler. Reliability of subjective probability forecasts of precipitation and temperature. , 26(1):41–47, 1977.
+[42] Allan H Murphy and Robert L Winkler. Reliability of subjective probability forecasts of precipitation and temperature. , 26(1):41–47, 1977.
 
-Zekun Ni, Jonathan Weyn, Hang Zhang, Yanfei Xiang, Jiang Bian, Weixin Jin, Kit Thambiratnam, Qi Zhang, Haiyu Dong, and Hongyu Sun. Huracan: A skillful end-to-end data-driven system for ensemble data assimilation and weather prediction. , 2025.
+[43] Zekun Ni, Jonathan Weyn, Hang Zhang, Yanfei Xiang, Jiang Bian, Weixin Jin, Kit Thambiratnam, Qi Zhang, Haiyu Dong, and Hongyu Sun. Huracan: A skillful end-to-end data-driven system for ensemble data assimilation and weather prediction. , 2025.
 
-NOAA National Severe Storms Laboratory and NCEP. . NOAA NSSL and NCEP, 2024.
+[44] NOAA National Severe Storms Laboratory and NCEP. . NOAA NSSL and NCEP, 2024.
 
-Ewan Pinnington, Peter Lean, Mihai Alexe, Eulalie Boucher, Simon Lang, Patrick Laloyaux, Gert Mertes, Tomas Kral, Patricia de Rosnay, Matthew Chantry, et al. Aifs-dop: End-to-end medium-range weather prediction from observations alone with machine learning. , 2026.
+[45] Ewan Pinnington, Peter Lean, Mihai Alexe, Eulalie Boucher, Simon Lang, Patrick Laloyaux, Gert Mertes, Tomas Kral, Patricia de Rosnay, Matthew Chantry, et al. Aifs-dop: End-to-end medium-range weather prediction from observations alone with machine learning. , 2026.
 
-Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet, Tom R Andersson, Andrew El-Kadi, Dominic Masters, Timo Ewalds, Jacklynn Stott, Shakir Mohamed, Peter Battaglia, et al. Probabilistic weather forecasting with machine learning. , 637(8044):84–90, 2025.
+[46] Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet, Tom R Andersson, Andrew El-Kadi, Dominic Masters, Timo Ewalds, Jacklynn Stott, Shakir Mohamed, Peter Battaglia, et al. Probabilistic weather forecasting with machine learning. , 637(8044):84–90, 2025.
 
-Stephan Rasp, Stephan Hoyer, Alexander Merose, Ian Langmore, Peter Battaglia, Tyler Russell, Alvaro Sanchez-Gonzalez, Vivian Yang, Rob Carver, Shreya Agrawal, et al. Weatherbench 2: A benchmark for the next generation of data-driven global weather models. , 16(6):e2023MS004019, 2024.
+[47] Stephan Rasp, Stephan Hoyer, Alexander Merose, Ian Langmore, Peter Battaglia, Tyler Russell, Alvaro Sanchez-Gonzalez, Vivian Yang, Rob Carver, Shreya Agrawal, et al. Weatherbench 2: A benchmark for the next generation of data-driven global weather models. , 16(6):e2023MS004019, 2024.
 
-Suman Ravuri, Karel Lenc, Matthew Willson, Dmitry Kangin, Remi Lam, Piotr Mirowski, Megan Fitzsimons, Maria Athanassiadou, Sheleem Kashem, Sam Madge, et al. Skilful precipitation nowcasting using deep generative models of radar. , 597(7878):672–677, 2021.
+[48] Suman Ravuri, Karel Lenc, Matthew Willson, Dmitry Kangin, Remi Lam, Piotr Mirowski, Megan Fitzsimons, Maria Athanassiadou, Sheleem Kashem, Sam Madge, et al. Skilful precipitation nowcasting using deep generative models of radar. , 597(7878):672–677, 2021.
 
-Travis M Smith, Valliappa Lakshmanan, Gregory J Stumpf, Kiel L Ortega, Kurt Hondl, Karen Cooper, Kristin M Calhoun, Darrel M Kingfield, Kevin L Manross, Robert Toomey, et al. Multi-radar multi-sensor (mrms) severe weather and aviation products: Initial operating capabilities. , 97(9):1617–1630, 2016.
+[49] Travis M Smith, Valliappa Lakshmanan, Gregory J Stumpf, Kiel L Ortega, Kurt Hondl, Karen Cooper, Kristin M Calhoun, Darrel M Kingfield, Kevin L Manross, Robert Toomey, et al. Multi-radar multi-sensor (mrms) severe weather and aviation products: Initial operating capabilities. , 97(9):1617–1630, 2016.
 
-Cornel Soci, Hans Hersbach, Adrian Simmons, Paul Poli, Bill Bell, Paul Berrisford, András Horányi, Joaquı́n Muñoz-Sabater, Julien Nicolas, Raluca Radu, et al. The era5 global reanalysis from 1940 to 2022. , 150(764):4014–4048, 2024.
+[50] Cornel Soci, Hans Hersbach, Adrian Simmons, Paul Poli, Bill Bell, Paul Berrisford, András Horányi, Joaquı́n Muñoz-Sabater, Julien Nicolas, Raluca Radu, et al. The era5 global reanalysis from 1940 to 2022. , 150(764):4014–4048, 2024.
 
-Casper Kaae Sønderby, Lasse Espeholt, Jonathan Heek, Mostafa Dehghani, Avital Oliver, Tim Salimans, Shreya Agrawal, Jason Hickey, and Nal Kalchbrenner. Metnet: A neural weather model for precipitation forecasting. , 2020.
+[51] Casper Kaae Sønderby, Lasse Espeholt, Jonathan Heek, Mostafa Dehghani, Avital Oliver, Tim Salimans, Shreya Agrawal, Jason Hickey, and Nal Kalchbrenner. Metnet: A neural weather model for precipitation forecasting. , 2020.
 
-NCEP. , 2025.
+[52] NCEP. , 2025.
 
-Stéphane Vannitsem, John Bjørnar Bremnes, Jonathan Demaeyer, Gavin R Evans, Jonathan Flowerdew, Stephan Hemri, Sebastian Lerch, Nigel Roberts, Susanne Theis, Aitor Atencia, et al. Statistical postprocessing for weather forecasts: Review, challenges, and avenues in a big data world. , 102(3):E681–E699, 2021.
+[53] Stéphane Vannitsem, John Bjørnar Bremnes, Jonathan Demaeyer, Gavin R Evans, Jonathan Flowerdew, Stephan Hemri, Sebastian Lerch, Nigel Roberts, Susanne Theis, Aitor Atencia, et al. Statistical postprocessing for weather forecasts: Review, challenges, and avenues in a big data world. , 102(3):E681–E699, 2021.
 
-Anna Vaughan, Stratis Markou, Will Tebbutt, James Requeima, Wessel P Bruinsma, Tom R Andersson, Michael Herzog, Nicholas D Lane, Matthew Chantry, J Scott Hosking, et al. Aardvark weather: end-to-end data-driven weather forecasting. , 2024.
+[54] Anna Vaughan, Stratis Markou, Will Tebbutt, James Requeima, Wessel P Bruinsma, Tom R Andersson, Michael Herzog, Nicholas D Lane, Matthew Chantry, J Scott Hosking, et al. Aardvark weather: end-to-end data-driven weather forecasting. , 2024.
 
-WindBorne Systems. What’s new in weathermesh-6, June 2026.
+[55] WindBorne Systems. What’s new in weathermesh-6, June 2026.
 
-Daniele Zanaga, Ruben Van De Kerchove, Dirk Daems, Wanda De Keersmaecker, Carsten Brockmann, Grit Kirches, Jan Wevers, Oliver Cartus, Maurizio Santoro, Steffen Fritz, Myroslava Lesiv, Martin Herold, Nandin-Erdene Tsendbazar, Panpan Xu, Fabrizio Ramoino, and Olivier Arino. , 2022.
+[56] Daniele Zanaga, Ruben Van De Kerchove, Dirk Daems, Wanda De Keersmaecker, Carsten Brockmann, Grit Kirches, Jan Wevers, Oliver Cartus, Maurizio Santoro, Steffen Fritz, Myroslava Lesiv, Martin Herold, Nandin-Erdene Tsendbazar, Panpan Xu, Fabrizio Ramoino, and Olivier Arino. , 2022.
 
-Pengcheng Zhao, Jiang Bian, Zekun Ni, Weixin Jin, Jonathan Weyn, Zuliang Fang, Siqi Xiang, Haiyu Dong, Bin Zhang, Hongyu Sun, et al. Omg-hd: A high-resolution ai weather model for end-to-end forecasts from observations. , 2024.
+[57] Pengcheng Zhao, Jiang Bian, Zekun Ni, Weixin Jin, Jonathan Weyn, Zuliang Fang, Siqi Xiang, Haiyu Dong, Bin Zhang, Hongyu Sun, et al. Omg-hd: A high-resolution ai weather model for end-to-end forecasts from observations. , 2024.
 
-Pengcheng Zhao, Siqi Xiang, Weixin Jin, Zekun Ni, Jiang Bian, Zuliang Fang, Hongyu Sun, Bin Zhang, Richard E Turner, Jonathan Weyn, et al. Skillful high-resolution weather forecasting independent of physical models. , 2026.
+[58] Pengcheng Zhao, Siqi Xiang, Weixin Jin, Zekun Ni, Jiang Bian, Zuliang Fang, Hongyu Sun, Bin Zhang, Richard E Turner, Jonathan Weyn, et al. Skillful high-resolution weather forecasting independent of physical models. , 2026.
 
 **Appendix**
 

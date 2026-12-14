@@ -1224,3 +1224,295 @@ Figure 17: **Ablations of model sizes and model adaptations.** (**left**) Relati
 ![](images/75285f0a9afd45cdcf356859b735e3e4183f22b2e6913c5b61303f04402213c5.webp)
 
 Figure 18: **<span>TxGemma</span> predictions show correlations between toxicity and clinical trial approval.** Spearman correlation coefficients between toxicity predictions (measured by AMES, DILI, and hERG central) and clinical trial predictions (measured by Phase1, Phase2, and Phase3) on a set of PubChem molecules.
+
+## References
+
+Adrian Mirza, Nawaf Alampara, Sreekanth Kunchapu, Martino Rios-Garcia, Benedict Emoekabu, Aswanth Krishnan, Tanya Gupta, Mara Schilling-Wilhelmi et al. Are large language models superhuman chemists?. *arXiv preprint arXiv:2404.01475*, 2024.
+
+Learning to Reason with LLMs. *://openai.com/index/learning-to-reason-with-llms/*, 2024.
+
+Duxin Sun, Wei Gao, Hongxiang Hu, Simon Zhou. Why 90% of clinical drug development fails and how to improve it?. *Acta Pharmaceutica Sinica B*, 2022.
+
+Izumi V Hinkson, Benjamin Madej, Eric A Stahlberg. Accelerating therapeutics for opportunities in medicine: a paradigm shift in drug discovery. *Frontiers in pharmacology*, 2020.
+
+Ashutosh Kumar, Arnout Voet, Kam YJ Zhang. Fragment based drug design: from experimental to computational approaches. *Current medicinal chemistry*, 2012.
+
+Alejandro Velez-Arce, Kexin Huang, Michelle M Li, Xiang Lin, Wenhao Gao, Tianfan Fu, Manolis Kellis, Bradley L Pentelute et al. TDC-2: Multimodal foundation for therapeutic science. *bioRxiv*, 2024.
+
+Kexin Huang, Tianfan Fu, Wenhao Gao, Yue Zhao, Yusuf Roohani, Jure Leskovec, Connor W Coley, Cao Xiao et al. Therapeutics data commons: Machine learning datasets and tasks for drug discovery and development. *arXiv preprint arXiv:2102.09548*, 2021.
+
+Kexin Huang, Tianfan Fu, Wenhao Gao, Yue Zhao, Yusuf Roohani, Jure Leskovec, Connor W Coley, Cao Xiao et al. Artificial intelligence foundation for therapeutic science. *Nature chemical biology*, 2022.
+
+Sebastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee et al. Sparks of artificial general intelligence: Early experiments with GPT-4. *arXiv preprint arXiv:2303.12712*, 2023.
+
+Ross Taylor, Marcin Kardas, Guillem Cucurull, Thomas Scialom, Anthony Hartshorn, Elvis Saravia, Andrew Poulton, Viktor Kerkez et al. Galactica: A large language model for science. *arXiv preprint arXiv:2211.09085*, 2022.
+
+Amalio Telenti, Michael Auli, Brian L Hie, Cyrus Maher, Suchi Saria, John PA Ioannidis. Large language models for science and medicine. *European journal of clinical investigation*, 2024.
+
+Juan Manuel Zambrano Chaves, Eric Wang, Tao Tu, Eeshit Dhaval Vaishnav, Byron Lee, S Sara Mahdavi, Christopher Semturs, David Fleet et al. Tx-LLM: A Large Language Model for Therapeutics. *arXiv preprint arXiv:2406.06316*, 2024.
+
+Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya Pathak, Laurent Sifre, Morgane Rivière et al. Gemma: Open models based on gemini research and technology. *arXiv preprint arXiv:2403.08295*, 2024.
+
+Gemma Team, Morgane Riviere, Shreya Pathak, Pier Giuseppe Sessa, Cassidy Hardin, Surya Bhupatiraju, Léonard Hussenot, Thomas Mesnard et al. Gemma 2: Improving open language models at a practical size. *arXiv preprint arXiv:2408.00118*, 2024.
+
+Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang, Sean Shi, Michael Choi et al. Humanity’s Last Exam. *arXiv preprint arXiv:2501.14249*, 2025.
+
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam et al. Language models are few-shot learners. *Advances in neural information processing systems*, 2020.
+
+Shayne Longpre, Le Hou, Tu Vu, Albert Webson, Hyung Won Chung, Yi Tay, Denny Zhou, Quoc V Le et al. The FLAN collection: Designing data and methods for effective instruction tuning. *International Conference on Machine Learning*, 2023.
+
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai et al. Gemini: a family of highly capable multimodal models. *arXiv preprint arXiv:2312.11805*, 2023.
+
+Greg Landrum. RDKit: Open-Source Cheminformatics Software. 2016.
+
+Andrew Dalke. The chemfp project. *Journal of cheminformatics*, 2019.
+
+Fabian Sievers, Andreas Wilm, David Dineen, Toby J Gibson, Kevin Karplus, Weizhong Li, Rodrigo Lopez, Hamish McWilliam et al. Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular systems biology*, 2011.
+
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao. React: Synergizing reasoning and acting in language models. *arXiv preprint arXiv:2210.03629*, 2022.
+
+Botao Yu, Frazier N Baker, Ziqi Chen, Xia Ning, Huan Sun. Llasmol: Advancing large language models for chemistry with a large-scale, comprehensive, high-quality instruction tuning dataset. *arXiv preprint arXiv:2402.09391*, 2024.
+
+Oscar Mendez-Lucio, Christos A Nicolaou, Berton Earnshaw. MolE: a foundation model for molecular graphs using disentangled attention. *Nature Communications*, 2024.
+
+Gemma Team. Gemma 3 technical report. *Google DeepMind*, 2025.
+
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt. Measuring massive multitask language understanding. *arXiv preprint arXiv:2009.03300*, 2020.
+
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, Samuel R Bowman et al. Gpqa: A graduate-level google-proof q&a benchmark. *First Conference on Language Modeling*, 2024.
+
+Michael D Skarlinski, Sam Cox, Jon M Laurent, James D Braza, Michaela Hinks, Michael J Hammerling, Manvitha Ponnapati, Samuel G Rodriques et al. Language agents achieve superhuman synthesis of scientific knowledge. *arXiv preprint arXiv:2409.13740*, 2024.
+
+Jintai Chen, Yaojun Hu, Yue Wang, Yingzhou Lu, Xu Cao, Miao Lin, Hongxia Xu, Jian Wu et al. TrialBench: Multi-modal artificial intelligence-ready clinical trial datasets. *arXiv preprint arXiv:2407.00631*, 2024.
+
+Wen Torng, Russ B Altman. Graph convolutional neural networks for predicting drug-target interactions. *Journal of chemical information and modeling*, 2019.
+
+Hannes Stärk, Octavian Ganea, Lagnajit Pattanaik, Regina Barzilay, Tommi Jaakkola. Equibind: Geometric deep learning for drug binding structure prediction. *International conference on machine learning*, 2022.
+
+Zhaoping Xiong, Dingyan Wang, Xiaohong Liu, Feisheng Zhong, Xiaozhe Wan, Xutong Li, Zhaojun Li, Xiaomin Luo et al. Pushing the boundaries of molecular representation for drug discovery with the graph attention mechanism. *Journal of medicinal chemistry*, 2019.
+
+Esther Heid, William H Green. Machine learning of reaction properties via learned representations of the condensed graph of reaction. *Journal of Chemical Information and Modeling*, 2021.
+
+Kevin Yang, Kyle Swanson, Wengong Jin, Connor Coley, Philipp Eiden, Hua Gao, Angel Guzman-Perez, Timothy Hopper et al. Analyzing learned molecular representations for property prediction. *Journal of chemical information and modeling*, 2019.
+
+Joseph A Morrone, Jeffrey K Weber, Tien Huynh, Heng Luo, Wendy D Cornell. Combining docking pose rank and structure with deep learning improves protein–ligand binding mode prediction over a baseline docking approach. *Journal of chemical information and modeling*, 2020.
+
+Bernadette Mohr, Kirill Shmilovich, Isabel S Kleinwächter, Dirk Schneider, Andrew L Ferguson, Tristan Bereau. Data-driven discovery of cardiolipin-selective small molecules by computational active learning. *Chemical Science*, 2022.
+
+Jonathan M Stokes, Kevin Yang, Kyle Swanson, Wengong Jin, Andres Cubillos-Ruiz, Nina M Donghia, Craig R MacNair, Shawn French et al. A deep learning approach to antibiotic discovery. *Cell*, 2020.
+
+David Rogers, Mathew Hahn. Extended-connectivity fingerprints. *Journal of chemical information and modeling*, 2010.
+
+Arash Tayyebi, Ali S Alshami, Zeinab Rabiei, Xue Yu, Nadhem Ismail, Musabbir Jahan Talukder, Jason Power. Prediction of organic compound aqueous solubility using machine learning: a comparison study of descriptor-based and fingerprints-based models. *Journal of Cheminformatics*, 2023.
+
+Sharath Belenahalli Shekarappa, Shivananda Kandagalla, Julian Lee. Development of machine learning models based on molecular fingerprints for selection of small molecule inhibitors against JAK2 protein. *Journal of Computational Chemistry*, 2023.
+
+Kexin Huang, Payal Chandak, Qianwen Wang, Shreyas Havaldar, Akhil Vaid, Jure Leskovec, Girish N Nadkarni, Benjamin S Glicksberg et al. A foundation model for clinician-centered drug repurposing. *Nature Medicine*, 2024.
+
+John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates et al. Highly accurate protein structure prediction with AlphaFold. *nature*, 2021.
+
+Kathryn Tunyasuvunakool, Jonas Adler, Zachary Wu, Tim Green, Michal Zielinski, Augustin Žídek, Alex Bridgland, Andrew Cowie et al. Highly accurate protein structure prediction for the human proteome. *Nature*, 2021.
+
+Andrew W Senior, Richard Evans, John Jumper, James Kirkpatrick, Laurent Sifre, Tim Green, Chongli Qin, Augustin Žídek et al. Improved protein structure prediction using potentials from deep learning. *Nature*, 2020.
+
+Josh Abramson, Jonas Adler, Jack Dunger, Richard Evans, Tim Green, Alexander Pritzel, Olaf Ronneberger, Lindsay Willmore et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature*, 2024.
+
+Vinicius Zambaldi, David La, Alexander E Chu, Harshnira Patani, Amy E Danson, Tristan OC Kwan, Thomas Frerix, Rosalia G Schneider et al. De novo design of high-affinity protein binders with AlphaProteo. *arXiv preprint arXiv:2409.08022*, 2024.
+
+Feng Ren, Xiao Ding, Min Zheng, Mikhail Korzinkin, Xin Cai, Wei Zhu, Alexey Mantsyzov, Alex Aliper et al. AlphaFold accelerates artificial intelligence powered drug discovery: efficient discovery of a novel CDK20 small molecule inhibitor. *Chemical science*, 2023.
+
+A Vaswani. Attention is all you need. *Advances in Neural Information Processing Systems*, 2017.
+
+Shengyu Zhang, Linfeng Dong, Xiaoya Li, Sen Zhang, Xiaofei Sun, Shuhe Wang, Jiwei Li, Runyi Hu et al. Instruction tuning for large language models: A survey. *arXiv preprint arXiv:2308.10792*, 2023.
+
+Timo Kaufmann, Paul Weng, Viktor Bengs, Eyke Hüllermeier. A survey of reinforcement learning from human feedback. *arXiv preprint arXiv:2312.14925*, 2023.
+
+Yang Liu, Mirella Lapata. Text summarization with pretrained encoders. *arXiv preprint arXiv:1908.08345*, 2019.
+
+Jacob Devlin Ming-Wei Chang Kenton, Lee Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. *Proceedings of naacL-HLT*, 2019.
+
+Xiaoliang Luo, Akilles Rechardt, Guangzhi Sun, Kevin K Nejad, Felipe Yáñez, Bati Yilmaz, Kangjoo Lee, Alexandra O Cohen et al. Large language models surpass human experts in predicting neuroscience results. *Nature human behaviour*, 2024.
+
+Philipp Seidl, Andreu Vall, Sepp Hochreiter, Günter Klambauer. Enhancing activity prediction models in drug discovery with the ability to understand human language. *International Conference on Machine Learning*, 2023.
+
+Alexander Rives, Joshua Meier, Tom Sercu, Siddharth Goyal, Zeming Lin, Jason Liu, Demi Guo, Myle Ott et al. Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences. *Proceedings of the National Academy of Sciences*, 2021.
+
+Zeming Lin, Halil Akin, Roshan Rao, Brian Hie, Zhongkai Zhu, Wenting Lu, Nikita Smetanin, Robert Verkuil et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science*, 2023.
+
+Ethan C Alley, Grigory Khimulya, Surojit Biswas, Mohammed AlQuraishi, George M Church. Unified rational protein engineering with sequence-based deep representation learning. *Nature methods*, 2019.
+
+Noelia Ferruz, Steffen Schmidt, Birte Höcker. ProtGPT2 is a deep unsupervised language model for protein design. *Nature communications*, 2022.
+
+Eric Nguyen, Michael Poli, Matthew G Durrant, Brian Kang, Dhruva Katrekar, David B Li, Liam J Bartie, Armin W Thomas et al. Sequence modeling and design from molecular to genome scale with Evo. *Science*, 2024.
+
+Hugo Dalla-Torre, Liam Gonzalez, Javier Mendoza-Revilla, Nicolas Lopez Carranza, Adam Henryk Grzywaczewski, Francesco Oteri, Christian Dallago, Evan Trop et al. Nucleotide Transformer: building and evaluating robust foundation models for human genomics. *Nature Methods*, 2024.
+
+Andre Cornman, Jacob West-Roberts, Antonio Pedro Camargo, Simon Roux, Martin Beracochea, Milot Mirdita, Sergey Ovchinnikov, Yunha Hwang et al. The OMG dataset: An Open MetaGenomic corpus for mixed-modality genomic language modeling. *bioRxiv*, 2024.
+
+Le Zhuo, Zewen Chi, Minghao Xu, Heyan Huang, Heqi Zheng, Conghui He, Xian-Ling Mao, Wentao Zhang et al. Protllm: An interleaved protein-language llm with protein-as-word pre-training. *arXiv preprint arXiv:2403.07920*, 2024.
+
+Qizhi Pei, Wei Zhang, Jinhua Zhu, Kehan Wu, Kaiyuan Gao, Lijun Wu, Yingce Xia, Rui Yan et al. Biot5: Enriching cross-modal integration in biology with chemical knowledge and natural language associations. *arXiv preprint arXiv:2310.07276*, 2023.
+
+Parameter Efficient Graph Encoding for Large Language Models. 2025.
+
+Haotian Cui, Chloe Wang, Hassaan Maan, Kuan Pang, Fengning Luo, Nan Duan, Bo Wang. scGPT: toward building a foundation model for single-cell multi-omics using generative AI. *Nature Methods*, 2024.
+
+Yiqun Chen, James Zou. GenePT: a simple but effective foundation model for genes and cells built from ChatGPT. *bioRxiv*, 2024.
+
+Christina V Theodoris, Ling Xiao, Anant Chopra, Mark D Chaffin, Zeina R Al Sayed, Matthew C Hill, Helene Mantineo, Elizabeth M Brydon et al. Transfer learning enables predictions in network biology. *Nature*, 2023.
+
+Anna C Schaar, Alejandro Tejada-Lapuerta, Giovanni Palla, Robert Gutgesell, Lennard Halle, Mariia Minaeva, Larsen Vornholz, Leander Dony et al. Nicheformer: a foundation model for single-cell and spatial omics. *bioRxiv*, 2024.
+
+Daniel Levine, Syed Asad Rizvi, Sacha Lévy, Nazreen Pallikkavaliyaveetil, David Zhang, Xingyu Chen, Sina Ghadermarzi, Ruiming Wu et al. Cell2Sentence: teaching large language models the language of biology. *BioRxiv*, 2023.
+
+Yingce Xia, Peiran Jin, Shufang Xie, Liang He, Chuan Cao, Renqian Luo, Guoqing Liu, Yue Wang et al. NatureLM: Deciphering the Language of Nature for Scientific Discovery. *arXiv preprint arXiv:2502.07527*, 2025.
+
+Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang et al. A survey on large language model based autonomous agents. *Frontiers of Computer Science*, 2024.
+
+Murray Shanahan, Kyle McDonell, Laria Reynolds. Role play with large language models. *Nature*, 2023.
+
+Chen Qian, Xin Cong, Cheng Yang, Weize Chen, Yusheng Su, Juyuan Xu, Zhiyuan Liu, Maosong Sun et al. Communicative agents for software development. *arXiv preprint arXiv:2307.07924*, 2023.
+
+Sirui Hong, Xiawu Zheng, Jonathan Chen, Yuheng Cheng, Jinlin Wang, Ceyao Zhang, Zili Wang, Steven Ka Shing Yau et al. Metagpt: Meta programming for multi-agent collaborative framework. *arXiv preprint arXiv:2308.00352*, 2023.
+
+Yashar Talebirad, Amirhossein Nadiri. Multi-agent collaboration: Harnessing the power of intelligent llm agents. *arXiv preprint arXiv:2306.03314*, 2023.
+
+Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong, Zhen Wang, Daisy Zhe Wang, Zhiting Hu. Reasoning with language model is planning with world model. *arXiv preprint arXiv:2305.14992*, 2023.
+
+Wenlong Huang, Pieter Abbeel, Deepak Pathak, Igor Mordatch. Language models as zero-shot planners: Extracting actionable knowledge for embodied agents. *International conference on machine learning*, 2022.
+
+Chan Hee Song, Jiaman Wu, Clayton Washington, Brian M Sadler, Wei-Lun Chao, Yu Su. Llm-planner: Few-shot grounded planning for embodied agents with large language models. *Proceedings of the IEEE/CVF International Conference on Computer Vision*, 2023.
+
+Zihao Wang, Shaofei Cai, Guanzhou Chen, Anji Liu, Xiaojian Ma, Yitao Liang. Describe, explain, plan and select: Interactive planning with large language models enables open-world multi-task agents. *arXiv preprint arXiv:2302.01560*, 2023.
+
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Tom Griffiths, Yuan Cao, Karthik Narasimhan. Tree of thoughts: Deliberate problem solving with large language models. *Advances in Neural Information Processing Systems*, 2024.
+
+Aaron Parisi, Yao Zhao, Noah Fiedel. Talm: Tool augmented language models. *arXiv preprint arXiv:2205.12255*, 2022.
+
+Timo Schick, Jane Dwivedi-Yu, Roberto Dessı̀, Roberta Raileanu, Maria Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda et al. Toolformer: Language models can teach themselves to use tools. *Advances in Neural Information Processing Systems*, 2023.
+
+Yujia Qin, Shengding Hu, Yankai Lin, Weize Chen, Ning Ding, Ganqu Cui, Zheni Zeng, Xuanhe Zhou et al. Tool learning with foundation models. *ACM Computing Surveys*, 2024.
+
+Tianle Cai, Xuezhi Wang, Tengyu Ma, Xinyun Chen, Denny Zhou. Large language models as tool makers. *arXiv preprint arXiv:2305.17126*, 2023.
+
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao. Reflexion: Language agents with verbal reinforcement learning. *Advances in Neural Information Processing Systems*, 2024.
+
+John Yang, Carlos E Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, Ofir Press. Swe-agent: Agent-computer interfaces enable automated software engineering. *arXiv preprint arXiv:2405.15793*, 2024.
+
+Chen Qian, Yufan Dang, Jiahao Li, Wei Liu, Weize Chen, Cheng Yang, Zhiyuan Liu, Maosong Sun et al. Experiential co-learning of software-developing agents. *arXiv preprint arXiv:2312.17025*, 2023.
+
+Juraj Gottweis, Wei-Hung Weng, Alexander Daryin, Tao Tu, Anil Palepu, Petar Sirkovic, Artiom Myaskovsky, Felix Weissenberger et al. Towards an AI co-scientist. *arXiv preprint arXiv:2502.18864*, 2025.
+
+Samuel Schmidgall, Yusheng Su, Ze Wang, Ximeng Sun, Jialian Wu, Xiaodong Yu, Jiang Liu, Zicheng Liu et al. Agent Laboratory: Using LLM Agents as Research Assistants. *arXiv preprint arXiv:2501.04227*, 2025.
+
+Kyle Swanson, Wesley Wu, Nash L Bulaong, John E Pak, James Zou. The virtual lab: Ai agents design new sars-cov-2 nanobodies with experimental validation. *bioRxiv*, 2024.
+
+Chris Lu, Cong Lu, Robert Tjarko Lange, Jakob Foerster, Jeff Clune, David Ha. The ai scientist: Towards fully automated open-ended scientific discovery. *arXiv preprint arXiv:2408.06292*, 2024.
+
+Andres M. Bran, Sam Cox, Oliver Schilter, Carlo Baldassari, Andrew D White, Philippe Schwaller. Augmenting large language models with chemistry tools. *Nature Machine Intelligence*, 2024.
+
+Daniil A Boiko, Robert MacKnight, Ben Kline, Gabe Gomes. Autonomous chemical research with large language models. *Nature*, 2023.
+
+Shanghua Gao, Richard Zhu, Zhenglun Kong, Ayush Noori, Xiaorui Su, Curtis Ginder, Theodoros Tsiligkaridis, Marinka Zitnik et al. TxAgent: An AI Agent for Therapeutic Reasoning Across a Universe of Tools. *arXiv preprint arXiv:2503.10970*, 2025.
+
+Everton L Aleixo, Juan G Colonna, Marco Cristo, Everlandio Fernandes. Catastrophic forgetting in deep learning: A comprehensive taxonomy. *arXiv preprint arXiv:2312.10549*, 2023.
+
+Jintai Chen, Yaojun Hu, Yue Wang, Yingzhou Lu, Xu Cao, Miao Lin, Hongxia Xu, Jian Wu et al. TrialBench: Multi-modal artificial intelligence-ready clinical trial datasets. *arXiv preprint arXiv:2407.00631*, 2024.
+
+Kuan-Ting Kuo, Tsui-Lien Mao, Siân Jones, Emanuela Veras, Ayse Ayhan, Tian-Li Wang, Ruth Glas, Dennis Slamon et al. Frequent activating mutations of PIK3CA in ovarian clear cell carcinoma. *The American journal of pathology*, 2009.
+
+Hari Leontiadou, Ioannis Galdadas, Christina Athanasiou, Zoe Cournia. Insights into the mechanism of the PIK3CA E545K activating mutation using MD simulations. *Scientific reports*, 2018.
+
+Hao Chen, Yuhao Si, Jialiang Wen, Chunlei Hu, Erjie Xia, Yinghao Wang, Ouchen Wang. P110$\alpha$ inhibitor alpelisib exhibits a synergistic effect with pyrotinib and reverses pyrotinib resistant in HER2+ breast cancer. *Neoplasia*, 2023.
+
+Christine Fritsch, Alan Huang, Christian Chatenay-Rivauday, Christian Schnell, Anupama Reddy, Manway Liu, Audrey Kauffmann, Daniel Guthy et al. Characterization of the novel and specific PI3K$\alpha$ inhibitor NVP-BYL719 and development of the patient stratification strategy for clinical trials. *Molecular cancer therapeutics*, 2014.
+
+Preeti Narayan, Tatiana M Prowell, Jennifer J Gao, Laura L Fernandes, Emily Li, Xiling Jiang, Junshan Qiu, Jianghong Fan et al. FDA approval summary: alpelisib plus fulvestrant for patients with HR-positive, HER2-negative, PIK3CA-mutated, advanced or metastatic breast cancer. *Clinical Cancer Research*, 2021.
+
+Anna Passarelli, Vittoria Carbone, Sandro Pignata, Roberta Mazzeo, Domenica Lorusso, Giovanni Scambia, Stefania Canova, Teresa Di Palma et al. Alpelisib for PIK3CA-mutated advanced gynecological cancers: first clues of clinical activity. *Gynecologic Oncology*, 2024.
+
+Benoı̂t Thibault, Adrien Thole, Romina D’Angelo, Céline Basset, Julie Guillermet-Guibert. PI3K$\alpha$-specific inhibitor BYL-719 synergizes with cisplatin in vitro in PIK3CA-mutated ovarian cancer cells. *Scientific Reports*, 2025.
+
+Xiaoqing Hu, Meihui Xia, Jiabin Wang, Huimei Yu, Jiannan Chai, Zejun Zhang, Yupei Sun, Jing Su et al. Dual PI3K/mTOR inhibitor PKI-402 suppresses the growth of ovarian cancer cells by degradation of Mcl-1 through autophagy. *Biomedicine & Pharmacotherapy*, 2020.
+
+Gemma Turon, Jason Hlozek, John G Woodland, Ankur Kumar, Kelly Chibale, Miquel Duran-Frigola. First fully-automated AI/ML virtual screening cascade implemented at a drug discovery centre in Africa. *Nature Communications*, 2023.
+
+Rick Fontenot, Umesh Kathad, Joseph McDermott, Drew Sturtevant, Panna Sharma, Peter Carr. Predicting a Compounds Blood-Brain-Barrier Permeability with Lantern Pharma’s AI and ML Platform, RADR. 2023.
+
+Suman Bera, Jason Dent, Gurbinder Gill, Andrew Stolman, Bo Wu. SimGCN for TDC Benchmarks. 2022.
+
+Wojciech Plonka, Conrad Stork, Martin Šícho, Johannes Kirchmair. CYPlebrity: Machine learning models for the prediction of inhibitors of cytochrome P450 enzymes. *Bioorganic & medicinal chemistry*, 2021.
+
+Weihua Hu, Bowen Liu, Joseph Gomes, Marinka Zitnik, Percy Liang, Vijay Pande, Jure Leskovec. Strategies for pre-training graph neural networks. *arXiv preprint arXiv:1905.12265*, 2019.
+
+Kexin Huang, Tianfan Fu, Lucas M Glass, Marinka Zitnik, Cao Xiao, Jimeng Sun. DeepPurpose: a deep learning library for drug–target interaction prediction. *Bioinformatics*, 2020.
+
+Alexey Lagunin, Dmitrii Filimonov, Alexey Zakharov, Wei Xie, Ying Huang, Fucheng Zhu, Tianxiang Shen, Jianhua Yao et al. Computer-aided prediction of rodent carcinogenicity by PASS and CISOC-PSCT. *QSAR & Combinatorial Science*, 2009.
+
+Pengyong Li, Yuquan Li, Chang-Yu Hsieh, Shengyu Zhang, Xianggen Liu, Huanxiang Liu, Sen Song, Xiaojun Yao et al. TrimNet: learning molecular representation from triplet messages for biomedicine. *Briefings in Bioinformatics*, 2021.
+
+David Huang, Sauhaarda Raunak Chowdhuri, Andrew Li, Alex Li, Ayush Agrawal, Kameron Gano, Andy Zhu. A Unified System for Molecular Property Predictions: Oloren ChemEngine and its Applications. 2022.
+
+Junying Li, Deng Cai, Xiaofei He. Learning graph-level representation for drug discovery. *arXiv preprint arXiv:1709.03741*, 2017.
+
+Daniele Raimondi, Jaak Simm, Adam Arany, Yves Moreau. A novel method for data fusion over entity-relation graphs and its application to protein–protein interaction prediction. *Bioinformatics*, 2021.
+
+David Gfeller, Julien Schmidt, Giancarlo Croce, Philippe Guillaume, Sara Bobisse, Raphael Genolet, Lise Queiroz, Julien Cesbron et al. Improved predictions of antigen presentation and TCR recognition with MixMHCpred2. 2 and PRIME2. 0 reveal potent SARS-CoV-2 CD8+ T-cell epitopes. *Cell Systems*, 2023.
+
+Amir Motmaen, Justas Dauparas, Minkyung Baek, Mohamad H Abedi, David Baker, Philip Bradley. Peptide-binding specificity prediction using fine-tuned protein structure prediction networks. *Proceedings of the National Academy of Sciences*, 2023.
+
+Vishal Siramshetty, Jordan Williams, Ðac-Trung Nguyen, Jorge Neyra, Noel Southall, Ewy Mathé, Xin Xu, Pranav Shah et al. Validating ADME QSAR models using marketed drugs. *SLAS DISCOVERY: Advancing the Science of Drug Discovery*, 2021.
+
+Jacek Haneczok, Marcin Delijewski. Machine learning enabled identification of potential SARS-CoV-2 3CLpro inhibitors based on fixed molecular fingerprints and Graph-CNN neural representations. *Journal of Biomedical Informatics*, 2021.
+
+Yang Liu, You Wu, Xiaoke Shen, Lei Xie. COVID-19 multi-targeted drug repurposing using few-shot learning. *Frontiers in Bioinformatics*, 2021.
+
+Xingyao Chen, Thomas Dougherty, Chan Hong, Rachel Schibler, Yi Cong Zhao, Reza Sadeghi, Naim Matasci, Yi-Chieh Wu et al. Predicting antibody developability from sequence using machine learning. *biorxiv*, 2020.
+
+Vinicius M Alves, Eugene Muratov, Denis Fourches, Judy Strickland, Nicole Kleinstreuer, Carolina H Andrade, Alexander Tropsha. Predicting chemically-induced skin reactions. Part I: QSAR models of skin sensitization and their application to identify potentially hazardous compounds. *Toxicology and applied pharmacology*, 2015.
+
+Shokirbek Shermukhamedov, Dilorom Mamurjonova, Michael Probst. Structure to Property: Chemical Element Embeddings and a Deep Learning Approach for Accurate Prediction of Chemical Properties. *arXiv preprint arXiv:2309.09355*, 2023.
+
+Oanh Vu, Jeffrey Mendenhall, Doaa Altarawy, Jens Meiler. BCL:: Mol2D—a robust atom environment descriptor for QSAR modeling and lead optimization. *Journal of computer-aided molecular design*, 2019.
+
+Abdul Karim, Matthew Lee, Thomas Balle, Abdul Sattar. CardioTox net: a robust predictor for hERG channel blockade based on deep learning meta-feature ensembles. *Journal of Cheminformatics*, 2021.
+
+Alexandru Korotcov, Valery Tkachenko, Daniel P Russo, Sean Ekins. Comparison of deep learning with multiple machine learning methods and metrics using diverse drug discovery data sets. *Molecular pharmaceutics*, 2017.
+
+Leon Wong, Zhu-Hong You, Zhen-Hao Guo, Hai-Cheng Yi, Zhan-Heng Chen, Mei-Yuan Cao. MIPDH: a novel computational model for predicting microRNA–mRNA interactions by DeepWalk on a heterogeneous network. *ACS omega*, 2020.
+
+Tianfan Fu, Kexin Huang, Cao Xiao, Lucas M Glass, Jimeng Sun. Hint: Hierarchical interaction network for clinical-trial-outcome predictions. *Patterns*, 2022.
+
+Anna Weber, Jannis Born, María Rodriguez Martínez. TITAN: T-cell receptor specificity prediction with bimodal attention networks. *Bioinformatics*, 2021.
+
+Hoang Thanh Lam, Marco Luca Sbodio, Marcos Martínez Galindo, Mykhaylo Zayats, Raul Fernandez-Diaz, Victor Valls, Gabriele Picco, Cesar Berrospi Ramis et al. Otter-Knowledge: benchmarks of multimodal knowledge graph representation learning from different sources for drug discovery. *arXiv preprint arXiv:2306.12802*, 2023.
+
+Sarah L Kinnings, Nina Liu, Peter J Tonge, Richard M Jackson, Lei Xie, Philip E Bourne. A machine learning-based method to improve docking scoring functions and its application to drug repurposing. *Journal of chemical information and modeling*, 2011.
+
+Mahmood Kalemati, Mojtaba Zamani Emani, Somayyeh Koohi. BiComp-DTA: Drug-target binding affinity prediction through complementary biological-related and compression-based featurization approach. *PLOS Computational Biology*, 2023.
+
+Bomin Wei, Xiang Gong. DeepPLA: a novel deep learning-based model for protein-ligand binding affinity prediction. 2021.
+
+Daniel Probst, Philippe Schwaller, Jean-Louis Reymond. Reaction classification and yield prediction using the differential reaction fingerprint DRFP. *Digital discovery*, 2022.
+
+Zaina Allyson Rivera, Lemmuel Tayo, Bor-Yann Chen, Po-Wei Tsai. In silico Evaluation of the Feasibility of Magnolia officinalis Electron-shuttling Compounds as Parkinson’s Disease Remedy. *Letters in Drug Design & Discovery*, 2024.
+
+Qizhi Pei, Lijun Wu, Jinhua Zhu, Yingce Xia, Shufang Xie, Tao Qin, Haiguang Liu, Tie-Yan Liu et al. Breaking the barriers of data scarcity in drug–target affinity prediction. *Briefings in Bioinformatics*, 2023.
+
+Fangfang Xia, Maulik Shukla, Thomas Brettin, Cristina Garcia-Cardona, Judith Cohn, Jonathan E Allen, Sergei Maslov, Susan L Holbeck et al. Predicting tumor cell line response to drug pairs with deep learning. *BMC bioinformatics*, 2018.
+
+Alex P Lind, Peter C Anderson. Predicting drug activity against cancer cells by random forest models based on minimal genomic information and chemical properties. *PloS one*, 2019.
+
+*GitHub repository*, 2023.
+
+Ryan T Leenay, Amirali Aghazadeh, Joseph Hiatt, David Tse, Theodore L Roth, Ryan Apathy, Eric Shifrut, Judd F Hultquist et al. Large dataset enables prediction of repair after CRISPR–Cas9 editing in primary T cells. *Nature biotechnology*, 2019.
+
+Kevin Yang, Kyle Swanson, Wengong Jin, Connor Coley, Philipp Eiden, Hua Gao, Angel Guzman-Perez, Timothy Hopper et al. Analyzing learned molecular representations for property prediction. *Journal of chemical information and modeling*, 2019.
+
+Kristina Preuer, Richard PI Lewis, Sepp Hochreiter, Andreas Bender, Krishna C Bulusu, Günter Klambauer. DeepSynergy: predicting anti-cancer drug synergy with Deep Learning. *Bioinformatics*, 2018.
+
+Shuangjia Zheng, Jiahua Rao, Zhongyue Zhang, Jun Xu, Yuedong Yang. Predicting retrosynthetic reactions using self-corrected transformer neural networks. *Journal of chemical information and modeling*, 2019.
+
+Nilavo Boral, Promita Ghosh, Adhish Goswami, Malay Bhattacharyya. Accountable prediction of drug ADMET Properties with molecular descriptors. *bioRxiv*, 2022.
+
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt. Measuring massive multitask language understanding. *arXiv preprint arXiv:2009.03300*, 2020.

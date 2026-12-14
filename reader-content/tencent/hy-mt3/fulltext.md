@@ -442,69 +442,67 @@ Table 9 lists the 102 languages supported by Hy-MT3, including the 38 languages
 | Irish | `ga` | 爱尔兰语 | Pashto | `ps` | 普什图语 |  |  |  |
 | Scottish Gaelic | `gd` | 苏格兰盖尔语 | Nepali | `ne` | 尼泊尔语 |  |  |  |
 
-30
+## References
 
-urlstyle
+[1] Anthropic. System card: Claude Opus 5.5, September 2026. URL <https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf>.
 
-Anthropic. System card: Claude Opus 5.5, September 2026. URL <https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf>.
+[2] Cheng Cui, Ting Sun, Manhui Lin, Tingquan Gao, Yubo Zhang, Jiaxuan Liu, Xueqing Wang, Zelun Zhang, Changda Zhou, Hongen Liu, Yue Zhang, Wenyu Lv, Kui Huang, Yichao Zhang, Jing Zhang, Jun Zhang, Yi Liu, Dianhai Yu, and Yanjun Ma. 3.0 technical report, 2025. URL <https://arxiv.org/abs/2507.05595>.
 
-Cheng Cui, Ting Sun, Manhui Lin, Tingquan Gao, Yubo Zhang, Jiaxuan Liu, Xueqing Wang, Zelun Zhang, Changda Zhou, Hongen Liu, Yue Zhang, Wenyu Lv, Kui Huang, Yichao Zhang, Jing Zhang, Jun Zhang, Yi Liu, Dianhai Yu, and Yanjun Ma. 3.0 technical report, 2025. URL <https://arxiv.org/abs/2507.05595>.
+[3] DeepSeek-AI. : Pushing the limits of KV cache compression, 2026. URL <https://arxiv.org/abs/2609.19969>.
 
-DeepSeek-AI. : Pushing the limits of KV cache compression, 2026. URL <https://arxiv.org/abs/2609.19969>.
+[4] Markus Freitag, Ricardo Rei, Nitika Mathur, Chi-kiu Lo, Craig Stewart, George Foster, Alon Lavie, and Ondřej Bojar. Results of the WMT21 metrics shared task: Evaluating metrics with expert-based human evaluations on TED and news domain. In Loic Barrault, Ondrej Bojar, Fethi Bougares, Rajen Chatterjee, Marta R. Costa-jussa, Christian Federmann, Mark Fishel, Alexander Fraser, Markus Freitag, Yvette Graham, Roman Grundkiewicz, Paco Guzman, Barry Haddow, Matthias Huck, Antonio Jimeno Yepes, Philipp Koehn, Tom Kocmi, Andre Martins, Makoto Morishita, and Christof Monz (eds.), *Proceedings of the Sixth Conference on Machine Translation*, pp. 733–774, Online, November 2021. Association for Computational Linguistics. URL <https://aclanthology.org/2021.wmt-1.73/>.
 
-Markus Freitag, Ricardo Rei, Nitika Mathur, Chi-kiu Lo, Craig Stewart, George Foster, Alon Lavie, and Ondřej Bojar. Results of the WMT21 metrics shared task: Evaluating metrics with expert-based human evaluations on TED and news domain. In Loic Barrault, Ondrej Bojar, Fethi Bougares, Rajen Chatterjee, Marta R. Costa-jussa, Christian Federmann, Mark Fishel, Alexander Fraser, Markus Freitag, Yvette Graham, Roman Grundkiewicz, Paco Guzman, Barry Haddow, Matthias Huck, Antonio Jimeno Yepes, Philipp Koehn, Tom Kocmi, Andre Martins, Makoto Morishita, and Christof Monz (eds.), *Proceedings of the Sixth Conference on Machine Translation*, pp. 733–774, Online, November 2021. Association for Computational Linguistics. URL <https://aclanthology.org/2021.wmt-1.73/>.
+[5] Gemma Team. Gemma 4 technical report, 2026. URL <https://arxiv.org/abs/2607.02770>.
 
-Gemma Team. Gemma 4 technical report, 2026. URL <https://arxiv.org/abs/2607.02770>.
+[6] GLM-5 Team. : from vibe coding to agentic engineering, 2026. URL <https://arxiv.org/abs/2602.15763>.
 
-GLM-5 Team. : from vibe coding to agentic engineering, 2026. URL <https://arxiv.org/abs/2602.15763>.
+[7] Google DeepMind. model card, October 2026. URL <https://deepmind.google/models/model-cards/gemini-4-argon/>.
 
-Google DeepMind. model card, October 2026. URL <https://deepmind.google/models/model-cards/gemini-4-argon/>.
+[8] Nuno M. Guerreiro, Ricardo Rei, Daan van Stigt, Luisa Coheur, Pierre Colombo, and André F. T. Martins. : Transparent machine translation evaluation through fine-grained error detection, 2023. URL <https://arxiv.org/abs/2310.10482>.
 
-Nuno M. Guerreiro, Ricardo Rei, Daan van Stigt, Luisa Coheur, Pierre Colombo, and André F. T. Martins. : Transparent machine translation evaluation through fine-grained error detection, 2023. URL <https://arxiv.org/abs/2310.10482>.
+[9] Tom Kocmi and Christian Federmann. Large language models are state-of-the-art evaluators of translation quality. In *Proceedings of the 24th Annual Conference of the European Association for Machine Translation*, pp. 193–203, Tampere, Finland, June 2023. European Association for Machine Translation. URL <https://aclanthology.org/2023.eamt-1.19>.
 
-Tom Kocmi and Christian Federmann. Large language models are state-of-the-art evaluators of translation quality. In *Proceedings of the 24th Annual Conference of the European Association for Machine Translation*, pp. 193–203, Tampere, Finland, June 2023. European Association for Machine Translation. URL <https://aclanthology.org/2023.eamt-1.19>.
+[10] Tom Kocmi, Ekaterina Artemova, Eleftherios Avramidis, Rachel Bawden, Ondřej Bojar, Sergey Dukanov, Anton Dvorkovich, Mark Fishel, Markus Freitag, Samuel Frontull, Thamme Gowda, Roman Grundkiewicz, Barry Haddow, Stan Kharevich, Philipp Koehn, Zheng Li, Jean Maillard, Christof Monz, Alexander Murauski, Kenton Murray, Masaaki Nagata, Stefano Perrella, Martin Popel, Maja Popović, Lorenzo Proietti, Sara Rajaee, Parker Riley, Mariya Shmatova, Steinór Steingrímsson, Lisa Yankovskaya, and Vilém Zouhar. Findings of the WMT26 general machine translation shared task: Contrastive dynamic human evaluation at scale. In *Proceedings of the Eleventh Conference on Machine Translation*, pp. 873–923. Association for Computational Linguistics, October 2026. URL <https://aclanthology.org/2026.wmt-main.48/>.
 
-Tom Kocmi, Ekaterina Artemova, Eleftherios Avramidis, Rachel Bawden, Ondřej Bojar, Sergey Dukanov, Anton Dvorkovich, Mark Fishel, Markus Freitag, Samuel Frontull, Thamme Gowda, Roman Grundkiewicz, Barry Haddow, Stan Kharevich, Philipp Koehn, Zheng Li, Jean Maillard, Christof Monz, Alexander Murauski, Kenton Murray, Masaaki Nagata, Stefano Perrella, Martin Popel, Maja Popović, Lorenzo Proietti, Sara Rajaee, Parker Riley, Mariya Shmatova, Steinór Steingrímsson, Lisa Yankovskaya, and Vilém Zouhar. Findings of the WMT26 general machine translation shared task: Contrastive dynamic human evaluation at scale. In *Proceedings of the Eleventh Conference on Machine Translation*, pp. 873–923. Association for Computational Linguistics, October 2026. URL <https://aclanthology.org/2026.wmt-main.48/>.
+[11] Alon Lavie, Greg Hanneman, Stefano Perrella, Shuoyang Ding, Eleftherios Avramidis, Lorenzo Proietti, Chi-kiu Lo, Ammon Shurtz, Chrysoula Zerva, Archchana Sindhujan, Vilém Zouhar, Diptesh Kanojia, Frédéric Blain, Brian Thompson, Giorgos Filandrianos, Orfeas Menis Mastromichalakis, Tom Kocmi, and Pranav Gupta. Findings of the WMT26 shared task on automated translation quality evaluation systems: Compact open models are competitive quality evaluators. In *Proceedings of the Eleventh Conference on Machine Translation*, pp. 924–1023. Association for Computational Linguistics, October 2026. URL <https://aclanthology.org/2026.wmt-main.49/>.
 
-Alon Lavie, Greg Hanneman, Stefano Perrella, Shuoyang Ding, Eleftherios Avramidis, Lorenzo Proietti, Chi-kiu Lo, Ammon Shurtz, Chrysoula Zerva, Archchana Sindhujan, Vilém Zouhar, Diptesh Kanojia, Frédéric Blain, Brian Thompson, Giorgos Filandrianos, Orfeas Menis Mastromichalakis, Tom Kocmi, and Pranav Gupta. Findings of the WMT26 shared task on automated translation quality evaluation systems: Compact open models are competitive quality evaluators. In *Proceedings of the Eleventh Conference on Machine Translation*, pp. 924–1023. Association for Computational Linguistics, October 2026. URL <https://aclanthology.org/2026.wmt-main.49/>.
+[12] Tianjiao Li, Mengran Yu, Chenyu Shi, Lusheng Zhang, Qisi Chen, Yanshan Zhou, Ji Qi, Jingying Liu, Yuang Feng, Ziang Cui, and Tianxing Yan. : A multilingual translation model family — text, speech, controlled dubbing, and long-document translation. Technical report, Index LLM Team, September 2026. URL <https://arxiv.org/abs/2609.40181>.
 
-Tianjiao Li, Mengran Yu, Chenyu Shi, Lusheng Zhang, Qisi Chen, Yanshan Zhou, Ji Qi, Jingying Liu, Yuang Feng, Ziang Cui, and Tianxing Yan. : A multilingual translation model family — text, speech, controlled dubbing, and long-document translation. Technical report, Index LLM Team, September 2026. URL <https://arxiv.org/abs/2609.40181>.
+[13] Zheng Li, Mao Zheng, Mingyang Song, and Tianxiang Fei. : Stress-testing Chinese-English translation on knowledge-intensive domains. In *Findings of the Association for Computational Linguistics: EMNLP 2026*, pp. 4947–4957, Budapest, Hungary, October 2026. Association for Computational Linguistics. URL <https://aclanthology.org/2026.findings-emnlp.235/>.
 
-Zheng Li, Mao Zheng, Mingyang Song, and Tianxiang Fei. : Stress-testing Chinese-English translation on knowledge-intensive domains. In *Findings of the Association for Computational Linguistics: EMNLP 2026*, pp. 4947–4957, Budapest, Hungary, October 2026. Association for Computational Linguistics. URL <https://aclanthology.org/2026.findings-emnlp.235/>.
+[14] Arle Lommel, Aljoscha Burchardt, Maja Popović, Kim Harris, Eleftherios Avramidis, and Hans Uszkoreit. Using a new analytic measure for the annotation and analysis of MT errors on real data. In Mauro Cettolo, Marcello Federico, Lucia Specia, and Andy Way (eds.), *Proceedings of the 17th Annual Conference of the European Association for Machine Translation*, pp. 165–172, Dubrovnik, Croatia, June 16-18 2014. European Association for Machine Translation. URL <https://aclanthology.org/2014.eamt-1.38/>.
 
-Arle Lommel, Aljoscha Burchardt, Maja Popović, Kim Harris, Eleftherios Avramidis, and Hans Uszkoreit. Using a new analytic measure for the annotation and analysis of MT errors on real data. In Mauro Cettolo, Marcello Federico, Lucia Specia, and Andy Way (eds.), *Proceedings of the 17th Annual Conference of the European Association for Machine Translation*, pp. 165–172, Dubrovnik, Croatia, June 16-18 2014. European Association for Machine Translation. URL <https://aclanthology.org/2014.eamt-1.38/>.
+[15] Bo Lv, Mao Zheng, Zheng Li, Fangxu Liu, Mingrui Sun, and Tao Chen. : Benchmarking multilingual image translation with image-specific rubrics, 2026. URL <https://arxiv.org/abs/2609.37287>.
 
-Bo Lv, Mao Zheng, Zheng Li, Fangxu Liu, Mingrui Sun, and Tao Chen. : Benchmarking multilingual image translation with image-specific rubrics, 2026. URL <https://arxiv.org/abs/2609.37287>.
+[16] Moonshot AI. Introducing Kimi K3.1 Pro, 2026. URL <https://www.kimi.ai/blog/kimi-k3-1-pro>.
 
-Moonshot AI. Introducing Kimi K3.1 Pro, 2026. URL <https://www.kimi.ai/blog/kimi-k3-1-pro>.
+[17] OpenAI. gpt-oss-120b & gpt-oss-20b model card, 2025. URL <https://arxiv.org/abs/2508.10925>.
 
-OpenAI. gpt-oss-120b & gpt-oss-20b model card, 2025. URL <https://arxiv.org/abs/2508.10925>.
+[18] OpenAI. system card, September 2026. URL <https://deploymentsafety.openai.com/gpt-6-1-sol>.
 
-OpenAI. system card, September 2026. URL <https://deploymentsafety.openai.com/gpt-6-1-sol>.
+[19] Qwen Team. : Where speed meets smart translation, July 2025. URL <https://qwenlm.github.io/blog/qwen-mt/>.
 
-Qwen Team. : Where speed meets smart translation, July 2025. URL <https://qwenlm.github.io/blog/qwen-mt/>.
+[20] Qwen Team. : Towards native multimodal agents, February 2026. URL <https://qwen.ai/blog?id=qwen3.5>.
 
-Qwen Team. : Towards native multimodal agents, February 2026. URL <https://qwen.ai/blog?id=qwen3.5>.
+[21] Qwen Team. : Agentic coding power, now open to all, April 2026. URL <https://qwen.ai/blog?id=qwen3.6-35b-a3b>.
 
-Qwen Team. : Agentic coding power, now open to all, April 2026. URL <https://qwen.ai/blog?id=qwen3.6-35b-a3b>.
+[22] Qwen Team. : A new bar for coding and cowork, August 2026. URL <https://qwen.ai/blog?id=qwen3.8>.
 
-Qwen Team. : A new bar for coding and cowork, August 2026. URL <https://qwen.ai/blog?id=qwen3.8>.
+[23] Qwen Team. On the design of Qwen3.8-Next architecture: Evaluation, efficiency, and training stability, 2026. URL <https://arxiv.org/abs/2608.30320>.
 
-Qwen Team. On the design of Qwen3.8-Next architecture: Evaluation, efficiency, and training stability, 2026. URL <https://arxiv.org/abs/2608.30320>.
+[24] Ricardo Rei, Marcos Treviso, Nuno M. Guerreiro, Chrysoula Zerva, Ana C. Farinha, Christine Maroti, José G. C. de Souza, Taisiya Glushkova, Duarte M. Alves, Alon Lavie, Luisa Coheur, and André F. T. Martins. : IST-Unbabel 2022 submission for the quality estimation shared task, 2022. URL <https://arxiv.org/abs/2209.06243>.
 
-Ricardo Rei, Marcos Treviso, Nuno M. Guerreiro, Chrysoula Zerva, Ana C. Farinha, Christine Maroti, José G. C. de Souza, Taisiya Glushkova, Duarte M. Alves, Alon Lavie, Luisa Coheur, and André F. T. Martins. : IST-Unbabel 2022 submission for the quality estimation shared task, 2022. URL <https://arxiv.org/abs/2209.06243>.
+[25] Ricardo Rei, Nuno M. Guerreiro, José Pombal, João Alves, Pedro Teixeirinha, Amin Farajian, and André F. T. Martins. Tower+: Bridging generality and translation specialization in multilingual LLMs, 2025. URL <https://arxiv.org/abs/2506.17080>.
 
-Ricardo Rei, Nuno M. Guerreiro, José Pombal, João Alves, Pedro Teixeirinha, Amin Farajian, and André F. T. Martins. Tower+: Bridging generality and translation specialization in multilingual LLMs, 2025. URL <https://arxiv.org/abs/2506.17080>.
+[26] NLLB Team, Marta R. Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume Wenzek, Al Youngblood, Bapi Akula, Loic Barrault, Gabriel Mejia Gonzalez, Prangthip Hansanti, John Hoffman, Semarley Jarrett, Kaushik Ram Sadagopan, Dirk Rowe, Shannon Spruit, Chau Tran, Pierre Andrews, Necip Fazil Ayan, Shruti Bhosale, Sergey Edunov, Angela Fan, Cynthia Gao, Vedanuj Goswami, Francisco Guzmán, Philipp Koehn, Alexandre Mourachko, Christophe Ropers, Safiyyah Saleem, Holger Schwenk, and Jeff Wang. No language left behind: Scaling human-centered machine translation, 2022. URL <https://arxiv.org/abs/2207.04672>.
 
-NLLB Team, Marta R. Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume Wenzek, Al Youngblood, Bapi Akula, Loic Barrault, Gabriel Mejia Gonzalez, Prangthip Hansanti, John Hoffman, Semarley Jarrett, Kaushik Ram Sadagopan, Dirk Rowe, Shannon Spruit, Chau Tran, Pierre Andrews, Necip Fazil Ayan, Shruti Bhosale, Sergey Edunov, Angela Fan, Cynthia Gao, Vedanuj Goswami, Francisco Guzmán, Philipp Koehn, Alexandre Mourachko, Christophe Ropers, Safiyyah Saleem, Holger Schwenk, and Jeff Wang. No language left behind: Scaling human-centered machine translation, 2022. URL <https://arxiv.org/abs/2207.04672>.
+[27] Z.ai. : Frontier coding with emergent cyber capabilities, August 2026. URL <https://z.ai/blog/glm-5.3>.
 
-Z.ai. : Frontier coding with emergent cyber capabilities, August 2026. URL <https://z.ai/blog/glm-5.3>.
+[28] Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica. Judging LLM-as-a-judge with MT-bench and chatbot arena. In *Advances in Neural Information Processing Systems*, volume 36, 2023.
 
-Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica. Judging LLM-as-a-judge with MT-bench and chatbot arena. In *Advances in Neural Information Processing Systems*, volume 36, 2023.
+[29] Mao Zheng, Zheng Li, Tao Chen, Mingyang Song, and Di Wang. technical report, 2025. URL <https://arxiv.org/abs/2512.24092>.
 
-Mao Zheng, Zheng Li, Tao Chen, Mingyang Song, and Di Wang. technical report, 2025. URL <https://arxiv.org/abs/2512.24092>.
-
-Mao Zheng, Zheng Li, Tao Chen, Bo Lv, Mingrui Sun, Mingyang Song, Jinlong Song, Hong Huang, Decheng Wu, Hai Wang, Yifan Song, Yanfeng Chen, and Guanwei Zhang. : A family of fast, efficient and powerful multilingual translation models in the wild, 2026. URL <https://arxiv.org/abs/2605.22064>.
+[30] Mao Zheng, Zheng Li, Tao Chen, Bo Lv, Mingrui Sun, Mingyang Song, Jinlong Song, Hong Huang, Decheng Wu, Hai Wang, Yifan Song, Yanfeng Chen, and Guanwei Zhang. : A family of fast, efficient and powerful multilingual translation models in the wild, 2026. URL <https://arxiv.org/abs/2605.22064>.
 
 [^1]: <https://github.com/jasonNLP/HardMTBench>
 

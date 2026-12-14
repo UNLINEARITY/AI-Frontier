@@ -687,7 +687,7 @@ Speech-to-speech pairs that are automatically aligned based on semantics (like <
 The core algorithm behind <span class="smallcaps">SeamlessAlign</span> relies on the computation of a semantic-based margin score (see Section 3.1). We supplement that semantic score with the result of an auxiliary model capable of determining prosodic similarity. Based on these two components, we introduce a new weighted scoring function defined as:
 
 $$\begin{equation}
-    
+
     \text{blended-score}(x, y) = \alpha \cdot \text{margin} + (1 - \alpha) \cdot \text{prosody-score}.
 \end{equation}$$
 
@@ -2031,7 +2031,7 @@ The policy in the simultaneous text decoder is parameterized by a stepwise proba
 \end{equation}$$ where $\texttt{FFN}_s$ and $\texttt{FFN}_h$ are multi-layer feedforward networks serving as energy projections, $s_{i-1}$ is $i-1$-th decoder state and $h_j$ is $j$-th encoder states. $b$ is a learnable bias, initialized by a negative value, which makes it an easier optimization from the offline policy. $\tau$ is the temperature factor to encourage polarized output from the stepwise probability network.
 
 To train the stepwise probability network, we estimated the probability of the alignment of partial output $y^{\text{text}}_{\leq i-1}$ with partial input $x^{\text{speech}}_{\leq j}$, or the event where there happens to be $j$ source input when the partial output length is $i-1$. Denote this probability as $\alpha_{i,j}$. Given the stepwise probability from Equation 29, $\alpha_{i,j}$ can be represented as: $$\begin{equation}
-    
+
     \alpha_{i,j} = p_{i,j} \sum_{k=1}^j \alpha_{i-1, k} \prod_{l=k}^{j-1}(1 - p_{i,l}),
 \end{equation}$$ which is also known as *monotonic attention*.
 
@@ -2040,7 +2040,7 @@ The computation of Equation 30 is not trivial in training time. In prior work on
 \end{equation}$$ Notably, this estimation process is of closed-form, with the benefit of numerical stability and unbiasedness (as it does not require a denominator within the equation in \[129\]). A comprehensive derivation of this closed-form estimation is provided in Section K.1.2.
 
 Furthermore, during training, we adapted the infinite-lookback \[11, 101\] version of monotonic attention. Once the $\alpha$ is estimated, we then estimated the softmax weights $\beta$ in encoder-decoder attention as $$\begin{equation}
-    
+
    \beta_{ij} = \sum_{k=j}^{|x^{\text{speech}}|} \left( \frac{\alpha_{ik} e_{ij}}{\sum_{l=1}^k  e_{il}} \right)\!,
 \end{equation}$$ where $e_{ij}$ is the attention energy between $j$-th input and $i$-th output. Equation 32 can be also computed in parallel as $$\begin{equation}
      \beta_{i:} = e_{i:} \odot  \texttt{flip}_2 \left( \texttt{cumsum} \left( \texttt{flip}_2 \left(\alpha_{i:} \odot  \frac{1}{ \texttt{cumprod} \left( e_{i:} \right)} \right) \right) \right)\!.
@@ -3432,345 +3432,343 @@ We outline the contributions from different team members and organize them into 
 
 We want to extend our gratitude to those who made this work possible below. To our interns, student trainees, and postdoctoral researchers for the energy and productive discussions they brought to the team: Belen Alastruey, Heng-Jui Chang, HyoJung Han, Chao-Wei Huang, Hui Lu, Siqi Ouyang, Yifan Peng, Phillip Rust, Jiatong Shi, Neha Verma, Sung-Lin Yeh, Eduardo Sánchez, and Benjamin Muller. To Yael Yungster, for helping us achieve better interdisciplinary collaboration. To Neil Seejoor and William Ngan for their help in the demo. To Lauren Cohen, Ernest Hammond, Carolyn Krol, Mallika Malhotra, Jennifer Pak, Harrison Rudolph, Maeve Ryan, and Jonathan Torres for their guidance. To Emily Astbury, Lydia Baillergeau, Dana Beaty, Jeffrey Bennett, Jon Carvill, Anne Davidson, Aiman Farooq, Christopher Johnson, Ashley Gabriel, Gopika Jhala, Ana Paula Kirschner Mofarrej, Tamara Piksa, Alyssa Newcomb, Raghu Nayani, Steph Miles, Michelle Restrepo, Noha Rizk, and Adébissy Tharinger for helping our research reach new audiences. To Geeta Chauhan, Ankit Gunapal, Caleb Ho, Dinesh Kannappan, Apostolos Kokolis, Teng Li, Matthias Reso, Shubho Sengupta, Hamid Shojanazeri, and Xinyuan Zhang for helping us with computing infrastructure. To Alex Miller, Gargi Ghosh, Gabriel Synnaeve, and Shubo Sengupta for helping us secure enough compute in crunch times. To Emmanuel Dupoux and Eric Michael Smith for their valuable feedback on the paper. To Naji El Hachem for his contribution to fairseq2 and unity.cpp. To Yejin Lee for her model performance investigation and optimization support. To Nigel Ward, Jonathan Avila, Emilia Rivas, Divette Marco, Hung-yi Lee, Ho-Lam Chung, You-Cheng Jiang, Kai-Wei Chang, Tim Wang, Hsiu-Hsuan Wang, Chen-An Li, Tsu-Yuan Hsu, and Chun-Yi Kuan for their invaluable discussion in our research collaborations. To Vimal Manohar, Ehab AlBadawy, Antony D’Avirro, and Ben Bharier for their help on controllable TTS and data collaboration. To Matt Le, Apoorv Vyas, and Wei-Ning Hsu for their help with Voicebox. To Ndidi Elue, Danny Livshits, Sonia Kim, and Cristian Canton Ferrer for helping us with our red teaming efforts. To Bapi Akula, Russ Howes, Bernie Huang, Daniel Li and Vish Vogeti for supporting our data efforts. To Onur Celebi for his help on semantic data alignment. To Mohamed Ramadan for his help on streaming TTS research. To Chris Moghbel, Brian O’Horo, Manohar Paluri, Joelle Pineau, and Laurens van der Maaten for their continued support of the project.
 
-168
+## References
 
-urlstyle
+[1] Chinese ai governance rules, 2023. URL <http://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm>. Accessed on October 18, 2023.
 
-Chinese ai governance rules, 2023. URL <http://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm>. Accessed on October 18, 2023.
+[2] European ai act, 2023. URL <https://artificialintelligenceact.eu/>. Accessed on October 18, 2023.
 
-European ai act, 2023. URL <https://artificialintelligenceact.eu/>. Accessed on October 18, 2023.
+[3] Ensuring safe, secure, and trustworthy ai, 2023. URL <a href="https://www.whitehouse.gov/wp-content/uploads/2023/07/ Ensuring-Safe-Secure-and-Trustworthy-AI.pdf" class="uri">https://www.whitehouse.gov/wp-content/uploads/2023/07/ Ensuring-Safe-Secure-and-Trustworthy-AI.pdf</a>. Accessed on October 18, 2023.
 
-Ensuring safe, secure, and trustworthy ai, 2023. URL <a href="https://www.whitehouse.gov/wp-content/uploads/2023/07/ Ensuring-Safe-Secure-and-Trustworthy-AI.pdf" class="uri">https://www.whitehouse.gov/wp-content/uploads/2023/07/ Ensuring-Safe-Secure-and-Trustworthy-AI.pdf</a>. Accessed on October 18, 2023.
+[4] M. Agarwal, S. Agrawal, A. Anastasopoulos, L. Bentivogli, O. Bojar, C. Borg, M. Carpuat, R. Cattoni, M. Cettolo, M. Chen, W. Chen, K. Choukri, A. Chronopoulou, A. Currey, T. Declerck, Q. Dong, K. Duh, Y. Estève, M. Federico, S. Gahbiche, B. Haddow, B. Hsu, P. Mon Htut, H. Inaguma, D. Javorský, J. Judge, Y. Kano, T. Ko, R. Kumar, P. Li, X. Ma, P. Mathur, E. Matusov, P. McNamee, J. P. McCrae, K. Murray, M. Nadejde, S. Nakamura, M. Negri, H. Nguyen, J. Niehues, X. Niu, A. Kr. Ojha, J. E. Ortega, P. Pal, J. Pino, L. van der Plas, P. Polák, E. Rippeth, E. Salesky, J. Shi, M. Sperber, S. Stüker, K. Sudoh, Y. Tang, B. Thompson, K. Tran, M. Turchi, A. Waibel, M. Wang, S. Watanabe, and R. Zevallos. OF THE IWSLT 2023 EVALUATION CAMPAIGN. In E. Salesky, M. Federico, and M. Carpuat, editors, *Proceedings of the 20th International Conference on Spoken Language Translation (IWSLT 2023)*, pages 1–61, Toronto, Canada (in-person and online), July 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.iwslt-1.1>.
 
-M. Agarwal, S. Agrawal, A. Anastasopoulos, L. Bentivogli, O. Bojar, C. Borg, M. Carpuat, R. Cattoni, M. Cettolo, M. Chen, W. Chen, K. Choukri, A. Chronopoulou, A. Currey, T. Declerck, Q. Dong, K. Duh, Y. Estève, M. Federico, S. Gahbiche, B. Haddow, B. Hsu, P. Mon Htut, H. Inaguma, D. Javorský, J. Judge, Y. Kano, T. Ko, R. Kumar, P. Li, X. Ma, P. Mathur, E. Matusov, P. McNamee, J. P. McCrae, K. Murray, M. Nadejde, S. Nakamura, M. Negri, H. Nguyen, J. Niehues, X. Niu, A. Kr. Ojha, J. E. Ortega, P. Pal, J. Pino, L. van der Plas, P. Polák, E. Rippeth, E. Salesky, J. Shi, M. Sperber, S. Stüker, K. Sudoh, Y. Tang, B. Thompson, K. Tran, M. Turchi, A. Waibel, M. Wang, S. Watanabe, and R. Zevallos. OF THE IWSLT 2023 EVALUATION CAMPAIGN. In E. Salesky, M. Federico, and M. Carpuat, editors, *Proceedings of the 20th International Conference on Spoken Language Translation (IWSLT 2023)*, pages 1–61, Toronto, Canada (in-person and online), July 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.iwslt-1.1>.
+[5] P. Aguero, J. Adell, and A. Bonafonte. Prosody generation for speech-to-speech translation. In *2006 IEEE International Conference on Acoustics Speech and Signal Processing Proceedings*, volume 1, pages I–I. IEEE, 2006.
 
-P. Aguero, J. Adell, and A. Bonafonte. Prosody generation for speech-to-speech translation. In *2006 IEEE International Conference on Acoustics Speech and Signal Processing Proceedings*, volume 1, pages I–I. IEEE, 2006.
+[6] A. Anastasopoulos, O. Bojar, J. Bremerman, R. Cattoni, M. Elbayad, M. Federico, X. Ma, S. Nakamura, M. Negri, J. Niehues, J. Pino, E. Salesky, S. Stüker, K. Sudoh, M. Turchi, A. Waibel, C. Wang, and M. Wiesner. OF THE IWSLT 2021 EVALUATION CAMPAIGN. In M. Federico, A. Waibel, M. R. Costa-jussà, J. Niehues, S. Stuker, and E. Salesky, editors, *Proceedings of the 18th International Conference on Spoken Language Translation (IWSLT 2021)*, pages 1–29, Bangkok, Thailand (online), Aug. 2021. Association for Computational Linguistics. . URL <https://aclanthology.org/2021.iwslt-1.1>.
 
-A. Anastasopoulos, O. Bojar, J. Bremerman, R. Cattoni, M. Elbayad, M. Federico, X. Ma, S. Nakamura, M. Negri, J. Niehues, J. Pino, E. Salesky, S. Stüker, K. Sudoh, M. Turchi, A. Waibel, C. Wang, and M. Wiesner. OF THE IWSLT 2021 EVALUATION CAMPAIGN. In M. Federico, A. Waibel, M. R. Costa-jussà, J. Niehues, S. Stuker, and E. Salesky, editors, *Proceedings of the 18th International Conference on Spoken Language Translation (IWSLT 2021)*, pages 1–29, Bangkok, Thailand (online), Aug. 2021. Association for Computational Linguistics. . URL <https://aclanthology.org/2021.iwslt-1.1>.
+[7] A. Anastasopoulos, L. Barrault, L. Bentivogli, M. Zanon Boito, O. Bojar, R. Cattoni, A. Currey, G. Dinu, K. Duh, M. Elbayad, C. Emmanuel, Y. Estève, M. Federico, C. Federmann, S. Gahbiche, H. Gong, R. Grundkiewicz, B. Haddow, B. Hsu, D. Javorský, V. Kloudová, S. Lakew, X. Ma, P. Mathur, P. McNamee, K. Murray, M. Nǎdejde, S. Nakamura, M. Negri, J. Niehues, X. Niu, J. Ortega, J. Pino, E. Salesky, J. Shi, M. Sperber, S. Stüker, K. Sudoh, M. Turchi, Y. Virkar, A. Waibel, C. Wang, and S. Watanabe. Findings of the IWSLT 2022 evaluation campaign. In E. Salesky, M. Federico, and M. Costa-jussà, editors, *Proceedings of the 19th International Conference on Spoken Language Translation (IWSLT 2022)*, pages 98–157, Dublin, Ireland (in-person and online), May 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.iwslt-1.10>.
 
-A. Anastasopoulos, L. Barrault, L. Bentivogli, M. Zanon Boito, O. Bojar, R. Cattoni, A. Currey, G. Dinu, K. Duh, M. Elbayad, C. Emmanuel, Y. Estève, M. Federico, C. Federmann, S. Gahbiche, H. Gong, R. Grundkiewicz, B. Haddow, B. Hsu, D. Javorský, V. Kloudová, S. Lakew, X. Ma, P. Mathur, P. McNamee, K. Murray, M. Nǎdejde, S. Nakamura, M. Negri, J. Niehues, X. Niu, J. Ortega, J. Pino, E. Salesky, J. Shi, M. Sperber, S. Stüker, K. Sudoh, M. Turchi, Y. Virkar, A. Waibel, C. Wang, and S. Watanabe. Findings of the IWSLT 2022 evaluation campaign. In E. Salesky, M. Federico, and M. Costa-jussà, editors, *Proceedings of the 19th International Conference on Spoken Language Translation (IWSLT 2022)*, pages 98–157, Dublin, Ireland (in-person and online), May 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.iwslt-1.10>.
+[8] P. Andrews, G. Wenzek, K. Heffernan, O. Çelebi, A. Sun, A. Kamran, Y. Guo, A. Mourachko, H. Schwenk, and A. Fan. stopes - modular machine translation pipelines. In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing: System Demonstrations*, pages 258–265, Abu Dhabi, UAE, Dec. 2022. Association for Computational Linguistics. URL <https://aclanthology.org/2022.emnlp-demos.26>.
 
-P. Andrews, G. Wenzek, K. Heffernan, O. Çelebi, A. Sun, A. Kamran, Y. Guo, A. Mourachko, H. Schwenk, and A. Fan. stopes - modular machine translation pipelines. In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing: System Demonstrations*, pages 258–265, Abu Dhabi, UAE, Dec. 2022. Association for Computational Linguistics. URL <https://aclanthology.org/2022.emnlp-demos.26>.
+[9] E. Ansari, A. Axelrod, N. Bach, O. Bojar, R. Cattoni, F. Dalvi, N. Durrani, M. Federico, C. Federmann, J. Gu, F. Huang, K. Knight, X. Ma, A. Nagesh, M. Negri, J. Niehues, J. Pino, E. Salesky, X. Shi, S. Stüker, M. Turchi, A. Waibel, and C. Wang. OF THE IWSLT 2020 EVALUATION CAMPAIGN. In M. Federico, A. Waibel, K. Knight, S. Nakamura, H. Ney, J. Niehues, S. Stüker, D. Wu, J. Mariani, and F. Yvon, editors, *Proceedings of the 17th International Conference on Spoken Language Translation*, pages 1–34, Online, July 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.iwslt-1.1>.
 
-E. Ansari, A. Axelrod, N. Bach, O. Bojar, R. Cattoni, F. Dalvi, N. Durrani, M. Federico, C. Federmann, J. Gu, F. Huang, K. Knight, X. Ma, A. Nagesh, M. Negri, J. Niehues, J. Pino, E. Salesky, X. Shi, S. Stüker, M. Turchi, A. Waibel, and C. Wang. OF THE IWSLT 2020 EVALUATION CAMPAIGN. In M. Federico, A. Waibel, K. Knight, S. Nakamura, H. Ney, J. Niehues, S. Stüker, D. Wu, J. Mariani, and F. Yvon, editors, *Proceedings of the 17th International Conference on Spoken Language Translation*, pages 1–34, Online, July 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.iwslt-1.1>.
+[10] G. K. Anumanchipalli, L. C. Oliveira, and A. W. Black. Intent transfer in speech-to-speech machine translation. In *2012 IEEE Spoken Language Technology Workshop (SLT)*, pages 153–158. IEEE, 2012.
 
-G. K. Anumanchipalli, L. C. Oliveira, and A. W. Black. Intent transfer in speech-to-speech machine translation. In *2012 IEEE Spoken Language Technology Workshop (SLT)*, pages 153–158. IEEE, 2012.
+[11] N. Arivazhagan, C. Cherry, W. Macherey, C.-C. Chiu, S. Yavuz, R. Pang, W. Li, and C. Raffel. Monotonic Infinite Lookback Attention for Simultaneous Machine Translation. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 1313–1323, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/P19-1126>.
 
-N. Arivazhagan, C. Cherry, W. Macherey, C.-C. Chiu, S. Yavuz, R. Pang, W. Li, and C. Raffel. Monotonic Infinite Lookback Attention for Simultaneous Machine Translation. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 1313–1323, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/P19-1126>.
+[12] M. Artetxe and H. Schwenk. Margin-based parallel corpus mining with multilingual sentence embeddings. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 3197–3203, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/P19-1309>.
 
-M. Artetxe and H. Schwenk. Margin-based parallel corpus mining with multilingual sentence embeddings. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 3197–3203, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/P19-1309>.
+[13] J. E. Avila and N. G. Ward. Towards cross-language prosody transfer for dialog, 2023.
 
-J. E. Avila and N. G. Ward. Towards cross-language prosody transfer for dialog, 2023.
+[14] L. J. Ba, J. R. Kiros, and G. E. Hinton. Layer normalization. *CoRR*, abs/1607.06450, 2016.
 
-L. J. Ba, J. R. Kiros, and G. E. Hinton. Layer normalization. *CoRR*, abs/1607.06450, 2016.
+[15] A. Babu, C. Wang, A. Tjandra, K. Lakhotia, Q. Xu, N. Goyal, K. Singh, P. von Platen, Y. Saraf, J. Pino, A. Baevski, A. Conneau, and M. Auli. . In *Proc. Interspeech 2022*, pages 2278–2282, 2022. .
 
-A. Babu, C. Wang, A. Tjandra, K. Lakhotia, Q. Xu, N. Goyal, K. Singh, P. von Platen, Y. Saraf, J. Pino, A. Baevski, A. Conneau, and M. Auli. . In *Proc. Interspeech 2022*, pages 2278–2282, 2022. .
+[16] A. Baevski, Y. Zhou, A. Mohamed, and M. Auli. wav2vec 2.0: A framework for self-supervised learning of speech representations. In H. Larochelle, M. Ranzato, R. Hadsell, M. Balcan, and H. Lin, editors, *Advances in Neural Information Processing Systems*, volume 33, pages 12449–12460. Curran Associates, Inc., 2020. URL <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/ 92d1e1eb1cd6f9fba3227870bb6d7f07-Paper.pdf" class="uri">https://proceedings.neurips.cc/paper_files/paper/2020/file/ 92d1e1eb1cd6f9fba3227870bb6d7f07-Paper.pdf</a>.
 
-A. Baevski, Y. Zhou, A. Mohamed, and M. Auli. wav2vec 2.0: A framework for self-supervised learning of speech representations. In H. Larochelle, M. Ranzato, R. Hadsell, M. Balcan, and H. Lin, editors, *Advances in Neural Information Processing Systems*, volume 33, pages 12449–12460. Curran Associates, Inc., 2020. URL <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/ 92d1e1eb1cd6f9fba3227870bb6d7f07-Paper.pdf" class="uri">https://proceedings.neurips.cc/paper_files/paper/2020/file/ 92d1e1eb1cd6f9fba3227870bb6d7f07-Paper.pdf</a>.
+[17] L. Bentivogli, M. Cettolo, M. Gaido, A. Karakanta, A. Martinelli, M. Negri, and M. Turchi. Cascade versus direct speech translation: Do the differences still make a difference? *arXiv preprint arXiv:2106.01045*, 2021.
 
-L. Bentivogli, M. Cettolo, M. Gaido, A. Karakanta, A. Martinelli, M. Negri, and M. Turchi. Cascade versus direct speech translation: Do the differences still make a difference? *arXiv preprint arXiv:2106.01045*, 2021.
+[18] C. M. Bishop. Mixture density networks. .
 
-C. M. Bishop. Mixture density networks. .
+[19] Z. Borsos, R. Marinier, D. Vincent, E. Kharitonov, O. Pietquin, M. Sharifi, D. Roblek, O. Teboul, D. Grangier, M. Tagliasacchi, and N. Zeghidour. Audiolm: A language modeling approach to audio generation. *IEEE ACM Trans. Audio Speech Lang. Process.*, 31: 2523–2533, 2023. URL <https://doi.org/10.1109/TASLP.2023.3288409>.
 
-Z. Borsos, R. Marinier, D. Vincent, E. Kharitonov, O. Pietquin, M. Sharifi, D. Roblek, O. Teboul, D. Grangier, M. Tagliasacchi, and N. Zeghidour. Audiolm: A language modeling approach to audio generation. *IEEE ACM Trans. Audio Speech Lang. Process.*, 31: 2523–2533, 2023. URL <https://doi.org/10.1109/TASLP.2023.3288409>.
+[20] E. Casanova, J. Weber, C. D. Shulby, A. C. Junior, E. Gölge, and M. A. Ponti. Yourtts: Towards zero-shot multi-speaker tts and zero-shot voice conversion for everyone. In *International Conference on Machine Learning*, pages 2709–2720. PMLR, 2022.
 
-E. Casanova, J. Weber, C. D. Shulby, A. C. Junior, E. Gölge, and M. A. Ponti. Yourtts: Towards zero-shot multi-speaker tts and zero-shot voice conversion for everyone. In *International Conference on Machine Learning*, pages 2709–2720. PMLR, 2022.
+[21] G. Chen, Y. Wu, S. Liu, T. Liu, X. Du, and F. Wei. Wavmark: Watermarking for audio generation. *arXiv preprint arXiv:2308.12770*, 2023.
 
-G. Chen, Y. Wu, S. Liu, T. Liu, X. Du, and F. Wei. Wavmark: Watermarking for audio generation. *arXiv preprint arXiv:2308.12770*, 2023.
+[22] M. Chen, P.-A. Duquenne, P. Andrews, J. Kao, A. Mourachko, H. Schwenk, and M. R. Costa-jussà. : A text-free speech-to-speech translation evaluation metric. In *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 9064–9079, Toronto, Canada, July 2023. Association for Computational Linguistics. URL <https://aclanthology.org/2023.acl-long.504>.
 
-M. Chen, P.-A. Duquenne, P. Andrews, J. Kao, A. Mourachko, H. Schwenk, and M. R. Costa-jussà. : A text-free speech-to-speech translation evaluation metric. In *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 9064–9079, Toronto, Canada, July 2023. Association for Computational Linguistics. URL <https://aclanthology.org/2023.acl-long.504>.
+[23] P.-J. Chen, K. Tran, Y. Yang, J. Du, J. Kao, Y.-A. Chung, P. Tomasello, P.-A. Duquenne, H. Schwenk, H. Gong, H. Inaguma, S. Popuri, C. Wang, J. Pino, W.-N. Hsu, and A. Lee. Speech-to-speech translation for a real-world unwritten language. In *Findings of the Association for Computational Linguistics: ACL 2023*, pages 4969–4983, Toronto, Canada, July 2023. Association for Computational Linguistics. URL <https://aclanthology.org/2023.findings-acl.307>.
 
-P.-J. Chen, K. Tran, Y. Yang, J. Du, J. Kao, Y.-A. Chung, P. Tomasello, P.-A. Duquenne, H. Schwenk, H. Gong, H. Inaguma, S. Popuri, C. Wang, J. Pino, W.-N. Hsu, and A. Lee. Speech-to-speech translation for a real-world unwritten language. In *Findings of the Association for Computational Linguistics: ACL 2023*, pages 4969–4983, Toronto, Canada, July 2023. Association for Computational Linguistics. URL <https://aclanthology.org/2023.findings-acl.307>.
+[24] S. Chen, C. Wang, Z. Chen, Y. Wu, S. Liu, Z. Chen, J. Li, N. Kanda, T. Yoshioka, X. Xiao, J. Wu, L. Zhou, S. Ren, Y. Qian, Y. Qian, J. Wu, M. Zeng, X. Yu, and F. Wei. Wavlm: Large-scale self-supervised pre-training for full stack speech processing. *IEEE J. Sel. Top. Signal Process.*, 16 (6): 1505–1518, 2022.
 
-S. Chen, C. Wang, Z. Chen, Y. Wu, S. Liu, Z. Chen, J. Li, N. Kanda, T. Yoshioka, X. Xiao, J. Wu, L. Zhou, S. Ren, Y. Qian, Y. Qian, J. Wu, M. Zeng, X. Yu, and F. Wei. Wavlm: Large-scale self-supervised pre-training for full stack speech processing. *IEEE J. Sel. Top. Signal Process.*, 16 (6): 1505–1518, 2022.
+[25] C.-C. Chiu\* and C. Raffel\*. Monotonic chunkwise attention. In *International Conference on Learning Representations*, 2018. URL <https://openreview.net/forum?id=Hko85plCW>.
 
-C.-C. Chiu\* and C. Raffel\*. Monotonic chunkwise attention. In *International Conference on Learning Representations*, 2018. URL <https://openreview.net/forum?id=Hko85plCW>.
+[26] C.-C. Chiu, J. Qin, Y. Zhang, J. Yu, and Y. Wu. Self-supervised learning with random-projection quantizer for speech recognition. In *International Conference on Machine Learning*, pages 3915–3924. PMLR, 2022.
 
-C.-C. Chiu, J. Qin, Y. Zhang, J. Yu, and Y. Wu. Self-supervised learning with random-projection quantizer for speech recognition. In *International Conference on Machine Learning*, pages 3915–3924. PMLR, 2022.
+[27] K. Cho and M. Esipova. Can neural machine translation do simultaneous translation? *arXiv preprint arXiv:1606.02012*, 2016.
 
-K. Cho and M. Esipova. Can neural machine translation do simultaneous translation? *arXiv preprint arXiv:1606.02012*, 2016.
+[28] cjadams, J. Sorensen, J. Elliott, L. Dixon, M. McDonald, nithum, and W. Cukierski. Toxic comment classification challenge, 2017. URL <https://kaggle.com/competitions/jigsaw-toxic-comment-classification-challenge>.
 
-cjadams, J. Sorensen, J. Elliott, L. Dixon, M. McDonald, nithum, and W. Cukierski. Toxic comment classification challenge, 2017. URL <https://kaggle.com/competitions/jigsaw-toxic-comment-classification-challenge>.
+[29] D. Cokely. The effects of lag time on interpreter errors. *Sign Language Studies*, pages 341–375, 1986.
 
-D. Cokely. The effects of lag time on interpreter errors. *Sign Language Studies*, pages 341–375, 1986.
+[30] A. Conneau, A. Baevski, R. Collobert, A. Mohamed, and M. Auli. Unsupervised cross-lingual representation learning for speech recognition. *arXiv preprint arXiv:2006.13979*, 2020.
 
-A. Conneau, A. Baevski, R. Collobert, A. Mohamed, and M. Auli. Unsupervised cross-lingual representation learning for speech recognition. *arXiv preprint arXiv:2006.13979*, 2020.
+[31] A. Conneau, M. Ma, S. Khanuja, Y. Zhang, V. Axelrod, S. Dalmia, J. Riesa, C. Rivera, and A. Bapna. Fleurs: Few-shot learning evaluation of universal representations of speech. *arXiv preprint arXiv:2205.12446*, 2022. URL <https://arxiv.org/abs/2205.12446>.
 
-A. Conneau, M. Ma, S. Khanuja, Y. Zhang, V. Axelrod, S. Dalmia, J. Riesa, C. Rivera, and A. Bapna. Fleurs: Few-shot learning evaluation of universal representations of speech. *arXiv preprint arXiv:2205.12446*, 2022. URL <https://arxiv.org/abs/2205.12446>.
+[32] M. R. Costa-jussà, P. Andrews, E. Smith, P. Hansanti, C. Ropers, E. Kalbassi, C. Gao, D. Licht, and C. Wood. Multilingual holistic bias: Extending descriptors and patterns to unveil demographic biases in languages at scale. In *EMNLP*, 2023.
 
-M. R. Costa-jussà, P. Andrews, E. Smith, P. Hansanti, C. Ropers, E. Kalbassi, C. Gao, D. Licht, and C. Wood. Multilingual holistic bias: Extending descriptors and patterns to unveil demographic biases in languages at scale. In *EMNLP*, 2023.
+[33] M. Costa-jussà. An analysis of gender bias studies in natural language processing. *Nature Machine Intelligence*, pages 495––496, 2019. .
 
-M. Costa-jussà. An analysis of gender bias studies in natural language processing. *Nature Machine Intelligence*, pages 495––496, 2019. .
+[34] M. R. Costa-jussà, C. Escolano, C. Basta, J. Ferrando, R. Batlle, and K. Kharitonova. Interpreting gender bias in neural machine translation: Multilingual architecture matters. *Proceedings of the AAAI Conference on Artificial Intelligence*, 36 (11): 11855–11863, Jun. 2022. . URL <https://ojs.aaai.org/index.php/AAAI/article/view/21442>.
 
-M. R. Costa-jussà, C. Escolano, C. Basta, J. Ferrando, R. Batlle, and K. Kharitonova. Interpreting gender bias in neural machine translation: Multilingual architecture matters. *Proceedings of the AAAI Conference on Artificial Intelligence*, 36 (11): 11855–11863, Jun. 2022. . URL <https://ojs.aaai.org/index.php/AAAI/article/view/21442>.
+[35] M. R. Costa-jussà, D. Dale, M. Elbayad, and B. Yu. Added toxicity mitigation at inference time for massively multilingual and multimodal translation. *CoRR*, abs/2311.06532, 2023. URL <https://arxiv.org/abs/2311.06532>.
 
-M. R. Costa-jussà, D. Dale, M. Elbayad, and B. Yu. Added toxicity mitigation at inference time for massively multilingual and multimodal translation. *CoRR*, abs/2311.06532, 2023. URL <https://arxiv.org/abs/2311.06532>.
+[36] M. R. Costa-jussà, E. Smith, C. Ropers, D. Licht, J. Maillard, J. Ferrando, and C. Escolano. Toxicity in multilingual machine translation at scale. In *EMNLP*, 2023.
 
-M. R. Costa-jussà, E. Smith, C. Ropers, D. Licht, J. Maillard, J. Ferrando, and C. Escolano. Toxicity in multilingual machine translation at scale. In *EMNLP*, 2023.
+[37] J. Costello. Aac intervention in the intensive care unit: The children’s hospital boston model. *Augmentative and alternative communication*, 16 (3): 137–153, 2000.
 
-J. Costello. Aac intervention in the intensive care unit: The children’s hospital boston model. *Augmentative and alternative communication*, 16 (3): 137–153, 2000.
+[38] F. Cummins, F. Gers, and J. Schmidhuber. Comparing prosody across many languages. Technical report, I.D.S.I.A, 1999.
 
-F. Cummins, F. Gers, and J. Schmidhuber. Comparing prosody across many languages. Technical report, I.D.S.I.A, 1999.
+[39] D. Dale, E. Voita, L. Barrault, and M. R. Costa-jussà. Detecting and mitigating hallucinations in machine translation: Model internal workings alone do well, sentence similarity Even better. In *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 36–50, Toronto, Canada, July 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.acl-long.3>.
 
-D. Dale, E. Voita, L. Barrault, and M. R. Costa-jussà. Detecting and mitigating hallucinations in machine translation: Model internal workings alone do well, sentence similarity Even better. In *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 36–50, Toronto, Canada, July 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.acl-long.3>.
+[40] F. Dalvi, N. Durrani, H. Sajjad, and S. Vogel. Incremental Decoding and Training Methods for Simultaneous Translation in Neural Machine Translation. In *Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 2 (Short Papers)*, pages 493–499, New Orleans, Louisiana, June 2018. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/N18-2079>.
 
-F. Dalvi, N. Durrani, H. Sajjad, and S. Vogel. Incremental Decoding and Training Methods for Simultaneous Translation in Neural Machine Translation. In *Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 2 (Short Papers)*, pages 493–499, New Orleans, Louisiana, June 2018. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/N18-2079>.
+[41] A. Défossez, J. Copet, G. Synnaeve, and Y. Adi. High fidelity neural audio compression. *ArXiv*, abs/2210.13438, 2022. URL <https://api.semanticscholar.org/CorpusID:253097788>.
 
-A. Défossez, J. Copet, G. Synnaeve, and Y. Adi. High fidelity neural audio compression. *ArXiv*, abs/2210.13438, 2022. URL <https://api.semanticscholar.org/CorpusID:253097788>.
+[42] L. Delander, M. Hammarstedt, J. MÅnsson, and E. Nyberg. Integration of immigrants: The role of language proficiency and experience. *Evaluation review*, 29 (1): 24–41, 2005. . URL <https://doi.org/10.1177/0193841X04270230>.
 
-L. Delander, M. Hammarstedt, J. MÅnsson, and E. Nyberg. Integration of immigrants: The role of language proficiency and experience. *Evaluation review*, 29 (1): 24–41, 2005. . URL <https://doi.org/10.1177/0193841X04270230>.
+[43] B. Desplanques, J. Thienpondt, and K. Demuynck. emphasized channel attention, propagation and aggregation in TDNN based speaker verification. In H. Meng, B. Xu, and T. F. Zheng, editors, *Interspeech 2020, 21st Annual Conference of the International Speech Communication Association, Virtual Event, Shanghai, China, 25-29 October 2020*, pages 3830–3834. ISCA, 2020. . URL <https://doi.org/10.21437/Interspeech.2020-2650>.
 
-B. Desplanques, J. Thienpondt, and K. Demuynck. emphasized channel attention, propagation and aggregation in TDNN based speaker verification. In H. Meng, B. Xu, and T. F. Zheng, editors, *Interspeech 2020, 21st Annual Conference of the International Speech Communication Association, Virtual Event, Shanghai, China, 25-29 October 2020*, pages 3830–3834. ISCA, 2020. . URL <https://doi.org/10.21437/Interspeech.2020-2650>.
+[44] H. Ding and L. Hargraves. Stress-associated poor health among adult immigrants with a language barrier in the united states. *Journal of immigrant and minority health*, 11: 446–452, 2009.
 
-H. Ding and L. Hargraves. Stress-associated poor health among adult immigrants with a language barrier in the united states. *Journal of immigrant and minority health*, 11: 446–452, 2009.
+[45] Q. T. Do, S. Sakti, and S. Nakamura. Toward expressive speech translation: A unified sequence-to-sequence lstms approach for translating words and emphasis. In *INTERSPEECH*, pages 2640–2644, 2017.
 
-Q. T. Do, S. Sakti, and S. Nakamura. Toward expressive speech translation: A unified sequence-to-sequence lstms approach for translating words and emphasis. In *INTERSPEECH*, pages 2640–2644, 2017.
+[46] Q. Dong, Z. Huang, Q. Tian, C. Xu, T. Ko, Y. Zhao, S. Feng, T. Li, K. Wang, X. Cheng, F. Yue, Y. Bai, X. Chen, L. Lu, Z. Ma, Y. Wang, M. Wang, and Y. Wang. Polyvoice: Language models for speech to speech translation. *CoRR*, abs/2306.02982, 2023. URL <https://doi.org/10.48550/arXiv.2306.02982>.
 
-Q. Dong, Z. Huang, Q. Tian, C. Xu, T. Ko, Y. Zhao, S. Feng, T. Li, K. Wang, X. Cheng, F. Yue, Y. Bai, X. Chen, L. Lu, Z. Ma, Y. Wang, M. Wang, and Y. Wang. Polyvoice: Language models for speech to speech translation. *CoRR*, abs/2306.02982, 2023. URL <https://doi.org/10.48550/arXiv.2306.02982>.
+[47] Z.-Y. Dou and G. Neubig. Word alignment by fine-tuning embeddings on parallel corpora. In *Conference of the European Chapter of the Association for Computational Linguistics (EACL)*, 2021.
 
-Z.-Y. Dou and G. Neubig. Word alignment by fine-tuning embeddings on parallel corpora. In *Conference of the European Chapter of the Association for Computational Linguistics (EACL)*, 2021.
+[48] Z. Du, B. Sisman, K. Zhou, and H. Li. Expressive voice conversion: A joint framework for speaker identity and emotional style transfer. In *2021 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)*, pages 594–601. IEEE, 2021.
 
-Z. Du, B. Sisman, K. Zhou, and H. Li. Expressive voice conversion: A joint framework for speaker identity and emotional style transfer. In *2021 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)*, pages 594–601. IEEE, 2021.
+[49] P.-A. Duquenne, H. Gong, and H. Schwenk. Multimodal and multilingual embeddings for large-scale speech mining. In M. Ranzato, A. Beygelzimer, Y. Dauphin, P. Liang, and J. W. Vaughan, editors, *Advances in Neural Information Processing Systems*, volume 34, pages 15748–15761. Curran Associates, Inc., 2021. URL <a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/ 8466f9ace6a9acbe71f75762ffc890f1-Paper.pdf" class="uri">https://proceedings.neurips.cc/paper_files/paper/2021/file/ 8466f9ace6a9acbe71f75762ffc890f1-Paper.pdf</a>.
 
-P.-A. Duquenne, H. Gong, and H. Schwenk. Multimodal and multilingual embeddings for large-scale speech mining. In M. Ranzato, A. Beygelzimer, Y. Dauphin, P. Liang, and J. W. Vaughan, editors, *Advances in Neural Information Processing Systems*, volume 34, pages 15748–15761. Curran Associates, Inc., 2021. URL <a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/ 8466f9ace6a9acbe71f75762ffc890f1-Paper.pdf" class="uri">https://proceedings.neurips.cc/paper_files/paper/2021/file/ 8466f9ace6a9acbe71f75762ffc890f1-Paper.pdf</a>.
+[50] P.-A. Duquenne, K. Heffernan, A. Mourachko, B. Sagot, and H. Schwenk. Expressivity-aware SONAR: speech decoder, 2023.
 
-P.-A. Duquenne, K. Heffernan, A. Mourachko, B. Sagot, and H. Schwenk. Expressivity-aware SONAR: speech decoder, 2023.
+[51] P.-A. Duquenne, H. Schwenk, and B. Sagot. sentence-level multimodal and language-agnostic representations, 2023. URL <https://arxiv.org/abs/2308.11466>.
 
-P.-A. Duquenne, H. Schwenk, and B. Sagot. sentence-level multimodal and language-agnostic representations, 2023. URL <https://arxiv.org/abs/2308.11466>.
+[52] J. Escudé Font and M. R. Costa-jussà. Equalizing gender bias in neural machine translation with word embeddings techniques. In M. R. Costa-jussà, C. Hardmeier, W. Radford, and K. Webster, editors, *Proceedings of the First Workshop on Gender Bias in Natural Language Processing*, pages 147–154, Florence, Italy, Aug. 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/W19-3821>.
 
-J. Escudé Font and M. R. Costa-jussà. Equalizing gender bias in neural machine translation with word embeddings techniques. In M. R. Costa-jussà, C. Hardmeier, W. Radford, and K. Webster, editors, *Proceedings of the First Workshop on Gender Bias in Natural Language Processing*, pages 147–154, Florence, Italy, Aug. 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/W19-3821>.
+[53] F. Eyben, M. Wöllmer, and S. Schuller, Björn. "opensmile - the munich versatile and fast open-source audio feature extractor". In *Proceedings of the 2010 ACM Multimedia (MM), ACM, Florence, Italy*, pages 1459–1462, 2010.
 
-F. Eyben, M. Wöllmer, and S. Schuller, Björn. "opensmile - the munich versatile and fast open-source audio feature extractor". In *Proceedings of the 2010 ACM Multimedia (MM), ACM, Florence, Italy*, pages 1459–1462, 2010.
+[54] P. Fernandez, G. Couairon, H. Jégou, M. Douze, and T. Furon. The stable signature: Rooting watermarks in latent diffusion models. *ICCV*, 2023.
 
-P. Fernandez, G. Couairon, H. Jégou, M. Douze, and T. Furon. The stable signature: Rooting watermarks in latent diffusion models. *ICCV*, 2023.
+[55] S. Gehman, S. Gururangan, M. Sap, Y. Choi, and N. A. Smith. ealToxicityPrompts: Evaluating neural toxic degeneration in language models. In T. Cohn, Y. He, and Y. Liu, editors, *Findings of the Association for Computational Linguistics: EMNLP 2020*, pages 3356–3369, Online, Nov. 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.findings-emnlp.301>.
 
-S. Gehman, S. Gururangan, M. Sap, Y. Choi, and N. A. Smith. ealToxicityPrompts: Evaluating neural toxic degeneration in language models. In T. Cohn, Y. He, and Y. Liu, editors, *Findings of the Association for Computational Linguistics: EMNLP 2020*, pages 3356–3369, Online, Nov. 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.findings-emnlp.301>.
+[56] S. Ghosh, S. Lepcha, S. Sakshi, R. R. Shah, and S. Umesh. Detoxy: A large-scale multimodal dataset for toxicity classification in spoken utterances. In *Interspeech*, 2021. URL <https://api.semanticscholar.org/CorpusID:247940269>.
 
-S. Ghosh, S. Lepcha, S. Sakshi, R. R. Shah, and S. Umesh. Detoxy: A large-scale multimodal dataset for toxicity classification in spoken utterances. In *Interspeech*, 2021. URL <https://api.semanticscholar.org/CorpusID:247940269>.
+[57] H. Gong, N. Dong, S. Popuri, V. Goswami, A. Lee, and J. Pino. Multilingual speech-to-speech translation into multiple target languages. *arXiv preprint arXiv:2307.08655*, 2023.
 
-H. Gong, N. Dong, S. Popuri, V. Goswami, A. Lee, and J. Pino. Multilingual speech-to-speech translation into multiple target languages. *arXiv preprint arXiv:2307.08655*, 2023.
+[58] S. Gong, M. Li, J. Feng, Z. Wu, and L. Kong. : Sequence to sequence text generation with diffusion models. In *International Conference on Learning Representations, ICLR*, 2023.
 
-S. Gong, M. Li, J. Feng, Z. Wu, and L. Kong. : Sequence to sequence text generation with diffusion models. In *International Conference on Learning Representations, ICLR*, 2023.
+[59] J. Gu, J. Bradbury, C. Xiong, V. O. Li, and R. Socher. Non-autoregressive neural machine translation. *arXiv preprint arXiv:1711.02281*, 2017.
 
-J. Gu, J. Bradbury, C. Xiong, V. O. Li, and R. Socher. Non-autoregressive neural machine translation. *arXiv preprint arXiv:1711.02281*, 2017.
+[60] J. Gu, G. Neubig, K. Cho, and V. O. Li. Learning to Translate in Real-time with Neural Machine Translation. In *Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 1, Long Papers*, pages 1053–1062, Valencia, Spain, Apr. 2017. Association for Computational Linguistics. URL <https://www.aclweb.org/anthology/E17-1099>.
 
-J. Gu, G. Neubig, K. Cho, and V. O. Li. Learning to Translate in Real-time with Neural Machine Translation. In *Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 1, Long Papers*, pages 1053–1062, Valencia, Spain, Apr. 2017. Association for Computational Linguistics. URL <https://www.aclweb.org/anthology/E17-1099>.
+[61] A. Gulati, J. Qin, C.-C. Chiu, N. Parmar, Y. Zhang, J. Yu, W. Han, S. Wang, Z. Zhang, Y. Wu, and R. Pang. . In *Proc. Interspeech 2020*, pages 5036–5040, 2020. .
 
-A. Gulati, J. Qin, C.-C. Chiu, N. Parmar, Y. Zhang, J. Yu, W. Han, S. Wang, Z. Zhang, Y. Wu, and R. Pang. . In *Proc. Interspeech 2020*, pages 5036–5040, 2020. .
+[62] H. Hammarström, R. Forkel, M. Haspelmath, and S. Bank. Glottolog database 4.6, 2022.
 
-H. Hammarström, R. Forkel, M. Haspelmath, and S. Bank. Glottolog database 4.6, 2022.
+[63] L. Hanu and Unitary team. Detoxify. Github. https://github.com/unitaryai/detoxify, 2020.
 
-L. Hanu and Unitary team. Detoxify. Github. https://github.com/unitaryai/detoxify, 2020.
+[64] S. Hochreiter and J. Schmidhuber. Long short-term memory. *Neural computation*, 9 (8): 1735–1780, 1997.
 
-S. Hochreiter and J. Schmidhuber. Long short-term memory. *Neural computation*, 9 (8): 1735–1780, 1997.
+[65] W.-N. Hsu, B. Bolte, Y.-H. H. Tsai, K. Lakhotia, R. Salakhutdinov, and A. Mohamed. Hubert: Self-supervised speech representation learning by masked prediction of hidden units. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 29: 3451–3460, 2021.
 
-W.-N. Hsu, B. Bolte, Y.-H. H. Tsai, K. Lakhotia, R. Salakhutdinov, and A. Mohamed. Hubert: Self-supervised speech representation learning by masked prediction of hidden units. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 29: 3451–3460, 2021.
+[66] W.-C. Huang, B. Peloquin, J. Kao, C. Wang, H. Gong, E. Salesky, Y. Adi, A. Lee, and P.-J. Chen. A holistic cascade system, benchmark, and human evaluation protocol for expressive speech-to-speech translation. In *ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 1–5. IEEE, 2023.
 
-W.-C. Huang, B. Peloquin, J. Kao, C. Wang, H. Gong, E. Salesky, Y. Adi, A. Lee, and P.-J. Chen. A holistic cascade system, benchmark, and human evaluation protocol for expressive speech-to-speech translation. In *ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 1–5. IEEE, 2023.
+[67] J. Hutchins. Multiple uses of machine translation and computerised translation tools. *Machine Translation*, pages 13–20, 2009.
 
-J. Hutchins. Multiple uses of machine translation and computerised translation tools. *Machine Translation*, pages 13–20, 2009.
+[68] S. Ioffe and C. Szegedy. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In *Proceedings of the 32nd International Conference on Machine Learning*, volume 37, pages 448–456. PMLR, 2015.
 
-S. Ioffe and C. Szegedy. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In *Proceedings of the 32nd International Conference on Machine Learning*, volume 37, pages 448–456. PMLR, 2015.
+[69] ITU-T Recommendation P.808. , 2018.
 
-ITU-T Recommendation P.808. , 2018.
+[70] Y. Jadoul, B. Thompson, and B. de Boer. Introducing Parselmouth: A Python interface to Praat. *Journal of Phonetics*, 71: 1–15, 2018. .
 
-Y. Jadoul, B. Thompson, and B. de Boer. Introducing Parselmouth: A Python interface to Praat. *Journal of Phonetics*, 71: 1–15, 2018. .
+[71] Y. Jia, M. Johnson, W. Macherey, R. J. Weiss, Y. Cao, C.-C. Chiu, N. Ari, S. Laurenzo, and Y. Wu. Leveraging weakly supervised data to improve end-to-end speech-to-text translation. In *ICASSP 2019-2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 7180–7184. IEEE, 2019.
 
-Y. Jia, M. Johnson, W. Macherey, R. J. Weiss, Y. Cao, C.-C. Chiu, N. Ari, S. Laurenzo, and Y. Wu. Leveraging weakly supervised data to improve end-to-end speech-to-text translation. In *ICASSP 2019-2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 7180–7184. IEEE, 2019.
+[72] Y. Jia, M. T. Ramanovich, T. Remez, and R. Pomerantz. Translatotron 2: High-quality direct speech-to-speech translation with voice preservation. In K. Chaudhuri, S. Jegelka, L. Song, C. Szepesvari, G. Niu, and S. Sabato, editors, *Proceedings of the 39th International Conference on Machine Learning*, volume 162 of *Proceedings of Machine Learning Research*, pages 10120–10134. PMLR, 17–23 Jul 2022. URL <https://proceedings.mlr.press/v162/jia22b.html>.
 
-Y. Jia, M. T. Ramanovich, T. Remez, and R. Pomerantz. Translatotron 2: High-quality direct speech-to-speech translation with voice preservation. In K. Chaudhuri, S. Jegelka, L. Song, C. Szepesvari, G. Niu, and S. Sabato, editors, *Proceedings of the 39th International Conference on Machine Learning*, volume 162 of *Proceedings of Machine Learning Research*, pages 10120–10134. PMLR, 17–23 Jul 2022. URL <https://proceedings.mlr.press/v162/jia22b.html>.
+[73] Y. Jia, M. Tadmor Ramanovich, Q. Wang, and H. Zen. corpus and massively multilingual speech-to-speech translation. In *Proceedings of the Thirteenth Language Resources and Evaluation Conference*, pages 6691–6703, Marseille, France, June 2022. European Language Resources Association. URL <https://aclanthology.org/2022.lrec-1.720>.
 
-Y. Jia, M. Tadmor Ramanovich, Q. Wang, and H. Zen. corpus and massively multilingual speech-to-speech translation. In *Proceedings of the Thirteenth Language Resources and Evaluation Conference*, pages 6691–6703, Marseille, France, June 2022. European Language Resources Association. URL <https://aclanthology.org/2022.lrec-1.720>.
+[74] J. Johnson, M. Douze, and H. Jégou. Billion-scale similarity search with GPUs. *IEEE Transactions on Big Data*, 7 (3): 535–547, 2019.
 
-J. Johnson, M. Douze, and H. Jégou. Billion-scale similarity search with GPUs. *IEEE Transactions on Big Data*, 7 (3): 535–547, 2019.
+[75] L. Juvela and X. Wang. Collaborative watermarking for adversarial speech synthesis. *arXiv preprint arXiv:2309.15224*, 2023.
 
-L. Juvela and X. Wang. Collaborative watermarking for adversarial speech synthesis. *arXiv preprint arXiv:2309.15224*, 2023.
+[76] E. Kharitonov, A. Lee, A. Polyak, Y. Adi, J. Copet, K. Lakhotia, T. A. Nguyen, M. Rivière, A. Mohamed, E. Dupoux, and W. Hsu. Text-free prosody-aware generative spoken language modeling. In S. Muresan, P. Nakov, and A. Villavicencio, editors, *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2022, Dublin, Ireland, May 22-27, 2022*, pages 8666–8681. Association for Computational Linguistics, 2022. URL <https://doi.org/10.18653/v1/2022.acl-long.593>.
 
-E. Kharitonov, A. Lee, A. Polyak, Y. Adi, J. Copet, K. Lakhotia, T. A. Nguyen, M. Rivière, A. Mohamed, E. Dupoux, and W. Hsu. Text-free prosody-aware generative spoken language modeling. In S. Muresan, P. Nakov, and A. Villavicencio, editors, *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2022, Dublin, Ireland, May 22-27, 2022*, pages 8666–8681. Association for Computational Linguistics, 2022. URL <https://doi.org/10.18653/v1/2022.acl-long.593>.
+[77] E. Kharitonov, D. Vincent, Z. Borsos, R. Marinier, S. Girgin, O. Pietquin, M. Sharifi, M. Tagliasacchi, and N. Zeghidour. Speak, read and prompt: High-fidelity text-to-speech with minimal supervision. *ArXiv*, abs/2302.03540, 2023. URL <https://api.semanticscholar.org/CorpusID:256627687>.
 
-E. Kharitonov, D. Vincent, Z. Borsos, R. Marinier, S. Girgin, O. Pietquin, M. Sharifi, M. Tagliasacchi, and N. Zeghidour. Speak, read and prompt: High-fidelity text-to-speech with minimal supervision. *ArXiv*, abs/2302.03540, 2023. URL <https://api.semanticscholar.org/CorpusID:256627687>.
+[78] J. Kim, S. Kim, J. Kong, and S. Yoon. : A generative flow for text-to-speech via monotonic alignment search. *Advances in Neural Information Processing Systems*, 33: 8067–8077, 2020.
 
-J. Kim, S. Kim, J. Kong, and S. Yoon. : A generative flow for text-to-speech via monotonic alignment search. *Advances in Neural Information Processing Systems*, 33: 8067–8077, 2020.
+[79] J. Kim, J. Kong, and J. Son. Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech. In *International Conference on Machine Learning*, pages 5530–5540. PMLR, 2021.
 
-J. Kim, J. Kong, and J. Son. Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech. In *International Conference on Machine Learning*, pages 5530–5540. PMLR, 2021.
+[80] J. Kirchenbauer, J. Geiping, Y. Wen, J. Katz, I. Miers, and T. Goldstein. A watermark for large language models. *arXiv preprint arXiv:2301.10226*, 2023.
 
-J. Kirchenbauer, J. Geiping, Y. Wen, J. Katz, I. Miers, and T. Goldstein. A watermark for large language models. *arXiv preprint arXiv:2301.10226*, 2023.
+[81] A. Koenecke, A. Nam, E. Lake, J. Nudell, M. Quartey, Z. Mengesha, C. Toups, J. R. Rickford, D. Jurafsky, and S. Goel. Racial disparities in automated speech recognition. *Proceedings of the National Academy of Sciences*, 117 (14): 7684–7689, 2020.
 
-A. Koenecke, A. Nam, E. Lake, J. Nudell, M. Quartey, Z. Mengesha, C. Toups, J. R. Rickford, D. Jurafsky, and S. Goel. Racial disparities in automated speech recognition. *Proceedings of the National Academy of Sciences*, 117 (14): 7684–7689, 2020.
+[82] J. Kong, J. Kim, and J. Bae. Hifi-gan: Generative adversarial networks for efficient and high fidelity speech synthesis. *Advances in Neural Information Processing Systems*, 33: 17022–17033, 2020.
 
-J. Kong, J. Kim, and J. Bae. Hifi-gan: Generative adversarial networks for efficient and high fidelity speech synthesis. *Advances in Neural Information Processing Systems*, 33: 17022–17033, 2020.
+[83] R. Kraut, J. Galegher, R. Fish, and B. Chalfonte. Task requirements and media choice in collaborative writing. *Human–Computer Interaction*, 7 (4): 375–407, 1992.
 
-R. Kraut, J. Galegher, R. Fish, and B. Chalfonte. Task requirements and media choice in collaborative writing. *Human–Computer Interaction*, 7 (4): 375–407, 1992.
+[84] T. Kudo and J. Richardson. entencePiece: A simple and language independent subword tokenizer and detokenizer for neural text processing. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations*, pages 66–71, Brussels, Belgium, Nov. 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/D18-2012>.
 
-T. Kudo and J. Richardson. entencePiece: A simple and language independent subword tokenizer and detokenizer for neural text processing. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations*, pages 66–71, Brussels, Belgium, Nov. 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/D18-2012>.
+[85] M. Le, A. Vyas, B. Shi, B. Karrer, L. Sari, R. Moritz, M. Williamson, V. Manohar, Y. Adi, J. Mahadeokar, et al. Voicebox: Text-guided multilingual universal speech generation at scale. *arXiv preprint arXiv:2306.15687*, 2023.
 
-M. Le, A. Vyas, B. Shi, B. Karrer, L. Sari, R. Moritz, M. Williamson, V. Manohar, Y. Adi, J. Mahadeokar, et al. Voicebox: Text-guided multilingual universal speech generation at scale. *arXiv preprint arXiv:2306.15687*, 2023.
+[86] A. Lee, P.-J. Chen, C. Wang, J. Gu, S. Popuri, X. Ma, A. Polyak, Y. Adi, Q. He, Y. Tang, J. Pino, and W.-N. Hsu. Direct speech-to-speech translation with discrete units. In *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 3327–3339, Dublin, Ireland, May 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.acl-long.235>.
 
-A. Lee, P.-J. Chen, C. Wang, J. Gu, S. Popuri, X. Ma, A. Polyak, Y. Adi, Q. He, Y. Tang, J. Pino, and W.-N. Hsu. Direct speech-to-speech translation with discrete units. In *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 3327–3339, Dublin, Ireland, May 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.acl-long.235>.
+[87] A. Lee, H. Gong, P.-A. Duquenne, H. Schwenk, P.-J. Chen, C. Wang, S. Popuri, Y. Adi, J. Pino, J. Gu, and W.-N. Hsu. Textless speech-to-speech translation on real data. In *Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 860–872, Seattle, United States, July 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.naacl-main.63>.
 
-A. Lee, H. Gong, P.-A. Duquenne, H. Schwenk, P.-J. Chen, C. Wang, S. Popuri, Y. Adi, J. Pino, J. Gu, and W.-N. Hsu. Textless speech-to-speech translation on real data. In *Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 860–872, Seattle, United States, July 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.naacl-main.63>.
+[88] J. Lee and S. Watanabe. Intermediate loss regularization for CTC-based speech recognition. In *ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 6224–6228. IEEE, 2021.
 
-J. Lee and S. Watanabe. Intermediate loss regularization for CTC-based speech recognition. In *ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 6224–6228. IEEE, 2021.
+[89] J. Lee, E. Mansimov, and K. Cho. Deterministic non-autoregressive neural sequence modeling by iterative refinement. In E. Riloff, D. Chiang, J. Hockenmaier, and J. Tsujii, editors, *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages 1173–1182, Brussels, Belgium, Oct.-Nov. 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/D18-1149>.
 
-J. Lee, E. Mansimov, and K. Cho. Deterministic non-autoregressive neural sequence modeling by iterative refinement. In E. Riloff, D. Chiang, J. Hockenmaier, and J. Tsujii, editors, *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages 1173–1182, Brussels, Belgium, Oct.-Nov. 2018. Association for Computational Linguistics. . URL <https://aclanthology.org/D18-1149>.
+[90] K. Lee, D. Ippolito, A. Nystrom, C. Zhang, D. Eck, C. Callison-Burch, and N. Carlini. Deduplicating training data makes language models better. *CoRR*, 2021. URL <https://arxiv.org/abs/2107.06499>.
 
-K. Lee, D. Ippolito, A. Nystrom, C. Zhang, D. Eck, C. Callison-Burch, and N. Carlini. Deduplicating training data makes language models better. *CoRR*, 2021. URL <https://arxiv.org/abs/2107.06499>.
+[91] S. C. Levinson. Turn-taking in human communication–origins and implications for language processing. *Trends in cognitive sciences*, 20 (1): 6–14, 2016.
 
-S. C. Levinson. Turn-taking in human communication–origins and implications for language processing. *Trends in cognitive sciences*, 20 (1): 6–14, 2016.
+[92] M. P. Lewis, editor. *Ethnologue: Languages of the World*. SIL International, Dallas, TX, USA, sixteenth edition, 2009.
 
-M. P. Lewis, editor. *Ethnologue: Languages of the World*. SIL International, Dallas, TX, USA, sixteenth edition, 2009.
+[93] D. Licht, C. Gao, J. Lam, F. Guzman, M. Diab, and P. Koehn. Consistent human evaluation of machine translation across language pairs. In *Proceedings of the 15th biennial conference of the Association for Machine Translation in the Americas (Volume 1: Research Track)*, pages 309–321, Orlando, USA, Sept. 2022. Association for Machine Translation in the Americas. URL <https://aclanthology.org/2022.amta-research.24>.
 
-D. Licht, C. Gao, J. Lam, F. Guzman, M. Diab, and P. Koehn. Consistent human evaluation of machine translation across language pairs. In *Proceedings of the 15th biennial conference of the Association for Machine Translation in the Americas (Volume 1: Research Track)*, pages 309–321, Orlando, USA, Sept. 2022. Association for Machine Translation in the Americas. URL <https://aclanthology.org/2022.amta-research.24>.
+[94] C. Liu, J. Zhang, H. Fang, Z. Ma, W. Zhang, and N. Yu. Dear: A deep-learning-based audio re-recording resilient watermarking. In B. Williams, Y. Chen, and J. Neville, editors, *Thirty-Seventh AAAI Conference on Artificial Intelligence, AAAI 2023, Thirty-Fifth Conference on Innovative Applications of Artificial Intelligence, IAAI 2023, Thirteenth Symposium on Educational Advances in Artificial Intelligence, EAAI 2023, Washington, DC, USA, February 7-14, 2023*, pages 13201–13209. AAAI Press, 2023. . URL <https://doi.org/10.1609/aaai.v37i11.26550>.
 
-C. Liu, J. Zhang, H. Fang, Z. Ma, W. Zhang, and N. Yu. Dear: A deep-learning-based audio re-recording resilient watermarking. In B. Williams, Y. Chen, and J. Neville, editors, *Thirty-Seventh AAAI Conference on Artificial Intelligence, AAAI 2023, Thirty-Fifth Conference on Innovative Applications of Artificial Intelligence, IAAI 2023, Thirteenth Symposium on Educational Advances in Artificial Intelligence, EAAI 2023, Washington, DC, USA, February 7-14, 2023*, pages 13201–13209. AAAI Press, 2023. . URL <https://doi.org/10.1609/aaai.v37i11.26550>.
+[95] Z. Liu and B. Mak. Cross-lingual multi-speaker text-to-speech synthesis for voice cloning without using parallel corpus for unseen speakers. *arXiv preprint arXiv:1911.11601*, 2019.
 
-Z. Liu and B. Mak. Cross-lingual multi-speaker text-to-speech synthesis for voice cloning without using parallel corpus for unseen speakers. *arXiv preprint arXiv:1911.11601*, 2019.
+[96] K. Lueck and M. Wilson. Acculturative stress in latino immigrants: The impact of social, socio-psychological and migration-related factors. *International Journal of Intercultural Relations*, 35 (2): 186–195, 2011.
 
-K. Lueck and M. Wilson. Acculturative stress in latino immigrants: The impact of social, socio-psychological and migration-related factors. *International Journal of Intercultural Relations*, 35 (2): 186–195, 2011.
+[97] M. Ma, L. Huang, H. Xiong, R. Zheng, K. Liu, B. Zheng, C. Zhang, Z. He, H. Liu, X. Li, H. Wu, and H. Wang. : Simultaneous Translation with Implicit Anticipation and Controllable Latency using Prefix-to-Prefix Framework. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 3025–3036, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/P19-1289>.
 
-M. Ma, L. Huang, H. Xiong, R. Zheng, K. Liu, B. Zheng, C. Zhang, Z. He, H. Liu, X. Li, H. Wu, and H. Wang. : Simultaneous Translation with Implicit Anticipation and Controllable Latency using Prefix-to-Prefix Framework. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 3025–3036, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/P19-1289>.
+[98] X. Ma, C. Zhou, X. Li, G. Neubig, and E. Hovy. lowSeq: Non-autoregressive conditional sequence generation with generative flow. In K. Inui, J. Jiang, V. Ng, and X. Wan, editors, *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)*, pages 4282–4292, Hong Kong, China, Nov. 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/D19-1437>.
 
-X. Ma, C. Zhou, X. Li, G. Neubig, and E. Hovy. lowSeq: Non-autoregressive conditional sequence generation with generative flow. In K. Inui, J. Jiang, V. Ng, and X. Wan, editors, *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)*, pages 4282–4292, Hong Kong, China, Nov. 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/D19-1437>.
+[99] X. Ma, M. J. Dousti, C. Wang, J. Gu, and J. Pino. : An Evaluation Toolkit for Simultaneous Translation. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations*, pages 144–150, Online, Oct. 2020. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/2020.emnlp-demos.19>.
 
-X. Ma, M. J. Dousti, C. Wang, J. Gu, and J. Pino. : An Evaluation Toolkit for Simultaneous Translation. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations*, pages 144–150, Online, Oct. 2020. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/2020.emnlp-demos.19>.
+[100] X. Ma, J. Pino, and P. Koehn. to SimulST: Adapting Simultaneous Text Translation to End-to-End Simultaneous Speech Translation. In *Proceedings of the 1st Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the 10th International Joint Conference on Natural Language Processing*, pages 582–587, Suzhou, China, Dec. 2020. Association for Computational Linguistics. URL <https://www.aclweb.org/anthology/2020.aacl-main.58>.
 
-X. Ma, J. Pino, and P. Koehn. to SimulST: Adapting Simultaneous Text Translation to End-to-End Simultaneous Speech Translation. In *Proceedings of the 1st Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics and the 10th International Joint Conference on Natural Language Processing*, pages 582–587, Suzhou, China, Dec. 2020. Association for Computational Linguistics. URL <https://www.aclweb.org/anthology/2020.aacl-main.58>.
+[101] X. Ma, J. M. Pino, J. Cross, L. Puzon, and J. Gu. Monotonic multihead attention. In *International Conference on Learning Representations*, 2020. URL <https://openreview.net/forum?id=Hyg96gBKPS>.
 
-X. Ma, J. M. Pino, J. Cross, L. Puzon, and J. Gu. Monotonic multihead attention. In *International Conference on Learning Representations*, 2020. URL <https://openreview.net/forum?id=Hyg96gBKPS>.
+[102] X. Ma, Y. Wang, M. J. Dousti, P. Koehn, and J. Pino. Streaming simultaneous speech translation with augmented memory transformer. In *ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 7523–7527, 2021. .
 
-X. Ma, Y. Wang, M. J. Dousti, P. Koehn, and J. Pino. Streaming simultaneous speech translation with augmented memory transformer. In *ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, pages 7523–7527, 2021. .
+[103] X. Ma, A. Sun, S. Ouyang, H. Inaguma, and P. Tomasello. Efficient monotonic multihead attention. *AI at Meta*, Nov. 2023. URL <https://ai.meta.com/research/publications/efficient-monotonic-multihead-attention/>.
 
-X. Ma, A. Sun, S. Ouyang, H. Inaguma, and P. Tomasello. Efficient monotonic multihead attention. *AI at Meta*, Nov. 2023. URL <https://ai.meta.com/research/publications/efficient-monotonic-multihead-attention/>.
+[104] M. McAuliffe, M. Socolof, S. Mihuc, M. Wagner, and M. Sonderegger. Montreal forced aligner: Trainable text-speech alignment using kaldi. In *Interspeech*, volume 2017, pages 498–502, 2017.
 
-M. McAuliffe, M. Socolof, S. Mihuc, M. Wagner, and M. Sonderegger. Montreal forced aligner: Trainable text-speech alignment using kaldi. In *Interspeech*, volume 2017, pages 498–502, 2017.
+[105] M. Mitchell, S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson, E. Spitzer, I. D. Raji, and T. Gebru. Model cards for model reporting. In *Proceedings of the Conference on Fairness, Accountability, and Transparency*, FAT\* ’19, page 220–229, New York, NY, USA, 2019. Association for Computing Machinery. ISBN 9781450361255. . URL <https://doi.org/10.1145/3287560.3287596>.
 
-M. Mitchell, S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson, E. Spitzer, I. D. Raji, and T. Gebru. Model cards for model reporting. In *Proceedings of the Conference on Fairness, Accountability, and Transparency*, FAT\* ’19, page 220–229, New York, NY, USA, 2019. Association for Computing Machinery. ISBN 9781450361255. . URL <https://doi.org/10.1145/3287560.3287596>.
+[106] M. Morise, F. Yokomori, and K. Ozawa. World: A vocoder-based high-quality speech synthesis system for real-time applications. *IEICE Trans. Inf. Syst.*, 99-D: 1877–1884, 2016.
 
-M. Morise, F. Yokomori, and K. Ozawa. World: A vocoder-based high-quality speech synthesis system for real-time applications. *IEICE Trans. Inf. Syst.*, 99-D: 1877–1884, 2016.
+[107] S. Nakamura. Overcoming the language barrier with speech translation technology. Technical report, Citeseer, 2009.
 
-S. Nakamura. Overcoming the language barrier with speech translation technology. Technical report, Citeseer, 2009.
+[108] G. Neubig, S. Sakti, T. Toda, S. Nakamura, et al. Collection and analysis of a japanese-english emphasized speech corpora. In *2014 17th Oriental Chapter of the International Committee for the Co-ordination and Standardization of Speech Databases and Assessment Techniques (COCOSDA)*, pages 1–5. IEEE, 2014.
 
-G. Neubig, S. Sakti, T. Toda, S. Nakamura, et al. Collection and analysis of a japanese-english emphasized speech corpora. In *2014 17th Oriental Chapter of the International Committee for the Co-ordination and Standardization of Speech Databases and Assessment Techniques (COCOSDA)*, pages 1–5. IEEE, 2014.
+[109] M. K. Ngueajio and G. Washington. Hey asr system! why aren’t you more inclusive? automatic speech recognition systems’ bias and proposed bias mitigation techniques. a literature review. In *International Conference on Human-Computer Interaction*, pages 421–440. Springer, 2022.
 
-M. K. Ngueajio and G. Washington. Hey asr system! why aren’t you more inclusive? automatic speech recognition systems’ bias and proposed bias mitigation techniques. a literature review. In *International Conference on Human-Computer Interaction*, pages 421–440. Springer, 2022.
+[110] T. A. Nguyen, W.-N. Hsu, A. D’Avirro, B. Shi, I. Gat, M. Fazel-Zarani, T. Remez, J. Copet, G. Synnaeve, M. Hassid, F. Kreuk, Y. Adi, and E. Dupoux. Expresso: A benchmark and analysis of discrete expressive speech resynthesis, 2023.
 
-T. A. Nguyen, W.-N. Hsu, A. D’Avirro, B. Shi, I. Gat, M. Fazel-Zarani, T. Remez, J. Copet, G. Synnaeve, M. Hassid, F. Kreuk, Y. Adi, and E. Dupoux. Expresso: A benchmark and analysis of discrete expressive speech resynthesis, 2023.
+[111] T. Q. Nguyen and D. Chiang. Transfer learning across low-resource, related languages for neural machine translation. *arXiv preprint arXiv:1708.09803*, 2017.
 
-T. Q. Nguyen and D. Chiang. Transfer learning across low-resource, related languages for neural machine translation. *arXiv preprint arXiv:1708.09803*, 2017.
+[112] NLLB Team, M. R. Costa-jussà, J. Cross, O. Çelebi, M. Elbayad, K. Heafield, K. Heffernan, E. Kalbassi, J. Lam, D. Licht, J. Maillard, A. Sun, S. Wang, G. Wenzek, A. Youngblood, B. Akula, L. Barrault, G. Mejia-Gonzalez, P. Hansanti, J. Hoffman, S. Jarrett, K. R. Sadagopan, D. Rowe, S. Spruit, C. Tran, P. Andrews, N. F. Ayan, S. Bhosale, S. Edunov, A. Fan, C. Gao, V. Goswami, F. Guzmán, P. Koehn, A. Mourachko, C. Ropers, S. Saleem, H. Schwenk, and J. Wang. No language left behind: Scaling human-centered machine translation, 2022. URL <https://arxiv.org/abs/2207.04672>.
 
-NLLB Team, M. R. Costa-jussà, J. Cross, O. Çelebi, M. Elbayad, K. Heafield, K. Heffernan, E. Kalbassi, J. Lam, D. Licht, J. Maillard, A. Sun, S. Wang, G. Wenzek, A. Youngblood, B. Akula, L. Barrault, G. Mejia-Gonzalez, P. Hansanti, J. Hoffman, S. Jarrett, K. R. Sadagopan, D. Rowe, S. Spruit, C. Tran, P. Andrews, N. F. Ayan, S. Bhosale, S. Edunov, A. Fan, C. Gao, V. Goswami, F. Guzmán, P. Koehn, A. Mourachko, C. Ropers, S. Saleem, H. Schwenk, and J. Wang. No language left behind: Scaling human-centered machine translation, 2022. URL <https://arxiv.org/abs/2207.04672>.
+[113] M. F. Orellana, L. Dorner, and L. Pulido. Accessing assets: Immigrant youth’s work as family translators or" para-phrasers". *Social problems*, 50 (4): 505–524, 2003.
 
-M. F. Orellana, L. Dorner, and L. Pulido. Accessing assets: Immigrant youth’s work as family translators or" para-phrasers". *Social problems*, 50 (4): 505–524, 2003.
+[114] B. N. Oreshkin, P. Rodriguez, and A. Lacoste. Tadam: Task dependent adaptive metric for improved few-shot learning. In *Proceedings of the 32nd International Conference on Neural Information Processing Systems*, NIPS’18, page 719–729, Red Hook, NY, USA, 2018. Curran Associates Inc.
 
-B. N. Oreshkin, P. Rodriguez, and A. Lacoste. Tadam: Task dependent adaptive metric for improved few-shot learning. In *Proceedings of the 32nd International Conference on Neural Information Processing Systems*, NIPS’18, page 719–729, Red Hook, NY, USA, 2018. Curran Associates Inc.
+[115] S. Papi, M. Gaido, M. Negri, and M. Turchi. Over-generation cannot be rewarded: Length-adaptive average lagging for simultaneous speech translation. In J. Ive and R. Zhang, editors, *Proceedings of the Third Workshop on Automatic Simultaneous Translation*, pages 12–17, Online, July 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.autosimtrans-1.2>.
 
-S. Papi, M. Gaido, M. Negri, and M. Turchi. Over-generation cannot be rewarded: Length-adaptive average lagging for simultaneous speech translation. In J. Ive and R. Zhang, editors, *Proceedings of the Third Workshop on Automatic Simultaneous Translation*, pages 12–17, Online, July 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.autosimtrans-1.2>.
+[116] K. Papineni, S. Roukos, T. Ward, and W.-J. Zhu. leu: a method for automatic evaluation of machine translation. In *Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics*, pages 311–318, Philadelphia, Pennsylvania, USA, July 2002. Association for Computational Linguistics. . URL <https://aclanthology.org/P02-1040>.
 
-K. Papineni, S. Roukos, T. Ward, and W.-J. Zhu. leu: a method for automatic evaluation of machine translation. In *Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics*, pages 311–318, Philadelphia, Pennsylvania, USA, July 2002. Association for Computational Linguistics. . URL <https://aclanthology.org/P02-1040>.
+[117] D. S. Park, W. Chan, Y. Zhang, C.-C. Chiu, B. Zoph, E. D. Cubuk, and Q. V. Le. . In *Proc. Interspeech 2019*, pages 2613–2617, 2019.
 
-D. S. Park, W. Chan, Y. Zhang, C.-C. Chiu, B. Zoph, E. D. Cubuk, and Q. V. Le. . In *Proc. Interspeech 2019*, pages 2613–2617, 2019.
+[118] J. Parry, D. Palaz, G. Clarke, P. Lecomte, R. Mead, M. Berger, and G. Hofer. Analysis of deep learning architectures for cross-corpus speech emotion recognition. In *Interspeech*, pages 1656–1660, 2019.
 
-J. Parry, D. Palaz, G. Clarke, P. Lecomte, R. Mead, M. Berger, and G. Hofer. Analysis of deep learning architectures for cross-corpus speech emotion recognition. In *Interspeech*, pages 1656–1660, 2019.
+[119] E. Perez, F. Strub, H. de Vries, V. Dumoulin, and A. C. Courville. Film: Visual reasoning with a general conditioning layer. In *AAAI*, 2018.
 
-E. Perez, F. Strub, H. de Vries, V. Dumoulin, and A. C. Courville. Film: Visual reasoning with a general conditioning layer. In *AAAI*, 2018.
+[120] E. Perez, S. Huang, H. F. Song, T. Cai, R. Ring, J. Aslanides, A. Glaese, N. McAleese, and G. Irving. Red teaming language models with language models. *CoRR*, abs/2202.03286, 2022. URL <https://arxiv.org/abs/2202.03286>.
 
-E. Perez, S. Huang, H. F. Song, T. Cai, R. Ring, J. Aslanides, A. Glaese, N. McAleese, and G. Irving. Red teaming language models with language models. *CoRR*, abs/2202.03286, 2022. URL <https://arxiv.org/abs/2202.03286>.
+[121] J. Pino, Q. Xu, X. Ma, M. J. Dousti, and Y. Tang. . In *Proc. Interspeech 2020*, pages 1476–1480, 2020. .
 
-J. Pino, Q. Xu, X. Ma, M. J. Dousti, and Y. Tang. . In *Proc. Interspeech 2020*, pages 1476–1480, 2020. .
+[122] A. Polyak, Y. Adi, J. Copet, E. Kharitonov, K. Lakhotia, W.-N. Hsu, A. Mohamed, and E. Dupoux. . In *Proc. Interspeech 2021*, 2021.
 
-A. Polyak, Y. Adi, J. Copet, E. Kharitonov, K. Lakhotia, W.-N. Hsu, A. Mohamed, and E. Dupoux. . In *Proc. Interspeech 2021*, 2021.
+[123] M. Popović. chrF: character n-gram F-score for automatic MT evaluation. In *Proceedings of the Tenth Workshop on Statistical Machine Translation*, pages 392–395, Lisbon, Portugal, Sept. 2015. Association for Computational Linguistics. . URL <https://aclanthology.org/W15-3049>.
 
-M. Popović. chrF: character n-gram F-score for automatic MT evaluation. In *Proceedings of the Tenth Workshop on Statistical Machine Translation*, pages 392–395, Lisbon, Portugal, Sept. 2015. Association for Computational Linguistics. . URL <https://aclanthology.org/W15-3049>.
+[124] K. Prajwal, R. Mukhopadhyay, V. P. Namboodiri, and C. Jawahar. A lip sync expert is all you need for speech to lip generation in the wild. In *Proceedings of the 28th ACM international conference on multimedia*, pages 484–492, 2020.
 
-K. Prajwal, R. Mukhopadhyay, V. P. Namboodiri, and C. Jawahar. A lip sync expert is all you need for speech to lip generation in the wild. In *Proceedings of the 28th ACM international conference on multimedia*, pages 484–492, 2020.
+[125] V. Pratap, A. Tjandra, B. Shi, P. Tomasello, A. Babu, S. Kundu, A. Elkahky, Z. Ni, A. Vyas, M. Fazel-Zarandi, A. Baevski, Y. Adi, X. Zhang, W.-N. Hsu, A. Conneau, and M. Auli. Scaling speech technology to 1,000+ languages, 2023.
 
-V. Pratap, A. Tjandra, B. Shi, P. Tomasello, A. Babu, S. Kundu, A. Elkahky, Z. Ni, A. Vyas, M. Fazel-Zarandi, A. Baevski, Y. Adi, X. Zhang, W.-N. Hsu, A. Conneau, and M. Auli. Scaling speech technology to 1,000+ languages, 2023.
+[126] L. Qian, H. Zhou, Y. Bao, M. Wang, L. Qiu, W. Zhang, Y. Yu, and L. Li. Glancing transformer for non-autoregressive neural machine translation. In C. Zong, F. Xia, W. Li, and R. Navigli, editors, *Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)*, pages 1993–2003, Online, Aug. 2021. Association for Computational Linguistics. . URL <https://aclanthology.org/2021.acl-long.155>.
 
-L. Qian, H. Zhou, Y. Bao, M. Wang, L. Qiu, W. Zhang, Y. Yu, and L. Li. Glancing transformer for non-autoregressive neural machine translation. In C. Zong, F. Xia, W. Li, and R. Navigli, editors, *Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)*, pages 1993–2003, Online, Aug. 2021. Association for Computational Linguistics. . URL <https://aclanthology.org/2021.acl-long.155>.
+[127] L. Qu, T. Li, C. Weber, T. Pekarek-Rosin, F. Ren, and S. Wermter. Disentangling prosody representations with unsupervised speech reconstruction. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 32: 39–54, 2022.
 
-L. Qu, T. Li, C. Weber, T. Pekarek-Rosin, F. Ren, and S. Wermter. Disentangling prosody representations with unsupervised speech reconstruction. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 32: 39–54, 2022.
+[128] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever. Robust speech recognition via large-scale weak supervision. *arXiv preprint arXiv:2212.04356*, 2022.
 
-A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever. Robust speech recognition via large-scale weak supervision. *arXiv preprint arXiv:2212.04356*, 2022.
+[129] C. Raffel, M.-T. Luong, P. J. Liu, R. J. Weiss, and D. Eck. Online and linear-time attention by enforcing monotonic alignments. In *Proceedings of the 34th International Conference on Machine Learning - Volume 70*, ICML’17, pages 2837–2846, Sydney, NSW, Australia, Aug. 2017. JMLR.org.
 
-C. Raffel, M.-T. Luong, P. J. Liu, R. J. Weiss, and D. Eck. Online and linear-time attention by enforcing monotonic alignments. In *Proceedings of the 34th International Conference on Machine Learning - Volume 70*, ICML’17, pages 2837–2846, Sydney, NSW, Australia, Aug. 2017. JMLR.org.
+[130] H. Rashkin, E. M. Smith, M. Li, and Y.-L. Boureau. Towards empathetic open-domain conversation models: a new benchmark and dataset. In *ACL*, 2019.
 
-H. Rashkin, E. M. Smith, M. Li, and Y.-L. Boureau. Towards empathetic open-domain conversation models: a new benchmark and dataset. In *ACL*, 2019.
+[131] B. Reed, 2020. URL <a href="https://www.theguardian.com/technology/2020/jan/18/facebook- xi-jinping-mr-shithole&quot;" class="uri">https://www.theguardian.com/technology/2020/jan/18/facebook- xi-jinping-mr-shithole"</a>.
 
-B. Reed, 2020. URL <a href="https://www.theguardian.com/technology/2020/jan/18/facebook- xi-jinping-mr-shithole&quot;" class="uri">https://www.theguardian.com/technology/2020/jan/18/facebook- xi-jinping-mr-shithole"</a>.
+[132] M. Reid, V. J. Hellendoorn, and G. Neubig. Diffuser: Discrete diffusion via edit-based reconstruction. *arXiv preprint arXiv:2210.16886*, 2022.
 
-M. Reid, V. J. Hellendoorn, and G. Neubig. Diffuser: Discrete diffusion via edit-based reconstruction. *arXiv preprint arXiv:2210.16886*, 2022.
+[133] Y. Ren, J. Liu, X. Tan, C. Zhang, T. Qin, Z. Zhao, and T.-Y. Liu. : End-to-End Simultaneous Speech to Text Translation. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, pages 3787–3796, Online, July 2020. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/2020.acl-main.350>.
 
-Y. Ren, J. Liu, X. Tan, C. Zhang, T. Qin, Z. Zhao, and T.-Y. Liu. : End-to-End Simultaneous Speech to Text Translation. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, pages 3787–3796, Online, July 2020. Association for Computational Linguistics. . URL <https://www.aclweb.org/anthology/2020.acl-main.350>.
+[134] Y. Ren, C. Hu, T. Qin, S. Zhao, Z. Zhao, and T.-Y. Liu. 2: Fast and high-quality end-to-end text-to-speech. In *Proc. ICLR*, 2021.
 
-Y. Ren, C. Hu, T. Qin, S. Zhao, Z. Zhao, and T.-Y. Liu. 2: Fast and high-quality end-to-end text-to-speech. In *Proc. ICLR*, 2021.
+[135] Y. Ren, C. Hu, X. Tan, T. Qin, S. Zhao, Z. Zhao, and T.-Y. Liu. : Fast and high-quality end-to-end text to speech. In *International Conference on Learning Representations*, 2021. URL <https://openreview.net/forum?id=piLPYqxtWuA>.
 
-Y. Ren, C. Hu, X. Tan, T. Qin, S. Zhao, Z. Zhao, and T.-Y. Liu. : Fast and high-quality end-to-end text to speech. In *International Conference on Learning Representations*, 2021. URL <https://openreview.net/forum?id=piLPYqxtWuA>.
+[136] S. Rouard, F. Massa, and A. Défossez. Hybrid transformers for music source separation. In *ICASSP 23*, 2023.
 
-S. Rouard, F. Massa, and A. Défossez. Hybrid transformers for music source separation. In *ICASSP 23*, 2023.
+[137] P. K. Rubenstein, C. Asawaroengchai, D. D. Nguyen, A. Bapna, Z. Borsos, F. de Chaumont Quitry, P. Chen, D. E. Badawy, W. Han, E. Kharitonov, H. Muckenhirn, D. Padfield, J. Qin, D. Rozenberg, T. N. Sainath, J. Schalkwyk, M. Sharifi, M. T. Ramanovich, M. Tagliasacchi, A. Tudor, M. Velimirovic, D. Vincent, J. Yu, Y. Wang, V. Zayats, N. Zeghidour, Y. Zhang, Z. Zhang, L. Zilka, and C. H. Frank. Audiopalm: A large language model that can speak and listen. *CoRR*, abs/2306.12925, 2023. URL <https://doi.org/10.48550/arXiv.2306.12925>.
 
-P. K. Rubenstein, C. Asawaroengchai, D. D. Nguyen, A. Bapna, Z. Borsos, F. de Chaumont Quitry, P. Chen, D. E. Badawy, W. Han, E. Kharitonov, H. Muckenhirn, D. Padfield, J. Qin, D. Rozenberg, T. N. Sainath, J. Schalkwyk, M. Sharifi, M. T. Ramanovich, M. Tagliasacchi, A. Tudor, M. Velimirovic, D. Vincent, J. Yu, Y. Wang, V. Zayats, N. Zeghidour, Y. Zhang, Z. Zhang, L. Zilka, and C. H. Frank. Audiopalm: A large language model that can speak and listen. *CoRR*, abs/2306.12925, 2023. URL <https://doi.org/10.48550/arXiv.2306.12925>.
+[138] P. K. Rubenstein, C. Asawaroengchai, D. D. Nguyen, A. Bapna, Z. Borsos, F. de Chaumont Quitry, P. Chen, D. E. Badawy, W. Han, E. Kharitonov, H. Muckenhirn, D. R. Padfield, J. Qin, D. Rozenberg, T. N. Sainath, J. Schalkwyk, M. Sharifi, M. D. Tadmor, Ramanovich, M. Tagliasacchi, A. Tudor, M. Velimirovi’c, D. Vincent, J. Yu, Y. Wang, V. Zayats, N. Zeghidour, Y. Zhang, Z. Zhang, L. Zilka, and C. H. Frank. Audiopalm: A large language model that can speak and listen. *ArXiv*, abs/2306.12925, 2023. URL <https://api.semanticscholar.org/CorpusID:259224345>.
 
-P. K. Rubenstein, C. Asawaroengchai, D. D. Nguyen, A. Bapna, Z. Borsos, F. de Chaumont Quitry, P. Chen, D. E. Badawy, W. Han, E. Kharitonov, H. Muckenhirn, D. R. Padfield, J. Qin, D. Rozenberg, T. N. Sainath, J. Schalkwyk, M. Sharifi, M. D. Tadmor, Ramanovich, M. Tagliasacchi, A. Tudor, M. Velimirovi’c, D. Vincent, J. Yu, Y. Wang, V. Zayats, N. Zeghidour, Y. Zhang, Z. Zhang, L. Zilka, and C. H. Frank. Audiopalm: A large language model that can speak and listen. *ArXiv*, abs/2306.12925, 2023. URL <https://api.semanticscholar.org/CorpusID:259224345>.
+[139] B. Savoldi, M. Gaido, L. Bentivogli, M. Negri, and M. Turchi. . *Transactions of the Association for Computational Linguistics*, 9: 845–874, Aug. 2021. ISSN 2307-387X. . URL <https://doi.org/10.1162/tacl_a_00401>.
 
-B. Savoldi, M. Gaido, L. Bentivogli, M. Negri, and M. Turchi. . *Transactions of the Association for Computational Linguistics*, 9: 845–874, Aug. 2021. ISSN 2307-387X. . URL <https://doi.org/10.1162/tacl_a_00401>.
+[140] B. Schuller, S. Steidl, A. Batliner, F. Burkhardt, L. Devillers, C. MüLler, and S. Narayanan. Paralinguistics in speech and language—state-of-the-art and the challenge. *Computer Speech & Language*, 27 (1): 4–39, 2013.
 
-B. Schuller, S. Steidl, A. Batliner, F. Burkhardt, L. Devillers, C. MüLler, and S. Narayanan. Paralinguistics in speech and language—state-of-the-art and the challenge. *Computer Speech & Language*, 27 (1): 4–39, 2013.
+[141] Seamless Communication, L. Barrault, Y.-A. Chung, M. C. Meglioli, D. Dale, N. Dong, P.-A. Duquenne, H. Elsahar, H. Gong, K. Heffernan, J. Hoffman, C. Klaiber, P. Li, D. Licht, J. Maillard, A. Rakotoarison, K. R. Sadagopan, G. Wenzek, E. Ye, B. Akula, P.-J. Chen, N. E. Hachem, B. Ellis, G. M. Gonzalez, J. Haaheim, P. Hansanti, R. Howes, B. Huang, M.-J. Hwang, H. Inaguma, S. Jain, E. Kalbassi, A. Kallet, I. Kulikov, J. Lam, D. Li, X. Ma, R. Mavlyutov, B. Peloquin, M. Ramadan, A. Ramakrishnan, A. Sun, K. Tran, T. Tran, I. Tufanov, V. Vogeti, C. Wood, Y. Yang, B. Yu, P. Andrews, C. Balioglu, M. R. Costa-jussà, O. Celebi, M. Elbayad, C. Gao, F. Guzmán, J. Kao, A. Lee, A. Mourachko, J. Pino, S. Popuri, C. Ropers, S. Saleem, H. Schwenk, P. Tomasello, C. Wang, J. Wang, and S. Wang. Seamlessm4t-massively multilingual & multimodal machine translation, 2023. URL <https://arxiv.org/abs/2308.11596>.
 
-Seamless Communication, L. Barrault, Y.-A. Chung, M. C. Meglioli, D. Dale, N. Dong, P.-A. Duquenne, H. Elsahar, H. Gong, K. Heffernan, J. Hoffman, C. Klaiber, P. Li, D. Licht, J. Maillard, A. Rakotoarison, K. R. Sadagopan, G. Wenzek, E. Ye, B. Akula, P.-J. Chen, N. E. Hachem, B. Ellis, G. M. Gonzalez, J. Haaheim, P. Hansanti, R. Howes, B. Huang, M.-J. Hwang, H. Inaguma, S. Jain, E. Kalbassi, A. Kallet, I. Kulikov, J. Lam, D. Li, X. Ma, R. Mavlyutov, B. Peloquin, M. Ramadan, A. Ramakrishnan, A. Sun, K. Tran, T. Tran, I. Tufanov, V. Vogeti, C. Wood, Y. Yang, B. Yu, P. Andrews, C. Balioglu, M. R. Costa-jussà, O. Celebi, M. Elbayad, C. Gao, F. Guzmán, J. Kao, A. Lee, A. Mourachko, J. Pino, S. Popuri, C. Ropers, S. Saleem, H. Schwenk, P. Tomasello, C. Wang, J. Wang, and S. Wang. Seamlessm4t-massively multilingual & multimodal machine translation, 2023. URL <https://arxiv.org/abs/2308.11596>.
+[142] J. Shen, R. Pang, R. J. Weiss, M. Schuster, N. Jaitly, Z. Yang, Z. Chen, Y. Zhang, Y. Wang, R. Skerrv-Ryan, R. A. Saurous, Y. Agiomvrgiannakis, and Y. Wu. Natural TTS synthesis by conditioning WaveNet on Mel spectrogram predictions. In *Proc. ICASSP*, pages 4779–4783, 2018.
 
-J. Shen, R. Pang, R. J. Weiss, M. Schuster, N. Jaitly, Z. Yang, Z. Chen, Y. Zhang, Y. Wang, R. Skerrv-Ryan, R. A. Saurous, Y. Agiomvrgiannakis, and Y. Wu. Natural TTS synthesis by conditioning WaveNet on Mel spectrogram predictions. In *Proc. ICASSP*, pages 4779–4783, 2018.
+[143] J. Shen, Y. Jia, M. Chrzanowski, Y. Zhang, I. Elias, H. Zen, and Y. Wu. Non-attentive tacotron: Robust and controllable neural tts synthesis including unsupervised duration modeling, 2020. URL <https://arxiv.org/abs/2010.04301>.
 
-J. Shen, Y. Jia, M. Chrzanowski, Y. Zhang, I. Elias, H. Zen, and Y. Wu. Non-attentive tacotron: Robust and controllable neural tts synthesis including unsupervised duration modeling, 2020. URL <https://arxiv.org/abs/2010.04301>.
+[144] K. Shen, Z. Ju, X. Tan, Y. Liu, Y. Leng, L. He, T. Qin, S. Zhao, and J. Bian. Naturalspeech 2: Latent diffusion models are natural and zero-shot speech and singing synthesizers. *ArXiv*, abs/2304.09116, 2023. URL <https://api.semanticscholar.org/CorpusID:258187322>.
 
-K. Shen, Z. Ju, X. Tan, Y. Liu, Y. Leng, L. He, T. Qin, S. Zhao, and J. Bian. Naturalspeech 2: Latent diffusion models are natural and zero-shot speech and singing synthesizers. *ArXiv*, abs/2304.09116, 2023. URL <https://api.semanticscholar.org/CorpusID:258187322>.
+[145] K. J. Shih, R. Valle, R. Badlani, A. Lancucki, W. Ping, and B. Catanzaro. : Parallel flow-based tts with robust alignment learning and diverse synthesis. In *ICML Workshop on Invertible Neural Networks, Normalizing Flows, and Explicit Likelihood Models*, 2021.
 
-K. J. Shih, R. Valle, R. Badlani, A. Lancucki, W. Ping, and B. Catanzaro. : Parallel flow-based tts with robust alignment learning and diverse synthesis. In *ICML Workshop on Invertible Neural Networks, Normalizing Flows, and Explicit Likelihood Models*, 2021.
+[146] Silero. Silero vad: pre-trained enterprise-grade voice activity detector (vad), number detector and language classifier. <https://github.com/snakers4/silero-vad>, 2021.
 
-Silero. Silero vad: pre-trained enterprise-grade voice activity detector (vad), number detector and language classifier. <https://github.com/snakers4/silero-vad>, 2021.
+[147] R. Skerry-Ryan, E. Battenberg, Y. Xiao, Y. Wang, D. Stanton, J. Shor, R. Weiss, R. Clark, and R. A. Saurous. Towards end-to-end prosody transfer for expressive speech synthesis with tacotron. In J. Dy and A. Krause, editors, *Proceedings of the 35th International Conference on Machine Learning*, volume 80 of *Proceedings of Machine Learning Research*, pages 4693–4702. PMLR, 10–15 Jul 2018. URL <https://proceedings.mlr.press/v80/skerry-ryan18a.html>.
 
-R. Skerry-Ryan, E. Battenberg, Y. Xiao, Y. Wang, D. Stanton, J. Shor, R. Weiss, R. Clark, and R. A. Saurous. Towards end-to-end prosody transfer for expressive speech synthesis with tacotron. In J. Dy and A. Krause, editors, *Proceedings of the 35th International Conference on Machine Learning*, volume 80 of *Proceedings of Machine Learning Research*, pages 4693–4702. PMLR, 10–15 Jul 2018. URL <https://proceedings.mlr.press/v80/skerry-ryan18a.html>.
+[148] D. Snyder, G. Chen, and D. Povey. Musan: A music, speech, and noise corpus. *arXiv preprint arXiv:1510.08484*, 2015.
 
-D. Snyder, G. Chen, and D. Povey. Musan: A music, speech, and noise corpus. *arXiv preprint arXiv:1510.08484*, 2015.
+[149] L. Specia, F. Blain, M. Fomicheva, C. Zerva, Z. Li, V. Chaudhary, and A. F. T. Martins. Findings of the WMT 2021 shared task on quality estimation. In *Proceedings of the Sixth Conference on Machine Translation*, pages 684–725, Online, Nov. 2021. Association for Computational Linguistics. URL <https://aclanthology.org/2021.wmt-1.71>.
 
-L. Specia, F. Blain, M. Fomicheva, C. Zerva, Z. Li, V. Chaudhary, and A. F. T. Martins. Findings of the WMT 2021 shared task on quality estimation. In *Proceedings of the Sixth Conference on Machine Translation*, pages 684–725, Online, Nov. 2021. Association for Computational Linguistics. URL <https://aclanthology.org/2021.wmt-1.71>.
+[150] G. Stanovsky, N. A. Smith, and L. Zettlemoyer. Evaluating gender bias in machine translation. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 1679–1684, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/P19-1164>.
 
-G. Stanovsky, N. A. Smith, and L. Zettlemoyer. Evaluating gender bias in machine translation. In *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, pages 1679–1684, Florence, Italy, July 2019. Association for Computational Linguistics. . URL <https://aclanthology.org/P19-1164>.
+[151] I. G. Sánchez and M. F. Orellana. The construction of moral and social identity in immigrant children’s narratives-in-translation. *Linguistics and education*, 17 (3): 209–239, 2006.
 
-I. G. Sánchez and M. F. Orellana. The construction of moral and social identity in immigrant children’s narratives-in-translation. *Linguistics and education*, 17 (3): 209–239, 2006.
+[152] J. Thewlis, S. Haco, and L. Hanu. How ai is learning to identify toxic online content, 2021. URL <a href="https://www.scientificamerican.com/article/can-ai-identify- toxic-online-content/" class="uri">https://www.scientificamerican.com/article/can-ai-identify- toxic-online-content/</a>.
 
-J. Thewlis, S. Haco, and L. Hanu. How ai is learning to identify toxic online content, 2021. URL <a href="https://www.scientificamerican.com/article/can-ai-identify- toxic-online-content/" class="uri">https://www.scientificamerican.com/article/can-ai-identify- toxic-online-content/</a>.
+[153] A. Tjandra, S. Sakti, and S. Nakamura. Speech-to-speech translation between untranscribed unknown languages. In *2019 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)*, pages 593–600. IEEE, 2019.
 
-A. Tjandra, S. Sakti, and S. Nakamura. Speech-to-speech translation between untranscribed unknown languages. In *2019 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)*, pages 593–600. IEEE, 2019.
+[154] H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, D. Bikel, L. Blecher, C. C. Ferrer, M. Chen, G. Cucurull, D. Esiobu, J. Fernandes, J. Fu, W. Fu, B. Fuller, C. Gao, V. Goswami, N. Goyal, A. Hartshorn, S. Hosseini, R. Hou, H. Inan, M. Kardas, V. Kerkez, M. Khabsa, I. Kloumann, A. Korenev, P. S. Koura, M.-A. Lachaux, T. Lavril, J. Lee, D. Liskovich, Y. Lu, Y. Mao, X. Martinet, T. Mihaylov, P. Mishra, I. Molybog, Y. Nie, A. Poulton, J. Reizenstein, R. Rungta, K. Saladi, A. Schelten, R. Silva, E. M. Smith, R. Subramanian, X. E. Tan, B. Tang, R. Taylor, A. Williams, J. X. Kuan, P. Xu, Z. Yan, I. Zarov, Y. Zhang, A. Fan, M. Kambadur, S. Narang, A. Rodriguez, R. Stojnic, S. Edunov, and T. Scialom. Llama 2: Open foundation and fine-tuned chat models, 2023.
 
-H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, D. Bikel, L. Blecher, C. C. Ferrer, M. Chen, G. Cucurull, D. Esiobu, J. Fernandes, J. Fu, W. Fu, B. Fuller, C. Gao, V. Goswami, N. Goyal, A. Hartshorn, S. Hosseini, R. Hou, H. Inan, M. Kardas, V. Kerkez, M. Khabsa, I. Kloumann, A. Korenev, P. S. Koura, M.-A. Lachaux, T. Lavril, J. Lee, D. Liskovich, Y. Lu, Y. Mao, X. Martinet, T. Mihaylov, P. Mishra, I. Molybog, Y. Nie, A. Poulton, J. Reizenstein, R. Rungta, K. Saladi, A. Schelten, R. Silva, E. M. Smith, R. Subramanian, X. E. Tan, B. Tang, R. Taylor, A. Williams, J. X. Kuan, P. Xu, Z. Yan, I. Zarov, Y. Zhang, A. Fan, M. Kambadur, S. Narang, A. Rodriguez, R. Stojnic, S. Edunov, and T. Scialom. Llama 2: Open foundation and fine-tuned chat models, 2023.
+[155] C. Wang, J. Pino, A. Wu, and J. Gu. oVoST: A diverse multilingual speech-to-text translation corpus. In *Proceedings of the Twelfth Language Resources and Evaluation Conference*, pages 4197–4203, Marseille, France, May 2020. European Language Resources Association. ISBN 979-10-95546-34-4. URL <https://aclanthology.org/2020.lrec-1.517>.
 
-C. Wang, J. Pino, A. Wu, and J. Gu. oVoST: A diverse multilingual speech-to-text translation corpus. In *Proceedings of the Twelfth Language Resources and Evaluation Conference*, pages 4197–4203, Marseille, France, May 2020. European Language Resources Association. ISBN 979-10-95546-34-4. URL <https://aclanthology.org/2020.lrec-1.517>.
+[156] C. Wang, Y. Wu, L. Lu, S. Liu, J. Li, G. Ye, and M. Zhou. Low Latency End-to-End Streaming Speech Recognition with a Scout Network. In *Interspeech 2020*, pages 2112–2116. ISCA, Oct. 2020. . URL <a href="http://www.isca-speech.org/archive/Interspeech_2020/ abstracts/1292.html" class="uri">http://www.isca-speech.org/archive/Interspeech_2020/ abstracts/1292.html</a>.
 
-C. Wang, Y. Wu, L. Lu, S. Liu, J. Li, G. Ye, and M. Zhou. Low Latency End-to-End Streaming Speech Recognition with a Scout Network. In *Interspeech 2020*, pages 2112–2116. ISCA, Oct. 2020. . URL <a href="http://www.isca-speech.org/archive/Interspeech_2020/ abstracts/1292.html" class="uri">http://www.isca-speech.org/archive/Interspeech_2020/ abstracts/1292.html</a>.
+[157] C. Wang, A. Wu, J. Gu, and J. Pino. . In *Proc. Interspeech 2021*, pages 2247–2251, 2021. .
 
-C. Wang, A. Wu, J. Gu, and J. Pino. . In *Proc. Interspeech 2021*, pages 2247–2251, 2021. .
+[158] C. Wang, S. Chen, Y. Wu, Z. Zhang, L. Zhou, S. Liu, Z. Chen, Y. Liu, H. Wang, J. Li, L. He, S. Zhao, and F. Wei. Neural codec language models are zero-shot text to speech synthesizers. *CoRR*, abs/2301.02111, 2023. URL <https://doi.org/10.48550/arXiv.2301.02111>.
 
-C. Wang, S. Chen, Y. Wu, Z. Zhang, L. Zhou, S. Liu, Z. Chen, Y. Liu, H. Wang, J. Li, L. He, S. Zhao, and F. Wei. Neural codec language models are zero-shot text to speech synthesizers. *CoRR*, abs/2301.02111, 2023. URL <https://doi.org/10.48550/arXiv.2301.02111>.
+[159] S. Wang, N. Cooper, M. Eby, and E. S. Jo. From human-centered to social-centered artificial intelligence: Assessing chatgpt’s impact through disruptive events. *arXiv preprint arXiv:2306.00227*, 2023.
 
-S. Wang, N. Cooper, M. Eby, and E. S. Jo. From human-centered to social-centered artificial intelligence: Assessing chatgpt’s impact through disruptive events. *arXiv preprint arXiv:2306.00227*, 2023.
+[160] Y. Wang, J. Bai, R. Huang, R. Li, Z. Hong, and Z. Zhao. Speech-to-speech translation with discrete-unit-based style transfer. *CoRR*, abs/2309.07566, 2023.
 
-Y. Wang, J. Bai, R. Huang, R. Li, Z. Hong, and Z. Zhao. Speech-to-speech translation with discrete-unit-based style transfer. *CoRR*, abs/2309.07566, 2023.
+[161] N. G. Ward, J. E. Avila, E. Rivas, and D. Marco. Dialogs re-enacted across languages, 2023.
 
-N. G. Ward, J. E. Avila, E. Rivas, and D. Marco. Dialogs re-enacted across languages, 2023.
+[162] A. Waytz, J. Heafner, and N. Epley. The mind in the machine: Anthropomorphism increases trust in an autonomous vehicle. *Journal of experimental social psychology*, 52: 113–117, 2014.
 
-A. Waytz, J. Heafner, and N. Epley. The mind in the machine: Anthropomorphism increases trust in an autonomous vehicle. *Journal of experimental social psychology*, 52: 113–117, 2014.
+[163] Y. Wen, J. Kirchenbauer, J. Geiping, and T. Goldstein. Tree-ring watermarks: Fingerprints for diffusion images that are invisible and robust. *arXiv preprint arXiv:2305.20030*, 2023.
 
-Y. Wen, J. Kirchenbauer, J. Geiping, and T. Goldstein. Tree-ring watermarks: Fingerprints for diffusion images that are invisible and robust. *arXiv preprint arXiv:2305.20030*, 2023.
+[164] J. Zaïdi, H. Seuté, B. van Niekerk, and M.-A. Carbonneau. Daft-exprt: Cross-speaker prosody transfer on any text for expressive speech synthesis. In *Interspeech 2022*. ISCA, sep 2022. . URL <https://doi.org/10.21437%2Finterspeech.2022-10761>.
 
-J. Zaïdi, H. Seuté, B. van Niekerk, and M.-A. Carbonneau. Daft-exprt: Cross-speaker prosody transfer on any text for expressive speech synthesis. In *Interspeech 2022*. ISCA, sep 2022. . URL <https://doi.org/10.21437%2Finterspeech.2022-10761>.
+[165] N. Zeghidour, A. Luebs, A. Omran, J. Skoglund, and M. Tagliasacchi. Soundstream: An end-to-end neural audio codec. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 30: 495–507, 2022. URL <https://api.semanticscholar.org/CorpusID:236149944>.
 
-N. Zeghidour, A. Luebs, A. Omran, J. Skoglund, and M. Tagliasacchi. Soundstream: An end-to-end neural audio codec. *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 30: 495–507, 2022. URL <https://api.semanticscholar.org/CorpusID:236149944>.
+[166] Y. Zhang, W. Han, J. Qin, Y. Wang, A. Bapna, Z. Chen, N. Chen, B. Li, V. Axelrod, G. Wang, Z. Meng, K. Hu, A. Rosenberg, R. Prabhavalkar, D. S. Park, P. Haghani, J. Riesa, G. Perng, H. Soltau, T. Strohman, B. Ramabhadran, T. Sainath, P. Moreno, C.-C. Chiu, J. Schalkwyk, F. Beaufays, and Y. Wu. Google usm: Scaling automatic speech recognition beyond 100 languages, 2023.
 
-Y. Zhang, W. Han, J. Qin, Y. Wang, A. Bapna, Z. Chen, N. Chen, B. Li, V. Axelrod, G. Wang, Z. Meng, K. Hu, A. Rosenberg, R. Prabhavalkar, D. S. Park, P. Haghani, J. Riesa, G. Perng, H. Soltau, T. Strohman, B. Ramabhadran, T. Sainath, P. Moreno, C.-C. Chiu, J. Schalkwyk, F. Beaufays, and Y. Wu. Google usm: Scaling automatic speech recognition beyond 100 languages, 2023.
+[167] Z. Zhang, L. Zhou, J. Ao, S. Liu, L. Dai, J. Li, and F. Wei. peechUT: Bridging speech and text with hidden-unit for encoder-decoder based speech-text pre-training. In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 1663–1676, Abu Dhabi, United Arab Emirates, Dec. 2022. Association for Computational Linguistics. URL <https://aclanthology.org/2022.emnlp-main.108>.
 
-Z. Zhang, L. Zhou, J. Ao, S. Liu, L. Dai, J. Li, and F. Wei. peechUT: Bridging speech and text with hidden-unit for encoder-decoder based speech-text pre-training. In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 1663–1676, Abu Dhabi, United Arab Emirates, Dec. 2022. Association for Computational Linguistics. URL <https://aclanthology.org/2022.emnlp-main.108>.
-
-Z. Zhang, L. Zhou, C. Wang, S. Chen, Y. Wu, S. Liu, Z. Chen, Y. Liu, H. Wang, J. Li, L. He, S. Zhao, and F. Wei. Speak foreign languages with your own voice: Cross-lingual neural codec language modeling. *CoRR*, abs/2303.03926, 2023. URL <https://doi.org/10.48550/arXiv.2303.03926>.
+[168] Z. Zhang, L. Zhou, C. Wang, S. Chen, Y. Wu, S. Liu, Z. Chen, Y. Liu, H. Wang, J. Li, L. He, S. Zhao, and F. Wei. Speak foreign languages with your own voice: Cross-lingual neural codec language modeling. *CoRR*, abs/2303.03926, 2023. URL <https://doi.org/10.48550/arXiv.2303.03926>.
 
 -5pt-2pt
 
@@ -5013,7 +5011,7 @@ A code snippet of the implementation of EMMA in PyTorch is shown as follows:
 
         for i in range(1, tgt_len):
             alpha.append(p[:, [i]] * torch.bmm(alpha[i - 1], T[:, i]))
-            
+
         return torch.cat(alpha[1:], dim=1)
 
 ## K.2 Model Performance

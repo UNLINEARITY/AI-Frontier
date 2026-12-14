@@ -316,229 +316,227 @@ We present qualitative evaluations of our method for both image generation and u
 
 We present JanusFlow, a unified framework that successfully harmonizes autoregressive and rectified flow models for multimodal understanding and generation tasks. Our extensive experiments demonstrate that this unification achieves comparable performance to task-specific models. The successful integration of these fundamentally different model architectures not only addresses current challenges in multimodal learning but also opens new possibilities for future research in training unified models.
 
-110
+## References
 
-urlstyle
+[1] J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman, D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat, et al. technical report. *arXiv preprint arXiv:2303.08774*, 2023.
 
-J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman, D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat, et al. technical report. *arXiv preprint arXiv:2303.08774*, 2023.
+[2] J.-B. Alayrac, J. Donahue, P. Luc, A. Miech, I. Barr, Y. Hasson, K. Lenc, A. Mensch, K. Millican, M. Reynolds, et al. Flamingo: a visual language model for few-shot learning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2022.
 
-J.-B. Alayrac, J. Donahue, P. Luc, A. Miech, I. Barr, Y. Hasson, K. Lenc, A. Mensch, K. Millican, M. Reynolds, et al. Flamingo: a visual language model for few-shot learning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2022.
+[3] M. Albergo and E. Vanden-Eijnden. Building normalizing flows with stochastic interpolants. In *Proc. Int’l Conf. Learning Representations*, 2023.
 
-M. Albergo and E. Vanden-Eijnden. Building normalizing flows with stochastic interpolants. In *Proc. Int’l Conf. Learning Representations*, 2023.
+[4] J. Bai, S. Bai, S. Yang, S. Wang, S. Tan, P. Wang, J. Lin, C. Zhou, and J. Zhou. : A frontier large vision-language model with versatile abilities. *arXiv preprint arXiv:2308.12966*, 2023.
 
-J. Bai, S. Bai, S. Yang, S. Wang, S. Tan, P. Wang, J. Lin, C. Zhou, and J. Zhou. : A frontier large vision-language model with versatile abilities. *arXiv preprint arXiv:2308.12966*, 2023.
+[5] F. Bao, S. Nie, K. Xue, Y. Cao, C. Li, H. Su, and J. Zhu. All are worth words: A ViT backbone for diffusion models. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2023.
 
-F. Bao, S. Nie, K. Xue, Y. Cao, C. Li, H. Su, and J. Zhu. All are worth words: A ViT backbone for diffusion models. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2023.
+[6] J. Betker, G. Goh, L. Jing, T. Brooks, J. Wang, L. Li, L. Ouyang, J. Zhuang, J. Lee, Y. Guo, et al. Improving image generation with better captions. *Computer Science*, 2023.
 
-J. Betker, G. Goh, L. Jing, T. Brooks, J. Wang, L. Li, L. Ouyang, J. Zhuang, J. Lee, Y. Guo, et al. Improving image generation with better captions. *Computer Science*, 2023.
+[7] X. Bi, D. Chen, G. Chen, S. Chen, D. Dai, C. Deng, H. Ding, K. Dong, Q. Du, Z. Fu, et al. : Scaling open-source language models with longtermism. *arXiv preprint arXiv:2401.02954*, 2024.
 
-X. Bi, D. Chen, G. Chen, S. Chen, D. Dai, C. Deng, H. Ding, K. Dong, Q. Du, Z. Fu, et al. : Scaling open-source language models with longtermism. *arXiv preprint arXiv:2401.02954*, 2024.
+[8] S. Bubeck, V. Chandrasekaran, R. Eldan, J. Gehrke, E. Horvitz, E. Kamar, P. Lee, Y. T. Lee, Y. Li, S. Lundberg, et al. Sparks of artificial general intelligence: Early experiments with GPT-4. *arXiv preprint arXiv:2303.12712*, 2023.
 
-S. Bubeck, V. Chandrasekaran, R. Eldan, J. Gehrke, E. Horvitz, E. Kamar, P. Lee, Y. T. Lee, Y. Li, S. Lundberg, et al. Sparks of artificial general intelligence: Early experiments with GPT-4. *arXiv preprint arXiv:2303.12712*, 2023.
+[9] J. Chen, J. Yu, C. Ge, L. Yao, E. Xie, Y. Wu, Z. Wang, J. Kwok, P. Luo, H. Lu, et al. : Fast training of diffusion transformer for photorealistic text-to-image synthesis. *arXiv preprint arXiv:2310.00426*, 2023.
 
-J. Chen, J. Yu, C. Ge, L. Yao, E. Xie, Y. Wu, Z. Wang, J. Kwok, P. Luo, H. Lu, et al. : Fast training of diffusion transformer for photorealistic text-to-image synthesis. *arXiv preprint arXiv:2310.00426*, 2023.
+[10] J. Chen, C. Ge, E. Xie, Y. Wu, L. Yao, X. Ren, Z. Wang, P. Luo, H. Lu, and Z. Li. : Weak-to-strong training of diffusion transformer for 4K text-to-image generation. *arXiv preprint arXiv:2403.04692*, 2024.
 
-J. Chen, C. Ge, E. Xie, Y. Wu, L. Yao, X. Ren, Z. Wang, P. Luo, H. Lu, and Z. Li. : Weak-to-strong training of diffusion transformer for 4K text-to-image generation. *arXiv preprint arXiv:2403.04692*, 2024.
+[11] L. Chen, J. Li, X. Dong, P. Zhang, C. He, J. Wang, F. Zhao, and D. Lin. : Improving large multi-modal models with better captions. *arXiv preprint arXiv:2311.12793*, 2023.
 
-L. Chen, J. Li, X. Dong, P. Zhang, C. He, J. Wang, F. Zhao, and D. Lin. : Improving large multi-modal models with better captions. *arXiv preprint arXiv:2311.12793*, 2023.
+[12] X. Chu, L. Qiao, X. Lin, S. Xu, Y. Yang, Y. Hu, F. Wei, X. Zhang, B. Zhang, X. Wei, et al. : A fast, reproducible and strong vision language assistant for mobile devices. *arXiv preprint arXiv:2312.16886*, 2023.
 
-X. Chu, L. Qiao, X. Lin, S. Xu, Y. Yang, Y. Hu, F. Wei, X. Zhang, B. Zhang, X. Wei, et al. : A fast, reproducible and strong vision language assistant for mobile devices. *arXiv preprint arXiv:2312.16886*, 2023.
+[13] X. Chu, L. Qiao, X. Zhang, S. Xu, F. Wei, Y. Yang, X. Sun, Y. Hu, X. Lin, B. Zhang, et al. : Faster and stronger baseline for vision language model. *arXiv preprint arXiv:2402.03766*, 2024.
 
-X. Chu, L. Qiao, X. Zhang, S. Xu, F. Wei, Y. Yang, X. Sun, Y. Hu, X. Lin, B. Zhang, et al. : Faster and stronger baseline for vision language model. *arXiv preprint arXiv:2402.03766*, 2024.
+[14] K. Crowson, S. A. Baumann, A. Birch, T. M. Abraham, D. Z. Kaplan, and E. Shippole. Scalable high-resolution pixel-space image synthesis with hourglass diffusion transformers. In *Proc. Int’l Conf. Machine Learning*, 2024.
 
-K. Crowson, S. A. Baumann, A. Birch, T. M. Abraham, D. Z. Kaplan, and E. Shippole. Scalable high-resolution pixel-space image synthesis with hourglass diffusion transformers. In *Proc. Int’l Conf. Machine Learning*, 2024.
+[15] W. Dai, J. Li, D. Li, A. M. H. Tiong, J. Zhao, W. Wang, B. Li, P. Fung, and S. Hoi. : Towards general-purpose vision-language models with instruction tuning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2023.
 
-W. Dai, J. Li, D. Li, A. M. H. Tiong, J. Zhao, W. Wang, B. Li, P. Fung, and S. Hoi. : Towards general-purpose vision-language models with instruction tuning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2023.
+[16] dclure. , 2022. URL <https://huggingface.co/datasets/dclure/laion-aesthetics-12m-umap>.
 
-dclure. , 2022. URL <https://huggingface.co/datasets/dclure/laion-aesthetics-12m-umap>.
+[17] DeepFloyd. , 2023. URL <https://huggingface.co/DeepFloyd/IF-I-XL-v1.0>.
 
-DeepFloyd. , 2023. URL <https://huggingface.co/DeepFloyd/IF-I-XL-v1.0>.
+[18] P. Dhariwal and A. Nichol. Diffusion models beat GANs on image synthesis. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2021.
 
-P. Dhariwal and A. Nichol. Diffusion models beat GANs on image synthesis. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2021.
+[19] R. Dong, C. Han, Y. Peng, Z. Qi, Z. Ge, J. Yang, L. Zhao, J. Sun, H. Zhou, H. Wei, et al. : Synergistic multimodal comprehension and creation. In *Proc. Int’l Conf. Learning Representations*, 2024.
 
-R. Dong, C. Han, Y. Peng, Z. Qi, Z. Ge, J. Yang, L. Zhao, J. Sun, H. Zhou, H. Wei, et al. : Synergistic multimodal comprehension and creation. In *Proc. Int’l Conf. Learning Representations*, 2024.
+[20] echo840. Detailed caption, 2023. URL <https://huggingface.co/datasets/echo840/Detailed_Caption>.
 
-echo840. Detailed caption, 2023. URL <https://huggingface.co/datasets/echo840/Detailed_Caption>.
+[21] B. Egan, A. Redden, XWAVE, and SilentAntagonist. 1 million+ high quality captions, 2024. URL <https://huggingface.co/datasets/ProGamerGov/synthetic-dataset-1m-dalle3-high-quality-captions>.
 
-B. Egan, A. Redden, XWAVE, and SilentAntagonist. 1 million+ high quality captions, 2024. URL <https://huggingface.co/datasets/ProGamerGov/synthetic-dataset-1m-dalle3-high-quality-captions>.
+[22] P. Esser, R. Rombach, and B. Ommer. Taming transformers for high-resolution image synthesis. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2021.
 
-P. Esser, R. Rombach, and B. Ommer. Taming transformers for high-resolution image synthesis. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2021.
+[23] P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, H. Saini, Y. Levi, D. Lorenz, A. Sauer, F. Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis. In *Proc. Int’l Conf. Machine Learning*, 2024.
 
-P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, H. Saini, Y. Levi, D. Lorenz, A. Sauer, F. Boesel, et al. Scaling rectified flow transformers for high-resolution image synthesis. In *Proc. Int’l Conf. Machine Learning*, 2024.
+[24] C. Fu, P. Chen, Y. Shen, Y. Qin, M. Zhang, X. Lin, J. Yang, X. Zheng, K. Li, X. Sun, Y. Wu, and R. Ji. : A comprehensive evaluation benchmark for multimodal large language models. *arXiv preprint arXiv:2306.13394*, 2024.
 
-C. Fu, P. Chen, Y. Shen, Y. Qin, M. Zhang, X. Lin, J. Yang, X. Zheng, K. Li, X. Sun, Y. Wu, and R. Ji. : A comprehensive evaluation benchmark for multimodal large language models. *arXiv preprint arXiv:2306.13394*, 2024.
+[25] Y. Ge, Y. Ge, Z. Zeng, X. Wang, and Y. Shan. Planting a SEED of vision in large language model. *arXiv preprint arXiv:2307.08041*, 2023.
 
-Y. Ge, Y. Ge, Z. Zeng, X. Wang, and Y. Shan. Planting a SEED of vision in large language model. *arXiv preprint arXiv:2307.08041*, 2023.
+[26] Y. Ge, S. Zhao, Z. Zeng, Y. Ge, C. Li, X. Wang, and Y. Shan. Making LLaMA SEE and draw with SEED tokenizer. *arXiv preprint arXiv:2310.01218*, 2023.
 
-Y. Ge, S. Zhao, Z. Zeng, Y. Ge, C. Li, X. Wang, and Y. Shan. Making LLaMA SEE and draw with SEED tokenizer. *arXiv preprint arXiv:2310.01218*, 2023.
+[27] Y. Ge, S. Zhao, J. Zhu, Y. Ge, K. Yi, L. Song, C. Li, X. Ding, and Y. Shan. : Multimodal models with unified multi-granularity comprehension and generation. *arXiv preprint arXiv:2404.14396*, 2024.
 
-Y. Ge, S. Zhao, J. Zhu, Y. Ge, K. Yi, L. Song, C. Li, X. Ding, and Y. Shan. : Multimodal models with unified multi-granularity comprehension and generation. *arXiv preprint arXiv:2404.14396*, 2024.
+[28] D. Ghosh, H. Hajishirzi, and L. Schmidt. : An object-focused framework for evaluating text-to-image alignment. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
 
-D. Ghosh, H. Hajishirzi, and L. Schmidt. : An object-focused framework for evaluating text-to-image alignment. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
+[29] Y. Goyal, T. Khot, D. Summers-Stay, D. Batra, and D. Parikh. Making the v in VQA matter: Elevating the role of image understanding in visual question answering. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2017.
 
-Y. Goyal, T. Khot, D. Summers-Stay, D. Batra, and D. Parikh. Making the v in VQA matter: Elevating the role of image understanding in visual question answering. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2017.
+[30] M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter. trained by a two time-scale update rule converge to a local nash equilibrium. *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2017.
 
-M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter. trained by a two time-scale update rule converge to a local nash equilibrium. *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2017.
+[31] High-flyer. : Efficient and lightweight training tool for large models, 2023. URL <https://www.high-flyer.cn/en/blog/hai-llm>.
 
-High-flyer. : Efficient and lightweight training tool for large models, 2023. URL <https://www.high-flyer.cn/en/blog/hai-llm>.
+[32] J. Ho, A. Jain, and P. Abbeel. Denoising diffusion probabilistic models. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2020.
 
-J. Ho, A. Jain, and P. Abbeel. Denoising diffusion probabilistic models. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2020.
+[33] Y.-C. Hsiao, F. Zubach, G. Baechler, V. Carbune, J. Lin, M. Wang, S. Sunkara, Y. Zhu, and J. Chen. : Large-scale question-answer pairs over mobile app screenshots. *arXiv preprint arXiv:2209.08199*, 2022.
 
-Y.-C. Hsiao, F. Zubach, G. Baechler, V. Carbune, J. Lin, M. Wang, S. Sunkara, Y. Zhu, and J. Chen. : Large-scale question-answer pairs over mobile app screenshots. *arXiv preprint arXiv:2209.08199*, 2022.
+[34] X. Hu, R. Wang, Y. Fang, B. Fu, P. Cheng, and G. Yu. : Equip diffusion models with llm for enhanced semantic alignment. *arXiv preprint arXiv:2403.05135*, 2024.
 
-X. Hu, R. Wang, Y. Fang, B. Fu, P. Cheng, and G. Yu. : Equip diffusion models with llm for enhanced semantic alignment. *arXiv preprint arXiv:2403.05135*, 2024.
+[35] D. A. Hudson and C. D. Manning. : A new dataset for real-world visual reasoning and compositional question answering. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2019.
 
-D. A. Hudson and C. D. Manning. : A new dataset for real-world visual reasoning and compositional question answering. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2019.
+[36] Y. Jin, Z. Sun, N. Li, K. Xu, H. Jiang, N. Zhuang, Q. Huang, Y. Song, Y. Mu, and Z. Lin. Pyramidal flow matching for efficient video generative modeling. *arXiv preprint arXiv:2410.05954*, 2024.
 
-Y. Jin, Z. Sun, N. Li, K. Xu, H. Jiang, N. Zhuang, Q. Huang, Y. Song, Y. Mu, and Z. Lin. Pyramidal flow matching for efficient video generative modeling. *arXiv preprint arXiv:2410.05954*, 2024.
+[37] Y. Jin, K. Xu, L. Chen, C. Liao, J. Tan, Q. Huang, C. Bin, C. Song, D. ZHANG, W. Ou, et al. Unified language-vision pretraining in llm with dynamic discrete visual tokenization. In *Proc. Int’l Conf. Learning Representations*, 2024.
 
-Y. Jin, K. Xu, L. Chen, C. Liao, J. Tan, Q. Huang, C. Bin, C. Song, D. ZHANG, W. Ou, et al. Unified language-vision pretraining in llm with dynamic discrete visual tokenization. In *Proc. Int’l Conf. Learning Representations*, 2024.
+[38] B. Jing, B. Berger, and T. Jaakkola. meets flow matching for generating protein ensembles. In *Proc. Int’l Conf. Machine Learning*, 2024.
 
-B. Jing, B. Berger, and T. Jaakkola. meets flow matching for generating protein ensembles. In *Proc. Int’l Conf. Machine Learning*, 2024.
+[39] M. Kang, J.-Y. Zhu, R. Zhang, J. Park, E. Shechtman, S. Paris, and T. Park. Scaling up GANs for text-to-image synthesis. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2023.
 
-M. Kang, J.-Y. Zhu, R. Zhang, J. Park, E. Shechtman, S. Paris, and T. Park. Scaling up GANs for text-to-image synthesis. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2023.
+[40] S. Kim, K. Shih, J. F. Santos, E. Bakhturina, M. Desta, R. Valle, S. Yoon, B. Catanzaro, et al. : a fast and data-efficient zero-shot tts through speech prompting. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
 
-S. Kim, K. Shih, J. F. Santos, E. Bakhturina, M. Desta, R. Valle, S. Yoon, B. Catanzaro, et al. : a fast and data-efficient zero-shot tts through speech prompting. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
+[41] A. Kirillov, E. Mintun, N. Ravi, H. Mao, C. Rolland, L. Gustafson, T. Xiao, S. Whitehead, A. C. Berg, W.-Y. Lo, et al. Segment anything. In *Proc. IEEE Int. Conf. Comput. Vision*, 2023.
 
-A. Kirillov, E. Mintun, N. Ravi, H. Mao, C. Rolland, L. Gustafson, T. Xiao, S. Whitehead, A. C. Berg, W.-Y. Lo, et al. Segment anything. In *Proc. IEEE Int. Conf. Comput. Vision*, 2023.
+[42] M. Koupaee and W. Y. Wang. : A large scale text summarization dataset. *arXiv preprint arXiv:1810.09305*, 2018.
 
-M. Koupaee and W. Y. Wang. : A large scale text summarization dataset. *arXiv preprint arXiv:1810.09305*, 2018.
+[43] A. Kuznetsova, H. Rom, N. Alldrin, J. Uijlings, I. Krasin, J. Pont-Tuset, S. Kamali, S. Popov, M. Malloci, A. Kolesnikov, et al. The Open Images Dataset V4: Unified image classification, object detection, and visual relationship detection at scale. *Int’l Journal of Computer Vision*, 2020.
 
-A. Kuznetsova, H. Rom, N. Alldrin, J. Uijlings, I. Krasin, J. Pont-Tuset, S. Kamali, S. Popov, M. Malloci, A. Kolesnikov, et al. The Open Images Dataset V4: Unified image classification, object detection, and visual relationship detection at scale. *Int’l Journal of Computer Vision*, 2020.
+[44] H. Laurençon, D. van Strien, S. Bekman, L. Tronchon, L. Saulnier, T. Wang, S. Karamcheti, A. Singh, G. Pistilli, Y. Jernite, et al. Introducing IDEFICS: An open reproduction of state-of-the-art visual language model, 2023, 2023. URL <https://huggingface.co/blog/idefics>.
 
-H. Laurençon, D. van Strien, S. Bekman, L. Tronchon, L. Saulnier, T. Wang, S. Karamcheti, A. Singh, G. Pistilli, Y. Jernite, et al. Introducing IDEFICS: An open reproduction of state-of-the-art visual language model, 2023, 2023. URL <https://huggingface.co/blog/idefics>.
+[45] M. Le, A. Vyas, B. Shi, B. Karrer, L. Sari, R. Moritz, M. Williamson, V. Manohar, Y. Adi, J. Mahadeokar, et al. : Text-guided multilingual universal speech generation at scale. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
 
-M. Le, A. Vyas, B. Shi, B. Karrer, L. Sari, R. Moritz, M. Williamson, V. Manohar, Y. Adi, J. Mahadeokar, et al. : Text-guided multilingual universal speech generation at scale. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
+[46] B. Li, R. Wang, G. Wang, Y. Ge, Y. Ge, and Y. Shan. : Benchmarking multimodal llms with generative comprehension. *arXiv preprint arXiv:2307.16125*, 2023.
 
-B. Li, R. Wang, G. Wang, Y. Ge, Y. Ge, and Y. Shan. : Benchmarking multimodal llms with generative comprehension. *arXiv preprint arXiv:2307.16125*, 2023.
+[47] B. Li, Y. Zhang, D. Guo, R. Zhang, F. Li, H. Zhang, K. Zhang, Y. Li, Z. Liu, and C. Li. : Easy visual task transfer. *arXiv preprint arXiv:2408.03326*, 2024.
 
-B. Li, Y. Zhang, D. Guo, R. Zhang, F. Li, H. Zhang, K. Zhang, Y. Li, Z. Liu, and C. Li. : Easy visual task transfer. *arXiv preprint arXiv:2408.03326*, 2024.
+[48] D. Li, A. Kamko, E. Akhgari, A. Sabet, L. Xu, and S. Doshi. Playground v2.5: Three insights towards enhancing aesthetic quality in text-to-image generation. *arXiv preprint arXiv:2402.17245*, 2024.
 
-D. Li, A. Kamko, E. Akhgari, A. Sabet, L. Xu, and S. Doshi. Playground v2.5: Three insights towards enhancing aesthetic quality in text-to-image generation. *arXiv preprint arXiv:2402.17245*, 2024.
+[49] J. Li, D. Li, S. Savarese, and S. Hoi. : Bootstrapping language-image pre-training with frozen image encoders and large language models. In *Proc. Int’l Conf. Machine Learning*, 2023.
 
-J. Li, D. Li, S. Savarese, and S. Hoi. : Bootstrapping language-image pre-training with frozen image encoders and large language models. In *Proc. Int’l Conf. Machine Learning*, 2023.
+[50] L. Li, Y. Wang, R. Xu, P. Wang, X. Feng, L. Kong, and Q. Liu. Multimodal arXiv: A dataset for improving scientific comprehension of large vision-language models. In *Annual Meeting of the Association for Computational Linguistics*, 2024.
 
-L. Li, Y. Wang, R. Xu, P. Wang, X. Feng, L. Kong, and Q. Liu. Multimodal arXiv: A dataset for improving scientific comprehension of large vision-language models. In *Annual Meeting of the Association for Computational Linguistics*, 2024.
+[51] X. Li, F. Zhang, H. Diao, Y. Wang, X. Wang, and L.-Y. Duan. : Merging vision experts for comprehensive multimodal perception. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
 
-X. Li, F. Zhang, H. Diao, Y. Wang, X. Wang, and L.-Y. Duan. : Merging vision experts for comprehensive multimodal perception. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
+[52] Y. Li, Y. Du, K. Zhou, J. Wang, X. Zhao, and J.-R. Wen. Evaluating object hallucination in large vision-language models. In *Proc. Conf. on Empirical Methods in Natural Language Process.*, 2023.
 
-Y. Li, Y. Du, K. Zhou, J. Wang, X. Zhao, and J.-R. Wen. Evaluating object hallucination in large vision-language models. In *Proc. Conf. on Empirical Methods in Natural Language Process.*, 2023.
+[53] Z. Li, X. Yang, K. Choi, W. Zhu, R. Hsieh, H. Kim, J. H. Lim, S. Ji, B. Lee, X. Yan, et al. : A multimodal multi-discipline dataset for phd-level scientific comprehension. In *AI for Accelerated Materials Design*, 2024.
 
-Z. Li, X. Yang, K. Choi, W. Zhu, R. Hsieh, H. Kim, J. H. Lim, S. Ji, B. Lee, X. Yan, et al. : A multimodal multi-discipline dataset for phd-level scientific comprehension. In *AI for Accelerated Materials Design*, 2024.
+[54] Z. Li, J. Zhang, Q. Lin, J. Xiong, Y. Long, X. Deng, Y. Zhang, X. Liu, M. Huang, Z. Xiao, et al. : A powerful multi-resolution diffusion transformer with fine-grained chinese understanding. *arXiv preprint arXiv:2405.08748*, 2024.
 
-Z. Li, J. Zhang, Q. Lin, J. Xiong, Y. Long, X. Deng, Y. Zhang, X. Liu, M. Huang, Z. Xiao, et al. : A powerful multi-resolution diffusion transformer with fine-grained chinese understanding. *arXiv preprint arXiv:2405.08748*, 2024.
+[55] Y. Lipman, R. T. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow matching for generative modeling. In *Proc. Int’l Conf. Learning Representations*, 2023.
 
-Y. Lipman, R. T. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow matching for generative modeling. In *Proc. Int’l Conf. Learning Representations*, 2023.
+[56] H. Liu, C. Li, Y. Li, and Y. J. Lee. Improved baselines with visual instruction tuning. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2024.
 
-H. Liu, C. Li, Y. Li, and Y. J. Lee. Improved baselines with visual instruction tuning. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2024.
+[57] H. Liu, C. Li, Y. Li, B. Li, Y. Zhang, S. Shen, and Y. J. Lee. : Improved reasoning, OCR, and world knowledge, 2024. URL <https://llava-vl.github.io/blog/2024-01-30-llava-next/>.
 
-H. Liu, C. Li, Y. Li, B. Li, Y. Zhang, S. Shen, and Y. J. Lee. : Improved reasoning, OCR, and world knowledge, 2024. URL <https://llava-vl.github.io/blog/2024-01-30-llava-next/>.
+[58] H. Liu, C. Li, Q. Wu, and Y. J. Lee. Visual instruction tuning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
 
-H. Liu, C. Li, Q. Wu, and Y. J. Lee. Visual instruction tuning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
+[59] H. Liu, W. Yan, M. Zaharia, and P. Abbeel. World model on million-length video and language with ringattention. *arXiv preprint arXiv:2402.08268*, 2024.
 
-H. Liu, W. Yan, M. Zaharia, and P. Abbeel. World model on million-length video and language with ringattention. *arXiv preprint arXiv:2402.08268*, 2024.
+[60] Q. Liu. Rectified flow: A marginal preserving approach to optimal transport. *arXiv preprint arXiv:2209.14577*, 2022.
 
-Q. Liu. Rectified flow: A marginal preserving approach to optimal transport. *arXiv preprint arXiv:2209.14577*, 2022.
+[61] X. Liu, C. Gong, and Q. Liu. Flow straight and fast: Learning to generate and transfer data with rectified flow. In *Proc. Int’l Conf. Learning Representations*, 2023.
 
-X. Liu, C. Gong, and Q. Liu. Flow straight and fast: Learning to generate and transfer data with rectified flow. In *Proc. Int’l Conf. Learning Representations*, 2023.
+[62] X. Liu, X. Zhang, J. Ma, J. Peng, et al. : One step is enough for high-quality diffusion-based text-to-image generation. In *Proc. Int’l Conf. Learning Representations*, 2024.
 
-X. Liu, X. Zhang, J. Ma, J. Peng, et al. : One step is enough for high-quality diffusion-based text-to-image generation. In *Proc. Int’l Conf. Learning Representations*, 2024.
+[63] Y. Liu, H. Duan, Y. Zhang, B. Li, S. Zhang, W. Zhao, Y. Yuan, J. Wang, C. He, Z. Liu, et al. : Is your multi-modal model an all-around player? In *Proc. European Conf. Computer Vision*, 2024.
 
-Y. Liu, H. Duan, Y. Zhang, B. Li, S. Zhang, W. Zhao, Y. Yuan, J. Wang, C. He, Z. Liu, et al. : Is your multi-modal model an all-around player? In *Proc. European Conf. Computer Vision*, 2024.
+[64] H. Lu, W. Liu, B. Zhang, B. Wang, K. Dong, B. Liu, J. Sun, T. Ren, Z. Li, H. Yang, et al. : towards real-world vision-language understanding. *arXiv preprint arXiv:2403.05525*, 2024.
 
-H. Lu, W. Liu, B. Zhang, B. Wang, K. Dong, B. Liu, J. Sun, T. Ren, Z. Li, H. Yang, et al. : towards real-world vision-language understanding. *arXiv preprint arXiv:2403.05525*, 2024.
+[65] P. Lu, L. Qiu, J. Chen, T. Xia, Y. Zhao, W. Zhang, Z. Yu, X. Liang, and S.-C. Zhu. : A new benchmark for abstract diagram understanding and visual language reasoning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2021.
 
-P. Lu, L. Qiu, J. Chen, T. Xia, Y. Zhao, W. Zhang, Z. Yu, X. Liang, and S.-C. Zhu. : A new benchmark for abstract diagram understanding and visual language reasoning. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2021.
+[66] N. Ma, M. Goldstein, M. S. Albergo, N. M. Boffi, E. Vanden-Eijnden, and S. Xie. : Exploring flow and diffusion-based generative models with scalable interpolant transformers. *arXiv preprint arXiv:2401.08740*, 2024.
 
-N. Ma, M. Goldstein, M. S. Albergo, N. M. Boffi, E. Vanden-Eijnden, and S. Xie. : Exploring flow and diffusion-based generative models with scalable interpolant transformers. *arXiv preprint arXiv:2401.08740*, 2024.
+[67] Y. Ma, H. Yang, W. Wang, J. Fu, and J. Liu. Unified multi-modal latent diffusion for joint subject and text conditional image generation. *arXiv preprint arXiv:2303.09319*, 2023.
 
-Y. Ma, H. Yang, W. Wang, J. Fu, and J. Liu. Unified multi-modal latent diffusion for joint subject and text conditional image generation. *arXiv preprint arXiv:2303.09319*, 2023.
+[68] madebyollin. , 2024. URL <https://huggingface.co/datasets/madebyollin/megalith-10m>.
 
-madebyollin. , 2024. URL <https://huggingface.co/datasets/madebyollin/megalith-10m>.
+[69] B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal, et al. Language models are few-shot learners. *arXiv preprint arXiv:2005.14165*, 2020.
 
-B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal, et al. Language models are few-shot learners. *arXiv preprint arXiv:2005.14165*, 2020.
+[70] A. Masry, X. L. Do, J. Q. Tan, S. Joty, and E. Hoque. : A benchmark for question answering about charts with visual and logical reasoning. In *Annual Meeting of the Association for Computational Linguistics*, 2022.
 
-A. Masry, X. L. Do, J. Q. Tan, S. Joty, and E. Hoque. : A benchmark for question answering about charts with visual and logical reasoning. In *Annual Meeting of the Association for Computational Linguistics*, 2022.
+[71] mehdidc. , 2024. URL <https://huggingface.co/datasets/mehdidc/yfcc15m>.
 
-mehdidc. , 2024. URL <https://huggingface.co/datasets/mehdidc/yfcc15m>.
+[72] W. Peebles and S. Xie. Scalable diffusion models with transformers. In *Proc. IEEE Int. Conf. Comput. Vision*, 2023.
 
-W. Peebles and S. Xie. Scalable diffusion models with transformers. In *Proc. IEEE Int. Conf. Comput. Vision*, 2023.
+[73] D. Podell, Z. English, K. Lacey, A. Blattmann, T. Dockhorn, J. Müller, J. Penna, and R. Rombach. : Improving latent diffusion models for high-resolution image synthesis. In *Proc. Int’l Conf. Learning Representations*, 2024.
 
-D. Podell, Z. English, K. Lacey, A. Blattmann, T. Dockhorn, J. Müller, J. Penna, and R. Rombach. : Improving latent diffusion models for high-resolution image synthesis. In *Proc. Int’l Conf. Learning Representations*, 2024.
+[74] PyTorch-Contributors. , 2024. URL <https://pytorch.org>.
 
-PyTorch-Contributors. , 2024. URL <https://pytorch.org>.
+[75] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark, et al. Learning transferable visual models from natural language supervision. In *Proc. Int’l Conf. Machine Learning*, 2021.
 
-A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark, et al. Learning transferable visual models from natural language supervision. In *Proc. Int’l Conf. Machine Learning*, 2021.
+[76] A. Ramesh, P. Dhariwal, A. Nichol, C. Chu, and M. Chen. Hierarchical text-conditional image generation with CLIP latents. *arXiv preprint arXiv:2204.06125*, 2022.
 
-A. Ramesh, P. Dhariwal, A. Nichol, C. Chu, and M. Chen. Hierarchical text-conditional image generation with CLIP latents. *arXiv preprint arXiv:2204.06125*, 2022.
+[77] R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer. High-resolution image synthesis with latent diffusion models. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2022.
 
-R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer. High-resolution image synthesis with latent diffusion models. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2022.
+[78] L. Ruan, Y. Ma, H. Yang, H. He, B. Liu, J. Fu, N. J. Yuan, Q. Jin, and B. Guo. : Learning multi-modal diffusion models for joint audio and video generation. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2022.
 
-L. Ruan, Y. Ma, H. Yang, H. He, B. Liu, J. Fu, N. J. Yuan, Q. Jin, and B. Guo. : Learning multi-modal diffusion models for joint audio and video generation. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2022.
+[79] C. Saharia, W. Chan, S. Saxena, L. Li, J. Whang, E. L. Denton, K. Ghasemipour, R. Gontijo Lopes, B. Karagol Ayan, T. Salimans, et al. Photorealistic text-to-image diffusion models with deep language understanding. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2022.
 
-C. Saharia, W. Chan, S. Saxena, L. Li, J. Whang, E. L. Denton, K. Ghasemipour, R. Gontijo Lopes, B. Karagol Ayan, T. Salimans, et al. Photorealistic text-to-image diffusion models with deep language understanding. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2022.
+[80] S. Shah, A. Mishra, N. Yadati, and P. P. Talukdar. : Knowledge-aware visual question answering. In *Proc. AAAI Conf. on Artificial Intelligence*, 2019.
 
-S. Shah, A. Mishra, N. Yadati, and P. P. Talukdar. : Knowledge-aware visual question answering. In *Proc. AAAI Conf. on Artificial Intelligence*, 2019.
+[81] A. Singh, V. Natarajan, M. Shah, Y. Jiang, X. Chen, D. Batra, D. Parikh, and M. Rohrbach. Towards VQA models that can read. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2019.
 
-A. Singh, V. Natarajan, M. Shah, Y. Jiang, X. Chen, D. Batra, D. Parikh, and M. Rohrbach. Towards VQA models that can read. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2019.
+[82] V. Singla, K. Yue, S. Paul, R. Shirkavand, M. Jayawardhana, A. Ganjdanesh, H. Huang, A. Bhatele, G. Somepalli, and T. Goldstein. From pixels to prose: A large dataset of dense image captions. *arXiv preprint arXiv:2406.10328*, 2024.
 
-V. Singla, K. Yue, S. Paul, R. Shirkavand, M. Jayawardhana, A. Ganjdanesh, H. Huang, A. Bhatele, G. Somepalli, and T. Goldstein. From pixels to prose: A large dataset of dense image captions. *arXiv preprint arXiv:2406.10328*, 2024.
+[83] Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon, and B. Poole. Score-based generative modeling through stochastic differential equations. In *Proc. Int’l Conf. Learning Representations*, 2021.
 
-Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon, and B. Poole. Score-based generative modeling through stochastic differential equations. In *Proc. Int’l Conf. Learning Representations*, 2021.
+[84] K. Srinivasan, K. Raman, J. Chen, M. Bendersky, and M. Najork. : Wikipedia-based image text dataset for multimodal multilingual machine learning. In *Proc. ACM SIGIR Conf. Research and Develop. in Info. Retrieval*, 2021.
 
-K. Srinivasan, K. Raman, J. Chen, M. Bendersky, and M. Najork. : Wikipedia-based image text dataset for multimodal multilingual machine learning. In *Proc. ACM SIGIR Conf. Research and Develop. in Info. Retrieval*, 2021.
+[85] K. Sun, J. Pan, Y. Ge, H. Li, H. Duan, X. Wu, R. Zhang, A. Zhou, Z. Qin, Y. Wang, et al. : A benchmark for generative image understanding. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
 
-K. Sun, J. Pan, Y. Ge, H. Li, H. Duan, X. Wu, R. Zhang, A. Zhou, Z. Qin, Y. Wang, et al. : A benchmark for generative image understanding. In *Proc. Annu. Conf. Neural Inf. Process. Systems*, 2024.
+[86] P. Sun, Y. Jiang, S. Chen, S. Zhang, B. Peng, P. Luo, and Z. Yuan. Autoregressive model beats diffusion: LLaMA for scalable image generation. *arXiv preprint arXiv:2406.06525*, 2024.
 
-P. Sun, Y. Jiang, S. Chen, S. Zhang, B. Peng, P. Luo, and Z. Yuan. Autoregressive model beats diffusion: LLaMA for scalable image generation. *arXiv preprint arXiv:2406.06525*, 2024.
+[87] Q. Sun, Q. Yu, Y. Cui, F. Zhang, X. Zhang, Y. Wang, H. Gao, J. Liu, T. Huang, and X. Wang. Generative pretraining in multimodality. In *Proc. Int’l Conf. Learning Representations*, 2024.
 
-Q. Sun, Q. Yu, Y. Cui, F. Zhang, X. Zhang, Y. Wang, H. Gao, J. Liu, T. Huang, and X. Wang. Generative pretraining in multimodality. In *Proc. Int’l Conf. Learning Representations*, 2024.
+[88] C. Team. Chameleon: Mixed-modal early-fusion foundation models. *arXiv preprint arXiv:2405.09818*, 2024.
 
-C. Team. Chameleon: Mixed-modal early-fusion foundation models. *arXiv preprint arXiv:2405.09818*, 2024.
+[89] G. Team. Gemini: a family of highly capable multimodal models. *arXiv preprint arXiv:2312.11805*, 2023.
 
-G. Team. Gemini: a family of highly capable multimodal models. *arXiv preprint arXiv:2312.11805*, 2023.
+[90] S. Tong, E. Brown, P. Wu, S. Woo, M. Middepogu, S. C. Akula, J. Yang, S. Yang, A. Iyer, X. Pan, et al. Cambrian-1: A fully open, vision-centric exploration of multimodal llms. *arXiv preprint arXiv:2406.16860*, 2024.
 
-S. Tong, E. Brown, P. Wu, S. Woo, M. Middepogu, S. C. Akula, J. Yang, S. Yang, A. Iyer, X. Pan, et al. Cambrian-1: A fully open, vision-centric exploration of multimodal llms. *arXiv preprint arXiv:2406.16860*, 2024.
+[91] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, et al. : Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
 
-H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, et al. : Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
+[92] H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, et al. : Open foundation and fine-tuned chat models. *arXiv preprint arXiv:2307.09288*, 2023.
 
-H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, et al. : Open foundation and fine-tuned chat models. *arXiv preprint arXiv:2307.09288*, 2023.
+[93] C. N. Vasconcelos, A. Rashwan, A. Waters, T. Walker, K. Xu, J. Yan, R. Qian, Y. Li, S. LUO, Y. Onoe, et al. Greedy growing enables high-resolution pixel-based diffusion models. *Transactions on Machine Learning Research*, 2024.
 
-C. N. Vasconcelos, A. Rashwan, A. Waters, T. Walker, K. Xu, J. Yan, R. Qian, Y. Li, S. LUO, Y. Onoe, et al. Greedy growing enables high-resolution pixel-based diffusion models. *Transactions on Machine Learning Research*, 2024.
+[94] P. Wang, S. Bai, S. Tan, S. Wang, Z. Fan, J. Bai, K. Chen, X. Liu, J. Wang, W. Ge, et al. : Enhancing vision-language model’s perception of the world at any resolution. *arXiv preprint arXiv:2409.12191*, 2024.
 
-P. Wang, S. Bai, S. Tan, S. Wang, Z. Fan, J. Bai, K. Chen, X. Liu, J. Wang, W. Ge, et al. : Enhancing vision-language model’s perception of the world at any resolution. *arXiv preprint arXiv:2409.12191*, 2024.
+[95] X. Wang, X. Zhang, Z. Luo, Q. Sun, Y. Cui, J. Wang, F. Zhang, Y. Wang, Z. Li, Q. Yu, et al. Emu3: Next-token prediction is all you need. *arXiv preprint arXiv:2409.18869*, 2024.
 
-X. Wang, X. Zhang, Z. Luo, Q. Sun, Y. Cui, J. Wang, F. Zhang, Y. Wang, Z. Li, Q. Yu, et al. Emu3: Next-token prediction is all you need. *arXiv preprint arXiv:2409.18869*, 2024.
+[96] S. Woo, S. Debnath, R. Hu, X. Chen, Z. Liu, I. S. Kweon, and S. Xie. : Co-designing and scaling ConvNets with masked autoencoders. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2023.
 
-S. Woo, S. Debnath, R. Hu, X. Chen, Z. Liu, I. S. Kweon, and S. Xie. : Co-designing and scaling ConvNets with masked autoencoders. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2023.
+[97] C. Wu, X. Chen, Z. Wu, Y. Ma, X. Liu, Z. Pan, W. Liu, Z. Xie, X. Yu, C. Ruan, et al. Janus: Decoupling visual encoding for unified multimodal understanding and generation. *arXiv preprint arXiv:2410.13848*, 2024.
 
-C. Wu, X. Chen, Z. Wu, Y. Ma, X. Liu, Z. Pan, W. Liu, Z. Xie, X. Yu, C. Ruan, et al. Janus: Decoupling visual encoding for unified multimodal understanding and generation. *arXiv preprint arXiv:2410.13848*, 2024.
+[98] S. Wu, H. Fei, L. Qu, W. Ji, and T.-S. Chua. : Any-to-any multimodal LLM. In *Proc. Int’l Conf. Machine Learning*, 2024.
 
-S. Wu, H. Fei, L. Qu, W. Ji, and T.-S. Chua. : Any-to-any multimodal LLM. In *Proc. Int’l Conf. Machine Learning*, 2024.
+[99] Y. Wu, Z. Zhang, J. Chen, H. Tang, D. Li, Y. Fang, L. Zhu, E. Xie, H. Yin, L. Yi, et al. : A unified foundation model integrating visual understanding and generation. *arXiv preprint arXiv:2409.04429*, 2024.
 
-Y. Wu, Z. Zhang, J. Chen, H. Tang, D. Li, Y. Fang, L. Zhu, E. Xie, H. Yin, L. Yi, et al. : A unified foundation model integrating visual understanding and generation. *arXiv preprint arXiv:2409.04429*, 2024.
+[100] J. Xie, W. Mao, Z. Bai, D. J. Zhang, W. Wang, K. Q. Lin, Y. Gu, Z. Chen, Z. Yang, and M. Z. Shou. Show-o: One single transformer to unify multimodal understanding and generation. *arXiv preprint arXiv:2408.12528*, 2024.
 
-J. Xie, W. Mao, Z. Bai, D. J. Zhang, W. Wang, K. Q. Lin, Y. Gu, Z. Chen, Z. Yang, and M. Z. Shou. Show-o: One single transformer to unify multimodal understanding and generation. *arXiv preprint arXiv:2408.12528*, 2024.
+[101] H. Ye, D.-A. Huang, Y. Lu, Z. Yu, W. Ping, A. Tao, J. Kautz, S. Han, D. Xu, P. Molchanov, et al. : Cross-modality alignment for large language model. *arXiv preprint arXiv:2405.19335*, 2024.
 
-H. Ye, D.-A. Huang, Y. Lu, Z. Yu, W. Ping, A. Tao, J. Kautz, S. Han, D. Xu, P. Molchanov, et al. : Cross-modality alignment for large language model. *arXiv preprint arXiv:2405.19335*, 2024.
+[102] L. Yu, J. Lezama, N. B. Gundavarapu, L. Versari, K. Sohn, D. Minnen, Y. Cheng, A. Gupta, X. Gu, A. G. Hauptmann, et al. Language model beats diffusion-tokenizer is key to visual generation. In *Proc. Int’l Conf. Learning Representations*, 2024.
 
-L. Yu, J. Lezama, N. B. Gundavarapu, L. Versari, K. Sohn, D. Minnen, Y. Cheng, A. Gupta, X. Gu, A. G. Hauptmann, et al. Language model beats diffusion-tokenizer is key to visual generation. In *Proc. Int’l Conf. Learning Representations*, 2024.
+[103] S. Yu, S. Kwak, H. Jang, J. Jeong, J. Huang, J. Shin, and S. Xie. Representation alignment for generation: Training diffusion transformers is easier than you think. *arXiv preprint arXiv:2410.06940*, 2024.
 
-S. Yu, S. Kwak, H. Jang, J. Jeong, J. Huang, J. Shin, and S. Xie. Representation alignment for generation: Training diffusion transformers is easier than you think. *arXiv preprint arXiv:2410.06940*, 2024.
+[104] W. Yu, Z. Yang, L. Li, J. Wang, K. Lin, Z. Liu, X. Wang, and L. Wang. : Evaluating large multimodal models for integrated capabilities. In *Proc. Int’l Conf. Machine Learning*, 2024.
 
-W. Yu, Z. Yang, L. Li, J. Wang, K. Lin, Z. Liu, X. Wang, and L. Wang. : Evaluating large multimodal models for integrated capabilities. In *Proc. Int’l Conf. Machine Learning*, 2024.
+[105] X. Yue, Y. Ni, K. Zhang, T. Zheng, R. Liu, G. Zhang, S. Stevens, D. Jiang, W. Ren, Y. Sun, et al. : A massive multi-discipline multimodal understanding and reasoning benchmark for expert AGI. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2024.
 
-X. Yue, Y. Ni, K. Zhang, T. Zheng, R. Liu, G. Zhang, S. Stevens, D. Jiang, W. Ren, Y. Sun, et al. : A massive multi-discipline multimodal understanding and reasoning benchmark for expert AGI. In *Proc. IEEE Int’l Conf. Computer Vision and Pattern Recognition*, 2024.
+[106] X. Zhai, B. Mustafa, A. Kolesnikov, and L. Beyer. Sigmoid loss for language image pre-training. In *Proc. IEEE Int. Conf. Comput. Vision*, 2023.
 
-X. Zhai, B. Mustafa, A. Kolesnikov, and L. Beyer. Sigmoid loss for language image pre-training. In *Proc. IEEE Int. Conf. Comput. Vision*, 2023.
+[107] C. Zhao, Y. Song, W. Wang, H. Feng, E. Ding, Y. Sun, X. Xiao, and J. Wang. : One transformer for both diffusion and autoregression. *arXiv preprint arXiv:2409.16280*, 2024.
 
-C. Zhao, Y. Song, W. Wang, H. Feng, E. Ding, Y. Sun, X. Xiao, and J. Wang. : One transformer for both diffusion and autoregression. *arXiv preprint arXiv:2409.16280*, 2024.
+[108] C. Zhou, L. Yu, A. Babu, K. Tirumala, M. Yasunaga, L. Shamis, J. Kahn, X. Ma, L. Zettlemoyer, and O. Levy. Transfusion: Predict the next token and diffuse images with one multi-modal model. *arXiv preprint arXiv:2408.11039*, 2024.
 
-C. Zhou, L. Yu, A. Babu, K. Tirumala, M. Yasunaga, L. Shamis, J. Kahn, X. Ma, L. Zettlemoyer, and O. Levy. Transfusion: Predict the next token and diffuse images with one multi-modal model. *arXiv preprint arXiv:2408.11039*, 2024.
+[109] Y. Zhu, M. Zhu, N. Liu, Z. Ou, X. Mou, and J. Tang. : Efficient multi-modal assistant with small language model. *arXiv preprint arXiv:2401.02330*, 2024.
 
-Y. Zhu, M. Zhu, N. Liu, Z. Ou, X. Mou, and J. Tang. : Efficient multi-modal assistant with small language model. *arXiv preprint arXiv:2401.02330*, 2024.
-
-L. Zhuo, R. Du, H. Xiao, Y. Li, D. Liu, R. Huang, W. Liu, L. Zhao, F.-Y. Wang, Z. Ma, et al. : Making Lumina-T2X stronger and faster with Next-DiT. *arXiv preprint arXiv:2406.18583*, 2024.
+[110] L. Zhuo, R. Du, H. Xiao, Y. Li, D. Liu, R. Huang, W. Liu, L. Zhao, F.-Y. Wang, Z. Ma, et al. : Making Lumina-T2X stronger and faster with Next-DiT. *arXiv preprint arXiv:2406.18583*, 2024.
 
 # Appendix
 

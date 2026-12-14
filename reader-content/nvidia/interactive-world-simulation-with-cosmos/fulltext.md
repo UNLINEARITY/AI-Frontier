@@ -2294,281 +2294,279 @@ Rain reduces the mean valid-return fraction from 0.587 to 0.434 (26%), while dri
 
 For pixels valid in both a weather run and its same-seed sunny reference, mean absolute range differences are 2.8–5.1 m, below the 5.9–6.7 m differences between sunny seeds. In this scene, weather prompts therefore change return coverage and intensity while shared-return geometry remains comparatively stable. This response suggests a path toward more realistic joint RGB–LiDAR simulation, with environmental prompts shaping both appearance and sensor returns.
 
-136
+## References
 
-urlstyle
+[1] Krish Agarwal, Zhuoming Chen, Cheng Luo, Yongqi Chen, Haizhong Zheng, Xun Huang, Atri Rudra, and Beidi Chen. . In *NeurIPS*, 2026. URL <https://www.infini-ai-lab.cmu.edu/>. To appear.
 
-Krish Agarwal, Zhuoming Chen, Cheng Luo, Yongqi Chen, Haizhong Zheng, Xun Huang, Atri Rudra, and Beidi Chen. . In *NeurIPS*, 2026. URL <https://www.infini-ai-lab.cmu.edu/>. To appear.
+[2] Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. : Self-supervised video models enable understanding, prediction and planning. *arXiv preprint arXiv:2506.09985*, 2025.
 
-Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. : Self-supervised video models enable understanding, prediction and planning. *arXiv preprint arXiv:2506.09985*, 2025.
+[3] Sherwin Bahmani, Tianchang Shen, Jiawei Ren, Jiahui Huang, Yifeng Jiang, Haithem Turki, Andrea Tagliasacchi, David B. Lindell, Zan Gojcic, Sanja Fidler, et al. : Generative 3D scene reconstruction via video diffusion model self-distillation. In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/85e446f011bd3b6ee382ef2a7e47f20e-Abstract-Conference.html>.
 
-Sherwin Bahmani, Tianchang Shen, Jiawei Ren, Jiahui Huang, Yifeng Jiang, Haithem Turki, Andrea Tagliasacchi, David B. Lindell, Zan Gojcic, Sanja Fidler, et al. : Generative 3D scene reconstruction via video diffusion model self-distillation. In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/85e446f011bd3b6ee382ef2a7e47f20e-Abstract-Conference.html>.
+[4] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. technical report. *arXiv preprint arXiv:2511.21631*, 2025.
 
-Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. technical report. *arXiv preprint arXiv:2511.21631*, 2025.
+[5] Aarti Basant, Amlan Kar, Despoina Paschalidou, Fangyin Wei, Francesco Ferroni, Guillermo Garcia Cobo, Haithem Turki, Huan Ling, Jaewoo Seo, James Lucas, et al. . *arXiv preprint arXiv:2606.03159*, 2026. URL <https://arxiv.org/abs/2606.03159>.
 
-Aarti Basant, Amlan Kar, Despoina Paschalidou, Fangyin Wei, Francesco Ferroni, Guillermo Garcia Cobo, Haithem Turki, Huan Ling, Jaewoo Seo, James Lucas, et al. . *arXiv preprint arXiv:2606.03159*, 2026. URL <https://arxiv.org/abs/2606.03159>.
+[6] Mikołaj Bińkowski, Danica J. Sutherland, Michael Arbel, and Arthur Gretton. Demystifying MMD GANs. In *International Conference on Learning Representations (ICLR)*, 2018. URL <https://arxiv.org/abs/1801.01401>.
 
-Mikołaj Bińkowski, Danica J. Sutherland, Michael Arbel, and Arthur Gretton. Demystifying MMD GANs. In *International Conference on Learning Representations (ICLR)*, 2018. URL <https://arxiv.org/abs/1801.01401>.
+[7] Ollin Boer Bohan. . <https://github.com/madebyollin/taehv>, 2025.
 
-Ollin Boer Bohan. . <https://github.com/madebyollin/taehv>, 2025.
+[8] Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. : Generative interactive environments. In *ICML*, 2024.
 
-Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. : Generative interactive environments. In *ICML*, 2024.
+[9] Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xuan Hu, Xu Huang, et al. : A large-scale manipulation platform for scalable and intelligent embodied systems. In *IROS*, 2025.
 
-Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xuan Hu, Xu Huang, et al. : A large-scale manipulation platform for scalable and intelligent embodied systems. In *IROS*, 2025.
+[10] Joao Carreira and Andrew Zisserman. Quo vadis, action recognition? a new model and the Kinetics dataset. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 6299–6308, July 2017. URL <https://openaccess.thecvf.com/content_cvpr_2017/html/Carreira_Quo_Vadis_Action_CVPR_2017_paper.html>.
 
-Joao Carreira and Andrew Zisserman. Quo vadis, action recognition? a new model and the Kinetics dataset. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 6299–6308, July 2017. URL <https://openaccess.thecvf.com/content_cvpr_2017/html/Carreira_Quo_Vadis_Action_CVPR_2017_paper.html>.
+[11] Henry Che, Xuanchi Ren, Sanja Fidler, Shenlong Wang, Laura Leal-Taixé, and Shengyu Huang. Into the LidarVerse: A real-time unified LiDAR world model across tasks and sensors. *arXiv preprint arXiv:2610.19201*, 2026. URL <https://arxiv.org/abs/2610.19201>.
 
-Henry Che, Xuanchi Ren, Sanja Fidler, Shenlong Wang, Laura Leal-Taixé, and Shengyu Huang. Into the LidarVerse: A real-time unified LiDAR world model across tasks and sensors. *arXiv preprint arXiv:2610.19201*, 2026. URL <https://arxiv.org/abs/2610.19201>.
+[12] Boyuan Chen, Diego Marti Monso, Yilun Du, Max Simchowitz, Russ Tedrake, and Vincent Sitzmann. . In *NeurIPS*, 2024. . URL <https://proceedings.neurips.cc/paper_files/paper/2024/hash/2aee1c4159e48407d68fe16ae8e6e49e-Abstract-Conference.html>.
 
-Boyuan Chen, Diego Marti Monso, Yilun Du, Max Simchowitz, Russ Tedrake, and Vincent Sitzmann. . In *NeurIPS*, 2024. . URL <https://proceedings.neurips.cc/paper_files/paper/2024/hash/2aee1c4159e48407d68fe16ae8e6e49e-Abstract-Conference.html>.
+[13] Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong Huang, Jiashi Feng, and Bingyi Kang. : Consistent depth estimation for super-long videos. In *CVPR*, 2025.
 
-Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong Huang, Jiashi Feng, and Bingyi Kang. : Consistent depth estimation for super-long videos. In *CVPR*, 2025.
+[14] Yukang Chen, Luozhou Wang, Wei Huang, Shuai Yang, Bohan Zhang, Yicheng Xiao, Ruihang Chu, Weian Mao, Qixin Hu, Shaoteng Liu, et al. . *arXiv preprint arXiv:2605.18739*, 2026. URL <https://arxiv.org/abs/2605.18739>.
 
-Yukang Chen, Luozhou Wang, Wei Huang, Shuai Yang, Bohan Zhang, Yicheng Xiao, Ruihang Chu, Weian Mao, Qixin Hu, Shaoteng Liu, et al. . *arXiv preprint arXiv:2605.18739*, 2026. URL <https://arxiv.org/abs/2605.18739>.
+[15] Zhifei Chen, Luozhou Wang, Guibao Shen, Dongyu Yan, Shuai Yang, Tianshuo Xu, Yihua Du, Wei Wang, Tianyi Gui, Lianghua Huang, and Yingcong Chen. . *arXiv preprint arXiv:2608.23565*, 2026. . URL <https://arxiv.org/abs/2608.23565>.
 
-Zhifei Chen, Luozhou Wang, Guibao Shen, Dongyu Yan, Shuai Yang, Tianshuo Xu, Yihua Du, Wei Wang, Tianyi Gui, Lianghua Huang, and Yingcong Chen. . *arXiv preprint arXiv:2608.23565*, 2026. . URL <https://arxiv.org/abs/2608.23565>.
+[16] Ke Cheng, Hanqiao Ye, Lei Shi, Yahui Liu, Yunhan Shen, Jingtao Dong, Zhenke Wang, Wenxuan Ao, Weixiang Xu, Kaining Huang, and Shuhan Shen. . *arXiv preprint arXiv:2607.14005*, 2026. URL <https://arxiv.org/abs/2607.14005>.
 
-Ke Cheng, Hanqiao Ye, Lei Shi, Yahui Liu, Yunhan Shen, Jingtao Dong, Zhenke Wang, Wenxuan Ao, Weixiang Xu, Kaining Huang, and Shuhan Shen. . *arXiv preprint arXiv:2607.14005*, 2026. URL <https://arxiv.org/abs/2607.14005>.
+[17] Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, et al. Emerging properties in unified multimodal pretraining. *arXiv preprint arXiv:2505.14683*, 2025.
 
-Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, et al. Emerging properties in unified multimodal pretraining. *arXiv preprint arXiv:2505.14683*, 2025.
+[18] Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich. : Self-supervised interest point detection and description. In *CVPR Workshops*, 2018.
 
-Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich. : Self-supervised interest point detection and description. In *CVPR Workshops*, 2018.
+[19] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In *ICLR*, 2021. URL <https://arxiv.org/abs/2010.11929>.
 
-Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In *ICLR*, 2021. URL <https://arxiv.org/abs/2010.11929>.
+[20] B. Efron. Bootstrap methods: Another look at the jackknife. *The Annals of Statistics*, 7 (1): 1–26, 1979. . URL <https://doi.org/10.1214/aos/1176344552>.
 
-B. Efron. Bootstrap methods: Another look at the jackknife. *The Annals of Statistics*, 7 (1): 1–26, 1979. . URL <https://doi.org/10.1214/aos/1176344552>.
+[21] Yao Feng, Chendong Xiang, Xinyi Mao, Hengkai Tan, Zuyue Zhang, Shuhe Huang, Kaiwen Zheng, Haitian Liu, Hang Su, and Jun Zhu. : Embodied video diffusion model for closed-loop control. *arXiv preprint arXiv:2512.17661*, 2025. URL <https://arxiv.org/abs/2512.17661>.
 
-Yao Feng, Chendong Xiang, Xinyi Mao, Hengkai Tan, Zuyue Zhang, Shuhe Huang, Kaiwen Zheng, Haitian Liu, Hang Su, and Jun Zhu. : Embodied video diffusion model for closed-loop control. *arXiv preprint arXiv:2512.17661*, 2025. URL <https://arxiv.org/abs/2512.17661>.
+[22] Chelsea Finn and Sergey Levine. Deep visual foresight for planning robot motion. In *2017 IEEE International Conference on Robotics and Automation (ICRA)*, pages 2786–2793. IEEE, 2017. . URL <https://doi.org/10.1109/ICRA.2017.7989324>.
 
-Chelsea Finn and Sergey Levine. Deep visual foresight for planning robot motion. In *2017 IEEE International Conference on Robotics and Automation (ICRA)*, pages 2786–2793. IEEE, 2017. . URL <https://doi.org/10.1109/ICRA.2017.7989324>.
+[23] Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu. . In *ICLR*, 2024. URL <https://openreview.net/forum?id=sBQwvucduK>.
 
-Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu. . In *ICLR*, 2024. URL <https://openreview.net/forum?id=sBQwvucduK>.
+[24] Shenyuan Gao, William Liang, Kaiyuan Zheng, Ayaan Malik, Seonghyeon Ye, Sihyun Yu, Wei-Cheng Tseng, Yuzhu Dong, Kaichun Mo, Chen-Hsuan Lin, et al. : A generalist robot world model from large-scale human videos. In *ICML*, 2026. URL <https://proceedings.mlr.press/v306/gao26q.html>.
 
-Shenyuan Gao, William Liang, Kaiyuan Zheng, Ayaan Malik, Seonghyeon Ye, Sihyun Yu, Wei-Cheng Tseng, Yuzhu Dong, Kaichun Mo, Chen-Hsuan Lin, et al. : A generalist robot world model from large-scale human videos. In *ICML*, 2026. URL <https://proceedings.mlr.press/v306/gao26q.html>.
+[25] Zelin Gao, Qiuyu Wang, Jiapeng Zhu, Jingye Chen, Zichen Liu, Qingyan Bai, Jiahao Wang, Yufeng Yuan, Hanlin Wang, Yichong Lu, Ka Leong Cheng, Haojie Zhang, Jian Gao, Tianrui Feng, Yuzheng Liu, Yao Yao, Yinghao Xu, Xing Zhu, Yujun Shen, and Hao Ouyang. . *arXiv preprint arXiv:2607.07534*, 2026. URL <https://arxiv.org/abs/2607.07534>.
 
-Zelin Gao, Qiuyu Wang, Jiapeng Zhu, Jingye Chen, Zichen Liu, Qingyan Bai, Jiahao Wang, Yufeng Yuan, Hanlin Wang, Yichong Lu, Ka Leong Cheng, Haojie Zhang, Jian Gao, Tianrui Feng, Yuzheng Liu, Yao Yao, Yinghao Xu, Xing Zhu, Yujun Shen, and Hao Ouyang. . *arXiv preprint arXiv:2607.07534*, 2026. URL <https://arxiv.org/abs/2607.07534>.
+[26] Kristen Grauman, Andrew Westbury, Lorenzo Torresani, Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote, et al. : Understanding skilled human activity from first- and third-person perspectives. In *CVPR*, 2024.
 
-Kristen Grauman, Andrew Westbury, Lorenzo Torresani, Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote, et al. : Understanding skilled human activity from first- and third-person perspectives. In *CVPR*, 2024.
+[27] Arthur Gretton, Karsten M. Borgwardt, Malte J. Rasch, Bernhard Schölkopf, and Alexander Smola. A kernel two-sample test. *JMLR*, 13 (25): 723–773, 2012. URL <https://www.jmlr.org/papers/v13/gretton12a.html>.
 
-Arthur Gretton, Karsten M. Borgwardt, Malte J. Rasch, Bernhard Schölkopf, and Alexander Smola. A kernel two-sample test. *JMLR*, 13 (25): 723–773, 2012. URL <https://www.jmlr.org/papers/v13/gretton12a.html>.
+[28] Jun Guo, Qiwei Li, Peiyan Li, Zilong Chen, Nan Sun, Yifei Su, Heyun Wang, Yuan Zhang, Xinghang Li, and Huaping Liu. . *arXiv preprint arXiv:2604.26694*, 2026. . URL <https://arxiv.org/abs/2604.26694>.
 
-Jun Guo, Qiwei Li, Peiyan Li, Zilong Chen, Nan Sun, Yifei Su, Heyun Wang, Yuan Zhang, Xinghang Li, and Huaping Liu. . *arXiv preprint arXiv:2604.26694*, 2026. . URL <https://arxiv.org/abs/2604.26694>.
+[29] Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, and Chelsea Finn. : A controllable generative world model for robot manipulation. In *ICLR*, 2026.
 
-Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, and Chelsea Finn. : A controllable generative world model for robot manipulation. In *ICLR*, 2026.
+[30] Ahmet H. Güzel, Jenny Seidenschwarz, Benjamin Graham, Jonathan Sadeghi, Jeffrey Hawke, and Ilija Bogunovic. . *arXiv preprint arXiv:2605.18803*, 2026. . URL <https://arxiv.org/abs/2605.18803>.
 
-Ahmet H. Güzel, Jenny Seidenschwarz, Benjamin Graham, Jonathan Sadeghi, Jeffrey Hawke, and Ilija Bogunovic. . *arXiv preprint arXiv:2605.18803*, 2026. . URL <https://arxiv.org/abs/2605.18803>.
+[31] David Ha and Jürgen Schmidhuber. World models. *arXiv preprint arXiv:1803.10122*, 2018.
 
-David Ha and Jürgen Schmidhuber. World models. *arXiv preprint arXiv:1803.10122*, 2018.
+[32] Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James Davidson. Learning latent dynamics for planning from pixels. In *ICML*, 2019.
 
-Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James Davidson. Learning latent dynamics for planning from pixels. In *ICML*, 2019.
+[33] Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi. Dream to control: Learning behaviors by latent imagination. In *ICLR*, 2020.
 
-Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi. Dream to control: Learning behaviors by latent imagination. In *ICLR*, 2020.
+[34] Ali Hassani, Steven Walton, Jiachen Li, Shen Li, and Humphrey Shi. Neighborhood attention transformer. In *CVPR*, 2023.
 
-Ali Hassani, Steven Walton, Jiachen Li, Shen Li, and Humphrey Shi. Neighborhood attention transformer. In *CVPR*, 2023.
+[35] Hao He, Yinghao Xu, Yuwei Guo, Gordon Wetzstein, Bo Dai, Hongsheng Li, and Ceyuan Yang. : Enabling camera control for video diffusion models. In *ICLR*, 2025. URL <https://proceedings.iclr.cc/paper_files/paper/2025/hash/f98fd73d59d8494489ea970747b91fe4-Abstract-Conference.html>.
 
-Hao He, Yinghao Xu, Yuwei Guo, Gordon Wetzstein, Bo Dai, Hongsheng Li, and Ceyuan Yang. : Enabling camera control for video diffusion models. In *ICLR*, 2025. URL <https://proceedings.iclr.cc/paper_files/paper/2025/hash/f98fd73d59d8494489ea970747b91fe4-Abstract-Conference.html>.
+[36] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. Gans trained by a two time-scale update rule converge to a local nash equilibrium. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, editors, *Advances in Neural Information Processing Systems*, volume 30. Curran Associates, Inc., 2017. URL <https://proceedings.neurips.cc/paper_files/paper/2017/file/8a1d694707eb0fefe65871369074926d-Paper.pdf>.
 
-Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. Gans trained by a two time-scale update rule converge to a local nash equilibrium. In I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, editors, *Advances in Neural Information Processing Systems*, volume 30. Curran Associates, Inc., 2017. URL <https://proceedings.neurips.cc/paper_files/paper/2017/file/8a1d694707eb0fefe65871369074926d-Paper.pdf>.
+[37] Jonathan Ho and Tim Salimans. Classifier-free diffusion guidance. In *NeurIPS Workshop on Deep Generative Models and Downstream Applications*, 2021. URL <https://openreview.net/forum?id=qw8AKxfYbI>.
 
-Jonathan Ho and Tim Salimans. Classifier-free diffusion guidance. In *NeurIPS Workshop on Deep Generative Models and Downstream Applications*, 2021. URL <https://openreview.net/forum?id=qw8AKxfYbI>.
+[38] Boni Hu, Xiong Wei, Haoming Huang, Yong Huang, Chenbo Wang, Yi Yang, Jiancheng Wang, Ruicheng Zhu, Zhimin Yang, Guanglai Liu, Qiaowan Jin, Dongzhuo Wang, Haiwei Kuang, Jiajun Fan, Yue Wu, Jiaxin Wei, Hao Sun, Feihong Yan, Yuyao Zhou, Wei Bi, Kaixuan Wang, Zichao Guo, and Xiaozhi Chen. . *arXiv preprint arXiv:2609.21712*, 2026. URL <https://arxiv.org/abs/2609.21712>.
 
-Boni Hu, Xiong Wei, Haoming Huang, Yong Huang, Chenbo Wang, Yi Yang, Jiancheng Wang, Ruicheng Zhu, Zhimin Yang, Guanglai Liu, Qiaowan Jin, Dongzhuo Wang, Haiwei Kuang, Jiajun Fan, Yue Wu, Jiaxin Wei, Hao Sun, Feihong Yan, Yuyao Zhou, Wei Bi, Kaixuan Wang, Zichao Guo, and Xiaozhi Chen. . *arXiv preprint arXiv:2609.21712*, 2026. URL <https://arxiv.org/abs/2609.21712>.
+[39] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. : Low-rank adaptation of large language models. In *ICLR*, 2022. URL <https://arxiv.org/abs/2106.09685>.
 
-Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. : Low-rank adaptation of large language models. In *ICLR*, 2022. URL <https://arxiv.org/abs/2106.09685>.
+[40] Jiahui Huang, Qunjie Zhou, Hesam Rabeti, Aleksandr Korovko, Huan Ling, Xuanchi Ren, Tianchang Shen, Jun Gao, Dmitry Slepichev, Chen-Hsuan Lin, et al. : Video pose engine for 3D geometric perception. *arXiv preprint arXiv:2508.10934*, 2025.
 
-Jiahui Huang, Qunjie Zhou, Hesam Rabeti, Aleksandr Korovko, Huan Ling, Xuanchi Ren, Tianchang Shen, Jun Gao, Dmitry Slepichev, Chen-Hsuan Lin, et al. : Video pose engine for 3D geometric perception. *arXiv preprint arXiv:2508.10934*, 2025.
+[41] Junchao Huang, Ziyang Ye, Xinting Hu, Tianyu He, Guiyu Zhang, Shaoshuai Shi, Jiang Bian, and Li Jiang. . In *ICML*, 2026. URL <https://proceedings.mlr.press/v306/huang26bt.html>.
 
-Junchao Huang, Ziyang Ye, Xinting Hu, Tianyu He, Guiyu Zhang, Shaoshuai Shi, Jiang Bian, and Li Jiang. . In *ICML*, 2026. URL <https://proceedings.mlr.press/v306/huang26bt.html>.
+[42] Lianghua Huang, Zhi-Fan Wu, Yupeng Shi, Wei Wang, Mengyang Feng, Junjie He, Chen-Wei Xie, Yu Liu, Jingren Zhou, Ang Wang, Bang Zhang, Baole Ai, Chen Liang, Cheng Yu, Chongyang Zhong, Jinwei Qi, Kai Zhu, Pandeng Li, Peng Zhang, Wenyuan Zhang, Xinhua Cheng, Yitong Huang, Yun Zheng, Yuxiang Bao, Yuzheng Wang, and Zoubin Bi. . *arXiv preprint arXiv:2607.04443*, 2026. URL <https://arxiv.org/abs/2607.04443>.
 
-Lianghua Huang, Zhi-Fan Wu, Yupeng Shi, Wei Wang, Mengyang Feng, Junjie He, Chen-Wei Xie, Yu Liu, Jingren Zhou, Ang Wang, Bang Zhang, Baole Ai, Chen Liang, Cheng Yu, Chongyang Zhong, Jinwei Qi, Kai Zhu, Pandeng Li, Peng Zhang, Wenyuan Zhang, Xinhua Cheng, Yitong Huang, Yun Zheng, Yuxiang Bao, Yuzheng Wang, and Zoubin Bi. . *arXiv preprint arXiv:2607.04443*, 2026. URL <https://arxiv.org/abs/2607.04443>.
+[43] Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. . In *NeurIPS*, 2025. . URL <https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4823f831af67a3ef15e41a85434422a-Abstract-Conference.html>.
 
-Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. . In *NeurIPS*, 2025. . URL <https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4823f831af67a3ef15e41a85434422a-Abstract-Conference.html>.
+[44] Ze Huang, Jiahui Zhang, Hairuo Liu, Chenxi Zhang, Ran Cheng, and Li Zhang. . *arXiv preprint arXiv:2606.29501*, 2026. . URL <https://arxiv.org/abs/2606.29501>.
 
-Ze Huang, Jiahui Zhang, Hairuo Liu, Chenxi Zhang, Ran Cheng, and Li Zhang. . *arXiv preprint arXiv:2606.29501*, 2026. . URL <https://arxiv.org/abs/2606.29501>.
+[45] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, et al. : Comprehensive benchmark suite for video generative models. In *CVPR*, 2024.
 
-Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, et al. : Comprehensive benchmark suite for video generative models. In *CVPR*, 2024.
+[46] I2RT Robotics. arm series. <https://doc.i2rt.com/products/yam>, n.d. Accessed: 2026-10-19.
 
-I2RT Robotics. arm series. <https://doc.i2rt.com/products/yam>, n.d. Accessed: 2026-10-19.
+[47] InSpatio Team, Donghui Shen, Guofeng Zhang, Haomin Liu, Haoyu Ji, Hujun Bao, Hongjia Zhai, Jialin Liu, Jing Guo, Nan Wang, Siji Pan, Weihong Pan, Weijian Xie, Xianbin Liu, Xiaojun Xiang, Xiaoyu Zhang, Xinyu Chen, Yifu Wang, Yipeng Chen, Zhenzhou Fan, Zhewen Le, Zhichao Ye, and Ziqiang Zhao. . *arXiv preprint arXiv:2604.07209*, 2026. . URL <https://arxiv.org/abs/2604.07209>.
 
-InSpatio Team, Donghui Shen, Guofeng Zhang, Haomin Liu, Haoyu Ji, Hujun Bao, Hongjia Zhai, Jialin Liu, Jing Guo, Nan Wang, Siji Pan, Weihong Pan, Weijian Xie, Xianbin Liu, Xiaojun Xiang, Xiaoyu Zhang, Xinyu Chen, Yifu Wang, Yipeng Chen, Zhenzhou Fan, Zhewen Le, Zhichao Ye, and Ziqiang Zhao. . *arXiv preprint arXiv:2604.07209*, 2026. . URL <https://arxiv.org/abs/2604.07209>.
+[48] Sam Ade Jacobs, Masahiro Tanaka, Chengming Zhang, Minjia Zhang, Shuaiwen Leon Song, Samyam Rajbhandari, and Yuxiong He. : System optimizations for enabling training of extreme long sequence transformer models. *arXiv preprint arXiv:2309.14509*, 2023.
 
-Sam Ade Jacobs, Masahiro Tanaka, Chengming Zhang, Minjia Zhang, Shuaiwen Leon Song, Samyam Rajbhandari, and Yuxiong He. : System optimizations for enabling training of extreme long sequence transformer models. *arXiv preprint arXiv:2309.14509*, 2023.
+[49] Yuxin Jiang, Shengcong Chen, Siyuan Huang, Liliang Chen, Pengfei Zhou, Yue Liao, Xindong He, Chiming Liu, Hongsheng Li, Maoqing Yao, and Guanghui Ren. : Envisioning embodied environments with action condition. In *NeurIPS Workshop on Embodied World Models for Decision Making*, 2025. URL <https://openreview.net/forum?id=zIiV66Dimq>.
 
-Yuxin Jiang, Shengcong Chen, Siyuan Huang, Liliang Chen, Pengfei Zhou, Yue Liao, Xindong He, Chiming Liu, Hongsheng Li, Maoqing Yao, and Guanghui Ren. : Envisioning embodied environments with action condition. In *NeurIPS Workshop on Embodied World Models for Decision Making*, 2025. URL <https://openreview.net/forum?id=zIiV66Dimq>.
+[50] Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom. : Fast encoders for object detection from point clouds. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 12697–12705, 2019. URL <https://openaccess.thecvf.com/content_CVPR_2019/html/Lang_PointPillars_Fast_Encoders_for_Object_Detection_From_Point_Clouds_CVPR_2019_paper.html>.
 
-Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom. : Fast encoders for object detection from point clouds. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pages 12697–12705, 2019. URL <https://openaccess.thecvf.com/content_CVPR_2019/html/Lang_PointPillars_Fast_Encoders_for_Object_Detection_From_Point_Clouds_CVPR_2019_paper.html>.
+[51] Chengshu Li, Ruohan Zhang, Josiah Wong, Cem Gokmen, Sanjana Srivastava, Roberto Martı́n-Martı́n, Chen Wang, Gabrael Levine, Michael Lingelbach, Jiankai Sun, et al. : A benchmark for embodied AI with 1,000 everyday activities and realistic simulation. In *CoRL*, 2023.
 
-Chengshu Li, Ruohan Zhang, Josiah Wong, Cem Gokmen, Sanjana Srivastava, Roberto Martı́n-Martı́n, Chen Wang, Gabrael Levine, Michael Lingelbach, Jiankai Sun, et al. : A benchmark for embodied AI with 1,000 everyday activities and realistic simulation. In *CoRL*, 2023.
+[52] Jianhua Lin. Divergence measures based on the shannon entropy. *IEEE Transactions on Information Theory*, 37 (1): 145–151, 1991. . URL <https://doi.org/10.1109/18.61115>.
 
-Jianhua Lin. Divergence measures based on the shannon entropy. *IEEE Transactions on Information Theory*, 37 (1): 145–151, 1991. . URL <https://doi.org/10.1109/18.61115>.
+[53] Shanchuan Lin, Ceyuan Yang, Hao He, Jianwen Jiang, Yuxi Ren, Xin Xia, Yang Zhao, Xuefeng Xiao, and Lu Jiang. Autoregressive adversarial post-training for real-time interactive video generation. *Advances in Neural Information Processing Systems*, 38: 41061–41086, 2026.
 
-Shanchuan Lin, Ceyuan Yang, Hao He, Jianwen Jiang, Yuxi Ren, Xin Xia, Yang Zhao, Xuefeng Xiao, and Lu Jiang. Autoregressive adversarial post-training for real-time interactive video generation. *Advances in Neural Information Processing Systems*, 38: 41061–41086, 2026.
+[54] Philipp Lindenberger, Paul-Edouard Sarlin, and Marc Pollefeys. . In *ICCV*, 2023. URL <https://openaccess.thecvf.com/content/ICCV2023/html/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.html>.
 
-Philipp Lindenberger, Paul-Edouard Sarlin, and Marc Pollefeys. . In *ICCV*, 2023. URL <https://openaccess.thecvf.com/content/ICCV2023/html/Lindenberger_LightGlue_Local_Feature_Matching_at_Light_Speed_ICCV_2023_paper.html>.
+[55] Kunhao Liu, Wenbo Hu, Jiale Xu, Ying Shan, and Shijian Lu. . In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/935151cc6cb5d8b6816133b75233775a-Abstract-Conference.html>.
 
-Kunhao Liu, Wenbo Hu, Jiale Xu, Ying Shan, and Shijian Lu. . In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/935151cc6cb5d8b6816133b75233775a-Abstract-Conference.html>.
+[56] Xingchao Liu, Chengyue Gong, and Qiang Liu. Flow straight and fast: Learning to generate and transfer data with rectified flow. In *ICLR*, 2023. URL <https://arxiv.org/abs/2209.03003>.
 
-Xingchao Liu, Chengyue Gong, and Qiang Liu. Flow straight and fast: Learning to generate and transfer data with rectified flow. In *ICLR*, 2023. URL <https://arxiv.org/abs/2209.03003>.
+[57] Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In *ICLR*, 2019. URL <https://arxiv.org/abs/1711.05101>.
 
-Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In *ICLR*, 2019. URL <https://arxiv.org/abs/1711.05101>.
+[58] Cheng Lu and Yang Song. Simplifying, stabilizing and scaling continuous-time consistency models. In *ICLR*, 2025. URL <https://proceedings.iclr.cc/paper_files/paper/2025/hash/7e9c2053258b1bdd32ff2654802cd594-Abstract-Conference.html>.
 
-Cheng Lu and Yang Song. Simplifying, stabilizing and scaling continuous-time consistency models. In *ICLR*, 2025. URL <https://proceedings.iclr.cc/paper_files/paper/2025/hash/7e9c2053258b1bdd32ff2654802cd594-Abstract-Conference.html>.
+[59] Mecka AI. : The data engine for physical AI. <https://www.mecka.ai/>, n.d. Accessed: 2026-10-19.
 
-Mecka AI. : The data engine for physical AI. <https://www.mecka.ai/>, n.d. Accessed: 2026-10-19.
+[60] Mayank Mittal, Pascal Roth, James Tigue, Antoine Richard, Octi Zhang, Peter Du, Antonio Serrano-Muñoz, Xinjie Yao, René Zurbrügg, Nikita Rudin, et al. . *arXiv preprint arXiv:2511.04831*, 2025. URL <https://arxiv.org/abs/2511.04831>.
 
-Mayank Mittal, Pascal Roth, James Tigue, Antoine Richard, Octi Zhang, Peter Du, Antonio Serrano-Muñoz, Xinjie Yao, René Zurbrügg, Nikita Rudin, et al. . *arXiv preprint arXiv:2511.04831*, 2025. URL <https://arxiv.org/abs/2511.04831>.
+[61] Jisu Nam, Yicong Hong, Chun-Hao Paul Huang, Feng Liu, JoungBin Lee, Jiyoung Kim, Siyoon Jin, Yunsung Lee, Jaeyoon Jung, Suhwan Choi, Seungryong Kim, and Yang Zhou. . *arXiv preprint arXiv:2603.16871*, 2026. . URL <https://arxiv.org/abs/2603.16871>.
 
-Jisu Nam, Yicong Hong, Chun-Hao Paul Huang, Feng Liu, JoungBin Lee, Jiyoung Kim, Siyoon Jin, Yunsung Lee, Jaeyoon Jung, Suhwan Choi, Seungryong Kim, and Yang Zhou. . *arXiv preprint arXiv:2603.16871*, 2026. . URL <https://arxiv.org/abs/2603.16871>.
+[62] Vinh Nguyen, Michael Carilli, Sukru Burc Eryilmaz, Vartika Singh, Michelle Lin, Natalia Gimelshein, Alban Desmaison, and Edward Yang. Accelerating PyTorch with CUDA graphs. <https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/>, October 2021. October 26, 2021. Accessed October 17, 2026.
 
-Vinh Nguyen, Michael Carilli, Sukru Burc Eryilmaz, Vartika Singh, Michelle Lin, Natalia Gimelshein, Alban Desmaison, and Edward Yang. Accelerating PyTorch with CUDA graphs. <https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/>, October 2021. October 26, 2021. Accessed October 17, 2026.
+[63] NVIDIA. World simulation with video foundation models for physical AI. *arXiv preprint arXiv:2511.00062*, 2025. URL <https://arxiv.org/abs/2511.00062>.
 
-NVIDIA. World simulation with video foundation models for physical AI. *arXiv preprint arXiv:2511.00062*, 2025. URL <https://arxiv.org/abs/2511.00062>.
+[64] NVIDIA. : Conditional world generation with adaptive multimodal control. *arXiv preprint arXiv:2503.14492*, 2025.
 
-NVIDIA. : Conditional world generation with adaptive multimodal control. *arXiv preprint arXiv:2503.14492*, 2025.
+[65] NVIDIA. Cosmos world foundation model platform for physical AI. *arXiv preprint arXiv:2501.03575*, 2025.
 
-NVIDIA. Cosmos world foundation model platform for physical AI. *arXiv preprint arXiv:2501.03575*, 2025.
+[66] NVIDIA. . *arXiv preprint arXiv:2606.02800*, 2026. URL <https://arxiv.org/abs/2606.02800>.
 
-NVIDIA. . *arXiv preprint arXiv:2606.02800*, 2026. URL <https://arxiv.org/abs/2606.02800>.
+[67] NVIDIA. : Public NVIDIA PAI tokenizer configuration and model card. <https://huggingface.co/nvidia/lidarverse>, 2026. Tokenizer configuration: <https://huggingface.co/nvidia/lidarverse/blob/main/lidarverse-tokenizer-pai/config.json>.
 
-NVIDIA. : Public NVIDIA PAI tokenizer configuration and model card. <https://huggingface.co/nvidia/lidarverse>, 2026. Tokenizer configuration: <https://huggingface.co/nvidia/lidarverse/blob/main/lidarverse-tokenizer-pai/config.json>.
+[68] NVIDIA. . <https://github.com/NVIDIA/cosmos-evaluator>, 2026. Release 26.10. Accessed: 2026-10-20.
 
-NVIDIA. . <https://github.com/NVIDIA/cosmos-evaluator>, 2026. Release 26.10. Accessed: 2026-10-20.
+[69] NVIDIA. . <https://huggingface.co/nvidia/GR00T-N1.7-3B>, 2026. Model card. Accessed: 2026-10-20.
 
-NVIDIA. . <https://huggingface.co/nvidia/GR00T-N1.7-3B>, 2026. Model card. Accessed: 2026-10-20.
+[70] NVIDIA. : Robotics simulation and synthetic data generation. <https://developer.nvidia.com/isaac/sim>, 2026. Accessed: 2026-05-09.
 
-NVIDIA. : Robotics simulation and synthetic data generation. <https://developer.nvidia.com/isaac/sim>, 2026. Accessed: 2026-05-09.
+[71] NVIDIA. . <https://docs.omniverse.nvidia.com/materials-and-rendering/latest/rtx-renderer.html>, 2026. Accessed: 2026-10-20.
 
-NVIDIA. . <https://docs.omniverse.nvidia.com/materials-and-rendering/latest/rtx-renderer.html>, 2026. Accessed: 2026-10-20.
+[72] Amine Ouasfi, Runjia Li, Junlin Han, Eric Marchand, Philip H. S. Torr, and Adnane Boukhayma. . *arXiv preprint arXiv:2609.39504*, 2026. . URL <https://arxiv.org/abs/2609.39504>.
 
-Amine Ouasfi, Runjia Li, Junlin Han, Eric Marchand, Philip H. S. Torr, and Adnane Boukhayma. . *arXiv preprint arXiv:2609.39504*, 2026. . URL <https://arxiv.org/abs/2609.39504>.
+[73] PyTorch Contributors. : Ahead-of-time compilation for PyTorch exported models. <https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/torch.compiler_aot_inductor.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
 
-PyTorch Contributors. : Ahead-of-time compilation for PyTorch exported models. <https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/torch.compiler_aot_inductor.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
+[74] PyTorch Contributors. : Variable-length attention using flash attention. <https://docs.pytorch.org/docs/2.12/nn.attention.varlen.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
 
-PyTorch Contributors. : Variable-length attention using flash attention. <https://docs.pytorch.org/docs/2.12/nn.attention.varlen.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
+[75] Runjia Qian, Zile Wang, Jihai Zhang, Kai Zou, Wei Yu, Jiaxing Li, Zexiang Liu, Yaokun Li, Fei Kang, Kaichen Huang, Mengyin An, Haobo Zhang, Biao Jiang, Jiahua Wang, Haofeng Sun, Yang Liu, and Yangguang Li. . *arXiv preprint arXiv:2608.29910*, 2026. . URL <https://arxiv.org/abs/2608.29910>.
 
-Runjia Qian, Zile Wang, Jihai Zhang, Kai Zou, Wei Yu, Jiaxing Li, Zexiang Liu, Yaokun Li, Fei Kang, Kaichen Huang, Mengyin An, Haobo Zhang, Biao Jiang, Jiahua Wang, Haofeng Sun, Yang Liu, and Yangguang Li. . *arXiv preprint arXiv:2608.29910*, 2026. . URL <https://arxiv.org/abs/2608.29910>.
+[76] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. Learning transferable visual models from natural language supervision. In *ICML*, 2021.
 
-Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. Learning transferable visual models from natural language supervision. In *ICML*, 2021.
+[77] Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. : Segment anything in images and videos. In *ICLR*, 2025.
 
-Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. : Segment anything in images and videos. In *ICLR*, 2025.
+[78] Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff, Jay Zhangjie Wu, Runjian Chen, et al. : Scalable synthetic driving data generation with world foundation models. *arXiv preprint arXiv:2506.09042*, 2025.
 
-Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff, Jay Zhangjie Wu, Runjian Chen, et al. : Scalable synthetic driving data generation with world foundation models. *arXiv preprint arXiv:2506.09042*, 2025.
+[79] Xuanchi Ren, Tianchang Shen, Jiahui Huang, Huan Ling, Yifan Lu, Merlin Nimier-David, Thomas Müller, Alexander Keller, Sanja Fidler, and Jun Gao. : 3D-informed world-consistent video generation with precise camera control. In *CVPR*, 2025.
 
-Xuanchi Ren, Tianchang Shen, Jiahui Huang, Huan Ling, Yifan Lu, Merlin Nimier-David, Thomas Müller, Alexander Keller, Sanja Fidler, and Jun Gao. : 3D-informed world-consistent video generation with precise camera control. In *CVPR*, 2025.
+[80] Team Robbyant, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, et al. Advancing open-source world models. *arXiv preprint arXiv:2601.20540*, 2026.
 
-Team Robbyant, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, et al. Advancing open-source world models. *arXiv preprint arXiv:2601.20540*, 2026.
+[81] Paul D. Sampson. Fitting conic sections to “very scattered” data: An iterative refinement of the Bookstein algorithm. *Computer Graphics and Image Processing*, 18 (1): 97–108, 1982. .
 
-Paul D. Sampson. Fitting conic sections to “very scattered” data: An iterative refinement of the Bookstein algorithm. *Computer Graphics and Image Processing*, 18 (1): 97–108, 1982. .
+[82] Georgy Savva, Oscar Michel, Daohan Lu, Suppakit Waiwitlikhit, Timothy Meehan, Dhairya Mishra, Srivats Poddar, Jack Lu, and Saining Xie. . *arXiv preprint arXiv:2602.22208*, 2026. . URL <https://arxiv.org/abs/2602.22208>.
 
-Georgy Savva, Oscar Michel, Daohan Lu, Suppakit Waiwitlikhit, Timothy Meehan, Dhairya Mishra, Srivats Poddar, Jack Lu, and Saining Xie. . *arXiv preprint arXiv:2602.22208*, 2026. . URL <https://arxiv.org/abs/2602.22208>.
+[83] Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, et al. 2.0: Explorable generative 3D worlds. Accepted to SIGGRAPH Asia, 2026. URL <https://nv-tlabs.github.io/Project-Lyra/>.
 
-Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, et al. 2.0: Explorable generative 3D worlds. Accepted to SIGGRAPH Asia, 2026. URL <https://nv-tlabs.github.io/Project-Lyra/>.
+[84] Joonghyuk Shin, Zhengqi Li, Richard Zhang, Jun-Yan Zhu, Jaesik Park, Eli Shechtman, and Xun Huang. . In *ICLR*, 2026. URL <https://openreview.net/forum?id=v1DKz5Vxr7>. Preprint first released in November 2025, arXiv:2511.01266.
 
-Joonghyuk Shin, Zhengqi Li, Richard Zhang, Jun-Yan Zhu, Jaesik Park, Eli Shechtman, and Xun Huang. . In *ICLR*, 2026. URL <https://openreview.net/forum?id=v1DKz5Vxr7>. Preprint first released in November 2025, arXiv:2511.01266.
+[85] Prajwal Singh, Arjun Badola, Seema Kumari, Hajime Nagahara, and Shanmuganathan Raman. . *arXiv preprint arXiv:2609.03639*, 2026. . URL <https://arxiv.org/abs/2609.03639>.
 
-Prajwal Singh, Arjun Badola, Seema Kumari, Hajime Nagahara, and Shanmuganathan Raman. . *arXiv preprint arXiv:2609.03639*, 2026. . URL <https://arxiv.org/abs/2609.03639>.
+[86] Ivan Skorokhodov, Sergey Tulyakov, and Mohamed Elhoseiny. : A continuous video generator with the price, image quality and perks of StyleGAN2. In *CVPR*, 2022.
 
-Ivan Skorokhodov, Sergey Tulyakov, and Mohamed Elhoseiny. : A continuous video generator with the price, image quality and perks of StyleGAN2. In *CVPR*, 2022.
+[87] Chenxi Song, Yanming Yang, and Chi Zhang. . *arXiv preprint arXiv:2609.11548*, 2026. . URL <https://arxiv.org/abs/2609.11548>.
 
-Chenxi Song, Yanming Yang, and Chi Zhang. . *arXiv preprint arXiv:2609.11548*, 2026. . URL <https://arxiv.org/abs/2609.11548>.
+[88] Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever. . In *ICML*, 2023. URL <https://proceedings.mlr.press/v202/song23a.html>.
 
-Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever. . In *ICML*, 2023. URL <https://proceedings.mlr.press/v202/song23a.html>.
+[89] Team HY-World, Chenjie Cao, Xuhui Zuo, Zhenwei Wang, Yisu Zhang, Junta Wu, Zhenyang Liu, Yuning Gong, Yang Liu, Bo Yuan, Chao Zhang, Coopers Li, Dongyuan Guo, Fan Yang, Haiyu Zhang, Hang Cao, Jianchen Zhu, Jiaxin Lin, Jie Xiao, Jihong Zhang, Junlin Yu, Lei Wang, Lifu Wang, Lilin Wang, Linus, Minghui Chen, Peng He, Penghao Zhao, Qi Chen, Rui Chen, Rui Shao, Sicong Liu, Wangchen Qin, Xiaochuan Niu, Xiang Yuan, Yi Sun, Yifei Tang, Yifu Sun, Yihang Lian, Yonghao Tan, Yuhong Liu, Yuyang Yin, Zhiyuan Min, Tengfei Wang, and Chunchao Guo. . *arXiv preprint arXiv:2604.14268*, 2026. . URL <https://arxiv.org/abs/2604.14268>.
 
-Team HY-World, Chenjie Cao, Xuhui Zuo, Zhenwei Wang, Yisu Zhang, Junta Wu, Zhenyang Liu, Yuning Gong, Yang Liu, Bo Yuan, Chao Zhang, Coopers Li, Dongyuan Guo, Fan Yang, Haiyu Zhang, Hang Cao, Jianchen Zhu, Jiaxin Lin, Jie Xiao, Jihong Zhang, Junlin Yu, Lei Wang, Lifu Wang, Lilin Wang, Linus, Minghui Chen, Peng He, Penghao Zhao, Qi Chen, Rui Chen, Rui Shao, Sicong Liu, Wangchen Qin, Xiaochuan Niu, Xiang Yuan, Yi Sun, Yifei Tang, Yifu Sun, Yihang Lian, Yonghao Tan, Yuhong Liu, Yuyang Yin, Zhiyuan Min, Tengfei Wang, and Chunchao Guo. . *arXiv preprint arXiv:2604.14268*, 2026. . URL <https://arxiv.org/abs/2604.14268>.
+[90] Team Odyssey. . <https://starchild.odyssey.ml/starchild-1.pdf>, 2026. Technical report. Accessed October 6, 2026.
 
-Team Odyssey. . <https://starchild.odyssey.ml/starchild-1.pdf>, 2026. Technical report. Accessed October 6, 2026.
+[91] Shinji Umeyama. Least-squares estimation of transformation parameters between two point patterns. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 13 (4): 376–380, 1991. . URL <https://web.stanford.edu/class/cs273/refs/umeyama.pdf>.
 
-Shinji Umeyama. Least-squares estimation of transformation parameters between two point patterns. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 13 (4): 376–380, 1991. . URL <https://web.stanford.edu/class/cs273/refs/umeyama.pdf>.
+[92] Thomas Unterthiner, Sjoerd van Steenkiste, Karol Kurach, Raphael Marinier, Marcin Michalski, and Sylvain Gelly. : A new metric for video generation. In *ICLR Workshop on Deep Generative Models for Highly Structured Data*, 2019. URL <https://openreview.net/forum?id=rylgEULtdN>.
 
-Thomas Unterthiner, Sjoerd van Steenkiste, Karol Kurach, Raphael Marinier, Marcin Michalski, and Sylvain Gelly. : A new metric for video generation. In *ICLR Workshop on Deep Generative Models for Highly Structured Data*, 2019. URL <https://openreview.net/forum?id=rylgEULtdN>.
+[93] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. : Open and advanced large-scale video generative models. *arXiv preprint arXiv:2503.20314*, 2025.
 
-Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. : Open and advanced large-scale video generative models. *arXiv preprint arXiv:2503.20314*, 2025.
+[94] Haoyuan Wang, Yabo Chen, Haibin Huang, Chi Zhang, and Xuelong Li. . *arXiv preprint arXiv:2606.27964*, 2026. . URL <https://arxiv.org/abs/2606.27964>.
 
-Haoyuan Wang, Yabo Chen, Haibin Huang, Chi Zhang, and Xuelong Li. . *arXiv preprint arXiv:2606.27964*, 2026. . URL <https://arxiv.org/abs/2606.27964>.
+[95] Zhou Wang, Alan Conrad Bovik, Hamid Rahim Sheikh, and Eero P. Simoncelli. Image quality assessment: From error visibility to structural similarity. *IEEE Transactions on Image Processing*, 13 (4): 600–612, 2004. . URL <https://www.cns.nyu.edu/pub/lcv/wang03-reprint.pdf>.
 
-Zhou Wang, Alan Conrad Bovik, Hamid Rahim Sheikh, and Eero P. Simoncelli. Image quality assessment: From error visibility to structural similarity. *IEEE Transactions on Image Processing*, 13 (4): 600–612, 2004. . URL <https://www.cns.nyu.edu/pub/lcv/wang03-reprint.pdf>.
+[96] Zile Wang, Zexiang Liu, Jiaxing Li, Kaichen Huang, Baixin Xu, Fei Kang, Mengyin An, Peiyu Wang, Biao Jiang, Yichen Wei, et al. . *arXiv preprint arXiv:2604.08995*, 2026. URL <https://arxiv.org/abs/2604.08995>.
 
-Zile Wang, Zexiang Liu, Jiaxing Li, Kaichen Huang, Baixin Xu, Fei Kang, Mengyin An, Peiyu Wang, Biao Jiang, Yichen Wei, et al. . *arXiv preprint arXiv:2604.08995*, 2026. URL <https://arxiv.org/abs/2604.08995>.
+[97] Waymo. The Waymo world model: A new frontier for autonomous driving simulation. <https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/>, 2026.
 
-Waymo. The Waymo world model: A new frontier for autonomous driving simulation. <https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/>, 2026.
+[98] World Labs. . <https://www.worldlabs.ai/blog/announcing-the-world-api>, 2026. January 21, 2026. Accessed October 6, 2026.
 
-World Labs. . <https://www.worldlabs.ai/blog/announcing-the-world-api>, 2026. January 21, 2026. Accessed October 6, 2026.
+[99] World Labs Team. . <https://www.worldlabs.ai/blog/atlas>, 2026. September 1, 2026. Accessed October 6, 2026.
 
-World Labs Team. . <https://www.worldlabs.ai/blog/atlas>, 2026. September 1, 2026. Accessed October 6, 2026.
+[100] Haoning Wu, Erli Zhang, Liang Liao, Chaofeng Chen, Jingwen Hou, Annan Wang, Wenxiu Sun, Qiong Yan, and Weisi Lin. Exploring video quality assessment on user generated contents from aesthetic and technical perspectives. In *ICCV*, 2023.
 
-Haoning Wu, Erli Zhang, Liang Liao, Chaofeng Chen, Jingwen Hou, Annan Wang, Wenxiu Sun, Qiong Yan, and Weisi Lin. Exploring video quality assessment on user generated contents from aesthetic and technical perspectives. In *ICCV*, 2023.
+[101] Jialong Wu, Shaofeng Yin, Ningya Feng, Xu He, Dong Li, Jianye Hao, and Mingsheng Long. : Interactive VideoGPTs are scalable world models. *Advances in Neural Information Processing Systems*, 37: 68082–68119, 2024. . URL <https://proceedings.neurips.cc/paper_files/paper/2024/hash/7dbb5bfab324e3b86af9bd0df15498dd-Abstract-Conference.html>.
 
-Jialong Wu, Shaofeng Yin, Ningya Feng, Xu He, Dong Li, Jianye Hao, and Mingsheng Long. : Interactive VideoGPTs are scalable world models. *Advances in Neural Information Processing Systems*, 37: 68082–68119, 2024. . URL <https://proceedings.neurips.cc/paper_files/paper/2024/hash/7dbb5bfab324e3b86af9bd0df15498dd-Abstract-Conference.html>.
+[102] Ruiqi Wu, Xuanhua He, Meng Cheng, Tianyu Yang, Yong Zhang, Zhuoliang Kang, Xunliang Cai, Xiaoming Wei, Chunle Guo, Chongyi Li, and Ming-Ming Cheng. . In *ICML*, 2026. URL <https://proceedings.mlr.press/v306/wu26v.html>.
 
-Ruiqi Wu, Xuanhua He, Meng Cheng, Tianyu Yang, Yong Zhang, Zhuoliang Kang, Xunliang Cai, Xiaoming Wei, Chunle Guo, Chongyi Li, and Ming-Ming Cheng. . In *ICML*, 2026. URL <https://proceedings.mlr.press/v306/wu26v.html>.
+[103] Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. . In *ICLR*, 2024. URL <https://openreview.net/forum?id=NG7sS51zVF>.
 
-Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. . In *ICLR*, 2024. URL <https://openreview.net/forum?id=NG7sS51zVF>.
+[104] Zhexiao Xiong, Yizhi Song, Hao Kang, Qing Yan, Liming Jiang, Jenson Yang, Zhoujie Fu, Stathi Fotiadis, Angtian Wang, Zichuan Liu, Bo Liu, Yiding Yang, Xin Lu, and Nathan Jacobs. . In *NeurIPS*, 2026. URL <https://interactwm.github.io/ActWorld/>. To appear.
 
-Zhexiao Xiong, Yizhi Song, Hao Kang, Qing Yan, Liming Jiang, Jenson Yang, Zhoujie Fu, Stathi Fotiadis, Angtian Wang, Zichuan Liu, Bo Liu, Yiding Yang, Xin Lu, and Nathan Jacobs. . In *NeurIPS*, 2026. URL <https://interactwm.github.io/ActWorld/>. To appear.
+[105] Dejia Xu, Weili Nie, Chao Liu, Sifei Liu, Jan Kautz, Zhangyang Wang, and Arash Vahdat. : Camera-controllable 3D-consistent image-to-video generation. *arXiv preprint arXiv:2406.02509*, 2024.
 
-Dejia Xu, Weili Nie, Chao Liu, Sifei Liu, Jan Kautz, Zhangyang Wang, and Arash Vahdat. : Camera-controllable 3D-consistent image-to-video generation. *arXiv preprint arXiv:2406.02509*, 2024.
+[106] Jiacong Xu, Hanwen Jiang, Zhixin Shu, Kalyan Sunkavalli, Vishal M. Patel, and Yiqun Mei. . *arXiv preprint arXiv:2607.26037*, 2026. . URL <https://arxiv.org/abs/2607.26037>.
 
-Jiacong Xu, Hanwen Jiang, Zhixin Shu, Kalyan Sunkavalli, Vishal M. Patel, and Yiqun Mei. . *arXiv preprint arXiv:2607.26037*, 2026. . URL <https://arxiv.org/abs/2607.26037>.
+[107] Youcan Xu, Jiaxin Shi, Zhen Wang, Wensong Song, Feifei Shao, Chen Liang, Jun Xiao, and Long Chen. . *arXiv preprint arXiv:2605.06051*, 2026. . URL <https://arxiv.org/abs/2605.06051>.
 
-Youcan Xu, Jiaxin Shi, Zhen Wang, Wensong Song, Feifei Shao, Chen Liang, Jun Xiao, and Long Chen. . *arXiv preprint arXiv:2605.06051*, 2026. . URL <https://arxiv.org/abs/2605.06051>.
+[108] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al. Generalized predictive model for autonomous driving. In *CVPR*, 2024.
 
-Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al. Generalized predictive model for autonomous driving. In *CVPR*, 2024.
+[109] Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, and Pieter Abbeel. Learning interactive real-world simulators. In *ICLR*, 2024. URL <https://proceedings.iclr.cc/paper_files/paper/2024/hash/c4d66eae503694424123b93ac0fbaf17-Abstract-Conference.html>.
 
-Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, and Pieter Abbeel. Learning interactive real-world simulators. In *ICLR*, 2024. URL <https://proceedings.iclr.cc/paper_files/paper/2024/hash/c4d66eae503694424123b93ac0fbaf17-Abstract-Conference.html>.
+[110] Shuai Yang, Wei Huang, Ruihang Chu, Yicheng Xiao, Yuyang Zhao, Xianbang Wang, Muyang Li, Enze Xie, Yingcong Chen, Yao Lu, et al. . In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/91a1610c6ed9e02d33f826b46f472b92-Abstract-Conference.html>.
 
-Shuai Yang, Wei Huang, Ruihang Chu, Yicheng Xiao, Yuyang Zhao, Xianbang Wang, Muyang Li, Enze Xie, Yingcong Chen, Yao Lu, et al. . In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/91a1610c6ed9e02d33f826b46f472b92-Abstract-Conference.html>.
+[111] Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. World action models are zero-shot policies. *arXiv preprint arXiv:2602.15922*, 2026.
 
-Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. World action models are zero-shot policies. *arXiv preprint arXiv:2602.15922*, 2026.
+[112] Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, and Luis Ceze. . In *MLSys*, 2025. URL <https://proceedings.mlsys.org/paper_files/paper/2025/hash/dbf02b21d77409a2db30e56866a8ab3a-Abstract-Conference.html>.
 
-Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, and Luis Ceze. . In *MLSys*, 2025. URL <https://proceedings.mlsys.org/paper_files/paper/2025/hash/dbf02b21d77409a2db30e56866a8ab3a-Abstract-Conference.html>.
+[113] Jung Yi, Minjae Kim, Paul Hyunbin Cho, Wooseok Jang, Sangdoo Yun, and Seungryong Kim. . *arXiv preprint arXiv:2605.22718*, 2026. URL <https://arxiv.org/abs/2605.22718>.
 
-Jung Yi, Minjae Kim, Paul Hyunbin Cho, Wooseok Jang, Sangdoo Yun, and Seungryong Kim. . *arXiv preprint arXiv:2605.22718*, 2026. URL <https://arxiv.org/abs/2605.22718>.
+[114] Tianwei Yin, Michaël Gharbi, Taesung Park, Richard Zhang, Eli Shechtman, Fredo Durand, and Bill Freeman. Improved distribution matching distillation for fast image synthesis. *NeurIPS*, 2024.
 
-Tianwei Yin, Michaël Gharbi, Taesung Park, Richard Zhang, Eli Shechtman, Fredo Durand, and Bill Freeman. Improved distribution matching distillation for fast image synthesis. *NeurIPS*, 2024.
+[115] Tianwei Yin, Qiang Zhang, Richard Zhang, William T. Freeman, Fredo Durand, Eli Shechtman, and Xun Huang. . In *CVPR*, 2025. URL <https://openaccess.thecvf.com/content/CVPR2025/html/Yin_From_Slow_Bidirectional_to_Fast_Autoregressive_Video_Diffusion_Models_CVPR_2025_paper.html>.
 
-Tianwei Yin, Qiang Zhang, Richard Zhang, William T. Freeman, Fredo Durand, Eli Shechtman, and Xun Huang. . In *CVPR*, 2025. URL <https://openaccess.thecvf.com/content/CVPR2025/html/Yin_From_Slow_Bidirectional_to_Fast_Autoregressive_Video_Diffusion_Models_CVPR_2025_paper.html>.
+[116] Jiwen Yu, Jianhong Bai, Yiran Qin, Quande Liu, Xintao Wang, Pengfei Wan, Di Zhang, and Xihui Liu. . In *SIGGRAPH Asia*, 2025. . URL <https://doi.org/10.1145/3757377.3763833>.
 
-Jiwen Yu, Jianhong Bai, Yiran Qin, Quande Liu, Xintao Wang, Pengfei Wan, Di Zhang, and Xihui Liu. . In *SIGGRAPH Asia*, 2025. . URL <https://doi.org/10.1145/3757377.3763833>.
+[117] Ted Zadouri, Markus Hoehnerbach, Jay Shah, Vijay Thakkar, and Tri Dao. . In *MLSys*, 2026. URL <https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html>.
 
-Ted Zadouri, Markus Hoehnerbach, Jay Shah, Vijay Thakkar, and Tri Dao. . In *MLSys*, 2026. URL <https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html>.
+[118] Lvmin Zhang, Shengqu Cai, Muyang Li, Gordon Wetzstein, and Maneesh Agrawala. . In *NeurIPS*, 2025. . URL <https://proceedings.neurips.cc/paper_files/paper/2025/hash/2bde8fef08f7ebe42b584266cbcfc909-Abstract-Conference.html>.
 
-Lvmin Zhang, Shengqu Cai, Muyang Li, Gordon Wetzstein, and Maneesh Agrawala. . In *NeurIPS*, 2025. . URL <https://proceedings.neurips.cc/paper_files/paper/2025/hash/2bde8fef08f7ebe42b584266cbcfc909-Abstract-Conference.html>.
+[119] Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang. The unreasonable effectiveness of deep features as a perceptual metric. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition*, pages 586–595, 2018. URL <https://openaccess.thecvf.com/content_cvpr_2018/html/Zhang_The_Unreasonable_Effectiveness_CVPR_2018_paper.html>.
 
-Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang. The unreasonable effectiveness of deep features as a perceptual metric. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition*, pages 586–595, 2018. URL <https://openaccess.thecvf.com/content_cvpr_2018/html/Zhang_The_Unreasonable_Effectiveness_CVPR_2018_paper.html>.
+[120] Xiangcheng Zhang, Runhan Huang, and Yilun Du. . *arXiv preprint arXiv:2607.27599*, 2026. . URL <https://arxiv.org/abs/2607.27599>.
 
-Xiangcheng Zhang, Runhan Huang, and Yilun Du. . *arXiv preprint arXiv:2607.27599*, 2026. . URL <https://arxiv.org/abs/2607.27599>.
+[121] Yifu Zhang, Hao Yang, Yuqi Zhang, Yifei Hu, Fengda Zhu, Chuang Lin, Xiaofeng Mei, Yi Jiang, Zehuan Yuan, and Bingyue Peng. : Wave your way to lifelike video generation. *arXiv preprint arXiv:2508.15761*, 2025.
 
-Yifu Zhang, Hao Yang, Yuqi Zhang, Yifei Hu, Fengda Zhu, Chuang Lin, Xiaofeng Mei, Yi Jiang, Zehuan Yuan, and Bingyue Peng. : Wave your way to lifelike video generation. *arXiv preprint arXiv:2508.15761*, 2025.
+[122] Yisu Zhang, Chenjie Cao, Tengfei Wang, Xuhui Zuo, Junta Wu, Jianke Zhu, and Chunchao Guo. . In *CVPR*, 2026. URL <https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_WorldStereo_Bridging_Camera-Guided_Video_Generation_and_Scene_Reconstruction_via_3D_CVPR_2026_paper.html>.
 
-Yisu Zhang, Chenjie Cao, Tengfei Wang, Xuhui Zuo, Junta Wu, Jianke Zhu, and Chunchao Guo. . In *CVPR*, 2026. URL <https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_WorldStereo_Bridging_Camera-Guided_Video_Generation_and_Scene_Reconstruction_via_3D_CVPR_2026_paper.html>.
+[123] Yujia Zhang, Xiaoyang Wu, Yunhan Yang, Xianzhe Fan, Han Li, Yuechen Zhang, Zehao Huang, Naiyan Wang, and Hengshuang Zhao. . In *ICML*, 2026. . URL <https://arxiv.org/abs/2603.03283>.
 
-Yujia Zhang, Xiaoyang Wu, Yunhan Yang, Xianzhe Fan, Han Li, Yuechen Zhang, Zehao Huang, Naiyan Wang, and Hengshuang Zhao. . In *ICML*, 2026. . URL <https://arxiv.org/abs/2603.03283>.
+[124] Min Zhao, Hongzhou Zhu, Kaiwen Zheng, Zihan Zhou, Bokai Yan, Xinyuan Li, Xiao Yang, Chongxuan Li, and Jun Zhu. . *arXiv preprint arXiv:2605.15141*, 2026. URL <https://arxiv.org/abs/2605.15141>.
 
-Min Zhao, Hongzhou Zhu, Kaiwen Zheng, Zihan Zhou, Bokai Yan, Xinyuan Li, Xiao Yang, Chongxuan Li, and Jun Zhu. . *arXiv preprint arXiv:2605.15141*, 2026. URL <https://arxiv.org/abs/2605.15141>.
+[125] Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo, Chien-Chin Huang, Min Xu, Less Wright, Hamid Shojanazeri, Myle Ott, Sam Shleifer, et al. : experiences on scaling fully sharded data parallel. *PVLDB*, 2023.
 
-Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo, Chien-Chin Huang, Min Xu, Less Wright, Hamid Shojanazeri, Myle Ott, Sam Shleifer, et al. : experiences on scaling fully sharded data parallel. *PVLDB*, 2023.
+[126] Jia Zheng, Teli Ma, Yudong Fan, Zifan Wang, Shuo Yang, and Junwei Liang. . *arXiv preprint arXiv:2606.09215*, 2026. . URL <https://arxiv.org/abs/2606.09215>.
 
-Jia Zheng, Teli Ma, Yudong Fan, Zifan Wang, Shuo Yang, and Junwei Liang. . *arXiv preprint arXiv:2606.09215*, 2026. . URL <https://arxiv.org/abs/2606.09215>.
+[127] Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, et al. : Soft-prompted transformer as scalable cross-embodiment vision-language-action model. In *ICLR*, 2026.
 
-Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, et al. : Soft-prompted transformer as scalable cross-embodiment vision-language-action model. In *ICLR*, 2026.
+[128] Kaiwen Zheng, Guande He, Min Zhao, Jintao Zhang, Huayu Chen, Jianfei Chen, Chen-Hsuan Lin, Ming-Yu Liu, Jun Zhu, and Qianli Ma. . *arXiv preprint arXiv:2606.25473*, 2026. URL <https://arxiv.org/abs/2606.25473>.
 
-Kaiwen Zheng, Guande He, Min Zhao, Jintao Zhang, Huayu Chen, Jianfei Chen, Chen-Hsuan Lin, Ming-Yu Liu, Jun Zhu, and Qianli Ma. . *arXiv preprint arXiv:2606.25473*, 2026. URL <https://arxiv.org/abs/2606.25473>.
+[129] Kaiwen Zheng, Yuji Wang, Qianli Ma, Huayu Chen, Jintao Zhang, Yogesh Balaji, Jianfei Chen, Ming-Yu Liu, Jun Zhu, and Qinsheng Zhang. Large scale diffusion distillation via score-regularized continuous-time consistency. In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/0534abc9e6db91683d82186ef0d68202-Abstract-Conference.html>.
 
-Kaiwen Zheng, Yuji Wang, Qianli Ma, Huayu Chen, Jintao Zhang, Yogesh Balaji, Jianfei Chen, Ming-Yu Liu, Jun Zhu, and Qinsheng Zhang. Large scale diffusion distillation via score-regularized continuous-time consistency. In *ICLR*, 2026. URL <https://proceedings.iclr.cc/paper_files/paper/2026/hash/0534abc9e6db91683d82186ef0d68202-Abstract-Conference.html>.
+[130] Zirui Zheng, Jiaqian Yu, Xiongfeng Peng, Jun Shi, Mingyi Li, Chao Zhang, Weiming Li, Dong Wang, Huchuan Lu, and Xu Jia. . *arXiv preprint arXiv:2606.18960*, 2026. . URL <https://arxiv.org/abs/2606.18960>.
 
-Zirui Zheng, Jiaqian Yu, Xiongfeng Peng, Jun Shi, Mingyi Li, Chao Zhang, Weiming Li, Dong Wang, Huchuan Lu, and Xu Jia. . *arXiv preprint arXiv:2606.18960*, 2026. . URL <https://arxiv.org/abs/2606.18960>.
+[131] Fengzhe Zhou, Jiannan Huang, Jialuo Li, Deva Ramanan, and Humphrey Shi. : A comprehensive benchmark for physical AI. In *CVPR*, 2026. URL <https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_PAI-Bench_A_Comprehensive_Benchmark_For_Physical_AI_CVPR_2026_paper.html>.
 
-Fengzhe Zhou, Jiannan Huang, Jialuo Li, Deva Ramanan, and Humphrey Shi. : A comprehensive benchmark for physical AI. In *CVPR*, 2026. URL <https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_PAI-Bench_A_Comprehensive_Benchmark_For_Physical_AI_CVPR_2026_paper.html>.
+[132] Xiaoyu Zhou, Dingwei Xian, Zhenyu Wang, Yajiao Xiong, Yongtao Wang, and Ming-Hsuan Yang. . *arXiv preprint arXiv:2610.06687*, 2026. . URL <https://arxiv.org/abs/2610.06687>.
 
-Xiaoyu Zhou, Dingwei Xian, Zhenyu Wang, Yajiao Xiong, Yongtao Wang, and Ming-Hsuan Yang. . *arXiv preprint arXiv:2610.06687*, 2026. . URL <https://arxiv.org/abs/2610.06687>.
+[133] Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li. On the continuity of rotation representations in neural networks. In *CVPR*, 2019.
 
-Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li. On the continuity of rotation representations in neural networks. In *CVPR*, 2019.
+[134] Haoyi Zhu, Haozhe Liu, Yuyang Zhao, Tian Ye, Junsong Chen, Jincheng Yu, Tong He, Song Han, and Enze Xie. . *arXiv preprint arXiv:2605.15178*, 2026. URL <https://arxiv.org/abs/2605.15178>.
 
-Haoyi Zhu, Haozhe Liu, Yuyang Zhao, Tian Ye, Junsong Chen, Jincheng Yu, Tong He, Song Han, and Enze Xie. . *arXiv preprint arXiv:2605.15178*, 2026. URL <https://arxiv.org/abs/2605.15178>.
+[135] Ziyu Zhu, Zhaoxu Sun, Fan Jiang, Mengchao Wang, Junfeng Ni, Ting-Bing Xu, Zhicheng Liu, and Mu Xu. . *arXiv preprint arXiv:2610.18289*, 2026. URL <https://arxiv.org/abs/2610.18289>.
 
-Ziyu Zhu, Zhaoxu Sun, Fan Jiang, Mengchao Wang, Junfeng Ni, Ting-Bing Xu, Zhicheng Liu, and Mu Xu. . *arXiv preprint arXiv:2610.18289*, 2026. URL <https://arxiv.org/abs/2610.18289>.
-
-Vlas Zyrianov, Xiyue Zhu, and Shenlong Wang. Learning to generate realistic LiDAR point clouds. In *European Conference on Computer Vision (ECCV)*, volume 13683 of *Lecture Notes in Computer Science*, pages 17–35. Springer, 2022. . URL <https://doi.org/10.1007/978-3-031-20050-2_2>.
+[136] Vlas Zyrianov, Xiyue Zhu, and Shenlong Wang. Learning to generate realistic LiDAR point clouds. In *European Conference on Computer Vision (ECCV)*, volume 13683 of *Lecture Notes in Computer Science*, pages 17–35. Springer, 2022. . URL <https://doi.org/10.1007/978-3-031-20050-2_2>.
 
 [^1]: Contributors and acknowledgments are listed in Appendix A.
 

@@ -255,6 +255,32 @@ $$
         fallback_page = (self.output / 'abstracts/lab/model.html').read_text()
         self.assertIn('<dt>Model released</dt><dd><time datetime="2026-06-01">2026-06-01</time></dd>', fallback_page)
 
+    def test_reader_license_fact_and_takedown_notice(self):
+        from build_readers import reader_header, reader_notice
+        row = dict(document_type='technical_report', published_date='2026-06-01', pages=10, version='arxiv-v1')
+        en_head = reader_header(self.summary, row, {}, '../../index.html', '../../', False, 'by/4.0')
+        cn_head = reader_header(self.summary, row, {}, '../../../cn/index.html', '../../../', True, 'by/4.0')
+        self.assertIn('<dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/"', en_head)
+        self.assertIn('CC BY 4.0</a>', en_head)
+        self.assertIn('<dt>许可证</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/"', cn_head)
+        self.assertNotIn('License', reader_header(self.summary, row, {}, '../../index.html', '../../', False, ''))
+
+        en_notice = reader_notice('https://example.org/model', 'by/4.0', False, fulltext=True)
+        cn_notice = reader_notice('https://example.org/model', 'by/4.0', True, fulltext=False)
+        for text in (en_notice, cn_notice):
+            self.assertIn('class="reader-notice"', text)
+            self.assertIn('https://creativecommons.org/licenses/by/4.0/', text)
+            self.assertIn('mailto:unlinearity@gmail.com', text)
+            self.assertIn('Rights+or+Takedown+Request', text)
+            self.assertIn('https://example.org/model', text)
+
+        build_readers(self.root, self.output, {'pdfs/model.pdf': self.summary}, {}, self.catalog,
+                      report_licenses={'lab:model': 'by/4.0'})
+        page = (self.output / 'abstracts/lab/model.html').read_text()
+        self.assertIn('CC BY 4.0', page)
+        self.assertIn('mailto:unlinearity@gmail.com', page)
+        self.assertNotIn('{{reader_notice}}', page)
+
 
 if __name__ == '__main__':
     unittest.main()

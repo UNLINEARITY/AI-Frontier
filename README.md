@@ -96,7 +96,11 @@ We review sources and frontier model selections manually. See [known coverage ga
 
 If AI Frontier helps you find and read reports, consider giving the project a **Star** on GitHub.
 
-Original reports remain subject to their publishers’ terms and the rights of their copyright holders. This repository does not relicense them.
+Original reports, source passages, figures, and publisher marks remain subject to their authors' and publishers' rights and terms. This repository does not relicense them.
+
+## Rights and takedown
+
+If you are a rights holder and have concerns about any indexed passage, formatted text, figure, or mark, please contact [unlinearity@gmail.com](mailto:unlinearity@gmail.com) or open a [Rights or Takedown Request](https://github.com/UNLINEARITY/AI-Frontier/issues/new?title=Rights+or+Takedown+Request). Verified requests are reviewed and removed promptly.
 
 ## Acknowledgements
 

@@ -78,36 +78,57 @@
       part.html = template.innerHTML;
     }
   }
-  // Bind only explicit, unique bibliography numbers. The array order and
-  // generated IDs alone are not evidence of the author's numbering.
+  // Bind only explicit, unique bibliography numbers using the strict bracket parser
+  // so mathematical intervals like [0, 1] are never treated as citations.
   function bindCitations(data) {
-    if (!data.bib) return;
+    const parser = globalThis.textfoldCitations;
+    if (!data.bib || !parser) return;
     const template = document.createElement('template');
     template.innerHTML = data.bib;
     const numbers = new Map();
     for (const entry of template.content.querySelectorAll('.ltx_bibitem[id]')) {
-      const number = entry.textContent.match(/^\s*\[(\d+)\]/)?.[1];
+      const number = entry.dataset.num || entry.textContent.match(/^\s*\[(\d+)\]/)?.[1];
       if (number) numbers.set(number, numbers.has(number) ? null : entry);
     }
+    const validNumbers = new Set();
+    for (const [num, entry] of numbers) {
+      if (entry) validNumbers.add(num);
+    }
+    if (!validNumbers.size) return;
+
+    const zh = host.dataset.ui === 'zh';
     for (const unit of Object.values(data.units)) {
       const tokens = unit.toks;
       for (let i = 0; i < tokens.length; i++) {
         if (tokens[i].t !== '[') continue;
-        let j = i + 1;
-        while (/^\d+$/.test(tokens[j]?.t) && tokens[j + 1]?.t === ',') j += 2;
-        if (!/^\d+$/.test(tokens[j]?.t) || tokens[j + 1]?.t !== ']') continue;
-        for (let k = i + 1; k <= j; k += 2) {
-          const token = tokens[k], entry = numbers.get(token.t);
-          if (!entry) continue;
-          const key = 'citation-' + token.t;
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.dataset.citation = entry.id;
-          button.textContent = token.t;
-          button.title = entry.textContent.slice(0, 220);
-          data.atoms[key] = {kind: 'ref', text: token.t, html: button.outerHTML};
-          token.a = key;
+        const parsed = parser.parseCitationBracket(tokens, i, validNumbers);
+        if (!parsed) continue;
+        for (const item of parsed.items) {
+          const entryIds = [];
+          const nums = [];
+          for (const n of item.nums) {
+            const entry = numbers.get(n);
+            if (entry) {
+              entryIds.push(entry.id);
+              nums.push(n);
+            }
+          }
+          if (!entryIds.length) continue;
+          const key = `citation-${nums.join('-')}:${item.text}`;
+          if (!data.atoms[key]) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'cite-ref';
+            button.dataset.citation = entryIds.join(',');
+            button.dataset.citeNums = nums.join(',');
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-label', zh ? `参考文献 [${item.text}]` : `Citation [${item.text}]`);
+            button.textContent = item.text;
+            data.atoms[key] = {kind: 'ref', text: item.text, html: button.outerHTML};
+          }
+          tokens[item.tokenIdx].a = key;
         }
+        i = parsed.endIdx;
       }
     }
   }
@@ -145,7 +166,299 @@
     }
     host.querySelector('.textfold-loading')?.remove();
     if (location.hash) scrollToSection(decodeURIComponent(location.hash.slice(1)));
+    setupCitationsAndBibliography();
   }, {once: true});
+  function setupCitationsAndBibliography() {
+    const zh = host.dataset.ui === 'zh';
+    const bibDetails = root.querySelector('.bib');
+    const entries = [...root.querySelectorAll('.bib .ltx_bibitem[id]')];
+    if (!bibDetails || !entries.length) return;
+
+    const bibById = new Map(entries.map(e => [e.id, e]));
+    bibDetails.open = false;
+
+    const sum = bibDetails.querySelector('summary');
+    if (sum) {
+      const ttl = document.createElement('span');
+      ttl.className = 'bib-title';
+      ttl.textContent = zh ? '参考文献' : 'References';
+      const total = document.createElement('span');
+      total.className = 'bib-total';
+      total.textContent = ` (${entries.length})`;
+      sum.replaceChildren(ttl, total);
+    }
+
+    const bibList = bibDetails.querySelector('.ltx_biblist');
+    let bibSearch = null;
+    let bibCountEl = null;
+    const applyBibFilter = query => {
+      const q = (query || '').trim().toLowerCase();
+      let shown = 0;
+      for (const row of entries) {
+        const hit = !q || row.textContent.toLowerCase().includes(q);
+        row.hidden = !hit;
+        if (hit) shown++;
+      }
+      if (bibCountEl) {
+        bibCountEl.textContent = q
+          ? (zh ? `${shown} / ${entries.length} 条` : `${shown} of ${entries.length}`)
+          : (zh ? `共 ${entries.length} 条` : `${entries.length} entries`);
+      }
+    };
+    if (bibList) {
+      const toolbar = document.createElement('div');
+      toolbar.className = 'bib-toolbar';
+      bibSearch = document.createElement('input');
+      bibSearch.type = 'search';
+      bibSearch.className = 'bib-search';
+      bibSearch.placeholder = zh ? '筛选作者、标题、年份或 arXiv…' : 'Filter author, title, year or arXiv…';
+      bibSearch.setAttribute('aria-label', bibSearch.placeholder);
+      bibCountEl = document.createElement('span');
+      bibCountEl.className = 'bib-count';
+      toolbar.append(bibSearch, bibCountEl);
+      bibList.before(toolbar);
+      applyBibFilter('');
+      bibSearch.addEventListener('input', () => applyBibFilter(bibSearch.value));
+    }
+
+    const citeBackrefs = new Map();
+    const lastCiteTrigger = new Map();
+    for (const btn of root.querySelectorAll('#doc button[data-citation]')) {
+      if (btn.closest('.bib')) continue;
+      for (const id of (btn.dataset.citation || '').split(',').filter(Boolean)) {
+        let list = citeBackrefs.get(id);
+        if (!list) {
+          list = [];
+          citeBackrefs.set(id, list);
+        }
+        list.push(btn);
+      }
+    }
+
+    const behavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const pulseClass = (el, cls, ms) => {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), ms);
+    };
+
+    for (const entry of entries) {
+      if (!citeBackrefs.has(entry.id)) continue;
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'bib-back';
+      back.textContent = '↑';
+      back.setAttribute('aria-label', zh ? '返回正文引用处' : 'Back to citation');
+      back.title = zh ? '返回正文引用处' : 'Back to citation';
+      back.addEventListener('click', () => {
+        let target = lastCiteTrigger.get(entry.id);
+        if (!target || !target.isConnected) {
+          target = [...root.querySelectorAll('#doc button[data-citation]')].find(
+            b => !b.closest('.bib') && (b.dataset.citation || '').split(',').includes(entry.id)
+          ) || citeBackrefs.get(entry.id)?.[0];
+        }
+        if (!target) return;
+        const hitEl = target.getClientRects().length ? target : (target.closest('.u') || target);
+        hitEl.scrollIntoView({block: 'center', behavior: behavior()});
+        pulseClass(hitEl, 'cite-return-hit', 1600);
+      });
+      entry.append(back);
+    }
+
+    // Floating academic citation popover
+    const shell = root.querySelector('.reader-shell');
+    if (!shell) return;
+    const popover = document.createElement('div');
+    popover.className = 'cite-popover';
+    popover.setAttribute('role', 'dialog');
+    popover.setAttribute('aria-modal', 'false');
+    popover.hidden = true;
+    shell.append(popover);
+
+    let activeTrigger = null;
+    let pinned = false;
+    let openTimer = 0;
+    let closeTimer = 0;
+
+    const clearTimers = () => {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+    };
+    const closePopover = (restoreFocus = false) => {
+      clearTimers();
+      if (popover.hidden) return;
+      const prev = activeTrigger;
+      popover.hidden = true;
+      popover.replaceChildren();
+      activeTrigger = null;
+      pinned = false;
+      if (restoreFocus && prev?.isConnected) prev.focus({preventScroll: true});
+    };
+    const positionPopover = trigger => {
+      if (!trigger?.isConnected) return;
+      const tr = trigger.getBoundingClientRect();
+      const pw = popover.offsetWidth || 360;
+      const ph = popover.offsetHeight || 120;
+      const margin = 12;
+      const left = Math.max(margin, Math.min(tr.left + tr.width / 2 - pw / 2, innerWidth - pw - margin));
+      const aboveTop = tr.top - ph - 8;
+      const belowTop = tr.bottom + 8;
+      const top = aboveTop >= margin
+        ? aboveTop
+        : Math.max(margin, Math.min(belowTop, innerHeight - ph - margin));
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    };
+    const cloneEntryBody = entry => {
+      const srcBody = entry.querySelector('.bib-body');
+      const bodySpan = document.createElement('span');
+      bodySpan.className = 'cite-popover-text';
+      if (srcBody) {
+        for (const ch of srcBody.childNodes) bodySpan.append(ch.cloneNode(true));
+        return bodySpan;
+      }
+      for (const ch of entry.childNodes) {
+        if (ch.nodeType === 1 && (ch.classList.contains('ltx_tag_bibitem') || ch.classList.contains('bib-back'))) continue;
+        bodySpan.append(ch.cloneNode(true));
+      }
+      return bodySpan;
+    };
+    const entryPlainText = entry => {
+      const clone = entry.cloneNode(true);
+      clone.querySelector('.bib-back')?.remove();
+      return clone.textContent.replace(/\s+/g, ' ').trim();
+    };
+    const showPopover = (trigger, pin) => {
+      const ids = (trigger.dataset.citation || '').split(',').filter(id => bibById.has(id));
+      if (!ids.length) return;
+      activeTrigger = trigger;
+      pinned = Boolean(pin);
+
+      const header = document.createElement('div');
+      header.className = 'cite-popover-head';
+      const label = document.createElement('span');
+      label.className = 'cite-popover-label';
+      label.textContent = zh
+        ? `参考文献 [${trigger.dataset.citeNums || trigger.textContent}]`
+        : `Reference [${trigger.dataset.citeNums || trigger.textContent}]`;
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'cite-popover-close';
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', zh ? '关闭引用浮窗' : 'Close citation');
+      closeBtn.addEventListener('click', () => closePopover(true));
+      header.append(label, closeBtn);
+
+      const list = document.createElement('div');
+      list.className = 'cite-popover-list';
+      for (const id of ids) {
+        const entry = bibById.get(id);
+        const row = document.createElement('div');
+        row.className = 'cite-popover-entry';
+        const tag = entry.querySelector('.ltx_tag_bibitem');
+        if (tag) {
+          const numEl = document.createElement('span');
+          numEl.className = 'cite-popover-num';
+          numEl.textContent = tag.textContent.trim();
+          row.append(numEl);
+        }
+        row.append(cloneEntryBody(entry));
+        list.append(row);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'cite-popover-actions';
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'cite-popover-btn';
+      copyBtn.textContent = zh ? '复制' : 'Copy';
+      copyBtn.addEventListener('click', async () => {
+        const text = ids.map(id => entryPlainText(bibById.get(id))).join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = zh ? '已复制' : 'Copied';
+          setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = zh ? '复制' : 'Copy'; }, 1500);
+        } catch {
+          copyBtn.textContent = zh ? '复制失败' : 'Copy failed';
+        }
+      });
+
+      const jumpBtn = document.createElement('button');
+      jumpBtn.type = 'button';
+      jumpBtn.className = 'cite-popover-btn cite-popover-jump';
+      jumpBtn.textContent = zh ? '文末定位 ↓' : 'Jump to References ↓';
+      jumpBtn.addEventListener('click', () => {
+        const firstId = ids[0];
+        const targetEntry = bibById.get(firstId);
+        if (trigger) {
+          for (const id of ids) lastCiteTrigger.set(id, trigger);
+        }
+        closePopover(false);
+        bibDetails.open = true;
+        if (targetEntry?.hidden && bibSearch) {
+          bibSearch.value = '';
+          applyBibFilter('');
+        }
+        requestAnimationFrame(() => {
+          targetEntry?.scrollIntoView({block: 'center', behavior: behavior()});
+          pulseClass(targetEntry, 'is-target', 2200);
+        });
+      });
+
+      actions.append(copyBtn, jumpBtn);
+      popover.replaceChildren(header, list, actions);
+      popover.hidden = false;
+      positionPopover(trigger);
+    };
+
+    root.addEventListener('mouseover', event => {
+      const btn = event.target?.closest?.('button[data-citation]');
+      if (!btn || btn.closest('.bib')) return;
+      clearTimeout(closeTimer);
+      if (pinned && activeTrigger !== btn) return;
+      if (!popover.hidden && activeTrigger === btn) return;
+      clearTimeout(openTimer);
+      openTimer = setTimeout(() => showPopover(btn, false), 160);
+    });
+    root.addEventListener('mouseout', event => {
+      const btn = event.target?.closest?.('button[data-citation]');
+      if (!btn || btn.closest('.bib')) return;
+      clearTimeout(openTimer);
+      if (pinned) return;
+      const to = event.relatedTarget;
+      if (to && (btn.contains(to) || popover.contains(to))) return;
+      closeTimer = setTimeout(() => closePopover(false), 180);
+    });
+    popover.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+    popover.addEventListener('mouseleave', () => {
+      if (!pinned) closeTimer = setTimeout(() => closePopover(false), 180);
+    });
+    root.addEventListener('click', event => {
+      const btn = event.target?.closest?.('button[data-citation]');
+      if (!btn || btn.closest('.bib')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!popover.hidden && activeTrigger === btn && pinned) {
+        closePopover(false);
+        return;
+      }
+      showPopover(btn, true);
+    });
+    globalThis.addEventListener('pointerdown', event => {
+      if (popover.hidden) return;
+      const path = event.composedPath();
+      if (path.includes(popover) || path.some(n => n?.matches?.('button[data-citation]'))) return;
+      closePopover(false);
+    });
+    globalThis.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !popover.hidden) closePopover(true);
+    });
+    globalThis.addEventListener('resize', () => {
+      if (!popover.hidden && activeTrigger) positionPopover(activeTrigger);
+    });
+  }
   // Native figure enlargement locks this same document, then restores it.
   new MutationObserver(() => {
     const open = host.classList.contains('lb-open');
@@ -159,6 +472,7 @@
         get(new URL('site-overrides.css', assets)).then(r => r.text()),
         get(new URL('inline.css', assets)).then(r => r.text()),
         get(dataUrl).then(r => r.arrayBuffer()),
+        script('citations.js'),
       ]);
       const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
       let json = await new Response(stream).text();

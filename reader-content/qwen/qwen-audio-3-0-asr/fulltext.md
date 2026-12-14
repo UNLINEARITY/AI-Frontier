@@ -503,56 +503,54 @@ In this report, we present Qwen-Audio-3.0-ASR, a large-scale LLM-based automatic
 
 We are immensely grateful for the invaluable discussions, support, and assistance provided by many colleagues throughout the development of Qwen-Audio-3.0-ASR. Special thanks go to Qian Chen, Han Zhao, Chong Deng, Chaohong Tan, Cheng Wen, Qinglin Zhang, Xiang Lv, Wei Ju, Luyao Cheng, Haoxu Wang, Yongchao He, Chen Ding, Bangduo Chen, Siyu Wang, Zelan Yang, Changwei Li, and Shengkui Zhao.
 
-26
+## References
 
-urlstyle
+[1] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. . In *Proc. ICML*, volume 202 of *Proceedings of Machine Learning Research*, pages 28492–28518. PMLR, 2023.
 
-Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever. . In *Proc. ICML*, volume 202 of *Proceedings of Machine Learning Research*, pages 28492–28518. PMLR, 2023.
+[2] Ye Bai, Jingping Chen, Jitong Chen, Wei Chen, Zhuo Chen, Chuang Ding, Linhao Dong, Qianqian Dong, Yujiao Du, Kepan Gao, Lu Gao, Yi Guo, Minglun Han, Ting Han, Wenchao Hu, Xinying Hu, Yuxiang Hu, Deyu Hua, Lu Huang, Mingkun Huang, Youjia Huang, Jishuo Jin, Fanliu Kong, Zongwei Lan, Tianyu Li, Xiaoyang Li, Zeyang Li, Zehua Lin, Rui Liu, Shouda Liu, Lu Lu, Yizhou Lu, Jingting Ma, Shengtao Ma, Yulin Pei, Chen Shen, Tian Tan, Xiaogang Tian, Ming Tu, Bo Wang, Hao Wang, Yuping Wang, Yuxuan Wang, Hanzhang Xia, Rui Xia, Shuangyi Xie, Hongmin Xu, Meng Yang, Bihong Zhang, Jun Zhang, Wanyi Zhang, Yang Zhang, Yawei Zhang, Yijie Zheng, and Ming Zou. . *arXiv preprint*, abs/2407.04675, 2024. . URL <https://doi.org/10.48550/arXiv.2407.04675>.
 
-Ye Bai, Jingping Chen, Jitong Chen, Wei Chen, Zhuo Chen, Chuang Ding, Linhao Dong, Qianqian Dong, Yujiao Du, Kepan Gao, Lu Gao, Yi Guo, Minglun Han, Ting Han, Wenchao Hu, Xinying Hu, Yuxiang Hu, Deyu Hua, Lu Huang, Mingkun Huang, Youjia Huang, Jishuo Jin, Fanliu Kong, Zongwei Lan, Tianyu Li, Xiaoyang Li, Zeyang Li, Zehua Lin, Rui Liu, Shouda Liu, Lu Lu, Yizhou Lu, Jingting Ma, Shengtao Ma, Yulin Pei, Chen Shen, Tian Tan, Xiaogang Tian, Ming Tu, Bo Wang, Hao Wang, Yuping Wang, Yuxuan Wang, Hanzhang Xia, Rui Xia, Shuangyi Xie, Hongmin Xu, Meng Yang, Bihong Zhang, Jun Zhang, Wanyi Zhang, Yang Zhang, Yawei Zhang, Yijie Zheng, and Ming Zou. . *arXiv preprint*, abs/2407.04675, 2024. . URL <https://doi.org/10.48550/arXiv.2407.04675>.
+[3] Junjie Li, Xuelong Geng, Kun Xie, Feiyu Shen, Yichen Wu, Ziqi Dai, Yichen Han, Yan Jia, Kai Huang, Junjie Chen, et al. . *arXiv preprint arXiv:2608.24168*, 2026.
 
-Junjie Li, Xuelong Geng, Kun Xie, Feiyu Shen, Yichen Wu, Ziqi Dai, Yichen Han, Yan Jia, Kai Huang, Junjie Chen, et al. . *arXiv preprint arXiv:2608.24168*, 2026.
+[4] Guodong Lin, Ziqi Chen, Yuxiang Fu, Ke Li, and Wei-Qiang Zhang. . In *Proc. ICASSP*, pages 18807–18811, 2026. .
 
-Guodong Lin, Ziqi Chen, Yuxiang Fu, Ke Li, and Wei-Qiang Zhang. . In *Proc. ICASSP*, pages 18807–18811, 2026. .
+[5] Lorenzo Concina, Seraphina Fong, Marco Matassoni, and Alessio Brutti. . *arXiv preprint*, 2026. .
 
-Lorenzo Concina, Seraphina Fong, Marco Matassoni, and Alessio Brutti. . *arXiv preprint*, 2026. .
+[6] Yinfeng Xia, Jian Tang, Junfeng Hou, Gaopeng Xu, and Haitao Yao. . *arXiv preprint*, 2026. . Submitted to Interspeech 2026.
 
-Yinfeng Xia, Jian Tang, Junfeng Hou, Gaopeng Xu, and Haitao Yao. . *arXiv preprint*, 2026. . Submitted to Interspeech 2026.
+[7] YuXiang Kong, JunFeng Hou, Jian Tang, Bingqing Zhu, Jicheng Zhang, and Shaofei Xue. . *arXiv preprint*, 2025. .
 
-YuXiang Kong, JunFeng Hou, Jian Tang, Bingqing Zhu, Jicheng Zhang, and Shaofei Xue. . *arXiv preprint*, 2025. .
+[8] Sashi Novitasari, Takashi Fukuda, Gakuto Kurata, and George Saon. . In *Proc. ICASSP*, 2026. . URL <https://doi.org/10.1109/ICASSP55912.2026.11464559>.
 
-Sashi Novitasari, Takashi Fukuda, Gakuto Kurata, and George Saon. . In *Proc. ICASSP*, 2026. . URL <https://doi.org/10.1109/ICASSP55912.2026.11464559>.
+[9] Keyu An, Yanni Chen, Zhigao Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Bo Gong, Xiangang Li, Yabin Li, et al. . *arXiv preprint arXiv:2509.12508*, 2025.
 
-Keyu An, Yanni Chen, Zhigao Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Bo Gong, Xiangang Li, Yabin Li, et al. . *arXiv preprint arXiv:2509.12508*, 2025.
+[10] Keyu An, Qian Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Yue Gu, Ting He, Hangrui Hu, Kai Hu, Shengpeng Ji, Yabin Li, Zerui Li, Heng Lu, Haoneng Luo, Xiang Lv, Bin Ma, Ziyang Ma, Chongjia Ni, Changhe Song, Jiaqi Shi, Xian Shi, Hao Wang, Wen Wang, Yuxuan Wang, Zhangyu Xiao, Zhijie Yan, Yexin Yang, Bin Zhang, Qinglin Zhang, Shiliang Zhang, Nan Zhao, and Siqi Zheng. . *arXiv preprint*, abs/2407.04051, 2024. . URL <https://doi.org/10.48550/arXiv.2407.04051>.
 
-Keyu An, Qian Chen, Chong Deng, Zhihao Du, Changfeng Gao, Zhifu Gao, Yue Gu, Ting He, Hangrui Hu, Kai Hu, Shengpeng Ji, Yabin Li, Zerui Li, Heng Lu, Haoneng Luo, Xiang Lv, Bin Ma, Ziyang Ma, Chongjia Ni, Changhe Song, Jiaqi Shi, Xian Shi, Hao Wang, Wen Wang, Yuxuan Wang, Zhangyu Xiao, Zhijie Yan, Yexin Yang, Bin Zhang, Qinglin Zhang, Shiliang Zhang, Nan Zhao, and Siqi Zheng. . *arXiv preprint*, abs/2407.04051, 2024. . URL <https://doi.org/10.48550/arXiv.2407.04051>.
+[11] Chung-Cheng Chiu, James Qin, Yu Zhang, Jiahui Yu, and Yonghui Wu. . In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvári, Gang Niu, and Sivan Sabato, editors, *Proc. ICML*, volume 162 of *Proceedings of Machine Learning Research*, pages 3915–3924. PMLR, 2022. URL <https://proceedings.mlr.press/v162/chiu22a.html>.
 
-Chung-Cheng Chiu, James Qin, Yu Zhang, Jiahui Yu, and Yonghui Wu. . In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvári, Gang Niu, and Sivan Sabato, editors, *Proc. ICML*, volume 162 of *Proceedings of Machine Learning Research*, pages 3915–3924. PMLR, 2022. URL <https://proceedings.mlr.press/v162/chiu22a.html>.
+[12] Keyu An, Shiliang Zhang, and Zhijie Yan. . *arXiv preprint*, abs/2409.17750, 2024. . URL <https://doi.org/10.48550/arXiv.2409.17750>.
 
-Keyu An, Shiliang Zhang, and Zhijie Yan. . *arXiv preprint*, abs/2409.17750, 2024. . URL <https://doi.org/10.48550/arXiv.2409.17750>.
+[13] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jian Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le Yu, Lianghao Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yinger Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui, Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu. . *arXiv preprint*, abs/2505.09388, 2025. . URL <https://doi.org/10.48550/arXiv.2505.09388>.
 
-An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jian Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le Yu, Lianghao Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yinger Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui, Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu. . *arXiv preprint*, abs/2505.09388, 2025. . URL <https://doi.org/10.48550/arXiv.2505.09388>.
+[14] Keyu An, Zerui Li, Zhifu Gao, and Shiliang Zhang. . *arXiv preprint*, abs/2409.17746, 2024. . URL <https://doi.org/10.48550/arXiv.2409.17746>.
 
-Keyu An, Zerui Li, Zhifu Gao, and Shiliang Zhang. . *arXiv preprint*, abs/2409.17746, 2024. . URL <https://doi.org/10.48550/arXiv.2409.17746>.
+[15] Zhihao Du, Changfeng Gao, Yuxuan Wang, Fan Yu, Tianyu Zhao, Hao Wang, Xiang Lv, Hui Wang, Chongjia Ni, Xian Shi, Keyu An, Guanrou Yang, Yabin Li, Yanni Chen, Zhifu Gao, Qian Chen, Yue Gu, Mengzhe Chen, Yafeng Chen, Shiliang Zhang, Wen Wang, and Jieping Ye. . *arXiv preprint*, abs/2505.17589, 2025. . URL <https://doi.org/10.48550/arXiv.2505.17589>.
 
-Zhihao Du, Changfeng Gao, Yuxuan Wang, Fan Yu, Tianyu Zhao, Hao Wang, Xiang Lv, Hui Wang, Chongjia Ni, Xian Shi, Keyu An, Guanrou Yang, Yabin Li, Yanni Chen, Zhifu Gao, Qian Chen, Yue Gu, Mengzhe Chen, Yafeng Chen, Shiliang Zhang, Wen Wang, and Jieping Ye. . *arXiv preprint*, abs/2505.17589, 2025. . URL <https://doi.org/10.48550/arXiv.2505.17589>.
+[16] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. . In *Proc. EuroSys*, pages 1279–1297, 2025. . URL <https://doi.org/10.1145/3689031.3696075>.
 
-Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. . In *Proc. EuroSys*, pages 1279–1297, 2025. . URL <https://doi.org/10.1145/3689031.3696075>.
+[17] Leandro von Werra, Younes Belkada, Lewis Tunstall, Edward Beeching, Tristan Thrush, Nathan Lambert, Shengyi Huang, Kashif Rasul, and Quentin Gallouédec. . <https://github.com/huggingface/trl>, 2020.
 
-Leandro von Werra, Younes Belkada, Lewis Tunstall, Edward Beeching, Tristan Thrush, Nathan Lambert, Shengyi Huang, Kashif Rasul, and Quentin Gallouédec. . <https://github.com/huggingface/trl>, 2020.
+[18] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. . *arXiv preprint arXiv:2402.03300*, 2024.
 
-Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. . *arXiv preprint arXiv:2402.03300*, 2024.
+[19] Hui Bu, Jiayu Du, Xingyu Na, Bengu Wu, and Hao Zheng. . In *Proc. O-COCOSDA*, pages 1–5, 2017. . URL <https://doi.org/10.1109/ICSDA.2017.8384449>.
 
-Hui Bu, Jiayu Du, Xingyu Na, Bengu Wu, and Hao Zheng. . In *Proc. O-COCOSDA*, pages 1–5, 2017. . URL <https://doi.org/10.1109/ICSDA.2017.8384449>.
+[20] Jiayu Du, Xingyu Na, Xuechen Liu, and Hui Bu. , 2018. URL <https://arxiv.org/abs/1808.10583>.
 
-Jiayu Du, Xingyu Na, Xuechen Liu, and Hui Bu. , 2018. URL <https://arxiv.org/abs/1808.10583>.
+[21] Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. . In *Proc. SLT*, pages 798–805, 2023. . URL <https://doi.org/10.1109/SLT54892.2023.10023141>.
 
-Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. . In *Proc. SLT*, pages 798–805, 2023. . URL <https://doi.org/10.1109/SLT54892.2023.10023141>.
+[22] Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. . In *Proc. ICASSP*, pages 5206–5210, 2015. .
 
-Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur. . In *Proc. ICASSP*, pages 5206–5210, 2015. .
+[23] Binbin Zhang, Hang Lv, Pengcheng Guo, Qijie Shao, Chao Yang, Lei Xie, Xin Xu, Hui Bu, Xiaoyu Chen, Chenchen Zeng, Di Wu, and Zhendong Peng. . In *Proc. ICASSP*, pages 6182–6186, 2022. . URL <https://doi.org/10.1109/ICASSP43922.2022.9746682>.
 
-Binbin Zhang, Hang Lv, Pengcheng Guo, Qijie Shao, Chao Yang, Lei Xie, Xin Xu, Hui Bu, Xiaoyu Chen, Chenchen Zeng, Di Wu, and Zhendong Peng. . In *Proc. ICASSP*, pages 6182–6186, 2022. . URL <https://doi.org/10.1109/ICASSP43922.2022.9746682>.
+[24] Yujie Tu, Yifan Yang, Tianrui Wang, Yanqiao Zhu, Guodong Lin, Mingchen Shao, Haoran Wang, Junzhe Liu, Yuxiang Fu, Yizhou Peng, et al. . *arXiv preprint*, 2026. .
 
-Yujie Tu, Yifan Yang, Tianrui Wang, Yanqiao Zhu, Guodong Lin, Mingchen Shao, Haoran Wang, Junzhe Liu, Yuxiang Fu, Yizhou Peng, et al. . *arXiv preprint*, 2026. .
-
-Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael Henretty, Reuben Morais, Lindsay Saunders, Francis M. Tyers, and Gregor Weber. . In *Proc. LREC*, pages 4218–4222, Marseille, France, 2020. European Language Resources Association. URL <https://aclanthology.org/2020.lrec-1.520/>.
+[25] Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael Henretty, Reuben Morais, Lindsay Saunders, Francis M. Tyers, and Gregor Weber. . In *Proc. LREC*, pages 4218–4222, Marseille, France, 2020. European Language Resources Association. URL <https://aclanthology.org/2020.lrec-1.520/>.

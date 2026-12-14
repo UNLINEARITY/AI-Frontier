@@ -570,117 +570,117 @@ Figure 10: Medal rate of M2.7 on *MLE Bench Lite* across iterative trials.
 
 We presented the **MiniMax-M2 series**, a family of Mixture-of-Experts language models built around the thesis that *mini activations can unleash maximum real-world intelligence*. The flagship M2 pairs a 9.8B-activated / 229.9B-total backbone with three components that co-evolve from M2 through M2.5 to the current M2.7 checkpoint: agent-driven data pipelines that ground every training trajectory in an executable workspace and an artifact-aligned reward; Forge, an agent-native RL system that scales long-horizon training across both white-box and black-box agent loops; and an early operational form of self-evolution, in which M2.7 autonomously debugs its own training runs and modifies its agent scaffold. Together, these components translate a $\sim$10 B activated-parameter footprint into parity with frontier systems an order of magnitude larger in per-step compute on agentic coding, agentic cowork, and reasoning & knowledge benchmarks. We view these results as one step along a longer trajectory: each axis—data, RL system, and self-evolution—remains far from saturation, and subsequent M2.x checkpoints will continue scaling all three in concert.
 
-10
+## References
 
-Mathematical Association of America. American invitational mathematics examination 2025. <https://www.maa.org/math-competitions/aime>, 2025.
+[1] Mathematical Association of America. American invitational mathematics examination 2025. <https://www.maa.org/math-competitions/aime>, 2025.
 
-Mathematical Association of America. American invitational mathematics examination 2026. <https://www.maa.org/math-competitions/aime>, 2026.
+[2] Mathematical Association of America. American invitational mathematics examination 2026. <https://www.maa.org/math-competitions/aime>, 2026.
 
-Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, and Sumit Sanghai. : Training generalized multi-query transformer models from multi-head checkpoints. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*, 2023.
+[3] Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, and Sumit Sanghai. : Training generalized multi-query transformer models from multi-head checkpoints. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*, 2023.
 
-Anthropic. Opus 4.6 and Sonnet 4.6 model card. <https://www.anthropic.com/news/claude-4-6>, 2025.
+[4] Anthropic. Opus 4.6 and Sonnet 4.6 model card. <https://www.anthropic.com/news/claude-4-6>, 2025.
 
-Yushi Bai, Xin Lv, Jiajie Zhang, Hongchang Lyu, Jiankai Tang, Zhidian Huang, Zhengxiao Du, Xiao Liu, Aohan Zeng, Lei Hou, Yuxiao Dong, Jie Tang, and Juanzi Li. : A bilingual, multitask benchmark for long context understanding. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2024.
+[5] Yushi Bai, Xin Lv, Jiajie Zhang, Hongchang Lyu, Jiankai Tang, Zhidian Huang, Zhengxiao Du, Xiao Liu, Aohan Zeng, Lei Hou, Yuxiao Dong, Jie Tang, and Juanzi Li. : A bilingual, multitask benchmark for long context understanding. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2024.
 
-Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. : Evaluating conversational agents in a dual-control environment, 2025.
+[6] Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. : Evaluating conversational agents in a dual-control environment, 2025.
 
-Iz Beltagy, Matthew E. Peters, and Arman Cohan. Longformer: The long-document transformer, 2020.
+[7] Iz Beltagy, Matthew E. Peters, and Arman Cohan. Longformer: The long-document transformer, 2020.
 
-Jun Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, Evan Mays, Giulio Starace, Kevin Liu, Leon Maksin, Tejal Patwardhan, Lilian Weng, and Aleksander Madry. : Evaluating machine learning agents on machine learning engineering, 2025.
+[8] Jun Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, Evan Mays, Giulio Starace, Kevin Liu, Leon Maksin, Tejal Patwardhan, Lilian Weng, and Aleksander Madry. : Evaluating machine learning agents on machine learning engineering, 2025.
 
-Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code, 2021.
+[9] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code, 2021.
 
-Kaiyuan Chen et al. xbench: Tracking agents productivity scaling with profession-aligned real-world evaluations, 2025.
+[10] Kaiyuan Chen et al. xbench: Tracking agents productivity scaling with profession-aligned real-world evaluations, 2025.
 
-Aili Chen, Chi Zhang, Junteng Liu, Jiangjie Chen, Chengyu Du, Yunji Li, Ming Zhong, Qin Wang, Zhengmao Zhu, Jiayuan Song, et al. Dive: Scaling diversity in agentic task synthesis for generalizable tool use. , 2026.
+[11] Aili Chen, Chi Zhang, Junteng Liu, Jiangjie Chen, Chengyu Du, Yunji Li, Ming Zhong, Qin Wang, Zhengmao Zhu, Jiayuan Song, et al. Dive: Scaling diversity in agentic task synthesis for generalizable tool use. , 2026.
 
-François Chollet. On the measure of intelligence, 2019.
+[12] François Chollet. On the measure of intelligence, 2019.
 
-Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord. Think you have solved question answering? try ARC, the AI2 reasoning challenge, 2018.
+[13] Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord. Think you have solved question answering? try ARC, the AI2 reasoning challenge, 2018.
 
-Damai Dai, Chengqi Deng, Chenggang Zhao, R. X. Xu, Huazuo Gao, Deli Chen, Jiashi Li, Wangding Zeng, Xingkai Yu, Y. Wu, Zhenda Xie, Y. K. Li, Panpan Huang, Fuli Zhao, Xiaodong Sun, Aixin Liu, and Wenfeng Liang. Deepseekmoe: Towards ultimate expert specialization in mixture-of-experts language models. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2024.
+[14] Damai Dai, Chengqi Deng, Chenggang Zhao, R. X. Xu, Huazuo Gao, Deli Chen, Jiashi Li, Wangding Zeng, Xingkai Yu, Y. Wu, Zhenda Xie, Y. K. Li, Panpan Huang, Fuli Zhao, Xiaodong Sun, Aixin Liu, and Wenfeng Liang. Deepseekmoe: Towards ultimate expert specialization in mixture-of-experts language models. In *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2024.
 
-DeepSeek-AI. technical report, 2024.
+[15] DeepSeek-AI. technical report, 2024.
 
-Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Rozière, David Lopez-Paz, and Gabriel Synnaeve. Better & faster large language models via multi-token prediction. In *Proceedings of the 41st International Conference on Machine Learning*, 2024.
+[16] Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Rozière, David Lopez-Paz, and Gabriel Synnaeve. Better & faster large language models via multi-token prediction. In *Proceedings of the 41st International Conference on Machine Learning*, 2024.
 
-Google DeepMind. 3.1 pro. <https://deepmind.google/technologies/gemini/>, 2025.
+[17] Google DeepMind. 3.1 pro. <https://deepmind.google/technologies/gemini/>, 2025.
 
-Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. In *Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks*, 2021.
+[18] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. In *Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks*, 2021.
 
-Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. In *International Conference on Learning Representations*, 2021.
+[19] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. In *International Conference on Learning Representations*, 2021.
 
-Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, and Boris Ginsburg. : What’s the real context size of your long-context language models?, 2024.
+[20] Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, and Boris Ginsburg. : What’s the real context size of your long-context language models?, 2024.
 
-Yufei Huang et al. : A heterogeneous tool-use benchmark for LLM agents, 2025.
+[21] Yufei Huang et al. : A heterogeneous tool-use benchmark for LLM agents, 2025.
 
-Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. -bench: Can language models resolve real-world GitHub issues? In *International Conference on Learning Representations*, 2024.
+[22] Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. -bench: Can language models resolve real-world GitHub issues? In *International Conference on Learning Representations*, 2024.
 
-Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In *Proceedings of the 40th International Conference on Machine Learning*, 2023.
+[23] Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In *Proceedings of the 40th International Conference on Machine Learning*, 2023.
 
-Junteng Liu, Yunji Li, Chi Zhang, Jingyang Li, Aili Chen, Ke Ji, Weiyu Cheng, Zijia Wu, Chengyu Du, Qidi Xu, et al. Webexplorer: Explore and evolve for training long-horizon web agents. , 2025.
+[24] Junteng Liu, Yunji Li, Chi Zhang, Jingyang Li, Aili Chen, Ke Ji, Weiyu Cheng, Zijia Wu, Chengyu Du, Qidi Xu, et al. Webexplorer: Explore and evolve for training long-horizon web agents. , 2025.
 
-Hongru Liu et al. : Benchmarking long-horizon multi-source web research, 2025.
+[25] Hongru Liu et al. : Benchmarking long-horizon multi-source web research, 2025.
 
-Xianzhen Luo, Jingyuan Zhang, Shiqi Zhou, Rain Huang, Chuan Xiao, Qingfu Zhu, Zhiyuan Ma, Xing Yue, Yang Yue, Wencong Zeng, and Wanxiang Che. : Scaling expert-level agentic tasks for code security vulnerability, 2026.
+[26] Xianzhen Luo, Jingyuan Zhang, Shiqi Zhou, Rain Huang, Chuan Xiao, Qingfu Zhu, Zhiyuan Ma, Xing Yue, Yang Yue, Wencong Zeng, and Wanxiang Che. : Scaling expert-level agentic tasks for code security vulnerability, 2026.
 
-Kaijing Ma, Xinrun Du, Yunran Wang, Haoran Zhang, Zhoufutu Wen, Xingwei Qu, Jian Yang, Jiaheng Liu, Minghao Liu, Xiang Yue, Wenhao Huang, and Ge Zhang. : Benchmarking language models on knowledge-orthogonal reasoning tasks, 2025.
+[27] Kaijing Ma, Xinrun Du, Yunran Wang, Haoran Zhang, Zhoufutu Wen, Xingwei Qu, Jian Yang, Jiaheng Liu, Minghao Liu, Xiang Yue, Wenhao Huang, and Ge Zhang. : Benchmarking language models on knowledge-orthogonal reasoning tasks, 2025.
 
-Mike A. Merrill, Alexander Glenn Shaw, Nicholas Carlini, et al. Terminal-bench: Benchmarking agents on hard, realistic tasks in command line interfaces. In *International Conference on Learning Representations*, 2026.
+[28] Mike A. Merrill, Alexander Glenn Shaw, Nicholas Carlini, et al. Terminal-bench: Benchmarking agents on hard, realistic tasks in command line interfaces. In *International Conference on Learning Representations*, 2026.
 
-Grégoire Mialon, Clémentine Fourrier, Thomas Wolf, Yann LeCun, and Thomas Scialom. : A benchmark for general AI assistants. In *International Conference on Learning Representations*, 2024.
+[29] Grégoire Mialon, Clémentine Fourrier, Thomas Wolf, Yann LeCun, and Thomas Scialom. : A benchmark for general AI assistants. In *International Conference on Learning Representations*, 2024.
 
-MiniMax. : Scaling test-time compute efficiently with lightning attention, 2025.
+[30] MiniMax. : Scaling test-time compute efficiently with lightning attention, 2025.
 
-MiniMax. : Scaling foundation models with lightning attention, 2025.
+[31] MiniMax. : Scaling foundation models with lightning attention, 2025.
 
-MiniMax AI. A deep dive into the minimax-m2-her. <https://x.com/MiniMax_AI/status/2016521115355799660>, 2026.
+[32] MiniMax AI. A deep dive into the minimax-m2-her. <https://x.com/MiniMax_AI/status/2016521115355799660>, 2026.
 
-Daoguang Zan et al. : A multilingual benchmark for issue resolving, 2025.
+[33] Daoguang Zan et al. : A multilingual benchmark for issue resolving, 2025.
 
-Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma, Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, et al. In-context learning and induction heads, 2022.
+[34] Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma, Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, et al. In-context learning and induction heads, 2022.
 
-OpenAI. Introducing GPT-5. <https://openai.com/gpt-5/>, 2025.
+[35] OpenAI. Introducing GPT-5. <https://openai.com/gpt-5/>, 2025.
 
-Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Grace Kim, Michele Wang, Olivia Watkins, Simón Posada Fishman, Marwan Aljubeh, Phoebe Thacker, Laurance Fauconnet, Natalie S. Kim, Patrick Chao, Samuel Miserendino, Gildas Chabot, David Li, Michael Sharman, Alexandra Barr, Amelia Glaese, and Jerry Tworek. : Evaluating AI model performance on real-world economically valuable tasks, 2025.
+[36] Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Grace Kim, Michele Wang, Olivia Watkins, Simón Posada Fishman, Marwan Aljubeh, Phoebe Thacker, Laurance Fauconnet, Natalie S. Kim, Patrick Chao, Samuel Miserendino, Gildas Chabot, David Li, Michael Sharman, Alexandra Barr, Amelia Glaese, and Jerry Tworek. : Evaluating AI model performance on real-world economically valuable tasks, 2025.
 
-Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, et al. Humanity’s last exam, 2025.
+[37] Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, et al. Humanity’s last exam, 2025.
 
-Valentina Pyatkin et al. : Probing verifiable instruction following on hard constraints, 2025.
+[38] Valentina Pyatkin et al. : Probing verifiable instruction following on hard constraints, 2025.
 
-Zhen Qin, Weigao Sun, Dong Li, Xuyang Shen, Weixuan Sun, and Yiran Zhong. Lightning attention-2: A free lunch for handling unlimited sequence lengths in large language models. In *Proceedings of the 41st International Conference on Machine Learning*, 2024.
+[39] Zhen Qin, Weigao Sun, Dong Li, Xuyang Shen, Weixuan Sun, and Yiran Zhong. Lightning attention-2: A free lunch for handling unlimited sequence lengths in large language models. In *Proceedings of the 41st International Conference on Machine Learning*, 2024.
 
-Layla El Rashid et al. : Evaluating coding agents beyond python, 2025.
+[40] Layla El Rashid et al. : Evaluating coding agents beyond python, 2025.
 
-David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level google-proof Q&A benchmark. In *Conference on Language Modeling*, 2024.
+[41] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level google-proof Q&A benchmark. In *Conference on Language Modeling*, 2024.
 
-Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc V. Le, Geoffrey E. Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *International Conference on Learning Representations*, 2017.
+[42] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc V. Le, Geoffrey E. Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *International Conference on Learning Representations*, 2017.
 
-Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568, 2024.
+[43] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568, 2024.
 
-Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V. Le, Ed H. Chi, Denny Zhou, and Jason Wei. Challenging BIG-Bench tasks and whether chain-of-thought can solve them. In *Findings of the Association for Computational Linguistics: ACL 2023*, 2023.
+[44] Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V. Le, Ed H. Chi, Denny Zhou, and Jason Wei. Challenging BIG-Bench tasks and whether chain-of-thought can solve them. In *Findings of the Association for Computational Linguistics: ACL 2023*, 2023.
 
-Yuxuan Wang et al. : Industry-grade repository-level software engineering benchmark, 2025.
+[45] Yuxuan Wang et al. : Industry-grade repository-level software engineering benchmark, 2025.
 
-Garrett Tanzer, Mirac Suzgun, Eline Visser, Dan Jurafsky, and Luke Melas-Kyriazi. A benchmark for learning to translate a new language from one grammar book, 2024.
+[46] Garrett Tanzer, Mirac Suzgun, Eline Visser, Dan Jurafsky, and Luke Melas-Kyriazi. A benchmark for learning to translate a new language from one grammar book, 2024.
 
-Minyang Tian, Luyu Gao, Shizhuo Dylan Zhang, Xinan Chen, Cunwei Fan, Xuefei Guo, Roland Haas, Pan Ji, Kittithat Krongchon, Yao Li, Shengyan Liu, Di Luo, Yutao Ma, Hao Tong, Kha Trinh, Chenyu Tian, Zihan Tian, Yufeng Wang, Xinyuan Wu, Hao Tianci You, Boxuan Yuan, Qihang Zhang, Lvyou Zhao, Yingdong Zhao, Yujie Zhao, Zhiwei Zhao, Yu Wang, Tina Liu, Hongru Liu, Curtis Eckart, et al. : A research coding benchmark curated by scientists, 2024.
+[47] Minyang Tian, Luyu Gao, Shizhuo Dylan Zhang, Xinan Chen, Cunwei Fan, Xuefei Guo, Roland Haas, Pan Ji, Kittithat Krongchon, Yao Li, Shengyan Liu, Di Luo, Yutao Ma, Hao Tong, Kha Trinh, Chenyu Tian, Zihan Tian, Yufeng Wang, Xinyuan Wu, Hao Tianci You, Boxuan Yuan, Qihang Zhang, Lvyou Zhao, Yingdong Zhao, Yujie Zhao, Zhiwei Zhao, Yu Wang, Tina Liu, Hongru Liu, Curtis Eckart, et al. : A research coding benchmark curated by scientists, 2024.
 
-Lean Wang, Huazuo Gao, Chenggang Zhao, Xu Sun, and Damai Dai. Auxiliary-loss-free load balancing strategy for mixture-of-experts, 2024.
+[48] Lean Wang, Huazuo Gao, Chenggang Zhao, Xu Sun, and Damai Dai. Auxiliary-loss-free load balancing strategy for mixture-of-experts, 2024.
 
-Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. : A more robust and challenging multi-task language understanding benchmark. In *Advances in Neural Information Processing Systems*, 2024.
+[49] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. : A more robust and challenging multi-task language understanding benchmark. In *Advances in Neural Information Processing Systems*, 2024.
 
-Jason Wei, Yifan Sun, Anastasia Karina, Tejal Patwardhan, Mark Chen, and Amelia Glaese. : A simple yet challenging benchmark for browsing agents, 2025.
+[50] Jason Wei, Yifan Sun, Anastasia Karina, Tejal Patwardhan, Mark Chen, and Amelia Glaese. : A simple yet challenging benchmark for browsing agents, 2025.
 
-Wenhao Wu, Yizhong Wang, Guangxuan Xiao, Hao Peng, and Yao Fu. Retrieval head mechanistically explains long-context factuality, 2024.
+[51] Wenhao Wu, Yizhong Wang, Guangxuan Xiao, Hao Peng, and Yao Fu. Retrieval head mechanistically explains long-context factuality, 2024.
 
-Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. Efficient streaming language models with attention sinks. In *International Conference on Learning Representations*, 2024.
+[52] Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. Efficient streaming language models with attention sinks. In *International Conference on Learning Representations*, 2024.
 
-John Yang, Kilian Lee, Kilian Lieret, Shunyu Yao, Yujia Xie, Alexander Wettig, Ofir Press Yao Liu, Carlos E. Jimenez, Omar Khattab, Sean Yan, et al. : Scaling data for software engineering agents, 2024.
+[53] John Yang, Kilian Lee, Kilian Lieret, Shunyu Yao, Yujia Xie, Alexander Wettig, Ofir Press Yao Liu, Carlos E. Jimenez, Omar Khattab, Sean Yan, et al. : Scaling data for software engineering agents, 2024.
 
-Howard Yen, Tianyu Gao, Minmin Hou, Ke Ding, Daniel Fleischer, Peter Izsak, Moshe Wasserblat, and Danqi Chen. : How to evaluate long-context language models effectively and thoroughly, 2024.
+[54] Howard Yen, Tianyu Gao, Minmin Hou, Ke Ding, Daniel Fleischer, Peter Izsak, Moshe Wasserblat, and Danqi Chen. : How to evaluate long-context language models effectively and thoroughly, 2024.
 
-Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, Yuxin Gu, Sixin Hong, Jing Ren, Jian Chen, Chao Liu, and Yining Hua. : Benchmarking web browsing ability of large language models in chinese, 2025.
+[55] Peilin Zhou, Bruce Leon, Xiang Ying, Can Zhang, Yifan Shao, Qichen Ye, Dading Chong, Zhiling Jin, Chenxuan Xie, Meng Cao, Yuxin Gu, Sixin Hong, Jing Ren, Jian Chen, Chao Liu, and Yining Hua. : Benchmarking web browsing ability of large language models in chinese, 2025.
 
 # A Contributors
 

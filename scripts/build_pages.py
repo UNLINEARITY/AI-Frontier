@@ -15,6 +15,8 @@ from model_timeline import timeline_models
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
+RIGHTS_EMAIL = 'unlinearity@gmail.com'
+TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
 SITE_URL = 'https://unlinearity.github.io/AI-Frontier'
 ICON_FILES = ('favicon.svg', 'favicon-light.svg', 'favicon-dark.svg', 'favicon.ico', 'apple-touch-icon.png')
 TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡', 'system_card': '系统卡'}
@@ -407,7 +409,20 @@ def build(output):
         if source.get('reading_models'):
             report_search_terms.setdefault((vendor, slug), []).extend(source['reading_models'])
     slug_by_title = {(s['vendor'], s['title']): s['slug'] for s in sources.values()}
-    reader_count, preview_count = build_readers(ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav)
+    report_licenses = {}
+    arxiv_file = ROOT / 'arxiv-sources.json'
+    if arxiv_file.exists():
+        for entry in json.loads(arxiv_file.read_text()).get('sources', []):
+            lic = (entry.get('license') or '').strip()
+            if not lic:
+                continue
+            if entry.get('id'):
+                report_licenses[entry['id']] = lic
+            if entry.get('catalog_pdf'):
+                report_licenses[entry['catalog_pdf']] = lic
+    reader_count, preview_count = build_readers(
+        ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses
+    )
     brand = json.loads((ROOT / '.github/brand.json').read_text())
     models = [m for m in coverage['models'] if m.get('lifecycle', 'active') == 'active'
               and (m.get('latest_categories') or m.get('frontier_categories'))]
@@ -515,6 +530,15 @@ def build(output):
             'all_models_link': f'浏览全部 {len(timeline)} 个模型' if chinese else f'Browse all {len(timeline)} models',
             'cards': '\n'.join(cards), 'empty': '未找到匹配结果，请调整搜索或筛选条件。' if chinese else 'No matches. Try a different search or filter.',
             'footer': '从原始报告走向技术洞察。' if chinese else 'From original reports to technical insight.',
+            'footer_rights': (
+                f'第三方报告、图片与厂商标识归原权利人所有。版权或下架联系：'
+                f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
+                f'<a href="{TAKEDOWN_URL}" target="_blank" rel="noopener">GitHub Issue</a>。'
+                if chinese else
+                f"Third-party reports, figures and marks remain their publishers' property. Rights or takedown: "
+                f'<a href="mailto:{RIGHTS_EMAIL}">{RIGHTS_EMAIL}</a> · '
+                f'<a href="{TAKEDOWN_URL}" target="_blank" rel="noopener">GitHub Issue</a>.'
+            ),
             'results': '条结果' if chinese else 'results',
             'explore': '探索报告' if chinese else 'Explore the archive',
             'browse_labs': '按厂商浏览' if chinese else 'Browse by publisher',

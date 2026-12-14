@@ -745,6 +745,260 @@ Table 8: Performance of Kimi-Linear-Base and Moonlight-Base across diverse tasks
 
 Table 9: Performance of Kimi-Linear-Instruct and Moonlight-Instruct across diverse tasks.
 
+## References
+
+Sandhini Agarwal, Lama Ahmad, Jason Ai, Sam Altman, Andy Applebaum, Edwin Arbus, Rahul K Arora, Yu Bai et al. gpt-oss-120b & gpt-oss-20b model card. *arXiv preprint arXiv:2508.10925*, 2025.
+
+Joshua Ainslie, Tao Lei, Michiel Jong, Santiago Ontañón, Siddhartha Brahma, Yury Zemlyanskiy, David Uthus, Mandy Guo et al. Colt5: Faster long-range transformers with conditional computation. *arXiv preprint arXiv:2303.09752*, 2023.
+
+Zeyuan Allen-Zhu. Physics of Language Models: Part 4.1, Architecture Design and the Magic of Canon Layers. *SSRN Electronic Journal*, 2025.
+
+Simran Arora, Sabri Eyuboglu, Michael Zhang, Aman Timalsina, Silas Alberti, James Zou, Atri Rudra, Christopher Re et al. Simple linear attention language models balance the recall-throughput tradeoff. *Forty-first International Conference on Machine Learning*, 2024.
+
+Simran Arora, Sabri Eyuboglu, Aman Timalsina, Isys Johnson, Michael Poli, James Zou, Atri Rudra, Christopher Ré et al. Zoology: Measuring and Improving Recall in Efficient Language Models. 2023.
+
+Yushi Bai, Shangqing Tu, Jiajie Zhang, Hao Peng, Xiaozhi Wang, Xin Lv, Shulin Cao, Jiazheng Xu et al. Longbench v2: Towards deeper understanding and reasoning on realistic long-context multitasks. *arXiv preprint arXiv:2412.15204*, 2024.
+
+Federico Barbero, Alex Vitvitskyi, Christos Perivolaropoulos, Razvan Pascanu, Petar Veličković. Round and Round We Go! What makes Rotary Positional Encodings useful?. *Proceedings of ICLR*, 2025.
+
+Ali Behrouz, Zeman Li, Praneeth Kacham, Majid Daliri, Yuan Deng, Peilin Zhong, Meisam Razaviyayn, Vahab Mirrokni et al. Atlas: Learning to optimally memorize the context at test time. *arXiv preprint arXiv:2505.23735*, 2025.
+
+Amanda Bertsch, Uri Alon, Graham Neubig, Matthew Gormley. Unlimiformer: Long-range transformers with unlimited length input. *Advances in NeurIPS*, 2023.
+
+Stella Biderman, Hailey Schoelkopf, Lintang Sutawika, Leo Gao, Jonathan Tow, Baber Abbasi, Alham Fikri Aji, Pawan Sasanka Ammanamanchi et al. Lessons from the trenches on reproducible evaluation of language models. *arXiv preprint arXiv:2405.14782*, 2024.
+
+Christian Bischof, Charles Van Loan. The WY Representation for Products of Householder Matrices. *SIAM Journal on Scientific and Statistical Computing*, 1987.
+
+Aaron Blakeman, Aarti Basant, Abhinav Khattar, Adithya Renduchintala, Akhiad Bercovich, Aleksander Ficek, Alexis Bjorlin, Ali Taghibakhshi et al. Nemotron-h: A family of accurate and efficient hybrid mamba-transformer models. *arXiv preprint arXiv:2504.03624*, 2025.
+
+Egor Bogomolov, Aleksandra Eliseeva, Timur Galimzyanov, Evgeniy Glukhov, Anton Shapkin, Maria Tigina, Yaroslav Golubev, Alexander Kovrigin et al. Long code arena: a set of benchmarks for long-context code models. *arXiv preprint arXiv:2406.11612*, 2024.
+
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, Oyvind Tafjord. Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge. *arXiv:1803.05457v1*, 2018.
+
+Ganqu Cui, Yuchen Zhang, Jiacheng Chen, Lifan Yuan, Zhi Wang, Yuxin Zuo, Haozhan Li, Yuchen Fan et al. The entropy mechanism of reinforcement learning for reasoning language models. *arXiv preprint arXiv:2505.22617*, 2025.
+
+Tri Dao, Albert Gu. Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality. *CoRR*, 2024.
+
+Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, Christopher Ré. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. *Advances in NeurIPS*, 2022.
+
+DeepSeek-V3.2-Exp: Boosting Long-Context Efficiency with DeepSeek Sparse Attention. 2025.
+
+Aixin DeepSeek-AI, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng et al. DeepSeek-V3 Technical Report. 2025.
+
+Jiayu Ding, Shuming Ma, Li Dong, Xingxing Zhang, Shaohan Huang, Wenhui Wang, Nanning Zheng, Furu Wei et al. LongNet: Scaling Transformers to 1,000,000,000 Tokens. 2023.
+
+Juechu Dong, Boyuan Feng, Driss Guessous, Yanbo Liang, Horace He. Flex Attention: A Programming Model for Generating Optimized Attention Kernels. 2024.
+
+Xin Dong, Yonggan Fu, Shizhe Diao, Wonmin Byeon, Zijia Chen, Ameya Sunil Mahabaleshwarkar, Shih-Yang Liu, Matthijs Van Keirsbilck et al. Hymba: A Hybrid-head Architecture for Small Language Models. 2024.
+
+Jusen Du, Weigao Sun, Disen Lan, Jiaxi Hu, Yu Cheng. Mom: Linear sequence modeling with mixture-of-memories. *arXiv preprint arXiv:2502.13685*, 2025.
+
+Jusen Du, Jiaxi Hu, Tao Zhang, Weigao Sun, Yu Cheng. Native Hybrid Attention for Efficient Sequence Modeling. *arXiv preprint arXiv:2510.07019*, 2025.
+
+Tianyu Fu, Haofeng Huang, Xuefei Ning, Genghan Zhang, Boju Chen, Tianqi Wu, Hongyi Wang, Zixiao Huang et al. Moa: Mixture of sparse attention for automatic large language model compression. *arXiv preprint arXiv:2406.14909*, 2024.
+
+Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao et al. Are we done with mmlu?. *arXiv preprint arXiv:2406.04127*, 2024.
+
+Riccardo Grazzi, Julien Siems, Jörg K.H. Franke, Arber Zela, Frank Hutter, Massimiliano Pontil. Unlocking State-Tracking in Linear RNNs Through Negative Eigenvalues. *Proceedings of ICLR*, 2025.
+
+Joseph F. Grcar. How ordinary elimination became Gaussian elimination. *Historia Mathematica*, 2011.
+
+Albert Gu, Tri Dao. Mamba: Linear-Time Sequence Modeling with Selective State Spaces. 2023.
+
+Albert Gu, Karan Goel, Christopher Ré. Efficiently Modeling Long Sequences with Structured State Spaces. 2022.
+
+Xiangming Gu, Tianyu Pang, Chao Du, Qian Liu, Fengzhuo Zhang, Cunxiao Du, Ye Wang, Min Lin et al. When Attention Sink Emerges in Language Models: An Empirical View. 2025.
+
+Yuxian Gu, Qinghao Hu, Shang Yang, Haocheng Xi, Junyu Chen, Song Han, Han Cai. Jet-Nemotron: Efficient Language Model with Post Neural Architecture Search. 2025.
+
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang, Qihao Zhu, Runxin Xu, Ruoyu Zhang et al. DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning. *Nature*, 2025.
+
+Han Guo, Songlin Yang, Tarushii Goel, Eric P Xing, Tri Dao, Yoon Kim. Log-linear attention. *arXiv preprint arXiv:2506.04761*, 2025.
+
+Qipeng Guo, Xipeng Qiu, Pengfei Liu, Yunfan Shao, Xiangyang Xue, Zheng Zhang. Star-transformer. *arXiv preprint arXiv:1902.09113*, 2019.
+
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt. Measuring Massive Multitask Language Understanding. 2021.
+
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego Las Casas, Lisa Anne Hendricks et al. Training Compute-Optimal Large Language Models. 2022.
+
+Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, Boris Ginsburg et al. RULER: What’s the Real Context Size of Your Long-Context Language Models?. *arXiv preprint arXiv:2404.06654*, 2024.
+
+Jiaxi Hu, Yuehong Hu, Wei Chen, Ming Jin, Shirui Pan, Qingsong Wen, Yuxuan Liang. Attractor memory for long-term time series forecasting: A chaos perspective. *Advances in NeurIPS*, 2024.
+
+Jiaxi Hu, Yongqi Pan, Jusen Du, Disen Lan, Xiaqiang Tang, Qingsong Wen, Yuxuan Liang, Weigao Sun et al. Comba: Improving Nonlinear RNNs with Closed-loop Control. *arXiv preprint arXiv:2506.02475*, 2025.
+
+Ermo Hua, Che Jiang, Xingtai Lv, Kaiyan Zhang, Youbang Sun, Yuchen Fan, Xuekai Zhu, Biqing Qi et al. Fourier Position Embedding: Enhancing Attention’s Periodic Extension for Length Generalization. *arXiv preprint arXiv:2412.17739*, 2024.
+
+Weizhe Hua, Zihang Dai, Hanxiao Liu, Quoc Le. Transformer Quality in Linear Time. *Proceedings of ICML*, 2022.
+
+Yuzhen Huang, Yuzhuo Bai, Zhihao Zhu, Junlei Zhang, Jinghan Zhang, Tangjun Su, Junteng Liu, Chuancheng Lv et al. C-eval: A multi-level multi-discipline chinese evaluation suite for foundation models. *Advances in NeurIPS*, 2023.
+
+Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama et al. Livecodebench: Holistic and contamination free evaluation of large language models for code. *arXiv preprint arXiv:2403.07974*, 2024.
+
+Samy Jelassi, David Brandfonbrener, Sham M. Kakade, Eran Malach. Repeat After Me: Transformers are Better than State Space Models at Copying. 2024.
+
+Thierry Joffrain, Tze Meng Low, Enrique S. Quintana-Ortí, Robert van de Geijn, Field G. Van Zee. Accumulating Householder transformations, revisited. 2006.
+
+Mandar Joshi, Eunsol Choi, Daniel S Weld, Luke Zettlemoyer. Triviaqa: A large scale distantly supervised challenge dataset for reading comprehension. *arXiv preprint arXiv:1705.03551*, 2017.
+
+Angelos Katharopoulos, Apoorv Vyas, Nikolaos Pappas, François Fleuret. Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention. *Proceedings of ICML*, 2020.
+
+Amirhossein Kazemnejad, Inkit Padhi, Karthikeyan Natesan Ramamurthy, Payel Das, Siva Reddy. The impact of positional encoding on length generalization in transformers. *Advances in NeurIPS*, 2023.
+
+Team Kimi, Yifan Bai, Yiping Bao, Guanduo Chen, Jiahao Chen, Ningxin Chen, Ruijue Chen, Yanru Chen et al. Kimi k2: Open agentic intelligence. *arXiv preprint arXiv:2507.20534*, 2025.
+
+Nikita Kitaev, Łukasz Kaiser, Anselm Levskaya. Reformer: The efficient transformer. *arXiv preprint arXiv:2001.04451*, 2020.
+
+Satyapriya Krishna, Kalpesh Krishna, Anhad Mohananey, Steven Schwarcz, Adam Stambler, Shyam Upadhyay, Manaal Faruqui. Fact, fetch, and reason: A unified evaluation of retrieval-augmented generation. *arXiv preprint arXiv:2409.12941*, 2024.
+
+Hanyu Lai, Xiao Liu, Junjie Gao, Jiale Cheng, Zehan Qi, Yifan Xu, Shuntian Yao, Dan Zhang et al. A Survey of Post-Training Scaling in Large Language Models. *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2025.
+
+Disen Lan, Weigao Sun, Jiaxi Hu, Jusen Du, Yu Cheng. Liger: Linearizing Large Language Models to Gated Recurrent Structures. *arXiv preprint arXiv:2503.01496*, 2025.
+
+Haonan Li, Yixuan Zhang, Fajri Koto, Yifei Yang, Hai Zhao, Yeyun Gong, Nan Duan, Timothy Baldwin et al. CMMLU: Measuring massive multitask language understanding in Chinese. *Findings of the Association for Computational Linguistics: ACL 2024*, 2024.
+
+Yixing Li, Ruobing Xie, Zhen Yang, Xingwu Sun, Shuaipeng Li, Weidong Han, Zhanhui Kang, Yu Cheng et al. Transmamba: Flexibly switching between transformer and mamba. *arXiv preprint arXiv:2503.24067*, 2025.
+
+Opher Lieber, Barak Lenz, Hofit Bata, Gal Cohen, Jhonathan Osin, Itay Dalmedigos, Erez Safahi, Shaked Meirom et al. Jamba: A Hybrid Transformer-Mamba Language Model. 2024.
+
+Zhixuan Lin, Evgenii Nikishin, Xu Owen He, Aaron Courville. Forgetting transformer: Softmax attention with a forget gate. *arXiv preprint arXiv:2503.02130*, 2025.
+
+Bo Liu, Rui Wang, Lemeng Wu, Yihao Feng, Peter Stone, Qian Liu. Longhorn: State Space Models are Amortized Online Learners. *ArXiv*, 2024.
+
+Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang, Lingming Zhang. Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation. *Thirty-seventh Conference on NeurIPS*, 2023.
+
+Jiawei Liu, Jia Le Tian, Vijay Daita, Yuxiang Wei, Yifeng Ding, Yuhan Katherine Wang, Jun Yang, Lingming Zhang et al. Repoqa: Evaluating long context code understanding. *arXiv preprint arXiv:2406.06025*, 2024.
+
+Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu et al. Muon is Scalable for LLM Training. 2025.
+
+Enzhe Lu, Zhejun Jiang, Jingyuan Liu, Yulun Du, Tao Jiang, Chao Hong, Shaowei Liu, Weiran He et al. MoBA: Mixture of Block Attention for Long-Context LLMs. 2025.
+
+William Merrill, Jackson Petty, Ashish Sabharwal. The illusion of state in state-space models. *arXiv preprint arXiv:2404.08819*, 2024.
+
+William Merrill, Ashish Sabharwal. The Parallelism Tradeoff: Limitations of Log-Precision Transformers. *Transactions of the Association for Computational Linguistics*, 2023.
+
+Aonian MiniMax, Bangwei Gong, Bo Yang, Boji Shan, Chang Liu, Cheng Zhu, Chunhao Zhang, Congchao Guo et al. MiniMax-01: Scaling Foundation Models with Lightning Attention. 2025.
+
+Tsendsuren Munkhdalai, Manaal Faruqui, Siddharth Gopal. Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention. 2024.
+
+Tsendsuren Munkhdalai, Adam Trischler. Metalearning with Hebbian Fast Weights. 2018.
+
+Tsendsuren Munkhdalai, Alessandro Sordoni, Tong Wang, Adam Trischler. Metalearned Neural Memory. *ArXiv*, 2019.
+
+Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal et al. Training language models to follow instructions with human feedback. *Advances in NeurIPS*, 2022.
+
+Bo Peng, Ruichong Zhang, Daniel Goldstein, Eric Alcaide, Xingjian Du, Haowen Hou, Jiaju Lin, Jiaxing Liu et al. RWKV-7 "Goose" with Expressive Dynamic State Evolution. 2025.
+
+Bowen Peng, Jeffrey Quesnelle, Honglu Fan, Enrico Shippole. Yarn: Efficient context window extension of large language models. *arXiv preprint arXiv:2309.00071*, 2023.
+
+Piotr Piękos, Róbert Csordás, Jürgen Schmidhuber. Mixture of Sparse Attention: Content-Based Learnable Sparse Attention via Expert-Choice Routing. *arXiv preprint arXiv:2505.00315*, 2025.
+
+Aske Plaat, Annie Wong, Suzan Verberne, Joost Broekens, Niki Stein, Thomas Bäck. Reasoning with large language models, a survey. *CoRR*, 2024.
+
+Ofir Press, Noah Smith, Mike Lewis. Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation. *Proceedings of ICLR*, 2022.
+
+Krishna C. Puvvada, Faisal Ladhak, Santiago Akle Serrano, Cheng-Ping Hsieh, Shantanu Acharya, Somshubra Majumdar, Fei Jia, Samuel Kriman et al. SWAN-GPT: An Efficient and Scalable Approach for Long-Context Language Modeling. 2025.
+
+Zhen Qin, Songlin Yang, Weixuan Sun, Xuyang Shen, Dong Li, Weigao Sun, Yiran Zhong. HGRN2: Gated Linear RNNs with State Expansion. 2024.
+
+Zhen Qin, Dong Li, Weigao Sun, Weixuan Sun, Xuyang Shen, Xiaodong Han, Yunshen Wei, Baohong Lv et al. TransNormerLLM: A Faster and Better Large Language Model with Improved TransNormer. 2024.
+
+Zihan Qiu, Zekun Wang, Bo Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men, Le Yu et al. Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free. 2025.
+
+Xiaoye Qu, Yafu Li, Zhaochen Su, Weigao Sun, Jianhao Yan, Dongrui Liu, Ganqu Cui, Daizong Liu et al. A survey of efficient reasoning for large reasoning models: Language, multimodality, and beyond. *arXiv preprint arXiv:2503.21614*, 2025.
+
+Qwen3-Next: Towards Ultimate Training & Inference Efficiency. 2025.
+
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, Samuel R Bowman et al. Gpqa: A graduate-level google-proof q&a benchmark. *First Conference on Language Modeling*, 2024.
+
+Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, Yejin Choi. WinoGrande: An Adversarial Winograd Schema Challenge at Scale. 2019.
+
+Imanol Schlag, Kazuki Irie, Jürgen Schmidhuber. Linear Transformers Are Secretly Fast Weight Programmers. *Proceedings of ICML*, 2021.
+
+Imanol Schlag, Tsendsuren Munkhdalai, Jürgen Schmidhuber. Learning Associative Inference Using Fast Weight Memory. 2021.
+
+Peter Shaw, Jakob Uszkoreit, Ashish Vaswani. Self-Attention with Relative Position Representations. 2018.
+
+Jianlin Su. Linear Attention: A Brief History of Imitation, Innovation, and Feedback. 2025.
+
+Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, Yunfeng Liu. Roformer: Enhanced transformer with rotary position embedding. *Neurocomputing*, 2024.
+
+Weigao Sun, Jiaxi Hu, Yucheng Zhou, Jusen Du, Disen Lan, Kexin Wang, Tong Zhu, Xiaoye Qu et al. Speed Always Wins: A Survey on Efficient Architectures for Large Language Models. 2025.
+
+Yu Sun, Xinhao Li, Karan Dalal, Jiarui Xu, Arjun Vikram, Genghan Zhang, Yann Dubois, Xinlei Chen et al. Learning to (Learn at Test Time): RNNs with Expressive Hidden States. *ArXiv*, 2024.
+
+Yutao Sun, Zhenyu Li, Yike Zhang, Tengyu Pan, Bowen Dong, Yuyi Guo, Jianyong Wang. Efficient attention mechanisms for large language models: A survey. *arXiv preprint arXiv:2507.19595*, 2025.
+
+Yutao Sun, Li Dong, Shaohan Huang, Shuming Ma, Yuqing Xia, Jilong Xue, Jianyong Wang, Furu Wei et al. Retentive Network: A Successor to Transformer for Large Language Models. 2023.
+
+Yutao Sun, Li Dong, Yi Zhu, Shaohan Huang, Wenhui Wang, Shuming Ma, Quanlu Zhang, Jianyong Wang et al. You Only Cache Once: Decoder-Decoder Architectures for Language Models. 2024.
+
+Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V Le et al. Challenging big-bench tasks and whether chain-of-thought can solve them. *arXiv preprint arXiv:2210.09261*, 2022.
+
+Kimi Team, Angang Du, Bofei Gao, Bowei Xing, Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun Xiao et al. Kimi k1.5: Scaling Reinforcement Learning with LLMs. 2025.
+
+MiniCPM Team, Chaojun Xiao, Yuxuan Li, Xu Han, Yuzhuo Bai, Jie Cai, Haotian Chen, Wentong Chen et al. MiniCPM4: Ultra-Efficient LLMs on End Devices. 2025.
+
+Tencent Hunyuan Team, Ao Liu, Botong Zhou, Can Xu, Chayse Zhou, ChenChen Zhang, Chengcheng Xu, Chenhao Wang et al. Hunyuan-turbos: Advancing large language models through mamba-transformer synergy and adaptive chain-of-thought. *arXiv preprint arXiv:2505.15431*, 2025.
+
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal et al. LLaMA: Open and Efficient Foundation Language Models. 2023.
+
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, Illia Polosukhin et al. Attention is All you Need. *Advances in NeurIPS*, 2017.
+
+Roger Waleffe, Wonmin Byeon, Duncan Riach, Brandon Norick, Vijay Korthikanti, Tri Dao, Albert Gu, Ali Hatamizadeh et al. An Empirical Study of Mamba-based Language Models. 2024.
+
+Sinong Wang, Belinda Z. Li, Madian Khabsa, Han Fang, Hao Ma. Linformer: Self-Attention with Linear Complexity. 2020.
+
+Yaoyu Wang. Understanding DeltaNet from the Perspective of Inference Frameworks. 2025.
+
+Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj et al. Mmlu-pro: A more robust and challenging multi-task language understanding benchmark. *Advances in NeurIPS*, 2024.
+
+Kaiyue Wen, Xingyu Dang, Kaifeng Lyu. Rnns are not transformers (yet): The key bottleneck on in-context retrieval. *arXiv preprint arXiv:2402.18510*, 2024.
+
+Colin White, Samuel Dooley, Manley Roberts, Arka Pal, Ben Feuer, Siddhartha Jain, Ravid Shwartz-Ziv, Neel Jain et al. Livebench: A challenging, contamination-free llm benchmark. *arXiv preprint arXiv:2406.19314*, 2024.
+
+Yuhuai Wu, Markus N Rabe, DeLesley Hutchins, Christian Szegedy. Memorizing transformers. *arXiv preprint arXiv:2203.08913*, 2022.
+
+Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, Mike Lewis. Efficient streaming language models with attention sinks. *arXiv preprint arXiv:2309.17453*, 2023.
+
+Wenhan Xiong, Jingyu Liu, Igor Molybog, Hejia Zhang, Prajjwal Bhargava, Rui Hou, Louis Martin, Rashi Rungta et al. Effective Long-Context Scaling of Foundation Models. 2023.
+
+Ruyi Xu, Guangxuan Xiao, Haofeng Huang, Junxian Guo, Song Han. Xattention: Block sparse attention with antidiagonal scoring. *arXiv preprint arXiv:2503.16428*, 2025.
+
+Bowen Yang, Bharat Venkitesh, Dwarak Talupuru, Hangyu Lin, David Cairuz, Phil Blunsom, Acyr Locatelli. Rope to Nope and Back Again: A New Hybrid Attention Strategy. 2025.
+
+Songlin Yang, Jan Kautz, Ali Hatamizadeh. Gated Delta Networks: Improving Mamba2 with Delta Rule. *Proceedings of ICLR*, 2025.
+
+Songlin Yang, Bailin Wang. Parallelizing Linear Transformers with the Delta Rule over Sequence Length. *ArXiv*, 2024.
+
+Songlin Yang, Yu Zhang. FLA: A Triton-Based Library for Hardware-Efficient Implementations of Linear Attention Mechanism. 2024.
+
+Songlin Yang, Bailin Wang, Yikang Shen, Rameswar Panda, Yoon Kim. Gated Linear Attention Transformers with Hardware-Efficient Training. *Proceedings of ICML*, 2024.
+
+Songlin Yang, Yikang Shen, Kaiyue Wen, Shawn Tan, Mayank Mishra, Liliang Ren, Rameswar Panda, Yoon Kim et al. PaTH Attention: Position Encoding via Accumulating Householder Transformations. *arXiv preprint arXiv:2505.16381*, 2025.
+
+Feng Yao, Liyuan Liu, Dinghuai Zhang, Chengyu Dong, Jingbo Shang, Jianfeng Gao. Your Efficient RL Framework Secretly Brings You Off-Policy RL Training. *Feng Yao’s Notion*, 2025.
+
+Morris Yau, Sharut Gupta, Valerie Engelmayer, Kazuki Irie, Stefanie Jegelka, Jacob Andreas. Sequential-Parallel Duality in Prefix Scannable Models. *arXiv preprint arXiv:2506.10918*, 2025.
+
+Howard Yen, Tianyu Gao, Minmin Hou, Ke Ding, Daniel Fleischer, Peter Izsak, Moshe Wasserblat, Danqi Chen et al. HELMET: How to Evaluate Long-Context Language Models Effectively and Thoroughly. *International Conference on Learning Representations (ICLR)*, 2025.
+
+Jingyang Yuan, Huazuo Gao, Damai Dai, Junyu Luo, Liang Zhao, Zhengyan Zhang, Zhenda Xie, Y. X. Wei et al. Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention. 2025.
+
+Manzil Zaheer, Guru Guruganesh, Kumar Avinava Dubey, Joshua Ainslie, Chris Alberti, Santiago Ontanon, Philip Pham, Anirudh Ravula et al. Big bird: Transformers for longer sequences. *Advances in NeurIPS*, 2020.
+
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, Yejin Choi. HellaSwag: Can a Machine Really Finish Your Sentence?. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 2019.
+
+Biao Zhang, Rico Sennrich. Root mean square layer normalization. *Advances in NeurIPS*, 2019.
+
+Michael Zhang, Simran Arora, Rahul Chalamala, Alan Wu, Benjamin Spector, Aaryan Singhal, Krithik Ramesh, Christopher Ré et al. Lolcats: On low-rank linearizing of large language models. *arXiv preprint arXiv:2410.10254*, 2024.
+
+Yu Zhang, Songlin Yang, Ruijie Zhu, Yue Zhang, Leyang Cui, Yiqiao Wang, Bolun Wang, Freda Shi et al. Gated Slot Attention for Efficient Linear-Time Sequence Modeling. 2024.
+
+Shu Zhong, Mingyu Xu, Tenglong Ao, Guang Shi. Understanding Transformer from the Perspective of Associative Memory. *arXiv preprint arXiv:2505.19488*, 2025.
+
+Jingwei Zuo, Maksim Velikanov, Ilyas Chahed, Younes Belkada, Dhia Eddine Rhayem, Guillaume Kunsch, Hakim Hacid, Hamza Yous et al. Falcon-H1: A Family of Hybrid-Head Language Models Redefining Efficiency and Performance. 2025.
+
 [^1]:   <https://github.com/fla-org/flash-linear-attention/tree/main/fla/ops/kda>
 
 [^2]:   <https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct>

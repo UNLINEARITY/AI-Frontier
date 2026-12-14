@@ -227,101 +227,99 @@ We presented **FlowDPG**, a DDPG-style method for flow matching policies that di
 
 FlowDPG relies on a learned critic, whose gradient is most reliable near the data. The one-step estimate and the adaptive shift reduce, but do not eliminate, the effect of critic errors, and online interaction corrects them only as far as the reward model scores newly visited states accurately. Our reward assumes tasks that decompose into stages with a dense progress signal, and the BC anchor that keeps actions feasible may also limit how far the policy can improve. Finally, our evaluation covers two long-horizon tasks on two robot platforms; extending FlowDPG to larger VLA policies and a broader range of tasks is left for future work.
 
-46
+## References
 
-urlstyle
+[1] Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow matching for generative modeling. In *International Conference on Learning Representations (ICLR)*, 2023.
 
-Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow matching for generative modeling. In *International Conference on Learning Representations (ICLR)*, 2023.
+[2] C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. Burchfiel, R. Tedrake, and S. Song. Diffusion policy: Visuomotor policy learning via action diffusion. In *Robotics: Science and Systems (RSS)*, 2023.
 
-C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. Burchfiel, R. Tedrake, and S. Song. Diffusion policy: Visuomotor policy learning via action diffusion. In *Robotics: Science and Systems (RSS)*, 2023.
+[3] T. P. Lillicrap, J. J. Hunt, A. Pritzel, N. Heess, T. Erez, Y. Tassa, D. Silver, and D. Wierstra. Continuous control with deep reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2016.
 
-T. P. Lillicrap, J. J. Hunt, A. Pritzel, N. Heess, T. Erez, Y. Tassa, D. Silver, and D. Wierstra. Continuous control with deep reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2016.
+[4] B. Kang, X. Ma, C. Du, T. Pang, and S. Yan. Efficient diffusion policies for offline reinforcement learning. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
 
-B. Kang, X. Ma, C. Du, T. Pang, and S. Yan. Efficient diffusion policies for offline reinforcement learning. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.
+[5] Q. Li and S. Levine. -learning with adjoint matching. *arXiv preprint arXiv:2601.14234*, 2026.
 
-Q. Li and S. Levine. -learning with adjoint matching. *arXiv preprint arXiv:2601.14234*, 2026.
+[6] Open X-Embodiment Collaboration, A. O’Neill, A. Rehman, A. Gupta, et al. . *arXiv preprint arXiv:2310.08864*, 2023.
 
-Open X-Embodiment Collaboration, A. O’Neill, A. Rehman, A. Gupta, et al. . *arXiv preprint arXiv:2310.08864*, 2023.
+[7] F. Ebert, Y. Yang, K. Schmeckpeper, B. Bucher, G. Georgakis, K. Daniilidis, C. Finn, and S. Levine. . *arXiv preprint arXiv:2109.13396*, 2021.
 
-F. Ebert, Y. Yang, K. Schmeckpeper, B. Bucher, G. Georgakis, K. Daniilidis, C. Finn, and S. Levine. . *arXiv preprint arXiv:2109.13396*, 2021.
+[8] S. Dasari, F. Ebert, S. Tian, S. Nair, B. Bucher, K. Schmeckpeper, S. Singh, S. Levine, and C. Finn. : Large-scale multi-robot learning. *arXiv preprint arXiv:1910.11215*, 2019.
 
-S. Dasari, F. Ebert, S. Tian, S. Nair, B. Bucher, K. Schmeckpeper, S. Singh, S. Levine, and C. Finn. : Large-scale multi-robot learning. *arXiv preprint arXiv:1910.11215*, 2019.
+[9] A. Khazatsky, K. Pertsch, S. Nair, A. Balakrishna, S. Dasari, et al. : A large-scale in-the-wild robot manipulation dataset. *arXiv preprint arXiv:2403.12945*, 2024.
 
-A. Khazatsky, K. Pertsch, S. Nair, A. Balakrishna, S. Dasari, et al. : A large-scale in-the-wild robot manipulation dataset. *arXiv preprint arXiv:2403.12945*, 2024.
+[10] A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, J. Dabis, C. Finn, K. Gopalakrishnan, K. Hausman, A. Herzog, J. Hsu, et al. : Robotics transformer for real-world control at scale. In *Robotics: Science and Systems (RSS)*, 2023.
 
-A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, J. Dabis, C. Finn, K. Gopalakrishnan, K. Hausman, A. Herzog, J. Hsu, et al. : Robotics transformer for real-world control at scale. In *Robotics: Science and Systems (RSS)*, 2023.
+[11] A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, X. Chen, K. Choromanski, T. Ding, D. Driess, A. Dubey, C. Finn, et al. : Vision-language-action models transfer web knowledge to robotic control. In *Conference on Robot Learning (CoRL)*, 2023.
 
-A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, X. Chen, K. Choromanski, T. Ding, D. Driess, A. Dubey, C. Finn, et al. : Vision-language-action models transfer web knowledge to robotic control. In *Conference on Robot Learning (CoRL)*, 2023.
+[12] S. Dasari and A. Gupta. Transformers for one-shot visual imitation. In *Conference on Robot Learning*, pages 2071–2084. PMLR, 2021.
 
-S. Dasari and A. Gupta. Transformers for one-shot visual imitation. In *Conference on Robot Learning*, pages 2071–2084. PMLR, 2021.
+[13] M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, et al. : An open-source vision-language-action model. *arXiv preprint arXiv:2406.09246*, 2024.
 
-M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, et al. : An open-source vision-language-action model. *arXiv preprint arXiv:2406.09246*, 2024.
+[14] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, et al. : A vision-language-action flow model for general robot control. *arXiv preprint arXiv:2410.24164*, 2024.
 
-K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, et al. : A vision-language-action flow model for general robot control. *arXiv preprint arXiv:2410.24164*, 2024.
+[15] Physical Intelligence, K. Black, N. Brown, et al. : a vision-language-action model with open-world generalization. *arXiv preprint arXiv:2504.16054*, 2025.
 
-Physical Intelligence, K. Black, N. Brown, et al. : a vision-language-action model with open-world generalization. *arXiv preprint arXiv:2504.16054*, 2025.
+[16] Octo Model Team, D. Ghosh, H. Walke, K. Pertsch, K. Black, O. Mees, S. Dasari, J. Hejna, T. Kreiman, C. Xu, et al. Octo: An open-source generalist robot policy. *arXiv preprint arXiv:2405.12213*, 2024.
 
-Octo Model Team, D. Ghosh, H. Walke, K. Pertsch, K. Black, O. Mees, S. Dasari, J. Hejna, T. Kreiman, C. Xu, et al. Octo: An open-source generalist robot policy. *arXiv preprint arXiv:2405.12213*, 2024.
+[17] NVIDIA, J. Bjorck, F. Castañeda, N. Cherniadev, X. Da, et al. . *arXiv preprint arXiv:2503.14734*, 2025.
 
-NVIDIA, J. Bjorck, F. Castañeda, N. Cherniadev, X. Da, et al. . *arXiv preprint arXiv:2503.14734*, 2025.
+[18] H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, et al. . *arXiv preprint arXiv:2307.09288*, 2023.
 
-H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, et al. . *arXiv preprint arXiv:2307.09288*, 2023.
+[19] X. Chen, J. Djolonga, P. Padlewski, B. Mustafa, S. Changpinyo, J. Wu, C. R. Ruiz, S. Goodman, X. Wang, Y. Tay, et al. . *arXiv preprint arXiv:2305.18565*, 2023.
 
-X. Chen, J. Djolonga, P. Padlewski, B. Mustafa, S. Changpinyo, J. Wu, C. R. Ruiz, S. Goodman, X. Wang, Y. Tay, et al. . *arXiv preprint arXiv:2305.18565*, 2023.
+[20] D. Driess, F. Xia, M. S. M. Sajjadi, C. Lynch, A. Chowdhery, B. Ichter, A. Wahid, J. Tompson, Q. Vuong, T. Yu, W. Huang, Y. Chebotar, P. Sermanet, D. Duckworth, S. Levine, V. Vanhoucke, K. Hausman, M. Toussaint, K. Greff, A. Zeng, I. Mordatch, and P. Florence. . *arXiv preprint arXiv:2303.03378*, 2023.
 
-D. Driess, F. Xia, M. S. M. Sajjadi, C. Lynch, A. Chowdhery, B. Ichter, A. Wahid, J. Tompson, Q. Vuong, T. Yu, W. Huang, Y. Chebotar, P. Sermanet, D. Duckworth, S. Levine, V. Vanhoucke, K. Hausman, M. Toussaint, K. Greff, A. Zeng, I. Mordatch, and P. Florence. . *arXiv preprint arXiv:2303.03378*, 2023.
+[21] S. Karamcheti, S. Nair, A. Balakrishna, P. Liang, T. Kollar, and D. Sadigh. . In *International Conference on Machine Learning*, 2024.
 
-S. Karamcheti, S. Nair, A. Balakrishna, P. Liang, T. Kollar, and D. Sadigh. . In *International Conference on Machine Learning*, 2024.
+[22] L. Beyer, A. Steiner, A. Susano Pinto, A. Kolesnikov, X. Wang, D. Salz, M. Neumann, I. Alabdulmohsin, M. Tschannen, E. Bugliarello, T. Unterthiner, D. Keysers, S. Koppula, F. Liu, A. Grycner, A. Gritsenko, N. Houlsby, M. Kumar, K. Rong, J. Eisenschlos, R. Kabra, M. Bauer, M. Bošnjak, X. Chen, M. Minderer, P. Voigtlaender, I. Bica, I. Balazevic, J. Puigcerver, P. Papalampidi, O. Henaff, X. Xiong, R. Soricut, J. Harmsen, and X. Zhai. . *arXiv preprint arXiv:2407.07726*, 2024.
 
-L. Beyer, A. Steiner, A. Susano Pinto, A. Kolesnikov, X. Wang, D. Salz, M. Neumann, I. Alabdulmohsin, M. Tschannen, E. Bugliarello, T. Unterthiner, D. Keysers, S. Koppula, F. Liu, A. Grycner, A. Gritsenko, N. Houlsby, M. Kumar, K. Rong, J. Eisenschlos, R. Kabra, M. Bauer, M. Bošnjak, X. Chen, M. Minderer, P. Voigtlaender, I. Bica, I. Balazevic, J. Puigcerver, P. Papalampidi, O. Henaff, X. Xiong, R. Soricut, J. Harmsen, and X. Zhai. . *arXiv preprint arXiv:2407.07726*, 2024.
+[23] T. Z. Zhao, V. Kumar, S. Levine, and C. Finn. . In *Robotics: Science and Systems*, 2023.
 
-T. Z. Zhao, V. Kumar, S. Levine, and C. Finn. . In *Robotics: Science and Systems*, 2023.
+[24] M. Reuss, M. Li, X. Jia, and R. Lioutikov. Goal-conditioned imitation learning using score-based diffusion policies. In *Robotics: Science and Systems (RSS)*, 2023.
 
-M. Reuss, M. Li, X. Jia, and R. Lioutikov. Goal-conditioned imitation learning using score-based diffusion policies. In *Robotics: Science and Systems (RSS)*, 2023.
+[25] J. Barreiros, A. Beaulieu, A. Bhat, R. Cory, E. Cousineau, H. Dai, C.-H. Fang, K. Hashimoto, M. Z. Irshad, M. Itkina, et al. A careful examination of large behavior models for multitask dexterous manipulation. *Science Robotics*, 11 (113): eadp6201, 2026.
 
-J. Barreiros, A. Beaulieu, A. Bhat, R. Cory, E. Cousineau, H. Dai, C.-H. Fang, K. Hashimoto, M. Z. Irshad, M. Itkina, et al. A careful examination of large behavior models for multitask dexterous manipulation. *Science Robotics*, 11 (113): eadp6201, 2026.
+[26] Q. Chen, J. Yu, M. Schwager, P. Abbeel, Y. Shentu, and P. Wu. : Stage-aware reward modeling for long horizon robot manipulation. In *International Conference on Learning Representations (ICLR)*, 2026. URL <https://arxiv.org/abs/2509.25358>.
 
-Q. Chen, J. Yu, M. Schwager, P. Abbeel, Y. Shentu, and P. Wu. : Stage-aware reward modeling for long horizon robot manipulation. In *International Conference on Learning Representations (ICLR)*, 2026. URL <https://arxiv.org/abs/2509.25358>.
+[27] X. B. Peng, A. Kumar, G. Zhang, and S. Levine. Advantage-weighted regression: Simple and scalable off-policy reinforcement learning. *arXiv preprint arXiv:1910.00177*, 2019.
 
-X. B. Peng, A. Kumar, G. Zhang, and S. Levine. Advantage-weighted regression: Simple and scalable off-policy reinforcement learning. *arXiv preprint arXiv:1910.00177*, 2019.
+[28] Physical Intelligence, A. Amin, R. Aniceto, A. Balakrishna, K. Black, et al. : A VLA that learns from experience. *arXiv preprint arXiv:2511.14759*, 2025.
 
-Physical Intelligence, A. Amin, R. Aniceto, A. Balakrishna, K. Black, et al. : A VLA that learns from experience. *arXiv preprint arXiv:2511.14759*, 2025.
+[29] A. Wagenmaker, M. Nakamoto, Y. Zhang, S. Park, W. Yagoub, A. Nagabandi, A. Gupta, and S. Levine. Steering your diffusion policy with latent space reinforcement learning. In *Conference on Robot Learning (CoRL)*, 2025.
 
-A. Wagenmaker, M. Nakamoto, Y. Zhang, S. Park, W. Yagoub, A. Nagabandi, A. Gupta, and S. Levine. Steering your diffusion policy with latent space reinforcement learning. In *Conference on Robot Learning (CoRL)*, 2025.
+[30] W. Xiao, H. Lin, A. Peng, H. Xue, T. He, Y. Xie, F. Hu, J. Wu, Z. Luo, L. Fan, G. Shi, and Y. Zhu. Self-improving vision-language-action models with data generation via residual RL. *arXiv preprint arXiv:2511.00091*, 2025.
 
-W. Xiao, H. Lin, A. Peng, H. Xue, T. He, Y. Xie, F. Hu, J. Wu, Z. Luo, L. Fan, G. Shi, and Y. Zhu. Self-improving vision-language-action models with data generation via residual RL. *arXiv preprint arXiv:2511.00091*, 2025.
+[31] C. Xu, J. T. Springenberg, M. Equi, A. Amin, A. Esmail, S. Levine, and L. Ke. token: Bootstrapping online RL with vision-language-action models. *arXiv preprint arXiv:2604.23073*, 2026.
 
-C. Xu, J. T. Springenberg, M. Equi, A. Amin, A. Esmail, S. Levine, and L. Ke. token: Bootstrapping online RL with vision-language-action models. *arXiv preprint arXiv:2604.23073*, 2026.
+[32] M. Psenka, A. Escontrela, P. Abbeel, and Y. Ma. Learning a diffusion model policy from rewards via Q-score matching. In *International Conference on Machine Learning (ICML)*, 2024.
 
-M. Psenka, A. Escontrela, P. Abbeel, and Y. Ma. Learning a diffusion model policy from rewards via Q-score matching. In *International Conference on Machine Learning (ICML)*, 2024.
+[33] Y. Wang, X. Li, P. Xie, P. Yang, B. Nie, Y. Cai, Q. Zhang, C. Qu, J. Wu, J. Song, X. Ren, J. Huang, M. Pan, S. Feng, Z. Chen, and J. Luo. Learning while deploying: Fleet-scale reinforcement learning for generalist robot policies. *arXiv preprint arXiv:2605.00416*, 2026.
 
-Y. Wang, X. Li, P. Xie, P. Yang, B. Nie, Y. Cai, Q. Zhang, C. Qu, J. Wu, J. Song, X. Ren, J. Huang, M. Pan, S. Feng, Z. Chen, and J. Luo. Learning while deploying: Fleet-scale reinforcement learning for generalist robot policies. *arXiv preprint arXiv:2605.00416*, 2026.
+[34] Z. Wang, J. J. Hunt, and M. Zhou. Diffusion policies as an expressive policy class for offline reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2023.
 
-Z. Wang, J. J. Hunt, and M. Zhou. Diffusion policies as an expressive policy class for offline reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2023.
+[35] A. Z. Ren, J. Lidard, L. L. Ankile, A. Simeonov, P. Agrawal, A. Majumdar, B. Burchfiel, H. Dai, and M. Simchowitz. Diffusion policy policy optimization. In *International Conference on Learning Representations (ICLR)*, 2025.
 
-A. Z. Ren, J. Lidard, L. L. Ankile, A. Simeonov, P. Agrawal, A. Majumdar, B. Burchfiel, H. Dai, and M. Simchowitz. Diffusion policy policy optimization. In *International Conference on Learning Representations (ICLR)*, 2025.
+[36] T. Zhang, C. Yu, S. Su, and Y. Wang. : Fine-tuning flow matching policy with online reinforcement learning. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-T. Zhang, C. Yu, S. Su, and Y. Wang. : Fine-tuning flow matching policy with online reinforcement learning. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[37] J. Liu, G. Liu, J. Liang, Y. Li, J. Liu, X. Wang, P. Wan, D. Zhang, and W. Ouyang. : Training flow matching models via online RL. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
 
-J. Liu, G. Liu, J. Liang, Y. Li, J. Liu, X. Wang, P. Wan, D. Zhang, and W. Ouyang. : Training flow matching models via online RL. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025.
+[38] S. Park, Q. Li, and S. Levine. Flow Q-learning. In *International Conference on Machine Learning (ICML)*, 2025. URL <https://arxiv.org/abs/2502.02538>.
 
-S. Park, Q. Li, and S. Levine. Flow Q-learning. In *International Conference on Machine Learning (ICML)*, 2025. URL <https://arxiv.org/abs/2502.02538>.
+[39] Q. Li, Z. Zhou, and S. Levine. Reinforcement learning with action chunking. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025. URL <https://arxiv.org/abs/2507.07969>.
 
-Q. Li, Z. Zhou, and S. Levine. Reinforcement learning with action chunking. In *Advances in Neural Information Processing Systems (NeurIPS)*, 2025. URL <https://arxiv.org/abs/2507.07969>.
+[40] P. Koirala and C. Fleming. Flow-based single-step completion for efficient and expressive policy learning. In *International Conference on Learning Representations (ICLR)*, 2026. URL <https://arxiv.org/abs/2506.21427>.
 
-P. Koirala and C. Fleming. Flow-based single-step completion for efficient and expressive policy learning. In *International Conference on Learning Representations (ICLR)*, 2026. URL <https://arxiv.org/abs/2506.21427>.
+[41] T. X. Nguyen and C. D. Yoo. One-step flow Q-learning: Addressing the diffusion policy bottleneck in offline reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2026. URL <https://arxiv.org/abs/2508.13904>.
 
-T. X. Nguyen and C. D. Yoo. One-step flow Q-learning: Addressing the diffusion policy bottleneck in offline reinforcement learning. In *International Conference on Learning Representations (ICLR)*, 2026. URL <https://arxiv.org/abs/2508.13904>.
+[42] A. Houssaini, M. H. Danesh, A. Abyaneh, S. Fujimoto, H.-C. Lin, and D. Meger. Drift Q-learning. *arXiv preprint arXiv:2606.00350*, 2026. URL <https://arxiv.org/abs/2606.00350>.
 
-A. Houssaini, M. H. Danesh, A. Abyaneh, S. Fujimoto, H.-C. Lin, and D. Meger. Drift Q-learning. *arXiv preprint arXiv:2606.00350*, 2026. URL <https://arxiv.org/abs/2606.00350>.
+[43] I. Kostrikov, A. Nair, and S. Levine. Offline reinforcement learning with implicit Q-learning. In *International Conference on Learning Representations (ICLR)*, 2022. URL <https://arxiv.org/abs/2110.06169>.
 
-I. Kostrikov, A. Nair, and S. Levine. Offline reinforcement learning with implicit Q-learning. In *International Conference on Learning Representations (ICLR)*, 2022. URL <https://arxiv.org/abs/2110.06169>.
+[44] S. Fujimoto, H. van Hoof, and D. Meger. Addressing function approximation error in actor-critic methods. In *International Conference on Machine Learning (ICML)*, pages 1587–1596. PMLR, 2018. URL <https://arxiv.org/abs/1802.09477>.
 
-S. Fujimoto, H. van Hoof, and D. Meger. Addressing function approximation error in actor-critic methods. In *International Conference on Machine Learning (ICML)*, pages 1587–1596. PMLR, 2018. URL <https://arxiv.org/abs/1802.09477>.
+[45] D. Silver, G. Lever, N. Heess, T. Degris, D. Wierstra, and M. Riedmiller. Deterministic policy gradient algorithms. In *International Conference on Machine Learning (ICML)*, pages 387–395. PMLR, 2014.
 
-D. Silver, G. Lever, N. Heess, T. Degris, D. Wierstra, and M. Riedmiller. Deterministic policy gradient algorithms. In *International Conference on Machine Learning (ICML)*, pages 387–395. PMLR, 2014.
-
-P. Wu, Y. Shentu, Z. Yi, X. Lin, and P. Abbeel. : A general, low-cost, and intuitive teleoperation framework for robot manipulators. In *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2024.
+[46] P. Wu, Y. Shentu, Z. Yi, X. Lin, and P. Abbeel. : A general, low-cost, and intuitive teleoperation framework for robot manipulators. In *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2024.
 
 # A Derivation of the Vanilla DPG Gradient on a Flow Matching Policy
 

@@ -269,135 +269,133 @@ The risks of these models should be assessed in relation to the particular deplo
 
 We’d like to thank Jong Wook Kim, Hyeonwoo Noh, Alec Radford, Pranav Shyam, and Ilya Sutskever for helpful discussions and contributions to our work. We’d also like to thank Yunxin Jiao for creating several figures used in the paper. We are grateful to the Acceleration and Supercomputing teams at OpenAI for their work on software and hardware infrastructure this project used.
 
-63
+## References
 
-urlstyle
+[1] Armen Aghajanyan, Bernie Huang, Candace Ross, Vladimir Karpukhin, Hu Xu, Naman Goyal, Dmytro Okhonko, Mandar Joshi, Gargi Ghosh, Mike Lewis, and Luke Zettlemoyer. . *[arXiv:2201.07520](https://arxiv.org/abs/2201.07520)*, 2022.
 
-Armen Aghajanyan, Bernie Huang, Candace Ross, Vladimir Karpukhin, Hu Xu, Naman Goyal, Dmytro Okhonko, Mandar Joshi, Gargi Ghosh, Mike Lewis, and Luke Zettlemoyer. . *[arXiv:2201.07520](https://arxiv.org/abs/2201.07520)*, 2022.
+[2] Fan Bao, Chongxuan Li, Jun Zhu, and Bo Zhang. . *CoRR*, abs/2201.06503, 2022. URL <https://arxiv.org/abs/2201.06503>.
 
-Fan Bao, Chongxuan Li, Jun Zhu, and Bo Zhang. . *CoRR*, abs/2201.06503, 2022. URL <https://arxiv.org/abs/2201.06503>.
+[3] Florian Bordes, Randall Balestriero, and Pascal Vincent. . *[arXiv:2112.09164](https://arxiv.org/abs/2112.09164)*, 2021.
 
-Florian Bordes, Randall Balestriero, and Pascal Vincent. . *[arXiv:2112.09164](https://arxiv.org/abs/2112.09164)*, 2021.
+[4] Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. . *[arXiv:2005.14165](https://arxiv.org/abs/2005.14165)*, 2020.
 
-Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. . *[arXiv:2005.14165](https://arxiv.org/abs/2005.14165)*, 2020.
+[5] Rewon Child. . *[arXiv:2011.10650](https://arxiv.org/abs/2011.10650)*, 2021.
 
-Rewon Child. . *[arXiv:2011.10650](https://arxiv.org/abs/2011.10650)*, 2021.
+[6] Katherine Crowson. . <https://twitter.com/RiversHaveWings/status/1472346186728173568?s=20&t=T-HRr3Gw5HRGjQaMDtRe3A>, 2021.
 
-Katherine Crowson. . <https://twitter.com/RiversHaveWings/status/1472346186728173568?s=20&t=T-HRr3Gw5HRGjQaMDtRe3A>, 2021.
+[7] Katherine Crowson. . <https://colab.research.google.com/drive/12a_Wrfi2_gwwAuN3VvMTwVMz9TfqctNj>, 2021.
 
-Katherine Crowson. . <https://colab.research.google.com/drive/12a_Wrfi2_gwwAuN3VvMTwVMz9TfqctNj>, 2021.
+[8] Katherine Crowson. . <https://twitter.com/RiversHaveWings/status/1462859669454536711>, 2021.
 
-Katherine Crowson. . <https://twitter.com/RiversHaveWings/status/1462859669454536711>, 2021.
+[9] Katherine Crowson. . <https://github.com/crowsonkb/v-diffusion-pytorch>, 2021.
 
-Katherine Crowson. . <https://github.com/crowsonkb/v-diffusion-pytorch>, 2021.
+[10] Karan Desai and Justin Johnson. . *[arXiv:2006.06666](https://arxiv.org/abs/2006.06666)*, 2020.
 
-Karan Desai and Justin Johnson. . *[arXiv:2006.06666](https://arxiv.org/abs/2006.06666)*, 2020.
+[11] Prafulla Dhariwal and Alex Nichol. . *[arXiv:2105.05233](https://arxiv.org/abs/2105.05233)*, 2021.
 
-Prafulla Dhariwal and Alex Nichol. . *[arXiv:2105.05233](https://arxiv.org/abs/2105.05233)*, 2021.
+[12] Ming Ding, Zhuoyi Yang, Wenyi Hong, Wendi Zheng, Chang Zhou, Da Yin, Junyang Lin, Xu Zou, Zhou Shao, Hongxia Yang, and Jie Tang. . *[arXiv:2105.13290](https://arxiv.org/abs/2105.13290)*, 2021.
 
-Ming Ding, Zhuoyi Yang, Wenyi Hong, Wendi Zheng, Chang Zhou, Da Yin, Junyang Lin, Xu Zou, Zhou Shao, Hongxia Yang, and Jie Tang. . *[arXiv:2105.13290](https://arxiv.org/abs/2105.13290)*, 2021.
+[13] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. . *[arXiv:2010.11929](https://arxiv.org/abs/2010.11929)*, 2020.
 
-Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. . *[arXiv:2010.11929](https://arxiv.org/abs/2010.11929)*, 2020.
+[14] Patrick Esser, Robin Rombach, and Björn Ommer. . *[arXiv:2012.09841](https://arxiv.org/abs/2012.09841)*, 2020.
 
-Patrick Esser, Robin Rombach, and Björn Ommer. . *[arXiv:2012.09841](https://arxiv.org/abs/2012.09841)*, 2020.
+[15] Pierre Foret, Ariel Kleiner, Hossein Mobahi, and Behnam Neyshabur. . *[arXiv:2010.01412](https://arxiv.org/abs/2010.01412)*, 2020.
 
-Pierre Foret, Ariel Kleiner, Hossein Mobahi, and Behnam Neyshabur. . *[arXiv:2010.01412](https://arxiv.org/abs/2010.01412)*, 2020.
+[16] Andreas Fürst, Elisabeth Rumetshofer, Viet Thuong Tran, Hubert Ramsauer, Fei Tang, Johannes Lehner, D P Kreil, Michael K Kopp, Günter Klambauer, Angela Bitto-Nemling, and Sepp Hochreiter. , 2022. URL <https://openreview.net/forum?id=qw674L9PfQE>.
 
-Andreas Fürst, Elisabeth Rumetshofer, Viet Thuong Tran, Hubert Ramsauer, Fei Tang, Johannes Lehner, D P Kreil, Michael K Kopp, Günter Klambauer, Angela Bitto-Nemling, and Sepp Hochreiter. , 2022. URL <https://openreview.net/forum?id=qw674L9PfQE>.
+[17] Oran Gafni, Adam Polyak, Oron Ashual, Shelly Sheynin, Devi Parikh, and Yaniv Taigman. . *[arXiv:2203.13131](https://arxiv.org/abs/2203.13131)*, 2022.
 
-Oran Gafni, Adam Polyak, Oron Ashual, Shelly Sheynin, Devi Parikh, and Yaniv Taigman. . *[arXiv:2203.13131](https://arxiv.org/abs/2203.13131)*, 2022.
+[18] Rinon Gal, Or Patashnik, Haggai Maron, Gal Chechik, and Daniel Cohen-Or. . *[arXiv:2108.00946](https://arxiv.org/abs/2108.00946)*, 2021.
 
-Rinon Gal, Or Patashnik, Haggai Maron, Gal Chechik, and Daniel Cohen-Or. . *[arXiv:2108.00946](https://arxiv.org/abs/2108.00946)*, 2021.
+[19] Federico A. Galatolo, Mario G. C. A. Cimino, and Gigliola Vaglini. . *[arXiv:2102.01645](https://arxiv.org/abs/2102.01645)*, 2021.
 
-Federico A. Galatolo, Mario G. C. A. Cimino, and Gigliola Vaglini. . *[arXiv:2102.01645](https://arxiv.org/abs/2102.01645)*, 2021.
+[20] Gabriel Goh, Nick Cammarata †, Chelsea Voss †, Shan Carter, Michael Petrov, Ludwig Schubert, Alec Radford, and Chris Olah. . *Distill*, 2021. . https://distill.pub/2021/multimodal-neurons.
 
-Gabriel Goh, Nick Cammarata †, Chelsea Voss †, Shan Carter, Michael Petrov, Ludwig Schubert, Alec Radford, and Chris Olah. . *Distill*, 2021. . https://distill.pub/2021/multimodal-neurons.
+[21] Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, and Yoshua Bengio. . *[arXiv:1406.2661](https://arxiv.org/abs/1406.2661)*, 2014.
 
-Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, and Yoshua Bengio. . *[arXiv:1406.2661](https://arxiv.org/abs/1406.2661)*, 2014.
+[22] Shuyang Gu, Dong Chen, Jianmin Bao, Fang Wen, Bo Zhang, Dongdong Chen, Lu Yuan, and Baining Guo. . *[arXiv:2111.14822](https://arxiv.org/abs/2111.14822)*, 2021.
 
-Shuyang Gu, Dong Chen, Jianmin Bao, Fang Wen, Bo Zhang, Dongdong Chen, Lu Yuan, and Baining Guo. . *[arXiv:2111.14822](https://arxiv.org/abs/2111.14822)*, 2021.
+[23] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. . *Advances in Neural Information Processing Systems 30 (NIPS 2017)*, 2017.
 
-Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. . *Advances in Neural Information Processing Systems 30 (NIPS 2017)*, 2017.
+[24] Jonathan Ho and Tim Salimans. . In *NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications*, 2021. URL <https://openreview.net/forum?id=qw8AKxfYbI>.
 
-Jonathan Ho and Tim Salimans. . In *NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications*, 2021. URL <https://openreview.net/forum?id=qw8AKxfYbI>.
+[25] Jonathan Ho, Ajay Jain, and Pieter Abbeel. . *[arXiv:2006.11239](https://arxiv.org/abs/2006.11239)*, 2020.
 
-Jonathan Ho, Ajay Jain, and Pieter Abbeel. . *[arXiv:2006.11239](https://arxiv.org/abs/2006.11239)*, 2020.
+[26] Jonathan Ho, Chitwan Saharia, William Chan, David J. Fleet, Mohammad Norouzi, and Tim Salimans. . *[arXiv:2106.15282](https://arxiv.org/abs/2106.15282)*, 2021.
 
-Jonathan Ho, Chitwan Saharia, William Chan, David J. Fleet, Mohammad Norouzi, and Tim Salimans. . *[arXiv:2106.15282](https://arxiv.org/abs/2106.15282)*, 2021.
+[27] Diederik P. Kingma and Jimmy Ba. . *[arXiv:1412.6980](https://arxiv.org/abs/1412.6980)*, 2014.
 
-Diederik P. Kingma and Jimmy Ba. . *[arXiv:1412.6980](https://arxiv.org/abs/1412.6980)*, 2014.
+[28] Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C. Lawrence Zitnick, and Piotr Dollár. . *[arXiv:1405.0312](https://arxiv.org/abs/1405.0312)*, 2014.
 
-Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C. Lawrence Zitnick, and Piotr Dollár. . *[arXiv:1405.0312](https://arxiv.org/abs/1405.0312)*, 2014.
+[29] Ilya Loshchilov and Frank Hutter. . *[arXiv:1711.05101](https://arxiv.org/abs/1711.05101)*, 2017.
 
-Ilya Loshchilov and Frank Hutter. . *[arXiv:1711.05101](https://arxiv.org/abs/1711.05101)*, 2017.
+[30] Pamela Mishkin, Lama Ahmad, Miles Brundage, Gretchen Krueger, and Girish Sastry. . . URL <https://github.com/openai/dalle-2-preview/blob/main/system-card.md>.
 
-Pamela Mishkin, Lama Ahmad, Miles Brundage, Gretchen Krueger, and Girish Sastry. . . URL <https://github.com/openai/dalle-2-preview/blob/main/system-card.md>.
+[31] Norman Mu, Alexander Kirillov, David Wagner, and Saining Xie. . *[arXiv:2112.12750](https://arxiv.org/abs/2112.12750)*, 2021.
 
-Norman Mu, Alexander Kirillov, David Wagner, and Saining Xie. . *[arXiv:2112.12750](https://arxiv.org/abs/2112.12750)*, 2021.
+[32] Ryan Murdock. . <https://twitter.com/advadnoun/status/1351038053033406468>, 2021.
 
-Ryan Murdock. . <https://twitter.com/advadnoun/status/1351038053033406468>, 2021.
+[33] Naila Murray, Luca Marchesotti, and Florent Perronnin. . In *2012 IEEE Conference on Computer Vision and Pattern Recognition*, pages 2408–2415, 2012. .
 
-Naila Murray, Luca Marchesotti, and Florent Perronnin. . In *2012 IEEE Conference on Computer Vision and Pattern Recognition*, pages 2408–2415, 2012. .
+[34] Alex Nichol and Prafulla Dhariwal. . *[arXiv:2102.09672](https://arxiv.org/abs/2102.09672)*, 2021.
 
-Alex Nichol and Prafulla Dhariwal. . *[arXiv:2102.09672](https://arxiv.org/abs/2102.09672)*, 2021.
+[35] Alex Nichol, Prafulla Dhariwal, Aditya Ramesh, Pranav Shyam, Pamela Mishkin, Bob McGrew, Ilya Sutskever, and Mark Chen. . *[arXiv:2112.10741](https://arxiv.org/abs/2112.10741)*, 2021.
 
-Alex Nichol, Prafulla Dhariwal, Aditya Ramesh, Pranav Shyam, Pamela Mishkin, Bob McGrew, Ilya Sutskever, and Mark Chen. . *[arXiv:2112.10741](https://arxiv.org/abs/2112.10741)*, 2021.
+[36] Or Patashnik, Zongze Wu, Eli Shechtman, Daniel Cohen-Or, and Dani Lischinski. . *[arXiv:2103.17249](https://arxiv.org/abs/2103.17249)*, 2021.
 
-Or Patashnik, Zongze Wu, Eli Shechtman, Daniel Cohen-Or, and Dani Lischinski. . *[arXiv:2103.17249](https://arxiv.org/abs/2103.17249)*, 2021.
+[37] Karl Pearson. , November 1901. URL <https://doi.org/10.1080/14786440109462720>.
 
-Karl Pearson. , November 1901. URL <https://doi.org/10.1080/14786440109462720>.
+[38] Konpat Preechakul, Nattanat Chatthee, Suttisak Wizadwongsa, and Supasorn Suwajanakorn. . *[arXiv:2111.15640](https://arxiv.org/abs/2111.15640)*, 2021.
 
-Konpat Preechakul, Nattanat Chatthee, Suttisak Wizadwongsa, and Supasorn Suwajanakorn. . *[arXiv:2111.15640](https://arxiv.org/abs/2111.15640)*, 2021.
+[39] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. . *[arXiv:2103.00020](https://arxiv.org/abs/2103.00020)*, 2021.
 
-Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. . *[arXiv:2103.00020](https://arxiv.org/abs/2103.00020)*, 2021.
+[40] Aditya Ramesh, Mikhail Pavlov, Gabriel Goh, Scott Gray, Chelsea Voss, Alec Radford, Mark Chen, and Ilya Sutskever. . *[arXiv:2102.12092](https://arxiv.org/abs/2102.12092)*, 2021.
 
-Aditya Ramesh, Mikhail Pavlov, Gabriel Goh, Scott Gray, Chelsea Voss, Alec Radford, Mark Chen, and Ilya Sutskever. . *[arXiv:2102.12092](https://arxiv.org/abs/2102.12092)*, 2021.
+[41] Ali Razavi, Aaron van den Oord, and Oriol Vinyals. . *[arXiv:1906.00446](https://arxiv.org/abs/1906.00446)*, 2019.
 
-Ali Razavi, Aaron van den Oord, and Oriol Vinyals. . *[arXiv:1906.00446](https://arxiv.org/abs/1906.00446)*, 2019.
+[42] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. . *[arXiv:2112.10752](https://arxiv.org/abs/2112.10752)*, 2021.
 
-Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. . *[arXiv:2112.10752](https://arxiv.org/abs/2112.10752)*, 2021.
+[43] Chitwan Saharia, Jonathan Ho, William Chan, Tim Salimans, David J. Fleet, and Mohammad Norouzi. . *[arXiv:arXiv:2104.07636](https://arxiv.org/abs/arXiv:2104.07636)*, 2021.
 
-Chitwan Saharia, Jonathan Ho, William Chan, Tim Salimans, David J. Fleet, and Mohammad Norouzi. . *[arXiv:arXiv:2104.07636](https://arxiv.org/abs/arXiv:2104.07636)*, 2021.
+[44] Mert Bulent Sariyildiz, Julien Perez, and Diane Larlus. . *[arXiv:2008.01392](https://arxiv.org/abs/2008.01392)*, 2020.
 
-Mert Bulent Sariyildiz, Julien Perez, and Diane Larlus. . *[arXiv:2008.01392](https://arxiv.org/abs/2008.01392)*, 2020.
+[45] Sheng Shen, Liunian Harold Li, Hao Tan, Mohit Bansal, Anna Rohrbach, Kai-Wei Chang, Zhewei Yao, and Kurt Keutzer. *[arXiv:2107.06383](https://arxiv.org/abs/2107.06383)*, 2021.
 
-Sheng Shen, Liunian Harold Li, Hao Tan, Mohit Bansal, Anna Rohrbach, Kai-Wei Chang, Zhewei Yao, and Kurt Keutzer. *[arXiv:2107.06383](https://arxiv.org/abs/2107.06383)*, 2021.
+[46] Jascha Sohl-Dickstein, Eric A. Weiss, Niru Maheswaranathan, and Surya Ganguli. . *[arXiv:1503.03585](https://arxiv.org/abs/1503.03585)*, 2015.
 
-Jascha Sohl-Dickstein, Eric A. Weiss, Niru Maheswaranathan, and Surya Ganguli. . *[arXiv:1503.03585](https://arxiv.org/abs/1503.03585)*, 2015.
+[47] Jiaming Song, Chenlin Meng, and Stefano Ermon. . *[arXiv:2010.02502](https://arxiv.org/abs/2010.02502)*, 2020.
 
-Jiaming Song, Chenlin Meng, and Stefano Ermon. . *[arXiv:2010.02502](https://arxiv.org/abs/2010.02502)*, 2020.
+[48] Yang Song and Stefano Ermon. . *[arXiv:2006.09011](https://arxiv.org/abs/2006.09011)*, 2020.
 
-Yang Song and Stefano Ermon. . *[arXiv:2006.09011](https://arxiv.org/abs/2006.09011)*, 2020.
+[49] Ming Tao, Hao Tang, Songsong Wu, Nicu Sebe, Xiao-Yuan Jing, Fei Wu, and Bingkun Bao. . *[arXiv:2008.05865](https://arxiv.org/abs/2008.05865)*, 2020.
 
-Ming Tao, Hao Tang, Songsong Wu, Nicu Sebe, Xiao-Yuan Jing, Fei Wu, and Bingkun Bao. . *[arXiv:2008.05865](https://arxiv.org/abs/2008.05865)*, 2020.
+[50] Arash Vahdat and Jan Kautz. . *[arXiv:2007.03898](https://arxiv.org/abs/2007.03898)*, 2020.
 
-Arash Vahdat and Jan Kautz. . *[arXiv:2007.03898](https://arxiv.org/abs/2007.03898)*, 2020.
+[51] Arash Vahdat, Karsten Kreis, and Jan Kautz. . In *Neural Information Processing Systems (NeurIPS)*, 2021.
 
-Arash Vahdat, Karsten Kreis, and Jan Kautz. . In *Neural Information Processing Systems (NeurIPS)*, 2021.
+[52] Aaron van den Oord, Oriol Vinyals, and Koray Kavukcuoglu. . *[arXiv:1711.00937](https://arxiv.org/abs/1711.00937)*, 2017.
 
-Aaron van den Oord, Oriol Vinyals, and Koray Kavukcuoglu. . *[arXiv:1711.00937](https://arxiv.org/abs/1711.00937)*, 2017.
+[53] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. . *[arXiv:1706.03762](https://arxiv.org/abs/1706.03762)*, 2017.
 
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. . *[arXiv:1706.03762](https://arxiv.org/abs/1706.03762)*, 2017.
+[54] Zihao Wang, Wei Liu, Qian He, Xinglong Wu, and Zili Yi. . *[arXiv:2203.00386](https://arxiv.org/abs/2203.00386)*, 2022.
 
-Zihao Wang, Wei Liu, Qian He, Xinglong Wu, and Zili Yi. . *[arXiv:2203.00386](https://arxiv.org/abs/2203.00386)*, 2022.
+[55] Weihao Xia, Yulun Zhang, Yujiu Yang, Jing-Hao Xue, Bolei Zhou, and Ming-Hsuan Yang. . *[arXiv:2101.05278](https://arxiv.org/abs/2101.05278)*, 2021.
 
-Weihao Xia, Yulun Zhang, Yujiu Yang, Jing-Hao Xue, Bolei Zhou, and Ming-Hsuan Yang. . *[arXiv:2101.05278](https://arxiv.org/abs/2101.05278)*, 2021.
+[56] Tao Xu, Pengchuan Zhang, Qiuyuan Huang, Han Zhang, Zhe Gan, Xiaolei Huang, and Xiaodong He. . *[arXiv:1711.10485](https://arxiv.org/abs/1711.10485)*, 2017.
 
-Tao Xu, Pengchuan Zhang, Qiuyuan Huang, Han Zhang, Zhe Gan, Xiaolei Huang, and Xiaodong He. . *[arXiv:1711.10485](https://arxiv.org/abs/1711.10485)*, 2017.
+[57] Hui Ye, Xiulong Yang, Martin Takac, Rajshekhar Sunderraman, and Shihao Ji. . *[arXiv:2107.02423](https://arxiv.org/abs/2107.02423)*, 2021.
 
-Hui Ye, Xiulong Yang, Martin Takac, Rajshekhar Sunderraman, and Shihao Ji. . *[arXiv:2107.02423](https://arxiv.org/abs/2107.02423)*, 2021.
+[58] Han Zhang, Jing Yu Koh, Jason Baldridge, Honglak Lee, and Yinfei Yang. . *[arXiv:2101.04702](https://arxiv.org/abs/2101.04702)*, 2021.
 
-Han Zhang, Jing Yu Koh, Jason Baldridge, Honglak Lee, and Yinfei Yang. . *[arXiv:2101.04702](https://arxiv.org/abs/2101.04702)*, 2021.
+[59] Kai Zhang, Jingyun Liang, Luc Van Gool, and Radu Timofte. . *2021 IEEE/CVF International Conference on Computer Vision (ICCV)*, Oct 2021. . URL <http://dx.doi.org/10.1109/ICCV48922.2021.00475>.
 
-Kai Zhang, Jingyun Liang, Luc Van Gool, and Radu Timofte. . *2021 IEEE/CVF International Conference on Computer Vision (ICCV)*, Oct 2021. . URL <http://dx.doi.org/10.1109/ICCV48922.2021.00475>.
+[60] Yuhao Zhang, Hang Jiang, Yasuhide Miura, Christopher D. Manning, and Curtis P. Langlotz. . *[arXiv:2010.00747](https://arxiv.org/abs/2010.00747)*, 2020.
 
-Yuhao Zhang, Hang Jiang, Yasuhide Miura, Christopher D. Manning, and Curtis P. Langlotz. . *[arXiv:2010.00747](https://arxiv.org/abs/2010.00747)*, 2020.
+[61] Yufan Zhou, Ruiyi Zhang, Changyou Chen, Chunyuan Li, Chris Tensmeyer, Tong Yu, Jiuxiang Gu, Jinhui Xu, and Tong Sun. . *[arXiv:2111.13792](https://arxiv.org/abs/2111.13792)*, 2021.
 
-Yufan Zhou, Ruiyi Zhang, Changyou Chen, Chunyuan Li, Chris Tensmeyer, Tong Yu, Jiuxiang Gu, Jinhui Xu, and Tong Sun. . *[arXiv:2111.13792](https://arxiv.org/abs/2111.13792)*, 2021.
+[62] Jun-Yan Zhu, Philipp Krähenbühl, Eli Shechtman, and Alexei A. Efros. . *[arXiv:1609.03552](https://arxiv.org/abs/1609.03552)*, 2016.
 
-Jun-Yan Zhu, Philipp Krähenbühl, Eli Shechtman, and Alexei A. Efros. . *[arXiv:1609.03552](https://arxiv.org/abs/1609.03552)*, 2016.
-
-Minfeng Zhu, Pingbo Pan, Wei Chen, and Yi Yang. . *[arXiv:1904.01310](https://arxiv.org/abs/1904.01310)*, 2019.
+[63] Minfeng Zhu, Pingbo Pan, Wei Chen, and Yi Yang. . *[arXiv:1904.01310](https://arxiv.org/abs/1904.01310)*, 2019.
 
 # A Linear Probes for Evaluations
 

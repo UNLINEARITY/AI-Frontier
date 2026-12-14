@@ -378,125 +378,125 @@ In realistic setting, the working set would be larger since our evaluation assum
 
 This paper presents DualPath, an agentic LLM inference framework that addresses the imbalance of KV-Cache reading under PD-disaggregated architecture through dual-path KV-Cache loading. By redistributing storage network load with workload-aware scheduling, DualPath achieves up to 1.87$\times$ throughput improvement for offline inference. It also achieves 1.96$\times$ higher agent runs per second on average in online serving.
 
-10
+## References
 
-DeepSeek-AI. . <https://github.com/deepseek-ai/3FS>, 2025.
+[1] DeepSeek-AI. . <https://github.com/deepseek-ai/3FS>, 2025.
 
-Andre Richter, Christian Herber, Thomas Wild, and Andreas Herkersdorf. Resolving performance interference in sr-iov setups with pcie quality-of-service extensions. In *2016 Euromicro Conference on Digital System Design (DSD)*, pages 454–462, 2016.
+[2] Andre Richter, Christian Herber, Thomas Wild, and Andreas Herkersdorf. Resolving performance interference in sr-iov setups with pcie quality-of-service extensions. In *2016 Euromicro Conference on Digital System Design (DSD)*, pages 454–462, 2016.
 
-Chaoyi Jiang, Lei Gao, Hossein Entezari Zarch, and Murali Annavaram. : Efficient LLM inference with I/O-aware KV cache partial recomputation. In *Findings of the Association for Computational Linguistics: ACL 2025*, pages 19474–19488, 2025.
+[3] Chaoyi Jiang, Lei Gao, Hossein Entezari Zarch, and Murali Annavaram. : Efficient LLM inference with I/O-aware KV cache partial recomputation. In *Findings of the Association for Computational Linguistics: ACL 2025*, pages 19474–19488, 2025.
 
-Dingyu Yao, Bowen Shen, Zheng Lin, Wei Liu, Jian Luan, Bin Wang, and Weiping Wang. ailorKV: A hybrid framework for long-context inference via tailored KV cache optimization. In *Findings of the Association for Computational Linguistics: ACL 2025*, pages 20340–20359, 2025.
+[4] Dingyu Yao, Bowen Shen, Zheng Lin, Wei Liu, Jian Luan, Bin Wang, and Weiping Wang. ailorKV: A hybrid framework for long-context inference via tailored KV cache optimization. In *Findings of the Association for Computational Linguistics: ACL 2025*, pages 20340–20359, 2025.
 
-Yifan Hu, Shi Qiu, Jianqin Yan, Hao Chen, Xintao Wang, Tang Lu, Guangtao Xue, and Yiming Zhang. Tardis: A gpu-centric kv cache service for efficient llm inference. In *Proceedings of the 16th ACM SIGOPS Asia-Pacific Workshop on Systems*, APSys ’25, page 46–53, New York, NY, USA, 2025. Association for Computing Machinery.
+[5] Yifan Hu, Shi Qiu, Jianqin Yan, Hao Chen, Xintao Wang, Tang Lu, Guangtao Xue, and Yiming Zhang. Tardis: A gpu-centric kv cache service for efficient llm inference. In *Proceedings of the 16th ACM SIGOPS Asia-Pacific Workshop on Systems*, APSys ’25, page 46–53, New York, NY, USA, 2025. Association for Computing Machinery.
 
-Bin Gao, Zhuomin He, Puru Sharma, Qingxuan Kang, Djordje Jevdjic, Junbo Deng, Xingkun Yang, Zhou Yu, and Pengfei Zuo. large language model serving for multi-turn conversations with CachedAttention. In *2024 USENIX Annual Technical Conference (USENIX ATC 24)*, pages 111–126, 2024.
+[6] Bin Gao, Zhuomin He, Puru Sharma, Qingxuan Kang, Djordje Jevdjic, Junbo Deng, Xingkun Yang, Zhou Yu, and Pengfei Zuo. large language model serving for multi-turn conversations with CachedAttention. In *2024 USENIX Annual Technical Conference (USENIX ATC 24)*, pages 111–126, 2024.
 
-Brian E. Carpenter and Kathleen M. Nichols. Differentiated services in the internet. , 90:1479–1494, 2002.
+[7] Brian E. Carpenter and Kathleen M. Nichols. Differentiated services in the internet. , 90:1479–1494, 2002.
 
-Chenggang Zhao, Shangyan Zhou, Liyue Zhang, Chengqi Deng, Zhean Xu, Yuxuan Liu, Kuai Yu, Jiashi Li, and Liang Zhao. . <https://github.com/deepseek-ai/DeepEP>, 2025.
+[8] Chenggang Zhao, Shangyan Zhou, Liyue Zhang, Chengqi Deng, Zhean Xu, Yuxuan Liu, Kuai Yu, Jiashi Li, and Liang Zhao. . <https://github.com/deepseek-ai/DeepEP>, 2025.
 
-DeepSeek-AI. . <https://github.com/deepseek-ai/DeepGEMM>, 2025.
+[9] DeepSeek-AI. . <https://github.com/deepseek-ai/DeepGEMM>, 2025.
 
-DeepSeek-AI. , 2024.
+[10] DeepSeek-AI. , 2024.
 
-DeepSeek-AI. , 2025.
+[11] DeepSeek-AI. , 2025.
 
-Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebron, and Sumit Sanghai. : Training generalized multi-query transformer models from multi-head checkpoints. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*, pages 4895–4901, 2023.
+[12] Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebron, and Sumit Sanghai. : Training generalized multi-query transformer models from multi-head checkpoints. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*, pages 4895–4901, 2023.
 
-Shiwei Gao, Youmin Chen, and Jiwu Shu. . In *Proceedings of the 20th European Conference on Computer Systems*, page 128–143, 2025.
+[13] Shiwei Gao, Youmin Chen, and Jiwu Shu. . In *Proceedings of the 20th European Conference on Computer Systems*, page 128–143, 2025.
 
-Ruoyu Qin, Zheming Li, Weiran He, Jialei Cui, Feng Ren, Mingxing Zhang, Yongwei Wu, Weimin Zheng, and Xinran Xu. . In *Proceedings of the 23rd USENIX Conference on File and Storage Technologies*, pages 155–170, 2025.
+[14] Ruoyu Qin, Zheming Li, Weiran He, Jialei Cui, Feng Ren, Mingxing Zhang, Yongwei Wu, Weimin Zheng, and Xinran Xu. . In *Proceedings of the 23rd USENIX Conference on File and Storage Technologies*, pages 155–170, 2025.
 
-Connor Holmes, Masahiro Tanaka, Michael Wyatt, Ammar Ahmad Awan, Jeff Rasley, Samyam Rajbhandari, Reza Yazdani Aminabadi, Heyang Qin, Arash Bakhtiari, Lev Kurilenko, and Yuxiong He. : High-throughput text generation for llms via mii and deepspeed-inference, 2024.
+[15] Connor Holmes, Masahiro Tanaka, Michael Wyatt, Ammar Ahmad Awan, Jeff Rasley, Samyam Rajbhandari, Reza Yazdani Aminabadi, Heyang Qin, Arash Bakhtiari, Lev Kurilenko, and Yuxiong He. : High-throughput text generation for llms via mii and deepspeed-inference, 2024.
 
-Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, and Luis Ceze. , 2025.
+[16] Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, and Luis Ceze. , 2025.
 
-Jiashi Li and Shengyu Liu. . <https://github.com/deepseek-ai/FlashMLA>, 2025.
+[17] Jiashi Li and Shengyu Liu. . <https://github.com/deepseek-ai/FlashMLA>, 2025.
 
-OpenAI. , 2025.
+[18] OpenAI. , 2025.
 
-SGLang. . <https://docs.sglang.io/advanced_features/hicache.html>, 2026.
+[19] SGLang. . <https://docs.sglang.io/advanced_features/hicache.html>, 2026.
 
-Tri Dao. FlashAttention-2: Faster attention with better parallelism and work partitioning. In *International Conference on Learning Representations*, pages 35549–35562, 2024.
+[20] Tri Dao. FlashAttention-2: Faster attention with better parallelism and work partitioning. In *International Conference on Learning Representations*, pages 35549–35562, 2024.
 
-Pratyush Patel, Esha Choukse, Chaojie Zhang, Aashaka Shah, Íñigo Goiri, Saeed Maleki, and Ricardo Bianchini. Splitwise: Efficient generative llm inference using phase splitting. In *Proceedings of the 51st Annual International Symposium on Computer Architecture*, page 118–132, 2025.
+[21] Pratyush Patel, Esha Choukse, Chaojie Zhang, Aashaka Shah, Íñigo Goiri, Saeed Maleki, and Ricardo Bianchini. Splitwise: Efficient generative llm inference using phase splitting. In *Proceedings of the 51st Annual International Symposium on Computer Architecture*, page 118–132, 2025.
 
-Yuhan Liu, Yihua Cheng, Jiayi Yao, Yuwei An, Xiaokun Chen, Shaoting Feng, Yuyang Huang, Samuel Shen, Rui Zhang, Kuntai Du, and Junchen Jiang. Lmcache: An efficient kv cache layer for enterprise-scale llm inference, 2025.
+[22] Yuhan Liu, Yihua Cheng, Jiayi Yao, Yuwei An, Xiaokun Chen, Shaoting Feng, Yuyang Huang, Samuel Shen, Rui Zhang, Kuntai Du, and Junchen Jiang. Lmcache: An efficient kv cache layer for enterprise-scale llm inference, 2025.
 
-Yi Xiong, Hao Wu, Changxu Shao, Ziqing Wang, Rui Zhang, Yuhong Guo, Junping Zhao, Ke Zhang, and Zhenxuan Pan. : Optimizing large language model serving with layer-wise kv cache management, 2024.
+[23] Yi Xiong, Hao Wu, Changxu Shao, Ziqing Wang, Rui Zhang, Yuhong Guo, Junping Zhao, Ke Zhang, and Zhenxuan Pan. : Optimizing large language model serving with layer-wise kv cache management, 2024.
 
-Noam Shazeer. Fast transformer decoding: One write-head is all you need, 2019.
+[24] Noam Shazeer. Fast transformer decoding: One write-head is all you need, 2019.
 
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. . In *Proceedings of the 31st International Conference on Neural Information Processing Systems*, page 6000–6010, 2017.
+[25] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. . In *Proceedings of the 31st International Conference on Neural Information Processing Systems*, page 6000–6010, 2017.
 
-Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, and Ying Sheng. . In *Proceedings of the 38th International Conference on Neural Information Processing Systems*, 2024.
+[26] Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, and Ying Sheng. . In *Proceedings of the 38th International Conference on Neural Information Processing Systems*, 2024.
 
-Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, and Hao Zhang. : Disaggregating prefill and decoding for goodput-optimized large language model serving. In *18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)*, pages 193–210, 2024.
+[27] Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, and Hao Zhang. : Disaggregating prefill and decoding for goodput-optimized large language model serving. In *18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)*, pages 193–210, 2024.
 
-Amey Agrawal, Nitin Kedia, Ashish Panwar, Jayashree Mohan, Nipun Kwatra, Bhargav Gulavani, Alexey Tumanov, and Ramachandran Ramjee. Taming Throughput-Latency tradeoff in LLM inference with Sarathi-Serve. In *18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)*, pages 117–134, 2024.
+[28] Amey Agrawal, Nitin Kedia, Ashish Panwar, Jayashree Mohan, Nipun Kwatra, Bhargav Gulavani, Alexey Tumanov, and Ramachandran Ramjee. Taming Throughput-Latency tradeoff in LLM inference with Sarathi-Serve. In *18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)*, pages 117–134, 2024.
 
-Jianqin Yan, Shi Qiu, Yina Lv, Yifan Hu, Hao Chen, Zhirong Shen, Xin Yao, Renhai Chen, Jiwu Shu, Gong Zhang, and Yiming Zhang. Phoenix: A refactored i/o stack for gpu direct storage without phony buffers. In *Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis*, SC ’25, page 1267–1283, 2025.
+[29] Jianqin Yan, Shi Qiu, Yina Lv, Yifan Hu, Hao Chen, Zhirong Shen, Xin Yao, Renhai Chen, Jiwu Shu, Gong Zhang, and Yiming Zhang. Phoenix: A refactored i/o stack for gpu direct storage without phony buffers. In *Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis*, SC ’25, page 1267–1283, 2025.
 
-Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica. . In *Proceedings of the 29th Symposium on Operating Systems Principles*, page 611–626, 2023.
+[30] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica. . In *Proceedings of the 29th Symposium on Operating Systems Principles*, page 611–626, 2023.
 
-Kuntai Du, Bowen Wang, Chen Zhang, Yiming Cheng, Qing Lan, Hejian Sang, Yihua Cheng, Jiayi Yao, Xiaoxuan Liu, Yifan Qiao, Ion Stoica, and Junchen Jiang. . In *Proceedings of the ACM SIGOPS 31st Symposium on Operating Systems Principles*, SOSP ’25, page 399–414, 2025.
+[31] Kuntai Du, Bowen Wang, Chen Zhang, Yiming Cheng, Qing Lan, Hejian Sang, Yihua Cheng, Jiayi Yao, Xiaoxuan Liu, Yifan Qiao, Ion Stoica, and Junchen Jiang. . In *Proceedings of the ACM SIGOPS 31st Symposium on Operating Systems Principles*, SOSP ’25, page 399–414, 2025.
 
-Zhiqiang Xie, Ziyi Xu, Mark Zhao, Yuwei An, Vikram Sharma Mailthody, Scott Mahlke, Michael Garland, and Christos Kozyrakis. Strata: Hierarchical context caching for long context language model serving, 2025.
+[32] Zhiqiang Xie, Ziyi Xu, Mark Zhao, Yuwei An, Vikram Sharma Mailthody, Scott Mahlke, Michael Garland, and Christos Kozyrakis. Strata: Hierarchical context caching for long context language model serving, 2025.
 
-Bingyang Wu, Zili Zhang, Yinmin Zhong, Guanzhe Huang, Yibo Zhu, Xuanzhe Liu, and Xin Jin. Tokenlake: A unified segment-level prefix cache pool for fine-grained elastic long-context llm serving, 2025.
+[33] Bingyang Wu, Zili Zhang, Yinmin Zhong, Guanzhe Huang, Yibo Zhu, Xuanzhe Liu, and Xin Jin. Tokenlake: A unified segment-level prefix cache pool for fine-grained elastic long-context llm serving, 2025.
 
-OpenAI. . <https://openai.com/index/introducing-gpt-5-2/>, 2025.
+[34] OpenAI. . <https://openai.com/index/introducing-gpt-5-2/>, 2025.
 
-Qiaoling Chen, Zhisheng Ye, Tian Tang, Peng Sun, Boyu Tian, Guoteng Wang, Shenggui Li, Yonggang Wen, Zhenhua Han, and Tianwei Zhang. Concur: High-throughput agentic batch inference of llm via congestion-based concurrency control, 2026.
+[35] Qiaoling Chen, Zhisheng Ye, Tian Tang, Peng Sun, Boyu Tian, Guoteng Wang, Shenggui Li, Yonggang Wen, Zhenhua Han, and Tianwei Zhang. Concur: High-throughput agentic batch inference of llm via congestion-based concurrency control, 2026.
 
-Sadia Sultana Chowa, Riasad Alvi, Subhey Sadi Rahman, Md Abdur Rahman, Mohaimenul Azam Khan Raiaan, Md Rafiqul Islam, Mukhtar Hussain, and Sami Azam. From language to action: a review of large language models as autonomous agents and tool users. , 2026.
+[36] Sadia Sultana Chowa, Riasad Alvi, Subhey Sadi Rahman, Md Abdur Rahman, Mohaimenul Azam Khan Raiaan, Md Rafiqul Islam, Mukhtar Hussain, and Sami Azam. From language to action: a review of large language models as autonomous agents and tool users. , 2026.
 
-Anthropic. . <https://www.anthropic.com/news/claude-opus-4-6>, 2026.
+[37] Anthropic. . <https://www.anthropic.com/news/claude-opus-4-6>, 2026.
 
-DeepSeek-AI. Deepseek-v3 technical report, 2025.
+[38] DeepSeek-AI. Deepseek-v3 technical report, 2025.
 
-Google DeepMind. . <https://deepmind.google/models/gemini/pro/>, 2026.
+[39] Google DeepMind. . <https://deepmind.google/models/gemini/pro/>, 2026.
 
-InfiniBand Trade Association. Architecture Specification Volume 1, Release 1.2.1, 2007.
+[40] InfiniBand Trade Association. Architecture Specification Volume 1, Release 1.2.1, 2007.
 
-Juyong Jiang, Fan Wang, Jiasi Shen, Sungju Kim, and Sunghun Kim. A survey on large language models for code generation. , 2024.
+[41] Juyong Jiang, Fan Wang, Jiasi Shen, Sungju Kim, and Sunghun Kim. A survey on large language models for code generation. , 2024.
 
-Anuj Kalia, Michael Kaminsky, and David G Andersen. Design guidelines for high performance RDMA systems. In *2016 USENIX annual technical conference (USENIX ATC 16)*, pages 437–450, 2016.
+[42] Anuj Kalia, Michael Kaminsky, and David G Andersen. Design guidelines for high performance RDMA systems. In *2016 USENIX annual technical conference (USENIX ATC 16)*, pages 437–450, 2016.
 
-Yuanchun Li, Hao Wen, Weijun Wang, Xiangyu Li, Yizhen Yuan, Guohong Liu, Jiacheng Liu, Wenxing Xu, Xiang Wang, Yi Sun, Rui Kong, Yile Wang, Hanfei Geng, Jian Luan, Xuefeng Jin, Zilong Ye, Guanjing Xiong, Fan Zhang, Xiang Li, Mengwei Xu, Zhijun Li, Peng Li, Yang Liu, Ya-Qin Zhang, and Yunxin Liu. Personal llm agents: Insights and survey about the capability, efficiency and security, 2024.
+[43] Yuanchun Li, Hao Wen, Weijun Wang, Xiangyu Li, Yizhen Yuan, Guohong Liu, Jiacheng Liu, Wenxing Xu, Xiang Wang, Yi Sun, Rui Kong, Yile Wang, Hanfei Geng, Jian Luan, Xuefeng Jin, Zilong Ye, Guanjing Xiong, Fan Zhang, Xiang Li, Mengwei Xu, Zhijun Li, Peng Li, Yang Liu, Ya-Qin Zhang, and Yunxin Liu. Personal llm agents: Insights and survey about the capability, efficiency and security, 2024.
 
-Weizhe Lin, Hui-Ling Zhen, Shuai Yang, Xian Wang, Renxi Liu, Hanting Chen, Wangze Zhang, Chuansai Zhou, Yiming Li, Chen Chen, Xing Li, Zhiyuan Yang, Xiaosong Li, Xianzhi Yu, Zhenhua Dong, Mingxuan Yuan, and Yunhe Wang. Towards efficient agents: A co-design of inference architecture and system, 2025.
+[44] Weizhe Lin, Hui-Ling Zhen, Shuai Yang, Xian Wang, Renxi Liu, Hanting Chen, Wangze Zhang, Chuansai Zhou, Yiming Li, Chen Chen, Xing Li, Zhiyuan Yang, Xiaosong Li, Xianzhi Yu, Zhenhua Dong, Mingxuan Yuan, and Yunhe Wang. Towards efficient agents: A co-design of inference architecture and system, 2025.
 
-Mahmoud Mohammadi, Yipeng Li, Jane Lo, and Wendy Yip. Evaluation and benchmarking of llm agents: A survey. In *Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 2*, pages 6129–6139, 2025.
+[45] Mahmoud Mohammadi, Yipeng Li, Jane Lo, and Wendy Yip. Evaluation and benchmarking of llm agents: A survey. In *Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 2*, pages 6129–6139, 2025.
 
-NVIDIA. Superpod: Next generation scalable infrastructure for ai leadership. <http://docs.nvidia.com/https:/docs.nvidia.com/dgx-superpod-reference-architecture-dgx-h100.pdf>, 2023.
+[46] NVIDIA. Superpod: Next generation scalable infrastructure for ai leadership. <http://docs.nvidia.com/https:/docs.nvidia.com/dgx-superpod-reference-architecture-dgx-h100.pdf>, 2023.
 
-NVIDIA. Gpudirect storage overview guide. <https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html>, 2026.
+[47] NVIDIA. Gpudirect storage overview guide. <https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html>, 2026.
 
-NVIDIA. Developing a linux kernel module using gpudirect rdma. <https://docs.nvidia.com/cuda/gpudirect-rdma/index.html>, 2026.
+[48] NVIDIA. Developing a linux kernel module using gpudirect rdma. <https://docs.nvidia.com/cuda/gpudirect-rdma/index.html>, 2026.
 
-Qwen Team. Qwen2.5 technical report, 2025.
+[49] Qwen Team. Qwen2.5 technical report, 2025.
 
-Chuanxiong Guo, Haitao Wu, Zhong Deng, Gaurav Soni, Jianxi Ye, Jitu Padhye, and Marina Lipshteyn. Rdma over commodity ethernet at scale. In *Proceedings of the 2016 ACM SIGCOMM Conference*, SIGCOMM ’16, page 202–215, New York, NY, USA, 2016. Association for Computing Machinery.
+[50] Chuanxiong Guo, Haitao Wu, Zhong Deng, Gaurav Soni, Jianxi Ye, Jitu Padhye, and Marina Lipshteyn. Rdma over commodity ethernet at scale. In *Proceedings of the 2016 ACM SIGCOMM Conference*, SIGCOMM ’16, page 202–215, New York, NY, USA, 2016. Association for Computing Machinery.
 
-Ultra Ethernet Consortium. Ultra ethernet specification v1.0.2, 2026.
+[51] Ultra Ethernet Consortium. Ultra ethernet specification v1.0.2, 2026.
 
-UnifiedBus. <https://www.unifiedbus.com/en>, 2026.
+[52] UnifiedBus. <https://www.unifiedbus.com/en>, 2026.
 
-Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, et al. A survey on large language model based autonomous agents. , 18(6):186345, 2024.
+[53] Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, et al. A survey on large language model based autonomous agents. , 18(6):186345, 2024.
 
-Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu, Li Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed Hassan Awadallah, Ryen W White, Doug Burger, and Chi Wang. Autogen: Enabling next-gen llm applications via multi-agent conversation, 2023.
+[54] Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu, Li Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed Hassan Awadallah, Ryen W White, Doug Burger, and Chi Wang. Autogen: Enabling next-gen llm applications via multi-agent conversation, 2023.
 
-Zhiheng Xi, Wenxiang Chen, Xin Guo, Wei He, Yiwen Ding, Boyang Hong, Ming Zhang, Junzhe Wang, Senjie Jin, Enyu Zhou, et al. The rise and potential of large language model based agents: A survey. , 68(2):121101, 2025.
+[55] Zhiheng Xi, Wenxiang Chen, Xin Guo, Wei He, Yiwen Ding, Boyang Hong, Ming Zhang, Junzhe Wang, Senjie Jin, Enyu Zhou, et al. The rise and potential of large language model based agents: A survey. , 68(2):121101, 2025.
 
-John Yang, Carlos E Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press. Swe-agent: Agent-computer interfaces enable automated software engineering. , 37:50528–50652, 2024.
+[56] John Yang, Carlos E Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press. Swe-agent: Agent-computer interfaces enable automated software engineering. , 37:50528–50652, 2024.
 
-Qwen Team. Qwen3 technical report, 2025.
+[57] Qwen Team. Qwen3 technical report, 2025.
 
-Chenggang Zhao, Chengqi Deng, Chong Ruan, Damai Dai, Huazuo Gao, Jiashi Li, Liyue Zhang, Panpan Huang, Shangyan Zhou, Shirong Ma, et al. Insights into deepseek-v3: Scaling challenges and reflections on hardware for ai architectures. In *Proceedings of the 52nd Annual International Symposium on Computer Architecture*, pages 1731–1745, 2025.
+[58] Chenggang Zhao, Chengqi Deng, Chong Ruan, Damai Dai, Huazuo Gao, Jiashi Li, Liyue Zhang, Panpan Huang, Shangyan Zhou, Shirong Ma, et al. Insights into deepseek-v3: Scaling challenges and reflections on hardware for ai architectures. In *Proceedings of the 52nd Annual International Symposium on Computer Architecture*, pages 1731–1745, 2025.
 
-Shuyan Zhou, Frank F Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, et al. Webarena: A realistic web environment for building autonomous agents. , 2023.
+[59] Shuyan Zhou, Frank F Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, et al. Webarena: A realistic web environment for building autonomous agents. , 2023.
 
 # A Appendix
 

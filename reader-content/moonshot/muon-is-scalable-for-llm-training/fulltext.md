@@ -492,6 +492,98 @@ Figure 9: Distribution of singular values for each weight matrix in the attentio
 
 Figure 10: Distribution of singular values for each weight matrix in the feed-forward network (FFN) layers. We use WI, WV and WO to denote the weight matrices involved in the FFN layer with SwiGLU activation function, where WI represents the input projection to the Swish<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mn>1</mn></msub><annotation encoding="application/x-tex">_1</annotation></semantics></math> function, WV represents the extra input projection interacting with Swish<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mn>1</mn></msub><annotation encoding="application/x-tex">_1</annotation></semantics></math> activations, and WO represents the output projection. We use E0, E2, E3 to denote three arbitrarily selected expert models and SE to denote the weights in the shared expert model. We use RW to denote the weights in the router. We set the spines of each line graph red if the corresponding weight matrix optimized by Muon has a lower singular entropy than AdamW.
 
+## References
+
+[1] Orly Alter, Patrick O. Brown, David Botstein. Singular value decomposition for genome-wide expression data processing and modeling. *Proceedings of the National Academy of Sciences*, 2000.
+
+[2] Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai et al. Program Synthesis with Large Language Models. 2021.
+
+[3] Jeremy Bernstein, Laker Newhouse. Old Optimizer, New Norm: An Anthology. 2024.
+
+[4] Xiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen, Damai Dai, Chengqi Deng, Honghui Ding, Kai Dong et al. Deepseek llm: Scaling open-source language models with longtermism. *arXiv preprint arXiv:2401.02954*, 2024.
+
+[5] Franz Louis Cesista. Deep Learning Optimizers as Steepest Descent in Normed Spaces. 2024.
+
+[6] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda et al. Evaluating Large Language Models Trained on Code. 2021.
+
+[7] Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek et al. Training Verifiers to Solve Math Word Problems. 2021.
+
+[8] DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model. 2024.
+
+[9] Aixin DeepSeek-AI, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng et al. DeepSeek-V3 Technical Report. 2024.
+
+[10] Louis Cesista Franz. The Case for Muon. 2024.
+
+[11] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur et al. The Llama 3 Herd of Models. 2024.
+
+[12] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt. Measuring Massive Multitask Language Understanding. 2021.
+
+[13] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, Jacob Steinhardt et al. Measuring Mathematical Problem Solving With the MATH Dataset. 2021.
+
+[14] Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego Las Casas, Lisa Anne Hendricks et al. Training Compute-Optimal Large Language Models. 2022.
+
+[15] Yuzhen Huang, Yuzhuo Bai, Zhihao Zhu, Junlei Zhang, Jinghan Zhang, Tangjun Su, Junteng Liu, Chuancheng Lv et al. C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models. 2023.
+
+[16] Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, Jeremy Bernstein. Muon: An optimizer for hidden layers in neural networks. 2024.
+
+[17] Mandar Joshi, Eunsol Choi, Daniel S. Weld, Luke Zettlemoyer. TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension. 2017.
+
+[18] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford et al. Scaling Laws for Neural Language Models. 2020.
+
+[19] Diederik P. Kingma, Jimmy Ba. Adam: A Method for Stochastic Optimization. *3rd International Conference on Learning Representations, ICLR 2015, San Diego, CA, USA, May 7-9, 2015, Conference Track Proceedings*, 2015.
+
+[20] Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze Brahman, Lester James V. Miranda, Alisa Liu et al. Tülu 3: Pushing Frontiers in Open Language Model Post-Training. 2024.
+
+[21] Haonan Li, Yixuan Zhang, Fajri Koto, Yifei Yang, Hai Zhao, Yeyun Gong, Nan Duan, Timothy Baldwin et al. CMMLU: Measuring massive multitask language understanding in Chinese. 2024.
+
+[22] Xi-Lin Li. Preconditioned Stochastic Gradient Descent. *IEEE Transactions on Neural Networks and Learning Systems*, 2018.
+
+[23] Xi-Lin Li. Preconditioner on Matrix Lie Group for SGD. 2018.
+
+[24] Xi-Lin Li. Stochastic Hessian Fittings with Lie Groups. 2024.
+
+[25] Xilin Li. Black Box Lie Group Preconditioners for SGD. 2022.
+
+[26] Hong Liu, Zhiyuan Li, David Leo Wright Hall, Percy Liang, Tengyu Ma. Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training. *The Twelfth International Conference on Learning Representations*, 2024.
+
+[27] Ilya Loshchilov, Frank Hutter. Decoupled Weight Decay Regularization. *International Conference on Learning Representations*, 2019.
+
+[28] Team OLMo, Pete Walsh, Luca Soldaini, Dirk Groeneveld, Kyle Lo, Shane Arora, Akshita Bhagia, Yuling Gu et al. 2 OLMo 2 Furious. *arXiv preprint arXiv:2501.00656*, 2024.
+
+[29] Josh OpenAI, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt et al. GPT-4 Technical Report. 2024.
+
+[30] Thomas Pethick, Wanyun Xie, Kimon Antonakopoulos, Zhenyu Zhu, Antonio Silveti-Falls, Volkan Cevher. Training Deep Learning Models with Norm-Constrained LMOs. 2025.
+
+[31] Omead Pooladzandi, Xi-Lin Li. Curvature-Informed SGD via General Purpose Lie-Group Preconditioners. 2024.
+
+[32] Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, Yuxiong He. ZeRO: Memory optimizations Toward Training Trillion Parameter Models. *SC20: International Conference for High Performance Computing, Networking, Storage and Analysis*, 2020.
+
+[33] Olivier Roy, Martin Vetterli. The effective rank: A measure of effective dimensionality. *2007 15th European Signal Processing Conference*, 2007.
+
+[34] Noam Shazeer. Fast Transformer Decoding: One Write-Head is All You Need. 2019.
+
+[35] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, Bryan Catanzaro. Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism. 2020.
+
+[36] Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V. Le et al. Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them. 2022.
+
+[37] Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M. Dai et al. Gemini: A Family of Highly Capable Multimodal Models. 2024.
+
+[38] Gemma Team, Morgane Riviere, Shreya Pathak, Pier Giuseppe Sessa, Cassidy Hardin, Surya Bhupatiraju, Léonard Hussenot, Thomas Mesnard et al. Gemma 2: Improving open language models at a practical size. *arXiv preprint arXiv:2408.00118*, 2024.
+
+[39] Kimi Team. Kimi k1.5: Scaling Reinforcement Learning with LLMs. 2025.
+
+[40] Nikhil Vyas, Depen Morwani, Rosie Zhao, Itai Shapira, David Brandfonbrener, Lucas Janson, Sham M. Kakade. SOAP: Improving and Stabilizing Shampoo using Adam. *The Thirteenth International Conference on Learning Representations*, 2025.
+
+[41] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj et al. MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark. 2024.
+
+[42] Tianwen Wei, Jian Luan, Wei Liu, Shuang Dong, Bin Wang. CMATH: Can Your Language Model Pass Chinese Elementary School Math Test?. 2023.
+
+[43] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu et al. Qwen2.5 Technical Report. *arXiv preprint arXiv:2412.15115*, 2024.
+
+[44] Jiacheng You. Jiacheng You’s discussion on Muon’s Update RMS. 2025.
+
+[45] Huizhuo Yuan, Yifeng Liu, Shuang Wu, Xun Zhou, Quanquan Gu. MARS: Unleashing the Power of Variance Reduction for Training Large Models. 2024.
+
 [^1]: The original implementation of Muon omits weight decay. A recent concurrent work in Muon incorporates weight decay and demonstrates improved performance. See [this commit](https://github.com/KellerJordan/Muon/commit/e0ffefd4f7ea88f2db724caa2c7cfe859155995d) and [this discussion](https://x.com/kellerjordan0/status/1888320690543284449).
 
 [^2]: Due to Adam’s $\beta_1 < \beta_2$ and $\epsilon > 0$, the actual update RMS is usually less than 1.

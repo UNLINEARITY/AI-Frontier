@@ -296,15 +296,260 @@ def parse_bbl(bbl):
     return items
 
 
+def parse_bib_entries(bib_text):
+    """Pure-Python BibTeX parser returning {key_lower: (key, fields_dict)}."""
+    entries = {}
+    i, n = 0, len(bib_text)
+    while i < n:
+        at = bib_text.find('@', i)
+        if at == -1:
+            break
+        m = re.match(r'@([A-Za-z]+)\s*([({])', bib_text[at:])
+        if not m:
+            i = at + 1
+            continue
+        kind = m.group(1).lower()
+        opener = m.group(2)
+        closer = ')' if opener == '(' else '}'
+        start = at + m.end()
+        depth, j = 1, start
+        while j < n and depth > 0:
+            ch = bib_text[j]
+            if ch == '\\' and j + 1 < n:
+                j += 2
+                continue
+            if ch == opener:
+                depth += 1
+            elif ch == closer:
+                depth -= 1
+            j += 1
+        body = bib_text[start:j - 1]
+        i = j
+        if kind in ('comment', 'preamble', 'string'):
+            continue
+        comma = body.find(',')
+        if comma == -1:
+            continue
+        key = body[:comma].strip()
+        rest = body[comma + 1:]
+        fields = {}
+        pos, rlen = 0, len(rest)
+        while pos < rlen:
+            fm = re.match(r'[\s,]*([A-Za-z_][A-Za-z0-9_-]*)\s*=\s*', rest[pos:])
+            if not fm:
+                break
+            fname = fm.group(1).lower()
+            pos += fm.end()
+            parts = []
+            while pos < rlen:
+                while pos < rlen and rest[pos].isspace():
+                    pos += 1
+                if pos >= rlen:
+                    break
+                ch = rest[pos]
+                if ch == '{':
+                    d, k = 1, pos + 1
+                    while k < rlen and d > 0:
+                        if rest[k] == '\\' and k + 1 < rlen:
+                            k += 2
+                            continue
+                        if rest[k] == '{':
+                            d += 1
+                        elif rest[k] == '}':
+                            d -= 1
+                        k += 1
+                    parts.append(rest[pos + 1:k - 1])
+                    pos = k
+                elif ch == '"':
+                    k = pos + 1
+                    while k < rlen:
+                        if rest[k] == '\\' and k + 1 < rlen:
+                            k += 2
+                            continue
+                        if rest[k] == '"':
+                            k += 1
+                            break
+                        k += 1
+                    parts.append(rest[pos + 1:k - 1])
+                    pos = k
+                else:
+                    vm = re.match(r'[^,\s#}]+', rest[pos:])
+                    if not vm:
+                        break
+                    parts.append(vm.group(0))
+                    pos += vm.end()
+                while pos < rlen and rest[pos].isspace():
+                    pos += 1
+                if pos < rlen and rest[pos] == '#':
+                    pos += 1
+                    continue
+                break
+            fields[fname] = ' '.join(' '.join(parts).split())
+            while pos < rlen and rest[pos] in ' \t\r\n,':
+                pos += 1
+        if key:
+            entries[key.lower()] = (key, fields)
+    return entries
+
+
+def _clean_bib_field(val):
+    val = re.sub(r'\\bibnamedelima|\\bibnamedelimi|\\bibnamedelimb|\\bibnamedelims', ' ', val)
+    val = re.sub(r'\\(?:emph|textbf|textit|textrm|text|mbox)\s*\{([^{}]*)\}', r'\1', val)
+    val = val.replace('{', '').replace('}', '').replace('~', ' ')
+    return re.sub(r'\s+', ' ', val).strip()
+
+
+def parse_biblatex_bbl(text):
+    """Parse biblatex .bbl (\\entry{key}{type}...\\endentry) into a standard thebibliography string."""
+    if '\\entry{' not in text:
+        return None
+    out_lines = []
+    for em in re.finditer(r'\\entry\{([^}]+)\}\{([^}]*)\}(.*?)\\endentry', text, re.S):
+        key = em.group(1).strip()
+        body = em.group(3)
+        fields = {}
+        # Extract balanced \field{name}{value} (and \list{publisher}{1}{{...}})
+        pos = 0
+        while True:
+            fm = re.search(r'\\field\{([a-zA-Z]+)\}\{', body[pos:])
+            if not fm:
+                break
+            fname = fm.group(1).lower()
+            bstart = pos + fm.end() - 1
+            bend = matching_brace(body, bstart)
+            fields[fname] = body[bstart + 1:bend - 1]
+            pos = bend
+        # Extract authors (or editors) from \name{author}{n}{...}{...}
+        authors = []
+        nm = re.search(r'\\name\{(?:author|editor)\}\{\d+\}\{[^{}]*\}\s*\{', body)
+        more_author = bool(re.search(r'\\true\{more(?:author|labelname)\}', body))
+        if nm:
+            nstart = nm.end() - 1
+            nend = matching_brace(body, nstart)
+            nblock = body[nstart + 1:nend - 1]
+            for person in re.finditer(r'family=\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}.*?given=\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}', nblock, re.S):
+                fam = _clean_bib_field(person.group(1))
+                giv = _clean_bib_field(person.group(2))
+                full = f'{giv} {fam}'.strip() if giv else fam
+                if full:
+                    authors.append(full)
+                if len(authors) >= 8:
+                    more_author = True
+                    break
+        author_str = ', '.join(authors) + (' et al.' if more_author and authors else '')
+        short_author = authors[0].split()[-1] if authors else ''
+        year = _clean_bib_field(fields.get('year') or '')
+        title = _clean_bib_field(fields.get('title') or '')
+        venue = _clean_bib_field(fields.get('booktitle') or fields.get('journaltitle') or fields.get('venue') or fields.get('howpublished') or '')
+        eprint = _clean_bib_field(fields.get('eprint') or '')
+        doi = _clean_bib_field(fields.get('doi') or '')
+        url = _clean_bib_field(fields.get('url') or '')
+        parts = []
+        if author_str:
+            parts.append(author_str.rstrip('.') + '.')
+        if title:
+            parts.append(title.rstrip('.') + '.')
+        if venue:
+            parts.append(f'\\emph{{{venue.rstrip(".")}}}' + (f', {year}.' if year else '.'))
+        elif year:
+            parts.append(f'{year}.')
+        if eprint and re.match(r'\d{4}\.\d{4,5}', eprint) and eprint not in venue:
+            parts.append(f'arXiv:{eprint}.')
+        if doi:
+            parts.append(f'doi:{doi}.')
+        if url and (not eprint or eprint not in url):
+            parts.append(f'\\url{{{url}}}')
+        if not parts:
+            continue
+        label = f'{short_author}({year})' if short_author and year else ''
+        bracket = f'[{label}]' if label else ''
+        out_lines.append(f'\\bibitem{bracket}{{{key}}}\n' + ' '.join(parts))
+    if not out_lines:
+        return None
+    return '\\begin{thebibliography}{' + str(len(out_lines)) + '}\n\n' + '\n\n'.join(out_lines) + '\n\n\\end{thebibliography}'
+
+
+def _format_bib_authors(raw):
+    if not raw:
+        return ''
+    people = [p.strip() for p in re.split(r'\s+and\s+', raw) if p.strip()]
+    formatted = []
+    for p in people[:8]:
+        if ',' in p:
+            last, first = [x.strip() for x in p.split(',', 1)]
+            formatted.append(f'{first} {last}'.strip())
+        else:
+            formatted.append(p)
+    if len(people) > 8:
+        formatted.append('et al.')
+    return ', '.join(formatted)
+
+
+def synthesized_bbl_from_bib(base, names, cited_keys_ordered):
+    """Pure-Python BibTeX fallback when the bibtex binary is absent."""
+    merged = {}
+    bib_files = [base / f'{n}.bib' for n in names if (base / f'{n}.bib').is_file()]
+    if not bib_files:
+        bib_files = sorted(base.rglob('*.bib'))
+    for bf in bib_files:
+        merged.update(parse_bib_entries(read(bf)))
+    if not merged:
+        return None
+    lines = ['\\begin{thebibliography}{' + str(len(cited_keys_ordered) or len(merged)) + '}']
+    selected = cited_keys_ordered or list(merged.keys())
+    seen = set()
+    for raw_key in selected:
+        item = merged.get(raw_key.lower())
+        if not item:
+            continue
+        key, f = item
+        if key.lower() in seen:
+            continue
+        seen.add(key.lower())
+        author = _clean_bib_field(_format_bib_authors(f.get('author') or f.get('editor') or ''))
+        short_author = author.split(',')[0].split()[-1] if author else ''
+        year = _clean_bib_field(f.get('year') or '')
+        title = _clean_bib_field(f.get('title') or '')
+        venue = _clean_bib_field(f.get('booktitle') or f.get('journal') or f.get('publisher') or f.get('howpublished') or '')
+        eprint = _clean_bib_field(f.get('eprint') or '')
+        doi = _clean_bib_field(f.get('doi') or '')
+        url = _clean_bib_field(f.get('url') or '')
+        parts = []
+        if author:
+            parts.append(author.rstrip('.') + '.')
+        if title:
+            parts.append(title.rstrip('.') + '.')
+        if venue:
+            parts.append(f'\\emph{{{venue.rstrip(".")}}}' + (f', {year}.' if year else '.'))
+        elif year:
+            parts.append(f'{year}.')
+        if eprint and re.match(r'\d{4}\.\d{4,5}', eprint):
+            parts.append(f'arXiv:{eprint}.')
+        if doi:
+            parts.append(f'doi:{doi}.')
+        if url and (not eprint or eprint not in url):
+            parts.append(f'\\url{{{url}}}')
+        label = f'{short_author}({year})' if short_author and year else ''
+        bracket = f'[{label}]' if label else ''
+        lines.append(f'\\bibitem{bracket}{{{key}}}\n' + ' '.join(parts))
+    if len(lines) == 1:
+        return None
+    lines.append('\\end{thebibliography}')
+    return '\n\n'.join(lines)
+
+
 def splice_bibliography(text, base, main_name):
     """Replace \\bibliography{..} with the compiled .bbl and return (text, bibitems)."""
     inline = re.search(r'\\begin\{thebibliography\}(.*?)\\end\{thebibliography\}', text, re.S)
     if inline:
         return text, parse_bbl(inline.group(0))
     text = re.sub(r'\\bibliographystyle\s*\{[^}]*\}', '', text)
-    text = re.sub(r'\\printbibliography(?:\[[^\]]*\])?', '', text)
+    bib_resources = [m.group(1).strip() for m in re.finditer(r'\\addbibresource(?:\[[^\]]*\])?\{([^}]*)\}', text)]
+    text = re.sub(r'\\addbibresource(?:\[[^\]]*\])?\{[^}]*\}', '', text)
     bib = re.search(r'\\bibliography\s*\{([^}]*)\}', text)
-    if not bib:
+    print_bib = re.search(r'\\printbibliography(?:\[[^\]]*\])?', text)
+    target_match = bib or print_bib
+    if not target_match:
         return text, []
     bbl_path = base / f'{main_name}.bbl'
     if not bbl_path.is_file():
@@ -314,20 +559,36 @@ def splice_bibliography(text, base, main_name):
     if bbl_path.is_file():
         content = strip_comments(read(bbl_path))
     else:
-        # No compiled bibliography: run BibTeX on the authors' .bib files with the paper's style.
-        names = [n.strip() for n in bib.group(1).split(',') if n.strip()]
-        keys = sorted({k.strip() for m in re.finditer(r'\\cite\w*\*?(?:\[[^\]]*\])*\{([^}]*)\}', text) for k in m.group(1).split(',') if k.strip()})
+        # No compiled bibliography: run BibTeX on the authors' .bib files, or synthesize in Python.
+        names = [n.strip() for n in bib.group(1).split(',') if n.strip()] if bib else [Path(r).stem for r in bib_resources]
+        cited_ordered = []
+        seen_k = set()
+        for m in re.finditer(r'\\cite\w*\*?(?:\[[^\]]*\])*\{([^}]*)\}', text):
+            for k in m.group(1).split(','):
+                ks = k.strip()
+                if ks and ks not in seen_k:
+                    seen_k.add(ks)
+                    cited_ordered.append(ks)
         style = re.search(r'\\bibliographystyle\s*\{([^}]*)\}', text)
-        content = run_bibtex(base, names, style.group(1).strip() if style else 'unsrt', keys)
+        content = run_bibtex(base, names, style.group(1).strip() if style else 'unsrt', sorted(seen_k))
+        if not content:
+            content = synthesized_bbl_from_bib(base, names, cited_ordered)
     if content:
-        # Compiled bibliographies carry their own preamble (​\providecommand{\natexlab}…, ACL's name-less
-        # \newcommand{}[1]{\href{mailto:#1}…}); keep the entries, drop the plumbing.
         content = strip_wrappers(content)
         content = remove_definitions(content)
         content = re.sub(r'\\providecommand\s*\{\\[A-Za-z@]+\}\s*(?:\[[^\]]*\]\s*)*\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', '', content)
-        text = text[:bib.start()] + '\n\n' + content + '\n\n' + text[bib.end():]
+        if bib and print_bib:
+            text = re.sub(r'\\printbibliography(?:\[[^\]]*\])?', '', text)
+            bib = re.search(r'\\bibliography\s*\{([^}]*)\}', text)
+            target_match = bib
+        text = text[:target_match.start()] + '\n\n' + content + '\n\n' + text[target_match.end():]
         return text, parse_bbl(content)
-    return text[:bib.start()] + text[bib.end():], []
+    text = re.sub(r'\\printbibliography(?:\[[^\]]*\])?', '', text)
+    if bib:
+        bib = re.search(r'\\bibliography\s*\{([^}]*)\}', text)
+        if bib:
+            text = text[:bib.start()] + text[bib.end():]
+    return text, []
 
 
 def run_bibtex(base, names, style, keys):
@@ -1066,6 +1327,53 @@ def simplify_heavy(text):
     return re.sub(r'\\begin\{(' + HEAVY_ENVS + r')\}.*?\\end\{\1\}', '[omitted]', text, flags=re.S)
 
 
+def _fallback_render_bbl_items(items_tex):
+    """Pure-Python fallback when pandoc fails on a .bbl block's LaTeX syntax."""
+    rendered = []
+    for idx, item in enumerate(items_tex, 1):
+        s = re.sub(r'\\(?:newblock|urlstyle\{[^}]*\})\b', ' ', item)
+        s = re.sub(r'\\(href|url)\s+\{', r'\\\1{', s)
+        s = re.sub(r'(\\href\{[^{}]*\})\s+\{', r'\1{', s)
+        s = re.sub(r'\\href\{([^}]*)\}\{([^}]*)\}', r'[\2](\1)', s)
+        s = re.sub(r'\\url\{([^}]*)\}', r'<\1>', s)
+        for _ in range(3):
+            s = re.sub(r'\\(?:emph|textit|textsl)\{([^{}]*)\}', r'*\1*', s)
+            s = re.sub(r'\\(?:textbf|mathbf)\{([^{}]*)\}', r'**\1**', s)
+            s = re.sub(r'\\(?:textrm|textsf|textsc|texttt|text|mbox|mathrm|natexlab)\{([^{}]*)\}', r'\1', s)
+        s = s.replace('~', ' ').replace('\\&', '&').replace('\\%', '%').replace('\\_', '_')
+        s = re.sub(r'\\[A-Za-z@]+\*?\s*', ' ', s)
+        s = s.replace('{', '').replace('}', '')
+        s = re.sub(r'\s+', ' ', s).strip()
+        if s:
+            rendered.append(f'[{idx}] {s}')
+    return '## References\n\n' + '\n\n'.join(rendered) if rendered else ''
+
+
+def render_bibliography_block(bbl_block, source_dir):
+    """Convert a thebibliography block into a clean '## References' Markdown list with [1] prefixes."""
+    inner = re.sub(r'^\\begin\{thebibliography\}(?:\{[^{}]*\})?\s*', '', bbl_block.strip())
+    inner = re.sub(r'\\end\{thebibliography\}\s*$', '', inner)
+    chunks = re.split(r'\\bibitem\s*(?:\[[^\]]*\])?\s*\{[^}]*\}\s*', inner)
+    items_tex = [c.strip() for c in chunks[1:] if c.strip()]
+    if not items_tex:
+        return ''
+    marked = []
+    for idx, item in enumerate(items_tex, 1):
+        cleaned = re.sub(r'\\(?:newblock|urlstyle\{[^}]*\})\b', ' ', item)
+        cleaned = re.sub(r'\\(href|url)\s+\{', r'\\\1{', cleaned)
+        cleaned = re.sub(r'(\\href\{[^{}]*\})\s+\{', r'\1{', cleaned)
+        marked.append(f'\\par\\noindent AIFRONTIERBIBITEM{idx}~~{cleaned}')
+    joined = '\n\n'.join(marked)
+    md, _ = run_pandoc(joined, source_dir, '', timeout=30)
+    if not md.strip():
+        return _fallback_render_bbl_items(items_tex)
+    md = re.sub(r'^#\s*$', '', md, flags=re.M)
+    md = re.sub(r'(?m)^AIFRONTIERBIBITEM(\d+)\s*', r'[\1] ', md)
+    md = re.sub(r'<!--\s*-->\s?', '', md)
+    md = re.sub(r'\n{3,}', '\n\n', md).strip()
+    return f'## References\n\n{md}'
+
+
 def run_pandoc(resolved, source_dir, title, timeout=45):
     with tempfile.TemporaryDirectory() as tmp:
         tpl = Path(tmp) / 'template.md'
@@ -1231,6 +1539,12 @@ def convert_one(record, source, args, report):
         resolved = unwrap_table_layout(resolved)
         resolved = drop_nested_tabulars(resolved)
         resolved = apply_patch(resolved, package / 'arxiv-patch.json')
+        bib_md = ''
+        thebib_m = re.search(r'\\begin\{thebibliography\}.*?\\end\{thebibliography\}', resolved, re.S)
+        if thebib_m:
+            bib_md = render_bibliography_block(thebib_m.group(0), source_dir)
+            if bib_md:
+                resolved = resolved[:thebib_m.start()] + '\n\nAIFRONTIER_REFERENCES_PLACEHOLDER\n\n' + resolved[thebib_m.end():]
         simplified = False
         try:
             markdown, stderr = run_pandoc(resolved, source_dir, record['title'])
@@ -1272,6 +1586,9 @@ def convert_one(record, source, args, report):
             except Exception as error:  # noqa: BLE001
                 missing[src] = str(error)
     body = postprocess(markdown, image_dir, replacements, missing)
+    if bib_md:
+        body = body.replace('AIFRONTIER\\_REFERENCES\\_PLACEHOLDER', bib_md).replace('AIFRONTIER_REFERENCES_PLACEHOLDER', bib_md)
+        body = re.sub(r'\n{3,}', '\n\n', body)
     front = ['---', f"id: {record['id']}", f"title: {record['title']}",
              f"source_url: {source['abs_url']}", f"source_sha256: {record['source_sha256']}",
              f"arxiv_id: {source['arxiv_id']}", f"arxiv_version: {source.get('version') or ''}",

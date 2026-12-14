@@ -171,6 +171,7 @@ class ShellTests(unittest.TestCase):
         self.assertNotIn('data-kin-label', timeline_html)
         self.assertNotIn('kinLabel', timeline_js)
         self.assertNotIn('vendorTotals', timeline_js)
+        self.assertIn('{{footer_rights}}', (ROOT / 'site/template.html').read_text())
 
 
 if __name__ == '__main__':

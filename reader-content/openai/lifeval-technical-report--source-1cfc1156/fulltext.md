@@ -183,77 +183,77 @@ LifeVal provides a structured and gradable framework to measure AI models’ pot
 
 We thank Alexandra Barr, Ally Bennett, Andy Applebaum, Annie Lee, April Won, Dana Palmie, Daniel Fradin, David Li, Erik Ritter, Fidji Simo, Grace Kim, Henry Baer, James Lennon, Kendra Rimbauch, Kirsty Le, Laurance Fauconnet, Leon Maksin, Mark Chen, Marwan Aljubeh, Michael Sharman, Michele Wang, Michelle Pokrass, Minnia Feng, Natalie Kim, Nick Otis, Nick Turley, Tom Stasi, Tony Song, Ugurcan Turkdogan, Vinnie Monaco, Wyatt Thompson, Xiaolei Zhu, and Yiheng Xu. We’d especially like to thank the experts who contributed their time and expertise to LifeVal, without whom this work would not have been possible.
 
-10
+## References
 
-Bureau of Labor Statistics. . Machine-readable data file, 2022. Accessed: 2026-04-17.
+[1] Bureau of Labor Statistics. . Machine-readable data file, 2022. Accessed: 2026-04-17.
 
-U.S. Bureau of Labor Statistics. , 2025. Accessed: April 16, 2026.
+[2] U.S. Bureau of Labor Statistics. , 2025. Accessed: April 16, 2026.
 
-Daron Acemoglu and David Autor. . In *Handbook of labor economics*, volume 4, pages 1043–1171. Elsevier, 2011.
+[3] Daron Acemoglu and David Autor. . In *Handbook of labor economics*, volume 4, pages 1043–1171. Elsevier, 2011.
 
-Daron Acemoglu and Pascual Restrepo. . , 33(2):3–30, 2019.
+[4] Daron Acemoglu and Pascual Restrepo. . , 33(2):3–30, 2019.
 
-Mark Aguiar and Erik Hurst. . , 122(3):969–1006, 2007.
+[5] Mark Aguiar and Erik Hurst. . , 122(3):969–1006, 2007.
 
-David H Autor, Frank Levy, and Richard J Murnane. . , 118(4):1279–1333, 2003.
+[6] David H Autor, Frank Levy, and Richard J Murnane. . , 118(4):1279–1333, 2003.
 
-Saurabh Bhargava and Dayanand Manoli. . , 105(11):3489–3529, 2015.
+[7] Saurabh Bhargava and Dayanand Manoli. . , 105(11):3489–3529, 2015.
 
-Bureau of Labor Statistics. . Technical report, U.S. Department of Labor, 2025. Accessed: April 16, 2026.
+[8] Bureau of Labor Statistics. . Technical report, U.S. Department of Labor, 2025. Accessed: April 16, 2026.
 
-Erik Brynjolfsson, Yu Hu, and Michael D Smith. . , 49(11):1580–1596, 2003.
+[9] Erik Brynjolfsson, Yu Hu, and Michael D Smith. . , 49(11):1580–1596, 2003.
 
-Hongru Cai, Yongqi Li, Wenjie Wang, Fengbin Zhu, Xiaoyu Shen, Wenjie Li, and Tat-Seng Chua. Large language models empowered personalized web agents. In *Proceedings of the ACM on Web Conference 2025*, WWW ’25, pages 198–215. Association for Computing Machinery, 2025.
+[10] Hongru Cai, Yongqi Li, Wenjie Wang, Fengbin Zhu, Xiaoyu Shen, Wenjie Li, and Tat-Seng Chua. Large language models empowered personalized web agents. In *Proceedings of the ACM on Web Conference 2025*, WWW ’25, pages 198–215. Association for Computing Machinery, 2025.
 
-U.S. Census Bureau. . Technical Report NST-EST2021-POP, U.S. Department of Commerce, 2021. Vintage 2021. Accessed: April 16, 2026.
+[11] U.S. Census Bureau. . Technical Report NST-EST2021-POP, U.S. Department of Commerce, 2021. Vintage 2021. Accessed: April 16, 2026.
 
-U.S. Census Bureau. . Public-use microdata, U.S. Department of Commerce, 2025. Accessed: April 16, 2026.
+[12] U.S. Census Bureau. . Public-use microdata, U.S. Department of Commerce, 2025. Accessed: April 16, 2026.
 
-Janet Currie. , 2004.
+[13] Janet Currie. , 2004.
 
-Paul Dolfen, Liran Einav, Peter J Klenow, Benjamin Klopack, Jonathan D Levin, Larry Levin, and Wayne Best. . , 15(1):342–370, 2023.
+[14] Paul Dolfen, Liran Einav, Peter J Klenow, Benjamin Klopack, Jonathan D Levin, Larry Levin, and Wayne Best. . , 15(1):342–370, 2023.
 
-Amy Finkelstein and Matthew J Notowidigdo. . , 134(3):1505–1556, 2019.
+[15] Amy Finkelstein and Matthew J Notowidigdo. . , 134(3):1505–1556, 2019.
 
-Douglas Gollin, Stephen Parente, and Richard Rogerson. . , 92(2):160–164, 2002.
+[16] Douglas Gollin, Stephen Parente, and Richard Rogerson. . , 92(2):160–164, 2002.
 
-Jeremy Greenwood, Ananth Seshadri, and Mehmet Yorukoglu. . , 72(1):109–133, 2005.
+[17] Jeremy Greenwood, Ananth Seshadri, and Mehmet Yorukoglu. . , 72(1):109–133, 2005.
 
-Pamela Herd and Donald P Moynihan. . Russell Sage Foundation, 2019.
+[18] Pamela Herd and Donald P Moynihan. . Russell Sage Foundation, 2019.
 
-Berthold Herrendorf, Richard Rogerson, and Akos Valentinyi. . , 103(7):2752–2789, 2013.
+[19] Berthold Herrendorf, Richard Rogerson, and Akos Valentinyi. . , 103(7):2752–2789, 2013.
 
-Serin Kim, Sangam Lee, and Dongha Lee. : Benchmarking personalized web agents for contextual reasoning with user history. In *Proceedings of the 43rd International Conference on Machine Learning*, volume 306 of *Proceedings of Machine Learning Research*, pages 58276–58303. PMLR, 2026.
+[20] Serin Kim, Sangam Lee, and Dongha Lee. : Benchmarking personalized web agents for contextual reasoning with user history. In *Proceedings of the 43rd International Conference on Machine Learning*, volume 306 of *Proceedings of Machine Learning Research*, pages 58276–58303. PMLR, 2026.
 
-Kimberly Fisher, Jonathan Gershuny, Sarah M. Flood, Juana Lamote, Liana C. Sayer, Daniel Backman, Etienne Breton, and Stephanie Richards. . Minneapolis, MN: IPUMS, 2025.
+[21] Kimberly Fisher, Jonathan Gershuny, Sarah M. Flood, Juana Lamote, Liana C. Sayer, Daniel Backman, Etienne Breton, and Stephanie Richards. . Minneapolis, MN: IPUMS, 2025.
 
-National Center for O\*NET Development. , 2026. Accessed: April 16, 2026.
+[22] National Center for O\*NET Development. , 2026. Accessed: April 16, 2026.
 
-OpenAI. . <https://openai.com/index/introducing-gpt-5-4/>, 2026. Accessed 2026-04.
+[23] OpenAI. . <https://openai.com/index/introducing-gpt-5-4/>, 2026. Accessed 2026-04.
 
-Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu, Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao Yu. , 2024.
+[24] Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu, Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao Yu. , 2024.
 
-XLANG Lab. . <https://xlang.ai/blog/osworld-verified>, 2025. Accessed 2026-04.
+[25] XLANG Lab. . <https://xlang.ai/blog/osworld-verified>, 2025. Accessed 2026-04.
 
-Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Jerry Tworek, et al. . , 2025.
+[26] Tejal Patwardhan, Rachel Dias, Elizabeth Proehl, Jerry Tworek, et al. . , 2025.
 
-Shuochen Liu, Junyi Zhu, Long Shu, Junda Lin, Yuhao Chen, Haotian Zhang, Chao Zhang, Derong Xu, Jia Li, Bo Tang, Zhiyu Li, Feiyu Xiong, Enhong Chen, and Tong Xu. , 2026.
+[27] Shuochen Liu, Junyi Zhu, Long Shu, Junda Lin, Yuhao Chen, Haotian Zhang, Chao Zhang, Derong Xu, Jia Li, Bo Tang, Zhiyu Li, Feiyu Xiong, Enhong Chen, and Tong Xu. , 2026.
 
-Yuan Liang, Jiaxian Li, Yuqing Wang, Piaohong Wang, Motong Tian, Pai Liu, Shuofei Qiao, Runnan Fang, He Zhu, Ge Zhang, Minghao Liu, Yuchen Eleanor Jiang, Ningyu Zhang, and Wangchunshu Zhou. , 2026.
+[28] Yuan Liang, Jiaxian Li, Yuqing Wang, Piaohong Wang, Motong Tian, Pai Liu, Shuofei Qiao, Runnan Fang, He Zhu, Ge Zhang, Minghao Liu, Yuchen Eleanor Jiang, Ningyu Zhang, and Wangchunshu Zhou. , 2026.
 
-Valerie A Ramey. . , 69(1):1–47, 2009.
+[29] Valerie A Ramey. . , 69(1):1–47, 2009.
 
-Hao Wang, Qiuyang Mang, Alvin Cheung, Koushik Sen, and Dawn Song. . <https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/>, 2026. Accessed 2026-04.
+[30] Hao Wang, Qiuyang Mang, Alvin Cheung, Koushik Sen, and Dawn Song. . <https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/>, 2026. Accessed 2026-04.
 
-Todd Sinai and Joel Waldfogel. , 56(1):1–24, 2004.
+[31] Todd Sinai and Joel Waldfogel. , 56(1):1–24, 2004.
 
-Xiaopeng Li, Pengyue Jia, Derong Xu, Yi Wen, Yingyi Zhang, Wenlin Zhang, Wanyu Wang, Yichao Wang, Zhaocheng Du, Xiangyang Li, Yong Liu, Huifeng Guo, Ruiming Tang, and Xiangyu Zhao. , 2025.
+[32] Xiaopeng Li, Pengyue Jia, Derong Xu, Yi Wen, Yingyi Zhang, Wenlin Zhang, Wanyu Wang, Yichao Wang, Zhaocheng Du, Xiangyang Li, Yong Liu, Huifeng Guo, Ruiming Tang, and Xiangyu Zhao. , 2025.
 
-Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. , 2024.
+[33] Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. , 2024.
 
-Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Yong Dai, Hongming Zhang, Zhenzhong Lan, and Dong Yu. . arXiv preprint arXiv:2401.13919, 2024.
+[34] Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Yong Dai, Hongming Zhang, Zhenzhong Lan, and Dong Yu. . arXiv preprint arXiv:2401.13919, 2024.
 
-Siyan Zhao, Mingyi Hong, Yang Liu, Devamanyu Hazarika, and Kaixiang Lin. . In *International Conference on Learning Representations (ICLR)*, 2025.
+[35] Siyan Zhao, Mingyi Hong, Yang Liu, Devamanyu Hazarika, and Kaixiang Lin. . In *International Conference on Learning Representations (ICLR)*, 2025.
 
 # A Appendix
 

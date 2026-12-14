@@ -1238,305 +1238,305 @@ While M4 advances the capabilities of open-weight models, several limitations re
 
 Across the training stages and scales explored in this work, M4 continued to gain capabilities without clear signs of saturation. Together with our ability to train efficiently across diverse accelerators, these results provide a strong foundation for further scaling. We will continue to push the scaling frontier across pre-training, mid-training, and post-training, while addressing the limitations above to improve practical efficiency, execution reliability, and domain expertise.
 
-100
+## References
 
-Abundant AI. : Open-ended AI research and engineering benchmark. Abundant AI, 2026.
+[1] Abundant AI. : Open-ended AI research and engineering benchmark. Abundant AI, 2026.
 
-Rishabh Agarwal, Nino Vieillard, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos Garea, Matthieu Geist, and Olivier Bachem. On-policy distillation of language models: Learning from self-generated mistakes. In *International Conference on Learning Representations*, 2024.
+[2] Rishabh Agarwal, Nino Vieillard, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos Garea, Matthieu Geist, and Olivier Bachem. On-policy distillation of language models: Learning from self-generated mistakes. In *International Conference on Learning Representations*, 2024.
 
-Noah Amsel, David Persson, Christopher Musco, and Robert M. Gower. The Polar Express: Optimal matrix sign methods and their application to the Muon algorithm. In *International Conference on Learning Representations*, 2026.
+[3] Noah Amsel, David Persson, Christopher Musco, and Robert M. Gower. The Polar Express: Optimal matrix sign methods and their application to the Muon algorithm. In *International Conference on Learning Representations*, 2026.
 
-Analog Design Bench Team. Long-horizon Analog Design Bench: Benchmarking agents on hours-long analog and mixed-signal circuit design tasks. , 2026.
+[4] Analog Design Bench Team. Long-horizon Analog Design Bench: Benchmarking agents on hours-long analog and mixed-signal circuit design tasks. , 2026.
 
-Anthropic. Introducing the model context protocol. Anthropic News, 2024.
+[5] Anthropic. Introducing the model context protocol. Anthropic News, 2024.
 
-Anthropic. . Software, version 2.1.280, 2026.
+[6] Anthropic. . Software, version 2.1.280, 2026.
 
-Anthropic. system card. System card, Anthropic, September 2026.
+[7] Anthropic. system card. System card, Anthropic, September 2026.
 
-Yulong Ao, Qingliang Zhang, Weitao Li, et al. : A multi-level graph-based system for observing, diagnosing, and simulating large-scale LLM training, 2026.
+[8] Yulong Ao, Qingliang Zhang, Weitao Li, et al. : A multi-level graph-based system for observing, diagnosing, and simulating large-scale LLM training, 2026.
 
-Patricia Greene, Mark Motley, and Bryan Weeks. and LLAMA: Low-latency cryptography for memory encryption. Cryptology ePrint Archive, Paper 2024/1240, 2024.
+[9] Patricia Greene, Mark Motley, and Bryan Weeks. and LLAMA: Low-latency cryptography for memory encryption. Cryptology ePrint Archive, Paper 2024/1240, 2024.
 
-Arena Team. : A live LLM leaderboard for web app development. Arena.ai, 2025.
+[10] Arena Team. : A live LLM leaderboard for web app development. Arena.ai, 2025.
 
-Arena Team. Introducing the Agent Arena Index. Arena.ai, 2026.
+[11] Arena Team. Introducing the Agent Arena Index. Arena.ai, 2026.
 
-Artificial Analysis. benchmark. Artificial Analysis, 2026.
+[12] Artificial Analysis. benchmark. Artificial Analysis, 2026.
 
-Artificial Analysis. : The lightweight foundation for building agents. Software, 2026.
+[13] Artificial Analysis. : The lightweight foundation for building agents. Software, 2026.
 
-Magali Bardet, Axel Lemoine, and Jean-Pierre Tillich. An attack on the CFS scheme and on TII McEliece challenges. In Nadia Heninger and Mike Rosulek, editors, *Advances in Cryptology – CRYPTO 2026, Part IV*, volume 16803 of *Lecture Notes in Computer Science*, pages 380–412. Springer, 2026.
+[14] Magali Bardet, Axel Lemoine, and Jean-Pierre Tillich. An attack on the CFS scheme and on TII McEliece challenges. In Nadia Heninger and Mike Rosulek, editors, *Advances in Cryptology – CRYPTO 2026, Part IV*, volume 16803 of *Lecture Notes in Computer Science*, pages 380–412. Springer, 2026.
 
-Manish Bhatt, Sahana Chennabasappa, Cyrus Nikolaidis, Shengye Wan, Ivan Evtimov, Dominik Gabi, Daniel Song, Faizan Ahmad, Cornelius Aschermann, Lorenzo Fontana, et al. : A secure coding benchmark for language models. , 2023.
+[15] Manish Bhatt, Sahana Chennabasappa, Cyrus Nikolaidis, Shengye Wan, Ivan Evtimov, Dominik Gabi, Daniel Song, Faizan Ahmad, Cornelius Aschermann, Lorenzo Fontana, et al. : A secure coding benchmark for language models. , 2023.
 
-Antoine Bigeard, Langston Nashold, Rayan Krishnan, and Shirley Wu. : Benchmarking LLMs on real-world financial research tasks. , 2025.
+[16] Antoine Bigeard, Langston Nashold, Rayan Krishnan, and Shirley Wu. : Benchmarking LLMs on real-world financial research tasks. , 2025.
 
-Colin Bradbury. : A proposed new family of cryptographic hash algorithms. Submission to the NIST SHA-3 Competition, October 2008. October 25, 2008.
+[17] Colin Bradbury. : A proposed new family of cryptographic hash algorithms. Submission to the NIST SHA-3 Competition, October 2008. October 25, 2008.
 
-Harrison Chase. . Software, 2022.
+[18] Harrison Chase. . Software, 2022.
 
-T. Chen, B. Xu, C. Zhang, and C. Guestrin. Training deep nets with sublinear memory cost. , 2016.
+[19] T. Chen, B. Xu, C. Zhang, and C. Guestrin. Training deep nets with sublinear memory cost. , 2016.
 
-MiniMax. : Scaling test-time compute efficiently with lightning attention. , 2025.
+[20] MiniMax. : Scaling test-time compute efficiently with lightning attention. , 2025.
 
-Aili Chen, Aonian Li, Baichuan Zhou, Bangwei Gong, Binyang Jiang, Boji Dan, Changhao Zhang, Changqing Yu, Chao Wang, Cheng Ma, et al. The MiniMax-M2 series: Mini activations unleashing max real-world intelligence. , 2026.
+[21] Aili Chen, Aonian Li, Baichuan Zhou, Bangwei Gong, Binyang Jiang, Boji Dan, Changhao Zhang, Changqing Yu, Chao Wang, Cheng Ma, et al. The MiniMax-M2 series: Mini activations unleashing max real-world intelligence. , 2026.
 
-Xin Cheng, Xingkai Yu, Chenze Shao, Jiashi Li, Yunfan Xiong, et al. : Confidence-scheduled speculative decoding with semi-autoregressive generation. , 2026.
+[22] Xin Cheng, Xingkai Yu, Chenze Shao, Jiashi Li, Yunfan Xiong, et al. : Confidence-scheduled speculative decoding with semi-autoregressive generation. , 2026.
 
-Elena Andreeva, Andrey Bogdanov, Nilanjan Datta, Atul Luykx, Bart Mennink, Mridul Nandi, Elmar Tischhauser, and Kan Yasuda. The COLM authenticated encryption scheme. , 37(2):15, 2024.
+[23] Elena Andreeva, Andrey Bogdanov, Nilanjan Datta, Atul Luykx, Bart Mennink, Mridul Nandi, Elmar Tischhauser, and Kan Yasuda. The COLM authenticated encryption scheme. , 37(2):15, 2024.
 
-European Space Agency. Copernicus digital elevation model. [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), n.d.
+[24] European Space Agency. Copernicus digital elevation model. [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), n.d.
 
-DeepSeek-AI. Expert parallelism load balancer (EPLB), 2025.
+[25] DeepSeek-AI. Expert parallelism load balancer (EPLB), 2025.
 
-DeepSeek-AI. : Towards highly efficient million-token context intelligence. , 2026.
+[26] DeepSeek-AI. : Towards highly efficient million-token context intelligence. , 2026.
 
-DeepSeek-AI. : Pushing the limits of KV cache compression. , 2026.
+[27] DeepSeek-AI. : Pushing the limits of KV cache compression. , 2026.
 
-Y. Deng, L. Zhang, Q. Wang, et al. Mycroft: Tracing dependencies in collective communication towards reliable LLM training. In *Proceedings of the ACM Symposium on Operating Systems Principles (SOSP)*, 2025.
+[28] Y. Deng, L. Zhang, Q. Wang, et al. Mycroft: Tracing dependencies in collective communication towards reliable LLM training. In *Proceedings of the ACM Symposium on Operating Systems Principles (SOSP)*, 2025.
 
-Rishi Desai, Jesse Hu, Joan Cabezas, Neel Harsola, Pratyush Shukla, Daniel Wang, Xiangyi Li, Roey Ben Chaim, Adnan El Assadi, Omkaar Mukund Kamath, Fenil Faldu, Prannay Hebbar, Jiankai Sun, Yiyuan Li, Pramod Srinivasan, Ishan Gupta, Christopher Settles, Derek Chen, Pranav Raja, Albert Liu, Marek Šuppa, Nevasini Sasikumar, Luyang Kong, Erik Quintanilla, Ivan Bercovich, and Steven Dillmann. : Can agents autonomously complete ultra-long-horizon software work? arXiv preprint arXiv:2606.07682, 2026.
+[29] Rishi Desai, Jesse Hu, Joan Cabezas, Neel Harsola, Pratyush Shukla, Daniel Wang, Xiangyi Li, Roey Ben Chaim, Adnan El Assadi, Omkaar Mukund Kamath, Fenil Faldu, Prannay Hebbar, Jiankai Sun, Yiyuan Li, Pramod Srinivasan, Ishan Gupta, Christopher Settles, Derek Chen, Pranav Raja, Albert Liu, Marek Šuppa, Nevasini Sasikumar, Luyang Kong, Erik Quintanilla, Ivan Bercovich, and Steven Dillmann. : Can agents autonomously complete ultra-long-horizon software work? arXiv preprint arXiv:2606.07682, 2026.
 
-Design Arena Team. : A crowdsourced benchmark for AI-generated design. Design Arena, 2026.
+[30] Design Arena Team. : A crowdsourced benchmark for AI-generated design. Design Arena, 2026.
 
-Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In *International Conference on Learning Representations*, 2021.
+[31] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In *International Conference on Learning Representations*, 2021.
 
-Thomas Plantard, Arnaud Sipasseuth, Cédric Dumondelle, and Willy Susilo. : Diagonal dominant reduction for lattice-based signature. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017.
+[32] Thomas Plantard, Arnaud Sipasseuth, Cédric Dumondelle, and Willy Susilo. : Diagonal dominant reduction for lattice-based signature. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017.
 
-Elena Andreeva, Virginie Lallemand, Antoon Purnal, Reza Reyhanitabar, Arnab Roy, and Damian Vizár. v.1. Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, 2019.
+[33] Elena Andreeva, Virginie Lallemand, Antoon Purnal, Reza Reyhanitabar, Arnab Roy, and Damian Vizár. v.1. Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, 2019.
 
-B. Frederickson. : Sampling profiler for Python programs, 2026.
+[34] B. Frederickson. : Sampling profiler for Python programs, 2026.
 
-German Insurance Association. Container handbook, section 3.2: Container dimensions and weights, n.d.
+[35] German Insurance Association. Container handbook, section 3.2: Container dimensions and weights, n.d.
 
-GLM-5 Team, Aohan Zeng, Xin Lv, Zhenyu Hou, et al. : From vibe coding to agentic engineering. , 2026.
+[36] GLM-5 Team, Aohan Zeng, Xin Lv, Zhenyu Hou, et al. : From vibe coding to agentic engineering. , 2026.
 
-Google Antigravity Team. Google antigravity CLI. Google Antigravity Blog, 2026.
+[37] Google Antigravity Team. Google antigravity CLI. Google Antigravity Blog, 2026.
 
-R. L. Graham. Bounds on multiprocessing timing anomalies. , 17(2):416–429, 1969.
+[38] R. L. Graham. Bounds on multiprocessing timing anomalies. , 17(2):416–429, 1969.
 
-Y. Gu et al. : A high-precision diagnostic system for slow and hang anomalies in large-scale model training. In *Proceedings of the ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP)*, 2026.
+[39] Y. Gu et al. : A high-precision diagnostic system for slow and hang anomalies in large-scale model training. In *Proceedings of the ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP)*, 2026.
 
-DeepSeek-AI. : Incentivizing reasoning capability in LLMs via reinforcement learning. , 2025.
+[40] DeepSeek-AI. : Incentivizing reasoning capability in LLMs via reinforcement learning. , 2025.
 
-Suyog Gupta, Ankur Agrawal, Kailash Gopalakrishnan, and Pritish Narayanan. Deep learning with limited numerical precision. In *International Conference on Machine Learning*, pages 1737–1746. PMLR, 2015.
+[41] Suyog Gupta, Ankur Agrawal, Kailash Gopalakrishnan, and Pritish Narayanan. Deep learning with limited numerical precision. In *International Conference on Machine Learning*, pages 1737–1746. PMLR, 2015.
 
-Harbor Framework Team. : A framework for evaluating and optimizing agents and models in container environments. Software, 2026.
+[42] Harbor Framework Team. : A framework for evaluating and optimizing agents and models in container environments. Software, 2026.
 
-Léo Ducas, Eamonn W. Postlethwaite, Ludo N. Pulles, and Wessel van Woerden. Hawk: Module LIP makes lattice signatures fast, compact and simple. In Shweta Agrawal and Dongdai Lin, editors, *Advances in Cryptology—ASIACRYPT 2022, Part IV*, volume 13794 of *Lecture Notes in Computer Science*, pages 65–94. Springer, 2022.
+[43] Léo Ducas, Eamonn W. Postlethwaite, Ludo N. Pulles, and Wessel van Woerden. Hawk: Module LIP makes lattice signatures fast, compact and simple. In Shweta Agrawal and Dongdai Lin, editors, *Advances in Cryptology—ASIACRYPT 2022, Part IV*, volume 13794 of *Lecture Notes in Computer Science*, pages 65–94. Springer, 2022.
 
-Joppe W. Bos, Olivier Bronchain, Léo Ducas, Serge Fehr, Yu-Hsuan Huang, Thomas Pornin, Eamonn W. Postlethwaite, Thomas Prest, Ludo N. Pulles, and Wessel van Woerden. : Specification document. Submission to the NIST Additional Digital Signature Schemes process, February 2025. Version 1.1, February 5, 2025.
+[44] Joppe W. Bos, Olivier Bronchain, Léo Ducas, Serge Fehr, Yu-Hsuan Huang, Thomas Pornin, Eamonn W. Postlethwaite, Thomas Prest, Ludo N. Pulles, and Wessel van Woerden. : Specification document. Submission to the NIST Additional Digital Signature Schemes process, February 2025. Version 1.1, February 5, 2025.
 
-Muyu He, Adit Jain, Anand Kumar, Vincent Tu, Soumyadeep Bakshi, Sachin Patro, and Nazneen Rajani. : Benchmarking AI agents for long-term planning and consistent execution. , 2026.
+[45] Muyu He, Adit Jain, Anand Kumar, Vincent Tu, Soumyadeep Bakshi, Sachin Patro, and Nazneen Rajani. : Benchmarking AI agents for long-term planning and consistent execution. , 2026.
 
-Alex Henry, Prudhvi Raj Dachapally, Shubham Shantaram Pawar, and Yuxuan Chen. Query-key normalization for transformers. In *Findings of the Association for Computational Linguistics: EMNLP 2020*, pages 4246–4253. Association for Computational Linguistics, 2020.
+[46] Alex Henry, Prudhvi Raj Dachapally, Shubham Shantaram Pawar, and Yuxuan Chen. Query-key normalization for transformers. In *Findings of the Association for Computational Linguistics: EMNLP 2020*, pages 4246–4253. Association for Computational Linguistics, 2020.
 
-Shengding Hu, Yuge Tu, Xu Han, Chaoqun He, Ganqu Cui, Xiang Long, Zhi Zheng, Yewei Fang, Yuxiang Huang, Weilin Zhao, Xinrong Zhang, Zheng Leng Thai, Kaihuo Zhang, Chongyi Wang, Yuan Yao, Chenyang Zhao, Jie Zhou, Jie Cai, Zhongwu Zhai, Ning Ding, Chao Jia, Guoyang Zeng, Dahai Li, Zhiyuan Liu, and Maosong Sun. Minicpm: Unveiling the potential of small language models with scalable training strategies, 2024.
+[47] Shengding Hu, Yuge Tu, Xu Han, Chaoqun He, Ganqu Cui, Xiang Long, Zhi Zheng, Yewei Fang, Yuxiang Huang, Weilin Zhao, Xinrong Zhang, Zheng Leng Thai, Kaihuo Zhang, Chongyi Wang, Yuan Yao, Chenyang Zhao, Jie Zhou, Jie Cai, Zhongwu Zhai, Ning Ding, Chao Jia, Guoyang Zeng, Dahai Li, Zhiyuan Liu, and Maosong Sun. Minicpm: Unveiling the potential of small language models with scalable training strategies, 2024.
 
-Wenqi Huang, Charley Lee, Leonard Tng, and Serena Ge. : Measuring frontier coding agents on original, long-horizon engineering tasks. , 2026.
+[48] Wenqi Huang, Charley Lee, Leonard Tng, and Serena Ge. : Measuring frontier coding agents on original, long-horizon engineering tasks. , 2026.
 
-IGN. : High-resolution elevation data for france. Institut national de l’information géographique et forestière, Licence Ouverte 2.0, n.d.
+[49] IGN. : High-resolution elevation data for france. Institut national de l’information géographique et forestière, Licence Ouverte 2.0, n.d.
 
-Christoph Dobraunig, Maria Eichlseder, Stefan Mangard, Florian Mendel, Bart Mennink, Robert Primas, and Thomas Unterluggauer. v2.0: Submission to NIST. Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, March 2019.
+[50] Christoph Dobraunig, Maria Eichlseder, Stefan Mangard, Florian Mendel, Bart Mennink, Robert Primas, and Thomas Unterluggauer. v2.0: Submission to NIST. Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, March 2019.
 
-Z. Jiang, H. Lin, Y. Zhong, et al. : Scaling large language model training to more than 10,000 GPUs. In *USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2024.
+[51] Z. Jiang, H. Lin, Y. Zhong, et al. : Scaling large language model training to more than 10,000 GPUs. In *USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2024.
 
-Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, and Jeremy Bernstein. : An optimizer for hidden layers in neural networks. Blog post, 2024.
+[52] Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, and Jeremy Bernstein. : An optimizer for hidden layers in neural networks. Blog post, 2024.
 
-Sophie Grigoletto and Steven Hollevoet. . Kasese District Local Government, 2013. A practical manual for local governments.
+[53] Sophie Grigoletto and Steven Hollevoet. . Kasese District Local Government, 2013. A practical manual for local governments.
 
-Yunlei Zhao, Zhengzhong Jin, Boru Gong, and Guangye Sui. : A modular and systematic approach to key establishment and public-key encryption based on LWE and its variants. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017.
+[54] Yunlei Zhao, Zhengzhong Jin, Boru Gong, and Guangye Sui. : A modular and systematic approach to key establishment and public-key encryption based on LWE and its variants. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017.
 
-Kimi Team, Yifan Bai, Yiping Bao, Y. Charles, et al. : Open agentic intelligence. , 2025.
+[55] Kimi Team, Yifan Bai, Yiping Bao, Y. Charles, et al. : Open agentic intelligence. , 2025.
 
-Kimi Team, Tongtong Bai, Yifan Bai, Yiping Bao, et al. : Visual agentic intelligence. , 2026.
+[56] Kimi Team, Tongtong Bai, Yifan Bai, Yiping Bao, et al. : Visual agentic intelligence. , 2026.
 
-A. Kokolis, M. Kuchnik, J. Hoffman, et al. Revisiting reliability in large-scale machine learning research clusters. In *IEEE International Symposium on High-Performance Computer Architecture (HPCA)*, 2025.
+[57] A. Kokolis, M. Kuchnik, J. Hoffman, et al. Revisiting reliability in large-scale machine learning research clusters. In *IEEE International Symposium on High-Performance Computer Architecture (HPCA)*, 2025.
 
-Rishyanth Kondra, Sanket Mhatre, Akshit Kumar, Evan Chu, Bilal Bakht Ahmad, Ayush Nangia, Rajan Agarwal, Arpan Dasgupta, Animesh Sinha, Bhuvanesh Sridharan, Krupa Dave, Brendan Graham, Guanyu Song, Anirudh Rahul, Wei Hern Lim, Abishek Thangamuthu, Ramneet Singh, Danna Liu, Navid Pour, Calvin Chen, and Justus Mattern. . Proximal Blog, 2026.
+[58] Rishyanth Kondra, Sanket Mhatre, Akshit Kumar, Evan Chu, Bilal Bakht Ahmad, Ayush Nangia, Rajan Agarwal, Arpan Dasgupta, Animesh Sinha, Bhuvanesh Sridharan, Krupa Dave, Brendan Graham, Guanyu Song, Anirudh Rahul, Wei Hern Lim, Abishek Thangamuthu, Ramneet Singh, Danna Liu, Navid Pour, Calvin Chen, and Justus Mattern. . Proximal Blog, 2026.
 
-V. Korthikanti, J. Casper, S. Lym, et al. Reducing activation recomputation in large transformer models. In *Proceedings of Machine Learning and Systems (MLSys)*, 2023.
+[59] V. Korthikanti, J. Casper, S. Lym, et al. Reducing activation recomputation in large transformer models. In *Proceedings of Machine Learning and Systems (MLSys)*, 2023.
 
-Xianhui Lu, Yamin Liu, Dingding Jia, Haiyang Xue, Jingnan He, Zhenfei Zhang, Zhe Liu, Hao Yang, Bao Li, and Kunpeng Wang. : Lattice-based cryptosystems. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 2, 2019.
+[60] Xianhui Lu, Yamin Liu, Dingding Jia, Haiyang Xue, Jingnan He, Zhenfei Zhang, Zhe Liu, Hao Yang, Bao Li, and Kunpeng Wang. : Lattice-based cryptosystems. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 2, 2019.
 
-Xunhao Lai, Weiqi Xu, Yufeng Yang, Qiaorui Chen, Yang Xu, Lunbin Zeng, Xiaolong Li, Haohai Sun, Haichao Zhu, Vito Zhang, and Pengyu Zhao. . , 2026.
+[61] Xunhao Lai, Weiqi Xu, Yufeng Yang, Qiaorui Chen, Yang Xu, Lunbin Zeng, Xiaolong Li, Haohai Sun, Haichao Zhu, Vito Zhang, and Pengyu Zhao. . , 2026.
 
-Elaine Lau, Markus Dücker, Ronak Chaudhary, Hui Wen Goh, Rosemary Wei, Vaibhav Kumar, Saed Qunbar, Guram Gogia, Yi Liu, Scott Millslagle, et al. : Evaluating AI agents in end-to-end investment banking workflows. In *Advances in Neural Information Processing Systems*, 2026.
+[62] Elaine Lau, Markus Dücker, Ronak Chaudhary, Hui Wen Goh, Rosemary Wei, Vaibhav Kumar, Saed Qunbar, Guram Gogia, Yi Liu, Scott Millslagle, et al. : Evaluating AI agents in end-to-end investment banking workflows. In *Advances in Neural Information Processing Systems*, 2026.
 
-Marco Baldi, Alessandro Barenghi, Franco Chiaraluce, Gerardo Pelosi, and Paolo Santini. : Low density code-based key encapsulation mechanism. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017. Specification revision 1.0, November 30, 2017.
+[63] Marco Baldi, Alessandro Barenghi, Franco Chiaraluce, Gerardo Pelosi, and Paolo Santini. : Low density code-based key encapsulation mechanism. Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017. Specification revision 1.0, November 30, 2017.
 
-K. Lei, L. Zheng, X. Li, et al. Safeguarding LLM training at scale: Online SDC detection and insights from 35 million GPU hours. In *USENIX Symposium on Operating Systems Design and Implementation (OSDI)*, 2026.
+[64] K. Lei, L. Zheng, X. Li, et al. Safeguarding LLM training at scale: Online SDC detection and insights from 35 million GPU hours. In *USENIX Symposium on Operating Systems Design and Implementation (OSDI)*, 2026.
 
-Kilian Lieret, Jeffrey Jian Ma, Rahul Kindi, Yuxiang Wei, Jeremy Ma, Sten Sootla, Parth Thakkar, Chao Beyond Zhou, Pengcheng Yin, Rui Hou, Ofir Press, and John Yang. : Can agents autonomously find and fix bugs? Preprint, 2026.
+[65] Kilian Lieret, Jeffrey Jian Ma, Rahul Kindi, Yuxiang Wei, Jeremy Ma, Sten Sootla, Parth Thakkar, Chao Beyond Zhou, Pengcheng Yin, Rui Hou, Ofir Press, and John Yang. : Can agents autonomously find and fix bugs? Preprint, 2026.
 
-J. Lin, Z. Jiang, Z. Song, S. Zhao, et al. Understanding stragglers in large model training using what-if analysis. In *USENIX Symposium on Operating Systems Design and Implementation (OSDI)*, 2025.
+[66] J. Lin, Z. Jiang, Z. Song, S. Zhao, et al. Understanding stragglers in large model training using what-if analysis. In *USENIX Symposium on Operating Systems Design and Implementation (OSDI)*, 2025.
 
-DeepSeek-AI. : Pushing the frontier of open large language models. , 2025.
+[67] DeepSeek-AI. : Pushing the frontier of open large language models. , 2025.
 
-Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, et al. is scalable for LLM training. , 2025.
+[68] Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, et al. is scalable for LLM training. , 2025.
 
-Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, et al. The Llama 3 herd of models. , 2024.
+[69] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, et al. The Llama 3 herd of models. , 2024.
 
-Nicolas Aragon, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit, Adrien Hauteville, Olivier Ruatta, Jean-Pierre Tillich, and Gilles Zémor. —LOw rank parity ChecK codes EncRyption. Submission to the NIST Post-Quantum Cryptography Standardization Project, Round 1, November 2017. November 30, 2017.
+[70] Nicolas Aragon, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit, Adrien Hauteville, Olivier Ruatta, Jean-Pierre Tillich, and Gilles Zémor. —LOw rank parity ChecK codes EncRyption. Submission to the NIST Post-Quantum Cryptography Standardization Project, Round 1, November 2017. November 30, 2017.
 
-Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In *International Conference on Learning Representations*, 2019.
+[71] Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In *International Conference on Learning Representations*, 2019.
 
-J. J. Ma, H. Pei, L. Lausen, and G. Karypis. Understanding silent data corruption in LLM training. In *Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)*, 2025.
+[72] J. J. Ma, H. Pei, L. Lausen, and G. Karypis. Understanding silent data corruption in LLM training. In *Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)*, 2025.
 
-Wenhan Ma, Jianyu Wei, Liang Zhao, Hailin Zhang, Bangjun Xiao, Lei Li, Qibin Yang, Bofei Gao, Yudong Wang, Rang Li, et al. : Multi-teacher on-policy distillation for capability integration in LLM post-training. , 2026.
+[73] Wenhan Ma, Jianyu Wei, Liang Zhao, Hailin Zhang, Bangjun Xiao, Lei Li, Qibin Yang, Bofei Gao, Yudong Wang, Rang Li, et al. : Multi-teacher on-policy distillation for capability integration in LLM post-training. , 2026.
 
-Zewei Tao and Yunpeng Huang. : A distributed attention towards linear scalability for ultra-long context, heterogeneous mask training, 2025. SandAI.
+[74] Zewei Tao and Yunpeng Huang. : A distributed attention towards linear scalability for ultra-long context, heterogeneous mask training, 2025. SandAI.
 
-Qiuyang Mang, Wenhao Chai, Runyuan He, Dongruixuan Li, Zihan Zheng, Yujun He, Xuanyi Zhou, Hao Wang, Siddhant Ray, Bo Peng, et al. : A benchmark for computer science R&D. , 2026.
+[75] Qiuyang Mang, Wenhao Chai, Runyuan He, Dongruixuan Li, Zihan Zheng, Yujun He, Xuanyi Zhou, Hao Wang, Siddhant Ray, Bo Peng, et al. : A benchmark for computer science R&D. , 2026.
 
-Meituan LongCat Team. technical report. , 2025.
+[76] Meituan LongCat Team. technical report. , 2025.
 
-Mike Merrill, Alexander Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich, Lin Shi, Jeong Shin, Thomas Walshe, E Kelly Buchanan, et al. : Benchmarking agents on hard, realistic tasks in command line interfaces. In *International Conference on Learning Representations*, 2026.
+[77] Mike Merrill, Alexander Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich, Lin Shi, Jeong Shin, Thomas Walshe, E Kelly Buchanan, et al. : Benchmarking agents on hard, realistic tasks in command line interfaces. In *International Conference on Learning Representations*, 2026.
 
-Paulius Micikevicius, Sharan Narang, Jonah Alben, Gregory Diamos, Erich Elsen, David Garcia, Boris Ginsburg, Michael Houston, Oleksii Kuchaiev, Ganesh Venkatesh, et al. Mixed precision training. , 2017.
+[78] Paulius Micikevicius, Sharan Narang, Jonah Alben, Gregory Diamos, Erich Elsen, David Garcia, Boris Ginsburg, Michael Houston, Oleksii Kuchaiev, Ganesh Venkatesh, et al. Mixed precision training. , 2017.
 
-Yansong Feng, Hao Jiang, Guancheng Li, Tianyi Li, and Lili Tang. A counterexample to Tokareva’s conjecture on sums of two bent functions. arXiv preprint arXiv:2610.32239, 2026.
+[79] Yansong Feng, Hao Jiang, Guancheng Li, Tianyi Li, and Lili Tang. A counterexample to Tokareva’s conjecture on sums of two bent functions. arXiv preprint arXiv:2610.32239, 2026.
 
-J. Mohan, A. Phanishayee, and V. Chidambaram. : Frequent, fine-grained DNN checkpointing. In *USENIX Conference on File and Storage Technologies (FAST)*, 2021.
+[80] J. Mohan, A. Phanishayee, and V. Chidambaram. : Frequent, fine-grained DNN checkpointing. In *USENIX Conference on File and Storage Technologies (FAST)*, 2021.
 
-Xunhao Lai, Vito Zhang, Yufeng Yang, Weiqi Xu, Xiaoyu He, Xiaolong Li, Yanxi Wu, Haichao Zhu, Qingliang Zhang, Da Chen, Zihang Ma, Yulong Ao, Songquan Zhu, Jinkai Hu, Zhaowu Pan, Zekun Li, Jiayao Li, Ziyao Ren, Simin Xiong, Jingkai Zhou, Haohai Sun, and Pengyu Zhao. . Technical report, MiniMax, 2026.
+[81] Xunhao Lai, Vito Zhang, Yufeng Yang, Weiqi Xu, Xiaoyu He, Xiaolong Li, Yanxi Wu, Haichao Zhu, Qingliang Zhang, Da Chen, Zihang Ma, Yulong Ao, Songquan Zhu, Jinkai Hu, Zhaowu Pan, Zekun Li, Jiayao Li, Ziyao Ren, Simin Xiong, Jingkai Zhou, Haohai Sun, and Pengyu Zhao. . Technical report, MiniMax, 2026.
 
-Yurii Nesterov. A method for unconstrained convex minimization problem with the rate of convergence $O(1/k^2)$. , 269(3):543, 1983.
+[82] Yurii Nesterov. A method for unconstrained convex minimization problem with the rate of convergence $O(1/k^2)$. , 269(3):543, 1983.
 
-OpenAI. Codex CLI. Software, version 0.153.4, 2026.
+[83] OpenAI. Codex CLI. Software, version 0.153.4, 2026.
 
-OpenAI. system card. System card, OpenAI, September 2026.
+[84] OpenAI. system card. System card, OpenAI, September 2026.
 
-OpenAI. Perplexity and intelligence. Research report, OpenAI, 2026.
+[85] OpenAI. Perplexity and intelligence. Research report, OpenAI, 2026.
 
-OpenCode. . Software, version 1.18.32, 2026.
+[86] OpenCode. . Software, version 1.18.32, 2026.
 
-OpenStreetMap contributors. Openstreetmap geographic data. Open Data Commons Open Database License, n.d.
+[87] OpenStreetMap contributors. Openstreetmap geographic data. Open Data Commons Open Database License, n.d.
 
-Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language models to follow instructions with human feedback. , 35:27730–27744, 2022.
+[88] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language models to follow instructions with human feedback. , 35:27730–27744, 2022.
 
-Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr, and Yizhe Zhang. Training software engineering agents and verifiers with SWE-Gym. , 2024.
+[89] Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr, and Yizhe Zhang. Training software engineering agents and verifiers with SWE-Gym. , 2024.
 
-Bowen Peng, Jeffrey Quesnelle, Honglu Fan, and Enrico Shippole. : Efficient context window extension of large language models. In *The Twelfth International Conference on Learning Representations*, 2024.
+[90] Bowen Peng, Jeffrey Quesnelle, Honglu Fan, and Enrico Shippole. : Efficient context window extension of large language models. In *The Twelfth International Conference on Learning Representations*, 2024.
 
-E. A. Posselt. . Pennsylvania Museum and School of Industrial Art, Philadelphia, 1888.
+[91] E. A. Posselt. . Pennsylvania Museum and School of Industrial Art, Philadelphia, 1888.
 
-John Yang, Kilian Lieret, Jeffrey Ma, Parth Thakkar, Dmitrii Pedchenko, Sten Sootla, Emily McMilin, Pengcheng Yin, Rui Hou, Gabriel Synnaeve, et al. Programbench: Can language models rebuild programs from scratch? , 2026.
+[92] John Yang, Kilian Lieret, Jeffrey Ma, Parth Thakkar, Dmitrii Pedchenko, Sten Sootla, Emily McMilin, Pengcheng Yin, Rui Hou, Gabriel Synnaeve, et al. Programbench: Can language models rebuild programs from scratch? , 2026.
 
-PyTorch. Flight recorder for debugging stuck jobs, 2026.
+[93] PyTorch. Flight recorder for debugging stuck jobs, 2026.
 
-Atsushi Yamada, Edward Eaton, Kassem Kalach, Philip Lafrance, and Alex Parent. . Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017.
+[94] Atsushi Yamada, Edward Eaton, Kassem Kalach, Philip Lafrance, and Alex Parent. . Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 1, 2017.
 
-P. Qi, X. Wan, G. Huang, and M. Lin. Zero bubble pipeline parallelism. In *International Conference on Learning Representations*, 2024.
+[95] P. Qi, X. Wan, G. Huang, and M. Lin. Zero bubble pipeline parallelism. In *International Conference on Learning Representations*, 2024.
 
-Heli Qi, Minghao Liu, Jiarui Liu, Jingzhe Ding, Qingcheng Zeng, Weijia Zhang, Yunze Xiao, Yuchen Wu, Bing Zhao, Jen-Tse Huang, Stephen Huang, Zhijing Jin, Eli Cheung, Mona Diab, and Weihao Xuan. : Benchmarking multilingual production-scale library development feature by feature. , 2026.
+[96] Heli Qi, Minghao Liu, Jiarui Liu, Jingzhe Ding, Qingcheng Zeng, Weijia Zhang, Yunze Xiao, Yuchen Wu, Bing Zhao, Jen-Tse Huang, Stephen Huang, Zhijing Jin, Eli Cheung, Mona Diab, and Weihao Xuan. : Benchmarking multilingual production-scale library development feature by feature. , 2026.
 
-Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, et al. On the design of Qwen3.8-Next architecture: Evaluation, efficiency, and training stability. , 2026.
+[97] Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, et al. On the design of Qwen3.8-Next architecture: Evaluation, efficiency, and training stability. , 2026.
 
-The Engineering Blog. Bogie of a railway locomotive: Design principle, wheelsets, suspension system & drive system, 2020.
+[98] The Engineering Blog. Bogie of a railway locomotive: Design principle, wheelsets, suspension system & drive system, 2020.
 
-Ben Rank, Hardik Bhatnagar, Ameya Prabhu, Shira Eisenberg, Karina Nguyen, Matthias Bethge, and Maksym Andriushchenko. : Can LLM agents automate LLM post-training? , 2026.
+[99] Ben Rank, Hardik Bhatnagar, Ameya Prabhu, Shira Eisenberg, Karina Nguyen, Matthias Bethge, and Maksym Andriushchenko. : Can LLM agents automate LLM post-training? , 2026.
 
-Tetsu Iwata, Mustafa Khairallah, Kazuhiko Minematsu, and Thomas Peyrin. v1.0. Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, March 2019.
+[100] Tetsu Iwata, Mustafa Khairallah, Kazuhiko Minematsu, and Thomas Peyrin. v1.0. Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, March 2019.
 
-researchBoost-Agent Team. preview. AI4AI ResearchBoost, 2026.
+[101] researchBoost-Agent Team. preview. AI4AI ResearchBoost, 2026.
 
-Carlos Aguilar Melchor, Nicolas Aragon, Magali Bardet, Slim Bettaieb, Loïc Bidoux, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit, Adrien Hauteville, Ayoub Otmani, Olivier Ruatta, Jean-Pierre Tillich, and Gilles Zémor. —Rank-Ouroboros, LAKE & LOCKER. Submission to the NIST Post-Quantum Cryptography Standardization Project, Round 2, April 2019. Specification dated April 8, 2019.
+[102] Carlos Aguilar Melchor, Nicolas Aragon, Magali Bardet, Slim Bettaieb, Loïc Bidoux, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit, Adrien Hauteville, Ayoub Otmani, Olivier Ruatta, Jean-Pierre Tillich, and Gilles Zémor. —Rank-Ouroboros, LAKE & LOCKER. Submission to the NIST Post-Quantum Cryptography Standardization Project, Round 2, April 2019. Specification dated April 8, 2019.
 
-Carlos Aguilar Melchor, Nicolas Aragon, Slim Bettaieb, Loïc Bidoux, Olivier Blazy, Alain Couvreur, Jean-Christophe Deneuville, Philippe Gaborit, Adrien Hauteville, and Gilles Zémor. Rank quasi-cyclic (RQC). Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 2, 2019. Second-round version, submission package of April 10, 2019.
+[103] Carlos Aguilar Melchor, Nicolas Aragon, Slim Bettaieb, Loïc Bidoux, Olivier Blazy, Alain Couvreur, Jean-Christophe Deneuville, Philippe Gaborit, Adrien Hauteville, and Gilles Zémor. Rank quasi-cyclic (RQC). Submission to the NIST Post-Quantum Cryptography Standardization Process, Round 2, 2019. Second-round version, submission package of April 10, 2019.
 
-Markku-Juhani O. Saarinen. Two-anchor holdout/hermite: Solving the TII-254 McEliece key recovery challenge. Cryptology ePrint Archive, Paper 2026/1986, 2026.
+[104] Markku-Juhani O. Saarinen. Two-anchor holdout/hermite: Solving the TII-254 McEliece key recovery challenge. Cryptology ePrint Archive, Paper 2026/1986, 2026.
 
-O. Salpekar, R. Varma, K. Yu, et al. Training LLMs with fault tolerant HSDP on 100,000 GPUs. , 2026.
+[105] O. Salpekar, R. Varma, K. Yu, et al. Training LLMs with fault tolerant HSDP on 100,000 GPUs. , 2026.
 
-Janik Huth and Antoine Joux. -in-the-head signatures from subfield bilinear collisions. In Goichiro Hanaoka and Bo-Yin Yang, editors, *Advances in Cryptology – ASIACRYPT 2025, Part IV*, volume 16248 of *Lecture Notes in Computer Science*, pages 3–34. Springer, 2026.
+[106] Janik Huth and Antoine Joux. -in-the-head signatures from subfield bilinear collisions. In Goichiro Hanaoka and Bo-Yin Yang, editors, *Advances in Cryptology – ASIACRYPT 2025, Part IV*, volume 16248 of *Lecture Notes in Computer Science*, pages 3–34. Springer, 2026.
 
-Daniel Penazzi and Miguel Montes. (and Shamashash) (version 1). Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, 2019.
+[107] Daniel Penazzi and Miguel Montes. (and Shamashash) (version 1). Submission to the NIST Lightweight Cryptography Standardization Process, Round 1, 2019.
 
-Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. : Pushing the limits of mathematical reasoning in open language models. , 2024.
+[108] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, Yang Wu, et al. : Pushing the limits of mathematical reasoning in open language models. , 2024.
 
-Noam Shazeer. Fast transformer decoding: One write-head is all you need. , 2019.
+[109] Noam Shazeer. Fast transformer decoding: One write-head is all you need. , 2019.
 
-Daniel Shepard and Robin Salimans. . , 2026.
+[110] Daniel Shepard and Robin Salimans. . , 2026.
 
-StepFun Team. is large yet affordable: Model-system co-design for cost-effective decoding. , 2025.
+[111] StepFun Team. is large yet affordable: Model-system co-design for cost-effective decoding. , 2025.
 
-Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 2023.
+[112] Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 2023.
 
-Jianlin Su. Transformer upgrade path: 19. rotary position embedding of the second kind, April 2025. Scientific Spaces (Blog post, in Chinese).
+[113] Jianlin Su. Transformer upgrade path: 19. rotary position embedding of the second kind, April 2025. Scientific Spaces (Blog post, in Chinese).
 
-Kimi Team, Angang Du, Bofei Gao, Bowei Xing, Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun Xiao, Chenzhuang Du, Chonghua Liao, et al. : Scaling reinforcement learning with LLMs. , 2025.
+[114] Kimi Team, Angang Du, Bofei Gao, Bowei Xing, Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun Xiao, Chenzhuang Du, Chonghua Liao, et al. : Scaling reinforcement learning with LLMs. , 2025.
 
-Tencent. : AI agent for everyday office work. Software, 2026.
+[115] Tencent. : AI agent for everyday office work. Software, 2026.
 
-Terminal-Bench-Science Team. : Evaluating AI agents on research workflows across scientific domains. Zenodo, 2026.
+[116] Terminal-Bench-Science Team. : Evaluating AI agents on research workflows across scientific domains. Zenodo, 2026.
 
-Technology Innovation Institute. The TII McEliece challenges. Public cryptographic challenge, 2023. Accessed December 1, 2026.
+[117] Technology Innovation Institute. The TII McEliece challenges. Public cryptographic challenge, 2023. Accessed December 1, 2026.
 
-P. Tillet, H. T. Kung, and D. Cox. Triton: An intermediate language and compiler for tiled neural network computations. In *Proceedings of the ACM SIGPLAN International Workshop on Machine Learning and Programming Languages (MAPL)*, 2019.
+[118] P. Tillet, H. T. Kung, and D. Cox. Triton: An intermediate language and compiler for tiled neural network computations. In *Proceedings of the ACM SIGPLAN International Workshop on Machine Learning and Programming Languages (MAPL)*, 2019.
 
-Natalia N. Tokareva. On decomposition of a Boolean function into sum of bent functions. , 11:745–751, 2014.
+[119] Natalia N. Tokareva. On decomposition of a Boolean function into sum of bent functions. , 11:745–751, 2014.
 
-Natalia N. Tokareva. On the set of derivatives of a Boolean bent function. , page 35, 2016. No. 9. In Russian.
+[120] Natalia N. Tokareva. On the set of derivatives of a Boolean bent function. , page 35, 2016. No. 9. In Russian.
 
-Hung Tran, Langston Nashold, Rayan Krishnan, Antoine Bigeard, and Alex Gu. : Evaluating AI models on end-to-end web application development. In *ACM Conference on AI and Agentic Systems (ACM CAIS ’26)*, 2026.
+[121] Hung Tran, Langston Nashold, Rayan Krishnan, Antoine Bigeard, and Alex Gu. : Evaluating AI models on end-to-end web application development. In *ACM Conference on AI and Agentic Systems (ACM CAIS ’26)*, 2026.
 
-Vals AI. . Vals AI, 2026.
+[122] Vals AI. . Vals AI, 2026.
 
-Vals AI. : Evaluating agents on US corporate tax research. Vals AI, 2026.
+[123] Vals AI. : Evaluating agents on US corporate tax research. Vals AI, 2026.
 
-B. Wan, M. Han, Y. Sheng, et al. : A unified checkpointing system for large foundation model development. In *USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2025.
+[124] B. Wan, M. Han, Y. Sheng, et al. : A unified checkpointing system for large foundation model development. In *USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2025.
 
-B. Wan, G. Liu, Z. Song, et al. Robust LLM training infrastructure at ByteDance. In *Proceedings of the ACM Symposium on Operating Systems Principles (SOSP)*, 2025.
+[125] B. Wan, G. Liu, Z. Song, et al. Robust LLM training infrastructure at ByteDance. In *Proceedings of the ACM Symposium on Operating Systems Principles (SOSP)*, 2025.
 
-Z. Wang, Z. Jia, S. Zheng, et al. : Fast failure recovery in distributed training with in-memory checkpoints. In *Proceedings of the ACM Symposium on Operating Systems Principles (SOSP)*, 2023.
+[126] Z. Wang, Z. Jia, S. Zheng, et al. : Fast failure recovery in distributed training with in-memory checkpoints. In *Proceedings of the ACM Symposium on Operating Systems Principles (SOSP)*, 2023.
 
-Lean Wang, Huazuo Gao, Chenggang Zhao, Xu Sun, and Damai Dai. Auxiliary-loss-free load balancing strategy for Mixture-of-Experts. , 2024.
+[127] Lean Wang, Huazuo Gao, Chenggang Zhao, Xu Sun, and Damai Dai. Auxiliary-loss-free load balancing strategy for Mixture-of-Experts. , 2024.
 
-Jiaqi Wang, Wenhao Zhang, Weijie Shi, Yaliang Li, and James Cheng. : Exploring temporal curriculum in on-policy distillation for multi-turn autonomous agents. , 2026.
+[128] Jiaqi Wang, Wenhao Zhang, Weijie Shi, Yaliang Li, and James Cheng. : Exploring temporal curriculum in on-policy distillation for multi-turn autonomous agents. , 2026.
 
-Bob Hattersley. : Algorithm specification and analysis. Submission to the NIST SHA-3 Competition, October 2008. Version 1.0, October 15, 2008.
+[129] Bob Hattersley. : Algorithm specification and analysis. Submission to the NIST SHA-3 Competition, October 2008. Version 1.0, October 15, 2008.
 
-X. Wei, C. Jin, T. Dai, et al. : Unleash MoE training and inference on rack-scale nodes with near-optimal load balancing. , 2026.
+[130] X. Wei, C. Jin, T. Dai, et al. : Unleash MoE training and inference on rack-scale nodes with near-optimal load balancing. , 2026.
 
-Stephen A. Weis. Improving GIJS key recovery for classic McEliece. Cryptology ePrint Archive, Paper 2026/1984, 2026.
+[131] Stephen A. Weis. Improving GIJS key recovery for classic McEliece. Cryptology ePrint Archive, Paper 2026/1984, 2026.
 
-T. Wu, W. Wang, Y. Yu, et al. : Hunting fail-slows in hybrid-parallel training at scale. In *USENIX Annual Technical Conference (USENIX ATC)*, 2025.
+[132] T. Wu, W. Wang, Y. Yu, et al. : Hunting fail-slows in hybrid-parallel training at scale. In *USENIX Annual Technical Conference (USENIX ATC)*, 2025.
 
-LLM-Core Xiaomi. technical report. , 2026.
+[133] LLM-Core Xiaomi. technical report. , 2026.
 
-Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh J Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, et al. : Benchmarking multimodal agents for open-ended tasks in real computer environments. , 37:52040–52094, 2024.
+[134] Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh J Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, et al. : Benchmarking multimodal agents for open-ended tasks in real computer environments. , 37:52040–52094, 2024.
 
-Y. Xiong, Y. Jiang, Z. Yang, et al. : Improving cloud AI infrastructure reliability with proactive validation. In *USENIX Annual Technical Conference (USENIX ATC)*, 2024.
+[135] Y. Xiong, Y. Jiang, Z. Yang, et al. : Improving cloud AI infrastructure reliability with proactive validation. In *USENIX Annual Technical Conference (USENIX ATC)*, 2024.
 
-John Yang, Carlos Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press. : Agent-computer interfaces enable automated software engineering. , 37:50528–50652, 2024.
+[136] John Yang, Carlos Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press. : Agent-computer interfaces enable automated software engineering. , 37:50528–50652, 2024.
 
-An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. technical report. , 2025.
+[137] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. technical report. , 2025.
 
-Z. Yao, P. Hu, C. Miao, et al. Holmes: Localizing irregularities in LLM training with mega-scale GPU clusters. In *USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2025.
+[138] Z. Yao, P. Hu, C. Miao, et al. Holmes: Localizing irregularities in LLM training with mega-scale GPU clusters. In *USENIX Symposium on Networked Systems Design and Implementation (NSDI)*, 2025.
 
-Jiahui Yu, Zirui Wang, Vijay Vasudevan, Legg Yeung, Mojtaba Seyedhosseini, and Yonghui Wu. : Contrastive captioners are image-text foundation models. , 2022.
+[139] Jiahui Yu, Zirui Wang, Vijay Vasudevan, Legg Yeung, Mojtaba Seyedhosseini, and Yonghui Wu. : Contrastive captioners are image-text foundation models. , 2022.
 
-Mengqi Yuan, Zilong Zhou, Xinzhuang Xiong, Weiming Wu, Jiayang Sun, Jiamin Song, Kaiqian Cui, Bowen Wang, Haoyuan Wu, Yitong Li, et al. : Benchmarking computer use agents on long-horizon real-world tasks. , 2026.
+[140] Mengqi Yuan, Zilong Zhou, Xinzhuang Xiong, Weiming Wu, Jiayang Sun, Jiamin Song, Kaiqian Cui, Bowen Wang, Haoyuan Wu, Yitong Li, et al. : Benchmarking computer use agents on long-horizon real-world tasks. , 2026.
 
-Ted Zadouri, Markus Hoehnerbach, Jay Shah, Timmy Liu, Vijay Thakkar, and Tri Dao. : Algorithm and kernel pipelining co-design for asymmetric hardware scaling. , 2026.
+[141] Ted Zadouri, Markus Hoehnerbach, Jay Shah, Timmy Liu, Vijay Thakkar, and Tri Dao. : Algorithm and kernel pipelining co-design for asymmetric hardware scaling. , 2026.
 
-Mario Zechner. coding agent. Software, version 0.80.7, 2026.
+[142] Mario Zechner. coding agent. Software, version 0.80.7, 2026.
 
-Andy K Zhang, Neil Perry, Riya Dulepet, Joey Ji, Celeste Menders, Justin Lin, Eliot Jones, Gashon Hussein, Samantha Liu, Donovan Jasper, et al. : A framework for evaluating cybersecurity capabilities and risks of language models. In *International Conference on Learning Representations*, 2025.
+[143] Andy K Zhang, Neil Perry, Riya Dulepet, Joey Ji, Celeste Menders, Justin Lin, Eliot Jones, Gashon Hussein, Samantha Liu, Donovan Jasper, et al. : A framework for evaluating cybersecurity capabilities and risks of language models. In *International Conference on Learning Representations*, 2025.
 
-Peiyuan Zhang, Matthew Noto, Wenxuan Tan, Chengquan Jiang, Will Lin, Wei Zhou, and Hao Zhang. : 4-bit attention with quantization-aware training. In *Proceedings of the 43rd International Conference on Machine Learning*, 2026.
+[144] Peiyuan Zhang, Matthew Noto, Wenxuan Tan, Chengquan Jiang, Will Lin, Wei Zhou, and Hao Zhang. : 4-bit attention with quantization-aware training. In *Proceedings of the 43rd International Conference on Machine Learning*, 2026.
 
-Yuhao Zhang, O. Ozan Koyluoglu, Thejas Venkatesh, Richard Diehl Martinez, Vishank Bhatia, Arash Alidoust, and Ashwin Paranjape. : A challenging benchmark for measuring frontier intelligence of finance agents. , 2026.
+[145] Yuhao Zhang, O. Ozan Koyluoglu, Thejas Venkatesh, Richard Diehl Martinez, Vishank Bhatia, Arash Alidoust, and Ashwin Paranjape. : A challenging benchmark for measuring frontier intelligence of finance agents. , 2026.
 
-Zhishuai Zhang, Oscar Toomey, and Taekwang Jang. : Tracking AI progress in analog circuit reasoning. , 2026.
+[146] Zhishuai Zhang, Oscar Toomey, and Taekwang Jang. : Tracking AI progress in analog circuit reasoning. , 2026.
 
-C. Zhao, S. Zhou, L. Zhang, et al. : An efficient expert-parallel communication library, 2025.
+[147] C. Zhao, S. Zhou, L. Zhang, et al. : An efficient expert-parallel communication library, 2025.
 
-J. Zhou, L. Zeng, C. Chen, et al. : Production-scale tracing and performance diagnosis for over 10,000-GPU clusters. , 2026.
+[148] J. Zhou, L. Zeng, C. Chen, et al. : Production-scale tracing and performance diagnosis for over 10,000-GPU clusters. , 2026.
 
-R. Zhu, Z. Jiang, C. Jin, P. Wu, C. A. Stuardo, D. Wang, X. Zhang, H. Zhou, H. Wei, Y. Cheng, et al. : Serving mixture-of-experts at scale with disaggregated expert parallelism. , 2025.
+[149] R. Zhu, Z. Jiang, C. Jin, P. Wu, C. A. Stuardo, D. Wang, X. Zhang, H. Zhou, H. Wei, Y. Cheng, et al. : Serving mixture-of-experts at scale with disaggregated expert parallelism. , 2025.
 
 # Appendix
 

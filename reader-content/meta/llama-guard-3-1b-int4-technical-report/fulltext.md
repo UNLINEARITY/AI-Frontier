@@ -154,53 +154,51 @@ There are some limitations associated with Llama Guard 3-1B-INT4. First, Llama G
 
 In conclusion, the pruned and quantized Llama Guard 3-1B-INT4 model is a significant improvement over its predecessors in terms of both safety and efficiency. Additionally, the model’s small size and low latency make it well-suited for deployment on mobile devices.
 
-22
+## References
 
-urlstyle
+[1] Llama 3.2: Revolutionizing edge ai and vision with open, customizable models, 2024. <https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/>.
 
-Llama 3.2: Revolutionizing edge ai and vision with open, customizable models, 2024. <https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/>.
+[2] Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson Elhage, Zac Hatfield-Dodds, Danny Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt, Neel Nanda, Catherine Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish, Chris Olah, Ben Mann, and Jared Kaplan. Training a helpful and harmless assistant with reinforcement learning from human feedback, 2022. <https://arxiv.org/abs/2204.05862>.
 
-Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson Elhage, Zac Hatfield-Dodds, Danny Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt, Neel Nanda, Catherine Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish, Chris Olah, Ben Mann, and Jared Kaplan. Training a helpful and harmless assistant with reinforcement learning from human feedback, 2022. <https://arxiv.org/abs/2204.05862>.
+[3] Yoshua Bengio, Nicholas Léonard, and Aaron Courville. Estimating or propagating gradients through stochastic neurons for conditional computation. *arXiv preprint arXiv:1308.3432*, 2013.
 
-Yoshua Bengio, Nicholas Léonard, and Aaron Courville. Estimating or propagating gradients through stochastic neurons for conditional computation. *arXiv preprint arXiv:1308.3432*, 2013.
+[4] Nelson Elhage, Roberb Lasenby, and Christopher Olah. Privileged bases in the transformer residual stream, 2023. <https://transformer-circuits.pub/2023/privileged-basis/index.html>.
 
-Nelson Elhage, Roberb Lasenby, and Christopher Olah. Privileged bases in the transformer residual stream, 2023. <https://transformer-circuits.pub/2023/privileged-basis/index.html>.
+[5] Executorch Team. Executorch llama android demo app. <https://github.com/pytorch/executorch/tree/main/examples/demo-apps/android/LlamaDemo>, 2024.
 
-Executorch Team. Executorch llama android demo app. <https://github.com/pytorch/executorch/tree/main/examples/demo-apps/android/LlamaDemo>, 2024.
+[6] Executorch Team. Executorch llama ios demo app. <https://github.com/pytorch/executorch/tree/main/examples/demo-apps/apple_ios/LLaMA>, 2024.
 
-Executorch Team. Executorch llama ios demo app. <https://github.com/pytorch/executorch/tree/main/examples/demo-apps/apple_ios/LLaMA>, 2024.
+[7] Geoffrey Hinton. Distilling the knowledge in a neural network. *arXiv preprint arXiv:1503.02531*, 2015.
 
-Geoffrey Hinton. Distilling the knowledge in a neural network. *arXiv preprint arXiv:1503.02531*, 2015.
+[8] Hakan Inan, Kartikeya Upasani, Jianfeng Chi, Rashi Rungta, Krithika Iyer, Yuning Mao, Michael Tontchev, Qing Hu, Brian Fuller, Davide Testuggine, and Madian Khabsa. Llama guard: Llm-based input-output safeguard for human-ai conversations, 2023. <https://arxiv.org/abs/2312.06674>.
 
-Hakan Inan, Kartikeya Upasani, Jianfeng Chi, Rashi Rungta, Krithika Iyer, Yuning Mao, Michael Tontchev, Qing Hu, Brian Fuller, Davide Testuggine, and Madian Khabsa. Llama guard: Llm-based input-output safeguard for human-ai conversations, 2023. <https://arxiv.org/abs/2312.06674>.
+[9] Raghuraman Krishnamoorthi. Quantizing deep convolutional networks for efficient inference: A whitepaper. *arXiv preprint arXiv:1806.08342*, 2018.
 
-Raghuraman Krishnamoorthi. Quantizing deep convolutional networks for efficient inference: A whitepaper. *arXiv preprint arXiv:1806.08342*, 2018.
+[10] Zechun Liu, Barlas Oguz, Changsheng Zhao, Ernie Chang, Pierre Stock, Yashar Mehdad, Yangyang Shi, Raghuraman Krishnamoorthi, and Vikas Chandra. Llm-qat: Data-free quantization aware training for large language models. *arXiv preprint arXiv:2305.17888*, 2023.
 
-Zechun Liu, Barlas Oguz, Changsheng Zhao, Ernie Chang, Pierre Stock, Yashar Mehdad, Yangyang Shi, Raghuraman Krishnamoorthi, and Vikas Chandra. Llm-qat: Data-free quantization aware training for large language models. *arXiv preprint arXiv:2305.17888*, 2023.
+[11] Llama Team. The llama 3 herd of models, 2024. <https://arxiv.org/abs/2407.21783>.
 
-Llama Team. The llama 3 herd of models, 2024. <https://arxiv.org/abs/2407.21783>.
+[12] Llama Team. Meta llama guard 2. <https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md>, 2024.
 
-Llama Team. Meta llama guard 2. <https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard2/MODEL_CARD.md>, 2024.
+[13] AI @ Meta Llama Team. The llama 3 family of models. <https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard3/1B/MODEL_CARD.md>, 2024.
 
-AI @ Meta Llama Team. The llama 3 family of models. <https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard3/1B/MODEL_CARD.md>, 2024.
+[14] Xin Men, Mingyu Xu, Qingyu Zhang, Bingning Wang, Hongyu Lin, Yaojie Lu, Xianpei Han, and Weipeng Chen. Shortgpt: Layers in large language models are more redundant than you expect, 2024. <https://arxiv.org/abs/2403.03853>.
 
-Xin Men, Mingyu Xu, Qingyu Zhang, Bingning Wang, Hongyu Lin, Yaojie Lu, Xianpei Han, and Weipeng Chen. Shortgpt: Layers in large language models are more redundant than you expect, 2024. <https://arxiv.org/abs/2403.03853>.
+[15] MLCommons. Announcing mlcommons ai safety v0.5 proof of concept. <https://mlcommons.org/2024/04/mlc-aisafety-v0-5-poc/>, 2024.
 
-MLCommons. Announcing mlcommons ai safety v0.5 proof of concept. <https://mlcommons.org/2024/04/mlc-aisafety-v0-5-poc/>, 2024.
+[16] Saurav Muralidharan, Sharath Turuvekere Sreenivas, Raviraj Joshi, Marcin Chochowski, Mostofa Patwary, Mohammad Shoeybi, Bryan Catanzaro, Jan Kautz, and Pavlo Molchanov. Compact language models via pruning and knowledge distillation, 2024. <https://arxiv.org/abs/2407.14679>.
 
-Saurav Muralidharan, Sharath Turuvekere Sreenivas, Raviraj Joshi, Marcin Chochowski, Mostofa Patwary, Mohammad Shoeybi, Bryan Catanzaro, Jan Kautz, and Pavlo Molchanov. Compact language models via pruning and knowledge distillation, 2024. <https://arxiv.org/abs/2407.14679>.
+[17] Markus Nagel, Marios Fournarakis, Rana Ali Amjad, Yelysei Bondarenko, Mart Van Baalen, and Tijmen Blankevoort. A white paper on neural network quantization. *arXiv preprint arXiv:2106.08295*, 2021.
 
-Markus Nagel, Marios Fournarakis, Rana Ali Amjad, Yelysei Bondarenko, Mart Van Baalen, and Tijmen Blankevoort. A white paper on neural network quantization. *arXiv preprint arXiv:2106.08295*, 2021.
+[18] Pytorch Team. Executorch runtime overview. <https://pytorch.org/executorch/stable/runtime-overview.html>, 2024.
 
-Pytorch Team. Executorch runtime overview. <https://pytorch.org/executorch/stable/runtime-overview.html>, 2024.
+[19] Pytorch Team. Executorch xnnpack delegate. <https://pytorch.org/executorch/stable/native-delegates-executorch-xnnpack-delegate.html>, 2024.
 
-Pytorch Team. Executorch xnnpack delegate. <https://pytorch.org/executorch/stable/native-delegates-executorch-xnnpack-delegate.html>, 2024.
+[20] Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. Gemma: Open models based on gemini research and technology. *arXiv preprint arXiv:2403.08295*, 2024.
 
-Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. Gemma: Open models based on gemini research and technology. *arXiv preprint arXiv:2403.08295*, 2024.
+[21] torchao maintainers and contributors. torchao: Pytorch native quantization and sparsity for training and inference, October 2024. <a href="https//github.com/pytorch/torchao" class="uri">https//github.com/pytorch/torchao</a>.
 
-torchao maintainers and contributors. torchao: Pytorch native quantization and sparsity for training and inference, October 2024. <a href="https//github.com/pytorch/torchao" class="uri">https//github.com/pytorch/torchao</a>.
-
-torchtune maintainers and contributors. torchtune: Pytorch’s finetuning library, April 2024. <a href="https//github.com/pytorch/torchtune" class="uri">https//github.com/pytorch/torchtune</a>.
+[22] torchtune maintainers and contributors. torchtune: Pytorch’s finetuning library, April 2024. <a href="https//github.com/pytorch/torchtune" class="uri">https//github.com/pytorch/torchtune</a>.
 
 # 7 Acknowledgements
 

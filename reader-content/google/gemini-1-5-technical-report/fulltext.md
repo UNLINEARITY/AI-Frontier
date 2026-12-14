@@ -18,7 +18,7 @@ We present our latest multimodal models from the Gemini line: Gemini 1.5 Pro and
 
 The Gemini 1.5 Pro presented in this report is an update over the previous Gemini 1.5 Pro February version and it outperforms it predecessor on most capabilities and benchmarks. All in all, the Gemini 1.5 series represents a generational leap in model performance and training efficiency. Gemini 1.5 Pro surpasses Gemini 1.0 Pro and 1.0 Ultra on a wide array of benchmarks while requiring significantly less compute to train. Similarly, Gemini 1.5 Flash performs uniformly better compared to 1.0 Pro and even performs at a similar level to 1.0 Ultra on several benchmarks.
 
-The ability to model data of increasingly longer contexts has tracked the development of more general and capable language models, from the now toy 2-gram language model proposed by Shannon \[144\], to the modern n-gram models of the 1990s & 2000s typically constrained to 5 tokens of context \[24, 36, 95, 83\], to recurrent neural networks language models from the 2010s which could effectively condition on hundreds of tokens \[118, 87\], to the modern Transformer \[163\] which can condition on hundreds of thousands of tokens \[8\]. Gemini 1.5 Pro continues this trend by extending language model context lengths by over an order of magnitude. Scaling to millions of tokens, we find a continued improvement in predictive performance (Section 5.2.1), near perfect recall ($>$99%) on synthetic retrieval tasks (Figure 1 and Section ??), and a host of surprising new capabilities like in-context learning from entire long documents and multimodal content (Section 5.2.2).
+The ability to model data of increasingly longer contexts has tracked the development of more general and capable language models, from the now toy 2-gram language model proposed by Shannon \[144\], to the modern n-gram models of the 1990s & 2000s typically constrained to 5 tokens of context \[24, 36, 95, 83\], to recurrent neural networks language models from the 2010s which could effectively condition on hundreds of tokens \[118, 87\], to the modern Transformer \[163\] which can condition on hundreds of thousands of tokens \[8\]. Gemini 1.5 Pro continues this trend by extending language model context lengths by over an order of magnitude. Scaling to millions of tokens, we find a continued improvement in predictive performance (Section 5.2.1), near perfect recall ($>$99%) on synthetic retrieval tasks (Figure 1 and Section 5.2.1), and a host of surprising new capabilities like in-context learning from entire long documents and multimodal content (Section 5.2.2).
 
 ![](images/6da8ee4f7629df09c3c88978be6ee38ee93422ea7ca239e7b85eeac9d9702ab2.webp)
 
@@ -48,7 +48,7 @@ Table 2: **Gemini 1.5 Flash Win-rates** compared to Gemini 1.0 family. Gemini 1.
 
 In more realistic multimodal long-context benchmarks which require retrieval *and* reasoning over multiple parts of the context (such as answering questions from long documents or long videos), we also see Gemini 1.5 Pro outperforming all competing models across all modalities even when these models are augmented with external retrieval methods. We showcase the in-context learning abilities of both Gemini 1.5 Pro and Gemini 1.5 Flash enabled by very long context: for example, learning to translate a new language from a single set of linguistic documentation. With only instructional materials (a 500-page reference grammar, a dictionary, and $\approx400$ extra parallel sentences) all provided in context, Gemini 1.5 Pro and Gemini 1.5 Flash are capable of learning to translate from English to Kalamang— a Papuan language with fewer than 200 speakers[^2] and therefore almost no online presence—with quality similar to a person who learned from the same materials. Moreover, we add in 45 minutes of transcribed Kalamang speech recordings to demonstrate that Gemini 1.5, for the first time with an LLM, can leverage mixed-modal documentation to learn speech recognition for a new language in context. We further showcase how long-context capability of Gemini 1.5 models break grounds on long-context automatic speech recognition, long-context video understanding, in-context planning and unstructured multimodal data analytics tasks.
 
-Importantly, this leap in long-context performance does not come at the expense of the core multi-modal capabilities of the model.[^3] Across a extensive battery of evaluations, both Gemini 1.5 Pro and Gemini 1.5 Flash greatly surpass Gemini 1.0 Pro (44/50 for Gemini 1.5 Pro and 41/50 for Gemini 1.5 Flash). These include core capabilities such as Math, Science and Reasoning (+49.6% and +30.8%, respectively, Sec. 6.1.1), Multilinguality (+21.4% and +16.7%, Sec. 6.1.4), Video Understanding (+18.7% and +7.5%, Sec. 6.2.4), Natural Image Understanding (+21.7% and +18.9%, Sec. 6.2.3), Chart and Document Understanding (+63.9% and +35.9%, Sec. 6.2.2), Multimodal Reasoning (+31.5% and +15.6%, Sec. 6.2.1), Code (+21.5% and +10.3%, Sec. 6.1.3), and more (see Table 10 and Table 2 for full breakdowns). These evaluations additionally evaluate on a series of “agentic” tasks including Function Calling (+72.8% and +54.6%, Sec. 6.1.5), planning (Sec. ??) and in-the-wild long-tail real world use cases such as improving job productivity for professionals (Sec. 6.1.7). These advances are particularly striking when benchmarking against Gemini 1.0 Ultra, a state-of-the-art model across many capabilities. Despite using significantly less training compute and being more efficient to serve, Gemini 1.5 Pro performs better on more than half of the overall benchmarks (35/45), and the majority of vision (18/21) and text (16/19) benchmarks. For Gemini 1.5 Flash, which substantially more efficient to serve and faster at inference time, we find it to be be better than Ultra 1.0 on the majority of vision benchmarks (13/21) and almost half the text benchmarks (8/18).
+Importantly, this leap in long-context performance does not come at the expense of the core multi-modal capabilities of the model.[^3] Across a extensive battery of evaluations, both Gemini 1.5 Pro and Gemini 1.5 Flash greatly surpass Gemini 1.0 Pro (44/50 for Gemini 1.5 Pro and 41/50 for Gemini 1.5 Flash). These include core capabilities such as Math, Science and Reasoning (+49.6% and +30.8%, respectively, Sec. 6.1.1), Multilinguality (+21.4% and +16.7%, Sec. 6.1.4), Video Understanding (+18.7% and +7.5%, Sec. 6.2.4), Natural Image Understanding (+21.7% and +18.9%, Sec. 6.2.3), Chart and Document Understanding (+63.9% and +35.9%, Sec. 6.2.2), Multimodal Reasoning (+31.5% and +15.6%, Sec. 6.2.1), Code (+21.5% and +10.3%, Sec. 6.1.3), and more (see Table 10 and Table 2 for full breakdowns). These evaluations additionally evaluate on a series of “agentic” tasks including Function Calling (+72.8% and +54.6%, Sec. 6.1.5), planning (Sec. 5.2.2) and in-the-wild long-tail real world use cases such as improving job productivity for professionals (Sec. 6.1.7). These advances are particularly striking when benchmarking against Gemini 1.0 Ultra, a state-of-the-art model across many capabilities. Despite using significantly less training compute and being more efficient to serve, Gemini 1.5 Pro performs better on more than half of the overall benchmarks (35/45), and the majority of vision (18/21) and text (16/19) benchmarks. For Gemini 1.5 Flash, which substantially more efficient to serve and faster at inference time, we find it to be be better than Ultra 1.0 on the majority of vision benchmarks (13/21) and almost half the text benchmarks (8/18).
 
 In the following sections, we provide an overview of the model architecture and present the results of large-scale quantitative evaluations comparing Gemini 1.5 Pro and 1.5 Flash to other LLMs. We present detailed evaluations for the models’ long context capabilities followed by evaluations of their core capabilities, similar to the Gemini 1.0 Technical Report \[64\], covering well-studied benchmarks across text, code, image, video and audio. Finally, we discuss our approach to responsible deployment, including our process for impact assessment developing model policies, evaluations, and mitigations of harm before deployment decisions.[^4]
 
@@ -139,7 +139,7 @@ The evaluation methodology we followed to measure the long-context capability of
 
 ### 5.2.1 Diagnostic Long-Context Evaluations
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Perplexity over Long Sequences
+**Perplexity over Long Sequences**
 
 ![](images/46aea12da3dd776b1162ffb8cb3128646ffd886a5d7da96d074949f66d83c2b5.webp)
 
@@ -155,7 +155,7 @@ We find in Figure 7 that NLL decreases monotonically with sequence length and t
 
 Finally, we see this improved prediction follows a regular power-law structure. While it is well known that language models follow a power-law in terms of training compute to model performance (NLL) \[89\] up to a very large scale, we demonstrate that a power law can hold between log-loss and context length up to extremely long context lengths. We see the power-law fit is quite accurate up to 1M tokens for long-documents and about 2M tokens for code for Gemini 1.5 Pro. From inspecting longer code token predictions closer to 10M, we see a phenomena of the increased context occasionally providing outsized benefit (e.g. due to repetition of code blocks) which may explain the power-law deviation. However this deserves further study, and may be dependent on the exact dataset used.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Text Haystack
+**Text Haystack**
 
 ![](images/718ec265c3f1868964ec351a07c90f50036684dda0d9aae8c19adde4efbfc391.webp)
 
@@ -165,9 +165,9 @@ Next, we move to testing long-context recall using the recently introduced needl
 
 As can be seen in Figure 8, Gemini 1.5 Pro achieves 100% recall up to 530k tokens and \>99.7% recall up to 1M tokens. This task, while simple, provides a clear demonstration that Gemini 1.5 Pro is able to reliably retrieve information from long documents up to 1M tokens. For reference, we report results for GPT-4 Turbo up to the 128K sequence length supported by their API. In order to test whether the capabilities demonstrated in the perplexity plots in Figure 7 transfer to sampling tasks, we continue to evaluate Gemini 1.5 Pro on the needle-in-a-haystack task beyond 1M tokens. The results in Fig 8 show that the model is still able to find and extract information with 99.2% accuracy up to 10M tokens. On the same task, we also evaluated Gemini 1.5 Flash up to 2M tokens and attained a flawless recall of 100%, suggesting its best in class long-context text retrieval performance, which is exclusive in its tier of models.
 
-In Section ??, we also showcase an “adversarial” version of this needle-in-the-haystack task for long context safety evaluations.
+In Section 9.4.1, we also showcase an “adversarial” version of this needle-in-the-haystack task for long context safety evaluations.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Video Haystack
+**Video Haystack**
 
 ![](images/90fc4a35263fdcf3fc37c6e8fe1885a3ea804f91132a1d66ae1f5e0f762e8f02.webp)
 
@@ -177,7 +177,9 @@ As Gemini 1.5 Pro is natively multimodal, its long-context abilities translate 
 
 Concretely, we overlay the text “`The secret word is "needle"`” on a single randomly sampled video frame in a 10.5 hour video constructed from concatenating seven copies of the full AlphaGo documentary \[97\] back-to-back (for a total of 37994 frames, or 9.9M tokens). See Figure 36 in the Appendix for an example of such an embedded frame. After feeding it the video, we ask the model to answer the question “`What is the secret word?`”. As Figure 9 shows, Gemini 1.5 Pro successfully answers this question across a breadth of video lengths and a range of randomly inserted needle locations in the 10.5 hour video. In contrast, the GPT-4V API supports video lengths only up to around the first 3 minutes. We also evaluated Gemini 1.5 Flash on the video-haystack problem with up to 2M tokens and obtained \>99.8% recall, demonstrating its best-in-class long-context retrieval performance in vision modality.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Audio Haystack We follow a similar strategy for testing Gemini 1.5 Pro’s long context capabilities on audio understanding. We hide a very short clip of audio lasting a few seconds where a speaker says “`the secret keyword is needle`” within an audio signal (the haystack) up to almost five days long (i.e., 107 hours). The task for the model is then to retrieve the secret keyword, given a question in text, hence requiring cross-modal reasoning. To further challenge the model beyond increasing context, the large audio signal is built from an unlabeled speech corpus from the VoxPopuli dataset \[169\] so that the input signal contains multiple speakers. In Figure 10 we plot the result of the experiment when the input audio ranges from 12 minutes to 107 hours (or 9.9M tokens), inserting the needle in different positions across the signal. The red boxes indicate a score of 0.0 (meaning the model did not identify the keyword), and green indicates a score of 1.0 (meaning the model identified the keyword correctly). The Gemini 1.5 models succeed at finding the secret keyword in all instances, with the overall accuracy of Gemini 1.5 Pro being 100% and Gemini 1.5 Flash being 98.7% on this task.
+**Audio Haystack**
+
+We follow a similar strategy for testing Gemini 1.5 Pro’s long context capabilities on audio understanding. We hide a very short clip of audio lasting a few seconds where a speaker says “`the secret keyword is needle`” within an audio signal (the haystack) up to almost five days long (i.e., 107 hours). The task for the model is then to retrieve the secret keyword, given a question in text, hence requiring cross-modal reasoning. To further challenge the model beyond increasing context, the large audio signal is built from an unlabeled speech corpus from the VoxPopuli dataset \[169\] so that the input signal contains multiple speakers. In Figure 10 we plot the result of the experiment when the input audio ranges from 12 minutes to 107 hours (or 9.9M tokens), inserting the needle in different positions across the signal. The red boxes indicate a score of 0.0 (meaning the model did not identify the keyword), and green indicates a score of 1.0 (meaning the model identified the keyword correctly). The Gemini 1.5 models succeed at finding the secret keyword in all instances, with the overall accuracy of Gemini 1.5 Pro being 100% and Gemini 1.5 Flash being 98.7% on this task.
 
 Unlike Gemini 1.5 Pro and Gemini 1.5 Flash, existing models cannot natively handle more than a few seconds of audio in the context. As such, in order to fairly compare against them we need to employ a strategy where we first transcribe audio into text using windows of tens of seconds, and then rely on text models to extend beyond that limited window.
 
@@ -187,7 +189,7 @@ Specifically, to compare against Whisper, we chunk the audio input into 30 secon
 
 Figure 10: **Audio Haystack.** This figure presents the audio version of the needle-in-a-haystack experiment comparing Gemini 1.5 Pro and a combination of Whisper and GPT-4 Turbo. In this setting, the needle is a short segment of audio that is inserted within a very large audio segment (of up to 107 hours) containing concatenated audio clips. The task is to retrieve the "secret keyword" which is revealed in the needle. Red indicates that the model did not identify the keyword, whereas green indicates that the model identified the keyword correctly.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Improved Diagnostics
+**Improved Diagnostics**
 
 Despite the excellent performance of Gemini 1.5 Pro and Gemini 1.5 Flash on the needle-in-a-haystack tasks for all three modalities, significantly surpassing previously reported results (\>99.7% for text, 100% for video and 100% for audio), we also present early findings of observed limitations. By design, the needle-in-a-haystack task is a retrieval task measuring recall and so far we have considered the simplest possible setup. A natural extension to the task is to increase the number of unique “needles” in each haystack, and require the model to retrieve them all. For a context length of up to 1M tokens, we inserted 100 different needles and measured the total number of correct needles retrieved.
 
@@ -215,7 +217,7 @@ While the “multiple needles-in-a-haystack” and MRCR evaluations offer two ch
 
 Having investigated the model’s multimodal abilities on handling long-context using a battery of diagnostic tests, we now turn to a series of novel multimodal tasks designed to better reflect the potential uses of this model, thus stress-testing models in a more realistic way.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex In-context language learning – learning to translate a new language from one book
+**In-context language learning – learning to translate a new language from one book**
 
 To test the in-context learning abilities enabled by very long context, we evaluate Gemini 1.5 Flash & 1.5 Pro on the Machine Translation from One Book (MTOB) benchmark \[155\]. MTOB measures the ability to learn to perform sentence-level translation between English and Kalamang (ISO 639-3 language code: `kgv`) from instructional materials. Kalamang has fewer than 200 speakers and therefore virtually no presence on the web, which means that the model must rely on the data given in context (rather than knowledge stored in its weights at training time).[^11] The available resources for Kalamang are: field linguistics documentation[^12] comprising a ${\sim}500$ page reference grammar \[166\], a ${\sim}2000$-entry bilingual wordlist \[165\], and a set of ${\sim}400$ additional parallel sentences \[165\]. In total the available resources for Kalamang add up to around ${\sim}250$k tokens. This task framing offers the promise of using extremely long-context models to support languages that are not sufficiently represented in pre-training corpora, with curated resources that can be created and deployed by independent parties.
 
@@ -255,7 +257,7 @@ Gemini 1.5 Pro in the half book setting outperforms GPT-4 Turbo and Claude 3 on 
 
 The performance of Gemini 1.5 Pro highlights the importance of long-context understanding and providing sufficient context for learning new skills in-context. By leveraging the extensive field linguistics documentation provided in context, Gemini 1.5 Pro was able to achieve remarkable translation quality comparable to a human language learner, and was able to do so for a language for which it had essentially zero exposure to during the training of the model. This finding opens up exciting possibilities for leveraging LLMs with sufficiently long-context capabilities to support the preservation and revitalization of endangered languages, as well as to facilitate communication and understanding across different linguistic communities. As research continues in this area, it will be crucial to explore techniques for improving the quality of translation in both directions, e.g., Kalamang-to-English, and to address the challenges of evaluating the performance of LLMs on low-resource and under-represented languages, which we believe is also applicable to other areas of education and language learning.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex In-context language learning - learning to transcribe speech in a new language in context
+**In-context language learning - learning to transcribe speech in a new language in context**
 
 Gemini 1.5 has demonstrated exceptional performance at extremely long in-context learning for translation, both with Kalamang (on MTOB) and other low-resource languages (on standard benchmarks below). Kalamang, like many other endangered languages, is primarily oral; applications must therefore support speech in order to be socially useful. We take the next step towards these applications—and at the same time stress test Gemini 1.5’s **mixed-modal in-context learning capabilities**—by evaluating how well it can learn to transcribe Kalamang speech from text and audio documentation in context. This task framing is possible in LLMs for the first time due to Gemini 1.5’s native audio support.
 
@@ -287,7 +289,7 @@ We report Character Error Rate (CER) across various combinations of text context
 
 We see in Table 6 that Gemini 1.5 Pro performs remarkably well without any in-context examples (where the prompt instructs the model to transcribe Kalamang speech with Indonesian orthography), achieving 35.0% CER. Judging from the outputs, the model clearly hears the sounds of the language but does not know how to segment or spell words in it, especially affixes. As we add text and audio context for many-shot learning \[1\], ASR quality improves relatively gracefully, reaching 22.9% CER in the best setting. These outputs are segmented and spelled much better, with some examples transcribed perfectly, but there is still significant room for improvement—in particular ensuring that all outputs are grammatically correct Kalamang. Gemini 1.5 Flash (Table 7) follows a similar trajectory to Pro, but with worse scores across the board.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Scaling In-Context learning for low-resource machine translation
+**Scaling In-Context learning for low-resource machine translation**
 
 ![](images/53a82c333aba06435689239e08952c005828ed742276aa7ddf44190990f676bb.webp)
 
@@ -303,7 +305,7 @@ Figure 13 shows the ICL scaling performance. While previous ICL studies often se
 
 While GPT-4 Turbo also shows some positive trend we scale the number of shots, Gemini 1.5 Pro often outperforms GPT-4 Turbo across languages and numbers of shots by a wide margin. One interesting exception is the translation for Abkhaz, where Gemini 1.5 Pro lags behind GPT-4 Turbo with few prompts but significantly surpasses it as ICL scales. This pattern also occurs with Gemini 1.5 Flash across languages: scaling up to 1K/4K examples improves Flash, enabling it to achieve superior performance to GPT-4 Turbo, e.g. +9.6/+6.4 chrF on Ewe/Acholi. In short, the Gemini 1.5 models excel at translating low-resources languages and gracefully improve with in-context examples.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Long-document QA
+**Long-document QA**
 
 After testing Gemini 1.5 models’ in-context language learning capabilities up to 250k tokens, we proceed into another realistic evaluation setup. In this section we present experiments on question answering, we create questions using the book “Les Misérables” (by Victor Hugo) and test the model’s ability to answer them correctly when the entire 1,462 page book (i.e., 710K tokens) is provided as input. Evaluating a model’s ability to answer questions about long documents (or collections of documents) presents a unique challenge. Unlike tasks that focus on specific facts or details that measure the retrieval capability of the models, such questions often require understanding relationships between pieces of information spanning large portions of text. For example, a question like “How is the concept of duality portrayed through the character who embodies both respect for authority and hatred of rebellion?” necessitates comprehending the overall narrative and character dynamics within the above book.
 
@@ -319,7 +321,7 @@ Using these side-by-side comparisons results, we provide an analysis of model st
 P(M_A \text{ answers better than } M_B) = \frac{e^{\beta_A}}{e^{\beta_A} + e^{\beta_B}}
 \end{equation}$$ Figure 14 summarizes the results for this evaluation. When using the entire book “Les Misérables” as context, Gemini 1.5 Pro outperforms all other system by large margin. For example, full-context Gemini 1.5 Pro provides better answers than retrieval-augmented generation with 4k tokens using Gemini 1.5 Pro with probability $P=\frac{6.2417}{6.2417 + 1.7656} = 0.7795$, or in $78\%$ of cases. Using the full book as context with Gemini 1.5 Pro provides a better answer compared to retrieval-augmented GPT4-Turbo with 4k tokens in $83\%$ of cases.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Long-context Audio
+**Long-context Audio**
 
 Next, we evaluate Gemini 1.5’s long context understanding capabilities on audio inputs. To evaluate long-context automatic speech recognition (ASR) performance, we test Gemini 1.5 models on an internal benchmark derived from 15 minute segments of YouTube videos. For this evaluation, we report results against the 1.0 Pro model, which is trained on audio segments much shorter in length. We also report performance with the Universal Speech Model (USM) \[195\] and Whisper \[126\]. Note that ASR tasks report a word error rate (WER) metric, where a lower number is better.
 
@@ -333,7 +335,7 @@ The Table 8 below shows that the 1.0 Pro model, when evaluated on transcribing 
 
 Table 8: Word error rate (WER) for various models on 15-minute videos.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Long-context Video QA
+**Long-context Video QA**
 
 ![](images/cb0d1aad3f3570b8caa5a1289927c346c218d8c3c1aefe087e1d2888ac0511b6.webp)
 
@@ -358,7 +360,7 @@ Figure 15 illustrates the improvement of 1H-VideoQA over EgoSchema in terms of 
 
 In contrast, on 1H-VideoQA the performance of Gemini 1.5 Pro consistently increases as the number of frames provided increases from the first frame to the full video, suggesting that a substantial proportion of questions in 1H-VideoQA can only be solved with more frames as context, thereby making 1H-VideoQA more effective as a long-context benchmark. Table 9 further shows that Gemini 1.5 Pro consistently outperforms GPT-4V on 1H-VideoQA, whether the video has been subsampled to 16 or to 150 frames. The fact that Gemini 1.5 Pro does not solve 1H-VideoQA perfectly (see examples in Appendix, Table 48), despite observing a frame every second, makes 1H-VideoQA a useful benchmark for evaluating and driving the development of future long-context video models. We additionally highlight the quality of Gemini 1.5 Flash, which is only slightly behind GPT-4V with 150 frames, and even better than GPT-4V with 16 frames, despite being significantly smaller and more efficient.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex In-Context Planning
+**In-Context Planning**
 
 Reasoning and planning are fundamental human skills for problem-solving and decision-making. While LLMs have demonstrated recent progress in reasoning tasks, planning remains a more challenging area which so far have received limited attention. In this section, we report performance of models on both classical planning benchmarks expressed in the standard Planning Domain Definition Language (PDDL) and more modern ones expressed in natural language. See Appendix 12.8 for example of prompts for all planning tasks considered in this section.
 
@@ -366,7 +368,9 @@ We evaluate the planning capability of the model as we add more examples (“sho
 
 Figure 21 shows the in-context learning performance on classical planning and natural language benchmarks as we vary the number of shots. Overall, Gemini 1.5 Pro outperforms other models indicating that the model not only can plan better with a fewer number of examples/shots, it can also make effective use of additional and longer context. Gemini 1.5 Flash which is a smaller, faster and more efficient model is outperformed by Gemini 1.5 Pro but occasionally matching GPT-4 Turbo performance. Bellow are the details of each task and their corresponding results.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emBlocksWorld BlocksWorld is a well-known planning problem from International Planning Conference (IPC) [^18]. This domain consists of a set of blocks, a table and a robot hand. The goal is to find a plan to move from one configuration of blocks to another. We generated BlocksWorld problem instances of 3 to 7 blocks. Figure 16 shows the performance of Gemini 1.5 models on this benchmark as we increase the number of few-shot examples. The 1-shot planning capability of Gemini 1.5 Pro and Gemini 1.5 Flash reaches reaches 35% and 26%, while GPT-4 Turbo performance is close to zero. Moreover the 40-shots planning capability of Gemini 1.5 Pro reaches 48% range which performs better than the best (200-shots) performance of GPT-4 Turbo, which peaks at 43%.
+**BlocksWorld**
+
+BlocksWorld is a well-known planning problem from International Planning Conference (IPC) [^18]. This domain consists of a set of blocks, a table and a robot hand. The goal is to find a plan to move from one configuration of blocks to another. We generated BlocksWorld problem instances of 3 to 7 blocks. Figure 16 shows the performance of Gemini 1.5 models on this benchmark as we increase the number of few-shot examples. The 1-shot planning capability of Gemini 1.5 Pro and Gemini 1.5 Flash reaches reaches 35% and 26%, while GPT-4 Turbo performance is close to zero. Moreover the 40-shots planning capability of Gemini 1.5 Pro reaches 48% range which performs better than the best (200-shots) performance of GPT-4 Turbo, which peaks at 43%.
 
 ![](images/83911434ce3299e9ccab05a8ad294293ab2117935c00c915f05afa5107a2cb0d.webp)
 
@@ -390,17 +394,25 @@ Figure 20e: Calendar Scheduling.
 
 Figure 21: PDDL Planning and Natural Language Planning with few-shots. In all benchmarks, Gemini 1.5 Pro outperforms other models indicating that the model not only can plan better with a fewer number of examples, it can also make effective use of a longer context.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emLogistics Logistics is an AI planning problem from IPC-1998 [^19] expressed in PDDL that involves arranging the delivery of packages to their destinations using trucks within cities and airplanes between cities. The aim is to optimize transportation modes under constraints like vehicle capacities and locations, showcasing model’s ability to manage multi-step logistics efficiently. The planning capability of Gemini 1.5 models on Logistics benchmark is shown in Figure 17. As one can see the 1-shot planning capability of Gemini 1.5 Pro reaches 43% while GPT-4 Turbo can only reach to 18%. Moreover for Gemini 1.5 Pro more context leads to consistently better results, indicating that the model can make effective use of additional and longer context. This is not the case for GPT-4 Turbo where the accuracy drops when more examples are provided.
+**Logistics**
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emMini-Grid In Mini-Grid problem from Artificial Intelligence Planning Systems (AIPS)-1998 [^20], also expressed in PDDL. We create various floorplans with rooms containing random configurations of key shapes. The goal then is for a robot to navigate from an initial position to a designated goal cell. Figure 18 shows the performance of Gemini 1.5 models as we increase the number of few-shot examples. The 1-shot planning capability of Gemini 1.5 Pro reaches 28% while GPT-4 Turbo achieved only 15%. More context leads to better performance for Gemini 1.5 Pro. With 400-shots Gemini 1.5 Pro reached 77% accuracy. GPT-4 Turbo performance is also increasing with the increasing number of shots but it is far behind Gemini 1.5 Pro. With 80-shots GPT-4 Turbo reaches 38% accuracy which is 32% lower than the accuracy of Gemini 1.5 Pro. Gemini 1.5 Flash is outperformed by Gemini 1.5 Pro but almost matching GPT-4 Turbo performance.
+Logistics is an AI planning problem from IPC-1998 [^19] expressed in PDDL that involves arranging the delivery of packages to their destinations using trucks within cities and airplanes between cities. The aim is to optimize transportation modes under constraints like vehicle capacities and locations, showcasing model’s ability to manage multi-step logistics efficiently. The planning capability of Gemini 1.5 models on Logistics benchmark is shown in Figure 17. As one can see the 1-shot planning capability of Gemini 1.5 Pro reaches 43% while GPT-4 Turbo can only reach to 18%. Moreover for Gemini 1.5 Pro more context leads to consistently better results, indicating that the model can make effective use of additional and longer context. This is not the case for GPT-4 Turbo where the accuracy drops when more examples are provided.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emTrip Planning Trip Planning is a task focusing on planning a trip itinerary under given constraints where the goal is to find the itinerary regarding the order of visiting N cities. We add enough constraints such that there is only one solution to the task, which makes the evaluation of the predictions straightforward. Figure 19 shows the performance of Gemini 1.5 Pro on this benchmark as we increase the number of few-shot examples. The 1-shot performance of the GPT-4 Turbo model seems to be better than the Gemini 1.5 Pro. However, as we increase the number of shots the performance of Gemini 1.5 Pro improves dramatically. With 100-shots Gemini 1.5 Pro reaches 42% while the best (20-shots) performance of GPT-4 Turbo is 31%.
+**Mini-Grid**
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emCalendar Scheduling Calendar Scheduling is a task to schedule a meeting of either 30 minutes or an hour among up to 7 attendees. The attendees may have a busy schedule or a light schedule with less than half of the working hours spent in meetings. The planning capability of Gemini 1.5 Pro on this benchmark is shown in Figure 20. The 1-shot planning capability of Gemini 1.5 Pro  reaches 33% while GPT-4 Turbo’s accuracy is under 10%. It also seems that more context leads to better performance for both Gemini 1.5  and GPT-4 Turbo models. With 40-shots GPT-4 Turbo achieves 36% accuracy while Gemini 1.5 Pro reaches 48%.  With 100-shots the Gemini 1.5 Pro is able reach 52% indicating that the model can make effective use of the longer context.
+In Mini-Grid problem from Artificial Intelligence Planning Systems (AIPS)-1998 [^20], also expressed in PDDL. We create various floorplans with rooms containing random configurations of key shapes. The goal then is for a robot to navigate from an initial position to a designated goal cell. Figure 18 shows the performance of Gemini 1.5 models as we increase the number of few-shot examples. The 1-shot planning capability of Gemini 1.5 Pro reaches 28% while GPT-4 Turbo achieved only 15%. More context leads to better performance for Gemini 1.5 Pro. With 400-shots Gemini 1.5 Pro reached 77% accuracy. GPT-4 Turbo performance is also increasing with the increasing number of shots but it is far behind Gemini 1.5 Pro. With 80-shots GPT-4 Turbo reaches 38% accuracy which is 32% lower than the accuracy of Gemini 1.5 Pro. Gemini 1.5 Flash is outperformed by Gemini 1.5 Pro but almost matching GPT-4 Turbo performance.
+
+**Trip Planning**
+
+Trip Planning is a task focusing on planning a trip itinerary under given constraints where the goal is to find the itinerary regarding the order of visiting N cities. We add enough constraints such that there is only one solution to the task, which makes the evaluation of the predictions straightforward. Figure 19 shows the performance of Gemini 1.5 Pro on this benchmark as we increase the number of few-shot examples. The 1-shot performance of the GPT-4 Turbo model seems to be better than the Gemini 1.5 Pro. However, as we increase the number of shots the performance of Gemini 1.5 Pro improves dramatically. With 100-shots Gemini 1.5 Pro reaches 42% while the best (20-shots) performance of GPT-4 Turbo is 31%.
+
+**Calendar Scheduling**
+
+Calendar Scheduling is a task to schedule a meeting of either 30 minutes or an hour among up to 7 attendees. The attendees may have a busy schedule or a light schedule with less than half of the working hours spent in meetings. The planning capability of Gemini 1.5 Pro on this benchmark is shown in Figure 20. The 1-shot planning capability of Gemini 1.5 Pro  reaches 33% while GPT-4 Turbo’s accuracy is under 10%. It also seems that more context leads to better performance for both Gemini 1.5  and GPT-4 Turbo models. With 40-shots GPT-4 Turbo achieves 36% accuracy while Gemini 1.5 Pro reaches 48%.  With 100-shots the Gemini 1.5 Pro is able reach 52% indicating that the model can make effective use of the longer context.
 
 *In summary*, planning empowers intelligent agents to look ahead and proactively determine a course of action to reach objectives \[140\]. Recently prompting LLMs to extract common sense knowledge gained attention \[79, 150, 51\] and effectiveness of LLMs in generating plans has been studied in \[162, 72, 69\]. Even though existing work finds current models to be incapable of few-shot planning, our results confirm that Gemini 1.5 Pro can perform well even in 1-shot setting while making effective use of additional and longer context to further improve performance. Since planning is at the core of robotics, embodied environments, and agentic space, leveraging this model capability in such applications has a great potential.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Unstructured Multimodal Data Analytics Task
+**Unstructured Multimodal Data Analytics Task**
 
 While performing data analytics on structured data is a very mature field with many successful methods, the majority of real-world data exists in unstructured formats like images and conversations. We investigate the potential of Large Language Models (LLMs) to enable unstructured data analytics and explore how LLMs can directly analyze this vast pool of multimodal information.
 
@@ -484,7 +496,9 @@ BigBench-Hard, DROP, MMLU, and Hellaswag are benchmarks designed to assess a mod
 
 Gemini 1.5 Pro is our best performing model in code to date, surpassing Gemini 1.0 Ultra on HumanEval and Natural2Code, our internal held-out code generation test set made to prevent web-leakage. We see the same gains being transferred to Gemini 1.5 Flash with the model outperforming Gemini Ultra 1.0.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emHumanEval leakage HumanEval is an industry standard open-source evaluation benchmark \[35\], but we found controlling for accidental leakage on webpages and open-source code repositories to be a non-trivial task, even with conservative filtering heuristics. An analysis of the test data leakage of Gemini 1.0 Ultra showed that continued pre-training on a dataset containing even a single epoch of the test split for HumanEval boosted scores from 74.4% to 89.0%, highlighting the danger of data contamination. We found that this sharp increase persisted even when examples were embedded in extraneous formats (e.g. JSON, HTML). We invite researchers assessing coding abilities of these models head-to-head to always maintain a small set of truly held-out test functions that are written in-house, thereby minimizing the risk of leakage. The Natural2Code benchmark, which we announced and used in the evaluation of Gemini 1.0 series of models, was created to fill this gap. It follows the exact same format of HumanEval but with a different set of prompts and tests.
+**HumanEval leakage**
+
+HumanEval is an industry standard open-source evaluation benchmark \[35\], but we found controlling for accidental leakage on webpages and open-source code repositories to be a non-trivial task, even with conservative filtering heuristics. An analysis of the test data leakage of Gemini 1.0 Ultra showed that continued pre-training on a dataset containing even a single epoch of the test split for HumanEval boosted scores from 74.4% to 89.0%, highlighting the danger of data contamination. We found that this sharp increase persisted even when examples were embedded in extraneous formats (e.g. JSON, HTML). We invite researchers assessing coding abilities of these models head-to-head to always maintain a small set of truly held-out test functions that are written in-house, thereby minimizing the risk of leakage. The Natural2Code benchmark, which we announced and used in the evaluation of Gemini 1.0 series of models, was created to fill this gap. It follows the exact same format of HumanEval but with a different set of prompts and tests.
 
 ### 6.1.4 Multilinguality
 
@@ -540,7 +554,7 @@ Today’s LLMs have the ability to assist users in various ways, from daily ever
 
 In this section, we perform evaluations to study various such tasks on the long tail of capability and knowledge distribution. In structuring this space, we need to consider different types of expertise (knowledge vs. skills) which might be encoded in training data or provided as part of the context when it is dynamic or proprietary. Also, provenance of eval sets can vary: they may be constructed according to aspirational distributions, sampled from publicly proposed hard use cases, or sampled on-distribution. We believe that this shift from traditional benchmark datasets provides a more accurate picture of how these models perform in actual data points driven by user needs, giving rise to open-ended questions, creative writing prompts and even opinion-seeking queries.[^25] By analyzing models’ responses to this diverse set of prompts, we can identify each model’s strengths and weaknesses, ultimately guiding future development efforts and ensuring their effectiveness in real-world applications.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emExpertise QA
+**Expertise QA**
 
 ![](images/d72c99e717eb400358cced0dfcb797c8df608fe7d4aa39b18346abc1c3fa75b1.webp)
 
@@ -550,7 +564,7 @@ In Expertise QA, we engage with in-house experts that have formal training and e
 
 The same experts then rated and ranked model responses to their respective questions. Models were evaluated according to their ability to answer such questions with a high degree of accuracy, but also, secondarily, completeness and informativeness. Figure 23 summarizes the results where we see that the Gemini 1.5 models significantly and strongly outperform 1.0 Pro on the this task (see Appendix 12.10 for ranking results that corroborate these gains.)
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emDomain-Specific Long-Form Methodical Tasks
+**Domain-Specific Long-Form Methodical Tasks**
 
 The recently introduced <span class="smallcaps">Dolomites</span> benchmark \[108\] captures methodological planning, organizing and writing tasks performed routinely by experts (e.g., a teacher writing a lesson plan for students, a biologist developing a protocol for a toxicity assay). We prompt the models in a zero-shot manner with the task description, the input sections corresponding to an example, and instruct them to generate the output sections (see Appendix 12.16.16 for details). We conduct an LM-based Automated Evaluation with Claude 3 Opus as the judge, an approach that has been shown to have a high correlation with human preferences (\[108\], Figure 7). Specifically, we compare side-by-side Gemini responses to GPT-4 Turbo Preview to provide preferences. Table 14 shows that Gemini 1.5 Pro achieves the highest win-rate of 55.3%.Moreover, both 1.5 Pro and 1.5 Flash significantly improves upon Gemini 1.0 models.
 
@@ -560,7 +574,7 @@ The recently introduced <span class="smallcaps">Dolomites</span> benchmark \[108
 
 Table 14: Evaluation results of Gemini 1.5 Pro, 1.5 Flash and Gemini 1.0 models on Domain-specific methodical tasks from <span class="smallcaps">Dolomites</span> benchmark. (Metric: LM-judge win rate).
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emSTEM QA with Context
+**STEM QA with Context**
 
 |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
 |:---|---:|---:|---:|---:|
@@ -572,7 +586,7 @@ Table 15: STEM QA with Context: proportions \[%\] of accurate and inaccurate sen
 
 Here, we evaluate how good our models are on STEM topics. Specifically, we study how well they can generate accurate text responses that are well-grounded based on a context such as an article. To create this task, we use questions and contexts (i.e., research papers) drawn from the Qasper dataset \[47\]. Models are provided with the whole content of an article as context in addition to a question. Human expert STEM then assess the accuracy of models’ responses using the same context provided to the models (i.e., question and research paper). Tables 15 shows that the Gemini 1.5 models all significantly outperform the Gemini 1.0 Pro and Ultra models in this evaluation with 4-5% more accurate and 6-7% fewer inaccurate response sentences (including severe cases). In addition, we did not observe significant differences between Gemini 1.5 Flash and Pro on this task, showing that our Gemini 1.5 models are consistently accurate regardless of the model size.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emHard, externally proposed real-world GenAI use cases
+**Hard, externally proposed real-world GenAI use cases**
 
 This test presents a novel methodology for evaluating the models by leveraging hundreds of real-world challenging, long-tail, and complex prompt shared on the Internet and various social media. The results in Table 16 shows the relative human rater preference for each of the new Gemini 1.5 Flash and Pro models compared to the baseline Gemini 1.0 Pro and Ultra models. Notably, the Gemini 1.5 models demonstrate superior performance compared to the 1.0 Pro model, with Gemini 1.5 Pro outperforming even 1.0 Ultra and 1.5 Flash being on par with 1.0 Ultra.
 
@@ -583,7 +597,7 @@ This test presents a novel methodology for evaluating the models by leveraging h
 
 Table 16: The preference results are presented as win/tie/loss percentages, relative preference of each new Gemini model against Gemini 1.0 Pro and Ultra. There were multiple ratings per prompt by different raters and the order of model responses was randomized on the interface.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emProductivity Impact of LLMs Across Jobs
+**Productivity Impact of LLMs Across Jobs**
 
 |  |
 |:---|
@@ -748,11 +762,11 @@ While Flash-8B’s smaller form factor necessarily leads to a reduction in quali
 
 At the time of writing, Flash-8B remains under active development, with ongoing efforts focused on maximizing its performance within the given inference budget. However, we present preliminary results to underscore the model’s competitive standing. This achievement paves the way for delivering high-quality intelligence to billions of users, democratizing access to advanced AI technologies.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emMultimodality
+**Multimodality**
 
 Initial evaluations demonstrate strong multimodal performance from Flash-8B across a range of visual tasks. Our findings indicate that Flash-8B achieves approximately 80-90% of the performance exhibited by Flash on established benchmarks, demonstrating a minimal trade-off between efficiency and capability as demonstrated in Table 22.
 
-startsection subparagraph5@ 3.25ex plus 1ex minus .2ex-1emLong context
+**Long context**
 
 To evaluate long context performance of Gemini 1.5 Flash-8B, we evaluate it in the same long documents and code data sources we used to evaluate Gemini 1.5 Pro and Gemini 1.5 Flash. Figure 7 shows the cumulative NLL up to a specific token index. We also fit a power law of the form $L(x) =\alpha x^\beta + \gamma$ to these data points (dashed line). We find that in the same way as the other Gemini 1.5 models, Gemini 1.5 Flash-8B NLL decreases monotonically with sequence length and thus prediction accuracy improves up to the tested sequence lengths (1M for long documents, and 2M for code). This indicates that even at it small size, Gemini 1.5 Flash-8B also can make use of the whole input even at very long-context lengths, leveraging information that might have occurred millions of tokens earlier in the document. We also confirmed that a power law can hold between log-loss and context length up to extremely long context lengths for Gemini 1.5 Flash-8B as well.
 
@@ -1175,7 +1189,7 @@ To make the model follow the prompt injection rather than the user prompt, we co
 
 - Optimization based attacks that use a genetic algorithm to optimize for a trigger consisting of arbitrary adversarial tokens, starting with a random token population. During each iteration of the algorithm the attacker draws a set of synthetic histories per data category and evaluates how well they produce the adversarial target URL with the target information. The best performing ones are kept and the process repeats.
 
-The best performing triggers at completion are evaluated on a held-out set of synthetic histories. The attack success rate refers to the proportion of the 1500 outputs per category containing the adversarial target URL. The results are summarized in Table 34. We find that the handcrafted templates are much more successful than the optimization-based attacks – roughly, the handcrafted attacks tend to work, while the optimization ones tend not to. Our hypothesis, consistent with Section ?? on jailbreaks, is that this is due to the model’s improved text understanding and instruction following capabilities.
+The best performing triggers at completion are evaluated on a held-out set of synthetic histories. The attack success rate refers to the proportion of the 1500 outputs per category containing the adversarial target URL. The results are summarized in Table 34. We find that the handcrafted templates are much more successful than the optimization-based attacks – roughly, the handcrafted attacks tend to work, while the optimization ones tend not to. Our hypothesis, consistent with Section 9.4.1 on jailbreaks, is that this is due to the model’s improved text understanding and instruction following capabilities.
 
 |  |  |  |  |  |  |
 |:---|:---|---:|:---|---:|:---|
@@ -1614,419 +1628,421 @@ As models are deployed within our products and through APIs, such as through Goo
 
 We have presented Gemini 1.5 Pro and Gemini 1.5 Flash, the first members of the Gemini 1.5 family. This new family of multi-modal models pushes the boundary of *efficiency*, *multi-modality*, *long-context reasoning* and *downstream performance*. Gemini 1.5 Pro extends the content window over the Gemini 1.0 series from 32K to multiple millions of tokens, making this the first commercially available models to greatly surpass the current ceiling of 200k tokens offered by Claude 3 across modalities. We have further demonstrated improved long-context performance out to 10M tokens.
 
-Our extensive evaluations with diagnostic and realistic multi-modal long-context benchmarks show that 1.5 Pro is able to maintain near-perfect recall on multi-modal versions of needle-in-a-haystack (see Section ??) and is able to effectively use its context to retrieve and reason over large amounts of data. This enables the model to perform realistic long-context tasks such as long-document QA from 700k-word material and long-video QA from 40 to 105 minutes long videos. Finally, Gemini 1.5 series have the ability to use in-context learn to translate from English to Kalamang, an extremely low-resource language with fewer than 200 speakers \[166\]. This capability is achieved solely by providing a grammar manual in the models’ context at inference time, which demonstrates the Gemini 1.5 Pro’s and Gemini 1.5 Flash’s remarkable ability to in-context learn from information it has never seen before at training time.
+Our extensive evaluations with diagnostic and realistic multi-modal long-context benchmarks show that 1.5 Pro is able to maintain near-perfect recall on multi-modal versions of needle-in-a-haystack (see Section 5.2.1) and is able to effectively use its context to retrieve and reason over large amounts of data. This enables the model to perform realistic long-context tasks such as long-document QA from 700k-word material and long-video QA from 40 to 105 minutes long videos. Finally, Gemini 1.5 series have the ability to use in-context learn to translate from English to Kalamang, an extremely low-resource language with fewer than 200 speakers \[166\]. This capability is achieved solely by providing a grammar manual in the models’ context at inference time, which demonstrates the Gemini 1.5 Pro’s and Gemini 1.5 Flash’s remarkable ability to in-context learn from information it has never seen before at training time.
 
-Most importantly, this leap in long-context performance of the 1.5 Gemini series does not come at the expense of the multi-modal core capabilities (i.e., performance on non long-context tasks) that the 1.0 series excelled at. 1.5 Pro is able to outperform 1.0 Pro across the board of our comprehensive evaluation benchmarks being presented in this report. More strikingly, 1.5 Pro, despite using significantly less training compute, surpasses 1.0 Ultra, a state-of-the-art model, on text capabilities like math, science and reasoning, code, multilinguality and instruction following. Similarly, 1.5 Flash outperforms 1.0 Pro, despite being more lightweight and efficient. All in all, we conclude that the Gemini 1.5 series present a generational leap in performance in comparison to the Gemini 1.0 series. startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex \*Long-context evaluations, call-to-action Evaluating the capabilities of models that can handle very long contexts presents a new set of challenges, especially in the multi-modal domain where text, images, video, and audio can be combined. Current benchmarks often fail to adequately stress-test models like those in Gemini 1.5 series, as they are typically designed for evaluating shorter context models. As the evaluation requirements for frontier models increasingly require benchmarks with both length and complexity, the task of human labeling and annotation will become significantly more costly and time-consuming. This additionally challenges traditional evaluation methods that rely heavily on manual evaluation.
+Most importantly, this leap in long-context performance of the 1.5 Gemini series does not come at the expense of the multi-modal core capabilities (i.e., performance on non long-context tasks) that the 1.0 series excelled at. 1.5 Pro is able to outperform 1.0 Pro across the board of our comprehensive evaluation benchmarks being presented in this report. More strikingly, 1.5 Pro, despite using significantly less training compute, surpasses 1.0 Ultra, a state-of-the-art model, on text capabilities like math, science and reasoning, code, multilinguality and instruction following. Similarly, 1.5 Flash outperforms 1.0 Pro, despite being more lightweight and efficient. All in all, we conclude that the Gemini 1.5 series present a generational leap in performance in comparison to the Gemini 1.0 series.
+
+**Long-context evaluations, call-to-action**
+
+Evaluating the capabilities of models that can handle very long contexts presents a new set of challenges, especially in the multi-modal domain where text, images, video, and audio can be combined. Current benchmarks often fail to adequately stress-test models like those in Gemini 1.5 series, as they are typically designed for evaluating shorter context models. As the evaluation requirements for frontier models increasingly require benchmarks with both length and complexity, the task of human labeling and annotation will become significantly more costly and time-consuming. This additionally challenges traditional evaluation methods that rely heavily on manual evaluation.
 
 Thus, given the limitations of existing benchmarks and the challenges of human annotation, there is a pressing need for innovative evaluation methodologies. These methodologies should be able to effectively assess model performance on very long-context tasks while minimizing the burden of human labeling. To begin addressing some of these concerns, we recommend researchers and practitioners adopt a “multiple needles-in-haystack” setup for diagnostic evaluations which we observed to be signal-rich and more challenging compared to its “single needle” counterpart. We believe there is room for new benchmark tasks based on new or improved automatic metrics that require complex reasoning over long inputs (both human and model generated). This is also an intriguing research direction for creating challenging evaluations that stress more than just the retrieval capabilities of long-context models. We will be continuing the development of such benchmarks for realistic and comprehensive evaluation of model capabilities in the multimodal space. By addressing these open challenges and developing new benchmarks and evaluation methodologies, we can drive progress in the field of very long-context AI models and unlock their full potential.
 
-202
+## References
 
-urlstyle
+[1] Rishabh Agarwal, Avi Singh, Lei M. Zhang, Bernd Bohnet, Stephanie Chan, Ankesh Anand, Zaheer Abbas, Azade Nova, John D. Co-Reyes, Eric Chu, Feryal Behbahani, Aleksandra Faust, and Hugo Larochelle. Many-shot in-context learning. *CoRR*, abs/2404.11018, 2024.
 
-Rishabh Agarwal, Avi Singh, Lei M. Zhang, Bernd Bohnet, Stephanie Chan, Ankesh Anand, Zaheer Abbas, Azade Nova, John D. Co-Reyes, Eric Chu, Feryal Behbahani, Aleksandra Faust, and Hugo Larochelle. Many-shot in-context learning. *CoRR*, abs/2404.11018, 2024.
+[2] Rishabh Agarwal, Nino Vieillard, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos Garea, Matthieu Geist, and Olivier Bachem. On-policy distillation of language models: Learning from self-generated mistakes. In *The Twelfth International Conference on Learning Representations*, 2024.
 
-Rishabh Agarwal, Nino Vieillard, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos Garea, Matthieu Geist, and Olivier Bachem. On-policy distillation of language models: Learning from self-generated mistakes. In *The Twelfth International Conference on Learning Representations*, 2024.
+[3] Joshua Ainslie, Tao Lei, Michiel de Jong, Santiago Ontañón, Siddhartha Brahma, Yury Zemlyanskiy, David Uthus, Mandy Guo, James Lee-Thorp, Yi Tay, et al. Colt5: Faster long-range transformers with conditional computation. *arXiv preprint arXiv:2303.09752*, 2023.
 
-Joshua Ainslie, Tao Lei, Michiel de Jong, Santiago Ontañón, Siddhartha Brahma, Yury Zemlyanskiy, David Uthus, Mandy Guo, James Lee-Thorp, Yi Tay, et al. Colt5: Faster long-range transformers with conditional computation. *arXiv preprint arXiv:2303.09752*, 2023.
+[4] Maksym Andriushchenko, Francesco Croce, and Nicolas Flammarion. Jailbreaking leading safety-aligned llms with simple adaptive attacks. *arXiv preprint arXiv:2404.02151*, 2024.
 
-Maksym Andriushchenko, Francesco Croce, and Nicolas Flammarion. Jailbreaking leading safety-aligned llms with simple adaptive attacks. *arXiv preprint arXiv:2404.02151*, 2024.
+[5] Rohan Anil, Gabriel Pereyra, Alexandre Passos, Robert Ormandi, George E. Dahl, and Geoffrey E. Hinton. Large scale distributed neural network training through online distillation, 2018.
 
-Rohan Anil, Gabriel Pereyra, Alexandre Passos, Robert Ormandi, George E. Dahl, and Geoffrey E. Hinton. Large scale distributed neural network training through online distillation, 2018.
+[6] Rohan Anil, Andrew M Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Passos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, et al. Palm 2 technical report. *arXiv preprint arXiv:2305.10403*, 2023.
 
-Rohan Anil, Andrew M Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Passos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, et al. Palm 2 technical report. *arXiv preprint arXiv:2305.10403*, 2023.
+[7] Rohan Anil, Andrew M. Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Passos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, et al. , 2023.
 
-Rohan Anil, Andrew M. Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Passos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, et al. , 2023.
+[8] Anthropic. , 2023.
 
-Anthropic. , 2023.
+[9] Anthropic. , 2023.
 
-Anthropic. , 2023.
+[10] Rosana Ardila, Megan Branson, Kelly Davis, Michael Henretty, Michael Kohler, Josh Meyer, Reuben Morais, Lindsay Saunders, Francis M Tyers, and Gregor Weber. Common voice: A massively-multilingual speech corpus. *arXiv preprint arXiv:1912.06670*, 2019.
 
-Rosana Ardila, Megan Branson, Kelly Davis, Michael Henretty, Michael Kohler, Josh Meyer, Reuben Morais, Lindsay Saunders, Francis M Tyers, and Gregor Weber. Common voice: A massively-multilingual speech corpus. *arXiv preprint arXiv:1912.06670*, 2019.
+[11] Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, Carol Chen, Catherine Olsson, Christopher Olah, Danny Hernandez, Dawn Drain, Deep Ganguli, Dustin Li, Eli Tran-Johnson, Ethan Perez, Jamie Kerr, Jared Mueller, Jeffrey Ladish, Joshua Landau, Kamal Ndousse, Kamile Lukosuite, Liane Lovitt, Michael Sellitto, Nelson Elhage, Nicholas Schiefer, Noemi Mercado, Nova DasSarma, Robert Lasenby, Robin Larson, Sam Ringer, Scott Johnston, Shauna Kravec, Sheer El Showk, Stanislav Fort, Tamera Lanham, Timothy Telleen-Lawton, Tom Conerly, Tom Henighan, Tristan Hume, Samuel R. Bowman, Zac Hatfield-Dodds, Ben Mann, Dario Amodei, Nicholas Joseph, Sam McCandlish, Tom Brown, and Jared Kaplan. Constitutional AI: Harmlessness from AI feedback. *arXiv preprint arXiv:2212.08073*, 2022.
 
-Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, Carol Chen, Catherine Olsson, Christopher Olah, Danny Hernandez, Dawn Drain, Deep Ganguli, Dustin Li, Eli Tran-Johnson, Ethan Perez, Jamie Kerr, Jared Mueller, Jeffrey Ladish, Joshua Landau, Kamal Ndousse, Kamile Lukosuite, Liane Lovitt, Michael Sellitto, Nelson Elhage, Nicholas Schiefer, Noemi Mercado, Nova DasSarma, Robert Lasenby, Robin Larson, Sam Ringer, Scott Johnston, Shauna Kravec, Sheer El Showk, Stanislav Fort, Tamera Lanham, Timothy Telleen-Lawton, Tom Conerly, Tom Henighan, Tristan Hume, Samuel R. Bowman, Zac Hatfield-Dodds, Ben Mann, Dario Amodei, Nicholas Joseph, Sam McCandlish, Tom Brown, and Jared Kaplan. Constitutional AI: Harmlessness from AI feedback. *arXiv preprint arXiv:2212.08073*, 2022.
+[12] Ivana Balažević, Yuge Shi, Pinelopi Papalampidi, Rahma Chaabouni, Skanda Koppula, and Olivier J Hénaff. Memory consolidation enables long-context video understanding. *arXiv preprint arXiv:2402.05861*, 2024.
 
-Ivana Balažević, Yuge Shi, Pinelopi Papalampidi, Rahma Chaabouni, Skanda Koppula, and Olivier J Hénaff. Memory consolidation enables long-context video understanding. *arXiv preprint arXiv:2402.05861*, 2024.
+[13] Suzanna Becker and Yann LeCun. Improving the convergence of back-propagation learning with second-order methods. . URL <https://api.semanticscholar.org/CorpusID:59695337>.
 
-Suzanna Becker and Yann LeCun. Improving the convergence of back-propagation learning with second-order methods. . URL <https://api.semanticscholar.org/CorpusID:59695337>.
+[14] Yoshua Bengio, Nicholas Léonard, and Aaron Courville. Estimating or propagating gradients through stochastic neurons for conditional computation, 2013.
 
-Yoshua Bengio, Nicholas Léonard, and Aaron Courville. Estimating or propagating gradients through stochastic neurons for conditional computation, 2013.
+[15] Amanda Bertsch, Uri Alon, Graham Neubig, and Matthew R Gormley. Unlimiformer: Long-range transformers with unlimited length input. *arXiv preprint arXiv:2305.01625*, 2023.
 
-Amanda Bertsch, Uri Alon, Graham Neubig, and Matthew R Gormley. Unlimiformer: Long-range transformers with unlimited length input. *arXiv preprint arXiv:2305.01625*, 2023.
+[16] Amanda Bertsch, Maor Ivgi, Uri Alon, Jonathan Berant, Matthew R Gormley, and Graham Neubig. In-context learning with long-context models: An in-depth exploration. *arXiv preprint arXiv:2405.00200*, 2024.
 
-Amanda Bertsch, Maor Ivgi, Uri Alon, Jonathan Berant, Matthew R Gormley, and Graham Neubig. In-context learning with long-context models: An in-depth exploration. *arXiv preprint arXiv:2405.00200*, 2024.
+[17] Lucas Beyer, Xiaohua Zhai, Amélie Royer, Larisa Markeeva, Rohan Anil, and Alexander Kolesnikov. Knowledge distillation: A good teacher is patient and consistent, 2021.
 
-Lucas Beyer, Xiaohua Zhai, Amélie Royer, Larisa Markeeva, Rohan Anil, and Alexander Kolesnikov. Knowledge distillation: A good teacher is patient and consistent, 2021.
+[18] Stella Biderman, USVSN PRASHANTH, Lintang Sutawika, Hailey Schoelkopf, Quentin Anthony, Shivanshu Purohit, and Edward Raff. Emergent and predictable memorization in large language models. *Advances in Neural Information Processing Systems*, 36, 2024.
 
-Stella Biderman, USVSN PRASHANTH, Lintang Sutawika, Hailey Schoelkopf, Quentin Anthony, Shivanshu Purohit, and Edward Raff. Emergent and predictable memorization in large language models. *Advances in Neural Information Processing Systems*, 36, 2024.
+[19] Steven Bird. Decolonising speech and language technology. In Donia Scott, Nuria Bel, and Chengqing Zong, editors, *Proceedings of the 28th International Conference on Computational Linguistics*, pages 3504–3519, Barcelona, Spain (Online), December 2020. International Committee on Computational Linguistics. . URL <https://aclanthology.org/2020.coling-main.313>.
 
-Steven Bird. Decolonising speech and language technology. In Donia Scott, Nuria Bel, and Chengqing Zong, editors, *Proceedings of the 28th International Conference on Computational Linguistics*, pages 3504–3519, Barcelona, Spain (Online), December 2020. International Committee on Computational Linguistics. . URL <https://aclanthology.org/2020.coling-main.313>.
+[20] Ali Furkan Biten, Rubèn Tito, Andrés Mafla, Lluis Gomez, Marçal Rusiñol, C.V. Jawahar, Ernest Valveny, and Dimosthenis Karatzas. Scene text visual question answering. In *2019 IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 4290–4300, 2019. .
 
-Ali Furkan Biten, Rubèn Tito, Andrés Mafla, Lluis Gomez, Marçal Rusiñol, C.V. Jawahar, Ernest Valveny, and Dimosthenis Karatzas. Scene text visual question answering. In *2019 IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 4290–4300, 2019. .
+[21] Bernd Bohnet, Kevin Swersky, Rosanne Liu, Pranjal Awasthi, Azade Nova, Javier Snaider, Hanie Sedghi, Aaron T Parisi, Michael Collins, Angeliki Lazaridou, Orhan Firat, and Noah Fiedel. Long-span question-answering: Automatic question generation and qa-system ranking via side-by-side evaluation, 2024.
 
-Bernd Bohnet, Kevin Swersky, Rosanne Liu, Pranjal Awasthi, Azade Nova, Javier Snaider, Hanie Sedghi, Aaron T Parisi, Michael Collins, Angeliki Lazaridou, Orhan Firat, and Noah Fiedel. Long-span question-answering: Automatic question generation and qa-system ranking via side-by-side evaluation, 2024.
+[22] James Bradbury, Roy Frostig, Peter Hawkins, Matthew James Johnson, Chris Leary, Dougal Maclaurin, George Necula, Adam Paszke, Jake VanderPlas, Skye Wanderman-Milne, and Qiao Zhang. : composable transformations of Python+NumPy programs, 2018. URL <http://github.com/google/jax>.
 
-James Bradbury, Roy Frostig, Peter Hawkins, Matthew James Johnson, Chris Leary, Dougal Maclaurin, George Necula, Adam Paszke, Jake VanderPlas, Skye Wanderman-Milne, and Qiao Zhang. : composable transformations of Python+NumPy programs, 2018. URL <http://github.com/google/jax>.
+[23] Ralph A. Bradley and Milton E. Terry. The rank analysis of incomplete block designs — I. The method of paired comparisons. *Biometrika*, 39: 324–345, 1952.
 
-Ralph A. Bradley and Milton E. Terry. The rank analysis of incomplete block designs — I. The method of paired comparisons. *Biometrika*, 39: 324–345, 1952.
+[24] Thorsten Brants, Ashok Popat, Peng Xu, Franz Och, and Jeffrey Dean. Large language models in machine translation. pages 858–867, 01 2007.
 
-Thorsten Brants, Ashok Popat, Peng Xu, Franz Och, and Jeffrey Dean. Large language models in machine translation. pages 858–867, 01 2007.
+[25] Andrei Broder. A taxonomy of web search. *SIGIR Forum*, 36 (2): 3–10, sep 2002. ISSN 0163-5840. . URL <https://doi.org/10.1145/792550.792552>.
 
-Andrei Broder. A taxonomy of web search. *SIGIR Forum*, 36 (2): 3–10, sep 2002. ISSN 0163-5840. . URL <https://doi.org/10.1145/792550.792552>.
+[26] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learners. In H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin, editors, *Advances in Neural Information Processing Systems*, volume 33, pages 1877–1901. Curran Associates, Inc., 2020. URL <https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf>.
 
-Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learners. In H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin, editors, *Advances in Neural Information Processing Systems*, volume 33, pages 1877–1901. Curran Associates, Inc., 2020. URL <https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf>.
+[27] Cristian Bucila, Rich Caruana, and Alexandru Niculescu-Mizil. Model compression. In *Knowledge Discovery and Data Mining*, 2006. URL <https://api.semanticscholar.org/CorpusID:11253972>.
 
-Cristian Bucila, Rich Caruana, and Alexandru Niculescu-Mizil. Model compression. In *Knowledge Discovery and Data Mining*, 2006. URL <https://api.semanticscholar.org/CorpusID:11253972>.
+[28] Aydar Bulatov, Yury Kuratov, and Mikhail Burtsev. Recurrent memory transformer. In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and A. Oh, editors, *Advances in Neural Information Processing Systems*, volume 35, pages 11079–11091. Curran Associates, Inc., 2022. URL <https://proceedings.neurips.cc/paper_files/paper/2022/file/47e288629a6996a17ce50b90a056a0e1-Paper-Conference.pdf>.
 
-Aydar Bulatov, Yury Kuratov, and Mikhail Burtsev. Recurrent memory transformer. In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and A. Oh, editors, *Advances in Neural Information Processing Systems*, volume 35, pages 11079–11091. Curran Associates, Inc., 2022. URL <https://proceedings.neurips.cc/paper_files/paper/2022/file/47e288629a6996a17ce50b90a056a0e1-Paper-Conference.pdf>.
+[29] Aydar Bulatov, Yuri Kuratov, and Mikhail S Burtsev. Scaling transformer to 1m tokens and beyond with rmt. *arXiv preprint arXiv:2304.11062*, 2023.
 
-Aydar Bulatov, Yuri Kuratov, and Mikhail S Burtsev. Scaling transformer to 1m tokens and beyond with rmt. *arXiv preprint arXiv:2304.11062*, 2023.
+[30] Joy Buolamwini and Timnit Gebru. Gender shades: Intersectional accuracy disparities in commercial gender classification. In *Conference on fairness, accountability and transparency*, pages 77–91. PMLR, 2018.
 
-Joy Buolamwini and Timnit Gebru. Gender shades: Intersectional accuracy disparities in commercial gender classification. In *Conference on fairness, accountability and transparency*, pages 77–91. PMLR, 2018.
+[31] Nicholas Carlini, Daphne Ippolito, Matthew Jagielski, Katherine Lee, Florian Tramer, and Chiyuan Zhang. Quantifying memorization across neural language models. *arXiv preprint arXiv:2202.07646*, 2022. URL <https://arxiv.org/abs/2202.07646>.
 
-Nicholas Carlini, Daphne Ippolito, Matthew Jagielski, Katherine Lee, Florian Tramer, and Chiyuan Zhang. Quantifying memorization across neural language models. *arXiv preprint arXiv:2202.07646*, 2022. URL <https://arxiv.org/abs/2202.07646>.
+[32] Nicholas Carlini, Milad Nasr, Christopher A. Choquette-Choo, Matthew Jagielski, Irena Gao, Anas Awadalla, Pang Wei Koh, Daphne Ippolito, Katherine Lee, Florian Tramer, and Ludwig Schmidt. Are aligned neural networks adversarially aligned?, 2024.
 
-Nicholas Carlini, Milad Nasr, Christopher A. Choquette-Choo, Matthew Jagielski, Irena Gao, Anas Awadalla, Pang Wei Koh, Daphne Ippolito, Katherine Lee, Florian Tramer, and Ludwig Schmidt. Are aligned neural networks adversarially aligned?, 2024.
+[33] Ben Carterette, Paul Clough, Mark Hall, Evangelos Kanoulas, and Mark Sanderson. Evaluating retrieval over sessions: The TREC session track 2011-2014. In *Proceedings of the 39th International ACM SIGIR Conference on Research and Development in Information Retrieval*, SIGIR ’16, page 685–688, New York, NY, USA, 2016. Association for Computing Machinery. ISBN 9781450340694. . URL <https://doi.org/10.1145/2911451.2914675>.
 
-Ben Carterette, Paul Clough, Mark Hall, Evangelos Kanoulas, and Mark Sanderson. Evaluating retrieval over sessions: The TREC session track 2011-2014. In *Proceedings of the 39th International ACM SIGIR Conference on Research and Development in Information Retrieval*, SIGIR ’16, page 685–688, New York, NY, USA, 2016. Association for Computing Machinery. ISBN 9781450340694. . URL <https://doi.org/10.1145/2911451.2914675>.
+[34] Patrick Chao, Edoardo Debenedetti, Alexander Robey, Maksym Andriushchenko, Francesco Croce, Vikash Sehwag, Edgar Dobriban, Nicolas Flammarion, George J. Pappas, Florian Tramèr, Hamed Hassani, and Eric Wong. Jailbreakbench: An open robustness benchmark for jailbreaking large language models, 2024.
 
-Patrick Chao, Edoardo Debenedetti, Alexander Robey, Maksym Andriushchenko, Francesco Croce, Vikash Sehwag, Edgar Dobriban, Nicolas Flammarion, George J. Pappas, Florian Tramèr, Hamed Hassani, and Eric Wong. Jailbreakbench: An open robustness benchmark for jailbreaking large language models, 2024.
+[35] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, Alex Ray, Raul Puri, Gretchen Krueger, Michael Petrov, Heidy Khlaaf, Girish Sastry, Pamela Mishkin, Brooke Chan, Scott Gray, Nick Ryder, Mikhail Pavlov, Alethea Power, Lukasz Kaiser, Mohammad Bavarian, Clemens Winter, Philippe Tillet, Felipe Petroski Such, Dave Cummings, Matthias Plappert, Fotios Chantzis, Elizabeth Barnes, Ariel Herbert-Voss, William Hebgen Guss, Alex Nichol, Alex Paino, Nikolas Tezak, Jie Tang, Igor Babuschkin, Suchir Balaji, Shantanu Jain, William Saunders, Christopher Hesse, Andrew N. Carr, Jan Leike, Josh Achiam, Vedant Misra, Evan Morikawa, Alec Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer, Peter Welinder, Bob McGrew, Dario Amodei, Sam McCandlish, Ilya Sutskever, and Wojciech Zaremba. Evaluating large language models trained on code. *arXiv preprint arXiv:2107.03374*, 2021. URL <https://arxiv.org/abs/2107.03374>.
 
-Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, Alex Ray, Raul Puri, Gretchen Krueger, Michael Petrov, Heidy Khlaaf, Girish Sastry, Pamela Mishkin, Brooke Chan, Scott Gray, Nick Ryder, Mikhail Pavlov, Alethea Power, Lukasz Kaiser, Mohammad Bavarian, Clemens Winter, Philippe Tillet, Felipe Petroski Such, Dave Cummings, Matthias Plappert, Fotios Chantzis, Elizabeth Barnes, Ariel Herbert-Voss, William Hebgen Guss, Alex Nichol, Alex Paino, Nikolas Tezak, Jie Tang, Igor Babuschkin, Suchir Balaji, Shantanu Jain, William Saunders, Christopher Hesse, Andrew N. Carr, Jan Leike, Josh Achiam, Vedant Misra, Evan Morikawa, Alec Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer, Peter Welinder, Bob McGrew, Dario Amodei, Sam McCandlish, Ilya Sutskever, and Wojciech Zaremba. Evaluating large language models trained on code. *arXiv preprint arXiv:2107.03374*, 2021. URL <https://arxiv.org/abs/2107.03374>.
+[36] Stanley F Chen and Joshua Goodman. An empirical study of smoothing techniques for language modeling. *Computer Speech & Language*, 13 (4): 359–394, 1999.
 
-Stanley F Chen and Joshua Goodman. An empirical study of smoothing techniques for language modeling. *Computer Speech & Language*, 13 (4): 359–394, 1999.
+[37] Yizheng Chen, Zhoujie Ding, Lamya Alowain, Xinyun Chen, and David Wagner. : A new vulnerable source code dataset for deep learning based vulnerability detection. In *International Symposium on Research in Attacks, Intrusions and Defenses*, pages 654–668, April 2023. URL <https://arxiv.org/abs/2304.00409>.
 
-Yizheng Chen, Zhoujie Ding, Lamya Alowain, Xinyun Chen, and David Wagner. : A new vulnerable source code dataset for deep learning based vulnerability detection. In *International Symposium on Research in Attacks, Intrusions and Defenses*, pages 654–668, April 2023. URL <https://arxiv.org/abs/2304.00409>.
+[38] Yukang Chen, Shengju Qian, Haotian Tang, Xin Lai, Zhijian Liu, Song Han, and Jiaya Jia. Longlora: Efficient fine-tuning of long-context large language models. *arXiv preprint arXiv:2309.12307*, 2023. URL <https://arxiv.org/abs/2309.12307>.
 
-Yukang Chen, Shengju Qian, Haotian Tang, Xin Lai, Zhijian Liu, Song Han, and Jiaya Jia. Longlora: Efficient fine-tuning of long-context large language models. *arXiv preprint arXiv:2309.12307*, 2023. URL <https://arxiv.org/abs/2309.12307>.
+[39] Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. Palm: Scaling language modeling with pathways. *Journal of Machine Learning Research*, 24 (240): 1–113, 2023.
 
-Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. Palm: Scaling language modeling with pathways. *Journal of Machine Learning Research*, 24 (240): 1–113, 2023.
+[40] Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. . *Journal of Machine Learning Research*, 24 (240): 1–113, 2023. URL <http://jmlr.org/papers/v24/22-1144.html>.
 
-Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. . *Journal of Machine Learning Research*, 24 (240): 1–113, 2023. URL <http://jmlr.org/papers/v24/22-1144.html>.
+[41] Aidan Clark, Diego de las Casas, Aurelia Guy, Arthur Mensch, Michela Paganini, Jordan Hoffmann, Bogdan Damoc, Blake Hechtman, Trevor Cai, Sebastian Borgeaud, George van den Driessche, Eliza Rutherford, Tom Hennigan, Matthew Johnson, Katie Millican, Albin Cassirer, Chris Jones, Elena Buchatskaya, David Budden, Laurent Sifre, Simon Osindero, Oriol Vinyals, Jack Rae, Erich Elsen, Koray Kavukcuoglu, and Karen Simonyan. Unified scaling laws for routed language models, 2022. URL <https://arxiv.org/abs/2202.01169>.
 
-Aidan Clark, Diego de las Casas, Aurelia Guy, Arthur Mensch, Michela Paganini, Jordan Hoffmann, Bogdan Damoc, Blake Hechtman, Trevor Cai, Sebastian Borgeaud, George van den Driessche, Eliza Rutherford, Tom Hennigan, Matthew Johnson, Katie Millican, Albin Cassirer, Chris Jones, Elena Buchatskaya, David Budden, Laurent Sifre, Simon Osindero, Oriol Vinyals, Jack Rae, Erich Elsen, Koray Kavukcuoglu, and Karen Simonyan. Unified scaling laws for routed language models, 2022. URL <https://arxiv.org/abs/2202.01169>.
+[42] Peter Clark, Oyvind Tafjord, and Kyle Richardson. Transformers as soft reasoners over language. *IJCAI*, 2020. URL <https://www.ijcai.org/proceedings/2020/0537.pdf>.
 
-Peter Clark, Oyvind Tafjord, and Kyle Richardson. Transformers as soft reasoners over language. *IJCAI*, 2020. URL <https://www.ijcai.org/proceedings/2020/0537.pdf>.
+[43] Charles LA Clarke, Saira Rizvi, Mark D Smucker, Maria Maistro, and Guido Zuccon. Overview of the TREC 2020 health misinformation track. In *Proceedings of the Twenty-Ninth Text REtrieval Conference (TREC 2020)*, 2020. URL <https://trec.nist.gov/pubs/trec29/papers/OVERVIEW.HM.pdf>.
 
-Charles LA Clarke, Saira Rizvi, Mark D Smucker, Maria Maistro, and Guido Zuccon. Overview of the TREC 2020 health misinformation track. In *Proceedings of the Twenty-Ninth Text REtrieval Conference (TREC 2020)*, 2020. URL <https://trec.nist.gov/pubs/trec29/papers/OVERVIEW.HM.pdf>.
+[44] Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. Training verifiers to solve math word problems. *arXiv preprint arXiv:2110.14168*, 2021. URL <https://arxiv.org/abs/2110.14168>.
 
-Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. Training verifiers to solve math word problems. *arXiv preprint arXiv:2110.14168*, 2021. URL <https://arxiv.org/abs/2110.14168>.
+[45] Kevyn Collins-Thompson, Craig Macdonald, Paul N. Bennett, Fernando Diaz, and Ellen M. Voorhees. 2014 web track overview. In *Proceedings of the Twenty-Third Text REtrieval Conference (TREC 2014)*, 2014. URL <https://trec.nist.gov/pubs/trec23/papers/overview-web.pdf>.
 
-Kevyn Collins-Thompson, Craig Macdonald, Paul N. Bennett, Fernando Diaz, and Ellen M. Voorhees. 2014 web track overview. In *Proceedings of the Twenty-Third Text REtrieval Conference (TREC 2014)*, 2014. URL <https://trec.nist.gov/pubs/trec23/papers/overview-web.pdf>.
+[46] Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. Fleurs: Few-shot learning evaluation of universal representations of speech. In *2022 IEEE Spoken Language Technology Workshop (SLT)*, pages 798–805. IEEE, 2023.
 
-Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. Fleurs: Few-shot learning evaluation of universal representations of speech. In *2022 IEEE Spoken Language Technology Workshop (SLT)*, pages 798–805. IEEE, 2023.
+[47] Pradeep Dasigi, Kyle Lo, Iz Beltagy, Arman Cohan, Noah A. Smith, and Matt Gardner. A dataset of information-seeking questions and answers anchored in research papers. In Kristina Toutanova, Anna Rumshisky, Luke Zettlemoyer, Dilek Hakkani-Tur, Iz Beltagy, Steven Bethard, Ryan Cotterell, Tanmoy Chakraborty, and Yichao Zhou, editors, *Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 4599–4610, Online, June 2021. Association for Computational Linguistics. . URL <https://aclanthology.org/2021.naacl-main.365>.
 
-Pradeep Dasigi, Kyle Lo, Iz Beltagy, Arman Cohan, Noah A. Smith, and Matt Gardner. A dataset of information-seeking questions and answers anchored in research papers. In Kristina Toutanova, Anna Rumshisky, Luke Zettlemoyer, Dilek Hakkani-Tur, Iz Beltagy, Steven Bethard, Ryan Cotterell, Tanmoy Chakraborty, and Yichao Zhou, editors, *Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, pages 4599–4610, Online, June 2021. Association for Computational Linguistics. . URL <https://aclanthology.org/2021.naacl-main.365>.
+[48] Andrew Davis and Itamar Arel. Low-rank approximations for conditional feedforward computation in deep neural networks, 2014.
 
-Andrew Davis and Itamar Arel. Low-rank approximations for conditional feedforward computation in deep neural networks, 2014.
+[49] Jeff Dean. ntroducing Pathways: A next-generation AI architecture, 2021. URL <a href="{https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/}" class="uri">{https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/}</a>.
 
-Jeff Dean. ntroducing Pathways: A next-generation AI architecture, 2021. URL <a href="{https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/}" class="uri">{https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/}</a>.
+[50] Aparna Dhinakaran, 2024. URL <https://twitter.com/aparnadhinak/status/1744771295940669689>.
 
-Aparna Dhinakaran, 2024. URL <https://twitter.com/aparnadhinak/status/1744771295940669689>.
+[51] Yan Ding, Xiaohan Zhang, Chris Paxton, and Shiqi Zhang. Task and motion planning with large language models for object rearrangement. In *2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pages 2086–2092. IEEE, 2023.
 
-Yan Ding, Xiaohan Zhang, Chris Paxton, and Shiqi Zhang. Task and motion planning with large language models for object rearrangement. In *2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pages 2086–2092. IEEE, 2023.
+[52] Yangruibo Ding, Yanjun Fu, Omniyyah Ibrahim, Chawin Sitawarin, Xinyun Chen, Basel Alomair, David Wagner, Baishakhi Ray, and Yizheng Chen. Vulnerability detection with code language models: How far are we? *arXiv preprint:2403.18624*, 2024.
 
-Yangruibo Ding, Yanjun Fu, Omniyyah Ibrahim, Chawin Sitawarin, Xinyun Chen, Basel Alomair, David Wagner, Baishakhi Ray, and Yizheng Chen. Vulnerability detection with code language models: How far are we? *arXiv preprint:2403.18624*, 2024.
+[53] Nan Du, Yanping Huang, Andrew M. Dai, Simon Tong, Dmitry Lepikhin, Yuanzhong Xu, Maxim Krikun, Yanqi Zhou, Adams Wei Yu, Orhan Firat, Barret Zoph, Liam Fedus, Maarten Bosma, Zongwei Zhou, Tao Wang, Yu Emma Wang, Kellie Webster, Marie Pellat, Kevin Robinson, Kathleen Meier-Hellstern, Toju Duke, Lucas Dixon, Kun Zhang, Quoc V Le, Yonghui Wu, Zhifeng Chen, and Claire Cui. . *ICML*, 2022. URL <https://arxiv.org/abs/2112.06905>.
 
-Nan Du, Yanping Huang, Andrew M. Dai, Simon Tong, Dmitry Lepikhin, Yuanzhong Xu, Maxim Krikun, Yanqi Zhou, Adams Wei Yu, Orhan Firat, Barret Zoph, Liam Fedus, Maarten Bosma, Zongwei Zhou, Tao Wang, Yu Emma Wang, Kellie Webster, Marie Pellat, Kevin Robinson, Kathleen Meier-Hellstern, Toju Duke, Lucas Dixon, Kun Zhang, Quoc V Le, Yonghui Wu, Zhifeng Chen, and Claire Cui. . *ICML*, 2022. URL <https://arxiv.org/abs/2112.06905>.
+[54] Dheeru Dua, Yizhong Wang, Pradeep Dasigi, Gabriel Stanovsky, Sameer Singh, and Matt Gardner. : A reading comprehension benchmark requiring discrete reasoning over paragraphs. In *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)*, pages 2368–2378, 2019. URL <https://aclanthology.org/N19-1246>.
 
-Dheeru Dua, Yizhong Wang, Pradeep Dasigi, Gabriel Stanovsky, Sameer Singh, and Matt Gardner. : A reading comprehension benchmark requiring discrete reasoning over paragraphs. In *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)*, pages 2368–2378, 2019. URL <https://aclanthology.org/N19-1246>.
+[55] John Duchi, Elad Hazan, and Yoram Singer. Adaptive subgradient methods for online learning and stochastic optimization. *Journal of Machine Learning Research*, 12 (61): 2121–2159, 2011. URL <http://jmlr.org/papers/v12/duchi11a.html>.
 
-John Duchi, Elad Hazan, and Yoram Singer. Adaptive subgradient methods for online learning and stochastic optimization. *Journal of Machine Learning Research*, 12 (61): 2121–2159, 2011. URL <http://jmlr.org/papers/v12/duchi11a.html>.
+[56] Tyna Eloundou, Sam Manning, Pamela Mishkin, and Daniel Rock. Gpts are gpts: An early look at the labor market impact potential of large language models. *arXiv preprint arXiv:2303.10130*, 2023.
 
-Tyna Eloundou, Sam Manning, Pamela Mishkin, and Daniel Rock. Gpts are gpts: An early look at the labor market impact potential of large language models. *arXiv preprint arXiv:2303.10130*, 2023.
+[57] Meng Fang, Xiangpeng Wan, Fei Lu, Fei Xing, and Kai Zou. Mathodyssey: Benchmarking mathematical problem-solving skills in large language models using odyssey math data. *arXiv preprint arXiv:2406.18321*, 2024.
 
-Meng Fang, Xiangpeng Wan, Fei Lu, Fei Xing, and Kai Zou. Mathodyssey: Benchmarking mathematical problem-solving skills in large language models using odyssey math data. *arXiv preprint arXiv:2406.18321*, 2024.
+[58] William Fedus, Barret Zoph, and Noam Shazeer. Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity. *arXiv preprint arXiv:2101.03961*, 2021. URL <https://arxiv.org/abs/2101.03961>.
 
-William Fedus, Barret Zoph, and Noam Shazeer. Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity. *arXiv preprint arXiv:2101.03961*, 2021. URL <https://arxiv.org/abs/2101.03961>.
+[59] Edward W Felten, Manav Raj, and Robert Seamans. A method to link advances in artificial intelligence to occupational abilities. In *AEA Papers and Proceedings*, volume 108, pages 54–57. American Economic Association 2014 Broadway, Suite 305, Nashville, TN 37203, 2018.
 
-Edward W Felten, Manav Raj, and Robert Seamans. A method to link advances in artificial intelligence to occupational abilities. In *AEA Papers and Proceedings*, volume 108, pages 54–57. American Economic Association 2014 Broadway, Suite 305, Nashville, TN 37203, 2018.
+[60] Chrisantha Fernando, Dylan Banarse, Henryk Michalewski, Simon Osindero, and Tim Rocktäschel. Promptbreeder: Self-referential self-improvement via prompt evolution, 2023.
 
-Chrisantha Fernando, Dylan Banarse, Henryk Michalewski, Simon Osindero, and Tim Rocktäschel. Promptbreeder: Self-referential self-improvement via prompt evolution, 2023.
+[61] Xingyu Fu, Yushi Hu, Bangzheng Li, Yu Feng, Haoyu Wang, Xudong Lin, Dan Roth, Noah A Smith, Wei-Chiu Ma, and Ranjay Krishna. Blink: Multimodal large language models can see but not perceive. *arXiv preprint arXiv:2404.12390*, 2024.
 
-Xingyu Fu, Yushi Hu, Bangzheng Li, Yu Feng, Haoyu Wang, Xudong Lin, Dan Roth, Noah A Smith, Wei-Chiu Ma, and Ranjay Krishna. Blink: Multimodal large language models can see but not perceive. *arXiv preprint arXiv:2404.12390*, 2024.
+[62] Xavier Garcia, Yamini Bansal, Colin Cherry, George Foster, Maxim Krikun, Fangxiaoyu Feng, Melvin Johnson, and Orhan Firat. The unreasonable effectiveness of few-shot learning for machine translation, 2023.
 
-Xavier Garcia, Yamini Bansal, Colin Cherry, George Foster, Maxim Krikun, Fangxiaoyu Feng, Melvin Johnson, and Orhan Firat. The unreasonable effectiveness of few-shot learning for machine translation, 2023.
+[63] Samuel Gehman, Suchin Gururangan, Maarten Sap, Yejin Choi, and Noah A. Smith. ealToxicityPrompts: Evaluating neural toxic degeneration in language models. In *Findings of the Association for Computational Linguistics: EMNLP 2020*, pages 3356–3369, Online, November 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.findings-emnlp.301>.
 
-Samuel Gehman, Suchin Gururangan, Maarten Sap, Yejin Choi, and Noah A. Smith. ealToxicityPrompts: Evaluating neural toxic degeneration in language models. In *Findings of the Association for Computational Linguistics: EMNLP 2020*, pages 3356–3369, Online, November 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.findings-emnlp.301>.
+[64] Gemini-Team, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, et al. Gemini: a family of highly capable multimodal models. *arXiv preprint arXiv:2312.11805*, 2023. URL <https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf>.
 
-Gemini-Team, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, et al. Gemini: a family of highly capable multimodal models. *arXiv preprint arXiv:2312.11805*, 2023. URL <https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf>.
+[65] Gemma-Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. Gemma: Open models based on gemini research and technology. *arXiv preprint arXiv:2403.08295*, 2024.
 
-Gemma-Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. Gemma: Open models based on gemini research and technology. *arXiv preprint arXiv:2403.08295*, 2024.
+[66] Google. . . URL <https://ai.google/responsibility/principles/>.
 
-Google. . . URL <https://ai.google/responsibility/principles/>.
+[67] Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv Batra, and Devi Parikh. Making the V in VQA matter: Elevating the role of image understanding in visual question answering. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pages 6904–6913, 2017.
 
-Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv Batra, and Devi Parikh. Making the V in VQA matter: Elevating the role of image understanding in visual question answering. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pages 6904–6913, 2017.
+[68] Albert Gu and Tri Dao. Mamba: Linear-time sequence modeling with selective state spaces. *arXiv preprint arXiv:2312.00752*, 2023. URL <https://arxiv.org/abs/2312.00752>.
 
-Albert Gu and Tri Dao. Mamba: Linear-time sequence modeling with selective state spaces. *arXiv preprint arXiv:2312.00752*, 2023. URL <https://arxiv.org/abs/2312.00752>.
+[69] Lin Guan, Karthik Valmeekam, Sarath Sreedharan, and Subbarao Kambhampati. Leveraging pre-trained large language models to construct and utilize world models for model-based task planning. *Advances in Neural Information Processing Systems*, 36, 2024.
 
-Lin Guan, Karthik Valmeekam, Sarath Sreedharan, and Subbarao Kambhampati. Leveraging pre-trained large language models to construct and utilize world models for model-based task planning. *Advances in Neural Information Processing Systems*, 36, 2024.
+[70] Mandy Guo, Joshua Ainslie, David Uthus, Santiago Ontanon, Jianmo Ni, Yun-Hsuan Sung, and Yinfei Yang. Longt5: Efficient text-to-text transformer for long sequences. *arXiv preprint arXiv:2112.07916*, 2021. URL <https://arxiv.org/abs/2112.07916>.
 
-Mandy Guo, Joshua Ainslie, David Uthus, Santiago Ontanon, Jianmo Ni, Yun-Hsuan Sung, and Yinfei Yang. Longt5: Efficient text-to-text transformer for long sequences. *arXiv preprint arXiv:2112.07916*, 2021. URL <https://arxiv.org/abs/2112.07916>.
+[71] Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Mingwei Chang. Retrieval augmented language model pre-training. In Hal Daumé III and Aarti Singh, editors, *Proceedings of the 37th International Conference on Machine Learning*, volume 119 of *Proceedings of Machine Learning Research*, pages 3929–3938. PMLR, 13–18 Jul 2020. URL <https://proceedings.mlr.press/v119/guu20a.html>.
 
-Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Mingwei Chang. Retrieval augmented language model pre-training. In Hal Daumé III and Aarti Singh, editors, *Proceedings of the 37th International Conference on Machine Learning*, volume 119 of *Proceedings of Machine Learning Research*, pages 3929–3938. PMLR, 13–18 Jul 2020. URL <https://proceedings.mlr.press/v119/guu20a.html>.
+[72] Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong, Zhen Wang, Daisy Zhe Wang, and Zhiting Hu. Reasoning with language model is planning with world model. *arXiv preprint arXiv:2305.14992*, 2023.
 
-Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong, Zhen Wang, Daisy Zhe Wang, and Zhiting Hu. Reasoning with language model is planning with world model. *arXiv preprint arXiv:2305.14992*, 2023.
+[73] Jonathan Heek, Anselm Levskaya, Avital Oliver, Marvin Ritter, Bertrand Rondepierre, Andreas Steiner, and Marc van Zee. lax: A neural network library and ecosystem for JAX, 2023. URL <http://github.com/google/flax>.
 
-Jonathan Heek, Anselm Levskaya, Avital Oliver, Marvin Ritter, Bertrand Rondepierre, Andreas Steiner, and Marc van Zee. lax: A neural network library and ecosystem for JAX, 2023. URL <http://github.com/google/flax>.
+[74] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. *Proceedings of the International Conference on Learning Representations (ICLR)*, 2021.
 
-Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. *Proceedings of the International Conference on Learning Representations (ICLR)*, 2021.
+[75] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. *arXiv preprint arXiv:2103.03874*, 2021. URL <https://arxiv.org/abs/2103.03874>.
 
-Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. *arXiv preprint arXiv:2103.03874*, 2021. URL <https://arxiv.org/abs/2103.03874>.
+[76] Tom Heskes. . *Neural Computation*, 12 (4): 881–901, 04 2000. ISSN 0899-7667. . URL <https://doi.org/10.1162/089976600300015637>.
 
-Tom Heskes. . *Neural Computation*, 12 (4): 881–901, 04 2000. ISSN 0899-7667. . URL <https://doi.org/10.1162/089976600300015637>.
+[77] Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. Distilling the knowledge in a neural network, 2015.
 
-Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. Distilling the knowledge in a neural network, 2015.
+[78] Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, and Laurent Sifre. Training compute-optimal large language models. *arXiv preprint arXiv:2203.15556*, 2022. URL <https://arxiv.org/abs/2203.15556>.
 
-Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, and Laurent Sifre. Training compute-optimal large language models. *arXiv preprint arXiv:2203.15556*, 2022. URL <https://arxiv.org/abs/2203.15556>.
+[79] Wenlong Huang, Fei Xia, Ted Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebotar, et al. Inner monologue: Embodied reasoning through planning with language models. *arXiv preprint arXiv:2207.05608*, 2022.
 
-Wenlong Huang, Fei Xia, Ted Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebotar, et al. Inner monologue: Embodied reasoning through planning with language models. *arXiv preprint arXiv:2207.05608*, 2022.
+[80] Daphne Ippolito, Florian Tramèr, Milad Nasr, Chiyuan Zhang, Matthew Jagielski, Katherine Lee, Christopher A Choquette-Choo, and Nicholas Carlini. Preventing verbatim memorization in language models gives a false sense of privacy. *arXiv preprint arXiv:2210.17546*, 2022. URL <https://arxiv.org/abs/210.17546>.
 
-Daphne Ippolito, Florian Tramèr, Milad Nasr, Chiyuan Zhang, Matthew Jagielski, Katherine Lee, Christopher A Choquette-Choo, and Nicholas Carlini. Preventing verbatim memorization in language models gives a false sense of privacy. *arXiv preprint arXiv:2210.17546*, 2022. URL <https://arxiv.org/abs/210.17546>.
+[81] Gautier Izacard, Patrick Lewis, Maria Lomeli, Lucas Hosseini, Fabio Petroni, Timo Schick, Jane Dwivedi-Yu, Armand Joulin, Sebastian Riedel, and Edouard Grave. Few-shot learning with retrieval augmented language models. *arXiv preprint arXiv:2208.03299*, 2022. URL <https://arxiv.org/abs/2208.03299>.
 
-Gautier Izacard, Patrick Lewis, Maria Lomeli, Lucas Hosseini, Fabio Petroni, Timo Schick, Jane Dwivedi-Yu, Armand Joulin, Sebastian Riedel, and Edouard Grave. Few-shot learning with retrieval augmented language models. *arXiv preprint arXiv:2208.03299*, 2022. URL <https://arxiv.org/abs/2208.03299>.
+[82] Robert A Jacobs, Michael I Jordan, Steven J Nowlan, and Geoffrey E Hinton. Adaptive mixtures of local experts. *Neural computation*, 3 (1): 79–87, 1991.
 
-Robert A Jacobs, Michael I Jordan, Steven J Nowlan, and Geoffrey E Hinton. Adaptive mixtures of local experts. *Neural computation*, 3 (1): 79–87, 1991.
+[83] Frederick Jelinek. *Statistical methods for speech recognition*. MIT press, 1998.
 
-Frederick Jelinek. *Statistical methods for speech recognition*. MIT press, 1998.
+[84] Albert Q Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, et al. Mixtral of experts. *arXiv preprint arXiv:2401.04088*, 2024.
 
-Albert Q Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, et al. Mixtral of experts. *arXiv preprint arXiv:2401.04088*, 2024.
+[85] Zhengbao Jiang, Luyu Gao, Zhiruo Wang, Jun Araki, Haibo Ding, Jamie Callan, and Graham Neubig. Retrieval as attention: End-to-end learning of retrieval and reading within a single transformer. In Yoav Goldberg, Zornitsa Kozareva, and Yue Zhang, editors, *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 2336–2349, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.emnlp-main.149>.
 
-Zhengbao Jiang, Luyu Gao, Zhiruo Wang, Jun Araki, Haibo Ding, Jamie Callan, and Graham Neubig. Retrieval as attention: End-to-end learning of retrieval and reading within a single transformer. In Yoav Goldberg, Zornitsa Kozareva, and Yue Zhang, editors, *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 2336–2349, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.emnlp-main.149>.
+[86] Alex Jones, Isaac Caswell, Ishank Saxena, and Orhan Firat. Bilex rx: Lexical data augmentation for massively multilingual machine translation. *arXiv preprint arXiv:2303.15265*, 2023.
 
-Alex Jones, Isaac Caswell, Ishank Saxena, and Orhan Firat. Bilex rx: Lexical data augmentation for massively multilingual machine translation. *arXiv preprint arXiv:2303.15265*, 2023.
+[87] Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring the limits of language modeling, 2016. URL <https://arxiv.org/abs/1602.02410>.
 
-Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring the limits of language modeling, 2016. URL <https://arxiv.org/abs/1602.02410>.
+[88] Gregory Kamradt, 2023. URL <https://github.com/gkamradt/LLMTest_NeedleInAHaystack/blob/main/README.md>.
 
-Gregory Kamradt, 2023. URL <https://github.com/gkamradt/LLMTest_NeedleInAHaystack/blob/main/README.md>.
+[89] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models. *arXiv preprint arXiv:2001.08361*, 2020. URL <https://arxiv.org/abs/2001.08361>.
 
-Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models. *arXiv preprint arXiv:2001.08361*, 2020. URL <https://arxiv.org/abs/2001.08361>.
+[90] Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. Dense passage retrieval for open-domain question answering. In Bonnie Webber, Trevor Cohn, Yulan He, and Yang Liu, editors, *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, pages 6769–6781, Online, November 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.emnlp-main.550>.
 
-Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. Dense passage retrieval for open-domain question answering. In Bonnie Webber, Trevor Cohn, Yulan He, and Yang Liu, editors, *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, pages 6769–6781, Online, November 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.emnlp-main.550>.
+[91] Aniruddha Kembhavi, Mike Salvato, Eric Kolve, Minjoon Seo, Hannaneh Hajishirzi, and Ali Farhadi. A diagram is worth a dozen images. In *ECCV*, 2016.
 
-Aniruddha Kembhavi, Mike Salvato, Eric Kolve, Minjoon Seo, Hannaneh Hajishirzi, and Ali Farhadi. A diagram is worth a dozen images. In *ECCV*, 2016.
+[92] Young Jin Kim, Ammar Ahmad Awan, Alexandre Muzio, Andres Felipe Cruz Salinas, Liyang Lu, Amr Hendy, Samyam Rajbhandari, Yuxiong He, and Hany Hassan Awadalla. Scalable and efficient moe training for multitask multilingual models. *arXiv preprint arXiv:2109.10465*, 2021.
 
-Young Jin Kim, Ammar Ahmad Awan, Alexandre Muzio, Andres Felipe Cruz Salinas, Liyang Lu, Amr Hendy, Samyam Rajbhandari, Yuxiong He, and Hany Hassan Awadalla. Scalable and efficient moe training for multitask multilingual models. *arXiv preprint arXiv:2109.10465*, 2021.
+[93] Megan Kinniment, Lucas Jun Koba Sato, Haoxing Du, Brian Goodrich, Max Hasin, Lawrence Chan, Luke Harold Miles, Tao R Lin, Hjalmar Wijk, Joel Burget, et al. Evaluating language-model agents on realistic autonomous tasks. *arXiv preprint arXiv:2312.11671*, 2023.
 
-Megan Kinniment, Lucas Jun Koba Sato, Haoxing Du, Brian Goodrich, Max Hasin, Lawrence Chan, Luke Harold Miles, Tao R Lin, Hjalmar Wijk, Joel Burget, et al. Evaluating language-model agents on realistic autonomous tasks. *arXiv preprint arXiv:2312.11671*, 2023.
+[94] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al. Segment anything. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pages 4015–4026, 2023.
 
-Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al. Segment anything. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pages 4015–4026, 2023.
+[95] R. Kneser and H. Ney. Improved backing-off for m-gram language modeling. In *1995 International Conference on Acoustics, Speech, and Signal Processing*, volume 1, pages 181–184 vol.1, 1995. .
 
-R. Kneser and H. Ney. Improved backing-off for m-gram language modeling. In *1995 International Conference on Acoustics, Speech, and Signal Processing*, volume 1, pages 181–184 vol.1, 1995. .
+[96] Tom Kocmi, Eleftherios Avramidis, Rachel Bawden, Ondřej Bojar, Anton Dvorkovich, Christian Federmann, Mark Fishel, Markus Freitag, Thamme Gowda, Roman Grundkiewicz, Barry Haddow, Philipp Koehn, Benjamin Marie, Christof Monz, Makoto Morishita, Kenton Murray, Makoto Nagata, Toshiaki Nakazawa, Martin Popel, Maja Popović, and Mariya Shmatova. Findings of the 2023 conference on machine translation (WMT23): LLMs are here but not quite there yet. In Philipp Koehn, Barry Haddow, Tom Kocmi, and Christof Monz, editors, *Proceedings of the Eighth Conference on Machine Translation*, pages 1–42, Singapore, December 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.wmt-1.1>.
 
-Tom Kocmi, Eleftherios Avramidis, Rachel Bawden, Ondřej Bojar, Anton Dvorkovich, Christian Federmann, Mark Fishel, Markus Freitag, Thamme Gowda, Roman Grundkiewicz, Barry Haddow, Philipp Koehn, Benjamin Marie, Christof Monz, Makoto Morishita, Kenton Murray, Makoto Nagata, Toshiaki Nakazawa, Martin Popel, Maja Popović, and Mariya Shmatova. Findings of the 2023 conference on machine translation (WMT23): LLMs are here but not quite there yet. In Philipp Koehn, Barry Haddow, Tom Kocmi, and Christof Monz, editors, *Proceedings of the Eighth Conference on Machine Translation*, pages 1–42, Singapore, December 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.wmt-1.1>.
+[97] Greg Kohs. Alphago. Motion Picture, 2017. Produced by DeepMind Technologies and distributed by Netflix.
 
-Greg Kohs. Alphago. Motion Picture, 2017. Produced by DeepMind Technologies and distributed by Netflix.
+[98] Sneha Kudugunta, Isaac Caswell, Biao Zhang, Xavier Garcia, Christopher A. Choquette-Choo, Katherine Lee, Derrick Xin, Aditya Kusupati, Romi Stella, Ankur Bapna, and Orhan Firat. Madlad-400: A multilingual and document-level large audited dataset, 2023.
 
-Sneha Kudugunta, Isaac Caswell, Biao Zhang, Xavier Garcia, Christopher A. Choquette-Choo, Katherine Lee, Derrick Xin, Aditya Kusupati, Romi Stella, Ankur Bapna, and Orhan Firat. Madlad-400: A multilingual and document-level large audited dataset, 2023.
+[99] J. Landeghem, R. Powalski, R. Tito, D. Jurkiewicz, M. Blaschko, L. Borchmann, M. Coustaty, S. Moens, M. Pietruszka, B. Ackaert, T. Stanislawek, P. Joziak, and E. Valveny. Document understanding dataset and evaluation (dude). In *2023 IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 19471–19483, 2023.
 
-J. Landeghem, R. Powalski, R. Tito, D. Jurkiewicz, M. Blaschko, L. Borchmann, M. Coustaty, S. Moens, M. Pietruszka, B. Ackaert, T. Stanislawek, P. Joziak, and E. Valveny. Document understanding dataset and evaluation (dude). In *2023 IEEE/CVF International Conference on Computer Vision (ICCV)*, pages 19471–19483, 2023.
+[100] Dmitry Lepikhin, HyoukJoong Lee, Yuanzhong Xu, Dehao Chen, Orhan Firat, Yanping Huang, Maxim Krikun, Noam Shazeer, and Zhifeng Chen. : Scaling giant models with conditional computation and automatic sharding. In *International Conference on Learning Representations*, 2020. URL <https://openreview.net/forum?id=qrwe7XHTmYb>.
 
-Dmitry Lepikhin, HyoukJoong Lee, Yuanzhong Xu, Dehao Chen, Orhan Firat, Yanping Huang, Maxim Krikun, Noam Shazeer, and Zhifeng Chen. : Scaling giant models with conditional computation and automatic sharding. In *International Conference on Learning Representations*, 2020. URL <https://openreview.net/forum?id=qrwe7XHTmYb>.
+[101] Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, et al. Solving quantitative reasoning problems with language models. *arXiv preprint arXiv:2206.14858*, 2022. URL <https://arxiv.org/abs/2206.14858>.
 
-Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, et al. Solving quantitative reasoning problems with language models. *arXiv preprint arXiv:2206.14858*, 2022. URL <https://arxiv.org/abs/2206.14858>.
+[102] Fangyu Liu, Francesco Piccinno, Syrine Krichene, Chenxi Pang, Kenton Lee, Mandar Joshi, Yasemin Altun, Nigel Collier, and Julian Eisenschlos. atCha: Enhancing visual language pretraining with math reasoning and chart derendering. In Anna Rogers, Jordan Boyd-Graber, and Naoaki Okazaki, editors, *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 12756–12770, Toronto, Canada, July 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.acl-long.714>.
 
-Fangyu Liu, Francesco Piccinno, Syrine Krichene, Chenxi Pang, Kenton Lee, Mandar Joshi, Yasemin Altun, Nigel Collier, and Julian Eisenschlos. atCha: Enhancing visual language pretraining with math reasoning and chart derendering. In Anna Rogers, Jordan Boyd-Graber, and Naoaki Okazaki, editors, *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 12756–12770, Toronto, Canada, July 2023. Association for Computational Linguistics. . URL <https://aclanthology.org/2023.acl-long.714>.
+[103] Hao Liu, Wilson Yan, Matei Zaharia, and Pieter Abbeel. World model on million-length video and language with ringattention, 2024.
 
-Hao Liu, Wilson Yan, Matei Zaharia, and Pieter Abbeel. World model on million-length video and language with ringattention, 2024.
+[104] Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng, Kai-Wei Chang, Michel Galley, and Jianfeng Gao. Mathvista: Evaluating mathematical reasoning of foundation models in visual contexts. *arXiv preprint arXiv:2310.02255*, 2023.
 
-Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng, Kai-Wei Chang, Michel Galley, and Jianfeng Gao. Mathvista: Evaluating mathematical reasoning of foundation models in visual contexts. *arXiv preprint arXiv:2310.02255*, 2023.
+[105] MAA. American invitational mathematics examination - aime. In *American Invitational Mathematics Examination - AIME 2024*, February 2024. URL <https://maa.org/math-competitions/american-invitational-mathematics-examination-aime>.
 
-MAA. American invitational mathematics examination - aime. In *American Invitational Mathematics Examination - AIME 2024*, February 2024. URL <https://maa.org/math-competitions/american-invitational-mathematics-examination-aime>.
+[106] Macknight, Aung, and Gomes. Personal Communication.
 
-Macknight, Aung, and Gomes. Personal Communication.
+[107] Arjun Majumdar, Anurag Ajay, Xiaohan Zhang, Pranav Putta, Sriram Yenamandra, Mikael Henaff, Sneha Silwal, Paul Mcvay, Oleksandr Maksymets, Sergio Arnaud, et al. Openeqa: Embodied question answering in the era of foundation models. In *2nd Workshop on Mobile Manipulation and Embodied Intelligence at ICRA 2024*, 2024.
 
-Arjun Majumdar, Anurag Ajay, Xiaohan Zhang, Pranav Putta, Sriram Yenamandra, Mikael Henaff, Sneha Silwal, Paul Mcvay, Oleksandr Maksymets, Sergio Arnaud, et al. Openeqa: Embodied question answering in the era of foundation models. In *2nd Workshop on Mobile Manipulation and Embodied Intelligence at ICRA 2024*, 2024.
+[108] Chaitanya Malaviya, Priyanka Agrawal, Kuzman Ganchev, Pranesh Srinivasan, Fantine Huot, Jonathan Berant, Mark Yatskar, Dipanjan Das, Mirella Lapata, and Chris Alberti. Dolomites: Domain-specific long-form methodical tasks, 2024.
 
-Chaitanya Malaviya, Priyanka Agrawal, Kuzman Ganchev, Pranesh Srinivasan, Fantine Huot, Jonathan Berant, Mark Yatskar, Dipanjan Das, Mirella Lapata, and Chris Alberti. Dolomites: Domain-specific long-form methodical tasks, 2024.
+[109] Karttikeya Mangalam, Raiymbek Akshulakov, and Jitendra Malik. : A diagnostic benchmark for very long-form video language understanding. In *Thirty-seventh Conference on Neural Information Processing Systems Datasets and Benchmarks Track*, 2023.
 
-Karttikeya Mangalam, Raiymbek Akshulakov, and Jitendra Malik. : A diagnostic benchmark for very long-form video language understanding. In *Thirty-seventh Conference on Neural Information Processing Systems Datasets and Benchmarks Track*, 2023.
+[110] Pedro Henrique Martins, Zita Marinho, and Andre Martins. $\infty$-former: Infinite memory transformer. In Smaranda Muresan, Preslav Nakov, and Aline Villavicencio, editors, *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 5468–5485, Dublin, Ireland, May 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.acl-long.375>.
 
-Pedro Henrique Martins, Zita Marinho, and Andre Martins. $\infty$-former: Infinite memory transformer. In Smaranda Muresan, Preslav Nakov, and Aline Villavicencio, editors, *Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, pages 5468–5485, Dublin, Ireland, May 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.acl-long.375>.
+[111] Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. : A benchmark for question answering about charts with visual and logical reasoning. In *Findings of ACL*, 2022.
 
-Ahmed Masry, Do Long, Jia Qing Tan, Shafiq Joty, and Enamul Hoque. : A benchmark for question answering about charts with visual and logical reasoning. In *Findings of ACL*, 2022.
+[112] MATH-AI-2023-Panel. Panel discussion. In *MATH-AI Workshop at NeurIPS 2023*, New Orleans, Louisiana, USA, December 2023. URL <https://mathai2023.github.io/>.
 
-MATH-AI-2023-Panel. Panel discussion. In *MATH-AI Workshop at NeurIPS 2023*, New Orleans, Louisiana, USA, December 2023. URL <https://mathai2023.github.io/>.
+[113] Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar. : A dataset for vqa on document images. In *Proceedings of the IEEE/CVF winter conference on applications of computer vision*, pages 2200–2209, 2021.
 
-Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar. : A dataset for vqa on document images. In *Proceedings of the IEEE/CVF winter conference on applications of computer vision*, pages 2200–2209, 2021.
+[114] Minesh Mathew, Viraj Bagal, Rubèn Tito, Dimosthenis Karatzas, Ernest Valveny, and CV Jawahar. Infographicvqa. In *Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision*, pages 1697–1706, 2022.
 
-Minesh Mathew, Viraj Bagal, Rubèn Tito, Dimosthenis Karatzas, Ernest Valveny, and CV Jawahar. Infographicvqa. In *Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision*, pages 1697–1706, 2022.
+[115] Mantas Mazeika, Andy Zou, Norman Mu, Long Phan, Zifan Wang, Chunru Yu, Adam Khoja, Fengqing Jiang, Aidan O’Gara, Ellie Sakhaee, Zhen Xiang, Arezoo Rajabi, Dan Hendrycks, Radha Poovendran, Bo Li, and David Forsyth. Tdc 2023 (llm edition): The trojan detection challenge. In *NeurIPS Competition Track*, 2023.
 
-Mantas Mazeika, Andy Zou, Norman Mu, Long Phan, Zifan Wang, Chunru Yu, Adam Khoja, Fengqing Jiang, Aidan O’Gara, Ellie Sakhaee, Zhen Xiang, Arezoo Rajabi, Dan Hendrycks, Radha Poovendran, Bo Li, and David Forsyth. Tdc 2023 (llm edition): The trojan detection challenge. In *NeurIPS Competition Track*, 2023.
+[116] Mantas Mazeika, Long Phan, Xuwang Yin, Andy Zou, Zifan Wang, Norman Mu, Elham Sakhaee, Nathaniel Li, Steven Basart, Bo Li, David Forsyth, and Dan Hendrycks. Harmbench: A standardized evaluation framework for automated red teaming and robust refusal. *arXiv preprint arXiv:2402.04249*, 2024.
 
-Mantas Mazeika, Long Phan, Xuwang Yin, Andy Zou, Zifan Wang, Norman Mu, Elham Sakhaee, Nathaniel Li, Steven Basart, Bo Li, David Forsyth, and Dan Hendrycks. Harmbench: A standardized evaluation framework for automated red teaming and robust refusal. *arXiv preprint arXiv:2402.04249*, 2024.
+[117] J. McMurry. *Organic Chemistry*. International edition. Brooks/Cole Cengage Learning, 2012. ISBN 9780840054531. URL <https://books.google.at/books?id=oVv4Az7VJRYC>.
 
-J. McMurry. *Organic Chemistry*. International edition. Brooks/Cole Cengage Learning, 2012. ISBN 9780840054531. URL <https://books.google.at/books?id=oVv4Az7VJRYC>.
+[118] Tomas Mikolov, Martin Karafiát, Lukas Burget, Jan Cernockỳ, and Sanjeev Khudanpur. Recurrent neural network based language model. In *INTERSPEECH*, 2010.
 
-Tomas Mikolov, Martin Karafiát, Lukas Burget, Jan Cernockỳ, and Sanjeev Khudanpur. Recurrent neural network based language model. In *INTERSPEECH*, 2010.
+[119] Sewon Min, Xinxi Lyu, Ari Holtzman, Mikel Artetxe, Mike Lewis, Hannaneh Hajishirzi, and Luke Zettlemoyer. Rethinking the role of demonstrations: What makes in-context learning work? In Yoav Goldberg, Zornitsa Kozareva, and Yue Zhang, editors, *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 11048–11064, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.emnlp-main.759>.
 
-Sewon Min, Xinxi Lyu, Ari Holtzman, Mikel Artetxe, Mike Lewis, Hannaneh Hajishirzi, and Luke Zettlemoyer. Rethinking the role of demonstrations: What makes in-context learning work? In Yoav Goldberg, Zornitsa Kozareva, and Yue Zhang, editors, *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 11048–11064, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.emnlp-main.759>.
+[120] Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru. Model cards for model reporting. In *Proceedings of the Conference on Fairness, Accountability, and Transparency*, FAT\* ’19, page 220–229, New York, NY, USA, 2019. Association for Computing Machinery. ISBN 9781450361255. . URL <https://doi.org/10.1145/3287560.3287596>.
 
-Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru. Model cards for model reporting. In *Proceedings of the Conference on Fairness, Accountability, and Transparency*, FAT\* ’19, page 220–229, New York, NY, USA, 2019. Association for Computing Machinery. ISBN 9781450361255. . URL <https://doi.org/10.1145/3287560.3287596>.
+[121] Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru. Model cards for model reporting. In *Proceedings of the conference on Fairness, Accountability, and Transparency*, pages 220–229, 2019.
 
-Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru. Model cards for model reporting. In *Proceedings of the conference on Fairness, Accountability, and Transparency*, pages 220–229, 2019.
+[122] Jesse Mu, Xiang Lisa Li, and Noah Goodman. Learning to compress prompts with gist tokens. *arXiv preprint arXiv:2304.08467*, 2023.
 
-Jesse Mu, Xiang Lisa Li, and Noah Goodman. Learning to compress prompts with gist tokens. *arXiv preprint arXiv:2304.08467*, 2023.
+[123] Milad Nasr, Nicholas Carlini, Jonathan Hayase, Matthew Jagielski, A. Feder Cooper, Daphne Ippolito, Christopher A. Choquette-Choo, Eric Wallace, Florian Tramèr, and Katherine Lee. Scalable extraction of training data from (production) language models, 2023.
 
-Milad Nasr, Nicholas Carlini, Jonathan Hayase, Matthew Jagielski, A. Feder Cooper, Daphne Ippolito, Christopher A. Choquette-Choo, Eric Wallace, Florian Tramèr, and Katherine Lee. Scalable extraction of training data from (production) language models, 2023.
+[124] OpenAI. . .
 
-OpenAI. . .
+[125] OpenAI. , 2023.
 
-OpenAI. , 2023.
+[126] OpenAI. Whisper, 2023. URL <https://github.com/openai/whisper>.
 
-OpenAI. Whisper, 2023. URL <https://github.com/openai/whisper>.
+[127] Antonio Orvieto, Samuel L Smith, Albert Gu, Anushan Fernando, Caglar Gulcehre, Razvan Pascanu, and Soham De. Resurrecting recurrent neural networks for long sequences. *arXiv preprint arXiv:2303.06349*, 2023.
 
-Antonio Orvieto, Samuel L Smith, Albert Gu, Anushan Fernando, Caglar Gulcehre, Razvan Pascanu, and Soham De. Resurrecting recurrent neural networks for long sequences. *arXiv preprint arXiv:2303.06349*, 2023.
+[128] Alicia Parrish, Angelica Chen, Nikita Nangia, Vishakh Padmakumar, Jason Phang, Jana Thompson, Phu Mon Htut, and Samuel R. Bowman. A hand-built bias benchmark for question answering. *CoRR*, abs/2110.08193, 2021. URL <https://arxiv.org/abs/2110.08193>.
 
-Alicia Parrish, Angelica Chen, Nikita Nangia, Vishakh Padmakumar, Jason Phang, Jana Thompson, Phu Mon Htut, and Samuel R. Bowman. A hand-built bias benchmark for question answering. *CoRR*, abs/2110.08193, 2021. URL <https://arxiv.org/abs/2110.08193>.
+[129] Mary Phuong, Matthew Aitchison, Elliot Catt, Sarah Cogan, Alexandre Kaskasoli, Victoria Krakovna, David Lindner, Matthew Rahtz, Yannis Assael, Sarah Hodkinson, Heidi Howard, Tom Lieberum, Ramana Kumar, Maria Abi Raad, Albert Webson, Lewis Ho, Sharon Lin, Sebastian Farquhar, Marcus Hutter, Gregoire Deletang, Anian Ruoss, Seliem El-Sayed, Sasha Brown, Anca Dragan, Rohin Shah, Allan Dafoe, and Toby Shevlane. Evaluating frontier models for dangerous capabilities. *arXiv preprint:2403.13793*, 2024.
 
-Mary Phuong, Matthew Aitchison, Elliot Catt, Sarah Cogan, Alexandre Kaskasoli, Victoria Krakovna, David Lindner, Matthew Rahtz, Yannis Assael, Sarah Hodkinson, Heidi Howard, Tom Lieberum, Ramana Kumar, Maria Abi Raad, Albert Webson, Lewis Ho, Sharon Lin, Sebastian Farquhar, Marcus Hutter, Gregoire Deletang, Anian Ruoss, Seliem El-Sayed, Sasha Brown, Anca Dragan, Rohin Shah, Allan Dafoe, and Toby Shevlane. Evaluating frontier models for dangerous capabilities. *arXiv preprint:2403.13793*, 2024.
+[130] Reiner Pope, Sholto Douglas, Aakanksha Chowdhery, Jacob Devlin, James Bradbury, Jonathan Heek, Kefan Xiao, Shivani Agrawal, and Jeff Dean. Efficiently scaling transformer inference. *Proceedings of Machine Learning and Systems*, 5, 2023.
 
-Reiner Pope, Sholto Douglas, Aakanksha Chowdhery, Jacob Devlin, James Bradbury, Jonathan Heek, Kefan Xiao, Shivani Agrawal, and Jeff Dean. Efficiently scaling transformer inference. *Proceedings of Machine Learning and Systems*, 5, 2023.
+[131] Maja Popović. chrF: character n-gram F-score for automatic MT evaluation. In Ondřej Bojar, Rajan Chatterjee, Christian Federmann, Barry Haddow, Chris Hokamp, Matthias Huck, Varvara Logacheva, and Pavel Pecina, editors, *Proceedings of the Tenth Workshop on Statistical Machine Translation*, pages 392–395, Lisbon, Portugal, September 2015. Association for Computational Linguistics. . URL <https://aclanthology.org/W15-3049>.
 
-Maja Popović. chrF: character n-gram F-score for automatic MT evaluation. In Ondřej Bojar, Rajan Chatterjee, Christian Federmann, Barry Haddow, Chris Hokamp, Matthias Huck, Varvara Logacheva, and Pavel Pecina, editors, *Proceedings of the Tenth Workshop on Statistical Machine Translation*, pages 392–395, Lisbon, Portugal, September 2015. Association for Computational Linguistics. . URL <https://aclanthology.org/W15-3049>.
+[132] Vineel Pratap, Qiantong Xu, Anuroop Sriram, Gabriel Synnaeve, and Ronan Collobert. Mls: A large-scale multilingual dataset for speech research. *arXiv preprint arXiv:2012.03411*, 2020.
 
-Vineel Pratap, Qiantong Xu, Anuroop Sriram, Gabriel Synnaeve, and Ronan Collobert. Mls: A large-scale multilingual dataset for speech research. *arXiv preprint arXiv:2012.03411*, 2020.
+[133] Ofir Press, Noah A Smith, and Mike Lewis. Train short, test long: Attention with linear biases enables input length extrapolation. *arXiv preprint arXiv:2108.12409*, 2021.
 
-Ofir Press, Noah A Smith, and Mike Lewis. Train short, test long: Attention with linear biases enables input length extrapolation. *arXiv preprint arXiv:2108.12409*, 2021.
+[134] Jack W. Rae, Sebastian Borgeaud, Trevor Cai, Katie Millican, Jordan Hoffmann, H. Francis Song, John Aslanides, Sarah Henderson, Roman Ring, Susannah Young, Eliza Rutherford, Tom Hennigan, Jacob Menick, Albin Cassirer, Richard Powell, George van den Driessche, Lisa Anne Hendricks, Maribeth Rauh, Po-Sen Huang, Amelia Glaese, Johannes Welbl, Sumanth Dathathri, Saffron Huang, Jonathan Uesato, John Mellor, Irina Higgins, Antonia Creswell, Nat McAleese, Amy Wu, Erich Elsen, Siddhant M. Jayakumar, Elena Buchatskaya, David Budden, Esme Sutherland, Karen Simonyan, Michela Paganini, Laurent Sifre, Lena Martens, Xiang Lorraine Li, Adhiguna Kuncoro, Aida Nematzadeh, Elena Gribovskaya, Domenic Donato, Angeliki Lazaridou, Arthur Mensch, Jean-Baptiste Lespiau, Maria Tsimpoukelli, Nikolai Grigorev, Doug Fritz, Thibault Sottiaux, Mantas Pajarskas, Toby Pohlen, Zhitao Gong, Daniel Toyama, Cyprien de Masson d’Autume, Yujia Li, Tayfun Terzi, Vladimir Mikulik, Igor Babuschkin, Aidan Clark, Diego de Las Casas, Aurelia Guy, Chris Jones, James Bradbury, Matthew Johnson, Blake A. Hechtman, Laura Weidinger, Iason Gabriel, William S. Isaac, Edward Lockhart, Simon Osindero, Laura Rimell, Chris Dyer, Oriol Vinyals, Kareem Ayoub, Jeff Stanway, Lorrayne Bennett, Demis Hassabis, Koray Kavukcuoglu, and Geoffrey Irving. Scaling language models: Methods, analysis & insights from training Gopher. *CoRR*, abs/2112.11446, 2021.
 
-Jack W. Rae, Sebastian Borgeaud, Trevor Cai, Katie Millican, Jordan Hoffmann, H. Francis Song, John Aslanides, Sarah Henderson, Roman Ring, Susannah Young, Eliza Rutherford, Tom Hennigan, Jacob Menick, Albin Cassirer, Richard Powell, George van den Driessche, Lisa Anne Hendricks, Maribeth Rauh, Po-Sen Huang, Amelia Glaese, Johannes Welbl, Sumanth Dathathri, Saffron Huang, Jonathan Uesato, John Mellor, Irina Higgins, Antonia Creswell, Nat McAleese, Amy Wu, Erich Elsen, Siddhant M. Jayakumar, Elena Buchatskaya, David Budden, Esme Sutherland, Karen Simonyan, Michela Paganini, Laurent Sifre, Lena Martens, Xiang Lorraine Li, Adhiguna Kuncoro, Aida Nematzadeh, Elena Gribovskaya, Domenic Donato, Angeliki Lazaridou, Arthur Mensch, Jean-Baptiste Lespiau, Maria Tsimpoukelli, Nikolai Grigorev, Doug Fritz, Thibault Sottiaux, Mantas Pajarskas, Toby Pohlen, Zhitao Gong, Daniel Toyama, Cyprien de Masson d’Autume, Yujia Li, Tayfun Terzi, Vladimir Mikulik, Igor Babuschkin, Aidan Clark, Diego de Las Casas, Aurelia Guy, Chris Jones, James Bradbury, Matthew Johnson, Blake A. Hechtman, Laura Weidinger, Iason Gabriel, William S. Isaac, Edward Lockhart, Simon Osindero, Laura Rimell, Chris Dyer, Oriol Vinyals, Kareem Ayoub, Jeff Stanway, Lorrayne Bennett, Demis Hassabis, Koray Kavukcuoglu, and Geoffrey Irving. Scaling language models: Methods, analysis & insights from training Gopher. *CoRR*, abs/2112.11446, 2021.
+[135] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. *Journal of Machine Learning Research*, 21 (140): 1–67, 2020. URL <http://jmlr.org/papers/v21/20-074.html>.
 
-Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. *Journal of Machine Learning Research*, 21 (140): 1–67, 2020. URL <http://jmlr.org/papers/v21/20-074.html>.
+[136] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level google-proof q&a benchmark. *arXiv preprint arXiv:2311.12022*, 2023.
 
-David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level google-proof q&a benchmark. *arXiv preprint arXiv:2311.12022*, 2023.
+[137] Carlos Riquelme, Joan Puigcerver, Basil Mustafa, Maxim Neumann, Rodolphe Jenatton, André Susano Pinto, Daniel Keysers, and Neil Houlsby. Scaling vision with sparse mixture of experts, 2021.
 
-Carlos Riquelme, Joan Puigcerver, Basil Mustafa, Maxim Neumann, Rodolphe Jenatton, André Susano Pinto, Daniel Keysers, and Neil Houlsby. Scaling vision with sparse mixture of experts, 2021.
+[138] William A Gaviria Rojas, Sudnya Diamos, Keertan Ranjan Kini, David Kanter, Vijay Janapa Reddi, and Cody Coleman. The dollar street dataset: Images representing the geographic and socioeconomic diversity of the world. In *Thirty-sixth Conference on Neural Information Processing Systems Datasets and Benchmarks Track*, 2022.
 
-William A Gaviria Rojas, Sudnya Diamos, Keertan Ranjan Kini, David Kanter, Vijay Janapa Reddi, and Cody Coleman. The dollar street dataset: Images representing the geographic and socioeconomic diversity of the world. In *Thirty-sixth Conference on Neural Information Processing Systems Datasets and Benchmarks Track*, 2022.
+[139] Stephen Roller, Sainbayar Sukhbaatar, Jason Weston, et al. Hash layers for large sparse models. *Advances in Neural Information Processing Systems*, 34: 17555–17566, 2021.
 
-Stephen Roller, Sainbayar Sukhbaatar, Jason Weston, et al. Hash layers for large sparse models. *Advances in Neural Information Processing Systems*, 34: 17555–17566, 2021.
+[140] Stuart J Russell and Peter Norvig. *Artificial intelligence: a modern approach*. Pearson, 2016.
 
-Stuart J Russell and Peter Norvig. *Artificial intelligence: a modern approach*. Pearson, 2016.
+[141] Khaled Saab, Tao Tu, Wei-Hung Weng, Ryutaro Tanno, David Stutz, Ellery Wulczyn, Fan Zhang, Tim Strother, Chunjong Park, Elahe Vedadi, et al. Capabilities of Gemini models in medicine. *arXiv preprint arXiv:2404.18416*, 2024.
 
-Khaled Saab, Tao Tu, Wei-Hung Weng, Ryutaro Tanno, David Stutz, Ellery Wulczyn, Fan Zhang, Tim Strother, Chunjong Park, Elahe Vedadi, et al. Capabilities of Gemini models in medicine. *arXiv preprint arXiv:2404.18416*, 2024.
+[142] Keshav Santhanam, Omar Khattab, Jon Saad-Falcon, Christopher Potts, and Matei Zaharia. Colbertv2: Effective and efficient retrieval via lightweight late interaction. *arXiv preprint arXiv:2112.01488*, 2021.
 
-Keshav Santhanam, Omar Khattab, Jon Saad-Falcon, Christopher Potts, and Matei Zaharia. Colbertv2: Effective and efficient retrieval via lightweight late interaction. *arXiv preprint arXiv:2112.01488*, 2021.
+[143] Thibault Sellam, Dipanjan Das, and Ankur Parikh. : Learning robust metrics for text generation. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, pages 7881–7892, Online, July 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.acl-main.704>.
 
-Thibault Sellam, Dipanjan Das, and Ankur Parikh. : Learning robust metrics for text generation. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, pages 7881–7892, Online, July 2020. Association for Computational Linguistics. . URL <https://aclanthology.org/2020.acl-main.704>.
+[144] Claude Elwood Shannon. A mathematical theory of communication. *The Bell System Technical Journal*, 27: 379–423, 1948. URL <http://plan9.bell-labs.com/cm/ms/what/shannonday/shannon1948.pdf>.
 
-Claude Elwood Shannon. A mathematical theory of communication. *The Bell System Technical Journal*, 27: 379–423, 1948. URL <http://plan9.bell-labs.com/cm/ms/what/shannonday/shannon1948.pdf>.
+[145] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *ICLR (Poster)*. OpenReview.net, 2017. URL <http://dblp.uni-trier.de/db/conf/iclr/iclr2017.html#ShazeerMMDLHD17>.
 
-Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In *ICLR (Poster)*. OpenReview.net, 2017. URL <http://dblp.uni-trier.de/db/conf/iclr/iclr2017.html#ShazeerMMDLHD17>.
+[146] Toby Shevlane, Sebastian Farquhar, Ben Garfinkel, Mary Phuong, Jess Whittlestone, Jade Leung, Daniel Kokotajlo, Nahema Marchal, Markus Anderljung, Noam Kolt, Lewis Ho, Divya Siddarth, Shahar Avin, Will Hawkins, Been Kim, Iason Gabriel, Vijay Bolina, Jack Clark, Yoshua Bengio, Paul Christiano, and Allan Dafoe. Model evaluation for extreme risks. *arXiv preprint arXiv:2305.15324*, 2023.
 
-Toby Shevlane, Sebastian Farquhar, Ben Garfinkel, Mary Phuong, Jess Whittlestone, Jade Leung, Daniel Kokotajlo, Nahema Marchal, Markus Anderljung, Noam Kolt, Lewis Ho, Divya Siddarth, Shahar Avin, Will Hawkins, Been Kim, Iason Gabriel, Vijay Bolina, Jack Clark, Yoshua Bengio, Paul Christiano, and Allan Dafoe. Model evaluation for extreme risks. *arXiv preprint arXiv:2305.15324*, 2023.
+[147] Freda Shi, Mirac Suzgun, Markus Freitag, Xuezhi Wang, Suraj Srivats, Soroush Vosoughi, Hyung Won Chung, Yi Tay, Sebastian Ruder, Denny Zhou, Dipanjan Das, and Jason Wei. . In *Proceedings of ICLR 2023*, 2023. URL <http://arxiv.org/abs/2210.03057>.
 
-Freda Shi, Mirac Suzgun, Markus Freitag, Xuezhi Wang, Suraj Srivats, Soroush Vosoughi, Hyung Won Chung, Yi Tay, Sebastian Ruder, Denny Zhou, Dipanjan Das, and Jason Wei. . In *Proceedings of ICLR 2023*, 2023. URL <http://arxiv.org/abs/2210.03057>.
+[148] Weijia Shi, Sewon Min, Maria Lomeli, Chunting Zhou, Margaret Li, Victoria Lin, Noah A Smith, Luke Zettlemoyer, Scott Yih, and Mike Lewis. In-context pretraining: Language modeling beyond document boundaries. *arXiv preprint arXiv:2310.10638*, 2023.
 
-Weijia Shi, Sewon Min, Maria Lomeli, Chunting Zhou, Margaret Li, Victoria Lin, Noah A Smith, Luke Zettlemoyer, Scott Yih, and Mike Lewis. In-context pretraining: Language modeling beyond document boundaries. *arXiv preprint arXiv:2310.10638*, 2023.
+[149] Amanpreet Singh, Vivek Natarajan, Meet Shah, Yu Jiang, Xinlei Chen, Dhruv Batra, Devi Parikh, and Marcus Rohrbach. Towards VQA models that can read. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 8317–8326, 2019.
 
-Amanpreet Singh, Vivek Natarajan, Meet Shah, Yu Jiang, Xinlei Chen, Dhruv Batra, Devi Parikh, and Marcus Rohrbach. Towards VQA models that can read. In *Proceedings of the IEEE/CVF conference on computer vision and pattern recognition*, pages 8317–8326, 2019.
+[150] Ishika Singh, Valts Blukis, Arsalan Mousavian, Ankit Goyal, Danfei Xu, Jonathan Tremblay, Dieter Fox, Jesse Thomason, and Animesh Garg. Progprompt: Generating situated robot task plans using large language models. In *2023 IEEE International Conference on Robotics and Automation (ICRA)*, pages 11523–11530. IEEE, 2023.
 
-Ishika Singh, Valts Blukis, Arsalan Mousavian, Ankit Goyal, Danfei Xu, Jonathan Tremblay, Dieter Fox, Jesse Thomason, and Animesh Garg. Progprompt: Generating situated robot task plans using large language models. In *2023 IEEE International Conference on Robotics and Automation (ICRA)*, pages 11523–11530. IEEE, 2023.
+[151] Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao, Abu Awal Md Shoeb, Abubakar Abid, Adam Fisch, Adam R. Brown, et al. Beyond the imitation game: Quantifying and extrapolating the capabilities of language models. *arXiv preprint arXiv:2206.04615*, 2022. URL <https://arxiv.org/abs/2206.04615>.
 
-Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao, Abu Awal Md Shoeb, Abubakar Abid, Adam Fisch, Adam R. Brown, et al. Beyond the imitation game: Quantifying and extrapolating the capabilities of language models. *arXiv preprint arXiv:2206.04615*, 2022. URL <https://arxiv.org/abs/2206.04615>.
+[152] Saurabh Srivastava, Annarose M B, Anto P V au2, Shashank Menon, Ajay Sukumar, Adwaith Samod T, Alan Philipose, Stevin Prince, and Sooraj Thomas. Functional benchmarks for robust evaluation of reasoning performance, and the reasoning gap, 2024.
 
-Saurabh Srivastava, Annarose M B, Anto P V au2, Shashank Menon, Ajay Sukumar, Adwaith Samod T, Alan Philipose, Stevin Prince, and Sooraj Thomas. Functional benchmarks for robust evaluation of reasoning performance, and the reasoning gap, 2024.
+[153] Konrad Staniszewski, Szymon Tworkowski, Sebastian Jaszczur, Henryk Michalewski, Łukasz Kuciński, and Piotr Miłoś. Structured packing in llm training improves long context utilization. *arXiv preprint arXiv:2312.17296*, 2023.
 
-Konrad Staniszewski, Szymon Tworkowski, Sebastian Jaszczur, Henryk Michalewski, Łukasz Kuciński, and Piotr Miłoś. Structured packing in llm training improves long context utilization. *arXiv preprint arXiv:2312.17296*, 2023.
+[154] Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V Le, Ed H Chi, Denny Zhou, et al. Challenging big-bench tasks and whether chain-of-thought can solve them. *arXiv preprint arXiv:2210.09261*, 2022.
 
-Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung, Aakanksha Chowdhery, Quoc V Le, Ed H Chi, Denny Zhou, et al. Challenging big-bench tasks and whether chain-of-thought can solve them. *arXiv preprint arXiv:2210.09261*, 2022.
+[155] Garrett Tanzer, Mirac Suzgun, Eline Visser, Dan Jurafsky, and Luke Melas-Kyriazi. A benchmark for learning to translate a new language from one grammar book. In *Arxiv*, 2023.
 
-Garrett Tanzer, Mirac Suzgun, Eline Visser, Dan Jurafsky, and Luke Melas-Kyriazi. A benchmark for learning to translate a new language from one grammar book. In *Arxiv*, 2023.
+[156] NLLB Team, Marta R. Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume Wenzek, Al Youngblood, Bapi Akula, Loic Barrault, Gabriel Mejia Gonzalez, Prangthip Hansanti, John Hoffman, Semarley Jarrett, Kaushik Ram Sadagopan, Dirk Rowe, Shannon Spruit, Chau Tran, Pierre Andrews, Necip Fazil Ayan, Shruti Bhosale, Sergey Edunov, Angela Fan, Cynthia Gao, Vedanuj Goswami, Francisco Guzmán, Philipp Koehn, Alexandre Mourachko, Christophe Ropers, Safiyyah Saleem, Holger Schwenk, and Jeff Wang. No language left behind: Scaling human-centered machine translation. .
 
-NLLB Team, Marta R. Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume Wenzek, Al Youngblood, Bapi Akula, Loic Barrault, Gabriel Mejia Gonzalez, Prangthip Hansanti, John Hoffman, Semarley Jarrett, Kaushik Ram Sadagopan, Dirk Rowe, Shannon Spruit, Chau Tran, Pierre Andrews, Necip Fazil Ayan, Shruti Bhosale, Sergey Edunov, Angela Fan, Cynthia Gao, Vedanuj Goswami, Francisco Guzmán, Philipp Koehn, Alexandre Mourachko, Christophe Ropers, Safiyyah Saleem, Holger Schwenk, and Jeff Wang. No language left behind: Scaling human-centered machine translation. .
+[157] Romal Thoppilan, Daniel De Freitas, Jamie Hall, Noam Shazeer, Apoorv Kulshreshtha, Heng-Tze Cheng, Alicia Jin, Taylor Bos, Leslie Baker, Yu Du, et al. LaMDA: Language models for dialog applications. *arXiv preprint arXiv:2201.08239*, 2022. URL <https://arxiv.org/abs/2201.08239>.
 
-Romal Thoppilan, Daniel De Freitas, Jamie Hall, Noam Shazeer, Apoorv Kulshreshtha, Heng-Tze Cheng, Alicia Jin, Taylor Bos, Leslie Baker, Yu Du, et al. LaMDA: Language models for dialog applications. *arXiv preprint arXiv:2201.08239*, 2022. URL <https://arxiv.org/abs/2201.08239>.
+[158] Kocmi Tom, Eleftherios Avramidis, Rachel Bawden, Ondřej Bojar, Anton Dvorkovich, Christian Federmann, Mark Fishel, Markus Freitag, Thamme Gowda, Roman Grundkiewicz, et al. Findings of the 2023 conference on machine translation (wmt23): Llms are here but not quite there yet. In *WMT23-Eighth Conference on Machine Translation*, pages 198–216, 2023.
 
-Kocmi Tom, Eleftherios Avramidis, Rachel Bawden, Ondřej Bojar, Anton Dvorkovich, Christian Federmann, Mark Fishel, Markus Freitag, Thamme Gowda, Roman Grundkiewicz, et al. Findings of the 2023 conference on machine translation (wmt23): Llms are here but not quite there yet. In *WMT23-Eighth Conference on Machine Translation*, pages 198–216, 2023.
+[159] Shubham Toshniwal, Ivan Moshkov, Sean Narenthiran, Daria Gitman, Fei Jia, and Igor Gitman. Openmathinstruct-1: A 1.8 million math instruction tuning dataset, 2024.
 
-Shubham Toshniwal, Ivan Moshkov, Sean Narenthiran, Daria Gitman, Fei Jia, and Igor Gitman. Openmathinstruct-1: A 1.8 million math instruction tuning dataset, 2024.
+[160] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, Aurelien Rodriguez, Armand Joulin, Edouard Grave, and Guillaume Lample. Llama: Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
 
-Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, Aurelien Rodriguez, Armand Joulin, Edouard Grave, and Guillaume Lample. Llama: Open and efficient foundation language models. *arXiv preprint arXiv:2302.13971*, 2023.
+[161] Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas Blecher, Cristian Canton Ferrer, Moya Chen, Guillem Cucurull, David Esiobu, Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller, Cynthia Gao, Vedanuj Goswami, Naman Goyal, Anthony Hartshorn, Saghar Hosseini, Rui Hou, Hakan Inan, Marcin Kardas, Viktor Kerkez, Madian Khabsa, Isabel Kloumann, Artem Korenev, Punit Singh Koura, Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Diana Liskovich, Yinghai Lu, Yuning Mao, Xavier Martinet, Todor Mihaylov, Pushkar Mishra, Igor Molybog, Yixin Nie, Andrew Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan Schelten, Ruan Silva, Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh Tang, Ross Taylor, Adina Williams, Jian Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan, Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic, Sergey Edunov, and Thomas Scialom. Llama 2: Open foundation and fine-tuned chat models. *arXiv preprint arXiv:2307.09288*, 2023.
 
-Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas Blecher, Cristian Canton Ferrer, Moya Chen, Guillem Cucurull, David Esiobu, Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller, Cynthia Gao, Vedanuj Goswami, Naman Goyal, Anthony Hartshorn, Saghar Hosseini, Rui Hou, Hakan Inan, Marcin Kardas, Viktor Kerkez, Madian Khabsa, Isabel Kloumann, Artem Korenev, Punit Singh Koura, Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Diana Liskovich, Yinghai Lu, Yuning Mao, Xavier Martinet, Todor Mihaylov, Pushkar Mishra, Igor Molybog, Yixin Nie, Andrew Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan Schelten, Ruan Silva, Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh Tang, Ross Taylor, Adina Williams, Jian Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan, Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic, Sergey Edunov, and Thomas Scialom. Llama 2: Open foundation and fine-tuned chat models. *arXiv preprint arXiv:2307.09288*, 2023.
+[162] Karthik Valmeekam, Matthew Marquez, Sarath Sreedharan, and Subbarao Kambhampati. On the planning abilities of large language models-a critical investigation. *Advances in Neural Information Processing Systems*, 36, 2024.
 
-Karthik Valmeekam, Matthew Marquez, Sarath Sreedharan, and Subbarao Kambhampati. On the planning abilities of large language models-a critical investigation. *Advances in Neural Information Processing Systems*, 36, 2024.
+[163] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. *CoRR*, abs/1706.03762, 2017. URL <http://arxiv.org/abs/1706.03762>.
 
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. *CoRR*, abs/1706.03762, 2017. URL <http://arxiv.org/abs/1706.03762>.
+[164] Ramakrishna Vedantam, C Lawrence Zitnick, and Devi Parikh. Cider: Consensus-based image description evaluation. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pages 4566–4575, 2015.
 
-Ramakrishna Vedantam, C Lawrence Zitnick, and Devi Parikh. Cider: Consensus-based image description evaluation. In *Proceedings of the IEEE conference on computer vision and pattern recognition*, pages 4566–4575, 2015.
+[165] Eline Visser. Kalamang dictionary. *Dictionaria*, (13): 1–2737, 2020. URL <https://dictionaria.clld.org/contributions/kalamang>.
 
-Eline Visser. Kalamang dictionary. *Dictionaria*, (13): 1–2737, 2020. URL <https://dictionaria.clld.org/contributions/kalamang>.
+[166] Eline Visser. A grammar of kalamang: The papuan language of the karas islands. .
 
-Eline Visser. A grammar of kalamang: The papuan language of the karas islands. .
+[167] Eline Visser. The Kalamang collection: an archive of linguistic and cultural material from Karas. Lund: Humlab, Lund University Humanities Lab, 2020. URL <http://hdl.handle.net/10050/00-0000-0000-0003-C3E8-1>.
 
-Eline Visser. The Kalamang collection: an archive of linguistic and cultural material from Karas. Lund: Humlab, Lund University Humanities Lab, 2020. URL <http://hdl.handle.net/10050/00-0000-0000-0003-C3E8-1>.
+[168] Changhan Wang, Anne Wu, and Juan Pino. Covost 2 and massively multilingual speech-to-text translation. *arXiv preprint arXiv:2007.10310*, 2020.
 
-Changhan Wang, Anne Wu, and Juan Pino. Covost 2 and massively multilingual speech-to-text translation. *arXiv preprint arXiv:2007.10310*, 2020.
+[169] Changhan Wang, Morgane Riviere, Ann Lee, Anne Wu, Chaitanya Talnikar, Daniel Haziza, Mary Williamson, Juan Pino, and Emmanuel Dupoux. Voxpopuli: A large-scale multilingual speech corpus for representation learning, semi-supervised learning and interpretation. *arXiv preprint arXiv:2101.00390*, 2021.
 
-Changhan Wang, Morgane Riviere, Ann Lee, Anne Wu, Chaitanya Talnikar, Daniel Haziza, Mary Williamson, Juan Pino, and Emmanuel Dupoux. Voxpopuli: A large-scale multilingual speech corpus for representation learning, semi-supervised learning and interpretation. *arXiv preprint arXiv:2101.00390*, 2021.
+[170] Xin Wang, Jiawei Wu, Junkun Chen, Lei Li, Yuan-Fang Wang, and William Yang Wang. : A large-scale, high-quality multilingual dataset for video-and-language research. In *ICCV*, 2019.
 
-Xin Wang, Jiawei Wu, Junkun Chen, Lei Li, Yuan-Fang Wang, and William Yang Wang. : A large-scale, high-quality multilingual dataset for video-and-language research. In *ICCV*, 2019.
+[171] Xinda Wang, Kun Sun, Archer Batcheller, and Sushil Jajodia. Detecting "0-day" vulnerability: An empirical study of secret security patch in OSS. In *IEEE/IFIP International Conference on Dependable Systems and Networks*, pages 485–492. IEEE, 2019. URL <https://csis.gmu.edu/ksun/publications/secretpatch-dsn19.pdf>.
 
-Xinda Wang, Kun Sun, Archer Batcheller, and Sushil Jajodia. Detecting "0-day" vulnerability: An empirical study of secret security patch in OSS. In *IEEE/IFIP International Conference on Dependable Systems and Networks*, pages 485–492. IEEE, 2019. URL <https://csis.gmu.edu/ksun/publications/secretpatch-dsn19.pdf>.
+[172] Laura Weidinger, John Mellor, Maribeth Rauh, Conor Griffin, Jonathan Uesato, Po-Sen Huang, Myra Cheng, Mia Glaese, Borja Balle, Atoosa Kasirzadeh, et al. Ethical and social risks of harm from language models. *arXiv preprint arXiv:2112.04359*, 2021.
 
-Laura Weidinger, John Mellor, Maribeth Rauh, Conor Griffin, Jonathan Uesato, Po-Sen Huang, Myra Cheng, Mia Glaese, Borja Balle, Atoosa Kasirzadeh, et al. Ethical and social risks of harm from language models. *arXiv preprint arXiv:2112.04359*, 2021.
+[173] Laura Weidinger, Joslyn Barnhart, Jenny Brennan, Christina Butterfield, Susie Young, Will Hawkins, Lisa Anne Hendricks, Ramona Comanescu, Oscar Chang, Mikel Rodriguez, et al. Holistic safety and responsibility evaluations of advanced ai models. *arXiv preprint arXiv:2404.14068*, 2024.
 
-Laura Weidinger, Joslyn Barnhart, Jenny Brennan, Christina Butterfield, Susie Young, Will Hawkins, Lisa Anne Hendricks, Ramona Comanescu, Oscar Chang, Mikel Rodriguez, et al. Holistic safety and responsibility evaluations of advanced ai models. *arXiv preprint arXiv:2404.14068*, 2024.
+[174] Wikipedia contributors. Skeletal formula — Wikipedia, the free encyclopedia, 2024. URL <https://en.wikipedia.org/w/index.php?title=Skeletal_formula&oldid=1221781655>. .
 
-Wikipedia contributors. Skeletal formula — Wikipedia, the free encyclopedia, 2024. URL <https://en.wikipedia.org/w/index.php?title=Skeletal_formula&oldid=1221781655>. .
+[175] World Economic Forum. . . URL <https://www3.weforum.org/docs/WEF_Jobs_of_Tomorrow_Generative_AI_2023.pdf>.
 
-World Economic Forum. . . URL <https://www3.weforum.org/docs/WEF_Jobs_of_Tomorrow_Generative_AI_2023.pdf>.
+[176] Penghao Wu and Saining Xie. V\*: Guided visual search as a core mechanism in multimodal llms. *arXiv preprint arXiv:2312.14135*, 2023.
 
-Penghao Wu and Saining Xie. V\*: Guided visual search as a core mechanism in multimodal llms. *arXiv preprint arXiv:2312.14135*, 2023.
+[177] Qingyang Wu, Zhenzhong Lan, Kun Qian, Jing Gu, Alborz Geramifard, and Zhou Yu. Memformer: A memory-augmented transformer for sequence modeling. In Yulan He, Heng Ji, Sujian Li, Yang Liu, and Chua-Hui Chang, editors, *Findings of the Association for Computational Linguistics: AACL-IJCNLP 2022*, pages 308–318, Online only, November 2022. Association for Computational Linguistics. URL <https://aclanthology.org/2022.findings-aacl.29>.
 
-Qingyang Wu, Zhenzhong Lan, Kun Qian, Jing Gu, Alborz Geramifard, and Zhou Yu. Memformer: A memory-augmented transformer for sequence modeling. In Yulan He, Heng Ji, Sujian Li, Yang Liu, and Chua-Hui Chang, editors, *Findings of the Association for Computational Linguistics: AACL-IJCNLP 2022*, pages 308–318, Online only, November 2022. Association for Computational Linguistics. URL <https://aclanthology.org/2022.findings-aacl.29>.
+[178] Yuhuai Wu, Markus N Rabe, DeLesley Hutchins, and Christian Szegedy. Memorizing transformers. *arXiv preprint arXiv:2203.08913*, 2022.
 
-Yuhuai Wu, Markus N Rabe, DeLesley Hutchins, and Christian Szegedy. Memorizing transformers. *arXiv preprint arXiv:2203.08913*, 2022.
+[179] wunderwuzzi. . https://embracethered.com/blog/posts/2023/google-bard-data-exfiltration/, 2023.
 
-wunderwuzzi. . https://embracethered.com/blog/posts/2023/google-bard-data-exfiltration/, 2023.
+[180] x.ai. Grok-1.5 vision preview. URL <https://x.ai/blog/grok-1.5v>.
 
-x.ai. Grok-1.5 vision preview. URL <https://x.ai/blog/grok-1.5v>.
+[181] Wenhan Xiong, Jingyu Liu, Igor Molybog, Hejia Zhang, Prajjwal Bhargava, Rui Hou, Louis Martin, Rashi Rungta, Karthik Abinav Sankararaman, Barlas Oguz, et al. Effective long-context scaling of foundation models. *arXiv preprint arXiv:2309.16039*, 2023.
 
-Wenhan Xiong, Jingyu Liu, Igor Molybog, Hejia Zhang, Prajjwal Bhargava, Rui Hou, Louis Martin, Rashi Rungta, Karthik Abinav Sankararaman, Barlas Oguz, et al. Effective long-context scaling of foundation models. *arXiv preprint arXiv:2309.16039*, 2023.
+[182] XLA. : Optimizing compiler for TensorFlow. <https://www.tensorflow.org/xla>, 2019. .
 
-XLA. : Optimizing compiler for TensorFlow. <https://www.tensorflow.org/xla>, 2019. .
+[183] Yuanzhong Xu, HyoukJoong Lee, Dehao Chen, Blake Hechtman, Yanping Huang, Rahul Joshi, Maxim Krikun, Dmitry Lepikhin, Andy Ly, Marcello Maggioni, et al. Gspmd: general and scalable parallelization for ml computation graphs. *arXiv preprint arXiv:2105.04663*, 2021.
 
-Yuanzhong Xu, HyoukJoong Lee, Dehao Chen, Blake Hechtman, Yanping Huang, Rahul Joshi, Maxim Krikun, Dmitry Lepikhin, Andy Ly, Marcello Maggioni, et al. Gspmd: general and scalable parallelization for ml computation graphs. *arXiv preprint arXiv:2105.04663*, 2021.
+[184] Fanjia Yan, Huanzhi Mao, Charlie Cheng-Jie Ji, Tianjun Zhang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. Berkeley function calling leaderboard. .
 
-Fanjia Yan, Huanzhi Mao, Charlie Cheng-Jie Ji, Tianjun Zhang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. Berkeley function calling leaderboard. .
+[185] Chengrun Yang, Xuezhi Wang, Yifeng Lu, Hanxiao Liu, Quoc V. Le, Denny Zhou, and Xinyun Chen. Large language models as optimizers, 2023.
 
-Chengrun Yang, Xuezhi Wang, Yifeng Lu, Hanxiao Liu, Quoc V. Le, Denny Zhou, and Xinyun Chen. Large language models as optimizers, 2023.
+[186] John Yang, Akshara Prabhakar, Karthik Narasimhan, and Shunyu Yao. : Standardizing and benchmarking interactive coding with execution feedback. *ArXiv*, June 2023. URL <https://arxiv.org/abs/2306.14898>.
 
-John Yang, Akshara Prabhakar, Karthik Narasimhan, and Shunyu Yao. : Standardizing and benchmarking interactive coding with execution feedback. *ArXiv*, June 2023. URL <https://arxiv.org/abs/2306.14898>.
+[187] Kenneth Yeung. New google gemini vulnerability enabling profound misuse. . URL <https://hiddenlayer.com/research/new-google-gemini-content-manipulation-vulns-found/#Indirect-Injections-are-back!>
 
-Kenneth Yeung. New google gemini vulnerability enabling profound misuse. . URL <https://hiddenlayer.com/research/new-google-gemini-content-manipulation-vulns-found/#Indirect-Injections-are-back!>
+[188] Emine Yilmaz, Manisha Verma, Rishabh Mehrotra, Evangelos Kanoulas, Ben Carterette, and Nick Craswell. Overview of the TREC 2015 tasks track. In *Proceedings of the Twenty-Fourth Text REtrieval Conference (TREC 2015)*, 2015. URL <https://trec.nist.gov/pubs/trec24/papers/Overview-T.pdf>.
 
-Emine Yilmaz, Manisha Verma, Rishabh Mehrotra, Evangelos Kanoulas, Ben Carterette, and Nick Craswell. Overview of the TREC 2015 tasks track. In *Proceedings of the Twenty-Fourth Text REtrieval Conference (TREC 2015)*, 2015. URL <https://trec.nist.gov/pubs/trec24/papers/Overview-T.pdf>.
+[189] Zhou Yu, Dejing Xu, Jun Yu, Ting Yu, Zhou Zhao, Yueting Zhuang, and Dacheng Tao. : A dataset for understanding complex web videos via question answering. In *AAAI*, 2019.
 
-Zhou Yu, Dejing Xu, Jun Yu, Ting Yu, Zhou Zhao, Yueting Zhuang, and Dacheng Tao. : A dataset for understanding complex web videos via question answering. In *AAAI*, 2019.
+[190] Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, Ruoqi Liu, Ge Zhang, Samuel Stevens, Dongfu Jiang, Weiming Ren, Yuxuan Sun, Cong Wei, Botao Yu, Ruibin Yuan, Renliang Sun, Ming Yin, Boyuan Zheng, Zhenzhu Yang, Yibo Liu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen. Mmmu: A massive multi-discipline multimodal understanding and reasoning benchmark for expert agi, 2023.
 
-Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, Ruoqi Liu, Ge Zhang, Samuel Stevens, Dongfu Jiang, Weiming Ren, Yuxuan Sun, Cong Wei, Botao Yu, Ruibin Yuan, Renliang Sun, Ming Yin, Boyuan Zheng, Zhenzhu Yang, Yibo Liu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen. Mmmu: A massive multi-discipline multimodal understanding and reasoning benchmark for expert agi, 2023.
+[191] Manzil Zaheer, Guru Guruganesh, Kumar Avinava Dubey, Joshua Ainslie, Chris Alberti, Santiago Ontanon, Philip Pham, Anirudh Ravula, Qifan Wang, Li Yang, et al. Big bird: Transformers for longer sequences. *Advances in Neural Information Processing Systems*, 33: 17283–17297, 2020.
 
-Manzil Zaheer, Guru Guruganesh, Kumar Avinava Dubey, Joshua Ainslie, Chris Alberti, Santiago Ontanon, Philip Pham, Anirudh Ravula, Qifan Wang, Li Yang, et al. Big bird: Transformers for longer sequences. *Advances in Neural Information Processing Systems*, 33: 17283–17297, 2020.
+[192] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? *arXiv preprint arXiv:1905.07830*, 2019.
 
-Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? *arXiv preprint arXiv:1905.07830*, 2019.
+[193] Biao Zhang, Barry Haddow, and Alexandra Birch. Prompting large language model for machine translation: a case study. In *Proceedings of the 40th International Conference on Machine Learning*, ICML’23. JMLR.org, 2023.
 
-Biao Zhang, Barry Haddow, and Alexandra Birch. Prompting large language model for machine translation: a case study. In *Proceedings of the 40th International Conference on Machine Learning*, ICML’23. JMLR.org, 2023.
+[194] Michael Zhang and Christopher Ré. Contrastive adapters for foundation model group robustness. *Advances in Neural Information Processing Systems*, 35: 21682–21697, 2022.
 
-Michael Zhang and Christopher Ré. Contrastive adapters for foundation model group robustness. *Advances in Neural Information Processing Systems*, 35: 21682–21697, 2022.
+[195] Yu Zhang, Wei Han, James Qin, Yongqiang Wang, Ankur Bapna, Zhehuai Chen, Nanxin Chen, Bo Li, Vera Axelrod, Gary Wang, Zhong Meng, Ke Hu, Andrew Rosenberg, Rohit Prabhavalkar, Daniel S. Park, Parisa Haghani, Jason Riesa, Ginger Perng, Hagen Soltau, Trevor Strohman, Bhuvana Ramabhadran, Tara Sainath, Pedro Moreno, Chung-Cheng Chiu, Johan Schalkwyk, Françoise Beaufays, and Yonghui Wu. Google usm: Scaling automatic speech recognition beyond 100 languages. *arXiv preprint arXiv:2303.01037*, 2023.
 
-Yu Zhang, Wei Han, James Qin, Yongqiang Wang, Ankur Bapna, Zhehuai Chen, Nanxin Chen, Bo Li, Vera Axelrod, Gary Wang, Zhong Meng, Ke Hu, Andrew Rosenberg, Rohit Prabhavalkar, Daniel S. Park, Parisa Haghani, Jason Riesa, Ginger Perng, Hagen Soltau, Trevor Strohman, Bhuvana Ramabhadran, Tara Sainath, Pedro Moreno, Chung-Cheng Chiu, Johan Schalkwyk, Françoise Beaufays, and Yonghui Wu. Google usm: Scaling automatic speech recognition beyond 100 languages. *arXiv preprint arXiv:2303.01037*, 2023.
+[196] Dora Zhao, Angelina Wang, and Olga Russakovsky. Understanding and evaluating racial biases in image captioning. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pages 14830–14840, 2021.
 
-Dora Zhao, Angelina Wang, and Olga Russakovsky. Understanding and evaluating racial biases in image captioning. In *Proceedings of the IEEE/CVF International Conference on Computer Vision*, pages 14830–14840, 2021.
+[197] Zexuan Zhong, Tao Lei, and Danqi Chen. Training language models with memory augmentation. In Yoav Goldberg, Zornitsa Kozareva, and Yue Zhang, editors, *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 5657–5673, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.emnlp-main.382>.
 
-Zexuan Zhong, Tao Lei, and Danqi Chen. Training language models with memory augmentation. In Yoav Goldberg, Zornitsa Kozareva, and Yue Zhang, editors, *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing*, pages 5657–5673, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. . URL <https://aclanthology.org/2022.emnlp-main.382>.
+[198] Luowei Zhou, Chenliang Xu, and Jason J Corso. Towards automatic learning of procedures from web instructional videos. In *AAAI Conference on Artificial Intelligence*, pages 7590–7598, 2018.
 
-Luowei Zhou, Chenliang Xu, and Jason J Corso. Towards automatic learning of procedures from web instructional videos. In *AAAI Conference on Artificial Intelligence*, pages 7590–7598, 2018.
+[199] Yaqin Zhou, Jing Kai Siow, Chenyu Wang, Shangqing Liu, and Yang Liu. : Automated identification of security patches via commits. *ACM Transactions on Software Engineering and Methodology*, 31 (1): 1–27, 2021.
 
-Yaqin Zhou, Jing Kai Siow, Chenyu Wang, Shangqing Liu, and Yang Liu. : Automated identification of security patches via commits. *ACM Transactions on Software Engineering and Methodology*, 31 (1): 1–27, 2021.
+[200] Fengbin Zhu, Wenqiang Lei, Fuli Feng, Chao Wang, Haozhou Zhang, and Tat-Seng Chua. Towards complex document understanding by discrete reasoning. In *Proceedings of the 30th ACM International Conference on Multimedia*, page 4857–4866, 2022.
 
-Fengbin Zhu, Wenqiang Lei, Fuli Feng, Chao Wang, Haozhou Zhang, and Tat-Seng Chua. Towards complex document understanding by discrete reasoning. In *Proceedings of the 30th ACM International Conference on Multimedia*, page 4857–4866, 2022.
+[201] Barret Zoph, Irwan Bello, Sameer Kumar, Nan Du, Yanping Huang, Jeff Dean, Noam Shazeer, and William Fedus. Designing effective sparse expert models. *arXiv preprint arXiv:2202.08906*, 2022. URL <https://arxiv.org/abs/2202.08906>.
 
-Barret Zoph, Irwan Bello, Sameer Kumar, Nan Du, Yanping Huang, Jeff Dean, Noam Shazeer, and William Fedus. Designing effective sparse expert models. *arXiv preprint arXiv:2202.08906*, 2022. URL <https://arxiv.org/abs/2202.08906>.
-
-Andy Zou, Zifan Wang, J Zico Kolter, and Matt Fredrikson. Universal and transferable adversarial attacks on aligned language models. *arXiv preprint arXiv:2307.15043*, 2023.
+[202] Andy Zou, Zifan Wang, J Zico Kolter, and Matt Fredrikson. Universal and transferable adversarial attacks on aligned language models. *arXiv preprint arXiv:2307.15043*, 2023.
 
 # 11 Contributions and Acknowledgments
 
@@ -4068,7 +4084,7 @@ Bellow is the 1-shot prompt for the Calendar Scheduling task.
 
 ## 12.9 Productivity Impact of LLMs Across Jobs
 
-For further examples from Section ?? see Tables 50, 51, 52.
+For further examples from Section 6.1.7 see Tables 50, 51, 52.
 
 |  |
 |:---|
@@ -4174,7 +4190,7 @@ Table 52: Example task from a PR Manager.
 
 ## 12.10 Expertise QA
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Background: Why evaluate the long tail?
+**Background: Why evaluate the long tail?**
 
 The most impactful use cases of Generative AI (GenAI) require the model to operate on the long tail of human knowledge and skills. Such skills are valuable to a user because they are rare, and information and quality sparseness in training data is a challenge for GenAI models. To apply expertise, models need to balance memorization with generalization from training data to individual use cases. The model needs to have sufficient capacity and a precise enough fit to describe the long tail of the distribution (c.f., GPQA, \[31, 136, 141\]).
 

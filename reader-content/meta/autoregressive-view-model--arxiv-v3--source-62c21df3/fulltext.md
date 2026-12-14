@@ -254,223 +254,223 @@ AVM generates a scene as a stream of views, using one in-context interface for r
 
 We thank Ethan John Weber for leading efforts on a predecessor internal model. We thank Nelson Antunes, Li Dong, Markos Georgopoulos, Xun Huang, Zhening Huang, Manuel Lopez Antequera, Norman Mueller, Lorenzo Porzi, Christian Richardt, Ayush Saraf, Johannes Schönberger, Ethan John Weber, Paul Yoo, and Zheng Zhang for helpful discussions at different stages of the project.
 
-100
+## References
 
-Armen Avetisyan, Christopher Xie, Henry Howard-Jenkins, Tsun-Yi Yang, Samir Aroudj, Suvam Patra, Fuyang Zhang, Duncan P. Frost, Luke Holland, Campbell Orme, Jakob J. Engel, Edward Miller, Richard A. Newcombe, and Vasileios Balntas. : Reconstructing scenes with an autoregressive structured language model. In *Proc. ECCV*, 2024.
+[1] Armen Avetisyan, Christopher Xie, Henry Howard-Jenkins, Tsun-Yi Yang, Samir Aroudj, Suvam Patra, Fuyang Zhang, Duncan P. Frost, Luke Holland, Campbell Orme, Jakob J. Engel, Edward Miller, Richard A. Newcombe, and Vasileios Balntas. : Reconstructing scenes with an autoregressive structured language model. In *Proc. ECCV*, 2024.
 
-Sherwin Bahmani, Tianchang Shen, Jiawei Ren, Jiahui Huang, Yifeng Jiang, Haithem Turki, Andrea Tagliasacchi, David B. Lindell, Zan Gojcic, Sanja Fidler, Huan Ling, Jun Gao, and Xuanchi Ren. : Generative 3D scene reconstruction via video diffusion model self-distillation. In *Proc. ICLR*, 2026.
+[2] Sherwin Bahmani, Tianchang Shen, Jiawei Ren, Jiahui Huang, Yifeng Jiang, Haithem Turki, Andrea Tagliasacchi, David B. Lindell, Zan Gojcic, Sanja Fidler, Huan Ling, Jun Gao, and Xuanchi Ren. : Generative 3D scene reconstruction via video diffusion model self-distillation. In *Proc. ICLR*, 2026.
 
-Jianhong Bai, Menghan Xia, Xiao Fu, Xintao Wang, Lianrui Mu, Jinwen Cao, Zuozhu Liu, Haoji Hu, Xiang Bai, Pengfei Wan, and Di Zhang. : Camera-controlled generative rendering from a single video. In *Proc. ICCV*, 2025.
+[3] Jianhong Bai, Menghan Xia, Xiao Fu, Xintao Wang, Lianrui Mu, Jinwen Cao, Zuozhu Liu, Haoji Hu, Xiang Bai, Pengfei Wan, and Di Zhang. : Camera-controlled generative rendering from a single video. In *Proc. ICCV*, 2025.
 
-Jonathan T. Barron, Ben Mildenhall, Dor Verbin, Pratul P. Srinivasan, and Peter Hedman. : Unbounded anti-aliased neural radiance fields. In *Proc. CVPR*, 2022.
+[4] Jonathan T. Barron, Ben Mildenhall, Dor Verbin, Pratul P. Srinivasan, and Peter Hedman. : Unbounded anti-aliased neural radiance fields. In *Proc. CVPR*, 2022.
 
-Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luhman, Eric Luhman, Clarence Ng, Ricky Wang, and Aditya Ramesh. Video generation models as world simulators. Technical report, OpenAI, 2024. [Online report](https://openai.com/index/video-generation-models-as-world-simulators/).
+[5] Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luhman, Eric Luhman, Clarence Ng, Ricky Wang, and Aditya Ramesh. Video generation models as world simulators. Technical report, OpenAI, 2024. [Online report](https://openai.com/index/video-generation-models-as-world-simulators/).
 
-Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learners. In *Proc. NeurIPS*, 2020.
+[6] Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learners. In *Proc. NeurIPS*, 2020.
 
-Michael Broxton, John Flynn, Ryan Overbeck, Daniel Erickson, Peter Hedman, Matthew DuVall, Jason Dourgarian, Jay Busch, Matt Whalen, and Paul Debevec. Immersive light field video with a layered mesh representation. , 2020.
+[7] Michael Broxton, John Flynn, Ryan Overbeck, Daniel Erickson, Peter Hedman, Matthew DuVall, Jason Dourgarian, Jay Busch, Matt Whalen, and Paul Debevec. Immersive light field video with a layered mesh representation. , 2020.
 
-Jake Bruce, Michael D. Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, Yusuf Aytar, Sarah Bechtle, Feryal M. P. Behbahani, Stephanie C. Y. Chan, Nicolas Heess, Lucy Gonzalez, Simon Osindero, Sherjil Ozair, Scott E. Reed, Jingwei Zhang, Konrad Zolna, Jeff Clune, Nando de Freitas, Satinder Singh, and Tim Rocktäschel. Genie: Generative interactive environments. In *Proc. ICML*, 2024.
+[8] Jake Bruce, Michael D. Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, Yusuf Aytar, Sarah Bechtle, Feryal M. P. Behbahani, Stephanie C. Y. Chan, Nicolas Heess, Lucy Gonzalez, Simon Osindero, Sherjil Ozair, Scott E. Reed, Jingwei Zhang, Konrad Zolna, Jeff Clune, Nando de Freitas, Satinder Singh, and Tim Rocktäschel. Genie: Generative interactive environments. In *Proc. ICML*, 2024.
 
-David Charatan, Sizhe Lester Li, Andrea Tagliasacchi, and Vincent Sitzmann. : 3D gaussian splats from image pairs for scalable generalizable 3D reconstruction. In *Proc. CVPR*, 2024.
+[9] David Charatan, Sizhe Lester Li, Andrea Tagliasacchi, and Vincent Sitzmann. : 3D gaussian splats from image pairs for scalable generalizable 3D reconstruction. In *Proc. CVPR*, 2024.
 
-Boyuan Chen, Diego Martı́ Monsó, Yilun Du, Max Simchowitz, Russ Tedrake, and Vincent Sitzmann. Diffusion forcing: Next-token prediction meets full-sequence diffusion. In *Proc. NeurIPS*, 2024.
+[10] Boyuan Chen, Diego Martı́ Monsó, Yilun Du, Max Simchowitz, Russ Tedrake, and Vincent Sitzmann. Diffusion forcing: Next-token prediction meets full-sequence diffusion. In *Proc. NeurIPS*, 2024.
 
-Yuedong Chen, Haofei Xu, Chuanxia Zheng, Bohan Zhuang, Marc Pollefeys, Andreas Geiger, Tat-Jen Cham, and Jianfei Cai. : Efficient 3D gaussian splatting from sparse multi-view images. In *Proc. ECCV*, 2024.
+[11] Yuedong Chen, Haofei Xu, Chuanxia Zheng, Bohan Zhuang, Marc Pollefeys, Andreas Geiger, Tat-Jen Cham, and Jianfei Cai. : Efficient 3D gaussian splatting from sparse multi-view images. In *Proc. ECCV*, 2024.
 
-Taiye Chen, Xun Hu, Zihan Ding, and Chi Jin. Learning world models for interactive video generation. In *Proc. NeurIPS*, 2025.
+[12] Taiye Chen, Xun Hu, Zihan Ding, and Chi Jin. Learning world models for interactive video generation. In *Proc. NeurIPS*, 2025.
 
-Shuo Chen, Cong Wei, Sun Sun, Tiancheng Shen, Ping Nie, Kai Zou, Ge Zhang, Ming-Hsuan Yang, and Wenhu Chen. Context forcing: Consistent autoregressive video generation with long context. In *Proc. ICML*, 2026.
+[13] Shuo Chen, Cong Wei, Sun Sun, Tiancheng Shen, Ping Nie, Kai Zou, Ge Zhang, Ming-Hsuan Yang, and Wenhu Chen. Context forcing: Consistent autoregressive video generation with long context. In *Proc. ICML*, 2026.
 
-Justin Cui, Jie Wu, Ming Li, Tao Yang, Xiaojie Li, Rui Wang, Andrew Bai, Yuanhao Ban, and Cho-Jui Hsieh. : Towards minute-scale high-quality video generation. In *Proc. ICLR*, 2026.
+[14] Justin Cui, Jie Wu, Ming Li, Tao Yang, Xiaojie Li, Rui Wang, Andrew Bai, Yuanhao Ban, and Cho-Jui Hsieh. : Towards minute-scale high-quality video generation. In *Proc. ICLR*, 2026.
 
-Riccardo de Lutio, Tobias Fischer, Yen-Yu Chang, Yuxuan Zhang, Jay Zhangjie Wu, Xuanchi Ren, Tianchang Shen, Katarina Tothova, Zan Gojcic, and Haithem Turki. : Enhancing and extending 3D reconstruction with auto-regressive diffusion models. , 2603.00492, 2026.
+[15] Riccardo de Lutio, Tobias Fischer, Yen-Yu Chang, Yuxuan Zhang, Jay Zhangjie Wu, Xuanchi Ren, Tianchang Shen, Katarina Tothova, Zan Gojcic, and Haithem Turki. : Enhancing and extending 3D reconstruction with auto-regressive diffusion models. , 2603.00492, 2026.
 
-Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich. : Self-supervised interest point detection and description. In *Proc. CVPR Workshops*, 2018.
+[16] Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich. : Self-supervised interest point detection and description. In *Proc. CVPR Workshops*, 2018.
 
-Juechu Dong, Boyuan Feng, Driss Guessous, Yanbo Liang, and Horace He. : A programming model for generating fused attention variants. In *MLSys*, 2025.
+[17] Juechu Dong, Boyuan Feng, Driss Guessous, Yanbo Liang, and Horace He. : A programming model for generating fused attention variants. In *MLSys*, 2025.
 
-DreamX Team, Yancheng Bai, Rui Chen, Xiangxiang Chu, Rujing Dang, Hao Dou, Bingjie Gao, Qiwen Gu, Siyu Hong, Jiachen Lei, Geng Li, Jifan Li, Ruimin Lin, Qingfeng Shi, Bingze Song, Lei Sun, Jing Tang, Ruitian Tian, Jun Wang, Jiahong Wu, Pengfei Zhang, Shen Zhang, and Jiashu Zhu. . , 2606.16993, 2026.
+[18] DreamX Team, Yancheng Bai, Rui Chen, Xiangxiang Chu, Rujing Dang, Hao Dou, Bingjie Gao, Qiwen Gu, Siyu Hong, Jiachen Lei, Geng Li, Jifan Li, Ruimin Lin, Qingfeng Shi, Bingze Song, Lei Sun, Jing Tang, Ruitian Tian, Jun Wang, Jiahong Wu, Pengfei Zhang, Shen Zhang, and Jiashu Zhu. . , 2606.16993, 2026.
 
-Haoyi Duan, Hong-Xing Yu, Sirui Chen, Li Fei-Fei, and Jiajun Wu. . In *Proc. ICCV*, 2025.
+[19] Haoyi Duan, Hong-Xing Yu, Sirui Chen, Li Fei-Fei, and Jiajun Wu. . In *Proc. ICCV*, 2025.
 
-Daniel Duckworth, Peter Hedman, Christian Reiser, Peter Zhizhin, Jean-François Thibert, Mario Lučić, Richard Szeliski, and Jonathan T. Barron. : Streamable memory efficient radiance fields for real-time large-scene exploration. , 43(4), 2024.
+[20] Daniel Duckworth, Peter Hedman, Christian Reiser, Peter Zhizhin, Jean-François Thibert, Mario Lučić, Richard Szeliski, and Jonathan T. Barron. : Streamable memory efficient radiance fields for real-time large-scene exploration. , 43(4), 2024.
 
-Black Forest Labs, Stephen Batifol, Andreas Blattmann, Frederic Boesel, Saksham Consul, Cyril Diagne, Tim Dockhorn, Jack English, Zion English, Patrick Esser, Sumith Kulal, Kyle Lacey, Yam Levi, Cheng Li, Dominik Lorenz, Jonas Müller, Dustin Podell, Robin Rombach, Harry Saini, Axel Sauer, and Luke Smith. : Flow matching for in-context image generation and editing in latent space. , 2506.15742, 2025.
+[21] Black Forest Labs, Stephen Batifol, Andreas Blattmann, Frederic Boesel, Saksham Consul, Cyril Diagne, Tim Dockhorn, Jack English, Zion English, Patrick Esser, Sumith Kulal, Kyle Lacey, Yam Levi, Cheng Li, Dominik Lorenz, Jonas Müller, Dustin Podell, Robin Rombach, Harry Saini, Axel Sauer, and Luke Smith. : Flow matching for in-context image generation and editing in latent space. , 2506.15742, 2025.
 
-Stephanie Fu, Netanel Tamir, Shobhita Sundaram, Lucy Chai, Richard Zhang, Tali Dekel, and Phillip Isola. : Learning new dimensions of human visual similarity using synthetic data. In *Proc. NeurIPS*, 2023.
+[22] Stephanie Fu, Netanel Tamir, Shobhita Sundaram, Lucy Chai, Richard Zhang, Tali Dekel, and Phillip Isola. : Learning new dimensions of human visual similarity using synthetic data. In *Proc. NeurIPS*, 2023.
 
-Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur Brussee, Ricardo Martin-Brualla, Pratul P. Srinivasan, Jonathan T. Barron, and Ben Poole. : Create anything in 3D with multi-view diffusion models. In *Proc. NeurIPS*, 2024.
+[23] Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur Brussee, Ricardo Martin-Brualla, Pratul P. Srinivasan, Jonathan T. Barron, and Ben Poole. : Create anything in 3D with multi-view diffusion models. In *Proc. NeurIPS*, 2024.
 
-Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron C. Courville, and Yoshua Bengio. Generative adversarial nets. In *Proc. NeurIPS*, 2014.
+[24] Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron C. Courville, and Yoshua Bengio. Generative adversarial nets. In *Proc. NeurIPS*, 2014.
 
-Qiwen Gu, Xufei Wang, Junqiao Zhao, Siyue Tao, Tiantian Feng, Ziqiao Wang, and Guang Chen. : A mutual learning framework for resolving supervision inconsistencies via adaptive clustering. In *Proc. NeurIPS*, 2025.
+[25] Qiwen Gu, Xufei Wang, Junqiao Zhao, Siyue Tao, Tiantian Feng, Ziqiao Wang, and Guang Chen. : A mutual learning framework for resolving supervision inconsistencies via adaptive clustering. In *Proc. NeurIPS*, 2025.
 
-Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. trained by a two time-scale update rule converge to a local nash equilibrium. In *Proc. NeurIPS*, 2017.
+[26] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. trained by a two time-scale update rule converge to a local nash equilibrium. In *Proc. NeurIPS*, 2017.
 
-Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In *Proc. NeurIPS*, 2020.
+[27] Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In *Proc. NeurIPS*, 2020.
 
-Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. : A generative world model for autonomous driving. , 2309.17080, 2023.
+[28] Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. : A generative world model for autonomous driving. , 2309.17080, 2023.
 
-Po-Han Huang, Kevin Matzen, Johannes Kopf, Narendra Ahuja, and Jia-Bin Huang. : Learning multi-view stereopsis. In *Proc. CVPR*, 2018.
+[29] Po-Han Huang, Kevin Matzen, Johannes Kopf, Narendra Ahuja, and Jia-Bin Huang. : Learning multi-view stereopsis. In *Proc. CVPR*, 2018.
 
-Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, Yaohui Wang, Xinyuan Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. : Comprehensive benchmark suite for video generative models. In *Proc. CVPR*, 2024.
+[30] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, Yaohui Wang, Xinyuan Chen, Limin Wang, Dahua Lin, Yu Qiao, and Ziwei Liu. : Comprehensive benchmark suite for video generative models. In *Proc. CVPR*, 2024.
 
-Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. Self forcing: Bridging the train-test gap in autoregressive video diffusion. In *Proc. NeurIPS*, 2025.
+[31] Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. Self forcing: Bridging the train-test gap in autoregressive video diffusion. In *Proc. NeurIPS*, 2025.
 
-Jiaxin Huang, Yuanbo Yang, Bangbang Yang, Lin Ma, Yuewen Ma, and Yiyi Liao. : 3D scene generation meets feed-forward reconstruction. In *Proc. CVPR*, 2026.
+[32] Jiaxin Huang, Yuanbo Yang, Bangbang Yang, Lin Ma, Yuewen Ma, and Yiyi Liao. : 3D scene generation meets feed-forward reconstruction. In *Proc. CVPR*, 2026.
 
-Junchao Huang, Guian Fang, Shengju Qian, Xianghao Kong, Zhuoran Zhao, Wei Huang, Yihua Du, Zixin Zhang, Justin Cui, Yuchao Gu, Yukang Chen, Xinting Hu, Tianyu He, Shaoshuai Shi, Zhuotao Tian, Xin Wang, Mike Zheng Shou, and Li Jiang. : Open data and scalable training for long-horizon video world models. , 2609.02886, 2026.
+[33] Junchao Huang, Guian Fang, Shengju Qian, Xianghao Kong, Zhuoran Zhao, Wei Huang, Yihua Du, Zixin Zhang, Justin Cui, Yuchao Gu, Yukang Chen, Xinting Hu, Tianyu He, Shaoshuai Shi, Zhuotao Tian, Xin Wang, Mike Zheng Shou, and Li Jiang. : Open data and scalable training for long-horizon video world models. , 2609.02886, 2026.
 
-Tencent Hunyuan. : A systematic framework for interactive world modeling with real-time latency and geometric consistency. Technical report, Tencent Hunyuan, 2025. [Online report](https://3d-models.hunyuan.tencent.com/world/world1_5/HYWorld_1.5_Tech_Report.pdf).
+[34] Tencent Hunyuan. : A systematic framework for interactive world modeling with real-time latency and geometric consistency. Technical report, Tencent Hunyuan, 2025. [Online report](https://3d-models.hunyuan.tencent.com/world/world1_5/HYWorld_1.5_Tech_Report.pdf).
 
-Hanwen Jiang, Hao Tan, Peng Wang, Haian Jin, Yue Zhao, Sai Bi, Kai Zhang, Fujun Luan, Kalyan Sunkavalli, Qixing Huang, and Georgios Pavlakos. : A self-supervised large view synthesis model. In *Proc. ICCV*, 2025.
+[35] Hanwen Jiang, Hao Tan, Peng Wang, Haian Jin, Yue Zhao, Sai Bi, Kai Zhang, Fujun Luan, Kalyan Sunkavalli, Qixing Huang, and Georgios Pavlakos. : A self-supervised large view synthesis model. In *Proc. ICCV*, 2025.
 
-Haian Jin, Hanwen Jiang, Hao Tan, Kai Zhang, Sai Bi, Tianyuan Zhang, Fujun Luan, Noah Snavely, and Zexiang Xu. : A large view synthesis model with minimal 3D inductive bias. In *Proc. ICLR*, 2025.
+[36] Haian Jin, Hanwen Jiang, Hao Tan, Kai Zhang, Sai Bi, Tianyuan Zhang, Fujun Luan, Noah Snavely, and Zexiang Xu. : A large view synthesis model with minimal 3D inductive bias. In *Proc. ICLR*, 2025.
 
-Minjun Kang, Inkyu Shin, Taeyeop Lee, Myungchul Kim, In So Kweon, and Kuk-Jin Yoon. : Geometry grounded video diffusion for novel view synthesis. In *Proc. ECCV*, 2026.
+[37] Minjun Kang, Inkyu Shin, Taeyeop Lee, Myungchul Kim, In So Kweon, and Kuk-Jin Yoon. : Geometry grounded video diffusion for novel view synthesis. In *Proc. ECCV*, 2026.
 
-Junjie Ke, Qifei Wang, Yilin Wang, Peyman Milanfar, and Feng Yang. : Multi-scale image quality transformer. In *Proc. ICCV*, 2021.
+[38] Junjie Ke, Qifei Wang, Yilin Wang, Peyman Milanfar, and Feng Yang. : Multi-scale image quality transformer. In *Proc. ICCV*, 2021.
 
-Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. Gaussian splatting for real-time radiance field rendering. , 42(4), 2023.
+[39] Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. Gaussian splatting for real-time radiance field rendering. , 42(4), 2023.
 
-LAION AI. aesthetic predictor. <https://github.com/LAION-AI/aesthetic-predictor>, 2022.
+[40] LAION AI. aesthetic predictor. <https://github.com/LAION-AI/aesthetic-predictor>, 2022.
 
-Xiaolei Lang, Ze Kang, Zehao Huang, and Naiyan Wang. : Novel view synthesis via end-to-end implicit reconstruction and generation. , 2609.02847, 2026.
+[41] Xiaolei Lang, Ze Kang, Zehao Huang, and Naiyan Wang. : Novel view synthesis via end-to-end implicit reconstruction and generation. , 2609.02847, 2026.
 
-Tianye Li, Mira Slavcheva, Michael Zollhöfer, Simon Green, Christoph Lassner, Changil Kim, Tanner Schmidt, Steven Lovegrove, Michael Goesele, Richard Newcombe, and Zhaoyang Lv. Neural 3D video synthesis from multi-view video. In *Proc. CVPR*, 2022.
+[42] Tianye Li, Mira Slavcheva, Michael Zollhöfer, Simon Green, Christoph Lassner, Changil Kim, Tanner Schmidt, Steven Lovegrove, Michael Goesele, Richard Newcombe, and Zhaoyang Lv. Neural 3D video synthesis from multi-view video. In *Proc. CVPR*, 2022.
 
-Zhen Li, Zuo-Liang Zhu, Linghao Han, Qibin Hou, Chun-Le Guo, and Ming-Ming Cheng. : All-pairs multi-field transforms for efficient frame interpolation. In *Proc. CVPR*, 2023.
+[43] Zhen Li, Zuo-Liang Zhu, Linghao Han, Qibin Hou, Chun-Le Guo, and Ming-Ming Cheng. : All-pairs multi-field transforms for efficient frame interpolation. In *Proc. CVPR*, 2023.
 
-Jiachen Li, Weixi Feng, Tsu-Jui Fu, Xinyi Wang, Sugato Basu, Wenhu Chen, and William Yang Wang. : Breaking the quality bottleneck of video consistency model with mixed reward feedback. In *Proc. NeurIPS*, 2024.
+[44] Jiachen Li, Weixi Feng, Tsu-Jui Fu, Xinyi Wang, Sugato Basu, Wenhu Chen, and William Yang Wang. : Breaking the quality bottleneck of video consistency model with mixed reward feedback. In *Proc. NeurIPS*, 2024.
 
-Wuyang Li, Wentao Pan, Po-Chien Luan, Yang Gao, and Alexandre Alahi. Stable video infinity: Infinite-length video generation with error recycling. In *Proc. ICLR*, 2026.
+[45] Wuyang Li, Wentao Pan, Po-Chien Luan, Yang Gao, and Alexandre Alahi. Stable video infinity: Infinite-length video generation with error recycling. In *Proc. ICLR*, 2026.
 
-Philipp Lindenberger, Paul-Edouard Sarlin, and Marc Pollefeys. : Local feature matching at light speed. In *Proc. ICCV*, 2023.
+[46] Philipp Lindenberger, Paul-Edouard Sarlin, and Marc Pollefeys. : Local feature matching at light speed. In *Proc. ICCV*, 2023.
 
-Lu Ling, Yichen Sheng, Zhi Tu, Wentian Zhao, Cheng Xin, Kun Wan, Lantao Yu, Qianyu Guo, Zixun Yu, Yawen Lu, Xuanmao Li, Xingpeng Sun, Rohan Ashok, Aniruddha Mukherjee, Hao Kang, Xiangrui Kong, Gang Hua, Tianyi Zhang, Bedrich Benes, and Aniket Bera. : A large-scale scene dataset for deep learning-based 3D vision. In *Proc. CVPR*, 2024.
+[47] Lu Ling, Yichen Sheng, Zhi Tu, Wentian Zhao, Cheng Xin, Kun Wan, Lantao Yu, Qianyu Guo, Zixun Yu, Yawen Lu, Xuanmao Li, Xingpeng Sun, Rohan Ashok, Aniruddha Mukherjee, Hao Kang, Xiangrui Kong, Gang Hua, Tianyi Zhang, Bedrich Benes, and Aniket Bera. : A large-scale scene dataset for deep learning-based 3D vision. In *Proc. CVPR*, 2024.
 
-Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matthew Le. Flow matching for generative modeling. In *Proc. ICLR*, 2023.
+[48] Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matthew Le. Flow matching for generative modeling. In *Proc. ICLR*, 2023.
 
-Hao Liu, Matei Zaharia, and Pieter Abbeel. Ring attention with blockwise transformers for near-infinite context. In *Proc. ICLR*, 2024.
+[49] Hao Liu, Matei Zaharia, and Pieter Abbeel. Ring attention with blockwise transformers for near-infinite context. In *Proc. ICLR*, 2024.
 
-Feng Liu, Shiwei Zhang, Xiaofeng Wang, Yujie Wei, Haonan Qiu, Yuzhong Zhao, Yingya Zhang, Qixiang Ye, and Fang Wan. Timestep embedding tells: It’s time to cache for video diffusion model. In *Proc. CVPR*, 2025.
+[50] Feng Liu, Shiwei Zhang, Xiaofeng Wang, Yujie Wei, Haonan Qiu, Yuzhong Zhao, Yingya Zhang, Qixiang Ye, and Fang Wan. Timestep embedding tells: It’s time to cache for video diffusion model. In *Proc. CVPR*, 2025.
 
-Xingchen Liu, Piyush Tayal, Jianyuan Wang, Jesus Zarzar, Tom Monnier, Konstantinos Tertikas, Jiali Duan, Antoine Toisoul, Jason Y. Zhang, Natalia Neverova, Andrea Vedaldi, Roman Shapovalov, and David Novotný. objects in 3D. In *Proc. CVPR*, 2025.
+[51] Xingchen Liu, Piyush Tayal, Jianyuan Wang, Jesus Zarzar, Tom Monnier, Konstantinos Tertikas, Jiali Duan, Antoine Toisoul, Jason Y. Zhang, Natalia Neverova, Andrea Vedaldi, Roman Shapovalov, and David Novotný. objects in 3D. In *Proc. CVPR*, 2025.
 
-Kunhao Liu, Wenbo Hu, Jiale Xu, Ying Shan, and Shijian Lu. Rolling forcing: Autoregressive long video diffusion in real time. In *Proc. ICLR*, 2026.
+[52] Kunhao Liu, Wenbo Hu, Jiale Xu, Ying Shan, and Shijian Lu. Rolling forcing: Autoregressive long video diffusion in real time. In *Proc. ICLR*, 2026.
 
-Jonathon Luiten, Georgios Kopanas, Bastian Leibe, and Deva Ramanan. Dynamic 3D gaussians: Tracking by persistent dynamic view synthesis. In *Proc. 3DV*, 2024.
+[53] Jonathon Luiten, Georgios Kopanas, Bastian Leibe, and Deva Ramanan. Dynamic 3D gaussians: Tracking by persistent dynamic view synthesis. In *Proc. 3DV*, 2024.
 
-Lukas Mehl, Jenny Schmalfuss, Azin Jahedi, Yaroslava Nalivayko, and Andrés Bruhn. : A high-resolution high-detail dataset and benchmark for scene flow, optical flow and stereo. In *Proc. CVPR*, 2023.
+[54] Lukas Mehl, Jenny Schmalfuss, Azin Jahedi, Yaroslava Nalivayko, and Andrés Bruhn. : A high-resolution high-detail dataset and benchmark for scene flow, optical flow and stereo. In *Proc. CVPR*, 2023.
 
-Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. : Representing scenes as neural radiance fields for view synthesis. In *Proc. ECCV*, 2020.
+[55] Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. : Representing scenes as neural radiance fields for view synthesis. In *Proc. ECCV*, 2020.
 
-MiniMax. Open general intelligence: MiniMax H3 is now open source. <https://www.minimax.io/news/minimax-h3-open-source>, 2026.
+[56] MiniMax. Open general intelligence: MiniMax H3 is now open source. <https://www.minimax.io/news/minimax-h3-open-source>, 2026.
 
-Netflix. : Video multi-method assessment fusion. <https://github.com/Netflix/vmaf>, 2016.
+[57] Netflix. : Video multi-method assessment fusion. <https://github.com/Netflix/vmaf>, 2016.
 
-Poly Haven. : Public domain 3D assets. <https://polyhaven.com/>, 2026.
+[58] Poly Haven. : Public domain 3D assets. <https://polyhaven.com/>, 2026.
 
-PyTorch Foundation. Current and new activation checkpointing techniques in PyTorch. <https://pytorch.org/blog/activation-checkpointing-techniques/>, 2025.
+[59] PyTorch Foundation. Current and new activation checkpointing techniques in PyTorch. <https://pytorch.org/blog/activation-checkpointing-techniques/>, 2025.
 
-PyTorch Contributors. . <https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html>, 2026. Accessed: 2026-11-04.
+[60] PyTorch Contributors. . <https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html>, 2026. Accessed: 2026-11-04.
 
-Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. Learning transferable visual models from natural language supervision. In *Proc. ICML*, 2021.
+[61] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. Learning transferable visual models from natural language supervision. In *Proc. ICML*, 2021.
 
-Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. , 21, 2020.
+[62] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. , 21, 2020.
 
-Xuanchi Ren, Tianchang Shen, Jiahui Huang, Huan Ling, Yifan Lu, Merlin Nimier-David, Thomas Müller, Alexander Keller, Sanja Fidler, and Jun Gao. : 3D-informed world-consistent video generation with precise camera control. In *Proc. CVPR*, 2025.
+[63] Xuanchi Ren, Tianchang Shen, Jiahui Huang, Huan Ling, Yifan Lu, Merlin Nimier-David, Thomas Müller, Alexander Keller, Sanja Fidler, and Jun Gao. : 3D-informed world-consistent video generation with precise camera control. In *Proc. CVPR*, 2025.
 
-Robbyant Team, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, Yihang Chen, Jie Liu, Yansong Cheng, Yao Yao, Jiayi Zhu, Yihao Meng, Kecheng Zheng, Qingyan Bai, Jingye Chen, Zehong Shen, Yue Yu, Xing Zhu, Yujun Shen, and Hao Ouyang. . , 2601.20540, 2026.
+[64] Robbyant Team, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, Yihang Chen, Jie Liu, Yansong Cheng, Yao Yao, Jiayi Zhu, Yihao Meng, Kecheng Zheng, Qingyan Bai, Jingye Chen, Zehong Shen, Yue Yu, Xing Zhu, Yujun Shen, and Hao Ouyang. . , 2601.20540, 2026.
 
-Johannes L. Schönberger and Jan-Michael Frahm. Structure-from-motion revisited. In *Proc. CVPR*, 2016.
+[65] Johannes L. Schönberger and Jan-Michael Frahm. Structure-from-motion revisited. In *Proc. CVPR*, 2016.
 
-Katja Schwarz, Norman Müller, and Peter Kontschieder. Generative gaussian splatting: Generating 3D scenes with video diffusion priors. In *Proc. ICCV*, 2025.
+[66] Katja Schwarz, Norman Müller, and Peter Kontschieder. Generative gaussian splatting: Generating 3D scenes with video diffusion priors. In *Proc. ICCV*, 2025.
 
-Xuelun Shen, Zhipeng Cai, Wei Yin, Matthias Müller, Zijun Li, Kaixuan Wang, Xiaozhi Chen, and Cheng Wang. : Learning generalizable image matcher from internet videos. In *Proc. ICLR*, 2024.
+[67] Xuelun Shen, Zhipeng Cai, Wei Yin, Matthias Müller, Zijun Li, Kaixuan Wang, Xiaozhi Chen, and Cheng Wang. : Learning generalizable image matcher from internet videos. In *Proc. ICLR*, 2024.
 
-Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, Sanja Fidler, Jiahui Huang, Huan Ling, Jun Gao, and Xuanchi Ren. : Explorable generative 3D worlds. , 2604.13036, 2026.
+[68] Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, Sanja Fidler, Jiahui Huang, Huan Ling, Jun Gao, and Xuanchi Ren. : Explorable generative 3D worlds. , 2604.13036, 2026.
 
-Tomáš Souček and Jakub Lokoč. v2: An effective deep network architecture for fast shot transition detection. , 2008.04838, 2020.
+[69] Tomáš Souček and Jakub Lokoč. v2: An effective deep network architecture for fast shot transition detection. , 2008.04838, 2020.
 
-Jianlin Su, Murtadha H. M. Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568, 2024.
+[70] Jianlin Su, Murtadha H. M. Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. : Enhanced transformer with rotary position embedding. , 568, 2024.
 
-Cheng Sun, Jaesung Choe, Min-Hung Chen, Ryo Hachiuma, and Yu-Chiang Frank Wang. : Decoder-only view synthesis model done right. , 2605.29891, 2026.
+[71] Cheng Sun, Jaesung Choe, Min-Hung Chen, Ryo Hachiuma, and Yu-Chiang Frank Wang. : Decoder-only view synthesis model done right. , 2605.29891, 2026.
 
-Wenqiang Sun, Haiyu Zhang, Haoyuan Wang, Junta Wu, Zehan Wang, Zhenwei Wang, Yunhong Wang, Jun Zhang, Tengfei Wang, and Chunchao Guo. : Towards long-term geometric consistency for real-time interactive world modeling. In *Proc. ICML*, 2026.
+[72] Wenqiang Sun, Haiyu Zhang, Haoyuan Wang, Junta Wu, Zehan Wang, Zhenwei Wang, Yunhong Wang, Jun Zhang, Tengfei Wang, and Chunchao Guo. : Towards long-term geometric consistency for real-time interactive world modeling. In *Proc. ICML*, 2026.
 
-Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna. Rethinking the inception architecture for computer vision. In *Proc. CVPR*, 2016.
+[73] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna. Rethinking the inception architecture for computer vision. In *Proc. CVPR*, 2016.
 
-Zachary Teed and Jia Deng. : Recurrent all-pairs field transforms for optical flow. In *Proc. ECCV*, 2020.
+[74] Zachary Teed and Jia Deng. : Recurrent all-pairs field transforms for optical flow. In *Proc. ECCV*, 2020.
 
-Zachary Teed and Jia Deng. : Deep visual SLAM for monocular, stereo, and RGB-D cameras. In *Proc. NeurIPS*, 2021.
+[75] Zachary Teed and Jia Deng. : Deep visual SLAM for monocular, stereo, and RGB-D cameras. In *Proc. NeurIPS*, 2021.
 
-Hansi Teng, Hongyu Jia, Lei Sun, Lingzhi Li, Maolin Li, Mingqiu Tang, Shuai Han, Tianning Zhang, W. Q. Zhang, Weifeng Luo, Xiaoyang Kang, Yuchen Sun, Yue Cao, Yunpeng Huang, Yutong Lin, Yuxin Fang, Zewei Tao, Zheng Zhang, Zhongshu Wang, Zixun Liu, Dai Shi, Guoli Su, Hanwen Sun, Hong Pan, Jie Wang, Jiexin Sheng, Min Cui, Min Hu, Ming Yan, Shucheng Yin, Siran Zhang, Tingting Liu, Xianping Yin, Xiaoyu Yang, Xin Song, Xuan Hu, Yankai Zhang, and Yuqiao Li. : Autoregressive video generation at scale. , 2505.13211, 2025.
+[76] Hansi Teng, Hongyu Jia, Lei Sun, Lingzhi Li, Maolin Li, Mingqiu Tang, Shuai Han, Tianning Zhang, W. Q. Zhang, Weifeng Luo, Xiaoyang Kang, Yuchen Sun, Yue Cao, Yunpeng Huang, Yutong Lin, Yuxin Fang, Zewei Tao, Zheng Zhang, Zhongshu Wang, Zixun Liu, Dai Shi, Guoli Su, Hanwen Sun, Hong Pan, Jie Wang, Jiexin Sheng, Min Cui, Min Hu, Ming Yan, Shucheng Yin, Siran Zhang, Tingting Liu, Xianping Yin, Xiaoyu Yang, Xin Song, Xuan Hu, Yankai Zhang, and Yuqiao Li. : Autoregressive video generation at scale. , 2505.13211, 2025.
 
-Dani Valevski, Yaniv Leviathan, Moab Arar, and Shlomi Fruchter. Diffusion models are real-time game engines. In *Proc. ICLR*, 2025.
+[77] Dani Valevski, Yaniv Leviathan, Moab Arar, and Shlomi Fruchter. Diffusion models are real-time game engines. In *Proc. ICLR*, 2025.
 
-Basile Van Hoorick, Rundi Wu, Ege Ozguroglu, Kyle Sargent, Ruoshi Liu, Pavel Tokmakov, Achal Dave, Changxi Zheng, and Carl Vondrick. Generative camera dolly: Extreme monocular dynamic novel view synthesis. In *Proc. ECCV*, 2024.
+[78] Basile Van Hoorick, Rundi Wu, Ege Ozguroglu, Kyle Sargent, Ruoshi Liu, Pavel Tokmakov, Achal Dave, Changxi Zheng, and Carl Vondrick. Generative camera dolly: Extreme monocular dynamic novel view synthesis. In *Proc. ECCV*, 2024.
 
-Basile Van Hoorick, Dian Chen, Shun Iwase, Pavel Tokmakov, Muhammad Zubair Irshad, Igor Vasiljevic, Swati Gupta, Fangzhou Cheng, Sergey Zakharov, and Vitor Campagnolo Guizilini. : Synthesizing any novel view in dynamic scenes. In *Proc. ECCV*, 2026.
+[79] Basile Van Hoorick, Dian Chen, Shun Iwase, Pavel Tokmakov, Muhammad Zubair Irshad, Igor Vasiljevic, Swati Gupta, Fangzhou Cheng, Sergey Zakharov, and Vitor Campagnolo Guizilini. : Synthesizing any novel view in dynamic scenes. In *Proc. ECCV*, 2026.
 
-Khiem Vuong, Deva Ramanan, and Srinivasa Narasimhan. : 3D-consistent rendering refinement via video generative priors. In *Proc. ECCV*, 2026.
+[80] Khiem Vuong, Deva Ramanan, and Srinivasa Narasimhan. : 3D-consistent rendering refinement via video generative priors. In *Proc. ECCV*, 2026.
 
-Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli. Image quality assessment: From error visibility to structural similarity. , 13(4), 2004.
+[81] Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli. Image quality assessment: From error visibility to structural similarity. , 13(4), 2004.
 
-Qianqian Wang, Vickie Ye, Hang Gao, Weijia Zeng, Jake Austin, Zhengqi Li, and Angjoo Kanazawa. Shape of motion: 4D reconstruction from a single video. In *Proc. ICCV*, 2025.
+[82] Qianqian Wang, Vickie Ye, Hang Gao, Weijia Zeng, Jake Austin, Zhengqi Li, and Angjoo Kanazawa. Shape of motion: 4D reconstruction from a single video. In *Proc. ICCV*, 2025.
 
-Jiahao Wang, Yufeng Yuan, Rujie Zheng, Youtian Lin, Jian Gao, Lin-Zhuo Chen, Yajie Bao, Yi Zhang, Chang Zeng, Yanxi Zhou, Xiao-Xiao Long, Hao Zhu, Zhaoxiang Zhang, Xun Cao, and Yao Yao. : A large-scale video dataset with spatial annotations. In *Proc. CVPR*, 2026.
+[83] Jiahao Wang, Yufeng Yuan, Rujie Zheng, Youtian Lin, Jian Gao, Lin-Zhuo Chen, Yajie Bao, Yi Zhang, Chang Zeng, Yanxi Zhou, Xiao-Xiao Long, Hao Zhu, Zhaoxiang Zhang, Xun Cao, and Yao Yao. : A large-scale video dataset with spatial annotations. In *Proc. CVPR*, 2026.
 
-Ronald J. Williams and David Zipser. A learning algorithm for continually running fully recurrent neural networks. , 1(2), 1989.
+[84] Ronald J. Williams and David Zipser. A learning algorithm for continually running fully recurrent neural networks. , 1(2), 1989.
 
-Rundi Wu, Ben Mildenhall, Philipp Henzler, Keunhong Park, Ruiqi Gao, Daniel Watson, Pratul P. Srinivasan, Dor Verbin, Jonathan T. Barron, Ben Poole, and Aleksander Holynski. : 3D reconstruction with diffusion priors. In *Proc. CVPR*, 2024.
+[85] Rundi Wu, Ben Mildenhall, Philipp Henzler, Keunhong Park, Ruiqi Gao, Daniel Watson, Pratul P. Srinivasan, Dor Verbin, Jonathan T. Barron, Ben Poole, and Aleksander Holynski. : 3D reconstruction with diffusion priors. In *Proc. CVPR*, 2024.
 
-Rundi Wu, Ruiqi Gao, Ben Poole, Alex Trevithick, Changxi Zheng, Jonathan T. Barron, and Aleksander Holynski. : Create anything in 4D with multi-view video diffusion models. In *Proc. CVPR*, 2025.
+[86] Rundi Wu, Ruiqi Gao, Ben Poole, Alex Trevithick, Changxi Zheng, Jonathan T. Barron, and Aleksander Holynski. : Create anything in 4D with multi-view video diffusion models. In *Proc. CVPR*, 2025.
 
-Jay Zhangjie Wu, Yuxuan Zhang, Haithem Turki, Xuanchi Ren, Jun Gao, Mike Zheng Shou, Sanja Fidler, Zan Gojcic, and Huan Ling. : Improving 3D reconstructions with single-step diffusion models. In *Proc. CVPR*, 2025.
+[87] Jay Zhangjie Wu, Yuxuan Zhang, Haithem Turki, Xuanchi Ren, Jun Gao, Mike Zheng Shou, Sanja Fidler, Zan Gojcic, and Huan Ling. : Improving 3D reconstructions with single-step diffusion models. In *Proc. CVPR*, 2025.
 
-Tong Wu, Shuai Yang, Ryan Po, Yinghao Xu, Ziwei Liu, Dahua Lin, and Gordon Wetzstein. Video world models with long-term spatial memory. In *Proc. NeurIPS*, 2025.
+[88] Tong Wu, Shuai Yang, Ryan Po, Yinghao Xu, Ziwei Liu, Dahua Lin, and Gordon Wetzstein. Video world models with long-term spatial memory. In *Proc. NeurIPS*, 2025.
 
-Qi Wu, Khiem Vuong, Minsik Jeon, Srinivasa Narasimhan, and Deva Ramanan. : Novel view synthesis as video completion. In *Proc. ECCV*, 2026.
+[89] Qi Wu, Khiem Vuong, Minsik Jeon, Srinivasa Narasimhan, and Deva Ramanan. : Novel view synthesis as video completion. In *Proc. ECCV*, 2026.
 
-Shuai Yang, Wei Huang, Ruihang Chu, Yicheng Xiao, Yuyang Zhao, Xianbang Wang, Muyang Li, Enze Xie, Yingcong Chen, Yao Lu, Song Han, and Yukang Chen. : Real-time interactive long video generation. In *Proc. ICLR*, 2026.
+[90] Shuai Yang, Wei Huang, Ruihang Chu, Yicheng Xiao, Yuyang Zhao, Xianbang Wang, Muyang Li, Enze Xie, Yingcong Chen, Yao Lu, Song Han, and Yukang Chen. : Real-time interactive long video generation. In *Proc. ICLR*, 2026.
 
-Yao Yao, Zixin Luo, Shiwei Li, Jingyang Zhang, Yufan Ren, Lei Zhou, Tian Fang, and Long Quan. : A large-scale dataset for generalized multi-view stereo networks. In *Proc. CVPR*, 2020.
+[91] Yao Yao, Zixin Luo, Shiwei Li, Jingyang Zhang, Yufan Ren, Lei Zhou, Tian Fang, and Long Quan. : A large-scale dataset for generalized multi-view stereo networks. In *Proc. CVPR*, 2020.
 
-Chandan Yeshwanth, Yueh-Cheng Liu, Matthias Nießner, and Angela Dai. ++: A high-fidelity dataset of 3D indoor scenes. In *Proc. ICCV*, 2023.
+[92] Chandan Yeshwanth, Yueh-Cheng Liu, Matthias Nießner, and Angela Dai. ++: A high-fidelity dataset of 3D indoor scenes. In *Proc. ICCV*, 2023.
 
-Tianwei Yin, Michaël Gharbi, Taesung Park, Richard Zhang, Eli Shechtman, Frédo Durand, and William T. Freeman. Improved distribution matching distillation for fast image synthesis. In *Proc. NeurIPS*, 2024.
+[93] Tianwei Yin, Michaël Gharbi, Taesung Park, Richard Zhang, Eli Shechtman, Frédo Durand, and William T. Freeman. Improved distribution matching distillation for fast image synthesis. In *Proc. NeurIPS*, 2024.
 
-Tianwei Yin, Michaël Gharbi, Richard Zhang, Eli Shechtman, Frédo Durand, William T. Freeman, and Taesung Park. One-step diffusion with distribution matching distillation. In *Proc. CVPR*, 2024.
+[94] Tianwei Yin, Michaël Gharbi, Richard Zhang, Eli Shechtman, Frédo Durand, William T. Freeman, and Taesung Park. One-step diffusion with distribution matching distillation. In *Proc. CVPR*, 2024.
 
-Tianwei Yin, Qiang Zhang, Richard Zhang, William T. Freeman, Frédo Durand, Eli Shechtman, and Xun Huang. From slow bidirectional to fast autoregressive video diffusion models. In *Proc. CVPR*, 2025.
+[95] Tianwei Yin, Qiang Zhang, Richard Zhang, William T. Freeman, Frédo Durand, Eli Shechtman, and Xun Huang. From slow bidirectional to fast autoregressive video diffusion models. In *Proc. CVPR*, 2025.
 
-Alex Yu, Vickie Ye, Matthew Tancik, and Angjoo Kanazawa. : Neural radiance fields from one or few images. In *Proc. CVPR*, 2021.
+[96] Alex Yu, Vickie Ye, Matthew Tancik, and Angjoo Kanazawa. : Neural radiance fields from one or few images. In *Proc. CVPR*, 2021.
 
-Jiwen Yu, Jianhong Bai, Yiran Qin, Quande Liu, Xintao Wang, Pengfei Wan, Di Zhang, and Xihui Liu. Context as memory: Scene-consistent interactive long video generation with memory retrieval. In *Proc. SIGGRAPH Asia*, 2025.
+[97] Jiwen Yu, Jianhong Bai, Yiran Qin, Quande Liu, Xintao Wang, Pengfei Wan, Di Zhang, and Xihui Liu. Context as memory: Scene-consistent interactive long video generation with memory retrieval. In *Proc. SIGGRAPH Asia*, 2025.
 
-Wangbo Yu, Jinbo Xing, Li Yuan, Wenbo Hu, Xiaoyu Li, Zhipeng Huang, Xiangjun Gao, Tien-Tsin Wong, Ying Shan, and Yonghong Tian. : Taming video diffusion models for high-fidelity novel view synthesis. , 2025.
+[98] Wangbo Yu, Jinbo Xing, Li Yuan, Wenbo Hu, Xiaoyu Li, Zhipeng Huang, Xiangjun Gao, Tien-Tsin Wong, Ying Shan, and Yonghong Tian. : Taming video diffusion models for high-fidelity novel view synthesis. , 2025.
 
-Wangbo Yu, Kunhao Liu, Wenbo Hu, Shenghai Yuan, Chaoran Feng, Haiyang Zhou, Yukun Huang, Yiran Wang, Wang Zhao, Yingmin Luo, and Ying Shan. : Consistent video world model with implicit 3D-aware memory. , 2609.24984, 2026.
+[99] Wangbo Yu, Kunhao Liu, Wenbo Hu, Shenghai Yuan, Chaoran Feng, Haiyang Zhou, Yukun Huang, Yiran Wang, Wang Zhao, Yingmin Luo, and Ying Shan. : Consistent video world model with implicit 3D-aware memory. , 2609.24984, 2026.
 
-Ted Zadouri, Markus Hoehnerbach, Jay Shah, Timmy Liu, Vijay Thakkar, and Tri Dao. : Algorithm and kernel pipelining co-design for asymmetric hardware scaling. , 2603.05451, 2026.
+[100] Ted Zadouri, Markus Hoehnerbach, Jay Shah, Timmy Liu, Vijay Thakkar, and Tri Dao. : Algorithm and kernel pipelining co-design for asymmetric hardware scaling. , 2603.05451, 2026.
 
-Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang. The unreasonable effectiveness of deep features as a perceptual metric. In *Proc. CVPR*, 2018.
+[101] Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, and Oliver Wang. The unreasonable effectiveness of deep features as a perceptual metric. In *Proc. CVPR*, 2018.
 
-Peiyuan Zhang, Yongqi Chen, Runlong Su, Hangliang Ding, Ion Stoica, Zhengzhong Liu, and Hao Zhang. Fast video generation with sliding tile attention. In *Proc. ICML*, 2025.
+[102] Peiyuan Zhang, Yongqi Chen, Runlong Su, Hangliang Ding, Ion Stoica, Zhengzhong Liu, and Hao Zhang. Fast video generation with sliding tile attention. In *Proc. ICML*, 2025.
 
-Peiyuan Zhang, Yongqi Chen, Haofeng Huang, Will Lin, Zhengzhong Liu, Ion Stoica, Eric P. Xing, and Hao Helen Zhang. Faster video diffusion with trainable sparse attention. In *Proc. NeurIPS*, 2025.
+[103] Peiyuan Zhang, Yongqi Chen, Haofeng Huang, Will Lin, Zhengzhong Liu, Ion Stoica, Eric P. Xing, and Hao Helen Zhang. Faster video diffusion with trainable sparse attention. In *Proc. NeurIPS*, 2025.
 
-Jintao Zhang, Kaiwen Zheng, Kai Jiang, Haoxu Wang, Ion Stoica, Joseph E. Gonzalez, Jianfei Chen, and Jun Zhu. : Accelerating video diffusion models by 100–200 times. , 2512.16093, 2025.
+[104] Jintao Zhang, Kaiwen Zheng, Kai Jiang, Haoxu Wang, Ion Stoica, Joseph E. Gonzalez, Jianfei Chen, and Jun Zhu. : Accelerating video diffusion models by 100–200 times. , 2512.16093, 2025.
 
-Tinghui Zhou, Richard Tucker, John Flynn, Graham Fyffe, and Noah Snavely. Stereo magnification: Learning view synthesis using multiplane images. , 37(4), 2018.
+[105] Tinghui Zhou, Richard Tucker, John Flynn, Graham Fyffe, and Noah Snavely. Stereo magnification: Learning view synthesis using multiplane images. , 37(4), 2018.
 
-Jensen (Jinghao) Zhou, Hang Gao, Vikram Voleti, Aaryaman Vasishta, Chun-Han Yao, Mark Boss, Philip Torr, Christian Rupprecht, and Varun Jampani. Stable virtual camera: Generative view synthesis with diffusion models. In *Proc. ICCV*, 2025.
+[106] Jensen (Jinghao) Zhou, Hang Gao, Vikram Voleti, Aaryaman Vasishta, Chun-Han Yao, Mark Boss, Philip Torr, Christian Rupprecht, and Varun Jampani. Stable virtual camera: Generative view synthesis with diffusion models. In *Proc. ICCV*, 2025.
 
-Hongzhou Zhu, Min Zhao, Guande He, Hang Su, Chongxuan Li, and Jun Zhu. Causal forcing: Autoregressive diffusion distillation done right for high-quality real-time interactive video generation. , 2602.02214, 2026.
+[107] Hongzhou Zhu, Min Zhao, Guande He, Hang Su, Chongxuan Li, and Jun Zhu. Causal forcing: Autoregressive diffusion distillation done right for high-quality real-time interactive video generation. , 2602.02214, 2026.
 
-Haoyi Zhu, Haozhe Liu, Yuyang Zhao, Tian Ye, Junsong Chen, Jincheng Yu, Tong He, Song Han, and Enze Xie. : Efficient minute-scale world modeling with hybrid linear diffusion transformer. , 2605.15178, 2026.
+[108] Haoyi Zhu, Haozhe Liu, Yuyang Zhao, Tian Ye, Junsong Chen, Jincheng Yu, Tong He, Song Han, and Enze Xie. : Efficient minute-scale world modeling with hybrid linear diffusion transformer. , 2605.15178, 2026.
 
 # A Camera Primitives
 

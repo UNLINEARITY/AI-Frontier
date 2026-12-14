@@ -314,123 +314,121 @@ Figure 7(a) shows one episode. After the first stone stops at the center of the
 
 We presented Rollback, a policy improvement paradigm that exploits experience backtracking in world models. By revisiting decision contexts and aggregating the outcomes of alternative continuations, Rollback concentrates imagination on informative comparisons and obtains chunk-level supervision without a learned value model. A unified training system couples this search with real-robot execution, jointly improving the policy and the world model through real-world feedback. This test-time physics grounding keeps the world model accurate in the states the policy visits. Experiments on three challenging real-world tasks demonstrate higher success rates and more stable improvement than competing baselines. Over RISE w/ GE-Sim2, our reproduction of RISE on the same world model, Rollback improves the success rate by an absolute 10.67%, 11.11%, and 11.85% on block extraction, ball tossing, and tabletop curling, and it surpasses the average human player on the latter two tasks after 8 hours of training with one robot.
 
-57
+## References
 
-urlstyle
+[1] AGIBOT. , 2026. URL <https://www.agibot.com/products/G2>.
 
-AGIBOT. , 2026. URL <https://www.agibot.com/products/G2>.
+[2] M. Andrychowicz, F. Wolski, A. Ray, J. Schneider, R. Fong, P. Welinder, B. McGrew, J. Tobin, P. Abbeel, and W. Zaremba. , 2017. URL <https://arxiv.org/abs/1707.01495>.
 
-M. Andrychowicz, F. Wolski, A. Ray, J. Schneider, R. Fong, P. Welinder, B. McGrew, J. Tobin, P. Abbeel, and W. Zaremba. , 2017. URL <https://arxiv.org/abs/1707.01495>.
+[3] T. Anthony, Z. Tian, and D. Barber. , 2017. URL <https://arxiv.org/abs/1705.08439>.
 
-T. Anthony, Z. Tian, and D. Barber. , 2017. URL <https://arxiv.org/abs/1705.08439>.
+[4] M. Assran, A. Bardes, D. Fan, Q. Garrido, R. Howes, M. Komeili, M. Muckley, A. Rizvi, C. Roberts, K. Sinha, A. Zholus, S. Arnaud, A. Gejji, A. Martin, F. R. Hogan, D. Dugas, P. Bojanowski, V. Khalidov, P. Labatut, F. Massa, M. Szafraniec, K. Krishnakumar, Y. Li, X. Ma, S. Chandar, F. Meier, Y. LeCun, M. Rabbat, and N. Ballas. , 2025. URL <https://arxiv.org/abs/2506.09985>.
 
-M. Assran, A. Bardes, D. Fan, Q. Garrido, R. Howes, M. Komeili, M. Muckley, A. Rizvi, C. Roberts, K. Sinha, A. Zholus, S. Arnaud, A. Gejji, A. Martin, F. R. Hogan, D. Dugas, P. Bojanowski, V. Khalidov, P. Labatut, F. Massa, M. Szafraniec, K. Krishnakumar, Y. Li, X. Ma, S. Chandar, F. Meier, Y. LeCun, M. Rabbat, and N. Ballas. , 2025. URL <https://arxiv.org/abs/2506.09985>.
+[5] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, L. X. Shi, J. Tanner, Q. Vuong, A. Walling, H. Wang, and U. Zhilinsky. , 2024. URL <https://arxiv.org/abs/2410.24164>.
 
-K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, L. X. Shi, J. Tanner, Q. Vuong, A. Walling, H. Wang, and U. Zhilinsky. , 2024. URL <https://arxiv.org/abs/2410.24164>.
+[6] K. Black, M. Y. Galliker, and S. Levine. , 2025. URL <https://arxiv.org/abs/2506.07339>.
 
-K. Black, M. Y. Galliker, and S. Levine. , 2025. URL <https://arxiv.org/abs/2506.07339>.
+[7] A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, X. Chen, K. Choromanski, T. Ding, D. Driess, A. Dubey, C. Finn, P. Florence, C. Fu, M. G. Arenas, K. Gopalakrishnan, K. Han, K. Hausman, A. Herzog, J. Hsu, B. Ichter, A. Irpan, N. Joshi, R. Julian, D. Kalashnikov, Y. Kuang, I. Leal, L. Lee, T.-W. E. Lee, S. Levine, Y. Lu, H. Michalewski, I. Mordatch, K. Pertsch, K. Rao, K. Reymann, M. Ryoo, G. Salazar, P. Sanketi, P. Sermanet, J. Singh, A. Singh, R. Soricut, H. Tran, V. Vanhoucke, Q. Vuong, A. Wahid, S. Welker, P. Wohlhart, J. Wu, F. Xia, T. Xiao, P. Xu, S. Xu, T. Yu, and B. Zitkovich. , 2023. URL <https://arxiv.org/abs/2307.15818>.
 
-A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, X. Chen, K. Choromanski, T. Ding, D. Driess, A. Dubey, C. Finn, P. Florence, C. Fu, M. G. Arenas, K. Gopalakrishnan, K. Han, K. Hausman, A. Herzog, J. Hsu, B. Ichter, A. Irpan, N. Joshi, R. Julian, D. Kalashnikov, Y. Kuang, I. Leal, L. Lee, T.-W. E. Lee, S. Levine, Y. Lu, H. Michalewski, I. Mordatch, K. Pertsch, K. Rao, K. Reymann, M. Ryoo, G. Salazar, P. Sanketi, P. Sermanet, J. Singh, A. Singh, R. Soricut, H. Tran, V. Vanhoucke, Q. Vuong, A. Wahid, S. Welker, P. Wohlhart, J. Wu, F. Xia, T. Xiao, P. Xu, S. Xu, T. Yu, and B. Zitkovich. , 2023. URL <https://arxiv.org/abs/2307.15818>.
+[8] C. B. Browne, E. Powley, D. Whitehouse, S. M. Lucas, P. I. Cowling, P. Rohlfshagen, S. Tavener, D. Perez, S. Samothrakis, and S. Colton. A survey of Monte Carlo Tree Search methods. *IEEE Transactions on Computational Intelligence and AI in Games*, 4 (1): 1–43, 2012. .
 
-C. B. Browne, E. Powley, D. Whitehouse, S. M. Lucas, P. I. Cowling, P. Rohlfshagen, S. Tavener, D. Perez, S. Samothrakis, and S. Colton. A survey of Monte Carlo Tree Search methods. *IEEE Transactions on Computational Intelligence and AI in Games*, 4 (1): 1–43, 2012. .
+[9] Z. Chen, P. Liu, J. Li, and Q. Wang. , 2026. URL <https://arxiv.org/abs/2609.09941>.
 
-Z. Chen, P. Liu, J. Li, and Q. Wang. , 2026. URL <https://arxiv.org/abs/2609.09941>.
+[10] A. Couëtoux, J.-B. Hoock, N. Sokolovska, O. Teytaud, and N. Bonnard. Continuous upper confidence trees. In *International Conference on Learning and Intelligent Optimization*, pages 433–445, 2011.
 
-A. Couëtoux, J.-B. Hoock, N. Sokolovska, O. Teytaud, and N. Bonnard. Continuous upper confidence trees. In *International Conference on Learning and Intelligent Optimization*, pages 433–445, 2011.
+[11] A. Ecoffet, J. Huizinga, J. Lehman, K. O. Stanley, and J. Clune. , 2020. URL <https://arxiv.org/abs/2004.12919>.
 
-A. Ecoffet, J. Huizinga, J. Lehman, K. O. Stanley, and J. Clune. , 2020. URL <https://arxiv.org/abs/2004.12919>.
+[12] S. Fujimoto, H. van Hoof, and D. Meger. , 2018. URL <https://arxiv.org/abs/1802.09477>.
 
-S. Fujimoto, H. van Hoof, and D. Meger. , 2018. URL <https://arxiv.org/abs/1802.09477>.
+[13] S. Gao, W. Liang, K. Zheng, A. Malik, S. Ye, S. Yu, W.-C. Tseng, Y. Dong, K. Mo, C.-H. Lin, Q. Ma, S. Nah, L. Magne, J. Xiang, Y. Xie, R. Zheng, D. Niu, Y. L. Tan, K. R. Zentner, G. Kurian, S. Indupuru, P. Jannaty, J. Gu, J. Zhang, J. Malik, P. Abbeel, M.-Y. Liu, Y. Zhu, J. Jang, and L. J. Fan. , 2026. URL <https://arxiv.org/abs/2602.06949>.
 
-S. Gao, W. Liang, K. Zheng, A. Malik, S. Ye, S. Yu, W.-C. Tseng, Y. Dong, K. Mo, C.-H. Lin, Q. Ma, S. Nah, L. Magne, J. Xiang, Y. Xie, R. Zheng, D. Niu, Y. L. Tan, K. R. Zentner, G. Kurian, S. Indupuru, P. Jannaty, J. Gu, J. Zhang, J. Malik, P. Abbeel, M.-Y. Liu, Y. Zhu, J. Jang, and L. J. Fan. , 2026. URL <https://arxiv.org/abs/2602.06949>.
+[14] Gemini Robotics Team, K. Choromanski, C. Devin, Y. Du, D. Dwibedi, R. Gao, A. Jindal, T. Kipf, S. Kirmani, I. Leal, F. Liu, A. Majumdar, A. Marmon, C. Parada, Y. Rubanova, D. Shah, V. Sindhwani, J. Tan, F. Xia, T. Xiao, S. Yang, W. Yu, and A. Zhou. , 2025. URL <https://arxiv.org/abs/2512.10675>.
 
-Gemini Robotics Team, K. Choromanski, C. Devin, Y. Du, D. Dwibedi, R. Gao, A. Jindal, T. Kipf, S. Kirmani, I. Leal, F. Liu, A. Majumdar, A. Marmon, C. Parada, Y. Rubanova, D. Shah, V. Sindhwani, J. Tan, F. Xia, T. Xiao, S. Yang, W. Yu, and A. Zhou. , 2025. URL <https://arxiv.org/abs/2512.10675>.
+[15] Y. Guo, L. X. Shi, J. Chen, and C. Finn. , 2025. URL <https://arxiv.org/abs/2510.10125>.
 
-Y. Guo, L. X. Shi, J. Chen, and C. Finn. , 2025. URL <https://arxiv.org/abs/2510.10125>.
+[16] Y. Guo, J. Zhang, X. Chen, X. Ji, Y.-J. Wang, Y. Hu, and J. Chen. , 2025. URL <https://arxiv.org/abs/2501.16664>.
 
-Y. Guo, J. Zhang, X. Chen, X. Ji, Y.-J. Wang, Y. Hu, and J. Chen. , 2025. URL <https://arxiv.org/abs/2501.16664>.
+[17] D. Hafner, T. Lillicrap, I. Fischer, R. Villegas, D. Ha, H. Lee, and J. Davidson. , 2018. URL <https://arxiv.org/abs/1811.04551>.
 
-D. Hafner, T. Lillicrap, I. Fischer, R. Villegas, D. Ha, H. Lee, and J. Davidson. , 2018. URL <https://arxiv.org/abs/1811.04551>.
+[18] D. Hafner, T. Lillicrap, J. Ba, and M. Norouzi. , 2019. URL <https://arxiv.org/abs/1912.01603>.
 
-D. Hafner, T. Lillicrap, J. Ba, and M. Norouzi. , 2019. URL <https://arxiv.org/abs/1912.01603>.
+[19] D. Hafner, T. Lillicrap, M. Norouzi, and J. Ba. , 2020. URL <https://arxiv.org/abs/2010.02193>.
 
-D. Hafner, T. Lillicrap, M. Norouzi, and J. Ba. , 2020. URL <https://arxiv.org/abs/2010.02193>.
+[20] J. Ho and T. Salimans. , 2022. URL <https://arxiv.org/abs/2207.12598>.
 
-J. Ho and T. Salimans. , 2022. URL <https://arxiv.org/abs/2207.12598>.
+[21] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen. : Low-rank adaptation of large language models. In *International Conference on Learning Representations*, 2022.
 
-E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen. : Low-rank adaptation of large language models. In *International Conference on Learning Representations*, 2022.
+[22] S. Huang, L. Chen, P. Zhou, S. Chen, Z. Jiang, Y. Hu, Y. Liao, P. Gao, H. Li, M. Yao, and G. Ren. , 2025. URL <https://arxiv.org/abs/2501.01895>.
 
-S. Huang, L. Chen, P. Zhou, S. Chen, Z. Jiang, Y. Hu, Y. Liao, P. Gao, H. Li, M. Yao, and G. Ren. , 2025. URL <https://arxiv.org/abs/2501.01895>.
+[23] T. Hubert, J. Schrittwieser, I. Antonoglou, M. Barekatain, S. Schmitt, and D. Silver. , 2021. URL <https://arxiv.org/abs/2104.06303>.
 
-T. Hubert, J. Schrittwieser, I. Antonoglou, M. Barekatain, S. Schmitt, and D. Silver. , 2021. URL <https://arxiv.org/abs/2104.06303>.
+[24] J. Jang, S. Ye, Z. Lin, J. Xiang, J. Bjorck, Y. Fang, F. Hu, S. Huang, K. Kundalia, Y.-C. Lin, L. Magne, A. Mandlekar, A. Narayan, Y. L. Tan, G. Wang, J. Wang, Q. Wang, Y. Xu, X. Zeng, K. Zheng, R. Zheng, M.-Y. Liu, L. Zettlemoyer, D. Fox, J. Kautz, S. Reed, Y. Zhu, and L. Fan. , 2025. URL <https://arxiv.org/abs/2505.12705>.
 
-J. Jang, S. Ye, Z. Lin, J. Xiang, J. Bjorck, Y. Fang, F. Hu, S. Huang, K. Kundalia, Y.-C. Lin, L. Magne, A. Mandlekar, A. Narayan, Y. L. Tan, G. Wang, J. Wang, Q. Wang, Y. Xu, X. Zeng, K. Zheng, R. Zheng, M.-Y. Liu, L. Zettlemoyer, D. Fox, J. Kautz, S. Reed, Y. Zhu, and L. Fan. , 2025. URL <https://arxiv.org/abs/2505.12705>.
+[25] M. Janner, J. Fu, M. Zhang, and S. Levine. , 2019. URL <https://arxiv.org/abs/1906.08253>.
 
-M. Janner, J. Fu, M. Zhang, and S. Levine. , 2019. URL <https://arxiv.org/abs/1906.08253>.
+[26] Y. Jiang, S. Chen, S. Huang, L. Chen, P. Zhou, Y. Liao, X. He, C. Liu, H. Li, M. Yao, and G. Ren. , 2025. URL <https://arxiv.org/abs/2505.09723>.
 
-Y. Jiang, S. Chen, S. Huang, L. Chen, P. Zhou, Y. Liao, X. He, C. Liu, H. Li, M. Yao, and G. Ren. , 2025. URL <https://arxiv.org/abs/2505.09723>.
+[27] Z. Jiang, S. Zhou, Y. Jiang, Z. Huang, M. Wei, Y. Chen, T. Zhou, Z. Guo, H. Lin, Q. Zhang, Y. Wang, H. Li, C. Yu, and D. Zhao. , 2026. URL <https://arxiv.org/abs/2602.13977>.
 
-Z. Jiang, S. Zhou, Y. Jiang, Z. Huang, M. Wei, Y. Chen, T. Zhou, Z. Guo, H. Lin, Q. Zhang, Y. Wang, H. Li, C. Yu, and D. Zhao. , 2026. URL <https://arxiv.org/abs/2602.13977>.
+[28] M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, Q. Vuong, T. Kollar, B. Burchfiel, R. Tedrake, D. Sadigh, S. Levine, P. Liang, and C. Finn. , 2024. URL <https://arxiv.org/abs/2406.09246>.
 
-M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, Q. Vuong, T. Kollar, B. Burchfiel, R. Tedrake, D. Sadigh, S. Levine, P. Liang, and C. Finn. , 2024. URL <https://arxiv.org/abs/2406.09246>.
+[29] M. J. Kim, C. Finn, and P. Liang. , 2025. URL <https://arxiv.org/abs/2502.19645>.
 
-M. J. Kim, C. Finn, and P. Liang. , 2025. URL <https://arxiv.org/abs/2502.19645>.
+[30] H. Li, Y. Zuo, J. Yu, Y. Zhang, Z. Yang, K. Zhang, X. Zhu, Y. Zhang, T. Chen, G. Cui, D. Wang, D. Luo, Y. Fan, Y. Sun, J. Zeng, J. Pang, S. Zhang, Y. Wang, Y. Mu, B. Zhou, and N. Ding. , 2025. URL <https://arxiv.org/abs/2509.09674>.
 
-H. Li, Y. Zuo, J. Yu, Y. Zhang, Z. Yang, K. Zhang, X. Zhu, Y. Zhang, T. Chen, G. Cui, D. Wang, D. Luo, Y. Fan, Y. Sun, J. Zeng, J. Pang, S. Zhang, Y. Wang, Y. Mu, B. Zhou, and N. Ding. , 2025. URL <https://arxiv.org/abs/2509.09674>.
+[31] L. Li, Q. Zhang, Y. Luo, S. Yang, R. Wang, F. Han, M. Yu, Z. Gao, N. Xue, X. Zhu, Y. Shen, and Y. Xu. , 2026. URL <https://arxiv.org/abs/2601.21998>.
 
-L. Li, Q. Zhang, Y. Luo, S. Yang, R. Wang, F. Han, M. Yu, Z. Gao, N. Xue, X. Zhu, Y. Shen, and Y. Xu. , 2026. URL <https://arxiv.org/abs/2601.21998>.
+[32] Y. Li, Y. Zhu, J. Wen, C. Shen, and Y. Xu. , 2025. URL <https://arxiv.org/abs/2505.19017>.
 
-Y. Li, Y. Zhu, J. Wen, C. Shen, and Y. Xu. , 2025. URL <https://arxiv.org/abs/2505.19017>.
+[33] Y. Liao, P. Zhou, S. Huang, D. Yang, S. Chen, Y. Jiang, Y. Hu, J. Cai, S. Liu, J. Luo, L. Chen, S. Yan, M. Yao, and G. Ren. , 2025. URL <https://arxiv.org/abs/2508.05635>.
 
-Y. Liao, P. Zhou, S. Huang, D. Yang, S. Chen, Y. Jiang, Y. Hu, J. Cai, S. Liu, J. Luo, L. Chen, S. Yan, M. Yao, and G. Ren. , 2025. URL <https://arxiv.org/abs/2508.05635>.
+[34] Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow matching for generative modeling. In *International Conference on Learning Representations*, 2023.
 
-Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow matching for generative modeling. In *International Conference on Learning Representations*, 2023.
+[35] G. Lu, W. Guo, C. Zhang, Y. Zhou, H. Jiang, Z. Gao, Y. Tang, and Z. Wang. , 2025. URL <https://arxiv.org/abs/2505.18719>.
 
-G. Lu, W. Guo, C. Zhang, Y. Zhou, H. Jiang, Z. Gao, Y. Tang, and Z. Wang. , 2025. URL <https://arxiv.org/abs/2505.18719>.
+[36] NVIDIA, A. Ali, J. Bai, M. Bala, Y. Balaji, A. Blakeman, T. Cai, J. Cao, T. Cao, E. Cha, Y.-W. Chao, P. Chattopadhyay, M. Chen, Y. Chen, Y. Chen, S. Cheng, Y. Cui, J. Diamond, Y. Ding, J. Fan, L. Fan, L. Feng, F. Ferroni, S. Fidler, X. Fu, R. Gao, Y. Ge, J. Gu, A. Gupta, S. Gururani, I. E. Hanafi, A. Hassani, Z. Hao, J. Huffman, J. Jang, P. Jannaty, J. Kautz, G. Lam, X. Li, Z. Li, M. Liao, C.-H. Lin, T.-Y. Lin, Y.-C. Lin, H. Ling, M.-Y. Liu, X. Liu, Y. Lu, A. Luo, Q. Ma, H. Mao, K. Mo, S. Nah, Y. Narang, A. Panaskar, L. Pavao, T. Pham, M. Ramezanali, F. Reda, S. Reed, X. Ren, H. Shao, Y. Shen, S. Shi, S. Song, B. Stefaniak, S. Sun, S. Tang, S. Tasmeen, L. Tchapmi, W.-C. Tseng, J. Varghese, A. Z. Wang, H. Wang, H. Wang, H. Wang, T.-C. Wang, F. Wei, J. Xu, D. Yang, X. Yang, H. Ye, S. Ye, X. Zeng, J. Zhang, Q. Zhang, K. Zheng, A. Zhu, and Y. Zhu. , 2025. URL <https://arxiv.org/abs/2511.00062>.
 
-NVIDIA, A. Ali, J. Bai, M. Bala, Y. Balaji, A. Blakeman, T. Cai, J. Cao, T. Cao, E. Cha, Y.-W. Chao, P. Chattopadhyay, M. Chen, Y. Chen, Y. Chen, S. Cheng, Y. Cui, J. Diamond, Y. Ding, J. Fan, L. Fan, L. Feng, F. Ferroni, S. Fidler, X. Fu, R. Gao, Y. Ge, J. Gu, A. Gupta, S. Gururani, I. E. Hanafi, A. Hassani, Z. Hao, J. Huffman, J. Jang, P. Jannaty, J. Kautz, G. Lam, X. Li, Z. Li, M. Liao, C.-H. Lin, T.-Y. Lin, Y.-C. Lin, H. Ling, M.-Y. Liu, X. Liu, Y. Lu, A. Luo, Q. Ma, H. Mao, K. Mo, S. Nah, Y. Narang, A. Panaskar, L. Pavao, T. Pham, M. Ramezanali, F. Reda, S. Reed, X. Ren, H. Shao, Y. Shen, S. Shi, S. Song, B. Stefaniak, S. Sun, S. Tang, S. Tasmeen, L. Tchapmi, W.-C. Tseng, J. Varghese, A. Z. Wang, H. Wang, H. Wang, H. Wang, T.-C. Wang, F. Wei, J. Xu, D. Yang, X. Yang, H. Ye, S. Ye, X. Zeng, J. Zhang, Q. Zhang, K. Zheng, A. Zhu, and Y. Zhu. , 2025. URL <https://arxiv.org/abs/2511.00062>.
+[37] Physical Intelligence, A. Amin, R. Aniceto, A. Balakrishna, K. Black, K. Conley, G. Connors, J. Darpinian, K. Dhabalia, J. DiCarlo, D. Driess, M. Equi, A. Esmail, Y. Fang, C. Finn, C. Glossop, T. Godden, I. Goryachev, L. Groom, H. Hancock, K. Hausman, G. Hussein, B. Ichter, S. Jakubczak, R. Jen, T. Jones, B. Katz, L. Ke, C. Kuchi, M. Lamb, D. LeBlanc, S. Levine, A. Li-Bell, Y. Lu, V. Mano, M. Mothukuri, S. Nair, K. Pertsch, A. Z. Ren, C. Sharma, L. X. Shi, L. Smith, J. T. Springenberg, K. Stachowicz, W. Stoeckle, A. Swerdlow, J. Tanner, M. Torne, Q. Vuong, A. Walling, H. Wang, B. Williams, S. Yoo, L. Yu, U. Zhilinsky, and Z. Zhou. , 2025. URL <https://arxiv.org/abs/2511.14759>.
 
-Physical Intelligence, A. Amin, R. Aniceto, A. Balakrishna, K. Black, K. Conley, G. Connors, J. Darpinian, K. Dhabalia, J. DiCarlo, D. Driess, M. Equi, A. Esmail, Y. Fang, C. Finn, C. Glossop, T. Godden, I. Goryachev, L. Groom, H. Hancock, K. Hausman, G. Hussein, B. Ichter, S. Jakubczak, R. Jen, T. Jones, B. Katz, L. Ke, C. Kuchi, M. Lamb, D. LeBlanc, S. Levine, A. Li-Bell, Y. Lu, V. Mano, M. Mothukuri, S. Nair, K. Pertsch, A. Z. Ren, C. Sharma, L. X. Shi, L. Smith, J. T. Springenberg, K. Stachowicz, W. Stoeckle, A. Swerdlow, J. Tanner, M. Torne, Q. Vuong, A. Walling, H. Wang, B. Williams, S. Yoo, L. Yu, U. Zhilinsky, and Z. Zhou. , 2025. URL <https://arxiv.org/abs/2511.14759>.
+[38] Physical Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, M. Y. Galliker, D. Ghosh, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, D. LeBlanc, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, A. Z. Ren, L. X. Shi, L. Smith, J. T. Springenberg, K. Stachowicz, J. Tanner, Q. Vuong, H. Walke, A. Walling, H. Wang, L. Yu, and U. Zhilinsky. , 2025. URL <https://arxiv.org/abs/2504.16054>.
 
-Physical Intelligence, K. Black, N. Brown, J. Darpinian, K. Dhabalia, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, M. Y. Galliker, D. Ghosh, L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke, D. LeBlanc, S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, A. Z. Ren, L. X. Shi, L. Smith, J. T. Springenberg, K. Stachowicz, J. Tanner, Q. Vuong, H. Walke, A. Walling, H. Wang, L. Yu, and U. Zhilinsky. , 2025. URL <https://arxiv.org/abs/2504.16054>.
+[39] B. Qiu, L. Chen, Y. Liao, N. Wang, L. Wang, J. Luo, W. Zhao, S. Chen, D. Chen, Y. Li, et al. : A roadmap towards comprehensive closed-loop video world simulators for robotic manipulation. *arXiv preprint arXiv:2605.27491*, 2026.
 
-B. Qiu, L. Chen, Y. Liao, N. Wang, L. Wang, J. Luo, W. Zhao, S. Chen, D. Chen, Y. Li, et al. : A roadmap towards comprehensive closed-loop video world simulators for robotic manipulation. *arXiv preprint arXiv:2605.27491*, 2026.
+[40] J. Quevedo, A. K. Sharma, Y. Sun, V. Suryavanshi, P. Liang, and S. Yang. , 2025. URL <https://arxiv.org/abs/2506.00613>.
 
-J. Quevedo, A. K. Sharma, Y. Sun, V. Suryavanshi, P. Liang, and S. Yang. , 2025. URL <https://arxiv.org/abs/2506.00613>.
+[41] Robbyant Team, Z. Gao, Q. Wang, Y. Zeng, J. Zhu, K. L. Cheng, Y. Li, H. Wang, Y. Xu, S. Ma, Y. Chen, J. Liu, Y. Cheng, Y. Yao, J. Zhu, Y. Meng, K. Zheng, Q. Bai, J. Chen, Z. Shen, Y. Yu, X. Zhu, Y. Shen, and H. Ouyang. , 2026. URL <https://arxiv.org/abs/2601.20540>.
 
-Robbyant Team, Z. Gao, Q. Wang, Y. Zeng, J. Zhu, K. L. Cheng, Y. Li, H. Wang, Y. Xu, S. Ma, Y. Chen, J. Liu, Y. Cheng, Y. Yao, J. Zhu, Y. Meng, K. Zheng, Q. Bai, J. Chen, Z. Shen, Y. Yu, X. Zhu, Y. Shen, and H. Ouyang. , 2026. URL <https://arxiv.org/abs/2601.20540>.
+[42] J. Schrittwieser, I. Antonoglou, T. Hubert, K. Simonyan, L. Sifre, S. Schmitt, A. Guez, E. Lockhart, D. Hassabis, T. Graepel, T. Lillicrap, and D. Silver. , 2019. URL <https://arxiv.org/abs/1911.08265>.
 
-J. Schrittwieser, I. Antonoglou, T. Hubert, K. Simonyan, L. Sifre, S. Schmitt, A. Guez, E. Lockhart, D. Hassabis, T. Graepel, T. Lillicrap, and D. Silver. , 2019. URL <https://arxiv.org/abs/1911.08265>.
+[43] J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel. , 2015. URL <https://arxiv.org/abs/1506.02438>.
 
-J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel. , 2015. URL <https://arxiv.org/abs/1506.02438>.
+[44] Z. Shao, P. Wang, Q. Zhu, R. Xu, J. Song, X. Bi, H. Zhang, M. Zhang, Y. K. Li, Y. Wu, and D. Guo. , 2024. URL <https://arxiv.org/abs/2402.03300>.
 
-Z. Shao, P. Wang, Q. Zhu, R. Xu, J. Song, X. Bi, H. Zhang, M. Zhang, Y. K. Li, Y. Wu, and D. Guo. , 2024. URL <https://arxiv.org/abs/2402.03300>.
+[45] A. K. Sharma, Y. Sun, N. Lu, Y. Zhang, J. Liu, and S. Yang. , 2026. URL <https://arxiv.org/abs/2602.02454>.
 
-A. K. Sharma, Y. Sun, N. Lu, Y. Zhang, J. Liu, and S. Yang. , 2026. URL <https://arxiv.org/abs/2602.02454>.
+[46] D. Silver, A. Huang, C. J. Maddison, A. Guez, L. Sifre, G. van den Driessche, J. Schrittwieser, I. Antonoglou, V. Panneershelvam, M. Lanctot, S. Dieleman, D. Grewe, J. Nham, N. Kalchbrenner, I. Sutskever, T. Lillicrap, M. Leach, K. Kavukcuoglu, T. Graepel, and D. Hassabis. Mastering the game of Go with deep neural networks and tree search. *Nature*, 529 (7587): 484–489, 2016. .
 
-D. Silver, A. Huang, C. J. Maddison, A. Guez, L. Sifre, G. van den Driessche, J. Schrittwieser, I. Antonoglou, V. Panneershelvam, M. Lanctot, S. Dieleman, D. Grewe, J. Nham, N. Kalchbrenner, I. Sutskever, T. Lillicrap, M. Leach, K. Kavukcuoglu, T. Graepel, and D. Hassabis. Mastering the game of Go with deep neural networks and tree search. *Nature*, 529 (7587): 484–489, 2016. .
+[47] S. Tan, K. Dou, Y. Zhao, and P. Krähenbühl. , 2025. URL <https://arxiv.org/abs/2505.17016>.
 
-S. Tan, K. Dou, Y. Zhao, and P. Krähenbühl. , 2025. URL <https://arxiv.org/abs/2505.17016>.
+[48] Y. Wang, R. Syed, F. Wu, M. Zhang, A. Onol, J. Barreiros, H. Nayyeri, T. Dear, H. Zhang, and Y. Li. , 2026. URL <https://arxiv.org/abs/2603.08546>.
 
-Y. Wang, R. Syed, F. Wu, M. Zhang, A. Onol, J. Barreiros, H. Nayyeri, T. Dear, H. Zhang, and Y. Li. , 2026. URL <https://arxiv.org/abs/2603.08546>.
+[49] J. Xiao, Y. Yang, X. Chang, R. Chen, F. Xiong, M. Xu, W.-S. Zheng, and Q. Zhang. , 2025. URL <https://arxiv.org/abs/2509.24948>.
 
-J. Xiao, Y. Yang, X. Chang, R. Chen, F. Xiong, M. Xu, W.-S. Zheng, and Q. Zhang. , 2025. URL <https://arxiv.org/abs/2509.24948>.
+[50] J. Yang, K. Lin, J. Li, W. Zhang, T. Lin, L. Wu, Z. Su, H. Zhao, Y.-Q. Zhang, L. Chen, P. Luo, X. Yue, and H. Li. , 2026. URL <https://arxiv.org/abs/2602.11075>.
 
-J. Yang, K. Lin, J. Li, W. Zhang, T. Lin, L. Wu, Z. Su, H. Zhao, Y.-Q. Zhang, L. Chen, P. Luo, X. Yue, and H. Li. , 2026. URL <https://arxiv.org/abs/2602.11075>.
+[51] S. Yang, Y. Du, K. Ghasemipour, J. Tompson, L. Kaelbling, D. Schuurmans, and P. Abbeel. , 2023. URL <https://arxiv.org/abs/2310.06114>.
 
-S. Yang, Y. Du, K. Ghasemipour, J. Tompson, L. Kaelbling, D. Schuurmans, and P. Abbeel. , 2023. URL <https://arxiv.org/abs/2310.06114>.
+[52] T. Yin, M. Gharbi, R. Zhang, E. Shechtman, F. Durand, W. T. Freeman, and T. Park. One-step diffusion with distribution matching distillation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 6613–6623, 2024.
 
-T. Yin, M. Gharbi, R. Zhang, E. Shechtman, F. Durand, W. T. Freeman, and T. Park. One-step diffusion with distribution matching distillation. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, pages 6613–6623, 2024.
+[53] T. Yu, G. Thomas, L. Yu, S. Ermon, J. Zou, S. Levine, C. Finn, and T. Ma. , 2020. URL <https://arxiv.org/abs/2005.13239>.
 
-T. Yu, G. Thomas, L. Yu, S. Ermon, J. Zou, S. Levine, C. Finn, and T. Ma. , 2020. URL <https://arxiv.org/abs/2005.13239>.
+[54] T. Yu, A. Kumar, R. Rafailov, A. Rajeswaran, S. Levine, and C. Finn. , 2021. URL <https://arxiv.org/abs/2102.08363>.
 
-T. Yu, A. Kumar, R. Rafailov, A. Rajeswaran, S. Levine, and C. Finn. , 2021. URL <https://arxiv.org/abs/2102.08363>.
+[55] H. Zang, S. Yu, H. Lin, T. Zhou, Z. Huang, Z. Guo, X. Xu, J. Zhou, Y. Sheng, S. Zhang, F. Gao, W. Tang, Y. Yue, Q. Zhang, X. Chen, C. Yu, and Y. Wang. , 2026. URL <https://arxiv.org/abs/2602.07837>.
 
-H. Zang, S. Yu, H. Lin, T. Zhou, Z. Huang, Z. Guo, X. Xu, J. Zhou, Y. Sheng, S. Zhang, F. Gao, W. Tang, Y. Yue, Q. Zhang, X. Chen, C. Yu, and Y. Wang. , 2026. URL <https://arxiv.org/abs/2602.07837>.
+[56] F. Zhu, H. Wu, S. Guo, Y. Liu, C. Cheang, and T. Kong. , 2024. URL <https://arxiv.org/abs/2406.14540>.
 
-F. Zhu, H. Wu, S. Guo, Y. Liu, C. Cheang, and T. Kong. , 2024. URL <https://arxiv.org/abs/2406.14540>.
-
-F. Zhu, Z. Yan, Z. Hong, Q. Shou, X. Ma, and S. Guo. , 2025. URL <https://arxiv.org/abs/2511.09515>.
+[57] F. Zhu, Z. Yan, Z. Hong, Q. Shou, X. Ma, and S. Guo. , 2025. URL <https://arxiv.org/abs/2511.09515>.
 
 # A Detailed Training Algorithm
 

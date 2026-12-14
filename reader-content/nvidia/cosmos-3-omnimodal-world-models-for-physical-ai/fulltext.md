@@ -2771,725 +2771,723 @@ Contributors in each group are listed alphabetically by last name.
 
 \(5\) Pranav Atreya Vince Auletta Kameron Balutch Stan Birchfield Drew Bishop Valts Blukis Jinju Chu Demi Cruz Jenna Diamond John Dickinson Santanu Dutta Henry Estela Mohamed Fawzy Gail Frederick Chad Geisler Jeffrey Glick Nikhil Gupta Christine Harvey Greg Heinrich Emily Hill Chris Holguin Mike Houston Spencer Huang Rizwan Khan Jim King Elena Lantz Ben Levin Jordan Mackenzie Amanda Moran Ankit Patel Greg Pauloski Lindsey Pavao Erin Potter Ryan Punamiya Karan Sapra Jane Polak Scowcroft Stas Sergienko Brandon Soubasis Kevin Su Sai Swarup Allyson Tabas Andrew Tao Andy Tran Jonathan Tremblay Derek Tzeng Isabelle Udell Gandhi Vaithilingam Jie Wang Jing Wang Qi Wang Bob Wise Danfei Xu Jay Yang Yuting Yang Aileen Zaman
 
-plus 1mu
+## References
 
-100
+[1] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun. : An open urban driving simulator. In *CoRL*, 2017.
 
-Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun. : An open urban driving simulator. In *CoRL*, 2017.
+[2] Xin Wang, Taein Kwon, Mahdi Rad, Bowen Pan, Ishani Chakraborty, Sean Andrist, Dan Bohus, Ashley Feniello, Bugra Tekin, Felipe Vieira Frujeri, et al. : an egocentric human interaction dataset for interactive AI assistants in the real world. In *ICCV*, 2023.
 
-Xin Wang, Taein Kwon, Mahdi Rad, Bowen Pan, Ishani Chakraborty, Sean Andrist, Dan Bohus, Ashley Feniello, Bugra Tekin, Felipe Vieira Frujeri, et al. : an egocentric human interaction dataset for interactive AI assistants in the real world. In *ICCV*, 2023.
+[3] Tim Schneider. . <https://github.com/TimSchneider42/franky>, 2023. LGPL-3.0 license.
 
-Tim Schneider. . <https://github.com/TimSchneider42/franky>, 2023. LGPL-3.0 license.
+[4] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. Adding conditional control to text-to-image diffusion models. In *ICCV*, 2023.
 
-Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. Adding conditional control to text-to-image diffusion models. In *ICCV*, 2023.
+[5] Haotian Xue, Yipu Chen, Liqian Ma, Zelin Zhao, Lama Moukheiber, Yuchen Zhu, and Yongxin Chen. : Investigating generalized physical interaction in action-conditioned video world models. , 2026.
 
-Haotian Xue, Yipu Chen, Liqian Ma, Zelin Zhao, Lama Moukheiber, Yuchen Zhu, and Yongxin Chen. : Investigating generalized physical interaction in action-conditioned video world models. , 2026.
+[6] Sandhini Agarwal, Lama Ahmad, Jason Ai, Sam Altman, Andy Applebaum, et al. & GPT-OSS-20B model card. , 2025.
 
-Sandhini Agarwal, Lama Ahmad, Jason Ai, Sam Altman, Andy Applebaum, et al. & GPT-OSS-20B model card. , 2025.
+[7] Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc, Antoine Miech, Iain Barr, Yana Hasson, Karel Lenc, Arthur Mensch, Katherine Millican, Malcolm Reynolds, et al. : a visual language model for few-shot learning. In *NeurIPS*, 2022.
 
-Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc, Antoine Miech, Iain Barr, Yana Hasson, Karel Lenc, Arthur Mensch, Katherine Millican, Malcolm Reynolds, et al. : a visual language model for few-shot learning. In *NeurIPS*, 2022.
+[8] Jun Zhan, Junqi Dai, Jiasheng Ye, Yunhua Zhou, Dong Zhang, Zhigeng Liu, Xin Zhang, Ruibin Yuan, Ge Zhang, Linyang Li, et al. : Unified multimodal LLM with discrete sequence modeling. In *ACL*, 2024.
 
-Jun Zhan, Junqi Dai, Jiasheng Ye, Yunhua Zhou, Dong Zhang, Zhigeng Liu, Xin Zhang, Ruibin Yuan, Ge Zhang, Linyang Li, et al. : Unified multimodal LLM with discrete sequence modeling. In *ACL*, 2024.
+[9] Vladimir Arkhipkin, Vladimir Korviakov, Nikolai Gerasimenko, Denis Parkhomenko, Viacheslav Vasilev, Alexey Letunovskiy, Nikolai Vaulin, Maria Kovaleva, Ivan Kirillov, Lev Novitskiy, et al. Kandinsky 5.0: A family of foundation models for image and video generation. , 2025.
 
-Vladimir Arkhipkin, Vladimir Korviakov, Nikolai Gerasimenko, Denis Parkhomenko, Viacheslav Vasilev, Alexey Letunovskiy, Nikolai Vaulin, Maria Kovaleva, Ivan Kirillov, Lev Novitskiy, et al. Kandinsky 5.0: A family of foundation models for image and video generation. , 2025.
+[10] Artificial Analysis Team. Artificial analysis long context reasoning benchmark (LCR). Dataset, 2025.
 
-Artificial Analysis Team. Artificial analysis long context reasoning benchmark (LCR). Dataset, 2025.
+[11] Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas. Self-supervised learning from images with a joint-embedding predictive architecture. In *CVPR*, 2023.
 
-Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas. Self-supervised learning from images with a joint-embedding predictive architecture. In *CVPR*, 2023.
+[12] Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. : Self-supervised video models enable understanding, prediction and planning. , 2025.
 
-Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. : Self-supervised video models enable understanding, prediction and planning. , 2025.
+[13] Pranav Atreya, Karl Pertsch, Tony Lee, Moo Jin Kim, Arhan Jain, Artur Kuramshin, Clemens Eppner, Cyrus Neary, Edward Hu, Fabio Ramos, et al. Roboarena: Distributed real-world evaluation of generalist robot policies. In *CoRL*, 2025.
 
-Pranav Atreya, Karl Pertsch, Tony Lee, Moo Jin Kim, Arhan Jain, Artur Kuramshin, Clemens Eppner, Cyrus Neary, Edward Hu, Fabio Ramos, et al. Roboarena: Distributed real-world evaluation of generalist robot policies. In *CoRL*, 2025.
+[14] Apoorv Vyas, Bowen Shi, Matthew Le, Andros Tjandra, Yi-Chiao Wu, Baishan Guo, Jiatong Zhang, Xutai Zhang, Yossi Adi, Wei-Ning Hsu, et al. : Unified audio generation with natural language prompts. , 2023.
 
-Apoorv Vyas, Bowen Shi, Matthew Le, Andros Tjandra, Yi-Chiao Wu, Baishan Guo, Jiatong Zhang, Xutai Zhang, Yossi Adi, Wei-Ning Hsu, et al. : Unified audio generation with natural language prompts. , 2023.
+[15] Meta AI. : A generative AI framework for audio and music. <https://github.com/facebookresearch/audiocraft>, 2023.
 
-Meta AI. : A generative AI framework for audio and music. <https://github.com/facebookresearch/audiocraft>, 2023.
+[16] Haohe Liu, Qiuqiang Tian, Yi Yuan, Xubo Liu, Xinhao Mei, Qiuqiang Kong, Yuxuan Wang, Wenwu Wang, Yuxuan Wang, and Mark D. Plumbley. : Learning holistic audio generation with self-supervised pretraining. , 2024.
 
-Haohe Liu, Qiuqiang Tian, Yi Yuan, Xubo Liu, Xinhao Mei, Qiuqiang Kong, Yuxuan Wang, Wenwu Wang, Yuxuan Wang, and Mark D. Plumbley. : Learning holistic audio generation with self-supervised pretraining. , 2024.
+[17] NVIDIA. : From physical common sense to embodied reasoning. , 2025.
 
-NVIDIA. : From physical common sense to embodied reasoning. , 2025.
+[18] Sherwin Bahmani, Tianchang Shen, Jiawei Ren, Jiahui Huang, Yifeng Jiang, Haithem Turki, Andrea Tagliasacchi, David B. Lindell, Zan Gojcic, Sanja Fidler, et al. : Generative 3D scene reconstruction via video diffusion model self-distillation. , 2025.
 
-Sherwin Bahmani, Tianchang Shen, Jiawei Ren, Jiahui Huang, Yifeng Jiang, Haithem Turki, Andrea Tagliasacchi, David B. Lindell, Zan Gojcic, Sanja Fidler, et al. : Generative 3D scene reconstruction via video diffusion model self-distillation. , 2025.
+[19] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. : A versatile vision-language model for understanding, localization, text reading, and beyond. , 2023.
 
-Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou. : A versatile vision-language model for understanding, localization, text reading, and beyond. , 2023.
+[20] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. technical report. , 2025.
 
-Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, et al. technical report. , 2025.
+[21] Bowen Baker, Ilge Akkaya, Peter Zhokhov, Joost Huizinga, Jie Tang, Adrien Ecoffet, Brandon Houghton, Raul Sampedro, and Jeff Clune. : Learning to act by watching unlabeled online videos. In *NeurIPS*, 2022.
 
-Bowen Baker, Ilge Akkaya, Peter Zhokhov, Joost Huizinga, Jie Tang, Adrien Ecoffet, Brandon Houghton, Raul Sampedro, and Jeff Clune. : Learning to act by watching unlabeled online videos. In *NeurIPS*, 2022.
+[22] Hritik Bansal, Zongyu Lin, Tianyi Xie, Zeshun Zong, Michal Yarom, Yonatan Bitton, Chenfanfu Jiang, Yizhou Sun, Kai-Wei Chang, and Aditya Grover. : Evaluating physical commonsense for video generation. In *ICLR*, 2025.
 
-Hritik Bansal, Zongyu Lin, Tianyi Xie, Zeshun Zong, Michal Yarom, Yonatan Bitton, Chenfanfu Jiang, Yizhou Sun, Kai-Wei Chang, and Aditya Grover. : Evaluating physical commonsense for video generation. In *ICLR*, 2025.
+[23] Hritik Bansal, Clark Peng, Yonatan Bitton, Roman Goldenberg, Aditya Grover, and Kai-Wei Chang. : A challenging action-centric physical commonsense evaluation in video generation. , 2025.
 
-Hritik Bansal, Clark Peng, Yonatan Bitton, Roman Goldenberg, Aditya Grover, and Kai-Wei Chang. : A challenging action-centric physical commonsense evaluation in video generation. , 2025.
+[24] Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mahmoud Assran, and Nicolas Ballas. Revisiting feature prediction for learning visual representations from video. In *ICLR*, 2025.
 
-Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mahmoud Assran, and Nicolas Ballas. Revisiting feature prediction for learning visual representations from video. In *ICLR*, 2025.
+[25] Omer Bar-Tal, Hila Chefer, Omer Tov, Charles Herrmann, Roni Paiss, Shiran Zada, Ariel Ephrat, Junhwa Hur, Guanghui Liu, Amit Raj, et al. Lumiere: A space-time diffusion model for video generation. In *SIGGRAPH Asia*, 2024.
 
-Omer Bar-Tal, Hila Chefer, Omer Tov, Charles Herrmann, Roni Paiss, Shiran Zada, Ariel Ephrat, Junhwa Hur, Guanghui Liu, Amit Raj, et al. Lumiere: A space-time diffusion model for video generation. In *SIGGRAPH Asia*, 2024.
+[26] James Betker, Gabriel Goh, Li Jing, Tim Brooks, Jianfeng Wang, Linjie Li, Long Ouyang, Juntang Zhuang, Joyce Lee, Yufei Guo, et al. Improving image generation with better captions. , 2023.
 
-James Betker, Gabriel Goh, Li Jing, Tim Brooks, Jianfeng Wang, Linjie Li, Long Ouyang, Juntang Zhuang, Joyce Lee, Yufei Guo, et al. Improving image generation with better captions. , 2023.
+[27] Lucas Beyer, Andreas Steiner, Andre Susano Pinto, Alexander Kolesnikov, Xiao Wang, et al. : A versatile 3B VLM for transfer. , 2024.
 
-Lucas Beyer, Andreas Steiner, Andre Susano Pinto, Alexander Kolesnikov, Xiao Wang, et al. : A versatile 3B VLM for transfer. , 2024.
+[28] Hongzhe Bi, Hengkai Tan, Shenghao Xie, Zeyuan Wang, Shuhe Huang, Haitian Liu, Ruowen Zhao, Yao Feng, Chendong Xiang, Yinze Rong, et al. Motus: A unified latent action world model. , 2025.
 
-Hongzhe Bi, Hengkai Tan, Shenghao Xie, Zeyuan Wang, Shuhe Huang, Haitian Liu, Ruowen Zhao, Yao Feng, Chendong Xiang, Yinze Rong, et al. Motus: A unified latent action world model. , 2025.
+[29] Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox, Fengyuan Hu, Spencer Huang, et al. : An open foundation model for generalist humanoid robots. , 2025.
 
-Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox, Fengyuan Hu, Spencer Huang, et al. : An open foundation model for generalist humanoid robots. , 2025.
+[30] Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. : A vision-language-action flow model for general robot control. In *RSS*, 2025.
 
-Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. : A vision-language-action flow model for general robot control. In *RSS*, 2025.
+[31] Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al. Stable video diffusion: Scaling latent video diffusion models to large datasets. , 2023.
 
-Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al. Stable video diffusion: Scaling latent video diffusion models to large datasets. , 2023.
+[32] Daniel Bolya, Po-Yao Huang, Peize Sun, Jang Hyun Cho, Andrea Madotto, Chen Wei, Tengyu Ma, Jiale Zhi, Jathushan Rajasegaran, Hanoona Rasheed, et al. : The best visual embeddings are not at the output of the network. , 2025.
 
-Daniel Bolya, Po-Yao Huang, Peize Sun, Jang Hyun Cho, Andrea Madotto, Chen Wei, Tengyu Ma, Jiale Zhi, Jathushan Rajasegaran, Hanoona Rasheed, et al. : The best visual embeddings are not at the output of the network. , 2025.
+[33] Garrick Brazil, Abhinav Kumar, Julian Straub, Nikhila Ravi, Justin Johnson, and Georgia Gkioxari. : A large benchmark and model for 3D object detection in the wild. In *CVPR*, 2023.
 
-Garrick Brazil, Abhinav Kumar, Julian Straub, Nikhila Ravi, Justin Johnson, and Georgia Gkioxari. : A large benchmark and model for 3D object detection in the wild. In *CVPR*, 2023.
+[34] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Joseph Dabis, Chelsea Finn, Keerthana Gopalakrishnan, Karol Hausman, Alex Herzog, Jasmine Hsu, et al. : Robotics transformer for real-world control at scale. In *RSS*, 2023.
 
-Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Joseph Dabis, Chelsea Finn, Keerthana Gopalakrishnan, Karol Hausman, Alex Herzog, Jasmine Hsu, et al. : Robotics transformer for real-world control at scale. In *RSS*, 2023.
+[35] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Xi Chen, Krzysztof Choromanski, Tianli Ding, Danny Driess, Avinava Dubey, Chelsea Finn, et al. : Vision-language-action models transfer web knowledge to robotic control. In *CoRL*, 2023.
 
-Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Xi Chen, Krzysztof Choromanski, Tianli Ding, Danny Driess, Avinava Dubey, Chelsea Finn, et al. : Vision-language-action models transfer web knowledge to robotic control. In *CoRL*, 2023.
+[36] Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. : Generative interactive environments. In *ICML*, 2024.
 
-Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. : Generative interactive environments. In *ICML*, 2024.
+[37] Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xuan Hu, Xu Huang, et al. : A large-scale manipulation platform for scalable and intelligent embodied systems. In *IROS*, 2025.
 
-Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Shenyuan Gao, Xindong He, Xuan Hu, Xu Huang, et al. : A large-scale manipulation platform for scalable and intelligent embodied systems. In *IROS*, 2025.
+[38] Junhao Cai, Zetao Cai, Jiafei Cao, Yilun Chen, Zeyu He, Lei Jiang, Hang Li, Hengjie Li, Yang Li, Yufei Liu, et al. : Unifying understanding, generation and action for robotic manipulation. , 2026.
 
-Junhao Cai, Zetao Cai, Jiafei Cao, Yilun Chen, Zeyu He, Lei Jiang, Hang Li, Hengjie Li, Yang Li, Yufei Liu, et al. : Unifying understanding, generation and action for robotic manipulation. , 2026.
+[39] Tingfeng Cao, Chengyu Wang, Bingyan Liu, Ziheng Wu, Jinhui Zhu, and Jun Huang. : Towards automatic prompt engineering for text-to-image synthesis. In *EMNLP Industry Track*, 2023.
 
-Tingfeng Cao, Chengyu Wang, Bingyan Liu, Ziheng Wu, Jinhui Zhu, and Jun Huang. : Towards automatic prompt engineering for text-to-image synthesis. In *EMNLP Industry Track*, 2023.
+[40] Siyu Cao, Hangting Chen, Peng Chen, Yiji Cheng, Yutao Cui, Xinchi Deng, Ying Dong, Kipper Gong, Tianpeng Gu, Xiusen Gu, et al. 3.0 technical report. , 2025.
 
-Siyu Cao, Hangting Chen, Peng Chen, Yiji Cheng, Yutao Cui, Xinchi Deng, Ying Dong, Kipper Gong, Tianpeng Gu, Xiusen Gu, et al. 3.0 technical report. , 2025.
+[41] Chameleon Team. Chameleon: Mixed-modal early-fusion foundation models. , 2024.
 
-Chameleon Team. Chameleon: Mixed-modal early-fusion foundation models. , 2024.
+[42] Atoosa Chegini, Keivan Rezaei, Hamid Eghbalzadeh, and Soheil Feizi. : Pandas-powered tabular verification and reasoning. In *ACL*, 2025.
 
-Atoosa Chegini, Keivan Rezaei, Hamid Eghbalzadeh, and Soheil Feizi. : Pandas-powered tabular verification and reasoning. In *ACL*, 2025.
+[43] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu, Lewei Lu, et al. : Scaling up vision foundation models and aligning for generic visual-linguistic tasks. In *CVPR*, 2024.
 
-Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu, Lewei Lu, et al. : Scaling up vision foundation models and aligning for generic visual-linguistic tasks. In *CVPR*, 2024.
+[44] Boyuan Chen, Zhuo Xu, Sean Kirmani, Brian Ichter, Danny Driess, Pete Florence, Dorsa Sadigh, Leonidas Guibas, and Fei Xia. : Endowing vision-language models with spatial reasoning capabilities. In *CVPR*, 2024.
 
-Boyuan Chen, Zhuo Xu, Sean Kirmani, Brian Ichter, Danny Driess, Pete Florence, Dorsa Sadigh, Leonidas Guibas, and Fei Xia. : Endowing vision-language models with spatial reasoning capabilities. In *CVPR*, 2024.
+[45] Shimin Chen, Xiaohan Lan, Yitian Yuan, Zequn Jie, and Lin Ma. : A versatile video-LLM for long and short video understanding with superior temporal localization ability. , 2024.
 
-Shimin Chen, Xiaohan Lan, Yitian Yuan, Zequn Jie, and Lin Ma. : A versatile video-LLM for long and short video understanding with superior temporal localization ability. , 2024.
+[46] Xiaokang Chen, Zhiyu Wu, Xingchao Liu, Zizheng Pan, Wen Liu, Zhenda Xie, Xingkai Yu, and Chong Ruan. : Unified multimodal understanding and generation with data and model scaling. , 2025.
 
-Xiaokang Chen, Zhiyu Wu, Xingchao Liu, Zizheng Pan, Wen Liu, Zhenda Xie, Xingkai Yu, and Chong Ruan. : Unified multimodal understanding and generation with data and model scaling. , 2025.
+[47] Boyuan Chen, Tianyuan Zhang, Haoran Geng, Kiwhan Song, William T. Freeman, Jitendra Malik, Russ Tedrake, Vincent Sitzmann, and Yilun Du. Large video planner, 2025.
 
-Boyuan Chen, Tianyuan Zhang, Haoran Geng, Kiwhan Song, William T. Freeman, Jitendra Malik, Russ Tedrake, Vincent Sitzmann, and Yilun Du. Large video planner, 2025.
+[48] Kaiyuan Chen, Shuangyu Xie, Zehan Ma, Pannag R. Sanketi, and Ken Goldberg. : Visual question answering from large-scale in-the-wild robot manipulation datasets. , 2025.
 
-Kaiyuan Chen, Shuangyu Xie, Zehan Ma, Pannag R. Sanketi, and Ken Goldberg. : Visual question answering from large-scale in-the-wild robot manipulation datasets. , 2025.
+[49] Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong Huang, Jiashi Feng, and Bingyi Kang. : Consistent depth estimation for super-long videos. In *CVPR*, 2025.
 
-Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong Huang, Jiashi Feng, and Bingyi Kang. : Consistent depth estimation for super-long videos. In *CVPR*, 2025.
+[50] Cheng Chi, Zhenjia Xu, Chuer Pan, Eric Cousineau, Benjamin Burchfiel, Siyuan Feng, Russ Tedrake, and Shuran Song. Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots. In *RSS*, 2024.
 
-Cheng Chi, Zhenjia Xu, Chuer Pan, Eric Cousineau, Benjamin Burchfiel, Siyuan Feng, Russ Tedrake, and Shuran Song. Universal manipulation interface: In-the-wild robot teaching without in-the-wild robots. In *RSS*, 2024.
+[51] Joon Son Chung and Andrew Zisserman. Out of time: Automated lip sync in the wild. In *ACCV Workshops*, 2016.
 
-Joon Son Chung and Andrew Zisserman. Out of time: Automated lip sync in the wild. In *ACCV Workshops*, 2016.
+[52] Marco Comunita, Riccardo F. Gramaccioni, Emilian Postolache, Emanuele Rodola, Danilo Comminiello, and Joshua D. Reiss. : Multimodal onset-synchronized video-to-audio foley synthesis. In *ICASSP*, 2024.
 
-Marco Comunita, Riccardo F. Gramaccioni, Emilian Postolache, Emanuele Rodola, Danilo Comminiello, and Joshua D. Reiss. : Multimodal onset-synchronized video-to-audio foley synthesis. In *ICASSP*, 2024.
+[53] AgiBot World Colosseum contributors. world colosseum. <https://github.com/OpenDriveLab/AgiBot-World>, 2024.
 
-AgiBot World Colosseum contributors. world colosseum. <https://github.com/OpenDriveLab/AgiBot-World>, 2024.
+[54] NVIDIA. . <https://research.nvidia.com/labs/cosmos-lab/cosmos-predict2/>, 2025.
 
-NVIDIA. . <https://research.nvidia.com/labs/cosmos-lab/cosmos-predict2/>, 2025.
+[55] NVIDIA. : World simulation with video foundation models for physical AI. , 2025.
 
-NVIDIA. : World simulation with video foundation models for physical AI. , 2025.
+[56] NVIDIA. : Conditional world generation with adaptive multimodal control. , 2025.
 
-NVIDIA. : Conditional world generation with adaptive multimodal control. , 2025.
+[57] NVIDIA. Cosmos world foundation model platform for physical AI. , 2025.
 
-NVIDIA. Cosmos world foundation model platform for physical AI. , 2025.
+[58] Sebastian Raschka, Joshua Patterson, and Corey Nolet. Machine learning in python: Main developments and technology trends in data science, machine learning, and artificial intelligence. , 2020.
 
-Sebastian Raschka, Joshua Patterson, and Corey Nolet. Machine learning in python: Main developments and technology trends in data science, machine learning, and artificial intelligence. , 2020.
+[59] Wenliang Dai, Nayeon Lee, Boxin Wang, Zhuolin Yang, Zihan Liu, Jon Barker, Tuomas Rintamaki, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. : Open frontier-class multimodal LLMs. , 2024.
 
-Wenliang Dai, Nayeon Lee, Boxin Wang, Zhuolin Yang, Zihan Liu, Jon Barker, Tuomas Rintamaki, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. : Open frontier-class multimodal LLMs. , 2024.
+[60] Ronghao Dang, Jiayan Guo, Bohan Hou, Sicong Leng, Kehan Li, Xin Li, Jiangpin Liu, Yunxuan Mao, Zhikai Wang, Yuqian Yuan, et al. : Open embodied foundation models. , 2026.
 
-Ronghao Dang, Jiayan Guo, Bohan Hou, Sicong Leng, Kehan Li, Xin Li, Jiangpin Liu, Yunxuan Mao, Zhikai Wang, Yuqian Yuan, et al. : Open embodied foundation models. , 2026.
+[61] Siddhartha Datta, Alexander Ku, Deepak Ramachandran, and Peter Anderson. Prompt expansion for adaptive text-to-image generation. In *ACL*, 2024.
 
-Siddhartha Datta, Alexander Ku, Deepak Ramachandran, and Peter Anderson. Prompt expansion for adaptive text-to-image generation. In *ACL*, 2024.
+[62] Sam Ade Jacobs, Masahiro Tanaka, Chengming Zhang, Minjia Zhang, Shuaiwen Leon Song, Samyam Rajbhandari, and Yuxiong He. : System optimizations for enabling training of extreme long sequence transformer models. , 2023.
 
-Sam Ade Jacobs, Masahiro Tanaka, Chengming Zhang, Minjia Zhang, Shuaiwen Leon Song, Samyam Rajbhandari, and Yuxiong He. : System optimizations for enabling training of extreme long sequence transformer models. , 2023.
+[63] Matt Deitke, Christopher Clark, Sangho Lee, Rohun Tripathi, Yue Yang, Jae Sung Park, Mohammadreza Salehi, Niklas Muennighoff, Kyle Lo, Luca Soldaini, et al. and PixMo: Open weights and open data for state-of-the-art vision-language models. In *CVPR*, 2025.
 
-Matt Deitke, Christopher Clark, Sangho Lee, Rohun Tripathi, Yue Yang, Jae Sung Park, Mohammadreza Salehi, Niklas Muennighoff, Kyle Lo, Luca Soldaini, et al. and PixMo: Open weights and open data for state-of-the-art vision-language models. In *CVPR*, 2025.
+[64] Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, et al. Emerging properties in unified multimodal pretraining. , 2025.
 
-Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, et al. Emerging properties in unified multimodal pretraining. , 2025.
+[65] Yufan Deng, Zilin Pan, Hongyu Zhang, Xiaojie Li, Ruoqing Hu, Yufei Ding, Yiming Zou, Yan Zeng, and Daquan Zhou. Rethinking video generation model for the embodied world. , 2026.
 
-Yufan Deng, Zilin Pan, Hongyu Zhang, Xiaojie Li, Ruoqing Hu, Yufei Ding, Yiming Zou, Yan Zeng, and Daquan Zhou. Rethinking video generation model for the embodied world. , 2026.
+[66] Daniel Moura, Shizhan Zhu, and Orly Zvitia. Nexar dashcam collision prediction dataset and challenge. In *CVPRW*, 2025.
 
-Daniel Moura, Shizhan Zhu, and Orly Zvitia. Nexar dashcam collision prediction dataset and challenge. In *CVPRW*, 2025.
+[67] Haoning Wu, Erli Zhang, Liang Liao, Chaofeng Chen, Jingwen Hou, Annan Wang, Wenxiu Sun, Qiong Yan, and Weisi Lin. Exploring video quality assessment on user generated contents from aesthetic and technical perspectives. In *CVPR*, 2023.
 
-Haoning Wu, Erli Zhang, Liang Liao, Chaofeng Chen, Jingwen Hou, Annan Wang, Wenxiu Sun, Qiong Yan, and Weisi Lin. Exploring video quality assessment on user generated contents from aesthetic and technical perspectives. In *CVPR*, 2023.
+[68] Luma. , 2024.
 
-Luma. , 2024.
+[69] Danny Driess, Fei Xia, Mehdi SM Sajjadi, Corey Lynch, Aakanksha Chowdhery, et al. : An embodied multimodal language model. In *ICML*, 2023.
 
-Danny Driess, Fei Xia, Mehdi SM Sajjadi, Corey Lynch, Aakanksha Chowdhery, et al. : An embodied multimodal language model. In *ICML*, 2023.
+[70] Nikai Du, Zhennan Chen, Zhizhou Chen, Shan Gao, Xi Chen, Zhengkai Jiang, Jian Yang, and Ying Tai. : Accurately rendering multiple texts in complex visual scenes. , 2025.
 
-Nikai Du, Zhennan Chen, Zhizhou Chen, Shan Gao, Xi Chen, Zhengkai Jiang, Jian Yang, and Ying Tai. : Accurately rendering multiple texts in complex visual scenes. , 2025.
+[71] Haodong Duan, Junming Yang, Yuxuan Qiao, Xinyu Fang, Lin Chen, Yuan Liu, Xiaoyi Dong, Yuhang Zang, Pan Zhang, Jiaqi Wang, et al. : An open-source toolkit for evaluating large multi-modality models. In *ACM MM*, 2024.
 
-Haodong Duan, Junming Yang, Yuxuan Qiao, Xinyu Fang, Lin Chen, Yuan Liu, Xiaoyi Dong, Yuhang Zang, Pan Zhang, Jiaqi Wang, et al. : An open-source toolkit for evaluating large multi-modality models. In *ACM MM*, 2024.
+[72] Andreas Dürr. The city generator. <https://superhivemarket.com/products/the-city-generator/>, 5 2026.
 
-Andreas Dürr. The city generator. <https://superhivemarket.com/products/the-city-generator/>, 5 2026.
+[73] ElevenLabs. . <https://elevenlabs.io/sound-effects>, 2024.
 
-ElevenLabs. . <https://elevenlabs.io/sound-effects>, 2024.
+[74] Linrui Tian, Qi Wang, Bang Zhang, and Liefeng Bo. : Emote portrait alive – generating expressive portrait videos with audio2video diffusion model under weak conditions. In *ECCV*, 2024.
 
-Linrui Tian, Qi Wang, Bang Zhang, and Liefeng Bo. : Emote portrait alive – generating expressive portrait videos with audio2video diffusion model under weak conditions. In *ECCV*, 2024.
+[75] Xinlong Wang, Xiaosong Zhang, Zhengxiong Luo, Quan Sun, Yiming Cui, Jin Wang, Fan Zhang, Yueze Wang, Zhen Li, Qiying Yu, et al. : Next-token prediction is all you need. , 2024.
 
-Xinlong Wang, Xiaosong Zhang, Zhengxiong Luo, Quan Sun, Yiming Cui, Jin Wang, Fan Zhang, Yueze Wang, Zhen Li, Qiying Yu, et al. : Next-token prediction is all you need. , 2024.
+[76] Rohit Girdhar, Alaaeldin El-Nouby, Zhuang Liu, Mannat Singh, Kalyan Vasudev Alwala, Armand Joulin, and Ishan Misra. : Factorizing text-to-video generation by explicit image conditioning. In *ECCV*, 2024.
 
-Rohit Girdhar, Alaaeldin El-Nouby, Zhuang Liu, Mannat Singh, Kalyan Vasudev Alwala, Armand Joulin, and Ishan Misra. : Factorizing text-to-video generation by explicit image conditioning. In *ECCV*, 2024.
+[77] Delin Qu, Haoming Song, Qizhi Chen, Zhaoqing Chen, Xianqiang Gao, Xinyi Ye, Qi Lv, Modi Shi, Guanghui Ren, Cheng Ruan, et al. : Interleaved vision-text-action pretraining for general robot control. , 2025.
 
-Delin Qu, Haoming Song, Qizhi Chen, Zhaoqing Chen, Xianqiang Gao, Xinyi Ye, Qi Lv, Modi Shi, Guanghui Ren, Cheng Ruan, et al. : Interleaved vision-text-action pretraining for general robot control. , 2025.
+[78] Ariel Ephrat, Inbar Mosseri, Oran Lang, Tali Dekel, Kevin Wilson, Avinatan Hassidim, William T. Freeman, and Michael Rubinstein. Looking to listen at the cocktail party: A speaker-independent audio-visual model for speech separation. , 2018.
 
-Ariel Ephrat, Inbar Mosseri, Oran Lang, Tali Dekel, Kevin Wilson, Avinatan Hassidim, William T. Freeman, and Michael Rubinstein. Looking to listen at the cocktail party: A speaker-independent audio-visual model for speech separation. , 2018.
+[79] Weixi Feng, Wanrong Zhu, Tsu-Jui Fu, Varun Jampani, Arjun Akula, Xuehai He, Sugato Basu, Xin Eric Wang, and William Yang Wang. : Compositional visual planning and generation with large language models. In *NeurIPS*, 2023.
 
-Weixi Feng, Wanrong Zhu, Tsu-Jui Fu, Varun Jampani, Arjun Akula, Xuehai He, Sugato Basu, Xin Eric Wang, and William Yang Wang. : Compositional visual planning and generation with large language models. In *NeurIPS*, 2023.
+[80] Adobe. . <https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe>, 2025.
 
-Adobe. . <https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe>, 2025.
+[81] Jay Shah, Ganesh Bikshandi, Ying Zhang, Vijay Thakkar, Pradeep Ramani, and Tri Dao. FlashAttention-3: fast and accurate attention with asynchrony and low-precision. In *NeurIPS*, 2024.
 
-Jay Shah, Ganesh Bikshandi, Ying Zhang, Vijay Thakkar, Pradeep Ramani, and Tri Dao. FlashAttention-3: fast and accurate attention with asynchrony and low-precision. In *NeurIPS*, 2024.
+[82] Satvik Dixit, Koichi Saito, Zhi Zhong, Yuki Mitsufuji, and Chris Donahue. FoleyBench: A benchmark for video-to-audio models. In *ICASSP*, 2026.
 
-Satvik Dixit, Koichi Saito, Zhi Zhong, Yuki Mitsufuji, and Chris Donahue. FoleyBench: A benchmark for video-to-audio models. In *ICASSP*, 2026.
+[83] Aaron Foss, Chloe Evans, Sasha Mitts, Koustuv Sinha, Ammar Rizvi, and Justine T. Kao. : A physically grounded causal reasoning benchmark for video models. , 2025.
 
-Aaron Foss, Chloe Evans, Sasha Mitts, Koustuv Sinha, Ammar Rizvi, and Justine T. Kao. : A physically grounded causal reasoning benchmark for video models. , 2025.
+[84] David Mizrahi, Roman Bachmann, Oğuzhan Fatih Kar, Teresa Yeo, Mingfei Gao, Afshin Dehghan, and Amir Zamir. : Massively multimodal masked modeling. In *NeurIPS*, 2023.
 
-David Mizrahi, Roman Bachmann, Oğuzhan Fatih Kar, Teresa Yeo, Mingfei Gao, Afshin Dehghan, and Amir Zamir. : Massively multimodal masked modeling. In *NeurIPS*, 2023.
+[85] Xingyu Fu, Yushi Hu, Bangzheng Li, Yu Feng, Haoyu Wang, Xudong Lin, Dan Roth, Noah A. Smith, Wei-Chiu Ma, and Ranjay Krishna. : Multimodal large language models can see but not perceive. In *ECCV*, 2024.
 
-Xingyu Fu, Yushi Hu, Bangzheng Li, Yu Feng, Haoyu Wang, Xudong Lin, Dan Roth, Noah A. Smith, Wei-Chiu Ma, and Ranjay Krishna. : Multimodal large language models can see but not perceive. In *ECCV*, 2024.
+[86] Ling Fu, Zhebin Kuang, Jiajun Song, Mingxin Huang, Biao Yang, Yuzhe Li, Linghao Zhu, Qidi Luo, Xinyu Wang, Hao Lu, et al. Ocrbench v2: An improved benchmark for evaluating large multimodal models on visual text localization and reasoning. , 38, 2026.
 
-Ling Fu, Zhebin Kuang, Jiajun Song, Mingxin Huang, Biao Yang, Yuzhe Li, Linghao Zhu, Qidi Luo, Xinyu Wang, Hao Lu, et al. Ocrbench v2: An improved benchmark for evaluating large multimodal models on visual text localization and reasoning. , 38, 2026.
+[87] Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. : A generative world model for autonomous driving. , 2023.
 
-Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. : A generative world model for autonomous driving. , 2023.
+[88] Yulu Gan, Ligeng Zhu, Dandan Shan, Baifeng Shi, Hongxu Yin, Boris Ivanovic, Song Han, Trevor Darrell, Jitendra Malik, Marco Pavone, et al. : Auto-labeling and reasoning about spatial movement in videos. , 2025.
 
-Yulu Gan, Ligeng Zhu, Dandan Shan, Baifeng Shi, Hongxu Yin, Boris Ivanovic, Song Han, Trevor Darrell, Jitendra Malik, Marco Pavone, et al. : Auto-labeling and reasoning about spatial movement in videos. , 2025.
+[89] Yu Gao, Haoyuan Guo, Tuyen Hoang, Weilin Huang, Lu Jiang, Fangyuan Kong, Huixia Li, Jiashi Li, Liang Li, Xiaojie Li, et al. : Exploring the boundaries of video generation models. , 2025.
 
-Yu Gao, Haoyuan Guo, Tuyen Hoang, Weilin Huang, Lu Jiang, Fangyuan Kong, Huixia Li, Jiashi Li, Liang Li, Xiaojie Li, et al. : Exploring the boundaries of video generation models. , 2025.
+[90] Shenyuan Gao, William Liang, Kaiyuan Zheng, Ayaan Malik, Seonghyeon Ye, Sihyun Yu, Wei-Cheng Tseng, Yuzhu Dong, Kaichun Mo, Chen-Hsuan Lin, et al. : A generalist robot world model from large-scale human videos. , 2026.
 
-Shenyuan Gao, William Liang, Kaiyuan Zheng, Ayaan Malik, Seonghyeon Ye, Sihyun Yu, Wei-Cheng Tseng, Yuzhu Dong, Kaichun Mo, Chen-Hsuan Lin, et al. : A generalist robot world model from large-scale human videos. , 2026.
+[91] Quankai Gao, Jiawei Yang, Qiangeng Xu, Le Chen, and Yue Wang. : Learning human-object manipulation with action-conditioned egocentric world model. , 2026.
 
-Quankai Gao, Jiawei Yang, Qiangeng Xu, Le Chen, and Yue Wang. : Learning human-object manipulation with action-conditioned egocentric world model. , 2026.
+[92] Google DeepMind. : Our new AI model for the agentic era. <https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/>, 2024.
 
-Google DeepMind. : Our new AI model for the agentic era. <https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/>, 2024.
+[93] Gemini Robotics Team, Saminda Abeyruwan, Joshua Ainslie, Jean-Baptiste Alayrac, Montserrat Gonzalez Arenas, Travis Armstrong, Ashwin Balakrishna, Robert Baruch, Maria Bauza, et al. Gemini robotics: Bringing AI into the physical world. , 2025.
 
-Gemini Robotics Team, Saminda Abeyruwan, Joshua Ainslie, Jean-Baptiste Alayrac, Montserrat Gonzalez Arenas, Travis Armstrong, Ashwin Balakrishna, Robert Baruch, Maria Bauza, et al. Gemini robotics: Bringing AI into the physical world. , 2025.
+[94] Google DeepMind. . <https://blog.google/products-and-platforms/products/gemini/gemini-3/>, 2025.
 
-Google DeepMind. . <https://blog.google/products-and-platforms/products/gemini/gemini-3/>, 2025.
+[95] Gemini Robotics Team. : Bringing agentic AI further into the physical world. , 2025.
 
-Gemini Robotics Team. : Bringing agentic AI further into the physical world. , 2025.
+[96] Google DeepMind. . <https://huggingface.co/google/gemma-4-31B-it>, 2026. Hugging Face model checkpoint. Accessed: 2026-05-14.
 
-Google DeepMind. . <https://huggingface.co/google/gemma-4-31B-it>, 2026. Hugging Face model checkpoint. Accessed: 2026-05-14.
+[97] Google DeepMind. Gemma 4 model card. <https://ai.google.dev/gemma/docs/core/model_card_4>, 2026. Accessed: 2026-05-14.
 
-Google DeepMind. Gemma 4 model card. <https://ai.google.dev/gemma/docs/core/model_card_4>, 2026. Accessed: 2026-05-14.
+[98] Runway. , 2024.
 
-Runway. , 2024.
+[99] Google DeepMind. : A large-scale foundation world model. <https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/>, 2024.
 
-Google DeepMind. : A large-scale foundation world model. <https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/>, 2024.
+[100] Philip J Ball, J Bauer, F Belletti, et al. : A new frontier for world models. <https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/>, 2025.
 
-Philip J Ball, J Bauer, F Belletti, et al. : A new frontier for world models. <https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/>, 2025.
+[101] OpenAI. Introducing ChatGPT Images 2.0, 2026.
 
-OpenAI. Introducing ChatGPT Images 2.0, 2026.
+[102] Hongtao Wu, Ya Jing, Chilam Cheang, Guangzeng Chen, Jiafeng Xu, Xinghang Li, Minghuan Liu, Hang Li, and Tao Kong. : Unleashing the power of large-scale video generative pre-training for visual robot manipulation. , 2023.
 
-Hongtao Wu, Ya Jing, Chilam Cheang, Guangzeng Chen, Jiafeng Xu, Xinghang Li, Minghuan Liu, Hang Li, and Tao Kong. : Unleashing the power of large-scale video generative pre-training for visual robot manipulation. , 2023.
+[103] Chilam Cheang, Guangzeng Chen, Ya Jing, Tao Kong, Hang Li, et al. : A generative video-language-action model with web-scale knowledge for robot manipulation. , 2024.
 
-Chilam Cheang, Guangzeng Chen, Ya Jing, Tao Kong, Hang Li, et al. : A generative video-language-action model with web-scale knowledge for robot manipulation. , 2024.
+[104] An-Chieh Cheng, Yang Fu, Yatai Ji, Ligeng Zhu, Guanqi Zhan, Zhuoyang Zhang, Zhaojing Yang, Song Han, Yao Lu, Pavlo Molchanov, et al. Grounded 3D-aware spatial vision-language modeling. In *CVPR*, 2026.
 
-An-Chieh Cheng, Yang Fu, Yatai Ji, Ligeng Zhu, Guanqi Zhan, Zhuoyang Zhang, Zhaojing Yang, Song Han, Yao Lu, Pavlo Molchanov, et al. Grounded 3D-aware spatial vision-language modeling. In *CVPR*, 2026.
+[105] Riccardo Fosco Gramaccioni, Christian Marinoni, Emilian Postolache, Marco Comunita, Luca Cosmo, Joshua D. Reiss, and Danilo Comminiello. : Synthesis of synchronized sound effects with temporal and semantic controls. , 2024.
 
-Riccardo Fosco Gramaccioni, Christian Marinoni, Emilian Postolache, Marco Comunita, Luca Cosmo, Joshua D. Reiss, and Danilo Comminiello. : Synthesis of synchronized sound effects with temporal and semantic controls. , 2024.
+[106] Kristen Grauman, Andrew Westbury, Lorenzo Torresani, Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote, et al. : Understanding skilled human activity from first- and third-person perspectives. In *CVPR*, 2024.
 
-Kristen Grauman, Andrew Westbury, Lorenzo Torresani, Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote, et al. : Understanding skilled human activity from first- and third-person perspectives. In *CVPR*, 2024.
+[107] Tianrui Guan, Fuxiao Liu, Xiyang Wu, Ruiqi Xian, Zongxia Li, Xiaoyu Liu, Xijun Wang, Lichang Chen, Furong Huang, Yaser Yacoob, et al. : An advanced diagnostic suite for entangled language hallucination and visual illusion in large vision-language models. In *CVPR*, 2024.
 
-Tianrui Guan, Fuxiao Liu, Xiyang Wu, Ruiqi Xian, Zongxia Li, Xiaoyu Liu, Xijun Wang, Lichang Chen, Furong Huang, Yaser Yacoob, et al. : An advanced diagnostic suite for entangled language hallucination and visual illusion in large vision-language models. In *CVPR*, 2024.
+[108] Xuyang Guo, Jiayan Huo, Zhenmei Shi, Zhao Song, Jiahao Zhang, and Jiale Zhao. : A first-principles benchmark for physical consistency in text-to-video generation. , 2025.
 
-Xuyang Guo, Jiayan Huo, Zhenmei Shi, Zhao Song, Jiahao Zhang, and Jiale Zhao. : A first-principles benchmark for physical consistency in text-to-video generation. , 2025.
+[109] Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, and Chelsea Finn. : A controllable generative world model for robot manipulation. In *ICLR*, 2026.
 
-Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, and Chelsea Finn. : A controllable generative world model for robot manipulation. In *ICLR*, 2026.
+[110] David Ha and Jürgen Schmidhuber. World models. , 2018.
 
-David Ha and Jürgen Schmidhuber. World models. , 2018.
+[111] Huy Ha, Yihuai Gao, Zipeng Fu, Jie Tan, and Shuran Song. on legs: Making manipulation policies mobile with manipulation-centric whole-body controllers. In *CoRL*, 2024.
 
-Huy Ha, Yihuai Gao, Zipeng Fu, Jie Tan, and Shuran Song. on legs: Making manipulation policies mobile with manipulation-centric whole-body controllers. In *CoRL*, 2024.
+[112] Yoav HaCohen, Nisan Chiprut, Benny Brazowski, Daniel Shalem, Dudu Moshe, Eitan Richardson, Eran Levin, Guy Shiran, Nir Zabari, Ori Gordon, et al. : Realtime video latent diffusion. , 2025.
 
-Yoav HaCohen, Nisan Chiprut, Benny Brazowski, Daniel Shalem, Dudu Moshe, Eitan Richardson, Eran Levin, Guy Shiran, Nir Zabari, Ori Gordon, et al. : Realtime video latent diffusion. , 2025.
+[113] Yoav HaCohen, Benny Brazowski, Nisan Chiprut, Yaki Bitterman, Andrew Kvochko, Avishai Berkowitz, Daniel Shalem, Daphna Lifschitz, Dudu Moshe, Eitan Porat, et al. : Efficient joint audio-visual foundation model. , 2026.
 
-Yoav HaCohen, Benny Brazowski, Nisan Chiprut, Yaki Bitterman, Andrew Kvochko, Avishai Berkowitz, Daniel Shalem, Daphna Lifschitz, Dudu Moshe, Eitan Porat, et al. : Efficient joint audio-visual foundation model. , 2026.
+[114] Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James Davidson. Learning latent dynamics for planning from pixels. In *ICML*, 2019.
 
-Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James Davidson. Learning latent dynamics for planning from pixels. In *ICML*, 2019.
+[115] Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi. Dream to control: Learning behaviors by latent imagination. In *ICLR*, 2020.
 
-Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi. Dream to control: Learning behaviors by latent imagination. In *ICLR*, 2020.
+[116] MiniMax. . <https://www.minimax.io/news/minimax-hailuo-02>, 2025.
 
-MiniMax. . <https://www.minimax.io/news/minimax-hailuo-02>, 2025.
+[117] Ming Xu, Hui Li, Qingkun Su, Hanlin Shang, Liwei Zhang, and Ce Liu. : Hierarchical audio-driven visual synthesis for portrait image animation. , 2024.
 
-Ming Xu, Hui Li, Qingkun Su, Hanlin Shang, Liwei Zhang, and Ce Liu. : Hierarchical audio-driven visual synthesis for portrait image animation. , 2024.
+[118] Yaru Hao, Zewen Chi, Li Dong, and Furu Wei. Optimizing prompts for text-to-image generation. In *NeurIPS*, 2023.
 
-Yaru Hao, Zewen Chi, Li Dong, and Furu Wei. Optimizing prompts for text-to-image generation. In *NeurIPS*, 2023.
+[119] Xiaoshuai Hao, Lei Zhou, Zhijian Huang, Zhiwen Hou, Yingbo Tang, Lingfeng Zhang, Guang Li, Zheng Lu, Shuhuai Ren, Xianhui Meng, et al. : X-embodied foundation model technical report, 2026.
 
-Xiaoshuai Hao, Lei Zhou, Zhijian Huang, Zhiwen Hou, Yingbo Tang, Lingfeng Zhang, Guang Li, Zheng Lu, Shuhuai Ren, Xianhui Meng, et al. : X-embodied foundation model technical report, 2026.
+[120] Hao He, Yinghao Xu, Yuwei Guo, Gordon Wetzstein, Bo Dai, Hongsheng Li, and Ceyuan Yang. : Enabling camera control for text-to-video generation. , 2024.
 
-Hao He, Yinghao Xu, Yuwei Guo, Gordon Wetzstein, Bo Dai, Hongsheng Li, and Ceyuan Yang. : Enabling camera control for text-to-video generation. , 2024.
+[121] Haoran He, Yang Zhang, Liang Lin, Zhongwen Xu, and Ling Pan. Pre-trained video generative models as world simulators. In *AAAI*, 2026.
 
-Haoran He, Yang Zhang, Liang Lin, Zhongwen Xu, and Ling Pan. Pre-trained video generative models as world simulators. In *AAAI*, 2026.
+[122] Lirui Wang, Kevin Zhao, Chaoqi Liu, and Xinlei Chen. Learning real-world action-video dynamics with heterogeneous masked autoregression. , 2025.
 
-Lirui Wang, Kevin Zhao, Chaoqi Liu, and Xinlei Chen. Learning real-world action-video dynamics with heterogeneous masked autoregression. , 2025.
+[123] Harvard-MIT Mathematics Tournament. , 2025.
 
-Harvard-MIT Mathematics Tournament. , 2025.
+[124] Jonathan Ho, William Chan, Chitwan Saharia, Jay Whang, Ruiqi Gao, Alexey Gritsenko, Diederik P. Kingma, Ben Poole, Mohammad Norouzi, David J. Fleet, et al. Imagen video: High definition video generation with diffusion models. , 2022.
 
-Jonathan Ho, William Chan, Chitwan Saharia, Jay Whang, Ruiqi Gao, Alexey Gritsenko, Diederik P. Kingma, Ben Poole, Mohammad Norouzi, David J. Fleet, et al. Imagen video: High definition video generation with diffusion models. , 2022.
+[125] Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi, and David J. Fleet. Video diffusion models. In *NeurIPS*, 2022.
 
-Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi, and David J. Fleet. Video diffusion models. In *NeurIPS*, 2022.
+[126] Susung Hong, Junyoung Seo, Heeseong Shin, Sunghwan Hong, and Seungryong Kim. : Large language models are frame-level directors for zero-shot text-to-video generation. , 2023.
 
-Susung Hong, Junyoung Seo, Heeseong Shin, Sunghwan Hong, and Seungryong Kim. : Large language models are frame-level directors for zero-shot text-to-video generation. , 2023.
+[127] Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, et al. : Comprehensive benchmark suite for video generative models. In *CVPR*, 2024.
 
-Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, Yuanhan Zhang, Tianxing Wu, Qingyang Jin, Nattapol Chanpaisit, et al. : Comprehensive benchmark suite for video generative models. In *CVPR*, 2024.
+[128] Jiahui Huang, Qunjie Zhou, Hesam Rabeti, Aleksandr Korovko, Huan Ling, Xuanchi Ren, Tianchang Shen, Jun Gao, Dmitry Slepichev, Chen-Hsuan Lin, et al. : Video pose engine for 3D geometric perception. , 2025.
 
-Jiahui Huang, Qunjie Zhou, Hesam Rabeti, Aleksandr Korovko, Huan Ling, Xuanchi Ren, Tianchang Shen, Jun Gao, Dmitry Slepichev, Chen-Hsuan Lin, et al. : Video pose engine for 3D geometric perception. , 2025.
+[129] Team HunyuanWorld. : A systematic framework for interactive world modeling with real-time latency and geometric consistency. , 2025.
 
-Team HunyuanWorld. : A systematic framework for interactive world modeling with real-time latency and geometric consistency. , 2025.
+[130] Joel Jang, Seonghyeon Ye, Zongyu Lin, Jiannan Xiang, Johan Bjorck, Yu Fang, Fengyuan Hu, Spencer Huang, Kaushil Kundalia, Yen-Chen Lin, et al. : Unlocking generalization in robot learning through video world models. , 2025.
 
-Joel Jang, Seonghyeon Ye, Zongyu Lin, Jiannan Xiang, Johan Bjorck, Yu Fang, Fengyuan Hu, Spencer Huang, Kaushil Kundalia, Yen-Chen Lin, et al. : Unlocking generalization in robot learning through video world models. , 2025.
+[131] Morris A. Jette and Tim Wickberg. Architecture of the Slurm workload manager. In *Job Scheduling Strategies for Parallel Processing*, 2023.
 
-Morris A. Jette and Tim Wickberg. Architecture of the Slurm workload manager. In *Job Scheduling Strategies for Parallel Processing*, 2023.
+[132] Zhenyu Jiang, Yuqi Xie, Kevin Lin, Zhenjia Xu, Weikang Wan, Ajay Mandlekar, Linxi Fan, and Yuke Zhu. : Automated data generation for bimanual dexterous manipulation via imitation learning. In *ICRA*, 2025.
 
-Zhenyu Jiang, Yuqi Xie, Kevin Lin, Zhenjia Xu, Weikang Wan, Ajay Mandlekar, Linxi Fan, and Yuke Zhu. : Automated data generation for bimanual dexterous manipulation via imitation learning. In *ICRA*, 2025.
+[133] Aniruddha Kembhavi, Mike Salvato, Eric Kolve, Minjoon Seo, Hannaneh Hajishirzi, and Ali Farhadi. A diagram is worth a dozen images. In *ECCV*, 2016.
 
-Aniruddha Kembhavi, Mike Salvato, Eric Kolve, Minjoon Seo, Hannaneh Hajishirzi, and Ali Farhadi. A diagram is worth a dozen images. In *ECCV*, 2016.
+[134] Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, et al. : A large-scale in-the-wild robot manipulation dataset. In *RSS*, 2024.
 
-Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yunliang Chen, Kirsty Ellis, et al. : A large-scale in-the-wild robot manipulation dataset. In *RSS*, 2024.
+[135] MJ Kim, K Pertsch, S Karamcheti, T Xiao, et al. : An open-source vision-language-action model. In *CoRL*, 2024.
 
-MJ Kim, K Pertsch, S Karamcheti, T Xiao, et al. : An open-source vision-language-action model. In *CoRL*, 2024.
+[136] Yejin Kim, Wilbert Pumacay, Omar Rayyan, Max Argus, Winson Han, Eli VanderBilt, Jordi Salvador, Abhay Deshpande, Rose Hendrix, Snehal Jauhri, Shuo Liu, Nur Muhammad Mahi Shafiullah, Maya Guru, Ainaz Eftekhar, Karen Farley, Donovan Clay, Jiafei Duan, Arjun Guru, Piper Wolters, Alvaro Herrasti, Ying-Chun Lee, Georgia Chalvatzaki, Yuchen Cui, Ali Farhadi, Dieter Fox, and Ranjay Krishna. : A large-scale open ecosystem for robot navigation and manipulation. , 2026.
 
-Yejin Kim, Wilbert Pumacay, Omar Rayyan, Max Argus, Winson Han, Eli VanderBilt, Jordi Salvador, Abhay Deshpande, Rose Hendrix, Snehal Jauhri, Shuo Liu, Nur Muhammad Mahi Shafiullah, Maya Guru, Ainaz Eftekhar, Karen Farley, Donovan Clay, Jiafei Duan, Arjun Guru, Piper Wolters, Alvaro Herrasti, Ying-Chun Lee, Georgia Chalvatzaki, Yuchen Cui, Ali Farhadi, Dieter Fox, and Ranjay Krishna. : A large-scale open ecosystem for robot navigation and manipulation. , 2026.
+[137] Kuaishou. Kling, 2024.
 
-Kuaishou. Kling, 2024.
+[138] Kuaishou. . <https://klingai.com/>, 2025.
 
-Kuaishou. . <https://klingai.com/>, 2025.
+[139] Kling Team. : Synchronized video-to-audio generation. , 2025.
 
-Kling Team. : Synchronized video-to-audio generation. , 2025.
+[140] James B McQueen. Some methods of classification and analysis of multivariate observations. In *Proc. of 5th Berkeley Symposium on Math. Stat. and Prob.*, 1967.
 
-James B McQueen. Some methods of classification and analysis of multivariate observations. In *Proc. of 5th Berkeley Symposium on Math. Stat. and Prob.*, 1967.
+[141] Qiuheng Wang, Yukai Shi, Jiarong Ou, Rui Chen, Ke Lin, Jiahao Wang, Boyuan Jiang, Haotian Yang, Mingwu Zheng, Xin Tao, et al. : A large-scale video dataset improving consistency between fine-grained conditions and video content. In *CVPR*, 2025.
 
-Qiuheng Wang, Yukai Shi, Jiarong Ou, Rui Chen, Ke Lin, Jiahao Wang, Boyuan Jiang, Haotian Yang, Mingwu Zheng, Xin Tao, et al. : A large-scale video dataset improving consistency between fine-grained conditions and video content. In *CVPR*, 2025.
+[142] Weijie Kong, Qi Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, Bo Wu, Jianwei Zhang, et al. : A systematic framework for large video generative models. , 2024.
 
-Weijie Kong, Qi Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, Bo Wu, Jianwei Zhang, et al. : A systematic framework for large video generative models. , 2024.
+[143] Zhiliang Peng, Wenhui Wang, Li Dong, Yaru Hao, Shaohan Huang, Shuming Ma, and Furu Wei. : Grounding multimodal large language models to the world. In *ICLR*, 2024.
 
-Zhiliang Peng, Wenhui Wang, Li Dong, Yaru Hao, Shaohan Huang, Shuming Ma, and Furu Wei. : Grounding multimodal large language models to the world. In *ICLR*, 2024.
+[144] Benno Krojer, Mojtaba Komeili, Candace Ross, Quentin Garrido, Koustuv Sinha, Nicolas Ballas, and Mahmoud Assran. A shortcut-aware video-qa benchmark for physical understanding via minimal video pairs. , 2025.
 
-Benno Krojer, Mojtaba Komeili, Candace Ross, Quentin Garrido, Koustuv Sinha, Nicolas Ballas, and Mahmoud Assran. A shortcut-aware video-qa benchmark for physical understanding via minimal video pairs. , 2025.
+[145] Christoph Schuhmann and LAION. . <https://laion.ai/blog/laion-aesthetics/>, 2022. Accessed: 2026-05-13.
 
-Christoph Schuhmann and LAION. . <https://laion.ai/blog/laion-aesthetics/>, 2022. Accessed: 2026-05-13.
+[146] LanceDB. vector indexes documentation. <https://docs.lancedb.com/indexing/vector-index>, 2026. Accessed: 2026-05-20.
 
-LanceDB. vector indexes documentation. <https://docs.lancedb.com/indexing/vector-index>, 2026. Accessed: 2026-05-20.
+[147] Quentin Garrido, Tushar Nagarajan, Basile Terver, Nicolas Ballas, Yann LeCun, and Michael Rabbat. Learning latent action world models in the wild. , 2026.
 
-Quentin Garrido, Tushar Nagarajan, Basile Terver, Nicolas Ballas, Yann LeCun, and Michael Rabbat. Learning latent action world models in the wild. , 2026.
+[148] Yann LeCun. A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27. , 2022.
 
-Yann LeCun. A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27. , 2022.
+[149] Sang-gil Lee, Zhifeng Kong, Arushi Goel, Sungwon Kim, Rafael Valle, and Bryan Catanzaro. : Elucidating the design space of text-to-audio models. In *ICML*, 2025.
 
-Sang-gil Lee, Zhifeng Kong, Arushi Goel, Sungwon Kim, Rafael Valle, and Bryan Catanzaro. : Elucidating the design space of text-to-audio models. In *ICML*, 2025.
+[150] Jason Lee, Jiafei Duan, Haoquan Fang, Yuquan Deng, Shuo Liu, Boyang Li, Bohan Fang, Jieyu Zhang, Yi Ru Wang, Sangho Lee, et al. : Action reasoning models that can reason in space. , 2025.
 
-Jason Lee, Jiafei Duan, Haoquan Fang, Yuquan Deng, Shuo Liu, Boyang Li, Bohan Fang, Jieyu Zhang, Yi Ru Wang, Sangho Lee, et al. : Action reasoning models that can reason in space. , 2025.
+[151] Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero. : Stable end-to-end joint-embedding predictive architecture from pixels. , 2026.
 
-Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero. : Stable end-to-end joint-embedding predictive architecture from pixels. , 2026.
+[152] Chengshu Li, Ruohan Zhang, Josiah Wong, Cem Gokmen, Sanjana Srivastava, Roberto Martı́n-Martı́n, Chen Wang, Gabrael Levine, Michael Lingelbach, Jiankai Sun, et al. : A benchmark for embodied AI with 1,000 everyday activities and realistic simulation. In *CoRL*, 2023.
 
-Chengshu Li, Ruohan Zhang, Josiah Wong, Cem Gokmen, Sanjana Srivastava, Roberto Martı́n-Martı́n, Chen Wang, Gabrael Levine, Michael Lingelbach, Jiankai Sun, et al. : A benchmark for embodied AI with 1,000 everyday activities and realistic simulation. In *CoRL*, 2023.
+[153] Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. : Bootstrapping language-image pre-training with frozen image encoders and large language models. In *ICML*, 2023.
 
-Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. : Bootstrapping language-image pre-training with frozen image encoders and large language models. In *ICML*, 2023.
+[154] Chunyu Li, Chao Zhang, Weikai Xu, Jingyu Lin, Jinghui Xie, Weiguo Feng, Bingyue Peng, Cunjian Chen, and Weiwei Xing. : Taming audio-conditioned latent diffusion models for lip sync with SyncNet supervision. , 2024.
 
-Chunyu Li, Chao Zhang, Weikai Xu, Jingyu Lin, Jinghui Xie, Weiguo Feng, Bingyue Peng, Cunjian Chen, and Weiwei Xing. : Taming audio-conditioned latent diffusion models for lip sync with SyncNet supervision. , 2024.
+[155] Kunchang Li, Yali Wang, Yinan He, Yizhuo Li, Yi Wang, Yi Liu, Zun Wang, Jilan Xu, Guo Chen, Ping Luo, et al. : A comprehensive multi-modal video understanding benchmark. In *CVPR*, 2024.
 
-Kunchang Li, Yali Wang, Yinan He, Yizhuo Li, Yi Wang, Yi Liu, Zun Wang, Jilan Xu, Guo Chen, Ping Luo, et al. : A comprehensive multi-modal video understanding benchmark. In *CVPR*, 2024.
+[156] Yaoru Li, Heyu Si, Federico Landi, Pilar Oplustil Gallegos, Ioannis Koutsoumpas, O. Ricardo Cortez Vazquez, Ruiju Fu, Qi Guo, Xin Jin, Shunyu Liu, et al. : Unified tri-modal diffusion transformer for text-driven synchronized audio-video generation. , 2025.
 
-Yaoru Li, Heyu Si, Federico Landi, Pilar Oplustil Gallegos, Ioannis Koutsoumpas, O. Ricardo Cortez Vazquez, Ruiju Fu, Qi Guo, Xin Jin, Shunyu Liu, et al. : Unified tri-modal diffusion transformer for text-driven synchronized audio-video generation. , 2025.
+[157] Shuang Li, Yihuai Gao, Dorsa Sadigh, and Shuran Song. Unified video action model. In *RSS*, 2025.
 
-Shuang Li, Yihuai Gao, Dorsa Sadigh, and Shuran Song. Unified video action model. In *RSS*, 2025.
+[158] Zizhang Li, Hong-Xing Yu, Wei Liu, Yin Yang, Charles Herrmann, Gordon Wetzstein, and Jiajun Wu. : Dynamic 3D scene generation from a single image and actions. In *ICCV*, 2025.
 
-Zizhang Li, Hong-Xing Yu, Wei Liu, Yin Yang, Charles Herrmann, Gordon Wetzstein, and Jiajun Wu. : Dynamic 3D scene generation from a single image and actions. In *ICCV*, 2025.
+[159] Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing Zhu, et al. Causal world modeling for robot control. , 2026.
 
-Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing Zhu, et al. Causal world modeling for robot control. , 2026.
+[160] Long Lian, Boyi Li, Adam Yala, and Trevor Darrell. : Enhancing prompt understanding of text-to-image diffusion models with large language models. , 2024.
 
-Long Lian, Boyi Li, Adam Yala, and Trevor Darrell. : Enhancing prompt understanding of text-to-image diffusion models with large language models. , 2024.
+[161] Junbang Liang, Ruoshi Liu, Ege Ozguroglu, Sruthi Sudhakar, Achal Dave, Pavel Tokmakov, Shuran Song, and Carl Vondrick. : Real-world visuomotor policy learning via video generation. , 2024.
 
-Junbang Liang, Ruoshi Liu, Ege Ozguroglu, Sruthi Sudhakar, Achal Dave, Pavel Tokmakov, Shuran Song, and Carl Vondrick. : Real-world visuomotor policy learning via video generation. , 2024.
+[162] Weixin Liang, Lili Yu, Liang Luo, Srinivasan Iyer, Ning Dong, Chunting Zhou, Gargi Ghosh, Mike Lewis, Wen-tau Yih, Luke Zettlemoyer, et al. Mixture-of-transformers: A sparse and scalable architecture for multi-modal foundation models. , 2025.
 
-Weixin Liang, Lili Yu, Liang Luo, Srinivasan Iyer, Ning Dong, Chunting Zhou, Gargi Ghosh, Mike Lewis, Wen-tau Yih, Luke Zettlemoyer, et al. Mixture-of-transformers: A sparse and scalable architecture for multi-modal foundation models. , 2025.
+[163] Han Lin, Abhay Zala, Jaemin Cho, and Mohit Bansal. : Consistent multi-scene video generation via LLM-guided planning. , 2023.
 
-Han Lin, Abhay Zala, Jaemin Cho, and Mohit Bansal. : Consistent multi-scene video generation via LLM-guided planning. , 2023.
+[164] Fanqi Lin, Yingdong Hu, Pingyue Sheng, Chuan Wen, Jiacheng You, and Yang Gao. Data scaling laws in imitation learning for robotic manipulation. In *ICLR*, 2025.
 
-Fanqi Lin, Yingdong Hu, Pingyue Sheng, Chuan Wen, Jiacheng You, and Yang Gao. Data scaling laws in imitation learning for robotic manipulation. In *ICLR*, 2025.
+[165] Haotong Lin, Sili Chen, Junhao Liew, Donny Y Chen, Zhenyu Li, Guang Shi, Jiashi Feng, and Bingyi Kang. : Recovering the visual space from any views. , 2025.
 
-Haotong Lin, Sili Chen, Junhao Liew, Donny Y Chen, Zhenyu Li, Guang Shi, Jiashi Feng, and Bingyi Kang. : Recovering the visual space from any views. , 2025.
+[166] Jingli Lin, Runsen Xu, Shaohao Zhu, Sihan Yang, Peizhou Cao, Yunlong Ran, Miao Hu, Chenming Zhu, Yiman Xie, Yilin Long, et al. : A holistic benchmark for video-based spatial intelligence. , 2025.
 
-Jingli Lin, Runsen Xu, Shaohao Zhu, Sihan Yang, Peizhou Cao, Yunlong Ran, Miao Hu, Chenming Zhu, Yiman Xie, Yilin Long, et al. : A holistic benchmark for video-based spatial intelligence. , 2025.
+[167] Team Robbyant, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, et al. Advancing open-source world models. , 2026.
 
-Team Robbyant, Zelin Gao, Qiuyu Wang, Yanhong Zeng, Jiapeng Zhu, Ka Leong Cheng, Yixuan Li, Hanlin Wang, Yinghao Xu, Shuailei Ma, et al. Advancing open-source world models. , 2026.
+[168] Jingping Liu, Ziyan Liu, Zhedong Cen, Yan Zhou, Yinan Zou, Weiyan Zhang, Haiyun Jiang, and Tong Ruan. Can multimodal large language models understand spatial relations? In *ACL*, 2025.
 
-Jingping Liu, Ziyan Liu, Zhedong Cen, Yan Zhou, Yinan Zou, Weiyan Zhang, Haiyun Jiang, and Tong Ruan. Can multimodal large language models understand spatial relations? In *ACL*, 2025.
+[169] Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter Stone. : Benchmarking knowledge transfer for lifelong robot learning. In *NeurIPS*, 2023.
 
-Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter Stone. : Benchmarking knowledge transfer for lifelong robot learning. In *NeurIPS*, 2023.
+[170] Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. In *NeurIPS*, 2023.
 
-Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. In *NeurIPS*, 2023.
+[171] Zeyi Liu, Cheng Chi, Eric Cousineau, Naveen Kuppuswamy, Benjamin Burchfiel, and Shuran Song. : Learning robot manipulation from in-the-wild audio-visual data. , 2024.
 
-Zeyi Liu, Cheng Chi, Eric Cousineau, Naveen Kuppuswamy, Benjamin Burchfiel, and Shuran Song. : Learning robot manipulation from in-the-wild audio-visual data. , 2024.
+[172] Yuan Liu, Haodong Duan, Yuanhan Zhang, Bo Li, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, et al. : Is your multi-modal model an all-around player? In *ECCV*, 2024.
 
-Yuan Liu, Haodong Duan, Yuanhan Zhang, Bo Li, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, et al. : Is your multi-modal model an all-around player? In *ECCV*, 2024.
+[173] Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu. : A diffusion foundation model for bimanual manipulation. , 2024.
 
-Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu. : A diffusion foundation model for bimanual manipulation. , 2024.
+[174] Haohe Liu, Gael Le Lan, Xinhao Mei, Zhaoheng Ni, Anurag Kumar, Varun Nagaraja, Wenwu Wang, Mark D. Plumbley, Yangyang Shi, and Vikas Chandra. : Toward temporally aligned joint audio-video generation from text. , 2024.
 
-Haohe Liu, Gael Le Lan, Xinhao Mei, Zhaoheng Ni, Anurag Kumar, Varun Nagaraja, Wenwu Wang, Mark D. Plumbley, Yangyang Shi, and Vikas Chandra. : Toward temporally aligned joint audio-video generation from text. , 2024.
+[175] Kai Liu, Wei Li, Lai Chen, Shengqiong Wu, Yanhao Zheng, Jiayi Ji, Fan Zhou, Jiebo Luo, Ziwei Liu, Hao Fei, et al. : Joint audio-video diffusion transformer with hierarchical spatio-temporal prior synchronization. , 2025.
 
-Kai Liu, Wei Li, Lai Chen, Shengqiong Wu, Yanhao Zheng, Jiayi Ji, Fan Zhou, Jiebo Luo, Ziwei Liu, Hao Fei, et al. : Joint audio-video diffusion transformer with hierarchical spatio-temporal prior synchronization. , 2025.
+[176] Fangchen Liu, Chuanyu Li, Yihua Qin, Ankit Shaw, Jing Xu, Pieter Abbeel, and Rui Chen. : Learning contact-rich tasks through robot-free visuo-tactile manipulation interface. , 2025.
 
-Fangchen Liu, Chuanyu Li, Yihua Qin, Ankit Shaw, Jing Xu, Pieter Abbeel, and Rui Chen. : Learning contact-rich tasks through robot-free visuo-tactile manipulation interface. , 2025.
+[177] Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng Li, Hao Zhang, Kaichen Zhang, Yanwei Li, Ziwei Liu, and Chunyuan Li. : Easy visual task transfer. , 2024.
 
-Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng Li, Hao Zhang, Kaichen Zhang, Yanwei Li, Ziwei Liu, and Chunyuan Li. : Easy visual task transfer. , 2024.
+[178] Shayne Longpre, Sneha Kudugunta, Niklas Muennighoff, I-Hung Hsu, Isaac Rayburn Caswell, Alex Pentland, Sercan O. Arik, Chen-Yu Lee, and Sayna Ebrahimi. : Adaptive transfer scaling laws for multilingual pretraining, finetuning, and decoding the curse of multilinguality. In *ICLR*, 2026. ICLR 2026 Poster.
 
-Shayne Longpre, Sneha Kudugunta, Niklas Muennighoff, I-Hung Hsu, Isaac Rayburn Caswell, Alex Pentland, Sercan O. Arik, Chen-Yu Lee, and Sayna Ebrahimi. : Adaptive transfer scaling laws for multilingual pretraining, finetuning, and decoding the curse of multilinguality. In *ICLR*, 2026. ICLR 2026 Poster.
+[179] Jiasen Lu, Christopher Clark, Sangho Lee, Zichen Zhang, Savya Khosla, Ryan Marten, Derek Hoiem, and Aniruddha Kembhavi. : Scaling autoregressive multimodal models with vision, language, audio, and action. In *CVPR*, 2024.
 
-Jiasen Lu, Christopher Clark, Sangho Lee, Zichen Zhang, Savya Khosla, Ryan Marten, Derek Hoiem, and Aniruddha Kembhavi. : Scaling autoregressive multimodal models with vision, language, audio, and action. In *CVPR*, 2024.
+[180] Simian Luo, Chuanhao Yan, Chenxu Hu, and Hang Zhao. : Synchronized video-to-audio synthesis with latent diffusion models. In *NeurIPS*, 2023.
 
-Simian Luo, Chuanhao Yan, Chenxu Hu, and Hang Zhao. : Synchronized video-to-audio synthesis with latent diffusion models. In *NeurIPS*, 2023.
+[181] Qi Lv, Weijie Kong, Hao Li, Jia Zeng, Zherui Qiu, Delin Qu, Haoming Song, Qizhi Chen, Xiang Deng, and Jiangmiao Pang. : A vision-language-action model bridging understanding and generation to actions. , 2025.
 
-Qi Lv, Weijie Kong, Hao Li, Jia Zeng, Zherui Qiu, Delin Qu, Haoming Song, Qizhi Chen, Xiang Deng, and Jiangmiao Pang. : A vision-language-action model bridging understanding and generation to actions. , 2025.
+[182] Jiangran Lyu, Kai Liu, Xuheng Zhang, Haoran Liao, Yusen Feng, Wenxuan Zhu, Tingrui Shen, Jiayi Chen, Jiazhao Zhang, Yifei Dong, et al. : Scaling latent dynamics action model via universal embodied data ingestion. In *RSS*, 2026.
 
-Jiangran Lyu, Kai Liu, Xuheng Zhang, Haoran Liao, Yusen Feng, Wenxuan Zhu, Tingrui Shen, Jiayi Chen, Jiazhao Zhang, Yifei Dong, et al. : Scaling latent dynamics action model via universal embodied data ingestion. In *RSS*, 2026.
+[183] Yuhang Ma, Xiaoshi Wu, Keqiang Sun, and Hongsheng Li. : Towards wide-spectrum human preference score. In *ICCV*, 2025.
 
-Yuhang Ma, Xiaoshi Wu, Keqiang Sun, and Hongsheng Li. : Towards wide-spectrum human preference score. In *ICCV*, 2025.
+[184] Yunze Man, Shihao Wang, Guowen Zhang, Johan Bjorck, Zhiqi Li, Liang-Yan Gui, Jim Fan, Jan Kautz, Yu-Xiong Wang, and Zhiding Yu. : Vision-language 3D detection with chain-of-sight. , 2025.
 
-Yunze Man, Shihao Wang, Guowen Zhang, Johan Bjorck, Zhiqi Li, Liang-Yan Gui, Jim Fan, Jan Kautz, Yu-Xiong Wang, and Zhiding Yu. : Vision-language 3D detection with chain-of-sight. , 2025.
+[185] Ajay Mandlekar, Soroush Nasiriany, Bowen Wen, Iretiayo Akinola, Yashraj Narang, Linxi Fan, Yuke Zhu, and Dieter Fox. : A data generation system for scalable robot learning using human demonstrations. In *CoRL*, 2023.
 
-Ajay Mandlekar, Soroush Nasiriany, Bowen Wen, Iretiayo Akinola, Yashraj Narang, Linxi Fan, Yuke Zhu, and Dieter Fox. : A data generation system for scalable robot learning using human demonstrations. In *CoRL*, 2023.
+[186] Ana-Maria Marcu, Long Chen, Jan Hünermann, Alice Karnsund, Benoit Hanotte, Prajwal Chidananda, Saurabh Nair, Vijay Badrinarayanan, Alex Kendall, Jamie Shotton, et al. : Visual question answering for autonomous driving. In *ECCV*, 2024.
 
-Ana-Maria Marcu, Long Chen, Jan Hünermann, Alice Karnsund, Benoit Hanotte, Prajwal Chidananda, Saurabh Nair, Vijay Badrinarayanan, Alex Kendall, Jamie Shotton, et al. : Visual question answering for autonomous driving. In *ECCV*, 2024.
+[187] Minesh Mathew, Dimosthenis Karatzas, and C.V. Jawahar. : A dataset for VQA on document images. In *WACV*, 2021.
 
-Minesh Mathew, Dimosthenis Karatzas, and C.V. Jawahar. : A dataset for VQA on document images. In *WACV*, 2021.
+[188] Minesh Mathew, Viraj Bagal, Rubèn Tito, Dimosthenis Karatzas, Ernest Valveny, and C.V. Jawahar. . In *WACV*, 2022.
 
-Minesh Mathew, Viraj Bagal, Rubèn Tito, Dimosthenis Karatzas, Ernest Valveny, and C.V. Jawahar. . In *WACV*, 2022.
+[189] Lingchen Meng, Jianwei Yang, Rui Tian, Xiyang Dai, Zuxuan Wu, Jianfeng Gao, and Yu-Gang Jiang. : Deeply stacking visual tokens is surprisingly simple and effective for LMMs. In *NeurIPS*, 2024.
 
-Lingchen Meng, Jianwei Yang, Rui Tian, Xiyang Dai, Zuxuan Wu, Jianfeng Gao, and Yu-Gang Jiang. : Deeply stacking visual tokens is surprisingly simple and effective for LMMs. In *NeurIPS*, 2024.
+[190] MiniMax. , 2024.
 
-MiniMax. , 2024.
+[191] Brandon McKinzie, Zhe Gan, Jean-Philippe Fauconnier, Sam Dodge, Bowen Zhang, Philipp Dufter, Dhruti Shah, Xianzhi Du, Fu-Jen Peng, Floris Weers, et al. : Methods, analysis and insights from multimodal LLM pre-training. In *ECCV*, 2024.
 
-Brandon McKinzie, Zhe Gan, Jean-Philippe Fauconnier, Sam Dodge, Bowen Zhang, Philipp Dufter, Dhruti Shah, Xianzhi Du, Fu-Jen Peng, Floris Weers, et al. : Methods, analysis and insights from multimodal LLM pre-training. In *ECCV*, 2024.
+[192] Haoxin Cheng et al. : Taming multimodal joint training for high-quality video-to-audio synthesis. In *CVPR*, 2025.
 
-Haoxin Cheng et al. : Taming multimodal joint training for high-quality video-to-audio synthesis. In *CVPR*, 2025.
+[193] Genmo. : Open video generation model. <https://github.com/genmoai/mochi>, 2024.
 
-Genmo. : Open video generation model. <https://github.com/genmoai/mochi>, 2024.
+[194] Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard Liaw, Eric Liang, Melih Elibol, Zongheng Yang, William Paul, Michael I. Jordan, et al. : A distributed framework for emerging AI applications. In *OSDI*, 2018.
 
-Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard Liaw, Eric Liang, Melih Elibol, Zongheng Yang, William Paul, Michael I. Jordan, et al. : A distributed framework for emerging AI applications. In *OSDI*, 2018.
+[195] Saman Motamed, Laura Culp, Kevin Swersky, Priyank Jaini, and Robert Geirhos. Do generative video models understand physical principles? In *WACV*, 2026.
 
-Saman Motamed, Laura Culp, Kevin Swersky, Priyank Jaini, and Robert Geirhos. Do generative video models understand physical principles? In *WACV*, 2026.
+[196] MotuBrain Team, Chendong Xiang, Fan Bao, Haitian Liu, Hengkai Tan, Hongzhe Bi, James Li, Jiabao Liu, Jingrui Pang, Kiro Jing, et al. : An advanced world action model for robot control. , 2026.
 
-MotuBrain Team, Chendong Xiang, Fan Bao, Haitian Liu, Hengkai Tan, Hongzhe Bi, James Li, Jiabao Liu, Jingrui Pang, Kiro Jing, et al. : An advanced world action model for robot control. , 2026.
+[197] Jade Copet, Felix Kreuk, Itai Gat, Tal Remez, David Kant, Gabriel Synnaeve, Yossi Adi, and Alexandre Defossez. Simple and controllable music generation. In *NeurIPS*, 2023.
 
-Jade Copet, Felix Kreuk, Itai Gat, Tal Remez, David Kant, Gabriel Synnaeve, Yossi Adi, and Alexandre Defossez. Simple and controllable music generation. In *NeurIPS*, 2023.
+[198] Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar, and Yuke Zhu. : Large-scale simulation of everyday tasks for generalist robots. In *RSS*, 2024.
 
-Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar, and Yuke Zhu. : Large-scale simulation of everyday tasks for generalist robots. In *RSS*, 2024.
+[199] Ali Hassani, Steven Walton, Jiachen Li, Shen Li, and Humphrey Shi. Neighborhood attention transformer. In *CVPR*, 2023.
 
-Ali Hassani, Steven Walton, Jiachen Li, Shen Li, and Humphrey Shi. Neighborhood attention transformer. In *CVPR*, 2023.
+[200] NVIDIA. : Efficient and open intelligence. , 2025.
 
-NVIDIA. : Efficient and open intelligence. , 2025.
+[201] Amazon. . <https://docs.aws.amazon.com/nova/latest/userguide/video-generation.html>, 2024.
 
-Amazon. . <https://docs.aws.amazon.com/nova/latest/userguide/video-generation.html>, 2024.
+[202] NVIDIA, Francesco Ferroni, Prithvijit Chattopadhyay, Greg Heinrich, Mike Ranzinger, Roberto Amoroso, Alice Luo, Andrew Wang, and Ming-Yu Liu. : A joint video-text embedder for physical AI, 2025.
 
-NVIDIA, Francesco Ferroni, Prithvijit Chattopadhyay, Greg Heinrich, Mike Ranzinger, Roberto Amoroso, Alice Luo, Andrew Wang, and Ming-Yu Liu. : A joint video-text embedder for physical AI, 2025.
+[203] NVIDIA, :, Amala Sanjay Deshmukh, Kateryna Chumachenko, Tuomas Rintamaki, Matthieu Le, Tyler Poon, Danial Mohseni Taheri, Ilia Karmanov, Guilin Liu, et al. , 2025.
 
-NVIDIA, :, Amala Sanjay Deshmukh, Kateryna Chumachenko, Tuomas Rintamaki, Matthieu Le, Tyler Poon, Danial Mohseni Taheri, Ilia Karmanov, Guilin Liu, et al. , 2025.
+[204] NVIDIA. documentation. <https://docs.nvidia.com/dgx-cloud/lepton/get-started/index.html>, 2026.
 
-NVIDIA. documentation. <https://docs.nvidia.com/dgx-cloud/lepton/get-started/index.html>, 2026.
+[205] NVIDIA. dataset. <https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning>, 2026. Hugging Face dataset release.
 
-NVIDIA. dataset. <https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning>, 2026. Hugging Face dataset release.
+[206] NVIDIA. : Evaluating the infrastructure AI gap in vision-language models. <https://huggingface.co/datasets/nvidia/PhysicalAI-VANTAGE-Bench>, 2026. Hugging Face dataset card.
 
-NVIDIA. : Evaluating the infrastructure AI gap in vision-language models. <https://huggingface.co/datasets/nvidia/PhysicalAI-VANTAGE-Bench>, 2026. Hugging Face dataset card.
+[207] NVIDIA. on Isaac Lab. <https://github.com/NVlabs/DEXTRAH>, 2026. Accessed: 2026-05-11.
 
-NVIDIA. on Isaac Lab. <https://github.com/NVlabs/DEXTRAH>, 2026. Accessed: 2026-05-11.
+[208] NVIDIA. Synthetic manipulation motion generation for robotics. <https://build.nvidia.com/nvidia/isaac-gr00t-synthetic-manipulation/blueprintcard>, 2026. Accessed: 2026-05-09.
 
-NVIDIA. Synthetic manipulation motion generation for robotics. <https://build.nvidia.com/nvidia/isaac-gr00t-synthetic-manipulation/blueprintcard>, 2026. Accessed: 2026-05-09.
+[209] NVIDIA. : Robotics simulation and synthetic data generation. <https://developer.nvidia.com/isaac/sim>, 2026. Accessed: 2026-05-09.
 
-NVIDIA. : Robotics simulation and synthetic data generation. <https://developer.nvidia.com/isaac/sim>, 2026. Accessed: 2026-05-09.
+[210] NVIDIA. Data generation with MobilityGen. <https://docs.isaacsim.omniverse.nvidia.com/6.0.0/synthetic_data_generation/tutorial_replicator_mobility_gen.html>, 2026. Accessed: 2026-05-09.
 
-NVIDIA. Data generation with MobilityGen. <https://docs.isaacsim.omniverse.nvidia.com/6.0.0/synthetic_data_generation/tutorial_replicator_mobility_gen.html>, 2026. Accessed: 2026-05-09.
+[211] Octo Model Team, Dibya Ghosh, Homer Walke, Karl Pertsch, Kevin Black, Oier Mees, Sudeep Dasari, Joey Hejna, Tobias Kreiman, Charles Xu, et al. Octo: An open-source generalist robot policy. In *RSS*, 2024.
 
-Octo Model Team, Dibya Ghosh, Homer Walke, Karl Pertsch, Kevin Black, Oier Mees, Sudeep Dasari, Joey Hejna, Tobias Kreiman, Charles Xu, et al. Octo: An open-source generalist robot policy. In *RSS*, 2024.
+[212] Anran Wang, Yifan Zhang, Yufan Xu, Kunchang Li, Yizhe Zhang, Limin Wang, Yu Qiao, and Ziwei Liu. : Rethinking the scaling-up of one-stage conditioned human animation models. In *ICCV*, 2025.
 
-Anran Wang, Yifan Zhang, Yufan Xu, Kunchang Li, Yizhe Zhang, Limin Wang, Yu Qiao, and Ziwei Liu. : Rethinking the scaling-up of one-stage conditioned human animation models. In *ICCV*, 2025.
+[213] OpenAI. system card. , 2024.
 
-OpenAI. system card. , 2024.
+[214] Open-Sora Team. : Training a commercial-level video generation model in 200k dollars. , 2025.
 
-Open-Sora Team. : Training a commercial-level video generation model in 200k dollars. , 2025.
+[215] Andrew Owens and Alexei A. Efros. Audio-visual scene analysis with self-supervised multisensory features. In *ECCV*, 2018.
 
-Andrew Owens and Alexei A. Efros. Audio-visual scene analysis with self-supervised multisensory features. In *ECCV*, 2018.
+[216] Ege Özsoy, Chantal Pellegrini, David Bani-Harouni, Kun Yuan, Matthias Keicher, and Nassir Navab. Specialized foundation models for intelligent operating rooms. , 2026.
 
-Ege Özsoy, Chantal Pellegrini, David Bani-Harouni, Kun Yuan, Matthias Keicher, and Nassir Navab. Specialized foundation models for intelligent operating rooms. , 2026.
+[217] Weston Pace, Chang She, Lei Xu, Will Jones, Albert Lockett, Jun Wang, and Raunak Shah. : Efficient random access in columnar storage through adaptive structural encodings. , 2025.
 
-Weston Pace, Chang She, Lei Xu, Will Jones, Albert Lockett, Jun Wang, and Raunak Shah. : Efficient random access in columnar storage through adaptive structural encodings. , 2025.
+[218] Roni Paiss, Ariel Ephrat, Omer Tov, Shiran Zada, Inbar Mosseri, Michal Irani, and Tali Dekel. Teaching CLIP to count to ten. In *ICCV*, 2023.
 
-Roni Paiss, Ariel Ephrat, Omer Tov, Shiran Zada, Inbar Mosseri, Michal Irani, and Tali Dekel. Teaching CLIP to count to ten. In *ICCV*, 2023.
+[219] Julien Le Dem. : Columnar storage for the people. Strata + Hadoop World, New York, <https://parquet.apache.org/docs/learning-resources/presentations/strata-2013/>, 2013.
 
-Julien Le Dem. : Columnar storage for the people. Strata + Hadoop World, New York, <https://parquet.apache.org/docs/learning-resources/presentations/strata-2013/>, 2013.
+[220] Brahma S. Pavse, Faraz Torabi, Josiah P. Hanna, Garrett Warnell, and Peter Stone. : Reinforced inverse dynamics modeling for learning from a single observed demonstration. , 2020.
 
-Brahma S. Pavse, Faraz Torabi, Josiah P. Hanna, Garrett Warnell, and Peter Stone. : Reinforced inverse dynamics modeling for learning from a single observed demonstration. , 2020.
+[221] Nicholas Pfaff, Thomas Cohn, Sergey Zakharov, Rick Cory, and Russ Tedrake. : Agentic generation of simulation-ready indoor scenes. , 2026.
 
-Nicholas Pfaff, Thomas Cohn, Sergey Zakharov, Rick Cory, and Russ Tedrake. : Agentic generation of simulation-ready indoor scenes. , 2026.
+[222] Physical Intelligence Team. : A vision-language-action model with open-world generalization. , 2025.
 
-Physical Intelligence Team. : A vision-language-action model with open-world generalization. , 2025.
+[223] Pika Labs. : AI video generation model. <https://pika.art/>, 2025.
 
-Pika Labs. : AI video generation model. <https://pika.art/>, 2025.
+[224] Adam Polyak, Amit Zohar, Andrew Brown, Andros Tjandra, Animesh Sinha, Ann Lee, Apoorv Vyas, Bowen Shi, Chih-Yao Ma, Ching-Yao Chuang, et al. : A cast of media foundation models. , 2024.
 
-Adam Polyak, Amit Zohar, Andrew Brown, Andros Tjandra, Animesh Sinha, Ann Lee, Apoorv Vyas, Bowen Shi, Chih-Yao Ma, Ching-Yao Chuang, et al. : A cast of media foundation models. , 2024.
+[225] Mobina Pournemat, Keivan Rezaei, Gaurang Sriramanan, Arman Zarei, Jiaxiang Fu, Yang Wang, Hamid Eghbalzadeh, and Soheil Feizi. Reasoning under uncertainty: Exploring probabilistic reasoning capabilities of LLMs. , 2025.
 
-Mobina Pournemat, Keivan Rezaei, Gaurang Sriramanan, Arman Zarei, Jiaxiang Fu, Yang Wang, Hamid Eghbalzadeh, and Soheil Feizi. Reasoning under uncertainty: Exploring probabilistic reasoning capabilities of LLMs. , 2025.
+[226] K. R. Prajwal, Rudrabha Mukhopadhyay, Vinay Namboodiri, and C. V. Jawahar. A lip sync expert is all you need for speech to lip generation in the wild. In *ACM MM*, 2020.
 
-K. R. Prajwal, Rudrabha Mukhopadhyay, Vinay Namboodiri, and C. V. Jawahar. A lip sync expert is all you need for speech to lip generation in the wild. In *ACM MM*, 2020.
+[227] Ryan Punamiya, Simar Kareer, Zeyi Liu, Josh Citron, Ri-Zhao Qiu, Xiongyi Cai, Alexey Gavryushin, Jiaqi Chen, Davide Liconti, Lawrence Y. Zhu, et al. : An egocentric human dataset for robot learning from around the world. , 2026.
 
-Ryan Punamiya, Simar Kareer, Zeyi Liu, Josh Citron, Ri-Zhao Qiu, Xiongyi Cai, Alexey Gavryushin, Jiaqi Chen, Davide Liconti, Lawrence Y. Zhu, et al. : An egocentric human dataset for robot learning from around the world. , 2026.
+[228] Valentina Pyatkin, Saumya Malik, Victoria Graf, Hamish Ivison, Shengyi Huang, Pradeep Dasigi, Nathan Lambert, and Hannaneh Hajishirzi. Generalizing verifiable instruction following. In *NeurIPS*, 2025.
 
-Valentina Pyatkin, Saumya Malik, Victoria Graf, Hamish Ivison, Shengyi Huang, Pradeep Dasigi, Nathan Lambert, and Hannaneh Hajishirzi. Generalizing verifiable instruction following. In *NeurIPS*, 2025.
+[229] Valentina Pyatkin, Saumya Malik, Victoria Graf, Hamish Ivison, Shengyi Huang, Pradeep Dasigi, Nathan Lambert, and Hannaneh Hajishirzi. Generalizing verifiable instruction following. In *NeurIPS*, 2025.
 
-Valentina Pyatkin, Saumya Malik, Victoria Graf, Hamish Ivison, Shengyi Huang, Pradeep Dasigi, Nathan Lambert, and Hannaneh Hajishirzi. Generalizing verifiable instruction following. In *NeurIPS*, 2025.
+[230] PyTorch Contributors. : Ahead-of-time compilation for PyTorch exported models. <https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/torch.compiler_aot_inductor.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
 
-PyTorch Contributors. : Ahead-of-time compilation for PyTorch exported models. <https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/torch.compiler_aot_inductor.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
+[231] PyTorch Contributors. : Variable-length attention using flash attention. <https://docs.pytorch.org/docs/2.12/nn.attention.varlen.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
 
-PyTorch Contributors. : Variable-length attention using flash attention. <https://docs.pytorch.org/docs/2.12/nn.attention.varlen.html>, 2026. PyTorch 2.12 documentation. Accessed 2026-05-25.
+[232] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. technical report. , 2025.
 
-Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al. technical report. , 2025.
+[233] Qwen Team. : Towards native multimodal agents. , 2026.
 
-Qwen Team. : Towards native multimodal agents. , 2026.
+[234] Qwen Team. : Towards native multimodal agents, February 2026.
 
-Qwen Team. : Towards native multimodal agents, February 2026.
+[235] Shuai Bai, Yuxuan Cai, Ruizhe Chen, et al. Qwen3-VL technical report. , 2025.
 
-Shuai Bai, Yuxuan Cai, Ruizhe Chen, et al. Qwen3-VL technical report. , 2025.
+[236] Mingxin Li, Yanzhao Zhang, Dingkun Long, Chen Keqin, Sibo Song, Shuai Bai, Zhibo Yang, Pengjun Xie, An Yang, Dayiheng Liu, et al. and Qwen3-VL-Reranker: A unified framework for state-of-the-art multimodal retrieval and ranking. , 2026.
 
-Mingxin Li, Yanzhao Zhang, Dingkun Long, Chen Keqin, Sibo Song, Shuai Bai, Zhibo Yang, Pengjun Xie, An Yang, Dayiheng Liu, et al. and Qwen3-VL-Reranker: A unified framework for state-of-the-art multimodal retrieval and ranking. , 2026.
+[237] Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. : Segment anything in images and videos. In *ICLR*, 2025.
 
-Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. : Segment anything in images and videos. In *ICLR*, 2025.
+[238] Luma AI. . <https://lumalabs.ai/changelog/introducing-ray2>, 2025.
 
-Luma AI. . <https://lumalabs.ai/changelog/introducing-ray2>, 2025.
+[239] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level google-proof q&a benchmark. , 2023.
 
-David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. : A graduate-level google-proof q&a benchmark. , 2023.
+[240] Yong Ren, Chenxing Li, Manjie Xu, Wei Liang, Yu Gu, Rilin Chen, and Dong Yu. : Video-to-audio generation with semantic and temporal alignment. In *ICASSP*, 2025.
 
-Yong Ren, Chenxing Li, Manjie Xu, Wei Liang, Yu Gu, Rilin Chen, and Dong Yu. : Video-to-audio generation with semantic and temporal alignment. In *ICASSP*, 2025.
+[241] Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff, Jay Zhangjie Wu, Runjian Chen, et al. : Scalable synthetic driving data generation with world foundation models. , 2025.
 
-Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff, Jay Zhangjie Wu, Runjian Chen, et al. : Scalable synthetic driving data generation with world foundation models. , 2025.
+[242] Xuanchi Ren, Tianchang Shen, Jiahui Huang, Huan Ling, Yifan Lu, Merlin Nimier-David, Thomas Müller, Alexander Keller, Sanja Fidler, and Jun Gao. : 3D-informed world-consistent video generation with precise camera control. In *CVPR*, 2025.
 
-Xuanchi Ren, Tianchang Shen, Jiahui Huang, Huan Ling, Yifan Lu, Merlin Nimier-David, Thomas Müller, Alexander Keller, Sanja Fidler, and Jun Gao. : 3D-informed world-consistent video generation with precise camera control. In *CVPR*, 2025.
+[243] Siyuan Zhou, Yilun Du, Jiaben Chen, Yandong Li, Dit-Yan Yeung, and Chuang Gan. : Learning compositional world models for robot imagination. , 2024.
 
-Siyuan Zhou, Yilun Du, Jiaben Chen, Yandong Li, Dit-Yan Yeung, and Chuang Gan. : Learning compositional world models for robot imagination. , 2024.
+[244] Xinghang Li, Minghuan Liu, Hanjun Zhang, Cunjun Yu, Jie Xu, Hang Wu, Chilam Cheang, Yong Jing, Tao Kong, Hang Li, et al. : Vision-language foundation models for robot learning. In *ICLR*, 2024.
 
-Xinghang Li, Minghuan Liu, Hanjun Zhang, Cunjun Yu, Jie Xu, Hang Wu, Chilam Cheang, Yong Jing, Tao Kong, Hang Li, et al. : Vision-language foundation models for robot learning. In *ICLR*, 2024.
+[245] Ludan Ruan, Yiyang Ma, Huan Yang, Huiguo He, Bei Liu, Jianlong Fu, Nicholas Jing Yuan, Qin Jin, and Baining Guo. : Learning multi-modal diffusion models for joint audio and video generation. In *CVPR*, 2023.
 
-Ludan Ruan, Yiyang Ma, Huan Yang, Huiguo He, Bei Liu, Jianlong Fu, Nicholas Jing Yuan, Qin Jin, and Baining Guo. : Learning multi-modal diffusion models for joint audio and video generation. In *CVPR*, 2023.
+[246] Runway. . <https://runwayml.com/research/introducing-runway-gen-4>, 2025.
 
-Runway. . <https://runwayml.com/research/introducing-runway-gen-4>, 2025.
+[247] Jun Cen, Siteng Huang, Yuqian Yuan, Kehan Li, Hangjie Yuan, Chaohui Yu, Yuming Jiang, Jiayan Guo, Xin Li, Hao Luo, et al. : A unified vision-language-action and world model. , 2025.
 
-Jun Cen, Siteng Huang, Yuqian Yuan, Kehan Li, Hangjie Yuan, Chaohui Yu, Yuming Jiang, Jiayan Guo, Xin Li, Hao Luo, et al. : A unified vision-language-action and world model. , 2025.
+[248] Tianqi Chen, Bing Xu, Chiyuan Zhang, and Carlos Carlana. Training deep nets with sublinear memory cost. , 2016.
 
-Tianqi Chen, Bing Xu, Chiyuan Zhang, and Carlos Carlana. Training deep nets with sublinear memory cost. , 2016.
+[249] Dominik Schmidt and Minqi Jiang. Learning to act without actions. , 2023.
 
-Dominik Schmidt and Minqi Jiang. Learning to act without actions. , 2023.
+[250] Yuying Ge, Sijie Zhao, Ziyun Zeng, Yixiao Ge, Chen Li, Xintao Wang, and Ying Shan. : Multimodal models with unified multi-granularity comprehension and generation. , 2024.
 
-Yuying Ge, Sijie Zhao, Ziyun Zeng, Yixiao Ge, Chen Li, Xintao Wang, and Ying Shan. : Multimodal models with unified multi-granularity comprehension and generation. , 2024.
+[251] Pierre Sermanet, Tianli Ding, Jeffrey Zhao, Fei Xia, Debidatta Dwibedi, Keerthana Gopalakrishnan, Christine Chan, Gabriel Dulac-Arnold, Sharath Maddineni, Nikhil J Joshi, et al. : Multimodal long-horizon reasoning for robotics. In *ICRA*, 2024.
 
-Pierre Sermanet, Tianli Ding, Jeffrey Zhao, Fei Xia, Debidatta Dwibedi, Keerthana Gopalakrishnan, Christine Chan, Gabriel Dulac-Arnold, Sharath Maddineni, Nikhil J Joshi, et al. : Multimodal long-horizon reasoning for robotics. In *ICRA*, 2024.
+[252] Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, et al. 2.0: Explorable generative 3D worlds. , 2026.
 
-Tianchang Shen, Sherwin Bahmani, Kai He, Sangeetha Grama Srinivasan, Tianshi Cao, Jiawei Ren, Ruilong Li, Zian Wang, Nicholas Sharp, Zan Gojcic, et al. 2.0: Explorable generative 3D worlds. , 2026.
+[253] William Shen, Nishanth Kumar, Sahit Chintalapudi, Jie Wang, Christopher Watson, Edward S. Hu, Jing Cao, Dinesh Jayaraman, Leslie Pack Kaelbling, and Tomás Lozano-Pérez. : A modular open-vocabulary planning system for robotic manipulation. , 2026.
 
-William Shen, Nishanth Kumar, Sahit Chintalapudi, Jie Wang, Christopher Watson, Edward S. Hu, Jing Cao, Dinesh Jayaraman, Leslie Pack Kaelbling, and Tomás Lozano-Pérez. : A modular open-vocabulary planning system for robotic manipulation. , 2026.
+[254] Lucy Xiaoyang Shi, Brian Ichter, Michael Equi, Liyiming Ke, Karl Pertsch, Quan Vuong, James Tanner, Anna Walling, Haohuan Wang, Niccolo Fusai, et al. : Open-ended instruction following with hierarchical vision-language-action models. In *ICML*, 2025.
 
-Lucy Xiaoyang Shi, Brian Ichter, Michael Equi, Liyiming Ke, Karl Pertsch, Quan Vuong, James Tanner, Anna Walling, Haohuan Wang, Niccolo Fusai, et al. : Open-ended instruction following with hierarchical vision-language-action models. In *ICML*, 2025.
+[255] Weijia Shi, Xiaochuang Han, Chunting Zhou, Weixin Liang, Xi Victoria Lin, Luke Zettlemoyer, and Lili Yu. : Adapting pretrained language models for multimodal generation. , 2025.
 
-Weijia Shi, Xiaochuang Han, Chunting Zhou, Weixin Liang, Xi Victoria Lin, Luke Zettlemoyer, and Lili Yu. : Adapting pretrained language models for multimodal generation. , 2025.
+[256] Bowen Shi, Andros Tjandra, John Hoffman, Helin Wang, Yi-Chiao Wu, Luya Gao, Julius Richter, Matt Le, Apoorv Vyas, Sanyuan Chen, et al. audio: Segment anything in audio. , 2025.
 
-Bowen Shi, Andros Tjandra, John Hoffman, Helin Wang, Yi-Chiao Wu, Luya Gao, Julius Richter, Matt Le, Apoorv Vyas, Sanyuan Chen, et al. audio: Segment anything in audio. , 2025.
+[257] Xian Shi, Xiong Wang, Zhifang Guo, Yongqi Wang, Pei Zhang, Xinyu Zhang, Zishan Guo, Hongkun Hao, Yu Xi, Baosong Yang, et al. technical report. , 2026.
 
-Xian Shi, Xiong Wang, Zhifang Guo, Yongqi Wang, Pei Zhang, Xinyu Zhang, Zishan Guo, Hongkun Hao, Yu Xi, Baosong Yang, et al. technical report. , 2026.
+[258] Quanxin Shou, Fangqi Zhu, Shawn Chen, Puxin Yan, Zhengyang Yan, Yikun Miao, Xiaoyi Pang, Zicong Hong, Ruikai Shi, Hao Huang, et al. : A unified vision-language-action model for embodied multimodal chain-of-thought reasoning. , 2026.
 
-Quanxin Shou, Fangqi Zhu, Shawn Chen, Puxin Yan, Zhengyang Yan, Yikun Miao, Xiaoyi Pang, Zicong Hong, Ruikai Shi, Hao Huang, et al. : A unified vision-language-action model for embodied multimodal chain-of-thought reasoning. , 2026.
+[259] Tomas Simon, Hanbyul Joo, Iain Matthews, and Yaser Sheikh. Hand keypoint detection in single images using multiview bootstrapping. In *CVPR*, 2017.
 
-Tomas Simon, Hanbyul Joo, Iain Matthews, and Yaser Sheikh. Hand keypoint detection in single images using multiview bootstrapping. In *CVPR*, 2017.
+[260] Uriel Singer, Adam Polyak, Thomas Hayes, Xi Yin, Jie An, Songyang Zhang, Qiyuan Hu, Harry Yang, Oron Ashual, Oran Gafni, et al. Make-a-video: Text-to-video generation without text-video data. In *ICLR*, 2023.
 
-Uriel Singer, Adam Polyak, Thomas Hayes, Xi Yin, Jie An, Songyang Zhang, Qiyuan Hu, Harry Yang, Oron Ashual, Oran Gafni, et al. Make-a-video: Text-to-video generation without text-video data. In *ICLR*, 2023.
+[261] Ved Sirdeshmukh, Kaustubh Deshpande, Johannes Mols, Lifeng Jin, Ed-Yeremai Cardona, Dean Lee, Jeremy Kritz, Willow Primack, Summer Yue, and Chen Xing. : A realistic multi-turn conversation evaluation benchmark challenging to frontier LLMs. In *Findings of ACL*, 2025.
 
-Ved Sirdeshmukh, Kaustubh Deshpande, Johannes Mols, Lifeng Jin, Ed-Yeremai Cardona, Dean Lee, Jeremy Kritz, Willow Primack, Summer Yue, and Chen Xing. : A realistic multi-turn conversation evaluation benchmark challenging to frontier LLMs. In *Findings of ACL*, 2025.
+[262] Chan Hee Song, Valts Blukis, Jonathan Tremblay, Stephen Tyree, Yu Su, and Stan Birchfield. : Teaching spatial understanding to 2D and 3D vision-language models for robotics. In *CVPR*, 2025.
 
-Chan Hee Song, Valts Blukis, Jonathan Tremblay, Stephen Tyree, Yu Su, and Stan Birchfield. : Teaching spatial understanding to 2D and 3D vision-language models for robotics. In *CVPR*, 2025.
+[263] OpenAI. , 2024.
 
-OpenAI. , 2024.
+[264] OpenAI. . <https://openai.com/sora/>, 2025.
 
-OpenAI. . <https://openai.com/sora/>, 2025.
+[265] Tomáš Souček and Jakub Lokoč. : An effective deep network architecture for fast shot transition detection. In *ACM MM*, 2024.
 
-Tomáš Souček and Jakub Lokoč. : An effective deep network architecture for fast shot transition detection. In *ACM MM*, 2024.
+[266] Stability AI. . <https://stability.ai/news/introducing-stable-audio-open>, 2024.
 
-Stability AI. . <https://stability.ai/news/introducing-stable-audio-open>, 2024.
+[267] Andreas Steiner, Andre Susano Pinto, Michael Tschannen, Daniel Keysers, Xiao Wang, et al. : A family of versatile VLMs for transfer. , 2024.
 
-Andreas Steiner, Andre Susano Pinto, Michael Tschannen, Daniel Keysers, Xiao Wang, et al. : A family of versatile VLMs for transfer. , 2024.
+[268] Suno. . <https://suno.com/blog/v4>, 2024.
 
-Suno. . <https://suno.com/blog/v4>, 2024.
+[269] Zineng Tang, Ziyi Yang, Chenguang Zhu, Michael Zeng, and Mohit Bansal. Any-to-any generation via composable diffusion. In *NeurIPS*, 2023.
 
-Zineng Tang, Ziyi Yang, Chenguang Zhu, Michael Zeng, and Mohit Bansal. Any-to-any generation via composable diffusion. In *NeurIPS*, 2023.
+[270] Zheng Tang, Shuo Wang, David C. Anastasiu, Ming-Ching Chang, Anuj Sharma, Quan Kong, Norimasa Kobori, Munkhjargal Gochoo, Ganzorig Batnasan, Munkh-Erdene Otgonbold, et al. The 9th AI city challenge. In *ICCVW*, 2025.
 
-Zheng Tang, Shuo Wang, David C. Anastasiu, Ming-Ching Chang, Anuj Sharma, Quan Kong, Norimasa Kobori, Munkhjargal Gochoo, Ganzorig Batnasan, Munkh-Erdene Otgonbold, et al. The 9th AI city challenge. In *ICCVW*, 2025.
+[271] Tencent Robotics X, HY Vision Team, Xumin Yu, Zuyan Liu, Ziyi Wang, He Zhang, Yongming Rao, Fangfu Liu, Yani Zhang, Ruowen Zhao, et al. : Embodied foundation models for real-world agents. , 2026.
 
-Tencent Robotics X, HY Vision Team, Xumin Yu, Zuyan Liu, Ziyi Wang, He Zhang, Yongming Rao, Fangfu Liu, Yani Zhang, Ruowen Zhao, et al. : Embodied foundation models for real-world agents. , 2026.
+[272] Andros Tjandra, Yi-Chiao Wu, Baishan Guo, John Hoffman, Brian Ellis, Apoorv Vyas, Bowen Shi, Sanyuan Chen, Matt Le, Nick Zacharov, et al. : Unified automatic quality assessment for speech, music, and sound. In *ASRU*, 2025.
 
-Andros Tjandra, Yi-Chiao Wu, Baishan Guo, John Hoffman, Brian Ellis, Apoorv Vyas, Bowen Shi, Sanyuan Chen, Matt Le, Nick Zacharov, et al. : Unified automatic quality assessment for speech, music, and sound. In *ASRU*, 2025.
+[273] Shengbang Tong, Ellis Brown, Penghao Wu, Sanghyun Woo, Manoj Middepogu, Sai Charitha Akula, Jihan Yang, Shusheng Yang, Adithya Iyer, Xichen Pan, et al. : A fully open, vision-centric exploration of multimodal LLMs. In *NeurIPS*, 2024.
 
-Shengbang Tong, Ellis Brown, Penghao Wu, Sanghyun Woo, Manoj Middepogu, Sai Charitha Akula, Jihan Yang, Shusheng Yang, Adithya Iyer, Xichen Pan, et al. : A fully open, vision-centric exploration of multimodal LLMs. In *NeurIPS*, 2024.
+[274] Faraz Torabi, Garrett Warnell, and Peter Stone. Behavioral cloning from observation. In *IJCAI*, 2018.
 
-Faraz Torabi, Garrett Warnell, and Peter Stone. Behavioral cloning from observation. In *IJCAI*, 2018.
+[275] Wanchao Liang, Tianyu Liu, Less Wright, Will Constable, Andrew Gu, Chien-Chin Huang, Iris Zhang, Wei Feng, Howard Huang, Junjie Wang, et al. : One-stop PyTorch native solution for production ready LLM pre-training. , 2024.
 
-Wanchao Liang, Tianyu Liu, Less Wright, Will Constable, Andrew Gu, Chien-Chin Huang, Iris Zhang, Wei Feng, Howard Huang, Junjie Wang, et al. : One-stop PyTorch native solution for production ready LLM pre-training. , 2024.
+[276] NVIDIA Corporation. . <https://docs.nvidia.com/tensorrt-llm/index.html>, 2026. Accessed 2026-05-25.
 
-NVIDIA Corporation. . <https://docs.nvidia.com/tensorrt-llm/index.html>, 2026. Accessed 2026-05-25.
+[277] Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad Ferjad Naeem, Ibrahim Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil Mustafa, et al. : Multilingual vision-language encoders with improved semantic understanding, localization, and dense features. , 2025.
 
-Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad Ferjad Naeem, Ibrahim Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil Mustafa, et al. : Multilingual vision-language encoders with improved semantic understanding, localization, and dense features. , 2025.
+[278] Udio. : AI music generation. <https://www.udio.com/>, 2024.
 
-Udio. : AI music generation. <https://www.udio.com/>, 2024.
+[279] Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, and Pieter Abbeel. : Learning interactive real-world simulators. , 2023.
 
-Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, and Pieter Abbeel. : Learning interactive real-world simulators. , 2023.
+[280] Yuqi Wang, Xinghang Li, Wenxuan Wang, Junbo Zhang, Yingyan Li, Yuntao Chen, Xinlong Wang, and Zhaoxiang Zhang. Unified vision-language-action model. , 2025.
 
-Yuqi Wang, Xinghang Li, Wenxuan Wang, Junbo Zhang, Yingyan Li, Yuntao Chen, Xinlong Wang, and Zhaoxiang Zhang. Unified vision-language-action model. , 2025.
+[281] Microsoft Research. : Lifelike audio-driven talking faces generated in real time. <https://www.microsoft.com/en-us/research/publication/vasa-1-lifelike-audio-driven-talking-faces-generated-in-real-time/>, 2024.
 
-Microsoft Research. : Lifelike audio-driven talking faces generated in real time. <https://www.microsoft.com/en-us/research/publication/vasa-1-lifelike-audio-driven-talking-faces-generated-in-real-time/>, 2024.
+[282] Google DeepMind. Veo 3, 5 2025.
 
-Google DeepMind. Veo 3, 5 2025.
+[283] Google DeepMind. . <https://deepmind.google/technologies/veo/>, 2025.
 
-Google DeepMind. . <https://deepmind.google/technologies/veo/>, 2025.
+[284] Dan Kondratyuk, Lijun Yu, Xiuye Gu, Jose Lezama, Jonathan Huang, Roman Hornung, Hartwig Adam, Hassan Akbari, Yossi Alon, et al. : A large language model for zero-shot video generation. In *ICML*, 2024.
 
-Dan Kondratyuk, Lijun Yu, Xiuye Gu, Jose Lezama, Jonathan Huang, Roman Hornung, Hartwig Adam, Hassan Akbari, Yossi Alon, et al. : A large language model for zero-shot video generation. In *ICML*, 2024.
+[285] Ruben Villegas, Mohammad Babaeizadeh, Pieter-Jan Kindermans, Hernan Moraldo, Han Zhang, Mohammad Taghi Saffar, Santiago Castro, Julius Kunze, and Dumitru Erhan. Phenaki: Variable length video generation from open domain textual description. In *ICLR*, 2023.
 
-Ruben Villegas, Mohammad Babaeizadeh, Pieter-Jan Kindermans, Hernan Moraldo, Han Zhang, Mohammad Taghi Saffar, Santiago Castro, Julius Kunze, and Dumitru Erhan. Phenaki: Variable length video generation from open domain textual description. In *ICLR*, 2023.
+[286] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Stoica. Efficient memory management for large language model serving with PagedAttention. In *SOSP*, 2023.
 
-Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Stoica. Efficient memory management for large language model serving with PagedAttention. In *SOSP*, 2023.
+[287] Peiqi Yin, Jiangyun Zhu, Han Gao, Chenguang Zheng, Yongxiang Huang, Taichang Zhou, Ruirui Yang, Weizhi Liu, Weiqing Chen, Canlin Guo, et al. : Fully disaggregated serving for any-to-any multimodal models, 2026.
 
-Peiqi Yin, Jiangyun Zhu, Han Gao, Chenguang Zheng, Yongxiang Huang, Taichang Zhou, Ruirui Yang, Weizhi Liu, Weiqing Chen, Canlin Guo, et al. : Fully disaggregated serving for any-to-any multimodal models, 2026.
+[288] Matthew Le, Apoorv Vyas, Bowen Shi, Brian Karrer, Leda Sari, Rashel Moritz, Mary Williamson, Vimal Manohar, Yossi Adi, Jay Mahadeokar, et al. : Text-guided multilingual universal speech generation at scale. In *NeurIPS*, 2023.
 
-Matthew Le, Apoorv Vyas, Bowen Shi, Brian Karrer, Leda Sari, Rashel Moritz, Mary Williamson, Vimal Manohar, Yossi Adi, Jay Mahadeokar, et al. : Text-guided multilingual universal speech generation at scale. In *NeurIPS*, 2023.
+[289] Wenlong Huang, Chen Wang, Ruohan Zhang, Yunzhu Li, Jiajun Wu, and Li Fei-Fei. : Composable 3D value maps for robotic manipulation with language models. , 2023.
 
-Wenlong Huang, Chen Wang, Ruohan Zhang, Yunzhu Li, Jiajun Wu, and Li Fei-Fei. : Composable 3D value maps for robotic manipulation with language models. , 2023.
+[290] Quan Vuong, Sergey Levine, Homer Rich Walke, Karl Pertsch, Anikait Singh, Ria Doshi, Charles Xu, Jianlan Luo, Liam Tan, Dhruv Shah, et al. : Robotic learning datasets and RT-X models. In *CoRL2023 Workshop*, 2023.
 
-Quan Vuong, Sergey Levine, Homer Rich Walke, Karl Pertsch, Anikait Singh, Ria Doshi, Charles Xu, Jianlan Luo, Liam Tan, Dhruv Shah, et al. : Robotic learning datasets and RT-X models. In *CoRL2023 Workshop*, 2023.
+[291] Homer Rich Walke, Kevin Black, Tony Z Zhao, Quan Vuong, Chongyi Zheng, Philippe Hansen-Estruch, Andre Wang He, Vivek Myers, Moo Jin Kim, Max Du, et al. : A dataset for robot learning at scale. In *CoRL*, 2023.
 
-Homer Rich Walke, Kevin Black, Tony Z Zhao, Quan Vuong, Chongyi Zheng, Philippe Hansen-Estruch, Andre Wang He, Vivek Myers, Moo Jin Kim, Max Du, et al. : A dataset for robot learning at scale. In *CoRL*, 2023.
+[292] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. : Open and advanced large-scale video generative models. , 2025.
 
-Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. : Open and advanced large-scale video generative models. , 2025.
+[293] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models, 2025.
 
-Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models, 2025.
+[294] Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, and Jiwen Lu. : Towards real-world-driven world models for autonomous driving. In *ECCV*, 2024.
 
-Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, and Jiwen Lu. : Towards real-world-driven world models for autonomous driving. In *ECCV*, 2024.
+[295] Kai Wang, Shijian Deng, Jing Shi, Dimitrios Hatzinakos, and Yapeng Tian. : Efficient audio-visual diffusion transformer for joint audio and video generation. , 2024.
 
-Kai Wang, Shijian Deng, Jing Shi, Dimitrios Hatzinakos, and Yapeng Tian. : Efficient audio-visual diffusion transformer for joint audio and video generation. , 2024.
+[296] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. : A more robust and challenging multi-task language understanding benchmark. In *NeurIPS*, 2024.
 
-Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. : A more robust and challenging multi-task language understanding benchmark. In *NeurIPS*, 2024.
+[297] Zhouxia Wang, Ziyang Yuan, Xintao Wang, Yaowei Li, Tianshui Chen, Menghan Xia, Ping Luo, and Ying Shan. : A unified and flexible motion controller for video generation. In *ACM SIGGRAPH*, 2024.
 
-Zhouxia Wang, Ziyang Yuan, Xintao Wang, Yaowei Li, Tianshui Chen, Menghan Xia, Ping Luo, and Ying Shan. : A unified and flexible motion controller for video generation. In *ACM SIGGRAPH*, 2024.
+[298] Xinjie Wang, Liu Liu, Yu Cao, Ruiqi Wu, Wenkang Qin, Dehui Wang, Wei Sui, and Zhizhong Su. : Towards a generative 3D world engine for embodied intelligence. , 2025.
 
-Xinjie Wang, Liu Liu, Yu Cao, Ruiqi Wu, Wenkang Qin, Dehui Wang, Wei Sui, and Zhizhong Su. : Towards a generative 3D world engine for embodied intelligence. , 2025.
+[299] Xiang Wang, Zhifei Zhang, He Zhang, Zhe Lin, Yuqian Zhou, Qing Liu, Shiwei Zhang, Yijun Li, Shaoteng Liu, Haitian Zheng, et al. : H-shape bridging of heterogeneous experts for unified multimodal understanding and generation. , 2025.
 
-Xiang Wang, Zhifei Zhang, He Zhang, Zhe Lin, Yuqian Zhou, Qing Liu, Shiwei Zhang, Yijun Li, Shaoteng Liu, Haitian Zheng, et al. : H-shape bridging of heterogeneous experts for unified multimodal understanding and generation. , 2025.
+[300] Weiyun Wang, Zhangwei Gao, Lixin Gu, Hengjun Pu, Long Cui, Xingguang Wei, Zhaoyang Liu, Linglin Jing, Shenglong Ye, Jie Shao, et al. : Advancing open-source multimodal models in versatility, reasoning, and efficiency. , 2025.
 
-Weiyun Wang, Zhangwei Gao, Lixin Gu, Hengjun Pu, Long Cui, Xingguang Wei, Zhaoyang Liu, Linglin Jing, Shenglong Ye, Jie Shao, et al. : Advancing open-source multimodal models in versatility, reasoning, and efficiency. , 2025.
+[301] Shihao Wang, Shilong Liu, Yuanguo Kuang, Xinyu Wei, Yangzhou Liu, Zhiqi Li, Yunze Man, Guo Chen, Andrew Tao, Guilin Liu, et al. : Fast and high-quality vision-language grounding with parallel box decoding. , 2026.
 
-Shihao Wang, Shilong Liu, Yuanguo Kuang, Xinyu Wei, Yangzhou Liu, Zhiqi Li, Yunze Man, Guo Chen, Andrew Tao, Guilin Liu, et al. : Fast and high-quality vision-language grounding with parallel box decoding. , 2026.
+[302] Yibin Wang, Zhimin Li, Yuhang Zang, Jiazi Bu, Yujie Zhou, Yi Xin, Junjun He, Chunyu Wang, Qinglin Lu, Cheng Jin, et al. : A unified semantic evaluation benchmark for text-to-image generation. , 2025.
 
-Yibin Wang, Zhimin Li, Yuhang Zang, Jiazi Bu, Yujie Zhou, Yi Xin, Junjun He, Chunyu Wang, Qinglin Lu, Cheng Jin, et al. : A unified semantic evaluation benchmark for text-to-image generation. , 2025.
+[303] Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. : Visual geometry grounded transformer. In *CVPR*, 2025.
 
-Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. : Visual geometry grounded transformer. In *CVPR*, 2025.
+[304] Manuel Watter, Jost Springenberg, Joschka Boedecker, and Martin Riedmiller. Embed to control: A locally linear latent dynamics model for control from raw images. , 2015.
 
-Manuel Watter, Jost Springenberg, Joschka Boedecker, and Martin Riedmiller. Embed to control: A locally linear latent dynamics model for control from raw images. , 2015.
+[305] Yifu Zhang, Hao Yang, Yuqi Zhang, Yifei Hu, Fengda Zhu, Chuang Lin, Xiaofeng Mei, Yi Jiang, Bingyue Peng, and Zehuan Yuan. Waver: Wave your way to lifelike video generation. , 2025.
 
-Yifu Zhang, Hao Yang, Yuqi Zhang, Yifei Hu, Fengda Zhu, Chuang Lin, Xiaofeng Mei, Yi Jiang, Bingyue Peng, and Zehuan Yuan. Waver: Wave your way to lifelike video generation. , 2025.
+[306] Waymo. The Waymo world model: A new frontier for autonomous driving simulation. <https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/>, 2026.
 
-Waymo. The Waymo world model: A new frontier for autonomous driving simulation. <https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/>, 2026.
+[307] Thaddäus Wiedemer, Yuxuan Li, Paul Vicol, Shixiang Shane Gu, Nick Matarese, Kevin Swersky, Been Kim, Priyank Jaini, and Robert Geirhos. Video models are zero-shot learners and reasoners. , 2025.
 
-Thaddäus Wiedemer, Yuxuan Li, Paul Vicol, Shixiang Shane Gu, Nick Matarese, Kevin Swersky, Been Kim, Priyank Jaini, and Robert Geirhos. Video models are zero-shot learners and reasoners. , 2025.
+[308] Siyin Wang, Junhao Shi, Zhaoyang Fu, Xinzhe He, Feihong Liu, Chenchen Yang, Yikang Zhou, Zhaoye Fei, Jingjing Gong, Jinlan Fu, et al. World action models: The next frontier in embodied AI. , 2026.
 
-Siyin Wang, Junhao Shi, Zhaoyang Fu, Xinzhe He, Feihong Liu, Chenchen Yang, Yikang Zhou, Zhaoye Fei, Jingjing Gong, Jinlan Fu, et al. World action models: The next frontier in embodied AI. , 2026.
+[309] World Labs. : A multimodal world model. <https://www.worldlabs.ai/blog/marble-world-model>, 2025. World Labs blog post, accessed 2026-05-04.
 
-World Labs. : A multimodal world model. <https://www.worldlabs.ai/blog/marble-world-model>, 2025. World Labs blog post, accessed 2026-05-04.
+[310] Shengqiong Wu, Hao Fei, Leigang Qu, Wei Ji, and Tat-Seng Chua. : Any-to-any multimodal LLM. , 2023.
 
-Shengqiong Wu, Hao Fei, Leigang Qu, Wei Ji, and Tat-Seng Chua. : Any-to-any multimodal LLM. , 2023.
+[311] Ziniu Wu, Tianyu Wang, Zhaxizhuoma, Chuyue Guan, Zhongjie Jia, Shuai Liang, Haoming Song, Delin Qu, Dong Wang, Zhigang Wang, et al. : A scalable and hardware-independent universal manipulation interface. , 2024.
 
-Ziniu Wu, Tianyu Wang, Zhaxizhuoma, Chuyue Guan, Zhongjie Jia, Shuai Liang, Haoming Song, Delin Qu, Dong Wang, Zhigang Wang, et al. : A scalable and hardware-independent universal manipulation interface. , 2024.
+[312] Kun Wu, Chengkai Hou, Jiaming Liu, Zhengping Che, Xiaozhu Ju, Zhuqin Yang, Meng Li, Yinuo Zhao, Zhiyuan Xu, Guang Yang, et al. : Benchmark on multi-embodiment intelligence normative data for robot manipulation. In *RSS*, 2025.
 
-Kun Wu, Chengkai Hou, Jiaming Liu, Zhengping Che, Xiaozhu Ju, Zhuqin Yang, Meng Li, Yinuo Zhao, Zhiyuan Xu, Guang Yang, et al. : Benchmark on multi-embodiment intelligence normative data for robot manipulation. In *RSS*, 2025.
+[313] Mingrui Wu, Lu Wang, Pu Zhao, Fangkai Yang, Jianjin Zhang, Jianfeng Liu, Yuefeng Zhan, Weihao Han, Hao Sun, Jiayi Ji, et al. : Reasoning-augmented reprompting for text-to-image generation via reinforcement learning. , 2025.
 
-Mingrui Wu, Lu Wang, Pu Zhao, Fangkai Yang, Jianjin Zhang, Jianfeng Liu, Yuefeng Zhan, Weihao Han, Hao Sun, Jiayi Ji, et al. : Reasoning-augmented reprompting for text-to-image generation via reinforcement learning. , 2025.
+[314] xAI. Grok-1.5 vision preview. <https://x.ai/news/grok-1.5v>, 2024. RealWorldQA benchmark.
 
-xAI. Grok-1.5 vision preview. <https://x.ai/news/grok-1.5v>, 2024. RealWorldQA benchmark.
+[315] Hongchi Xia, Xuan Li, Zhaoshuo Li, Qianli Ma, Jiashu Xu, Ming-Yu Liu, Yin Cui, Tsung-Yi Lin, Wei-Chiu Ma, Shenlong Wang, et al. : Scalable agentic 3D scene generation for embodied AI. In *CVPR*, 2026.
 
-Hongchi Xia, Xuan Li, Zhaoshuo Li, Qianli Ma, Jiashu Xu, Ming-Yu Liu, Yin Cui, Tsung-Yi Lin, Wei-Chiu Ma, Shenlong Wang, et al. : Scalable agentic 3D scene generation for embodied AI. In *CVPR*, 2026.
+[316] Yijia Xiao, Edward Sun, Tianyu Liu, and Wei Wang. : Multimodal LLM logical reasoning benchmark in visual contexts. , 2024.
 
-Yijia Xiao, Edward Sun, Tianyu Liu, and Wei Wang. : Multimodal LLM logical reasoning benchmark in visual contexts. , 2024.
+[317] Bin Xiao, Haiping Wu, Weijian Xu, Xiyang Dai, Houdong Hu, Yumao Lu, Michael Zeng, Ce Liu, and Lu Yuan. : Advancing a unified representation for a variety of vision tasks. In *CVPR*, 2024.
 
-Bin Xiao, Haiping Wu, Weijian Xu, Xiyang Dai, Houdong Hu, Yumao Lu, Michael Zeng, Ce Liu, and Lu Yuan. : Advancing a unified representation for a variety of vision tasks. In *CVPR*, 2024.
+[318] Jinheng Xie, Weijia Mao, Zechen Bai, David Junhao Zhang, Weihao Wang, Kevin Qinghong Lin, Yuchao Gu, Zhijie Chen, Zhenheng Yang, and Mike Zheng Shou. Show-o: One single transformer to unify multimodal understanding and generation. In *ICLR*, 2025.
 
-Jinheng Xie, Weijia Mao, Zechen Bai, David Junhao Zhang, Weihao Wang, Kevin Qinghong Lin, Yuchao Gu, Zhijie Chen, Zhenheng Yang, and Mike Zheng Shou. Show-o: One single transformer to unify multimodal understanding and generation. In *ICLR*, 2025.
+[319] Yazhou Xing, Yingqing He, Zeyue Tian, Xintao Wang, and Qifeng Chen. Seeing and hearing: Open-domain visual-audio generation with diffusion latent aligners. In *CVPR*, 2024.
 
-Yazhou Xing, Yingqing He, Zeyue Tian, Xintao Wang, and Qifeng Chen. Seeing and hearing: Open-domain visual-audio generation with diffusion latent aligners. In *CVPR*, 2024.
+[320] Dejia Xu, Weili Nie, Chao Liu, Sifei Liu, Jan Kautz, Zhangyang Wang, and Arash Vahdat. : Camera-controllable 3D-consistent image-to-video generation. , 2024.
 
-Dejia Xu, Weili Nie, Chao Liu, Sifei Liu, Jan Kautz, Zhangyang Wang, and Arash Vahdat. : Camera-controllable 3D-consistent image-to-video generation. , 2024.
+[321] Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, et al. technical report. , 2025.
 
-Jin Xu, Zhifang Guo, Hangrui Hu, Yunfei Chu, Xiong Wang, Jinzheng He, Yuxuan Wang, Xian Shi, Ting He, Xinfa Zhu, et al. technical report. , 2025.
+[322] Kaituo Xu, Yan Jia, Kai Huang, Junjie Chen, Wenpeng Li, Kun Liu, Feng-Long Xie, Xu Tang, and Yao Hu. : A state-of-the-art industrial-grade all-in-one automatic speech recognition system. , 2026.
 
-Kaituo Xu, Yan Jia, Kai Huang, Junjie Chen, Wenpeng Li, Kun Liu, Feng-Long Xie, Xu Tang, and Yao Hu. : A state-of-the-art industrial-grade all-in-one automatic speech recognition system. , 2026.
+[323] Qiyao Xue, Xiangyu Yin, Boyuan Yang, and Wei Gao. : LLM-guided iterative self-refinement for physics-grounded text-to-video generation. In *CVPR*, 2025.
 
-Qiyao Xue, Xiangyu Yin, Boyuan Yang, and Wei Gao. : LLM-guided iterative self-refinement for physics-grounded text-to-video generation. In *CVPR*, 2025.
+[324] Chao Yang, Xuecheng Ma, Wenhao Huang, Fuchun Sun, Huaping Liu, Jianxin Huang, and Chuang Gan. Imitation learning from observations by minimizing inverse dynamics disagreement. In *NeurIPS*, 2019.
 
-Chao Yang, Xuecheng Ma, Wenhao Huang, Fuchun Sun, Huaping Liu, Jianxin Huang, and Chuang Gan. Imitation learning from observations by minimizing inverse dynamics disagreement. In *NeurIPS*, 2019.
+[325] Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu Huang, Jiazheng Xu, Yuanming Yang, Wenyi Hong, Xiaohan Zhang, Guanyu Feng, et al. : Text-to-video diffusion models with an expert transformer. In *ICLR*, 2025.
 
-Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu Huang, Jiazheng Xu, Yuanming Yang, Wenyi Hong, Xiaohan Zhang, Guanyu Feng, et al. : Text-to-video diffusion models with an expert transformer. In *ICLR*, 2025.
+[326] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al. Generalized predictive model for autonomous driving. In *CVPR*, 2024.
 
-Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al. Generalized predictive model for autonomous driving. In *CVPR*, 2024.
+[327] Jihan Yang, Shusheng Yang, Anjali W. Gupta, Rilyn Han, Li Fei-Fei, and Saining Xie. Thinking in space: How multimodal large language models see, remember, and recall spaces. In *CVPR*, 2025.
 
-Jihan Yang, Shusheng Yang, Anjali W. Gupta, Rilyn Han, Li Fei-Fei, and Saining Xie. Thinking in space: How multimodal large language models see, remember, and recall spaces. In *CVPR*, 2025.
+[328] Ruihan Yang, Qinxi Yu, Yecheng Wu, Rui Yan, Borui Li, An-Chieh Cheng, Xueyan Zou, Yunhao Fang, Hongxu Yin, Sifei Liu, et al. : Learning vision-language-action models from egocentric human videos. , 2025.
 
-Ruihan Yang, Qinxi Yu, Yecheng Wu, Rui Yan, Borui Li, An-Chieh Cheng, Xueyan Zou, Yunhao Fang, Hongxu Yin, Sifei Liu, et al. : Learning vision-language-action models from egocentric human videos. , 2025.
+[329] Rui Yang, Hanyang Chen, Junyu Zhang, Mark Zhao, Cheng Qian, Kangrui Wang, Qineng Wang, Teja Venkat Koripella, Marziyeh Movahedi, Manling Li, et al. : Comprehensive benchmarking multi-modal large language models for vision-driven embodied agents. , 2025.
 
-Rui Yang, Hanyang Chen, Junyu Zhang, Mark Zhao, Cheng Qian, Kangrui Wang, Qineng Wang, Teja Venkat Koripella, Marziyeh Movahedi, Manling Li, et al. : Comprehensive benchmarking multi-modal large language models for vision-driven embodied agents. , 2025.
+[330] J Yang, R Tan, Q Wu, R Zheng, B Peng, and Y Liang. : A foundation model for multimodal AI agents. In *CVPR*, 2025.
 
-J Yang, R Tan, Q Wu, R Zheng, B Peng, and Y Liang. : A foundation model for multimodal AI agents. In *CVPR*, 2025.
+[331] Zhuolin Yang, Zihan Liu, Yang Chen, Wenliang Dai, Boxin Wang, Sheng-Chieh Lin, Chankyu Lee, et al. : Post-training LLMs with cascade RL and multi-domain on-policy distillation. , 2026.
 
-Zhuolin Yang, Zihan Liu, Yang Chen, Wenliang Dai, Boxin Wang, Sheng-Chieh Lin, Chankyu Lee, et al. : Post-training LLMs with cascade RL and multi-domain on-policy distillation. , 2026.
+[332] Xuning Yang, Rishit Dagli, Alex Zook, Hugo Hadfield, Ankit Goyal, Stan Birchfield, Fabio Ramos, and Jonathan Tremblay. : A high-fidelity simulation benchmark for analysis of task generalist policies. In *RSS*, 2026.
 
-Xuning Yang, Rishit Dagli, Alex Zook, Hugo Hadfield, Ankit Goyal, Stan Birchfield, Fabio Ramos, and Jonathan Tremblay. : A high-fidelity simulation benchmark for analysis of task generalist policies. In *RSS*, 2026.
+[333] Seonghyeon Ye, Joel Jang, Byeongguk Jeon, Sejune Joo, Jianwei Yang, Baolin Peng, Ajay Mandlekar, Reuben Tan, Yu-Wei Chao, Bill Yuchen Lin, et al. Latent action pretraining from videos. In *ICLR*, 2025.
 
-Seonghyeon Ye, Joel Jang, Byeongguk Jeon, Sejune Joo, Jianwei Yang, Baolin Peng, Ajay Mandlekar, Reuben Tan, Yu-Wei Chao, Bill Yuchen Lin, et al. Latent action pretraining from videos. In *ICLR*, 2025.
+[334] Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. World action models are zero-shot policies. , 2026.
 
-Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. World action models are zero-shot policies. , 2026.
+[335] Haoxuan You, Haotian Zhang, Zhe Gan, Xianzhi Du, Bowen Zhang, Zirui Wang, Liangliang Cao, Shih-Fu Chang, and Yinfei Yang. Ferret: Refer and ground anything anywhere at any granularity. In *ICLR*, 2024.
 
-Haoxuan You, Haotian Zhang, Zhe Gan, Xianzhi Du, Bowen Zhang, Zirui Wang, Liangliang Cao, Shih-Fu Chang, and Yinfei Yang. Ferret: Refer and ground anything anywhere at any granularity. In *ICLR*, 2024.
+[336] Licheng Yu, Patrick Poirson, Shan Yang, Alexander C. Berg, and Tamara L. Berg. Modeling context in referring expressions. In *ECCV*, 2016.
 
-Licheng Yu, Patrick Poirson, Shan Yang, Alexander C. Berg, and Tamara L. Berg. Modeling context in referring expressions. In *ECCV*, 2016.
+[337] Wentao Yuan, Jiafei Duan, Valts Blukis, Wilbert Pumacay, Ranjay Krishna, Adithyavairavan Murali, Arsalan Mousavian, and Dieter Fox. : A vision-language model for spatial affordance prediction for robotics. , 2024.
 
-Wentao Yuan, Jiafei Duan, Valts Blukis, Wilbert Pumacay, Ranjay Krishna, Adithyavairavan Murali, Arsalan Mousavian, and Dieter Fox. : A vision-language model for spatial affordance prediction for robotics. , 2024.
+[338] Jianhao Yuan, Xiaofeng Zhang, Felix Friedrich, Nicolas Beltran-Velez, Melissa Hall, Reyhane Askari-Hemmat, Xiaochuang Han, Nicolas Ballas, Michal Drozdzal, and Adriana Romero-Soriano. Inference-time physics alignment of video generative models with latent world models. , 2026.
 
-Jianhao Yuan, Xiaofeng Zhang, Felix Friedrich, Nicolas Beltran-Velez, Melissa Hall, Reyhane Askari-Hemmat, Xiaochuang Han, Nicolas Ballas, Michal Drozdzal, and Adriana Romero-Soriano. Inference-time physics alignment of video generative models with latent world models. , 2026.
+[339] Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, et al. : A more robust multi-discipline multimodal understanding benchmark. In *ACL*, 2025.
 
-Xiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun, Botao Yu, Ge Zhang, Huan Sun, et al. : A more robust multi-discipline multimodal understanding benchmark. In *ACL*, 2025.
+[340] Matei Zaharia, Reynold S. Xin, Patrick Wendell, Tathagata Das, Michael Armbrust, Ankur Dave, Xiangrui Meng, Josh Rosen, Shivaram Venkataraman, Michael J. Franklin, et al. : A unified engine for big data processing. , 59(11), 2016.
 
-Matei Zaharia, Reynold S. Xin, Patrick Wendell, Tathagata Das, Michael Armbrust, Ankur Dave, Xiangrui Meng, Josh Rosen, Shivaram Venkataraman, Michael J. Franklin, et al. : A unified engine for big data processing. , 59(11), 2016.
+[341] Michał Zawalski, William Chen, Karl Pertsch, Oier Mees, Chelsea Finn, and Sergey Levine. Robotic control via embodied chain-of-thought reasoning. In *CoRL*, 2024.
 
-Michał Zawalski, William Chen, Karl Pertsch, Oier Mees, Chelsea Finn, and Sergey Levine. Robotic control via embodied chain-of-thought reasoning. In *CoRL*, 2024.
+[342] Andy Zhai, Brae Liu, Bruno Fang, Chalse Cai, Ellie Ma, Ethan Yin, Hao Wang, Hugo Zhou, James Wang, Lights Shi, Lucy Liang, Make Wang, Qian Wang, Roy Gan, Ryan Yu, Shalfun Li, Starrick Liu, Sylas Chen, Vincent Chen, and Zach Xu. Igniting VLMs toward the embodied space. , 2025.
 
-Andy Zhai, Brae Liu, Bruno Fang, Chalse Cai, Ellie Ma, Ethan Yin, Hao Wang, Hugo Zhou, James Wang, Lights Shi, Lucy Liang, Make Wang, Qian Wang, Roy Gan, Ryan Yu, Shalfun Li, Starrick Liu, Sylas Chen, Vincent Chen, and Zach Xu. Igniting VLMs toward the embodied space. , 2025.
+[343] Qihang Zhang, Zhenghao Peng, and Bolei Zhou. Learning to drive by watching YouTube videos: Action-conditioned contrastive policy pretraining. In *ECCV*, 2022.
 
-Qihang Zhang, Zhenghao Peng, and Bolei Zhou. Learning to drive by watching YouTube videos: Action-conditioned contrastive policy pretraining. In *ECCV*, 2022.
+[344] Haotian Zhang, Haoxuan You, Philipp Dufter, Bowen Zhang, Chen Chen, Hong-You Chen, Tsu-Jui Fu, William Yang Wang, Shih-Fu Chang, Zhe Gan, et al. Ferret-v2: An improved baseline for referring and grounding with large language models. , 2024.
 
-Haotian Zhang, Haoxuan You, Philipp Dufter, Bowen Zhang, Chen Chen, Hong-You Chen, Tsu-Jui Fu, William Yang Wang, Shih-Fu Chang, Zhe Gan, et al. Ferret-v2: An improved baseline for referring and grounding with large language models. , 2024.
+[345] Yiming Zhang, Yicheng Gu, Yanhong Zeng, Zhening Xing, Yuancheng Wang, Zhizheng Wu, and Kai Chen. : Bring silent videos to life with lifelike and synchronized sounds. , 2026.
 
-Yiming Zhang, Yicheng Gu, Yanhong Zeng, Zhening Xing, Yuancheng Wang, Zhizheng Wu, and Kai Chen. : Bring silent videos to life with lifelike and synchronized sounds. , 2026.
+[346] Haotian Zhang, Mingfei Gao, Zhe Gan, Philipp Dufter, Nina Wenzel, Forrest Huang, Dhruti Shah, Xianzhi Du, Bowen Zhang, Yanghao Li, et al. : Methods, analysis & insights from multimodal LLM fine-tuning. In *ICLR*, 2025.
 
-Haotian Zhang, Mingfei Gao, Zhe Gan, Philipp Dufter, Nina Wenzel, Forrest Huang, Dhruti Shah, Xianzhi Du, Bowen Zhang, Yanghao Li, et al. : Methods, analysis & insights from multimodal LLM fine-tuning. In *ICLR*, 2025.
+[347] Jiahui Zhang, Yurui Chen, Yanpeng Zhou, Yueming Xu, Ze Huang, Jilin Mei, Junhui Chen, Yujie Yuan, Xinyue Cai, Guowei Huang, et al. From flatland to space: Teaching vision-language models to perceive and reason in 3D. , 2025.
 
-Jiahui Zhang, Yurui Chen, Yanpeng Zhou, Yueming Xu, Ze Huang, Jilin Mei, Junhui Chen, Yujie Yuan, Xinyue Cai, Guowei Huang, et al. From flatland to space: Teaching vision-language models to perceive and reason in 3D. , 2025.
+[348] Hang Zhao, Chuang Gan, Andrew Rouditchenko, Carl Vondrick, Josh McDermott, and Antonio Torralba. The sound of pixels. In *ECCV*, 2018.
 
-Hang Zhao, Chuang Gan, Andrew Rouditchenko, Carl Vondrick, Josh McDermott, and Antonio Torralba. The sound of pixels. In *ECCV*, 2018.
+[349] Guosheng Zhao, Xiaofeng Wang, Zheng Zhu, Xinze Chen, Guan Huang, Xiaoyi Bao, and Xingang Wang. : LLM-enhanced world models for diverse driving video generation. In *AAAI*, 2025.
 
-Guosheng Zhao, Xiaofeng Wang, Zheng Zhu, Xinze Chen, Guan Huang, Xiaoyi Bao, and Xingang Wang. : LLM-enhanced world models for diverse driving video generation. In *AAAI*, 2025.
+[350] Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, et al. : Soft-prompted transformer as scalable cross-embodiment vision-language-action model. In *ICLR*, 2026.
 
-Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou, Yilun Chen, Jia Zeng, et al. : Soft-prompted transformer as scalable cross-embodiment vision-language-action model. In *ICLR*, 2026.
+[351] Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li. On the continuity of rotation representations in neural networks. In *CVPR*, 2019.
 
-Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li. On the continuity of rotation representations in neural networks. In *CVPR*, 2019.
+[352] Chunting Zhou, Lili Yu, Arun Babu, Kushal Tirumala, Michihiro Yasunaga, Leonid Shamis, Jacob Kahn, Xuezhe Ma, Luke Zettlemoyer, and Omer Levy. Transfusion: Predict the next token and diffuse images with one multi-modal model. In *ICLR*, 2025.
 
-Chunting Zhou, Lili Yu, Arun Babu, Kushal Tirumala, Michihiro Yasunaga, Leonid Shamis, Jacob Kahn, Xuezhe Ma, Luke Zettlemoyer, and Omer Levy. Transfusion: Predict the next token and diffuse images with one multi-modal model. In *ICLR*, 2025.
+[353] Z Zhou, Y Zhu, M Zhu, J Wen, N Liu, and Z Xu. : Unified multimodal understanding and robot control with vision-language-action model. In *EMNLP*, 2025.
 
-Z Zhou, Y Zhu, M Zhu, J Wen, N Liu, and Z Xu. : Unified multimodal understanding and robot control with vision-language-action model. In *EMNLP*, 2025.
+[354] Fengzhe Zhou, Jiannan Huang, Jialuo Li, Deva Ramanan, and Humphrey Shi. : A comprehensive benchmark for physical AI. , 2025.
 
-Fengzhe Zhou, Jiannan Huang, Jialuo Li, Deva Ramanan, and Humphrey Shi. : A comprehensive benchmark for physical AI. , 2025.
+[355] Enshen Zhou, Jingkun An, Cheng Chi, Yi Han, Shanyu Rong, Chi Zhang, Pengwei Wang, Zhongyuan Wang, Tiejun Huang, Lu Sheng, et al. : Towards spatial referring with reasoning in vision-language models for robotics. In *NeurIPS*, 2025.
 
-Enshen Zhou, Jingkun An, Cheng Chi, Yi Han, Shanyu Rong, Chi Zhang, Pengwei Wang, Zhongyuan Wang, Tiejun Huang, Lu Sheng, et al. : Towards spatial referring with reasoning in vision-language models for robotics. In *NeurIPS*, 2025.
+[356] Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mohamed Elhoseiny. : Enhancing vision-language understanding with advanced large language models. In *ICLR*, 2024.
 
-Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mohamed Elhoseiny. : Enhancing vision-language understanding with advanced large language models. In *ICLR*, 2024.
+[357] Fangqi Zhu, Hongtao Wu, Song Guo, Yuxiao Liu, Chilam Cheang, and Tao Kong. : Learning interactive real-robot action simulators. In *ICCV*, 2025.
 
-Fangqi Zhu, Hongtao Wu, Song Guo, Yuxiao Liu, Chilam Cheang, and Tao Kong. : Learning interactive real-robot action simulators. In *ICCV*, 2025.
-
-Christian Zimmermann and Thomas Brox. Learning to estimate 3D hand pose from single RGB images. In *ICCV*, 2017.
+[358] Christian Zimmermann and Thomas Brox. Learning to estimate 3D hand pose from single RGB images. In *ICCV*, 2017.
 
 [^1]: Contributors and acknowledgments are listed in Appendix G.
 

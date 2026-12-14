@@ -64,21 +64,6 @@
     },
     {
       "vendor": "openai",
-      "model": "GPT-5.6 August safety update",
-      "source_url": "https://deploymentsafety.openai.com/gpt-5-6-august-update",
-      "status": "archived",
-      "note_en": "Additional safety report dated August 6; this date is a report update, not a model release.",
-      "note_cn": "8 月 6 日的补充安全报告；该日期是报告更新日期，并非模型发布日期。",
-      "report_slugs": [
-        "gpt-5-6-august-updates"
-      ],
-      "groups": [
-        "language"
-      ],
-      "latest_categories": []
-    },
-    {
-      "vendor": "openai",
       "model": "GPT-Rosalind-5.5",
       "source_url": "https://deploymentsafety.openai.com/gpt-rosalind-5-5",
       "status": "archived",
@@ -278,21 +263,6 @@
         "vision"
       ],
       "frontier_source_url": "https://deepmind.google/models/gemini/pro/",
-      "latest_categories": []
-    },
-    {
-      "vendor": "google",
-      "model": "Gemini 3.1 Flash Lite Image",
-      "source_url": "https://deepmind.google/models/model-cards/",
-      "status": "archived",
-      "note_en": "Official model-card PDF archived; directory update dates are not assumed to be first publication dates.",
-      "note_cn": "已收录官方模型卡 PDF；目录更新日期不等同首次发布日期。",
-      "report_slugs": [
-        "gemini-3-1-flash-lite-image-model-card"
-      ],
-      "groups": [
-        "image"
-      ],
       "latest_categories": []
     },
     {
@@ -3345,14 +3315,15 @@
       "vendor": "amazon",
       "model": "Nova 2.5 Sonic",
       "report_slugs": [
-        "amazon-nova-2-5-sonic-service-card"
+        "amazon-nova-2-5-sonic-service-card",
+        "amazon-nova-2-5-sonic-model-card"
       ],
       "reviewed_at": "2026-10-14",
       "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/",
       "status": "web_only",
       "release_date": "2026-10-05",
-      "note_en": "Official GA successor in speech-to-speech; source is an HTML AWS AI Service Card. Nova 2 family PDF does not establish coverage for this new release. No original current-model PDF verified.",
-      "note_cn": "官方正式发布的语音对话后继版本，原始来源为 HTML AWS AI Service Card。Nova 2 家族 PDF 不充当该新版本报告；未核实当前模型独立原始 PDF。",
+      "note_en": "Official GA successor in speech-to-speech; HTML AWS AI Service Card archived and Bedrock model card registered as a web source. Nova 2 family PDF does not establish coverage for this new release. No original current-model PDF verified.",
+      "note_cn": "官方正式发布的语音对话后继版本；已收录 HTML AWS AI Service Card 服务卡并登记 Bedrock 模型卡网页来源。Nova 2 家族 PDF 不充当该新版本报告；未核实当前模型独立原始 PDF。",
       "latest_categories": [
         "realtime"
       ]
@@ -4785,35 +4756,6 @@
       ]
     },
     {
-      "vendor": "amazon",
-      "model": "Amazon Nova 2 Lite / Pro Preview",
-      "source_url": "https://aws.amazon.com/ai/generative-ai/nova/",
-      "status": "family_report",
-      "note_en": "Preview models; the newest general slot moves to Amazon Ergo 1.0.",
-      "note_cn": "预览版模型；通用类最新位置由 Amazon Ergo 1.0 接替。",
-      "report_slugs": [],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "groups": []
-    },
-    {
-      "vendor": "amazon",
-      "model": "Amazon Nova 2.5 Sonic",
-      "source_url": "https://aws.amazon.com/bedrock/nova/",
-      "status": "web_only",
-      "note_en": "Released 2026-10-05; service card archived and the Bedrock model card registered as a web source.",
-      "note_cn": "2026-10-05 发布；已收录服务卡，并登记 Bedrock 模型卡网页来源。",
-      "report_slugs": [
-        "amazon-nova-2-5-sonic-service-card",
-        "amazon-nova-2-5-sonic-model-card"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-10-05",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
       "vendor": "microsoft",
       "model": "MAI Base 2",
       "source_url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
@@ -5017,18 +4959,6 @@
         "language",
         "vision"
       ]
-    },
-    {
-      "vendor": "nvidia",
-      "model": "Nemotron Labs 3 Competitive Coding 550B-A5B",
-      "source_url": "https://arxiv.org/abs/2609.19549",
-      "status": "archived",
-      "note_en": "Earlier coding model; the newest coding slot moves to Nemotron 3.5 Super.",
-      "note_cn": "较早的编程模型；编程类最新位置由 Nemotron 3.5 Super 接替。",
-      "report_slugs": [],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "groups": []
     },
     {
       "vendor": "nvidia",

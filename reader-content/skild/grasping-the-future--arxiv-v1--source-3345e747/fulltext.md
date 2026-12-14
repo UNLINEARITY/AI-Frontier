@@ -207,139 +207,139 @@ We see that kinematic retargeting succeeds in only $14.6\%$ of examples, showing
 
 We presented *Grasping-the-Future*, a unified model for forecasting and completing joint 3D hand-object motion. We combined masked spatiotemporal completion with explicit hand-object relations and contact supervision to predict coordinated motion under different observations and goals. We reconstructed over $62{,}000$ trajectories from internet videos and showed that this supervision improved forecasting beyond training on annotated datasets alone. Under the energy score, our forecasts outperformed all released hand and object forecasting methods by $16$–$37\%$. We also demonstrated that our forecasts could guide object manipulation after retargeting to simulated robot hands, connecting prediction from human videos to robot execution.
 
-10
+## References
 
-Karim Abou Zeid. : Winning submission to the HANDS’2023 ARCTIC challenge. <https://github.com/kabouzeid/JointTransformer>, 2023.
+[1] Karim Abou Zeid. : Winning submission to the HANDS’2023 ARCTIC challenge. <https://github.com/kabouzeid/JointTransformer>, 2023.
 
-Delong Chen, Tejaswi Kasarla, Yejin Bang, Mustafa Shukor, Willy Chung, Jade Yu, Allen Bolourchi, Theo Moutakanni, and Pascale Fung. : A large-scale video action dataset. , 2026.
+[2] Delong Chen, Tejaswi Kasarla, Yejin Bang, Mustafa Shukor, Willy Chung, Jade Yu, Allen Bolourchi, Theo Moutakanni, and Pascale Fung. : A large-scale video action dataset. , 2026.
 
-Siddhant Bansal, Zhifan Zhu, Shashank Tripathi, Jiahe Zhao, Michael J. Black, and Dima Damen. Towards in-the-wild egocentric 3d hand-object pose estimation. In *ECCV*, 2026.
+[3] Siddhant Bansal, Zhifan Zhu, Shashank Tripathi, Jiahe Zhao, Michael J. Black, and Dima Damen. Towards in-the-wild egocentric 3d hand-object pose estimation. In *ECCV*, 2026.
 
-Wentao Bao, Lele Chen, Libing Zeng, Zhong Li, Yi Xu, Junsong Yuan, and Yu Kong. Uncertainty-aware state space transformer for egocentric 3D hand trajectory forecasting. In *ICCV*, 2023.
+[4] Wentao Bao, Lele Chen, Libing Zeng, Zhong Li, Yi Xu, Junsong Yuan, and Yu Kong. Uncertainty-aware state space transformer for egocentric 3D hand trajectory forecasting. In *ICCV*, 2023.
 
-Chen Bao, Jiarui Xu, Xiaolong Wang, Abhinav Gupta, and Homanga Bharadhwaj. : Vision-language models for hand-object interaction prediction. , 2025.
+[5] Chen Bao, Jiarui Xu, Xiaolong Wang, Abhinav Gupta, and Homanga Bharadhwaj. : Vision-language models for hand-object interaction prediction. , 2025.
 
-Homanga Bharadhwaj, Abhinav Gupta, Vikash Kumar, and Shubham Tulsiani. Towards generalizable zero-shot manipulation via translating human interaction plans. In *ICRA*, 2024.
+[6] Homanga Bharadhwaj, Abhinav Gupta, Vikash Kumar, and Shubham Tulsiani. Towards generalizable zero-shot manipulation via translating human interaction plans. In *ICRA*, 2024.
 
-Homanga Bharadhwaj, Roozbeh Mottaghi, Abhinav Gupta, and Shubham Tulsiani. : Predicting point tracks from internet videos enables generalizable robot manipulation. In *ECCV*, 2024.
+[7] Homanga Bharadhwaj, Roozbeh Mottaghi, Abhinav Gupta, and Shubham Tulsiani. : Predicting point tracks from internet videos enables generalizable robot manipulation. In *ECCV*, 2024.
 
-Homanga Bharadhwaj, Debidatta Dwibedi, Abhinav Gupta, Shubham Tulsiani, Carl Doersch, Ted Xiao, Dhruv Shah, Fei Xia, Dorsa Sadigh, and Sean Kirmani. : Human video generation in novel scenarios enables generalizable robot manipulation. In *CoRL*, 2025.
+[8] Homanga Bharadhwaj, Debidatta Dwibedi, Abhinav Gupta, Shubham Tulsiani, Carl Doersch, Ted Xiao, Dhruv Shah, Fei Xia, Dorsa Sadigh, and Sean Kirmani. : Human video generation in novel scenarios enables generalizable robot manipulation. In *CoRL*, 2025.
 
-Homanga Bharadhwaj and Yash Jangir. : Re-purposing video models for future 3D scene-flow prediction. , 2026.
+[9] Homanga Bharadhwaj and Yash Jangir. : Re-purposing video models for future 3D scene-flow prediction. , 2026.
 
-Junuk Cha, Jihyeon Kim, Jae Shin Yoon, and Seungryul Baek. : Text-guided 3D motion generation for hand-object interaction. In *CVPR*, 2024.
+[10] Junuk Cha, Jihyeon Kim, Jae Shin Yoon, and Seungryul Baek. : Text-guided 3D motion generation for hand-object interaction. In *CVPR*, 2024.
 
-Mingfei Chen, Yifan Wang, Zhengqin Li, Homanga Bharadhwaj, Yujin Chen, Chuan Qin, Ziyi Kou, Yuan Tian, Eric Whitmire, Rajinder Sodhi, Hrvoje Benko, Eli Shlizerman, and Yue Liu. : Interaction-structured reasoning for egocentric 3D hand trajectory prediction. In *ECCV*, 2026.
+[11] Mingfei Chen, Yifan Wang, Zhengqin Li, Homanga Bharadhwaj, Yujin Chen, Chuan Qin, Ziyi Kou, Yuan Tian, Eric Whitmire, Rajinder Sodhi, Hrvoje Benko, Eli Shlizerman, and Yue Liu. : Interaction-structured reasoning for egocentric 3D hand trajectory prediction. In *ECCV*, 2026.
 
-Zerui Chen, Rolandos Alexandros Potamias, Shizhe Chen, Jiankang Deng, Cordelia Schmid, and Stefanos Zafeiriou. : Generalizable hand-object interaction generation with latent flow matching. In *ECCV*, 2026.
+[12] Zerui Chen, Rolandos Alexandros Potamias, Shizhe Chen, Jiankang Deng, Cordelia Schmid, and Stefanos Zafeiriou. : Generalizable hand-object interaction generation with latent flow matching. In *ECCV*, 2026.
 
-Sammy Christen, Muhammed Kocabas, Emre Aksan, Jemin Hwangbo, Jie Song, and Otmar Hilliges. : Physically plausible dynamic grasp synthesis for hand-object interactions. In *CVPR*, 2022.
+[13] Sammy Christen, Muhammed Kocabas, Emre Aksan, Jemin Hwangbo, Jie Song, and Otmar Hilliges. : Physically plausible dynamic grasp synthesis for hand-object interactions. In *CVPR*, 2022.
 
-Setareh Cohan, Guy Tevet, Daniele Reda, Xue Bin Peng, and Michiel van de Panne. Flexible motion in-betweening with diffusion models. In *ACM SIGGRAPH*, 2024.
+[14] Setareh Cohan, Guy Tevet, Daniele Reda, Xue Bin Peng, and Michiel van de Panne. Flexible motion in-betweening with diffusion models. In *ACM SIGGRAPH*, 2024.
 
-Nikita Karaev, Iurii Makarov, Jianyuan Wang, Natalia Neverova, Andrea Vedaldi, and Christian Rupprecht. : Simpler and better point tracking by pseudo-labelling real videos. In *ICCV*, 2025.
+[15] Nikita Karaev, Iurii Makarov, Jianyuan Wang, Natalia Neverova, Andrea Vedaldi, and Christian Rupprecht. : Simpler and better point tracking by pseudo-labelling real videos. In *ICCV*, 2025.
 
-Angela Dai, Angel X. Chang, Manolis Savva, Maciej Halber, Thomas Funkhouser, and Matthias Nießner. : Richly-annotated 3D reconstructions of indoor scenes. In *CVPR*, 2017.
+[16] Angela Dai, Angel X. Chang, Manolis Savva, Maciej Halber, Thomas Funkhouser, and Matthias Nießner. : Richly-annotated 3D reconstructions of indoor scenes. In *CVPR*, 2017.
 
-Valentin De Bortoli, Alexandre Galashov, J. Swaroop Guntupalli, Guangyao Zhou, Kevin Patrick Murphy, Arthur Gretton, and Arnaud Doucet. Distributional diffusion models with scoring rules. In *ICML*, 2025.
+[17] Valentin De Bortoli, Alexandre Galashov, J. Swaroop Guntupalli, Guangyao Zhou, Kevin Patrick Murphy, Arthur Gretton, and Arnaud Doucet. Distributional diffusion models with scoring rules. In *ICML*, 2025.
 
-Yu-Wei Chao, Wei Yang, Yu Xiang, Pavlo Molchanov, Ankur Handa, Jonathan Tremblay, Yashraj S Narang, Karl Van Wyk, Umar Iqbal, Stan Birchfield, Jan Kautz, and Dieter Fox. : A benchmark for capturing hand grasping of objects. In *CVPR*, 2021.
+[18] Yu-Wei Chao, Wei Yang, Yu Xiang, Pavlo Molchanov, Ankur Handa, Jonathan Tremblay, Yashraj S Narang, Karl Van Wyk, Umar Iqbal, Stan Birchfield, Jan Kautz, and Dieter Fox. : A benchmark for capturing hand grasping of objects. In *CVPR*, 2021.
 
-Oriane Siméoni, Huy V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime Oquab, Cijo Jose, Vasil Khalidov, Marc Szafraniec, Seungeun Yi, Michaël Ramamonjisoa, et al. . , 2025.
+[19] Oriane Siméoni, Huy V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime Oquab, Cijo Jose, Vasil Khalidov, Marc Szafraniec, Seungeun Yi, Michaël Ramamonjisoa, et al. . , 2025.
 
-Masashi Hatano, Zhifan Zhu, Hideo Saito, and Dima Damen. The invisible EgoHand: 3D hand forecasting through EgoBody pose estimation. , 2025.
+[20] Masashi Hatano, Zhifan Zhu, Hideo Saito, and Dima Damen. The invisible EgoHand: 3D hand forecasting through EgoBody pose estimation. , 2025.
 
-Zicong Fan, Omid Taheri, Dimitrios Tzionas, Muhammed Kocabas, Manuel Kaufmann, Michael J. Black, and Otmar Hilliges. : A dataset for dexterous bimanual hand-object manipulation. In *CVPR*, 2023.
+[21] Zicong Fan, Omid Taheri, Dimitrios Tzionas, Muhammed Kocabas, Manuel Kaufmann, Michael J. Black, and Otmar Hilliges. : A dataset for dexterous bimanual hand-object manipulation. In *CVPR*, 2023.
 
-Martin A. Fischler and Robert C. Bolles. Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. , 1981.
+[22] Martin A. Fischler and Robert C. Bolles. Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. , 1981.
 
-Aditya Prakash, Richard Li, David Forsyth, and Saurabh Gupta. Bimanual 3D hand motion and articulation forecasting in everyday images. , 2025.
+[23] Aditya Prakash, Richard Li, David Forsyth, and Saurabh Gupta. Bimanual 3D hand motion and articulation forecasting in everyday images. , 2025.
 
-Tilmann Gneiting and Adrian E. Raftery. Strictly proper scoring rules, prediction, and estimation. , 2007.
+[24] Tilmann Gneiting and Adrian E. Raftery. Strictly proper scoring rules, prediction, and estimation. , 2007.
 
-Shreyas Hampali, Mahdi Rad, Markus Oberweger, and Vincent Lepetit. : A method for 3D annotation of hand and object poses. In *CVPR*, 2020.
+[25] Shreyas Hampali, Mahdi Rad, Markus Oberweger, and Vincent Lepetit. : A method for 3D annotation of hand and object poses. In *CVPR*, 2020.
 
-Yana Hasson, Gül Varol, Cordelia Schmid, and Ivan Laptev. Towards unconstrained joint hand-object reconstruction from RGB videos. In *3DV*, 2021.
+[26] Yana Hasson, Gül Varol, Cordelia Schmid, and Ivan Laptev. Towards unconstrained joint hand-object reconstruction from RGB videos. In *3DV*, 2021.
 
-Prithviraj Banerjee, Sindi Shkodrani, Pierre Moulon, Shreyas Hampali, Shangchen Han, Fan Zhang, Linguang Zhang, Jade Fountain, Edward Miller, Selen Basol, Richard Newcombe, Robert Wang, Jakob Julian Engel, and Tomas Hodan. : Hand and object tracking in 3D from egocentric multi-view videos. In *CVPR*, 2025.
+[27] Prithviraj Banerjee, Sindi Shkodrani, Pierre Moulon, Shreyas Hampali, Shangchen Han, Fan Zhang, Linguang Zhang, Jade Fountain, Edward Miller, Selen Basol, Richard Newcombe, Robert Wang, Jakob Julian Engel, and Tomas Hodan. : Hand and object tracking in 3D from egocentric multi-view videos. In *CVPR*, 2025.
 
-Peter J Huber. Robust estimation of a location parameter. , 1964.
+[28] Peter J Huber. Robust estimation of a location parameter. , 1964.
 
-Taein Kwon, Bugra Tekin, Jan Stühmer, Federica Bogo, and Marc Pollefeys. : Two hands manipulating objects for first person interaction recognition. In *ICCV*, 2021.
+[29] Taein Kwon, Bugra Tekin, Jan Stühmer, Federica Bogo, and Marc Pollefeys. : Two hands manipulating objects for first person interaction recognition. In *ICCV*, 2021.
 
-Vincent Lepetit, Francesc Moreno-Noguer, and Pascal Fua. : An accurate O(n) solution to the PnP problem. , 2009.
+[30] Vincent Lepetit, Francesc Moreno-Noguer, and Pascal Fua. : An accurate O(n) solution to the PnP problem. , 2009.
 
-Jiaman Li, Alexander Clegg, Roozbeh Mottaghi, Jiajun Wu, Xavier Puig, and C. Karen Liu. Controllable human-object interaction synthesis. In *ECCV*, 2024.
+[31] Jiaman Li, Alexander Clegg, Roozbeh Mottaghi, Jiajun Wu, Xavier Puig, and C. Karen Liu. Controllable human-object interaction synthesis. In *ECCV*, 2024.
 
-Muchen Li, Sammy Christen, Chengde Wan, Yujun Cai, Renjie Liao, Leonid Sigal, and Shugao Ma. : On the generalizable hand object motion generation with latent hand diffusion. In *CVPR*, 2025.
+[32] Muchen Li, Sammy Christen, Chengde Wan, Yujun Cai, Renjie Liao, Leonid Sigal, and Shugao Ma. : On the generalizable hand object motion generation with latent hand diffusion. In *CVPR*, 2025.
 
-Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. Flow matching for generative modeling. In *ICLR*, 2023.
+[33] Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. Flow matching for generative modeling. In *ICLR*, 2023.
 
-Shaowei Liu, Subarna Tripathi, Somdeb Majumdar, and Xiaolong Wang. Joint hand motion and interaction hotspots prediction from egocentric videos. In *CVPR*, 2022.
+[34] Shaowei Liu, Subarna Tripathi, Somdeb Majumdar, and Xiaolong Wang. Joint hand motion and interaction hotspots prediction from egocentric videos. In *CVPR*, 2022.
 
-Yun Liu, Haolin Yang, Xu Si, Ling Liu, Zipeng Li, Yuxiang Zhang, Yebin Liu, and Li Yi. : Benchmarking generalizable bimanual tool-action-object understanding. In *CVPR*, 2024.
+[35] Yun Liu, Haolin Yang, Xu Si, Ling Liu, Zipeng Li, Yuxiang Zhang, Yebin Liu, and Li Yi. : Benchmarking generalizable bimanual tool-action-object understanding. In *CVPR*, 2024.
 
-Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In *ICLR*, 2019.
+[36] Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In *ICLR*, 2019.
 
-Zhengqi Li, Richard Tucker, Forrester Cole, Qianqian Wang, Linyi Jin, Vickie Ye, Angjoo Kanazawa, Aleksander Holynski, and Noah Snavely. : Accurate, fast and robust structure and motion from casual dynamic videos. In *CVPR*, 2025.
+[37] Zhengqi Li, Richard Tucker, Forrester Cole, Qianqian Wang, Linyi Jin, Vickie Ye, Angjoo Kanazawa, Aleksander Holynski, and Noah Snavely. : Accurate, fast and robust structure and motion from casual dynamic videos. In *CVPR*, 2025.
 
-Ruicheng Wang, Sicheng Xu, Cassie Dai, Jianfeng Xiang, Yu Deng, Xin Tong, and Jiaolong Yang. : Unlocking accurate monocular geometry estimation for open-domain images with optimal training supervision. In *CVPR*, 2025.
+[38] Ruicheng Wang, Sicheng Xu, Cassie Dai, Jianfeng Xiang, Yu Deng, Xin Tong, and Jiaolong Yang. : Unlocking accurate monocular geometry estimation for open-domain images with optimal training supervision. In *CVPR*, 2025.
 
-Christopher Clark, Jieyu Zhang, Zixian Ma, Jae Sung Park, Mohammadreza Salehi, Rohun Tripathi, Sangho Lee, Zhongzheng Ren, Chris Dongjoo Kim, Yinuo Yang, et al. : Open weights and data for vision-language models with video understanding and grounding. , 2026.
+[39] Christopher Clark, Jieyu Zhang, Zixian Ma, Jae Sung Park, Mohammadreza Salehi, Rohun Tripathi, Sangho Lee, Zhongzheng Ren, Chris Dongjoo Kim, Yinuo Yang, et al. : Open weights and data for vision-language models with video understanding and grounding. , 2026.
 
-Jianing Zhang, Chenhao Zheng, Yajun Yang, Max Argus, Rustin Soraki, Winson Han, Taira Anderson, Chun-Liang Li, Shuo Liu, Jiafei Duan, Zhongzheng Ren, Jieyu Zhang, and Ranjay Krishna. : Forecasting point trajectories in 3D with language instruction. , 2026.
+[40] Jianing Zhang, Chenhao Zheng, Yajun Yang, Max Argus, Rustin Soraki, Winson Han, Taira Anderson, Chun-Liang Li, Shuo Liu, Jiafei Duan, Zhongzheng Ren, Jieyu Zhang, and Ranjay Krishna. : Forecasting point trajectories in 3D with language instruction. , 2026.
 
-Jeongwan On, Kyeonghwan Gwak, Gunyoung Kang, Junuk Cha, Soohyun Hwang, Hyein Hwang, and Seungryul Baek. : Bimanual category-agnostic interaction reconstruction from monocular videos via 3D gaussian splatting. In *CVPR*, 2025.
+[41] Jeongwan On, Kyeonghwan Gwak, Gunyoung Kang, Junuk Cha, Soohyun Hwang, Hyein Hwang, and Seungryul Baek. : Bimanual category-agnostic interaction reconstruction from monocular videos via 3D gaussian splatting. In *CVPR*, 2025.
 
-Lorenzo Pacchiardi, Rilwan Adewoyin, Peter Dueben, and Ritabrata Dutta. Probabilistic forecasting with generative networks via scoring rule minimization. , 2024.
+[42] Lorenzo Pacchiardi, Rilwan Adewoyin, Peter Dueben, and Ritabrata Dutta. Probabilistic forecasting with generative networks via scoring rule minimization. , 2024.
 
-William Peebles and Saining Xie. Scalable diffusion models with transformers. In *ICCV*, 2023.
+[43] William Peebles and Saining Xie. Scalable diffusion models with transformers. In *ICCV*, 2023.
 
-Romain Pic, Clément Dombry, Philippe Naveau, and Maxime Taillardat. Proper scoring rules for multivariate probabilistic forecasts based on aggregation and transformation. , 2025.
+[44] Romain Pic, Clément Dombry, Philippe Naveau, and Maxime Taillardat. Proper scoring rules for multivariate probabilistic forecasts based on aggregation and transformation. , 2025.
 
-Patrick Rim, Kevin Harris, Braden Copple, Shangchen Han, Xu Xie, Ivan Shugurov, Sizhe An, He Wen, Alex Wong, Tomas Hodan, and Kun He. : Capturing scenes of 3D hands and objects in the wild. In *CVPR*, 2026.
+[45] Patrick Rim, Kevin Harris, Braden Copple, Shangchen Han, Xu Xie, Ivan Shugurov, Sizhe An, He Wen, Alex Wong, Tomas Hodan, and Kun He. : Capturing scenes of 3D hands and objects in the wild. In *CVPR*, 2026.
 
-Javier Romero, Dimitrios Tzionas, and Michael J Black. Embodied hands: Modeling and capturing hands and bodies together. , 2017.
+[46] Javier Romero, Dimitrios Tzionas, and Michael J Black. Embodied hands: Modeling and capturing hands and bodies together. , 2017.
 
-Nicolas Carion, Laura Gustafson, Yuan-Ting Hu, Shoubhik Debnath, Ronghang Hu, Didac Suris, Chaitanya Ryali, Kalyan Vasudev Alwala, Haitham Khedr, Andrew Huang, et al. : Segment anything with concepts. , 2025.
+[47] Nicolas Carion, Laura Gustafson, Yuan-Ting Hu, Shoubhik Debnath, Ronghang Hu, Didac Suris, Chaitanya Ryali, Kalyan Vasudev Alwala, Haitham Khedr, Andrew Huang, et al. : Segment anything with concepts. , 2025.
 
-Xingyu Chen, Fu-Jen Chu, Pierre Gleize, Kevin J Liang, Alexander Sax, Hao Tang, Weiyao Wang, Michelle Guo, Thibaut Hardin, Xiang Li, et al. : 3Dfy anything in images. , 2025.
+[48] Xingyu Chen, Fu-Jen Chu, Pierre Gleize, Kevin J Liang, Alexander Sax, Hao Tang, Weiyao Wang, Michelle Guo, Thibaut Hardin, Xiang Li, et al. : 3Dfy anything in images. , 2025.
 
-Novin Shahroudi, Mihkel Lepson, and Meelis Kull. Evaluation of trajectory distribution predictions with energy score. In *ICML*, 2024.
+[49] Novin Shahroudi, Mihkel Lepson, and Meelis Kull. Evaluation of trajectory distribution predictions with energy score. In *ICML*, 2024.
 
-Rustin Soraki, Homanga Bharadhwaj, Ali Farhadi, and Roozbeh Mottaghi. : Predicting future 3D object trajectories from human videos. In *ECCV*, 2026.
+[50] Rustin Soraki, Homanga Bharadhwaj, Ali Farhadi, and Roozbeh Mottaghi. : Predicting future 3D object trajectories from human videos. In *ECCV*, 2026.
 
-Chaoyi Pan, Changhao Wang, Haozhi Qi, Zixi Liu, Homanga Bharadhwaj, Akash Sharma, Tingfan Wu, Guanya Shi, Jitendra Malik, and Francois Hogan. : Scalable physics-informed dexterous retargeting. In *IROS*, 2026.
+[51] Chaoyi Pan, Changhao Wang, Haozhi Qi, Zixi Liu, Homanga Bharadhwaj, Akash Sharma, Tingfan Wu, Guanya Shi, Jitendra Malik, and Francois Hogan. : Scalable physics-informed dexterous retargeting. In *IROS*, 2026.
 
-Neerja Thakkar, Tara Sadjadpour, Jathushan Rajasegeran, Shiry Ginosar, and Jitendra Malik. Poly-autoregressive prediction for modeling interactions. In *CVPR*, 2025.
+[52] Neerja Thakkar, Tara Sadjadpour, Jathushan Rajasegeran, Shiry Ginosar, and Jitendra Malik. Poly-autoregressive prediction for modeling interactions. In *CVPR*, 2025.
 
-Neerja Thakkar, Shiry Ginosar, Jacob C Walker, Jitendra Malik, João Carreira, and Carl Doersch. Forecasting motion in the wild. In *ECCV*, 2026.
+[53] Neerja Thakkar, Shiry Ginosar, Jacob C Walker, Jitendra Malik, João Carreira, and Carl Doersch. Forecasting motion in the wild. In *ECCV*, 2026.
 
-Junyi Ma, Wentao Bao, Jingyi Xu, Guanzhong Sun, Yu Zheng, Erhang Zhang, Xieyuanli Chen, and Hesheng Wang. : Universal hand motion forecasting in egocentric views. , 2026.
+[54] Junyi Ma, Wentao Bao, Jingyi Xu, Guanzhong Sun, Yu Zheng, Erhang Zhang, Xieyuanli Chen, and Hesheng Wang. : Universal hand motion forecasting in egocentric views. , 2026.
 
-Jikai Wang, Qifan Zhang, Yu-Wei Chao, Bowen Wen, Xiaohu Guo, and Yu Xiang. : A capture system and dataset for 3D reconstruction and pose tracking of hand-object interaction. , 2024.
+[55] Jikai Wang, Qifan Zhang, Yu-Wei Chao, Bowen Wen, Xiaohu Guo, and Yu Xiang. : A capture system and dataset for 3D reconstruction and pose tracking of hand-object interaction. , 2024.
 
-Shibo Wang, Haonan He, Maria Parelli, Christoph Gebhardt, Zicong Fan, and Jie Song. : Leveraging 3D priors for accurate hand-object reconstruction from short monocular video clips. In *ICCV*, 2025.
+[56] Shibo Wang, Haonan He, Maria Parelli, Christoph Gebhardt, Zicong Fan, and Jie Song. : Leveraging 3D priors for accurate hand-object reconstruction from short monocular video clips. In *ICCV*, 2025.
 
-Rolandos Alexandros Potamias, Jinglei Zhang, Jiankang Deng, and Stefanos Zafeiriou. : End-to-end 3D hand localization and reconstruction in-the-wild. In *CVPR*, 2025.
+[57] Rolandos Alexandros Potamias, Jinglei Zhang, Jiankang Deng, and Stefanos Zafeiriou. : End-to-end 3D hand localization and reconstruction in-the-wild. In *CVPR*, 2025.
 
-Sirui Xu, Zhengyuan Li, Yu-Xiong Wang, and Liang-Yan Gui. : Generating 3D human-object interactions with physics-informed diffusion. In *ICCV*, 2023.
+[58] Sirui Xu, Zhengyuan Li, Yu-Xiong Wang, and Liang-Yan Gui. : Generating 3D human-object interactions with physics-informed diffusion. In *ICCV*, 2023.
 
-Yufei Ye, Abhinav Gupta, Kris Kitani, and Shubham Tulsiani. : Generative hand-object prior for interaction reconstruction and grasp synthesis. In *CVPR*, 2024.
+[59] Yufei Ye, Abhinav Gupta, Kris Kitani, and Shubham Tulsiani. : Generative hand-object prior for interaction reconstruction and grasp synthesis. In *CVPR*, 2024.
 
-Yufei Ye, Yao Feng, Omid Taheri, Haiwen Feng, Shubham Tulsiani, and Michael J. Black. Predicting 4D hand trajectory from monocular videos. In *3DV*, 2026.
+[60] Yufei Ye, Yao Feng, Omid Taheri, Haiwen Feng, Shubham Tulsiani, and Michael J. Black. Predicting 4D hand trajectory from monocular videos. In *3DV*, 2026.
 
-Yufei Ye, Jiaman Li, Ryan Rong, and C. Karen Liu. : World-grounded hand-object lifted from egocentric videos. In *CVPR Findings*, 2026.
+[61] Yufei Ye, Jiaman Li, Ryan Rong, and C. Karen Liu. : World-grounded hand-object lifted from egocentric videos. In *CVPR Findings*, 2026.
 
-Chengbo Yuan, Chuan Wen, Tong Zhang, and Yang Gao. General flow as foundation affordance for scalable robot learning. In *CoRL*, 2024.
+[62] Chengbo Yuan, Chuan Wen, Tong Zhang, and Yang Gao. General flow as foundation affordance for scalable robot learning. In *CoRL*, 2024.
 
-Yuanwen Yue, Damien Robert, Jianyuan Wang, Sunghwan Hong, Jan Dirk Wegner, Christian Rupprecht, and Konrad Schindler. : Lighter yet stronger point transformer. In *CVPR*, 2026.
+[63] Yuanwen Yue, Damien Robert, Jianyuan Wang, Sunghwan Hong, Jan Dirk Wegner, Christian Rupprecht, and Konrad Schindler. : Lighter yet stronger point transformer. In *CVPR*, 2026.
 
-Xinyu Zhan, Lixin Yang, Yifei Zhao, Kangrui Mao, Hanlin Xu, Zenan Lin, Kailin Li, and Cewu Lu. : A dataset of bimanual hands-object manipulation in complex task completion. In *CVPR*, 2024.
+[64] Xinyu Zhan, Lixin Yang, Yifei Zhao, Kangrui Mao, Hanlin Xu, Zenan Lin, Kailin Li, and Cewu Lu. : A dataset of bimanual hands-object manipulation in complex task completion. In *CVPR*, 2024.
 
-Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li. On the continuity of rotation representations in neural networks. In *CVPR*, 2019.
+[65] Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li. On the continuity of rotation representations in neural networks. In *CVPR*, 2019.
 
-Junsheng Zhou, Jinsheng Wang, Baorui Ma, Yu-Shen Liu, Tiejun Huang, and Xinlong Wang. : Exploring unified 3D representation at scale. In *ICLR*, 2024.
+[66] Junsheng Zhou, Jinsheng Wang, Baorui Ma, Yu-Shen Liu, Tiejun Huang, and Xinlong Wang. : Exploring unified 3D representation at scale. In *ICLR*, 2024.
 
 .tocsupplementary
 

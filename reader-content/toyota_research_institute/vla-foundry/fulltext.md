@@ -604,6 +604,160 @@ Figure 15: Example of success and failure rollouts for <span class="smallcaps">F
 
 Figure 16: Example of sensor measurements at inference time. Image captured at approximately the same timestamp as the PlaceAppleFromBowlIntoBin render in Figure 6. The images are then post processed further for input to the VLA models such as <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> and <span class="smallcaps">Foundry-VLA-1.7B</span>. While some simulation stations include an extra wrist camera per arm, <span class="smallcaps">Foundry-Qwen3VLA-2.1B-MT</span> and <span class="smallcaps">Foundry-VLA-1.7B</span> use only the four shared cameras for VLA training and inference. Refer to for further details on the simulation stations.
 
+## References
+
+[1] Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng, Lianghao Deng, Wei Ding, et al. Qwen3-vl technical report. *arXiv preprint arXiv:2511.21631*, 2025.
+
+[2] TRI LBM Team, Jose Barreiros, Andrew Beaulieu, Aditya Bhat, Rick Cory, Eric Cousineau, Hongkai Dai, Ching-Hsin Fang, et al. LBM Eval: A Simulation Benchmark for Large Behavior Model Policies. *://github.com/ToyotaResearchInstitute/lbm_eval*, 2025.
+
+[3] David Snyder, Asher James Hancock, Apurva Badithela, Emma Dixon, Patrick Miller, Rares Andrei Ambrus, Anirudha Majumdar, Masha Itkina, et al. Is Your Imitation Learning Policy Better Than Mine? Policy Comparison with Near-Optimal Stopping. *Proceedings of the Robotics: Science and Systems Conference (RSS) XXI*, 2025.
+
+[4] TRI LBM Team, Jose Barreiros, Andrew Beaulieu, Aditya Bhat, Rick Cory, Eric Cousineau, Hongkai Dai, Ching-Hsin Fang, et al. A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation. 2025. arXiv:2507.05331.
+
+[5] Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, et al. $\pi_0.5$: a Vision-Language-Action Model with Open-World Generalization. 2025. arXiv:2504.16054.
+
+[6] Physical Intelligence, Ali Amin, Raichelle Aniceto, Ashwin Balakrishna, Kevin Black, Ken Conley, Grace Connors, James Darpinian, et al. $\pi^*_0.6$: a VLA That Learns From Experience. 2025. arXiv:2511.14759.
+
+[7] Mustafa Shukor, Dana Aubakirova, Francesco Capuano, Pepijn Kooijmans, Steven Palma, Adil Zouitine, Michel Aractingi, Caroline Pascal, et al. SmolVLA: A vision-language-action model for affordable and efficient robotics. *arXiv preprint*, 2025. arXiv:2506.01844.
+
+[8] Jason Lee, Jiafei Duan, Haoquan Fang, Yuquan Deng, Shuo Liu, Boyang Li, Bohan Fang, Jieyu Zhang, et al. MolmoAct: Action Reasoning Models that can Reason in Space. 2025. arXiv:2508.07917.
+
+[9] Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan, et al. World Action Models are Zero-shot Policies. 2026. arXiv:2602.15922.
+
+[10] Xuewu Lin, Tianwei Lin, Yun Du, Hongyu Xie, Yiwei Jin, Jiawei Li, Shijie Wu, Qingze Wang, et al. HoloBrain-0 Technical Report. *arXiv preprint arXiv:2602.12062*, 2026. <https://arxiv.org/abs/2602.12062>
+
+[11] EGalahad. VLA-Scratch: A Modular, Performant, Efficient Stack For Vision-Language-Action Models. *://github.com/EGalahad/vla-scratch*, 2025.
+
+[12] Physical Intelligence. openpi: Open-Source Models and Packages for Robotics. *://github.com/Physical-Intelligence/openpi*, 2025.
+
+[13] NVIDIA, Johan Bjorck, Nikita Cherniadev Fernando Castañeda, Xingye Da, Runyu Ding, Linxi "Jim" Fan, Yu Fang, Dieter Fox, et al. GR00T N1: An Open Foundation Model for Generalist Humanoid Robots. *ArXiv Preprint*, 2025. arXiv:2503.14734.
+
+[14] Rohit Bandaru. Foundation Models for Robotics: Vision-Language-Action (VLA). 2025. <https://rohitbandaru.github.io/blog/Foundation-Models-for-Robotics-VLA/>
+
+[15] Fanqi Lin, Kushal Arora, Jean Mercat, Haruki Nishimura, Paarth Shah, Chen Xu, Mengchao Zhang, Mark Zolotas, et al. A Systematic Study of Data Modalities and Strategies for Co-training Large Behavior Models for Robot Manipulation. *arXiv preprint arXiv:2602.01067*, 2026.
+
+[16] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, Bryan Catanzaro. Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism. *arXiv preprint arXiv:1909.08053*, 2019.
+
+[17] Jeff Rasley, Samyam Rajbhandari, Olatunji Ruwase, Yuxiong He. DeepSpeed: System Optimizations Enable Training Deep Learning Models with Over 100 Billion Parameters. *Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining*, 2020. doi:10.1145/3394486.3406703. <https://github.com/deepspeedai/DeepSpeed>
+
+[18] Alex Andonian, Quentin Anthony, Stella Biderman, Sid Black, Preetham Gali, Leo Gao, Eric Hallahan, Josh Levy-Kramer, et al. GPT-NeoX: Large Scale Autoregressive Language Modeling in PyTorch. 2023. doi:10.5281/zenodo.5879544. <https://www.github.com/eleutherai/gpt-neox>
+
+[19] Suchin Gururangan, Mitchell Wortsman, Samir Yitzhak Gadre, Achal Dave, Maciej Kilian, Weijia Shi, Jean Mercat, Georgios Smyrnis, et al. open_lm: a minimal but performative language modeling (LM) repository. 2023. <https://github.com/mlfoundations/open_lm/>
+
+[20] Team OLMo, Pete Walsh, Luca Soldaini, Dirk Groeneveld, Kyle Lo, Shane Arora, Akshita Bhagia, Yuling Gu, et al. 2 OLMo 2 Furious. 2024. arXiv:2501.00656.
+
+[21] Zhengzhong Liu, Aurick Qiao, Willie Neiswanger, Hongyi Wang, Bowen Tan, Tianhua Tao, Junbo Li, Yuqi Wang, et al. LLM360: Towards Fully Transparent Open-Source LLMs. *arXiv preprint arXiv:2312.06550*, 2023. doi:10.48550/arXiv.2312.06550. <https://arxiv.org/abs/2312.06550>
+
+[22] Zhengzhong Liu, Bowen Tan, Hongyi Wang, Willie Neiswanger, Tianhua Tao, Haonan Li, Fajri Koto, Xiaodan Wang, et al. LLM360 K2: Building a 65B 360-Open-Source Large Language Model from Scratch. *arXiv preprint arXiv:2501.07124*, 2025. doi:10.48550/arXiv.2501.07124. <https://arxiv.org/abs/2501.07124>
+
+[23] ServiceNow Research. Fast-LLM: Accelerating Your LLM Training to Full Speed. *GitHub*, 2024. <https://github.com/ServiceNow/Fast-LLM>
+
+[24] Andrej Karpathy. nanoGPT: The Simplest, Fastest Repository for Training/Finetuning Medium-Sized GPTs. *GitHub*, 2022. <https://github.com/karpathy/nanoGPT>
+
+[25] Sebastian Raschka. Build A Large Language Model (From Scratch). *Manning*, 2024. <https://www.manning.com/books/build-a-large-language-model-from-scratch>
+
+[26] Jeffrey Li, Alex Fang, Georgios Smyrnis, Maor Ivgi, Matt Jordan, Samir Gadre, Hritik Bansal, Etash Guha, et al. Datacomp-lm: In search of the next generation of training sets for language models. *Advances in Neural Information Processing Systems*, 2024.
+
+[27] Guilherme Penedo, Hynek Kydlı́, Anton Lozhkov, Margaret Mitchell, Colin Raffel, Leandro Von Werra, Thomas Wolf, others. The fineweb datasets: Decanting the web for the finest text data at scale. *Advances in Neural Information Processing Systems*, 2024.
+
+[28] Anas Awadalla, Irena Gao, Josh Gardner, Jack Hessel, Yusuf Hanafy, Wanrong Zhu, Kalyani Marathe, Yonatan Bitton, et al. OpenFlamingo: An Open-Source Framework for Training Large Autoregressive Vision-Language Models. *arXiv preprint arXiv:2308.01390*, 2023.
+
+[29] Haotian Liu, Chunyuan Li, Qingyang Wu, Yong Jae Lee. Visual instruction tuning. *Advances in neural information processing systems*, 2023.
+
+[30] Junnan Li, Dongxu Li, Silvio Savarese, Steven Hoi. BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models. *Proceedings of the 40th International Conference on Machine Learning (ICML)*, 2023. <https://arxiv.org/abs/2301.12597>
+
+[31] Siddharth Karamcheti, Suraj Nair, Ashwin Balakrishna, Percy Liang, Thomas Kollar, Dorsa Sadigh. Prismatic VLMs: Investigating the Design Space of Visually-Conditioned Language Models. *International Conference on Machine Learning (ICML)*, 2024.
+
+[32] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, et al. Internvl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, 2024.
+
+[33] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, et al. Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond. *arXiv preprint arXiv:2308.12966*, 2023.
+
+[34] Samir Yitzhak Gadre, Gabriel Ilharco, Alex Fang, Jonathan Hayase, Georgios Smyrnis, Thao Nguyen, Ryan Marten, Mitchell Wortsman, et al. Datacomp: In search of the next generation of multimodal datasets. *Advances in Neural Information Processing Systems*, 2023.
+
+[35] Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Foster, et al. Openvla: An open-source vision-language-action model. *arXiv preprint arXiv:2406.09246*, 2024.
+
+[36] Remi Cadene, Simon Alibert, Alexander Soare, Quentin Gallouedec, Adil Zouitine, Steven Palma, Pepijn Kooijmans, Michel Aractingi, et al. LeRobot: State-of-the-art Machine Learning for Real-World Robotics in Pytorch. *://github.com/huggingface/lerobot*, 2024.
+
+[37] Mustafa Shukor Dana Aubakirova, Jade Cholgari, Leandro von Werra. VLAb: Your Laboratory for Pretraining VLAs. *GitHub repository*, 2025.
+
+[38] Haoyang Weng, Haotian Lin, Marcus Kalander, Chenyang Gu, Ziren Wang, Rujia Yang. VLA-Scratch: Modular, Performant and Efficient Stack. *://github.com/EGalahad/vla-scratch*, 2026.
+
+[39] StarVLA Community. StarVLA: A Lego-like Codebase for Vision-Language-Action Model Developing. *arXiv preprint arXiv:2604.05014*, 2026.
+
+[40] Bin Xie, Erjin Zhou, Fan Jia, Hao Shi, Haoqiang Fan, Haowei Zhang, Hebei Li, Jianjian Sun, et al. Dexbotic: Open-source vision-language-action toolbox. *arXiv preprint arXiv:2510.23511*, 2025.
+
+[41] marin-community. draccus: A Configuration Management Library. *GitHub*, 2024.
+
+[42] Thomas Breuel. WebDataset: A High-Performance Python-Based I/O System for Large Deep Learning Problems. *GitHub*, 2020. <https://github.com/webdataset/webdataset>
+
+[43] Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard Liaw, Eric Liang, Melih Elibol, Zongheng Yang, et al. Ray: A Distributed Framework for Emerging AI Applications. *Proceedings of the 13th USENIX Symposium on Operating Systems Design and Implementation (OSDI)*, 2018. <https://www.usenix.org/conference/osdi18/presentation/moritz>
+
+[44] Ted Dunning, Otmar Ertl. Computing Extremely Accurate Quantiles Using t-Digests. *arXiv preprint arXiv:1902.04023*, 2019. <https://arxiv.org/abs/1902.04023>
+
+[45] Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, Hao Li. On the Continuity of Rotation Representations in Neural Networks. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 2019.
+
+[46] Tony Z. Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn. Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware. *Proceedings of Robotics: Science and Systems*, 2023. doi:10.15607/RSS.2023.XIX.016.
+
+[47] Russ Tedrake, the Drake Development Team. Drake: Model-based design and verification for robotics. 2019. <https://drake.mit.edu>
+
+[48] Pepijn Kooijmans, Michel Aractingi, Steven Palma, Caroline Pascal, Jade Choghari, Khalil Meftah, Martino Russi, Nicolas Rabault, et al. Unfolding Robotics: The Open-Source Recipe for Teaching a Robot to Fold Your Clothes. 2026. <https://huggingface.co/spaces/lerobot/robot-folding>
+
+[49] Hans-Peter Piepho. An algorithm for a letter-based representation of all-pairwise comparisons. *Journal of Computational and Graphical Statistics*, 2004.
+
+[50] Angelika M Stefan, Felix D Schönbrodt. Big little lies: A compendium and simulation of p-hacking strategies. *Royal Society Open Science*, 2023.
+
+[51] G. A. Barnard. ://doi.org/10.1093/biomet/34.1-2.123Significance Tests for 2×2 Tables. *Biometrika*, 1947. doi:10.1093/biomet/34.1-2.123.
+
+[52] Haruki Nishimura, Masha Itkina. Statistical Thinking for Robot Policy Evaluation: From Rigorous A/B Testing to Effective Visualization. *Medium*, 2026. <https://medium.com/toyotaresearch/statistical-thinking-for-robot-policy-evaluation-from-rigorous-a-b-testing-to-effective-0ae886fbd68d>
+
+[53] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, et al. Scaling laws for neural language models. *arXiv preprint arXiv:2001.08361*, 2020.
+
+[54] Shengding Hu, Yuge Tu, Xu Han, Chaoqun He, Ganqu Cui, Xiang Long, Zhi Zheng, Yewei Fang, et al. Minicpm: Unveiling the potential of small language models with scalable training strategies. *arXiv preprint arXiv:2404.06395*, 2024.
+
+[55] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. 2021. arXiv:2010.11929.
+
+[56] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, et al. Learning transferable visual models from natural language supervision. *International conference on machine learning*, 2021.
+
+[57] Andrés Marafioti, Orr Zohar, Miquel Farré, Merve Noyan, Elie Bakouch, Pedro Cuenca, Cyril Zakka, Loubna Ben Allal, et al. Smolvlm: Redefining small and efficient multimodal models. *arXiv preprint arXiv:2504.05299*, 2025.
+
+[58] Sedrick Keh, Jean Mercat, Samir Yitzhak Gadre, Kushal Arora, Igor Vasiljevic, Benjamin Burchfiel, Shuran Song, Russ Tedrake, et al. Should VLMs be Pre-trained with Image Data?. *arXiv preprint arXiv:2503.07603*, 2025.
+
+[59] Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, Lucas Beyer. Sigmoid loss for language image pre-training. *Proceedings of the IEEE/CVF international conference on computer vision*, 2023.
+
+[60] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, et al. Dinov2: Learning robust visual features without supervision. *arXiv preprint arXiv:2304.07193*, 2023.
+
+[61] Oriane Siméoni, Huy V Vo, Maximilian Seitzer, Federico Baldassarre, Maxime Oquab. Dinov3. *arXiv preprint arXiv:2508.10104*, 2025.
+
+[62] Lucas Beyer, Andreas Steiner, André Susano Pinto, Alexander Kolesnikov, Xiao Wang, Daniel Salz, Maxim Neumann, Ibrahim Alabdulmohsin, et al. PaliGemma: A versatile 3B VLM for transfer. *arXiv.org*, 2024. <https://arxiv.org/abs/2407.07726v1>
+
+[63] Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, Matt Le. Flow matching for generative modeling. *arXiv preprint arXiv:2210.02747*, 2022.
+
+[64] Open X-Embodiment Collaboration, Abby O’Neill, Abdul Rehman, Abhinav Gupta, Abhiram Maddukuri, Abhishek Gupta, Abhishek Padalkar, Abraham Lee, et al. Open X-Embodiment: Robotic Learning Datasets and RT-X Models. *://arxiv.org/abs/2310.08864*, 2023.
+
+[65] Cheng Chi, Zhenjia Xu, Chuer Pan, Eric Cousineau, Benjamin Burchfiel, Siyuan Feng, Russ Tedrake, Shuran Song. Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots. *Proceedings of Robotics: Science and Systems (RSS)*, 2024.
+
+[66] Nicholas Pfaff, Peter Werner. Drake Blender Tools: Importing Drake Simulations into Blender. *://github.com/nepfaff/drake-blender-tools*, 2025.
+
+[67] Luis Wiedmann, Juyoung Suk. nanoVLM: The simplest repository to train your VLM in pure PyTorch. *GitHub repository*, 2024.
+
+[68] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, Yejin Choi. HellaSwag: Can a Machine Really Finish Your Sentence?. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 2019. doi:10.18653/v1/P19-1472. <https://aclanthology.org/P19-1472>
+
+[69] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt. Measuring Massive Multitask Language Understanding. *9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021*, 2021. <https://openreview.net/forum?id=d7KBjmI3GmQ>
+
+[70] Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, Oyvind Tafjord. Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge. *ArXiv preprint*, 2018. <https://arxiv.org/abs/1803.05457>
+
+[71] Yonatan Bisk, Rowan Zellers, Ronan LeBras, Jianfeng Gao, Yejin Choi. PIQA: Reasoning about Physical Commonsense in Natural Language. *The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020*, 2020. <https://aaai.org/ojs/index.php/AAAI/article/view/6239>
+
+[72] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, Yejin Choi. WinoGrande: An Adversarial Winograd Schema Challenge at Scale. *The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020*, 2020. <https://aaai.org/ojs/index.php/AAAI/article/view/6399>
+
+[73] Todor Mihaylov, Peter Clark, Tushar Khot, Ashish Sabharwal. Can a Suit of Armor Conduct Electricity? A New Dataset for Open Book Question Answering. *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, 2018. doi:10.18653/v1/D18-1260. <https://aclanthology.org/D18-1260>
+
+[74] Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael Collins, Kristina Toutanova. BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions. *Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)*, 2019. doi:10.18653/v1/N19-1300. <https://aclanthology.org/N19-1300>
+
+[75] Xinlei Chen, Hao Fang, Tsung-Yi Lin, Ramakrishna Vedantam, Saurabh Gupta, Piotr Dollár, C Lawrence Zitnick. Microsoft coco captions: Data collection and evaluation server. *arXiv preprint arXiv:1504.00325*, 2015.
+
+[76] Wenzhe Shi, Jose Caballero, Ferenc Huszár, Johannes Totz, Andrew P Aitken, Rob Bishop, Daniel Rueckert, Zehan Wang. Real-time single image and video super-resolution using an efficient sub-pixel convolutional neural network. *Proceedings of the IEEE conference on computer vision and pattern recognition*, 2016.
+
 [^1]: <https://github.com/TRI-ML/vla_foundry/tutorials/training_llm_vlm_vla.ipynb>
 
 [^2]: <https://huggingface.co/collections/TRI-ML/vla-foundry>

@@ -543,4 +543,432 @@ We designate core contributors as those who have been involved in the developmen
 
 - **Corresponding Authors:** Daxin Jiang (<a href="djiang@stepfun.com" class="uri">djiang@stepfun.com</a>), Shuchang Zhou (<a href="scotzhou@stepfun.com" class="uri">scotzhou@stepfun.com</a>), Chen Hu (<a href="hatcher@stepfun.com" class="uri">hatcher@stepfun.com</a>),  Bruce Wang (<a href="brucewang@stepfun.com" class="uri">brucewang@stepfun.com</a>)
 
+## References
+
+[1] <div class="APACrefauthors">
+
+Anastassiou, P., Chen, J., Chen, J., Chen, Y., Chen, Z., Chen, Z.others
+
+</div>
+
+ 
+
+.
+
+Seed-tts: A family of high-quality versatile speech generation models.
+
+.
+
+[2] <div class="APACrefauthors">
+
+Bradley, RA.  Terry, ME.
+
+</div>
+
+ 
+
+.
+
+Rank analysis of incomplete block designs: I. the method of paired comparisons.
+
+.
+
+<div class="APACrefURL">
+
+<https://api.semanticscholar.org/CorpusID:125209808>
+
+</div>
+
+[3] <div class="APACrefauthors">
+
+bytedance.
+
+</div>
+
+ 
+
+.
+
+doubaovoice.
+
+.
+
+[4] <div class="APACrefauthors">
+
+Chen, Q., Chen, Y., Chen, Y., Chen, M., Chen, Y., Deng, C.others
+
+</div>
+
+ 
+
+.
+
+Minmo: A multimodal large language model for seamless voice interaction.
+
+.
+
+[5] <div class="APACrefauthors">
+
+Chen, Y., Zheng, S., Wang, H., Cheng, L., Chen, Q.  Qi, J.
+
+</div>
+
+ 
+
+.
+
+An enhanced res2net with local and global feature fusion for speaker verification.
+
+.
+
+[6] <div class="APACrefauthors">
+
+Chu, Y., Xu, J., Yang, Q., Wei, H., Wei, X., Guo, Z.others
+
+</div>
+
+ 
+
+.
+
+Qwen2-audio technical report.
+
+.
+
+[7] <div class="APACrefauthors">
+
+Chu, Y., Xu, J., Yang, Q., Wei, H., Wei, X., Guo, Z.others
+
+</div>
+
+ 
+
+.
+
+Qwen2-audio technical report.
+
+.
+
+[8] <div class="APACrefauthors">
+
+Das, N., Dingliwal, S., Ronanki, S., Paturi, R., Huang, Z., Mathur, P.others
+
+</div>
+
+ 
+
+.
+
+Speechverse: A large-scale generalizable audio language model.
+
+.
+
+[9] <div class="APACrefauthors">
+
+Défossez, A., Mazaré, L., Orsini, M., Royer, A., Pérez, P., Jégou, H.Zeghidour, N.
+
+</div>
+
+ 
+
+.
+
+Moshi: a speech-text foundation model for real-time dialogue.
+
+.
+
+[10] <div class="APACrefauthors">
+
+Du, Z., Chen, Q., Zhang, S., Hu, K., Lu, H., Yang, Y.others
+
+</div>
+
+ 
+
+.
+
+Cosyvoice: A scalable multilingual zero-shot text-to-speech synthesizer based on supervised semantic tokens.
+
+.
+
+[11] <div class="APACrefauthors">
+
+Du, Z., Wang, Y., Chen, Q., Shi, X., Lv, X., Zhao, T.others
+
+</div>
+
+ 
+
+.
+
+Cosyvoice 2: Scalable streaming speech synthesis with large language models.
+
+.
+
+[12] <div class="APACrefauthors">
+
+Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., Letman, A.others
+
+</div>
+
+ 
+
+.
+
+The llama 3 herd of models.
+
+.
+
+[13] <div class="APACrefauthors">
+
+Fang, Q., Guo, S., Zhou, Y., Ma, Z., Zhang, S.  Feng, Y.
+
+</div>
+
+ 
+
+.
+
+Llama-omni: Seamless speech interaction with large language models.
+
+.
+
+[14] <div class="APACrefauthors">
+
+Gao, H., Shao, H., Wang, X., Qiu, C., Shen, Y., Cai, S.others
+
+</div>
+
+ 
+
+.
+
+Lucy: Linguistic understanding and control yielding early stage of her.
+
+.
+
+[15] <div class="APACrefauthors">
+
+Gao, Z., Zhang, S., McLoughlin, I.  Yan, Z.
+
+</div>
+
+ 
+
+.
+
+Paraformer: Fast and accurate parallel transformer for non-autoregressive end-to-end speech recognition.
+
+.
+
+[16] <div class="APACrefauthors">
+
+Hu, S., Zhou, L., Liu, S., Chen, S., Meng, L., Hao, H.others
+
+</div>
+
+ 
+
+.
+
+Wavllm: Towards robust and adaptive speech large language model.
+
+.
+
+[17] <div class="APACrefauthors">
+
+Huang, R., Li, M., Yang, D., Shi, J., Chang, X., Ye, Z.others
+
+</div>
+
+ 
+
+.
+
+Audiogpt: Understanding and generating speech, music, sound, and talking head.
+
+Proceedings of the aaai conference on artificial intelligence ( 38,  23802–23804).
+
+[18] <div class="APACrefauthors">
+
+Hurst, A., Lerer, A., Goucher, AP., Perelman, A., Ramesh, A., Clark, A.others
+
+</div>
+
+ 
+
+.
+
+Gpt-4o system card.
+
+.
+
+[19] <div class="APACrefauthors">
+
+Kong, Q., Cao, Y., Iqbal, T., Wang, Y., Wang, W.  Plumbley, MD.
+
+</div>
+
+ 
+
+.
+
+Panns: Large-scale pretrained audio neural networks for audio pattern recognition.
+
+.
+
+[20] <div class="APACrefauthors">
+
+Ming, R., Wu, J., Huang, Z., Ju, Z., Hu, J., Peng, L.  Zhou, S.
+
+</div>
+
+ 
+
+.
+
+Advancing auto-regressive continuation for video frames.
+
+.
+
+[21] <div class="APACrefauthors">
+
+Nguyen, TA., Muller, B., Yu, B., Costa-Jussa, MR., Elbayad, M., Popuri, S.others
+
+</div>
+
+ 
+
+.
+
+Spirit-lm: Interleaved spoken and written language model.
+
+.
+
+[22] <div class="APACrefauthors">
+
+Radford, A., Kim, JW., Xu, T., Brockman, G., McLeavey, C.  Sutskever, I.
+
+</div>
+
+ 
+
+.
+
+Robust speech recognition via large-scale weak supervision.
+
+International conference on machine learning ( 28492–28518).
+
+[23] <div class="APACrefauthors">
+
+Rouard, S., Massa, F.  Défossez, A.
+
+</div>
+
+ 
+
+.
+
+Hybrid transformers for music source separation.
+
+Icassp 23.
+
+[24] <div class="APACrefauthors">
+
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A.  Klimov, O.
+
+</div>
+
+ 
+
+.
+
+Proximal policy optimization algorithms.
+
+.
+
+[25] <div class="APACrefauthors">
+
+StepFun.
+
+</div>
+
+ 
+
+.
+
+Step-1: A 130b large language model.
+
+.
+
+[26] <div class="APACrefauthors">
+
+StepFun.
+
+</div>
+
+ 
+
+.
+
+Step-2.
+
+.
+
+[27] <div class="APACrefauthors">
+
+Wang, X., Li, Y., Fu, C., Shen, Y., Xie, L., Li, K.Ma, L.
+
+</div>
+
+ 
+
+.
+
+Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen llm.
+
+.
+
+[28] <div class="APACrefauthors">
+
+Xie, Z.  Wu, C.
+
+</div>
+
+ 
+
+.
+
+Mini-omni: Language models can hear, talk while thinking in streaming.
+
+.
+
+[29] <div class="APACrefauthors">
+
+Zeng, A., Du, Z., Liu, M., Wang, K., Jiang, S., Zhao, L.Tang, J.
+
+</div>
+
+ 
+
+.
+
+Glm-4-voice: Towards intelligent and human-like end-to-end spoken chatbot.
+
+.
+
+[30] <div class="APACrefauthors">
+
+Zhang, Z., Zhong, Y., Ming, R., Hu, H., Sun, J., Ge, Z.Jin, X.
+
+</div>
+
+ 
+
+.
+
+Disttrain: Addressing model and data heterogeneity with disaggregated training for multimodal large language models.
+
+.
+
 [^1]: <https://huggingface.co/datasets/stepfun-ai/StepEval-Audio-360>

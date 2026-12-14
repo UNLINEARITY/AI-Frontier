@@ -107,7 +107,7 @@ def _sanitize(root, sizes=False):
 
 
 def _keep_classes(el):
-    cls = [c for c in el.get("class", []) if c.startswith(("ltx_", "pf-"))]
+    cls = [c for c in el.get("class", []) if c.startswith(("ltx_", "pf-", "bib-"))]
     if cls:
         el["class"] = cls
     else:
@@ -511,7 +511,8 @@ def _sections(soup, art, blocks):
             while stack[-1][0] >= rank:
                 stack.pop()
             text = b.get_text(" ", strip=True)
-            if REFERENCES.match(text):
+            clean_head = re.sub(r"^(?:\d+(?:\.\d+)*\.?\s+|[A-Z]\.\s+)", "", text).strip()
+            if REFERENCES.match(clean_head):
                 sec = soup.new_tag("section", attrs={"class": "ltx_bibliography"})
                 bib.append(sec)
             else:
@@ -550,23 +551,133 @@ def _sections(soup, art, blocks):
             a["href"] = "#" + anchors[a["href"][1:]]
 
 
+_BIB_BRACKET_RX = re.compile(r"^\s*\[(\d+)\]\s*")
+_BIB_DOT_RX = re.compile(r"^\s*(\d{1,3})\.\s+(?=[A-Z\u4e00-\u9fff\"“])")
+_BIB_LINK_RX = re.compile(
+    r"(?P<url>https?://[^\s<>\"']+)"
+    r"|(?P<arxiv>\barXiv:\s*(\d{4}\.\d{4,5}(?:v\d+)?))"
+    r"|(?P<doi>\bdoi:\s*(10\.\d{4,9}/[^\s<>\"',;]+))",
+    re.I,
+)
+
+
+def _linkify_bib_node(soup, root):
+    """Turn bare URLs, arXiv IDs, and DOIs inside a bibliography entry into safe links."""
+    for node in list(root.descendants):
+        if not isinstance(node, NavigableString):
+            continue
+        if node.find_parent(("a", "code", "pre", "script", "style")):
+            continue
+        text = str(node)
+        if not _BIB_LINK_RX.search(text):
+            continue
+        parts, pos = [], 0
+        for m in _BIB_LINK_RX.finditer(text):
+            if m.start() > pos:
+                parts.append(NavigableString(text[pos:m.start()]))
+            raw = m.group(0)
+            suffix = ""
+            if m.group("url"):
+                url = raw
+                while url and url[-1] in ".,;:!?":
+                    suffix = url[-1] + suffix
+                    url = url[:-1]
+                while url.endswith(")") and url.count(")") > url.count("("):
+                    suffix = ")" + suffix
+                    url = url[:-1]
+                href = url
+                label = url
+                cls = "bib-link"
+            elif m.group("arxiv"):
+                aid = m.group(3)
+                href = f"https://arxiv.org/abs/{aid}"
+                label = raw
+                cls = "bib-link bib-arxiv"
+            else:
+                doi = m.group(5).rstrip(".,;:)")
+                suffix = raw[len(raw) - (len(m.group(5)) - len(doi)):]
+                href = f"https://doi.org/{doi}"
+                label = raw[: len(raw) - len(suffix)] if suffix else raw
+                cls = "bib-link bib-doi"
+            a = soup.new_tag("a", attrs={"class": cls, "href": href, "target": "_blank", "rel": "noopener"})
+            a.string = label
+            parts.append(a)
+            if suffix:
+                parts.append(NavigableString(suffix))
+            pos = m.end()
+        if pos < len(text):
+            parts.append(NavigableString(text[pos:]))
+        for p in parts:
+            node.insert_before(p)
+        node.extract()
+
+
+def _strip_bib_prefix(container, pattern):
+    first = next((x for x in container.descendants if isinstance(x, NavigableString) and x.strip()), None)
+    if first is None or first.find_parent("a"):
+        return None
+    m = pattern.match(str(first))
+    if not m:
+        return None
+    num = m.group(1)
+    remainder = str(first)[m.end():]
+    if remainder:
+        first.replace_with(remainder)
+    else:
+        first.extract()
+    return num
+
+
 def _bibliography(soup, sec):
     """A references section is a list of works, not text to fold: LaTeXML's bibliography, shown at Full."""
     items = []
     for ch in [c for c in sec.contents if isinstance(c, Tag) and not re.fullmatch(r"h[1-6]", c.name)]:
         if ch.name in ("ul", "ol"):
-            for li in ch.find_all("li", recursive=False):
+            start = int(ch.get("start") or 1) if ch.name == "ol" else None
+            for idx, li in enumerate(ch.find_all("li", recursive=False)):
                 tag = li.find(class_="ltx_tag")
                 if tag:
                     tag.decompose()
-                items.append(li)
+                items.append((li, start + idx if start is not None else None))
         elif ch.get_text("").strip():
-            items.append(ch)
+            items.append((ch, None))
         ch.extract()
+    # Detect whether un-listed paragraphs use "1. Author..." sequential numbering.
+    dot_sequential = (
+        len(items) >= 2
+        and _BIB_DOT_RX.match(items[0][0].get_text("", strip=False)) is not None
+        and _BIB_DOT_RX.match(items[0][0].get_text("", strip=False)).group(1) == "1"
+    )
     ul = soup.new_tag("ul", attrs={"class": "ltx_biblist"})
-    for n, it in enumerate(items, 1):   # a work keeps the id its citations point at (JATS: <ref id="B3">)
-        li = soup.new_tag("li", attrs={"class": "ltx_bibitem", "id": it.get("id") or f"bib{n}"})
+    used_ids = set()
+    for n, (it, ol_num) in enumerate(items, 1):   # a work keeps the id its citations point at (JATS: <ref id="B3">)
+        explicit_num = _strip_bib_prefix(it, _BIB_BRACKET_RX)
+        if explicit_num is None and dot_sequential:
+            explicit_num = _strip_bib_prefix(it, _BIB_DOT_RX)
+        num_str = explicit_num or (str(ol_num) if ol_num is not None else None)
+        bid = it.get("id") or (f"bib{num_str}" if num_str else f"bib-item-{n}")
+        if bid in used_ids:
+            bid = f"{bid}-{n}"
+        used_ids.add(bid)
+        attrs = {"class": "ltx_bibitem", "id": bid}
+        if num_str:
+            attrs["data-num"] = num_str
+        li = soup.new_tag("li", attrs=attrs)
+        if num_str:
+            tag = soup.new_tag("span", attrs={"class": "ltx_tag_bibitem"})
+            tag.string = f"[{num_str}]"
+            li.append(tag)
+            li.append(NavigableString(" "))
+        body = soup.new_tag("span", attrs={"class": "bib-body"})
         for x in list(it.contents):
-            li.append(x.extract() if isinstance(x, Tag) else NavigableString(str(x)))
+            if isinstance(x, Tag) and x.name == "p":
+                if body.contents:
+                    body.append(NavigableString(" "))
+                for child in list(x.contents):
+                    body.append(child.extract() if isinstance(child, Tag) else NavigableString(str(child)))
+            else:
+                body.append(x.extract() if isinstance(x, Tag) else NavigableString(str(x)))
+        _linkify_bib_node(soup, body)
+        li.append(body)
         ul.append(li)
     sec.append(ul)

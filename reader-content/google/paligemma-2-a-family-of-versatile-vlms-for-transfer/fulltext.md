@@ -228,233 +228,231 @@ From evaluations on PaliGemma \[9\] we already know that going from 32-bit float
 
 With PaliGemma 2 we present a new family of open-weight models spanning a broad range of model sizes an input resolutions. PaliGemma 2 obtains strong transfer performance across a broad range of captioning, VQA, and video tasks. In particular, the newly added larger variants lead to significant improvements compared to PaliGemma for users with a larger compute budget. Furthermore, we show that PaliGemma 2 excels in applications beyond what was considered in PaliGemma, including domains like music, molecules, and medical imaging.
 
-112
+## References
 
-urlstyle
+[1] M. Acharya, K. Kafle, and C. Kanan. : Answering complex counting questions. In *AAAI*, 2019.
 
-M. Acharya, K. Kafle, and C. Kanan. : Answering complex counting questions. In *AAAI*, 2019.
+[2] H. Agrawal, K. Desai, Y. Wang, X. Chen, R. Jain, M. Johnson, D. Batra, D. Parikh, S. Lee, and P. Anderson. : Novel object captioning at scale. In *ICCV*, 2019.
 
-H. Agrawal, K. Desai, Y. Wang, X. Chen, R. Jain, M. Johnson, D. Batra, D. Parikh, S. Lee, and P. Anderson. : Novel object captioning at scale. In *ICCV*, 2019.
+[3] I. Alabdulmohsin, X. Zhai, A. Kolesnikov, and L. Beyer. Getting vit in shape: Scaling laws for compute-optimal model design. In *NeurIPS*, 2023.
 
-I. Alabdulmohsin, X. Zhai, A. Kolesnikov, and L. Beyer. Getting vit in shape: Scaling laws for compute-optimal model design. In *NeurIPS*, 2023.
+[4] J.-B. Alayrac, J. Donahue, P. Luc, A. Miech, I. Barr, Y. Hasson, K. Lenc, A. Mensch, K. Millican, M. Reynolds, R. Ring, E. Rutherford, S. Cabi, T. Han, Z. Gong, S. Samangooei, M. Monteiro, J. Menick, S. Borgeaud, A. Brock, A. Nematzadeh, S. Sharifzadeh, M. Binkowski, R. Barreira, O. Vinyals, A. Zisserman, and K. Simonyan. Flamingo: a visual language model for few-shot learning. In *NeurIPS*, 2022.
 
-J.-B. Alayrac, J. Donahue, P. Luc, A. Miech, I. Barr, Y. Hasson, K. Lenc, A. Mensch, K. Millican, M. Reynolds, R. Ring, E. Rutherford, S. Cabi, T. Han, Z. Gong, S. Samangooei, M. Monteiro, J. Menick, S. Borgeaud, A. Brock, A. Nematzadeh, S. Sharifzadeh, M. Binkowski, R. Barreira, O. Vinyals, A. Zisserman, and K. Simonyan. Flamingo: a visual language model for few-shot learning. In *NeurIPS*, 2022.
+[5] J. Bai, S. Bai, S. Yang, S. Wang, S. Tan, P. Wang, J. Lin, C. Zhou, and J. Zhou. Qwen-VL: A versatile vision-language model for understanding, localization, text reading, and beyond. *arXiv:2308.12966*, 2023.
 
-J. Bai, S. Bai, S. Yang, S. Wang, S. Tan, P. Wang, J. Lin, C. Zhou, and J. Zhou. Qwen-VL: A versatile vision-language model for understanding, localization, text reading, and beyond. *arXiv:2308.12966*, 2023.
+[6] I. Bello, H. Pham, Q. V. Le, M. Norouzi, and S. Bengio. Neural combinatorial optimization with reinforcement learning. *arXiv:1611.09940*, 2016.
 
-I. Bello, H. Pham, Q. V. Le, M. Norouzi, and S. Bengio. Neural combinatorial optimization with reinforcement learning. *arXiv:1611.09940*, 2016.
+[7] J. Betker, G. Goh, L. Jing, T. Brooks, J. Wang, L. Li, L. Ouyang, J. Zhuang, J. Lee, Y. Guo, et al. Improving image generation with better captions. Technical Report, 2023.
 
-J. Betker, G. Goh, L. Jing, T. Brooks, J. Wang, L. Li, L. Ouyang, J. Zhuang, J. Lee, Y. Guo, et al. Improving image generation with better captions. Technical Report, 2023.
+[8] L. Beyer, X. Zhai, and A. Kolesnikov. Big vision. <https://github.com/google-research/big_vision>, 2022.
 
-L. Beyer, X. Zhai, and A. Kolesnikov. Big vision. <https://github.com/google-research/big_vision>, 2022.
+[9] L. Beyer, A. Steiner, A. S. Pinto, A. Kolesnikov, X. Wang, D. Salz, M. Neumann, I. Alabdulmohsin, M. Tschannen, E. Bugliarello, T. Unterthiner, D. Keysers, S. Koppula, F. Liu, A. Grycner, A. Gritsenko, N. Houlsby, M. Kumar, K. Rong, J. Eisenschlos, R. Kabra, M. Bauer, M. Bošnjak, X. Chen, M. Minderer, P. Voigtlaender, I. Bica, I. Balazevic, J. Puigcerver, P. Papalampidi, O. Henaff, X. Xiong, R. Soricut, J. Harmsen, and X. Zhai. . *arXiv:2407.07726*, 2024.
 
-L. Beyer, A. Steiner, A. S. Pinto, A. Kolesnikov, X. Wang, D. Salz, M. Neumann, I. Alabdulmohsin, M. Tschannen, E. Bugliarello, T. Unterthiner, D. Keysers, S. Koppula, F. Liu, A. Grycner, A. Gritsenko, N. Houlsby, M. Kumar, K. Rong, J. Eisenschlos, R. Kabra, M. Bauer, M. Bošnjak, X. Chen, M. Minderer, P. Voigtlaender, I. Bica, I. Balazevic, J. Puigcerver, P. Papalampidi, O. Henaff, X. Xiong, R. Soricut, J. Harmsen, and X. Zhai. . *arXiv:2407.07726*, 2024.
+[10] A. F. Biten, R. Tito, A. Mafla, L. Gomez, M. Rusinol, C. Jawahar, E. Valveny, and D. Karatzas. Scene text visual question answering. In *ICCV*, Oct. 2019.
 
-A. F. Biten, R. Tito, A. Mafla, L. Gomez, M. Rusinol, C. Jawahar, E. Valveny, and D. Karatzas. Scene text visual question answering. In *ICCV*, Oct. 2019.
+[11] S. Changpinyo, D. Kukliansy, I. Szpektor, X. Chen, N. Ding, and R. Soricut. All you may need for VQA are image captions. In *NAACL*, 2022.
 
-S. Changpinyo, D. Kukliansy, I. Szpektor, X. Chen, N. Ding, and R. Soricut. All you may need for VQA are image captions. In *NAACL*, 2022.
+[12] D. L. Chen and W. B. Dolan. Collecting highly parallel data for paraphrase evaluation. In *ACL*, 2011.
 
-D. L. Chen and W. B. Dolan. Collecting highly parallel data for paraphrase evaluation. In *ACL*, 2011.
+[13] T. Chen, S. Saxena, L. Li, D. J. Fleet, and G. E. Hinton. Pix2seq: A language modeling framework for object detection. In *ICLR*, 2022.
 
-T. Chen, S. Saxena, L. Li, D. J. Fleet, and G. E. Hinton. Pix2seq: A language modeling framework for object detection. In *ICLR*, 2022.
+[14] X. Chen, X. Wang, S. Changpinyo, A. J. Piergiovanni, P. Padlewski, D. Salz, S. Goodman, A. Grycner, B. Mustafa, L. Beyer, A. Kolesnikov, J. Puigcerver, N. Ding, K. Rong, H. Akbari, G. Mishra, L. Xue, A. Thapliyal, J. Bradbury, W. Kuo, M. Seyedhosseini, C. Jia, B. K. Ayan, C. Riquelme, A. Steiner, A. Angelova, X. Zhai, N. Houlsby, and R. Soricut. : A jointly-scaled multilingual language-image model. *arXiv:2209.06794*, 2022.
 
-X. Chen, X. Wang, S. Changpinyo, A. J. Piergiovanni, P. Padlewski, D. Salz, S. Goodman, A. Grycner, B. Mustafa, L. Beyer, A. Kolesnikov, J. Puigcerver, N. Ding, K. Rong, H. Akbari, G. Mishra, L. Xue, A. Thapliyal, J. Bradbury, W. Kuo, M. Seyedhosseini, C. Jia, B. K. Ayan, C. Riquelme, A. Steiner, A. Angelova, X. Zhai, N. Houlsby, and R. Soricut. : A jointly-scaled multilingual language-image model. *arXiv:2209.06794*, 2022.
+[15] X. Chen, X. Wang, L. Beyer, A. Kolesnikov, J. Wu, P. Voigtlaender, B. Mustafa, S. Goodman, I. Alabdulmohsin, P. Padlewski, D. Salz, X. Xiong, D. Vlasic, F. Pavetic, K. Rong, T. Yu, D. Keysers, X. Zhai, and R. Soricut. vision language models: Smaller, faster, stronger. *arXiv:2310.09199*, 2023.
 
-X. Chen, X. Wang, L. Beyer, A. Kolesnikov, J. Wu, P. Voigtlaender, B. Mustafa, S. Goodman, I. Alabdulmohsin, P. Padlewski, D. Salz, X. Xiong, D. Vlasic, F. Pavetic, K. Rong, T. Yu, D. Keysers, X. Zhai, and R. Soricut. vision language models: Smaller, faster, stronger. *arXiv:2310.09199*, 2023.
+[16] X. Chen, J. Djolonga, P. Padlewski, B. Mustafa, S. Changpinyo, J. Wu, C. R. Ruiz, S. Goodman, X. Wang, Y. Tay, S. Shakeri, M. Dehghani, D. Salz, M. Lucic, M. Tschannen, A. Nagrani, H. Hu, M. Joshi, B. Pang, C. Montgomery, P. Pietrzyk, M. Ritter, A. J. Piergiovanni, M. Minderer, F. Pavetic, A. Waters, G. Li, I. Alabdulmohsin, L. Beyer, J. Amelot, K. Lee, A. P. Steiner, Y. Li, D. Keysers, A. Arnab, Y. Xu, K. Rong, A. Kolesnikov, M. Seyedhosseini, A. Angelova, X. Zhai, N. Houlsby, and R. Soricut. : On scaling up a multilingual vision and language model. In *CVPR*, 2024.
 
-X. Chen, J. Djolonga, P. Padlewski, B. Mustafa, S. Changpinyo, J. Wu, C. R. Ruiz, S. Goodman, X. Wang, Y. Tay, S. Shakeri, M. Dehghani, D. Salz, M. Lucic, M. Tschannen, A. Nagrani, H. Hu, M. Joshi, B. Pang, C. Montgomery, P. Pietrzyk, M. Ritter, A. J. Piergiovanni, M. Minderer, F. Pavetic, A. Waters, G. Li, I. Alabdulmohsin, L. Beyer, J. Amelot, K. Lee, A. P. Steiner, Y. Li, D. Keysers, A. Arnab, Y. Xu, K. Rong, A. Kolesnikov, M. Seyedhosseini, A. Angelova, X. Zhai, N. Houlsby, and R. Soricut. : On scaling up a multilingual vision and language model. In *CVPR*, 2024.
+[17] C. K. Ch’ng and C. S. Chan. : A comprehensive dataset for scene text detection and recognition. In *ICDAR*, 2017.
 
-C. K. Ch’ng and C. S. Chan. : A comprehensive dataset for scene text detection and recognition. In *ICDAR*, 2017.
+[18] W. Dai, J. Li, D. Li, A. M. H. Tiong, J. Zhao, W. Wang, B. Li, P. Fung, and S. Hoi. InstructBLIP: Towards general-purpose vision-language models with instruction tuning. *arxiv:2305.06500*, 2023.
 
-W. Dai, J. Li, D. Li, A. M. H. Tiong, J. Zhao, W. Wang, B. Li, P. Fung, and S. Hoi. InstructBLIP: Towards general-purpose vision-language models with instruction tuning. *arxiv:2305.06500*, 2023.
+[19] M. Deitke, C. Clark, S. Lee, R. Tripathi, Y. Yang, J. S. Park, M. Salehi, N. Muennighoff, K. Lo, L. Soldaini, et al. Molmo and PixMo: Open weights and open data for state-of-the-art multimodal models. *arXiv:2409.17146*, 2024.
 
-M. Deitke, C. Clark, S. Lee, R. Tripathi, Y. Yang, J. S. Park, M. Salehi, N. Muennighoff, K. Lo, L. Soldaini, et al. Molmo and PixMo: Open weights and open data for state-of-the-art multimodal models. *arXiv:2409.17146*, 2024.
+[20] K. Desai and J. Johnson. Virtex: Learning visual representations from textual annotations. In *CVPR*, 2021.
 
-K. Desai and J. Johnson. Virtex: Learning visual representations from textual annotations. In *CVPR*, 2021.
+[21] Gemma Team. Gemma: Open models based on gemini research and technology. *arXiv:2403.08295*, 2024.
 
-Gemma Team. Gemma: Open models based on gemini research and technology. *arXiv:2403.08295*, 2024.
+[22] Gemma Team. Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*, 2024.
 
-Gemma Team. Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*, 2024.
+[23] A. L. Goldberger, L. A. Amaral, L. Glass, J. M. Hausdorff, P. C. Ivanov, R. G. Mark, J. E. Mietus, G. B. Moody, C.-K. Peng, and H. E. Stanley. , PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. *Circulation*, 101 (23), 2000.
 
-A. L. Goldberger, L. A. Amaral, L. Glass, J. M. Hausdorff, P. C. Ivanov, R. G. Mark, J. E. Mietus, G. B. Moody, C.-K. Peng, and H. E. Stanley. , PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. *Circulation*, 101 (23), 2000.
+[24] Google Cloud. Introduction to Cloud TPU. <https://cloud.google.com/tpu/docs/intro-to-tpu>, 20xx. Accessed: 2024-07-04.
 
-Google Cloud. Introduction to Cloud TPU. <https://cloud.google.com/tpu/docs/intro-to-tpu>, 20xx. Accessed: 2024-07-04.
+[25] Y. Goyal, T. Khot, D. Summers-Stay, D. Batra, and D. Parikh. Making the V in VQA matter: Elevating the role of image understanding in Visual Question Answering. In *CVPR*, 2017.
 
-Y. Goyal, T. Khot, D. Summers-Stay, D. Batra, and D. Parikh. Making the V in VQA matter: Elevating the role of image understanding in Visual Question Answering. In *CVPR*, 2017.
+[26] D. Gurari, Q. Li, A. J. Stangl, A. Guo, C. Lin, K. Grauman, J. Luo, and J. P. Bigham. : Answering visual questions from blind people. In *CVPR*, 2018.
 
-D. Gurari, Q. Li, A. J. Stangl, A. Guo, C. Lin, K. Grauman, J. Luo, and J. P. Bigham. : Answering visual questions from blind people. In *CVPR*, 2018.
+[27] T.-Y. Hsu, C. L. Giles, and T.-H. Huang. Scicap: Generating captions for scientific figures. *arXiv:2110.11624*, 2021.
 
-T.-Y. Hsu, C. L. Giles, and T.-H. Huang. Scicap: Generating captions for scientific figures. *arXiv:2110.11624*, 2021.
+[28] Y. Huang, N. Lu, D. Chen, Y. Li, Z. Xie, S. Zhu, L. Gao, and W. Peng. Improving table structure recognition with visual-alignment sequential coordinate modeling. In *CVPR*, 2023.
 
-Y. Huang, N. Lu, D. Chen, Y. Li, Z. Xie, S. Zhu, L. Gao, and W. Peng. Improving table structure recognition with visual-alignment sequential coordinate modeling. In *CVPR*, 2023.
+[29] D. Hudson and C. Manning. : A new dataset for real-world visual reasoning and compositional question answering. *CVPR*, 2019.
 
-D. Hudson and C. Manning. : A new dataset for real-world visual reasoning and compositional question answering. *CVPR*, 2019.
+[30] S. Jain, A. Agrawal, A. Saporta, S. Truong, T. Bui, P. Chambon, Y. Zhang, M. P. Lungren, A. Y. Ng, C. Langlotz, et al. : Extracting clinical entities and relations from radiology reports. In *NeurIPS Datasets and Benchmarks Track*, 2022.
 
-S. Jain, A. Agrawal, A. Saporta, S. Truong, T. Bui, P. Chambon, Y. Zhang, M. P. Lungren, A. Y. Ng, C. Langlotz, et al. : Extracting clinical entities and relations from radiology reports. In *NeurIPS Datasets and Benchmarks Track*, 2022.
+[31] C. Jia, Y. Yang, Y. Xia, Y. Chen, Z. Parekh, H. Pham, Q. V. Le, Y. Sung, Z. Li, and T. Duerig. Scaling up visual and vision-language representation learning with noisy text supervision. In *ICML*, 2021.
 
-C. Jia, Y. Yang, Y. Xia, Y. Chen, Z. Parekh, H. Pham, Q. V. Le, Y. Sung, Z. Li, and T. Duerig. Scaling up visual and vision-language representation learning with noisy text supervision. In *ICML*, 2021.
+[32] G. Jocher, J. Qiu, and A. Chaurasia. , 2023. URL <https://github.com/ultralytics/ultralytics>.
 
-G. Jocher, J. Qiu, and A. Chaurasia. , 2023. URL <https://github.com/ultralytics/ultralytics>.
+[33] A. E. Johnson, T. J. Pollard, S. J. Berkowitz, N. R. Greenbaum, M. P. Lungren, C.-Y. Deng, R. G. Mark, and S. Horng. , a de-identified publicly available database of chest radiographs with free-text reports. *Scientific data*, 6 (1): 317, 2019.
 
-A. E. Johnson, T. J. Pollard, S. J. Berkowitz, N. R. Greenbaum, M. P. Lungren, C.-Y. Deng, R. G. Mark, and S. Horng. , a de-identified publicly available database of chest radiographs with free-text reports. *Scientific data*, 6 (1): 317, 2019.
+[34] O. F. Kar, A. Tonioni, P. Poklukar, A. Kulshrestha, A. Zamir, and F. Tombari. : Broadening the visual encoding of vision-language models. *arXiv:2404.07204*, 2024.
 
-O. F. Kar, A. Tonioni, P. Poklukar, A. Kulshrestha, A. Zamir, and F. Tombari. : Broadening the visual encoding of vision-language models. *arXiv:2404.07204*, 2024.
+[35] S. Karamcheti, S. Nair, A. Balakrishna, P. Liang, T. Kollar, and D. Sadigh. Prismatic VLMs: Investigating the design space of visually-conditioned language models. *arXiv:2402.07865*, 2024.
 
-S. Karamcheti, S. Nair, A. Balakrishna, P. Liang, T. Kollar, and D. Sadigh. Prismatic VLMs: Investigating the design space of visually-conditioned language models. *arXiv:2402.07865*, 2024.
+[36] D. Karatzas, L. Gomez-Bigorda, A. Nicolaou, S. K. Ghosh, A. D. Bagdanov, M. Iwamura, J. Matas, L. Neumann, V. R. Chandrasekhar, S. Lu, F. Shafait, S. Uchida, and E. Valveny. 2015 competition on robust reading. In *ICDAR*, 2015.
 
-D. Karatzas, L. Gomez-Bigorda, A. Nicolaou, S. K. Ghosh, A. D. Bagdanov, M. Iwamura, J. Matas, L. Neumann, V. R. Chandrasekhar, S. Lu, F. Shafait, S. Uchida, and E. Valveny. 2015 competition on robust reading. In *ICDAR*, 2015.
+[37] K. Karkkainen and J. Joo. Fairface: Face attribute dataset for balanced race, gender, and age for bias measurement and mitigation. In *WACV*, 2021.
 
-K. Karkkainen and J. Joo. Fairface: Face attribute dataset for balanced race, gender, and age for bias measurement and mitigation. In *WACV*, 2021.
+[38] T. Kawakatsu. Multi-cell decoder and mutual learning for table structure and character recognition. In *ICDAR*, 2024.
 
-T. Kawakatsu. Multi-cell decoder and mutual learning for table structure and character recognition. In *ICDAR*, 2024.
+[39] S. Kazemzadeh, V. Ordonez, M. Matten, and T. Berg. eferItGame: Referring to objects in photographs of natural scenes. In *EMNLP*, Oct. 2014.
 
-S. Kazemzadeh, V. Ordonez, M. Matten, and T. Berg. eferItGame: Referring to objects in photographs of natural scenes. In *EMNLP*, Oct. 2014.
+[40] A. Kembhavi, M. Salvato, E. Kolve, M. Seo, H. Hajishirzi, and A. Farhadi. A diagram is worth a dozen images. In *ECCV*, 2016.
 
-A. Kembhavi, M. Salvato, E. Kolve, M. Seo, H. Hajishirzi, and A. Farhadi. A diagram is worth a dozen images. In *ECCV*, 2016.
+[41] S. Kim, P. A. Thiessen, E. E. Bolton, J. Chen, G. Fu, A. Gindulyte, L. Han, J. He, S. He, B. A. Shoemaker, et al. Pubchem substance and compound databases. *Nucleic acids research*, 44 (D1): D1202–D1213, 2016.
 
-S. Kim, P. A. Thiessen, E. E. Bolton, J. Chen, G. Fu, A. Gindulyte, L. Han, J. He, S. He, B. A. Shoemaker, et al. Pubchem substance and compound databases. *Nucleic acids research*, 44 (D1): D1202–D1213, 2016.
+[42] D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. *arXiv:1412.6980*, 2017.
 
-D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. *arXiv:1412.6980*, 2017.
+[43] R. Krishna, K. Hata, F. Ren, L. Fei-Fei, and J. Carlos Niebles. Dense-captioning events in videos. In *ICCV*, 2017.
 
-R. Krishna, K. Hata, F. Ren, L. Fei-Fei, and J. Carlos Niebles. Dense-captioning events in videos. In *ICCV*, 2017.
+[44] I. Krylov, S. Nosov, and V. Sovrasov. Open images v5 text annotation and yet another mask text spotter. In *ACCV*, 2021.
 
-I. Krylov, S. Nosov, and V. Sovrasov. Open images v5 text annotation and yet another mask text spotter. In *ACCV*, 2021.
+[45] H. Laurençon, L. Tronchon, M. Cord, and V. Sanh. What matters when building vision-language models? *arXiv:2405.02246*, 2024.
 
-H. Laurençon, L. Tronchon, M. Cord, and V. Sanh. What matters when building vision-language models? *arXiv:2405.02246*, 2024.
+[46] A. Lees, V. Q. Tran, Y. Tay, J. Sorensen, J. Gupta, D. Metzler, and L. Vasserman. A new generation of perspective API: Efficient multilingual character-level transformers. *arXiv:2202.11176*, 2022.
 
-A. Lees, V. Q. Tran, Y. Tay, J. Sorensen, J. Gupta, D. Metzler, and L. Vasserman. A new generation of perspective API: Efficient multilingual character-level transformers. *arXiv:2202.11176*, 2022.
+[47] B. Li, H. Zhang, K. Zhang, D. Guo, Y. Zhang, R. Zhang, F. Li, Z. Liu, and C. Li. : What else influences visual instruction tuning beyond data?, May 2024. URL <https://llava-vl.github.io/blog/2024-05-25-llava-next-ablations/>.
 
-B. Li, H. Zhang, K. Zhang, D. Guo, Y. Zhang, R. Zhang, F. Li, Z. Liu, and C. Li. : What else influences visual instruction tuning beyond data?, May 2024. URL <https://llava-vl.github.io/blog/2024-05-25-llava-next-ablations/>.
+[48] J. Li, D. Li, S. Savarese, and S. C. H. Hoi. bootstrapping language-image pre-training with frozen image encoders and large language models. In *ICML*, 2023.
 
-J. Li, D. Li, S. Savarese, and S. C. H. Hoi. bootstrapping language-image pre-training with frozen image encoders and large language models. In *ICML*, 2023.
+[49] Y. Li, G. Li, L. He, J. Zheng, H. Li, and Z. Guan. : Generating natural language description for mobileuser interface elements. In *EMNLP*, 2020.
 
-Y. Li, G. Li, L. He, J. Zheng, H. Li, and Z. Guan. : Generating natural language description for mobileuser interface elements. In *EMNLP*, 2020.
+[50] Y. Li, H. Mao, R. Girshick, and K. He. Exploring plain vision transformer backbones for object detection. In *ECCV*, 2022.
 
-Y. Li, H. Mao, R. Girshick, and K. He. Exploring plain vision transformer backbones for object detection. In *ECCV*, 2022.
+[51] T. Lin, M. Maire, S. J. Belongie, L. D. Bourdev, R. B. Girshick, J. Hays, P. Perona, D. Ramanan, P. Doll’a r, and C. L. Zitnick. Microsoft COCO: common objects in context. *arXiv:1405.0312*, 2014.
 
-T. Lin, M. Maire, S. J. Belongie, L. D. Bourdev, R. B. Girshick, J. Hays, P. Perona, D. Ramanan, P. Doll’a r, and C. L. Zitnick. Microsoft COCO: common objects in context. *arXiv:1405.0312*, 2014.
+[52] F. Liu, E. Bugliarello, E. M. Ponti, S. Reddy, N. Collier, and D. Elliott. Visually grounded reasoning across languages and cultures. In *EMNLP*, Nov. 2021.
 
-F. Liu, E. Bugliarello, E. M. Ponti, S. Reddy, N. Collier, and D. Elliott. Visually grounded reasoning across languages and cultures. In *EMNLP*, Nov. 2021.
+[53] F. Liu, G. E. T. Emerson, and N. Collier. Visual spatial reasoning. *TACL*, 11: 635–651, 2023.
 
-F. Liu, G. E. T. Emerson, and N. Collier. Visual spatial reasoning. *TACL*, 11: 635–651, 2023.
+[54] H. Liu, C. Li, Q. Wu, and Y. J. Lee. Visual instruction tuning. In *NeurIPS*, 2023.
 
-H. Liu, C. Li, Q. Wu, and Y. J. Lee. Visual instruction tuning. In *NeurIPS*, 2023.
+[55] S. Lobry, D. Marcos, J. Murray, and D. Tuia. : Visual question answering for remote sensing data. *IEEE Trans. on Geoscience and Remote Sensing*, 58 (12), Dec. 2020.
 
-S. Lobry, D. Marcos, J. Murray, and D. Tuia. : Visual question answering for remote sensing data. *IEEE Trans. on Geoscience and Remote Sensing*, 58 (12), Dec. 2020.
+[56] S. Long, S. Qin, D. Panteleev, A. Bissacco, Y. Fujii, and M. Raptis. Towards end-to-end unified scene text detection and layout analysis. In *CVPR*, 2022.
 
-S. Long, S. Qin, D. Panteleev, A. Bissacco, Y. Fujii, and M. Raptis. Towards end-to-end unified scene text detection and layout analysis. In *CVPR*, 2022.
+[57] S. Long, S. Qin, D. Panteleev, A. Bissacco, Y. Fujii, and M. Raptis. 2023 competition on hierarchical text detection and recognition. In *ICDAR*, 2023.
 
-S. Long, S. Qin, D. Panteleev, A. Bissacco, Y. Fujii, and M. Raptis. 2023 competition on hierarchical text detection and recognition. In *ICDAR*, 2023.
+[58] S. Long, S. Qin, Y. Fujii, A. Bissacco, and M. Raptis. Hierarchical text spotter for joint text spotting and layout analysis. In *WACV*, 2024.
 
-S. Long, S. Qin, Y. Fujii, A. Bissacco, and M. Raptis. Hierarchical text spotter for joint text spotting and layout analysis. In *WACV*, 2024.
+[59] P. Lu, S. Mishra, T. Xia, L. Qiu, K.-W. Chang, S.-C. Zhu, O. Tafjord, P. Clark, and A. Kalyan. Learn to explain: Multimodal reasoning via thought chains for science question answering. In *NeurIPS*, 2022.
 
-P. Lu, S. Mishra, T. Xia, L. Qiu, K.-W. Chang, S.-C. Zhu, O. Tafjord, P. Clark, and A. Kalyan. Learn to explain: Multimodal reasoning via thought chains for science question answering. In *NeurIPS*, 2022.
+[60] N. T. Ly and A. Takasu. An end-to-end multi-task learning model for image-based table recognition. *arXiv:2303.08648*, 2023.
 
-N. T. Ly and A. Takasu. An end-to-end multi-task learning model for image-based table recognition. *arXiv:2303.08648*, 2023.
+[61] J. Mao, J. Huang, A. Toshev, O. Camburu, A. L. Yuille, and K. Murphy. Generation and comprehension of unambiguous object descriptions. In *CVPR*, 2016.
 
-J. Mao, J. Huang, A. Toshev, O. Camburu, A. L. Yuille, and K. Murphy. Generation and comprehension of unambiguous object descriptions. In *CVPR*, 2016.
+[62] K. Marino, M. Rastegari, A. Farhadi, and R. Mottaghi. : A visual question answering benchmark requiring external knowledge. In *CVPR*, 2019.
 
-K. Marino, M. Rastegari, A. Farhadi, and R. Mottaghi. : A visual question answering benchmark requiring external knowledge. In *CVPR*, 2019.
+[63] A. Masry, X. L. Do, J. Q. Tan, S. Joty, and E. Hoque. hartQA: A benchmark for question answering about charts with visual and logical reasoning. In *ACL*, May 2022.
 
-A. Masry, X. L. Do, J. Q. Tan, S. Joty, and E. Hoque. hartQA: A benchmark for question answering about charts with visual and logical reasoning. In *ACL*, May 2022.
+[64] M. Mathew, D. Karatzas, R. Manmatha, and C. V. Jawahar. : A dataset for VQA on document images. *arXiv:2007.00398*, 2020.
 
-M. Mathew, D. Karatzas, R. Manmatha, and C. V. Jawahar. : A dataset for VQA on document images. *arXiv:2007.00398*, 2020.
+[65] M. Mathew, V. Bagal, R. Tito, D. Karatzas, E. Valveny, and C. V. Jawahar. . In *WACV*, 2022.
 
-M. Mathew, V. Bagal, R. Tito, D. Karatzas, E. Valveny, and C. V. Jawahar. . In *WACV*, 2022.
+[66] B. McKinzie, Z. Gan, J. Fauconnier, S. Dodge, B. Zhang, P. Dufter, D. Shah, X. Du, F. Peng, F. Weers, A. Belyi, H. Zhang, K. Singh, D. Kang, A. Jain, H. Hè, M. Schwarzer, T. Gunter, X. Kong, A. Zhang, J. Wang, C. Wang, N. Du, T. Lei, S. Wiseman, G. Yin, M. Lee, Z. Wang, R. Pang, P. Grasch, A. Toshev, and Y. Yang. methods, analysis & insights from multimodal LLM pre-training. *arXiv:2403.09611*, 2024.
 
-B. McKinzie, Z. Gan, J. Fauconnier, S. Dodge, B. Zhang, P. Dufter, D. Shah, X. Du, F. Peng, F. Weers, A. Belyi, H. Zhang, K. Singh, D. Kang, A. Jain, H. Hè, M. Schwarzer, T. Gunter, X. Kong, A. Zhang, J. Wang, C. Wang, N. Du, T. Lei, S. Wiseman, G. Yin, M. Lee, Z. Wang, R. Pang, P. Grasch, A. Toshev, and Y. Yang. methods, analysis & insights from multimodal LLM pre-training. *arXiv:2403.09611*, 2024.
+[67] A. Mishra, S. Shekhar, A. K. Singh, and A. Chakraborty. : Visual question answering by reading text in images. In *ICDAR*, 2019.
 
-A. Mishra, S. Shekhar, A. K. Singh, and A. Chakraborty. : Visual question answering by reading text in images. In *ICDAR*, 2019.
+[68] N. Nayef, F. Yin, I. Bizid, H. Choi, Y. Feng, D. Karatzas, Z. Luo, U. Pal, C. Rigaud, J. Chazalon, et al. 2017 robust reading challenge on multi-lingual scene text detection and script identification - RRC-MLT. In *ICDAR*, 2017.
 
-N. Nayef, F. Yin, I. Bizid, H. Choi, Y. Feng, D. Karatzas, Z. Luo, U. Pal, C. Rigaud, J. Chazalon, et al. 2017 robust reading challenge on multi-lingual scene text detection and script identification - RRC-MLT. In *ICDAR*, 2017.
+[69] Y. Onoe, S. Rane, Z. Berger, Y. Bitton, J. Cho, R. Garg, A. Ku, Z. Parekh, J. Pont-Tuset, G. Tanzer, S. Wang, and J. Baldridge. . In *ECCV*, 2024.
 
-Y. Onoe, S. Rane, Z. Berger, Y. Bitton, J. Cho, R. Garg, A. Ku, Z. Parekh, J. Pont-Tuset, G. Tanzer, S. Wang, and J. Baldridge. . In *ECCV*, 2024.
+[70] H. Pang. , Jan. 2024. URL <https://github.com/ppaanngggg/yolo-doclaynet>.
 
-H. Pang. , Jan. 2024. URL <https://github.com/ppaanngggg/yolo-doclaynet>.
+[71] D. Pavlov, M. Rybalkin, B. Karulin, M. Kozhevnikov, A. Savelyev, and A. Churinov. Indigo: Universal cheminformatics API. *Journal of Cheminformatics*, 3 (Suppl 1): P4, 2011.
 
-D. Pavlov, M. Rybalkin, B. Karulin, M. Kozhevnikov, A. Savelyev, and A. Churinov. Indigo: Universal cheminformatics API. *Journal of Cheminformatics*, 3 (Suppl 1): P4, 2011.
+[72] Z. Peng, W. Wang, L. Dong, Y. Hao, S. Huang, S. Ma, and F. Wei. Kosmos-2: Grounding multimodal large language models to the world. *arXiv:2306.14824*, 2023.
 
-Z. Peng, W. Wang, L. Dong, Y. Hao, S. Huang, S. Ma, and F. Wei. Kosmos-2: Grounding multimodal large language models to the world. *arXiv:2306.14824*, 2023.
+[73] J. Pfeiffer, G. Geigle, A. Kamath, J.-M. Steitz, S. Roth, I. Vulić, and I. Gurevych. xGQA: Cross-lingual visual question answering. In *ACL*, 2022.
 
-J. Pfeiffer, G. Geigle, A. Kamath, J.-M. Steitz, S. Roth, I. Vulić, and I. Gurevych. xGQA: Cross-lingual visual question answering. In *ACL*, 2022.
+[74] B. Pfitzmann, C. Auer, M. Dolfi, A. S. Nassar, and P. Staar. : A large human-annotated dataset for document-layout segmentation. In *SIGKDD*, 2022.
 
-B. Pfitzmann, C. Auer, M. Dolfi, A. S. Nassar, and P. Staar. : A large human-annotated dataset for document-layout segmentation. In *SIGKDD*, 2022.
+[75] A. Piergiovanni, W. Kuo, and A. Angelova. Pre-training image-language transformers for open-vocabulary tasks. *arXiv:2209.04372*, 2022.
 
-A. Piergiovanni, W. Kuo, and A. Angelova. Pre-training image-language transformers for open-vocabulary tasks. *arXiv:2209.04372*, 2022.
+[76] Y. Qian, J. Guo, Z. Tu, Z. Li, C. W. Coley, and R. Barzilay. : Robust molecular structure recognition with image-to-graph generation. *J. Chem. Inf. Model.*, 63 (7), 2023.
 
-Y. Qian, J. Guo, Z. Tu, Z. Li, C. W. Coley, and R. Barzilay. : Robust molecular structure recognition with image-to-graph generation. *J. Chem. Inf. Model.*, 63 (7), 2023.
+[77] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger, and I. Sutskever. Learning transferable visual models from natural language supervision. In *ICML*, 2021.
 
-A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger, and I. Sutskever. Learning transferable visual models from natural language supervision. In *ICML*, 2021.
+[78] H. Rashkin, V. Nikolaev, M. Lamm, L. Aroyo, M. Collins, D. Das, S. Petrov, G. S. Tomar, I. Turc, and D. Reitter. Measuring attribution in natural language generation models. *Computational Linguistics*, 49 (4): 777–840, 2023.
 
-H. Rashkin, V. Nikolaev, M. Lamm, L. Aroyo, M. Collins, D. Das, S. Petrov, G. S. Tomar, I. Turc, and D. Reitter. Measuring attribution in natural language generation models. *Computational Linguistics*, 49 (4): 777–840, 2023.
+[79] A. Rı́os-Vila, D. Rizo, J. M. Iñesta, and J. Calvo-Zaragoza. End-to-end optical music recognition for pianoform sheet music. *IJDAR*, 26 (3): 347–362, 2023.
 
-A. Rı́os-Vila, D. Rizo, J. M. Iñesta, and J. Calvo-Zaragoza. End-to-end optical music recognition for pianoform sheet music. *IJDAR*, 26 (3): 347–362, 2023.
+[80] A. Rı́os-Vila, J. Calvo-Zaragoza, and T. Paquet. : End-to-end optical music recognition beyond monophonic transcription. In *ICDAR*, 2024.
 
-A. Rı́os-Vila, J. Calvo-Zaragoza, and T. Paquet. : End-to-end optical music recognition beyond monophonic transcription. In *ICDAR*, 2024.
+[81] D. Schwenk, A. Khandelwal, C. Clark, K. Marino, and R. Mottaghi. : A benchmark for visual question answering using world knowledge. *arXiv:2206.01718*, 2022.
 
-D. Schwenk, A. Khandelwal, C. Clark, K. Marino, and R. Mottaghi. : A benchmark for visual question answering using world knowledge. *arXiv:2206.01718*, 2022.
+[82] O. Sidorov, R. Hu, M. Rohrbach, and A. Singh. : A dataset for image captioning with reading comprehension. In *ECCV*, 2020.
 
-O. Sidorov, R. Hu, M. Rohrbach, and A. Singh. : A dataset for image captioning with reading comprehension. In *ECCV*, 2020.
+[83] A. Singh, V. Natarjan, M. Shah, Y. Jiang, X. Chen, D. Parikh, and M. Rohrbach. Towards VQA models that can read. In *CVPR*, 2019.
 
-A. Singh, V. Natarjan, M. Shah, Y. Jiang, X. Chen, D. Parikh, and M. Rohrbach. Towards VQA models that can read. In *CVPR*, 2019.
+[84] A. Singh, G. Pang, M. Toh, J. Huang, W. Galuba, and T. Hassner. : Towards large-scale end-to-end reasoning for arbitrary-shaped scene text. In *CVPR*, 2021.
 
-A. Singh, G. Pang, M. Toh, J. Huang, W. Galuba, and T. Hassner. : Towards large-scale end-to-end reasoning for arbitrary-shaped scene text. In *CVPR*, 2021.
+[85] B. Smock, R. Pesala, and R. Abraham. : Grid table similarity metric for table structure recognition. *arXiv:2203.12555*, 2022.
 
-B. Smock, R. Pesala, and R. Abraham. : Grid table similarity metric for table structure recognition. *arXiv:2203.12555*, 2022.
+[86] B. Smock, R. Pesala, and R. Abraham. Aligning benchmark datasets for table structure recognition. In *ICDAR*, 2023.
 
-B. Smock, R. Pesala, and R. Abraham. Aligning benchmark datasets for table structure recognition. In *ICDAR*, 2023.
+[87] A. Suhr, S. Zhou, A. Zhang, I. Zhang, H. Bai, and Y. Artzi. A corpus for reasoning about natural language grounded in photographs. In *ACL*, 2019.
 
-A. Suhr, S. Zhou, A. Zhang, I. Zhang, H. Bai, and Y. Artzi. A corpus for reasoning about natural language grounded in photographs. In *ACL*, 2019.
+[88] A. Susano Pinto, A. Kolesnikov, Y. Shi, L. Beyer, and X. Zhai. Tuning computer vision models with task rewards. In *ICML*, 2023.
 
-A. Susano Pinto, A. Kolesnikov, Y. Shi, L. Beyer, and X. Zhai. Tuning computer vision models with task rewards. In *ICML*, 2023.
+[89] H. Tan and M. Bansal. : Learning cross-modality encoder representations from transformers. In *EMNLP-IJCNLP*, 2019.
 
-H. Tan and M. Bansal. : Learning cross-modality encoder representations from transformers. In *EMNLP-IJCNLP*, 2019.
+[90] R. Tanno, D. Barrett, A. Sellergren, S. Ghaisas, S. Dathathri, A. See, J. Welbl, K. Singhal, S. Azizi, T. Tu, M. Schaekermann, R. May, R. Lee, S. Man, Z. Ahmed, S. Mahdavi, Y. Matias, J. Barral, A. Eslami, D. Belgrave, V. Natarajan, S. Shetty, P. Kohli, P.-S. Huang, A. Karthikesalingam, and I. Ktena. Collaboration between clinicians and vision–language models in radiology report generation. *Nature Medicine*, 2024.
 
-R. Tanno, D. Barrett, A. Sellergren, S. Ghaisas, S. Dathathri, A. See, J. Welbl, K. Singhal, S. Azizi, T. Tu, M. Schaekermann, R. May, R. Lee, S. Man, Z. Ahmed, S. Mahdavi, Y. Matias, J. Barral, A. Eslami, D. Belgrave, V. Natarajan, S. Shetty, P. Kohli, P.-S. Huang, A. Karthikesalingam, and I. Ktena. Collaboration between clinicians and vision–language models in radiology report generation. *Nature Medicine*, 2024.
+[91] A. V. Thapliyal, J. Pont Tuset, X. Chen, and R. Soricut. Crossmodal-3600: A massively multilingual multimodal evaluation dataset. In *EMNLP*, 2022.
 
-A. V. Thapliyal, J. Pont Tuset, X. Chen, and R. Soricut. Crossmodal-3600: A massively multilingual multimodal evaluation dataset. In *EMNLP*, 2022.
+[92] S. Tong, E. Brown, P. Wu, S. Woo, M. Middepogu, S. C. Akula, J. Yang, S. Yang, A. Iyer, X. Pan, A. Wang, R. Fergus, Y. LeCun, and S. Xie. . *arXiv:2406.16860*, 2024.
 
-S. Tong, E. Brown, P. Wu, S. Woo, M. Middepogu, S. C. Akula, J. Yang, S. Yang, A. Iyer, X. Pan, A. Wang, R. Fergus, Y. LeCun, and S. Xie. . *arXiv:2406.16860*, 2024.
+[93] M. Tschannen, M. Kumar, A. Steiner, X. Zhai, N. Houlsby, and L. Beyer. Image captioners are scalable vision learners too. In *NeurIPS*, 2023.
 
-M. Tschannen, M. Kumar, A. Steiner, X. Zhai, N. Houlsby, and L. Beyer. Image captioners are scalable vision learners too. In *NeurIPS*, 2023.
+[94] B. Wan, M. Tschannen, Y. Xian, F. Pavetic, I. Alabdulmohsin, X. Wang, A. S. Pinto, A. Steiner, L. Beyer, and X. Zhai. : Visual pretraining with location-aware captioners. In *NeurIPS*, 2024.
 
-B. Wan, M. Tschannen, Y. Xian, F. Pavetic, I. Alabdulmohsin, X. Wang, A. S. Pinto, A. Steiner, L. Beyer, and X. Zhai. : Visual pretraining with location-aware captioners. In *NeurIPS*, 2024.
+[95] B. Wang, G. Li, X. Zhou, Z. Chen, T. Grossman, and Y. Li. Screen2words: Automatic mobile ui summarization with multimodal learning. In *Symposium on User Interface Software and Technology*, 2021.
 
-B. Wang, G. Li, X. Zhou, Z. Chen, T. Grossman, and Y. Li. Screen2words: Automatic mobile ui summarization with multimodal learning. In *Symposium on User Interface Software and Technology*, 2021.
+[96] J. Wang, Z. Yang, X. Hu, L. Li, K. Lin, Z. Gan, Z. Liu, C. Liu, and L. Wang. : A generative image-to-text transformer for vision and language. *TMLR*, 2022.
 
-J. Wang, Z. Yang, X. Hu, L. Li, K. Lin, Z. Gan, Z. Liu, C. Liu, and L. Wang. : A generative image-to-text transformer for vision and language. *TMLR*, 2022.
+[97] X. Wang, J. Wu, J. Chen, L. Li, Y.-F. Wang, and W. Y. Wang. : A large-scale, high-quality multilingual dataset for video-and-language research. In *ICCV*, 2019.
 
-X. Wang, J. Wu, J. Chen, L. Li, Y.-F. Wang, and W. Y. Wang. : A large-scale, high-quality multilingual dataset for video-and-language research. In *ICCV*, 2019.
+[98] Z. Wang, J. Yu, A. W. Yu, Z. Dai, Y. Tsvetkov, and Y. Cao. : Simple visual language model pretraining with weak supervision. In *ICLR*, 2022.
 
-Z. Wang, J. Yu, A. W. Yu, Z. Dai, Y. Tsvetkov, and Y. Cao. : Simple visual language model pretraining with weak supervision. In *ICLR*, 2022.
+[99] D. Weininger. , a chemical language and information system. 1. Introduction to methodology and encoding rules. *Journal of Chemical Information and Computer Sciences*, 28 (1): 31–36, 1988.
 
-D. Weininger. , a chemical language and information system. 1. Introduction to methodology and encoding rules. *Journal of Chemical Information and Computer Sciences*, 28 (1): 31–36, 1988.
+[100] D. Xu, Z. Zhao, J. Xiao, F. Wu, H. Zhang, X. He, and Y. Zhuang. Video question answering via gradually refined attention over appearance and motion. In *ACM Multimedia*, 2017.
 
-D. Xu, Z. Zhao, J. Xiao, F. Wu, H. Zhang, X. He, and Y. Zhuang. Video question answering via gradually refined attention over appearance and motion. In *ACM Multimedia*, 2017.
+[101] J. Xu, T. Mei, T. Yao, and Y. Rui. : A large video description dataset for bridging video and language. In *CVPR*, 2016.
 
-J. Xu, T. Mei, T. Yao, and Y. Rui. : A large video description dataset for bridging video and language. In *CVPR*, 2016.
+[102] L. Yang, S. Xu, A. Sellergren, T. Kohlberger, Y. Zhou, I. Ktena, A. Kiraly, F. Ahmed, F. Hormozdiari, T. Jaroensri, E. Wang, E. Wulczyn, F. Jamil, T. Guidroz, C. Lau, S. Qiao, Y. Liu, A. Goel, K. Park, A. Agharwal, N. George, Y. Wang, R. Tanno, D. G. T. Barrett, W.-H. Weng, S. S. Mahdavi, K. Saab, T. Tu, S. R. Kalidindi, M. Etemadi, J. Cuadros, G. Sorensen, Y. Matias, K. Chou, G. Corrado, J. Barral, S. Shetty, D. Fleet, S. M. A. Eslami, D. Tse, S. Prabhakara, C. McLean, D. Steiner, R. Pilgrim, C. Kelly, S. Azizi, and D. Golden. Advancing multimodal medical capabilities of Gemini. *arXiv:2405.03162*, 2024.
 
-L. Yang, S. Xu, A. Sellergren, T. Kohlberger, Y. Zhou, I. Ktena, A. Kiraly, F. Ahmed, F. Hormozdiari, T. Jaroensri, E. Wang, E. Wulczyn, F. Jamil, T. Guidroz, C. Lau, S. Qiao, Y. Liu, A. Goel, K. Park, A. Agharwal, N. George, Y. Wang, R. Tanno, D. G. T. Barrett, W.-H. Weng, S. S. Mahdavi, K. Saab, T. Tu, S. R. Kalidindi, M. Etemadi, J. Cuadros, G. Sorensen, Y. Matias, K. Chou, G. Corrado, J. Barral, S. Shetty, D. Fleet, S. M. A. Eslami, D. Tse, S. Prabhakara, C. McLean, D. Steiner, R. Pilgrim, C. Kelly, S. Azizi, and D. Golden. Advancing multimodal medical capabilities of Gemini. *arXiv:2405.03162*, 2024.
+[103] Q. Ye, H. Xu, J. Ye, M. Yan, A. Hu, H. Liu, Q. Qian, J. Zhang, and F. Huang. : Revolutionizing multi-modal large language model with modality collaboration. In *CVPR*, 2024.
 
-Q. Ye, H. Xu, J. Ye, M. Yan, A. Hu, H. Liu, Q. Qian, J. Zhang, and F. Huang. : Revolutionizing multi-modal large language model with modality collaboration. In *CVPR*, 2024.
+[104] H. You, H. Zhang, Z. Gan, X. Du, B. Zhang, Z. Wang, L. Cao, S.-F. Chang, and Y. Yang. Ferret: Refer and ground anything anywhere at any granularity. In *ICLR*, 2024.
 
-H. You, H. Zhang, Z. Gan, X. Du, B. Zhang, Z. Wang, L. Cao, S.-F. Chang, and Y. Yang. Ferret: Refer and ground anything anywhere at any granularity. In *ICLR*, 2024.
+[105] J. Yu, Y. Xu, J. Y. Koh, T. Luong, G. Baid, Z. Wang, V. Vasudevan, A. Ku, Y. Yang, B. K. Ayan, et al. Scaling autoregressive models for content-rich text-to-image generation. *TMLR*, 2022.
 
-J. Yu, Y. Xu, J. Y. Koh, T. Luong, G. Baid, Z. Wang, V. Vasudevan, A. Ku, Y. Yang, B. K. Ayan, et al. Scaling autoregressive models for content-rich text-to-image generation. *TMLR*, 2022.
+[106] L. Yu, P. Poirson, S. Yang, A. C. Berg, and T. L. Berg. Modeling context in referring expressions. In *ECCV*, 2016.
 
-L. Yu, P. Poirson, S. Yang, A. C. Berg, and T. L. Berg. Modeling context in referring expressions. In *ECCV*, 2016.
+[107] Z. Yu, D. Xu, J. Yu, T. Yu, Z. Zhao, Y. Zhuang, and D. Tao. : A dataset for understanding complex web videos via question answering. In *AAAI*, 2019.
 
-Z. Yu, D. Xu, J. Yu, T. Yu, Z. Zhao, Y. Zhuang, and D. Tao. : A dataset for understanding complex web videos via question answering. In *AAAI*, 2019.
+[108] X. Zhai, B. Mustafa, A. Kolesnikov, and L. Beyer. Sigmoid loss for language image pre-training. In *ICCV*, 2023.
 
-X. Zhai, B. Mustafa, A. Kolesnikov, and L. Beyer. Sigmoid loss for language image pre-training. In *ICCV*, 2023.
+[109] H. Zhang, M. Gao, Z. Gan, P. Dufter, N. Wenzel, F. Huang, D. Shah, X. Du, B. Zhang, Y. Li, et al. : Methods, analysis & insights from multimodal LLM fine-tuning. *arXiv:2409.20566*, 2024.
 
-H. Zhang, M. Gao, Z. Gan, P. Dufter, N. Wenzel, F. Huang, D. Shah, X. Du, B. Zhang, Y. Li, et al. : Methods, analysis & insights from multimodal LLM fine-tuning. *arXiv:2409.20566*, 2024.
+[110] Y. Zhao, A. Gu, R. Varma, L. Luo, C. Huang, M. Xu, L. Wright, H. Shojanazeri, M. Ott, S. Shleifer, A. Desmaison, C. Balioglu, P. Damania, B. Nguyen, G. Chauhan, Y. Hao, A. Mathews, and S. Li. Pytorch FSDP: experiences on scaling fully sharded data parallel. *VLDB*, 2023.
 
-Y. Zhao, A. Gu, R. Varma, L. Luo, C. Huang, M. Xu, L. Wright, H. Shojanazeri, M. Ott, S. Shleifer, A. Desmaison, C. Balioglu, P. Damania, B. Nguyen, G. Chauhan, Y. Hao, A. Mathews, and S. Li. Pytorch FSDP: experiences on scaling fully sharded data parallel. *VLDB*, 2023.
+[111] X. Zheng, D. Burdick, L. Popa, P. Zhong, and N. X. R. Wang. : A framework for joint table identification and cell structure recognition using visual context. In *WACV*, 2021.
 
-X. Zheng, D. Burdick, L. Popa, P. Zhong, and N. X. R. Wang. : A framework for joint table identification and cell structure recognition using visual context. In *WACV*, 2021.
-
-X. Zhong, E. ShafieiBavani, and A. Jimeno Yepes. Image-based table recognition: Data, model, and evaluation. In *ECCV*, 2020.
+[112] X. Zhong, E. ShafieiBavani, and A. Jimeno Yepes. Image-based table recognition: Data, model, and evaluation. In *ECCV*, 2020.
 
 # Contributions and Acknowledgments
 

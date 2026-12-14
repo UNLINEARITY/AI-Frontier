@@ -285,3 +285,113 @@ We present Genie Sim 3.0, a unified platform that addresses key bottlenecks in r
 # ACKNOWLEDGMENT
 
 We would like to express our sincere gratitude to Linqing Zhong, Sukai Wang and Xiaowei Cai for their assistance with model inference and training; to Haowen Yin, Yanping Zhou, Jiahao Yu, Zengcheng Zhou, and Cheng Ruan for their support with experiment testing; to Chengyue Zhao, Xinke Yu, and Jialu Li for their work on publicity and design; and to Cheng Jing, Haoyu Cao, Chi Zhang, Guangte Xiang, Jun Dai, Jia Zeng for their help with data processing.
+
+## References
+
+Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. *Proceedings of Robotics: Science and Systems*, 2023.
+
+Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Foster et al. OpenVLA: An Open-Source Vision-Language-Action Model. *arXiv preprint arXiv:2406.09246*, 2024.
+
+Modi Shi, Li Chen, Jin Chen, Yuxiang Lu, Chiming Liu, Guanghui Ren, Ping Luo, Di Huang et al. Is Diversity All You Need for Scalable Robotic Manipulation?. *arXiv preprint arXiv:2507.06219*, 2025.
+
+Zhenyu Jiang, Yuqi Xie, Kevin Lin, Zhenjia Xu, Weikang Wan, Ajay Mandlekar, Linxi Fan, Yuke Zhu et al. DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning. *2025 IEEE International Conference on Robotics and Automation (ICRA)*, 2025.
+
+Yuanpei Chen, Chen Wang, Yaodong Yang, Karen Liu. Object-Centric Dexterous Manipulation from Human Motion Data. *8th Annual Conference on Robot Learning*, 2024.
+
+Jiangran Lyu, Yuxing Chen, Tao Du, Feng Zhu, Huiquan Liu, Yizhou Wang, He Wang. ScissorBot: Learning Generalizable Scissor Skill for Paper Cutting via Simulation, Imitation, and Sim2Real. 2024.
+
+Abhishek Kadian, Joanne Truong, Aaron Gokaslan, Alexander Clegg, Erik Wijmans, Stefan Lee, Manolis Savva, Sonia Chernova et al. Sim2Real Predictivity: Does Evaluation in Simulation Predict Real-World Performance?. *IEEE Robotics and Automation Letters*, 2020.
+
+Pushkal Katara, Zhou Xian, Katerina Fragkiadaki. Gen2Sim: Scaling up Robot Learning in Simulation with Generative Models. *2024 IEEE International Conference on Robotics and Automation (ICRA)*, 2024.
+
+Yufei Jia, Guangyu Wang, Yuhang Dong, Junzhe Wu, Yupei Zeng, Haonan Lin, Zifan Wang, Haizhou Ge et al. DISCOVERSE: Efficient Robot Simulation in Complex High-Fidelity Environments. 2025.
+
+Shengliang Deng, Mi Yan, Songlin Wei, Haixin Ma, Yuxin Yang, Jiayi Chen, Zhiqi Zhang, Taoyu Yang et al. GraspVLA: a Grasping Foundation Model Pre-trained on Billion-scale Synthetic Action Data. 2025.
+
+Arhan Jain, Mingtong Zhang, Kanav Arora, William Chen, Marcel Torne, Muhammad Zubair Irshad, Sergey Zakharov, Yue Wang et al. PolaRiS: Scalable Real-to-Sim Evaluations for Generalist Robot Policies. 2025.
+
+Kejun Hu, Peng Yu, Ning Tan. Learning high-fidelity robot self-model with articulated 3D Gaussian splatting. *The International Journal of Robotics Research*, 2025.
+
+Xuanlin Li, Kyle Hsu, Jiayuan Gu, Karl Pertsch, Oier Mees, Homer Rich Walke, Chuyuan Fu, Ishikaa Lunawat et al. Evaluating Real-World Robot Manipulation Policies in Simulation. 2024.
+
+Yanjiang Guo, Lucy Xiaoyang Shi, Jianyu Chen, Chelsea Finn. Ctrl-world: A controllable generative world model for robot manipulation. *arXiv preprint arXiv:2510.10125*, 2025.
+
+Haoran Geng, Feishi Wang, Songlin Wei, Yuyang Li, Bangjun Wang, Boshi An, Charlie Tianyue Cheng, Haozhe Lou et al. RoboVerse: Towards a Unified Platform, Dataset and Benchmark for Scalable and Generalizable Robot Learning. 2025.
+
+Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ashwin Balakrishna, Sudeep Dasari, Siddharth Karamcheti, Soroush Nasiriany, Mohan Kumar Srirama et al. DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset. 2025.
+
+Sudeep Dasari, Frederik Ebert, Stephen Tian, Suraj Nair, Bernadette Bucher, Karl Schmeckpeper, Siddharth Singh, Sergey Levine et al. RoboNet: Large-Scale Multi-Robot Learning. 2020.
+
+Hao-Shu Fang, Hongjie Fang, Zhenyu Tang, Jirong Liu, Chenxi Wang, Junbo Wang, Haoyi Zhu, Cewu Lu et al. RH20T: A Comprehensive Robotic Dataset for Learning Diverse Skills in One-Shot. *2024 IEEE International Conference on Robotics and Automation (ICRA)*, 2024.
+
+Embodiment Collaboration, Abby O’Neill, Abdul Rehman, Abhinav Gupta, Abhiram Maddukuri, Abhishek Gupta, Abhishek Padalkar, Abraham Lee et al. Open X-Embodiment: Robotic Learning Datasets and RT-X Models. 2025.
+
+Qingwen Bu, Jisong Cai, Li Chen, Xiuqi Cui, Yan Ding, Siyuan Feng, Xindong He, Xu Huang et al. Agibot world colosseo: A large-scale manipulation platform for scalable and intelligent embodied systems. *2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2025.
+
+Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar, Yuke Zhu et al. RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots. *Robotics: Science and Systems*, 2024.
+
+Jialiang Zhang, Haoran Liu, Danshi Li, XinQiang Yu, Haoran Geng, Yufei Ding, Jiayi Chen, He Wang et al. DexGraspNet 2.0: Learning Generative Dexterous Grasping in Large-scale Synthetic Cluttered Scenes. *8th Annual Conference on Robot Learning*, 2024.
+
+Tianxing Chen, Zanxin Chen, Baijun Chen, Zijian Cai, Yibin Liu, Zixuan Li, Qiwei Liang, Xianliang Lin et al. Robotwin 2.0: A scalable data generator and benchmark with strong domain randomization for robust bimanual robotic manipulation. *arXiv preprint arXiv:2506.18088*, 2025.
+
+Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Karol Hausman, Chelsea Finn, Sergey Levine. Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning. *Conference on Robot Learning (CoRL)*, 2019.
+
+Zhi Jing, Siyuan Yang, Jicong Ao, Ting Xiao, Yugang Jiang, Chenjia Bai. HumanoidGen: Data Generation for Bimanual Dexterous Manipulation via LLM Reasoning. *arXiv preprint arXiv:2507.00833*, 2025.
+
+Carmelo Sferrazza, Dun-Ming Huang, Xingyu Lin, Youngwoon Lee, Pieter Abbeel. HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation. 2024.
+
+Nikita Chernyadev, Nicholas Backshall, Xiao Ma, Yunfan Lu, Younggyo Seo, Stephen James. BiGym: A Demo-Driven Mobile Bi-Manual Manipulation Benchmark. *arXiv preprint arXiv:2407.07788*, 2024.
+
+Chengshu Li, Ruohan Zhang, Josiah Wong, Cem Gokmen, Sanjana Srivastava, Roberto Martín-Martín, Chen Wang, Gabrael Levine et al. BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation. *arXiv preprint arXiv:2403.09227*, 2024.
+
+Kiana Ehsani, Winson Han, Alvaro Herrasti, Eli VanderBilt, Luca Weihs, Eric Kolve, Aniruddha Kembhavi, Roozbeh Mottaghi et al. ManipulaTHOR: A Framework for Visual Object Manipulation. *CVPR*, 2021.
+
+Sriram Yenamandra, Arun Ramachandran, Karmesh Yadav, Austin Wang, Mukul Khanna, Theophile Gervet, Tsung-Yen Yang, Vidhi Jain et al. HomeRobot: Open-Vocabulary Mobile Manipulation. 2024.
+
+Siwei Chen\*, Yiqing Xu\*, Cunjun Yu\*, Linfeng Li, Xiao Ma, Zhongwen Xu, David Hsu. DaXBench: Benchmarking Deformable Object Manipulation with Differentiable Physics. *ICLR*, 2023.
+
+Xingyu Lin, Yufei Wang, Jake Olkin, David Held. SoftGym: Benchmarking Deep Reinforcement Learning for Deformable Object Manipulation. *Conference on Robot Learning*, 2020.
+
+Zhiao Huang, Yuanming Hu, Tao Du, Siyuan Zhou, Hao Su, Joshua B. Tenenbaum, Chuang Gan. PlasticineLab: A Soft-Body Manipulation Benchmark with Differentiable Physics. 2021.
+
+Irving Fang, Juexiao Zhang, Shengbang Tong, Chen Feng. From Intention to Execution: Probing the Generalization Boundaries of Vision-Language-Action Models. 2025.
+
+Quan Khanh Luu, Pokuang Zhou, Zhengtong Xu, Zhiyuan Zhang, Qiang Qiu, Yu She. ManiFeel: Benchmarking and Understanding Visuotactile Manipulation Policy Learning. 2025.
+
+Jiaming Zhou, Ke Ye, Jiayi Liu, Teli Ma, Zifan Wang, Ronghe Qiu, Kun-Yu Lin, Zhilin Zhao et al. Exploring the Limits of Vision-Language-Action Manipulation in Cross-task Generalization. *The Thirty-ninth Annual Conference on Neural Information Processing Systems*, 2025.
+
+Yunzhi Zhang, Zizhang Li, Matt Zhou, Shangzhe Wu, Jiajun Wu. The Scene Language: Representing Scenes with Programs, Words, and Embeddings. 2025.
+
+Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, George Drettakis. 3D Gaussian splatting for real-time radiance field rendering. *ACM Trans. Graph*, 2023.
+
+Daniel DeTone, Tomasz Malisiewicz, Andrew Rabinovich. Superpoint: Self-supervised interest point detection and description. *Proceedings of the IEEE conference on computer vision and pattern recognition workshops*, 2018.
+
+Philipp Lindenberger, Paul-Edouard Sarlin, Marc Pollefeys. Lightglue: Local feature matching at light speed. *Proceedings of the IEEE/CVF international conference on computer vision*, 2023.
+
+Jingming Dong, Stefano Soatto. Domain-size pooling in local descriptors: DSP-SIFT. *Proceedings of the IEEE conference on computer vision and pattern recognition*, 2015.
+
+Chunge Bai, Ruijie Fu, Xiang Gao. Colmap-pcd: An open-source tool for fine image-to-point cloud registration. *2024 IEEE International Conference on Robotics and Automation (ICRA)*, 2024.
+
+Vickie Ye, Ruilong Li, Justin Kerr, Matias Turkulainen, Brent Yi, Zhuoyang Pan, Otto Seiskari, Jianbo Ye et al. gsplat: An open-source library for Gaussian splatting. *Journal of Machine Learning Research*, 2025.
+
+Jay Zhangjie Wu, Yuxuan Zhang, Haithem Turki, Xuanchi Ren, Jun Gao, Mike Zheng Shou, Sanja Fidler, Zan Gojcic et al. DIFIX3D+: Improving 3D Reconstructions with Single-Step Diffusion Models. *Proceedings of the Computer Vision and Pattern Recognition Conference*, 2025.
+
+Danpeng Chen, Hai Li, Weicai Ye, Yifan Wang, Weijian Xie, Shangjin Zhai, Nan Wang, Haomin Liu et al. PGSR: Planar-based Gaussian Splatting for Efficient and High-Fidelity Surface Reconstruction. *arXiv preprint arXiv:2406.06521*, 2024.
+
+Balakumar Sundaralingam, Siva Kumar Sastry Hari, Adam Fishman, Caelan Garrett, Karl Van Wyk, Valts Blukis, Alexander Millane, Helen Oleynikova et al. curobo: Parallelized collision-free minimum-jerk robot motion generation. *arXiv preprint arXiv:2310.17274*, 2023.
+
+Haoshu Fang, Chenxi Wang, Minghao Gou, Cewu Lu. GraspNet: A Large-Scale Clustered and Densely Annotated Datase for Object Grasping. *CoRR*, 2019.
+
+Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi et al. $\pi_0.5$: a Vision-Language-Action Model with Open-World Generalization. 2025.
+
+Qingwen Bu, Yanting Yang, Jisong Cai, Shenyuan Gao, Guanghui Ren, Maoqing Yao, Ping Luo, Hongyang Li et al. Univla: Learning to act anywhere with task-centric latent actions. *arXiv preprint arXiv:2505.06111*, 2025.
+
+Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan, Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su et al. RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation. *arXiv preprint arXiv:2410.07864*, 2024.
+
+Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou et al. X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model. *arXiv preprint arXiv:2510.10274*, 2025.
+
+Linqing Zhong, Yi Liu, Yifei Wei, Ziyu Xiong, Maoqing Yao, Si Liu, Guanghui Ren. ACoT-VLA: Action Chain-of-Thought for Vision-Language-Action Models. 2026.
+
+Johan NVIDIA, Nikita Cherniadev Fernando Castañeda, Xingye Da, Runyu Ding, Linxi "Jim" Fan, Yu Fang, Dieter Fox, Fengyuan Hu et al. GR00T N1: An Open Foundation Model for Generalist Humanoid Robots. *ArXiv Preprint*, 2025.
+
+Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom et al. $\pi_0$: A Vision-Language-Action Flow Model for General Robot Control. 2026.
