@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-14",
+  "description": "Related research, methods, benchmarks, simulation platforms, product tiers, and foundational works preserved separately from canonical model counts.",
+  "entries": [
+    {
+      "vendor": "openai",
+      "title": "LifeVal",
+      "kind": "benchmark",
+      "source_url": "https://openai.com/index/lifeval/",
+      "report_slugs": [
+        "lifeval-technical-report"
+      ],
+      "release_date": "2026-11-03",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Benchmark report released 2026-11-03; original PDF archived.",
+      "note_cn": "基准报告，2026-11-03 发布；已收录原始 PDF。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "Genie Sim Benchmark",
+      "kind": "benchmark",
+      "source_url": "https://arxiv.org/abs/2611.15020",
+      "report_slugs": [
+        "genie-sim-benchmark"
+      ],
+      "release_date": "2026-11-11",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "Genie Sim 3.0",
+      "kind": "platform",
+      "source_url": "https://arxiv.org/abs/2601.02078",
+      "report_slugs": [
+        "genie-sim-3-0"
+      ],
+      "release_date": "2026-01-05",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "world"
+      ],
+      "note_en": "Simulation platform technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的仿真平台技术报告。"
+    },
+    {
+      "vendor": "physical_intelligence",
+      "title": "Pi API (beta)",
+      "kind": "product",
+      "source_url": "https://www.pi.website/blog/api-beta",
+      "report_slugs": [],
+      "release_date": "2026-10-13",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "API beta opened 2026-10-13 for the latest π models; the publisher does not disclose the model version.",
+      "note_cn": "2026-10-13 开放最新 π 模型的 API 测试版；厂商未公开模型版本。"
+    },
+    {
+      "vendor": "openai",
+      "title": "Dots (ChatGPT Plus)",
+      "kind": "product",
+      "source_url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
+      "report_slugs": [
+        "expanding-dots-to-chatgpt-plus-system-card"
+      ],
+      "release_date": "2026-12-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Dots expanded to ChatGPT Plus on 2026-12-01 with a system card.",
+      "note_cn": "Dots 于 2026-12-01 扩展到 ChatGPT Plus，并发布系统卡。"
+    },
+    {
+      "vendor": "xai",
+      "title": "Grok Voice API",
+      "kind": "product",
+      "source_url": "https://docs.x.ai/developers/models",
+      "report_slugs": [],
+      "release_date": "2025-12-17",
+      "release_evidence": "xAI 当日宣布开放 Grok Voice Agent API（与本行 Grok Voice API 相关）",
+      "groups": [
+        "audio"
+      ],
+      "note_en": "Audio branch confirmed in official documentation; no corresponding report/card located.",
+      "note_cn": "官方文档已确认音频分支；尚未找到对应报告或模型卡。"
+    },
+    {
+      "vendor": "microsoft",
+      "title": "Phi 4 family",
+      "kind": "product",
+      "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/models",
+      "report_slugs": [],
+      "release_date": "",
+      "release_evidence": "",
+      "groups": [],
+      "note_en": "Phi-4, Phi-4-mini-instruct, Phi-4-mini-reasoning, Phi-4-multimodal-instruct and Phi-4-reasoning are deprecated on Azure AI Foundry; the reports stay archived.",
+      "note_cn": "Phi-4、Phi-4-mini-instruct、Phi-4-mini-reasoning、Phi-4-multimodal-instruct 与 Phi-4-reasoning 已在 Azure AI Foundry 弃用；报告继续保留。"
+    },
+    {
+      "vendor": "meta",
+      "title": "Muse personal AI agent",
+      "kind": "product",
+      "source_url": "https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
+      "report_slugs": [],
+      "release_date": "2026-09-08",
+      "release_evidence": "【第三轮联网复核·官方发布】Meta 官方研究文章 2026-09-08 称当天上线 Muse personal AI agent",
+      "groups": [
+        "language"
+      ],
+      "note_en": "Official release/safety page located; no standalone report/card PDF verified in this bounded audit.",
+      "note_cn": "已找到官方发布或安全说明页面；本轮尚未核实独立报告或卡片 PDF。"
+    },
+    {
+      "vendor": "skild",
+      "title": "FlowDPG",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2606.22303",
+      "report_slugs": [
+        "flowdpg"
+      ],
+      "release_date": "2026-06-21",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的技术报告。"
+    },
+    {
+      "vendor": "skild",
+      "title": "LocoFormer",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2509.23745",
+      "report_slugs": [
+        "locoformer"
+      ],
+      "release_date": "2025-09-28",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的技术报告。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "Rollback",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2610.36068",
+      "report_slugs": [
+        "rollback"
+      ],
+      "release_date": "2026-10-26",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "Learning from Fleet Experience",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2610.25736",
+      "report_slugs": [
+        "learning-from-fleet-experience"
+      ],
+      "release_date": "2026-10-19",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "Act2Goal",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2512.23541",
+      "report_slugs": [
+        "act2goal"
+      ],
+      "release_date": "2025-12-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "Learning While Deploying",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2605.00416",
+      "report_slugs": [
+        "learning-while-deploying"
+      ],
+      "release_date": "2026-05-01",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。"
+    },
+    {
+      "vendor": "agibot",
+      "title": "WholeBodyVLA",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2512.11047",
+      "report_slugs": [
+        "wholebodyvla"
+      ],
+      "release_date": "2025-12-11",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。"
+    },
+    {
+      "vendor": "openai",
+      "title": "textGrain",
+      "kind": "method",
+      "source_url": "https://openai.com/index/eu-text-provenance/",
+      "report_slugs": [
+        "textgrain-technical-report"
+      ],
+      "release_date": "2026-12-08",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Watermarking report with the EU text provenance approach, released 2026-12-08; original PDF archived.",
+      "note_cn": "水印与欧盟文本来源规则报告，2026-12-08 发布；已收录原始 PDF。"
+    },
+    {
+      "vendor": "stepfun",
+      "title": "Sleep-Time Training",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2611.39784",
+      "report_slugs": [
+        "sleep-time-training"
+      ],
+      "release_date": "2026-11-29",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。"
+    },
+    {
+      "vendor": "stepfun",
+      "title": "Open-Reasoner-Zero",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2503.24290",
+      "report_slugs": [
+        "open-reasoner-zero"
+      ],
+      "release_date": "2025-03-31",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Earlier technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的早期技术报告。"
+    },
+    {
+      "vendor": "bytedance",
+      "title": "WMPO",
+      "kind": "method",
+      "source_url": "https://arxiv.org/abs/2511.09515",
+      "report_slugs": [
+        "wmpo"
+      ],
+      "release_date": "2025-11-12",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Original technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的原始技术报告。"
+    },
+    {
+      "vendor": "bytedance",
+      "title": "Recycler",
+      "kind": "method",
+      "source_url": "https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling",
+      "report_slugs": [
+        "recycler"
+      ],
+      "release_date": "2026-10-25",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Original technical report archived.",
+      "note_cn": "已收录原始技术报告。"
+    },
+    {
+      "vendor": "bytedance",
+      "title": "GR-RL (specialized policy)",
+      "kind": "method",
+      "source_url": "https://seed.bytedance.com/en/gr_rl",
+      "report_slugs": [
+        "gr-rl-technical-report"
+      ],
+      "release_date": "2025-12-02",
+      "release_evidence": "【第四轮联网复核·官方研究发布日】ByteDance Seed于2025-12-02发表官方GR-RL研究公告，文中明确称已发布GR-RL最新研究成果及针对机器人精细操控的策略模型；未承诺同日开源权重。",
+      "groups": [],
+      "note_en": "Official framework and resulting learned specialist policy for dexterous manipulation; retain original report, without claiming a separately released generic foundation checkpoint or a general GR-3 successor. Paper revision is not a model release.",
+      "note_cn": "官方灵巧操作训练框架及其学习式专用策略；保留原始报告，不宣称另有发布的通用基础权重或已成为 GR-3 通用后继。论文修订不视为模型发布。"
+    },
+    {
+      "vendor": "physical_intelligence",
+      "title": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+      "kind": "research",
+      "source_url": "https://arxiv.org/abs/2611.06905",
+      "report_slugs": [
+        "rl-scaling-generalist-robot-policy-improvement"
+      ],
+      "release_date": "2026-11-04",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ],
+      "note_en": "Physical Intelligence technical report on scaling generalist policy improvement with reinforcement learning; original report archived.",
+      "note_cn": "Physical Intelligence 关于以强化学习扩展通用策略改进的技术报告；已收录原始报告。"
+    },
+    {
+      "vendor": "skild",
+      "title": "Self-Improvement in the Physical World",
+      "kind": "research",
+      "source_url": "https://skild.ai/blogs/self-improvement-physical-world",
+      "report_slugs": [
+        "self-improvement-in-the-physical-world"
+      ],
+      "release_date": "2026-12-09",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [
+        "robotics"
+      ],
+      "note_en": "Technical article published 2026-12-09; archived as a web source.",
+      "note_cn": "2026-12-09 发布的技术文章；已收录网页来源。"
+    },
+    {
+      "vendor": "1x",
+      "title": "Reusing Locomotion Training Recipes Across Humanoids",
+      "kind": "research",
+      "source_url": "https://arxiv.org/abs/2611.18003",
+      "report_slugs": [
+        "reusing-locomotion-training-recipes"
+      ],
+      "release_date": "2026-11-13",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Technical report added in the 2026-12-10 review.",
+      "note_cn": "2026-12-10 复核时补充的技术报告。"
+    },
+    {
+      "vendor": "openai",
+      "title": "GPT-6 protein design",
+      "kind": "research",
+      "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "report_slugs": [
+        "gpt-6-protein-design-technical-report"
+      ],
+      "release_date": "2026-11-24",
+      "release_evidence": "Scoped review 2026-12-10.",
+      "groups": [],
+      "note_en": "Report on intrinsic protein-design capabilities of GPT-6 models, released 2026-11-24; companion PDF archived.",
+      "note_cn": "关于 GPT-6 模型蛋白质设计能力的报告，2026-11-24 发布；已收录配套 PDF。"
+    },
+    {
+      "vendor": "stepfun",
+      "title": "ReasonEdit",
+      "kind": "method",
+      "source_url": "https://github.com/stepfun-ai/Step1X-Edit",
+      "report_slugs": [
+        "reasonedit"
+      ],
+      "release_date": "2025-11-26",
+      "release_evidence": "【第四轮联网复核·官方对应子模型开源日】阶跃星辰官方Step1X-Edit仓库明确记载Nov 26 2025发布Step1X-Edit-v1p2，并特别说明它在论文中被称作ReasonEdit-S；该日针对ReasonEdit-S子型号，并非ReasonEdit全部变体共同发布日期。",
+      "groups": [
+        "image"
+      ],
+      "note_en": "Reasoning-guided image editing method paper (ReasonEdit-S for Step1X-Edit-v1p2).",
+      "note_cn": "推理引导图像编辑方法论文（文中为 Step1X-Edit-v1p2 的 ReasonEdit-S）。"
+    }
+  ]
+}

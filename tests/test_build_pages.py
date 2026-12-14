@@ -1,12 +1,15 @@
 """Protect the Pages shell: bilingual cards, publisher counts, icons and generated site files."""
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_pages import (ICON_FILES, SITE_URL, build_reader_meta, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
-                         reader_sequence, timeline_date_range, write_not_found, write_robots, write_sitemap)
+from archive_reports import VENDORS
+from build_pages import (ICON_FILES, RESEARCH_KINDS, SITE_URL, build_reader_meta, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
+                         reader_sequence, related_research_section, timeline_date_range, write_not_found, write_robots, write_sitemap)
+from model_timeline import timeline_models
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -172,6 +175,34 @@ class ShellTests(unittest.TestCase):
         self.assertNotIn('kinLabel', timeline_js)
         self.assertNotIn('vendorTotals', timeline_js)
         self.assertIn('{{footer_rights}}', (ROOT / 'site/template.html').read_text())
+
+    def test_related_research_is_excluded_from_model_counts_and_renders_collapsible(self):
+        research = json.loads((ROOT / 'related-research.json').read_text())['entries']
+        coverage = json.loads((ROOT / 'model-coverage.json').read_text())
+        history = json.loads((ROOT / 'model-history.json').read_text())
+        sources = json.loads((ROOT / 'sources.json').read_text())
+        timeline = timeline_models(coverage, history, sources, VENDORS)
+        timeline_keys = {(item['vendor'], item['model'].casefold()) for item in timeline}
+
+        self.assertTrue(research)
+        for entry in research:
+            self.assertIn(entry['kind'], RESEARCH_KINDS)
+            self.assertTrue(entry['title'])
+            self.assertTrue(entry['release_date'] or entry['source_url'])
+            self.assertNotIn((entry['vendor'], entry['title'].casefold()), timeline_keys)
+
+        self.assertEqual(related_research_section([], [], {}, {}, {}, {}, False, ''), '')
+        labels = {entry['vendor']: entry['vendor'].upper() for entry in research}
+        source_map = {(item['vendor'], item['slug']): item for item in sources}
+        en_html = related_research_section(research[:2], [], source_map, {}, {}, labels, False, '')
+        cn_html = related_research_section(research[:2], [], source_map, {}, {}, labels, True, '../')
+        for html, heading in ((en_html, f'Related research &amp; methods ({2})'), (cn_html, f'相关研究与方法 ({2})')):
+            self.assertIn('<details class="related-research">', html)
+            self.assertIn(heading, html)
+            self.assertIn('<li class="research-row">', html)
+            self.assertIn('<span class="research-kind">', html)
+            self.assertIn(research[0]['title'], html)
+        self.assertIn('{{related_research}}', (ROOT / 'site/models.html').read_text())
 
 
 if __name__ == '__main__':

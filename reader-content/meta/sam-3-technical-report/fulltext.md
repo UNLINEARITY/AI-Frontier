@@ -118,84 +118,77 @@ Figure 6: Example video (top) and images (bottom) from <span>SA-Co</span> with a
 
 We evaluate SAM 3 across image and video segmentation, few-shot adaptation to detection and counting benchmarks, and segmentation with complex language queries with SAM 3+ MLLM. We also show a subset of ablations, with more in . References, more results and details are in .
 
-y42 x20 x20 x20 \*3x20 \*2x20 \*2x20 \*4x20 x28 x20 x28 & **Instance Segmentation** & **Box Detection** & **Semantic Segmentation**\
-(lr)2-7 (lr)8-15(lr)16-18
-
-& **LVIS** & **SA-Co** & **LVIS** & **COCO** & **SA-Co** & **ADE-847** & **PC-59**& **Cityscapes**\
-(lr)2-3 (lr)4-7 (lr)8-9 (lr)10-11 (lr)12-15(lr)16-16(lr)17-17(lr)18-18
-
-**Model** & cgF<sub>1</sub>& AP & Gold & Silver & Bronze & Bio & cgF<sub>1</sub>& AP & AP & AP<sub>o</sub> & Gold & Silver & Bronze & Bio & mIoU& mIoU &mIoU\
-& & & cgF<sub>1</sub>& cgF<sub>1</sub>& cgF<sub>1</sub>& pmF<sub>1</sub>& & & & & cgF<sub>1</sub>& cgF<sub>1</sub>& cgF<sub>1</sub>& pmF<sub>1</sub>& & &\
-Human & – & – & 72.8 & – & – & – & – & – & – & – & 74.0 & – & – & – & – & – & –\
-OWLv2 & 20.1 & – & 17.3 & 7.6 &  3.9 & 0.64 & 19.9 & 35.2 & 38.2 & 42.4 & 16.9 & 7.1 & 4.1 & 0.95 & – & – & –\
-OWLv2$^\star$ & <span style="color: gray!70">29.3</span> & <span style="color: gray!70">43.4</span> & 24.6 & 11.5 & 11.7 & 0.04 & <span style="color: gray!70">30.2</span> & <span style="color: gray!70">45.5</span> & 46.1 & 23.9 & 24.5 & 11.0 & 12.0 & 0.08 & – & – & –\
-gDino-T & 14.7 & – & 3.3 & 2.7 & 7.0 & 0.34 & 15.1 & 20.5 & 45.7 & 35.3 & 3.4 & 2.5 & 7.6 & 0.35 & – & – & –\
-LLMDet-L & 35.1 & 36.3 & 6.5 & 7.1 & 12.5 & 0.15 & 39.3 & 42.0 & <span style="color: gray!70">55.6</span> & 49.8 & 6.8 & 6.7 & 14.0 & 0.17 & – & – & –\
-APE-D$^\star$ & – & <span style="color: gray!70"> 53.0$^{\dagger}$</span>& 16.4 & 7.3 & 12.4 & 0.00 & – &<span style="color: gray!70">  59.6$^{\dagger}$</span> &<span style="color: gray!70">  58.3$^{\dagger}$</span> &–& 17.3 & 7.7 & 14.3 & 0.00 & 9.2$^{\dagger}$ &  58.5$^{\dagger}$ &  44.2$^{\dagger}$\
-DINO-X & – &  38.5$^{\dagger}$ &   21.3$^\delta$ &–& –& – & –&   52.4$^{\dagger}$ &   56.0$^{\dagger}$ & – &   22.5$^\delta$ & – & – & – & – & – & –\
-Gemini 2.5 & 13.4 & – & 13.0 & 8.3 & 7.3 & 10.7 & 16.1 & – & – & – & 14.4 & 9.4 & 8.2 & 12.4 & – & – & –\
-**SAM 3** & **37.2** & **48.5** & **54.1** & **49.6** & **42.6** & **55.4** & **40.6** & **53.6** & **56.4** & **55.7** & **55.7** & **50.0** & **47.1** & **56.3** & **13.8** & **60.8** & **65.2**\
+|  | **Instance Segmentation** |  |  |  |  |  | **Box Detection** |  |  |  |  |  |  |  | **Semantic Segmentation** |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | **LVIS (cgF<sub>1</sub>)** | **LVIS (AP)** | **SA-Co Gold (cgF<sub>1</sub>)** | **SA-Co Silver (cgF<sub>1</sub>)** | **SA-Co Bronze (cgF<sub>1</sub>)** | **SA-Co Bio (pmF<sub>1</sub>)** | **LVIS (cgF<sub>1</sub>)** | **LVIS (AP)** | **COCO (AP)** | **COCO (AP<sub>o</sub>)** | **SA-Co Gold (cgF<sub>1</sub>)** | **SA-Co Silver (cgF<sub>1</sub>)** | **SA-Co Bronze (cgF<sub>1</sub>)** | **SA-Co Bio (pmF<sub>1</sub>)** | **ADE-847 (mIoU)** | **PC-59 (mIoU)** | **Cityscapes (mIoU)** |
+| Human | – | – | 72.8 | – | – | – | – | – | – | – | 74.0 | – | – | – | – | – | – |
+| OWLv2 | 20.1 | – | 17.3 | 7.6 | 3.9 | 0.64 | 19.9 | 35.2 | 38.2 | 42.4 | 16.9 | 7.1 | 4.1 | 0.95 | – | – | – |
+| OWLv2$^\star$ | <span style="color: gray!70">29.3</span> | <span style="color: gray!70">43.4</span> | 24.6 | 11.5 | 11.7 | 0.04 | <span style="color: gray!70">30.2</span> | <span style="color: gray!70">45.5</span> | 46.1 | 23.9 | 24.5 | 11.0 | 12.0 | 0.08 | – | – | – |
+| gDino-T | 14.7 | – | 3.3 | 2.7 | 7.0 | 0.34 | 15.1 | 20.5 | 45.7 | 35.3 | 3.4 | 2.5 | 7.6 | 0.35 | – | – | – |
+| LLMDet-L | 35.1 | 36.3 | 6.5 | 7.1 | 12.5 | 0.15 | 39.3 | 42.0 | <span style="color: gray!70">55.6</span> | 49.8 | 6.8 | 6.7 | 14.0 | 0.17 | – | – | – |
+| APE-D$^\star$ | – | <span style="color: gray!70">53.0$^{\dagger}$</span> | 16.4 | 7.3 | 12.4 | 0.00 | – | <span style="color: gray!70">59.6$^{\dagger}$</span> | <span style="color: gray!70">58.3$^{\dagger}$</span> | – | 17.3 | 7.7 | 14.3 | 0.00 | 9.2$^{\dagger}$ | 58.5$^{\dagger}$ | 44.2$^{\dagger}$ |
+| DINO-X | – | 38.5$^{\dagger}$ | 21.3$^\delta$ | – | – | – | – | 52.4$^{\dagger}$ | 56.0$^{\dagger}$ | – | 22.5$^\delta$ | – | – | – | – | – | – |
+| Gemini 2.5 | 13.4 | – | 13.0 | 8.3 | 7.3 | 10.7 | 16.1 | – | – | – | 14.4 | 9.4 | 8.2 | 12.4 | – | – | – |
+| **SAM 3** | **37.2** | **48.5** | **54.1** | **49.6** | **42.6** | **55.4** | **40.6** | **53.6** | **56.4** | **55.7** | **55.7** | **50.0** | **47.1** | **56.3** | **13.8** | **60.8** | **65.2** |
 
 **Image PCS with Text.** We evaluate instance segmentation, box detection, and semantic segmentation on external and our benchmarks. SAM 3 is prompted with a single NP at a time, and predicts instance masks, bounding boxes, or semantic masks. As baselines, we evaluate OWLv2, GroundingDino (gDino), and LLMDet on box detection, and prompt SAM 1 with their boxes to evaluate segmentation. We also compare to APE, DINO-X, and Gemini 2.5 Flash, a generalist LLM. Tab. 1 shows that zero-shot, SAM 3 sets a new state-of-the-art on closed-vocabulary COCO, COCO-O and on LVIS boxes, and is significantly better on LVIS masks. On open-vocabulary SA-Co/Gold SAM 3 achieves *more than double* the cgF<sub>1</sub> score of the strongest baseline OWLv2$^\star$, and 74% of the estimated human performance. The improvements are even higher on the other SA-Co splits. Open vocabulary semantic segmentation results on ADE-847, PascalConcept-59, and Cityscapes (val set) show that SAM 3 outperforms APE, a strong specialist baseline. See for details.
 
-y56x14x17x14x17 & **ODinW13** & **RF-100VL**\
-(lr)2-3(lr)4-5**Model** & AP<sub>0</sub> & AP<sub>10</sub> & AP<sub>0</sub> & AP<sub>10</sub>\
-Gemini2.5-Pro & 33.7 & – & 11.6 &   9.8\
-gDino-T & 49.7 & – & **15.7** & 33.7\
-gDino1.5-Pro & 58.7 & 67.9 & – & –\
-**SAM 3** & **61.0** & **71.8** & 15.2 & **36.5**\
+|  | **ODinW13** |  | **RF-100VL** |  |
+|---|---|---|---|---|
+| **Model** | **AP<sub>0</sub>** | **AP<sub>10</sub>** | **AP<sub>0</sub>** | **AP<sub>10</sub>** |
+| Gemini2.5-Pro | 33.7 | – | 11.6 | 9.8 |
+| gDino-T | 49.7 | – | **15.7** | 33.7 |
+| gDino1.5-Pro | 58.7 | 67.9 | – | – |
+| **SAM 3** | **61.0** | **71.8** | 15.2 | **36.5** |
 
-y30\*12x16 & **COCO** & **LVIS** & **ODinW13**\
-(lr)2-5 (lr)6-9 (lr)10-13
-
-& AP & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & AP & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & AP & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$ & $\,\textrm{AP}^{+}$\
-**Model**& T & T & I & T+I & T & T & I & T+I & T & T & I & T+I\
-T-Rex2 & 52.2 & – & 58.5 & – & 45.8 & – & 65.8 & – & 50.3 & – & 61.8 & –\
-**SAM 3** & **56.4** & **58.8** & **76.8** & **78.1** & **52.4** & **54.7** & **76.0** & **78.4** & **61.1** & **63.1** & **82.2** & **81.8**\
+|  | **COCO** |  |  |  | **LVIS** |  |  |  | **ODinW13** |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | **AP (T)** | **$\,\textrm{AP}^{+}$ (T)** | **$\,\textrm{AP}^{+}$ (I)** | **$\,\textrm{AP}^{+}$ (T+I)** | **AP (T)** | **$\,\textrm{AP}^{+}$ (T)** | **$\,\textrm{AP}^{+}$ (I)** | **$\,\textrm{AP}^{+}$ (T+I)** | **AP (T)** | **$\,\textrm{AP}^{+}$ (T)** | **$\,\textrm{AP}^{+}$ (I)** | **$\,\textrm{AP}^{+}$ (T+I)** |
+| T-Rex2 | 52.2 | – | 58.5 | – | 45.8 | – | 65.8 | – | 50.3 | – | 61.8 | – |
+| **SAM 3** | **56.4** | **58.8** | **76.8** | **78.1** | **52.4** | **54.7** | **76.0** | **78.4** | **61.1** | **63.1** | **82.2** | **81.8** |
 
 **Few-Shot Adaptation.** We evaluate zero- and few-shot transfer of SAM 3 on ODinW13 and RF100-VL, with their original labels as prompts. We *do not* perform any prompt tuning. We fine-tune SAM 3 without mask loss, and report average bbox mAP in Tab. 2. SAM 3 achieves state-of-the-art 10-shot performance, surpassing in-context prompting in Gemini and object detection experts (gDino); more details in . RF-100VL contains domains with specialized prompts that are out of SAM 3’s current scope, but SAM 3 adapts through fine-tuning more efficiently than baselines.
 
-r0.4 ![](images/96b0d358663870409ede5adc2ec61e7284cc992191afac4fae018aee55a4f7fd.webp)
+![](images/96b0d358663870409ede5adc2ec61e7284cc992191afac4fae018aee55a4f7fd.webp)
 
 **PCS with 1 Exemplar.** We first evaluate image exemplars using a single input box sampled at random from the ground truth. This can be done only on “*positive*” data, where each prompted object appears in the image. We report the corresponding $\bm{\textrm{AP}^{+}}$ in Table 2 across three settings: text prompt (T), exemplar image (I), and both text and image (T+I); SAM 3 outperforms prior state-of-the-art T-Rex2 by a healthy margin on COCO (+18.3), LVIS (+10.3), and ODinW (+20.5). See  for more details and results on SA-Co/Gold.
 
 **PCS with K Exemplars.** Next, we evaluate SAM 3 in an interactive setting, simulating collaboration with a human annotator. Starting with a text prompt, we iteratively add one exemplar prompt at a time: missed ground truths are candidate positive prompts, false positive detections are candidate negative prompts. Results (Figure 7) are compared to a perfect PVS baseline, where we simulate the user manually fixing errors using ideal box-to-mask corrections. SAM 3’s PCS improves cgF<sub>1</sub> more quickly, as it generalizes from exemplars (e.g., detecting or suppressing similar objects), while PVS only corrects individual instances. After 3 clicks, interactive PCS outperforms text-only by +21.6 cgF<sub>1</sub> points and PVS refinement by +2.0. Performance plateaus after 4 clicks, as exemplars cannot fix poor-quality masks. Simulating a *hybrid* switch to PVS at this point yields gains, showing *complementary*.
 
-r0.4
 
-y60x25x20x25x20 & **CountBench** & **PixMo-Count**\
-(lr)2-3 (lr)4-5**Model** & MAE $\downarrow$ & Acc $\uparrow$ & MAE $\downarrow$ & Acc $\uparrow$\
-DINO-X & 0.62 & 82.9 & **0.21** & 85.0\
-Qwen2-VL-72B & 0.28 & 86.7 & 0.61 & 63.7\
-Molmo-72B & 0.27 & 92.4 & <span style="color: gray!70">0.17</span> & <span style="color: gray!70">88.8</span>\
-Gemini 2.5 Pro & 0.24 & 92.4 & 0.38 & 78.2\
-**SAM 3** & **0.12** & **93.8** & **0.21** & **86.2**\
+|  | **CountBench** |  | **PixMo-Count** |  |
+|---|---|---|---|---|
+| **Model** | MAE $\downarrow$ | Acc $\uparrow$ | MAE $\downarrow$ | Acc $\uparrow$ |
+| DINO-X | 0.62 | 82.9 | **0.21** | 85.0 |
+| Qwen2-VL-72B | 0.28 | 86.7 | 0.61 | 63.7 |
+| Molmo-72B | 0.27 | 92.4 | <span style="color: gray!70">0.17</span> | <span style="color: gray!70">88.8</span> |
+| Gemini 2.5 Pro | 0.24 | 92.4 | 0.38 | 78.2 |
+| **SAM 3** | **0.12** | **93.8** | **0.21** | **86.2** |
 
 **Object Counting.** We evaluate on object counting benchmarks CountBench and PixMo-Count to compare with several MLLMs using Accuracy (%) and Mean Absolute Error (MAE) from previous technical reports and our own evaluations. See Table 2 for results and for more evaluation details. Compared to MLLMs, SAM 3 not only achieves good object counting accuracy, but also provides object segmentation that most MLLMs cannot provide.
 
 **Video PCS with Text.** We evaluate video segmentation with text prompts on both our SA-Co/VEval benchmark and existing public benchmarks. For SA-Co/VEval, we report cgF<sub>1</sub> and pHOTA metrics (defined in ) across its subsets (SA-V, YT-Temporal-1B, SmartGlasses). For public benchmarks, we use their official metrics. Baselines include GLEE, an open-vocabulary image and video segmentation model, “LLMDet + SAM 3 Tracker” (replacing our detector with LLMDet), and “SAM 3 Detector + T-by-D” (replacing our tracker with an association module based on the tracking-by-detection paradigm). In Table 3, SAM 3 largely outperforms these baselines, especially on benchmarks with a very large number of noun phrases. On SA-Co/VEval it reaches over 80% of human pHOTA. See for more details.
 
-y95x16x20x16x20x16x20x35x35x31x31 & **SA-Co/VEval benchmark test split** & **Public benchmarks**\
-(lr)2-7 (lr)8-11 & **SA-V** & **YT-Temporal-1B** & **SmartGlasses** & **LVVIS** & **BURST** & **YTVIS21** & **OVIS**\
-& (2.0K NPs) & (1.7K NPs) & (2.4K NPs) & (1.2K NPs) & (482 NPs) & (40 NPs) & (25 NPs)\
-(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-10 (lr)11-11 **Model** & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & test mAP & test HOTA & val mAP & val mAP\
-Human & 53.1 & 70.5 & 71.2 & 78.4 & 58.5 & 72.3 & – & – & – & –\
-GLEE<sup>†</sup> (all NPs at once) &  0.1 &  8.7 &  1.6 & 16.7 &  0.0 &  4.7 & 20.8 & 28.4 & **62.2** & 38.7\
-GLEE<sup>†</sup> (one NP at a time) &  0.1 & 11.8 &  2.2 & 18.9 &  0.1 &  5.6 &  9.3 & 20.2 & 56.5 & 32.4\
-LLMDet<sup>†</sup> + **SAM 3** Tracker &  2.3 & 30.1 &  8.0 & 37.9 &  0.3 & 18.6 & 15.2 & 33.3 & 31.3 & 20.4\
-**SAM 3** Detector + T-by-D & 25.7 & 55.7 & 47.6 & 68.2 & 29.7 & 60.0 & 35.9 & 39.7 & 56.5 & 55.1\
-**SAM 3** & **30.3** & **58.0** & **50.8** & **69.9** & **36.4** & **63.6** & **36.3** & **44.5** & 57.4 & **60.5**\
+|  | **SA-Co/VEval benchmark test split** |  |  |  |  |  | **Public benchmarks** |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | **SA-V (2.0K NPs) cgF<sub>1</sub>** | **SA-V (2.0K NPs) pHOTA** | **YT-Temporal-1B (1.7K NPs) cgF<sub>1</sub>** | **YT-Temporal-1B (1.7K NPs) pHOTA** | **SmartGlasses (2.4K NPs) cgF<sub>1</sub>** | **SmartGlasses (2.4K NPs) pHOTA** | **LVVIS (1.2K NPs) test mAP** | **BURST (482 NPs) test HOTA** | **YTVIS21 (40 NPs) val mAP** | **OVIS (25 NPs) val mAP** |
+| Human | 53.1 | 70.5 | 71.2 | 78.4 | 58.5 | 72.3 | – | – | – | – |
+| GLEE<sup>†</sup> (all NPs at once) | 0.1 | 8.7 | 1.6 | 16.7 | 0.0 | 4.7 | 20.8 | 28.4 | **62.2** | 38.7 |
+| GLEE<sup>†</sup> (one NP at a time) | 0.1 | 11.8 | 2.2 | 18.9 | 0.1 | 5.6 | 9.3 | 20.2 | 56.5 | 32.4 |
+| LLMDet<sup>†</sup> + **SAM 3** Tracker | 2.3 | 30.1 | 8.0 | 37.9 | 0.3 | 18.6 | 15.2 | 33.3 | 31.3 | 20.4 |
+| **SAM 3** Detector + T-by-D | 25.7 | 55.7 | 47.6 | 68.2 | 29.7 | 60.0 | 35.9 | 39.7 | 56.5 | 55.1 |
+| **SAM 3** | **30.3** | **58.0** | **50.8** | **69.9** | **36.4** | **63.6** | **36.3** | **44.5** | 57.4 | **60.5** |
 
 **PVS.** We evaluate SAM 3 on a range of visual prompting tasks, including Video Object Segmentation (VOS) and interactive image segmentation. Table 4 compares SAM 3 to recent state-of-the-art methods on the VOS task. SAM 3 achieves significant improvements over SAM 2 on most benchmarks, particularly on the challenging MOSEv2 dataset, where SAM 3 outperforms prior work by 6.5 points. For the interactive image segmentation task, we evaluate SAM 3 on the 37 datasets benchmark introduced in \[115\]. As shown in Table 7, SAM 3 outperforms SAM 2 on average $\mathrm{mIoU}$. See also and Figure 21 for interactive video segmentation.
 
-y45x25x25x25x25x25x28x28 & $\mathcal{J}\&\mathcal{F}$& $\mathcal{G}$& $\mathcal{J}\&\dot{\mathcal{F}}$\
-(lr)2-6(lr)7-7(lr)8-8& **MOSEv1** &**DAVIS17** & **LVOSv2** & **SA-V** & **SA-V** &**YTVOS19** & **MOSEv2**\
-**Model** & val & val & val & val & test & val & val\
-SAMURAI & 72.6 & 89.9 & 84.2 & 79.8 & 80.0 & 88.3 & 51.1\
-SAM2Long & 75.2 & 91.4 & 85.9 & 81.1 & 81.2 & 88.7 & 51.5\
-SeC & 75.3 & 91.3 & 86.5 & 82.7 & 81.7 & 88.6 & 53.8\
-SAM 2.1 L & 77.9 & 90.7 & 79.6 & 77.9 & 78.4 & 89.3 &   47.9<sup>†</sup>\
-**SAM 3** & **78.4** & **92.2** & **88.5** & **83.5** & **84.4** & **89.7** & **60.3**\
+|  | $\mathcal{J}\&\mathcal{F}$ |  |  |  |  | $\mathcal{G}$ | $\mathcal{J}\&\dot{\mathcal{F}}$ |
+|---|---|---|---|---|---|---|---|
+| **Model** | **MOSEv1 (val)** | **DAVIS17 (val)** | **LVOSv2 (val)** | **SA-V (val)** | **SA-V (test)** | **YTVOS19 (val)** | **MOSEv2 (val)** |
+| SAMURAI | 72.6 | 89.9 | 84.2 | 79.8 | 80.0 | 88.3 | 51.1 |
+| SAM2Long | 75.2 | 91.4 | 85.9 | 81.1 | 81.2 | 88.7 | 51.5 |
+| SeC | 75.3 | 91.3 | 86.5 | 82.7 | 81.7 | 88.6 | 53.8 |
+| SAM 2.1 L | 77.9 | 90.7 | 79.6 | 77.9 | 78.4 | 89.3 | 47.9<sup>†</sup> |
+| **SAM 3** | **78.4** | **92.2** | **88.5** | **83.5** | **84.4** | **89.7** | **60.3** |
 
 9
 
@@ -210,25 +203,22 @@ SAM 2.1 L & 77.9 & 90.7 & 79.6 & 77.9 & 78.4 & 89.3 &   47.9<sup>†</sup>\
 
 Table 7: Interactive image segmentation on the SA-37 benchmark.
 
-@y55y68x20x20x20x20x22x29x29x29
-
-& & **ReasonSeg** (gIoU) & **Omnilabel** (AP)\
-(lr)3-6 (lr)7-10& & val & test & val 2023\
-(lr)3-3 (lr)4-6 (lr)7-10**Model** & **MLLM** & All & <u>All</u> & Short & Long & <u>descr</u> & descr-S & descr-M & descr-L\
-X-SAM & Phi-3-3.8B & <span style="color: gray">56.6</span> & <span style="color: gray">57.8</span> & <span style="color: gray">47.7</span> & <span style="color: gray">56.0</span> &   12.0\* &   17.1\* &   11.4\* &   8.8\*\
-SegZero & Qwen2.5-VL 7B & 62.6 & 57.5 & – & – &   13.5\* &   20.7\* &   12.4\* &   9.1\*\
-RSVP & GPT-4o & 64.7 & 55.4 & 61.9 & 60.3 & – & – & – & –\
-Overall state-of-the-art<sup>†</sup> & <span style="color: gray">65.0</span> & <span style="color: gray">61.3</span> & <span style="color: gray">55.4</span> & <span style="color: gray">63.2</span> & 36.5 & 54.4 & 33.2 & 25.5\
-**SAM 3** Agent & Qwen2.5-VL 7B & 62.2 & 63.0 & 59.4 & 64.1 & 36.7 & 52.6 & 34.3 & 26.6\
-**SAM 3** Agent & Llama4 Maverick & 68.5 & 67.1 & 66.8 & 67.2 & 32.8 & 43.7 & 30.9 & 27.5\
-**SAM 3** Agent & Qwen2.5-VL 72B & 74.6 & 70.8 & 70.3 & 71.0 & 42.0 & **56.0** & 40.4 & 33.2\
-**SAM 3** Agent & Gemini 2.5 Pro & **77.0** & **74.0** & **75.8** & **73.4** & **45.3** & 53.8 & **45.1** & **37.7**\
+|  |  | **ReasonSeg (gIoU)** |  |  |  | **Omnilabel (AP)** |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|
+| **Model** | **MLLM** | **val (All)** | **test (<u>All</u>)** | **test (Short)** | **test (Long)** | **val 2023 (<u>descr</u>)** | **val 2023 (descr-S)** | **val 2023 (descr-M)** | **val 2023 (descr-L)** |
+| X-SAM | Phi-3-3.8B | <span style="color: gray">56.6</span> | <span style="color: gray">57.8</span> | <span style="color: gray">47.7</span> | <span style="color: gray">56.0</span> | 12.0\* | 17.1\* | 11.4\* | 8.8\* |
+| SegZero | Qwen2.5-VL 7B | 62.6 | 57.5 | – | – | 13.5\* | 20.7\* | 12.4\* | 9.1\* |
+| RSVP | GPT-4o | 64.7 | 55.4 | 61.9 | 60.3 | – | – | – | – |
+| Overall state-of-the-art<sup>†</sup> |  | <span style="color: gray">65.0</span> | <span style="color: gray">61.3</span> | <span style="color: gray">55.4</span> | <span style="color: gray">63.2</span> | 36.5 | 54.4 | 33.2 | 25.5 |
+| **SAM 3** Agent | Qwen2.5-VL 7B | 62.2 | 63.0 | 59.4 | 64.1 | 36.7 | 52.6 | 34.3 | 26.6 |
+| **SAM 3** Agent | Llama4 Maverick | 68.5 | 67.1 | 66.8 | 67.2 | 32.8 | 43.7 | 30.9 | 27.5 |
+| **SAM 3** Agent | Qwen2.5-VL 72B | 74.6 | 70.8 | 70.3 | 71.0 | 42.0 | **56.0** | 40.4 | 33.2 |
+| **SAM 3** Agent | Gemini 2.5 Pro | **77.0** | **74.0** | **75.8** | **73.4** | **45.3** | 53.8 | **45.1** | **37.7** |
 
 **SAM 3 Agent.** We experiment with an MLLM that uses SAM 3 as a tool to segment more complex text queries (see Fig. 25). The MLLM proposes noun phrase queries to prompt SAM 3 and analyzes the returned masks, iterating until the masks are satisfactory. Table 5 shows that this “SAM 3 Agent” evaluated zero-shot on ReasonSeg and OmniLabel surpasses prior work without training on any referring expression segmentation or reasoning segmentation data. SAM 3 Agent also outperforms previous zero-shot results on RefCOCO+ and RefCOCOg. SAM 3 can be combined with various MLLMs, with the same set of the system prompts for all those MLLMs, showing SAM 3’s robustness. See for more details.
 
 **Selected Ablations.** In Table 9 we report a subset of the more extensive ablations from Appendix A. Note that the ablated models are from different, shorter training runs than the model evaluated above. The presence head boosts cgF<sub>1</sub> by +1.5 (Table 9a), improving image-level recognition measured by IL_MCC by +0.05. Table 9b shows that adding hard negatives significantly improves the model performance, most notably the image-level IL_MCC from 0.44 to 0.68. Table 9c shows that synthetic (SYN) training data improves over the external (EXT) by +8.8 cgF<sub>1</sub> and our high-quality (HQ) annotations add +14.6 cgF<sub>1</sub> on top of this baseline. We present detailed data scaling laws of both types of data in Section A.2, showing their effectiveness on both in-domain and out-of-domain test sets. In Table 9d, we show how AI verifiers can improve pseudo-labels. Replacing the presence score from SAM 3 with that score from the exhaustivity verification (EV) AI verifier boosts cgF<sub>1</sub> by +7.2. Using the mask verification (MV) AI verifier to remove bad masks adds another 1.1 points. Overall, AI verifiers close half of the gap between SAM 3’s and human performance.
 
-r0.4
 
 ![](images/e41d3c01478f856aa9b01a0b7914808b39b6b8c5ae179a6d01d765c25d38e241.webp)
 
@@ -266,22 +256,23 @@ When used with a presence score, we found that it is better for the box/mask obj
 
 During inference, we use the product of the global presence score and the object score as the total object score. In Setting (c), we explored directly supervising the *total* object scores (instead of the typical object scores) as positive or negative (as determined by matching); this setting can slightly improve the overall cgF<sub>1</sub>, but is less *flexible* as the presence and object scores are *jointly* calibrated, e.g. such a model is less amenable to conditioning on a concept known to be present in the image. Finally, Setting (d) in Table 10 investigates detaching the presence score from the computation graph while supervising the total scores, but this does not improve over (c).
 
-@\>p1.2em P3.8cm P2.7cmP2.5cmccc & & & & **SA-Co/Gold**\
-(lr)5-7 & & & & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>\
-a. & & $\times$ & $\times$ & 54.0 & 0.82 & 65.5\
-b. & $\times$ & $\times$ & $\times$ & 52.2 & 0.81 & 64.2\
-c. & & & $\times$ & **54.9** & **0.83** & **66.0**\
-d. & & $\times$ & & 53.6 & **0.83** & 64.9\
+|  | **Supervise mask scores only when concept present** | **Supervise total score** | **Sup. total score, detach presence** | **SA-Co/Gold (cgF<sub>1</sub>)** | **SA-Co/Gold (IL_MCC)** | **SA-Co/Gold (pmF<sub>1</sub>)** |
+|---|---|---|---|---|---|---|
+| a. | $\checkmark$ | $\times$ | $\times$ | 54.0 | 0.82 | 65.5 |
+| b. | $\times$ | $\times$ | $\times$ | 52.2 | 0.81 | 64.2 |
+| c. | $\checkmark$ | $\checkmark$ | $\times$ | **54.9** | **0.83** | **66.0** |
+| d. | $\checkmark$ | $\times$ | $\checkmark$ | 53.6 | **0.83** | 64.9 |
 
 Training with presence can be considered as a form of post-training and occurs in Stage 3 (see .1) of our training pipeline. By default, *ablations* do *not* undergo this stage unless otherwise mentioned.
 
 **Vision and Text Encoder.** While SAM 2 uses an MAE \[40\] pre-trained Hiera \[121\] vision encoder for its strong localization capability and efficiency for the more *geometric* PVS task, SAM 3 also needs strong *semantic* and *linguistic* understanding with broad coverage. We adapted PE \[11\] for the vision and text encoders of SAM 3, so that a large and diverse set of concepts is seen in Stage 1 of training, while producing *aligned* image and text encoders. In Table 8, we compare performance with Hiera and DINOv2 \[101\]; since these vision encoders lack an aligned text encoder, we use DistilRoBERTa-base \[122\]. We find PE to be the best overall choice of vision backbone, and using its own aligned text encoder provides further gains over PE with an unaligned text baseline. Use of PE enables strong robustness in SAM 3(here measured by AP on COCO-O, demonstrating good object detection across various domain shifts, e.g. “sketch”, “cartoon”, “painting”, etc).
 
-ccc **Encoder** (patch size) & **SA-Co/Gold** (cgF<sub>1</sub>) & **COCO-O** (AP)\
-PE-L+ (14) & **43.2** & **42.5**\
-PE-L+ (14) w/ DistilRoBERTa & 38.1 & 39.6\
-DINOv2-L (14) & 35.3 & 31.9\
-Hiera-L (16) & 32.8 & 22.0\
+| **Encoder** (patch size) | **SA-Co/Gold** (cgF<sub>1</sub>) | **COCO-O** (AP) |
+|---|---|---|
+| PE-L+ (14) | **43.2** | **42.5** |
+| PE-L+ (14) w/ DistilRoBERTa | 38.1 | 39.6 |
+| DINOv2-L (14) | 35.3 | 31.9 |
+| Hiera-L (16) | 32.8 | 22.0 |
 
 *Implementation Details*. The image resolution is set to 1008 px, 1008 px, 1152 px for PE, DINOv2, Hiera, respectively, ensuring the same number of tokens in the detector due to their differences in patch size. All vision encoders used global attention in only a subset of the layers, using windowed ($24\times24$ tokens) attention otherwise. Since Hiera is a hierarchical multiscale encoder, we set the window size to $24\times24$ in stage 3 of the encoder, which has most of the FLOPs. Since PE is capable of using relative positional information via RoPE \[126, 41\], we include relative positional embeddings in global layers for Hiera and DINOv2 following \[10\]. All models are trained using SA-Co/HQ viewing 5 million samples over the course of training. Recipe is separately optimized for each choice of encoder. Tokens from the respective vision encoders are downsampled by $2\times2$ to 1296 tokens before being passed to the fusion encoder and detector.
 
@@ -291,26 +282,26 @@ Hiera-L (16) & 32.8 & 22.0\
 
 **SAM 3 Training Data.** Table 9c analyzes the impact of various SA-Co training data subsets. Training with even with *just* SA-Co/EXT shows comparable performance with *best* external models on SA-Co/Gold(see OWLv2’s and DINO-X’s performance in Tab. 1), indicating a strong base model. Adding synthetic data SA-Co/SYN into the training mix results in significantly improved performance. The performance further increases after adding the high-quality SA-Co/HQ data due to its quality and distributional similarity with SA-Co/Gold. Although SA-Co/HQ is large-scale and in-domain with SA-Co/Gold, SA-Co/SYN shows further gains on SA-Co/Gold when added on top of SA-Co/HQ.
 
-cccccccccc & **SA-Co/Gold(All)** & **SA-Co/Gold-MetaCLIP** & **SA-Co/Gold-Wiki-Food&Drink**\
-& (in-domain) & (in-domain) & (in domain)\
-(lr)2-4 (lr)5-7 (lr)8-10 **Training** data & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>\
-SA-Co/EXT& 23.7 & 0.46 & 50.4 & 21.5 & 0.45 & 47.7 & 20.5 & 0.45 & 45.4\
-+ 1% SA-Co/HQ& 34.0 & 0.57 & 59.6 & 30.8 & 0.56 & 54.6 & 33.4 & 0.55 & 60.7\
-+ 4% SA-Co/HQ& 37.3 & 0.62 & 59.6 & 35.4 & 0.65 & 54.7 & 39.2 & 0.66 & 58.9\
-+ 10% SA-Co/HQ& 40.0 & 0.65 & 60.9 & 37.5 & 0.67 & 55.7 & 46.6 & 0.71 & 65.5\
-+ 20% SA-Co/HQ& 42.2 & 0.68 & 61.8 & 38.5 & 0.69 & 56.1 & 50.3 & 0.74 & 67.6\
-+ 100% SA-Co/HQ& **45.5** & **0.71** & **64.0** & **40.3** & **0.71** & **57.1** & **53.3** & **0.77** & **68.9**\
-Teacher (Human) & 70.8 & 0.944 & 71.5 & 63.3 & 0.936 & 67.7 & 77.3 & 0.964 & 80.2\
+|  | **SA-Co/Gold (All)** (in-domain) |  |  | **SA-Co/Gold-MetaCLIP** (in-domain) |  |  | **SA-Co/Gold-Wiki-Food&Drink** (in domain) |  |  |
+|---|---|---|---|---|---|---|---|---|---|
+| **Training data** | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> |
+| SA-Co/EXT | 23.7 | 0.46 | 50.4 | 21.5 | 0.45 | 47.7 | 20.5 | 0.45 | 45.4 |
+| + 1% SA-Co/HQ | 34.0 | 0.57 | 59.6 | 30.8 | 0.56 | 54.6 | 33.4 | 0.55 | 60.7 |
+| + 4% SA-Co/HQ | 37.3 | 0.62 | 59.6 | 35.4 | 0.65 | 54.7 | 39.2 | 0.66 | 58.9 |
+| + 10% SA-Co/HQ | 40.0 | 0.65 | 60.9 | 37.5 | 0.67 | 55.7 | 46.6 | 0.71 | 65.5 |
+| + 20% SA-Co/HQ | 42.2 | 0.68 | 61.8 | 38.5 | 0.69 | 56.1 | 50.3 | 0.74 | 67.6 |
+| + 100% SA-Co/HQ | **45.5** | **0.71** | **64.0** | **40.3** | **0.71** | **57.1** | **53.3** | **0.77** | **68.9** |
+| Teacher (Human) | 70.8 | 0.944 | 71.5 | 63.3 | 0.936 | 67.7 | 77.3 | 0.964 | 80.2 |
 
-cccccccccc & **SA-Co/Gold(All)** & **SA-Co/Gold-MetaCLIP** & **SA-Co/Gold-Wiki-Food&Drink**\
-& & & & (in-domain) & (out-of-domain)\
-(lr)2-4 (lr)5-7 (lr)8-10 **Training** data & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>\
-SA-Co/EXT& 23.7 & 0.46 & 50.4 & 21.5 & 0.45 & 47.7 & 20.5 & 0.45 & 45.4\
-+ 1% SA-Co/SYN& 30.1 & 0.52 & 57.3 & 31.0 & 0.58 & 53.7 & 26.2 & 0.44 & 59.1\
-+ 4% SA-Co/SYN& 30.7 & 0.53 & 56.9 & 31.8 & 0.59 & 53.6 & 27.8 & 0.47 & 59.7\
-+ 15% SA-Co/SYN& 32.1 & 0.56 & 56.6 & 33.3 & 0.62 & 53.4 & 29.5 & 0.50 & 59.5\
-+ 45% SA-Co/SYN& **32.8** & **0.57** & **56.9** & **34.5** & **0.64** & **53.6** & **30.1** & **0.51** & **59.6**\
-Teacher (SAM 3+ AI verifiers) & 55.4 & 0.84 & 65.3 & 48.3 & 0.83 & 58.5 & 59.0 & 0.87 & 68.1\
+|  | **SA-Co/Gold (All)** |  |  | **SA-Co/Gold-MetaCLIP** (in-domain) |  |  | **SA-Co/Gold-Wiki-Food&Drink** (out-of-domain) |  |  |
+|---|---|---|---|---|---|---|---|---|---|
+| **Training data** | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> |
+| SA-Co/EXT | 23.7 | 0.46 | 50.4 | 21.5 | 0.45 | 47.7 | 20.5 | 0.45 | 45.4 |
+| + 1% SA-Co/SYN | 30.1 | 0.52 | 57.3 | 31.0 | 0.58 | 53.7 | 26.2 | 0.44 | 59.1 |
+| + 4% SA-Co/SYN | 30.7 | 0.53 | 56.9 | 31.8 | 0.59 | 53.6 | 27.8 | 0.47 | 59.7 |
+| + 15% SA-Co/SYN | 32.1 | 0.56 | 56.6 | 33.3 | 0.62 | 53.4 | 29.5 | 0.50 | 59.5 |
+| + 45% SA-Co/SYN | **32.8** | **0.57** | **56.9** | **34.5** | **0.64** | **53.6** | **30.1** | **0.51** | **59.6** |
+| Teacher (SAM 3+ AI verifiers) | 55.4 | 0.84 | 65.3 | 48.3 | 0.83 | 58.5 | 59.0 | 0.87 | 68.1 |
 
 **SA-Co/HQ Scaling Law.** Table 9 investigates scaling behavior of the SA-Co/HQ training data. For this ablation, the data mix is sampled randomly from the entire SA-Co/HQ(collected from the three phases in §4) at a fixed percentage. We also report scaling behavior on two specific subsets of SA-Co/Gold: the MetaCLIP \[145\] subset annotated with generic caption-derived NPs, and Wiki-Food&Drink subset annotated with fine-grained NPs from SA-Co Ontology nodes. SA-Co/HQ improves performance on both subsets as expected, since they are from the same distribution (in-domain). We also report the Teacher (Human) performance in the last row. Due to the simplified setting, the gap between SAM 3 and Human is larger than that of the best SAM 3 model.
 
@@ -374,10 +365,11 @@ Table 12 measures the speedup in the SAM 3 data engine from adding AI verifiers
 
 - **Engine (Full)** Similar to Phase 3 in the SAM 3 data engine, Mask Verification and Exhaustivity Verification tasks are completed by AI verifiers, and Correction is done by humans i.e human annotators in the manual annotation task start with SA-Co/SYN-Food.
 
-lcccc **Task** & **Human from NP** & **Human from masks** & **Engine - all** human & **Engine - full**\
-Time for datamix (sec) & 90 & 86 & 50 & **23**\
-Time for positive NP (sec) & 236 & 205 & 207 & **152**\
-Time for negative NP (sec) & 71 & 70 & 30 & **6**\
+| **Task** | **Human from NP** | **Human from masks** | **Engine - all** human | **Engine - full** |
+|---|---|---|---|---|
+| Time for datamix (sec) | 90 | 86 | 50 | **23** |
+| Time for positive NP (sec) | 236 | 205 | 207 | **152** |
+| Time for negative NP (sec) | 71 | 70 | 30 | **6** |
 
 Table 12 shows that a version of the SAM 3 model and AI verifiers that were never trained in this new domain *double* the throughput of the data engine. AI verifiers also allow verifying generated hard negative NPs at scale with close to no human-annotator involvement. As SAM 3 and AI verifiers are updated with the collected data and improve, human annotators need to manually correct fewer errors. This leads to increasingly higher throughput and the collection of more challenging data for a given amount of human annotation time.
 
@@ -387,10 +379,11 @@ In  Table 20, we show that AI verifiers achieve a similar even better performan
 
 Using the same settings as described in Section A.4, we evaluate annotation speed in the video data engine by comparing Human (NP Input) and Engine (All Human) on positive video-NP pairs from SA-Co/VEval - SA-V. In contrast to the image data engine, we observe that starting with PL increases annotation time, but also improves exhaustivity by providing annotators with more visual cues and candidate masklets.
 
-lcc **Task** & **Human (NP Input)** & **Engine (All Human)** human\
-Time for positive NP (sec) & 2307 & 3221\
-Number masklets per video-NP pair & 2.52 & 2.76\
-Total masklets & 1700 & 1860\
+| **Task** | **Human (NP Input)** | **Engine (All Human)** human |
+|---|---|---|
+| Time for positive NP (sec) | 2307 | 3221 |
+| Number masklets per video-NP pair | 2.52 | 2.76 |
+| Total masklets | 1700 | 1860 |
 
 ## A.6 Video Training Data Ablations
 
@@ -511,8 +504,6 @@ SAM introduced the ability to output multiple valid masks when faced with ambigu
 Let $\mathcal{D}_\tau$ and $\mathcal{\hat{M}}_\tau$ denote the set of detector outputs and the set of tracker’s predicted masks on frame $\tau$ respectively. We define a frame-wise matching function $\Delta_i(\tau)$ for a masklet $i$ on frame $\tau$ as $$\Delta_i(\tau) =
 \begin{cases} 
     +1, & \text{if } \exists~d \in \mathcal{D}_\tau \text{ s.t. } \mathrm{IoU}(d, \mathcal{\hat{M}}^i_\tau) > \mathrm{iou\_threshold} \\
-
-    
     -1, & \text{otherwise},
 \end{cases}$$ where $\mathcal{\hat{M}}^i_\tau$ is the predicted output mask of object $i$ on frame $\tau$. In addition, we define a Masklet Detection Score (MDS) over an interval $[t,t']$ as $S_i(t, t') = \sum_{\tau=t}^{t'} \Delta_i(\tau).$ This score measures how a masklet is consistently matched to a detection within a temporal window. The first frame in which object $i$ appears is denoted $t_\text{first}^i$.
 
@@ -595,13 +586,13 @@ Table 18: Dataset usage across different tasks and training stages.
 
 # D Data Engine Details
 
-lcccccccccccc & **SA-Co/HQ** & **SA-Co/SYN** & **SA-Co/EXT** & **SA-Co/VIDEO** & **SAM 3 performance**\
-(l)2-4 (l)5-6 (l)7-8 (l)9-10 (l)11-13 & \#img & \#img-NP & \#annotation, domains & \#img & \#img-NP & \#img & \#img-NP & \#vid & \#vid-NP & **SA-Co/Gold** & **SA-Co/Silver** & **SA-Co/VEval**\
-& & & & & & & & & & (cgF<sub>1</sub>) & (test pHOTA)\
-Phase 1 & 1.2M & 4.3M & 1 & 0 & 0 & 0 & 0 & 0 & 0 & - & - & -\
-Phase 2 & 2.4M & 122.2M & 5 & 0 & 0 & 0 & 0 & 0 & 0 & 21.4 & 18.9 & -\
-Phase 3 & 1.6M & 19.5M & 15 & 39.4M & 1.7B & 9.3M & 136.6M & - & - & 54.4 & 50.5 & -\
-Phase 4 & - & - & - & - & - & - & - & 52.5K & 134.3K & 54.5 & 50.1 & 63.9\
+|  | **SA-Co/HQ** |  |  | **SA-Co/SYN** |  | **SA-Co/EXT** |  | **SA-Co/VIDEO** |  | **SAM 3 performance** |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Phase** | \#img | \#img-NP | \#annotation, domains | \#img | \#img-NP | \#img | \#img-NP | \#vid | \#vid-NP | **SA-Co/Gold (cgF<sub>1</sub>)** | **SA-Co/Silver** | **SA-Co/VEval (test pHOTA)** |
+| Phase 1 | 1.2M | 4.3M | 1 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | - |
+| Phase 2 | 2.4M | 122.2M | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 21.4 | 18.9 | - |
+| Phase 3 | 1.6M | 19.5M | 15 | 39.4M | 1.7B | 9.3M | 136.6M | - | - | 54.4 | 50.5 | - |
+| Phase 4 | - | - | - | - | - | - | - | 52.5K | 134.3K | 54.5 | 50.1 | 63.9 |
 
 The overview of the SAM 3 data engine’s components is shown in Figure 5. In this section we provide further details of how each component is implemented in the image (phases 1-3) and video (phase 4) versions of the engine. The datasets collected in each phase and the performance improvements are in Table 16.
 
@@ -835,35 +826,29 @@ Figure 12c:
 
 Figure 12: **(a)** SAM 3 image training data statistics and comparison with existing open-source image detection and instance segmentation datasets. Bubble size denotes total number of NP-mask/bbox pairs. Bolded datasets are annotated with masks, others are bboxes only. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated, datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>†</mi><annotation encoding="application/x-tex">\dagger</annotation></semantics></math> are partially exhaustively annotated. **(b)** SAM 3 video training data statistics and comparison with existing open-source video instance segmentation datasets. Bubble size denotes total number of NP-masklet pairs. Datasets with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are exhaustively annotated. **(c)** Instance masks distribution among <span>SA-Co</span> ontology top-level categories in <span><span>SA-Co</span>/HQ</span> and <span><span>SA-Co</span>/EXT</span>. <span><span>SA-Co</span>/EXT</span> incorporates several medical and microscopy image datasets, we categorize them under medical imaging in addition to categories in Table 17.
 
-lrrrrrrr **Dataset** & \# NPs & \# Images & \# Image-NP & % Negatives & \# NP-bbox & \# NP-mask & \# masks per pair\
-Flickr 30k & 86.4K & 30.1K & 193.0K & - & 312.2K & - & -\
-LVIS$^{*}$ & 1.2K & 120.0K & 1.6M & 72.7% & 1.5M & 1.5M & 3.51\
-V3Det$^{*}$ & 13.2K & 213.2K & 737.7K & - & 1.6M & - & -\
-Visual Genome & 542.6K & 108.1K & 4.3M & - & 6.3M & - & -\
-Open Images & 600 & 1.7M & 4.1M & - & 13.3M & 2.7M & 2.79\
-Object365$^{*}$ & 365 & 1.7M & 10.1M & - & 22.9M & - & -\
-**SA-Co/HQ**$^{*}$ & 4.0M & 5.2M & 146.1M & 88.5% & 52.3M & 52.3M & 3.10\
-**SA-Co/EXT**$^{\dagger}$ & 497.4K & 9.3M & 136.6M & 71.8% & 70.5M & 70.5M & 1.83\
-**SA-Co/SYN**$^{*}$ & 38.0M & 39.4M & 1.7B & 74.0% & 1.4B & 1.4B & 3.17\
+| **Dataset** | \# NPs | \# Images | \# Image-NP | % Negatives | \# NP-bbox | \# NP-mask | \# masks per pair |
+|---|---|---|---|---|---|---|---|
+| Flickr 30k | 86.4K | 30.1K | 193.0K | - | 312.2K | - | - |
+| LVIS$^{*}$ | 1.2K | 120.0K | 1.6M | 72.7% | 1.5M | 1.5M | 3.51 |
+| V3Det$^{*}$ | 13.2K | 213.2K | 737.7K | - | 1.6M | - | - |
+| Visual Genome | 542.6K | 108.1K | 4.3M | - | 6.3M | - | - |
+| Open Images | 600 | 1.7M | 4.1M | - | 13.3M | 2.7M | 2.79 |
+| Object365$^{*}$ | 365 | 1.7M | 10.1M | - | 22.9M | - | - |
+| **SA-Co/HQ**$^{*}$ | 4.0M | 5.2M | 146.1M | 88.5% | 52.3M | 52.3M | 3.10 |
+| **SA-Co/EXT**$^{\dagger}$ | 497.4K | 9.3M | 136.6M | 71.8% | 70.5M | 70.5M | 1.83 |
+| **SA-Co/SYN**$^{*}$ | 38.0M | 39.4M | 1.7B | 74.0% | 1.4B | 1.4B | 3.17 |
 
-lrrrrrrr **Dataset** & \# NPs & \# Videos & \# Video-NP & % Negatives & & \# NP-masklet & \# masklets per pair\
-OVIS$^{*}$ & 25 & 607 & 886 & - & & 3.6K & 4.04\
-YTVIS 2021$^{*}$ & 40 & 3.0K & 3.9K & - & & 6.3K & 1.61\
-BURST & 482 & 2.9K & 6.9K & - & & 16.0K & 2.33\
-LVVIS & 1.2K & 3.9K & 13.8K & - & & 19.7K & 1.40\
-**SA-Co/VIDEO**$^{*}$ & 24.8K & 52.5K & 134.3K & 26.7% & & 467.1K & 4.75\
+| **Dataset** | \# NPs | \# Videos | \# Video-NP | % Negatives |  | \# NP-masklet | \# masklets per pair |
+|---|---|---|---|---|---|---|---|
+| OVIS$^{*}$ | 25 | 607 | 886 | - |  | 3.6K | 4.04 |
+| YTVIS 2021$^{*}$ | 40 | 3.0K | 3.9K | - |  | 6.3K | 1.61 |
+| BURST | 482 | 2.9K | 6.9K | - |  | 16.0K | 2.33 |
+| LVVIS | 1.2K | 3.9K | 13.8K | - |  | 19.7K | 1.40 |
+| **SA-Co/VIDEO**$^{*}$ | 24.8K | 52.5K | 134.3K | 26.7% |  | 467.1K | 4.75 |
 
-LLLLL **SA-Co/HQ** & **SA-Co/SYN** & **SA-Co/EXT** & **SA-Co/VIDEO** & **SA-Co/VIDEO-EXT**\
-
-MetaCLIP \[145, 144\] , SA-1B \[60\] , Armbench \[94\] , National Gallery of Art \[99\] , Ego4d \[37\] , MyFoodRepo-273 \[96\] , GeoDE \[112\] , DROID \[58\] , BDD100k \[154\] , SA-V \[115\] , SA-V internal \[115\] , YT-Temporal-1B \[157\] &
-
-MetaCLIP &
-
-Objects365 \[124\] , OpenImages \[62\] , ImageNet \[120\] , VisualGenome \[61\] , Sapiens Body-Parts \[59\] , EDEN \[65\] , Fashionpedia \[49\] , Fathomnet \[55\] , iNaturalist-2017 \[45\] , BDD100k \[154\] , Livecell \[31\] , PanNuke \[35, 36\] , MedSAM2 \[88\] , SNOW \[26\] , Visdrone \[170\] , WCS Camera Traps \[75\] , HierText \[84, 83\] , FSC-147 \[113\] &
-
-SA-V \[115\] , SA-V internal \[115\] , YT-Temporal-1B \[157\], SA-FARI \[137\] &
-
-DAVIS2017 \[108\] , MOSEv2 \[25\] , YTVOS2019 \[146\]\
+| **SA-Co/HQ** | **SA-Co/SYN** | **SA-Co/EXT** | **SA-Co/VIDEO** | **SA-Co/VIDEO-EXT** |
+|---|---|---|---|---|
+| MetaCLIP \[145, 144\]<br>SA-1B \[60\]<br>Armbench \[94\]<br>National Gallery of Art \[99\]<br>Ego4d \[37\]<br>MyFoodRepo-273 \[96\]<br>GeoDE \[112\]<br>DROID \[58\]<br>BDD100k \[154\]<br>SA-V \[115\]<br>SA-V internal \[115\]<br>YT-Temporal-1B \[157\] | MetaCLIP | Objects365 \[124\]<br>OpenImages \[62\]<br>ImageNet \[120\]<br>VisualGenome \[61\]<br>Sapiens Body-Parts \[59\]<br>EDEN \[65\]<br>Fashionpedia \[49\]<br>Fathomnet \[55\]<br>iNaturalist-2017 \[45\]<br>BDD100k \[154\]<br>Livecell \[31\]<br>PanNuke \[35, 36\]<br>MedSAM2 \[88\]<br>SNOW \[26\]<br>Visdrone \[170\]<br>WCS Camera Traps \[75\]<br>HierText \[84, 83\]<br>FSC-147 \[113\] | SA-V \[115\]<br>SA-V internal \[115\]<br>YT-Temporal-1B \[157\]<br>SA-FARI \[137\] | DAVIS2017 \[108\]<br>MOSEv2 \[25\]<br>YTVOS2019 \[146\] |
 
 ## E.2 SA-Co Evaluation Benchmark
 
@@ -887,32 +872,29 @@ In particular, the SA-Co/Gold benchmark has seven sub-domains as shown in Figur
 
 All of the above sub-domains also have a high number of hard negative annotations, see Table 28.
 
-LLLLL **SA-Co/Gold** & **SA-Co/Silver** & **SA-Co/Bronze** & **SA-Co/Bio** & **SA-Co/VEval**\
+| **SA-Co/Gold** | **SA-Co/Silver** | **SA-Co/Bronze** | **SA-Co/Bio** | **SA-Co/VEval** |
+|---|---|---|---|---|
+| MetaCLIP<br>SA-1B<br>Attributes (MetaCLIP)<br>Crowded Scenes (SA-1B)<br>Wiki-Common (MetaCLIP)<br>Wiki-Food&Drink (MetaCLIP)<br>Wiki-Sports Equipment (MetaCLIP) | BDD100k<br>DROID<br>Ego4D<br>MyFoodRepo-273<br>GeoDE<br>iNaturalist-2017<br>National Gallery of Art<br>SA-V<br>YT-Temporal-1B<br>Fathomnet | BDD100k<br>EDEN<br>Fashionpedia<br>Visdrone<br>WCS Camera Traps | Livecell<br>PanNuke<br>MedSAM2<br>SNOW | SA-V<br>YT-Temporal-1B<br>SmartGlasses |
 
-MetaCLIP , SA-1B , Attributes (MetaCLIP) , Crowded Scenes (SA-1B) , Wiki-Common (MetaCLIP), Wiki-Food&Drink (MetaCLIP) , Wiki-Sports Equipment (MetaCLIP), &
+| **Dataset** | \# NPs | \# Images | \# Image-NP | % Negatives | \# NP-masks | % 0-shot NPs |
+|---|---|---|---|---|---|---|
+| LVIS test | 1.2K | 19.8K | - | - | - | - |
+| COCO test2017 | 80 | 40.7K | - | - | - | - |
+| ODinW-35 test | 290 | 15.6K | 26.1K | - | 131.1K | - |
+| **SA-Co/Gold** | 51.8K | 15.8K | 168.9K | 84.4% | 126.9K | 6.98% |
+| **SA-Co/Silver** | 54.6K | 66.1K | 1.8M | 94.0% | 219.8K | 8.00% |
+| **SA-Co/Bronze** | 105.3K | 32.5K | 1.0M | 84.9% | 261.5K | 57.25% |
+| **SA-Co/Bio** | 166 | 5.4K | 35.9K | 71.8% | 264.6K | - |
 
-BDD100k , DROID , Ego4D , MyFoodRepo-273 , GeoDE , iNaturalist-2017 , National Gallery of Art , SA-V , YT-Temporal-1B , Fathomnet , &
+**(a)**
 
-BDD100k , EDEN , Fashionpedia , Visdrone , WCS Camera Traps &
+| **Dataset** | \# NPs | \# Videos | \# Video-NP | % Negatives | \# NP-masklets | % 0-shot NPs |
+|---|---|---|---|---|---|---|
+| LVVIS test | 1.2K | 908 | - | - | 5.7K | - |
+| BURST test | 482 | 1.4K | 3.4K | - | 8.0K | - |
+| **SA-Co/VEval** | 5.2K | 1.7K | 10.3K | 75.4% | 11.2K | 6.37% |
 
-Livecell , PanNuke , MedSAM2 , SNOW , &
-
-SA-V , YT-Temporal-1B , SmartGlasses ,\
-
-lrrrrrr **Dataset** & \# NPs & \# Images & \# Image-NP & % Negatives & \# NP-masks & % 0-shot NPs\
-LVIS test & 1.2K & 19.8K & - & - & - & -\
-COCO test2017 & 80 & 40.7K & - & - & - & -\
-ODinW-35 test & 290 & 15.6K & 26.1K & - & 131.1K & -\
-**SA-Co/Gold** & 51.8K & 15.8K & 168.9K & 84.4% & 126.9K & 6.98%\
-**SA-Co/Silver** & 54.6K & 66.1K & 1.8M & 94.0% & 219.8K & 8.00%\
-**SA-Co/Bronze** & 105.3K & 32.5K & 1.0M & 84.9% & 261.5K & 57.25%\
-**SA-Co/Bio** & 166 & 5.4K & 35.9K & 71.8% & 264.6K & -\
-**(a)**\
-**Dataset** & \# NPs & \# Videos & \# Video-NP & % Negatives & \# NP-masklets & % 0-shot NPs\
-LVVIS test & 1.2K & 908 & - & - & 5.7K & -\
-BURST test & 482 & 1.4K & 3.4K & - & 8.0K & -\
-**SA-Co/VEval** & 5.2K & 1.7K & 10.3K & 75.4% & 11.2K & 6.37%\
-**(b)**\
+**(b)**
 
 ## E.3 Metrics
 
@@ -942,11 +924,11 @@ As described in §2, the PCS task is intrinsically ambiguous. Given an image-NP 
 
 Alternative to the “Oracle” protocol, human performance can also be measured on randomly selected pairs. Specifically, we adopt the following protocol to compute “Random Pair” human performance on SA-Co benchmark with three sets of annotations: 1) randomly choosing a pair of annotations for each image/video-NP, then aggregate over all image/video-NPs to get the metric values, 2) repeating the process a thousand times and reporting the 0.5 quantile for each metric. As shown in Table 26, there is a noticeable gap between Oracle and Random Pair performance on both image and video benchmarks, suggesting that the PCS task is inherently ambiguous.
 
-lccccccccccc & **SA-Co/Gold** & **SA-Co/VEval**\
-(lr)2-4 (lr)5-12 & **3-Reviewed Subset** & **YT-Temporal-1B test** & **SmartGlasses test**\
-(lr)2-4 (lr)5-8 (lr)9-12 **Evaluation Protocol** & cgF<sub>1</sub>& IL_MCC& pmF<sub>1</sub>& cgF<sub>1</sub>& pHOTA & pDetA & pAssA & cgF<sub>1</sub>& pHOTA & pDetA & pAssA\
-Oracle & 76.2 & 0.99 & 77.0 & 85.1 & 88.4 & 84.7 & 92.6 & 73.5 & 83.1 & 75.4 & 92.0\
-Random Pair & 55.5 & 0.87 & 63.4 & 75.9 & 82.0 & 73.8 & 91.3 & 53.4 & 70.2 & 54.9 & 90.2\
+|  | **SA-Co/Gold (3-Reviewed Subset)** |  |  | **SA-Co/VEval (YT-Temporal-1B test)** |  |  |  | **SA-Co/VEval (SmartGlasses test)** |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Evaluation Protocol** | cgF<sub>1</sub> | IL_MCC | pmF<sub>1</sub> | cgF<sub>1</sub> | pHOTA | pDetA | pAssA | cgF<sub>1</sub> | pHOTA | pDetA | pAssA |
+| Oracle | 76.2 | 0.99 | 77.0 | 85.1 | 88.4 | 84.7 | 92.6 | 73.5 | 83.1 | 75.4 | 92.0 |
+| Random Pair | 55.5 | 0.87 | 63.4 | 75.9 | 82.0 | 73.8 | 91.3 | 53.4 | 70.2 | 54.9 | 90.2 |
 
 The image benchmark has a large portion of hard negatives. These phrases go through human verification, but as it is costly to collect three sets of human annotations on the entire dataset due to the large volume, the negative noun phrases only have one ground-truth label. The human performance on these phrases is estimated by collecting additional human annotations on a subsample of phrases and comparing them with the initial annotation (i.e., the ground truth). Specifically, we collect additional human annotations on about one thousand image-NPs for each domain in SA-Co/Gold. Since the ground truths are all negatives, these phrases only contribute to the IL_MCC metric. We compute counts of IL_TN and IL_FP on these samples, and then extrapolate these results to estimate the corresponding counts for the entire set of hard negatives. These estimated counts are then combined with image-level counts from the rest of the benchmark where NPs have three annotations to get the final IL_MCC.
 
@@ -1047,21 +1029,20 @@ max width=
 
 Table 32: Per-domain results of instance segmentation on SA-Co/Silver continued. $\star$: partially trained on LVIS.
 
-l uu uu uuuu & **Box Detection**\
-(lr)2-9 & **LVIS** & **COCO** & **SA-Co**\
-(lr)2-3 (lr)4-5 (lr)6-9 **Model** & cgF<sub>1</sub>& AP & AP & AP<sub>o</sub> & Gold & Silver & Bronze & Bio\
-& & & & & cgF<sub>1</sub>& cgF<sub>1</sub>& cgF<sub>1</sub>& pmF<sub>1</sub>\
-Human & – & – & – & – & 74.0 & – & – & –\
-OWLv2  \[93\] & 19.9 & 35.2 & 38.2 & 42.4 & 16.9 & 7.1 & 4.1 & 0.95\
-OWLv2$^\star$  \[93\] & 30.2 & 45.5 & 46.1 & 23.9 & 24.5 & 11.0 & 12.0 & 0.08\
-gDino-B  \[79\] & 15.8 & 25.7 & 52.5 & 45.5 & 6.0 & 4.2 & 12.2 & 0.90\
-gDino-T  \[79\] & 15.1 & 20.5 & 45.7 & 35.3 & 3.4 & 2.5 & 7.6 & 0.35\
-LLMDet-L  \[34\] & 39.3 & 42.0 & 55.6 & 49.8 & 6.8 & 6.7 & 14.0 & 0.17\
-LLMDet-B  \[34\] & 36.6 & 37.8 & 54.2 & 39.4 & 5.0 & 7.3 & 14.5 & 0.27\
-APE-D  \[125\] & – & <span style="color: gray!70">  59.6$^{\dagger}$</span> & <span style="color: gray!70">  58.3$^{\dagger}$</span> & – & 17.3 & 7.7 & 14.3 & 0.00\
-DINO-X  \[118\] & –&   52.4$^{\dagger}$ &   56.0$^{\dagger}$ & – &   22.5$^\delta$ & – & – & –\
-Gemini 2.5  \[21\] & 16.1 & – & – & – & 14.4 & 9.4 & 8.2 & 12.4\
-**SAM 3** & **41.0** & **53.7** & **56.4** & **55.7** & **55.7** & **50.0** & **47.1** & **56.3**\
+|  | **Box Detection** |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|
+| **Model** | **LVIS (cgF<sub>1</sub>)** | **LVIS (AP)** | **COCO (AP)** | **COCO (AP<sub>o</sub>)** | **SA-Co Gold (cgF<sub>1</sub>)** | **SA-Co Silver (cgF<sub>1</sub>)** | **SA-Co Bronze (cgF<sub>1</sub>)** | **SA-Co Bio (pmF<sub>1</sub>)** |
+| Human | – | – | – | – | 74.0 | – | – | – |
+| OWLv2 [93] | 19.9 | 35.2 | 38.2 | 42.4 | 16.9 | 7.1 | 4.1 | 0.95 |
+| OWLv2$^\star$ [93] | 30.2 | 45.5 | 46.1 | 23.9 | 24.5 | 11.0 | 12.0 | 0.08 |
+| gDino-B [79] | 15.8 | 25.7 | 52.5 | 45.5 | 6.0 | 4.2 | 12.2 | 0.90 |
+| gDino-T [79] | 15.1 | 20.5 | 45.7 | 35.3 | 3.4 | 2.5 | 7.6 | 0.35 |
+| LLMDet-L [34] | 39.3 | 42.0 | 55.6 | 49.8 | 6.8 | 6.7 | 14.0 | 0.17 |
+| LLMDet-B [34] | 36.6 | 37.8 | 54.2 | 39.4 | 5.0 | 7.3 | 14.5 | 0.27 |
+| APE-D [125] | – | <span style="color: gray!70">59.6$^{\dagger}$</span> | <span style="color: gray!70">58.3$^{\dagger}$</span> | – | 17.3 | 7.7 | 14.3 | 0.00 |
+| DINO-X [118] | – | 52.4$^{\dagger}$ | 56.0$^{\dagger}$ | – | 22.5$^\delta$ | – | – | – |
+| Gemini 2.5 [21] | 16.1 | – | – | – | 14.4 | 9.4 | 8.2 | 12.4 |
+| **SAM 3** | **41.0** | **53.7** | **56.4** | **55.7** | **55.7** | **50.0** | **47.1** | **56.3** |
 
 |  | **Semantic Segmentation** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -1074,10 +1055,11 @@ Gemini 2.5  \[21\] & 16.1 & – & – & – & 14.4 & 9.4 & 8.2 & 12.4\
 
 In Table 35, visual exemplar experiments, we report performance in 3 settings: (1) text prompt only, (2) visual prompt only, and (3) both text and visual prompt. We note that (2) is quite ambiguous. For example, given a visual example of a dog, one could want to detect all dogs, or only dogs of the same color or breed. As a result, SAM 3 performs worse on SA-Co/Gold in setting (2) compared to (1). Therefore, setting (3) is better suited, as the text lifts most of the ambiguity, and the additional input box gives a hint for unfamiliar concepts.
 
-lccc & **SA-Co/Gold**\
-(lr)2-4 **Model** & pmF<sub>1</sub>, T & pmF<sub>1</sub>, I & pmF<sub>1</sub>, T+I\
-T-Rex2 \[51\] & – & 57.6 & –\
-**SAM 3** & 66.4 & 69.5 & 74.6\
+|  | **SA-Co/Gold** |  |  |
+|---|---|---|---|
+| **Model** | pmF<sub>1</sub>, T | pmF<sub>1</sub>, I | pmF<sub>1</sub>, T+I |
+| T-Rex2 [51] | – | 57.6 | – |
+| **SAM 3** | 66.4 | 69.5 | 74.6 |
 
 ## F.3 Few-Shot Fine-tuning
 
@@ -1095,19 +1077,17 @@ Figure 20b: ODinW13 per-dataset results for SAM 3.
 
 Figure 20: Zero-shot and few-shot results on ODinW13.
 
-l x50x30x30 & **Zero-Shot** & **10-Shot** & **All**\
-(lr)2-4 **Model**& AP\
-Grounding Dino & **15.7** & 33.7 & —\
-LW-DETRm & — & —& 59.8\
-**SAM 3** & 15.2 & **36.5**
+| **Model** | **Zero-Shot (AP)** | **10-Shot (AP)** | **All (AP)** |
+|---|---|---|---|
+| Grounding Dino | **15.7** | 33.7 | — |
+| LW-DETRm | — | — | 59.8 |
+| **SAM 3** | 15.2 | **36.5** | **61.6** |
 
-& **61.6**\
-
-l x30x30x50x30x30x30x30x30 & **Aerial** & **Document** & **Flora-Fauna** & **Industrial** & **Medical** & **Other** & **Sports** & **Average**\
-(lr)2-9 & AP\
--Shot & $24.0$ & $12.9$ & $23.9$ & $9.0$ & $2.6$ & $17.0$ & $15.6$ & $15.2$\
-10-Shot & $35.4$ & $35.8$ & $39.6$ & $40.4$ & $25.7$ & $35.0$ & $40.3$ & $36.5$\
-All & $56.9$ & $64.2$ & $60.1$ & $68.4$ & $52.5$ & $63.8$ & $61.5$ & $61.6$\
+|  | **Aerial (AP)** | **Document (AP)** | **Flora-Fauna (AP)** | **Industrial (AP)** | **Medical (AP)** | **Other (AP)** | **Sports (AP)** | **Average (AP)** |
+|---|---|---|---|---|---|---|---|---|
+| 0-Shot | $24.0$ | $12.9$ | $23.9$ | $9.0$ | $2.6$ | $17.0$ | $15.6$ | $15.2$ |
+| 10-Shot | $35.4$ | $35.8$ | $39.6$ | $40.4$ | $25.7$ | $35.0$ | $40.3$ | $36.5$ |
+| All | $56.9$ | $64.2$ | $60.1$ | $68.4$ | $52.5$ | $63.8$ | $61.5$ | $61.6$ |
 
 ## F.4 Object Counting
 
@@ -1119,12 +1099,13 @@ We find that presence token does not help SAM 3 on counting tasks, so we do not
 
 As a post-processing step, we perform Non-Maximal Suppression (NMS) to remove duplicate detections. Instead of the usual Intersection-over-Union (IoU) criterion, we use Interaction over Minimum (IoM), where the area of overlap is divided by the area of the smaller mask, rather than by the area of the union. By doing this, we can detect whole *vs.* part situations: if a mask is fully covered by another, the IoM will be high, even if the covering mask is much bigger (which would lead to low IoU). We set the IoM threshold to 0.5 in our NMS process. Finally, we select the predictions with confidence higher than 0.5 as the final predictions and count the number of predictions as the counting result.
 
-lcccccc & & & **CountBench** & **PixMo-Count**\
-(lr)4-5(lr)6-7 **Model** & **Presence** & **IoM** & MAE $\downarrow$ & Acc (%) $\uparrow$ & MAE $\downarrow$ & Acc (%) $\uparrow$\
-SAM 3& $\times$ & $\times$ & 0.34 & 84.8 & 0.34 & 76.9\
-SAM 3& $\checkmark$ & $\times$ & 0.50 & 83.7 & 0.41 & 75.8\
-SAM 3& $\times$ & $\checkmark$ & **0.11** & **94.0** & **0.21** & **86.3**\
-SAM 3& $\checkmark$ & $\checkmark$ & 0.38 & 89.3 & 0.29 & 85.2\
+|  |  |  | **CountBench** |  | **PixMo-Count** |  |
+|---|---|---|---|---|---|---|
+| **Model** | **Presence** | **IoM** | MAE $\downarrow$ | Acc (%) $\uparrow$ | MAE $\downarrow$ | Acc (%) $\uparrow$ |
+| SAM 3 | $\times$ | $\times$ | 0.34 | 84.8 | 0.34 | 76.9 |
+| SAM 3 | $\checkmark$ | $\times$ | 0.50 | 83.7 | 0.41 | 75.8 |
+| SAM 3 | $\times$ | $\checkmark$ | **0.11** | **94.0** | **0.21** | **86.3** |
+| SAM 3 | $\checkmark$ | $\checkmark$ | 0.38 | 89.3 | 0.29 | 85.2 |
 
 ## F.5 Video PCS Details
 
@@ -1150,59 +1131,53 @@ For “SAM 3 Detector + T-by-D as tracker”, we replace the SAM 3 Tracker wit
 
 **Strategies on Temporal Disambiguation.** As described in , SAM 3 adopts several strategies to address ambiguities in videos. In Table 36, we also report two other settings where we turn off all these temporal disambiguation strategies (“**SAM 3** w/o any temporal disambiguation”). The results show that the disambiguation strategies boost the video PCS performance (especially under the pHOTA metric). We also find that the disambiguation strategies notably improve the qualitative outputs on videos.
 
-lcccccccccccccc & **SA-Co/VEval SA-V val** (1.5K NPs) & **SA-Co/VEval SA-V test** (1.5K NPs)\
-(lr)2-8 (lr)9-15 **Model** & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA\
-Human & 53.9 & 0.86 & 62.4 & 71.7 & 56.9 & 90.8 & 68.9 & 53.1 & 0.87 & 60.8 & 70.5 & 55.5 & 90.2 & 69.1\
-GLEE<sup>†</sup> (prompted w/ all NPs at once) &  0.1 & 0.17 &  0.4 &  7.7 &  2.6 & 28.5 &  6.5 &  0.1 & 0.22 &  0.6 &  8.7 &  2.8 & 30.9 &  7.1\
-GLEE<sup>†</sup> (prompted w/ one NP at a time) &  0.2 & 0.06 &  2.5 & 12.4 &  3.9 & 41.7 & 15.7 &  0.1 & 0.05 &  2.2 & 11.8 &  3.4 & 43.1 & 14.9\
-LLMDet<sup>†</sup> as detector + **SAM 3** Tracker &  1.6 & 0.11 & 14.1 & 30.5 & 13.0 & 72.1 & 29.3 &  2.3 & 0.15 & 14.7 & 30.1 & 12.0 & 76.0 & 28.5\
-**SAM 3** Detector + T-by-D as tracker & 23.7 & **0.68** & 34.7 & 57.6 & 44.5 & 75.3 & 53.4 & 25.7 & **0.72** & 35.8 & 55.7 & 40.2 & 78.3 & 53.2\
+|  | **SA-Co/VEval SA-V val (1.5K NPs)** |  |  |  |  |  |  | **SA-Co/VEval SA-V test (1.5K NPs)** |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | cgF<sub>1</sub> | VL_MCC | pmF<sub>1</sub> | pHOTA | pDetA | pAssA | TETA | cgF<sub>1</sub> | VL_MCC | pmF<sub>1</sub> | pHOTA | pDetA | pAssA | TETA |
+| Human | 53.9 | 0.86 | 62.4 | 71.7 | 56.9 | 90.8 | 68.9 | 53.1 | 0.87 | 60.8 | 70.5 | 55.5 | 90.2 | 69.1 |
+| GLEE<sup>†</sup> (prompted w/ all NPs at once) | 0.1 | 0.17 | 0.4 | 7.7 | 2.6 | 28.5 | 6.5 | 0.1 | 0.22 | 0.6 | 8.7 | 2.8 | 30.9 | 7.1 |
+| GLEE<sup>†</sup> (prompted w/ one NP at a time) | 0.2 | 0.06 | 2.5 | 12.4 | 3.9 | 41.7 | 15.7 | 0.1 | 0.05 | 2.2 | 11.8 | 3.4 | 43.1 | 14.9 |
+| LLMDet<sup>†</sup> as detector + **SAM 3** Tracker | 1.6 | 0.11 | 14.1 | 30.5 | 13.0 | 72.1 | 29.3 | 2.3 | 0.15 | 14.7 | 30.1 | 12.0 | 76.0 | 28.5 |
+| **SAM 3** Detector + T-by-D as tracker | 23.7 | **0.68** | 34.7 | 57.6 | 44.5 | 75.3 | 53.4 | 25.7 | **0.72** | 35.8 | 55.7 | 40.2 | 78.3 | 53.2 |
+| **SAM 3** w/o any temporal disambiguation | 24.4 | 0.56 | 43.4 | 57.4 | 40.1 | 83.1 | **57.4** | 27.1 | 0.63 | 42.9 | 55.9 | 37.9 | 83.4 | **57.1** |
+| **SAM 3** | **29.3** | 0.66 | **44.5** | **60.7** | **44.7** | **83.2** | 57.3 | **30.3** | 0.69 | **43.7** | **58.0** | **40.9** | **83.4** | 56.8 |
 
-**SAM 3** w/o any temporal disambiguation & 24.4 & 0.56 & 43.4 & 57.4 & 40.1 & 83.1 & **57.4** & 27.1 & 0.63 & 42.9 & 55.9 & 37.9 & 83.4 & **57.1**\
-**SAM 3** & **29.3** & 0.66 & **44.5** & **60.7** & **44.7** & **83.2** & 57.3 & **30.3** & 0.69 & **43.7** & **58.0** & **40.9** & **83.4** & 56.8\
+(a) Results on SA-Co/VEval SA-V val and test
 
- \
-(a) Results on SA-Co/VEval SA-V val and test\
- \
+|  | **SA-Co/VEval YT-Temporal-1B val (1.4K NPs)** |  |  |  |  |  |  | **SA-Co/VEval YT-Temporal-1B test (1.5K NPs)** |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | cgF<sub>1</sub> | VL_MCC | pmF<sub>1</sub> | pHOTA | pDetA | pAssA | TETA | cgF<sub>1</sub> | VL_MCC | pmF<sub>1</sub> | pHOTA | pDetA | pAssA | TETA |
+| Human | 71.3 | 0.98 | 73.1 | 78.3 | 68.6 | 89.6 | 83.4 | 71.2 | 0.97 | 73.2 | 78.4 | 68.8 | 89.7 | 84.3 |
+| GLEE<sup>†</sup> (prompted w/ all NPs at once) | 1.8 | 0.26 | 7.0 | 17.1 | 7.3 | 42.0 | 16.9 | 1.6 | 0.24 | 6.7 | 16.7 | 6.8 | 42.6 | 16.5 |
+| GLEE<sup>†</sup> (prompted w/ one NP at a time) | 2.3 | 0.23 | 10.3 | 19.5 | 9.2 | 42.0 | 23.2 | 2.2 | 0.22 | 9.9 | 18.9 | 8.5 | 42.9 | 22.5 |
+| LLMDet<sup>†</sup> as detector + **SAM 3** Tracker | 10.5 | 0.39 | 26.8 | 39.6 | 20.1 | 78.3 | 37.0 | 8.0 | 0.33 | 24.1 | 37.9 | 18.7 | 77.0 | 33.4 |
+| **SAM 3** Detector + T-by-D as tracker | 46.0 | **0.90** | 51.3 | 68.5 | **61.0** | 77.6 | 70.4 | 47.6 | **0.93** | 51.3 | 68.2 | **60.8** | 77.0 | 70.4 |
+| **SAM 3** w/o any temporal disambiguation | 47.0 | 0.84 | 55.8 | 68.6 | 57.8 | 82.0 | 70.1 | 47.3 | 0.84 | 56.3 | 67.8 | 57.1 | 81.2 | 69.8 |
+| **SAM 3** | **50.2** | 0.88 | **57.2** | **70.5** | 60.5 | **82.7** | **70.8** | **50.8** | 0.89 | **57.2** | **69.9** | 60.2 | **81.7** | **70.5** |
 
-lcccccccccccccc & **SA-Co/VEval YT-Temporal-1B val** (1.4K NPs) & **SA-Co/VEval YT-Temporal-1B test** (1.5K NPs)\
-(lr)2-8 (lr)9-15 **Model** & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA\
-Human & 71.3 & 0.98 & 73.1 & 78.3 & 68.6 & 89.6 & 83.4 & 71.2 & 0.97 & 73.2 & 78.4 & 68.8 & 89.7 & 84.3\
-GLEE<sup>†</sup> (prompted w/ all NPs at once) &  1.8 & 0.26 &  7.0 & 17.1 &  7.3 & 42.0 & 16.9 &  1.6 & 0.24 &  6.7 & 16.7 &  6.8 & 42.6 & 16.5\
-GLEE<sup>†</sup> (prompted w/ one NP at a time) &  2.3 & 0.23 & 10.3 & 19.5 & 9.2 & 42.0 & 23.2 &  2.2 & 0.22 &  9.9 & 18.9 &  8.5 & 42.9 & 22.5\
-LLMDet<sup>†</sup> as detector + **SAM 3** Tracker &  10.5 & 0.39 & 26.8 & 39.6 & 20.1 & 78.3 & 37.0 &  8.0 & 0.33 & 24.1 & 37.9 & 18.7 & 77.0 & 33.4\
-**SAM 3** Detector + T-by-D as tracker & 46.0 & **0.90** & 51.3 & 68.5 & **61.0** & 77.6 & 70.4 & 47.6 & **0.93** & 51.3 & 68.2 & **60.8** & 77.0 & 70.4\
-**SAM 3** w/o any temporal disambiguation & 47.0 & 0.84 & 55.8 & 68.6 & 57.8 & 82.0 & 70.1 & 47.3 & 0.84 & 56.3 & 67.8 & 57.1 & 81.2 & 69.8\
-**SAM 3** & **50.2** & 0.88 & **57.2** & **70.5** & 60.5 & **82.7** & **70.8** & **50.8** & 0.89 & **57.2** & **69.9** & 60.2 & **81.7** & **70.5**\
+(b) Results on SA-Co/VEval YT-Temporal-1B val and test
 
- \
-(b) Results on SA-Co/VEval YT-Temporal-1B val and test\
- \
+|  | **SA-Co/VEval SmartGlasses val (2.2K NPs)** |  |  |  |  |  |  | **SA-Co/VEval SmartGlasses test (2.2K NPs)** |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | cgF<sub>1</sub> | VL_MCC | pmF<sub>1</sub> | pHOTA | pDetA | pAssA | TETA | cgF<sub>1</sub> | VL_MCC | pmF<sub>1</sub> | pHOTA | pDetA | pAssA | TETA |
+| Human | 53.9 | 0.91 | 59.6 | 68.1 | 53.0 | 87.9 | 71.0 | 58.5 | 0.92 | 63.5 | 72.3 | 58.8 | 89.4 | 77.1 |
+| GLEE<sup>†</sup> (prompted w/ all NPs at once) | 0.0 | 0.15 | 0.2 | 4.1 | 1.4 | 13.1 | 8.4 | 0.0 | 0.16 | 0.3 | 4.7 | 1.6 | 15.3 | 9.3 |
+| GLEE<sup>†</sup> (prompted w/ one NP at a time) | 0.1 | 0.14 | 0.5 | 4.7 | 1.4 | 16.0 | 13.3 | 0.1 | 0.14 | 0.4 | 5.6 | 1.8 | 18.2 | 14.7 |
+| LLMDet<sup>†</sup> as detector + **SAM 3** Tracker | 0.3 | 0.02 | 14.1 | 16.4 | 3.8 | 71.4 | 36.9 | 0.3 | 0.02 | 16.8 | 18.6 | 4.7 | 74.1 | 39.0 |
+| **SAM 3** Detector + T-by-D as tracker | 27.2 | **0.84** | 32.4 | 56.2 | **46.6** | 68.4 | 60.6 | 29.7 | **0.85** | 35.1 | 60.0 | **50.6** | 71.7 | 61.2 |
+| **SAM 3** w/o any temporal disambiguation | 30.9 | 0.71 | 43.5 | 58.1 | 43.2 | 78.7 | **65.1** | 34.4 | 0.75 | 45.8 | 61.6 | 47.0 | 81.2 | **66.0** |
+| **SAM 3** | **33.5** | 0.76 | **44.4** | **60.2** | 46.2 | **79.3** | 65.0 | **36.4** | 0.78 | **46.6** | **63.6** | 50.0 | **81.5** | 65.9 |
 
-lcccccccccccccc & **SA-Co/VEval SmartGlasses val** (2.2K NPs) & **SA-Co/VEval SmartGlasses test** (2.2K NPs)\
-(lr)2-8 (lr)9-15 **Model** & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA & cgF<sub>1</sub>& VL_MCC& pmF<sub>1</sub>& pHOTA & pDetA & pAssA & TETA\
-Human & 53.9 & 0.91 & 59.6 & 68.1 & 53.0 & 87.9 & 71.0 & 58.5 & 0.92 & 63.5 & 72.3 & 58.8 & 89.4 & 77.1\
-GLEE<sup>†</sup> (prompted w/ all NPs at once) &  0.0 & 0.15 &  0.2 &  4.1 &  1.4 & 13.1 &  8.4 &  0.0 & 0.16 &  0.3 &  4.7 &  1.6 & 15.3 &  9.3\
-GLEE<sup>†</sup> (prompted w/ one NP at a time) &  0.1 & 0.14 &  0.5 &  4.7 &  1.4 & 16.0 & 13.3 &  0.1 & 0.14 &  0.4 &  5.6 &  1.8 & 18.2 & 14.7\
-LLMDet<sup>†</sup> as detector + **SAM 3** Tracker &  0.3 & 0.02 & 14.1 & 16.4 &  3.8 & 71.4 & 36.9 &  0.3 & 0.02 & 16.8 & 18.6 &  4.7 & 74.1 & 39.0\
-**SAM 3** Detector + T-by-D as tracker & 27.2 & **0.84** & 32.4 & 56.2 & **46.6** & 68.4 & 60.6 & 29.7 & **0.85** & 35.1 & 60.0 & **50.6** & 71.7 & 61.2\
-**SAM 3** w/o any temporal disambiguation & 30.9 & 0.71 & 43.5 & 58.1 & 43.2 & 78.7 & **65.1** & 34.4 & 0.75 & 45.8 & 61.6 & 47.0 & 81.2 & **66.0**\
-**SAM 3** & **33.5** & 0.76 & **44.4** & **60.2** & 46.2 & **79.3** & 65.0 & **36.4** & 0.78 & **46.6** & **63.6** & 50.0 & **81.5** & 65.9\
+(c) Results on SA-Co/VEval SmartGlasses val and test
 
- \
-(c) Results on SA-Co/VEval SmartGlasses val and test\
- \
-
-lcccccccccccccc & **LVVIS test** & **BURST test** & **YTVIS21 val** & **OVIS val** & **BDD100K val** & **GMOT40** & **DeepSeaMOT**\
-& (1.2K NPs) & (482 NPs) & (40 NPs) & (25 NPs) & (8 NPs) & (10 NPs) & (29 NPs)\
-(lr)2-4 (lr)5-7 (lr)8-8 (lr)9-9 (lr)10-10 (lr)11-11 (lr)12-12 **Model** & mAP & mAP$_\mathrm{base}$ & mAP$_\mathrm{novel}$ & HOTA & HOTA$_\mathrm{common}$ & HOTA$_\mathrm{uncommon}$ & mAP & mAP & TETA & HOTA & HOTA\
-GLEE (prompted w/ all NPs at once) & 20.8 & 24.0 & 18.4 & 28.4 & 46.4 & 24.8 & **62.2** & 38.7 & 18.0 & 36.8 &  6.8\
-GLEE (prompted w/ one NP at a time) &  9.3 & 13.9 &  5.9 & 20.2 & 42.9 & 15.7 & 56.5 & 32.4 & 14.9 & 29.9 & 22.9\
-LLMDet as detector + **SAM 3** Tracker & 15.2 & 15.1 & 15.3 & 33.3 & 45.8 & 30.8 & 31.3 & 20.4 & 28.9 & 24.9 & 36.4\
-**SAM 3** Detector + T-by-D as tracker & 35.9 & 32.9 & 38.2 & 39.7 & 59.7 & 35.8 & 56.5 & 55.1 & **51.0** & **60.5** & 35.5\
-**SAM 3** & **36.3** & **33.3** & **38.5** & **44.5** & **63.5** & **40.7** & 57.4 & **60.5** & 47.2 & 60.3 & **39.9**\
-
- \
+|  | **LVVIS test (1.2K NPs)** |  |  | **BURST test (482 NPs)** |  |  | **YTVIS21 val (40 NPs)** | **OVIS val (25 NPs)** | **BDD100K val (8 NPs)** | **GMOT40 (10 NPs)** | **DeepSeaMOT (29 NPs)** |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | mAP | mAP$_\mathrm{base}$ | mAP$_\mathrm{novel}$ | HOTA | HOTA$_\mathrm{common}$ | HOTA$_\mathrm{uncommon}$ | mAP | mAP | TETA | HOTA | HOTA |
+| GLEE (prompted w/ all NPs at once) | 20.8 | 24.0 | 18.4 | 28.4 | 46.4 | 24.8 | **62.2** | 38.7 | 18.0 | 36.8 | 6.8 |
+| GLEE (prompted w/ one NP at a time) | 9.3 | 13.9 | 5.9 | 20.2 | 42.9 | 15.7 | 56.5 | 32.4 | 14.9 | 29.9 | 22.9 |
+| LLMDet as detector + **SAM 3** Tracker | 15.2 | 15.1 | 15.3 | 33.3 | 45.8 | 30.8 | 31.3 | 20.4 | 28.9 | 24.9 | 36.4 |
+| **SAM 3** Detector + T-by-D as tracker | 35.9 | 32.9 | 38.2 | 39.7 | 59.7 | 35.8 | 56.5 | 55.1 | **51.0** | **60.5** | 35.5 |
+| **SAM 3** | **36.3** | **33.3** | **38.5** | **44.5** | **63.5** | **40.7** | 57.4 | **60.5** | 47.2 | 60.3 | **39.9** |
 (d) Results on public benchmarks
 
 ## F.6 PVS Details
@@ -1328,42 +1303,41 @@ Figure 27: Images from the Complete Reasoning Trace Example of SAM 3 Agent (Qwe
 
 We report the full quantitative experiment results of SAM 3 Agent on ReasonSeg in Table 37, OmniLabel in Table 38, and RefCOCO-Seg in Table 39. SAM 3 Agent achieves the best results on both ReasonSeg and OmniLabel in a zero-shot manner, without training on any referring expression segmentation or reasoning segmentation data. SAM 3 Agent also surpasses previous zero-shot state-of-the-art results on RefCOCO+ and RefCOCOg, and is close to best methods that leverage the training datasets. We hypothesize that on RefCOCO, where all masks come from the MSCOCO dataset and each query points to exactly one ground-truth object mask, training-based methods learn the specific dataset annotation biases. We show examples of such annotation biases in the RefCOCO-Seg datasets in Figure 28. SAM 3 Agent, being a zero-shot method, is unable to exploit these (generally undesirable) biases.
 
-cccccccccccc **Model** & **Training** & **Val Set** & **Test Set** & **Test (Short)** & **Test (Long)**\
-Name & Version & RES & ReasonSeg & gIoU & cIoU & gIoU & cIoU & gIoU & cIoU & gIoU & cIoU\
-SEEM & – & $\times$ & $\times$ & 25.5 & 21.2 & 24.3 & 18.7 & 20.1 & 11.5 & 25.6 & 20.8\
-Grounded SAM & – & $\times$ & $\times$ & 26.0 & 14.5 & 21.3 & 16.4 & 17.8 & 10.8 & 22.4 & 18.6\
-OVSeg & – & $\times$ & $\times$ & 28.5 & 18.6 & 26.1 & 20.8 & 18.0 & 15.5 & 28.7 & 22.5\
-GLaMM & Vicuna 7B & & $\times$ & 47.4 & 47.2 & – & – & – & – & – & –\
-SAM4MLLM & Qwen-VL 7B & & $\times$ & 46.7 & 48.1 & – & – & – & – & – & –\
-SAM4MLLM & LLaVA1.6 8B & & $\times$ & 58.4 & 60.4 & – & – & – & – & – & –\
-Seg-Zero & Qwen2.5-VL 3B & & $\times$ & 58.2 & 53.1 & 56.1 & 48.6 & – & – & – & –\
-Seg-Zero & Qwen2.5-VL 7B & & $\times$ & 62.6 & 62.0 & 57.5 & 52.0 & – & – & – & –\
-XSAM & Phi3 3.8B & & & 56.6 & 32.9 & 57.8 & 41.0 & 47.7 & 48.1 & 56.0 & 40.8\
-HyperSeg & Phi2 3B & & & 59.2 & 56.7 & – & – & – & – & – & –\
-Kang et al. & LLaVA1.5 7B & $\times$ & $\times$ & – & 52.4 & – & 48.7 & – & 48.0 & – & 49.1\
-Kang et al. & LLaVA1.5 13B & $\times$ & $\times$ & – & 60.5 & – & 49.9 & – & 48.7 & – & 51.0\
-LISA & LLaVA 7B & & $\times$ & 44.4 & 46.0 & 36.8 & 34.1 & 37.6 & 34.4 & 36.6 & 34.7\
-LISA & LLaVA 7B & & & 52.9 & 54.0 & 47.3 & 34.1 & 40.6 & 40.6 & 49.4 & 51.0\
-LISA & LLaVA 13B & & $\times$ & 48.9 & 46.9 & 44.8 & 45.8 & 39.9 & 43.3 & 46.4 & 46.5\
-LISA & LLaVA 13B & & & 56.2 & 62.9 & 51.7 & 51.1 & 44.3 & 42.0 & 54.0 & 54.3\
-LISA & Llama2 13B & & & 60.0 & 67.8 & 51.5 & 51.3 & 43.9 & 45.8 & 54.0 & 53.8\
-LISA & LLaVA1.5 7B & & $\times$ & 53.6 & 52.3 & 48.8 & 47.1 & 48.3 & 48.8 & 49.2 & 48.9\
-LISA & LLaVA1.5 7B & & & 61.3 & 62.9 & 55.6 & 56.9 & 48.3 & 46.3 & 57.9 & 59.7\
-LISA & LLaVA1.5 13B & $\times$ & $\times$ & 57.7 & 60.3 & 53.8 & 50.8 & 50.8 & 50.0 & 54.7 & 50.9\
-LISA & LLaVA1.5 13B & & & 65.0 & **72.9** & 61.3 & 62.2 & 55.4 & 50.6 & 63.2 & 65.3\
-RSVP & LLaVA1.6 7B & $\times$ & $\times$ & 59.2 & 56.7 & 56.9 & 50.7 & 47.9 & 42.0 & 58.4 & 53.0\
-RSVP & Qwen2 7B& $\times$ & $\times$ & 58.6 & 48.5 & 56.1 & 51.6 & 48.5 & 44.3 & 57.1 & 53.0\
-RSVP & Gemini1.5 & $\times$ & $\times$ & 56.9 & 49.2 & 57.1 & 59.2 & 47.3 & 40.2 & 60.2 & 65.6\
-RSVP & GPT & $\times$ & $\times$ & 64.7 & 63.1 & 60.3 & 60.0 & 55.4 & 50.4 & 61.9 & 62.5\
-Gemini Seg & Gemini2.5 Flash & ? & ? & 28.3 & 13.3 & 30.6 & 9.2 & 16.5 & 8.0 & 35.0 & 9.5\
-**SAM 3 Agent** & Qwen2.5VL 7B & $\times$ & $\times$ & 62.2 & 49.1 & 63.0 & 53.5 & 59.4 & 43.5 & 64.1 & 56.2\
-**SAM 3 Agent** & Qwen2.5VL 72B & $\times$ & $\times$ & 74.6 & 65.1 & 70.8 & 64.0 & 70.3 & 55.7 & 71.0 & 66.3\
-**SAM 3 Agent** & Llama4 Maverick & $\times$ & $\times$ & 68.5 & 61.5 & 67.1 & 60.9 & 66.8 & 59.4 & 67.2 & 61.3\
-**SAM 3 Agent** & Qwen3VL 8B Thinking & $\times$ & $\times$ & 68.5 & 57.4 & 70.2 & 67.3 & 70.5 & 62.5 & 70.2 & 68.6\
-**SAM 3 Agent** & Qwen3VL 235B Thinking & $\times$ & $\times$ & 76.6 & <u>67.0</u> & 73.7 & 71.8 & 75.1 & 67.2 & 73.3 & 73.0\
-**SAM 3 Agent** & Gemini2.5 Pro & $\times$ & $\times$ & <u>**77.0**</u> & 66.0 & <u>**74.0**</u> & <u>**72.1**</u> & <u>**75.8**</u> & <u>**67.5**</u> & <u>**73.4**</u> & <u>**73.2**</u>\
+| **Name** | **Version** | **Training (RES)** | **Training (ReasonSeg)** | **Val Set (gIoU)** | **Val Set (cIoU)** | **Test Set (gIoU)** | **Test Set (cIoU)** | **Test (Short) (gIoU)** | **Test (Short) (cIoU)** | **Test (Long) (gIoU)** | **Test (Long) (cIoU)** |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEEM | – | $\times$ | $\times$ | 25.5 | 21.2 | 24.3 | 18.7 | 20.1 | 11.5 | 25.6 | 20.8 |
+| Grounded SAM | – | $\times$ | $\times$ | 26.0 | 14.5 | 21.3 | 16.4 | 17.8 | 10.8 | 22.4 | 18.6 |
+| OVSeg | – | $\times$ | $\times$ | 28.5 | 18.6 | 26.1 | 20.8 | 18.0 | 15.5 | 28.7 | 22.5 |
+| GLaMM | Vicuna 7B | $\checkmark$ | $\times$ | 47.4 | 47.2 | – | – | – | – | – | – |
+| SAM4MLLM | Qwen-VL 7B | $\checkmark$ | $\times$ | 46.7 | 48.1 | – | – | – | – | – | – |
+| SAM4MLLM | LLaVA1.6 8B | $\checkmark$ | $\times$ | 58.4 | 60.4 | – | – | – | – | – | – |
+| Seg-Zero | Qwen2.5-VL 3B | $\checkmark$ | $\times$ | 58.2 | 53.1 | 56.1 | 48.6 | – | – | – | – |
+| Seg-Zero | Qwen2.5-VL 7B | $\checkmark$ | $\times$ | 62.6 | 62.0 | 57.5 | 52.0 | – | – | – | – |
+| X-SAM | Phi3 3.8B | $\checkmark$ | $\checkmark$ | 56.6 | 32.9 | 57.8 | 41.0 | 47.7 | 48.1 | 56.0 | 40.8 |
+| HyperSeg | Phi2 3B | $\checkmark$ | $\checkmark$ | 59.2 | 56.7 | – | – | – | – | – | – |
+| Kang et al. | LLaVA1.5 7B | $\times$ | $\times$ | – | 52.4 | – | 48.7 | – | 48.0 | – | 49.1 |
+| Kang et al. | LLaVA1.5 13B | $\times$ | $\times$ | – | 60.5 | – | 49.9 | – | 48.7 | – | 51.0 |
+| LISA | LLaVA 7B | $\checkmark$ | $\times$ | 44.4 | 46.0 | 36.8 | 34.1 | 37.6 | 34.4 | 36.6 | 34.7 |
+| LISA | LLaVA 7B | $\checkmark$ | $\checkmark$ | 52.9 | 54.0 | 47.3 | 34.1 | 40.6 | 40.6 | 49.4 | 51.0 |
+| LISA | LLaVA 13B | $\checkmark$ | $\times$ | 48.9 | 46.9 | 44.8 | 45.8 | 39.9 | 43.3 | 46.4 | 46.5 |
+| LISA | LLaVA 13B | $\checkmark$ | $\checkmark$ | 56.2 | 62.9 | 51.7 | 51.1 | 44.3 | 42.0 | 54.0 | 54.3 |
+| LISA | Llama2 13B | $\checkmark$ | $\checkmark$ | 60.0 | 67.8 | 51.5 | 51.3 | 43.9 | 45.8 | 54.0 | 53.8 |
+| LISA | LLaVA1.5 7B | $\checkmark$ | $\times$ | 53.6 | 52.3 | 48.8 | 47.1 | 48.3 | 48.8 | 49.2 | 48.9 |
+| LISA | LLaVA1.5 7B | $\checkmark$ | $\checkmark$ | 61.3 | 62.9 | 55.6 | 56.9 | 48.3 | 46.3 | 57.9 | 59.7 |
+| LISA | LLaVA1.5 13B | $\times$ | $\times$ | 57.7 | 60.3 | 53.8 | 50.8 | 50.8 | 50.0 | 54.7 | 50.9 |
+| LISA | LLaVA1.5 13B | $\checkmark$ | $\checkmark$ | 65.0 | **72.9** | 61.3 | 62.2 | 55.4 | 50.6 | 63.2 | 65.3 |
+| RSVP | LLaVA1.6 7B | $\times$ | $\times$ | 59.2 | 56.7 | 56.9 | 50.7 | 47.9 | 42.0 | 58.4 | 53.0 |
+| RSVP | Qwen2 7B | $\times$ | $\times$ | 58.6 | 48.5 | 56.1 | 51.6 | 48.5 | 44.3 | 57.1 | 53.0 |
+| RSVP | Gemini1.5 | $\times$ | $\times$ | 56.9 | 49.2 | 57.1 | 59.2 | 47.3 | 40.2 | 60.2 | 65.6 |
+| RSVP | GPT | $\times$ | $\times$ | 64.7 | 63.1 | 60.3 | 60.0 | 55.4 | 50.4 | 61.9 | 62.5 |
+| Gemini Seg | Gemini2.5 Flash | ? | ? | 28.3 | 13.3 | 30.6 | 9.2 | 16.5 | 8.0 | 35.0 | 9.5 |
+| **SAM 3 Agent** | Qwen2.5VL 7B | $\times$ | $\times$ | 62.2 | 49.1 | 63.0 | 53.5 | 59.4 | 43.5 | 64.1 | 56.2 |
+| **SAM 3 Agent** | Qwen2.5VL 72B | $\times$ | $\times$ | 74.6 | 65.1 | 70.8 | 64.0 | 70.3 | 55.7 | 71.0 | 66.3 |
+| **SAM 3 Agent** | Llama4 Maverick | $\times$ | $\times$ | 68.5 | 61.5 | 67.1 | 60.9 | 66.8 | 59.4 | 67.2 | 61.3 |
+| **SAM 3 Agent** | Qwen3VL 8B Thinking | $\times$ | $\times$ | 68.5 | 57.4 | 70.2 | 67.3 | 70.5 | 62.5 | 70.2 | 68.6 |
+| **SAM 3 Agent** | Qwen3VL 235B Thinking | $\times$ | $\times$ | 76.6 | <u>67.0</u> | 73.7 | 71.8 | 75.1 | 67.2 | 73.3 | 73.0 |
+| **SAM 3 Agent** | Gemini2.5 Pro | $\times$ | $\times$ | <u>**77.0**</u> | 66.0 | <u>**74.0**</u> | <u>**72.1**</u> | <u>**75.8**</u> | <u>**67.5**</u> | <u>**73.4**</u> | <u>**73.2**</u> |
 
-.
 
 ![](images/5c737b02dae89636e4b477f17ffe6b98a5151dcdb82fa2f6f786c05072ff8b5d.webp)
 
@@ -1391,21 +1365,20 @@ Following SAM 3’s multiple mask prediction approach designed to handle ambigu
 
 **Video PCS with Text Prompt.** We present SAM 3 Multiplex performance of video segmentation with text prompts on both our SA-Co/VEval benchmark and existing public benchmarks in Table 40, following the evaluation protocol in . For fair comparison, SAM 3 Multiplex uses the same detector as SAM 3. On SA-Co/VEval benchmark, SAM 3 Multiplex demonstrates improvements across all three test splits, with the most notable gains on YT-Temporal-1B ($+2.7$ cGF, $+0.9$ pHOTA), while on public benchmarks, results are mixed with improvements on OVIS ($+1.8$ mAP) but slight regressions on LVVIS, BURST, and YTVIS21.
 
-y70x16x20x16x20x16x20x35x35x31x31 & **SA-Co/VEval benchmark test split** & **Public benchmarks**\
-(lr)2-7 (lr)8-11 & **SA-V** & **YT-Temporal-1B** & **SmartGlasses** & **LVVIS** & **BURST** & **YTVIS21** & **OVIS**\
-& (2.0K NPs) & (1.7K NPs) & (2.4K NPs) & (1.2K NPs) & (482 NPs) & (40 NPs) & (25 NPs)\
-(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-10 (lr)11-11 **Model** & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & cgF<sub>1</sub>& pHOTA & test mAP & test HOTA & val mAP & val mAP\
-**SAM 3** & 30.3 & 58.0 & 50.8 & 69.9 & 36.4 & 63.6 & **36.3** & **44.5** & **57.4** & 60.5\
-**SAM 3** Multiplex & **30.5** & 58.4 & **53.5** & **70.8** & **36.5** & **64.4** & 34.2 & 43.1 & 56.3 & **62.3**\
-**SAM 3.1** Multiplex$^{\dagger}$ & **30.5** & **58.7** & 52.9 & 70.7 & 36.3 & **64.4** & 34.3 & 43.3 & 56.6 & 61.5\
+|  | **SA-Co/VEval benchmark test split** |  |  |  |  |  | **Public benchmarks** |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Model** | **SA-V (2.0K NPs) cgF<sub>1</sub>** | **SA-V (2.0K NPs) pHOTA** | **YT-Temporal-1B (1.7K NPs) cgF<sub>1</sub>** | **YT-Temporal-1B (1.7K NPs) pHOTA** | **SmartGlasses (2.4K NPs) cgF<sub>1</sub>** | **SmartGlasses (2.4K NPs) pHOTA** | **LVVIS (1.2K NPs) test mAP** | **BURST (482 NPs) test HOTA** | **YTVIS21 (40 NPs) val mAP** | **OVIS (25 NPs) val mAP** |
+| **SAM 3** | 30.3 | 58.0 | 50.8 | 69.9 | 36.4 | 63.6 | **36.3** | **44.5** | **57.4** | 60.5 |
+| **SAM 3** Multiplex | **30.5** | 58.4 | **53.5** | **70.8** | **36.5** | **64.4** | 34.2 | 43.1 | 56.3 | **62.3** |
+| **SAM 3.1** Multiplex$^{\dagger}$ | **30.5** | **58.7** | 52.9 | 70.7 | 36.3 | **64.4** | 34.3 | 43.3 | 56.6 | 61.5 |
 
 **Video Object Segmentation (VOS).** In Table 41, we report SAM 3 Multiplex performance on VOS. As demonstrated in Table 4 in the main paper, SAM 3 already achieves state-of-the-art results across a comprehensive suite of VOS benchmarks. SAM 3 Multiplex further elevates this strong baseline, yielding consistent improvements on six out of seven benchmarks. Most notably, SAM 3 Multiplex delivers substantial gains on the challenging MOSE benchmarks, improving $+1.2$ on MOSEv1 and +2.0 on the challenging MOSEv2 dataset.
 
-y55x25x25x25x25x25x28x28 & $\mathcal{J}\&\mathcal{F}$& $\mathcal{G}$& $\mathcal{J}\&\dot{\mathcal{F}}$\
-(lr)2-6(lr)7-7(lr)8-8& **MOSEv1** &**DAVIS17** & **LVOSv2** & **SA-V** & **SA-V** &**YTVOS19** & **MOSEv2**\
-**Model** & val & val & val & val & test & val & val\
-**SAM 3** & 78.4 & 92.2 & 88.5 & 83.5 & 84.4 & **89.7** & 60.3\
-**SAM 3** Multiplex & **79.6** & **92.7** & **89.2** & **83.8** & **85.1** & 89.3 & **62.3**
+|  | $\mathcal{J}\&\mathcal{F}$ |  |  |  |  | $\mathcal{G}$ | $\mathcal{J}\&\dot{\mathcal{F}}$ |
+|---|---|---|---|---|---|---|---|
+| **Model** | **MOSEv1 (val)** | **DAVIS17 (val)** | **LVOSv2 (val)** | **SA-V (val)** | **SA-V (test)** | **YTVOS19 (val)** | **MOSEv2 (val)** |
+| **SAM 3** | 78.4 | 92.2 | 88.5 | 83.5 | 84.4 | **89.7** | 60.3 |
+| **SAM 3** Multiplex | **79.6** | **92.7** | **89.2** | **83.8** | **85.1** | 89.3 | **62.3** |
 
 **Inference Efficiency.** Figure 30 presents inference throughput (FPS) measurements for SAM 3 and SAM 3 Multiplex on a single H100 GPU across varying numbers of tracked objects in a video[^1]. At single-object tracking, the bucketization strategy in Multiplex introduces a modest overhead of approximately 7% in latency. However, beyond the crossover point ($\geq 2$ objects), SAM 3 Multiplex outperforms SAM 3 and scales more efficiently with increasing object counts. While SAM 3 throughput degrades sharply, SAM 3 Multiplex maintains stable performance, achieving a 5.2$\times$ speedup at 128 objects.
 

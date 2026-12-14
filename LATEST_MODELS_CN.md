@@ -54,8 +54,8 @@
 | 图像与 3D 生成 | Nano Banana 3 | [Model Card](abstracts/google/nano-banana-3-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | 视频生成 | Gemini Omni 1.2 Flash | [Model Card](abstracts/google/gemini-omni-1-2-flash-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | 语音与音频 | Gemini 4 Audio (Live, Live Translate) | [Model Card](abstracts/google/gemini-4-audio-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/gemini-4-audio/) |
-| 语音与音频 | Gemini 3.5 Transcribe / Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
-| 语音与音频 | Gemini 3.8 Flash TTS / Flash-Lite TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
+| 语音与音频 | Gemini 3.5 Audio: Translate, Transcribe, Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
+| 语音与音频 | Gemini 3.8 Audio: Live, extended thinking, TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
 | 语音与音频 | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [官方介绍](https://deepmind.google/models/model-cards/) |
 | 语音与音频 | Magenta RealTime 3 | [阅读](abstracts/google/magenta-realtime-3-model-card.md) · [官方介绍](https://huggingface.co/google/magenta-realtime-3) |
 | 语言与编程 | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [阅读](abstracts/google/translategemma-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/translategemma/model_card) |
@@ -272,7 +272,6 @@
 | 语音与音频 | Seed Audio 1.0 | [阅读](abstracts/bytedance/seed-audio-1-0.md) · [官方介绍](https://seed.bytedance.com/en/research) |
 | 语音与音频 | Seed Audio 1.5 | [阅读](abstracts/bytedance/seed-audio-1-5.md) · [官方介绍](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
 | 机器人与具身智能 | GR-3 | [Technical Report](abstracts/bytedance/gr-3-technical-report.md) · [官方介绍](https://seed.bytedance.com/GR3) |
-| 机器人与具身智能 | GR-RL (specialized policy) | [Technical Report](abstracts/bytedance/gr-rl-technical-report.md) · [官方介绍](https://seed.bytedance.com/en/gr_rl) |
 
 <a id="cohere"></a>
 
@@ -331,7 +330,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | [Technical Report](abstracts/physical_intelligence/rl-scaling-generalist-robot-policy-improvement.md) · [官方介绍](https://arxiv.org/abs/2611.06905) |
+| 机器人与具身智能 | π0.7 | [Technical Report](abstracts/physical_intelligence/pi-0-7.md) · [官方介绍](https://www.pi.website/research/pi07) |
 
 <a id="figure"></a>
 
@@ -351,7 +350,7 @@
 
 | 类别 | 模型 | 阅读 |
 | --- | --- | --- |
-| 机器人与具身智能 | Self-Improvement in the Physical World | [阅读](abstracts/skild/self-improvement-physical-world.md) · [官方介绍](https://skild.ai/blogs/self-improvement-physical-world) |
+| 机器人与具身智能 | S1 | [阅读](abstracts/skild/s1.md) · [官方介绍](https://skild.ai/blogs/s1) |
 
 <a id="agibot"></a>
 
@@ -363,7 +362,7 @@
 | --- | --- | --- |
 | 机器人与具身智能 | GO-3 Preview | [阅读](abstracts/agibot/go-3-preview.md) · [官方介绍](https://www.agibot.com/news/newsroom/post-133) |
 | 机器人与具身智能 | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [官方介绍](https://geniereasoner.github.io/GenieReasoner/) |
-| 世界模型与仿真 | Genie Sim 3.0 | [Technical Report](abstracts/agibot/genie-sim-3-0.md) · [官方介绍](https://arxiv.org/abs/2601.02078) |
+| 世界模型与仿真 | GE-Sim 2.0 | [Technical Report](abstracts/agibot/ge-sim-2-0.md) · [官方介绍](https://arxiv.org/abs/2605.27491) |
 
 <a id="galaxea"></a>
 

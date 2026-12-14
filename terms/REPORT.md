@@ -1,15 +1,15 @@
 # AI Frontier Technical Terminology & Era Evolution Report
 
-[中文](REPORT_CN.md) · Frontend Contract: [README.md](README.md) · Data Version: `12b0f9d71fa5` (schema v2)
+[中文](REPORT_CN.md) · Frontend Contract: [README.md](README.md) · Data Version: `e8d6c7140758` (schema v2)
 
-> Statistical unit: **667 deduplicated valid documents** (505 full text / 29 PDF abstract or excerpt / 133 official web overview; 15 valid zero-hit documents kept in denominator; 6 empty/placeholder stubs excluded). Curated glossary: **574 canonical terms** (571 matched, 96,579 total mentions).
+> Statistical unit: **667 deduplicated valid documents** (505 full text / 29 PDF abstract or excerpt / 133 official web overview; 15 valid zero-hit documents kept in denominator; 6 empty/placeholder stubs excluded). Curated glossary: **574 canonical terms** (571 matched, 96,581 total mentions).
 > Metric caveat: Every rate in this report is a **document mention rate** (`rate = df / N`) measuring textual coverage inside the analysed corpus — never real-world adoption, usage, invention date, market share, or model performance.
 
 ## 1. Corpus Audit, Strict Date Policy & Sample Composition
 
 - **Deduplication**: Merged `abstracts/index.json` (639) and `reader-content/index.json` (506): collapsed 3 multi-revision arXiv groups and 2 identical-body web pairs, added 36 archive full-text reports without Pages summary cards, and excluded 6 empty/placeholder stubs → **667** statistical documents.
 - **Strict report publication dates**: Taken only from `catalog.csv` / `sources.json` (never model release dates, file versions, or retrieval dates). Year known: 661, unknown: 6; half-year known: 661, unknown: 6; span `2022-01-20` to `2026-12-11` (Latest half-year (2026-H2) covers published dates up to 2026-12-11; never backfilled with future dates.). Undated documents remain in overall `N` and are excluded from time buckets.
-- **Category mapping**: Evidence-backed only from `model-coverage.json` and `model-history.json`; **107** uncategorized documents stay in overall `N` without heuristic guessing.
+- **Category mapping**: Evidence-backed only from `model-coverage.json` and `model-history.json`; **113** uncategorized documents stay in overall `N` without heuristic guessing.
 - **Language support**: English prose/tables/captions are matched via word-bounded Unicode token trie; Chinese prose is matched only via explicit curated aliases_zh (display translations are never used as aliases). Other languages are not aliased.
 
 ### Period Sample Composition (Fulltext vs Non-Fulltext)
@@ -307,37 +307,37 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 
 ## 5. High-Frequency & Signature Techniques by Official Category
 
-### Language & coding (`language`, N=288)
+### Language & coding (`language`, N=286)
 
-**RL** (149/288 = 51.7%, ×1.3) · **SFT** (143/288 = 49.7%, ×1.3) · **Hallucination** (127/288 = 44.1%, ×1.6) · **Tool Use** (126/288 = 43.8%, ×1.5) · **CoT** (117/288 = 40.6%, ×1.6) · **Post-training** (130/288 = 45.1%, ×1.2) · **Red Teaming** (104/288 = 36.1%, ×1.7) · **Safety Policy** (97/288 = 33.7%, ×1.6) · **MoE** (93/288 = 32.3%, ×1.6) · **SWE Agent** (84/288 = 29.2%, ×1.9) · **Synthetic Data** (91/288 = 31.6%, ×1.5) · **CBRN Eval** (76/288 = 26.4%, ×2.0) · **Jailbreak** (78/288 = 27.1%, ×1.9) · **Sandbox** (71/288 = 24.7%, ×2.0)
+**RL** (148/286 = 51.7%, ×1.3) · **SFT** (142/286 = 49.7%, ×1.3) · **Hallucination** (127/286 = 44.4%, ×1.6) · **Tool Use** (125/286 = 43.7%, ×1.5) · **CoT** (117/286 = 40.9%, ×1.6) · **Post-training** (129/286 = 45.1%, ×1.2) · **Red Teaming** (104/286 = 36.4%, ×1.7) · **Safety Policy** (97/286 = 33.9%, ×1.6) · **MoE** (93/286 = 32.5%, ×1.6) · **SWE Agent** (84/286 = 29.4%, ×2.0) · **Synthetic Data** (91/286 = 31.8%, ×1.5) · **CBRN Eval** (76/286 = 26.6%, ×2.0) · **Jailbreak** (78/286 = 27.3%, ×1.9) · **Sandbox** (71/286 = 24.8%, ×2.0)
 
-### Vision (`vision`, N=99)
+### Vision (`vision`, N=95)
 
-**OCR** (46/99 = 46.5%, ×3.4) · **Vision Encoder** (47/99 = 47.5%, ×2.8) · **ViT** (39/99 = 39.4%, ×2.8) · **Hallucination** (40/99 = 40.4%, ×1.5) · **Visual Grounding** (25/99 = 25.3%, ×3.6) · **Object Detection** (24/99 = 24.2%, ×3.6) · **SigLIP** (25/99 = 25.3%, ×3.1) · **Post-training** (40/99 = 40.4%, ×1.1) · **SFT** (38/99 = 38.4%, ×1.0) · **RoPE** (27/99 = 27.3%, ×1.7) · **CLIP** (24/99 = 24.2%, ×2.0) · **Data Mixing** (26/99 = 26.3%, ×1.7) · **MoE** (28/99 = 28.3%, ×1.4) · **Native Resolution** (18/99 = 18.2%, ×3.3)
+**OCR** (45/95 = 47.4%, ×3.5) · **Vision Encoder** (46/95 = 48.4%, ×2.8) · **ViT** (38/95 = 40.0%, ×2.8) · **Visual Grounding** (25/95 = 26.3%, ×3.7) · **Hallucination** (38/95 = 40.0%, ×1.4) · **Object Detection** (23/95 = 24.2%, ×3.6) · **SigLIP** (24/95 = 25.3%, ×3.1) · **Post-training** (37/95 = 38.9%, ×1.0) · **CLIP** (24/95 = 25.3%, ×2.1) · **Data Mixing** (26/95 = 27.4%, ×1.8) · **RoPE** (26/95 = 27.4%, ×1.7) · **Native Resolution** (18/95 = 18.9%, ×3.4) · **SFT** (34/95 = 35.8%, ×0.9) · **Instruction Tuning** (23/95 = 24.2%, ×1.8)
 
-### Image & 3D generation (`image`, N=48)
+### Image & 3D generation (`image`, N=44)
 
-**Text-to-Image** (35/48 = 72.9%, ×6.9) · **Image Editing** (24/48 = 50.0%, ×7.9) · **Text Rendering** (19/48 = 39.6%, ×9.8) · **Diffusion Model** (23/48 = 47.9%, ×3.9) · **VAE** (20/48 = 41.7%, ×4.2) · **Super-Resolution** (10/48 = 20.8%, ×9.9) · **Latent Diffusion** (13/48 = 27.1%, ×5.8) · **Inpainting** (12/48 = 25.0%, ×6.4) · **CLIP** (17/48 = 35.4%, ×3.0) · **DiT** (16/48 = 33.3%, ×2.8) · **Mesh Generation** (7/48 = 14.6%, ×13.9) · **Flow Matching** (16/48 = 33.3%, ×2.4) · **VecSet** (6/48 = 12.5%, ×13.9) · **CFG** (11/48 = 22.9%, ×3.8)
+**Text-to-Image** (33/44 = 75.0%, ×7.0) · **Image Editing** (23/44 = 52.3%, ×8.3) · **Text Rendering** (18/44 = 40.9%, ×10.1) · **Diffusion Model** (22/44 = 50.0%, ×4.0) · **VAE** (19/44 = 43.2%, ×4.4) · **Latent Diffusion** (13/44 = 29.5%, ×6.4) · **Inpainting** (12/44 = 27.3%, ×7.0) · **CLIP** (17/44 = 38.6%, ×3.2) · **Super-Resolution** (9/44 = 20.5%, ×9.7) · **Mesh Generation** (7/44 = 15.9%, ×15.2) · **VecSet** (6/44 = 13.6%, ×15.2) · **DiT** (14/44 = 31.8%, ×2.7) · **SDF** (6/44 = 13.6%, ×13.0) · **Flow Matching** (14/44 = 31.8%, ×2.3)
 
-### Video generation (`video`, N=30)
+### Video generation (`video`, N=28)
 
-**Text-to-Video** (18/30 = 60.0%, ×10.8) · **Image-to-Video** (15/30 = 50.0%, ×10.1) · **Temporal Consistency** (15/30 = 50.0%, ×9.5) · **Subject Consistency** (12/30 = 40.0%, ×10.7) · **VAE** (16/30 = 53.3%, ×5.4) · **Video Editing** (9/30 = 30.0%, ×10.5) · **DiT** (14/30 = 46.7%, ×3.9) · **Diffusion Model** (14/30 = 46.7%, ×3.8) · **Camera Control** (8/30 = 26.7%, ×10.5) · **Optical Flow** (8/30 = 26.7%, ×10.5) · **Text-to-Image** (12/30 = 40.0%, ×3.8) · **Image Editing** (10/30 = 33.3%, ×5.3) · **Aesthetic Score** (7/30 = 23.3%, ×8.6) · **Reference-to-Video** (4/30 = 13.3%, ×22.2)
+**Text-to-Video** (18/28 = 64.3%, ×11.6) · **Image-to-Video** (15/28 = 53.6%, ×10.8) · **Temporal Consistency** (15/28 = 53.6%, ×10.2) · **Subject Consistency** (11/28 = 39.3%, ×10.5) · **VAE** (15/28 = 53.6%, ×5.4) · **Video Editing** (9/28 = 32.1%, ×11.3) · **Camera Control** (8/28 = 28.6%, ×11.2) · **Optical Flow** (8/28 = 28.6%, ×11.2) · **DiT** (13/28 = 46.4%, ×3.9) · **Diffusion Model** (13/28 = 46.4%, ×3.7) · **Text-to-Image** (11/28 = 39.3%, ×3.7) · **Image Editing** (9/28 = 32.1%, ×5.1) · **Reference-to-Video** (4/28 = 14.3%, ×23.8) · **Super-Resolution** (6/28 = 21.4%, ×10.2)
 
-### Speech & audio (`audio`, N=79)
+### Speech & audio (`audio`, N=75)
 
-**TTS** (36/79 = 45.6%, ×6.0) · **ASR** (42/79 = 53.2%, ×3.9) · **Prosody** (23/79 = 29.1%, ×7.5) · **Paralinguistic** (17/79 = 21.5%, ×8.4) · **VAD** (18/79 = 22.8%, ×6.6) · **Voice Cloning** (16/79 = 20.3%, ×6.4) · **RVQ** (15/79 = 19.0%, ×6.7) · **Vocoder** (14/79 = 17.7%, ×7.0) · **Log-Mel** (14/79 = 17.7%, ×5.4) · **S2TT** (12/79 = 15.2%, ×6.8) · **Semantic Tokens** (11/79 = 13.9%, ×7.7) · **Language ID** (15/79 = 19.0%, ×4.1) · **SFT** (30/79 = 38.0%, ×1.0) · **Full-Duplex** (11/79 = 13.9%, ×6.6)
+**TTS** (35/75 = 46.7%, ×6.1) · **ASR** (42/75 = 56.0%, ×4.2) · **Prosody** (23/75 = 30.7%, ×7.9) · **Paralinguistic** (17/75 = 22.7%, ×8.9) · **VAD** (18/75 = 24.0%, ×7.0) · **Voice Cloning** (16/75 = 21.3%, ×6.8) · **RVQ** (15/75 = 20.0%, ×7.0) · **Vocoder** (14/75 = 18.7%, ×7.3) · **Log-Mel** (14/75 = 18.7%, ×5.7) · **S2TT** (12/75 = 16.0%, ×7.1) · **Semantic Tokens** (11/75 = 14.7%, ×8.2) · **Language ID** (15/75 = 20.0%, ×4.3) · **SFT** (29/75 = 38.7%, ×1.0) · **Full-Duplex** (11/75 = 14.7%, ×7.0)
 
-### Embeddings & retrieval (`retrieval`, N=12)
+### Embeddings & retrieval (`retrieval`, N=11)
 
-**MRL** (6/12 = 50.0%, ×47.6) · **Semantic Search** (6/12 = 50.0%, ×33.4) · **MM Embedding** (5/12 = 41.7%, ×34.7) · **Hard Negatives** (5/12 = 41.7%, ×17.4) · **InfoNCE** (6/12 = 50.0%, ×9.5) · **Cross-Encoder** (5/12 = 41.7%, ×11.1) · **Text Embedding** (6/12 = 50.0%, ×5.7) · **RAG** (5/12 = 41.7%, ×7.7) · **Dense Retrieval** (3/12 = 25.0%, ×18.5) · **INT8** (3/12 = 25.0%, ×9.8) · **QAT** (2/12 = 16.7%, ×7.9) · **Text-to-Image** (3/12 = 25.0%, ×2.3) · **Decoder-Only** (3/12 = 25.0%, ×2.1) · **CLIP** (3/12 = 25.0%, ×2.1)
+**MRL** (6/11 = 54.5%, ×52.0) · **MM Embedding** (5/11 = 45.5%, ×37.9) · **Semantic Search** (5/11 = 45.5%, ×30.3) · **Hard Negatives** (5/11 = 45.5%, ×18.9) · **InfoNCE** (6/11 = 54.5%, ×10.4) · **Cross-Encoder** (5/11 = 45.5%, ×12.1) · **Text Embedding** (5/11 = 45.5%, ×5.1) · **RAG** (4/11 = 36.4%, ×6.7) · **INT8** (3/11 = 27.3%, ×10.7) · **Dense Retrieval** (2/11 = 18.2%, ×13.5) · **QAT** (2/11 = 18.2%, ×8.7) · **Text-to-Image** (3/11 = 27.3%, ×2.6) · **Decoder-Only** (3/11 = 27.3%, ×2.3) · **CLIP** (3/11 = 27.3%, ×2.3)
 
-### Robotics & embodied AI (`robotics`, N=72)
+### Robotics & embodied AI (`robotics`, N=70)
 
-**VLA** (57/72 = 79.2%, ×6.7) · **End-Effector** (40/72 = 55.6%, ×6.2) · **Teleoperation** (37/72 = 51.4%, ×6.7) · **Action Chunking** (35/72 = 48.6%, ×6.4) · **Action Expert** (31/72 = 43.1%, ×7.2) · **Bimanual** (34/72 = 47.2%, ×5.9) · **Action Tokens** (30/72 = 41.7%, ×6.8) · **Cross-Embodiment** (29/72 = 40.3%, ×6.9) · **Proprioception** (29/72 = 40.3%, ×5.8) · **Flow Matching** (36/72 = 50.0%, ×3.5) · **OOD Generalization** (38/72 = 52.8%, ×3.1) · **Long-Horizon** (32/72 = 44.4%, ×3.8) · **Embodied Reasoning** (21/72 = 29.2%, ×7.2) · **Vision Encoder** (33/72 = 45.8%, ×2.7)
+**VLA** (55/70 = 78.6%, ×6.6) · **End-Effector** (40/70 = 57.1%, ×6.4) · **Teleoperation** (36/70 = 51.4%, ×6.7) · **Action Chunking** (33/70 = 47.1%, ×6.2) · **Bimanual** (33/70 = 47.1%, ×5.9) · **Action Expert** (30/70 = 42.9%, ×7.1) · **Action Tokens** (30/70 = 42.9%, ×7.0) · **Cross-Embodiment** (29/70 = 41.4%, ×7.1) · **OOD Generalization** (37/70 = 52.9%, ×3.1) · **Proprioception** (27/70 = 38.6%, ×5.6) · **Long-Horizon** (32/70 = 45.7%, ×4.0) · **Flow Matching** (33/70 = 47.1%, ×3.3) · **Embodied Reasoning** (21/70 = 30.0%, ×7.4) · **Hierarchical Planning** (23/70 = 32.9%, ×5.2)
 
 ### World models & simulation (`world`, N=20)
 
-**World Model** (13/20 = 65.0%, ×8.0) · **Geometric Cons.** (9/20 = 45.0%, ×15.8) · **Physical AI** (8/20 = 40.0%, ×17.8) · **Physics Sim** (11/20 = 55.0%, ×9.2) · **Scene Gen** (8/20 = 40.0%, ×16.7) · **Temporal Consistency** (10/20 = 50.0%, ×9.5) · **WFM** (6/20 = 30.0%, ×22.2) · **Image-to-Video** (9/20 = 45.0%, ×9.1) · **Action-Cond. Gen** (6/20 = 30.0%, ×20.0) · **World Simulation** (6/20 = 30.0%, ×20.0) · **Latent Action** (7/20 = 35.0%, ×12.3) · **Multi-View Gen** (6/20 = 30.0%, ×15.4) · **Interactive WM** (4/20 = 20.0%, ×33.4) · **VAE** (10/20 = 50.0%, ×5.1)
+**World Model** (14/20 = 70.0%, ×8.6) · **Geometric Cons.** (9/20 = 45.0%, ×15.8) · **Temporal Consistency** (11/20 = 55.0%, ×10.5) · **Action-Cond. Gen** (7/20 = 35.0%, ×23.3) · **World Simulation** (7/20 = 35.0%, ×23.3) · **Physical AI** (8/20 = 40.0%, ×17.8) · **Physics Sim** (11/20 = 55.0%, ×9.2) · **Scene Gen** (8/20 = 40.0%, ×16.7) · **WFM** (6/20 = 30.0%, ×22.2) · **Image-to-Video** (9/20 = 45.0%, ×9.1) · **Latent Action** (7/20 = 35.0%, ×12.3) · **Rollout** (5/20 = 25.0%, ×23.8) · **Multi-View Gen** (6/20 = 30.0%, ×15.4) · **Interactive WM** (4/20 = 20.0%, ×33.4)
 
 ### Domain-specific (`specialized`, N=28)
 

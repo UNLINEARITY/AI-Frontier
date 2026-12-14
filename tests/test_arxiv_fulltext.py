@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from arxiv_fulltext import (Resolver, choose_main, expand_inputs, expand_reference_macros, parse_bbl,  # noqa: E402
                             remove_definitions,  # noqa: E402
-                            splice_bibliography, strip_comments, strip_wrappers, unwrap_optional)
+                            splice_bibliography, strip_comments, strip_false_conditionals, strip_wrappers, unwrap_optional)
 
 BBL = r"""\begin{thebibliography}{2}
 \bibitem[{Author et~al.(2021)Author, Second Author and Third}]{alpha}
@@ -134,6 +134,39 @@ Equations \eqref{eq:mass}, \eqref{eq:one}, \eqref{eq:three}. Section \ref{sec:de
         # Only the first align row is numbered; the loose label after the block is unresolved.
         self.assertEqual(resolver.labels['eq:z'], '2')
         self.assertIn('x', resolver.unresolved)
+
+    def test_strip_false_conditionals_drops_disabled_blocks_and_preserves_else_and_preamble(self):
+        text = (
+            r"\ifx\pdfoutput\undefined\fi" + "\n"
+            r"\begin{document}" + "\n"
+            r"Keep before. \if0 Draft hidden \iftrue nested \else also hidden \fi end. \fi "
+            r"\iffalse Hidden arm \else Shown else arm \fi Keep after." + "\n"
+            r"\end{document}"
+        )
+        cleaned = strip_false_conditionals(text)
+        self.assertIn(r"\ifx\pdfoutput\undefined\fi", cleaned)
+        self.assertIn("Keep before.", cleaned)
+        self.assertIn("Shown else arm", cleaned)
+        self.assertIn("Keep after.", cleaned)
+        self.assertNotIn("Draft hidden", cleaned)
+        self.assertNotIn("also hidden", cleaned)
+        self.assertNotIn("Hidden arm", cleaned)
+
+    def test_longtable_uses_table_counter_and_registers_label(self):
+        text = (
+            r"\begin{document}"
+            r"\begin{figure}\caption{First Fig}\label{fig:first}\end{figure}"
+            r"\begin{longtable}{ll}\caption{Safety results}\label{tab:safe}\\"
+            r"A & B \\ \end{longtable}"
+            r"See Figure~\ref{fig:first} and Table~\ref{tab:safe}."
+            r"\end{document}"
+        )
+        resolver = Resolver(text).run([])
+        self.assertEqual(resolver.labels['fig:first'], '1')
+        self.assertEqual(resolver.labels['tab:safe'], '1')
+        self.assertIn('Table~1.', resolver.text)
+        self.assertNotIn('??', resolver.text)
+        self.assertEqual(resolver.unresolved, [])
 
 
 class MainDocumentTests(unittest.TestCase):

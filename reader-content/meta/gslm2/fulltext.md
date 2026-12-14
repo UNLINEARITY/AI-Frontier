@@ -184,7 +184,7 @@ The final multi-stream SLM objective is $\mathcal{L}_{\mathsf{slm}} = (1 - \alph
 <td style="text-align: left;">Grammatical vs. minimally different ungrammatical sentence.</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span> [0pt]<span>StoryCloze (SC)</span></td>
+<td style="text-align: left;"><span>StoryCloze (SC)</span></td>
 <td style="text-align: left;"><strong>Topic SC (tSC)</strong></td>
 <td style="text-align: left;">Semantics</td>
 <td style="text-align: left;">Correct ending vs. random ending from another story.</td>
@@ -196,7 +196,7 @@ The final multi-stream SLM objective is $\mathcal{L}_{\mathsf{slm}} = (1 - \alph
 <td style="text-align: left;">Correct ending vs. adversarial, superficially plausible ending.</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span> [0pt]<span>LongTail-Swap</span></td>
+<td style="text-align: left;"><span>LongTail-Swap</span></td>
 <td style="text-align: left;"><strong>WordSwap (WS)</strong></td>
 <td style="text-align: left;">Semantics</td>
 <td style="text-align: left;">Context-appropriate word vs. frequency- and POS-matched substitution.</td>
@@ -214,7 +214,7 @@ The final multi-stream SLM objective is $\mathcal{L}_{\mathsf{slm}} = (1 - \alph
 <td style="text-align: left;">Matching vs. mismatching grammatical agreement.</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span> [0pt]<span>Continuation</span></td>
+<td style="text-align: left;"><span>Continuation</span></td>
 <td style="text-align: left;"><strong>ASR-PPL</strong></td>
 <td style="text-align: left;">Fluency</td>
 <td style="text-align: left;">LM perplexity of an ASR-transcribed continuation at a calibrated temperature.</td>
@@ -329,17 +329,6 @@ Figure 3: Scaling trends for SLMs and Text LM trained on increasing amounts of i
 <td style="text-align: center;">–</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-8</span></p>
-<p>[0pt]</p></td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
 <td style="text-align: left;">  + text-LM init.</td>
 <td style="text-align: left;">TWIST [40]</td>
 <td style="text-align: center;">13B</td>
@@ -378,17 +367,6 @@ Figure 3: Scaling trends for SLMs and Text LM trained on increasing amounts of i
 <td style="text-align: center;">55.1</td>
 <td style="text-align: center;">67.6</td>
 <td style="text-align: center;">–</td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-8</span></p>
-<p>[0pt]</p></td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">  + text-LM init.</td>
@@ -465,8 +443,6 @@ Figure 3: Scaling trends for SLMs and Text LM trained on increasing amounts of i
 
 **Comparison against previous SLMs.** Table 2 compares GSLM2 with previous SLMs trained under different regimes. Among models trained solely on speech, GSLM2 achieves the best overall performance across model and data scales. Despite using a similar architecture, our 1.2B model outperforms the 7B Moshi on all four metrics, highlighting strong parameter and data efficiency. Scaling GSLM2 to 6.5B parameters yields further gains. GSLM2 also remains competitive with models that use pretrained LMs or text data. Such models perform well on semantic tasks (i.e., tSC and sSC), but tend to lag on sWuggy and sBLIMP, which can require finer lexical and syntactic distinctions. GSLM2 leads on the latter benchmarks while remaining competitive on semantic tasks, suggesting that its multi-level units support broad and balanced linguistic competence. Appendix C.1.8 provides additional results for speech-capable LLMs trained at much larger scales.
 
-r0.45
-
 <table>
 <thead>
 <tr>
@@ -504,15 +480,14 @@ r0.45
 <td style="text-align: center;"><strong>1.80</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.02</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-5</span></p>
-<p>[-2pt]<span>6K h / 300M</span></p></td>
+<td style="text-align: left;"><span>6K h / 300M</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">1.21</td>
 <td style="text-align: center;">331.0 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 6.5</td>
 <td style="text-align: center;">2.30 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.03</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-5</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">1.39</td>
 <td style="text-align: center;">407.2 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 9.7</td>
@@ -533,15 +508,14 @@ r0.45
 <td style="text-align: center;"><strong>2.43</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.03</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-5</span></p>
-<p>[-2pt]<span>60K h / 1.2B</span></p></td>
+<td style="text-align: left;"><span>60K h / 1.2B</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">1.20</td>
 <td style="text-align: center;">172.7 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 6.8</td>
 <td style="text-align: center;">2.87 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.04</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-5</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">1.50</td>
 <td style="text-align: center;">259.4 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 7.3</td>
@@ -570,11 +544,9 @@ r0.45
 
 #### Layer-wise evaluations.
 
-r0.39
-
 |  | **ABX** ($\downarrow$) | **MAP** ($\uparrow$) |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| (l0.3emr0.3em)2-5 (l0.3emr0.3em)6-7 **Model** | $l^*$ | within | across | Avg. | $l^*$ | Score |
+| **Model** | $l^*$ | within | across | Avg. | $l^*$ | Score |
 | DinoSR | 5 | 4.58 | 6.02 | 5.30 | 11 | 69.49 |
 | SpidR | 6 | 3.53 | 4.31 | 3.92 | 5 | 63.42 |
 | SpidR 2.0 | 10 | **2.54** | **3.13** | **2.83** | 7 | **69.58** |
@@ -909,8 +881,7 @@ This section details the experimental setup for both our main experiments (Secti
 <td style="text-align: left;">960 h</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>Libri-Light</p></td>
+<td style="text-align: left;">Libri-Light</td>
 <td style="text-align: left;">English</td>
 <td style="text-align: left;">SLM</td>
 <td style="text-align: left;">600 h / 6K h / 60K h</td>
@@ -922,22 +893,19 @@ This section details the experimental setup for both our main experiments (Secti
 <td style="text-align: left;">600 h</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>Libriheavy</p></td>
+<td style="text-align: left;">Libriheavy</td>
 <td style="text-align: left;">English</td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: left;">Transcripts aligned with Libri-Light</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>LJ Speech</p></td>
+<td style="text-align: left;">LJ Speech</td>
 <td style="text-align: left;">English</td>
 <td style="text-align: left;">Unit vocoder</td>
 <td style="text-align: left;">24 h</td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>VoxPopuli</p></td>
+<td style="text-align: left;">VoxPopuli</td>
 <td style="text-align: left;">En, Fr, De</td>
 <td style="text-align: left;">Speech encoder</td>
 <td style="text-align: left;">6K h per language</td>
@@ -953,12 +921,6 @@ This section details the experimental setup for both our main experiments (Secti
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: left;">ASR transcripts of the same 6K h</td>
-</tr>
-<tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Speech</td>
@@ -1023,7 +985,7 @@ All encoders used in our experiments, including HuBERT, DinoSR, SpidR and SpidR 
 
 |  | **Encoder** | **Language model** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| (l0.3emr0.3em)2-2 (l0.3emr0.3em)3-7 **Hyperparameter** | 90M | 90M | 300M | 1.2B | 2.5B | 6.5B |
+| **Hyperparameter** | 90M | 90M | 300M | 1.2B | 2.5B | 6.5B |
 | Transformer layers | 12 | 12 | 24 | 24 | 32 | 32 |
 | Hidden dimension | 768 | 768 | 1,024 | 2,048 | 2,560 | 4,096 |
 | FFN dimension | 3,072 | 3,072 | 4,096 | 8,192 | 10,240 | 16,384 |
@@ -1033,7 +995,7 @@ Table 6: Transformer backbone configurations for the speech encoders and spoken/
 
 |                             | **LM backbone scale** |        |       |       |       |
 |:----------------------------|:---------------------:|:------:|:-----:|:-----:|:-----:|
-| (l0.3emr0.3em)2-6 **Model** |          90M          |  300M  | 1.2B  | 2.5B  | 6.5B  |
+| **Model** |          90M          |  300M  | 1.2B  | 2.5B  | 6.5B  |
 | Text LM                     |         92.9M         | 312.8M | 1.23B | 2.54B | 6.49B |
 | SpidR SLM                   |         87.0M         | 304.9M | 1.21B | 2.52B | 6.45B |
 | SpidR 2.0 SLM               |         87.0M         | 304.9M | 1.21B | 2.52B | 6.45B |
@@ -1135,8 +1097,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;">32 DDP</td>
 </tr>
 <tr>
-<td style="text-align: right;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-8</span></p>
-<p>[0pt]<span>6K h</span></p></td>
+<td style="text-align: right;"><span>6K h</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">300M</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mspace width="-0.167em"></mspace><mo>×</mo><mspace width="-0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.0\!\times\!10^{-3}</annotation></semantics></math></td>
@@ -1166,8 +1127,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;">32 DDP</td>
 </tr>
 <tr>
-<td style="text-align: right;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-8</span></p>
-<p>[0pt]<span>60K h</span></p></td>
+<td style="text-align: right;"><span>60K h</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">1.2B</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math></td>
@@ -1197,8 +1157,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;">64 DDP</td>
 </tr>
 <tr>
-<td style="text-align: right;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-8</span></p>
-<p>[0pt]<span>600K h</span></p></td>
+<td style="text-align: right;"><span>600K h</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">2.5B</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.0 \times 10^{-4}</annotation></semantics></math></td>
@@ -1228,8 +1187,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;">64 FSDP</td>
 </tr>
 <tr>
-<td style="text-align: right;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-8</span></p>
-<p>[0pt]<span>6M h</span></p></td>
+<td style="text-align: right;"><span>6M h</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">6.5B</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.0 \times 10^{-4}</annotation></semantics></math></td>
@@ -1273,7 +1231,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">(l<span>0.3em</span>r<span>0.3em</span>)<span>3-4</span> <strong>Scale</strong></td>
+<td style="text-align: left;"><strong>Scale</strong></td>
 <td style="text-align: left;"><strong>Model</strong></td>
 <td style="text-align: center;">Training</td>
 <td style="text-align: center;">Inference / audio s</td>
@@ -1295,8 +1253,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.11</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">1.11\times10^{10}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>[0pt]<span>6K h / 300M</span></p></td>
+<td style="text-align: left;"><span>6K h / 300M</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.10</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></mrow><annotation encoding="application/x-tex">2.10\times10^{19}</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.17</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">3.17\times10^{9}</annotation></semantics></math></td>
@@ -1314,8 +1271,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.14</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">3.14\times10^{10}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>[0pt]<span>60K h / 1.2B</span></p></td>
+<td style="text-align: left;"><span>60K h / 1.2B</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.88</mn><mo>×</mo><msup><mn>10</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">3.88\times10^{20}</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.17</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">1.17\times10^{10}</annotation></semantics></math></td>
@@ -1333,8 +1289,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.04</mn><mo>×</mo><msup><mn>10</mn><mn>11</mn></msup></mrow><annotation encoding="application/x-tex">1.04\times10^{11}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>[0pt]<span>600K h / 2.5B</span></p></td>
+<td style="text-align: left;"><span>600K h / 2.5B</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.78</mn><mo>×</mo><msup><mn>10</mn><mn>21</mn></msup></mrow><annotation encoding="application/x-tex">2.78\times10^{21}</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.40</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">2.40\times10^{10}</annotation></semantics></math></td>
@@ -1352,8 +1307,7 @@ Unless otherwise specified, we pretrain SpidR and SpidR 2.0. Pretraining largely
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.09</mn><mo>×</mo><msup><mn>10</mn><mn>11</mn></msup></mrow><annotation encoding="application/x-tex">2.09\times10^{11}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-4</span></p>
-<p>[0pt]<span>6M h / 6.5B</span></p></td>
+<td style="text-align: left;"><span>6M h / 6.5B</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mn>22</mn></msup></mrow><annotation encoding="application/x-tex">1.67\times10^{22}</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.99</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">5.99\times10^{10}</annotation></semantics></math></td>
@@ -1647,7 +1601,7 @@ We therefore adopt ascending bitrate as the generation order for GSLM2. This cho
 
 |  |  | **ZS21** ($\uparrow$) | **SC** ($\uparrow$) |  |
 |:---|:---|:--:|:--:|:--:|
-| (l0.3emr0.3em)3-4 (l0.3emr0.3em)5-5 `ID` | **Model** | sWuggy | sBLIMP | tSC |
+| `ID` | **Model** | sWuggy | sBLIMP | tSC |
 | `A0` | GSLM2 | **76.3** | **67.2** | **78.9** |
 | `A1` | $\hookrightarrow$ w/o self-distillation ($\mathcal{L}_{\mathsf{distill}} \rightarrow \mathcal{L}_{\mathsf{ce}}$) | 68.5 | 57.3 | 70.1 |
 | `A2` | $\hookrightarrow$ w/o single-stream loss ($\beta = 0.0$) | 67.9 | 55.8 | 65.4 |
@@ -1673,7 +1627,7 @@ We examine how the choice of output head affects paired-stimulus evaluation of G
 
 |  |  | **Stream-specific head** | **Generative head** |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| (l0.3emr0.3em)3-5 (l0.3emr0.3em)6-8 Order $j$ | Layer $\pi(j)$ | sWuggy | sBLIMP | tSC | sWuggy | sBLIMP | tSC |
+| Order $j$ | Layer $\pi(j)$ | sWuggy | sBLIMP | tSC | sWuggy | sBLIMP | tSC |
 | 1 | 10 | 70.1 | 62.8 | 77.2 | 57.2 | 53.6 | 59.3 |
 | 2 | 5 | 71.7 | 64.8 | 73.7 | 61.8 | 53.5 | 55.9 |
 | 3 | 6 | 72.1 | 64.7 | 77.6 | 57.5 | 52.0 | 53.2 |
@@ -1694,7 +1648,7 @@ Aggregating stream scores improves sWuggy and sBLIMP over the best individual st
 
 |  |  | **ZS21** ($\uparrow$) | **SC** ($\uparrow$) |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-4 (l)5-5 **Model** | **Unit layers** | sWuggy | sBLIMP | tSC |
+| **Model** | **Unit layers** | sWuggy | sBLIMP | tSC |
 | SpidR 2.0 SLM | 7 | 73.9 | 65.1 | 74.7 |
 | GSLM2 | 5–10 | **76.3** | **67.2** | **78.9** |
 |  | 7 (repeated) | 73.7 | 65.3 | 74.4 |
@@ -1754,7 +1708,7 @@ We evaluate the following open-weight checkpoints: Gemma 4 (4B[^24] and 12B[^25]
 
 |  |  | **ZS21** ($\uparrow$) | **SC** ($\uparrow$) |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| (l0.3emr0.3em)3-4 (l0.3emr0.3em)5-6 **Model** | **\#Params** | sWuggy | sBLIMP | tSC | sSC |
+| **Model** | **\#Params** | sWuggy | sBLIMP | tSC | sSC |
 | **Ours** |  |  |  |  |  |
 | GSLM2 (Libri-Light 60K h) | 1.2B | 79.3 | 71.8 | 84.5 | 57.6 |
 | GSLM2 (Conversational Speech 6M h) | 6.5B | **80.7** | **72.9** | **90.5** | **63.2** |
@@ -1808,7 +1762,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">(l<span>0.3em</span>r<span>0.3em</span>)<span>3-4</span>(l<span>0.3em</span>r<span>0.3em</span>)<span>5-6</span> <strong>Model</strong></td>
+<td style="text-align: center;"><strong>Model</strong></td>
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\tau=1.0</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\tau=0.8</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\tau=1.0</annotation></semantics></math></td>
@@ -1845,8 +1799,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-6</span></p>
-<p>[-3pt]<span>600 h / 90M</span></p></td>
+<td style="text-align: center;"><span>600 h / 90M</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">229.1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 5.8</td>
 <td style="text-align: center;">76.8 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 2.4</td>
@@ -1854,7 +1807,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 <td style="text-align: center;">2.22 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.02</td>
 </tr>
 <tr>
-<td style="text-align: center;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-6</span></td>
+<td style="text-align: center;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">355.8 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 9.3</td>
 <td style="text-align: center;">232.6 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 4.0</td>
@@ -1878,8 +1831,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 <td style="text-align: center;">2.08 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.03</td>
 </tr>
 <tr>
-<td style="text-align: center;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-6</span></p>
-<p>[-2pt]<span>6K h / 300M</span></p></td>
+<td style="text-align: center;"><span>6K h / 300M</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">114.7 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 3.1</td>
 <td style="text-align: center;">45.3 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 1.0</td>
@@ -1887,7 +1839,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 <td style="text-align: center;">2.87 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.02</td>
 </tr>
 <tr>
-<td style="text-align: center;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-6</span></td>
+<td style="text-align: center;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">143.2 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 3.8</td>
 <td style="text-align: center;">87.0 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 2.4</td>
@@ -1911,8 +1863,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 <td style="text-align: center;">3.01 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.02</td>
 </tr>
 <tr>
-<td style="text-align: center;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-6</span></p>
-<p>[-2pt]<span>60K h / 1.2B</span></p></td>
+<td style="text-align: center;"><span>60K h / 1.2B</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">66.2 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 1.5</td>
 <td style="text-align: center;">30.3 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.5</td>
@@ -1920,7 +1871,7 @@ These results suggest that the limitations exposed by IS and AS are not confined
 <td style="text-align: center;">3.51 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.02</td>
 </tr>
 <tr>
-<td style="text-align: center;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-6</span></td>
+<td style="text-align: center;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">67.7 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 1.4</td>
 <td style="text-align: center;">45.8 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math> 0.8</td>
@@ -1996,15 +1947,14 @@ To examine how speech-data quality and language affect SLM performance, we train
 <td style="text-align: center;"><strong>72.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.3em</span>r<span>0.3em</span>)<span>1-5</span></p>
-<p>[-2pt]<span>French</span></p></td>
+<td style="text-align: left;"><span>French</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">–</td>
 <td style="text-align: center;">95.0</td>
 <td style="text-align: center;">75.7</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-5</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">–</td>
 <td style="text-align: center;">58.8</td>
@@ -2025,15 +1975,14 @@ To examine how speech-data quality and language affect SLM performance, we train
 <td style="text-align: center;"><strong>72.0</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.3em</span>r<span>0.3em</span>)<span>1-5</span></p>
-<p>[-2pt]<span>German</span></p></td>
+<td style="text-align: left;"><span>German</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;">–</td>
 <td style="text-align: center;">88.9</td>
 <td style="text-align: center;">74.8</td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-5</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;">–</td>
 <td style="text-align: center;">56.2</td>
@@ -2076,7 +2025,7 @@ Compared with the corresponding 6K-hour Libri-Light results in Table 2, the Eng
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">(l<span>0.3em</span>r<span>0.3em</span>)<span>4-5</span>(l<span>0.3em</span>r<span>0.3em</span>)<span>6-6</span> <strong>Model</strong></td>
+<td style="text-align: left;"><strong>Model</strong></td>
 <td style="text-align: left;"><strong>Training Input</strong></td>
 <td style="text-align: left;"><strong>Evaluation Input</strong></td>
 <td style="text-align: center;">(s)Wuggy</td>
@@ -2229,8 +2178,8 @@ In the default configuration, the marginal-entropy weight $\lambda$ is set to $0
 
 |  |  | **ABX** ($\downarrow$) |  | **MAP** ($\uparrow$) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| (l0.2emr0.2em)3-7(l0.2emr0.2em)9-11 |  | Within | Across |  |  |  |  |  |  |  |
-| (l0.2emr0.2em)3-4(l0.2emr0.2em)5-6 **Variant** | $l^*$ | cln | oth | cln | oth | Avg. | $l^*$ | cln | oth | Avg. |
+| |  | Within | Across |  |  |  |  |  |  |  |
+| **Variant** | $l^*$ | cln | oth | cln | oth | Avg. | $l^*$ | cln | oth | Avg. |
 | SpidR 2.0 (ME step, CoE constant) | 10 | 2.33 | 2.74 | 2.56 | 3.70 | **2.83** | 7 | 75.6 | 63.6 | **69.6** |
 | `A`: ME constant, CoE constant | 8 | 2.61 | 3.00 | 2.87 | 3.93 | 3.10 | 7 | 75.4 | 63.3 | 69.4 |
 | `B`: ME step, CoE step | 10 | 2.57 | 3.18 | 2.79 | 4.10 | 3.16 | 7 | 72.1 | 60.0 | 66.0 |
@@ -2302,7 +2251,7 @@ We then notice that SpidR 2.0 substantially improves phone recognition over Spid
 
 |  | **Recognition** | **Detection** | **Semantics** | **Paraling.** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| (l0.2emr0.2em)2-3 (l0.2emr0.2em)4-5 (l0.2emr0.2em)6-8 (l0.2emr0.2em)9-9 **Model** | ASR ($\downarrow$) | PR ($\downarrow$) | KS ($\uparrow$) | QbE ($\uparrow$) | IC ($\uparrow$) | SF-F1 ($\uparrow$) | SF-CER ($\downarrow$) | ER ($\uparrow$) |
+| **Model** | ASR ($\downarrow$) | PR ($\downarrow$) | KS ($\uparrow$) | QbE ($\uparrow$) | IC ($\uparrow$) | SF-F1 ($\uparrow$) | SF-CER ($\downarrow$) | ER ($\uparrow$) |
 | DinoSR | **4.78** | **3.66** | 96.17 | 4.99 | **98.63** | 88.85 | 23.66 | **66.15** |
 | SpidR | 7.23 | 5.17 | 95.39 | 8.02 | 95.28 | 86.92 | 27.54 | 65.52 |
 | SpidR 2.0 | 6.61 | 4.34 | 96.27 | 7.68 | 97.94 | 86.29 | 27.29 | 64.03 |
@@ -2420,8 +2369,8 @@ To help interpret the benefits of multi-stream SLM, we examine the similarity be
 
 |  |  |  | **ABX** ($\downarrow$) |  | **MAP** ($\uparrow$) |  |  |  |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| (l0.3emr0.3em)4-8 (l0.3emr0.3em)10-12 |  |  | Within | Across |  |  |  |  |  |  |  |
-| 4-5 (lr)6-7 **Model** | **Params** \[M\] | $l$ | cln | oth | cln | oth | Avg. | $l$ | cln | oth | Avg. |
+| |  |  | Within | Across |  |  |  |  |  |  |  |
+| **Model** | **Params** \[M\] | $l$ | cln | oth | cln | oth | Avg. | $l$ | cln | oth | Avg. |
 | *Self-supervised (masked / predictive)* |  |  |  |  |  |  |  |  |  |  |  |
 | data2vec 2.0 Large \[10\] | 313 | 2 | 6.20 | 5.92 | 6.92 | 7.75 | 6.70 | 12 | 76.1 | 72.6 | **74.4** |
 | data2vec \[9\] | 93 | 4 | 4.41 | 5.51 | 5.12 | 7.40 | 5.61 | 10 | 72.5 | 66.9 | <u>69.7</u> |
@@ -2496,7 +2445,7 @@ Figure 21: Pearson correlations between proxy metrics (rows) and target SLM metr
 
 |  | **Oracle duration** | **Predicted duration** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| (l0.3emr0.3em)2-3 (l0.3emr0.3em)4-5 **Model** | WER ($\downarrow$) | UTMOS ($\uparrow$) | WER ($\downarrow$) | UTMOS ($\uparrow$) |
+| **Model** | WER ($\downarrow$) | UTMOS ($\uparrow$) | WER ($\downarrow$) | UTMOS ($\uparrow$) |
 | Ground truth | 1.11% | 4.15 | – | – |
 | SpidR | 1.91% | 2.99 | 2.08% | 3.02 |
 | SpidR 2.0 | 3.35% | 3.00 | 3.76% | 3.08 |
@@ -2531,7 +2480,7 @@ GSLM2, by contrast, combines multiple unit levels in its vocoder. It achieves su
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">(l<span>0.3em</span>r<span>0.3em</span>)<span>3-4</span> (l<span>0.3em</span>r<span>0.3em</span>)<span>5-6</span> (l<span>0.3em</span>r<span>0.3em</span>)<span>7-9</span> <strong>Model</strong></td>
+<td style="text-align: left;"><strong>Model</strong></td>
 <td style="text-align: left;">sWuggy</td>
 <td style="text-align: center;">sBLIMP</td>
 <td style="text-align: center;">tSC</td>
@@ -2583,8 +2532,7 @@ GSLM2, by contrast, combines multiple unit levels in its vocoder. It achieves su
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-9</span></p>
-<p>[-12pt]<span>6K h / 300M</span></p></td>
+<td style="text-align: left;"><span>6K h / 300M</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
@@ -2595,7 +2543,7 @@ GSLM2, by contrast, combines multiple unit levels in its vocoder. It achieves su
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-9</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
@@ -2628,8 +2576,7 @@ GSLM2, by contrast, combines multiple unit levels in its vocoder. It achieves su
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><p>(l<span>0.2em</span>r<span>0.2em</span>)<span>1-9</span></p>
-<p>[-12pt]<span>60K h / 1.2B</span></p></td>
+<td style="text-align: left;"><span>60K h / 1.2B</span></td>
 <td style="text-align: left;">Text LM</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
@@ -2640,7 +2587,7 @@ GSLM2, by contrast, combines multiple unit levels in its vocoder. It achieves su
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;">(l<span>0.2em</span>r<span>0.2em</span>)<span>2-9</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">SpidR SLM</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>

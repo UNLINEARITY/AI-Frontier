@@ -164,6 +164,64 @@ def current_model_keys(models, history):
             for name in aliases.get((model['vendor'], model['model'].casefold()), [model['model']])}
 
 
+RESEARCH_KINDS = {
+    'method': ('Method', '方法'),
+    'benchmark': ('Benchmark', '评测基准'),
+    'platform': ('Platform', '平台'),
+    'product': ('Product', '产品'),
+    'research': ('Research', '研究'),
+    'foundational': ('Foundational', '奠基方法'),
+}
+
+
+def related_research_section(entries, reports, sources, summaries, web_readers, labels, chinese, prefix):
+    if not entries:
+        return ''
+    title = f'相关研究与方法 ({len(entries)})' if chinese else f'Related research &amp; methods ({len(entries)})'
+    lead = (
+        '收录与模型密切相关的基准、方法、平台与奠基性研究，不计入模型总数。'
+        if chinese else
+        'Preserved here alongside models without inflating model counts; also holds foundational methods and benchmarks.'
+    )
+    items = []
+    for entry in entries:
+        vendor = entry['vendor']
+        kind_key = entry.get('kind', 'research')
+        kind_label = RESEARCH_KINDS.get(kind_key, ('Research', '研究'))[int(chinese)]
+        docs = model_documents(
+            {'vendor': vendor, 'report_slugs': entry.get('report_slugs', [])},
+            reports, sources, summaries,
+        )
+        if docs and docs[0][0] is False:
+            target = docs[0][2]
+        elif (vendor, entry['title']) in web_readers:
+            target = reader_path(web_readers[(vendor, entry['title'])])
+        elif docs:
+            target = docs[0][2]
+        else:
+            target = entry['source_url']
+        date = entry.get('release_date') or ''
+        date_html = f'<time datetime="{escape(date)}">{escape(date)}</time>' if date else ''
+        note = entry.get('note_cn' if chinese else 'note_en') or ''
+        items.append(
+            f'<li class="research-row">'
+            f'<div class="research-meta"><div class="publisher">{publisher_mark(vendor, prefix)}<span>{escape(labels[vendor])}</span></div>'
+            f'<span class="research-kind">{escape(kind_label)}</span>'
+            f'{date_html}</div>'
+            f'<div class="research-body"><a class="card-link" href="{escape(target)}"{card_link_attributes(target)}>{escape(entry["title"])}'
+            f'{card_link_mark(target)}{card_link_hint(target, chinese)}</a>'
+            + (f'<p class="research-note">{escape(note)}</p>' if note else '')
+            + '</div></li>'
+        )
+    return (
+        f'<details class="related-research">'
+        f'<summary><span>{title}</span></summary>'
+        f'<p class="related-research-lead">{escape(lead)}</p>'
+        f'<ul class="research-rows">{"".join(items)}</ul>'
+        f'</details>'
+    )
+
+
 def model_card(model, target, labels, current_keys, chinese, prefix):
     categories = [key for key in CATEGORY_GROUPS if key in model.get('categories', [])]
     category_text = ' / '.join(CATEGORY_GROUPS[key][int(chinese)] for key in categories)
@@ -383,6 +441,8 @@ def build(output):
     summaries = {r['source_pdf']: r for r in readers.values() if r.get('source_pdf')}
     web_readers = {(r['vendor'], name): r for r in readers.values() if r.get('source_kind') == 'html' for name in r['models']}
     history = json.loads((ROOT / 'model-history.json').read_text())
+    research_file = ROOT / 'related-research.json'
+    related_entries = json.loads(research_file.read_text()).get('entries', []) if research_file.exists() else []
     timeline = timeline_models(coverage, history, list(sources.values()), VENDORS)
     # Public browser data contains reader links and release dates, never extraction diagnostics.
     timeline_data = []
@@ -625,6 +685,9 @@ def build(output):
                                 directory_search='搜索模型或厂商' if chinese else 'Search models or publishers',
                                 directory_scope='模型范围' if chinese else 'Model scope',
                                 all_models='全部模型' if chinese else 'All models', model_cards=model_cards,
+                                related_research=related_research_section(
+                                    related_entries, reports, sources, summaries, web_readers, labels, chinese, prefix
+                                ),
                                 nav_publishers_href='index.html#publishers', nav_timeline_href='#timeline', timeline_list_href='#model-list', timeline_list_attrs='', timeline_list_arrow='↓',
                                 nav_reports_href='reports.html', skip_href='#collection')
         header = template.split('<main>', 1)[0].replace('data-page="home"', 'data-page="models"')

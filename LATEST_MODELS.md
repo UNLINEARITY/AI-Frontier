@@ -54,8 +54,8 @@ Current flagships and important new models, with original reports and official i
 | Image & 3D generation | Nano Banana 3 | [Model Card](abstracts/google/nano-banana-3-model-card.md) · [Official](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | Video generation | Gemini Omni 1.2 Flash | [Model Card](abstracts/google/gemini-omni-1-2-flash-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | Speech & audio | Gemini 4 Audio (Live, Live Translate) | [Model Card](abstracts/google/gemini-4-audio-model-card.md) · [Official](https://deepmind.google/models/model-cards/gemini-4-audio/) |
-| Speech & audio | Gemini 3.5 Transcribe / Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
-| Speech & audio | Gemini 3.8 Flash TTS / Flash-Lite TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
+| Speech & audio | Gemini 3.5 Audio: Translate, Transcribe, Transcribe Live | [Model Card](abstracts/google/gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
+| Speech & audio | Gemini 3.8 Audio: Live, extended thinking, TTS | [Model Card](abstracts/google/gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
 | Speech & audio | Lyria 3.5 | [Model Card](abstracts/google/lyria-3-5-model-card.md) · [Official](https://deepmind.google/models/model-cards/) |
 | Speech & audio | Magenta RealTime 3 | [Read](abstracts/google/magenta-realtime-3-model-card.md) · [Official](https://huggingface.co/google/magenta-realtime-3) |
 | Language & coding | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [Read](abstracts/google/translategemma-model-card.md) · [Official](https://ai.google.dev/gemma/docs/translategemma/model_card) |
@@ -272,7 +272,6 @@ Current flagships and important new models, with original reports and official i
 | Speech & audio | Seed Audio 1.0 | [Read](abstracts/bytedance/seed-audio-1-0.md) · [Official](https://seed.bytedance.com/en/research) |
 | Speech & audio | Seed Audio 1.5 | [Read](abstracts/bytedance/seed-audio-1-5.md) · [Official](https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production) |
 | Robotics & embodied AI | GR-3 | [Technical Report](abstracts/bytedance/gr-3-technical-report.md) · [Official](https://seed.bytedance.com/GR3) |
-| Robotics & embodied AI | GR-RL (specialized policy) | [Technical Report](abstracts/bytedance/gr-rl-technical-report.md) · [Official](https://seed.bytedance.com/en/gr_rl) |
 
 <a id="cohere"></a>
 
@@ -331,7 +330,7 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Robotics & embodied AI | Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement | [Technical Report](abstracts/physical_intelligence/rl-scaling-generalist-robot-policy-improvement.md) · [Official](https://arxiv.org/abs/2611.06905) |
+| Robotics & embodied AI | π0.7 | [Technical Report](abstracts/physical_intelligence/pi-0-7.md) · [Official](https://www.pi.website/research/pi07) |
 
 <a id="figure"></a>
 
@@ -351,7 +350,7 @@ Current flagships and important new models, with original reports and official i
 
 | Category | Model | Read |
 | --- | --- | --- |
-| Robotics & embodied AI | Self-Improvement in the Physical World | [Read](abstracts/skild/self-improvement-physical-world.md) · [Official](https://skild.ai/blogs/self-improvement-physical-world) |
+| Robotics & embodied AI | S1 | [Read](abstracts/skild/s1.md) · [Official](https://skild.ai/blogs/s1) |
 
 <a id="agibot"></a>
 
@@ -363,7 +362,7 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Robotics & embodied AI | GO-3 Preview | [Read](abstracts/agibot/go-3-preview.md) · [Official](https://www.agibot.com/news/newsroom/post-133) |
 | Robotics & embodied AI | GenieReasoner | [Technical Report](abstracts/agibot/genie-reasoner.md) · [Official](https://geniereasoner.github.io/GenieReasoner/) |
-| World models & simulation | Genie Sim 3.0 | [Technical Report](abstracts/agibot/genie-sim-3-0.md) · [Official](https://arxiv.org/abs/2601.02078) |
+| World models & simulation | GE-Sim 2.0 | [Technical Report](abstracts/agibot/ge-sim-2-0.md) · [Official](https://arxiv.org/abs/2605.27491) |
 
 <a id="galaxea"></a>
 

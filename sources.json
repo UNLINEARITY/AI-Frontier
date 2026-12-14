@@ -1908,8 +1908,7 @@
     "version": "arxiv-v3",
     "pdf_url": "https://arxiv.org/pdf/2504.07491v3",
     "reading_models": [
-      "Kimi-VL",
-      "Kimi Audio / Kimi VL"
+      "Kimi-VL"
     ]
   },
   {
@@ -3686,8 +3685,7 @@
     "metadata_url": "https://arxiv.org/abs/2607.04884",
     "notes": "2026-10-01 核对作者提交的 arXiv 元数据及官方模型入口；首次发布日期为 arXiv v1，修订日期与版本分别记录。",
     "reading_models": [
-      "HunyuanOCR 1.5",
-      "HunyuanImage 3.0 / HunyuanVideo 1.5 / HunyuanOCR 1.5"
+      "HunyuanOCR 1.5"
     ]
   },
   {
@@ -5462,8 +5460,7 @@
     "metadata_url": "https://github.com/Wan-Video/Wan2.1",
     "notes": "Wan2.1 foundation family. Wan2.2 repository also links this same paper; do not relabel it as a separate Wan2.2 report. Alibaba publisher; Wan is a separate model family from Qwen, grouped under existing Alibaba vendor identifier qwen. Title, submission dates and latest arXiv revision verified 2026-10-01.",
     "reading_models": [
-      "Wan2.1",
-      "Wan video / Wan-Dancer / Wan-Animate-2"
+      "Wan2.1"
     ]
   },
   {
@@ -5536,7 +5533,6 @@
     "metadata_url": "https://github.com/Wan-Video/Wan-Animate-2",
     "notes": "Latest paper title follows author arXiv metadata; official README has an older descriptive title and TODO citation, but its paper hyperlink identifies correct arXiv ID. Alibaba publisher; Wan is a separate model family from Qwen, grouped under existing Alibaba vendor identifier qwen. Title, submission dates and latest arXiv revision verified 2026-10-01.",
     "reading_models": [
-      "Wan video / Wan-Dancer / Wan-Animate-2",
       "Wan-Animate-2"
     ]
   },
@@ -5553,7 +5549,6 @@
     "metadata_url": "https://github.com/Wan-Video/Wan-Dancer",
     "notes": "Wan music-to-dance video model with released official checkpoints. Alibaba publisher; Wan is a separate model family from Qwen, grouped under existing Alibaba vendor identifier qwen. Title, submission dates and latest arXiv revision verified 2026-10-01.",
     "reading_models": [
-      "Wan video / Wan-Dancer / Wan-Animate-2",
       "Wan-Dancer"
     ]
   },
@@ -5624,7 +5619,10 @@
     "source_updated_date": "2026-04-24",
     "source_url": "https://www.deepseek.com/en/transparency/",
     "pdf_url": "https://fe-static.deepseek.com/chat/transparency/deepseek-V4-model-card-EN.pdf",
-    "notes": "Official directory designates Model Card; cover title Technical Documentation, page 2 Model Card. Covers V4-Pro and V4-Flash. Cover explicitly gives an updated date earlier than publication; preserved as supplied, not model-release date."
+    "notes": "Official directory designates Model Card; cover title Technical Documentation, page 2 Model Card. Covers V4-Pro and V4-Flash. Cover explicitly gives an updated date earlier than publication; preserved as supplied, not model-release date.",
+    "reading_models": [
+      "DeepSeek-V4"
+    ]
   },
   {
     "vendor": "deepseek",
@@ -5637,8 +5635,7 @@
     "pdf_url": "https://fe-static.deepseek.com/chat/transparency/deepseek-v3.2-model-card-0414-EN.pdf",
     "notes": "Official directory designates Model Card; cover title Technical Documentation, page 2 Model Card. Cover explicitly gives an updated date earlier than publication; preserved as supplied, not model-release date.",
     "reading_models": [
-      "DeepSeek-V3.2",
-      "DeepSeek V4 / V3.2 model cards"
+      "DeepSeek-V3.2"
     ]
   },
   {
@@ -5670,8 +5667,7 @@
     "metadata_url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-Buffalo1.0",
     "notes": "Official Tencent-Hunyuan repository links this named model report. Title, first submission date, latest revision and PDF frontmatter verified 2026-10-01.",
     "reading_models": [
-      "Hunyuan3D Buffalo 1.0",
-      "Hunyuan3D Buffalo 1.0 / WorldClaw"
+      "Hunyuan3D Buffalo 1.0"
     ]
   },
   {
@@ -5690,8 +5686,7 @@
       "https://arxiv.org/pdf/2608.05248"
     ],
     "reading_models": [
-      "WorldClaw",
-      "Hunyuan3D Buffalo 1.0 / WorldClaw"
+      "WorldClaw"
     ]
   },
   {
@@ -6146,7 +6141,11 @@
     "source_url": "https://huggingface.co/tencent/WeVisDoc-4B",
     "pdf_url": "https://arxiv.org/pdf/2609.20423v1",
     "version": "arxiv-v1",
-    "notes": "Original model report linked by official publisher repository/model card; arXiv submission and revision dates independently verified, distinct from model release."
+    "notes": "Original model report linked by official publisher repository/model card; arXiv submission and revision dates independently verified, distinct from model release.",
+    "reading_models": [
+      "WeVisDoc-4B",
+      "WeVisDoc-2B"
+    ]
   },
   {
     "vendor": "stepfun",
@@ -7699,7 +7698,7 @@
     "version": "arxiv-v1",
     "pdf_url": "https://arxiv.org/pdf/2609.25611v1",
     "reading_models": [
-      "Qwen3.8-Omni"
+      "Qwen3.8-Omni-Flash"
     ]
   },
   {
@@ -7825,7 +7824,8 @@
     "version": "arxiv-v2",
     "pdf_url": "https://arxiv.org/pdf/2510.10726v2",
     "reading_models": [
-      "HunyuanWorld"
+      "HunyuanWorld",
+      "WorldMirror"
     ]
   },
   {

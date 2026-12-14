@@ -4116,20 +4116,6 @@
     },
     {
       "vendor": "stepfun",
-      "model": "ReasonEdit",
-      "source_url": "https://github.com/stepfun-ai/Step1X-Edit",
-      "report_slugs": [
-        "reasonedit"
-      ],
-      "release_date": "2025-11-26",
-      "release_source_url": "https://github.com/stepfun-ai/Step1X-Edit/blob/main/README.md",
-      "release_evidence": "【第四轮联网复核·官方对应子模型开源日】阶跃星辰官方Step1X-Edit仓库明确记载Nov 26 2025发布Step1X-Edit-v1p2，并特别说明它在论文中被称作ReasonEdit-S；该日针对ReasonEdit-S子型号，并非ReasonEdit全部变体共同发布日期。",
-      "groups": [
-        "image"
-      ]
-    },
-    {
-      "vendor": "stepfun",
       "model": "NextStep-1",
       "source_url": "https://github.com/stepfun-ai/NextStep-1",
       "report_slugs": [
@@ -5370,6 +5356,218 @@
       "groups": [
         "video"
       ]
+    },
+    {
+      "vendor": "nvidia",
+      "model": "Nemotron 3 Embed 1B",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16",
+      "report_slugs": [],
+      "release_date": "2026-07-16",
+      "release_source_url": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16",
+      "release_evidence": "【第三轮联网复核·官方型号开源参照日】NVIDIA 官方 Nemotron-3-Embed-1B-BF16 卡列 Release Date 07/16/2026；此处以 Embed 系列 1B 基础版本为代表，不能据此证明系列全部成员同日发布",
+      "groups": [
+        "retrieval"
+      ]
+    },
+    {
+      "vendor": "anthropic",
+      "model": "Claude Fable 5.2",
+      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "report_slugs": [
+        "claude-fable-5-2-and-mythos-5-2-system-card"
+      ],
+      "release_date": "2026-11-09",
+      "release_source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "release_evidence": "System card dated November 9, 2026; announcement and changelog the same day.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "anthropic",
+      "model": "Claude Mythos 5.2",
+      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "report_slugs": [
+        "claude-fable-5-2-and-mythos-5-2-system-card"
+      ],
+      "release_date": "2026-11-09",
+      "release_source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "release_evidence": "System card dated November 9, 2026; announcement and changelog the same day.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini 4 Carbon",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "report_slugs": [
+        "gemini-4-carbon-model-card",
+        "gemini-4-carbon-safety-and-security-report"
+      ],
+      "release_date": "2026-11-10",
+      "release_source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "release_evidence": "DeepMind Gemini 4 Carbon model card index date (2026-11-10).",
+      "groups": [
+        "language",
+        "vision",
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini 4 Hydrogen",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "report_slugs": [
+        "gemini-4-hydrogen-model-card",
+        "gemini-4-hydrogen-safety-and-security-report"
+      ],
+      "release_date": "2026-11-12",
+      "release_source_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "release_evidence": "DeepMind Gemini 4 Hydrogen model card index date (2026-11-12).",
+      "groups": [
+        "language",
+        "vision",
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "google",
+      "model": "Gemini 4 Neon",
+      "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "report_slugs": [
+        "gemini-4-neon-model-card",
+        "gemini-4-neon-safety-and-security-report"
+      ],
+      "release_date": "2026-11-18",
+      "release_source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "release_evidence": "DeepMind Gemini 4 Neon model card index date (2026-11-18).",
+      "groups": [
+        "language",
+        "vision",
+        "specialized"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6.2 Astra",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "report_slugs": [
+        "gpt-6-2-astra-and-sol-system-card"
+      ],
+      "release_date": "2026-11-17",
+      "release_source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "release_evidence": "Official OpenAI announcement and system card date GPT-6.2 Astra to 2026-11-17.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6.2 Sol",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "report_slugs": [
+        "gpt-6-2-astra-and-sol-system-card"
+      ],
+      "release_date": "2026-11-17",
+      "release_source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "release_evidence": "Official OpenAI announcement and system card date GPT-6.2 Sol to 2026-11-17.",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "model": "GPT-6.2 (November 23)",
+      "source_url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+      "report_slugs": [
+        "gpt-6-2-in-chatgpt-system-card"
+      ],
+      "release_date": "2026-11-23",
+      "release_source_url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+      "release_evidence": "Official system card for GPT-6.2 in ChatGPT (November 23, 2026).",
+      "groups": [
+        "language",
+        "vision"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-TTS Plus",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "report_slugs": [],
+      "release_date": "2026-10-21",
+      "release_source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "release_evidence": "Scoped review 2026-12-10: Qwen-Audio-3.1-TTS Plus released 2026-10-21.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen-Audio-3.1-TTS Next",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "report_slugs": [],
+      "release_date": "2026-10-22",
+      "release_source_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "release_evidence": "Scoped review 2026-12-10: Qwen-Audio-3.1-TTS Next released 2026-10-22.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "cohere",
+      "model": "Cohere Transcribe 2",
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "report_slugs": [
+        "cohere-transcribe-2-0-technical-report",
+        "cohere-transcribe-2-0-model-card"
+      ],
+      "release_date": "2026-12-07",
+      "release_source_url": "https://cohere.com/blog/transcribe-2",
+      "release_evidence": "Cohere Transcribe 2 released 2026-12-07 alongside technical report and model card.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "cohere",
+      "model": "Cohere Transcribe 2 Nano",
+      "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "report_slugs": [
+        "cohere-transcribe-2-0-technical-report",
+        "cohere-transcribe-2-0-nano-model-card"
+      ],
+      "release_date": "2026-12-07",
+      "release_source_url": "https://cohere.com/blog/transcribe-2",
+      "release_evidence": "Cohere Transcribe 2 Nano released 2026-12-07 alongside technical report and model card.",
+      "groups": [
+        "audio"
+      ]
+    },
+    {
+      "vendor": "zai",
+      "model": "GLM-Legal",
+      "source_url": "https://z.ai/blog/glm-legal",
+      "report_slugs": [],
+      "release_date": "2026-10-12",
+      "release_source_url": "https://z.ai/blog/glm-legal",
+      "release_evidence": "Scoped review 2026-12-10: GLM-Legal released 2026-10-12.",
+      "groups": []
+    },
+    {
+      "vendor": "zai",
+      "model": "GLM-5.3-FlashX-Legal",
+      "source_url": "https://z.ai/blog/glm-legal",
+      "report_slugs": [],
+      "release_date": "2026-10-29",
+      "release_source_url": "https://z.ai/blog/glm-legal",
+      "release_evidence": "Scoped review 2026-12-10: GLM-5.3-FlashX-Legal released 2026-10-29.",
+      "groups": []
     }
   ],
   "coverage_aliases": [
@@ -5377,8 +5575,8 @@
       "vendor": "openai",
       "coverage_model": "GPT-Live / GPT-Live mini",
       "models": [
-        "GPT-Live",
-        "GPT-Live mini"
+        "GPT-Live-1",
+        "GPT-Live-1 mini"
       ],
       "shared_reports": true,
       "shared_release": true
@@ -5434,36 +5632,9 @@
     },
     {
       "vendor": "google",
-      "coverage_model": "Gemini 3.8 Live / Live Extended Thinking",
-      "models": [
-        "Gemini 3.8 Live",
-        "Gemini 3.8 Live Extended Thinking"
-      ],
-      "shared_reports": true
-    },
-    {
-      "vendor": "google",
-      "coverage_model": "Gemini 3.8 Flash TTS / Flash-Lite TTS",
-      "models": [
-        "Gemini 3.8 Flash TTS",
-        "Gemini 3.8 Flash-Lite TTS"
-      ],
-      "shared_reports": true
-    },
-    {
-      "vendor": "google",
       "coverage_model": "Gemini 3.5 Audio: Translate, Transcribe, Transcribe Live",
       "models": [
         "Gemini 3.5 Live Translate",
-        "Gemini 3.5 Transcribe",
-        "Gemini 3.5 Transcribe Live"
-      ],
-      "shared_reports": true
-    },
-    {
-      "vendor": "google",
-      "coverage_model": "Gemini 3.5 Transcribe / Transcribe Live",
-      "models": [
         "Gemini 3.5 Transcribe",
         "Gemini 3.5 Transcribe Live"
       ],
@@ -5504,8 +5675,10 @@
       "vendor": "meta",
       "coverage_model": "Muse Spark 1.2 / Muse Code",
       "models": [
-        "Muse Spark 1.2"
-      ]
+        "Muse Spark 1.2",
+        "Muse Code"
+      ],
+      "shared_release": true
     },
     {
       "vendor": "meta",
@@ -5553,25 +5726,10 @@
       "vendor": "nvidia",
       "coverage_model": "Nemotron 3 Embed 1B / 8B",
       "models": [
-        "Nemotron 3 Embed"
-      ]
-    },
-    {
-      "vendor": "deepseek",
-      "coverage_model": "DeepSeek V4 / V3.2 model cards",
-      "models": [
-        "DeepSeek-V4",
-        "DeepSeek-V3.2"
-      ]
-    },
-    {
-      "vendor": "qwen",
-      "coverage_model": "Wan video / Wan-Dancer / Wan-Animate-2",
-      "models": [
-        "Wan2.1",
-        "Wan-Dancer",
-        "Wan-Animate-2"
-      ]
+        "Nemotron 3 Embed 1B",
+        "Nemotron 3 Embed 8B"
+      ],
+      "shared_release": false
     },
     {
       "vendor": "qwen",
@@ -5583,76 +5741,24 @@
       "shared_release": true
     },
     {
-      "vendor": "moonshot",
-      "coverage_model": "Kimi Audio / Kimi VL",
-      "models": [
-        "Kimi-Audio",
-        "Kimi-VL"
-      ]
-    },
-    {
-      "vendor": "zai",
-      "coverage_model": "GLM-OCR / GLM-TTS",
-      "models": [
-        "GLM-OCR",
-        "GLM-TTS"
-      ]
-    },
-    {
-      "vendor": "zai",
-      "coverage_model": "GLM-Image / GLM-ASR-Nano",
-      "models": [
-        "GLM-Image",
-        "GLM-ASR-Nano"
-      ]
-    },
-    {
-      "vendor": "stepfun",
-      "coverage_model": "StepAudio 3 Gen / Realtime / Music",
-      "models": [
-        "StepAudio 3 Gen",
-        "StepAudio 3 Realtime",
-        "StepAudio 3 Music"
-      ]
-    },
-    {
-      "vendor": "tencent",
-      "coverage_model": "Hunyuan3D Buffalo 1.0 / WorldClaw",
-      "models": [
-        "Hunyuan3D Buffalo 1.0",
-        "WorldClaw"
-      ]
-    },
-    {
-      "vendor": "tencent",
-      "coverage_model": "HunyuanImage 3.0 / HunyuanVideo 1.5 / HunyuanOCR 1.5",
-      "models": [
-        "HunyuanImage 3.0",
-        "HunyuanVideo 1.5",
-        "HunyuanOCR 1.5"
-      ]
-    },
-    {
       "vendor": "tencent",
       "coverage_model": "WeVisDoc-4B / 2B",
       "models": [
-        "WeVisDoc"
-      ]
+        "WeVisDoc-4B",
+        "WeVisDoc-2B"
+      ],
+      "shared_reports": true,
+      "shared_release": false
     },
     {
       "vendor": "tencent",
       "coverage_model": "HY-World 1.5 / WorldPlay",
       "models": [
-        "HY-World 1.5"
-      ]
-    },
-    {
-      "vendor": "bytedance",
-      "coverage_model": "SeedRealtime / Seed Audio 1.0",
-      "models": [
-        "SeedRealtime",
-        "Seed Audio 1.0"
-      ]
+        "HY-World 1.5",
+        "WorldPlay"
+      ],
+      "shared_reports": true,
+      "shared_release": true
     },
     {
       "vendor": "cohere",
@@ -5709,6 +5815,128 @@
       ],
       "shared_release": true,
       "shared_reports": true
+    },
+    {
+      "vendor": "anthropic",
+      "coverage_model": "Claude Fable 5.2 / Claude Mythos 5.2",
+      "models": [
+        "Claude Fable 5.2",
+        "Claude Mythos 5.2"
+      ],
+      "shared_reports": true,
+      "shared_release": true
+    },
+    {
+      "vendor": "google",
+      "coverage_model": "Gemini 4 Carbon / Hydrogen / Neon",
+      "models": [
+        "Gemini 4 Carbon",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Neon"
+      ],
+      "shared_reports": false,
+      "shared_release": false
+    },
+    {
+      "vendor": "google",
+      "coverage_model": "Gemini 4 Audio (Live, Live Translate)",
+      "models": [
+        "Gemini 4 Live",
+        "Gemini 4 Live Translate"
+      ],
+      "shared_reports": true,
+      "shared_release": true
+    },
+    {
+      "vendor": "openai",
+      "coverage_model": "GPT-6.2 Astra / Sol / GPT-6.2 in ChatGPT",
+      "models": [
+        "GPT-6.2 Astra",
+        "GPT-6.2 Sol",
+        "GPT-6.2 (November 23)"
+      ],
+      "shared_reports": false,
+      "shared_release": false
+    },
+    {
+      "vendor": "qwen",
+      "coverage_model": "Qwen-Audio-3.1-TTS Plus / Next",
+      "models": [
+        "Qwen-Audio-3.1-TTS Plus",
+        "Qwen-Audio-3.1-TTS Next"
+      ],
+      "shared_reports": false,
+      "shared_release": false
+    },
+    {
+      "vendor": "qwen",
+      "coverage_model": "HappyWan / HappyWan-Prime",
+      "models": [
+        "HappyWan",
+        "HappyWan-Prime"
+      ],
+      "shared_reports": false,
+      "shared_release": true
+    },
+    {
+      "vendor": "tencent",
+      "coverage_model": "Hy4 / Hy4 Flash",
+      "models": [
+        "Hy4",
+        "Hy4 Flash"
+      ],
+      "shared_reports": true,
+      "shared_release": true
+    },
+    {
+      "vendor": "tencent",
+      "coverage_model": "HunyuanWorld / WorldMirror",
+      "models": [
+        "HunyuanWorld",
+        "WorldMirror"
+      ],
+      "shared_reports": true,
+      "shared_release": true
+    },
+    {
+      "vendor": "cohere",
+      "coverage_model": "Cohere Transcribe 2 / Transcribe 2 Nano",
+      "models": [
+        "Cohere Transcribe 2",
+        "Cohere Transcribe 2 Nano"
+      ],
+      "shared_reports": false,
+      "shared_release": true
+    },
+    {
+      "vendor": "cohere",
+      "coverage_model": "Rerank 5 (pro / fast)",
+      "models": [
+        "Rerank 5 Pro",
+        "Rerank 5 Fast"
+      ],
+      "shared_reports": false,
+      "shared_release": true
+    },
+    {
+      "vendor": "openai",
+      "coverage_model": "GPT-5.6 Sol / Terra",
+      "models": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra"
+      ],
+      "shared_reports": false,
+      "shared_release": false
+    },
+    {
+      "vendor": "zai",
+      "coverage_model": "GLM-Legal / GLM-5.3-FlashX-Legal",
+      "models": [
+        "GLM-Legal",
+        "GLM-5.3-FlashX-Legal"
+      ],
+      "shared_reports": false,
+      "shared_release": false
     }
   ]
 }

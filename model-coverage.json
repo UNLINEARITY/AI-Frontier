@@ -193,7 +193,9 @@
       "groups": [
         "audio"
       ],
-      "latest_categories": []
+      "latest_categories": [
+        "speech"
+      ]
     },
     {
       "vendor": "google",
@@ -227,7 +229,9 @@
       "groups": [
         "audio"
       ],
-      "latest_categories": []
+      "latest_categories": [
+        "transcription"
+      ]
     },
     {
       "vendor": "google",
@@ -585,21 +589,6 @@
     },
     {
       "vendor": "meta",
-      "model": "Muse personal AI agent",
-      "source_url": "https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
-      "status": "unconfirmed",
-      "note_en": "Official release/safety page located; no standalone report/card PDF verified in this bounded audit.",
-      "note_cn": "已找到官方发布或安全说明页面；本轮尚未核实独立报告或卡片 PDF。",
-      "report_slugs": [],
-      "release_date": "2026-09-08",
-      "release_evidence": "【第三轮联网复核·官方发布】Meta 官方研究文章 2026-09-08 称当天上线 Muse personal AI agent",
-      "groups": [
-        "language"
-      ],
-      "latest_categories": []
-    },
-    {
-      "vendor": "meta",
       "model": "Llama 4 Scout / Maverick",
       "source_url": "https://www.llama.com/models/llama-4/",
       "status": "web_only",
@@ -659,21 +648,6 @@
       ],
       "release_date": "2026-06-16",
       "release_evidence": "xAI 官方发布帖当日宣布 Grok Imagine Video 1.5 正式可用"
-    },
-    {
-      "vendor": "xai",
-      "model": "Grok Voice API",
-      "source_url": "https://docs.x.ai/developers/models",
-      "status": "unconfirmed",
-      "note_en": "Audio branch confirmed in official documentation; no corresponding report/card located.",
-      "note_cn": "官方文档已确认音频分支；尚未找到对应报告或模型卡。",
-      "report_slugs": [],
-      "release_date": "2025-12-17",
-      "release_evidence": "xAI 当日宣布开放 Grok Voice Agent API（与本行 Grok Voice API 相关）",
-      "groups": [
-        "audio"
-      ],
-      "latest_categories": []
     },
     {
       "vendor": "mistral",
@@ -1008,21 +982,6 @@
       ]
     },
     {
-      "vendor": "deepseek",
-      "model": "DeepSeek V4 / V3.2 model cards",
-      "source_url": "https://www.deepseek.com/en/transparency/",
-      "status": "archived",
-      "report_slugs": [
-        "deepseek-v4-model-card",
-        "deepseek-v3-2-model-card"
-      ],
-      "note_en": "Separate official cards, not the technical reports. Both have Technical Documentation on the cover and Model Card on page 2; conflicting cover date order is preserved in the catalog.",
-      "note_cn": "独立官方模型卡，与技术报告分开归档。封面为 Technical Documentation，第二页为 Model Card；封面日期先后异常按原文保留。",
-      "groups": [
-        "language"
-      ]
-    },
-    {
       "vendor": "qwen",
       "model": "Qwen3.8",
       "source_url": "https://github.com/QwenLM/Qwen3.8",
@@ -1055,7 +1014,10 @@
       "frontier_source_url": "https://github.com/QwenLM/Qwen3.8-Flash-Next",
       "release_date": "2026-08-26",
       "release_evidence": "【第三轮联网复核·官方开源日】Qwen 官方仓库发布记录明确列出 2026-08-26 公布 Qwen3.8-Flash-Next",
-      "latest_categories": []
+      "latest_categories": [],
+      "reading_aliases": [
+        "Qwen3.8-Next"
+      ]
     },
     {
       "vendor": "qwen",
@@ -1073,23 +1035,6 @@
       "latest_categories": []
     },
     {
-      "vendor": "qwen",
-      "model": "Wan video / Wan-Dancer / Wan-Animate-2",
-      "source_url": "https://github.com/Wan-Video",
-      "status": "family_report",
-      "note_en": "Latest reviewed official Wan branches include Dancer v3 and Animate-2 v2 reports; Wan2.2 points to Wan2.1 family report.",
-      "note_cn": "已检查 Wan 最新官方分支，含 Dancer v3 与 Animate-2 v2 报告；Wan2.2 入口仍链接 Wan2.1 家族报告。",
-      "report_slugs": [
-        "wan-2-1",
-        "wan-dancer",
-        "wan-animate-2"
-      ],
-      "groups": [
-        "video"
-      ],
-      "latest_categories": []
-    },
-    {
       "vendor": "moonshot",
       "model": "Kimi K3",
       "source_url": "https://github.com/MoonshotAI/Kimi-K3",
@@ -1103,24 +1048,6 @@
       "lifecycle": "deprecated",
       "lifecycle_source_url": "https://www.kimi.com/code/docs/en/",
       "groups": []
-    },
-    {
-      "vendor": "moonshot",
-      "model": "Kimi Audio / Kimi VL",
-      "source_url": "https://github.com/MoonshotAI",
-      "status": "archived",
-      "note_en": "Reviewed official modality repositories; existing original reports cover their named releases.",
-      "note_cn": "已检查官方语音与视觉分支；已有原始报告覆盖对应已命名版本。",
-      "report_slugs": [
-        "kimi-audio-technical-report",
-        "kimi-vl-technical-report"
-      ],
-      "groups": [
-        "audio",
-        "language",
-        "vision"
-      ],
-      "latest_categories": []
     },
     {
       "vendor": "zai",
@@ -1153,41 +1080,6 @@
       "release_evidence": "Z.ai 2026-08-26 官方研究公告明确推出 GLM-5.3-Flash",
       "groups": [
         "language"
-      ],
-      "latest_categories": []
-    },
-    {
-      "vendor": "zai",
-      "model": "GLM-OCR / GLM-TTS",
-      "source_url": "https://github.com/zai-org",
-      "status": "archived",
-      "note_en": "Latest reviewed dedicated OCR/TTS branches have original indexed reports.",
-      "note_cn": "已检查 OCR 与 TTS 独立分支，已有对应原始报告。",
-      "report_slugs": [
-        "glm-ocr-technical-report",
-        "glm-tts-technical-report"
-      ],
-      "groups": [
-        "vision",
-        "audio"
-      ],
-      "latest_categories": []
-    },
-    {
-      "vendor": "zai",
-      "model": "GLM-Image / GLM-ASR-Nano",
-      "source_url": "https://huggingface.co/zai-org/GLM-Image",
-      "status": "web_only",
-      "note_en": "Official Hugging Face model cards for GLM-Image and GLM-ASR-Nano-2512 archived as web sources.",
-      "note_cn": "已收录 GLM-Image 与 GLM-ASR-Nano-2512 的官方 Hugging Face 模型卡网页来源。",
-      "report_slugs": [
-        "glm-image-model-card",
-        "glm-asr-nano-2512-model-card"
-      ],
-      "groups": [],
-      "reading_aliases": [
-        "GLM-Image",
-        "GLM-ASR-Nano"
       ],
       "latest_categories": []
     },
@@ -1272,23 +1164,6 @@
       "latest_categories": []
     },
     {
-      "vendor": "stepfun",
-      "model": "StepAudio 3 Gen / Realtime / Music",
-      "source_url": "https://github.com/stepfun-ai",
-      "status": "archived",
-      "note_en": "September 2026 modality reports already indexed; model release dates remain separate from report submission dates.",
-      "note_cn": "2026 年 9 月各语音模态报告已收录；模型发布日期与报告提交日期独立保留。",
-      "report_slugs": [
-        "step-audio-3-gen",
-        "step-audio-3-realtime",
-        "step-audio-3-music"
-      ],
-      "groups": [
-        "audio"
-      ],
-      "latest_categories": []
-    },
-    {
       "vendor": "tencent",
       "model": "Hy4-preview",
       "source_url": "https://github.com/Tencent-Hunyuan/Hy4-preview",
@@ -1329,41 +1204,6 @@
       "latest_categories": [],
       "release_date": "2026-05-21",
       "release_evidence": "【第三轮联网复核·官方开源日】腾讯官方 Hy-MT2 仓库 News 明确 2026.5.21 开源 1.8B/7B/30B-A3B 系列"
-    },
-    {
-      "vendor": "tencent",
-      "model": "Hunyuan3D Buffalo 1.0 / WorldClaw",
-      "source_url": "https://github.com/Tencent-Hunyuan",
-      "status": "archived",
-      "note_en": "August 2026 original 3D model reports verified; Buffalo v3 and WorldClaw v1.",
-      "note_cn": "已核实 2026 年 8 月原始 3D 模型报告，Buffalo v3 与 WorldClaw v1。",
-      "report_slugs": [
-        "hunyuan3d-buffalo-1-0",
-        "hunyuan3d-worldclaw"
-      ],
-      "groups": [
-        "image"
-      ],
-      "latest_categories": []
-    },
-    {
-      "vendor": "tencent",
-      "model": "HunyuanImage 3.0 / HunyuanVideo 1.5 / HunyuanOCR 1.5",
-      "source_url": "https://github.com/Tencent-Hunyuan",
-      "status": "archived",
-      "note_en": "Reviewed image/video/OCR branches; original reports already indexed.",
-      "note_cn": "已检查图像、视频与 OCR 分支，对应原始报告已收录。",
-      "report_slugs": [
-        "hunyuan-image-3",
-        "hunyuan-video-1-5",
-        "hunyuan-ocr-1-5"
-      ],
-      "groups": [
-        "vision",
-        "image",
-        "video"
-      ],
-      "latest_categories": []
     },
     {
       "vendor": "bytedance",
@@ -1408,23 +1248,6 @@
       "release_date": "2026-07-08",
       "release_evidence": "【联网复核·官方首发确认】Seed 2026-07-08 官方公告推出 Seedream 5.0 Pro",
       "groups": []
-    },
-    {
-      "vendor": "bytedance",
-      "model": "SeedRealtime / Seed Audio 1.0",
-      "source_url": "https://seed.bytedance.com/en/research",
-      "status": "unconfirmed",
-      "note_en": "Latest official audio and audiovisual model pages reviewed; no original PDF report located.",
-      "note_cn": "已检查最新官方语音与视听模型页；尚未找到原始 PDF 报告。",
-      "report_slugs": [],
-      "groups": [
-        "audio"
-      ],
-      "reading_aliases": [
-        "SeedRealtime",
-        "Seed Audio 1.0"
-      ],
-      "latest_categories": []
     },
     {
       "vendor": "cohere",
@@ -2237,7 +2060,9 @@
       "vendor": "zai",
       "model": "GLM-Image",
       "source_url": "https://github.com/zai-org/GLM-Image",
-      "report_slugs": [],
+      "report_slugs": [
+        "glm-image-model-card"
+      ],
       "status": "unconfirmed",
       "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
       "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
@@ -2251,7 +2076,9 @@
       "vendor": "zai",
       "model": "GLM-ASR-Nano",
       "source_url": "https://github.com/zai-org/GLM-ASR",
-      "report_slugs": [],
+      "report_slugs": [
+        "glm-asr-nano-2512-model-card"
+      ],
       "status": "unconfirmed",
       "note_en": "Official current model entry reviewed on October 3, 2026; no standalone original PDF verified.",
       "note_cn": "2026 年 10 月 3 日核对官方当前模型入口；尚未核实独立原始 PDF。",
@@ -2580,47 +2407,6 @@
     },
     {
       "vendor": "google",
-      "model": "Gemini 3.8 Live / Live Extended Thinking",
-      "source_url": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
-      "report_slugs": [
-        "gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card"
-      ],
-      "status": "family_report",
-      "note_en": "Earlier live-audio release; the newest realtime slot moves to Gemini 4 Audio.",
-      "note_cn": "较早的实时语音模型；实时语音类最新位置由 Gemini 4 Audio 接替。",
-      "latest_categories": [],
-      "groups": []
-    },
-    {
-      "vendor": "google",
-      "model": "Gemini 3.8 Flash TTS / Flash-Lite TTS",
-      "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-      "report_slugs": [
-        "gemini-3-8-audio-live-live-extended-thinking-flash-tts-flash-lite-tts-model-card"
-      ],
-      "status": "family_report",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "speech"
-      ]
-    },
-    {
-      "vendor": "google",
-      "model": "Gemini 3.5 Transcribe / Transcribe Live",
-      "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
-      "report_slugs": [
-        "gemini-3-5-audio-live-translate-transcribe-transcribe-live-model-card"
-      ],
-      "status": "family_report",
-      "note_en": "Original report verified and archived.",
-      "note_cn": "已核实并收录原始报告。",
-      "latest_categories": [
-        "transcription"
-      ]
-    },
-    {
-      "vendor": "google",
       "model": "Gemini Embedding 2",
       "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
       "report_slugs": [
@@ -2876,12 +2662,17 @@
       "report_slugs": [
         "pi-0-7"
       ],
-      "note_en": "Earlier release; the newest robotics slot moves to the 2026-11-04 reinforcement learning scaling report line.",
-      "note_cn": "较早的发布；机器人类最新位置由 2026-11-04 的强化学习扩展报告接替。",
+      "note_en": "Archived π0.7 technical report; holds the Physical Intelligence robotics latest and frontier slots.",
+      "note_cn": "已收录 π0.7 技术报告；保持 Physical Intelligence 机器人类最新与前沿代表位置。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [],
+      "latest_categories": [
+        "robotics"
+      ],
       "release_date": "2026-04-16",
       "groups": [
+        "robotics"
+      ],
+      "frontier_categories": [
         "robotics"
       ]
     },
@@ -2905,10 +2696,12 @@
       "source_url": "https://skild.ai/blogs/s1",
       "status": "web_only",
       "report_slugs": [],
-      "note_en": "Earlier release; the newest robotics slot moves to the 2026-12-09 self-improvement article line.",
-      "note_cn": "较早的发布；机器人类最新位置由 2026-12-09 的自我改进文章接替。",
+      "note_en": "Skild S1 web source; holds the Skild robotics latest slot.",
+      "note_cn": "Skild S1 官方网页来源；保持 Skild 机器人类最新位置。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [],
+      "latest_categories": [
+        "robotics"
+      ],
       "release_date": "2026-08-18",
       "groups": []
     },
@@ -2935,10 +2728,12 @@
       "report_slugs": [
         "ge-sim-2-0"
       ],
-      "note_en": "Earlier simulation report; the newest world-model slot moves to Genie Sim 3.0.",
-      "note_cn": "较早的仿真报告；世界模型类最新位置由 Genie Sim 3.0 接替。",
+      "note_en": "Archived GE-Sim 2.0 simulation report; holds the AgiBot world-model latest slot.",
+      "note_cn": "已收录 GE-Sim 2.0 仿真报告；保持 AgiBot 世界模型类最新位置。",
       "reviewed_at": "2026-10-13",
-      "latest_categories": [],
+      "latest_categories": [
+        "world"
+      ],
       "release_date": "2026-05-28",
       "groups": []
     },
@@ -3087,24 +2882,6 @@
       "note_en": "Official Seed Robotics model and model-specific report verified; model announcement 2025-07-22 differs from paper first submission 2025-07-21. ByteMini is the hardware, not the model. Public weights not verified in the scoped official sources.",
       "note_cn": "已核实 Seed Robotics 模型和专属报告；模型公告 2025-07-22 与论文首次提交 2025-07-21 区分。ByteMini 是硬件，不视为模型；本轮官方来源未核实公共权重。",
       "reviewed_at": "2026-10-13"
-    },
-    {
-      "vendor": "bytedance",
-      "model": "GR-RL (specialized policy)",
-      "source_url": "https://seed.bytedance.com/en/gr_rl",
-      "status": "archived",
-      "report_slugs": [
-        "gr-rl-technical-report"
-      ],
-      "frontier_categories": [
-        "manipulation"
-      ],
-      "note_en": "Official framework and resulting learned specialist policy for dexterous manipulation; retain original report, without claiming a separately released generic foundation checkpoint or a general GR-3 successor. Paper revision is not a model release.",
-      "note_cn": "官方灵巧操作训练框架及其学习式专用策略；保留原始报告，不宣称另有发布的通用基础权重或已成为 GR-3 通用后继。论文修订不视为模型发布。",
-      "reviewed_at": "2026-10-13",
-      "release_date": "2025-12-02",
-      "release_evidence": "【第四轮联网复核·官方研究发布日】ByteDance Seed于2025-12-02发表官方GR-RL研究公告，文中明确称已发布GR-RL最新研究成果及针对机器人精细操控的策略模型；未承诺同日开源权重。",
-      "latest_categories": []
     },
     {
       "vendor": "microsoft",
@@ -3903,22 +3680,6 @@
     },
     {
       "vendor": "qwen",
-      "model": "Qwen3.8-Next",
-      "source_url": "https://arxiv.org/abs/2608.30320",
-      "status": "archived",
-      "note_en": "Architecture design report archived (catalogued as qwen3-8-flash-next).",
-      "note_cn": "已收录架构设计报告（目录中记为 qwen3-8-flash-next）。",
-      "report_slugs": [
-        "qwen3-8-flash-next"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-08-26",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "qwen",
       "model": "Qwen4-35B-A3B",
       "source_url": "https://github.com/QwenLM/qwen4",
       "status": "web_only",
@@ -4189,38 +3950,6 @@
     },
     {
       "vendor": "stepfun",
-      "model": "Sleep-Time Training",
-      "source_url": "https://arxiv.org/abs/2611.39784",
-      "status": "archived",
-      "note_en": "Original technical report archived.",
-      "note_cn": "已收录原始技术报告。",
-      "report_slugs": [
-        "sleep-time-training"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-11-29",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "stepfun",
-      "model": "Open-Reasoner-Zero",
-      "source_url": "https://arxiv.org/abs/2503.24290",
-      "status": "archived",
-      "note_en": "Earlier technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
-      "report_slugs": [
-        "open-reasoner-zero"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2025-03-31",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "stepfun",
       "model": "StepFun-Formalizer",
       "source_url": "https://github.com/stepfun-ai/StepFun-Formalizer",
       "status": "archived",
@@ -4252,122 +3981,6 @@
       "groups": [
         "robotics"
       ]
-    },
-    {
-      "vendor": "agibot",
-      "model": "Genie Sim 3.0",
-      "source_url": "https://arxiv.org/abs/2601.02078",
-      "status": "archived",
-      "note_en": "Simulation platform technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的仿真平台技术报告。",
-      "report_slugs": [
-        "genie-sim-3-0"
-      ],
-      "latest_categories": [
-        "world"
-      ],
-      "frontier_categories": [],
-      "release_date": "2026-01-05",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": [
-        "world"
-      ]
-    },
-    {
-      "vendor": "agibot",
-      "model": "Rollback",
-      "source_url": "https://arxiv.org/abs/2610.36068",
-      "status": "archived",
-      "note_en": "Original technical report archived.",
-      "note_cn": "已收录原始技术报告。",
-      "report_slugs": [
-        "rollback"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-10-26",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "agibot",
-      "model": "Learning from Fleet Experience",
-      "source_url": "https://arxiv.org/abs/2610.25736",
-      "status": "archived",
-      "note_en": "Original technical report archived.",
-      "note_cn": "已收录原始技术报告。",
-      "report_slugs": [
-        "learning-from-fleet-experience"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-10-19",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "agibot",
-      "model": "Genie Sim Benchmark",
-      "source_url": "https://arxiv.org/abs/2611.15020",
-      "status": "archived",
-      "note_en": "Original technical report archived.",
-      "note_cn": "已收录原始技术报告。",
-      "report_slugs": [
-        "genie-sim-benchmark"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-11-11",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "agibot",
-      "model": "Act2Goal",
-      "source_url": "https://arxiv.org/abs/2512.23541",
-      "status": "archived",
-      "note_en": "Earlier technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
-      "report_slugs": [
-        "act2goal"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2025-12-29",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "agibot",
-      "model": "Learning While Deploying",
-      "source_url": "https://arxiv.org/abs/2605.00416",
-      "status": "archived",
-      "note_en": "Earlier technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
-      "report_slugs": [
-        "learning-while-deploying"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-05-01",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "agibot",
-      "model": "WholeBodyVLA",
-      "source_url": "https://arxiv.org/abs/2512.11047",
-      "status": "archived",
-      "note_en": "Earlier technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的早期技术报告。",
-      "report_slugs": [
-        "wholebodyvla"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2025-12-11",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
     },
     {
       "vendor": "tencent",
@@ -4626,38 +4239,6 @@
       "groups": [
         "audio"
       ]
-    },
-    {
-      "vendor": "bytedance",
-      "model": "Recycler",
-      "source_url": "https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling",
-      "status": "archived",
-      "note_en": "Original technical report archived.",
-      "note_cn": "已收录原始技术报告。",
-      "report_slugs": [
-        "recycler"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-10-25",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "bytedance",
-      "model": "WMPO",
-      "source_url": "https://arxiv.org/abs/2511.09515",
-      "status": "archived",
-      "note_en": "Original technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的原始技术报告。",
-      "report_slugs": [
-        "wmpo"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2025-11-12",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
     },
     {
       "vendor": "deepseek",
@@ -4920,20 +4501,6 @@
       "groups": []
     },
     {
-      "vendor": "microsoft",
-      "model": "Phi 4 family",
-      "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/models",
-      "status": "archived",
-      "note_en": "Phi-4, Phi-4-mini-instruct, Phi-4-mini-reasoning, Phi-4-multimodal-instruct and Phi-4-reasoning are deprecated on Azure AI Foundry; the reports stay archived.",
-      "note_cn": "Phi-4、Phi-4-mini-instruct、Phi-4-mini-reasoning、Phi-4-multimodal-instruct 与 Phi-4-reasoning 已在 Azure AI Foundry 弃用；报告继续保留。",
-      "report_slugs": [],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "lifecycle": "deprecated",
-      "lifecycle_source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/models",
-      "groups": []
-    },
-    {
       "vendor": "nvidia",
       "model": "Nemotron 3.5 Super / Super VL",
       "source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super/",
@@ -5075,42 +4642,6 @@
       ]
     },
     {
-      "vendor": "physical_intelligence",
-      "model": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
-      "source_url": "https://arxiv.org/abs/2611.06905",
-      "status": "archived",
-      "note_en": "Physical Intelligence technical report on scaling generalist policy improvement with reinforcement learning; original report archived.",
-      "note_cn": "Physical Intelligence 关于以强化学习扩展通用策略改进的技术报告；已收录原始报告。",
-      "report_slugs": [
-        "rl-scaling-generalist-robot-policy-improvement"
-      ],
-      "latest_categories": [
-        "robotics"
-      ],
-      "frontier_categories": [
-        "robotics"
-      ],
-      "release_date": "2026-11-04",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": [
-        "robotics"
-      ]
-    },
-    {
-      "vendor": "physical_intelligence",
-      "model": "Pi API (beta)",
-      "source_url": "https://www.pi.website/blog/api-beta",
-      "status": "web_only",
-      "note_en": "API beta opened 2026-10-13 for the latest π models; the publisher does not disclose the model version.",
-      "note_cn": "2026-10-13 开放最新 π 模型的 API 测试版；厂商未公开模型版本。",
-      "report_slugs": [],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-10-13",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
       "vendor": "galaxea",
       "model": "G0.7",
       "source_url": "https://www.galaxea-ai.com/en/model-g07.html",
@@ -5133,58 +4664,6 @@
       "groups": [
         "robotics"
       ]
-    },
-    {
-      "vendor": "skild",
-      "model": "Self-Improvement in the Physical World",
-      "source_url": "https://skild.ai/blogs/self-improvement-physical-world",
-      "status": "web_only",
-      "note_en": "Technical article published 2026-12-09; archived as a web source.",
-      "note_cn": "2026-12-09 发布的技术文章；已收录网页来源。",
-      "report_slugs": [
-        "self-improvement-in-the-physical-world"
-      ],
-      "latest_categories": [
-        "robotics"
-      ],
-      "frontier_categories": [],
-      "release_date": "2026-12-09",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": [
-        "robotics"
-      ]
-    },
-    {
-      "vendor": "skild",
-      "model": "FlowDPG",
-      "source_url": "https://arxiv.org/abs/2606.22303",
-      "status": "archived",
-      "note_en": "Technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的技术报告。",
-      "report_slugs": [
-        "flowdpg"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-06-21",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "skild",
-      "model": "LocoFormer",
-      "source_url": "https://arxiv.org/abs/2509.23745",
-      "status": "archived",
-      "note_en": "Technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的技术报告。",
-      "report_slugs": [
-        "locoformer"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2025-09-28",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
     },
     {
       "vendor": "generalist",
@@ -5340,70 +4819,6 @@
     },
     {
       "vendor": "openai",
-      "model": "Dots (ChatGPT Plus)",
-      "source_url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
-      "status": "archived",
-      "note_en": "Dots expanded to ChatGPT Plus on 2026-12-01 with a system card.",
-      "note_cn": "Dots 于 2026-12-01 扩展到 ChatGPT Plus，并发布系统卡。",
-      "report_slugs": [
-        "expanding-dots-to-chatgpt-plus-system-card"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-12-01",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "openai",
-      "model": "LifeVal",
-      "source_url": "https://openai.com/index/lifeval/",
-      "status": "archived",
-      "note_en": "Benchmark report released 2026-11-03; original PDF archived.",
-      "note_cn": "基准报告，2026-11-03 发布；已收录原始 PDF。",
-      "report_slugs": [
-        "lifeval-technical-report"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-11-03",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "openai",
-      "model": "GPT-6 protein design",
-      "source_url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
-      "status": "archived",
-      "note_en": "Report on intrinsic protein-design capabilities of GPT-6 models, released 2026-11-24; companion PDF archived.",
-      "note_cn": "关于 GPT-6 模型蛋白质设计能力的报告，2026-11-24 发布；已收录配套 PDF。",
-      "report_slugs": [
-        "gpt-6-protein-design-technical-report"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-11-24",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "openai",
-      "model": "textGrain",
-      "source_url": "https://openai.com/index/eu-text-provenance/",
-      "status": "archived",
-      "note_en": "Watermarking report with the EU text provenance approach, released 2026-12-08; original PDF archived.",
-      "note_cn": "水印与欧盟文本来源规则报告，2026-12-08 发布；已收录原始 PDF。",
-      "report_slugs": [
-        "textgrain-technical-report"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-12-08",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
-    },
-    {
-      "vendor": "openai",
       "model": "GPT-5.6 Sol / Terra",
       "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
       "status": "archived",
@@ -5482,22 +4897,6 @@
         "robotics",
         "world"
       ]
-    },
-    {
-      "vendor": "1x",
-      "model": "Reusing Locomotion Training Recipes Across Humanoids",
-      "source_url": "https://arxiv.org/abs/2611.18003",
-      "status": "archived",
-      "note_en": "Technical report added in the 2026-12-10 review.",
-      "note_cn": "2026-12-10 复核时补充的技术报告。",
-      "report_slugs": [
-        "reusing-locomotion-training-recipes"
-      ],
-      "latest_categories": [],
-      "frontier_categories": [],
-      "release_date": "2026-11-13",
-      "release_evidence": "Scoped review 2026-12-10.",
-      "groups": []
     },
     {
       "vendor": "google",

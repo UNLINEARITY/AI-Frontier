@@ -80,6 +80,27 @@ def validate(root, site=None, local_pdfs=False):
             slot = (model['vendor'], category)
             require(slot not in latest, f'Duplicate active latest slot: {slot}')
             latest[slot] = name
+    rr_path = root / 'related-research.json'
+    if rr_path.exists():
+        rr = load('related-research.json')
+        rr_entries = rr.get('entries')
+        require(isinstance(rr_entries, list), 'related-research.json entries must be a list')
+        history = load('model-history.json') if (root / 'model-history.json').exists() else {}
+        model_ids = {(m['vendor'], m['model'].casefold()) for m in coverage['models'] + history.get('models', [])}
+        seen_rr = set()
+        valid_kinds = {'method', 'benchmark', 'platform', 'product', 'research', 'foundational'}
+        for entry in (rr_entries or []):
+            vendor, title = entry.get('vendor'), str(entry.get('title') or '').strip()
+            require(vendor in vendors, f'Unknown related-research publisher: {vendor}')
+            require(entry.get('kind') in valid_kinds, f'Unknown related-research kind: {title}: {entry.get("kind")}')
+            require(bool(title), 'Empty related-research title')
+            require(urlsplit(entry.get('source_url', '')).scheme == 'https', f'Unsafe related-research source: {title}')
+            for slug in entry.get('report_slugs', []):
+                require((vendor, slug) in source_ids, f'Unregistered related-research report: {title}: {slug}')
+            rkey = (vendor, title.casefold())
+            require(rkey not in seen_rr, f'Duplicate related-research entry: {rkey}')
+            require(rkey not in model_ids, f'Related-research overlaps model list: {rkey}')
+            seen_rr.add(rkey)
     with local('catalog.csv').open(newline='') as stream:
         rows = list(csv.DictReader(stream))
     catalog = {}

@@ -64,9 +64,10 @@ $endif$$body$
 """
 
 SECTION_LEVELS = {'part': 1, 'chapter': 2, 'section': 3, 'subsection': 4, 'subsubsection': 5, 'paragraph': 6, 'subparagraph': 7}
-FLOAT_KIND = {'figure': 'figure', 'figure*': 'figure', 'table': 'table', 'table*': 'table', 'wrapfigure': 'figure',
-              'wraptable': 'table', 'algorithm': 'algorithm', 'algorithm*': 'algorithm', 'listing': 'listing',
-              'lstlisting': 'listing', 'scheme': 'scheme', 'subtable': 'table'}
+FLOAT_KIND = {'figure': 'figure', 'figure*': 'figure', 'table': 'table', 'table*': 'table', 'longtable': 'table',
+              'longtable*': 'table', 'wrapfigure': 'figure', 'wraptable': 'table', 'algorithm': 'algorithm',
+              'algorithm*': 'algorithm', 'listing': 'listing', 'lstlisting': 'listing', 'scheme': 'scheme',
+              'subtable': 'table'}
 FLOAT_COUNTER = {'figure': 'figure', 'table': 'table', 'algorithm': 'algorithm', 'listing': 'listing', 'scheme': 'scheme'}
 CAPTION_PREFIX = {'figure': 'Figure', 'table': 'Table', 'algorithm': 'Algorithm', 'listing': 'Listing', 'scheme': 'Scheme'}
 REF_PREFIX = {'figure': 'Fig.', 'table': 'Table', 'algorithm': 'Algorithm', 'listing': 'Listing', 'scheme': 'Scheme',
@@ -181,6 +182,53 @@ def strip_wrappers(text):
         text = re.sub(r'\\begin\s*\{' + re.escape(env) + r'\}(?:\{[^{}]*\}){0,3}', '', text)
         text = re.sub(r'\\end\s*\{' + re.escape(env) + r'\}', '', text)
     return text
+
+
+def strip_false_conditionals(text):
+    """Drop \\if0...\\fi and \\iffalse...\\fi disabled blocks in the document body, keeping any matching \\else arm."""
+    begin = text.find('\\begin{document}')
+    head, body = (text[:begin], text[begin:]) if begin >= 0 else ('', text)
+    tok_rx = re.compile(r'\\(if(?:0(?![0-9A-Za-z])|[A-Za-z@]+)|else(?![A-Za-z@])|fi(?![A-Za-z@]))')
+    out = []
+    pos = 0
+    depth = 0
+    keep_else = False
+    for m in tok_rx.finditer(body):
+        cmd = m.group(1)
+        if depth == 0:
+            if cmd == 'if0' or cmd == 'iffalse':
+                out.append(body[pos:m.start()])
+                depth = 1
+                keep_else = False
+                pos = m.end()
+        else:
+            if cmd.startswith('if'):
+                if keep_else and depth == 1:
+                    out.append(body[pos:m.end()])
+                depth += 1
+                pos = m.end()
+            elif cmd == 'else':
+                if depth == 1:
+                    if keep_else:
+                        out.append(body[pos:m.start()])
+                    keep_else = True
+                elif keep_else:
+                    out.append(body[pos:m.end()])
+                pos = m.end()
+            elif cmd == 'fi':
+                if depth == 1:
+                    if keep_else:
+                        out.append(body[pos:m.start()])
+                    depth = 0
+                    keep_else = False
+                else:
+                    if keep_else:
+                        out.append(body[pos:m.end()])
+                    depth -= 1
+                pos = m.end()
+    if depth == 0 or keep_else:
+        out.append(body[pos:])
+    return head + ''.join(out)
 
 
 def expand_inputs(text, base, depth=0):
@@ -1509,6 +1557,7 @@ def convert_one(record, source, args, report):
     try:
         text = strip_comments(read(source_dir / main))
         text = expand_inputs(text, source_dir)
+        text = strip_false_conditionals(text)
         text = strip_wrappers(text)
         text = unwrap_optional(text)
         text = remove_definitions(text)
