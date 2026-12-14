@@ -8,6 +8,8 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 **548 份报告 · 27 家厂商 · 2022 年起**
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-cn-dark.png"><img src="assets/screenshots/home-cn-light.png" width="100%" alt="AI Frontier 首页搜索与模型发布时间线"></picture>
+
 ## 如何使用资料库
 
 ### 模型时间线
@@ -18,7 +20,7 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 ### 技术探索
 
-点选词云中的术语，实线显示各时期提到该词的文档占比。虚线默认只统计有全文的文档，也可以换成另一个术语进行对比。术语释义默认显示，展开图表下方的「相关报告」即可查看原文。
+拖动词云，点选术语即可高亮相关技术。点击详情标题，可将选中的词移回中央。实线表示提到该术语的文档占比，虚线默认只统计全文，也可以选择另一术语作对比。展开「相关报告」可阅读原文。词云下方的柱状图展示每季度发布的模型数量。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/explore-cn-dark.png"><img src="assets/screenshots/explore-cn-light.png" width="100%" alt="技术探索"></picture>
 

@@ -8,6 +8,8 @@ AI Frontier brings together official technical reports, model cards, and system 
 
 **548 reports · 27 publishers · Since 2022**
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-en-dark.png"><img src="assets/screenshots/home-en-light.png" width="100%" alt="AI Frontier homepage with search and the model release timeline"></picture>
+
 ## Using the archive
 
 ### Model timeline
@@ -18,7 +20,7 @@ Search for a model, publisher, or report title. To follow a model family, select
 
 ### Explore techniques
 
-Select a term in the word cloud to see how often it appears across reports. The solid line shows the share of documents that mention it. The dashed line shows the same measure for full texts, or you can choose a second term. The definition appears above the chart. Expand Reports below it to read the source material.
+Drag the word cloud and select a term to highlight related techniques. Click the term’s title to center it again. The solid line shows the share of documents that mention the term. The dashed line compares full texts or another term. Expand Reports to read the sources. Below the cloud, the bars show model releases by quarter.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/explore-en-dark.png"><img src="assets/screenshots/explore-en-light.png" width="100%" alt="Explore techniques"></picture>
 

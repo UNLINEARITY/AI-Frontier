@@ -191,28 +191,78 @@
     event.preventDefault(); query.focus();
   });
 
-  // The lines follow the pointer at different rates and settle on exit.
-  const wave = document.querySelector('.hero-curves');
-  const strands = [...wave.children];
-  strands.forEach((path, i) => path.style.setProperty('--weight', Math.sin(Math.PI * i / (strands.length - 1))));
-  let frame = 0;
-  function settle() {
-    cancelAnimationFrame(frame);
-    wave.style.removeProperty('--bend');
-    wave.style.removeProperty('--tilt');
-  }
-  wave.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' || reducedMotion.matches) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const box = wave.getBoundingClientRect();
-      wave.style.setProperty('--bend', ((event.clientY - box.top) / box.height - .5) * 64 + 'px');
-      wave.style.setProperty('--tilt', ((event.clientX - box.left) / box.width - .5) * 10 + 'deg');
+  function mountWave() {
+    // Keep the original cubic paths as the resting shape and reduced-motion fallback.
+    const wave = document.querySelector('.hero-curves');
+    const strands = [...wave.children].map(path => {
+      const original = path.getAttribute('d');
+      return {path, original, points: original.match(/-?[\d.]+/g).map(Number)};
     });
-  });
-  wave.addEventListener('pointerleave', settle);
-  wave.addEventListener('pointercancel', settle);
-  reducedMotion.addEventListener('change', settle);
+    const cursor = {x: .5, y: .5, active: false};
+    let frame = 0, last = 0, phase = 0, visible = false;
+    let x = .5, y = .5, influence = 0, scroll = 0;
+    const precise = value => value.toFixed(2);
+    function animate(now) {
+      frame = 0;
+      const dt = Math.min(50, now - last);
+      const goal = Math.min(1, scrollY / (innerHeight * .72));
+      // Use a quieter frame rate at rest, full refresh during interaction.
+      if (dt >= 32 || cursor.active || influence > .01 || Math.abs(goal - scroll) > .001) {
+        last = now;
+        phase += dt * .00076;
+        const follow = 1 - Math.exp(-dt / 105);
+        x += (cursor.x - x) * follow;
+        y += (cursor.y - y) * follow;
+        scroll += (goal - scroll) * follow;
+        influence += (Number(cursor.active) - influence) * (1 - Math.exp(-dt / (cursor.active ? 130 : 290)));
+        const drift = phase + scroll * 3.2;
+        const shift = 13 * Math.sin(drift - .7) + 65 * scroll + 38 * (x - .5) * influence;
+        const crest = 24 * Math.sin(drift) + 72 * scroll;
+        const trough = 20 * Math.sin(drift - 1.8) - 60 * scroll;
+        const pull = (u, v) => influence * Math.exp(-8 * (u - x) ** 2) * 78 * Math.tanh((y - v) * 3);
+        for (const {path, points} of strands) {
+          const [ax, ay, bx, by, cx, cy, dx, dy, ex, ey, fx, fy] = points;
+          const level = (dy - 100) / 600;
+          const sway = 14 * Math.sin(drift - level * 2);
+          const left = trough + pull(.18, level + .28);
+          const middle = crest + sway + pull(.52, level);
+          const right = trough + pull(.85, level + .04);
+          // Moving both handles with the join preserves the smooth tangent of S.
+          path.setAttribute('d', `M${ax} ${ay} C${bx} ${precise(by + left)} ${precise(cx + shift)} ${precise(cy + middle + sway)} ${precise(dx + shift)} ${precise(dy + middle)} S${ex} ${precise(ey + right)} ${fx} ${fy}`);
+        }
+      }
+      frame = requestAnimationFrame(animate);
+    }
+    function syncWave() {
+      cancelAnimationFrame(frame);
+      if (visible && !document.hidden && !reducedMotion.matches) {
+        last = performance.now();
+        frame = requestAnimationFrame(animate);
+      } else {
+        cursor.active = false;
+        influence = 0;
+        if (reducedMotion.matches) for (const {path, original} of strands) path.setAttribute('d', original);
+      }
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncWave();
+    }).observe(wave);
+    wave.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
+      const box = wave.getBoundingClientRect();
+      cursor.x = (event.clientX - box.left) / box.width;
+      cursor.y = (event.clientY - box.top) / box.height;
+      cursor.active = true;
+    });
+    const release = () => {cursor.active = false;};
+    wave.addEventListener('pointerleave', release);
+    wave.addEventListener('pointercancel', release);
+    window.addEventListener('blur', release);
+    document.addEventListener('visibilitychange', syncWave);
+    reducedMotion.addEventListener('change', syncWave);
+  }
+  mountWave();
 
   addEventListener('pageshow', () => {
     for (const tile of tiles) {

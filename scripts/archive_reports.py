@@ -291,6 +291,8 @@ def readme_intro(brand, report_count, publisher_count, chinese):
              "覆盖语言与多模态模型、机器人与 VLA、具身推理和世界模型。"), "",
         text(f"**{report_count} reports · {publisher_count} publishers · Since 2022**",
              f"**{report_count} 份报告 · {publisher_count} 家厂商 · 2022 年起**"), "",
+        picture(f"assets/screenshots/home-{locale}", text("AI Frontier homepage with search and the model release timeline",
+                                                          "AI Frontier 首页搜索与模型发布时间线"), "100%", "png"), "",
     ]
     lines += [text("## Using the archive", "## 如何使用资料库"), ""]
     for key, title, caption in [
@@ -300,11 +302,12 @@ def readme_intro(brand, report_count, publisher_count, chinese):
               "在首页输入模型名、厂商名或报告标题即可搜索。想跟踪一个模型家族，可以先选厂商，再缩小时间范围，"
               "沿时间线拖动查看模型名称和发布日期。")),
         ("explore", text("Explore techniques", "技术探索"),
-         text("Select a term in the word cloud to see how often it appears across reports. The solid line shows the share "
-              "of documents that mention it. The dashed line shows the same measure for full texts, or you can choose a second term. "
-              "The definition appears above the chart. Expand Reports below it to read the source material.",
-              "点选词云中的术语，实线显示各时期提到该词的文档占比。虚线默认只统计有全文的文档，也可以换成另一个术语进行对比。"
-              "术语释义默认显示，展开图表下方的「相关报告」即可查看原文。")),
+         text("Drag the word cloud and select a term to highlight related techniques. Click the term’s title to center it again. "
+              "The solid line shows the share of documents that mention the term. The dashed line compares full texts or another term. "
+              "Expand Reports to read the sources. Below the cloud, the bars show model releases by quarter.",
+              "拖动词云，点选术语即可高亮相关技术。点击详情标题，可将选中的词移回中央。"
+              "实线表示提到该术语的文档占比，虚线默认只统计全文，也可以选择另一术语作对比。"
+              "展开「相关报告」可阅读原文。词云下方的柱状图展示每季度发布的模型数量。")),
     ]:
         preview = picture(f"assets/screenshots/{key}-{locale}", title, "100%", "png")
         lines += [f"### {title}", "", caption, "", preview, ""]
