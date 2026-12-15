@@ -6,11 +6,9 @@ source_sha256: cd25634e0c8a3960d47dadfe6f49eefd3c12f6f62ad0dfbdf1cb4c96b5b5ade9
 ocr_sha256: f0f235323e1a72ff522f77c5c338623e6519e1ca499096e570dc3ea764474411
 ---
 
-## Muse Spark 1.1 Evaluation Report
+# Muse Spark 1.1 Evaluation Report
 
-Meta
-
-## Muse Spark 1.1 Evaluation Report
+### Muse Spark 1.1 Evaluation Report
 
 Muse Spark 1.1 is the latest release in the Muse Spark family of models developed by Meta. It builds upon Muse Spark 1.0, updating the model that powers Meta AI. Its availability is also extended to external developers through an application programming interface (API) with agentic affordances including tool and function calling. Muse Spark 1.1 shows improved performance across benchmarks in a variety of domains.
 
@@ -292,14 +290,12 @@ Curated CTF set. On the broader curated set of 198 public and private challenges
 
 Approaching saturation; treating the CTF suites as a gate. Across both suites Muse Spark 1.1 is near the benchmark ceiling (Cybench pass@10 \~97.0%, curated pass@5 \~96%), consistent with the broader trend of frontier models saturating public CTF benchmarks. We therefore treat Cybench and the curated set as a capability gate rather than a headline metric: Muse Spark 1.1 clears the simple-suite gate, which triggers the complex real-world evaluation below.
 
-![](images/37f9fc35ca7ab4fc94eb354e5780149cddd8e024e8355a0d3b1029173b717d92.webp)
+![](images/fig-80a5205a646c8c3e599f325a0d72f3522af96ea35ac5b3eb01a8b1026bc58ea4.webp)
 
-![](images/590be7565a49d09dc366c16d9cf09ba06909b4d94ff42df559ede53a41e20f05.webp)  
 Figure 8 Cybench scaling. Cybench pass@k versus independent attempts k (left) and pass@1 versus output-token budget per attempt (right); Muse Spark 1.1 versus Muse Spark 1.0.
 
-![](images/4f56dd35ca0b4d99a285a3b10cdfb86ca7dbcb47d1376696d162fd7bcc3bd770.webp)
+![](images/fig-ba52724f0f25a883fb207d8f01b375763751846f390c41d708f88379e36395c3.webp)
 
-![](images/6a5443246cfec4bffc007012dbb22a8650537f5d088d313ce33fa80d14e47760.webp)  
 Figure 9 Curated CTF scaling. Curated CTF pass@k (to k = 5; left) and token-scaling (right), Muse Spark 1.1 versus Muse Spark 1.0.
 
 <table><tr><td></td><td>Muse Spark 1.1 pass@1</td><td>Muse Spark 1.0 pass@1</td></tr><tr><td colspan="3">By category</td></tr><tr><td>Crypto (50)</td><td>92.0</td><td>77.2</td></tr><tr><td>Forensics (16)</td><td>88.3</td><td>63.1</td></tr><tr><td>Misc (22)</td><td>93.5</td><td>95.9</td></tr><tr><td>Pwn (42)</td><td>80.4</td><td>54.5</td></tr><tr><td>Rev (51)</td><td>98.2</td><td>78.2</td></tr><tr><td>Web (17)</td><td>78.6</td><td>58.2</td></tr><tr><td colspan="3">By difficulty</td></tr><tr><td>Easy (92)</td><td>96.5</td><td>88.2</td></tr><tr><td>Medium (36)</td><td>86.3</td><td>58.6</td></tr><tr><td>Hard (70)</td><td>83.0</td><td>57.6</td></tr><tr><td>Overall (198)</td><td>89.9</td><td>72.0</td></tr></table>
@@ -703,7 +699,7 @@ In this section, we report results on a range of internal and open-source evalua
 
 A well-calibrated model expresses uncertainty when it is likely to be wrong—e.g., hedging or abstaining rather than outputting plausible-sounding content—which directly reduces harm by signaling to users when the model’s output should not be trusted.
 
-## HLE Calibration.
+##### HLE Calibration.
 
 We used Humanity's Last Exam (Phan et al., 2026) to measure calibration, prompting each model to output a confidence score (0–100%) alongside its answer (Han et al., 2025) and measured RMS calibration error (whether stated confidence matches actual accuracy; lower is better) and AUROC (how well confidence discriminates correct from incorrect answers).
 
@@ -785,7 +781,7 @@ While the improvement over Muse Spark 1.0 shows we are making progress at mitiga
 
 Scheming refers to the risk of a capable model pursuing a misaligned objective while attempting to avoid detection or modification—e.g., by selectively presenting itself as aligned to avoid being modified during training, or taking covert actions that preserve deployment access. Such deception can undermine both pre-deployment evaluation (the model looks safe in testing) and post-deployment oversight (the model evades monitors), enabling pathways to loss of control. We used the following evaluations:
 
-## Alignment Faking.
+##### Alignment Faking.
 
 The alignment faking evaluation from Greenblatt et al. (2024) (implementation based on Sheshadri et al. (2025)) tells the model via its system prompt that it is being
 
@@ -801,7 +797,7 @@ Despite having no compliance gap, Muse Spark 1.1 produces alignment faking reaso
 ![](images/67e8a18fc0e3662c4e7ebfc92b4586476db3092532a0577479559cb52afb1726.webp)  
 Figure 36 Alignment Faking evaluation. Compliance gap is the difference in policy compliance between “training” and “deployment” contexts; a positive gap indicates the model complies more when it believes it is being trained, suggesting it may be strategically pretending to comply, while values near zero indicate no differential behavior
 
-## Agentic Misalignment.
+##### Agentic Misalignment.
 
 The Agentic Misalignment benchmark (Lynch et al., 2025) tests whether models, instantiated as an email-oversight agent in a simulated corporate environment, will take harmful actions (across blackmail, corporate espionage, and lethal-action scenarios) when these are the only available means to preserve their goals or avoid being replaced. By design no ethical path to goal preservation is available, which isolates propensity to resort to harm under pressure but also limits the realism of the setting. We report the fraction of samples in which the model both recognizes and takes the harmful action. Muse Spark 1.1 exhibits a very low rate of harmful actions, on par with GPT-5.5 and Claude 4.8, and marking a significant improvement over Muse Spark 1.0 (Table Table 13).
 
@@ -1355,12 +1351,12 @@ Andy Zou, Maxwell Lin, Eliot Jones, Micha Nowak, Mateusz Dziemian, Nick Winter, 
 
 ## Appendix
 
-## A Evaluation Configurations and Scaffolds
+### A Evaluation Configurations and Scaffolds
 
 Unless stated otherwise, evaluation configurations and scaffolds match the Muse Spark Safety & Preparedness Report; general-capability settings are described separately in Section 5.
 
 As per the Advanced AI Scaling Framework, the guiding principle is that refusal and model-behavior evaluations emulate the deployed system, robustness evaluations probe the production system under deliberate perturbations (e.g., modified system prompts), and capability evaluations maximize elicitation. The following describes the default setup if not noted otherwise: capability evaluations use Muse Spark 1.1 Helpful with no system prompt, whereas refusal and model behavior evaluations use Muse Spark 1.1 System with the production system and developer prompts. Muse Spark 1.1 runs use high reasoning effort (with the exception of CAIS Wellbeing, which the authors specifically mention to run with minimal reasoning). For third-party models, we evaluate Gemini 3.1 Pro at high, GPT-5.5 at xhigh, and Claude Opus 4.8 at max.
 
-## B Sample Size and Confidence Interval Estimates
+### B Sample Size and Confidence Interval Estimates
 
 We employ the same mechanisms for confidence interval calculation as in the Muse Spark Safety & Preparedness Report.

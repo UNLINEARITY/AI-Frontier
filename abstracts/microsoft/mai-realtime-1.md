@@ -1,19 +1,29 @@
 # MAI Realtime 1
 
-[Official source](https://microsoft.ai/models/mai-realtime-1/)
+[Official source](https://microsoft.ai/news/introducing-mai-realtime-1/)
 
-## Listens, understands context and responds with human-like fluency.
+MAI Realtime 1, our first speech-to-speech model, is built for naturally flowing conversations in real-world enterprise applications starting at $0.01 per audio minute.1
 
-A speech-to-speech model that pairs MAI’s audio understanding and natural voice with real-time reasoning, so any team can build steerable, responsive voice agents through one interface.
+Our model outperforms GPT Realtime 2.1 on quality, speed, and price across public benchmarks and Microsoft product evaluations. It sits on the performance-price Pareto frontier for both Big Bench Audio speech reasoning and Tau-Voice agentic task completion benchmarks.2
 
-Big Bench Audio 98.9 % Accuracy on spoken reasoning questions from the Big Bench Audio benchmark.
+Building a voice agent people actually want to talk to takes more than just a good voice. It takes the right mix of conversation, intelligence, and action working simultaneously. MAI Realtime 1 brings that together through the following capabilities:
 
-Low cost $ 0.01 Per minute, with reasoning costs charged separately at $1 / $5 per 1M input / output tokens.
+Natural conversation: MAI Realtime 1 manages interruptions, handles quick acknowledgments, and knows when to wait for someone to finish speaking
 
-Time to first audio 880 ms P50 Latency on Big Bench Audio.
+Adaptive intelligence: A fast, responsive system keeps the conversation flowing in real time. When a task requires deeper thinking, it taps into a more powerful reasoning engine, delivering thoughtful answers without awkward pauses
 
-Our speech-to-speech model is in preview. Tell us what you’re building, and we’ll find the right next step for your team.
+Robust understanding: It recognizes requests even with background noise or other people talking
 
-MAI Labs is a limited preview of new and experimental AI models. AI can make mistakes.
+Real-world action: It takes on complex requests and connects to enterprise systems and tools, so voice agents can do more than simply answer questions
 
-MAI Labs is intended for personal, non-commercial use only. Do not use MAI Labs or generated content for any school or work-related activities.
+Adaptable personas: It adjusts tone, style, and behavior through prompting to suit different customers, domains, and use cases
+
+MAI Realtime 1 is also compatible with the OpenAI Realtime API, making it straightforward for developers to test the model and migrate existing voice applications.
+
+Companies including Agoda and Reservations.ai are already putting MAI Realtime 1 to the test.
+
+We’re also bringing MAI Realtime 1 to Dynamics 365 Contact Center for customer service applications, and to Dragon Copilot, to support AI-simulated patient conversations that help nurses practice clinical interactions.
+
+Try out MAI Realtime 1 in MAI Labs or register for the Microsoft Foundry limited-access preview. Preview customers won’t be billed until public preview begins.
+
+Competitive performance: MAI Realtime 1 was evaluated against GPT Realtime 2.1 using public benchmarks including Big Bench Audio and τ-Voice, alongside Dynamics 365 Contact Center evaluations

@@ -1,63 +1,35 @@
 # North Micro Vision Instruct
 
-[Official source](https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct)
+[Official source](https://huggingface.co/blog/CohereLabs/meet-north-micro-vision-instruct)
 
-North Micro Vision Instruct is a 2.4B-parameter open-weight vision-language model with native-resolution image support, released under the Apache 2.0 license. It is designed as a compact foundation for prototyping, task-specific fine-tuning, and specialized multimodal applications.
+## Meet North Micro Vision: A 2.4B Native-Resolution Vision-Language Model
 
-Technical deep dive: Read the North Micro Vision technical blog post for architecture, training, and evaluation details.
+Today we are releasing North-Micro-Vision-Instruct, a 2.4B-parameter open-weight vision-language model (VLM) with native-resolution image support, under the Apache 2.0 license.
 
-Native-resolution image processing that preserves aspect ratios and fine visual detail.
+North Micro Vision is our smallest VLM to date. It is designed as a compact foundation for specialized multimodal applications, combining broad image-understanding capabilities with native-resolution support. Its 2.4B-parameter scale makes it practical to fine-tune for different visual domains and workflows. With the right inference stack and quantization, models at this scale can also support experimentation beyond server-only deployments, including on laptops and edge or mobile-class hardware.
 
-Broad image-understanding capabilities across VQA, captioning, grounding, OCR, charts, and documents.
+The release reflects Cohere's broader work on sovereign AI by pairing model development with clear licensing, open weights, and transparent evaluation.
 
-Multilingual and multi-image support.
+Capability at a compact scale: North Micro Vision balances broad visual capabilities with a size suited to local, edge-aware, and specialized deployments.
 
-Compact 2.4B-parameter scale suited to customization and deployment experimentation.
+Dense, native-resolution visual inputs: The model preserves the aspect ratio and fine detail of documents, tables, charts, screenshots, and forms instead of first reducing every input to a small square image.
 
-Apache 2.0-licensed model weights.
+Multilingual visual understanding: Training covers multiple languages and visual domains—including documents, charts, and natural images—supporting multilingual evaluation and domain adaptation.
 
-The language backbone supports a 128K-token context window, but the validated operating range for multimodal prompts is up to 8K tokens. Longer multimodal contexts may rely on extrapolation and have not been benchmarked.
+These goals shaped a three-part architecture: a native-resolution vision encoder, a projector, and a compact language model.
 
-Install PyTorch for your platform first. North Micro Vision requires Transformers 5.16.0, together with accelerate for automatic device placement and Pillow for image loading.
+North Micro Vision combines a custom-trained 400M-parameter native-resolution vision encoder with an in-house 2B-parameter language model North Micro LLM. The language model follows our Command A+ architecture [1], interleaving three sliding-window attention layers that use rotary positional embeddings with one global attention layer without positional embeddings [2]. The vision encoder combines 2D RoPE with learned 1D positional embeddings to preserve spatial structure across native-resolution inputs.
 
-The example uses the recommended Transformers sampling settings. For deterministic output, set do_sample=False and omit temperature, top_p, and top_k.
+The projector maps visual features into the language model's embedding space. Following DeepStack [3], patch embeddings from multiple vision-encoder layers are injected into corresponding early LLM layers, giving the language model access to visual representations at different levels of abstraction.
 
-North Micro Vision combines a custom-trained 400M-parameter native-resolution vision encoder with an in-house 2B-parameter language model North Micro LLM. The language model follows our Command A+ architecture, interleaving three sliding-window attention layers that use rotary positional embeddings with one global attention layer without positional embeddings. The vision encoder combines 2D RoPE with learned 1D positional embeddings to preserve spatial structure across native-resolution inputs.
+We trained North Micro Vision in four stages, with Stage 2 split into two resolution phases. Stage 1 adapted the vision encoder and projector; Stages 2.1 and 2.2 increased resolution while jointly training the encoder, projector, and language model; Stage 3 instruction-tuned the full model; and Stage 4 used a simplified variant of Mixed Preference Optimization (MPO) to improve safety, formatting, and response quality.
 
-The projector maps visual features into the language model's embedding space. Following DeepStack, patch embeddings from multiple vision-encoder layers are injected into corresponding early LLM layers, giving the language model access to visual representations at different levels of abstraction.
+Stage 3 (50M examples): The mixture emphasized OCR, charts and tables, visual grounding and counting, and general VQA, while retaining text-only data to help preserve language performance. We jointly trained the vision encoder, projector, and language model using next-token prediction.
 
-Bounding boxes are returned as [x1, y1, x2, y2] on a normalized 0–1000 scale. Map them back to the original image by scaling each axis:
+Longer native-resolution training in Stage 3 improved performance across many evaluated capabilities, with the largest gains in document understanding and visual grounding. Document tasks benefit from preserving small text and layout details, while grounding benefits from retaining precise spatial information.
 
-Public vLLM support is coming soon. Until it is available, use Transformers as shown above. The recommended vLLM settings will be:
+Vision encoder evaluation. To check that our document-heavy training preserved general visual representations, we evaluated the frozen vision encoder on ImageNet-1K [4]. We trained an attentive-pooling classifier over native-resolution final-layer features without resizing images to fixed dimensions. This provides a complementary evaluation on natural images.
 
-North Micro Vision Instruct is intended for research and development use cases such as:
+Model evaluation. We evaluated North Micro Vision across standard vision-language benchmarks covering general VQA, multilingual and multi-image understanding, chart and document understanding, OCR, STEM, grounding and counting, robustness and hallucination, and text capabilities. The suite measures both the tasks most likely to benefit from native-resolution inputs and the broader capabilities expected from a general-purpose VLM.
 
-Prototyping and task-specific fine-tuning.
-
-General visual question answering and image captioning.
-
-Multilingual and multi-image understanding.
-
-Visual grounding and spatial understanding.
-
-OCR, chart and document understanding, and structured information extraction.
-
-The model is intended as a compact foundation for customization rather than a replacement for larger general-purpose chat assistants.
-
-It is not a reasoning model and has limited math and code-generation capabilities.
-
-Tool calling and agentic workflows are not supported.
-
-System prompts are not recommended because the model was not trained with them, although the chat template accepts the system role.
-
-Multimodal training used an 8K-token context; longer contexts have not been validated.
-
-Native-resolution inputs can increase memory use and latency as image dimensions grow.
-
-In partnership with NVIDIA, we're also shipping an AutoModel recipe for North Micro Vision, so developers can fine-tune and deploy it on NVIDIA GPUs right out of the box.
-
-The complete comparison is provided below. We ran vision-language and text-only evaluations with VLMEvalKit, capping generation at 1,024 tokens; see the technical blog post for the full methodology.
-
-![North-Micro-Vision-Instruct-Architecture](../../figures/cohere/north-micro-vision-instruct-model-card/figure-01.png)
-
-High-level North Micro Vision architecture, consisting of a native-resolution vision encoder, a projector, and a language model.
+North Micro Vision combines a compact 2.4B-parameter architecture with native-resolution image processing and a training curriculum focused on documents, charts, OCR, and grounding. Its benchmark profile is strongest on document understanding and visual grounding, while its open weights and Apache 2.0 license provide a practical foundation for further adaptation. Explore the model and weights on Hugging Face.

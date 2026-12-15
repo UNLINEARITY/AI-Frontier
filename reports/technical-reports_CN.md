@@ -2,10 +2,11 @@
 
 [首页](../README_CN.md) · [文档类型](../README_CN.md#按类型找报告) · [英文版](technical-reports.md)
 
-已收录 **395 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **405 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 厂商 | 报告 | 状态 | 官方来源 |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | 已归档 | [来源](https://arxiv.org/abs/2612.18943) |
 | 2026-12-09 | [Meta](../pdfs/meta/README_CN.md) | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | 已归档 | [来源](https://github.com/facebookresearch/universal-brain) |
 | 2026-12-09 | [Skild AI](../pdfs/skild/README_CN.md) | Self-Improvement in the Physical World | 暂无独立 PDF | [来源](https://skild.ai/blogs/self-improvement-physical-world) |
 | 2026-12-08 | [OpenAI](../pdfs/openai/README_CN.md) | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | 已归档 | [来源](https://openai.com/index/eu-text-provenance/) |
@@ -19,6 +20,8 @@
 | 2026-12-03 | [Toyota Research Institute](../pdfs/toyota_research_institute/README_CN.md) | [UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning](https://arxiv.org/abs/2612.05265) | 已归档 | [来源](https://arxiv.org/abs/2612.05265) |
 | 2026-12-02 | [Mistral AI](../pdfs/mistral/README_CN.md) | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | 已归档 | [来源](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | [Mistral AI](../pdfs/mistral/README_CN.md) | Voxtral Transcribe 3: Under the hood. | 暂无独立 PDF | [来源](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
+| 2026-12-01 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850) | 已归档 | [来源](https://arxiv.org/abs/2612.02850) |
+| 2026-11-30 | [Mistral AI](../pdfs/mistral/README_CN.md) | [Clipstral: Image, Video, and Multilingual Text Embedder](https://arxiv.org/abs/2611.40240) | 已归档 | [来源](https://arxiv.org/abs/2611.40240) |
 | 2026-11-29 | [StepFun](../pdfs/stepfun/README_CN.md) | [Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement](https://arxiv.org/abs/2611.39784) | 已归档 | [来源](https://arxiv.org/abs/2611.39784) |
 | 2026-11-29 | [Meta](../pdfs/meta/README_CN.md) | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](https://arxiv.org/abs/2611.39870) | 已归档 | [来源](https://arxiv.org/abs/2611.39870) |
 | 2026-11-27 | [Toyota Research Institute](../pdfs/toyota_research_institute/README_CN.md) | [FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch](https://arxiv.org/abs/2611.37297) | 已归档 | [来源](https://arxiv.org/abs/2611.37297) |
@@ -47,8 +50,10 @@
 | 2026-11 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](https://research.nvidia.com/labs/gear/gr00t-2/) | 已归档 | [来源](https://research.nvidia.com/labs/gear/gr00t-2/) |
 | 2026-11 | [Anthropic](../pdfs/anthropic/README_CN.md) | [FlashProve: an open-source library for provable inference](https://www.anthropic.com/research/provable-inference) | 已归档 | [来源](https://www.anthropic.com/research/provable-inference) |
 | 2026-10-31 | [Meta](../pdfs/meta/README_CN.md) | [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](https://arxiv.org/abs/2611.01143) | 已归档 | [来源](https://arxiv.org/abs/2611.01143) |
+| 2026-10-28 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [Nemotron 3.5 Transcribe Technical Report](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) | 已归档 | [来源](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | 2026-10-28 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI](https://arxiv.org/abs/2610.38095) | 已归档 | [来源](https://arxiv.org/abs/2610.38095) |
 | 2026-10-27 | [Mistral AI](../pdfs/mistral/README_CN.md) | [Timestral](https://arxiv.org/abs/2610.37585) | 已归档 | [来源](https://arxiv.org/abs/2610.37585) |
+| 2026-10-27 | [Google / DeepMind](../pdfs/google/README_CN.md) | [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](https://arxiv.org/abs/2610.37364) | 已归档 | [来源](https://arxiv.org/abs/2610.37364) |
 | 2026-10-26 | [AgiBot](../pdfs/agibot/README_CN.md) | [Rollback: Experience Backtracking in World Models for Policy Improvement](https://arxiv.org/abs/2610.36068) | 已归档 | [来源](https://arxiv.org/abs/2610.36068) |
 | 2026-10-25 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | [Recycler: Cost-Free Latent Reasoning via Hidden State Recycling](https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling) | 已归档 | [来源](https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling) |
 | 2026-10-20 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | 已归档 | [来源](https://arxiv.org/abs/2610.28711) |
@@ -63,6 +68,7 @@
 | 2026-09-29 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | [Rho: A Foundation for Efficiently Adaptable VLA Models](https://arxiv.org/abs/2609.38164) | 已归档 | [来源](https://arxiv.org/abs/2609.38164) |
 | 2026-09-22 | [Toyota Research Institute](../pdfs/toyota_research_institute/README_CN.md) | [The Gaussian Is Enough: Flow-Matching Priors Do Not Help When Fine-Tuning Large Behavior Models](https://arxiv.org/abs/2609.27070) | 已归档 | [来源](https://arxiv.org/abs/2609.27070) |
 | 2026-09-22 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | 已归档 | [来源](https://arxiv.org/abs/2609.25611) |
+| 2026-09-18 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities](https://arxiv.org/abs/2609.21967) | 已归档 | [来源](https://arxiv.org/abs/2609.21967) |
 | 2026-09-17 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | [WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing](https://huggingface.co/tencent/WeVisDoc-4B) | 已归档 | [来源](https://huggingface.co/tencent/WeVisDoc-4B) |
 | 2026-09-17 | [DeepSeek](../pdfs/deepseek/README_CN.md) | [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression](https://arxiv.org/abs/2609.19969) | 已归档 | [来源](https://arxiv.org/abs/2609.19969) |
 | 2026-09-12 | [StepFun](../pdfs/stepfun/README_CN.md) | [StepAudio 3 Realtime Technical Report](https://arxiv.org/abs/2609.14005) | 已归档 | [来源](https://arxiv.org/abs/2609.14005) |
@@ -82,6 +88,7 @@
 | 2026-08-06 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Wan-Animate-2: Pushing the Application Boundaries of Character Animation](https://arxiv.org/abs/2608.06009) | 已归档 | [来源](https://arxiv.org/abs/2608.06009) |
 | 2026-08-05 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | [WorldClaw: Agentic 3D Open-World Generation at Scale](https://arxiv.org/abs/2608.05248) | 已归档 | [来源](https://arxiv.org/abs/2608.05248) |
 | 2026-08-03 | [Tencent / Hunyuan](../pdfs/tencent/README_CN.md) | [Hunyuan3D-Buffalo 1.0: A Unified Multimodal Model for Scalable 3D Generation, Understanding, and Editing](https://arxiv.org/abs/2608.02711) | 已归档 | [来源](https://arxiv.org/abs/2608.02711) |
+| 2026-07-31 | [Google / DeepMind](../pdfs/google/README_CN.md) | [DiffusionGemma Technical Report](https://arxiv.org/abs/2608.00146) | 已归档 | [来源](https://arxiv.org/abs/2608.00146) |
 | 2026-07-30 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen-UI-Agent Technical Report: Toward Next-Generation Real-World Centric Foundation GUI Agents](https://arxiv.org/abs/2607.28227) | 已归档 | [来源](https://arxiv.org/abs/2607.28227) |
 | 2026-07-29 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Gemini Robotics 2: Safety Evaluations](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) | 已归档 | [来源](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | 2026-07-28 | [Mistral AI](../pdfs/mistral/README_CN.md) | [Shieldstral](https://arxiv.org/abs/2607.25857) | 已归档 | [来源](https://arxiv.org/abs/2607.25857) |
@@ -211,6 +218,7 @@
 | 2025-08-08 | [智谱 / Z.ai](../pdfs/zai/README_CN.md) | [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](https://github.com/zai-org/GLM-4.5) | 已归档 | [来源](https://github.com/zai-org/GLM-4.5) |
 | 2025-08-07 | [AgiBot](../pdfs/agibot/README_CN.md) | [Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation](https://arxiv.org/abs/2508.05635) | 已归档 | [来源](https://arxiv.org/abs/2508.05635) |
 | 2025-08-06 | [StepFun](../pdfs/stepfun/README_CN.md) | [StepFun-Formalizer: Unlocking the Autoformalization Potential of LLMs through Knowledge-Reasoning Fusion](https://arxiv.org/abs/2508.04440) | 已归档 | [来源](https://arxiv.org/abs/2508.04440) |
+| 2025-08-06 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Live Music Models](https://arxiv.org/abs/2508.04651) | 已归档 | [来源](https://arxiv.org/abs/2508.04651) |
 | 2025-08-04 | [ByteDance / Seed](../pdfs/bytedance/README_CN.md) | [Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference](https://seed.bytedance.com/en/seed_model_portfolio) | 已归档 | [来源](https://seed.bytedance.com/en/seed_model_portfolio) |
 | 2025-08-04 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Qwen-Image Technical Report](https://github.com/QwenLM/Qwen-Image) | 已归档 | [来源](https://github.com/QwenLM/Qwen-Image) |
 | 2025-07-31 | [Microsoft / Phi / MAI](../pdfs/microsoft/README_CN.md) | [Phi-Ground Tech Report: Advancing Perception in GUI Grounding](https://arxiv.org/abs/2507.23779) | 已归档 | [来源](https://arxiv.org/abs/2507.23779) |
@@ -260,6 +268,7 @@
 | 2025-04-08 | [Google / DeepMind](../pdfs/google/README_CN.md) | [Encoder-Decoder Gemma: Improving the Quality-Efficiency Trade-Off via Adaptation](https://arxiv.org/abs/2504.06225) | 已归档 | [来源](https://arxiv.org/abs/2504.06225) |
 | 2025-04-08 | [Amazon / Nova](../pdfs/amazon/README_CN.md) | [Amazon Nova Sonic: Technical Report and Model Card](https://www.amazon.science/publications/amazon-nova-sonic-technical-report-and-model-card) | 已归档 | [来源](https://www.amazon.science/publications/amazon-nova-sonic-technical-report-and-model-card) |
 | 2025-04-04 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models](https://arxiv.org/abs/2504.03624) | 已归档 | [来源](https://arxiv.org/abs/2504.03624) |
+| 2025-04-01 | [Google / DeepMind](../pdfs/google/README_CN.md) | [ShieldGemma 2: Robust and Tractable Image Content Moderation](https://arxiv.org/abs/2504.01081) | 已归档 | [来源](https://arxiv.org/abs/2504.01081) |
 | 2025-04-01 | [Cohere](../pdfs/cohere/README_CN.md) | [Command A: An Enterprise-Ready Large Language Model](https://cohere.com/research/papers/command-a-technical-report.pdf) | 已归档 | [来源](https://cohere.com/research/papers/command-a-technical-report.pdf) |
 | 2025-03-31 | [StepFun](../pdfs/stepfun/README_CN.md) | [Open-Reasoner-Zero: An Open Source Approach to Scaling Up Reinforcement Learning on the Base Model](https://arxiv.org/abs/2503.24290) | 已归档 | [来源](https://arxiv.org/abs/2503.24290) |
 | 2025-03-26 | [Alibaba / Qwen / Wan](../pdfs/qwen/README_CN.md) | [Wan: Open and Advanced Large-Scale Video Generative Models](https://arxiv.org/abs/2503.20314) | 已归档 | [来源](https://arxiv.org/abs/2503.20314) |
@@ -402,6 +411,7 @@
 | 未确认 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [NVIDIA Nemotron Nano V2 VL](https://research.nvidia.com/labs/adlr/) | 已归档 | [来源](https://research.nvidia.com/labs/adlr/) |
 | 未确认 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [NVIDIA Nemotron 3 Ultra Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | 已归档 | [来源](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |
 | 未确认 | [NVIDIA](../pdfs/nvidia/README_CN.md) | [NVIDIA Nemotron 3 Super Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | 已归档 | [来源](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |
+| 未确认 | [Meta](../pdfs/meta/README_CN.md) | [Muse Spark 1.2 & Muse Code Evaluation Methodology](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) | 已归档 | [来源](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 | 未确认 | [MiniMax](../pdfs/minimax/README_CN.md) | MiniMax-M2.1 Technical Report | 暂无独立 PDF | [来源](https://github.com/MiniMax-AI/MiniMax-M2.1) |
 | 未确认 | [MiniMax](../pdfs/minimax/README_CN.md) | MiniMax-H3 Technical Report | 暂无独立 PDF | [来源](https://github.com/MiniMax-AI/MiniMax-H3) |
 | 未确认 | [Moonshot AI / Kimi](../pdfs/moonshot/README_CN.md) | [Kimi K3 Technical Report](https://github.com/MoonshotAI/Kimi-K3) | 已归档 | [来源](https://github.com/MoonshotAI/Kimi-K3) |

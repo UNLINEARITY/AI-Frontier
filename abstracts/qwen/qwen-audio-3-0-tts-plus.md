@@ -1,5 +1,11 @@
-# Qwen-Audio-3.0-TTS-Plus
+# Model releases and updates
 
-[Official source](https://help.aliyun.com/zh/model-studio/newly-released-models)
+[Official source](https://www.alibabacloud.com/help/en/model-studio/newly-released-models)
 
-Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。
+Qwen-Audio-3.0-TTS-Plus is a high-performance speech synthesis model, designed for high-quality speech generation scenarios. Compared with the previous version, it supports more low-resource languages and Chinese dialects, significantly improves dialect authenticity, and enhances free-style instruction following and fine-grained tag control for more accurate control over emotion, tone, character, speaking rate, volume, and synthesis style. It is also more robust under noisy and reverberant acoustic conditions, with further improvements in audio quality, clarity, resolution, and overall expressiveness. The Plus version focuses more on synthesis quality and detailed expressiveness, making it suitable for professional scenarios with higher requirements for audio quality, naturalness, and expressiveness, such as content creation, audiobooks, film and video dubbing, brand voice design, and premium speech services.
+
+qwen-audio-3.0-tts-flash is a high-performance speech synthesis model, optimized for real-time interactive scenarios. Compared with the previous version, it supports more low-resource languages and Chinese dialects, improves dialect authenticity, and enhances free-style instruction following and fine-grained tag control for more flexible control over emotion, tone, character, speaking rate, volume, and expressive style. It is also more robust under noisy and reverberant acoustic conditions, with improved audio quality, clarity, and overall expressiveness. The Flash version focuses on real-time synthesis, with first-packet latency controlled within 200 ms, making it suitable for voice assistants, real-time dialogue, intelligent customer service, and other low-latency interactive applications.
+
+Qwen 3.0 Realtime Speech Model Standard Edition - next-generation duplex speech model ranked #1 globally in Artificial Analysis Speech-to-Speech benchmark. Balances model intelligence with duplex dialogue rhythm for natural interaction and enhanced response quality.
+
+Qwen 3.0 Realtime Speech Dialogue Model Flash Edition - a next-generation duplex speech model ranked #1 globally in Artificial Analysis Speech-to-Speech benchmark. Combines high intelligence with optimized duplex rhythm for low-latency (parallel inference, full-streaming optimization) 'fast and smart' dialogue experience focusing on response speed.

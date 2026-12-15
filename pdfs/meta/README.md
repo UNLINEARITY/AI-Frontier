@@ -8,9 +8,9 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 35 |
+| [Technical Report](technical-reports/README.md) | 36 |
 | [Model Card](model-cards/README.md) | 1 |
-| [System Card](system-cards/README.md) | 5 |
+| [System Card](system-cards/README.md) | 6 |
 
 ## All reports
 
@@ -57,6 +57,8 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2022-11-16 | [Galactica: A Large Language Model for Science](https://arxiv.org/abs/2211.09085) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2211.09085) |
 | 2022-07-11 | [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2207.04672) |
 | 2022-05-02 | [OPT: Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2205.01068) |
+| Unknown | [Muse Spark 1.3 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-1-3) | [System Card](../../reports/system-cards.md) | [Source](https://research.meta.ai/blog/introducing-muse-spark-1-3) |
+| Unknown | [Muse Spark 1.2 & Muse Code Evaluation Methodology](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 | Unknown | [Muse Spark 1.1 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) | [System Card](../../reports/system-cards.md) | [Source](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) |
 | Unknown | Muse Glimmer 30B Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
 | Unknown | Llama 4 Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md) |

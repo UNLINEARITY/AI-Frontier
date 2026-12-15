@@ -1,0 +1,11 @@
+# Muse Spark 1.3 Evaluation Report
+
+[Official source](https://research.meta.ai/blog/introducing-muse-spark-1-3)
+
+## 1 Introduction
+
+We present Muse Spark 1.3, a new model in the Muse Spark family. Variants of Muse Spark 1.3 power a variety of deployments, including the Meta API and Muse. This report focuses on Muse Spark 1.3 as deployed through Muse and the Meta API, two particularly affordant and powerful deployments. Muse is designed to help users complete sustained tasks rather than only respond in conversation: it can operate in a virtual-machine-backed environment, maintain persistent memory where enabled, connect to user-authorized accounts, use tools, and take actions on users’ behalf. This deployment setting is a next step toward personal superintelligence, and it changes the evaluation emphasis from model-only behavior to the behavior of an agentic system acting over time. The Meta API complements the Muse deployment by enabling developers to configure scaffolding and choose among a range of reasoning settings.
+
+This report builds upon the Muse Spark Safety & Preparedness Report, using the same high- level structure and referring back to the original report where the threat models, benchmark families, and evaluation methodology have not materially changed. The incremental assessment focuses on Muse Spark 1.3 and the capabilities and risks exposed by its Muse and API deployments. For Muse, we separately evaluate the base model in some cases to measure its underlying capabilities and propensities, and the deployed product to measure what users experience with the agent harness and system-level safeguards. The difference between these results reflects the contribution of model-level and system-level security & safety interventions.
+
+We first present a summary of the system’s risk, safety, and behavioral profile (Section 1.1), including how the assessment relates to the thresholds in the Meta Superintelligence Scaling Framework. We then describe the governance process, the evaluation setup, and our security practices. The remainder of the report details the assessment: Section 2 covers Chemical & Biological, Cybersecurity, and Loss of Control preparedness; Section 3 covers adversarial robustness; and Section 4 covers broader model behavior.

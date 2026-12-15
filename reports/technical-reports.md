@@ -2,10 +2,11 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](technical-reports_CN.md)
 
-**395 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**405 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | archived | [Source](https://arxiv.org/abs/2612.18943) |
 | 2026-12-09 | [Meta](../pdfs/meta/README.md) | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain) | archived | [Source](https://github.com/facebookresearch/universal-brain) |
 | 2026-12-09 | [Skild AI](../pdfs/skild/README.md) | Self-Improvement in the Physical World | missing_pdf | [Source](https://skild.ai/blogs/self-improvement-physical-world) |
 | 2026-12-08 | [OpenAI](../pdfs/openai/README.md) | [textGrain: Entropy-Calibrated Watermarking for Language Model Text (with 'Our approach to EU text provenance rules')](https://openai.com/index/eu-text-provenance/) | archived | [Source](https://openai.com/index/eu-text-provenance/) |
@@ -19,6 +20,8 @@
 | 2026-12-03 | [Toyota Research Institute](../pdfs/toyota_research_institute/README.md) | [UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning](https://arxiv.org/abs/2612.05265) | archived | [Source](https://arxiv.org/abs/2612.05265) |
 | 2026-12-02 | [Mistral AI](../pdfs/mistral/README.md) | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | archived | [Source](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | [Mistral AI](../pdfs/mistral/README.md) | Voxtral Transcribe 3: Under the hood. | missing_pdf | [Source](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
+| 2026-12-01 | [NVIDIA](../pdfs/nvidia/README.md) | [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850) | archived | [Source](https://arxiv.org/abs/2612.02850) |
+| 2026-11-30 | [Mistral AI](../pdfs/mistral/README.md) | [Clipstral: Image, Video, and Multilingual Text Embedder](https://arxiv.org/abs/2611.40240) | archived | [Source](https://arxiv.org/abs/2611.40240) |
 | 2026-11-29 | [StepFun](../pdfs/stepfun/README.md) | [Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement](https://arxiv.org/abs/2611.39784) | archived | [Source](https://arxiv.org/abs/2611.39784) |
 | 2026-11-29 | [Meta](../pdfs/meta/README.md) | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](https://arxiv.org/abs/2611.39870) | archived | [Source](https://arxiv.org/abs/2611.39870) |
 | 2026-11-27 | [Toyota Research Institute](../pdfs/toyota_research_institute/README.md) | [FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch](https://arxiv.org/abs/2611.37297) | archived | [Source](https://arxiv.org/abs/2611.37297) |
@@ -47,8 +50,10 @@
 | 2026-11 | [NVIDIA](../pdfs/nvidia/README.md) | [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](https://research.nvidia.com/labs/gear/gr00t-2/) | archived | [Source](https://research.nvidia.com/labs/gear/gr00t-2/) |
 | 2026-11 | [Anthropic](../pdfs/anthropic/README.md) | [FlashProve: an open-source library for provable inference](https://www.anthropic.com/research/provable-inference) | archived | [Source](https://www.anthropic.com/research/provable-inference) |
 | 2026-10-31 | [Meta](../pdfs/meta/README.md) | [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](https://arxiv.org/abs/2611.01143) | archived | [Source](https://arxiv.org/abs/2611.01143) |
+| 2026-10-28 | [NVIDIA](../pdfs/nvidia/README.md) | [Nemotron 3.5 Transcribe Technical Report](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) | archived | [Source](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | 2026-10-28 | [NVIDIA](../pdfs/nvidia/README.md) | [Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI](https://arxiv.org/abs/2610.38095) | archived | [Source](https://arxiv.org/abs/2610.38095) |
 | 2026-10-27 | [Mistral AI](../pdfs/mistral/README.md) | [Timestral](https://arxiv.org/abs/2610.37585) | archived | [Source](https://arxiv.org/abs/2610.37585) |
+| 2026-10-27 | [Google / DeepMind](../pdfs/google/README.md) | [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](https://arxiv.org/abs/2610.37364) | archived | [Source](https://arxiv.org/abs/2610.37364) |
 | 2026-10-26 | [AgiBot](../pdfs/agibot/README.md) | [Rollback: Experience Backtracking in World Models for Policy Improvement](https://arxiv.org/abs/2610.36068) | archived | [Source](https://arxiv.org/abs/2610.36068) |
 | 2026-10-25 | [ByteDance / Seed](../pdfs/bytedance/README.md) | [Recycler: Cost-Free Latent Reasoning via Hidden State Recycling](https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling) | archived | [Source](https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling) |
 | 2026-10-20 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | archived | [Source](https://arxiv.org/abs/2610.28711) |
@@ -63,6 +68,7 @@
 | 2026-09-29 | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [Rho: A Foundation for Efficiently Adaptable VLA Models](https://arxiv.org/abs/2609.38164) | archived | [Source](https://arxiv.org/abs/2609.38164) |
 | 2026-09-22 | [Toyota Research Institute](../pdfs/toyota_research_institute/README.md) | [The Gaussian Is Enough: Flow-Matching Priors Do Not Help When Fine-Tuning Large Behavior Models](https://arxiv.org/abs/2609.27070) | archived | [Source](https://arxiv.org/abs/2609.27070) |
 | 2026-09-22 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | archived | [Source](https://arxiv.org/abs/2609.25611) |
+| 2026-09-18 | [NVIDIA](../pdfs/nvidia/README.md) | [NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities](https://arxiv.org/abs/2609.21967) | archived | [Source](https://arxiv.org/abs/2609.21967) |
 | 2026-09-17 | [Tencent / Hunyuan](../pdfs/tencent/README.md) | [WeVisDoc: From Coverage to Capability for Robust End-to-End Document Parsing](https://huggingface.co/tencent/WeVisDoc-4B) | archived | [Source](https://huggingface.co/tencent/WeVisDoc-4B) |
 | 2026-09-17 | [DeepSeek](../pdfs/deepseek/README.md) | [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression](https://arxiv.org/abs/2609.19969) | archived | [Source](https://arxiv.org/abs/2609.19969) |
 | 2026-09-12 | [StepFun](../pdfs/stepfun/README.md) | [StepAudio 3 Realtime Technical Report](https://arxiv.org/abs/2609.14005) | archived | [Source](https://arxiv.org/abs/2609.14005) |
@@ -82,6 +88,7 @@
 | 2026-08-06 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Wan-Animate-2: Pushing the Application Boundaries of Character Animation](https://arxiv.org/abs/2608.06009) | archived | [Source](https://arxiv.org/abs/2608.06009) |
 | 2026-08-05 | [Tencent / Hunyuan](../pdfs/tencent/README.md) | [WorldClaw: Agentic 3D Open-World Generation at Scale](https://arxiv.org/abs/2608.05248) | archived | [Source](https://arxiv.org/abs/2608.05248) |
 | 2026-08-03 | [Tencent / Hunyuan](../pdfs/tencent/README.md) | [Hunyuan3D-Buffalo 1.0: A Unified Multimodal Model for Scalable 3D Generation, Understanding, and Editing](https://arxiv.org/abs/2608.02711) | archived | [Source](https://arxiv.org/abs/2608.02711) |
+| 2026-07-31 | [Google / DeepMind](../pdfs/google/README.md) | [DiffusionGemma Technical Report](https://arxiv.org/abs/2608.00146) | archived | [Source](https://arxiv.org/abs/2608.00146) |
 | 2026-07-30 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-UI-Agent Technical Report: Toward Next-Generation Real-World Centric Foundation GUI Agents](https://arxiv.org/abs/2607.28227) | archived | [Source](https://arxiv.org/abs/2607.28227) |
 | 2026-07-29 | [Google / DeepMind](../pdfs/google/README.md) | [Gemini Robotics 2: Safety Evaluations](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) | archived | [Source](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | 2026-07-28 | [Mistral AI](../pdfs/mistral/README.md) | [Shieldstral](https://arxiv.org/abs/2607.25857) | archived | [Source](https://arxiv.org/abs/2607.25857) |
@@ -211,6 +218,7 @@
 | 2025-08-08 | [Z.ai / Zhipu AI](../pdfs/zai/README.md) | [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](https://github.com/zai-org/GLM-4.5) | archived | [Source](https://github.com/zai-org/GLM-4.5) |
 | 2025-08-07 | [AgiBot](../pdfs/agibot/README.md) | [Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation](https://arxiv.org/abs/2508.05635) | archived | [Source](https://arxiv.org/abs/2508.05635) |
 | 2025-08-06 | [StepFun](../pdfs/stepfun/README.md) | [StepFun-Formalizer: Unlocking the Autoformalization Potential of LLMs through Knowledge-Reasoning Fusion](https://arxiv.org/abs/2508.04440) | archived | [Source](https://arxiv.org/abs/2508.04440) |
+| 2025-08-06 | [Google / DeepMind](../pdfs/google/README.md) | [Live Music Models](https://arxiv.org/abs/2508.04651) | archived | [Source](https://arxiv.org/abs/2508.04651) |
 | 2025-08-04 | [ByteDance / Seed](../pdfs/bytedance/README.md) | [Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference](https://seed.bytedance.com/en/seed_model_portfolio) | archived | [Source](https://seed.bytedance.com/en/seed_model_portfolio) |
 | 2025-08-04 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Qwen-Image Technical Report](https://github.com/QwenLM/Qwen-Image) | archived | [Source](https://github.com/QwenLM/Qwen-Image) |
 | 2025-07-31 | [Microsoft / Phi / MAI](../pdfs/microsoft/README.md) | [Phi-Ground Tech Report: Advancing Perception in GUI Grounding](https://arxiv.org/abs/2507.23779) | archived | [Source](https://arxiv.org/abs/2507.23779) |
@@ -260,6 +268,7 @@
 | 2025-04-08 | [Google / DeepMind](../pdfs/google/README.md) | [Encoder-Decoder Gemma: Improving the Quality-Efficiency Trade-Off via Adaptation](https://arxiv.org/abs/2504.06225) | archived | [Source](https://arxiv.org/abs/2504.06225) |
 | 2025-04-08 | [Amazon / Nova](../pdfs/amazon/README.md) | [Amazon Nova Sonic: Technical Report and Model Card](https://www.amazon.science/publications/amazon-nova-sonic-technical-report-and-model-card) | archived | [Source](https://www.amazon.science/publications/amazon-nova-sonic-technical-report-and-model-card) |
 | 2025-04-04 | [NVIDIA](../pdfs/nvidia/README.md) | [Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models](https://arxiv.org/abs/2504.03624) | archived | [Source](https://arxiv.org/abs/2504.03624) |
+| 2025-04-01 | [Google / DeepMind](../pdfs/google/README.md) | [ShieldGemma 2: Robust and Tractable Image Content Moderation](https://arxiv.org/abs/2504.01081) | archived | [Source](https://arxiv.org/abs/2504.01081) |
 | 2025-04-01 | [Cohere](../pdfs/cohere/README.md) | [Command A: An Enterprise-Ready Large Language Model](https://cohere.com/research/papers/command-a-technical-report.pdf) | archived | [Source](https://cohere.com/research/papers/command-a-technical-report.pdf) |
 | 2025-03-31 | [StepFun](../pdfs/stepfun/README.md) | [Open-Reasoner-Zero: An Open Source Approach to Scaling Up Reinforcement Learning on the Base Model](https://arxiv.org/abs/2503.24290) | archived | [Source](https://arxiv.org/abs/2503.24290) |
 | 2025-03-26 | [Alibaba / Qwen / Wan](../pdfs/qwen/README.md) | [Wan: Open and Advanced Large-Scale Video Generative Models](https://arxiv.org/abs/2503.20314) | archived | [Source](https://arxiv.org/abs/2503.20314) |
@@ -402,6 +411,7 @@
 | Unknown | [NVIDIA](../pdfs/nvidia/README.md) | [NVIDIA Nemotron Nano V2 VL](https://research.nvidia.com/labs/adlr/) | archived | [Source](https://research.nvidia.com/labs/adlr/) |
 | Unknown | [NVIDIA](../pdfs/nvidia/README.md) | [NVIDIA Nemotron 3 Ultra Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | archived | [Source](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |
 | Unknown | [NVIDIA](../pdfs/nvidia/README.md) | [NVIDIA Nemotron 3 Super Technical Report](https://research.nvidia.com/labs/nemotron/Nemotron-3/) | archived | [Source](https://research.nvidia.com/labs/nemotron/Nemotron-3/) |
+| Unknown | [Meta](../pdfs/meta/README.md) | [Muse Spark 1.2 & Muse Code Evaluation Methodology](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) | archived | [Source](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-M2.1 Technical Report | missing_pdf | [Source](https://github.com/MiniMax-AI/MiniMax-M2.1) |
 | Unknown | [MiniMax](../pdfs/minimax/README.md) | MiniMax-H3 Technical Report | missing_pdf | [Source](https://github.com/MiniMax-AI/MiniMax-H3) |
 | Unknown | [Moonshot AI / Kimi](../pdfs/moonshot/README.md) | [Kimi K3 Technical Report](https://github.com/MoonshotAI/Kimi-K3) | archived | [Source](https://github.com/MoonshotAI/Kimi-K3) |

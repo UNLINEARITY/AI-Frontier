@@ -2,7 +2,7 @@
 
 [首页](../../../README_CN.md) · [厂商目录](../README_CN.md) · [英文版](README.md)
 
-已收录 **35 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **36 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
@@ -41,5 +41,6 @@
 | 2022-11-16 | [Galactica: A Large Language Model for Science](https://arxiv.org/abs/2211.09085) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2211.09085) |
 | 2022-07-11 | [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2207.04672) |
 | 2022-05-02 | [OPT: Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2205.01068) |
+| 未确认 | [Muse Spark 1.2 & Muse Code Evaluation Methodology](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) | [技术报告](../../../reports/technical-reports_CN.md) | [来源](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 
 归档版本、文件校验值、抓取时间与版本更新时间见 [catalog.csv](../../../catalog.csv)。

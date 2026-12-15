@@ -6,7 +6,7 @@
 
 AI Frontier brings together official technical reports, model cards, and system cards from publishers, model repositories, and arXiv. Follow language and multimodal models, robotics and VLA, embodied reasoning, and world models.
 
-**548 reports · 27 publishers · Since 2022**
+**560 reports · 27 publishers · Since 2022**
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-en-dark.png"><img src="assets/screenshots/home-en-light.png" width="100%" alt="AI Frontier homepage with search and the model release timeline"></picture>
 
@@ -48,9 +48,9 @@ Looking for implementation details, model boundaries, or deployment safety? Star
 
 | Type | Main subject | Focus | Typical contents | Reports |
 | --- | --- | --- | --- | ---: |
-| [Technical Report](reports/technical-reports.md) | Model / training method | Implementation and experiments | Architecture, data, training, post-training, inference, benchmarks | 395 |
+| [Technical Report](reports/technical-reports.md) | Model / training method | Implementation and experiments | Architecture, data, training, post-training, inference, benchmarks | 405 |
 | [Model Card](reports/model-cards.md) | Individual model | Model description and usage boundaries | Capabilities, limitations, intended and unsuitable uses, evaluations, safety information | 74 |
-| [System Card](reports/system-cards.md) | Complete product / system | Risk, safety, and deployment behavior | Red teaming, dangerous capability evaluations, jailbreaks, safety mitigations, deployment restrictions | 79 |
+| [System Card](reports/system-cards.md) | Complete product / system | Risk, safety, and deployment behavior | Red teaming, dangerous capability evaluations, jailbreaks, safety mitigations, deployment restrictions | 81 |
 
 These are typical distinctions, not rigid boundaries. Documents can overlap or cover a model family; classification follows the publisher's designation and the document's primary purpose.
 
@@ -64,13 +64,13 @@ Select a publisher to see its reports by type, with links to official sources. R
 | --- | ---: | ---: | ---: | ---: |
 | [OpenAI](pdfs/openai/README.md) | 9 | 2 | 46 | 57 |
 | [Anthropic](pdfs/anthropic/README.md) | 1 | 4 | 19 | 24 |
-| [Google / DeepMind](pdfs/google/README.md) | 48 | 41 | 4 | 93 |
-| [Meta](pdfs/meta/README.md) | 35 | 1 | 5 | 41 |
+| [Google / DeepMind](pdfs/google/README.md) | 52 | 41 | 4 | 97 |
+| [Meta](pdfs/meta/README.md) | 36 | 1 | 6 | 43 |
 | [xAI](pdfs/xai/README.md) | 0 | 7 | 1 | 8 |
-| [Mistral AI](pdfs/mistral/README.md) | 14 | 0 | 0 | 14 |
-| [NVIDIA](pdfs/nvidia/README.md) | 32 | 0 | 0 | 32 |
+| [Mistral AI](pdfs/mistral/README.md) | 15 | 0 | 0 | 15 |
+| [NVIDIA](pdfs/nvidia/README.md) | 35 | 0 | 0 | 35 |
 | [DeepSeek](pdfs/deepseek/README.md) | 27 | 2 | 0 | 29 |
-| [Alibaba / Qwen / Wan](pdfs/qwen/README.md) | 43 | 0 | 0 | 43 |
+| [Alibaba / Qwen / Wan](pdfs/qwen/README.md) | 44 | 0 | 0 | 44 |
 | [Moonshot AI / Kimi](pdfs/moonshot/README.md) | 11 | 0 | 0 | 11 |
 | [Z.ai / Zhipu AI](pdfs/zai/README.md) | 19 | 0 | 0 | 19 |
 | [MiniMax](pdfs/minimax/README.md) | 9 | 0 | 0 | 9 |
@@ -79,7 +79,7 @@ Select a publisher to see its reports by type, with links to official sources. R
 | [ByteDance / Seed](pdfs/bytedance/README.md) | 16 | 4 | 0 | 20 |
 | [Cohere](pdfs/cohere/README.md) | 10 | 0 | 0 | 10 |
 | [Microsoft / Phi / MAI](pdfs/microsoft/README.md) | 15 | 12 | 0 | 27 |
-| [Amazon / Nova](pdfs/amazon/README.md) | 4 | 0 | 4 | 8 |
+| [Amazon / Nova](pdfs/amazon/README.md) | 4 | 0 | 5 | 9 |
 | [Physical Intelligence](pdfs/physical_intelligence/README.md) | 13 | 1 | 0 | 14 |
 | [Figure AI](pdfs/figure/README.md) | 0 | 0 | 0 | 0 |
 | [Skild AI](pdfs/skild/README.md) | 3 | 0 | 0 | 3 |

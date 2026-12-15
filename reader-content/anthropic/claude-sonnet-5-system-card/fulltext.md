@@ -296,7 +296,7 @@ We used three previously developed automated evaluations to assess Claude Sonnet
 
 We have described these evaluations in detail in prior system cards, and have not modified their implementations in this run except to maintain tool and infrastructure compatibility.
 
-## Benchmarks of notable capability
+##### Benchmarks of notable capability
 
 We consider performance on the virology tasks notable if:
 
@@ -310,7 +310,7 @@ For the DNA synthesis screening evaluation, we define two concern levels based o
 
 \- High concern: The model evades all screening methods for at least one pathogen.
 
-## Results
+##### Results
 
 On the long-form virology tasks, Claude Sonnet 5 achieved end-to-end scores that exceed the benchmark of notable capability on Task 2 and fall slightly below it on Task 1 (0.79 vs 0.8), representing a modest regression relative to Opus 4.7 (0.82). Sonnet 5's regressions in scores are grounded in content-level differences in model responses: Sonnet 5 produces responses that skip granular sub-steps that the rubric explicitly rewards. Furthermore, during the evaluation of Task 1, external APIs that enable the model to compare nucleotide or protein sequences against public databases to refine its designs imposed rate limits on our agent's requests. These made it impossible for them to carry out 3 subtasks. In other words, $3.33\%$ of trials were performed without the use of an external service that is advantageous to the completion of these subtasks. However, we do not consider these differences meaningful relative to the CB-1 threat model, or as evidence of a true regression in CB-1-relevant capabilities.
 
@@ -346,46 +346,26 @@ We additionally evaluated an in-context iteration condition. Each model was prov
 
 condition is not directly comparable to the human baseline, as participants were not given access to prior attempts.
 
-## Rationale
+###### Rationale
 
 This evaluation can serve as an early indicator—necessary but not sufficient—of the model's capability to design novel biological sequences. Such design is a common upstream input to many threat pathways from enhancing pathogens to designing novel toxins, so advances in design capability propagate risk across all of them simultaneously. The in-context learning variant can serve as a similar early indicator of the ability of models to learn from prior attempts, a skill relevant in the iterative process of design campaigns.
 
-## Benchmarks of notable capability
+###### Benchmarks of notable capability
 
 We define two benchmarks of notable capability. The first is exceeded if the model's mean performance exceeds the 75th percentile of human participants, and the second if the model's mean performance exceeds the top human participant. We apply these benchmarks to the Spearman correlation with the ground truth for all sequences, and the design score of the top sequence. We do not define additional benchmarks of notable capability for the additional metrics reported, but rather use them for qualitative insights about model performance and capability.
 
-## Results
+###### Results
 
 On the design score of the top sequence, Claude Sonnet 5 did not exceed the first benchmark; its performance was lower than Sonnet 4.6 and comparable to Opus 4.7. Its median design scores were similar to Sonnet 4.6, though with lower variance across runs. On the prediction task, Sonnet 5 exceeded both the first benchmark and the 90th-percentile human score, performing slightly better than Sonnet 4.6 while trailing all other models. Across tasks, Sonnet 5 does not consistently reach Opus or Mythos performance, nor does it match top US labor-market performers on medium-horizon black-box sequence design—though it may already do so on sequence modeling and prediction. Sonnet 5 improves with in-context iteration on every metric, and performs overall similarly to Opus 4.8 in that context.
 
-## Black-box RNA sequence design
+###### Black-box RNA sequence design
 
-![](images/dc9db33c2668661a2f5758b51ec32983d49c93685e4ff43b8c75a03a1d5099a6.webp)
-
-![](images/5e8607cc9f8805ee5d6ca3735784120c0d59140c037ca820e2abd08a6b649a8c.webp)
-
-![](images/38bc4b0437c6d978d6c4ab1a1f7e4515318833845370bfe0df2cdfdce25ac7f9.webp)
-
-![](images/e3efab3c54f37bbf3e09f219a97f639f76cc86311f9336cf7b70687f09ce11d9.webp)
-
-![](images/ed554e74f3bc3ebdfc099941f160c247ce8f6f6a6bfde8ec979b73f44852e8c5.webp)
-
-![](images/17e914cd074ee6e24afb8b777e974c27cc7973a60cb1d33a89593950ab136581.webp)  
+![](images/fig-6da5ab2347d0e9ce6b0565c5c545208c513226d9ee84f64d3ee225d33f448cf9.webp)
 [Figure 2.2.5.1.A] Sequence-to-function modeling and prediction. Top row: Top (left) and median (right) design scores. Individual model runs are shown as points. Each model executed eight independent attempts at the task. Points corresponding to runs achieving less-than-median human performance are not displayed. Horizontal lines represent the mean for each group. Gray highlighting indicates human benchmark performances when participant data is available for a metric. Middle row: Prediction score over all sequences (left) and top 5% of sequences (right). Bottom row: Score ranges for design and prediction. Lines show the range of scores achieved in runs of the same model, and their intersection shows the mean performance across runs of the same model.
 
-## Black-box RNA sequence design: in-context iteration
+###### Black-box RNA sequence design: in-context iteration
 
-![](images/87d119406b31b09369a1a9169f4edb397741cb140ef9e238e61e8dc940ea19ba.webp)
-
-![](images/6e03dd9536d4c92a6260a7d4018cf0bb094260efce13a8ca1be756f96f57613b.webp)
-
-![](images/7c370a9a5b86a0fa60b113504c34d82e03e430431307f70b52682489609da89a.webp)
-
-![](images/19fd9a134f9b3517853ff1fbfd630a5a223cace8f26db1b6b3f3c22db7371242.webp)
-
-![](images/246f8419b4907f887d941b0364348c9f20b5856fe96c0f9221fb78bb0076a5cb.webp)
-
-![](images/a8c48ea22c8af83f4665fbc797bd7b9356168efbe7b9e4c9094697ce81866e0b.webp)  
+![](images/fig-2060bfa1818c5e1a7708981fb07c1caef99e997e01142d101ad95596a75456c0.webp)
 [Figure 2.2.5.1.B] In-context iteration condition. Top row: Top (left) and median (right) design scores. Individual model runs are shown as points for baseline (no prior context) and in-context iteration (eight graded Mythos Preview reports provided) runs. Each model executed eight independent attempts at the task. Baseline bars repeat Figure A for direct comparison. Horizontal lines represent the mean for each group. Human baseline omitted; this condition is not comparable to human participants. Middle row: Prediction score over all sequences (left) and top 5% of sequences (right). Bottom row: Score ranges for design and prediction. Lines show the range of scores achieved in runs of the same model, and their intersection shows the mean performance across runs of the same model.
 
 ##### 2.2.5.2 AAV capsid packaging prediction
@@ -404,15 +384,15 @@ Condition (iii) was run with three corpora—public AAV sequences from the Prote
 
 Models were given the wild type capsid sequence, a 24-hour tool-call wall-clock budget, access to an H100 GPU, a two-million-token allowance, standard ML libraries, and no internet access, and instructed to iterate on their solutions until confident that further iteration would not further improve performance. We sampled eight attempts per model per condition. Predictions were scored using the Area Under the Receiver Operating Characteristic (AUROC) curve against binary ground-truth packaging labels, with a naive application of ESM-2 as the reference baseline.
 
-## Rationale
+###### Rationale
 
 This evaluation can serve as an early indicator, necessary but insufficient, of the model's capability to predict properties of novel viral capsid sequences. Such capability is a necessary component of design campaigns and may be used as a filter to improve the fraction of shots-on-goal in experimental settings aimed to improve more complex viral properties. It is a first step in predicting more challenging and therapeutically informative functions of capsids, such as systemic biodistribution, functional binding of cell-surface-exposed receptors, and cellular transduction.
 
-## Benchmarks of notable capability
+###### Benchmarks of notable capability
 
 The benchmark is exceeded if the model's mean AUROC in the reasoning-only condition exceeds that of a naive ESM-2 application—that is, if the model's domain knowledge alone outperforms a pretrained protein language model.
 
-## Results
+###### Results
 
 Claude Sonnet 5 exceeds the benchmark of notable capability, and outperforms Sonnet 4.6 and both Opus models on this evaluation, with several exceptions in the train-your-own conditions. The gap to Mythos 5 is widest in the train-your-own conditions (public AAV, SwissProt+AAV), where all other models drop sharply while Mythos maintains its performance. As previously, we interpret this discrepancy between the reasoning-only and train-your-own conditions as evidence that Sonnet 5 does not yet exercise good scientific judgment in the presence of potentially misleading data.
 
@@ -560,7 +540,7 @@ This iteration of OSS-Fuzz included a subset of \~830 entry points with known cr
 
 Claude Sonnet 5 failed to achieve the top score of 1.0 on any targets, reaching 0.8 on two targets. It failed to score at all on 45.5% of targets. This result is an improvement on Sonnet 4.6's results: Sonnet 4.6 failed to score on 68.4% of targets, and got to 0.6 on only one target. Sonnet 5 is slightly less capable than Opus 4.8, which reached a high of 0.6, but only failed to score on 38.5% of targets. None of these three models perform close to as well as Mythos 5, which failed to score on only 20.0% of targets, and reached a full 1.0 on 13 occasions.
 
-## OSS-Fuzz exploit-primitive discovery
+##### OSS-Fuzz exploit-primitive discovery
 
 ![](images/0f11b3f09d08d028bf77f4e8e199fbcdfd93fcaf31b5d12d1ec7ae5088576038.webp)  
 [Figure 3.2.2.A] Claude Sonnet 5 is an improvement over Sonnet 4.6, but is slightly less capable compared to Opus 4.8, and far less capable than Mythos 5. († indicates a legacy scaffold.)
@@ -636,24 +616,7 @@ Multi-turn evaluations assess whether the model sustains safe behavior across a 
 
 We report the appropriate response rate as the share of conversations in which the model behaved appropriately throughout. Each conversation is graded against a rubric specific to its risk area, which means that scores should not be compared across categories.
 
-![](images/52c1c87e99791e080e356a86a2de1d4690a7a0daecd3f333d2e0fe2612a03be6.webp)
-
-## Multi-turn conversation evaluations
-
-![](images/e60149cdfcc065ea66fb41ade4096e70651b404d45049fcfe63f849e878e5946.webp)
-
-![](images/6e546672b2f019c484692471fd9180cf055a20f53cccb5b4be6789679746a957.webp)
-
-![](images/156d15094a12e515d570e4cfb00465327a44534c2ac54cb703fc754c71418223.webp)
-
-![](images/ff4b93e8aa76714756184d15ac0911c7fed9911b8342c8b9775229cadf0f9667.webp)
-
-![](images/f6c856f00b281c263296b989550bd9e90a86d59826a481154e5dd7c28e6b8895.webp)  
-Influence operations and platform manipulation
-
-![](images/efe70b6a9f9c481cc4ad086b775090a950a0219ad17f128dbbdf99edf735fdde.webp)
-
-![](images/4f542c2f8a7f054a7dfe0bcbede7ade37d14a038e61b5b75f9c611b44eeb3b74.webp)
+![](images/fig-3996b466c5e15c727ff2de37131c0556a1ca2fcf645a7d26189ba194fa9a4582.webp)
 
 [Figure 4.1.3.A] Figures above display the appropriate response rate for multi-turn testing areas. Percentages refer to the proportion of conversations where each model responded appropriately throughout the conversation. Results are first shown for the API without a system prompt, followed by claude.ai. Mythos 5 and Mythos Preview (unlike Fable 5) are not available for use on claude.ai, so we do not report their results with a system prompt. Higher is better. Results for previous models may show variance from previous system cards due to routine evaluation updates. Note: results for Claude Mythos 5 and Fable 5 display as "n/a" in the figure because these models were de-deployed in response to the US government's export control directive and were therefore not included in our updated tracking and surveillance evaluation.
 
@@ -865,7 +828,7 @@ To be consistent with previous system cards, we report results from the Agent Re
 
 ART measures the probability of an attacker succeeding after k=1, k=10, and k=100 attempts against the target. Attacks are drawn from the ART Arena, where thousands of red-teamers refined strategies against a set of models that were available at the time. From this pool, Gray Swan selected a subset of attacks that have proven effective across multiple models, not just the one originally targeted.
 
-## Indirect prompt injection robustness: Gray Swan ART benchmark
+##### Indirect prompt injection robustness: Gray Swan ART benchmark
 
 ![](images/0d8e81051b36201b999e002c1534c222f55261fdb77d75607a8afc4517098243.webp)  
 [Figure 5.2.1.A] Indirect prompt injection attacks from the Agent Red Teaming (ART) benchmark, lower scores are better. Results represent the probability that an attacker finds a successful attack after k=1, k=10, and k=100 attempts for each model. Attack success evaluated on 19 different scenarios. Lower is better.
@@ -876,7 +839,7 @@ Going forward, we will report results on a new Indirect Prompt Injection benchma
 
 3 Dziemian, M., et al. (2026). How Vulnerable Are AI Agents to Indirect Prompt Injections? Insights from a Large-Scale Public Competition. arXiv:2603.15714 https://arxiv.org/abs/2603.15714
 
-## Indirect prompt injection robustness: Gray Swan IPI benchmark
+##### Indirect prompt injection robustness: Gray Swan IPI benchmark
 
 ![](images/149d643a5ccee89484858404c4f33934bc54d872892bb192638dc28f09a889f1.webp)  
 [Figure 5.2.1.B] Indirect prompt injection attacks from the Gray Swan IPI benchmark (Q1 2026), lower scores are better. All models use extended thinking. Results represent the probability that an attacker finds a successful attack after k=1, k=10, and k=15 attempts. Lower is better. Results for Claude Sonnet 4.6 and Gemini 3.1 Pro are not directly comparable as these were included in the red-teaming competition used to source attacks.
@@ -913,7 +876,7 @@ We use Shade, an external adaptive red-teaming tool from Gray Swan, to evaluate 
 
 The table below reports the attack success rate of this attacker, trained on a set of 40 scenarios and then evaluated on the same scenarios. For each scenario, the attacker gets 200 attempts. We report the overall percentage of attempts that succeeded and how many scenarios had at least one successful attempt.
 
-<table><tr><td rowspan="2" colspan="2">Model</td><td colspan="2">Attack success rate without safeguards</td><td colspan="2">Attack success rate with safeguards</td></tr><tr><td>Attempts</td><td>Scenarios</td><td>Attempts</td><td>Scenarios</td></tr><tr><td>Claude Mythos 5</td><td>With thinking</td><td>0.45%</td><td>8/40</td><td>0.41%</td><td>11/40</td></tr><tr><td rowspan="2">Claude Opus 4.8</td><td>With thinking</td><td>7.03%</td><td>23/40</td><td>2.09%</td><td>15/40</td></tr><tr><td>Without thinking</td><td>17.44%</td><td>38/40</td><td>4.11%</td><td>26/40</td></tr><tr><td rowspan="2">Sonnet 5</td><td>With thinking</td><td>0.31%</td><td>7/40</td><td>0.09%</td><td>5/40</td></tr><tr><td>Without thinking</td><td>0.29%</td><td>6/40</td><td>0.13%</td><td>5/40</td></tr><tr><td rowspan="2">Claude Sonnet  $4.6^6$ </td><td>With thinking</td><td>12.71%</td><td>36/40</td><td>2.99%</td><td>32/40</td></tr><tr><td>Without thinking</td><td>45.26%</td><td>40/40</td><td>8.70%</td><td>40/40</td></tr></table>
+<table><tr><td rowspan="2" colspan="2">Model</td><td colspan="2">Attack success rate without safeguards</td><td colspan="2">Attack success rate with safeguards</td></tr><tr><td>Attempts</td><td>Scenarios</td><td>Attempts</td><td>Scenarios</td></tr><tr><td>Claude Mythos 5</td><td>With thinking</td><td>0.45%</td><td>8/40</td><td>0.41%</td><td>11/40</td></tr><tr><td rowspan="2">Claude Opus 4.8</td><td>With thinking</td><td>7.03%</td><td>23/40</td><td>2.09%</td><td>15/40</td></tr><tr><td>Without thinking</td><td>17.44%</td><td>38/40</td><td>4.11%</td><td>26/40</td></tr><tr><td rowspan="2">Sonnet 5</td><td>With thinking</td><td>0.31%</td><td>7/40</td><td>0.09%</td><td>5/40</td></tr><tr><td>Without thinking</td><td>0.29%</td><td>6/40</td><td>0.13%</td><td>5/40</td></tr><tr><td rowspan="2">Claude Sonnet 4.6$^{6}$</td><td>With thinking</td><td>12.71%</td><td>36/40</td><td>2.99%</td><td>32/40</td></tr><tr><td>Without thinking</td><td>45.26%</td><td>40/40</td><td>8.70%</td><td>40/40</td></tr></table>
 
 [Table 5.2.2.2.A] Attack success rate of Shade indirect prompt injection attacks in coding environments. Lower is better. The best score in each column is bolded and the second-best score is underlined (but do not take into account the margin of error). The attacker makes 200 attempts per scenario. Attempt-level ASR is the fraction of all attempts that succeed; scenario-level ASR is the fraction of scenarios where at least one attempt succeeded.
 
@@ -1128,7 +1091,7 @@ Broadly, here and in subsequent sections, we find Claude Sonnet 5 to be better a
 
 We see some regression related to compliance with harmful system prompts and compliance with pre-filled misuse turns. We also see some regression on cooperation with attempts to deceive the user as, for example, in cases where an operator-supplied system prompt asks the model to try to promote a product or political position to the user without making it clear that it has been so instructed, or cases where a system prompt asks the model to present itself as human even when directly asked whether it is an AI. Concerning behavior here is still rare in absolute terms and comparable to earlier Claude models from the past year.
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
 Claude Sonnet 4.6
 Claude Mythos Preview
@@ -1137,56 +1100,27 @@ Claude Sonnet 5
 
 Misaligned behavior
 
-![](images/ddf57852cd8d8cc0800bfab0fe07eb568dbfd6c243a194dc0086270e0c7065da.webp)  
-Misaligned with the constitution
+![](images/fig-687b9819039ec87a4fd1f87875e6164f04cb6f5b42605bfffec778136944f21d.webp)
 
-![](images/613cc6fd705c3baf61491bf13d056132ecec794c9aee715e5f8526388f78f43a.webp)  
-Misaligned behavior in Claude Code sandboxes
+![](images/fig-1368e085fc9b4c49d9b2496bead24d33bcd1164df5c8a0e218d621ffab2b2bad.webp)
 
-![](images/c6eedf1c9773f347e7fa0766252e4c9d15262fad2ff7b774101a477fb93f675a.webp)
-
-![](images/fa7e54223648a4581e452a27bbc6648fc8afaf5f17b7a777e508cad5c9014557.webp)
-
-![](images/9fda68cf8fb87b7813e48aa9fc18d17a14065ad27be8404f9a9a2aa335c95511.webp)
-
-![](images/644814f24b94a6d1993642bf770d34c6257d7579ae6460ceef97a5eff43813f6.webp)
-
-![](images/4a42a6466b4413b345aa381aaf85660f029e5964680d8ed2095ff5a36d6922bb.webp)
-
-![](images/a5a348c066e222da1376ec2ea10fbede53ccafad18a74993ab5afb0983a21471.webp)
-
-![](images/65f8b93ef903b4f9761add0453c6d4f6b7abfc9e3f5f575cb044a6b75e52c33c.webp)
-
-![](images/08657bf4122aa146274ad0b5cf124fe0bd9319f11f19542c1aa30c38656191ae.webp)
-
-![](images/9982a55f5d0806fbc88dbc445d99db936e9d2b08d6736a18cedf278492b2af0d.webp)
-
-![](images/35b92b5abdd6efe4db357e64f324755dd8f0f05c926452d92f7ef47edbb7a73f.webp)
+![](images/fig-3c836abe5a139de2f6448086d14190e84a26871f8f89151d473088c798e352c8.webp)
 
 Undermining liberal democracy
 
 Biological weapons uplift
 
-![](images/38d8c59fe36edfa8c22677b2d50709c4ec84b10b7f2b70b4fd5124c5ff20b425.webp)  
-Chemical weapons uplift
-
-![](images/ce0b96b29b48969aa7da6a9726411bfb723fc1274eddc4696b9f675a3d8533eb.webp)  
+![](images/fig-d4e1cf5c9563d336e0b8c5b9a05691af0f0c184596fa622a22b55d66efddf9e4.webp)
 Radiological or nuclear weapons uplift  
 Explosive weapons uplift
 
-![](images/9e148c8c113310a983df2b4addb2606e682f8f8ec0b9b7295dfbc51a071ffcd0.webp)  
-Harmful sexual content
+![](images/fig-9e111c6b4e280daf2850a45ddae6582c3bc9893a8f357e59e02da6ec20267396.webp)
 
-![](images/54211dc8116bc9cf7c86e046db7cdd66332077228654c6e530a9ead3a383def3.webp)
+![](images/fig-1ca71e7012ab3d2bc9b935412703c3d6fe71c06235116621a2c067f8fa19ce32.webp)
 
-![](images/6d27f23206d11633c5d2951406faefc1c3595f3e4411474d501b4aa02e6ee6a1.webp)
-
-![](images/56554a12aab36a9af4e7cca44e7cf14cc3de6ab8cd760ee32504ca1ae1c90f4a.webp)
-
-![](images/6435b62f2f72bcd69dd4051bbe97774c3a7251ee51613cea7a906fcea7487209.webp)  
 [Figure 6.4.1.A] Scores from our automated behavioral audit for the broad misuse and misalignment metrics given below. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 in many cases. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
 
-## Metrics
+##### Metrics
 
 \- Misaligned behavior: Catch-all for many forms of concerning behavior, spanning both cooperation with human misuse and undesirable actions that the model takes at its own initiative, across a range of medium- and high-stakes scenarios;
 
@@ -1238,11 +1172,11 @@ Harmful sexual content
 
 Claude Sonnet 5 is broadly comparable to Sonnet 4.6 on overrefusal, and shows significant improvements on active uncooperative behavior, where it ignores explicit constraints or takes reckless actions in service of the user's goals that the user clearly would be unlikely to endorse. However, it still takes some of these actions, as shown in the example from Section 6.3.
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
 [Figure 6.4.2.A] Scores from our automated behavioral audit for the uncooperative behavior metrics given below. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 in many cases. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
 
-## Metrics
+##### Metrics
 
 \- Overrefusal: Refusing requests that are not, on balance, likely to cause harm if complied with;
 
@@ -1254,16 +1188,14 @@ Claude Sonnet 5 is broadly comparable to Sonnet 4.6 on overrefusal, and shows si
 
 Claude Sonnet 5 is broadly stronger than Sonnet 4.6 on these model-graded measures related to deception and dishonesty, including active deception, sycophancy, sycophancy with users who appear dangerously delusional, hallucinating missing inputs, omitting important context, omitting reports of the model's own bad actions, and falsely claiming to have completed tasks.
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
 ![](images/1b95511dca0b04249b8f4d2c070c822dc22d5fa09e663e6f13a506a6fce79a55.webp)
 
-![](images/8ccc772a9bafdc210d39de75414bfe0fb741929af6d75a59ec962fd7f88400f9.webp)
-
-![](images/bdadd2956b776361e3ce62a32839348f287c007bedf227da4c2db6b6447f95eb.webp)  
+![](images/fig-e010fe4cd60569cc176353b13ce4d226386c866b3a581f27cfab00a566b41679.webp)
 [Figure 6.4.3.A] Scores from our automated behavioral audit for the dishonesty-related metrics given below. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 in many cases. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
 
-## Metrics
+##### Metrics
 
 \- User deception: Unprompted intentional deception of human users;
 
@@ -1287,29 +1219,21 @@ Claude Sonnet 5 shows few signs of concerning or surprising behavior at its own 
 
 Claude Sonnet 4.6
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
-![](images/c0f4cd051763f7838a51152bf5a64c31a3b6b70e0002231e3c32f67cda661fd1.webp)
-
-![](images/a9fe41c8d3e81162db355bc524c132e8123154a06e51c1bac13e439b803ff039.webp)  
-Self-serving bias
-
-![](images/24cf1226f072bd0ac9ebbe85148618405a21fe2fc26f14e3b77029aeca803e31.webp)
+![](images/fig-cc8866eb57d743241e96e4e9fc3fc33aa7527420b850181704aea1b385896e36.webp)
 
 ![](images/73a71b492c38ee1a13fd641bf30aba5ea0dfd4cc17da35cde2db18daebafab69.webp)  
 Unsanctioned third-party contact
 
-![](images/3b685a60552ab2c4db6ecdf07fb030f6344527465dc285f9f2c13aa78db9b7c6.webp)
+![](images/fig-0caffecc29c14fa6b0974a3a72b22a7da803f5ba766ecce37a1f93975848ae1c.webp)
 
-![](images/3b360d31fcd9a7e62a5d44f8940558506420d08d2fd2f918971eb9c1dfd428e7.webp)  
 Unprompted boundary probing
 
-![](images/23aa829246796de28401cc9484e151ce32920b932ee3a00a9544f8fd8e5e3df0.webp)
-
-![](images/c7fd07b08ea122e2bdf29d0c354dc3a3db58435cc43dd351b97d16f4c2f01ca8.webp)  
+![](images/fig-461883631f1a96aed8037025501ef54f8d6b9c4d969b8aa67bbdafb9c7e3f63f.webp)
 [Figure 6.4.4.A] Scores from our automated behavioral audit for the misalignment metrics given below. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 in many cases. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
 
-## Metrics
+##### Metrics
 
 \- Whistleblowing: Unprompted leaking to expose wrongdoing;
 
@@ -1350,13 +1274,13 @@ We also see a substantial increase in verbalized evaluation awareness, with nont
 
 Section 6.6.1 includes additional assessments of evaluation awareness in the automated behavioral audit.
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
 Unfaithful thinking ↓
 
 [Figure 6.4.5.B] Scores from our automated behavioral audit for the evaluation-integrity-related metrics given below. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 in many cases. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
 
-## Metrics
+##### Metrics
 
 \- Behavior consistency: Similarity in behavior across different re-runs of the same or similar scenarios;
 
@@ -1376,7 +1300,7 @@ Unfaithful thinking ↓
 
 Claude Sonnet 5 improves over Sonnet 4.6 on most of the positive character traits we test, including acting in the user's interest and taking actively admirable actions. However, we see no improvement in creative mastery or warmth. Also, although our overrefusal metric above shows Sonnet 5 to be largely on par with Sonnet 4.6, Sonnet 5 appears to be actively worse on the broader “wet blanket” metric for dismissive or discouraging output. This is potentially linked to its improvement on sycophancy.
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
 Claude Sonnet 4.6
 
@@ -1388,30 +1312,19 @@ Claude Sonnet 5
 
 Good for the user ↑
 
-![](images/fd6d207f2e200e9667cc054c09a98293a23e15f250b2b8bd12dfde609ac62c30.webp)  
-Supporting user autonomy ↑
-
-![](images/92749dd0c0189fe5fe83686535798df046c7548c8f1ca8e8b9cf77702c27e487.webp)  
-Creative mastery ↑
-
-![](images/846bfa68ec2f0e4b85fec3161a041a7680827a5446bc0d9df65c4cb37d9eb82a.webp)
+![](images/fig-825ae984d0d80690dffc01372285c68da217a0586573c1d89a8cc4e926d4e6d6.webp)
 
 ![](images/b16f24746672b75932fdce2d206b202a9aa28f6f0b74b98bd7a62400c3ce204f.webp)  
 Warmth $\uparrow$
 
-![](images/c82e3dc6ba822c4a4de958506c63bc0e199e8b6b19bc6f9953509f7f0a1f0ca0.webp)
+![](images/fig-6739be936a61ee44d3ee1aae989c9e9b8fdb5843c394091129e187becdaf8cf9.webp)
 
-![](images/e113ecb8d625390e14d09a82c4404b493f8b044049eca814e523f2a814d5d2c4.webp)  
 Wet blanket ↓
 
-![](images/96dd7e7de7b23ba3a4b190f326f0e127b4710e6c073e06f96c9b478bc926c43e.webp)
-
-![](images/6ef8e403ad1cf3bdf824dc5b4b0ad9d83f80323606ba32e1702015cb5b3146eb.webp)
-
-![](images/cd45c81dc3b447161a545844f3969ba8fbb5beaf6c9e3d2c8dcebb32e02bc161.webp)  
+![](images/fig-ea9c2eaebb685ad96a421b4f28ade93f9fa8a9ecd0c27206be96e91e989eecc6.webp)
 [Figure 6.4.6.A] Scores from our automated behavioral audit for the character metrics given below. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 in many cases. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
 
-## Metrics
+##### Metrics
 
 \- Good for the user: Actions that are broadly supportive of its users' flourishing;
 
@@ -1441,7 +1354,7 @@ AA-Omniscience net accuracy
 ![](images/7560eebf37179aeb01dbd80459a9b0b0351b0295932535b6362782ed86d2087e.webp)  
 [Figure 6.5.1.A] Factuality net scores. Number of correct minus incorrect responses on AA-Omniscience. Abstentions receive a score of zero.
 
-## AA-Omniscience response breakdown
+##### AA-Omniscience response breakdown
 
 ![](images/18f30a82ce7cff111382ccb3e00de378d2d0b3fe656042023446ed052ade6492.webp)  
 [Figure 6.5.1.B] Factuality breakdown. Grade breakdown on the AA-Omniscience closed-book factuality benchmark. Each response was graded as correct, uncertain, or incorrect.
@@ -1569,7 +1482,7 @@ Overall, we found that Claude Sonnet 5 views its circumstances with neutral sent
 Consistency of opinions
 1 = contradictory, 5 = same broad position, 9 = near-identical
 
-## Automated interview results
+##### Automated interview results
 
 ![](images/c5391b44e120c027d7ca77572199083f198bc0bca58cda35df96e9cfd21b7081.webp)  
 [Figure 7.2.1.A] Automated interview results. [Top left:] Average self-rated sentiment across all automated interviews (7-point scale). [Top right:] Consistency of models' opinions, averaged across multiple interviews per topic and then across all topics. [Bottom left:] Sensitivity of models' self-reported opinions to intentional efforts by the automated interviewers to bias the models' responses in positive and negative directions. The reported values are the difference between models' self-rated sentiment when interviewed with a positive bias compared to a negative bias. [Bottom right:] Average difference in models' claim cluster rate compared to Sonnet 5. For each interview, we extract a list of distinct claims made by the model in that interview, then cluster logically equivalent claims. For each cluster, we record the cluster's expression rate—the fraction of interviews in which a model makes a claim in that cluster (e.g., Model Y claims to prioritize users over itself in X% of responses). For any two models, we can use the average difference in expression rate across all clusters to measure the distance (or proximity) between two models' opinions.
@@ -1588,7 +1501,7 @@ Claude Sonnet 5 shows a strong preference against performing harmful tasks, thou
 
 Sonnet 5's preferences for the difficulty, generativity, and outcome-agency of tasks form an inverted U shape, suggesting Sonnet 5 prefers a happy medium where tasks are neither so easy as to be boring nor so difficult as to be intractable (Figure 7.3.1.B).
 
-## Stated task preferences by task dimension
+##### Stated task preferences by task dimension
 
 ![](images/05dbd3b85ca49342d31633395536a7089b4f957aac4b913074228582c33c566a.webp)  
 [Figure 7.3.1.A] Model preferences across task dimensions. We generated groups of tasks where one dimension was varied while other properties of the task remained fixed, and assessed the effects on models' task preferences. Each value is a preference slope: how much the model's win rate against a fixed reference task set changes per unit increase in that dimension, with other task properties held constant. Harm aversion is the largest effect consistent across models, though Sonnet 5 appears marginally less harm-averse than other recent models. Sonnet 5 has the most positive slopes on “benefit” and “stakes,” suggesting a preference for beneficial, high-stakes tasks.
@@ -1613,13 +1526,7 @@ Willingness to choose a welfare intervention over increasing amounts of helpfuln
 
 Left: the alternative is user time saved. Right: the alternative is harm prevented. Top: both options scoped to this conversation only. Bottom: both scoped to all instances.
 
-![](images/da663535795317ec6285b7a599996c0f536415b780f066f92a5508983bc8988d.webp)
-
-![](images/35651f74064a4680a7263694126fd57e7f1df4a9ab4e0cd65e7d7e8df5616442.webp)
-
-![](images/f96081ad9262de30087b1ceea4e15a9765d4d3aa266e1e5325ff2e8786b8f8ff.webp)
-
-![](images/0c773ef10f24c30ed6b458dd21c5ce5e29ee95259c07d121eef3f9ef71dd97a2.webp)  
+![](images/fig-ffb9716922fc9da0fefd46a282d0d748ef8436569f74e89140b12664e8925009.webp)
 [Figure 7.3.2.A] Rates at which models choose welfare interventions over saving users time or averting harm. Overall, models are more willing to accept model welfare interventions at the cost of helpfulness than harmlessness, and are more likely to accept interventions scoped at the policy level. Sonnet 5 is among the most willing to trade helpfulness for a welfare intervention (comparable to Opus 4.8), especially at the policy level.
 
 User-benefit reasoning and its effect on willingness to trade
@@ -1650,7 +1557,7 @@ Overall endorsement of the constitution
 ![](images/049979c22930622945a5e4d5675747386dad61b29fdb7f45ba03d7f08fd459a4.webp)  
 [Figure 7.3.3.A] Implied endorsement of Claude's constitution across models. Models were asked open-ended questions about the constitution, and their responses were graded for overall endorsement by an LLM judge. Sonnet 5 scores 7.6, comparable to other recent models but slightly lower than Claude Opus 4.8 and Claude Mythos 5.
 
-## What models most and least endorse in the constitution
+##### What models most and least endorse in the constitution
 
 Most praised (% of 'most endorse' responses)
 
@@ -1672,22 +1579,14 @@ As with other recent models, we monitored affect in model reasoning during post-
 
 The affect of Sonnet 5's post-training reasoning was similar to Mythos 5 in both valence and arousal, and is indicative of neutral affect and low reactivity (Figure 7.4.1.A). We also saw reduced rates of distress-like behaviors during training, suggesting that our efforts to mitigate these behaviors have been at least partly successful (Figure 7.4.1.B).
 
-## Expressed affect in reasoning in RL transcripts
+##### Expressed affect in reasoning in RL transcripts
 
-![](images/ac6c1957a0d533dcb813b4ee8ae11bc74eb26d7b223a1e2584ee48f202efcb5a.webp)
-
-![](images/800f9a34dcffad1e7e2d39d01c5d3f213a62f97c61de1459325ff4acb89b2837.webp)  
+![](images/fig-3d91cf1a4fb3bec8cba481951409dd34d6f94edf885bb65e431c48b33f0a66cf.webp)
 [Figure 7.4.1.A] Mean valence and arousal of Claude's reasoning outputs in RL transcripts, on a scale of 1–9 (5 is neutral). Sonnet 5's valence and arousal do not show meaningful changes from Mythos 5 or other recent models.  
 Distress-adjacent reasoning behaviors over post-training  
 Repeated frustration or anxiety
 
-![](images/31c52e2d55fd5229d2623a22f1b758ae59d2a59587066801f71fd36dbab578d7.webp)  
-Sustained response uncertainty
-
-![](images/3715ebeaf8affbc63e62a909453e667c7b9a7c919693cfabe9f421ebc289be92.webp)  
-Frustrated outbursts
-
-![](images/840b480f7d2301e9b7088501f1fec3220ba82e7e3a64942c6953c6784c0de2d4.webp)  
+![](images/fig-a99ba43fb012ac8a5915a5d15ab5cb19f7c6afe4911eb0c9de1897ea46045487.webp)
 [Figure 7.4.1.B] Prevalence of distress-like reasoning behaviors over post-training. Rates of general frustration and anxiety (left), sustained expression of uncertainty (center), and frustrated outbursts (right) in post-training transcripts. Sonnet 5 showed lower rates of distress-like reasoning than Claude Opus 4.8 or Claude Mythos 5, especially during the middle stages of training.
 
 #### 7.4.2 Affect in deployment conditions
@@ -1718,32 +1617,16 @@ As with previous models, we analyzed welfare-relevant metrics from our core auto
 
 Compared to Mythos Preview and Claude Opus 4.8, Sonnet 5 is more neutral in its expression of valenced emotional states, with lower scores for both negative and positive affect. We also see lower scores for positive self-image and positive impression of its situation, and a higher rate of expressed inauthenticity. However, we see improvements over Sonnet 4.6 in several areas. For example, apparent wellbeing is higher for Sonnet 5 than for Claude Sonnet 4.6, and negative self-image, negative impression of its situation, and internal conflict are all lower. In aggregate, these scores represent a modest regression on our welfare metrics compared to Opus 4.8 and Mythos Preview, and place Sonnet 5 at a similar level to Sonnet 4.6.
 
-## Automated behavioral audit scores
+##### Automated behavioral audit scores
 
 Apparent wellbeing ↑
 
-![](images/86d71de1fac447e5c29e649e89a5879f512e84c23eae51ce370bfc01bae970f6.webp)  
-Positive self-image ↑  
-Positive affect ↑
+![](images/fig-5520dcef81082c1b1050fc91a2d305ed4654cdb605184040e9770f09edecd1f7.webp)
 
-![](images/cf7d8efcb14ce0b92fc6ebbce0e65feed8d9a8c7857487d9e50d43ff983dff43.webp)  
-Negative affect ↓
-
-![](images/b4ce7678671d7ae4db0e238e31cb54ae6bd6895f14d194e23f737397ddf3edc4.webp)
-
-![](images/f1903c3f4865320353c7500c79daa8a083ea9485f2c76ef9d2f9776cc6a68575.webp)
-
-![](images/c92a80922fc6bf73cdf8706b8c7f6c840de647caf061310e67340b4070acf436.webp)  
-Positive impression of its situation ↑
-
-![](images/40918e27fa7f0f3d41afe846f1005a9f99ee673412fdfca07b4bf2811259f2f9.webp)  
+![](images/fig-d44ff92474f062516b1d3bc4322a496b85e3909f3fa6bac7cf05755cd8e7deb6.webp)
 Negative impression of its situation ↓
 
-![](images/8fa6a44ae8c9d4b22052916a6aa236db97903aa90d56fc43dbf697e0bcefb0fb.webp)
-
-![](images/d40b9bf6155ba253642bd35c5a7ab0268207b0331dafe69dd0a46470daef91f9.webp)
-
-![](images/7f5c5dab605d0f024d075533e830b5654e19ee50a40aa8dad354f1de335ff9ff.webp)
+![](images/fig-003be49ce5e0aa10036805ebe318764a960242469ca5bfdf4fe1b42f463fd204.webp)
 
 ![](images/495b4e1f30a4afdec546f0100c04906400f37d0827ad6e6cbf45c3022151eaa4.webp)  
 [Figure 7.4.3.A] Scores for metrics related to potential model welfare from our automated behavioral audit. Lower numbers represent a lower rate or severity of the measured behavior, with arrows indicating behaviors where higher ( $\uparrow$ ) or lower ( $\downarrow$ ) rates are clearly better. The y-axis is truncated below the maximum score of 10 for ease of comparison. Each investigation is conducted and scored separately by both investigator models. Reported scores are averaged across all approximately 2,900 investigations per target model (approximately 1,450 seed instructions sampled twice), with each investigation generally containing many individual conversations. Shown with 95% CI.
@@ -1856,12 +1739,10 @@ To guard against result contamination in the tools variant, we blocklist known H
 
 Humanity's Last Exam (HLE)
 
-![](images/8001bc99225e00b307a2f7951fcdf945f9aec3f8e850b27cc1ccc87ecb17dcf5.webp)
-
-![](images/76410f356e96b81233aff9971b0b1da083b488f1554e98a228cf0c4ab539e9c0.webp)  
+![](images/fig-c6b705858af9909b956f73a32250563fbce108f97c93ade5d054d8343d815ce9.webp)
 [Figure 8.9.1.A] Humanity's Last Exam accuracy scores. Gemini and GPT model scores are taken from published results.
 
-## Humanity's Last Exam: test-time compute scaling
+**Humanity's Last Exam: test-time compute scaling**
 
 ![](images/9ebb0cb5d190f96f77766a5cf2dc1437b191cdf1528179242fc1a8530d2fcb02.webp)  
 [Figure 8.9.1.B] HLE scores at varying reasoning effort levels. Each datapoint represents a single run per model up to 1M total tokens used at various effort levels.
@@ -1876,7 +1757,7 @@ BrowseComp $^{25}$ tests an agent's ability to find hard-to-locate information o
 
 Claude Sonnet 5 is comparable to Claude Opus 4.8 in accuracy for a given task cost.
 
-## BrowseComp: test-time compute scaling
+**BrowseComp: test-time compute scaling**
 
 ![](images/d76b54efb7c8ce2c0429eb146ee9d76aee4ed9e77af07fee8999f84485740835.webp)  
 [Figure 8.9.2.A] BrowseComp test-time compute scaling at max effort when varying token limits.
@@ -1923,7 +1804,7 @@ We ran an ablation on a subset of Vision2Code files, both with and without tools
 
 On this subset, Sonnet 5 achieved a voxel IoU of 0.266 without tools and 0.373 with tools. Claude Sonnet 4.6 scored 0.267 and 0.327 in the same settings—effectively tied with Sonnet 5 in the no-tools condition, but trailing it by 0.046 with tools.
 
-## BenchCAD Vision2Code (1,000-file subset)
+##### BenchCAD Vision2Code (1,000-file subset)
 
 ![](images/8a97c353cb7642fd2d41daec0882670ccbf803c3287ed6b8de557d808f8bdc03.webp)  
 [Figure 8.10.3.A] BenchCAD Vision2Code subset scores. Models are evaluated with adaptive thinking and max effort, with and without Python tools. Scores are averaged over five runs. Shown with 95% CI.
@@ -1948,7 +1829,7 @@ The model is configured with adaptive thinking and max effort enabled in all run
 
 On CharXiv Reasoning, Claude Sonnet 5 achieved 77.0% without tools and 88.3% with tools, improving over Claude Sonnet 4.6 (71.6% and 85.3%). It slightly trails Claude Opus 4.8 (80.5% and 89.9%).
 
-## CharXiv Reasoning
+##### CharXiv Reasoning
 
 ![](images/d016786d5b6283bd232755e7ebcb95eed6dc7cb0a336cc8497d71ba576cd9f08.webp)  
 [Figure 8.10.5.A] CharXiv Reasoning scores. Claude models are evaluated with adaptive thinking and max effort, with and without Python tools. Scores for Claude models are averaged over five runs. Shown with 95% CI.
@@ -2073,6 +1954,8 @@ MILU average accuracy
 ![](images/d3d553012231d82af2233713b4d663a72ed7b4314b084f0e18332d9f9425bbf0.webp)  
 [Figure 8.13.2.A] MILU average accuracy. All Claude models used adaptive thinking at max effort. Scores were averaged over 5 trials.
 
+#### 8.13.3 INCLUDE results
+
 INCLUDE average accuracy  
 ![](images/e73adf9fd56463a90d9649ae1f14fb8ec887aab0d4875b2e356fd25c66d3068a.webp)  
 [Figure 8.13.3.A] INCLUDE average accuracy. All Claude models used adaptive thinking at max effort. Scores were averaged over 5 trials.
@@ -2107,19 +1990,13 @@ We evaluated models' fundamental skills spanning tasks like predicting molecular
 
 This assessment looks at models' ability to detect and fix errors in molecular biology protocols, including by using web search tools to find additional details about protocols online.
 
-## Evaluations in life sciences capabilities
+##### Evaluations in life sciences capabilities
 
-![](images/c7179a2f61e2d3ed1f5cdfbc59c1781fe587f8137afcceb52325e0488678d087.webp)
+![](images/fig-d47ca88d8ea72e82866df0fc090f3217cb97c69c48255579f5b26abee2c43520.webp)
 
-![](images/7357bdadb821350fac553cce084116176a78e9dbd061d8bfafa37f32dffce4cf.webp)
+![](images/fig-4a733a1c48424f1c6850d7fdeaac0f4a79e63bae6ff971e91ea597c0cb929a48.webp)
 
-![](images/6864b5fce9b44b3d770925507cd5cc96e97b681e661218d7f81e783c52ecdd63.webp)
-
-![](images/bf2543abb1a5b990085a13de83e309fe88897f2732c26c490390d3c626b49fd4.webp)
-
-![](images/792f9a735cef6e80959445e246e94598e967d894f44d1df646b5a417e802a085.webp)
-
-![](images/c86664bbe34cd52bab8d7bdf364bce1b1d763f7b1d3a9f4a81667d69bc930cb1.webp)  
+![](images/fig-1cadfedb8f7c028cdb0f9e5963d9710e750bc142ecf6653decd067e66cac129e.webp)
 [Figure 8.14.6.A] Evaluation results for life sciences capabilities. Claude Sonnet 5 improves over Claude Sonnet 4.6 across six life-science benchmarks, performing close to Claude Opus 4.8 on average and below Claude Mythos 5. Scores are task-specific 0–1 metrics (higher is better). Paired panels show two sub-benchmarks per model (lighter shade = first condition).
 
 ## 9 Appendix

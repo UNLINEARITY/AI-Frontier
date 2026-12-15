@@ -1,17 +1,17 @@
 # Grok Imagine Image 2.0
 
-[Official source](https://docs.x.ai/docs/guides/image-generation)
+[Official source](https://docs.x.ai/developers/model-capabilities/images/generation)
 
-Grok Imagine models. Use it for image generation, image editing with up to 5 reference images, video generation from text or still images, video editing, and more.
+## Image generation
 
-Generate images from text, or edit them with up to 5 reference images.
+Generate images from text prompts with Grok image models. The API supports batch generation of multiple images, and control over aspect ratio, resolution, and quality.
 
-Generate new images from text prompts with Grok Imagine models. Configure output count (up to 10 images per request), aspect ratio, resolution, and response format.
+You can specify different resolutions of the output image with the resolution parameter. Currently supported image resolutions are: 1k (default when omitted) 2k
 
-Edit a source image with natural language. Provide a public image URL or base64-encoded data URI, then describe the change you want Grok Imagine to apply. Multi-image editing supports up to 5 source images in a single request for combining subjects, transferring styles, and composing scenes.
+Control generation quality with the optional quality parameter. Allowed values are low, medium, and auto. When omitted, the default is auto, which lets the service choose the quality for each request. Auto currently uses low for image generation and medium for image editing. Images are billed at the quality they are served at (see Pricing). Pass low or medium to pin a specific quality. The parameter is only supported for grok-imagine-image-2.0.
 
-Image generation uses flat per-image pricing regardless of prompt length. Each generated image incurs a fixed fee. Image edits are billed for both the input image and the generated output image.
+Control the output format with the response_format parameter. When omitted, the default is url, which returns temporary hosted URLs. For embedding images directly without downloading, request base64:
 
-Multi-Image Editing — Combine up to 5 source images in a single edit for compositing subjects, transferring styles, and building scenes from multiple references.
+Image generation normally completes within the request. For long-running batches, or to avoid holding a connection open, set deferred: true on /v1/images/generations or /v1/images/edits. The request returns a request_id immediately; poll GET /v1/images/{request_id} for the result. Deferred requests support response_format: "url" only (the default). Results are stored alongside deferred chat completions and retained for 24 hours. The poll response carries a status: pending (HTTP 202): still generating done (HTTP 200): data and usage are populated, in the same shape as a synchronous response failed (HTTP 200): error holds a code and message
 
-The Imagine APIs are built for production workloads with strict security and compliance requirements. Generated media is subject to content policy review and is not used for training.
+When you need to generate multiple images with different prompts, such as generating unrelated images in parallel, use AsyncClient with asyncio.gather to fire requests concurrently. This is significantly faster than issuing them one at a time. If you want multiple variations from the same prompt, use sample_batch() with the n parameter` instead. That generates all images in a single request and is the most efficient approach for same-prompt generation.

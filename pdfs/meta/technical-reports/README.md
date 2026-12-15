@@ -2,7 +2,7 @@
 
 [Home](../../../README.md) · [Publisher](../README.md) · [Chinese](README_CN.md)
 
-**35 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
+**36 reports**. Ordered by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
@@ -41,5 +41,6 @@
 | 2022-11-16 | [Galactica: A Large Language Model for Science](https://arxiv.org/abs/2211.09085) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2211.09085) |
 | 2022-07-11 | [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2207.04672) |
 | 2022-05-02 | [OPT: Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2205.01068) |
+| Unknown | [Muse Spark 1.2 & Muse Code Evaluation Methodology](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) | [Technical Report](../../../reports/technical-reports.md) | [Source](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 
 Archive versions, checksums, retrieval times, and revision dates: [catalog.csv](../../../catalog.csv).

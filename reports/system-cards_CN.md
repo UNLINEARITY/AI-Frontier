@@ -2,7 +2,7 @@
 
 [首页](../README_CN.md) · [文档类型](../README_CN.md#按类型找报告) · [英文版](system-cards.md)
 
-已收录 **79 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
+已收录 **81 份报告**。按已记录的首次发布日期从新到旧排列，日期未确认的条目置于最后。
 
 | 首次发布日期 | 厂商 | 报告 | 状态 | 官方来源 |
 | --- | --- | --- | --- | --- |
@@ -86,8 +86,9 @@
 | 2023-10-03 | [OpenAI](../pdfs/openai/README_CN.md) | DALL-E 3 System Card | 超过文件限制 | [来源](https://openai.com/index/dall-e-3-system-card/) |
 | 2023-09-25 | [OpenAI](../pdfs/openai/README_CN.md) | [GPT-4V(ision) System Card](https://openai.com/index/gpt-4v-system-card/) | 已归档 | [来源](https://openai.com/index/gpt-4v-system-card/) |
 | 2023-03-14 | [OpenAI](../pdfs/openai/README_CN.md) | [GPT-4 System Card](https://openai.com/index/gpt-4-research/) | 已归档 | [来源](https://openai.com/index/gpt-4-research/) |
+| 未确认 | [Meta](../pdfs/meta/README_CN.md) | [Muse Spark 1.3 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-1-3) | 已归档 | [来源](https://research.meta.ai/blog/introducing-muse-spark-1-3) |
 | 未确认 | [Meta](../pdfs/meta/README_CN.md) | [Muse Spark 1.1 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) | 已归档 | [来源](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) |
-| 未确认 | [Amazon / Nova](../pdfs/amazon/README_CN.md) | Amazon Nova 2.5 Sonic AI Service Card | 暂无独立 PDF | [来源](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
+| 未确认 | [Amazon / Nova](../pdfs/amazon/README_CN.md) | [Amazon Nova 2.5 Sonic AI Service Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) | 已归档 | [来源](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
 | 未确认 | [Amazon / Nova](../pdfs/amazon/README_CN.md) | [AWS AI Service Cards: Amazon Nova Act](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) | 已归档 | [来源](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) |
 
 版本、抓取日期与文件校验信息见 [catalog.csv](../catalog.csv)。

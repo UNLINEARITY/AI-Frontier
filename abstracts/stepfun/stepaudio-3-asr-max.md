@@ -1,41 +1,33 @@
 # StepAudio 3 ASR
 
-[Official source](https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr)
+[Official source](https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-asr)
 
-StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。
+## Model information
 
-StepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。
+The StepAudio 3 ASR family provides high-accuracy, low-latency speech transcription.
 
-项目内容输入音频输出增量与最终文本协议HTTP + SSE计费7.50 元 / 音频小时
+StepAudio 3 ASR Max is StepFun’s largest ASR model to date. Built on a large language model, it fuses high-precision acoustic modeling with that model’s context understanding, knowledge, and reasoning—moving speech recognition from recognizing sound toward understanding context.
 
-语境理解：结合音频信号、上下文关系和领域知识，提升人名、地名、药品名、技术术语和同音词等复杂内容的识别准确率。
+Context understanding: combines the audio signal, contextual relationships, and domain knowledge to improve recognition of complex content such as person and place names, drug names, technical terms, and homophones.
 
-跨语言、跨场景识别：覆盖中文、英文、方言、中英混说、长音频和垂类领域等场景，相较上一代模型均有提升。
+Cross-language, cross-scenario recognition: covers Chinese, English, dialects, mixed Chinese-English, long audio, and vertical domains, improving over the previous generation.
 
-专业领域识别：在体育、医药、化工、汽车、法律、金融、编程开发等 20+ 垂类场景中，能够结合领域知识理解专业表达。
+Professional-domain recognition: understands specialized expressions using domain knowledge across 20+ vertical scenarios such as sports, pharmaceuticals, chemicals, automotive, legal, finance, and software development.
 
-复杂声音处理：支持悄悄话、极快语速、含糊连读、拖沓发音、环境噪声、歌唱和背景音乐等真实世界音频。
+Complex audio handling: supports whispering, very fast speech, slurred liaison, dragged pronunciation, ambient noise, singing, and background music.
 
-歌曲与歌声转写：支持处理清唱、伴奏演唱等复杂歌声场景，直接转写歌曲内容。
+Song and singing transcription: handles complex singing scenarios such as a cappella and accompanied singing, transcribing song content directly.
 
-低误识别：无语音测试准确率达到 99%，可减少环境声、背景音乐和静音片段引发的错误转写。
+Low misrecognition: 99% accuracy on no-speech tests, reducing erroneous transcription caused by ambient sound, background music, and silent segments.
 
-上下文推理：错误率为 0.57%，相比 StepAudio 2.5 ASR 的 1.59% 降低 64.2%；相比豆包 ASR 2.0 的 1.00% 降低 43.0%。
+Contextual reasoning: 0.57% error rate—down 64.2% from StepAudio 2.5 ASR’s 1.59%, and down 43.0% from Doubao ASR 2.0’s 1.00%.
 
-垂类专名：覆盖体育、医药、化工、汽车、法律、金融和编程开发等 20+ 领域，平均错误率为 3.81%。
+Vertical-domain proper nouns: covering 20+ domains such as sports, pharmaceuticals, chemicals, automotive, legal, finance, and software development, with a 3.81% average error rate.
 
-相较上一代的全面跃升：中文、英文通用平均错误率分别降低 9.3% 和 25.0%，方言降低 22.3%，垂类领域降低 42.1%，中英混说降低 27.9%。
+Across-the-board gains over the previous generation: average error rates down 9.3% for general Chinese and 25.0% for English, 22.3% for dialects, 42.1% for vertical domains, and 27.9% for mixed Chinese-English.
 
-长上下文能力：上下文推理错误率相比上一代降低 64.2%。
+Versus leading commercial models: compared with Doubao ASR 2.0, average error rates down 18.6% for general Chinese, 60.4% for English, 23.3% for heavy accents, 40.3% for long audio, and 43.0% for contextual reasoning.
 
-对比主要商业模型：相比豆包 ASR 2.0，中文通用、英文、重口音、长音频和上下文推理平均错误率分别降低 18.6%、60.4%、23.3%、40.3% 和 43.0%。
+Real-world complex audio: 3.97% CER on the AISHELL-6 whisper test, better than the previous generation’s 5.36%; stable recognition across very fast speech, slurring, liaison, and dragging tests.
 
-真实复杂声音：AISHELL-6 悄悄话测试 CER 为 3.97%，优于上一代的 5.36%；在极快语速、含糊、连读和拖沓等测试中保持稳定识别能力。
-
-StepAudio 3 ASR Max 将通过 API 提供服务，可用于会议纪要、视频字幕、直播内容理解、智能客服、车载交互、医疗记录、金融服务和专业内容生产等场景，让语音内容更准确地被理解、检索和使用。
-
-语音识别（流式返回文本）
-
-POST /v1/audio/asr/sse
-
-一次性提交音频，SSE 流式返回识别文本。
+StepAudio 3 ASR Max is offered through the API and can be used for meeting minutes, video subtitles, live-stream content understanding, smart customer service, in-vehicle interaction, medical records, financial services, and professional content production—making spoken content more accurately understood, searched, and used.

@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 48 |
+| [Technical Report](technical-reports/README.md) | 52 |
 | [Model Card](model-cards/README.md) | 41 |
 | [System Card](system-cards/README.md) | 4 |
 
@@ -26,10 +26,12 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2026-11-10 | [Gemini 4 Carbon Model Card](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
 | 2026-11-05 | [Gemini Omni 1.2 Flash Model Card](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) |
 | 2026-11 | [Gemini 4 Carbon Safety & Security Report](https://deepmind.google/models/model-cards/gemini-4-carbon/) | [System Card](../../reports/system-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-carbon/) |
+| 2026-10-27 | [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](https://arxiv.org/abs/2610.37364) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.37364) |
 | 2026-10-13 | [Gemini 4 Argon Safety and Security Report](https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/) | [System Card](../../reports/system-cards.md) | [Source](https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/) |
 | 2026-10-13 | [Gemini 4 Argon Model Card](https://deepmind.google/models/model-cards/gemini-4-argon/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/gemini-4-argon/) |
 | 2026-10-06 | [Nano Banana 2.1 Model Card](https://deepmind.google/models/model-cards/nano-banana-2-1/) | [Model Card](../../reports/model-cards.md) | [Source](https://deepmind.google/models/model-cards/nano-banana-2-1/) |
 | 2026-09-03 | [WeatherNext 3: Increasing Resolution and Performance of Global Weather Models with Raw Observations](https://arxiv.org/abs/2609.03582) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.03582) |
+| 2026-07-31 | [DiffusionGemma Technical Report](https://arxiv.org/abs/2608.00146) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2608.00146) |
 | 2026-07-29 | [Gemini Robotics 2: Safety Evaluations](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
 | 2026-07-02 | [Gemma 4 Technical Report](https://arxiv.org/abs/2607.02770) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.02770) |
 | 2026-05-26 | [Gemini Embedding 2: A Native Multimodal Embedding Model from Gemini](https://arxiv.org/abs/2605.27295) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2605.27295) |
@@ -38,10 +40,12 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2025-12-16 | [T5Gemma 2: Seeing, Reading, and Understanding Longer](https://deepmind.google/models/gemma/t5gemma/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://deepmind.google/models/gemma/t5gemma/) |
 | 2025-12-04 | [SIMA 2: A Generalist Embodied Agent for Virtual Worlds](https://arxiv.org/abs/2512.04797) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2512.04797) |
 | 2025-09-24 | [EmbeddingGemma: Powerful and Lightweight Text Representations](https://arxiv.org/abs/2509.20354) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2509.20354) |
+| 2025-08-06 | [Live Music Models](https://arxiv.org/abs/2508.04651) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2508.04651) |
 | 2025-07-07 | [MedGemma Technical Report](https://arxiv.org/abs/2507.05201) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2507.05201) |
 | 2025-07-07 | [Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities](https://arxiv.org/abs/2507.06261) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2507.06261) |
 | 2025-04-08 | [TxGemma: Efficient and Agentic LLMs for Therapeutics](https://deepmind.google/models/gemma/txgemma/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://deepmind.google/models/gemma/txgemma/) |
 | 2025-04-08 | [Encoder-Decoder Gemma: Improving the Quality-Efficiency Trade-Off via Adaptation](https://arxiv.org/abs/2504.06225) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2504.06225) |
+| 2025-04-01 | [ShieldGemma 2: Robust and Tractable Image Content Moderation](https://arxiv.org/abs/2504.01081) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2504.01081) |
 | 2025-03-25 | [Gemma 3 Technical Report](https://arxiv.org/abs/2503.19786) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2503.19786) |
 | 2025-03-25 | [Gemini Robotics: Bringing AI into the Physical World](https://arxiv.org/abs/2503.20020) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2503.20020) |
 | 2024-12-04 | [PaliGemma 2: A Family of Versatile VLMs for Transfer](https://arxiv.org/abs/2412.03555) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2412.03555) |

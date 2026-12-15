@@ -1,57 +1,27 @@
 # GPT-4o Mini TTS
 
-[Official source](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts)
+[Official source](https://developers.openai.com/api/docs/guides/text-to-speech)
 
-Text-to-speech model powered by GPT-4o mini
+## Text to speech
 
-GPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.
+Learn how to turn text into lifelike spoken audio.
 
-Text tokens
+The tts-1, tts-1-hd, and gpt-4o-mini-tts models are deprecated and will shut down on January 6, 2027. Migrate to gpt-realtime-2.1-mini using the Realtime API. This is a change of API workflow: gpt-realtime-2.1-mini isn’t a supported model for /v1/audio/speech. Existing integrations can use the Speech API workflows shown below until shutdown. See the deprecation notice.
 
-Per 1M tokens
+The Audio API provides a speech endpoint based on our GPT-4o mini TTS (text-to-speech) model. Available voices depend on the model; see Voice options. You can use the endpoint to:
 
-Input
+Our usage policies require you to provide a clear disclosure to end users that the TTS voice they are hearing is AI-generated and not a human voice.
 
-$0.60
+For existing Speech API integrations, gpt-4o-mini-tts lets you use prompts to control these aspects of speech:
 
-Audio tokens
+Our other text-to-speech models are tts-1 and tts-1-hd. The tts-1 model provides lower latency, but at a lower quality than the tts-1-hd model.
 
-Per 1M tokens
+The TTS endpoint provides 13 built‑in voices to control how speech is rendered from text. Hear and play with these voices in OpenAI.fm, our interactive demo for trying the latest text-to-speech model in the OpenAI API. Voices are currently optimized for English.
 
-Output
+For best quality, we recommend using marin or cedar.
 
-$12.00
+Voice availability depends on the model. The tts-1 and tts-1-hd models support a smaller set: alloy, ash, coral, echo, fable, onyx, nova, sage, and shimmer.
 
-Modalities
+If you use fable, nova, or onyx, choose a different voice before migrating to the Realtime API. See the realtime conversations guide for available Realtime voices.
 
-Text
-
-Input only
-
-Image
-
-Not supported
-
-Audio
-
-Output only
-
-Video
-
-Not supported
-
-Snapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o mini TTS.
-
-gpt-4o-mini-tts
-
-gpt-4o-mini-tts-2025-12-15
-
-Deprecated
-
-gpt-4o-mini-tts-2025-03-20
-
-Deprecated
-
-Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.
-
-TierRPMTPMFreeNot supportedBuild2,000150,000Launch10,0002,000,000Grow10,0008,000,000
+The Speech API provides support for realtime audio streaming using chunk transfer encoding. This means the audio can be played before the full file is generated and made accessible.

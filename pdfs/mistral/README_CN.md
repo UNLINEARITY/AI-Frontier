@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 14 |
+| [技术报告](technical-reports/README_CN.md) | 15 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -19,6 +19,7 @@
 | 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | Voxtral Transcribe 3: Under the hood.（待补齐） | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
 | 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
+| 2026-11-30 | [Clipstral: Image, Video, and Multilingual Text Embedder](https://arxiv.org/abs/2611.40240) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2611.40240) |
 | 2026-11 | [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://mistral.ai/news/mistral-large-4-oss/) |
 | 2026-10-29 | Mistral-Large-4-1T-A52B Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | 2026-10-27 | [Timestral](https://arxiv.org/abs/2610.37585) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.37585) |

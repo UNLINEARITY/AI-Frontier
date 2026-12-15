@@ -6443,8 +6443,8 @@
     "published_date": "",
     "source_updated_date": "2026-10-05",
     "source_url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
-    "pdf_url": "",
-    "notes": "Official HTML AWS AI Service Card. Applicability date October 5 is not proof of first publication. Classified by complete-service risk/use/mitigation scope, not as a Technical Report; no PDF verified."
+    "pdf_url": "https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-2-5-sonic/nova-2-5-sonic.pdf",
+    "notes": "Official HTML AWS AI Service Card. Applicability date October 5 is not proof of first publication. Classified by complete-service risk/use/mitigation scope, not as a Technical Report; no PDF verified. Official AWS AI Service Card PDF archived from docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-2-5-sonic/nova-2-5-sonic.pdf (2026-12-15)."
   },
   {
     "vendor": "google",
@@ -8859,5 +8859,126 @@
     "source_url": "https://huggingface.co/google/magenta-realtime-3",
     "pdf_url": "",
     "notes": "Official web model card. No separate PDF or first publication date verified."
+  },
+  {
+    "vendor": "qwen",
+    "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+    "slug": "qwen-image-2-1-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-12-11",
+    "source_updated_date": "2026-12-11",
+    "source_url": "https://arxiv.org/abs/2612.18943",
+    "notes": "Official Qwen-Image-2.1 technical report archived from arXiv 2612.18943v1 (linked from QwenLM/Qwen-Image-2.1 README).",
+    "pdf_url": "https://arxiv.org/pdf/2612.18943v1"
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Spark 1.3 Evaluation Report",
+    "slug": "muse-spark-1-3-evaluation-report",
+    "document_type": "system_card",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+    "notes": "Official 140-page Muse Spark 1.3 Evaluation Report PDF from research.meta.ai/static/muse-spark-1-3-evaluation-report.",
+    "pdf_url": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report"
+  },
+  {
+    "vendor": "meta",
+    "title": "Muse Spark 1.2 & Muse Code Evaluation Methodology",
+    "slug": "muse-spark-1-2-evaluation-methodology",
+    "document_type": "technical_report",
+    "published_date": "",
+    "source_updated_date": "",
+    "source_url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
+    "notes": "Official Muse Spark 1.2 & Muse Code Evaluation Methodology PDF from research.meta.ai/static/muse-spark-1-2-methodology.",
+    "pdf_url": "https://research.meta.ai/static/muse-spark-1-2-methodology"
+  },
+  {
+    "vendor": "google",
+    "title": "DiffusionGemma Technical Report",
+    "slug": "diffusiongemma-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-07-31",
+    "source_updated_date": "2026-07-31",
+    "source_url": "https://arxiv.org/abs/2608.00146",
+    "notes": "Official DiffusionGemma technical report archived from arXiv 2608.00146v1.",
+    "pdf_url": "https://arxiv.org/pdf/2608.00146v1"
+  },
+  {
+    "vendor": "google",
+    "title": "EmbeddingGemma 2: Unified and Efficient Multimodal Representations",
+    "slug": "embeddinggemma-2-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-10-27",
+    "source_updated_date": "2026-11-09",
+    "source_url": "https://arxiv.org/abs/2610.37364",
+    "notes": "Official EmbeddingGemma 2 technical report archived from arXiv 2610.37364v2.",
+    "pdf_url": "https://arxiv.org/pdf/2610.37364v2"
+  },
+  {
+    "vendor": "google",
+    "title": "ShieldGemma 2: Robust and Tractable Image Content Moderation",
+    "slug": "shieldgemma-2-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2025-04-01",
+    "source_updated_date": "2025-04-08",
+    "source_url": "https://arxiv.org/abs/2504.01081",
+    "notes": "Official ShieldGemma 2 technical report archived from arXiv 2504.01081v2.",
+    "pdf_url": "https://arxiv.org/pdf/2504.01081v2"
+  },
+  {
+    "vendor": "google",
+    "title": "Live Music Models",
+    "slug": "live-music-models",
+    "document_type": "technical_report",
+    "published_date": "2025-08-06",
+    "source_updated_date": "2025-11-05",
+    "source_url": "https://arxiv.org/abs/2508.04651",
+    "notes": "Official Google DeepMind Lyria / Magenta RealTime paper archived from arXiv 2508.04651v3 (cited from google/magenta-realtime-3 model card).",
+    "pdf_url": "https://arxiv.org/pdf/2508.04651v3"
+  },
+  {
+    "vendor": "mistral",
+    "title": "Clipstral: Image, Video, and Multilingual Text Embedder",
+    "slug": "clipstral-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-11-30",
+    "source_updated_date": "2026-11-30",
+    "source_url": "https://arxiv.org/abs/2611.40240",
+    "notes": "Official Clipstral (Mistral Multimodal Embed 1B) technical report archived from arXiv 2611.40240v1.",
+    "pdf_url": "https://arxiv.org/pdf/2611.40240v1"
+  },
+  {
+    "vendor": "nvidia",
+    "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
+    "slug": "nemotron-3-5-embed-and-rerank",
+    "document_type": "technical_report",
+    "published_date": "2026-12-01",
+    "source_updated_date": "2026-12-01",
+    "source_url": "https://arxiv.org/abs/2612.02850",
+    "notes": "Official NVIDIA Nemotron 3 Embed and Nemotron 3.5 Embed & Rerank technical report archived from arXiv 2612.02850v1.",
+    "pdf_url": "https://arxiv.org/pdf/2612.02850v1"
+  },
+  {
+    "vendor": "nvidia",
+    "title": "NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities",
+    "slug": "nemotron-labs-voicechat",
+    "document_type": "technical_report",
+    "published_date": "2026-09-18",
+    "source_updated_date": "2026-10-01",
+    "source_url": "https://arxiv.org/abs/2609.21967",
+    "notes": "Official NVIDIA NemotronLabs VoiceChat 11B technical report archived from arXiv 2609.21967v2.",
+    "pdf_url": "https://arxiv.org/pdf/2609.21967v2"
+  },
+  {
+    "vendor": "nvidia",
+    "title": "Nemotron 3.5 Transcribe Technical Report",
+    "slug": "nemotron-3-5-transcribe-technical-report",
+    "document_type": "technical_report",
+    "published_date": "2026-10-28",
+    "source_updated_date": "",
+    "source_url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/",
+    "notes": "Official 67-page NVIDIA Nemotron 3.5 Transcribe Technical Report PDF from research.nvidia.com.",
+    "pdf_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf"
   }
 ]

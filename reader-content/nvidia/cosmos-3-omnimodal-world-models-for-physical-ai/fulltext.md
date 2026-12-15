@@ -399,6 +399,8 @@ Actions provide the causal variables that connect observed world states across t
 
 ![](images/e0c15244e59fd08d4f51e30d0ad28128b09b53cce67b336155fb62b40617cc8a.webp)
 
+Figure 9: **Action data distribution.** Hours are aggregated over the four main action-data pillars in the final curated action mid-training set, which contains $8.4$M episodes and $61.3$K hours.
+
 | **Embodiment** | **Data source** | **Tasks** | **Episodes** | **Hours** |
 |:---|:---|:--:|:--:|:--:|
 | AgiBot | \[37\] | 338 | 239.4K | 4.37K |
@@ -419,7 +421,7 @@ Table 4: **Robotics data breakdown.** Grouped by robot embodiment.
 
 - *Camera motion.* Camera motion data contributes $4.6$K hours ($7.5\%$), mined from our pre-training video dataset. We convert these videos into action trajectories by estimating camera poses with ViPE \[128\] and DepthAnything3 \[165\]. To ensure data quality, we rigorously filter the dataset to remove clips with unreliable pose estimation, such as those exhibiting excessive jitter or abnormal camera intrinsics. All camera poses are kept in metric scale and converted to the unified action coordinate convention. This curation process yields a dataset of $1.9$M clips.
 
-**Data processing pipeline.** We convert each source using the unified action tokenization described in Sec. 2.1.3. To balance action magnitudes across embodiments after this conversion, we compute per-dimension normalizers from the training data and scale action channels to a comparable range of roughly $[-1,1]$. For data with multiple synchronized viewpoints, we concatenate the views into a canvas and store the camera layout in metadata, as shown in Fig. 32. Rather than filtering out idle operations, we retain them and record the idle-step count in metadata, allowing downstream sampling to explicitly balance active and inactive segments.
+**Data processing pipeline.** We convert each source using the unified action tokenization described in Sec. 2.1.3. To balance action magnitudes across embodiments after this conversion, we compute per-dimension normalizers from the training data and scale action channels to a comparable range of roughly $[-1,1]$. For data with multiple synchronized viewpoints, we concatenate the views into a canvas and store the camera layout in metadata, as shown in Fig. 30. Rather than filtering out idle operations, we retain them and record the idle-step count in metadata, allowing downstream sampling to explicitly balance active and inactive segments.
 
 # 4 Training
 
@@ -1307,7 +1309,7 @@ Table 20: **Fast adaptation to a new embodiment using LIBERO-10.** Closed-loop s
 
 **Action data synergy.**
 
-Choosing which action domains to train together is a practical mixture-design problem: an added domain can provide a useful visual-action prior, but it can also dilute supervision for the target domain. Inspired by recent work on language-domain transfer \[178\], which measures how training on one language benefits or interferes with another, we build analogous transfer maps for action mid-training across ego-motion domains (Camera Motion, Autonomous Vehicle), robot manipulation domains (Google Robot, WidowX-250, Franka Panda Single, Franka Panda Dual, AgiBot), and human egocentric motion (Egocentric). The quantitative synergy matrices are summarized in Figure 28 and Figure 31. We report PSNR for FD and MSE for ID. For policy mode, we report the minimum PSNR and MSE across 4 rollouts because the rollout distribution is multimodal. In each synergy matrix, an off-diagonal cell uses a 50/50 mixture of the row and column domains for 4,000 iterations, while a diagonal cell is the corresponding single-domain baseline at 2,000 iterations. This setup matches the per-domain training budget between single-domain and paired runs. Each row fixes the evaluation domain, and columns vary the single-domain or paired training setting. Positive deltas indicate cross-domain transfer, while negative deltas indicate interference.
+Choosing which action domains to train together is a practical mixture-design problem: an added domain can provide a useful visual-action prior, but it can also dilute supervision for the target domain. Inspired by recent work on language-domain transfer \[178\], which measures how training on one language benefits or interferes with another, we build analogous transfer maps for action mid-training across ego-motion domains (Camera Motion, Autonomous Vehicle), robot manipulation domains (Google Robot, WidowX-250, Franka Panda Single, Franka Panda Dual, AgiBot), and human egocentric motion (Egocentric). The quantitative synergy matrices are summarized in Fig. 28 and Fig. 29. We report PSNR for FD and MSE for ID. For policy mode, we report the minimum PSNR and MSE across 4 rollouts because the rollout distribution is multimodal. In each synergy matrix, an off-diagonal cell uses a 50/50 mixture of the row and column domains for 4,000 iterations, while a diagonal cell is the corresponding single-domain baseline at 2,000 iterations. This setup matches the per-domain training budget between single-domain and paired runs. Each row fixes the evaluation domain, and columns vary the single-domain or paired training setting. Positive deltas indicate cross-domain transfer, while negative deltas indicate interference.
 
 We summarize our key findings below:
 
@@ -1319,7 +1321,7 @@ Figure 28: **Synergy study across ego-motion and robot manipulation domains.** R
 
 - *Robot manipulation domains share early-training priors.* The robot-domain panels in Figure 28 show broad early transfer among manipulation datasets, especially for domains with lower-performing single-domain baselines or more heterogeneous data. WidowX-250 benefits strongly from Google Robot, gaining +1.39 FD PSNR and +2.29 policy PSNR, with matching improvements in ID and policy MSE. Google Robot also gains from several robot co-training partners, with FD PSNR improvements up to +0.89 and policy PSNR improvements up to +1.44. By contrast, the Franka Panda single-arm and dual-arm entries in this synergy study correspond to small RoboMIND Franka subsets \[312\], with only 23 and 4 hours of data, respectively. Compared with the much larger action-data sources summarized in Figure 9, these small target domains saturate quickly under single-domain training, so adding larger co-training domains yields smaller or mixed gains on their own evaluations. However, they still provide useful transfer to other domains when used as co-trained sources.
 
-- *Human egocentric motion helps robot adaptation.* Figure 29 shows modest but consistent transfer between egocentric motion and AgiBot. Egocentric data improves AgiBot FD PSNR from 23.07 to 23.20 (+0.13), while AgiBot slightly improves egocentric FD PSNR from 15.13 to 15.16 (+0.03). The warmup curve in Figure 30 further tests this transfer as an initialization effect: we first warm up the base PT-init checkpoint on egocentric motion and then adapt it to AgiBot, comparing against direct AgiBot adaptation from the same PT-init checkpoint. Starting from the egocentric-warmed checkpoint improves AgiBot FD PSNR at every measured step, with gains of +0.94 at 5K and roughly +1.3–1.6 later in training. Together, these results suggest that egocentric human action data provides a useful manipulation prior for robot adaptation, while domain-aware sampling or specialization remains important as training progresses.
+- *Human egocentric motion helps robot adaptation.* Figure 29a shows modest but consistent transfer between egocentric motion and AgiBot. Egocentric data improves AgiBot FD PSNR from 23.07 to 23.20 (+0.13), while AgiBot slightly improves egocentric FD PSNR from 15.13 to 15.16 (+0.03). The warmup curve in Figure 29b further tests this transfer as an initialization effect: we first warm up the base PT-init checkpoint on egocentric motion and then adapt it to AgiBot, comparing against direct AgiBot adaptation from the same PT-init checkpoint. Starting from the egocentric-warmed checkpoint improves AgiBot FD PSNR at every measured step, with gains of +0.94 at 5K and roughly +1.3–1.6 later in training. Together, these results suggest that egocentric human action data provides a useful manipulation prior for robot adaptation, while domain-aware sampling or specialization remains important as training progresses.
 
 ![](images/bdbf6e8fe13abe3d81f114398da76182f5fc2d7fd1089d840db6635d77c67a47.webp)
 
@@ -1327,9 +1329,9 @@ Figure 29a: Synergy between AgiBot and Egocentric motion.
 
 ![](images/c2edeb8c7a69772a9b812d8aa3c5e92e0be967c23e156be14eb21df152861f42.webp)
 
-Figure 30b: AgiBot benefits from Egocentric warmup.
+Figure 29b: AgiBot benefits from Egocentric warmup.
 
-Figure 31: **Egocentric motion as a robot-adaptation prior.** (a) The matrix measures pairwise transfer between AgiBot robot manipulation and Egocentric motion. (b) The curve compares AgiBot adaptation from an Egocentric-warmed checkpoint against direct adaptation from the *PT-init* checkpoint.
+Figure 29: **Egocentric motion as a robot-adaptation prior.** (a) The matrix measures pairwise transfer between AgiBot robot manipulation and Egocentric motion. (b) The curve compares AgiBot adaptation from an Egocentric-warmed checkpoint against direct adaptation from the *PT-init* checkpoint.
 
 **Conclusion.**
 
@@ -1942,11 +1944,11 @@ For action-related tasks, the model accepts a natural-language description of th
       "aspect_ratio": "<width,height>"
     }
 
-The `cinematography.framing` field is filled to describe the input or output viewpoints, covering first-person, third-person, wrist-mounted, or concatenated camera views. The action entry spans the full generated clip, with the end time rounded from the measured duration; the top-level `duration` is truncated to integer seconds to remain consistent with the video JSON-caption format. Aspect ratios are mapped from a fixed set of generator resolutions. The optional `idle_frame` field indicates how many frames contain no action (idle frames). We omit idle-frame metadata for inverse-dynamics samples as action prediction should strictly follow the video instead of user preferences. Fig. 32 shows a multiview example in which the concatenated camera layout is encoded directly in the JSON prompt. We use Claude-Opus-4.6 for prompt upsampling.
+The `cinematography.framing` field is filled to describe the input or output viewpoints, covering first-person, third-person, wrist-mounted, or concatenated camera views. The action entry spans the full generated clip, with the end time rounded from the measured duration; the top-level `duration` is truncated to integer seconds to remain consistent with the video JSON-caption format. Aspect ratios are mapped from a fixed set of generator resolutions. The optional `idle_frame` field indicates how many frames contain no action (idle frames). We omit idle-frame metadata for inverse-dynamics samples as action prediction should strictly follow the video instead of user preferences. Fig. 30 shows a multiview example in which the concatenated camera layout is encoded directly in the JSON prompt. We use Claude-Opus-4.6 for prompt upsampling.
 
 ![](images/16e94b389d9ccc6c52669cbe6d967424a4964b0ab10d7e09fc7a802d8eb57b61.webp)
 
-Figure 32: **Multiview action prompt formatting.** When multiple viewpoints are available, we concatenate them into a single canvas and attach view-layout metadata in the structured JSON prompt so the model can associate each pixel region with its camera stream.
+Figure 30: **Multiview action prompt formatting.** When multiple viewpoints are available, we concatenate them into a single canvas and attach view-layout metadata in the structured JSON prompt so the model can associate each pixel region with its camera stream.
 
 ## B.6 Cosmos 3 Generator Negative Prompt
 
@@ -2213,7 +2215,7 @@ Table 22: **Overview of SDG datasets**. RGB, depth, instance segmentation (Seg),
 
 ![](images/433f6ae45f205aca7689116a527c4bc0b7ec5f07663c79551cce9eca047e92fd.webp)
 
-Figure 33: **SDG-PhyxSim**. A single frame of the `wrecking_ball` scene at the moment of impact (`Corner` camera). From left to right: RGB, center-of-mass displacement, cumulative rotation, linear velocity, and angular velocity.
+Figure 31: **SDG-PhyxSim**. A single frame of the `wrecking_ball` scene at the moment of impact (`Corner` camera). From left to right: RGB, center-of-mass displacement, cumulative rotation, linear velocity, and angular velocity.
 
 **Overview.**
 
@@ -2261,7 +2263,7 @@ In addition to the modalities listed in Table 22, every camera of every run pro
 
 - *Static per-object physics (JSON).* World gravity, and per-rigid-body mass, diagonal inertia tensor, body-frame center of mass, principal-axes quaternion, static and dynamic friction, restitution, density, and collision flag, keyed by USD prim path and segmentation color.
 
-- *Physics-colorized videos.* Per-camera, per-quantity MP4s in which each object’s color encodes its instantaneous physics state (red = X, green = Y, blue = Z; stationary objects gray; saturation grows with magnitude), normalized to the NPZ bounds so the same color maps to the same physical magnitude within a clip (see Fig. 33).
+- *Physics-colorized videos.* Per-camera, per-quantity MP4s in which each object’s color encodes its instantaneous physics state (red = X, green = Y, blue = Z; stationary objects gray; saturation grows with magnitude), normalized to the NPZ bounds so the same color maps to the same physical magnitude within a clip (see Fig. 31).
 
 - *Scene file (USD).* The self-contained `.usda` used to produce the run, replayable exactly in Isaac Sim.
 
@@ -2271,11 +2273,11 @@ Metric depth is encoded as a 16-bit FFV1 MKV per camera, with the per-camera qua
 
 **Overview.**
 
-PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes, abbreviated here as SDG-RobotSim, is a fully synthetic robotics video corpus for Cosmos training. It is designed to improve physical plausibility, embodiment persistence, contact understanding, long-horizon robot video modeling, and action-conditioned reasoning. The public v1.0 release contains 386,270 RGB MP4 clips across collision, manipulation, and humanoid motion. Rather than modeling one platform exhaustively, the release covers mobile robots, quadrupeds, humanoids, fixed-base manipulators, bimanual systems, and dexterous hand-arm embodiments. An overview of the dataset composition is shown in Fig. 34.
+PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes, abbreviated here as SDG-RobotSim, is a fully synthetic robotics video corpus for Cosmos training. It is designed to improve physical plausibility, embodiment persistence, contact understanding, long-horizon robot video modeling, and action-conditioned reasoning. The public v1.0 release contains 386,270 RGB MP4 clips across collision, manipulation, and humanoid motion. Rather than modeling one platform exhaustively, the release covers mobile robots, quadrupeds, humanoids, fixed-base manipulators, bimanual systems, and dexterous hand-arm embodiments. An overview of the dataset composition is shown in Fig. 32.
 
 ![](images/53284f386beb161251f3538c23448f34496df811c376a7edcbe4f1ab05408311.webp)
 
-Figure 34: **Overview of the SDG-RobotSim dataset.** Clips are partitioned into three task categories—Motion, Manipulation, and Collision—with each category further broken down by its dominant robot embodiment.
+Figure 32: **Overview of the SDG-RobotSim dataset.** Clips are partitioned into three task categories—Motion, Manipulation, and Collision—with each category further broken down by its dominant robot embodiment.
 
 **Generation pipelines.**
 
@@ -2331,7 +2333,7 @@ Police Cars
 
 Weather Change
 
-Figure 43: **SDG-DriveSim dataset.** SDG-DriveSim is built to cover long-tail, rare scenarios which are hard to capture in real world. Eight representative driving scenarios are provided from the dataset.
+Figure 33: **SDG-DriveSim dataset.** SDG-DriveSim is built to cover long-tail, rare scenarios which are hard to capture in real world. Eight representative driving scenarios are provided from the dataset.
 
 **Simulation setup.**
 
@@ -2353,7 +2355,7 @@ SDG-SynHuman (PhysicsAI-WorldModel-Synthetic-Digital-Human-Scenes) is a large-sc
 
 ![](images/2a0cf0967101ee4011bafa36489f34312eab0a0d392fac302f58fd093ed23059.webp)
 
-Figure 44: **SDG-SynHuman samples.** From left to right: RGB, depth; exterior and interior views.
+Figure 34: **SDG-SynHuman samples.** From left to right: RGB, depth; exterior and interior views.
 
 **Simulation setup.**
 
@@ -2397,7 +2399,7 @@ Table 24: **Secondary camera-motion activity durations in SDG-SynHuman.** Second
 
 **Metadata and annotations.**
 
-The dataset is delivered in 1,215 tar shards under , each bundling 200 samples. Per sample (keyed by UUID): RGB as H.264 in ; FFV1 lossless 1080p depth in with a companion JSON recording depth range, resolution, frame rate, and dtype for metric reconstruction; per-frame camera data in ; scene-level metadata in (environment, lighting, agents, camera configuration, animation tasks); and asset-level metadata in (spawned inventory, motion assets, placements, provenance). All annotations are generated deterministically from the USD scene graph.  Fig. 44 shows sample RGB and depth outputs, for both the exterior and interior views.
+The dataset is delivered in 1,215 tar shards under `shards/`, each bundling 200 samples. Per sample (keyed by UUID): RGB as H.264 in `video/uuid.mp4`; FFV1 lossless 1080p depth in `depth/uuid.mkv` with a companion JSON recording depth range, resolution, frame rate, and dtype for metric reconstruction; per-frame camera data in `meta/uuid_camera.json`; scene-level metadata in `metas/uuid.json` (environment, lighting, agents, camera configuration, animation tasks); and asset-level metadata in `description/uuid.json` (spawned inventory, motion assets, placements, provenance). All annotations are generated deterministically from the USD scene graph.  Fig. 34 shows sample RGB and depth outputs, for both the exterior and interior views.
 
 ## C.5 SDG-Warehouse
 
@@ -2405,15 +2407,17 @@ The dataset is delivered in 1,215 tar shards under , each bundling 200 samples. 
 
 **Common simulation infrastructure.** All four scenarios are built on NVIDIA Isaac Sim. Procedural scene composition—warehouse layout, shelf placement, prop variation, and per-light randomization of color temperature, intensity, exposure, and color—is handled by Isaac Sim Replicator Object (IRO). Agent and sensor population—worker spawning and behavior, forklift placement and navigation, and the camera rigs that define the dataset’s multi-view viewpoints—is handled by Isaac Sim Replicator Agent (IRA). Camera placement is parametric, with height, distance, and look-down angle sampled per run, and worker assets and motions are sampled from Isaac Sim’s character library to diversify human appearance and gait. Each simulation run is seeded with a unique random seed that controls all randomized variables (scene composition, lighting, agent identity and motion, camera pose, and event timing), so runs are independent and reproducible.
 
-**Annotation schema.** Each camera viewpoint provides an H.264 RGB clip with synchronized per-frame annotations: metric depth (raw plus log-normalized colorized variant); instance segmentation (per-pixel IDs traceable to specific simulated objects, with a colorized variant); shaded segmentation (3D-aware rendering with normal-based shading); a Canny edge map computed on the shaded segmentation; 2D tight and loose axis-aligned bounding boxes plus 3D oriented bounding boxes for every tracked agent and prop; and per-frame camera intrinsics and extrinsics. Each annotation stream is also released as an encoded video alongside the RGB clip. Run-level structured metadata records scenario type, random seed, asset and agent inventory, event parameters (e.g., forklift dodge distance, fire ignition location, exit waypoints), and lighting randomization. Figure 45 shows the modalities for one frame per scenario.
+**Annotation schema.** Each camera viewpoint provides an H.264 RGB clip with synchronized per-frame annotations: metric depth (raw plus log-normalized colorized variant); instance segmentation (per-pixel IDs traceable to specific simulated objects, with a colorized variant); shaded segmentation (3D-aware rendering with normal-based shading); a Canny edge map computed on the shaded segmentation; 2D tight and loose axis-aligned bounding boxes plus 3D oriented bounding boxes for every tracked agent and prop; and per-frame camera intrinsics and extrinsics. Each annotation stream is also released as an encoded video alongside the RGB clip. Run-level structured metadata records scenario type, random seed, asset and agent inventory, event parameters (e.g., forklift dodge distance, fire ignition location, exit waypoints), and lighting randomization. Figure 35 shows the modalities for one frame per scenario.
 
 ![](images/d98d137687280b559181496521c0630e1a99ca2645a4bc5433ecef726b84d36f.webp)
 
-Figure 45: **SDG-Warehouse dataset.** Sample view of the four scenarios and the annotations (RGB clips, metric depth, instance segmentation, shaded segmentation, and Canny edge).
+Figure 35: **SDG-Warehouse dataset.** Sample view of the four scenarios and the annotations (RGB clips, metric depth, instance segmentation, shaded segmentation, and Canny edge).
 
 ## C.6 Distribution of SDG Datasets
 
 ![](images/1b99aadd75208fe27348ff832fb695546afa4107ede77f85d001216994d3931c.webp)
+
+Figure 36: **Joint embedding geometry of pre-train and SDG.** PCA$\rightarrow$UMAP projection of 20,000 pre-training cluster centroids (gray) and 200 randomly sampled clips from each SDG source. Each SDG source forms a distinct, tightly clustered region that overlaps only narrowly with the bulk pre-training distribution.
 
 | Source | CosSim $\uparrow$ | MMD$^2$ $\downarrow$ | \#Local |
 |:---|:--:|:--:|:--:|
@@ -2426,7 +2430,7 @@ Figure 45: **SDG-Warehouse dataset.** Sample view of the four scenarios and the 
 
 Table 25: **Distance from SDG to the pre-training manifold.** Computed on 100K random clips per source against the 20,000 centroids. *CosSim* is the mean of $\max_j \cos(\mathbf{g}_i, \mathbf{c}_j)$. *MMD$^2$* is an unbiased local Maximum Mean Discrepancy (RBF kernel, median-heuristic bandwidth). *\#Local* is the number of distinct centroids the source's neighborhood spans. All SDG sources sit far from the pre-training distribution—a necessary complement rather than a redundant subset.
 
-To verify that synthetic content is genuinely complementary to the pre-training corpus, we analyze its position in the Cosmos-Embed1 video embedding space relative to clusters from the pre-training distribution. Fig. 46 visualizes the joint geometry of pre-training and SDG embeddings, while Table 25 quantifies the distance from each SDG source to the pre-training manifold using an in-distribution self-reference as a baseline. Together, these results show that SDG occupies long-tail regions of the embedding space that are not sufficiently covered by web-scale pre-training alone.
+To verify that synthetic content is genuinely complementary to the pre-training corpus, we analyze its position in the Cosmos-Embed1 video embedding space relative to clusters from the pre-training distribution. Fig. 36 visualizes the joint geometry of pre-training and SDG embeddings, while Table 25 quantifies the distance from each SDG source to the pre-training manifold using an in-distribution self-reference as a baseline. Together, these results show that SDG occupies long-tail regions of the embedding space that are not sufficiently covered by web-scale pre-training alone.
 
 ## C.7 Ablation Study: Impact of SDG Datasets
 
@@ -2543,11 +2547,11 @@ The joint FD/ID/policy checkpoint improves the action-side metrics while preserv
 
 ## E.5 Video-Action Consistency
 
-In addition to the closed-loop success rate reported in §6.2.5 "Robot manipulation (policy)", we evaluate how well the video and action streams jointly predicted by Cosmos3-Nano-Policy-DROID remain aligned on RoboLab. Cosmos3-Nano-Policy-DROID is trained only on DROID, so RoboLab provides a held-out environment for testing this video-action consistency. For each predicted action chunk, we execute the same chunk in the RoboLab simulator and compute PSNR between the model-predicted video and the resulting simulator rollout, then aggregate the scores across action chunks for the left and wrist camera views. The left third-person view achieves 23.19 dB, comparable to the PSNR levels achieved by our robotics forward-dynamics models on DROID (Table 18). The wrist (eye-in-hand) view is more challenging because the camera moves with the end-effector and the model must infer newly revealed content; nevertheless, it reaches 17.33 dB. These results indicate strong consistency between the predicted actions and predicted videos. Figure 47 visualizes this consistency: the predicted frames closely match the corresponding frames from simulator rollouts initialized from the same state.
+In addition to the closed-loop success rate reported in §6.2.5 "Robot manipulation (policy)", we evaluate how well the video and action streams jointly predicted by Cosmos3-Nano-Policy-DROID remain aligned on RoboLab. Cosmos3-Nano-Policy-DROID is trained only on DROID, so RoboLab provides a held-out environment for testing this video-action consistency. For each predicted action chunk, we execute the same chunk in the RoboLab simulator and compute PSNR between the model-predicted video and the resulting simulator rollout, then aggregate the scores across action chunks for the left and wrist camera views. The left third-person view achieves 23.19 dB, comparable to the PSNR levels achieved by our robotics forward-dynamics models on DROID (Table 18). The wrist (eye-in-hand) view is more challenging because the camera moves with the end-effector and the model must infer newly revealed content; nevertheless, it reaches 17.33 dB. These results indicate strong consistency between the predicted actions and predicted videos. Fig. 37 visualizes this consistency: the predicted frames closely match the corresponding frames from simulator rollouts initialized from the same state.
 
 ![](images/ad3011e92c026fd0b66dbc2d6202bf44ff795e654a175f690e80e714f0c6bd6c.webp)
 
-Figure 47: **Predicted video vs. simulator rollout on RoboLab.** For the wrist and left cameras, *Sim Env* shows the video recorded by executing the predicted action chunk in the RoboLab simulator from the same initial state, while *Pred* shows the video predicted by **Cosmos3-Nano-Policy-DROID** jointly with that action chunk. We observe that the predicted video closely matches the simulator rollout.
+Figure 37: **Predicted video vs. simulator rollout on RoboLab.** For the wrist and left cameras, *Sim Env* shows the video recorded by executing the predicted action chunk in the RoboLab simulator from the same initial state, while *Pred* shows the video predicted by **Cosmos3-Nano-Policy-DROID** jointly with that action chunk. We observe that the predicted video closely matches the simulator rollout.
 
 # F Cosmos-HumanEval Benchmark (Cosmos-HUE)
 

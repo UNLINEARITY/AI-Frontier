@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 43 |
+| [Technical Report](technical-reports/README.md) | 44 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,6 +16,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.18943) |
 | 2026-12-04 | Qwen4-35B-A3B (official Hugging Face model card, Qwen org) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 | 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.28711) |
 | 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.25611) |

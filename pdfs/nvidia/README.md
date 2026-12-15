@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 32 |
+| [Technical Report](technical-reports/README.md) | 35 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -16,11 +16,14 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | First published | Report | Type | Official source |
 | --- | --- | --- | --- |
+| 2026-12-01 | [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.02850) |
 | 2026-11-16 | [Nemotron 3.5 Bolt E4B 4GB: An Open and Efficient Small Language Model for Fast Conversational Agents](https://arxiv.org/abs/2611.20771) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.20771) |
 | 2026-11-04 | [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.06627) |
 | 2026-11 | [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](https://research.nvidia.com/labs/gear/gr00t-2/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.nvidia.com/labs/gear/gr00t-2/) |
+| 2026-10-28 | [Nemotron 3.5 Transcribe Technical Report](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | 2026-10-28 | [Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI](https://arxiv.org/abs/2610.38095) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.38095) |
 | 2026-10-02 | [Large Language Continuous Diffusion Models](https://arxiv.org/abs/2610.02665) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.02665) |
+| 2026-09-18 | [NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities](https://arxiv.org/abs/2609.21967) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.21967) |
 | 2026-09-02 | [Post-Training Language Models for Gold-Medal Performance in Coding Competitions](https://arxiv.org/abs/2609.02849) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2609.02849) |
 | 2026-07-06 | [Unified Audio Intelligence Without Regressing on Text Intelligence](https://arxiv.org/abs/2607.05196) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.05196) |
 | 2026-07-05 | [Nemotron-Labs-3-Puzzle-75B-A9B: Compressing Hybrid MoE LLMs](https://arxiv.org/abs/2607.04371) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2607.04371) |

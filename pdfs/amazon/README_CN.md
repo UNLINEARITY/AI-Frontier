@@ -10,7 +10,7 @@
 | --- | ---: |
 | [技术报告](technical-reports/README_CN.md) | 4 |
 | [模型卡](model-cards/README_CN.md) | 0 |
-| [系统卡](system-cards/README_CN.md) | 4 |
+| [系统卡](system-cards/README_CN.md) | 5 |
 
 ## 全部报告
 
@@ -26,7 +26,7 @@
 | 2025-04-08 | [Amazon Nova Sonic: Technical Report and Model Card](https://www.amazon.science/publications/amazon-nova-sonic-technical-report-and-model-card) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://www.amazon.science/publications/amazon-nova-sonic-technical-report-and-model-card) |
 | 2024-12-03 | [The Amazon Nova Family of Models: Technical Report and Model Card](https://www.amazon.science/publications/the-amazon-nova-family-of-models-technical-report-and-model-card) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://www.amazon.science/publications/the-amazon-nova-family-of-models-technical-report-and-model-card) |
 | 未确认 | Amazon Nova Premier Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-premier.html) |
-| 未确认 | Amazon Nova 2.5 Sonic AI Service Card（待补齐） | [系统卡](../../reports/system-cards_CN.md) | [来源](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
+| 未确认 | [Amazon Nova 2.5 Sonic AI Service Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
 | 未确认 | [AWS AI Service Cards: Amazon Nova Act](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) |
 
 归档版本、文件校验值、抓取时间与版本更新时间见 [catalog.csv](../../catalog.csv)。

@@ -8,7 +8,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 
 | Type | Reports |
 | --- | ---: |
-| [Technical Report](technical-reports/README.md) | 14 |
+| [Technical Report](technical-reports/README.md) | 15 |
 | [Model Card](model-cards/README.md) | 0 |
 | [System Card](system-cards/README.md) | 0 |
 
@@ -19,6 +19,7 @@ Reports are ordered by recorded first publication date, newest first; unknown da
 | 2026-12-02 | [Crashtral: A Foundation Model for Full-Vehicle Crash Simulation](https://arxiv.org/abs/2612.04257) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2612.04257) |
 | 2026-12-01 | Voxtral Transcribe 3: Under the hood. (Pending) | [Technical Report](../../reports/technical-reports.md) | [Source](https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/) |
 | 2026-11-30 | Mistral-Multimodal-Embed-1B Model Card (Clipstral / Mistral Multimodal Embed) (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) |
+| 2026-11-30 | [Clipstral: Image, Video, and Multilingual Text Embedder](https://arxiv.org/abs/2611.40240) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2611.40240) |
 | 2026-11 | [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/) | [Technical Report](../../reports/technical-reports.md) | [Source](https://mistral.ai/news/mistral-large-4-oss/) |
 | 2026-10-29 | Mistral-Large-4-1T-A52B Model Card (Pending) | [Model Card](../../reports/model-cards.md) | [Source](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | 2026-10-27 | [Timestral](https://arxiv.org/abs/2610.37585) | [Technical Report](../../reports/technical-reports.md) | [Source](https://arxiv.org/abs/2610.37585) |

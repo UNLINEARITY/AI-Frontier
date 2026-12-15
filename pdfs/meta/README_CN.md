@@ -8,9 +8,9 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 35 |
+| [技术报告](technical-reports/README_CN.md) | 36 |
 | [模型卡](model-cards/README_CN.md) | 1 |
-| [系统卡](system-cards/README_CN.md) | 5 |
+| [系统卡](system-cards/README_CN.md) | 6 |
 
 ## 全部报告
 
@@ -57,6 +57,8 @@
 | 2022-11-16 | [Galactica: A Large Language Model for Science](https://arxiv.org/abs/2211.09085) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2211.09085) |
 | 2022-07-11 | [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2207.04672) |
 | 2022-05-02 | [OPT: Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2205.01068) |
+| 未确认 | [Muse Spark 1.3 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-1-3) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://research.meta.ai/blog/introducing-muse-spark-1-3) |
+| 未确认 | [Muse Spark 1.2 & Muse Code Evaluation Methodology](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 | 未确认 | [Muse Spark 1.1 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) | [系统卡](../../reports/system-cards_CN.md) | [来源](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) |
 | 未确认 | Muse Glimmer 30B Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
 | 未确认 | Llama 4 Model Card（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md) |

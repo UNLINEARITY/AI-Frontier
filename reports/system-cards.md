@@ -2,7 +2,7 @@
 
 [All reports](../README.md) · [Document types](../README.md#choose-the-right-document) · [Chinese](system-cards_CN.md)
 
-**79 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
+**81 reports**. Listed by recorded first publication date, newest first; unknown dates appear last.
 
 | First published | Publisher | Report | Status | Official source |
 | --- | --- | --- | --- | --- |
@@ -86,8 +86,9 @@
 | 2023-10-03 | [OpenAI](../pdfs/openai/README.md) | DALL-E 3 System Card | oversized | [Source](https://openai.com/index/dall-e-3-system-card/) |
 | 2023-09-25 | [OpenAI](../pdfs/openai/README.md) | [GPT-4V(ision) System Card](https://openai.com/index/gpt-4v-system-card/) | archived | [Source](https://openai.com/index/gpt-4v-system-card/) |
 | 2023-03-14 | [OpenAI](../pdfs/openai/README.md) | [GPT-4 System Card](https://openai.com/index/gpt-4-research/) | archived | [Source](https://openai.com/index/gpt-4-research/) |
+| Unknown | [Meta](../pdfs/meta/README.md) | [Muse Spark 1.3 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-1-3) | archived | [Source](https://research.meta.ai/blog/introducing-muse-spark-1-3) |
 | Unknown | [Meta](../pdfs/meta/README.md) | [Muse Spark 1.1 Evaluation Report](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) | archived | [Source](https://research.meta.ai/blog/introducing-muse-spark-meta-model-api) |
-| Unknown | [Amazon / Nova](../pdfs/amazon/README.md) | Amazon Nova 2.5 Sonic AI Service Card | missing_pdf | [Source](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
+| Unknown | [Amazon / Nova](../pdfs/amazon/README.md) | [Amazon Nova 2.5 Sonic AI Service Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) | archived | [Source](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) |
 | Unknown | [Amazon / Nova](../pdfs/amazon/README.md) | [AWS AI Service Cards: Amazon Nova Act](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) | archived | [Source](https://docs.aws.amazon.com/pdfs/ai/responsible-ai/nova-act/nova-act.pdf) |
 
 Versions, retrieval dates, and verification details: [catalog.csv](../catalog.csv).

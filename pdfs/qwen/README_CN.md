@@ -8,7 +8,7 @@
 
 | 类型 | 已收录报告 |
 | --- | ---: |
-| [技术报告](technical-reports/README_CN.md) | 43 |
+| [技术报告](technical-reports/README_CN.md) | 44 |
 | [模型卡](model-cards/README_CN.md) | 0 |
 | [系统卡](system-cards/README_CN.md) | 0 |
 
@@ -16,6 +16,7 @@
 
 | 首次发布日期 | 报告 | 类型 | 官方来源 |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model](https://arxiv.org/abs/2612.18943) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2612.18943) |
 | 2026-12-04 | Qwen4-35B-A3B (official Hugging Face model card, Qwen org)（待补齐） | [模型卡](../../reports/model-cards_CN.md) | [来源](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 | 2026-10-20 | [Qwen-Audio-3.1-ASR Technical Report](https://arxiv.org/abs/2610.28711) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2610.28711) |
 | 2026-09-22 | [Qwen3.8-Omni: Towards Native Omni-Modal Agents](https://arxiv.org/abs/2609.25611) | [技术报告](../../reports/technical-reports_CN.md) | [来源](https://arxiv.org/abs/2609.25611) |

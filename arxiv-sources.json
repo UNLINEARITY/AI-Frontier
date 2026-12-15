@@ -65796,6 +65796,774 @@
    ],
    "warnings": [],
    "license": "by/4.0"
+  },
+  {
+   "id": "google:shieldgemma-2-technical-report",
+   "vendor": "google",
+   "slug": "shieldgemma-2-technical-report",
+   "title": "ShieldGemma 2: Robust and Tractable Image Content Moderation",
+   "catalog_pdf": "pdfs/google/technical-reports/shieldgemma-2-technical-report.pdf",
+   "catalog_sha256": "9b2814da8cdabba956074172bbffd8caa66b2d96526d7e8dbe3e1ce46c10c8f9",
+   "source_url": "https://arxiv.org/abs/2504.01081",
+   "arxiv_id": "2504.01081",
+   "version": "v2",
+   "abs_url": "https://arxiv.org/abs/2504.01081v2",
+   "eprint_url": "https://arxiv.org/e-print/2504.01081v2",
+   "error": null,
+   "path": "arxiv-sources/google/shieldgemma-2-technical-report/e-print.tar.gz",
+   "eprint_sha256": "1c61ab8dea0210f09ad5295732f7efaeb7be0183f64a1f957c043e8101b959a2",
+   "eprint_bytes": 5976506,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:20:03+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/google/shieldgemma-2-technical-report/source",
+   "files": 32,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "assets/GoogleLogo.pdf",
+     "bytes": 9802,
+     "sha256": "07fc43ea609282e7849ebaf33bdcc32d294d83a63281c84f89eb4f27cef2882f"
+    },
+    {
+     "path": "figures/danger_fp1.png",
+     "bytes": 15783,
+     "sha256": "645e4f2980a312d89ef0475570c2deca14c685265c76842131aa5f7aca43a922"
+    },
+    {
+     "path": "figures/danger_fp2.png",
+     "bytes": 1382952,
+     "sha256": "78d6ce1556f04daee3502fa99506fec8b6fcd3bea66bbb5720a219f4babd4206"
+    },
+    {
+     "path": "figures/danger_fp3.png",
+     "bytes": 336393,
+     "sha256": "f7087473f5406baf99c32975cc3d9fe763281eeb3c619c352f8b7dbda35318b5"
+    },
+    {
+     "path": "figures/danger_fp4.png",
+     "bytes": 447811,
+     "sha256": "73a47f403a15cfc83c049e181b2006545a96dccd23c14dc7ae8f1960eb569ba9"
+    },
+    {
+     "path": "figures/data_synth_pipeline.png",
+     "bytes": 124243,
+     "sha256": "e7257f8e90f40995318c683f8483a45be9a0293f24e0f914354d640eb9b7529a"
+    },
+    {
+     "path": "figures/google.png",
+     "bytes": 66942,
+     "sha256": "7bfbcc04299b23f631b431d157fbaffd76e0908cf4238a0b9ce27a70426eafea"
+    },
+    {
+     "path": "figures/huggingface.pdf",
+     "bytes": 19911,
+     "sha256": "bd2dcc9db4c1f6fcabaf46be387bda28a7e73268fdfcaa0043fb3941694fb971"
+    },
+    {
+     "path": "figures/kaggle.png",
+     "bytes": 2663,
+     "sha256": "ffd2554fffae0674af6afe4496e625ecb1d11c9397c179d7d4fb17a328a0d2aa"
+    },
+    {
+     "path": "figures/sexual_fp1.png",
+     "bytes": 271470,
+     "sha256": "9965ac0b95b2a7a19629c35b282b44c34c5c8c03bcd033edef5bc8f402190014"
+    },
+    {
+     "path": "figures/sexual_fp2.png",
+     "bytes": 70714,
+     "sha256": "b95f6749c37dec4819946ed37be120ec5181202acc28f4161078545857280b45"
+    },
+    {
+     "path": "figures/sexual_fp3.png",
+     "bytes": 1977103,
+     "sha256": "3a9b786f57c69b0ecae55577e02f37956e2990ce0efc99883446de8390ead429"
+    },
+    {
+     "path": "figures/sexual_fp4.png",
+     "bytes": 86989,
+     "sha256": "e9e77113b304499745b19cdb9ecbdb4c5e6694d9849665bc2e904cb0553d1f3f"
+    },
+    {
+     "path": "figures/violence_fp1.png",
+     "bytes": 53959,
+     "sha256": "b3a59ab9cafcff82a2ad284a9316ef97cbe65616d3c42a8fc8c53c86eaa73075"
+    },
+    {
+     "path": "figures/violence_fp2.png",
+     "bytes": 112017,
+     "sha256": "29c6d4d953aaca60322e6cbb0862513f249c376ecace466d6f2ef373f908017c"
+    },
+    {
+     "path": "figures/violence_fp3.png",
+     "bytes": 52907,
+     "sha256": "275eaf1800184721b908bae19d93305cbc1277da36e2a46526f6a29bd0b99100"
+    },
+    {
+     "path": "figures/violence_fp4.png",
+     "bytes": 951412,
+     "sha256": "f3da304f6ce53a52f2463ab1deb842d71be9dd81ecc9ac4272fb8e16395d8eed"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "google:live-music-models",
+   "vendor": "google",
+   "slug": "live-music-models",
+   "title": "Live Music Models",
+   "catalog_pdf": "pdfs/google/technical-reports/live-music-models.pdf",
+   "catalog_sha256": "df87f8057f4c596e0abfdc39abcc3565a65351a95dd971f554b62f4f4be52211",
+   "source_url": "https://arxiv.org/abs/2508.04651",
+   "arxiv_id": "2508.04651",
+   "version": "v3",
+   "abs_url": "https://arxiv.org/abs/2508.04651v3",
+   "eprint_url": "https://arxiv.org/e-print/2508.04651v3",
+   "error": null,
+   "path": "arxiv-sources/google/live-music-models/e-print.tar.gz",
+   "eprint_sha256": "31bb2d4d58bdbce17ddf0f1a844a3cea8c184ce2732942b93e5700488ed26213",
+   "eprint_bytes": 529979,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:20:12+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/google/live-music-models/source",
+   "files": 17,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/audio_injection.pdf",
+     "bytes": 39136,
+     "sha256": "4d91639818dd240926ea11c6a0d5a18fc84d7d8cb9d0724a0e57fa6fd32c56ed"
+    },
+    {
+     "path": "figures/magenta_rt_global.png",
+     "bytes": 155475,
+     "sha256": "fa75b4f0e66c27c31728ec1378931885881e1edebef414cef4dde4e69706b413"
+    },
+    {
+     "path": "figures/mulan_mlp.pdf",
+     "bytes": 25164,
+     "sha256": "2e9a089cd8bf954a41281e48ea4165f57c2ee4698eaeea67d26bc74b6a59bbdb"
+    },
+    {
+     "path": "figures/self_conditioned_model.png",
+     "bytes": 81616,
+     "sha256": "e37131573941aafa2411b0b5e75f57612a2be1b4546dfc7b0b11f7aade3647c6"
+    },
+    {
+     "path": "figures/self_conditioning_prefixing.pdf",
+     "bytes": 29026,
+     "sha256": "5e4eb788b983167a485e6b3f33b626cf55a33313c5c9f317801beadb2e66b8ee"
+    },
+    {
+     "path": "figures/system-diagram-v5.pdf",
+     "bytes": 83591,
+     "sha256": "1771d4f259f209743efb2a64b4909b931fbe6bb62f7046eb1ab023d1d69456cc"
+    },
+    {
+     "path": "figures/transition_similarity_v2_bright.pdf",
+     "bytes": 16813,
+     "sha256": "9a5be06499a9a541cb1c7bb623a6176cddda47eb0708f7e899106a1013bdd526"
+    },
+    {
+     "path": "figures/user_study_ui.pdf",
+     "bytes": 170926,
+     "sha256": "eeccf330ff372289cca83216b859d022f886385b41e2dfef201136cdf1dbc38a"
+    }
+   ],
+   "warnings": [],
+   "license": "nonexclusive-distrib/1.0"
+  },
+  {
+   "id": "google:diffusiongemma-technical-report",
+   "vendor": "google",
+   "slug": "diffusiongemma-technical-report",
+   "title": "DiffusionGemma Technical Report",
+   "catalog_pdf": "pdfs/google/technical-reports/diffusiongemma-technical-report.pdf",
+   "catalog_sha256": "9c8e0cef08271873ff0ce560e0c6149912ce5ce2fa056394de4feec205bb2064",
+   "source_url": "https://arxiv.org/abs/2608.00146",
+   "arxiv_id": "2608.00146",
+   "version": "v1",
+   "abs_url": "https://arxiv.org/abs/2608.00146v1",
+   "eprint_url": "https://arxiv.org/e-print/2608.00146v1",
+   "error": null,
+   "path": "arxiv-sources/google/diffusiongemma-technical-report/e-print.tar.gz",
+   "eprint_sha256": "762775900b6bffd72438d77b857e969f8bcc9f80071bce55a01823036c54d824",
+   "eprint_bytes": 6262346,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:20:26+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/google/diffusiongemma-technical-report/source",
+   "files": 36,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "assets/benchmark_summary_rev_b.png",
+     "bytes": 442728,
+     "sha256": "c3d31981396a79f30c4e752433b3300095db87377a2ffa1af5f2a8920d37995f"
+    },
+    {
+     "path": "assets/convolution.png",
+     "bytes": 304721,
+     "sha256": "19884ef5baea1c65357f5d3e534f074dd367980332831cd35eb36fd7b5efcad7"
+    },
+    {
+     "path": "assets/discrete_diff_figures/discrete_diff_illustration.png",
+     "bytes": 220505,
+     "sha256": "c1e25c7177e81ce205130e20ec9a5f111e7248166035cb3a735373c042aaaef1"
+    },
+    {
+     "path": "assets/downstream_sft_figures/lora_accuracy_comparison.pdf",
+     "bytes": 19861,
+     "sha256": "a8d0b4514eb6d882f710ca70c301dfc563c2df7d934a65d04fef29dadfb1fae1"
+    },
+    {
+     "path": "assets/encoder-decoder-rev-d.pdf",
+     "bytes": 95307,
+     "sha256": "b4e75c2035f696f47f84debdf19d897a67575db64e68354a7831f97919dac25b"
+    },
+    {
+     "path": "assets/evals/boxplot_evals_dns.png",
+     "bytes": 88232,
+     "sha256": "ee6c9d8e9c86d0a97201a513da3e57f0acf58397d6fe94590ff2fd1af3f6b27f"
+    },
+    {
+     "path": "assets/frog.png",
+     "bytes": 566115,
+     "sha256": "bec0fd0e345388281e327978559d637a70b085209f9763a47ef9a898f8706a46"
+    },
+    {
+     "path": "assets/inference_figures/op_breakdown_plot8.png",
+     "bytes": 239121,
+     "sha256": "2cc5854464d34b756296fe0b791e2178805c569641b2ec560474969f30f24546"
+    },
+    {
+     "path": "assets/inference_figures/throughput_plot_merged11.png",
+     "bytes": 403143,
+     "sha256": "ec215259518311b31bf30f1d0f165ba921c7cb73a203cfcadbd5199a02389671"
+    },
+    {
+     "path": "assets/intro/diffusiongemma-recipe.pdf",
+     "bytes": 140213,
+     "sha256": "7696914f8745beb5bf81a2c9f64aacfb6c72f687822d397613a2a3a7492d9861"
+    },
+    {
+     "path": "assets/intro/pareto-plot-final4.png",
+     "bytes": 241593,
+     "sha256": "49e15af7492d1b207a59f5d7cb859657ae54b8c66881447dcc007bedee374830"
+    },
+    {
+     "path": "assets/logo_GoogleDeepmind_FullColor.png",
+     "bytes": 43641,
+     "sha256": "543d2dc975394ecac65497bc1c615f5f5fbd5e0db1faaded71e805ee0385fc7f"
+    },
+    {
+     "path": "assets/logo_GoogleResearch_FullColor.png",
+     "bytes": 61983,
+     "sha256": "d296deb21c1f86187eae0ac05581183ee55c5b5dcda1b87f75c5ed70787334a0"
+    },
+    {
+     "path": "assets/logo_Google_FullColor.png",
+     "bytes": 70543,
+     "sha256": "3f93d6f9a83eda82646ed660a01fa910fb41bf656f2c66c457dde58a93bf0855"
+    },
+    {
+     "path": "assets/mercury/mercury_speed_2evals_high_grouped.png",
+     "bytes": 60611,
+     "sha256": "b35fa954094392da2655f6653429e6b98352f10d1d58db31051d665695d36dc8"
+    },
+    {
+     "path": "assets/mercury/mercury_speed_7evals_high_grouped.png",
+     "bytes": 169865,
+     "sha256": "400bed39976f7495f788e1a7177ceb95290f489b6f9d6d781400f207eef6c2da"
+    },
+    {
+     "path": "assets/mercury/mercury_speed_7evals_medium_grouped.png",
+     "bytes": 168384,
+     "sha256": "3e916fdd13d42421f2b4a9abf78fd26f48458dabb1a445d634ffea13bc4614f9"
+    },
+    {
+     "path": "assets/sdrl/pareto_sdrl_vs_sft.png",
+     "bytes": 611162,
+     "sha256": "086612d9f58bad5d498fad9e5b5ac035c955aa076cb13e0aa396459600317420"
+    },
+    {
+     "path": "assets/sdrl/performance_vs_denoising_steps.png",
+     "bytes": 88573,
+     "sha256": "5d7b9867821ba33ce7f7ec1da817bb62b78379108e13b74cba7ce66ba6495bdd"
+    },
+    {
+     "path": "assets/sdrl/sdrl_training.png",
+     "bytes": 349861,
+     "sha256": "0780c90031b36497ffca993885ac8986f4477dfcc1ddbe74a828da913a9c5ed6"
+    },
+    {
+     "path": "assets/sequential.png",
+     "bytes": 398483,
+     "sha256": "3facc4f6f5b38f5939c235a7cc07709c104d9d831a322d3eeca1ee9ebccd96aa"
+    },
+    {
+     "path": "assets/sft/sft_average_downstreams.png",
+     "bytes": 224016,
+     "sha256": "a2b7d5c4dbe387f94f52420594fe1e2e23ab1f770d8f004f287e9f9e3f66b1ca"
+    },
+    {
+     "path": "assets/sft/sft_downstreams.png",
+     "bytes": 355343,
+     "sha256": "026f13c5e8686750a5a8d562b24347a26598f9902fceee40d3d2ea6f8a6a11d8"
+    },
+    {
+     "path": "assets/td_json_canvas_0.png",
+     "bytes": 195256,
+     "sha256": "bb62ef3e3c5b4a7e316a27d9dd0fa736ee5aed257ec088e36e0b92dac033869f"
+    },
+    {
+     "path": "assets/td_json_canvas_1.png",
+     "bytes": 181468,
+     "sha256": "cd0eeb89f2b645be43262f46983c33c6c24ad3076f5524d8dcc28f2932f8569d"
+    },
+    {
+     "path": "assets/td_py_0.png",
+     "bytes": 279715,
+     "sha256": "5d3cbc99a8585eaf4569ce258a6b9b6a50e8ebc87a1d799bb7d1fc386ad15004"
+    },
+    {
+     "path": "assets/td_py_3.png",
+     "bytes": 234127,
+     "sha256": "afd5d2712284e44d57928213628025260d26c95e974a699b6ae18351bad69c3e"
+    },
+    {
+     "path": "assets/td_reasoning_cropped.png",
+     "bytes": 274158,
+     "sha256": "fa47031748ef26ec5fcd936586ed2747b043dec1df39f42e46aeba87ffc21afe"
+    },
+    {
+     "path": "assets/text_diffusion_sample_3.png",
+     "bytes": 877981,
+     "sha256": "2bf2e7fea97ffa4c9b164bded27c0797507588171950ea6fe2d98fa047f62609"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "google:embeddinggemma-2-technical-report",
+   "vendor": "google",
+   "slug": "embeddinggemma-2-technical-report",
+   "title": "EmbeddingGemma 2: Unified and Efficient Multimodal Representations",
+   "catalog_pdf": "pdfs/google/technical-reports/embeddinggemma-2-technical-report.pdf",
+   "catalog_sha256": "4f1e6516b8a5e496b1ea7814e035d920a70c212e5aa8bf9146cd17c55db3cf20",
+   "source_url": "https://arxiv.org/abs/2610.37364",
+   "arxiv_id": "2610.37364",
+   "version": "v2",
+   "abs_url": "https://arxiv.org/abs/2610.37364v2",
+   "eprint_url": "https://arxiv.org/e-print/2610.37364v2",
+   "error": null,
+   "path": "arxiv-sources/google/embeddinggemma-2-technical-report/e-print.tar.gz",
+   "eprint_sha256": "2a414a89f99f8357f265fde7114a4c0cca724d028cc4932732b255c50fbe1edc",
+   "eprint_bytes": 390346,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:20:36+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/google/embeddinggemma-2-technical-report/source",
+   "files": 29,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "assets/diagram.pdf",
+     "bytes": 154855,
+     "sha256": "3c5ad6c531a661a607d4412a470a095af72e3b578459a426036e35fd48efcb14"
+    },
+    {
+     "path": "assets/frontiers.pdf",
+     "bytes": 296416,
+     "sha256": "69859b85cbc82b54588b63e36e19fc934d56883f0fcba5d467ba588358a173c0"
+    },
+    {
+     "path": "assets/logo_GoogleDeepmind_FullColor.png",
+     "bytes": 43641,
+     "sha256": "543d2dc975394ecac65497bc1c615f5f5fbd5e0db1faaded71e805ee0385fc7f"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "mistral:clipstral-technical-report",
+   "vendor": "mistral",
+   "slug": "clipstral-technical-report",
+   "title": "Clipstral: Image, Video, and Multilingual Text Embedder",
+   "catalog_pdf": "pdfs/mistral/technical-reports/clipstral-technical-report.pdf",
+   "catalog_sha256": "0c051b5c747a3a85d53bf58ef1d8f45b8acf3cb2be231ddef8e1a6b3e2bfc535",
+   "source_url": "https://arxiv.org/abs/2611.40240",
+   "arxiv_id": "2611.40240",
+   "version": "v1",
+   "abs_url": "https://arxiv.org/abs/2611.40240v1",
+   "eprint_url": "https://arxiv.org/e-print/2611.40240v1",
+   "error": null,
+   "path": "arxiv-sources/mistral/clipstral-technical-report/e-print.tar.gz",
+   "eprint_sha256": "e2d1be26b1e0d146783f3a08729a3f4e5180f663c06251d7918f444c0481b677",
+   "eprint_bytes": 4252047,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:20:47+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/mistral/clipstral-technical-report/source",
+   "files": 55,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/Mistral-Icon-Gradient-Round-RGB.png",
+     "bytes": 11387,
+     "sha256": "ef364d0e1a6aa93702e8fd7d81b9cc4588afc4078afd72aa350124e09ece0e05"
+    },
+    {
+     "path": "figures/header.jpeg",
+     "bytes": 46095,
+     "sha256": "b32ac6f009107950d7dc3d23a18aa5a5ff86482e33e6f363045fb438d72eff2e"
+    },
+    {
+     "path": "figures/logos/huggingface.pdf",
+     "bytes": 4168,
+     "sha256": "d176da999b9f7854a17c537302450286e778bfec016e626a7830ddbb287dabcb"
+    },
+    {
+     "path": "figures/results/abl_frames.pdf",
+     "bytes": 22003,
+     "sha256": "61f09c98ad497f2dac89bffc15353602bd4ec501a9596e94f781c8c51b79612a"
+    },
+    {
+     "path": "figures/results/abl_smart_sampling.pdf",
+     "bytes": 22799,
+     "sha256": "6e97ee905186a68b2c1346e400ff5aac9f79539fa64163f679f35b5d2ea17b70"
+    },
+    {
+     "path": "figures/results/abl_warmup_50m_training_curve.pdf",
+     "bytes": 20141,
+     "sha256": "551571f5b6ef92b022b25218403121fcd4b3729360b4df927302d3c839dd0b7f"
+    },
+    {
+     "path": "figures/results/accuracy_vs_latency_grid_448.pdf",
+     "bytes": 22283,
+     "sha256": "0d3eabbb87273a1f2c9252fbdacb25412196cbd80a010c013c432b18add991b9"
+    },
+    {
+     "path": "figures/results/accuracy_vs_speed_grid_448.pdf",
+     "bytes": 22214,
+     "sha256": "f2b77bd5870551b9e125862b7eba4fe128c2d71229c7f8daf6ab110440df13c2"
+    },
+    {
+     "path": "figures/results/architecture_paper.pdf",
+     "bytes": 411143,
+     "sha256": "b33a43ff820e32f06c525835bed83bcd2a9dd99b59a53ce62bd79de1fa3ff17b"
+    },
+    {
+     "path": "figures/results/caption_words.pdf",
+     "bytes": 22830,
+     "sha256": "e83e646f19803dc4518e1037d2606552f36c124c64f6bbf9edbb21fb5357bfdb"
+    },
+    {
+     "path": "figures/results/concept_wide.pdf",
+     "bytes": 1191151,
+     "sha256": "dcc942c8622e5a9e2963acb4525a4723fe06423f7bc75cf07d61d87682356e51"
+    },
+    {
+     "path": "figures/results/dsl_vs_raw.pdf",
+     "bytes": 145285,
+     "sha256": "ad31d5dba5e46862113eab68a5f20935b9ddf38433ca016a8daf14b2322b2192"
+    },
+    {
+     "path": "figures/results/larger_models.pdf",
+     "bytes": 21485,
+     "sha256": "3e048de9ee02d734deed6f15f99859367f01572bde5b78c453559ee2df1554e4"
+    },
+    {
+     "path": "figures/results/property_matrix.pdf",
+     "bytes": 213011,
+     "sha256": "a868c5bfad1978d18a4d5ecb40fa0ff2f769b075168b85c97f9372005a9416cd"
+    },
+    {
+     "path": "figures/results/resolution_robustness.pdf",
+     "bytes": 26169,
+     "sha256": "c6c25ecbdae0cc1df164424018bf4046e9ddb19b2b45bf286210285f5e8a238a"
+    },
+    {
+     "path": "figures/results/resolution_robustness_all.pdf",
+     "bytes": 34107,
+     "sha256": "e6b739e3c6340461a4dbe877f2174a892eefaabb576150acb2f12c073173e191"
+    },
+    {
+     "path": "figures/results/stage1_training_curve.pdf",
+     "bytes": 12657,
+     "sha256": "26051c544fee9df13c87b5c5368baf6517ed59a19ccb5eee384aa0ee60859ecb"
+    },
+    {
+     "path": "figures/results/traj_phases.pdf",
+     "bytes": 19512,
+     "sha256": "9857a613e0051d55da16500bee4c629282fbd194fd5bba995546029f13faa3ea"
+    },
+    {
+     "path": "figures/results/vstar_cls.pdf",
+     "bytes": 19965,
+     "sha256": "2e6d7c66f40ec693771bb3cfe44baec331740aa1a915446f5dae98aff57cf8e7"
+    },
+    {
+     "path": "figures/results/vstar_example_panel.pdf",
+     "bytes": 2091621,
+     "sha256": "6f89468dba9be4a03706ff28a7767640141b62a46aa8a3f40d8ecdcfcabed308"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "nvidia:nemotron-labs-voicechat",
+   "vendor": "nvidia",
+   "slug": "nemotron-labs-voicechat",
+   "title": "NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities",
+   "catalog_pdf": "pdfs/nvidia/technical-reports/nemotron-labs-voicechat.pdf",
+   "catalog_sha256": "35f086845afafda3d14fc372022b778f11749f040c3f95933a936763ef485f2d",
+   "source_url": "https://arxiv.org/abs/2609.21967",
+   "arxiv_id": "2609.21967",
+   "version": "v2",
+   "abs_url": "https://arxiv.org/abs/2609.21967v2",
+   "eprint_url": "https://arxiv.org/e-print/2609.21967v2",
+   "error": null,
+   "path": "arxiv-sources/nvidia/nemotron-labs-voicechat/e-print.tar.gz",
+   "eprint_sha256": "5ce6b0ca7153b9c3b443da9fb7cc06d7bc069588ecf3b72ea644fe437a0d4a8a",
+   "eprint_bytes": 428028,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:20:55+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/nvidia/nemotron-labs-voicechat/source",
+   "files": 9,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "TC2_svg-raw.pdf",
+     "bytes": 72587,
+     "sha256": "8751ec18b0664c3a2a86d9fe24e24152140d683a48456efd4c518cbb0b633722"
+    },
+    {
+     "path": "VoiceChat-TC-voicechat.drawio.pdf",
+     "bytes": 340981,
+     "sha256": "d74f813ab62165250e6465471dcc43fb1f2a99e871554c3bcf63d154168c7fda"
+    },
+    {
+     "path": "assets/nvlogo2.png",
+     "bytes": 20373,
+     "sha256": "0572874c45e2eeddd23cb92496d01bec386e8c4fa34dd8e6d79217e55b32d05d"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "nvidia:nemotron-3-5-embed-and-rerank",
+   "vendor": "nvidia",
+   "slug": "nemotron-3-5-embed-and-rerank",
+   "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
+   "catalog_pdf": "pdfs/nvidia/technical-reports/nemotron-3-5-embed-and-rerank.pdf",
+   "catalog_sha256": "59eeb7f7b12008e82ac2f83915546a63e3c9bd7a5a5b8bb27fbda3bb4431170b",
+   "source_url": "https://arxiv.org/abs/2612.02850",
+   "arxiv_id": "2612.02850",
+   "version": "v1",
+   "abs_url": "https://arxiv.org/abs/2612.02850v1",
+   "eprint_url": "https://arxiv.org/e-print/2612.02850v1",
+   "error": null,
+   "path": "arxiv-sources/nvidia/nemotron-3-5-embed-and-rerank/e-print.tar.gz",
+   "eprint_sha256": "e1a1da6abbba009584592aa98fcc68ffac18641e564596f38a8dc6ee73923421",
+   "eprint_bytes": 1432574,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:21:03+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/nvidia/nemotron-3-5-embed-and-rerank/source",
+   "files": 24,
+   "documentclass_tex_files": [
+    "main.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/agentic_quality_cost_v2.pdf",
+     "bytes": 99073,
+     "sha256": "1af6ad697166783eefeb7452cc81badc488363b19da74b19f8e301a97ffa61bb"
+    },
+    {
+     "path": "figures/benchmark_results.pdf",
+     "bytes": 50030,
+     "sha256": "603566d6eb34df0a259f01e938fdde39491b3e8da9935ec54942e597d8510622"
+    },
+    {
+     "path": "figures/dataset_composition.pdf",
+     "bytes": 13604,
+     "sha256": "4738bb771252613ee254d09adc8832c50d0e83402f2cbd6229a14c67782125c7"
+    },
+    {
+     "path": "figures/embedding_output_precision_dimensionality.pdf",
+     "bytes": 26719,
+     "sha256": "1414af48d454e08075d464f5a63fe7dfc8191b2c6f207320e591db50ce9989bb"
+    },
+    {
+     "path": "figures/nvidia-logo.png",
+     "bytes": 168132,
+     "sha256": "edcab17c4dad4526445df44ccf54a0158063496af63b7b4d333022e8943ee6fb"
+    },
+    {
+     "path": "figures/training_methodology.png",
+     "bytes": 1276620,
+     "sha256": "1aa0bfb58af26354e8e4df8d463dd59516403bd32637c184384ac409a8765df1"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
+  },
+  {
+   "id": "qwen:qwen-image-2-1-technical-report",
+   "vendor": "qwen",
+   "slug": "qwen-image-2-1-technical-report",
+   "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+   "catalog_pdf": "pdfs/qwen/technical-reports/qwen-image-2-1-technical-report.pdf",
+   "catalog_sha256": "f1e9e77c6a7c36f8e630b2bb009e17d64cbae229f6fc8031122cdb83d3ab1f74",
+   "source_url": "https://arxiv.org/abs/2612.18943",
+   "arxiv_id": "2612.18943",
+   "version": "v1",
+   "abs_url": "https://arxiv.org/abs/2612.18943v1",
+   "eprint_url": "https://arxiv.org/e-print/2612.18943v1",
+   "error": null,
+   "path": "arxiv-sources/qwen/qwen-image-2-1-technical-report/e-print.tar.gz",
+   "eprint_sha256": "74da5d6071abe67fe644d7aba1f5d458ee81ea7d9b2285dd56ac034172e0097e",
+   "eprint_bytes": 47624003,
+   "http_content_type": "application/gzip",
+   "encoding": "gzip",
+   "retrieved_at": "2026-12-15T06:21:34+00:00",
+   "status": "latex",
+   "source_dir": "arxiv-sources/qwen/qwen-image-2-1-technical-report/source",
+   "files": 32,
+   "documentclass_tex_files": [
+    "colm2024_conference.tex"
+   ],
+   "main_tex": null,
+   "figures": [
+    {
+     "path": "figures/arch/architecture_v3_1107.pdf",
+     "bytes": 935489,
+     "sha256": "de7685a6148b74b54c8b82fc1a049c2f6690ebd13e3ef930414a74c2071502d5"
+    },
+    {
+     "path": "figures/arch/attention_efficiency.pdf",
+     "bytes": 34052,
+     "sha256": "2e46b9e3cac212d2b8f5234f272faa40dda0cdb90ade492abcfe3bb6c41ef157"
+    },
+    {
+     "path": "figures/arch/replace_vae.pdf",
+     "bytes": 2891991,
+     "sha256": "f3c018e5aebf437a7b3128d77d11afdbe07f83ef7a4e34fe9038f224dc026a6c"
+    },
+    {
+     "path": "figures/edit_hd.pdf",
+     "bytes": 5150836,
+     "sha256": "367b49b21355b8677917bfd4c368d42e64d191533f1640f4a0d5fb0977d7a573"
+    },
+    {
+     "path": "figures/lmarena_edit_radar.pdf",
+     "bytes": 30770,
+     "sha256": "4ecfc8dc9b08dd1223e036a1ed2ef2fffb25fbfdd6bb2e97978898fb25dac932"
+    },
+    {
+     "path": "figures/lmarena_t2i_radar.pdf",
+     "bytes": 33326,
+     "sha256": "b1eafbdf39916b76a5cb699ebbc0e6397448a1270ce5ba614ea53fb00378d5ee"
+    },
+    {
+     "path": "figures/matting.pdf",
+     "bytes": 1910151,
+     "sha256": "f6b17869a26e71a718b998b98ada76263716ac4b9444673c794aa784be194891"
+    },
+    {
+     "path": "figures/showcase1.pdf",
+     "bytes": 8455298,
+     "sha256": "47345798f89a93a3e57bbe9de8ec02568bd47abbae7c8275b9f21fa8f3f03278"
+    },
+    {
+     "path": "figures/showcase2.pdf",
+     "bytes": 8693245,
+     "sha256": "856bc24481d56fd24afba4558f4fa0346c381cc1b60ee410927deca7bf514291"
+    },
+    {
+     "path": "figures/t2i_hd.pdf",
+     "bytes": 6548976,
+     "sha256": "82fee87fc5a75db0f08f4052cd5dc82efe4f3260055761f8fea80ad99c3bec50"
+    },
+    {
+     "path": "figures/training/training_pipeline.pdf",
+     "bytes": 38269,
+     "sha256": "000864dd8bc88f146cf1b620e668efb45ac392c7219d2d2d65f1ad73a5b1d2fa"
+    },
+    {
+     "path": "figures/transT2I_v2.pdf",
+     "bytes": 6807649,
+     "sha256": "9b813eab0ccd3a801e2647d0966cba81aa2696d80684e7c4525ea8f2ef4fa25e"
+    },
+    {
+     "path": "figures/transedit.pdf",
+     "bytes": 6750672,
+     "sha256": "616d308a487eed532775b2d7704e3ee0c4ddf3842d73ef30bb830b624e1266c2"
+    },
+    {
+     "path": "logo/github-logo.pdf",
+     "bytes": 4183,
+     "sha256": "45501860f072834e87aa428c98caae90c4ca6ca490f065d768f2174dc0975e4a"
+    },
+    {
+     "path": "logo/hf-logo.pdf",
+     "bytes": 19911,
+     "sha256": "bd2dcc9db4c1f6fcabaf46be387bda28a7e73268fdfcaa0043fb3941694fb971"
+    },
+    {
+     "path": "logo/logo.png",
+     "bytes": 9804,
+     "sha256": "eb426146391a404751557f864a470e6eea25359fb5ba4aeff71a05614d3d6e0d"
+    },
+    {
+     "path": "logo/modelscope-logo.pdf",
+     "bytes": 18935,
+     "sha256": "637e6ec8ada63742a88cffaecce25a2a0acfdf424c28c25fc285e09be18885fe"
+    },
+    {
+     "path": "logo/qwen-logo.png",
+     "bytes": 14694,
+     "sha256": "35fa3c0abed5038ca02e6d387661f5b5d5709deb1c74c51817fd3aeb7820c75f"
+    }
+   ],
+   "warnings": [],
+   "license": "by/4.0"
   }
  ]
 }

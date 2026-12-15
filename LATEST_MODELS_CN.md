@@ -60,7 +60,7 @@
 | 语音与音频 | Magenta RealTime 3 | [阅读](abstracts/google/magenta-realtime-3-model-card.md) · [官方介绍](https://huggingface.co/google/magenta-realtime-3) |
 | 语言与编程 | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [阅读](abstracts/google/translategemma-model-card.md) · [官方介绍](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | 表征与检索 | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [官方介绍](https://ai.google.dev/gemini-api/docs/changelog) |
-| 表征与检索 | EmbeddingGemma 2 | [阅读](abstracts/google/embeddinggemma-2.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
+| 表征与检索 | EmbeddingGemma 2 | [Technical Report](https://arxiv.org/abs/2610.37364) · [阅读](abstracts/google/embeddinggemma-2.md) · [官方介绍](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
 | 机器人与具身智能 | Gemini Robotics 2.5 | [官方介绍](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-robotics-research/) |
 | 机器人与具身智能 | SIMA 2 | [Technical Report](abstracts/google/sima-2-technical-report.md) · [官方介绍](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) |
 | 机器人与具身智能 | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [官方介绍](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
@@ -131,10 +131,10 @@
 | 语言与编程 / 视觉理解 | Nemotron 3.5 Super / Super VL | [Technical Report](abstracts/nvidia/nemotron-3-5-super-and-lightning.md) · [官方介绍](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super/) |
 | 语言与编程 | Nemotron Labs 3 Competitive Coding 550B-A55B | [Technical Report](abstracts/nvidia/nemotron-3-competitive-coding.md) · [官方介绍](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4) |
 | 语音与音频 | Nemotron Labs VoiceChat 11B | [阅读](abstracts/nvidia/nemotron-labs-voicechat-11b.md) · [官方介绍](https://catalog.ngc.nvidia.com/orgs/nim/nvidia/containers/nemotron-labs-voicechat/1.0.0) |
-| 语音与音频 | Nemotron 3.5 Transcribe 30B-A4B | [阅读](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [官方介绍](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
+| 语音与音频 | Nemotron 3.5 Transcribe 30B-A4B | [Technical Report](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) · [阅读](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [官方介绍](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | 语音与音频 | MagpieTTS Multilingual 357M v2607 | [阅读](abstracts/nvidia/magpietts-model-card.md) · [官方介绍](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) |
 | 视觉理解 | Nemotron Parse 2.0 | [阅读](abstracts/nvidia/nemotron-parse-2-0-model-card.md) · [官方介绍](https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0) |
-| 表征与检索 | Nemotron 3 Embed 1B / 8B | [官方介绍](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
+| 表征与检索 | Nemotron 3 Embed 1B / 8B | [Technical Report](https://arxiv.org/abs/2612.02850) · [官方介绍](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
 | 机器人与具身智能 | GR00T 2 | [Technical Report](abstracts/nvidia/gr00t-2.md) · [官方介绍](https://research.nvidia.com/labs/gear/gr00t-2/) |
 | 机器人与具身智能 | Alpamayo 2 Edge for Robotics | [阅读](abstracts/nvidia/alpamayo-2-edge-model-card.md) · [官方介绍](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics) |
 | 机器人与具身智能 / 世界模型与仿真 | Cosmos 3 | [Technical Report](abstracts/nvidia/cosmos-3-omnimodal-world-models-for-physical-ai.md) · [官方介绍](https://research.nvidia.com/labs/cosmos-lab/cosmos3/) |
@@ -319,7 +319,7 @@
 | --- | --- | --- |
 | 语言与编程 / 视觉理解 | Amazon Ergo 1.0 | [System Card](abstracts/amazon/amazon-ergo-service-card.md) · [官方介绍](https://www.aboutamazon.com/amazon-ergo) |
 | 图像与 3D 生成 | Nova 2 Omni Preview | [Technical Report](abstracts/amazon/nova-2-family.md) · [官方介绍](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-omni-preview/) |
-| 语音与音频 | Nova 2.5 Sonic | [阅读](abstracts/amazon/nova-2-5-sonic.md) · [官方介绍](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/) |
+| 语音与音频 | Nova 2.5 Sonic | [System Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) · [阅读](abstracts/amazon/nova-2-5-sonic.md) · [官方介绍](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/) |
 | 表征与检索 | Nova Multimodal Embeddings | [Technical Report](abstracts/amazon/nova-multimodal-embeddings.md) · [官方介绍](https://www.amazon.science/publications/amazon-nova-multimodal-embeddings-technical-report-and-model-card) |
 
 <a id="physical_intelligence"></a>

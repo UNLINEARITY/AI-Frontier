@@ -60,7 +60,7 @@ Current flagships and important new models, with original reports and official i
 | Speech & audio | Magenta RealTime 3 | [Read](abstracts/google/magenta-realtime-3-model-card.md) · [Official](https://huggingface.co/google/magenta-realtime-3) |
 | Language & coding | TranslateGemma | [Technical Report](abstracts/google/translategemma-technical-report.md) · [Read](abstracts/google/translategemma-model-card.md) · [Official](https://ai.google.dev/gemma/docs/translategemma/model_card) |
 | Embeddings & retrieval | Gemini Embedding 2 | [Technical Report](abstracts/google/gemini-embedding-2.md) · [Official](https://ai.google.dev/gemini-api/docs/changelog) |
-| Embeddings & retrieval | EmbeddingGemma 2 | [Read](abstracts/google/embeddinggemma-2.md) · [Official](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
+| Embeddings & retrieval | EmbeddingGemma 2 | [Technical Report](https://arxiv.org/abs/2610.37364) · [Read](abstracts/google/embeddinggemma-2.md) · [Official](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2?hl=en) |
 | Robotics & embodied AI | Gemini Robotics 2.5 | [Official](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-robotics-research/) |
 | Robotics & embodied AI | SIMA 2 | [Technical Report](abstracts/google/sima-2-technical-report.md) · [Official](https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/) |
 | Robotics & embodied AI | Gemini Robotics 2 / ER 2 / On-Device 2 | [Gemini Robotics-ER 2 Model Card](abstracts/google/gemini-robotics-er-2-model-card.md) · [Gemini Robotics On-Device 2 Model Card](abstracts/google/gemini-robotics-on-device-2-model-card.md) · [Technical Report](abstracts/google/gemini-robotics-2-safety-evaluations.md) · [Official](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
@@ -131,10 +131,10 @@ Current flagships and important new models, with original reports and official i
 | Language & coding / Vision | Nemotron 3.5 Super / Super VL | [Technical Report](abstracts/nvidia/nemotron-3-5-super-and-lightning.md) · [Official](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super/) |
 | Language & coding | Nemotron Labs 3 Competitive Coding 550B-A55B | [Technical Report](abstracts/nvidia/nemotron-3-competitive-coding.md) · [Official](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4) |
 | Speech & audio | Nemotron Labs VoiceChat 11B | [Read](abstracts/nvidia/nemotron-labs-voicechat-11b.md) · [Official](https://catalog.ngc.nvidia.com/orgs/nim/nvidia/containers/nemotron-labs-voicechat/1.0.0) |
-| Speech & audio | Nemotron 3.5 Transcribe 30B-A4B | [Read](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [Official](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
+| Speech & audio | Nemotron 3.5 Transcribe 30B-A4B | [Technical Report](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) · [Read](abstracts/nvidia/nemotron-3-5-transcribe-model-card.md) · [Official](https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/) |
 | Speech & audio | MagpieTTS Multilingual 357M v2607 | [Read](abstracts/nvidia/magpietts-model-card.md) · [Official](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) |
 | Vision | Nemotron Parse 2.0 | [Read](abstracts/nvidia/nemotron-parse-2-0-model-card.md) · [Official](https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0) |
-| Embeddings & retrieval | Nemotron 3 Embed 1B / 8B | [Official](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
+| Embeddings & retrieval | Nemotron 3 Embed 1B / 8B | [Technical Report](https://arxiv.org/abs/2612.02850) · [Official](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) |
 | Robotics & embodied AI | GR00T 2 | [Technical Report](abstracts/nvidia/gr00t-2.md) · [Official](https://research.nvidia.com/labs/gear/gr00t-2/) |
 | Robotics & embodied AI | Alpamayo 2 Edge for Robotics | [Read](abstracts/nvidia/alpamayo-2-edge-model-card.md) · [Official](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics) |
 | Robotics & embodied AI / World models & simulation | Cosmos 3 | [Technical Report](abstracts/nvidia/cosmos-3-omnimodal-world-models-for-physical-ai.md) · [Official](https://research.nvidia.com/labs/cosmos-lab/cosmos3/) |
@@ -319,7 +319,7 @@ Current flagships and important new models, with original reports and official i
 | --- | --- | --- |
 | Language & coding / Vision | Amazon Ergo 1.0 | [System Card](abstracts/amazon/amazon-ergo-service-card.md) · [Official](https://www.aboutamazon.com/amazon-ergo) |
 | Image & 3D generation | Nova 2 Omni Preview | [Technical Report](abstracts/amazon/nova-2-family.md) · [Official](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-omni-preview/) |
-| Speech & audio | Nova 2.5 Sonic | [Read](abstracts/amazon/nova-2-5-sonic.md) · [Official](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/) |
+| Speech & audio | Nova 2.5 Sonic | [System Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) · [Read](abstracts/amazon/nova-2-5-sonic.md) · [Official](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/) |
 | Embeddings & retrieval | Nova Multimodal Embeddings | [Technical Report](abstracts/amazon/nova-multimodal-embeddings.md) · [Official](https://www.amazon.science/publications/amazon-nova-multimodal-embeddings-technical-report-and-model-card) |
 
 <a id="physical_intelligence"></a>

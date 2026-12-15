@@ -1,5 +1,7 @@
-# Qwen-Audio-3.0-TTS-Flash
+# qwen-audio-3.0-tts-flash model information - Alibaba Cloud Model Studio
 
-[Official source](https://help.aliyun.com/zh/model-studio/newly-released-models)
+[Official source](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-0-tts-flash)
 
-Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。
+Qwen-Audio-3.0-TTS-Flash is a high-performance speech synthesis model optimized for real-time interactive scenarios. Compared with the previous version, the model supports more low-resource languages and Chinese dialects, delivers more authentic dialect pronunciation, and enhances free-style instruction following and fine-grained tag control, allowing more flexible control over emotion, tone, role, speech rate, volume, and other expressive dimensions. The model is also more robust under complex acoustic conditions such as noise and reverberation, with improved audio quality, clarity, and overall expressiveness. The Flash version focuses on optimizing the real-time synthesis experience, making it suitable for low-latency interactive scenarios such as voice assistants, real-time conversations, and intelligent customer service.
+
+The inference service provider of the qwen-audio-3.0-tts-flash model is Alibaba Cloud Model Studio.
