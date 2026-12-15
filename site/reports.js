@@ -6,7 +6,7 @@ const vendor = document.querySelector('#vendor');
 const type = document.querySelector('#type');
 const sort = document.querySelector('#sort');
 const grid = document.querySelector('#cards');
-let firstRender = true;
+let firstRender = true, lastSort = '';
 const params = new URLSearchParams(location.search);
 if (params.get('view') === 'models') {
   const destination = new URL('models.html', location.href);
@@ -39,13 +39,17 @@ function filter() {
       window.frontierMotion?.observe(card, 'row');
     }
   }
-  const visible = cards.filter(card => !card.hidden);
-  visible.sort((a, b) => {
-    if (sort.value === 'title') return a.dataset.title.localeCompare(b.dataset.title);
-    if (!a.dataset.date || !b.dataset.date) return Number(!a.dataset.date) - Number(!b.dataset.date);
-    return sort.value === 'oldest' ? a.dataset.date.localeCompare(b.dataset.date) : b.dataset.date.localeCompare(a.dataset.date);
-  });
-  for (const card of visible) grid.append(card);
+  if (lastSort !== sort.value) {
+    cards.sort((a, b) => {
+      if (sort.value === 'title') return a.dataset.title.localeCompare(b.dataset.title);
+      if (!a.dataset.date || !b.dataset.date) return Number(!a.dataset.date) - Number(!b.dataset.date);
+      return sort.value === 'oldest' ? a.dataset.date.localeCompare(b.dataset.date) : b.dataset.date.localeCompare(a.dataset.date);
+    });
+    const fragment = document.createDocumentFragment();
+    for (const card of cards) fragment.append(card);
+    grid.append(fragment);
+    lastSort = sort.value;
+  }
   for (const [card, previous] of previousPositions) if (!card.hidden) {
     const next = card.getBoundingClientRect();
     const x = previous.left - next.left, y = previous.top - next.top;
@@ -86,11 +90,10 @@ function clear() {
 }
 for (const id of ['#clear', '#empty-clear']) document.querySelector(id).addEventListener('click', clear);
 document.addEventListener('keydown', event => {
-  if (event.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+  if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.isComposing &&
+      !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
     event.preventDefault();
-    const timeline = document.querySelector('#timeline');
-    const bounds = timeline?.getBoundingClientRect();
-    (bounds && bounds.top < innerHeight && bounds.bottom > 0 ? document.querySelector('#timeline-search') : search).focus();
+    search.focus();
   }
   if (event.key === 'Escape' && document.activeElement === search) {search.value = ''; filter(); search.blur();}
 });

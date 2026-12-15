@@ -3,14 +3,17 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 
 const engine = process.env.AF_TEST_BROWSER;
+const origin = process.env.AF_TEST_ORIGIN || 'http://127.0.0.1:8765';
 test('Explore filters, trends, routes and responsive layout', {skip:!engine,timeout:60000}, async()=>{
   const browser=await createRequire(import.meta.url)('playwright')[engine].launch();
   try {
     const page=await browser.newPage();
     const errors=[];
     page.on('pageerror',e=>errors.push([page.url(),e.stack||e.message]));
-    const origin='http://127.0.0.1:8765';
     await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+    const corpus=await (await page.request.get(origin+'/terms/wordcloud.json')).json();
+    const top=corpus.terms.filter(v=>!v[6]).sort((a,b)=>b[9]-a[9])[0];
+    const emerging=corpus.terms.filter(v=>!v[6] && v[7]==='emerging').length;
     for(const [prefix,width] of [['cn/',1280],['',390]]) {
       await page.setViewportSize({width,height:900});
       await page.goto(origin+'/'+prefix+'index.html');
@@ -28,7 +31,7 @@ test('Explore filters, trends, routes and responsive layout', {skip:!engine,time
       assert.equal(await page.locator('#chart .chosen').count(),0);
       await page.click('#xp-info summary');
       await page.waitForSelector('#sources a',{timeout:5000});
-      assert.match(await page.innerText('.xp-stat'),/273.*667/);
+      assert.ok((await page.innerText('.xp-stat')).includes(top[9]+' / '+corpus.docs.length));
       assert.ok((await page.getAttribute('#sources a','href')).startsWith(origin+'/'+prefix+'abstracts/'));
       await page.selectOption('#compare','supervised-fine-tuning');
       assert.match(page.url(),/compare=supervised-fine-tuning/);
@@ -39,14 +42,14 @@ test('Explore filters, trends, routes and responsive layout', {skip:!engine,time
       assert.equal(await page.isVisible('#filters'),false);
       await page.click('#refine');
       await page.selectOption('#trend','emerging');
-      assert.match(await page.innerText('#totals'),/^36 /);
+      assert.equal(parseInt(await page.textContent('#totals'),10),emerging);
       await page.selectOption('#trend','');
       await page.fill('#query','GRPO');
       await page.click('.xp-word[data-id="group-relative-policy-optimization"]');
       await page.selectOption('#vendor','deepseek');
       await page.selectOption('#scope','fulltext');
       await page.click('button[type="reset"]');
-      await page.waitForFunction(()=>document.querySelector('#totals').textContent.includes('667'));
+      await page.waitForFunction(n=>parseInt(document.querySelector('#totals').textContent.split('/')[1],10)===n,corpus.docs.length);
       for(const tab of [1,2,3,0]) {
         await page.click('[data-mode-index="'+tab+'"]');
         assert.equal(await page.getAttribute('#view-mode [aria-checked=true]','data-mode-index'),String(tab));
@@ -82,7 +85,6 @@ test('curved cloud pans without selecting, supports wraparound and resets', {ski
   const browser=await createRequire(import.meta.url)('playwright')[engine].launch();
   try {
     const page=await browser.newPage({viewport:{width:1280,height:950}});
-    const origin='http://127.0.0.1:8765';
     await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
     await page.goto(origin+'/cn/#explore');
     const cloud=page.locator('.xp-cloud');

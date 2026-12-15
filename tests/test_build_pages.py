@@ -249,6 +249,7 @@ class ShellTests(unittest.TestCase):
             self.assertTrue((output / 'reader.js').is_file())
             self.assertTrue((output / 'assets/textfold/inline.css').is_file())
             self.assertTrue((output / 'assets/textfold/inline.js').is_file())
+            self.assertTrue((output / 'assets/textfold/figure-touch.mjs').is_file())
             self.assertFalse((output / 'index.html').exists())
             with self.assertRaisesRegex(ValueError, '--assets-only'):
                 build(output, assets_only=True, only=['home'])
@@ -267,6 +268,15 @@ class ShellTests(unittest.TestCase):
         without_tfd = model_card(model, 'abstracts/openai/demo.html', labels, set(), True, '../', {})
         self.assertIn('data-tfd="fold/openai/demo.tfd"', with_tfd)
         self.assertNotIn('data-tfd=', without_tfd)
+
+    def test_non_fulltext_remote_figure_reader_adds_preconnect(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            build(output, only=['agibot:go-3-preview'], assets_mode='locked', prune_unreferenced=True)
+            for rel in ('abstracts/agibot/go-3-preview.html', 'cn/abstracts/agibot/go-3-preview.html'):
+                html = (output / rel).read_text()
+                self.assertIn('raw.githubusercontent.com', html)
+                self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com">', html)
 
 
 if __name__ == '__main__':

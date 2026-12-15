@@ -19,6 +19,7 @@
     ['.collection-header', 'heading', .3]
   ];
   let positions = [], height = innerHeight, maximum = 0, frame = 0, measured = false;
+  let lastWidth = 0, lastHeight = 0, resizeFrame = 0;
   const counters = [...document.querySelectorAll('[data-count]')];
 
   function register(element, kind, travel) {
@@ -40,6 +41,8 @@
     for (const unit of units) {
       if (unit.kind !== 'tiles') continue;
       const columns = Math.max(1, unit.element.motionColumns());
+      if (unit.lastColumns === columns) continue;
+      unit.lastColumns = columns;
       [...unit.element.children].forEach((tile, index) => {
         const column = index % columns, row = Math.floor(index / columns);
         tile.style.setProperty('--d', Math.min(.55, column * .045 + row * .085).toFixed(3));
@@ -48,6 +51,7 @@
   }
   function measure() {
     height = innerHeight; maximum = Math.max(0, root.scrollHeight - height);
+    lastWidth = document.body.offsetWidth; lastHeight = root.scrollHeight;
     positions = units.map(unit => {
       const bounds = unit.element.getBoundingClientRect();
       const top = bounds.top + scrollY;
@@ -80,7 +84,12 @@
     write(root, '--x', Math.max(0, Math.min(1, y / (height * .75))));
   }
   function schedule() {if (!frame) frame = requestAnimationFrame(update);}
-  function remeasure() {measured = false; for (const unit of units) unit.last = -1; schedule();}
+  function remeasure() {
+    if (reducedMotion.matches) return;
+    measured = false;
+    for (const unit of units) unit.last = -1;
+    schedule();
+  }
 
   // Numbers jump once, then keep their real value; aria-label always carries it.
   let counted = false;
@@ -115,7 +124,14 @@
   addEventListener('resize', remeasure);
   addEventListener('load', remeasure);
   addEventListener('pageshow', remeasure);
-  new ResizeObserver(remeasure).observe(document.body);
+  new ResizeObserver(() => {
+    if (reducedMotion.matches || resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      if (document.body.offsetWidth === lastWidth && root.scrollHeight === lastHeight) return;
+      remeasure();
+    });
+  }).observe(document.body);
   reducedMotion.addEventListener('change', enable);
   enable();
   // Lists filter in place; their rows are content to scan, so they do not animate.
@@ -126,14 +142,16 @@
   if (pageLink) pageLink.setAttribute('aria-current', 'page');
   if (document.body.dataset.page !== 'home') return;
   const links = [...document.querySelectorAll('.site-nav [data-section]')];
+  const navHeader = document.querySelector('header');
+  const navEntries = links.map(link => ({link, section: document.getElementById(link.dataset.section)})).filter(entry => entry.section);
   let navigationFrame = 0;
   function updateNavigation() {
     if (navigationFrame) return;
     navigationFrame = requestAnimationFrame(() => {
-      const line = document.querySelector('header').offsetHeight + innerHeight * .3;
-      for (const link of links) {
-        const bounds = document.getElementById(link.dataset.section)?.getBoundingClientRect();
-        if (bounds && bounds.top <= line && bounds.bottom > line) link.setAttribute('aria-current', 'location');
+      const line = navHeader.offsetHeight + innerHeight * .3;
+      for (const {link, section} of navEntries) {
+        const bounds = section.getBoundingClientRect();
+        if (bounds.top <= line && bounds.bottom > line) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
       navigationFrame = 0;

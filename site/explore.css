@@ -73,7 +73,12 @@
 #plot article p { color:var(--muted); font-size:14px; line-height:1.65; margin:9px 0 16px }
 .xp-legend span:first-child { color:var(--accent) }
 .xp-legend button { margin-left:auto; color:var(--ink); padding:4px }
-#chart { position:relative }
+#chart { position:relative; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none }
+#chart [data-scrub] circle { stroke:var(--ink); stroke-width:2px; r:5px }
+#chart [data-scrub] text { fill:var(--accent); font-weight:700 }
+@media (pointer:coarse) {
+  .xp-cloud { touch-action:pan-y pinch-zoom }
+}
 #chart svg { display:block; width:100% }
 #chart button { position:absolute; width:clamp(22px,7%,32px); aspect-ratio:1; translate:-50% -50%; border-radius:50% }
 #chart text[data-year] { cursor:pointer }

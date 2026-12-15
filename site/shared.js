@@ -32,20 +32,25 @@ addEventListener('storage', event => {
 systemTheme.addEventListener('change', () => {if (themePreference === 'system') applyTheme('system', false);});
 updateThemeControls();
 let scheduled = false;
+const progressBar = document.querySelector('.reading-progress');
+const backTopButton = document.querySelector('#back-top');
+const siteHeader = document.querySelector('header');
 function scrollFeedback() {
   if (scheduled) return;
   scheduled = true;
   requestAnimationFrame(() => {
     const height = document.documentElement.scrollHeight - innerHeight;
-    document.querySelector('.reading-progress').style.transform = `scaleX(${height > 0 ? scrollY / height : 0})`;
-    document.querySelector('#back-top').toggleAttribute('data-visible', scrollY >= 700);
-    document.querySelector('header').classList.toggle('scrolled', scrollY > 20);
+    if (progressBar) progressBar.style.transform = `scaleX(${height > 0 ? scrollY / height : 0})`;
+    if (backTopButton) backTopButton.toggleAttribute('data-visible', scrollY >= 700);
+    if (siteHeader) siteHeader.classList.toggle('scrolled', scrollY > 20);
     scheduled = false;
   });
 }
 addEventListener('scroll', scrollFeedback, {passive: true});
-document.querySelector('#back-top').hidden = false;
-document.querySelector('#back-top').addEventListener('click', () => scrollTo({top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth'}));
+if (backTopButton) {
+  backTopButton.hidden = false;
+  backTopButton.addEventListener('click', () => scrollTo({top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth'}));
+}
 
 scrollFeedback();
 
@@ -274,7 +279,7 @@ window.frontierPullReturn = function setupPullReturn({destination, onTrigger, is
   }
 
   function schedule(anchor) {
-    if (!anchor) return;
+    if (!anchor || (anchor === activeAnchor && timer)) return;
     let url;
     try { url = new URL(anchor.href, location.href); } catch { return; }
     if (url.origin !== location.origin || !url.pathname.includes('/abstracts/') ||
@@ -308,7 +313,8 @@ window.frontierPullReturn = function setupPullReturn({destination, onTrigger, is
   }, {capture: true, passive: true});
   document.addEventListener('pointerleave', event => {
     const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (target) cancel(target);
+    if (!target || (event.relatedTarget instanceof Node && target.contains(event.relatedTarget))) return;
+    cancel(target);
   }, {capture: true, passive: true});
   document.addEventListener('focusin', event => {
     const target = event.target instanceof Element ? event.target.closest('a[href]') : null;

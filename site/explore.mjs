@@ -338,10 +338,43 @@ function start() {
     readout.title=t(`Undated: ${missingDateN}`,`日期未知：${missingDateN}`);
     for(const node of chart.querySelectorAll('[data-p],[data-year]')) {
       const i=Number(node.dataset.p??node.dataset.year);
-      node.onfocus=node.onpointerenter=()=>point(i);
+      node.onfocus=()=>point(i);
+      node.onpointerenter=e=>{if(e.pointerType!=='touch')point(i);};
       node.onblur=node.onpointerleave=restore;
     }
+    // Slide to preview a bucket without changing report filters. Taps still select.
+    let scrub, suppressClickUntil=0;
+    chart.onpointerdown=e=>{
+      if(e.pointerType!=='touch' || !e.isPrimary || !series.length)return;
+      scrub={id:e.pointerId,x:e.clientX,y:e.clientY,rect:chart.getBoundingClientRect()};
+    };
+    chart.onpointermove=e=>{
+      if(scrub?.id!==e.pointerId || !scrub.rect.width)return;
+      const dx=Math.abs(e.clientX-scrub.x);
+      if(!scrub.drag && (dx<7 || dx<Math.abs(e.clientY-scrub.y)))return;
+      if(!scrub.drag) try { chart.setPointerCapture(e.pointerId); } catch {}
+      scrub.drag=true;
+      const pos=((e.clientX-scrub.rect.left)/scrub.rect.width*400-17)/366;
+      const i=Math.round(Math.max(0,Math.min(1,pos))*(series.length-1));
+      if(scrub.index===i)return;
+      scrub.index=i;
+      chart.querySelector('[data-scrub]')?.removeAttribute('data-scrub');
+      chart.querySelector('[data-year="'+i+'"]')?.parentNode?.setAttribute('data-scrub','');
+      point(i);
+    };
+    const endScrub=e=>{
+      if(scrub?.id!==e.pointerId)return;
+      if(scrub.drag) {
+        suppressClickUntil=performance.now()+400;
+        chart.querySelector('[data-scrub]')?.removeAttribute('data-scrub');
+        restore();
+      }
+      if(chart.hasPointerCapture?.(e.pointerId)) try { chart.releasePointerCapture(e.pointerId); } catch {}
+      scrub=null;
+    };
+    chart.onpointerup=chart.onpointercancel=chart.onlostpointercapture=endScrub;
     chart.onclick=e=>{
+      if(e.detail && e.pointerType!=='mouse' && performance.now()<suppressClickUntil) {suppressClickUntil=0;return;}
       const index=e.target.dataset.p??e.target.dataset.year;
       if(index===undefined) {
         if(filter.years.length)setYear('');

@@ -253,6 +253,7 @@ body[data-page="home"] .site-nav a:is(:hover, :focus-visible)::after { scale: 1 
 .hero {
   position: relative; z-index: 3; padding: clamp(12px, 1.2vw, 22px) 0 0 var(--gutter);
   display: grid; grid-template-columns: 48% 52%; row-gap: clamp(12px, 1.25vw, 20px);
+  overflow-x: clip;
 }
 .hero-statement { align-self: end; }
 .hero-statement h1 { font-size: clamp(3rem, 6.25vw, 6.5rem); letter-spacing: -.05em; line-height: 1.06; }
@@ -379,7 +380,7 @@ body[data-page="home"] .site-nav a:is(:hover, :focus-visible)::after { scale: 1 
 .showcase-fig small { color: var(--muted); }
 
 @media (max-width: 900px) {
-  .showcase { grid-template-columns: 1fr; }
+  .showcase { grid-template-columns: minmax(0, 1fr); overflow-x: clip; overflow-wrap: anywhere; }
   .showcase-pair { grid-template-columns: 1fr; }
 }
 
@@ -458,6 +459,13 @@ body[data-page="home"] .site-nav a:is(:hover, :focus-visible)::after { scale: 1 
 .timeline-frame { position: relative; background: var(--surface); overflow: hidden; border-radius: var(--radius); }
 #timeline-plot { display: block; width: 100%; height: 420px; touch-action: pan-y; cursor: grab; user-select: none; overflow: hidden; }
 #timeline-plot.is-dragging { cursor: grabbing; }
+#timeline-plot, #timeline-overview { -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#timeline-plot.is-dragging .timeline-dot { transition: none; }
+@media (pointer: coarse) {
+  #timeline-plot .timeline-node { -webkit-touch-callout: none; }
+  #timeline-overview .overview-handle-hit { x: -15px; width: 30px; }
+  .timeline-section #timeline-plot { height: clamp(300px, 39svh, 360px); }
+}
 #timeline-plot:focus-visible { outline-offset: -2px; }
 .timeline-band { fill: var(--bg); opacity: .32; }
 #timeline-baseline { fill: none; stroke: var(--line); stroke-width: 1; transform-origin: 0 0; }
@@ -1175,7 +1183,7 @@ body[data-page="models"] .header-inner { min-height: 58px; }
 
 /* Global context: the whole archive at a glance, the outside of the window set back. */
 .timeline-overview { margin-top: 8px; background: var(--surface); border-radius: var(--radius); }
-#timeline-overview { display: block; width: 100%; height: 98px; touch-action: none; user-select: none; }
+#timeline-overview { display: block; width: 100%; height: 98px; touch-action: pan-y; user-select: none; }
 #timeline-overview-points { pointer-events: none; }
 #timeline-overview-points circle { fill: var(--accent); opacity: .8; transition: opacity 220ms ease; }
 #timeline-overview-points circle[data-selected="false"] { fill: var(--muted); opacity: .22; }
@@ -1207,6 +1215,7 @@ body[data-page="models"] .header-inner { min-height: 58px; }
 .reading-actions .reader-return:not(:has(+ .reader-toc)) { margin-inline-end: auto; }
 .reading-actions .reader-toc { margin: 0 auto 0 0; }
 .reading-actions .reader-toc summary { gap: 7px; }
+.reading-actions .reader-toc:not([open]) ol { display: none; }
 .reading-actions .reader-toc ol {
   position: absolute; inset: 100% 0 auto; margin: 0; padding: 10px; background: var(--bg);
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -1294,4 +1303,25 @@ html.has-pull-return:has(.pull-return:not([data-state="idle"])) { overflow-ancho
   .pull-return-guide, .pull-return-meter path { transition: none; }
   .pull-return-guide { transform: none; opacity: 1; }
   .pull-return:not([data-state="idle"]) { height: 48px !important; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .timeline-section[data-expanded] #timeline-plot { height: max(202px, calc(100svh - var(--timeline-header, 104px) - 12px)); }
+  .timeline-section[data-expanded] .timeline-frame { scroll-margin-top: 0; }
+}
+.viewer-scroll { overscroll-behavior: contain; }
+.viewer-scroll img { -webkit-touch-callout: none; user-select: none; }
+.viewer-scroll.touch-stage:has(img:not(.actual-size)) { overflow: clip; touch-action: none; }
+.reader-toc a[aria-current="location"], .reader-toc a.resume-reading {
+  color: var(--accent); font-weight: 600; background: var(--accent-soft);
+}
+.reader-toc a.resume-reading { margin-bottom: 6px; }
+@media (pointer: coarse) {
+  .actions .language-link { min-height: 40px; display: inline-flex; align-items: center; padding-inline: 4px; }
+  .site-nav a { min-height: 38px; display: inline-flex; align-items: center; }
+  .reading-actions .reader-return,
+  .reading-actions .reader-toc summary,
+  .reading-actions button { min-height: 42px; }
+  .viewer-close { width: 44px; height: 44px; }
+  .reader-toc a { padding-block: 11px; }
 }

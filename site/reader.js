@@ -1,6 +1,8 @@
 const viewer = document.querySelector('.image-viewer');
 const viewerImage = document.querySelector('#viewer-image');
-let opener;
+let opener, resetPicture;
+const pictureTouch = navigator.maxTouchPoints > 0 &&
+  import(new URL('assets/textfold/figure-touch.mjs', document.currentScript.src)).catch(() => null);
 for (const button of document.querySelectorAll('[data-preview]')) button.addEventListener('click', event => {
   event.preventDefault();
   opener = button;
@@ -9,12 +11,19 @@ for (const button of document.querySelectorAll('[data-preview]')) button.addEven
   document.querySelector('#viewer-title').textContent = button.dataset.title;
   viewerImage.classList.remove('actual-size');
   viewer.showModal();
+  if (pictureTouch) pictureTouch.then(module => {
+    if (module && viewer.open && !resetPicture) resetPicture = module.attachFigureTouch(viewerImage.parentElement, viewerImage);
+  });
   document.body.style.overflow = 'hidden';
 });
-viewerImage.addEventListener('click', () => viewerImage.classList.toggle('actual-size'));
+viewerImage.addEventListener('click', () => {
+  resetPicture?.reset?.();
+  viewerImage.classList.toggle('actual-size');
+});
 document.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => {if (event.target === viewer) viewer.close();});
 viewer.addEventListener('close', () => {
+  resetPicture?.(); resetPicture = null;
   document.body.style.overflow = '';
   opener?.focus({preventScroll: true});
 });
@@ -56,7 +65,7 @@ function readerIsBusy() {
 
 function pagingShouldYield(target) {
   return target instanceof Element && Boolean(target.closest(
-    '[data-textfold-inline], iframe, table, input, textarea, select, button, a, [contenteditable="true"], [data-paging-ignore]'
+    '[data-textfold-inline], iframe, table, pre, .katex-display, .reader-toc, input, textarea, select, button, a, [contenteditable="true"], [data-paging-ignore]'
   ));
 }
 
@@ -73,12 +82,13 @@ addEventListener('keydown', event => {
 // Touch: a horizontal drag turns the page. Vertical scrolling keeps its own gesture.
 let touchStart;
 addEventListener('touchstart', event => {
+  touchStart = undefined;
   if (!pager || readerIsBusy() || event.touches.length !== 1 || pagingShouldYield(event.target)) return;
   const point = event.touches[0];
   touchStart = {x: point.clientX, y: point.clientY};
 }, {passive: true});
 addEventListener('touchend', event => {
-  if (!touchStart) return;
+  if (!touchStart || readerIsBusy() || event.touches.length) { touchStart = undefined; return; }
   const point = event.changedTouches[0];
   const dx = (point?.clientX ?? touchStart.x) - touchStart.x;
   const dy = (point?.clientY ?? touchStart.y) - touchStart.y;
@@ -167,6 +177,75 @@ for (const node of document.querySelectorAll('.markdown-body .reader-math')) {
 }
 
 // Short web reports have no TextFold chapters. Index their actual headings.
+function setupMarkdownReadingPlace(toc, list, articleNode, entries) {
+  if (!entries.length) return;
+  const zh = document.documentElement.lang.startsWith('zh');
+  const key = 'af-reading-places-v1';
+  const path = location.pathname.replace(/\/cn(\/abstracts\/)/, '$1');
+  const places = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(value) ? value.filter(item => item?.path && item.section) : [];
+    } catch { return []; }
+  };
+  const current = () => {
+    const line = Math.max(120, innerHeight * .32);
+    let lo = 0, hi = entries.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (entries[mid].heading.getBoundingClientRect().top <= line) lo = mid + 1;
+      else hi = mid;
+    }
+    return entries[lo - 1];
+  };
+  const previous = places().find(item => item.path === path);
+  let saved = entries.find(entry => entry.heading.id === previous?.section);
+  if (saved) {
+    const target = saved;
+    const row = document.createElement('li'), link = document.createElement('a');
+    link.href = target.link.href;
+    link.className = 'resume-reading';
+    link.textContent = (zh ? '继续阅读 · ' : 'Resume · ') + target.link.textContent.trim();
+    link.onclick = event => {
+      event.preventDefault();
+      toc.open = false;
+      target.heading.scrollIntoView({block: 'start', behavior: 'instant'});
+      saved = null;
+      row.remove();
+    };
+    row.append(link); list.prepend(row);
+  }
+  toc.addEventListener('toggle', () => {
+    if (!toc.open) return;
+    const active = current();
+    for (const entry of entries) {
+      if (entry === active) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    }
+    const top = active?.link.getBoundingClientRect().top;
+    list.scrollTop = !active || active === saved ? 0 :
+      list.scrollTop + top - list.getBoundingClientRect().top - list.clientHeight / 3;
+  });
+  let timer = 0, dirty = false;
+  function remember() {
+    clearTimeout(timer);
+    if (!dirty || toc.open || readerIsBusy()) return;
+    dirty = false;
+    const rect = articleNode.getBoundingClientRect();
+    if (rect.top > -120 || rect.bottom < innerHeight * .32) return;
+    const entry = current();
+    if (!entry) return;
+    const item = {path, section: entry.heading.id};
+    try { localStorage.setItem(key, JSON.stringify([item, ...places().filter(o => o.path !== path)].slice(0, 30))); }
+    catch { /* Private browsing and storage limits must not block reading. */ }
+  }
+  addEventListener('scroll', () => {
+    dirty = true; clearTimeout(timer); timer = setTimeout(remember, 450);
+  }, {passive: true});
+  addEventListener('pagehide', remember);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
+}
+
 const article = document.querySelector('.markdown-body');
 const headings = article?.querySelectorAll('h2, h3, h4');
 if (headings?.length > 1) {
@@ -179,6 +258,7 @@ if (headings?.length > 1) {
   count.textContent = '(' + headings.length + ')';
   summary.append(count);
   const list = document.createElement('ol');
+  const entries = [];
   headings.forEach((heading, i) => {
     heading.id ||= 'section-' + (i + 1);
     const row = document.createElement('li'), link = document.createElement('a');
@@ -187,10 +267,15 @@ if (headings?.length > 1) {
     link.textContent = heading.textContent;
     row.append(link);
     list.append(row);
+    entries.push({link, heading});
   });
   toc.append(summary, list);
   article.before(toc);
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (!document.querySelector('[data-textfold-inline]')) setupMarkdownReadingPlace(toc, list, article, entries);
+  if (location.hash) {
+    try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); }
+    catch { /* Ignore malformed hashes. */ }
+  }
 }
 
 // Keep navigation in reach without moving the article when the outline opens.

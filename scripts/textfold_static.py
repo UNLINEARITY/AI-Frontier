@@ -83,7 +83,7 @@ def copy_static_assets(root: Path, output: Path) -> None:
     source = root / "site" / "vendor" / "textfold"
     target = output / "assets" / "textfold"
     target.mkdir(parents=True, exist_ok=True)
-    for name in ("reader.js", "reader.css", "i18n.js", "theme.js", "site-overrides.css", "citations.js", "inline.js", "inline.css", "inline.html", "LICENSE", "NOTICE"):
+    for name in ("reader.js", "figure-touch.mjs", "reader.css", "i18n.js", "theme.js", "site-overrides.css", "citations.js", "inline.js", "inline.css", "inline.html", "LICENSE", "NOTICE"):
         shutil.copy2(source / name, target / name)
     shutil.copytree(source / "katex", target / "katex", dirs_exist_ok=True)
 

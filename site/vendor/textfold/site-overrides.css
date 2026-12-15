@@ -82,3 +82,16 @@ figure.fig[data-l="1"] .fig-retry, .raw[data-l="1"] .fig-retry { padding: 3px 8p
 @media (prefers-reduced-motion: reduce) {
   .fig-img-wrap img { transition: none; }
 }
+
+/* Long reference URLs and the level control must fit the device viewport. */
+.static .doc .tx a, .static .doc .bib { overflow-wrap: anywhere; white-space: normal; }
+@media (max-width: 640px) {
+  .static .doc .tx :is(.wg, .tk):has(a) { max-width: 100%; white-space: normal; }
+  .static .doc .tx .tr { overflow-wrap: anywhere; }
+  .static footer.zoom { padding-inline: 8px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .static .zoombar { max-width: 100%; }
+  .static .zoombar button { min-width: 0; min-height: 40px; padding: 0 clamp(4px, 1.6vw, 10px); white-space: normal; overflow-wrap: anywhere; }
+}
+@media (pointer: coarse) {
+  .static .topbar :is(#arxiv-link, .notesbtn, .savebtn) { min-height: 36px; display: inline-flex; align-items: center; }
+}

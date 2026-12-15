@@ -293,3 +293,8 @@ figure.fig[data-l="1"] .fig-retry, .raw[data-l="1"] .fig-retry { padding: 3px 8p
 @media (prefers-reduced-motion: reduce) {
   .fig-img-wrap img { transition: none; }
 }
+@media (pointer: coarse) {
+  .cite-popover-close { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; }
+  .cite-popover-btn { min-height: 40px; padding: 8px 14px; }
+  .doc .bib .bib-back { min-width: 36px; min-height: 36px; display: inline-grid; place-items: center; }
+}

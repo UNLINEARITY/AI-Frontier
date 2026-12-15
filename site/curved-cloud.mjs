@@ -234,6 +234,13 @@ export function mountCloud(el, onMove) {
     const p=pointer;
     if(!p || p.id!==e.pointerId || !e.buttons)return;
     const dx=e.clientX-p.x,dy=e.clientY-p.y;
+    // Let a vertical start scroll the page. Once engaged horizontally,
+    // dragging still explores both axes of the curved surface.
+    if(!moving && e.pointerType==='touch') {
+      if(p.vertical)return;
+      if(Math.abs(dy)>=6 && Math.abs(dy)>Math.abs(dx)) {p.vertical=true;return;}
+      if(Math.abs(dy)>Math.abs(dx))return;
+    }
     if(!moving && Math.hypot(dx,dy)<6)return;
     if(!moving) {
       moving=true;

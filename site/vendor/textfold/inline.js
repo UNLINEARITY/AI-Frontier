@@ -175,7 +175,91 @@
     for (const node of root.querySelectorAll('.madewith, .local-fold-note')) node.remove();
     if (location.hash) scrollToSection(decodeURIComponent(location.hash.slice(1)));
     setupCitationsAndBibliography();
+    setupReadingPlace();
   }, {once: true});
+  // Resume is explicit: opening a shared section or using browser Back always
+  // keeps its own destination. Store only local document and paragraph IDs.
+  function setupReadingPlace() {
+    const toc = document.querySelector('.reader-toc');
+    const list = toc?.querySelector('ol');
+    if (!list) return;
+    const entries = [...list.querySelectorAll('[data-fold-section]')].map(link =>
+      ({link, section: root.getElementById(link.dataset.foldSection)})).filter(e => e.section);
+    if (!entries.length) return;
+    const key = 'af-reading-places-v1', path = dataUrl.pathname;
+    function places() {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value.filter(item => item?.path && item.section) : [];
+      } catch { return []; }
+    }
+    function current() {
+      const line = Math.max(120, innerHeight * .32);
+      let lo = 0, hi = entries.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (entries[mid].section.getBoundingClientRect().top <= line) lo = mid + 1;
+        else hi = mid;
+      }
+      return entries[lo - 1];
+    }
+    const previous = places().find(item => item.path === path);
+    let saved = entries.find(entry => entry.section.id === previous?.section);
+    if (saved) {
+      const target = saved;
+      const row = document.createElement('li'), link = document.createElement('a');
+      link.href = target.link.href;
+      link.className = 'resume-reading';
+      link.textContent = (host.dataset.ui === 'zh' ? '继续阅读 · ' : 'Resume · ') + target.link.textContent.trim();
+      link.onclick = event => {
+        event.preventDefault();
+        toc.open = false;
+        const unit = previous.uid && root.getElementById(previous.uid);
+        if (unit && target.section.contains(unit) && unit.getClientRects().length) {
+          unit.scrollIntoView({block:'center', behavior:'instant'});
+        } else scrollToSection(target.section.id);
+        saved = null;
+        row.remove();
+      };
+      row.append(link); list.prepend(row);
+    }
+    toc.addEventListener('toggle', () => {
+      if (!toc.open) return;
+      const active = current();
+      for (const entry of entries) {
+        if (entry === active) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
+      }
+      const top = active?.link.getBoundingClientRect().top;
+      list.scrollTop = !active || active === saved ? 0 :
+        list.scrollTop + top - list.getBoundingClientRect().top - list.clientHeight / 3;
+    });
+    let timer, dirty = false;
+    function remember() {
+      clearTimeout(timer);
+      if (!dirty || toc.open || host.classList.contains('lb-open')) return;
+      dirty = false;
+      const rect = host.getBoundingClientRect();
+      if (rect.top > -120 || rect.bottom < innerHeight * .32) return;
+      const entry = current();
+      if (!entry) return;
+      // The first sample may land in a heading or a paragraph margin.
+      let uid;
+      for (const fraction of [.32, .4, .5]) {
+        const hit = root.elementFromPoint(rect.left + rect.width / 2, Math.max(120, innerHeight * fraction));
+        const unit = hit?.closest('.u');
+        if (unit && entry.section.contains(unit)) { uid = unit.dataset.u; break; }
+      }
+      const item = {path, section: entry.section.id, uid};
+      try { localStorage.setItem(key, JSON.stringify([item, ...places().filter(o => o.path !== path)].slice(0, 30))); }
+      catch { /* Private browsing and storage limits must not block reading. */ }
+    }
+    addEventListener('scroll', () => {
+      dirty = true; clearTimeout(timer); timer = setTimeout(remember, 450);
+    }, {passive:true});
+    addEventListener('pagehide', remember);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
+  }
   function setupCitationsAndBibliography() {
     const zh = host.dataset.ui === 'zh';
     const bibDetails = root.querySelector('.bib');

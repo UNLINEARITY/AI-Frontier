@@ -84,6 +84,25 @@ jobs:
         run: python .agents/skills/af-validate/scripts/check_project.py --site _site --assets-mode locked --prune-unreferenced
       - name: Check site build size
         run: python scripts/check_site_size.py _site --warn-mib 850 --fail-mib 950
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-1.52.0
+      - name: Browser E2E checks (Chromium)
+        run: |
+          npm install --no-save --prefix /tmp/pw playwright@1.52.0
+          PLAYWRIGHT_SKIP_BROWSER_GC=1 /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          python scripts/serve_pages.py --dir _site --port 8765 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            if python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/', timeout=1)" 2>/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          NODE_PATH=/tmp/pw/node_modules AF_TEST_BROWSER=chromium AF_TEST_ORIGIN=http://127.0.0.1:8765 node --test tests/test_explore.mjs tests/test_page_motion.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

@@ -3754,7 +3754,9 @@ math { font-size: 1.05em; }
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
   document.body.append(lightbox);
-  let lightboxFrom = null;
+  let lightboxFrom = null, detachPicture;
+  const touchPicture = navigator.maxTouchPoints > 0 && pageDocument.currentScript?.src &&
+    import(new URL('figure-touch.mjs', pageDocument.currentScript.src)).catch(() => null);
   function openLightbox(pic) {
     if (pic.tagName.toLowerCase() === 'img' && (pic.dataset.imgState === 'error' || !pic.naturalWidth)) return;   // a failed or not-yet-loaded picture has nothing to enlarge
     const fig = pic.closest('figure.fig'), cap = fig && fig.querySelector('figcaption');
@@ -3764,6 +3766,12 @@ math { font-size: 1.05em; }
     if (shown.tagName.toLowerCase() === 'svg') { shown.removeAttribute('width'); shown.removeAttribute('height'); }
     const stage = h('div', 'lb-stage');
     stage.append(shown);
+    if (shown.tagName === 'IMG' && touchPicture) touchPicture.then(module => {
+      if (module && stage.isConnected) {
+        detachPicture?.();
+        detachPicture = module.attachFigureTouch(stage, shown);
+      }
+    });
     const x = h('button', 'lb-x', '×');
     x.type = 'button';
     x.setAttribute('aria-label', T[ui].close);
@@ -3782,6 +3790,7 @@ math { font-size: 1.05em; }
     x.focus({ preventScroll: true });
   }
   function closeLightbox() {
+    detachPicture?.(); detachPicture = null;
     lightbox.hidden = true;
     lightbox.replaceChildren();
     document.documentElement.classList.remove('lb-open');
@@ -3791,7 +3800,11 @@ math { font-size: 1.05em; }
     const pic = e.target.closest('.lb-pic');
     if (pic && pic.tagName.toLowerCase() === 'img') {   // larger than the screen: full size, to scroll; and back
       const fits = pic.naturalWidth <= pic.clientWidth + 2 && pic.naturalHeight <= pic.clientHeight + 2;
-      if (!fits || lightbox.classList.contains('lb-full')) { lightbox.classList.toggle('lb-full'); return; }
+      if (!fits || lightbox.classList.contains('lb-full')) {
+        detachPicture?.reset?.();
+        lightbox.classList.toggle('lb-full');
+        return;
+      }
     }
     if (!pic) closeLightbox();
   });
@@ -3799,7 +3812,7 @@ math { font-size: 1.05em; }
   // ── input ────────────────────────────────────────────────────────────
   // ⌘/Ctrl + wheel and a trackpad pinch zoom around the pointer; over the slider, the plain wheel zooms
   addEventListener('wheel', (e) => {
-    if (inlineRoot && !inlineRoot.contains(e.target)) return;
+    if (!lightbox.hidden || (inlineRoot && !inlineRoot.contains(e.target))) return;
     const overBar = !!(e.target.closest && e.target.closest('#zoombar'));
     if (!e.ctrlKey && !e.metaKey && !overBar) { snapNow(); return; }
     e.preventDefault();
@@ -3807,15 +3820,18 @@ math { font-size: 1.05em; }
     const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit;
     zoomBy(-d / 240, overBar ? null : { x: e.clientX, y: e.clientY });
   }, { passive: false });
-  let g0 = 0;     // Safari's pinch
-  addEventListener('gesturestart', (e) => { e.preventDefault(); g0 = goal; if (!tr && !stage) gesturePoint = { x: e.clientX, y: e.clientY }; holding = true; });
+  let g0 = null;     // Safari's pinch
+  addEventListener('gesturestart', (e) => {
+    if (!lightbox.hidden || (inlineRoot && !inlineRoot.contains(e.target))) return;
+    e.preventDefault(); g0 = goal; if (!tr && !stage) gesturePoint = { x: e.clientX, y: e.clientY }; holding = true; });
   addEventListener('gesturechange', (e) => {
+    if (g0 === null) return;
     e.preventDefault();
     if (busy && !tr && !stage) return;
     goal = Math.max(0, Math.min(4, g0 + Math.log(e.scale) * 2.4));
     kick();
   });
-  addEventListener('gestureend', (e) => { e.preventDefault(); release(); });
+  addEventListener('gestureend', (e) => { if (g0 === null) return; g0 = null; e.preventDefault(); release(); });
   addEventListener('keydown', (e) => {
     if (!lightbox.hidden) {   // an enlarged figure takes the keys: Esc closes it, the rest do nothing behind it
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }

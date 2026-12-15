@@ -431,6 +431,11 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             home = prefix + ('cn/index.html' if chinese else 'index.html')
             fulltext = full_by_pdf.get(report.get('source_pdf'))
             contents, fulltext_section, preload_links = '', '', ''
+            if not fulltext and 'raw.githubusercontent.com' in body:
+                preload_links = (
+                    '<link rel="preconnect" href="https://raw.githubusercontent.com">'
+                    '<link rel="dns-prefetch" href="https://raw.githubusercontent.com">'
+                )
             if fulltext:
                 full_path, chunks = full_documents[fulltext['id']]
                 tfd_href = prefix + str(Path(full_path).with_suffix('.tfd'))
