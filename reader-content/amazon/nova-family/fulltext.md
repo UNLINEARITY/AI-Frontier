@@ -1094,16 +1094,17 @@ For the action grounding task:
 
 ### B.3.1 FinQA
 
-    Given the following finance question, analyze the question in details step-by-step before giving the final answer. Your answer should begin with "Lets think step-by-step". Your response should end with "The answer is [the_final_answer]", where [the_final_answer] should be the most concise answer without any explanation.
+<pre><code>Given the following finance question, analyze the question in details step-by-step before giving the final answer. Your answer should begin with "Lets think step-by-step". Your response should end with "The answer is [the_final_answer]", where [the_final_answer] should be the most concise answer without any explanation.
 
-    ### Input
-    Supporting Facts:
-    <pre-text>
-    <table>
-    <post-text>
+### Input
+Supporting Facts:
+&lt;pre-text&gt;
+&lt;table&gt;
+&lt;post-text&gt;
 
-    Question:
-    <question>
+Question:
+&lt;question&gt;
+</code></pre>
 
 We use regex “The answer is (.\*)” to extract the answer. We convert answers with percent signs and magnitude terms to decimal numerical representation (e.g. convert “1.3%” to 0.013 and “5.2 millions” to 5,200,000). An answer is correct if it is identical to the ground truth when rounded to the same decimal places.
 

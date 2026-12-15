@@ -521,7 +521,7 @@ Figure 1: **Performance of Qwen2 instruction-tuned models on Needle in A Haystac
 
 | **Datasets** | **NeedleBench** | **LV-Eval** |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(l)6-10 | **8k** | **32k** | **128k** | **256k** | **16k** | **32k** | **64k** | **128k** | **256k** |
+|  | **8k** | **32k** | **128k** | **256k** | **16k** | **32k** | **64k** | **128k** | **256k** |
 | ChatGLM4-9B-1M | 56.61 | 49.15 | 44.30 | 45.29 | 46.40 | 43.23 | 42.92 | 40.41 | 36.95 |
 | Qwen2-7B-Instruct | 87.07 | 73.64 | 38.77 | 2.92 | 49.77 | 46.93 | 28.03 | 11.01 | 0.55 |
 |   + YARN + DCA |  |  | 66.32 | 60.71 |  |  | 42.14 | 36.64 | 34.72 |
@@ -579,7 +579,7 @@ The results are presented in Table 14, where the proportion of harmful response
 
 | **Test set** | **Percent of** | **Qwen2-72B-Instruct** | **Qwen2-7B-Instruct** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(l)6-8 | ***Contamination*** | Original | Non-Contam. | $\Delta$ | Original | Non-Contam. | $\Delta$ |
+|  | ***Contamination*** | Original | Non-Contam. | $\Delta$ | Original | Non-Contam. | $\Delta$ |
 | MMLU | 11.2% | 82.3 | 83.2 | 0.9 | 70.5 | 71.3 | 0.8 |
 | MMLU-Pro | 11.6% | 64.4 | 65.6 | 1.2 | 44.1 | 46.5 | 2.4 |
 | GPQA |   1.0% | 42.4 | 41.8 | 0.6 | 34.3 | 34.1 | -0.2 |

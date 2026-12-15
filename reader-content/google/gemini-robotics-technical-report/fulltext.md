@@ -60,7 +60,7 @@ ERQA is complementary to existing VLM benchmarks, which tend to highlight more a
 
 |  | Gemini | GPT | Claude |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-7 (lr)8-8 Benchmark | 1.5 Flash | 1.5 Pro | 2.0 Flash | 2.0 Pro Experimental | 4o-mini | 4o | 3.5 Sonnet |  |
+| Benchmark | 1.5 Flash | 1.5 Pro | 2.0 Flash | 2.0 Pro Experimental | 4o-mini | 4o | 3.5 Sonnet |  |
 | ERQA | 42.3 | 41.8 | 46.3 | **48.3** | 37.3 | 47.0 | 35.5 |  |
 | RealworldQA | 69.0 | 64.5 | 71.6 | **74.5** | 65.0 | 71.9 | 61.4 |  |
 | BLINK | 59.2 | 64.4 | 65.0 | **65.2** | 56.9 | 62.3 | 60.2 |  |
@@ -71,7 +71,7 @@ We manually labeled all questions in ERQA to ensure correctness and quality. Ima
 
 |  | Gemini | GPT | Claude |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-6 Prompt Variant | 2.0 Flash | 2.0 Pro Experimental | 4o-mini | 4o | 3.5 Sonnet |  |
+| Prompt Variant | 2.0 Flash | 2.0 Pro Experimental | 4o-mini | 4o | 3.5 Sonnet |  |
 | Without CoT | 46.3 | **48.3** | 37.3 | 47.0 | 35.5 |  |
 | With CoT | 50.3 | **54.8** | 40.5 | 50.5 | 45.8 |  |
 
@@ -121,7 +121,7 @@ We quantitatively evaluate Gemini 2.0’s pointing performance in Table 3 using 
 
 |  | Gemini | GPT | Claude | Molmo |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-6 (lr)7-7 (lr)8-9 Benchmark | Gemini Robotics-ER | 2.0 Flash | 2.0 Pro | 4o-mini | 4o | 3.5 Sonnet | 7B-D | 72B |
+| Benchmark | Gemini Robotics-ER | 2.0 Flash | 2.0 Pro | 4o-mini | 4o | 3.5 Sonnet | 7B-D | 72B |
 |  |  |  | Experimental |  |  |  |  |  |
 | Paco-LVIS | **71.3** | 46.1 | 45.5 | 11.8 | 16.2 | 12.4 | 45.4 | 47.1 |
 | Pixmo-Point | **49.5** | 25.8 | 20.9 | 5.9 | 5.0 | 7.2 | 14.7 | 12.5 |
@@ -147,7 +147,7 @@ Figure 9: Gemini Robotics-ER can predict top-down grasps by leveraging Gemini 2.
 
 |  | Gemini | Specialized Expert Models |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 Benchmark | Gemini Robotics-ER | 2.0 Flash | 2.0 Pro Experimental | ImVoxelNet | Implicit3D | Total3DU |
+| Benchmark | Gemini Robotics-ER | 2.0 Flash | 2.0 Pro Experimental | ImVoxelNet | Implicit3D | Total3DU |
 | SUN-RGBD AP@15 | **48.3** | 30.7 | 32.5 | $43.7^{*}$ | 24.1 | 14.3 |
 
 Table 4: Gemini Robotics-ER achieves a new state-of-the-art performance on the SUN-RGBD 3D object detection benchmark. (\* ImVoxelNet \[45\] performance measured on an easier set of 10 categories).
@@ -178,7 +178,7 @@ Table 5 presents results across a set of manipulation tasks in simulation. These
 
 | **System** | **Sim Task Success Rate (%)** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 1-2 (lr)3-10 Model | Context | Avg. | Banana, Lift | Banana, in Bowl | Mug, on Plate | Bowl, on Rack | Banana, Handover | Fruit, Bowl | Pack, Toy |
+| Model | Context | Avg. | Banana, Lift | Banana, in Bowl | Mug, on Plate | Bowl, on Rack | Banana, Handover | Fruit, Bowl | Pack, Toy |
 | 2.0 Flash | Zero-shot | 27 | 34 | 54 | 46 | 24 | 26 | 4 | 0 |
 | Gemini Robotics-ER | Zero-shot | 53 | 86 | 84 | 72 | 60 | 54 | 16 | 0 |
 | 2.0 Flash | ICL | 51 | 94 | 90 | 36 | 16 | 94 | 0 | 26 |
@@ -190,7 +190,7 @@ Table 6 shows results on a real ALOHA 2 robot. The success rate for banana hando
 
 |  | **Real Task Success Rate (%)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 1-1 (lr)2-5 Context | Avg. | Banana, Handover | Fold, Dress | Wiping |
+| Context | Avg. | Banana, Handover | Fold, Dress | Wiping |
 | Zero-shot | 25 | 30 | 0 | 44 |
 | ICL | 65 | 70 | 56 | 67 |
 

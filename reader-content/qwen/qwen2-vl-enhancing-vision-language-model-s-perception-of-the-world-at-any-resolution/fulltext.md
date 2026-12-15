@@ -299,8 +299,8 @@ Regarding visual localization task, we evaluate Qwen2-VL on RefCOCO, RefCOCO+, a
 
 | **Type** | **Model** | **RefCOCO** | **RefCOCO+** | **RefCOCOg** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(lr)6-8(lr)9-10 |  | val | test-A | test-B | val | test-A | test-B | val | test |
-| 1-10 *Generalist* | OFA-L \[97\] | 80.0 | 83.7 | 76.4 | 68.3 | 76.0 | 61.8 | 67.6 | 67.6 |
+|  |  | val | test-A | test-B | val | test-A | test-B | val | test |
+| *Generalist* | OFA-L \[97\] | 80.0 | 83.7 | 76.4 | 68.3 | 76.0 | 61.8 | 67.6 | 67.6 |
 |  | Shikra \[13\] | 87.0 | 90.6 | 80.2 | 81.6 | 87.4 | 72.1 | 82.3 | 82.2 |
 |  | Qwen-VL \[11\] | 89.4 | 92.3 | 85.3 | 83.1 | 88.3 | 77.2 | 85.6 | 85.5 |
 |  | Ferretv2 \[116\] | 92.6 | 95.0 | 88.9 | 87.4 | 92.1 | 81.4 | 89.4 | 90.0 |
@@ -311,7 +311,7 @@ Regarding visual localization task, we evaluate Qwen2-VL on RefCOCO, RefCOCO+, a
 |  | Qwen2-VL<sub>2b</sub> | 87.6 | 90.6 | 82.3 | 79.0 | 84.9 | 71.0 | 81.2 | 80.3 |
 |  | Qwen2-VL<sub>7b</sub> | 91.7 | 93.6 | 87.3 | 85.8 | 90.5 | 79.5 | 87.3 | 87.8 |
 |  | Qwen2-VL<sub>72b</sub> | **93.2** | **95.3** | 90.7 | **90.1** | **93.8** | **85.6** | **89.9** | **90.4** |
-| 1-10 *Specialist* | G-DINO-L \[55\] | 90.6 | 93.2 | 88.2 | 82.8 | 89.0 | 75.9 | 86.1 | 87.0 |
+| *Specialist* | G-DINO-L \[55\] | 90.6 | 93.2 | 88.2 | 82.8 | 89.0 | 75.9 | 86.1 | 87.0 |
 |  | UNINEXT-H \[102\] | 92.6 | 94.3 | **91.5** | 85.2 | 89.6 | 79.8 | 88.7 | 89.4 |
 |  | ONE-PEACE \[98\] | 92.6 | 94.2 | 89.3 | 88.8 | 92.2 | 83.2 | 89.2 | 89.3 |
 

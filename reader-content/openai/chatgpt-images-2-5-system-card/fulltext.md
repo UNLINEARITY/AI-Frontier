@@ -6,11 +6,9 @@ source_sha256: ba0695a115e0b8a4a0aa528eb776323848be4f2844a698c93ac14e3cedb15c9b
 ocr_sha256: ead8fdfe43ceaeb81952b3cfef7fcc7239c818323033de064166cef94d1b88f0
 ---
 
-## ChatGPT Images 2.5
+# ChatGPT Images 2.5 System Card
 
 OpenAI
-
-System Card
 
 2026-09-08
 

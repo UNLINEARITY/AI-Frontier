@@ -274,7 +274,7 @@ Through distillation, the unified model inherits the strengths of individual exp
 
 | Model                |  Size   | SWE-Bench Verified |               |           |
 |:---------------------|:-------:|:------------------:|:-------------:|:---------:|
-| 3-5                  |         |     SWE-Agent      | MiniSWE-Agent | OpenHands |
+|  |         |     SWE-Agent      | MiniSWE-Agent | OpenHands |
 | *Proprietary Models* |         |                    |               |           |
 | Claude-Opus-4.5      |    ?    |        78.2        |     77.8      |   79.0    |
 | Claude-Sonnet-4.5    |    ?    |        76.0        |     68.4      |   74.6    |
@@ -289,7 +289,7 @@ Table 3: SWE-Bench Verified. Dashes indicate we couldn’t reliably obtain test 
 
 | Model | Size | SWE-Bench Multilingual | SWE-Bench-Pro |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(lr)6-7 |  | SWE-Agent | MiniSWE-Agent | OpenHands | SWE-Agent | MiniSWE-Agent |
+|  |  | SWE-Agent | MiniSWE-Agent | OpenHands | SWE-Agent | MiniSWE-Agent |
 | *Proprietary Models* |  |  |  |  |  |  |
 | Claude-Opus-4.5 | ? | 71.7 | 71.8 | 75.2 | 51.6 | 50.2 |
 | Claude-Sonnet-4.5 | ? | 67.2 | 61.3 | 66.0 | 50.5 | 43.0 |
@@ -316,7 +316,7 @@ Table 4 presents results on SWE-Bench Multilingual, which evaluates repository-l
 
 | Model | Size | TerminalBench 2.0 |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-6 |  | Terminus2-xml | Terminus2-json | ClaudeCode | QwenCode |
+|  |  | Terminus2-xml | Terminus2-json | ClaudeCode | QwenCode |
 | *Proprietary Models* |  |  |  |  |  |
 | Claude-Opus-4.5 | ? | 58.4 | 57.3 | 53.9 | 51.7 |
 | Claude-Sonnet-4.5 | ? | 51.7 | 51.7 | 41.6 | 37.1 |
@@ -547,7 +547,7 @@ In Table 11, we present detailed data statistics for all repositories collected 
 
 | **Dataset** | **PL** | **\# Repos** , **(raw)** | **\# Repos** , **(cleaned)** | **\# Repos** , **(used)** | **Bug Sampling Strategy** | **\# Total** |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 6-9 |  |  |  |  | `lm_rewrite` | `lm_modify` | `func_pm` | `others` |  |
+|  |  |  |  |  | `lm_rewrite` | `lm_modify` | `func_pm` | `others` |  |
 | SWE-smith | Python | 134 | 134 | 130 | 10,980 | 23,120 | 28,467 | 11,436 | 74,003 |
 | SWE-Flow | Python | 2,203 | 2,203 | 1,987 | 81,963 | 119,892 | 182,686 | \- | 384,541 |
 | SWE-rebench | Python | 3,468 | 2,912 | 2,727 | 48,660 | 80,246 | 244,219 | \- | 373,125 |
@@ -629,7 +629,7 @@ For efficient evaluation without containerized environment or agent interaction,
 
 | **Strategy** | **Tokens (B)** | **Fragm.** , **Rate (%)** | **Padding** , **Rate (%)** | **Model Loc (%)** | **GT Loc (%)** | **GT File (%)** | **AVG (%)** |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-12 |  |  |  | **sim $\uparrow$** | **empty $\downarrow$** | **sim $\uparrow$** | **empty $\downarrow$** | **sim $\uparrow$** | **empty $\downarrow$** | **sim $\uparrow$** | **empty $\downarrow$** |
+|  |  |  |  | **sim $\uparrow$** | **empty $\downarrow$** | **sim $\uparrow$** | **empty $\downarrow$** | **sim $\uparrow$** | **empty $\downarrow$** | **sim $\uparrow$** | **empty $\downarrow$** |
 | concat-then-split | 73 | 30.2 | 0.00 | 16.61 | 30.61 | 24.02 | 26.60 | 9.41 | 59.60 | 16.68 | 38.94 |
 | restart-last-document | 73 | 17.8 | 0.00 | **17.92** | 25.92 | 23.51 | 27.00 | 10.28 | 54.60 | 17.24 | 35.84 |
 | pad-last-document | 89 | 0.0 | 17.55 | 17.24 | **25.31** | 22.99 | 25.60 | 10.35 | **52.40** | 16.86 | **34.44** |
@@ -676,7 +676,7 @@ To evaluate how well the models perform on vulnerability detection, we use the P
 
 | Model | SecCodeBench | CWEval |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-7 | Gen w/o Hint | Gen w/ Hint | Fix w/o Hint | Fix w/ Hint | func@1 | func-sec@1 |
+|  | Gen w/o Hint | Gen w/ Hint | Fix w/o Hint | Fix w/ Hint | func@1 | func-sec@1 |
 | Claude-Opus-4-5 | 52.5 | 73.2 | 75.2 | 83.9 | 92.27 | 74.75 |
 | Claude-sonnet-4-5 | 43.4 | 57.6 | 62.2 | 76.4 | 91.55 | 71.72 |
 | Deepseek-V3.2 | 43.1 | 50.2 | 50.0 | 65.8 | 83.53 | 54.71 |

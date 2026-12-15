@@ -676,7 +676,7 @@ The detailed AST results on each translation direction are shown in Table 5. As
 | SQQA | Score 1-10 $\uparrow$ | MT-Bench | turn-1 | 7.42 | 5.07 | 8.08 | 8.27 |
 |   |   |   | turn-2 | 6.67 | 4.76 | 8.06 | 7.94 |
 |   |   |   | **AVG** | **7.05** | **4.92** | **8.07** | **8.11** |
-| 2-8   | ACC $\uparrow$ | MMMLU | EN | 54.25 | 16.00 | 74.00 | 78.75 |
+|  | ACC $\uparrow$ | MMMLU | EN | 54.25 | 16.00 | 74.00 | 78.75 |
 |   |   |   | DE | 39.50 | 10.50 | 78.75 | 73.70 |
 |   |   |   | ES | 42.25 | 25.00 | 75.75 | 78.32 |
 |   |   |   | FR | 38.50 | 19.25 | 74.25 | 76.21 |
@@ -688,7 +688,7 @@ The detailed AST results on each translation direction are shown in Table 5. As
 | SSUM | Score 1-7 $\uparrow$ | Golden3 | Hallucination $\downarrow$ | 0.14 | 0.51 | 0.20 | 0.09 |
 |   |   |   | Instruction adherence $\uparrow$ | 5.87 | 2.64 | 6.25 | 6.73 |
 |   |   |   | **Overall $\uparrow$** | **6.28** | **2.25** | **6.29** | **6.76** |
-| 3-8   |   | AMI | Hallucination $\downarrow$ | 0.13 | 0.96 | 0.28 | 0.10 |
+|  |   | AMI | Hallucination $\downarrow$ | 0.13 | 0.96 | 0.28 | 0.10 |
 |   |   |   | Instruction adherence $\uparrow$ | 6.50 | 1.40 | 6.25 | 6.83 |
 |   |   |   | **Overall $\uparrow$** | **6.29** | **1.34** | **5.97** | **6.53** |
 | AU | Score 1-10 $\uparrow$ | AirBench-chat | mixed | 6.78 | 6.77 | 6.84 | 6.00 |
@@ -696,7 +696,7 @@ The detailed AST results on each translation direction are shown in Table 5. As
 |   |   |   | sound | 7.00 | 6.99 | 5.62 | 7.45 |
 |   |   |   | speech | 7.47 | 7.18 | 7.92 | 7.17 |
 |   |   |   | **AVG** | **6.98** | **6.93** | **6.68** | **6.54** |
-| 2-8   | ACC $\uparrow$ | MMAU | music | 52.87 | 53.26 | 58.33 | 55.27 |
+|  | ACC $\uparrow$ | MMAU | music | 52.87 | 53.26 | 58.33 | 55.27 |
 |   |   |   | sound | 60.97 | 58.34 | 62.60 | 48.30 |
 |   |   |   | speech | 52.83 | 45.90 | 62.77 | 56.30 |
 |   |   |   | **AVG** | **55.56** | **52.50** | **61.23** | **53.29** |

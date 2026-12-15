@@ -6,7 +6,7 @@ source_sha256: 70bcda79a248255d2c858600cb1fecae9ea30278c942684754df0bca71ca8315
 ocr_sha256: 1fc237bc9235e8f75d726abfbfb0b4df3fc0c7dd8746b9af25b23c47e7c8e594
 ---
 
-## Gemini 3.1 Pro Model Card
+# Gemini 3.1 Pro Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -30,7 +30,7 @@ Training Dataset: Gemini 3.1 Pro is based on Gemini 3 Pro. For more information 
 
 Training Data Processing: For more information about the training data processing for Gemini 3.1 Pro, see the Gemini 3 Pro model card.
 
-# Implementation and Sustainability
+## Implementation and Sustainability
 
 Hardware: Gemini 3.1 Pro is based on Gemini 3 Pro. For more information about the hardware for Gemini 3.1 Pro and our continued commitment to operate sustainably, see the Gemini 3 Pro model card.
 

@@ -137,7 +137,7 @@ The detailed performance is shown in Table 1. Overall, our model achieves the S
 
 | **Type** |   **Model** | **RefCOCO** | **RefCOCO+** | **RefCOCOg** | **Visual7W** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (r)6-8 (r)9-10 (r)11-11 |  | val | test-A | test-B | val | test-A | test-B | val | test | test |
+|  |  | val | test-A | test-B | val | test-A | test-B | val | test | test |
 | *Generalist* | OFA-L\* \[59\] | 79.96 | 83.67 | 76.39 | 68.29 | 76.00 | 61.75 | 67.57 | 67.58 | \- |
 |  | VisionLLM-H \[61\] | \- | 86.70 | \- | \- | \- | \- | \- | \- | \- |
 |  | Shikra-7B \[9\] | 87.01 | 90.61 | 80.24 | 81.60 | 87.36 | 72.12 | 82.27 | 82.19 | \- |

@@ -63,7 +63,7 @@ By default, T5Gemma applies cross-attention to all decoder layers following the 
 
 | Model     | Vision Encoder | Embedding | Non-Embedding |         |
 |:----------|---------------:|----------:|--------------:|--------:|
-| 4-5       |                |           |       Encoder | Decoder |
+|  |                |           |       Encoder | Decoder |
 | 270M-270M |           417M |      168M |          100M |    100M |
 | 1B-1B     |           417M |      302M |          698M |    698M |
 | 4B-4B     |           417M |      675M |         3209M |   3209M |
@@ -116,7 +116,7 @@ RULER \[26\] and MRCR \[53\].
 
 |  | Benchmark | Gemma 3 | T5Gemma | T5Gemma 2 |  |  |  |  |  |
 |:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-5 (lr)6-7 (lr)8-10 |  | 270M | 1B | 4B | 2B-2B | 9B-9B | 270M-270M | 1B-1B | 4B-4B |
+|  |  | 270M | 1B | 4B | 2B-2B | 9B-9B | 270M-270M | 1B-1B | 4B-4B |
 | *R*easoning and Factuality | HellaSwag | 39.4 | 60.4 | 74.9 | 74.8 | **80.9** | 41.1 | 62.9 | 77.4 |
 |  | BoolQ | 60.5 | 66.1 | 79.1 | 75.5 | **85.7** | 57.4 | 68.5 | 79.3 |
 |  | PIQA | 67.7 | 74.7 | 79.7 | 79.0 | **81.1** | 66.5 | 74.3 | 79.2 |
@@ -163,7 +163,7 @@ RULER \[26\] and MRCR \[53\].
 
 |  | Benchmark | Gemma 3 | T5Gemma | T5Gemma 2 |  |  |  |  |  |
 |:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-5 (lr)6-7 (lr)8-10 |  | 270M | 1B | 4B | 2B-2B | 9B-9B | 270M-270M | 1B-1B | 4B-4B |
+|  |  | 270M | 1B | 4B | 2B-2B | 9B-9B | 270M-270M | 1B-1B | 4B-4B |
 | *R*easoning | GPQA Diamond | 19.7 | 14.1 | 24.7 | 20.7 | **33.3** | 16.2 | 23.2 | 27.8 |
 |  | BIG-Bench Hard | 10.0 | 36.3 | 71.7 | 58.2 | **80.4** | 34.6 | 59.2 | 75.0 |
 |  | BIG-Bench Extra Hard | 1.7 | 7.2 | 8.7 | 9.1 | **10.6** | 3.5 | 6.3 | 10.4 |

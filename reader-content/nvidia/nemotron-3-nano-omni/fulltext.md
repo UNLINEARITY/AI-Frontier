@@ -426,7 +426,7 @@ Table 12 compares the four combinations of Conv3D and EVS for both BF16 and NVF
 
 Both mechanisms significantly reduce TTFT on BF16: Conv3D alone drops it from 7969 ms to 5984 ms ($-25$%), EVS alone drops it to 6452 ms ($-19$%), and stacking them yields 5313 ms ($-33$% versus the baseline) at a cost of about half a point of average accuracy. The same ordering holds on NVFP4. Underlying these gains is a substantial reduction in the number of input tokens for the LLM: a 512-frame video produces $\sim$141k input tokens without either mechanism, drops to $\sim$75k with Conv3D enabled ($-47$%), and drops further to $\sim$42k with Conv3D combined with EVS at $q=0.5$ ($-70$% versus the baseline).
 
-Table 13 sweeps the EVS pruning rate $q$ on BF16 with Conv3D enabled. Per-benchmark accuracy is essentially flat through $q=0.7$, slightly reduces at $q=0.8$, and drops noticeably beyond, with LongVideoBench being the most sensitive benchmark to aggressive pruning. TTFT improves monotonically through the range, for a $\sim$$14$% reduction at $q=0.7$ versus no-EVS.
+Table 13 sweeps the EVS pruning rate $q$ on BF16 with Conv3D enabled. Per-benchmark accuracy is essentially flat through $q=0.7$, slightly reduces at $q=0.8$, and drops noticeably beyond, with LongVideoBench being the most sensitive benchmark to aggressive pruning. TTFT improves monotonically through the range, for a $\sim 14$% reduction at $q=0.7$ versus no-EVS.
 
 |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|

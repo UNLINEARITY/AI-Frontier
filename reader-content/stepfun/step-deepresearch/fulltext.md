@@ -421,18 +421,6 @@ Based on the evaluation framework, we conducted a comparative assessment of our 
 <td style="text-align: left;"><strong>Description &amp; Criteria</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><span>Table  – continued from previous page</span></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Dimension</strong></td>
-<td style="text-align: left;"><strong>Description &amp; Criteria</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Continued on next page...</span></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
 <td style="text-align: left;"><strong>General Evaluation Logic</strong></td>
 <td style="text-align: left;"><p><strong>Core Principle:</strong> The score is not a simple summation of sub-dimensions but depends on the query scenario.</p>
 <ul>
@@ -486,63 +474,15 @@ For comparative evaluations in general domains, a simplified version of our eval
 
 Moreover, because the evaluation dimensions cannot, in practice, be fully disentangled for a given task, evaluators are instructed—when assigning scores on any given dimension—to focus exclusively on the criteria relevant to that dimension without taking other dimensions into account. For professional domains, we require experts to curate questions with a relatively limited solution space and certain core commonalities. The rubrics must adhere to the five core principles summarized in Table 6.3.
 
-\>X \>X
+Table: Principles and Criteria for Constructing Evaluation Rubrics
 
-Figure 7: Principles and Criteria for Constructing Evaluation Rubrics\
-**Principle & Definition** & **Examples & Analysis**\
-Table  – Continued from previous page\
-**Principle & Definition** & **Examples & Analysis**\
-Continued on next page...\
-
-**1. Atomicity** Each Rubric must describe only *one clear, single requirement*, assessing whether a specific matter is completed. &
-
-- **Correct:** “Does the report explain the risk associated with the fund’s historical return data?”
-
-- **Incorrect:** “Does the report detail the statute of limitations, starting point, calculation method, and legal consequences...?”
-
-- <span style="color: gray">*$\hookrightarrow$ Analysis: Contains multiple independent requirements.*</span>
-
-\
-
-**2. Verifiability** Rubrics must be actionable with *objective judgment criteria* for explicit verification. &
-
-- **Correct:** “Does the report cite article XXX of the ‘civil code’ relevant to this case?”
-
-- **Incorrect:** “Does the report conduct a sufficient and comprehensive discussion...?”
-
-- <span style="color: gray">*$\hookrightarrow$ Analysis: “Sufficient and comprehensive” is vague and hard to verify.*</span>
-
-\
-
-**3. Unambiguity** Phrasing must be clear, ensuring *no multiple interpretations*. &
-
-- **Correct:** “Does the report list the three major advantages XXX of this policy?”
-
-- **Incorrect:** “Does the report separately reply to the user’s 3 questions?”
-
-- <span style="color: gray">*$\hookrightarrow$ Analysis: “Separately” is ambiguous (paragraph structure vs. content distinction).*</span>
-
-\
-
-**4. Independence** Rubrics should be mutually independent with *no content overlap*. &
-
-- **Correct:** Rubric A checks for securities law citation; Rubric B checks for analysis of key evidence.
-
-- **Incorrect:** Rubric A asks for legal basis citation; Rubric B asks for relevant laws citation.
-
-- <span style="color: gray">*$\hookrightarrow$ Analysis: Significant content overlap exists.*</span>
-
-\
-
-**5. Alignment** Directly correspond to *core task requirements* without irrelevant dimensions. &
-
-- **Task:** M&A Legal Report $\to$ **Rubric:** Identify risks in equity transfer.
-
-- **Task:** Financial Product Risk $\to$ **Rubric:** Rate company ESG performance.
-
-- <span style="color: gray">*$\hookrightarrow$ Analysis: ESG is not a core requirement for this specific task.*</span>
-
-\
+| Principle & Definition | Examples & Analysis |
+|:---|:---|
+| **1. Atomicity** Each Rubric must describe only *one clear, single requirement*, assessing whether a specific matter is completed. | **Correct:** “Does the report explain the risk associated with the fund’s historical return data?” **Incorrect:** “Does the report detail the statute of limitations, starting point, calculation method, and legal consequences...?” <span style="color: gray">*$\hookrightarrow$ Analysis: Contains multiple independent requirements.*</span> |
+| **2. Verifiability** Rubrics must be actionable with *objective judgment criteria* for explicit verification. | **Correct:** “Does the report cite article XXX of the ‘civil code’ relevant to this case?” **Incorrect:** “Does the report conduct a sufficient and comprehensive discussion...?” <span style="color: gray">*$\hookrightarrow$ Analysis: “Sufficient and comprehensive” is vague and hard to verify.*</span> |
+| **3. Unambiguity** Phrasing must be clear, ensuring *no multiple interpretations*. | **Correct:** “Does the report list the three major advantages XXX of this policy?” **Incorrect:** “Does the report separately reply to the user’s 3 questions?” <span style="color: gray">*$\hookrightarrow$ Analysis: “Separately” is ambiguous (paragraph structure vs. content distinction).*</span> |
+| **4. Independence** Rubrics should be mutually independent with *no content overlap*. | **Correct:** Rubric A checks for securities law citation; Rubric B checks for analysis of key evidence. **Incorrect:** Rubric A asks for legal basis citation; Rubric B asks for relevant laws citation. <span style="color: gray">*$\hookrightarrow$ Analysis: Significant content overlap exists.*</span> |
+| **5. Alignment** Directly correspond to *core task requirements* without irrelevant dimensions. | **Task:** M&A Legal Report $\to$ **Rubric:** Identify risks in equity transfer. **Task:** Financial Product Risk $\to$ **Rubric:** Rate company ESG performance. <span style="color: gray">*$\hookrightarrow$ Analysis: ESG is not a core requirement for this specific task.*</span> |
 
 ## 6.4 Exploratory Attempts
 
@@ -828,18 +768,6 @@ NegativeRubricsSystemPrompt You are an expert Quality Control (QC) evaluator tas
 <tr>
 <td style="text-align: left;"><strong>Category</strong></td>
 <td style="text-align: left;"><strong>Chinese Prompt</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Table  – continued from previous page</span></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Category</strong></td>
-<td style="text-align: left;"><strong>Chinese Prompt</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><span>Continued on next page</span></td>
-<td style="text-align: left;"></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Social Life</strong></td>

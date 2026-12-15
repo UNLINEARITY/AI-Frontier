@@ -109,7 +109,7 @@ Table 1 summarizes the five deployment variants and their supported capabilitie
 
 |  |  | Supported capabilities |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-8 **Variant** | **Target scenario** | **ASR** | **SD** | **AU** | **Context** | **Hotwords** | **Polishing** |
+| **Variant** | **Target scenario** | **ASR** | **SD** | **AU** | **Context** | **Hotwords** | **Polishing** |
 | Qwen-Audio-3.1-ASR-Flash-Filetrans | Asynchronous audio-file transcription |  | – | – |  |  | – |
 | Qwen-Audio-3.1-ASR-Flash-Streaming | Real-time transcription |  | – | – |  |  | – |
 | Qwen-Audio-3.1-ASR-Flash-Message | Interactive voice input |  | – | – |  |  |  |
@@ -488,7 +488,6 @@ In Panel B, Qwen-Audio-3.1-ASR achieves the lowest error rate on four of the sev
 | LibriSpeech-other | WER | 3.87 | 3.13 | 4.46 | 2.68 | 5.10 | 2.51 | **2.19** |
 | WeNetSpeech-net | CER | 12.27 | 4.38 | 4.81 | 4.16 | 10.84 | **3.83** | 4.37 |
 
-max width=
 
 |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -508,7 +507,7 @@ max width=
 | Vietnamese | WER | 9.53 | 9.61 | 15.55 | 32.89 | 12.77 | 10.76 | 11.54 | **8.04** |
 | Korean | CER | 14.52 | 15.00 | 19.70 | 32.52 | 15.96 | 16.52 | 13.50 | **7.98** |
 | Malay | WER | 35.05 | 41.06 | 40.19 | 51.59 | 38.18 | 38.81 | 34.65 | **25.04** |
-| 1-10 Macro average | – | 22.76 | 28.22 | 27.69 | 41.89 | 26.52 | 23.11 | 22.50 | **15.09** |
+| Macro average | – | 22.76 | 28.22 | 27.69 | 41.89 | 26.52 | 23.11 | 22.50 | **15.09** |
 | Common Voice 15 |  |  |  |  |  |  |  |  |  |
 | Indonesian | WER | 4.25 | 7.79 | 12.92 | 8.74 | 4.33 | 5.98 | 3.66 | **3.32** |
 | Japanese | CER | 6.44 | 12.02 | 11.52 | 11.22 | 7.21 | 12.24 | 5.64 | **1.40** |
@@ -518,7 +517,7 @@ max width=
 | Spanish | WER | 5.42 | 4.95 | 3.97 | 4.18 | 3.64 | 5.09 | **3.09** | 3.23 |
 | Portuguese | WER | 8.06 | 6.24 | 8.65 | 8.78 | 4.89 | 6.49 | – | **4.47** |
 | French | WER | 8.89 | 22.06 | 10.51 | 9.26 | 7.38 | 10.72 | **6.69** | 6.87 |
-| 1-10 Macro average | – | 5.70 | 8.88 | 9.43 | 8.77 | 4.77 | 7.34 | – | **3.74** |
+| Macro average | – | 5.70 | 8.88 | 9.43 | 8.77 | 4.77 | 7.34 | – | **3.74** |
 | FLEURS |  |  |  |  |  |  |  |  |  |
 | Indonesian | WER | 5.24 | 12.77 | 3.72 | 3.73 | 2.62 | 8.16 | 2.89 | **2.01** |
 | Japanese | CER | 3.16 | 15.39 | 3.95 | 2.98 | 1.85 | 6.55 | 1.61 | **0.36** |
@@ -529,7 +528,7 @@ max width=
 | Malay | WER | 8.14 | 17.13 | 4.22 | 4.21 | **4.08** | 9.54 | 8.79 | 5.12 |
 | Spanish | WER | 5.31 | 8.09 | 2.62 | 2.13 | 2.04 | 5.61 | **1.23** | 1.95 |
 | Portuguese | WER | 7.19 | 13.71 | 3.46 | 2.80 | 2.53 | 7.12 | **1.87** | 2.21 |
-| 1-10 Macro average | – | 6.30 | 13.40 | 4.59 | 3.95 | **3.25** | 7.34 | 4.94 | 3.85 |
+| Macro average | – | 6.30 | 13.40 | 4.59 | 3.95 | **3.25** | 7.34 | 4.94 | 3.85 |
 
 ### 5.1.2 Multilingual ASR Benchmarks
 
@@ -600,7 +599,7 @@ Qwen-Audio-3.1-ASR incorporates a hierarchical hotword customization mechanism t
 
 |  | Doubao-ASR | Fun-ASR-Flash | Qwen-Audio-3.1-ASR |  |  |  |  |
 |:---|:--:|---:|---:|---:|---:|---:|---:|
-| 3-4(lr)5-6(lr)7-8 Category | Tier | w/o | w/ | w/o | w/ | w/o | w/ |
+| Category | Tier | w/o | w/ | w/o | w/ | w/o | w/ |
 | Person names | P0 | 32.27 | 82.64 | 37.33 | 95.26 | 62.12 | **99.43** |
 | Subject terms | P0 | 75.14 | 93.06 | 71.84 | 92.53 | 69.36 | **99.42** |
 |  | P1 | 84.36 | 93.04 | 86.02 | **96.73** | 88.46 | 95.31 |
@@ -675,7 +674,7 @@ We evaluate joint speaker diarization and transcription on four test sets using 
 
 |  | AISHELL-4 | AliMeeting-test | MLC-SLM | MagicData-RAMC |  |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-4(lr)5-7(lr)8-10(lr)11-13 System | DER | WER | cpWER | DER | WER | cpWER | DER | WER | cpWER | DER | WER | cpWER |
+| System | DER | WER | cpWER | DER | WER | cpWER | DER | WER | cpWER | DER | WER | cpWER |
 | MOSS-Transcribe-Diarize (MOSI) | 4.20 | 14.33 | 15.23 | 3.38 | 19.47 | 17.23 | 3.20 | 11.71 | 14.06 | 4.79 | 10.88 | 14.00 |
 | Muse-Voice-Transcribe-1.0 (Meta) | 3.04 | 17.78 | 19.04 | 6.16 | 26.93 | 27.97 | 3.48 | 12.64 | 14.60 | 4.55 | 12.55 | 15.47 |
 | Gemini-3.5-Transcribe (Google) | 13.99 | 24.38 | 36.39 | 21.84 | 33.18 | 45.16 | 12.71 | 14.47 | 23.05 | 11.44 | 15.29 | 25.32 |

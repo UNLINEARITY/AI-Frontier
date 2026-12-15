@@ -132,7 +132,7 @@ r0.42
 
 |  | **Pre-training** | **Fine-tuning** |  |  |
 |:---|---:|---:|---:|---:|
-| 2-3(lr)4-5 **Caption Type** | **Synthetic** | **Real** | **Synthetic** | **Real** |
+| **Caption Type** | **Synthetic** | **Real** | **Synthetic** | **Real** |
 | a\) Audio caption (speech) | 2.0M | 1.5M | 2.0M | 5.5M |
 | b\) Audio caption (sound-effects) | 88.3M | 2.3M | 13.9M | 3.0M |
 | c\) Audio caption (music) | 1.5M | 1.5M | 1.5M | 4.3M |
@@ -201,7 +201,7 @@ r0.42
 
 |  | **Duration** \[hours\] | **Sound Events** |  |  |
 |:---|---:|---:|---:|---:|
-| 2-3(lr)4-5 **Type** | **Real** | **Synthetic** | **Real** | **Synthetic** |
+| **Type** | **Real** | **Synthetic** | **Real** | **Synthetic** |
 | Speech | 0.4$\,$k | 0.3$\,$k | 70.3$\,$k | 108.7$\,$k |
 | Music | 0.2$\,$k | 0.2$\,$k | 0.4$\,$M | 0.4$\,$M |
 | General | 0.6$\,$k | 12.3$\,$k | 0.8$\,$M | 4.1$\,$M |

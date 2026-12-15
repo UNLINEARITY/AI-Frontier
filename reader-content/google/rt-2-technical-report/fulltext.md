@@ -439,7 +439,7 @@ Table 3 lists our quantitative overall evaluation results. We find that RT-2 pe
 
 | Model | Seen Tasks | Unseen Objects | Unseen Backgrounds | Unseen Environments | Unseen Average |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 | Easy | Hard | Easy | Hard | Easy | Hard |  |  |  |  |
+|  | Easy | Hard | Easy | Hard | Easy | Hard |  |  |  |  |
 | R3M \[57\] | 45 | 32 | 14 | 13 | 9 | 0 | 2 | 12 |  |  |
 | VC-1 \[51\] | 63 | 34 | 10 | 13 | 3 | 0 | 0 | 10 |  |  |
 | RT-1 \[4\] | **92** | 31 | 43 | 71 | 9 | 26 | 14 | 32 |  |  |
@@ -455,7 +455,7 @@ Table 4 lists all of our quantitative emergent evaluation results. We find that
 
 | Model | Symbol Understanding | Reasoning | Person Recognition | Average |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-10 (lr)11-13 | Symbol 1 | Symbol 2 | Symbol 3 | Average | Math | Logos | Nutrition | Color/Multilingual | Average | Celebrities | CelebA | Average |  |  |  |  |  |
+|  | Symbol 1 | Symbol 2 | Symbol 3 | Average | Math | Logos | Nutrition | Color/Multilingual | Average | Celebrities | CelebA | Average |  |  |  |  |  |
 | VC-1 \[51\] | 7 | 25 | 0 | 11 | 0 | 8 | 20 | 13 | 10 | 20 | 7 | 13 | 11 |  |  |  |  |
 | RT-1 \[4\] | 27 | 20 | 0 | 16 | 5 | 0 | 32 | 28 | 16 | 20 | 20 | 20 | 17 |  |  |  |  |
 | RT-2-PaLI-X-55B (ours) | **93** | **60** | **93** | **82** | 25 | 52 | **48** | **58** | **46** | **53** | **53** | **53** | **60** |  |  |  |  |
@@ -469,7 +469,7 @@ Table 5 details quantitative results for ablations across model size and traini
 
 | Model | Size | Training | Unseen Objects | Unseen Backgrounds | Unseen Environments | Average |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-7 (lr)8-9 | Easy | Hard | Easy | Hard | Easy | Hard |  |  |  |  |  |
+|  | Easy | Hard | Easy | Hard | Easy | Hard |  |  |  |  |  |
 | RT-2-PaLI-X | 5B | from scratch | 0 | 10 | 46 | 0 | 0 | 0 | 9 |  |  |
 | RT-2-PaLI-X | 5B | fine-tuning | 24 | 38 | 79 | 50 | 36 | 23 | 42 |  |  |
 | RT-2-PaLI-X | 5B | co-fine-tuning | 60 | 38 | 67 | 29 | 44 | 24 | 44 |  |  |

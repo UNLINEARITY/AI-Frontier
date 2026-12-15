@@ -307,7 +307,7 @@ Table 5: **T1–T3 success counts by initial condition.** Wrist images are enabl
 
 |  | Wrist off | Wrist on |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3(l)4-5 Initial position | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> |
+| Initial position | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> |
 | Far left | 3/10 | 9/10 | 5/10 | 8/10 |
 | Left | 4/5 | 5/5 | 5/5 | 4/5 |
 | Middle | 2/5 | 4/5 | 5/5 | 5/5 |
@@ -319,7 +319,7 @@ Table 6: **T4 retrieval success by initial position.** Each entry is successes/r
 
 |  | Wrist off | Wrist on |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3(l)4-5 Initial position | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> |
+| Initial position | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> |
 | Left | 0/12 | 8/12 | 3/12 | 7/12 |
 | Right | 1/12 | 3/12 | 5/12 | 3/12 |
 | Middle | 3/12 | 8/12 | 6/12 | 7/12 |
@@ -331,7 +331,7 @@ Table 7: **T5 insertion success by initial position.** Each entry is successes/r
 
 |  |  | Wrist off | Wrist on |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|
-| 3-4(l)5-6 Initial position | $n$ | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> |
+| Initial position | $n$ | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> | <span class="smallcaps">V</span> | <span class="smallcaps">V+T</span> |
 | Top | 20 | $(5,4)$ | $(17,13)$ | $(8,7)$ | $(18,15)$ |
 | Center | 20 | $(15,6)$ | $(16,15)$ | $(17,15)$ | $(15,15)$ |
 | Bottom | 20 | $(3,3)$ | $(15,15)$ | $(6,6)$ | $(9,9)$ |

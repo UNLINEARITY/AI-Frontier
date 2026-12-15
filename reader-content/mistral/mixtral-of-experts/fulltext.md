@@ -56,7 +56,7 @@ r0.275
 
 Table 1: **Model architecture.**
 
-Mixtral is based on a transformer architecture \[31\] and uses the same modifications as described in \[18\], with the notable exceptions that Mixtral supports a fully dense context length of 32k tokens, and the feedforward blocks are replaced by Mixture-of-Expert layers (Section 2.1). The model architecture parameters are summarized in Table 0.
+Mixtral is based on a transformer architecture \[31\] and uses the same modifications as described in \[18\], with the notable exceptions that Mixtral supports a fully dense context length of 32k tokens, and the feedforward blocks are replaced by Mixture-of-Expert layers (Section 2.1). The model architecture parameters are summarized in Table 1.
 
 ## 2.1 Sparse Mixture of Experts
 

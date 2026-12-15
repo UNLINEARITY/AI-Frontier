@@ -303,7 +303,7 @@ We investigated the impact of output formats on results, where output formats re
 
 | **Output format** | **ScreenSpot-V2** | **ScreenSpot-pro** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 (lr)7-9 | Click ACC | IoU@0.3 | IoU@0.5 | IoU@0.8 | IoU | Click ACC | IoU@0.5 | IoU |
+|  | Click ACC | IoU@0.3 | IoU@0.5 | IoU@0.8 | IoU | Click ACC | IoU@0.5 | IoU |
 | point+OP | **85.5** | 47.3 (61.8) | 39.3 (53.8) | 22.0 (**30.9**) | 36.7 (48.1) | **30.6** | 22.3 | 18.8 |
 | XYXY | 84.7 | 72.4 (71.2) | **59.6 (59.0)** | **26.6** (28.3) | **53.7 (53.7)** | 30.0 | **23.8** | **20.1** |
 | XYWH | 84.2 | 73.6 (70.9) | 58.9 (57.7) | 22.5 (25.2) | 52.6 (52.1) | 29.4 | 21.8 | 18.6 |
@@ -426,7 +426,7 @@ We set the pre-training data size to 5M and the SFT data size to 200K. Training 
 
 | Strategy | Pretrain | Finetune | General | Domain |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-9 | base | PS (r / ep) | base | PS (r / ep) | SSv2 | SSpro | Gold-PS | SSpro-PS |
+|  | base | PS (r / ep) | base | PS (r / ep) | SSv2 | SSpro | Gold-PS | SSpro-PS |
 | \- | 100% | 0% / 0 | \- | \- | 86.1 | 33.3 | 68.1 | 39.2 |
 | A-1 | 99.5% | 0.5% / 2.2 | \- | \- | **86.2** | 32.7 | 71.8 | 41.2 |
 | A-2 | 99.0% | 1.0% / 4.5 | \- | \- | 86.0 | **34.4** | 72.7 | 41.2 |
@@ -609,7 +609,7 @@ Table 10 presents the test results of several open-source models with fewer than
 
 | model | ScreenSpot-V2 | ScreenSpot-pro | UI-Vision | ShowDown | Gold |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-6 (lr)7-10 (lr)11-11 (lr)12-13 | Desktop | Web | Mobile | AVG | AVG | basic | functional | spatial | AVG | AVG | Gold-S | ALL |
+|  | Desktop | Web | Mobile | AVG | AVG | basic | functional | spatial | AVG | AVG | Gold-S | ALL |
 | ***End-to-end model setting (Use short REs)*** |  |  |  |  |  |  |  |  |  |  |  |  |
 | SeeClick-9.6B \[26\] | 64.6 | 49.7 | 43.9 | 55.1 | 1.1 | 9.4 | 4.7 | 2.1 | 5.4 | 24.6 | 51.7 | 20.4 |
 | UGround-7B \[30\] | 73.2 | 78.3 | 72.7 | 76.1 | 16.5 | 11.5 | 12.2 | 2.8 | 8.8 | 46.5 | 74.9 | 54.9 |
@@ -860,7 +860,7 @@ Table 11: Detailed training data configuration and hyper-parameters.
 
 | **Model** | **Desktop** | **Web** | **Mobile** | **AVG.** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | **Text** | **Icon/Widget** | **Text** | **Icon/Widget** | **Text** | **Icon/Widget** |  |
+|  | **Text** | **Icon/Widget** | **Text** | **Icon/Widget** | **Text** | **Icon/Widget** |  |
 | ***End-to-end model setting (Use short REs)*** |  |  |  |  |  |  |  |
 | SeeClick | 78.4 | 50.7 | 70.1 | 29.3 | 55.2 | 32.5 | 55.1 |
 | UGround-7B<sup>\*</sup> | 85.1 | 61.2 | 84.6 | 71.9 | 84.3 | 61.1 | 76.1 |
@@ -917,7 +917,7 @@ Table 12: Detailed ScreenSpot-V2 results.
 
 | **Model** | **Development** | **Creative** | **CAD** | **Scientific** | **Office** | **OS** | **AVG.** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16 (lr)17-19 (lr)20-22 | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** |
+|  | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** | **Text** | **Icon** | **AVG.** |
 | ***End-to-end model setting (Use short REs)*** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | SeeClick \[26\] | 0.6 | 0.0 | 0.3 | 1.0 | 0.0 | 0.6 | 2.5 | 0.0 | 1.9 | 3.5 | 0.0 | 2.0 | 1.1 | 0.0 | 0.9 | 2.8 | 0.0 | 1.5 | 1.8 | 0.0 | 1.1 |
 | OS-Atlas-4B \[31\] | 7.1 | 0.0 | 3.7 | 3.0 | 1.4 | 2.3 | 2.0 | 0.0 | 1.5 | 9.0 | 5.5 | 7.5 | 5.1 | 3.8 | 4.8 | 5.6 | 0.0 | 3.1 | 5.0 | 1.7 | 3.7 |
@@ -978,7 +978,7 @@ Table 13: ScreenSpot-Pro results.
 
 |  | **Basic** | **Functional** | **Spatial** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-8 (lr)9-15 (lr)16-22 **Model** | Ed | Br | De | Pr | Cr | En | Overall | Ed | Br | De | Pr | Cr | En | Overall | Ed | Br | De | Pr | Cr | En | Overall | **Final Avg** |
+| **Model** | Ed | Br | De | Pr | Cr | En | Overall | Ed | Br | De | Pr | Cr | En | Overall | Ed | Br | De | Pr | Cr | En | Overall | **Final Avg** |
 |  | \(215\) | \(56\) | \(376\) | \(605\) | \(438\) | \(82\) | \(1772\) | \(215\) | \(56\) | \(376\) | \(605\) | \(438\) | \(82\) | \(1772\) | \(212\) | \(31\) | \(338\) | \(740\) | \(586\) | \(28\) | \(1935\) |  |
 | ***Closed-Source VLMs*** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | GPT-4o | 2.23 | 0.00 | 1.86 | 1.16 | 1.14 | <u>4.88</u> | 1.58 | <u>1.40</u> | 0.00 | 3.19 | 0.83 | 0.91 | 3.66 | 1.52 | 0.94 | 0.00 | 1.48 | 1.22 | 0.51 | 3.57 | 1.03 |  |
@@ -1083,7 +1083,7 @@ Table 15: Showdown-click-dev results. $\dagger$: For the latency of the models w
 
 | model | Gold dataset | Gold-S |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-8 | PhotoShop | ClipChamp | Excel | PowerPoint | Word | Windows Setting | AVG. |  |
+|  | PhotoShop | ClipChamp | Excel | PowerPoint | Word | Windows Setting | AVG. |  |
 | ***End-to-end model setting (Use short REs)*** |  |  |  |  |  |  |  |  |
 | SeeClick-10B \[44\] | 1.41 | 14.53 | 21.50 | 13.41 | 11.63 | 59.76 | 20.37 | 51.66 |
 | UGround-7B \[30\] | 29.11 | 65.36 | 48.60 | 58.54 | 41.86 | 86.01 | 54.91 | 74.88 |

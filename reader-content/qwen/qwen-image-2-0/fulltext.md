@@ -166,7 +166,7 @@ We quantitatively compare Qwen-Image-2.0-VAE with state-of-the-art image tokeniz
 
 | **Model** | **Setting** | **\# Params (M)** | **Imagenet_256x256** | **Text_256x256** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 |  | Enc | Dec | PSNR | SSIM | PSNR | SSIM |
+|  |  | Enc | Dec | PSNR | SSIM | PSNR | SSIM |
 | SD-3.5 \[16\] | f8c16 | 34 | 50 | 31.22 | 0.8839 | 29.93 | 0.9658 |
 | Cosmos-CI8x8 \[7\] | f8c16 | 31 | 46 | 32.23 | 0.9010 | 30.62 | 0.9664 |
 | Wan2.1 \[52\] | f8c16 | 54 | 73 | 31.29 | 0.8870 | 26.77 | 0.9386 |

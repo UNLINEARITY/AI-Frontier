@@ -137,12 +137,12 @@ These pre-training settings are meticulously designed to optimize the integratio
 |  | VQAV2 \[4\] | 0 |  |  |  |
 |  | A-OKVQA \[70\] | 0 |  |  |  |
 |  | TQA \[28\] | 0 |  |  |  |
-| 1-6 OCR | IAM \[56\] | 1 |  |  |  |
+| OCR | IAM \[56\] | 1 |  |  |  |
 |  | DocVQA \[62\] | 0 |  |  |  |
 |  | OCRVQA \[64\] | 0 |  |  |  |
 |  | TextVQA \[73\] | 0 |  |  |  |
 |  | Rendered_text [^2] | 0 |  |  |  |
-| 1-6 Math & Science | GeoMetry3K \[47\] | 0 |  |  |  |
+| Math & Science | GeoMetry3K \[47\] | 0 |  |  |  |
 |  | Geo170K \[16\] | 1 |  |  |  |
 |  | GeoQA \[10\] | 0 |  |  |  |
 |  | Geomverse \[25\] | 1 |  |  |  |
@@ -150,14 +150,14 @@ These pre-training settings are meticulously designed to optimize the integratio
 |  | InterGPS \[47\] | 0 |  |  |  |
 |  | Ai2D \[26\] | 0 |  |  |  |
 |  | ScienceQA \[48\] | 1 |  |  |  |
-| 1-6 Chart Analysis | ChartQA \[57\] | 0 |  |  |  |
+| Chart Analysis | ChartQA \[57\] | 0 |  |  |  |
 |  | FigureVQA \[24\] | 0 |  |  |  |
 |  | InfoVQA \[60\] | 0 |  |  |  |
 |  | DVQA \[22\] | 0 |  |  |  |
 |  | ArxivQA \[37\] | 1 |  |  |  |
 |  | TabMWP \[49\] | 1 |  |  |  |
 |  | VQARAD \[31\] | 0 |  |  |  |
-| 1-6 Other | VSR \[40\] | 0 |  |  |  |
+| Other | VSR \[40\] | 0 |  |  |  |
 |  | TDIUC \[23\] | 0 |  |  |  |
 |  | TallyQA \[1\] | 0 |  |  |  |
 |  | IconQA \[50\] | 0 |  |  |  |

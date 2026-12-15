@@ -8,8 +8,6 @@ ocr_sha256: 6b941579107f161aa2353f0d268bd2e0dabca5e3e69ece804e21ad89c341255b
 
 # Gemini 3.1 Flash-Lite Image Model Card
 
-# Gemini 3.1 Flash-Lite Image - Model Card
-
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
 Published / Model Release: June 2026
@@ -60,7 +58,7 @@ Approach: Gemini 3.1 Flash-Lite Image was evaluated using the methodology below:
 
 ■ Multi-Turn: Covers both static and dynamic conversations.
 
-Regression sets: popular use cases observed on Gemini 2.5 Flash Image, Gemini 3 Pro Image and Gemini 3.1 Flash Image, to ensure Gemini 3.1 Flash-Lite Image does not show any noticeable regressions.
+\- Regression sets: popular use cases observed on Gemini 2.5 Flash Image, Gemini 3 Pro Image and Gemini 3.1 Flash Image, to ensure Gemini 3.1 Flash-Lite Image does not show any noticeable regressions.
 
 \- Eval Methodology
 
@@ -150,12 +148,12 @@ Risks and Mitigations: Safety and responsibility was built into Gemini 3.1 Flash
 
 \- dataset filtering;
 
-• conditional pre-training;
+\- conditional pre-training;
 
-• supervised fine-tuning;
+\- supervised fine-tuning;
 
-● reinforcement learning from human and critic feedback;
+\- reinforcement learning from human and critic feedback;
 
-• safety policies and desiderata;
+\- safety policies and desiderata;
 
 \- product-level mitigations such as safety filtering.

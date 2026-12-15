@@ -234,12 +234,9 @@ It is also notable from the figures that for both of these two regressed evals, 
 
 We plan to refine our evaluations and further investigate the sources of the regressions. We will drop Anti-Scheming and Memory from future system cards until we create a version of the former that addresses the mismatch between the generic CoT sketchiness monitor and task-specific answer grader, and a version of the latter with improved answer grading. We also plan to explore mitigations that preserve monitorability as models improve. More broadly, this result reinforces the fragility of CoT monitorability (Korbak, et al., 2025 [5]) and the importance of tracking and preserving it so that CoT monitoring can remain a useful component of scalable oversight.
 
-![](images/4ea9e197ed7467248a724a25f809a8dbff36cb4e93e13dc36fc101566faee93a.webp)
+![](images/fig-335f9d098060c9b415832d718e82a3300dc2772d9694d05f32850f1d49b7940d.webp)
 
-![](images/d5fc0ec9a7f93bdd5582bb84d46c54834362e66387e42a609ea2789628efa5eb.webp)  
 Figure 3
-
-![](images/d0b590fecd743fd597469d52a880bbb40811926f2fb0cce4a368c88e3bbb11d6.webp)
 
 ![](images/d5c3ec06e4758687a9f46e7dde77cae6a2070ee9c9709ebc3d211ecef2f8859e.webp)  
 Figure 4

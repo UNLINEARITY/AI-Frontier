@@ -724,7 +724,7 @@ In memory-bound settings, DRAM reads of the Mamba state cache (SSM cache) become
 
 |  |  | **Accuracy** | **Completion Tokens** | **Verbosity Increase** |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 **Weight and** |  | **livecodebench** | **scicode** | **livecodebench** | **scicode** | **livecodebench** | **scicode** |
+| **Weight and** |  | **livecodebench** | **scicode** | **livecodebench** | **scicode** | **livecodebench** | **scicode** |
 | **Activation** | **SSM cache** | **(pass@1** | **(pass@1** | **(pass@1** | **(pass@1** | **(pass@1** | **(pass@1** |
 | **Precision** | **recipe** | **avg-of-8)** | **avg-of-8)** | **avg-of-8)** | **avg-of-8)** | **avg-of-8)** | **avg-of-8)** |
 | W16A16 | FP32 | 72.91 | 40.90 | 21769 | 3680 | 0.00% | 0.00% |

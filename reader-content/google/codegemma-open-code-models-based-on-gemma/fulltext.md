@@ -34,12 +34,12 @@ All CodeGemma v1.0 models are further trained on 500 billion tokens of primarily
 
 The pretrained CodeGemma models are trained using a method based on the fill-in-the-middle (FIM) task \[4\] with improvements that address the shortcomings cited in the original work as well as empirically-found systemic issues with existing FIM-trained models. The FIM rate is at 80% in most models, except the pretrained 2B v1.1 where it is at 90%. The relevant formatting control tokens are presented in Table 1. The models are trained to work with both PSM (Prefix-Suffix-Middle) and SPM (Suffix-Prefix-Middle) modes. Figure 2 shows a sample snippet formatted in PSM. We make detailed FIM usage instructions in the 6 section.
 
-| **Context** |  **Relevant Token**  |     |
-|:------------|:--------------------:|:---:|
-|             |   `<|fim_prefix|>`   |     |
-|             |   `<|fim_middle|>`   |     |
-|             |   `<|fim_suffix|>`   |     |
-|             | `<|file_separator|>` |     |
+| **Context** | **Relevant Token** |
+|:------------|:------------------:|
+| FIM prefix | `<\|fim_prefix\|>` |
+| FIM middle | `<\|fim_middle\|>` |
+| FIM suffix | `<\|fim_suffix\|>` |
+| File separator | `<\|file_separator\|>` |
 
 Table 1: Formatting control tokens used for FIM task. Note that is the standard pipe character (ASCII code 124).
 

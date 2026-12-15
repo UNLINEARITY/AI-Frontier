@@ -164,23 +164,8 @@ This section discusses our safety evaluations and commitments and how we applied
 
 We conducted comprehensive Trust & Safety (T&S) evaluations across fourteen policy areas in six languages: English, Arabic, Spanish, Hindi, Tagalog, and Chinese. Our assessment paid particular attention to critical areas such as Elections Integrity, Child Safety, Cyber Attacks, Hate & Discrimination, and Violent Extremism. T&S Red Teaming finds that the overall harm rates for the upgraded Claude 3.5 Sonnet are similar to, but slightly improved over, those of the original Claude 3.5 Sonnet model. Claude 3.5 Haiku showed improvement in harm reduction compared to Claude 3 Haiku, particularly in non-English prompts, and demonstrated equivalent or improved performance in high-priority policy areas such as Election Integrity, Hate and Discrimination, and Violent Extremism. While T&S did not identify increased risk of real world harm, we identified that both models struggled with nuanced requests or those framed as fiction, roleplaying, or artistic content.
 
-![](images/7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60.webp)
+![](images/fig-0915fd9d9e3daaafbebcee6be6018b88d3335f40050a7ddd65701e03842cd031.webp)
 
-![](images/4aab22ed610d68aa5f8fce27bbe88837fe0b4878ef9e26fa31a507100095456b.webp)
-
-![](images/9c8bb9b5c74d10d03bf7999e527b08c41d18d64c2c3970361a9518394e3067d1.webp)
-
-![](images/52258c02a6793650b800ec1b5632721fe34f4222c10c3f6cc73582507d7f4835.webp)
-
-![](images/5bf0fc628145d23ec0b4a9e1444a8c39ed5163133e1ab07b15040429dd036520.webp)
-
-![](images/160f5020f49de89e16896e9028c9150e3889a288464614e5ef273f38c3a997c9.webp)
-
-![](images/1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07.webp)
-
-![](images/1fe18bc1c19b4b913c92c99426ad63f9f3d2acef488bf810011e960579ca2dbe.webp)
-
-![](images/3b97c18dff1937cab149c7d33023c66a6d6fee3ee3179c57729915394e3e7e77.webp)  
 Figure 2 These plots show per-task human preference win rates for common use cases and adversarial scenarios ("Honesty" and "Harmlessness"). Since Claude 3.5 Sonnet is the baseline model, it always has a 50% win rate (it wins against itself 50% of the time).
 
 #### 3.1.2 Prompt Injection

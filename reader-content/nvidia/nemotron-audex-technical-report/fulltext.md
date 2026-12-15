@@ -36,27 +36,8 @@ We organize the remainder of this technical report as follows. We first highligh
 
 # 2 Main Results
 
-width=1.0
-
-|  |  |  |  |  |  |  |  |
+| **Benchmark** | **Step-Audio R1.1 33B** | **Qwen3 30B-A3B Thinking-2507** | **Qwen3-Omni 30B-A3B Thinking** | **Qwen3.5 35B-A3B** | **Qwen3.5 Omni-Flash (Proprietary)** | **Nemotron Cascade-2 30B-A3B** | **Audex 30B-A3B** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-|  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-| **R1.1** |  |  |  |  |  |  |  |
-| **33B** |  |  |  |  |  |  |  |
-| **30B-A3B** |  |  |  |  |  |  |  |
-| **Thinking-2507** |  |  |  |  |  |  |  |
-| **30B-A3B** |  |  |  |  |  |  |  |
-| **Thinking** |  |  |  |  |  |  |  |
-| **35B-A3B** |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-| **Omni-Flash** |  |  |  |  |  |  |  |
-| (Proprietary) |  |  |  |  |  |  |  |
-| **Cascade-2** |  |  |  |  |  |  |  |
-| **30B-A3B** |  |  |  |  |  |  |  |
-| **30B-A3B** |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
 | Context Length | 64K | 256K | 64K | 256K | 256K | 1M | 1M |
 | **Reasoning** |  |  |  |  |  |  |  |
 | AIME 2025 | 44.8$^\ddag$ | 85.0 | 73.7 | 91.9$^\ddag$ | – | 92.4\|98.6$^\diamondsuit$ | 91.2\|98.3$^\diamondsuit$ |
@@ -157,17 +138,15 @@ We follow Audio Flamingo 3 \[58\] and Audio Flamingo Next \[56\] in terms of aud
 
 We follow the methods in ETTA \[85\], Stable Audio Open \[49\], Tango-AF \[80\], and TangoFlux \[70\] to curate our text-to-audio generation data. We use permissively licensed samples from these datasets, and apply filters to remove low-quality or uncorrelated samples. We fix output length to be 10 seconds, as training on variable lengths may introduce instability in early experiments.
 
-max width=
-
 | Task | \# samples | audio hours | audio tokens | text tokens | total tokens |
 |:---|---:|---:|---:|---:|---:|
-| 1-1 (lr)2-6 Text-to-Speech (TTS) | 147M | 421K | 75.8B | 5.2B | 81.0B |
+| Text-to-Speech (TTS) | 147M | 421K | 75.8B | 5.2B | 81.0B |
 | Text-to-Audio (TTA) | 12M | 34K | 24.3B | 0.4B | 24.7B |
 | Audio Understanding | 49M | 308K | 27.7B | 2.2B | 29.9B |
 | Speech Recognition (ASR) | 95M | 201K | 18.1B | 4.4B | 22.5B |
 | Speech Translation (AST) | 58M | 128K | 11.5B | 5.3B | 16.8B |
 | Text SFT | 33M | 0 | 0 | 303.0B | 303.0B |
-| 1-1 (lr)2-6 **Total** | **394M** | **1,092K** | **157.4B** | **320.5B** | **477.9B** |
+| **Total** | **394M** | **1,092K** | **157.4B** | **320.5B** | **477.9B** |
 
 Table 2: Audex data statistics grouped by data types and tasks. The number of samples refer to the number of input–output pairs for text and audio tasks, where partial duplications are considered as different samples (e.g. different inputs for the same output, or different outputs for the same inputs). The total audio hours are measured under 16kHz. The total audio tokens are measured with X-Codec (RVQ4) for general audio and X-Codec2 for speech. The total text tokens are measured with the Audex tokenizer. The total tokens is a simple addition of audio and text tokens.
 
@@ -226,25 +205,23 @@ Figure 3: Audex training stages. In the SFT stage, we study two training curricu
 
 In Table 3, we demonstrate the data blending ratios (upper) and key hyper-parameters (lower) at different SFT stages. The data blending ratios are shown in epochs for clarity.
 
-width=1.0
-
 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Data Blending Ratios (Epochs by Data Types)** |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |
-| 1-7 Training Data Type | Multi-stage SFT | Single-stage SFT |  |  |  |  |
-| 2-5 (lr)6-7 | Text | Audio Warmup | Audio Gen. | Audio Gen. + Audio Und. | Audio Warmup | Consolidated SFT |
-| 1-1 (lr)2-5 (lr)6-7 Text | 1.6 | 0.5 | 0.5 | 1.5 | 0.5 | 2.0 |
+| Training Data Type | Multi-stage SFT | Single-stage SFT |  |  |  |  |
+|  | Text | Audio Warmup | Audio Gen. | Audio Gen. + Audio Und. | Audio Warmup | Consolidated SFT |
+| Text | 1.6 | 0.5 | 0.5 | 1.5 | 0.5 | 2.0 |
 | ASR+AST | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 1.0 |
 | Audio understanding | 0.0 | 2.0 | 0.0 | 2.0 | 2.0 | 2.0 |
 | Text-to-speech | 0.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 | Text-to-audio | 0.0 | 2.0 | 1.0 | 1.0 | 2.0 | 1.0 |
 | Text weights (%) | 100 | 44 | 59 | 69 | 44 | 75 |
-| 1-7 **Training Hyper-parameters** |  |  |  |  |  |  |
+| **Training Hyper-parameters** |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |
-| 1-7 Parameter | Multi-stage SFT | Single-stage SFT |  |  |  |  |
-| 2-5 (lr)6-7 | Text | Audio Warmup | Audio Gen. | Audio Gen. + Audio Und. | Audio Warmup | Consolidated SFT |
-| 1-1 (lr)2-5 (lr)6-7 Global Batch Size | 64 | 64 | 16 | 64 | 64 | 64 |
+| Parameter | Multi-stage SFT | Single-stage SFT |  |  |  |  |
+|  | Text | Audio Warmup | Audio Gen. | Audio Gen. + Audio Und. | Audio Warmup | Consolidated SFT |
+| Global Batch Size | 64 | 64 | 16 | 64 | 64 | 64 |
 | Maximum Learning Rate | $5\times10^{-5}$ | $2\times10^{-3}$ | $2\times10^{-5}$ | $2\times10^{-5}$ | $2\times10^{-3}$ | $2\times10^{-5}$ |
 | Minimum Learning Rate | $5\times10^{-6}$ | $1\times10^{-5}$ | $1\times10^{-6}$ | $1\times10^{-6}$ | $1\times10^{-5}$ | $1\times10^{-6}$ |
 | Learning Rate Warmup | 200 steps | 5% | 5% | 5% | 5% | 5% |
@@ -263,8 +240,6 @@ The comparison between the multi-stage and single-stage SFT is shown in Section 
 We compare the 30B-A3B checkpoints after multi-stage and single-stage SFT on representative benchmarks in Table 5. Overall, the two checkpoints achieve comparable performance, with the exception that the single-stage SFT checkpoint fails on long-context tasks (NIAH) almost completely. We hypothesize that this is because long text samples and long audio samples are too different and difficult for the base LLM to learn simultaneously, while the multi-stage SFT handles this by having good long-context text abilities first and maintaining this afterwards. Besides, we find the single-stage SFT checkpoint is slightly better on speech understanding and recognition tasks, but slightly worse on audio generation. Nevertheless, none of the rest of the results indicate a clear gap between these two checkpoints.
 
 By simply adding the epochs across training stages, we find the multi-stage SFT requires more training budget than the consolidated single-stage SFT. In summary, while the single-stage SFT can achieve similar results at lower total training budget, we favor the multi-stage SFT strategy due to the following reasons: $(i)$ the single-stage SFT breaks the long-context attention mechanism, $(ii)$ the multi-stage SFT is easy to tune (stage-by-stage), while the single-SFT is much harder to stabilize (see Appendix C.2 for analysis).
-
-max width=
 
 | **Benchmark** | **Multi-Stage SFT** | **Single-Stage Consolidated SFT** |
 |:---|:--:|:--:|
@@ -334,27 +309,8 @@ We report the text benchmark results for Audex-30B-A3B, Audex-2B and other state
 
 Audex-30B-A3B achieves best-in-class results, substantially outperforming leading open and proprietary models of comparable size on reasoning and alignment benchmarks. It also achieves comparable performance on knowledge, long-context, and agentic benchmarks, with results that are sometimes higher and sometimes lower than the strongest baselines.
 
-max width=
-
-|  |  |  |  |  |  |  |  |
+| **Benchmark** | **Step-Audio R1.1 33B** | **Voxtral Small-24B 2507** | **MiMo-Audio 7B** | **Qwen3-Omni 30B-A3B Thinking** | **Qwen3.5-Omni Flash 35B-A3B** | **Audex 30B-A3B** | **Audex 2B** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-|  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-| **R1.1** |  |  |  |  |  |  |  |
-| **33B** |  |  |  |  |  |  |  |
-| **Small-24B** |  |  |  |  |  |  |  |
-| **2507** |  |  |  |  |  |  |  |
-| **7B** |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-| **30B-A3B** |  |  |  |  |  |  |  |
-| **Thinking** |  |  |  |  |  |  |  |
-| **Flash** |  |  |  |  |  |  |  |
-| **35B-A3B** |  |  |  |  |  |  |  |
-| **30B-A3B** |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-| **2B** |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
 | Context Length | 64K | 128K | 8K | 64K | 256K | 1M | 128K |
 | **Reasoning** |  |  |  |  |  |  |  |
 | AIME 2025 | 44.8$^\ddag$ | – | – | 73.7 | – | 91.2\|98.3$^\diamondsuit$ | 68.9\|68.3$^\diamondsuit$ |
@@ -387,8 +343,6 @@ Table 6: Results on text benchmarks. We mark tool-integrated reasoning results w
 
 The TTS evaluation results on Seed-TTS-Eval (English subset) are shown in Table 7. The prompting word-error-rate (WER) and speaker similarity (SIM) are measured with the Audex-SFT checkpoint, as the prompting function is erased and we only keep fixed-voice TTS afterwards. Results show that Audex achieves a very low WER, despite that the SIM is lower, which is possibly because our codec choice and training recipes do not optimize for this.
 
-max width=
-
 | Models | WER (prompting) $\downarrow$ | SIM | WER (fixed voice) $\downarrow$ |
 |:---|:--:|:--:|:--:|
 | Seed-TTS | 2.25 | 76.2 | – |
@@ -412,8 +366,6 @@ Audex 30B-A3B, as a versatile audio language model, matches strong diffusion and
 Most diffusion and autoregressive baselines are conditioned on semantic text embedding via cross-attentions. These could make the model easier to understand the semantics and therefore easier to learn TTA. In contrast, our Audex directly places the raw text tokens in the user turn similar to a chat format, and generates raw audio tokens. With proper scaling and CFG training (which was first discovered in our previous work, UALM \[137\]), we unify TTA with the LLM’s next-token-prediction paradigm, and enable future directions such as fine-grained controllable generation and reasoning across modalities.
 
 Compared to the task-specific baselines that can generate long and consistent outputs, we find Audex works the best for a fixed 10-second duration. We tried training on variable lengths in early experiments but found that makes training less stable and outputs to be more random (both in terms of duration and contents). This is possibly because most of the training data are fixed to be 10 seconds. We aim to solve the duration and consistency issues with further high-quality data curation, filtering, scaling, and RL.
-
-max width=
 
 | Models | Model Type | Text Prompt Conditioning | AudioCaps | SongDescriber |
 |:---|---:|---:|:--:|:--:|
@@ -451,8 +403,6 @@ In this section, we evaluate Audex on audio understanding, ASR, and AST tasks. A
 
 The evaluation results on OpenASR leaderboard \[126\] [^12] are shown in Table 9. The results on noisy LibriSpeech ASR evaluation following \[123\] are shown in Table 10. For both benchmarks, we report word error rate (WER) represented in percentage (the lower the better). Results show that Audex matches strong audio-language model baselines and outperforms several strong ASR-specific baselines, especially in the noisy ASR setting. The gap between our 30B-A3B and 2B models is not huge, as the audio encoder perceives most of the information needed for transcribing.
 
-max width=
-
 | Models | LS-clean | LS-other | AMI | Earnings22 | GigaSpeech | SPGI Speech | TED-LIUM | VoxPopuli | Average |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Whisper-large-v3 | 2.01 | 3.91 | 15.95 | 11.29 | 10.02 | 2.94 | 3.86 | 9.54 | 7.44 |
@@ -470,8 +420,6 @@ max width=
 | Audex 2B | 1.63 | 3.77 | 17.10 | 11.95 | 10.86 | 2.00 | 3.64 | 6.17 | 7.14 |
 
 Table 9: WER ($\downarrow$) Evaluation Results on OpenASR Leaderboard (English).
-
-max width=
 
 | Models                      | -5dB  | 0dB  | 5dB  | 10dB | 25dB | 50dB | 100dB | Average |
 |:----------------------------|:-----:|:----:|:----:|:----:|:----:|:----:|:-----:|:-------:|
@@ -493,8 +441,6 @@ Table 10: WER ($\downarrow$) Evaluation Results on Noisy Librispeech ASR at diff
 
 We evaluate multi-lingual ASR and AST using the Fleurs benchmark \[30\], and evaluate on seven languages: DE (German), ES (Spanish), FR (French), IT (Italian), PT (Portuguese), RU (Russian), KO (Korean). We report the WER for multi-lingual ASR in Table 11, and BLEU \[112\] and COMET \[117\] scores for AST (the higher the better) in Table 12. Results show that Audex also has strong multi-lingual ASR and AST abilities that are comparable to several state-of-the-art speech LLMs. [^13]
 
-max width=
-
 | Models                      |  DE  |  ES  |  FR  |  IT  |  PT  |  RU  |  KO   | Average |
 |:----------------------------|:----:|:----:|:----:|:----:|:----:|:----:|:-----:|:-------:|
 | Whisper-large-v3            | 3.28 | 2.33 | 4.99 | 2.41 | 3.50 | 3.64 | 7.09  |  3.89   |
@@ -509,8 +455,6 @@ max width=
 | Audex 2B                    | 5.98 | 3.71 | 6.89 | 4.22 | 4.93 | 8.74 | 10.22 |  6.38   |
 
 Table 11: WER ($\downarrow$) Evaluation Results on Fleurs Multilingual ASR.
-
-max width=
 
 | Models | DE | ES | FR | IT | PT | RU | KO | Average |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -538,12 +482,8 @@ We evaluate audio understanding quality with the following benchmarks:
 
 The results are shown in Table 13. Audex matches strong baselines on MMAU, but has some gap on MMAR and MMSU compared to the state-of-the-art audio LLMs. Audex demonstrates strong results on audio entailment and CMM hallucination, which indicate better trustworthiness.
 
-max width=
-
-|  |  |  |  |  |  |  |  |  |  |  |
+| Models | MMAU mini | MMAU sound | MMAU music | MMAU speech | MMAU avg | MMAR | MMSU | Audio Entailment Clotho v2 | Audio Entailment AudioCaps | CMM |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Models | MMAU | MMAR | MMSU | Audio Entailment | CMM |  |  |  |  |  |
-|  | mini | sound | music | speech | avg |  |  | Clotho v2 | AudioCaps |  |
 | Audio-Flamingo-3 | 74.3 | 75.3 | 74.6 | 69.6 | 73.2 | 60.1 | 62.3 | 93.3 | 95.0 | 86.5 |
 | Step-Audio-R1.1 33B | 76.8 | 76.4 | 68.9 | 75.6 | 73.6 | 69.8 | 74.1 | 59.3 | 63.7 | 83.3 |
 | Kimi-Audio-Instruct | 68.2 | 70.7 | 65.9 | 56.6 | 64.4 | 57.4 | 59.3 | 62.4 | 65.3 | 67.0 |
@@ -559,8 +499,6 @@ Table 13: Audio Understanding Evaluation Results.
 ## 5.4 Results on Speech Interaction
 
 We evaluate speech interaction (speech-to-text and speech-to-speech) results via a cascaded system (ASR + text reasoning + potential TTS), but different from most cascaded systems, we use the same Audex model with suitable inference setups for all of these three steps. The results on BigBenchAudio are shown in Table 14. Audex 30B-A3B achieves a score of 90, which is very competitive on the benchmark. Audex 2B also outperforms several strong baselines that are 7B or larger. The results on VoiceBench are shown in Table 15. Audex is competitive especially on instruction following, reasoning, multiple choice QA, and safety.
-
-max width=
 
 | Models                                        | Accuracies |
 |:----------------------------------------------|:----------:|
@@ -592,8 +530,6 @@ max width=
 | Audex 2B                                      |    64.3    |
 
 Table 14: Evaluation Results on BigBenchAudio.
-
-max width=
 
 | Models | AlpacaEval | CommonEval | WildVoice | SD-QA | MMSU | OpenBookQA | BBH | IFEval | AdvBench |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -794,14 +730,12 @@ Table 16 includes Audex-30B-A3B results at intermediate training stages. The *Au
 
 During the RL stage, we observe that the text benchmarks improve in correspondence to the specific RL stages. Meanwhile, we do not see huge degradations in audio-related benchmarks. The only exception is that MOPD degrades ASR and MMSU, but the results get recovered after two more RL stages. The other audio benchmarks are mostly stable during these RL stages, verifying that Nemotron Cascade-2 RL on specific text domains does not affect multimodal abilities much.
 
-max width=
-
 | **Training Stages** | **Benchmarks Results at Different Stages** |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|
-| 1-1 (lr)2-6 | **(Part 1) Text Benchmarks** |  |  |  |  |
+|  | **(Part 1) Text Benchmarks** |  |  |  |  |
 |  |  |  |  |  |  |
-| 2-6 | AIME 2025 | HMMT Feb25 | LiveCodeBench v6 | MMLU-Pro | GPQA-Diamond |
-| 2-2 (lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 Audio Gen. SFT | 91.1\|94.5$^\diamondsuit$ | 91.0\|88.1$^\diamondsuit$ | 81.8\|85.7 | 78.1 | 72.8 |
+|  | AIME 2025 | HMMT Feb25 | LiveCodeBench v6 | MMLU-Pro | GPQA-Diamond |
+| Audio Gen. SFT | 91.1\|94.5$^\diamondsuit$ | 91.0\|88.1$^\diamondsuit$ | 81.8\|85.7 | 78.1 | 72.8 |
 | Audio Gen. + Audio Und. SFT | 91.7\|96.3$^\diamondsuit$ | 92.2\|91.4$^\diamondsuit$ | 82.3\|85.3 | 77.5 | 73.8 |
 | Instruction-Following RL | – | – | – | – | – |
 | Multi-domain RL | – | – | – | – | – |
@@ -810,8 +744,8 @@ max width=
 | Long-context RL (**Audex**) | 91.2\|98.3$^\diamondsuit$ | 92.2\|93.8$^\diamondsuit$ | 85.3\|86.2 | 78.9 | 74.9 |
 |  | **(Part 2) Text Benchmarks** |  |  |  |  |
 |  |  |  |  |  |  |
-| 2-6 | IFBench | ArenaHard v2 | AA-LCR | $\tau^2$-Bench | MMLU-Redux |
-| 2-2 (lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 Audio Gen. SFT | 50.9 | 67.7 | 23.7 | 51.1 | 85.5 |
+|  | IFBench | ArenaHard v2 | AA-LCR | $\tau^2$-Bench | MMLU-Redux |
+| Audio Gen. SFT | 50.9 | 67.7 | 23.7 | 51.1 | 85.5 |
 | Audio Gen. + Audio Und. SFT | 52.4 | 59.4 | 27.0 | 52.4 | 86.3 |
 | Instruction-Following RL | 78.0 | 52.2 | – | – | – |
 | Multi-domain RL | 78.5 | 48.8 | – | 49.3 | – |
@@ -820,8 +754,8 @@ max width=
 | Long-context RL (**Audex**) | 77.8 | 81.6 | 39.3 | 57.2 | 86.4 |
 |  | **(Part 3) Speech Benchmarks** |  |  |  |  |
 |  |  |  |  |  |  |
-| 2-6 | LS (clean\|others) $\downarrow$ | LS (noisy) $\downarrow$ | Fleurs (xx$\rightarrow$en)$_4$ | BigBenchAudio | Seed-TTS-Eval $\downarrow$ |
-| 2-2 (lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 Audio Gen. SFT | N/S | N/S | N/S | N/S | 2.28 |
+|  | LS (clean\|others) $\downarrow$ | LS (noisy) $\downarrow$ | Fleurs (xx$\rightarrow$en)$_4$ | BigBenchAudio | Seed-TTS-Eval $\downarrow$ |
+| Audio Gen. SFT | N/S | N/S | N/S | N/S | 2.28 |
 | Audio Gen. + Audio Und. SFT | 1.33\|2.99 | 2.75 | 33.9\|86.9 | 88.0 | 2.07(1.76) |
 | Instruction-Following RL | 1.34\|3.03 | 2.77 | 33.8\|86.9 | 88.9 | (1.75) |
 | Multi-domain RL | 1.36\|3.06 | 2.73 | 33.8\|86.9 | 90.9 | (1.76) |
@@ -830,8 +764,8 @@ max width=
 | Long-context RL (**Audex**) | 1.34\|3.06 | 2.92 | 33.8\|87.0 | 90.0 | (1.70) |
 |  | **(Part 4) Audio Benchmarks** |  |  |  |  |
 |  |  |  |  |  |  |
-| 2-6 | MMAU-mini | MMAR | MMSU | AudioCaps $\downarrow$ | SongDescriber $\downarrow$ |
-| 2-2 (lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 Audio Gen. SFT | N/S | N/S | N/S | 59.3 | 65.7 |
+|  | MMAU-mini | MMAR | MMSU | AudioCaps $\downarrow$ | SongDescriber $\downarrow$ |
+| Audio Gen. SFT | N/S | N/S | N/S | 59.3 | 65.7 |
 | Audio Gen. + Audio Und. SFT | 76.3 | 62.7 | 63.3 | 60.9 | 58.1 |
 | Instruction-Following RL | 76.5 | 62.0 | 62.9 | 65.3 | 59.9 |
 | Multi-domain RL | 76.3 | 61.6 | 63.0 | 64.2 | 59.6 |
@@ -848,8 +782,6 @@ Table 16: Audex-30B-A3B Intermediate Stage Results. LS represents LibriSpeech AS
 In this section, we compare different audio warmup methods in multi-stage SFT. The first (used on Audex) is to freeze text token embeddings and only update audio token embeddings. This is implemented by gradient masking of text token embeddings. Since LLM is also frozen, this approach does not affect the text part of the model. The second approach is to simply unfreeze both text and audio token embeddings and train on all tasks including text. We hypothesized this approach could jointly optimize all embeddings for better multi-modal training. The third approach is to combine the previous two: we apply the first and then the second.
 
 The results after audio warmup are shown in Table 17. We find unfreezing text token embeddings has no benefit in any situation, and the gap to the first approach is huge. In Table 5, we plot the text evaluation results of the Audio Gen. SFT stage after different warmup methods. If we freeze the text embeddings in Audio Warmup, then the model begins with high text scores and have small degradation at the beginning of Audio Gen. SFT in compensation for the audio generation tasks. If we unfreeze the text embeddings, then the model begins with lower text scores, recovers after 10%-20% of training, but is not comparable with the first approach.
-
-max width=
 
 | Warmup Method | MMLU-Pro | GPQA-Diamond | AIME 2025 |
 |:---|:--:|:--:|:--:|

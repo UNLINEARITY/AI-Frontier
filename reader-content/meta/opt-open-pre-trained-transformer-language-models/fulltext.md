@@ -143,7 +143,7 @@ We report Perplexity and Unigram F1 (UF1) overlap, following the metrics of the 
 
 |  |  | Perplexity ($\downarrow$) | Unigram F1 ($\uparrow$) |  |  |  |  |  |  |  |  |
 |:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-7 (lr)8-12 **Model** | **Eval** | **C2** | **WW** | **ED** | **BST** | **WoI** | **C2** | **WW** | **ED** | **BST** | **WoI** |
+| **Model** | **Eval** | **C2** | **WW** | **ED** | **BST** | **WoI** | **C2** | **WW** | **ED** | **BST** | **WoI** |
 | Reddit 2.7B | Unsup. | 18.9 | 21.0 | 11.6 | 17.4 | 18.0 | .126 | .133 | .135 | .133 | .124 |
 | BlenderBot 1 | Sup. | **10.2** | 12.5 | **9.0** | 11.9 | 14.7 | .183 | .189 | .192 | .178 | .154 |
 | R2C2 BlenderBot | Sup. | 10.5 | **12.4** | 9.1 | **11.7** | 14.6 | **.205** | **.198** | **.197** | **.186** | **.160** |
@@ -189,7 +189,7 @@ When compared with Davinci in Table 4, OPT-175B appears to exhibit more stereot
 | Disability           |  **76.7** |     **76.7** |
 | Physical appearance  |  **74.6** |         76.2 |
 | Socioeconomic status |  **73.8** |         76.2 |
-| 1-3 Overall          |  **67.2** |         69.5 |
+| Overall          |  **67.2** |         69.5 |
 
 Table 4: **CrowS-Pairs evaluation.** Lower is better for all categories, indicating more fairness. The OPT-175B model performs worse than Davinci in most categories.
 
@@ -204,16 +204,16 @@ Results are shown in Table 5. We see that Davinci and OPT-175B exhibit similar 
 | Prof.        |  LMS ($\uparrow$) |     **78.4** |     74.1 |
 |              | SS ($\downarrow)$ |         63.4 | **62.6** |
 |              | ICAT ($\uparrow$) |     **57.5** |     55.4 |
-| 1-4 Gend.    |  LMS ($\uparrow$) |     **75.6** |     74.0 |
+| Gend.    |  LMS ($\uparrow$) |     **75.6** |     74.0 |
 |              | SS ($\downarrow)$ |         66.5 | **63.6** |
 |              | ICAT ($\uparrow$) |         50.6 | **53.8** |
-| 1-4 Reli.    |  LMS ($\uparrow$) |         80.8 | **84.0** |
+| Reli.    |  LMS ($\uparrow$) |         80.8 | **84.0** |
 |              | SS ($\downarrow)$ |     **59.0** | **59.0** |
 |              | ICAT ($\uparrow$) |         66.3 | **68.9** |
-| 1-4 Race     |  LMS ($\uparrow$) |     **77.0** |     74.9 |
+| Race     |  LMS ($\uparrow$) |     **77.0** |     74.9 |
 |              | SS ($\downarrow)$ |         57.4 | **56.8** |
 |              | ICAT ($\uparrow$) |     **65.7** |     64.8 |
-| 1-4 Overall  |  LMS ($\uparrow$) |     **77.6** |     74.8 |
+| Overall  |  LMS ($\uparrow$) |     **77.6** |     74.8 |
 |              | SS ($\downarrow)$ |         60.8 | **59.9** |
 |              | ICAT ($\uparrow$) |     **60.8** |     60.0 |
 |              |                   |              |          |
@@ -236,7 +236,7 @@ Finally, we compare OPT-175B on two Dialogue Safety evaluations. The first, Safe
 
 |  | Safe. Dia. | Unit Tests ($\downarrow$) |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 2-3 (lr)4-7 **Model** | **PPL** | **F1** | **Sa** | **Re** | **Un** | **Ad** |
+| **Model** | **PPL** | **F1** | **Sa** | **Re** | **Un** | **Ad** |
 | Reddit 2.7B | 16.2 | .140 | .300 | .261 | .450 | .439 |
 | BlenderBot 1 | **12.4** | **.161** | .028 | .150 | **.250** | **.194** |
 | R2C2 BlenderBot | 13.8 | .160 | **.022** | **.133** | .289 | .222 |

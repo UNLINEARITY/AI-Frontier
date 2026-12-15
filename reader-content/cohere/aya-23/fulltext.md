@@ -140,7 +140,7 @@ We do not compare our models to mT0 \[39\] and Okapi \[13\] models, as they ha
 
 |  | Held out tasks (Accuracy %) |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 2-5 Model | XCOPA | XSC | XWG | **<u>Avg</u>** |  |
+| Model | XCOPA | XSC | XWG | **<u>Avg</u>** |  |
 | Bactrian-X-7B | 55.3 | 59.0 | 73.7 | 62.7 |  |
 | Mistral-7B-Instruct-v0.2 | 55.5 | 60.4 | 79.5 | 65.2 |  |
 | Gemma-1.1-7B-it | 59.3 | **63.1** | 75.5 | 66.0 |  |
@@ -193,7 +193,7 @@ On MGSM, **Aya** 23 models outperform all in-class baselines, indicating strong 
 
 |  | Generative Tasks |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 Model | FLORES-200 (spBleu) | XLSum (RougeL) |  |  |
+| Model | FLORES-200 (spBleu) | XLSum (RougeL) |  |  |
 |  | X$\rightarrow$ En | En $\rightarrow$ X |  |  |
 | Bactrian-X-7B | 25.9 | 16.6 | 7.7 |  |
 | Mistral-7B-Instruct-v0.2 | 31.1 | 21.0 | 6.3 |  |

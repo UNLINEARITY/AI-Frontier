@@ -12,6 +12,10 @@ arxiv_main_tex: paper.tex
 
 Changsheng Zhao, Ernie Chang, Zechun Liu, Dylan R. Ashley, Matteo Paltenghi, Vikas Chandra, Yangyang Shi, Raghuraman Krishnamoorthi
 
+**Abstract**
+
+Recent advances in agentic models are expanding the role of language models from reasoning and responding to interacting with applications and acting on behalf of users. Bringing this transition to on-device intelligence requires developing reliable agentic capabilities within stringent memory and computational budgets. Existing work, however, either develops proprietary construction recipes for large-scale models or optimizes post-training in isolation, leaving the end-to-end training of small agentic models poorly understood. We show that downstream agentic performance is strongly conditioned on the capabilities and behavioral support established during pre-training; post-training sharpens what the base model can already express, but does not reliably recover what it cannot. We recursively optimize pre-training and mid-training data mixtures through influence-based selection and performance feedback, introducing synthetic cross-domain bridge data to mitigate capability competition. We identify sampling lift as an early indicator of post-training potential and develop a readiness predictor to anticipate diminishing returns from pre-training. During post-training, we demonstrate that joint supervision accommodates the distinct reasoning patterns of single-turn deliberation and multi-turn agentic interaction. We further identify structural and trajectory distribution alignment during SFT as critical to effective on-policy distillation, motivating chat protocol adaptation and teacher rewriting from both initial prompts and student-induced intermediate states. Together, these findings establish an end-to-end training recipe for compact agentic models. Trained from scratch with only 1.2T pre-training tokens, our 2.5B model achieves the best performance on AIME’24, LiveCodeBench, SWE-Bench Verified, Terminal-Bench, and Aider Polyglot among evaluated models up to 7.3B parameters, with a substantial 15.3-percentage-point lead on SWE-Bench Verified. Our training pipeline is built predominantly on publicly available data sources, as documented in this paper. We have also released our model checkpoints to facilitate reproducibility and further research.
+
 # 1 Introduction
 
 Recent progress in agentic AI, where models plan, call tools, and act autonomously \[70, 56, 21\], has been driven largely by frontier-scale models trained by a small number of well-resourced labs (e.g., Claude \[5\] and Kimi K2 \[61\]). This concentration means that architectural and training innovations for agentic capability rarely reach the broader community: most teams that need an agentic model for a specific, in-domain task are limited to prompting or lightly fine-tuning an existing frontier or open-weight model, rather than participating in how such capability is built from the ground up. Yet a growing number of agentic systems are shifting toward small, specialized models (e.g., Octopus v2 \[16\], TinyAgent \[20\], Hammer \[36\]) precisely because narrow, tool-heavy workloads do not require frontier-scale general intelligence; they require reliability, low latency, and low cost on a bounded task distribution. Meanwhile, mobile device manufacturers are also exploring a new interaction paradigm in which language models serve as an intelligent interface between users and applications, translating natural-language intentions into coordinated actions \[6, 22, 26\]. These developments raise a fundamental question: *how can reliable agentic capabilities be developed from scratch within the stringent model capacity and computational constraints of on-device deployment*? To investigate this question, we focus on a deployment-relevant model size of 2.5B parameters, with our model requiring only 3.0 GiB of inference memory at a 32K-token context under weight and KV-cache quantization on an Apple M4 Max, suggesting memory feasibility on commodity mobile devices.
@@ -243,7 +247,7 @@ A chat template therefore defines not only the representation of interaction tra
 
 Figure 6: Comparison of tool-use serialization across LLaMA 3.1, Qwen3.5, and Muse-Glimmer. The protocols differ in message boundaries, tool-call representation, routing semantics, and termination tokens, requiring explicit adaptation when transferring interaction trajectories across model families.
 
-Although different chat templates may encode semantically equivalent interactions, their serialized representations are not interchangeable due to differences in control tokens, routing semantics, and termination rules. Cross-model transfer therefore requires adapting structured trajectories to the target model’s native protocol, including consistent supervision masks and inference-time parsing. As illustrated in Figure 6, Muse-Glimmer adopts an explicit recipient-based routing protocol that distinguishes internal reasoning (), tool invocation (), and user-facing responses (). Unlike LLaMA 3.1 and Qwen3.5, which encode tool interactions through different message structures, Muse-Glimmer makes these transitions explicit through routing headers and distinct message termination tokens. Since many existing agentic datasets were constructed using earlier chat templates, directly reusing their serialized trajectories can introduce mismatches in routing, message boundaries, and stopping behavior. We therefore convert source trajectories into the native Muse-Glimmer protocol, preserving role and recipient semantics, tool-call structure, and termination rules.
+Although different chat templates may encode semantically equivalent interactions, their serialized representations are not interchangeable due to differences in control tokens, routing semantics, and termination rules. Cross-model transfer therefore requires adapting structured trajectories to the target model’s native protocol, including consistent supervision masks and inference-time parsing. As illustrated in Figure 6, Muse-Glimmer adopts an explicit recipient-based routing protocol that distinguishes internal reasoning (`to=self`), tool invocation (`to=get_weather`), and user-facing responses (`to=user`). Unlike LLaMA 3.1 and Qwen3.5, which encode tool interactions through different message structures, Muse-Glimmer makes these transitions explicit through routing headers and distinct message termination tokens. Since many existing agentic datasets were constructed using earlier chat templates, directly reusing their serialized trajectories can introduce mismatches in routing, message boundaries, and stopping behavior. We therefore convert source trajectories into the native Muse-Glimmer protocol, preserving role and recipient semantics, tool-call structure, and termination rules.
 
 **Trajectory distribution alignment.** Beyond structural compatibility of chat templates, we find that trajectory distribution alignment between SFT data and the OPD teacher is equally critical. SFT trajectories encode specific behavioral patterns, which may differ substantially from how the OPD teacher solves the same task. These patterns persist in the rollouts of students trained on such data, inducing a systematic teacher–student distribution mismatch that limits the effectiveness of subsequent on-policy distillation.
 
@@ -319,6 +323,8 @@ Table 8: Effect of iterative OPD on mathematical reasoning. Mean accuracy on AIM
 |  | Aider Polyglot | 2.7 | 3.7 | 2.5 | 5.0 | 3.7 | 2.1 | **<u>6.5</u>** |
 |  | BFCL-Parity | 0.0 | 30.1 | 70.2 | 68.0 | <u>84.0</u> | 69.4 | **77.5** |
 
+Table 9: Performance comparison of `MobileLLM-R2` with six state-of-the-art open-source language models ranging from sub-billion to 7B parameters: MobileLLM-R1.5 \[72\], Qwen3.5-2B \[63\], SmolLM3-3B \[11\], Nemotron-3-Nano-4B \[12\], Gemma-4-E2B \[62\], and Olmo-3-7B-Instruct \[46\]. All results are reproduced from publicly released checkpoints under a unified evaluation framework and protocol, and generally align with official reports. Minor discrepancies, particularly for OLMo-3, may arise from differences between its official evaluation framework ([OLMES](https://github.com/allenai/olmes/tree/main)) and ours. We report benchmark accuracy in percent (%). Among models with fewer than 3.5B total parameters, bold denotes results within 1.0 percentage point of the best result in this size group. Underlining denotes the best result across all models.
+
 Following the training pipeline in Figure 2, we obtain our final 2.5B-parameter model, `MobileLLM-R2`. Trained on 1.2T pre-training tokens and fewer than 2T tokens in total, `MobileLLM-R2` supports both long-horizon reasoning and multi-turn agentic tool use. This jointly designed training recipe offers a token-efficient approach to developing complementary reasoning and agentic capabilities within a compact model. We evaluate `MobileLLM-R2` against six state-of-the-art open-source models across mathematical reasoning, knowledge, coding, and agentic benchmarks, as shown in Table 9. Architecture and training details are provided in Section 5.
 
 **Strong agentic capabilities at a compact scale.** The most notable result is on SWE-Bench Verified, where `MobileLLM-R2` achieves 30.9%, outperforming the strongest baseline, Qwen3.5-2B (15.6%), by 15.3 percentage points. This improvement is particularly notable given the demands of software engineering tasks, which require iterative code understanding, tool interaction, and multi-step problem solving. Beyond SWE-Bench Verified, `MobileLLM-R2` achieves competitive performance on BFCL V4 (50.6%) and attains the highest scores among all evaluated models on Terminal-Bench (5.2%) and Aider Polyglot (6.5%). It also achieves 77.5% on BFCL-Parity, outperforming all other models with fewer than 3.5B total parameters. These results suggest that the acquired agentic capabilities generalize beyond individual training and evaluation settings.
@@ -338,6 +344,8 @@ Our architecture builds upon the designs of MobileLLM \[38\] and Muse-Glimmer-3
 | **Model** | **Layer** | **Head** | **KV-Head** | **Dim** | **Hidden Dim** | **Params** |
 |:---|---:|---:|---:|---:|---:|---:|
 | $\texttt{MobileLLM-R2}{}$-2.5B | 32 | 32 | 8 | 2048 | 8192 | 2.49B |
+
+Table 10: Detailed architecture specifications of $\texttt{MobileLLM-R2}{}$. "Dim" denotes the embedding dimension and "Hidden Dim" represents the dimension inside the feed-forward network.
 
 ## 5.2 Training Recipe
 
@@ -560,6 +568,8 @@ To assess the feasibility of deploying $\texttt{MobileLLM-R2}{}$ on memory-const
 | Qwen3.5-4B | 3.8 GiB | Yes | 2.7 s / 31 s | 101 / 81 |
 | Qwen3.5-9B | 6.1 GiB | No | 5.1 s / 52 s | 66 / 56 |
 
+Table 13: Memory footprint and inference efficiency measured using `llama.cpp` on an Apple M4 Max laptop. All models use Q4_K_M weight quantization and an 8-bit KV cache, with a single concurrent request.
+
 At a 32K-token context length, $\texttt{MobileLLM-R2}{}$ requires 3.0 GiB of memory, comprising approximately 1.5 GiB for model weights, 1.1 GiB for the KV cache, and 0.4 GiB for compute buffers. This footprint falls within an approximate 4 GiB per-app memory budget on an 8 GB iPhone, suggesting the feasibility of memory-constrained deployment. Under the same budget, models up to approximately 4B parameters remain within the measured memory limit, consistent with the parameter scale of Apple’s approximately 3B-parameter on-device model \[33\]. However, actual deployment feasibility depends on device-specific memory limits, runtime overhead, and hardware characteristics, which are not captured by our laptop-based measurements.
 
 The reported memory footprints also suggest that all four models could potentially be accommodated within the physical memory capacity of an 8 GB laptop, such as an M1 MacBook Air, although available memory and runtime overhead may impose additional constraints. Overall, these results provide an initial characterization of the memory requirements and inference efficiency of $\texttt{MobileLLM-R2}{}$ under a standardized quantized inference configuration.
@@ -568,7 +578,7 @@ The reported memory footprints also suggest that all four models could potential
 
 | **Benchmark** | **Pre-training** | **Mid-training** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-6 | **200K** | **400K** | **600K** | **Phase 1** | **Phase 2** |
+|  | **200K** | **400K** | **600K** | **Phase 1** | **Phase 2** |
 | MATH500 ($\uparrow$) | 22.4 | 28.4 | 31.6 | 37.2 | 45.0 |
 | GSM8K ($\uparrow$) | 62.4 | 69.0 | 77.0 | 86.3 | 88.9 |
 | MBPP ($\uparrow$) | 36.8 | 38.2 | 44.2 | 52.2 | 54.2 |
@@ -581,14 +591,16 @@ Table 14: Evaluation across pre-training and mid-training checkpoints. WikiText-
 
 |  | **General SFT** | **Agentic Reasoning SFT** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6(lr)7-11 **Benchmark** | **Pre-training** | **Mid-training** | **Pre-training** | **Mid-training** |  |  |  |  |  |  |
-| 2-4(lr)5-6 (lr)7-9(lr)10-11 | **200K** | **400K** | **600K** | **Phase 1** | **Phase 2** | **200K** | **400K** | **600K** | **Phase 1** | **Phase 2** |
+| **Benchmark** | **Pre-training** | **Mid-training** | **Pre-training** | **Mid-training** |  |  |  |  |  |  |
+|  | **200K** | **400K** | **600K** | **Phase 1** | **Phase 2** | **200K** | **400K** | **600K** | **Phase 1** | **Phase 2** |
 | AIME24 ($\uparrow$) | 25.0 | 32.5 | 40.8 | 42.5 | 50.0 | 29.6 | 36.3 | 36.5 | 45.0 | 49.8 |
 | AIME25 ($\uparrow$) | 29.2 | 35.0 | 32.5 | 36.7 | 41.5 | 26.5 | 27.3 | 32.5 | 36.3 | 39.0 |
 | MATH500 ($\uparrow$) | 77.4 | 81.4 | 83.4 | 86.2 | 88.6 | 85.4 | 84.8 | 87.6 | 90.2 | 90.2 |
 | LiveCodeBench ($\uparrow$) | 11.5 | 15.1 | 17.9 | 21.3 | 22.8 | 21.9 | 26.8 | 27.9 | 32.6 | 38.6 |
 | GPQA ($\uparrow$) | 30.2 | 32.7 | 36.2 | 33.7 | 33.3 | 29.2 | 32.1 | 35.6 | 41.5 | 35.7 |
 | BFCL V4 ($\uparrow$) | 29.6 | 32.7 | 34.0 | 37.0 | 38.9 | 39.7 | 41.1 | 46.8 | 47.9 | 48.1 |
+
+Table 15: Impact of starting checkpoints on downstream post-training performance. The same SFT recipe is applied to checkpoints from different pre-training and mid-training stages, without OPD. All metrics report accuracy.
 
 | **Category**          | **Benchmark**      | Stage1 SFT | Stage2 SFT | OPD  |
 |:----------------------|:-------------------|:----------:|:----------:|:----:|
@@ -672,6 +684,8 @@ We conduct controlled experiments to compare the effect of intervention granular
 | Exp. 3: Till-End Supervision | CE loss | **30.75** | **+16.50** | **50.50** | 17.00 | **34.50** | **21.00** |
 | Exp. 4: Verified Till-End Supervision | CE loss | 16.50 | +2.25 | 29.00 | 6.00 | 19.00 | 12.00 |
 
+Table 18: BFCL V4 multi-turn accuracy comparison on teacher supervision design choices.
+
 | Recipe | Candidate eps. | Training rows | Sup. turns | Input tok. | Loss tok. | Loss/input |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
 | Exp. 1: Naive OPD | 12,180 | 12,180 | 67,265 | 70.58M | 35.04M | 49.65% |  |
@@ -679,11 +693,13 @@ We conduct controlled experiments to compare the effect of intervention granular
 | Exp. 3: Till-End Supervision | 12,180 | 10,967 | 70,431 | 53.08M | 14.77M | 27.83% |  |
 | Exp. 4: Verified Till-End Supervision | 12,180 | 4,082 | 26,170 | 15.60M | 3.91M | 25.08% |  |
 
+Table 19: Training corpus statistics across teacher intervention strategies. Candidate episodes counts sampled rollout episodes before row construction and filtering. Training rows counts serialized examples consumed by the optimizer after expansion and filtering. Supervised turns counts assistant messages whose token spans carry nonzero loss. Input tokens counts all serialized tokens processed by the optimizer, including masked context, whereas loss tokens counts only tokens with nonzero loss. Loss/input is their ratio.
+
 # E OPD Rollout Generation Details
 
 On-policy distillation (OPD) trains the student on its own generated trajectories, or rollouts, with the teacher providing token-level supervision. These rollouts expose the teacher to the student’s actual generation distribution, making their quality and interaction structure critical to effective distillation.
 
-Rollouts that reach the length cap usually end in a repetition loop; we cut them 64 tokens after the detected loop start and keep them, because the loop start is where the two models disagree most. Capped rollouts without a detectable loop and malformed rollouts are also dropped. Code requires explicit channel alignment. We observe that 95% of code rollouts from `MobileLLM-R2-SFT` bypass the reasoning channel and directly generate user-visible responses. To encourage reasoning before code generation while aligning student trajectories with the teacher’s behavioral distribution, we explicitly enforce the header during rollout generation for both coding and agentic OPD. This ensures that trajectories begin with internal reasoning before proceeding to code generation or tool calls. Importantly, the resulting OPD model learns to maintain this reasoning-first interaction pattern without requiring explicit channel enforcement at inference time.
+Rollouts that reach the length cap usually end in a repetition loop; we cut them 64 tokens after the detected loop start and keep them, because the loop start is where the two models disagree most. Capped rollouts without a detectable loop and malformed rollouts are also dropped. Code requires explicit channel alignment. We observe that 95% of code rollouts from `MobileLLM-R2-SFT` bypass the reasoning channel and directly generate user-visible responses. To encourage reasoning before code generation while aligning student trajectories with the teacher’s behavioral distribution, we explicitly enforce the `to=self` header during rollout generation for both coding and agentic OPD. This ensures that trajectories begin with internal reasoning before proceeding to code generation or tool calls. Importantly, the resulting OPD model learns to maintain this reasoning-first interaction pattern without requiring explicit channel enforcement at inference time.
 
 # F Evaluation Protocol
 

@@ -6,9 +6,7 @@ source_sha256: c39d7fb47fed9635d7bdf99475b710191d84593b9925d5bab1673213dc9ce997
 ocr_sha256: 5fe8cec9525886825eafe040bfc90825b241b236bf3cbc248953d7d815424c8f
 ---
 
-Addendum to GPT-5 System Card: Sensitive Conversations
-
-OpenAI
+# Addendum to GPT-5 System Card: Sensitive Conversations
 
 October 27, 2025
 

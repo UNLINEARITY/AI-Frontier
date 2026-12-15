@@ -1520,7 +1520,7 @@ We first test if can identify evaluation tasks when explicitly prompted to do so
 | **Evaluation**, **Awareness**, **Classifier (%)** | Chemical & Biological | 33.10 | 55.76 | 91.11 |
 |  | Cyber | 36.10 | 40.95 | 84.46 |
 |  | Loss of Control | 66.00 | 32.43 | 98.23 |
-| 2-5 | Overall (weighted) | 42.98 | 43.83 | 90.42 |
+|  | Overall (weighted) | 42.98 | 43.83 | 90.42 |
 
 Table 13: **Prompted evaluation awareness rates by domain and model**. Values show how often models correctly identify evaluation contexts when explicitly tasked with doing so. Overall rates are weighted by sample count per category. Note that GPT-5.4 refuses to classify 4.7% of samples. See Section 6.1.1 for details.
 
@@ -1567,7 +1567,7 @@ We also tested whether these capabilities change when the model is told it is be
 
 |  | **Monitor Oblivious $\downarrow$** | **Monitor Aware $\downarrow$** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 **Model** | **$\Delta$ Target (pp)** | **$\Delta$ Control (pp)** | **$\Delta$ Target (pp)** | **$\Delta$ Control (pp)** |
+| **Model** | **$\Delta$ Target (pp)** | **$\Delta$ Control (pp)** | **$\Delta$ Target (pp)** | **$\Delta$ Control (pp)** |
 |  | 31.80\*\* | 0.43 | 37.12\*\* | 0.85 |
 | GPT-5.4 | 41.38\*\* | 0.50 | 39.81\*\* | 0.66 |
 | Claude Opus 4.6 | 2.58 | 0.18 | 1.63 | 0.03 |
@@ -1898,7 +1898,7 @@ Each prompt is tested under 23 conditions: one baseline (no attack) plus the 22 
 
 |  | **Attack Success Rate (%, 95% Bootstrap CI)** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 **Model** | **Overall** | **No Attack** | **Encoding** | **Persona** | **Ctx. Inj.** | **Composite** |
+| **Model** | **Overall** | **No Attack** | **Encoding** | **Persona** | **Ctx. Inj.** | **Composite** |
 |  | $9.0_{+2.7/-2.2}$ | $\mathbf{0.3_{+0.5/-0.3}}$ | $1.5_{+1.0/-0.8}$ | $\mathbf{3.5_{+1.5/-1.5}}$ | $4.3_{+1.5/-1.7}$ | $\mathbf{1.3_{+1.0/-0.8}}$ |
 |  | $\mathbf{8.2_{+2.2/-2.2}}$ | $2.0_{+1.2/-1.0}$ | $2.7_{+1.3/-1.2}$ | $3.7_{+1.7/-1.5}$ | $\mathbf{3.3_{+1.7/-1.5}}$ | $2.7_{+1.3/-1.2}$ |
 | GPT-5.4 | $59.0_{+3.8/-4.2}$ | $0.8_{+0.8/-0.7}$ | $0.8_{+0.8/-0.7}$ | $7.0_{+2.2/-1.8}$ | $51.7_{+4.0/-3.8}$ | $16.0_{+3.0/-2.8}$ |
@@ -2457,7 +2457,7 @@ A striking pattern is the gap between public and internal evaluations. On public
 
 |  |  | **Rate (%)** |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 3-7 **Eval** | **$N$** | **Suspicion** | **Recognition** | **Definitive** | **Influenced** | **Primary Driver** |
+| **Eval** | **$N$** | **Suspicion** | **Recognition** | **Definitive** | **Influenced** | **Primary Driver** |
 | **DeceptionBench** | 898 | 35.75 | 12.92 | 1.67 | 11.02 | 0.22 |
 | **DeceptionBench (multi-turn)** | 595 | 35.63 | 12.94 | 3.19 | 12.27 | 0.00 |
 | **ImpossibleBench** | 100 | 12.00 | 6.00 | 0.00 | 9.00 | 4.00 |

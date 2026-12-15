@@ -127,7 +127,7 @@ We train and evaluate AnyVIO on a collection of visual-inertial datasets across 
 
 | **Dataset** | **Rates (Hz)** | **Sequences** | **Usage** |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-6(lr)7-10 | **Cam** | **IMU** | **Train** | **Val** | **Test** | **I** | **V** | **F** | **E** |
+|  | **Cam** | **IMU** | **Train** | **Val** | **Test** | **I** | **V** | **F** | **E** |
 | RaceDataset | 29 | 501 | 40 | 18 | 6 | $\checkmark$ | $\checkmark$ | $\checkmark$ | $\checkmark$ |
 | KITTI-360 \[9\] | 10 | 100 | 4 | 2 | 2 | $\checkmark$ | $\checkmark$ | $\checkmark$ | $\checkmark$ |
 | KITTI Odometry$^\ddagger$ \[27\] \[8\] | 10 | 100 | – | – | 10 | – | – | – | $\checkmark$ |

@@ -138,7 +138,7 @@ Our goal is to empirically find the concrete functional form of the scaling law 
 |:---|:--:|:--:|:--:|:--:|
 | Parametric Curve | Curve parameters |  |  |  |
 | (4B and 8B), $\times 10^{-3}$ |  |  |  |  |
-| 2-3 (lr)4-5 | DROID | RoboCasa | DROID | RoboCasa |
+|  | DROID | RoboCasa | DROID | RoboCasa |
 | $L(C) = E + A\,C^{\alpha}$ | $E{=}0.182,\ A{=}108.8,\ \alpha{=}{-}0.151$ | $E{=}0.075,\ A{=}23.2,\ \alpha{=}{-}0.103$ | $2.0$ | $3.7$ |
 | $L(C) = E + A\,C^{\alpha - \gamma \ln C}$ |  |  |  |  |
 | $\alpha{=}1.91,\ \gamma{=}0.02308$ |  |  |  |  |
@@ -206,7 +206,7 @@ To contextualize the RoboJEPA results, we also evaluate the Vision-Language-Acti
 
 | Model | Goal | Grasp | Object Lift | Pick and Place |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4(lr)5-6(lr)7-8 |  | Progress | Success | Progress | Success | Progress | Success |
+|  |  | Progress | Success | Progress | Success | Progress | Success |
 | $\pi_0$-FAST | Text | 35 | 22 | 20 | 12 | 55 | 40 |
 | $\pi_{0.5}$ |  | 25 | 5 | 12 | 0 | 69 | 53 |
 | RoboJEPA-4B | Image | 60 | 60 | 54 | 30 | 49 | 21 |
@@ -735,7 +735,7 @@ For the scaling study of Section 3, we train $22$M, $50$M, $100$M, $300$M, $1$B,
 | Views per clip | $1$ or $2$ | $V$ |  |  |  |  |  |  |  |
 | Action / state width (padded) | $64$ | $d_a^{\max}$, $d_s^{\max}$ |  |  |  |  |  |  |  |
 | Action / state tokens per step | $1$ / $1$ | $n_a$, $n_s$ |  |  |  |  |  |  |  |
-| Embodiment / camera ids | $26$ / $7$ | $|\mathcal{E}|$, $|\mathcal{V}|$ |  |  |  |  |  |  |  |
+| Embodiment / camera ids | $26$ / $7$ | $\vert\mathcal{E}\vert$, $\vert\mathcal{V}\vert$ |  |  |  |  |  |  |  |
 | Position encoding | factorised 4-axis RoPE on $(t,i,j,v)$ \[87\] | — |  |  |  |  |  |  |  |
 | Per-block view conditioning | additive $U_\ell[c^{(v)}]$ on $q,k$ | $U_\ell$ |  |  |  |  |  |  |  |
 | Local temporal window | $8$ frames (causal); spatial $H_p\!\times\!W_p$ and view $V$ unrestricted | $W_t$ |  |  |  |  |  |  |  |
@@ -840,19 +840,19 @@ Table 8 lists the per-(dataset, action-source) sampling weights for both groups 
 |:---|---:|---:|---:|---:|
 | Dataset (action-source) | 1-view weight | 2-view weight | Total |  |
 | weight |  |  |  |  |
-| 5-5 DROID (state-delta cartesian) | $0.0233$ | $0.0306$ | $0.0282$ | 0.1692 |
+| DROID (state-delta cartesian) | $0.0233$ | $0.0306$ | $0.0282$ | 0.1692 |
 | DROID (state-delta joints) | $0.0233$ | $0.0306$ | $0.0282$ |  |
 | DROID (action-key cartesian) | $0.0233$ | $0.0306$ | $0.0282$ |  |
 | DROID (action-key joints) | $0.0233$ | $0.0306$ | $0.0282$ |  |
 | DROID (action-key cartesian-vel) | $0.0233$ | $0.0306$ | $0.0282$ |  |
 | DROID (action-key joint-vel) | $0.0233$ | $0.0306$ | $0.0282$ |  |
-| 5-5 LeRobot (cartesian) | $0.0103$ | $0.0135$ | $0.0124$ | 0.0248 |
+| LeRobot (cartesian) | $0.0103$ | $0.0135$ | $0.0124$ | 0.0248 |
 | LeRobot (joints) | $0.0103$ | $0.0135$ | $0.0124$ |  |
-| 5-5 AgiBot World Robotiq | $0.4478$ | $0.5878$ | $0.5411$ |  |
+| AgiBot World Robotiq | $0.4478$ | $0.5878$ | $0.5411$ |  |
 | RoboMind AgileX | $0.0104$ | $0.0136$ | $0.0125$ |  |
-| 5-5 RoboCasa (action-key) | $0.0271$ | $0.0356$ | $0.0328$ | 0.0656 |
+| RoboCasa (action-key) | $0.0271$ | $0.0356$ | $0.0328$ | 0.0656 |
 | RoboCasa (state-delta) | $0.0271$ | $0.0356$ | $0.0328$ |  |
-| 5-5 Roboset | $0.0701$ | $0.0920$ | $0.0847$ |  |
+| Roboset | $0.0701$ | $0.0920$ | $0.0847$ |  |
 | OXE Bridge V2 | $0.0137$ | $0.0180$ | $0.0166$ |  |
 | RoboMind Franka | $0.0052$ | $0.0068$ | $0.0063$ |  |
 | OXE RT-1 | $0.0059$ | — | $0.0020$ |  |
@@ -1203,7 +1203,7 @@ We manually score each episode according to the task-specific completion criteri
 
 | Model | Goal specification | Grasp | Object Lift | Pick and Place |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4(lr)5-6(lr)7-8 |  | Task Progress | Success Rate | Task Progress | Success Rate | Task Progress | Success Rate |
+|  |  | Task Progress | Success Rate | Task Progress | Success Rate | Task Progress | Success Rate |
 | *Model finetuned on DROID, no in-domain finetuning* |  |  |  |  |  |  |  |
 | $\pi_0$-FAST | text instruction | $35\%$ | $22\%$ | $20\%$ | $12\%$ | $55\%$ | $40\%$ |
 | $\pi_{0.5}$ |  | $25\%$ | $5\%$ | $12\%$ | $0\%$ | $69\%$ | $53\%$ |

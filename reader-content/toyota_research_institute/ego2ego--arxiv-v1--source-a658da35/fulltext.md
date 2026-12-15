@@ -104,14 +104,14 @@ f(S)=\sum_{l\in\mathcal{L}}\frac{\big|\mathcal{P}^{c}_{l}\cap\bigcup_{l'\in S}\m
 | **Method** | **Task** | **Backbone** | **CV** | **PSNR**$\uparrow$ | **SSIM**$\uparrow$ | **LPIPS**$\downarrow$ | **CLIP-I**$\uparrow$ | **ViCLIP**$\uparrow$ | **FVD**$\downarrow$ | **Transl**$\downarrow$ | **Rot**$\downarrow$ | **Layout**$\uparrow$ | **Hand**$\uparrow$ |
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | TrajectoryCrafter$^{\dagger}$ \[80\] | NVS | CogVideoX-5B |  | 13.13 | 0.312 | 0.642 | 0.72 | 0.50 | 915.1 | 0.48 | 23.5 | 2.1 | 17.6 |
-| 1-14 ReCamMaster \[3\] | Camera | Wan2.1-1.3B |  | 15.64 | 0.435 | 0.512 | 0.82 | 0.84 | 347.8 | 0.40 | 16.2 | 8.2 | 14.6 |
+| ReCamMaster \[3\] | Camera | Wan2.1-1.3B |  | 15.64 | 0.435 | 0.512 | 0.82 | 0.84 | 347.8 | 0.40 | 16.2 | 8.2 | 14.6 |
 |  |  |  |  | 16.68 | 0.488 | 0.483 | 0.83 | 0.86 | 238.3 | 0.32 | 12.1 | 11.4 | 22.1 |
-| 1-14 CameraAnything$^{\ddagger}$ \[33\] | Camera | Wan2.1-14B |  | 16.70 | 0.479 | 0.461 | 0.84 | 0.88 | 221.8 | <u>0.30</u> | 10.5 | 15.7 | 20.2 |
-| 1-14 WorldWander \[55\] | Exo-to-ego | Wan2.2-5B |  | 15.94 | 0.449 | 0.516 | 0.81 | 0.82 | 288.7 | 0.48 | 25.0 | 6.1 | 17.5 |
+| CameraAnything$^{\ddagger}$ \[33\] | Camera | Wan2.1-14B |  | 16.70 | 0.479 | 0.461 | 0.84 | 0.88 | 221.8 | <u>0.30</u> | 10.5 | 15.7 | 20.2 |
+| WorldWander \[55\] | Exo-to-ego | Wan2.2-5B |  | 15.94 | 0.449 | 0.516 | 0.81 | 0.82 | 288.7 | 0.48 | 25.0 | 6.1 | 17.5 |
 |  |  |  |  | 16.07 | 0.451 | 0.505 | 0.82 | 0.86 | 239.8 | 0.45 | 21.1 | 8.7 | 15.8 |
-| 1-14 EgoX \[26\] | Exo-to-ego | Wan2.1-14B |  | 17.70 | 0.525 | 0.447 | 0.83 | 0.84 | 354.2 | 0.32 | 13.3 | 13.5 | 21.1 |
+| EgoX \[26\] | Exo-to-ego | Wan2.1-14B |  | 17.70 | 0.525 | 0.447 | 0.83 | 0.84 | 354.2 | 0.32 | 13.3 | 13.5 | 21.1 |
 |  |  |  |  | 17.56 | 0.514 | 0.456 | 0.83 | 0.87 | 281.6 | 0.33 | 12.1 | 14.7 | 21.2 |
-| 1-14 AnyView \[60\] | NVS | Cosmos-2B |  | 16.32 | 0.465 | 0.561 | 0.79 | 0.67 | 1196.4 | 0.59 | 18.7 | 1.1 | 17.4 |
+| AnyView \[60\] | NVS | Cosmos-2B |  | 16.32 | 0.465 | 0.561 | 0.79 | 0.67 | 1196.4 | 0.59 | 18.7 | 1.1 | 17.4 |
 |  |  |  |  | 18.23 | 0.513 | 0.400 | <u>0.87</u> | 0.89 | 228.0 | 0.43 | 9.3 | 15.9 | <u>27.1</u> |
 | **Ego2Ego(ours)** | Ego-to-ego | Wan2.2-5B |  | 18.57 | 0.538 | 0.356 | 0.84 | 0.88 | 181.2 | 0.32 | <u>9.0</u> | 20.7 | 24.9 |
 |  |  | Wan2.1-14B |  | <u>18.89</u> | <u>0.551</u> | <u>0.343</u> | 0.85 | <u>0.90</u> | **164.7** | **0.28** | 10.1 | **26.1** | 26.9 |
@@ -160,19 +160,19 @@ Table 2 groups the test clips by how often the collaborator’s head appears in 
 |  | \+ DGR | 17.58 | 0.511 | 0.402 | 0.833 | 0.855 | 236.3 | 0.34 | 10.5 | 15.1 | 24.5 |
 |  | \+ RGA | 17.89 | 0.517 | 0.386 | 0.837 | 0.865 | 208.8 | **0.32** | 9.4 | 18.3 | 24.6 |
 |  | \+ Memory (full model) | **18.57** | **0.538** | **0.356** | **0.844** | 0.879 | **181.2** | **0.32** | **9.0** | **20.7** | **24.9** |
-| 2-12 | Full model, sparse points | 18.42 | 0.533 | 0.369 | 0.842 | 0.879 | 192.8 | 0.34 | 9.1 | 20.4 | 23.5 |
+|  | Full model, sparse points | 18.42 | 0.533 | 0.369 | 0.842 | 0.879 | 192.8 | 0.34 | 9.1 | 20.4 | 23.5 |
 |  | Full model, depth maps | 18.38 | 0.533 | 0.363 | **0.844** | **0.880** | 184.4 | 0.33 | **9.0** | 20.5 | **24.9** |
 | Wan2.1-14B | Base model | 16.59 | 0.498 | 0.525 | 0.789 | 0.710 | 727.0 | 0.34 | 19.2 | 3.8 | 20.4 |
 |  | \+ DGR | 17.64 | 0.504 | 0.397 | 0.834 | 0.862 | 244.5 | 0.33 | 11.4 | 19.5 | 26.4 |
 |  | \+ RGA | 18.38 | 0.529 | 0.365 | 0.850 | **0.899** | 191.6 | 0.30 | 10.0 | 25.1 | 26.0 |
 |  | \+ Memory (full model) | **18.89** | **0.551** | **0.343** | **0.853** | 0.897 | **164.7** | **0.28** | 10.1 | **26.1** | **26.9** |
-| 2-12 | Full model, sparse points | 18.19 | 0.529 | 0.369 | 0.851 | 0.897 | 205.1 | 0.29 | **9.9** | 23.2 | 24.7 |
+|  | Full model, sparse points | 18.19 | 0.529 | 0.369 | 0.851 | 0.897 | 205.1 | 0.29 | **9.9** | 23.2 | 24.7 |
 |  | Full model, depth maps | 17.66 | 0.516 | 0.367 | 0.844 | 0.879 | 222.2 | **0.28** | **9.9** | 23.2 | **26.9** |
 | AnyView | Base model | 18.23 | 0.513 | 0.400 | 0.872 | 0.886 | 228.0 | 0.43 | 9.3 | 15.9 | 27.1 |
 |  | \+ DGR | 18.91 | 0.536 | 0.347 | 0.876 | 0.894 | 219.1 | 0.44 | 9.1 | 19.1 | 29.6 |
 |  | \+ RGA | 18.97 | 0.538 | 0.346 | 0.876 | 0.893 | 214.7 | 0.44 | 9.1 | 19.1 | 30.1 |
 |  | \+ Memory (full model) | **19.57** | **0.556** | **0.306** | **0.888** | **0.916** | **177.1** | **0.41** | 8.8 | **23.6** | **30.9** |
-| 2-12 | Full model, sparse points | 19.03 | 0.539 | 0.337 | 0.885 | 0.908 | 193.4 | 0.43 | 8.8 | 21.2 | 28.9 |
+|  | Full model, sparse points | 19.03 | 0.539 | 0.337 | 0.885 | 0.908 | 193.4 | 0.43 | 8.8 | 21.2 | 28.9 |
 |  | Full model, depth maps | 19.19 | 0.544 | 0.325 | 0.886 | 0.910 | 190.0 | 0.42 | **8.7** | 21.6 | 29.9 |
 
 Table 3 evaluates the contribution of each module across all three backbones, starting from the Plücker-conditioned base model (Sec. 3.2) and adding dense geometric rendering (DGR), relative geometric attention (RGA), and the ego person’s visual memory one by one. Adding DGR brought the largest single PSNR improvement on all three backbones, increasing PSNR by $1.39$ dB on Wan2.2-5B, $1.05$ dB on Wan2.1-14B, and $0.68$ dB on AnyView. By representing all views in a shared 3D coordinate system, DGR reduced camera rotation error by 35% and 41% on the two Wan backbones and more than doubled their Layout mIoU (from $7.2$ to $15.1$ and from $3.8$ to $19.5$). To test whether this improvement came from dense, view-invariant world coordinates rather than 3D geometry alone, we replaced the scene coordinate maps in the full model with either sparse uncoloured point projections (*Full model, sparse points*) or camera-space depth maps (*Full model, depth maps*) rendered from the same point cloud. Sparse point projection lowered PSNR by $0.15$ to $0.70$ dB, worsened FVD (e.g. , $164.7$ to $205.1$ on Wan2.1-14B), and reduced Layout mIoU and Hand-mIoU, while depth maps reduced PSNR by $0.19$ to $1.23$ dB and lowered Layout mIoU (e.g. , $26.1$ to $23.2$ on Wan2.1-14B and $23.6$ to $21.6$ on AnyView), confirming the importance of dense, view-invariant 3D coordinates.
@@ -471,14 +471,14 @@ Table 5 reports test results across clips in which the collaborator’s head was
 |  |  |  |  | **Never visible ($n=466$)** | **Partly visible ($n=348$)** | **Mostly visible ($n=206$)** |  |  |  |  |  |  |
 | **Method** | **Task** | **Backbone** | **CV** | **PSNR**$\uparrow$ | **SSIM**$\uparrow$ | **LPIPS**$\downarrow$ | **PSNR**$\uparrow$ | **SSIM**$\uparrow$ | **LPIPS**$\downarrow$ | **PSNR**$\uparrow$ | **SSIM**$\uparrow$ | **LPIPS**$\downarrow$ |
 | TrajectoryCrafter$^{\dagger}$ \[80\] | NVS | CogVideoX-5B |  | 13.04 | 0.300 | 0.640 | 13.18 | 0.315 | 0.641 | 13.26 | 0.337 | 0.649 |
-| 1-13 ReCamMaster \[3\] | Camera | Wan2.1-1.3B |  | 15.14 | 0.418 | 0.523 | 15.92 | 0.445 | 0.502 | 16.28 | 0.460 | 0.503 |
+| ReCamMaster \[3\] | Camera | Wan2.1-1.3B |  | 15.14 | 0.418 | 0.523 | 15.92 | 0.445 | 0.502 | 16.28 | 0.460 | 0.503 |
 |  |  |  |  | 16.12 | 0.469 | 0.493 | 16.94 | 0.496 | 0.476 | 17.49 | 0.516 | 0.470 |
-| 1-13 CameraAnything$^{\ddagger}$ \[33\] | Camera | Wan2.1-14B |  | 16.31 | 0.466 | 0.472 | 16.91 | 0.485 | 0.451 | 17.22 | 0.499 | 0.453 |
-| 1-13 WorldWander \[55\] | Exo-to-ego | Wan2.2-5B |  | 15.47 | 0.433 | 0.524 | 16.22 | 0.457 | 0.508 | 16.53 | 0.469 | 0.510 |
+| CameraAnything$^{\ddagger}$ \[33\] | Camera | Wan2.1-14B |  | 16.31 | 0.466 | 0.472 | 16.91 | 0.485 | 0.451 | 17.22 | 0.499 | 0.453 |
+| WorldWander \[55\] | Exo-to-ego | Wan2.2-5B |  | 15.47 | 0.433 | 0.524 | 16.22 | 0.457 | 0.508 | 16.53 | 0.469 | 0.510 |
 |  |  |  |  | 15.61 | 0.435 | 0.515 | 16.34 | 0.459 | 0.495 | 16.63 | 0.471 | 0.499 |
-| 1-13 EgoX \[26\] | Exo-to-ego | Wan2.1-14B |  | 17.45 | 0.516 | 0.447 | 17.86 | 0.529 | 0.443 | 18.01 | 0.540 | 0.451 |
+| EgoX \[26\] | Exo-to-ego | Wan2.1-14B |  | 17.45 | 0.516 | 0.447 | 17.86 | 0.529 | 0.443 | 18.01 | 0.540 | 0.451 |
 |  |  |  |  | 17.28 | 0.501 | 0.464 | 17.74 | 0.519 | 0.446 | 17.89 | 0.532 | 0.452 |
-| 1-13 AnyView \[60\] | NVS | Cosmos-2B |  | 16.04 | 0.454 | 0.566 | 16.47 | 0.468 | 0.557 | 16.71 | 0.484 | 0.555 |
+| AnyView \[60\] | NVS | Cosmos-2B |  | 16.04 | 0.454 | 0.566 | 16.47 | 0.468 | 0.557 | 16.71 | 0.484 | 0.555 |
 |  |  |  |  | 17.68 | 0.494 | 0.427 | 18.66 | 0.525 | 0.374 | 18.74 | 0.532 | 0.382 |
 | **Ego2Ego(ours)** | Ego-to-ego | Wan2.2-5B |  | 18.35 | 0.531 | 0.359 | 18.78 | 0.543 | 0.346 | 18.68 | 0.545 | 0.367 |
 |  |  | Wan2.1-14B |  | <u>18.75</u> | <u>0.548</u> | <u>0.338</u> | <u>19.09</u> | <u>0.554</u> | <u>0.337</u> | <u>18.90</u> | <u>0.551</u> | <u>0.363</u> |

@@ -1293,7 +1293,7 @@ This fine-grained categorization proves critical during our model development pr
 |  |  | Property |  | 98.7% |
 |  |  | Activity |  | 95.3% |
 |  |  | Visual Prompt |  | 97.3% |
-| 2-5 | Recognition | Commodity |  | 93.3% |
+|  | Recognition | Commodity |  | 93.3% |
 |  |  | Arts |  | 97.3% |
 |  |  | Museum |  | 95.3% |
 |  |  | Engineering |  | 99.3% |
@@ -1304,7 +1304,7 @@ This fine-grained categorization proves critical during our model development pr
 |  |  | Landmark |  | 100.0% |
 |  |  | Animals & Plants |  | 93.3% |
 |  |  | Food |  | 95.3% |
-| 2-5 | OCR | OCR QA | Flowchart | 98.7% |
+|  | OCR | OCR QA | Flowchart | 98.7% |
 |  |  |  | Table | 100.0% |
 |  |  |  | Scene Text | 99.3% |
 |  |  |  | Mix | 100.0% |
@@ -1312,43 +1312,43 @@ This fine-grained categorization proves critical during our model development pr
 |  |  |  | chart | 96.0% |
 |  |  |  | Formula | 100.0% |
 |  |  |  | Other | 100.0% |
-| 2-5 | Caption &, Counterfactual | Counterfactual | Unanswerable | 94.7% |
+|  | Caption &, Counterfactual | Counterfactual | Unanswerable | 94.7% |
 |  |  |  | Prompt Image Mismatch | 96.0% |
 | Integrated, Capabilities | Reasoning | Visual Puzzle |  | 100.0% |
 |  |  | Event Forecasting |  | 99.3% |
 |  |  | ARC-AGI Vision (in-house) |  | 100.0% |
 |  |  | Planning |  | 98.0% |
-| 2-5 | Document & Diagram, Understanding | Summarization |  | 91.3% |
-| 3-3 |  | Reasoning over Document/Diagram  Open Knowledge |  | 98.0% |
-| 3-5 |  | Translation | Minor Languages Translation | 93.8% |
+|  | Document & Diagram, Understanding | Summarization |  | 91.3% |
+|  |  | Reasoning over Document/Diagram  Open Knowledge |  | 98.0% |
+|  |  | Translation | Minor Languages Translation | 93.8% |
 |  |  |  | Translation between Chinese and English | 87.3% |
-| 2-5 | Agent | GUI Agent | Mobile & Computer Screen Understanding | 96.2% |
+|  | Agent | GUI Agent | Mobile & Computer Screen Understanding | 96.2% |
 |  |  |  | multi step GUI Reasoning | 96.0% |
-| 3-5 |  | Embodied Agent |  | 99.3% |
+|  |  | Embodied Agent |  | 99.3% |
 |  |  | VLN & Autonomous Driving |  | 99.3% |
-| 2-5 | Atomic Instruction, Following | Text Atomic instruction | Output Format | 75.4% |
+|  | Atomic Instruction, Following | Text Atomic instruction | Output Format | 75.4% |
 |  |  |  | Conditional Rules | 87.3% |
 |  |  |  | Forbid | 90.7% |
-| 3-5 |  | Visual Atomic instruction |  | 100.0% |
-| 2-5 | To B | Categorization |  | 97.9% |
-| 3-3 |  | Reasoning over Document/Diagram  Open Knowledge |  | 96.7% |
-| 3-3 |  | Structured Information Extraction |  | 93.3% |
-| 2-5 | OOD | Spatial & Temporal Understanding | Indoor Directional Reasoning | 100.0% |
+|  |  | Visual Atomic instruction |  | 100.0% |
+|  | To B | Categorization |  | 97.9% |
+|  |  | Reasoning over Document/Diagram  Open Knowledge |  | 96.7% |
+|  |  | Structured Information Extraction |  | 93.3% |
+|  | OOD | Spatial & Temporal Understanding | Indoor Directional Reasoning | 100.0% |
 |  |  |  | Satellite Image Matching | 99.3% |
 |  |  |  | Scene View Sorting | 97.3% |
-| 3-5 |  | Multi-turn Multi-image Reasoning |  | 100.0% |
-| 3-5 |  | Perception Hard | Indoor Deduplication Counting | 98.0% |
+|  |  | Multi-turn Multi-image Reasoning |  | 100.0% |
+|  |  | Perception Hard | Indoor Deduplication Counting | 98.0% |
 |  |  |  | Same Room Detection | 97.3% |
-| 3-5 |  | Judgment and Reflection |  | 72.7% |
+|  |  | Judgment and Reflection |  | 72.7% |
 |  |  | Other |  | 100.0% |
-| 3-5 |  | Visual Puzzle | Puzzles and Games | 100.0% |
+|  |  | Visual Puzzle | Puzzles and Games | 100.0% |
 |  |  |  | Jigsaw Puzzle | 97.3% |
 |  |  |  | Comic Ordering | 100.0% |
 |  |  |  | Unblock Me | 97.3% |
 |  |  |  | Chess | 100.0% |
 |  |  |  | Maze L6 | 99.3% |
 |  |  |  | Maze L10 | 100.0% |
-| 2-5 | Knowledge | World Knowledge |  | 100.0% |
+|  | Knowledge | World Knowledge |  | 100.0% |
 |  |  | College-level subject knowledge |  | 100.0% |
 |  |  | K12 |  | 100.0% |
 
@@ -1388,14 +1388,12 @@ We use 60 public benchmarks to evaluate Seed1.5-VL across ten different capabili
 
 All benchmarks are evaluated 0-shot using an instruction-tuned model. To activate thinking mode of Seed1.5-VL, we add the following preamble:
 
-    [breaklines=true,breaksymbol=]
     You should first think about the reasoning process in the mind and then provide the user with the answer. The reasoning process is enclosed within <think> </think> tags, i.e. <think> reasoning process here </think> answer here
 
 Then, we follow it with a prompt that is customized for each benchmark. Prompt templates for each benchmark are listed below. In each template, `{question}` is filled with the actual sample’s question, `{options}` is replaced with sample’s multiple-choice answer options, `<image>` is filled with computed ViT embeddings of the input image, `<label>` is replaced with the object’s label (e.g. , grounding benchmarks), and `<video>` is filled with the ViT embeddings of the video frames (e.g. , video benchmarks). Below, we omit the `[SOI]` and `[EOI]` tokens wrapped around each image.
 
 **MMMU.** We use the same metric suggested by OpenCompass [^6]. We follow the same image position placeholder as the original samples in MMMU, which can be interleaved.
 
-    [breaklines=true,breaksymbol=]
     <image>
     Question: {question}
     Options:
@@ -1410,7 +1408,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **MathVision.** As suggested by Wang et al. \[140\], curation of prompt engineering is essential for objective and precise evaluation on MathVision. We use official metric of MathVision. We notice thinking models, such as OpenAI-O1, sometimes provide solutions that cannot be precisely parsed by the official rule-based verifier provided by MathVision, e.g. , prediction 2kg v.s. groundtruth 2, or providing value of the correct option instead of the name of option. Therefore, we carefully design the prompt for OpenAI-O1 to avoid potential underestimation. And we use the same prompt to test Seed1.5-VL and Gemini-2.5-Pro on this benchmark.
 
-    [breaklines=true,breaksymbol=]
     <image>
     {question}
     Please solve the problem step by step and put your answer in one "\boxed{}". If it is a multiple choice question, only one letter ("\boxed{A}", "\boxed{B}", "\boxed{C}", "\boxed{D}", or "\boxed{E}") is allowed in the "\boxed{}". For example, do NOT output "\boxed{42}" for a multiple choice question.
@@ -1539,43 +1536,36 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **FSC-147.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     Count the number of {label}.\nYou need to point them out first in <point>x y</point> format.
 
 **LVIS.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     Which region does {label} describe? Output the location as <bbox>x1 y1 x2 y2</bbox>.
 
 **RefCOCO.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     which region does text {label} describe? Output the location as <bbox>x1 y1 x2 y2</bbox>.
 
 **DA-2K.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     There are two points with different colors in the image, point1 (denoted with blue point) and point2 (denoted with green point), each representing an object. Which object represented by these points is closer to me? Only provide the answer: 'point1' or 'point2'.
 
 **NYU-Depth V2.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     Here are the detailed camera parameters for the image. Camera intrinsic parameters: Focal length f_x={fx}, f_y={fy}. Principal point coordinate locates at the center of the image, c_x={cx} and c_y={cy}, when image width {width} and height {height}. We do not consider distortion parameters here. Therefore, the intrinsic matrix K = [[{fx}, 0, {cx}], [0, {fy}, {cy}], [0, 0, 1]]. Here, we take the camera coordinate system as the world coordinate system and estimate the absolute depth between camera and the object. Estimate the absolute distance between the photographer and object A (marked with a red dot in the image). Respond directly with the absolute distance in meters only.
 
 **SUN RGB-D.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     Here are the detailed camera parameters for the image. Camera intrinsic parameters: Focal length f_x={fx}, f_y={fy}. Principal point coordinate locates near the center of the image, c_x={cx} and c_y={cy}, when image width {width} and height {height}. We do not consider distortion parameters here. Therefore, the intrinsic matrix K = [[{fx}, 0, {cx}], [0, {fy}, {cy}], [0, 0, 1]]. Camera coordinate: X-axis points rightward, Y-axis points downward, and Z-axis points forward. The origin point is the camera location. We take the camera coordinate system as the world coordinate system, namely the camera extrinsic matrix is [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]. Please output each 3D bounding box in the following format: <3dbbox>x_center y_center z_center x_size y_size z_size pitch yaw roll</3dbbox>. Note: (1) x_center, y_center, z_center: the center of the object in the camera coordinate, in meters. (2) x_size, y_size, z_size: The dimensions of the object along the XYZ axes, in meters, when the rotation angles are zero. (3) pitch, yaw, roll: Euler angles representing rotations around the X, Y, and Z axes, respectively. Each angle is normalized to the range of (-1, 1) and is multiplied by 180 to convert it into degrees. Detect all {} in this image and display the results in the form of 3D bounding boxes.
 
 **All-Angles Bench.**
 
-    [breaklines=true,breaksymbol=]
     <image>
     Question: {question} Options: {options}. Answer with the option's letter from the given choices directly.
 
@@ -1591,20 +1581,17 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **StreamingBench(proactive).**
 
-    [breaklines=true,breaksymbol=]
     You will be given an instruction and a video, which requires you to continuosly monitor the video stream and make responses. The instruction is: [{question}]. You are required to determine whether it is the right time to make a response at the end of each frame.
     <video>
 
 **EgoSchema.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     You will be given a question about a video and five possible answer options, where C refers to the person wearing the camera. You will be provided frames from the video, sampled evenly across the video. {question} Possible answer choices:{options}
     Directly output the final answer in the format "X" where X is the correct letter choice. Never say "unknown" or "unsure", or "None", instead provide your most likely guess.
 
 **Video-MME.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. 
     Respond with only the letter (A, B, C, or D) of the correct option.
@@ -1614,7 +1601,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **TemporalBench.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following binary-choice question based on the video. Respond with only the letter (A or B) of the correct option.
     {question} Possible answer choices:
@@ -1623,7 +1609,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **LongVideoBench.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
     {question} Possible answer choices:
@@ -1632,7 +1617,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **LVBench.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
     {question} Possible answer choices:
@@ -1641,7 +1625,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **MLVU.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
     {question} Possible answer choices:
@@ -1650,7 +1633,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **MotionBench.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
     {question} Possible answer choices:
@@ -1659,7 +1641,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **MMVU.** **Open-ended:**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Question: {question}
 
@@ -1667,7 +1648,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **Multiple-choice:**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Question: {question}
     Options:
@@ -1679,7 +1659,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 1\. Open-ended:
 
-    [breaklines=true,breaksymbol=]
     <video>
     Question: {question}
 
@@ -1687,7 +1666,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 2\. Multiple-choice:
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
     {question} Possible answer choices:
@@ -1696,7 +1674,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **MVBench.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter of the correct option.
     {question} Possible answer choices:
@@ -1705,7 +1682,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **TOMATO.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter (A, B, C, D, E, F, G, H...) of the correct option.
     {question} Possible answer choices:
@@ -1714,7 +1690,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **TVBench.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Select the best answer to the following multiple-choice question based on the video. Respond with only the letter (A, B, C, D...) of the correct option.
     {question} Possible answer choices:
@@ -1723,7 +1698,6 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 **DREAM-1K.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Describe the video in one paragraph, mainly focusing on the dynamic events in the video. Don’t describe feelings or atmosphere.{question}
 
@@ -1731,38 +1705,32 @@ Then, we follow it with a prompt that is customized for each benchmark. Prompt t
 
 1\. Multiple-choice QA:
 
-    [breaklines=true,breaksymbol=]
     <video>
     {question} Choices are: {options}
     Please directly give the best option:
 
 2\. Yes/No QA:
 
-    [breaklines=true,breaksymbol=]
     <video>
     {question}
 
 3\. Caption matching:
 
-    [breaklines=true,breaksymbol=]
     <video>
     {question}
 
 4\. Caption generation:
 
-    [breaklines=true,breaksymbol=]
     <video>
     {question}
 
 **Charades-STA.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Find start and end seconds for: "{label}", please return the start and end seconds.
 
 **TACoS.**
 
-    [breaklines=true,breaksymbol=]
     <video>
     Find start and end seconds for: "{label}", please return the start and end seconds.
 

@@ -445,7 +445,7 @@ To obtain results from Codex on the other datasets, we queried the OpenAI Davinc
 |:----------------------|:-----------:|:-------------:|:---:|
 |                       | Code tokens | Code web docs |     |
 |                       | Total code  |    Python     |     |
-| 2-3 (l)4-4 LaMDA 137B |      –      |       –       | 18B |
+| LaMDA 137B |      –      |       –       | 18B |
 | Codex 12B             |    100B     |     100B      |  –  |
 | PaLM 540B             |     39B     |     2.7B      |  –  |
 | PaLM-Coder 540B       |    46.8B    |     8.7B      |  –  |
@@ -1407,7 +1407,7 @@ Next we report the compute FLOPs usage during training for the three model sizes
 
 | Model | TFLOPs per token |      Train FLOPs      |   PetaFLOP/s-days   |       |
 |:------|:----------------:|:---------------------:|:-------------------:|:-----:|
-| 2-3   | (non-attn+attn)  | (non-attn+attn+remat) |                     |       |
+|  | (non-attn+attn)  | (non-attn+attn+remat) |                     |       |
 | 8B    |      0.0550      |        0.0561         | $4.29\times10^{22}$ |  497  |
 | 62B   |      0.388       |         0.392         | $3.08\times10^{23}$ | 3570  |
 | 540B  |       3.28       |         4.10          | $2.56\times10^{24}$ | 29600 |

@@ -279,16 +279,16 @@ We tested the performance of the model at two stages: first, the pre-trained mod
 
 - Discrete audio token modeling: Moshi \[9\], GLM-4-voice \[29\], Step-Audio.
 
-|  | Hidden Feature Modeling | Discrete Audio Token Modeling |  |  |  |  |  |  |  |  |
-|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-10 | Whisper, Large-v3 | Qwen2-Audio | MinMo | LUCY | Moshi | GLM-4-voice, Base | GLM-4-voice, Chat | Step-Audio , Pretrain | Step-Audio, Chat |  |
-| Aishell-1 | 5.14 | 1.53 | \- | 2.4 | \- | 2.46 | 226.47 | **0.87** | 1.95 |  |
-| Aishell-2 ios | 4.76 | 3.06 | **2.69** | \- | \- | \- | 211.3 | 2.91 | 3.57 |  |
-| Wenetspeech test-net | 9.68 | 7.72 | **6.64** | 8.78 | \- | \- | 146.05 | 7.62 | 8.75 |  |
-| Wenet test-meeting | 18.54 | 8.4 | **7.6** | 10.42 | \- | \- | 140.82 | 7.78 | 9.52 |  |
-| Librispeech test-clean | 1.9 | **1.6** | **1.6** | 3.36 | 5.7 | 2.82 | 75.39 | 2.36 | 3.11 |  |
-| Librispeech test-other | 3.65 | **3.6** | 3.82 | 8.05 | \- | 7.66 | 80.3 | 6.32 | 8.44 |  |
-| AVG | 7.28 | **4.32** | \- | \- | \- | \- | 146.74 | 4.64 | 5.89 |  |
+|  | Hidden Feature Modeling |  |  |  | Discrete Audio Token Modeling |  |  |  |  |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+|  | Whisper Large-v3 | Qwen2-Audio | MinMo | LUCY | Moshi | GLM-4-voice Base | GLM-4-voice Chat | Step-Audio Pretrain | Step-Audio Chat |
+| Aishell-1 | 5.14 | 1.53 | \- | 2.4 | \- | 2.46 | 226.47 | **0.87** | 1.95 |
+| Aishell-2 ios | 4.76 | 3.06 | **2.69** | \- | \- | \- | 211.3 | 2.91 | 3.57 |
+| Wenetspeech test-net | 9.68 | 7.72 | **6.64** | 8.78 | \- | \- | 146.05 | 7.62 | 8.75 |
+| Wenet test-meeting | 18.54 | 8.4 | **7.6** | 10.42 | \- | \- | 140.82 | 7.78 | 9.52 |
+| Librispeech test-clean | 1.9 | **1.6** | **1.6** | 3.36 | 5.7 | 2.82 | 75.39 | 2.36 | 3.11 |
+| Librispeech test-other | 3.65 | **3.6** | 3.82 | 8.05 | \- | 7.66 | 80.3 | 6.32 | 8.44 |
+| AVG | 7.28 | **4.32** | \- | \- | \- | \- | 146.74 | 4.64 | 5.89 |
 
 Table 1: ASR result comparison
 
@@ -296,35 +296,35 @@ The specific results are shown in Table 1. Among the audio token-based speech mo
 
 Additionally, we compared the ASR capabilities of the final conversational models. When testing the GLM-4-voice Chat model, we experimented with various prompts and ultimately selected the prompt “ 请写下你听到的语音内容： " for evaluation. However, the model still struggled to follow instructions effectively. In contrast, the Step-Audio Chat model achieved an average CER of 5.89, maintaining strong performance, which reflects its robust ability to follow instructions.
 
-| Model          |       test-zh        |       test-en        |     |     |     |     |
-|:---------------|:--------------------:|:--------------------:|:---:|:---:|:---:|:---:|
-| 2-3 (lr)4-5    | CER (%) $\downarrow$ | WER (%) $\downarrow$ |     |     |     |     |
-| GLM-4-Voice    |         2.19         |         2.91         |     |     |     |     |
-| MinMo          |         2.48         |         2.90         |     |     |     |     |
-| **Step-Audio** |       **1.53**       |       **2.71**       |     |     |     |     |
+| Model | test-zh | test-en |
+|:---|:---|:---|
+|  | CER (%) $\downarrow$ | WER (%) $\downarrow$ |
+| GLM-4-Voice | 2.19 | 2.91 |
+| MinMo | 2.48 | 2.90 |
+| **Step-Audio** | **1.53** | **2.71** |
 
 Table 2: Performance comparison of content consistency across Step-Audio, GLM-4-Voice, and MinMo.
 
-| Model | test-zh | test-en |  |  |  |  |
-|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | CER (%) $\downarrow$ | SS $\uparrow$ | WER (%) $\downarrow$ | SS $\uparrow$ |  |  |
-| FireRedTTS | 1.51 | 0.630 | 3.82 | 0.460 |  |  |
-| MaskGCT | 2.27 | 0.774 | 2.62 | 0.774 |  |  |
-| CosyVoice | 3.63 | 0.775 | 4.29 | 0.699 |  |  |
-| CosyVoice 2 | 1.45 | 0.806 | 2.57 | 0.736 |  |  |
-| CosyVoice 2-S | 1.45 | 0.812 | 2.38 | 0.743 |  |  |
-| **Step-Audio-TTS-3B-Single** | 1.37 | 0.802 | 2.52 | 0.704 |  |  |
-| **Step-Audio-TTS-3B** | **1.31** | 0.733 | **2.31** | 0.660 |  |  |
-| **Step-Audio-TTS** | **1.17** | 0.73 | **2.0** | 0.660 |  |  |
+| Model | test-zh |  | test-en |  |
+|:---|:---|:---|:---|:---|
+|  | CER (%) $\downarrow$ | SS $\uparrow$ | WER (%) $\downarrow$ | SS $\uparrow$ |
+| FireRedTTS | 1.51 | 0.630 | 3.82 | 0.460 |
+| MaskGCT | 2.27 | 0.774 | 2.62 | 0.774 |
+| CosyVoice | 3.63 | 0.775 | 4.29 | 0.699 |
+| CosyVoice 2 | 1.45 | 0.806 | 2.57 | 0.736 |
+| CosyVoice 2-S | 1.45 | 0.812 | 2.38 | 0.743 |
+| **Step-Audio-TTS-3B-Single** | 1.37 | 0.802 | 2.52 | 0.704 |
+| **Step-Audio-TTS-3B** | **1.31** | 0.733 | **2.31** | 0.660 |
+| **Step-Audio-TTS** | **1.17** | 0.73 | **2.0** | 0.660 |
 
 Table 3: Results of Step-Audio-TTS-3B and recent LLM-Based TTS models on the SEED test sets. Step-Audio-TTS-3B-Single denotes dual-codebook backbone with single-codebook vocoder. Step-Audio-TTS denotes 130 Billion parameter version of Step-Audio-TTS.
 
-| Token | test-zh | test-en |  |  |  |  |
-|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | CER (%) $\downarrow$ | SS $\uparrow$ | WER (%) $\downarrow$ | SS $\uparrow$ |  |  |
-| Groundtruth | 0.972 | \- | 2.156 | \- |  |  |
-| CosyVoice | 2.857 | **0.849** | 4.519 | **0.807** |  |  |
-| Step-Audio-TTS-3B | **2.192** | 0.784 | **3.585** | 0.742 |  |  |
+| Token | test-zh |  | test-en |  |
+|:---|:---|:---|:---|:---|
+|  | CER (%) $\downarrow$ | SS $\uparrow$ | WER (%) $\downarrow$ | SS $\uparrow$ |
+| Groundtruth | 0.972 | \- | 2.156 | \- |
+| CosyVoice | 2.857 | **0.849** | 4.519 | **0.807** |
+| Step-Audio-TTS-3B | **2.192** | 0.784 | **3.585** | 0.742 |
 
 Table 4: Performance comparison of Dual-codebook Resynthesis with Cosyvoice.
 
@@ -375,13 +375,13 @@ Performance data for Moshi \[9\], Freeze-Omni \[27\], LUCY \[14\], and MinMo�
 
 Audio instruction following reflects the model’s capability to generate accurate audio and textual content in response to input instructions. Consequently, we have developed a benchmark for Audio Instruction Following, encompassing categories such as Languages, Role-playing, Singing / RAP, and Voice Control. The evaluation comprises the accuracy of instruction following and quality of generated speech, both assessed using a 1-5 Mean Opinion Score (MOS) scale. As demonstrated in Table 7, Step-Audio-Chat shows competitive results in audio instruction following and audio quality respectively.
 
-| Category      | Instruction Following | Audio Quality |             |            |
-|:--------------|:---------------------:|:-------------:|:-----------:|:----------:|
-| 2-3 (lr)4-5   |      GLM-4-Voice      |  Step-Audio   | GLM-4-Voice | Step-Audio |
-| Languages     |          1.9          |      3.8      |     2.9     |    3.3     |
-| Role-playing  |          3.8          |      4.2      |     3.2     |    3.6     |
-| Singing / RAP |          2.1          |      2.4      |     2.4     |     4      |
-| Voice Control |          3.6          |      4.4      |     3.3     |    4.1     |
+| Category | Instruction Following |  | Audio Quality |  |
+|:---|:---|:---|:---|:---|
+|  | GLM-4-Voice | Step-Audio | GLM-4-Voice | Step-Audio |
+| Languages | 1.9 | 3.8 | 2.9 | 3.3 |
+| Role-playing | 3.8 | 4.2 | 3.2 | 3.6 |
+| Singing / RAP | 2.1 | 2.4 | 2.4 | 4 |
+| Voice Control | 3.6 | 4.4 | 3.3 | 4.1 |
 
 Table 7: Performance comparison of audio instruction following between GLM4-Voice and Step-Audio-Chat
 
@@ -545,430 +545,72 @@ We designate core contributors as those who have been involved in the developmen
 
 ## References
 
-[1] <div class="APACrefauthors">
+[1] Anastassiou, P., Chen, J., Chen, J., Chen, Y., Chen, Z., Chen, Z.others. Seed-tts: A family of high-quality versatile speech generation models.
 
-Anastassiou, P., Chen, J., Chen, J., Chen, Y., Chen, Z., Chen, Z.others
-
-</div>
-
- 
-
-.
-
-Seed-tts: A family of high-quality versatile speech generation models.
-
-.
-
-[2] <div class="APACrefauthors">
-
-Bradley, RA.  Terry, ME.
-
-</div>
-
- 
-
-.
-
-Rank analysis of incomplete block designs: I. the method of paired comparisons.
-
-.
-
-<div class="APACrefURL">
+[2] Bradley, RA.  Terry, ME. Rank analysis of incomplete block designs: I. the method of paired comparisons.
 
 <https://api.semanticscholar.org/CorpusID:125209808>
 
-</div>
+[3] bytedance. doubaovoice.
 
-[3] <div class="APACrefauthors">
+[4] Chen, Q., Chen, Y., Chen, Y., Chen, M., Chen, Y., Deng, C.others. Minmo: A multimodal large language model for seamless voice interaction.
 
-bytedance.
+[5] Chen, Y., Zheng, S., Wang, H., Cheng, L., Chen, Q.  Qi, J. An enhanced res2net with local and global feature fusion for speaker verification.
 
-</div>
+[6] Chu, Y., Xu, J., Yang, Q., Wei, H., Wei, X., Guo, Z.others. Qwen2-audio technical report.
 
- 
+[7] Chu, Y., Xu, J., Yang, Q., Wei, H., Wei, X., Guo, Z.others. Qwen2-audio technical report.
 
-.
+[8] Das, N., Dingliwal, S., Ronanki, S., Paturi, R., Huang, Z., Mathur, P.others. Speechverse: A large-scale generalizable audio language model.
 
-doubaovoice.
+[9] Défossez, A., Mazaré, L., Orsini, M., Royer, A., Pérez, P., Jégou, H.Zeghidour, N. Moshi: a speech-text foundation model for real-time dialogue.
 
-.
+[10] Du, Z., Chen, Q., Zhang, S., Hu, K., Lu, H., Yang, Y.others. Cosyvoice: A scalable multilingual zero-shot text-to-speech synthesizer based on supervised semantic tokens.
 
-[4] <div class="APACrefauthors">
+[11] Du, Z., Wang, Y., Chen, Q., Shi, X., Lv, X., Zhao, T.others. Cosyvoice 2: Scalable streaming speech synthesis with large language models.
 
-Chen, Q., Chen, Y., Chen, Y., Chen, M., Chen, Y., Deng, C.others
+[12] Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., Letman, A.others. The llama 3 herd of models.
 
-</div>
+[13] Fang, Q., Guo, S., Zhou, Y., Ma, Z., Zhang, S.  Feng, Y. Llama-omni: Seamless speech interaction with large language models.
 
- 
+[14] Gao, H., Shao, H., Wang, X., Qiu, C., Shen, Y., Cai, S.others. Lucy: Linguistic understanding and control yielding early stage of her.
 
-.
+[15] Gao, Z., Zhang, S., McLoughlin, I.  Yan, Z. Paraformer: Fast and accurate parallel transformer for non-autoregressive end-to-end speech recognition.
 
-Minmo: A multimodal large language model for seamless voice interaction.
+[16] Hu, S., Zhou, L., Liu, S., Chen, S., Meng, L., Hao, H.others. Wavllm: Towards robust and adaptive speech large language model.
 
-.
-
-[5] <div class="APACrefauthors">
-
-Chen, Y., Zheng, S., Wang, H., Cheng, L., Chen, Q.  Qi, J.
-
-</div>
-
- 
-
-.
-
-An enhanced res2net with local and global feature fusion for speaker verification.
-
-.
-
-[6] <div class="APACrefauthors">
-
-Chu, Y., Xu, J., Yang, Q., Wei, H., Wei, X., Guo, Z.others
-
-</div>
-
- 
-
-.
-
-Qwen2-audio technical report.
-
-.
-
-[7] <div class="APACrefauthors">
-
-Chu, Y., Xu, J., Yang, Q., Wei, H., Wei, X., Guo, Z.others
-
-</div>
-
- 
-
-.
-
-Qwen2-audio technical report.
-
-.
-
-[8] <div class="APACrefauthors">
-
-Das, N., Dingliwal, S., Ronanki, S., Paturi, R., Huang, Z., Mathur, P.others
-
-</div>
-
- 
-
-.
-
-Speechverse: A large-scale generalizable audio language model.
-
-.
-
-[9] <div class="APACrefauthors">
-
-Défossez, A., Mazaré, L., Orsini, M., Royer, A., Pérez, P., Jégou, H.Zeghidour, N.
-
-</div>
-
- 
-
-.
-
-Moshi: a speech-text foundation model for real-time dialogue.
-
-.
-
-[10] <div class="APACrefauthors">
-
-Du, Z., Chen, Q., Zhang, S., Hu, K., Lu, H., Yang, Y.others
-
-</div>
-
- 
-
-.
-
-Cosyvoice: A scalable multilingual zero-shot text-to-speech synthesizer based on supervised semantic tokens.
-
-.
-
-[11] <div class="APACrefauthors">
-
-Du, Z., Wang, Y., Chen, Q., Shi, X., Lv, X., Zhao, T.others
-
-</div>
-
- 
-
-.
-
-Cosyvoice 2: Scalable streaming speech synthesis with large language models.
-
-.
-
-[12] <div class="APACrefauthors">
-
-Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., Letman, A.others
-
-</div>
-
- 
-
-.
-
-The llama 3 herd of models.
-
-.
-
-[13] <div class="APACrefauthors">
-
-Fang, Q., Guo, S., Zhou, Y., Ma, Z., Zhang, S.  Feng, Y.
-
-</div>
-
- 
-
-.
-
-Llama-omni: Seamless speech interaction with large language models.
-
-.
-
-[14] <div class="APACrefauthors">
-
-Gao, H., Shao, H., Wang, X., Qiu, C., Shen, Y., Cai, S.others
-
-</div>
-
- 
-
-.
-
-Lucy: Linguistic understanding and control yielding early stage of her.
-
-.
-
-[15] <div class="APACrefauthors">
-
-Gao, Z., Zhang, S., McLoughlin, I.  Yan, Z.
-
-</div>
-
- 
-
-.
-
-Paraformer: Fast and accurate parallel transformer for non-autoregressive end-to-end speech recognition.
-
-.
-
-[16] <div class="APACrefauthors">
-
-Hu, S., Zhou, L., Liu, S., Chen, S., Meng, L., Hao, H.others
-
-</div>
-
- 
-
-.
-
-Wavllm: Towards robust and adaptive speech large language model.
-
-.
-
-[17] <div class="APACrefauthors">
-
-Huang, R., Li, M., Yang, D., Shi, J., Chang, X., Ye, Z.others
-
-</div>
-
- 
-
-.
-
-Audiogpt: Understanding and generating speech, music, sound, and talking head.
+[17] Huang, R., Li, M., Yang, D., Shi, J., Chang, X., Ye, Z.others. Audiogpt: Understanding and generating speech, music, sound, and talking head.
 
 Proceedings of the aaai conference on artificial intelligence ( 38,  23802–23804).
 
-[18] <div class="APACrefauthors">
+[18] Hurst, A., Lerer, A., Goucher, AP., Perelman, A., Ramesh, A., Clark, A.others. Gpt-4o system card.
 
-Hurst, A., Lerer, A., Goucher, AP., Perelman, A., Ramesh, A., Clark, A.others
+[19] Kong, Q., Cao, Y., Iqbal, T., Wang, Y., Wang, W.  Plumbley, MD. Panns: Large-scale pretrained audio neural networks for audio pattern recognition.
 
-</div>
+[20] Ming, R., Wu, J., Huang, Z., Ju, Z., Hu, J., Peng, L.  Zhou, S. Advancing auto-regressive continuation for video frames.
 
- 
+[21] Nguyen, TA., Muller, B., Yu, B., Costa-Jussa, MR., Elbayad, M., Popuri, S.others. Spirit-lm: Interleaved spoken and written language model.
 
-.
-
-Gpt-4o system card.
-
-.
-
-[19] <div class="APACrefauthors">
-
-Kong, Q., Cao, Y., Iqbal, T., Wang, Y., Wang, W.  Plumbley, MD.
-
-</div>
-
- 
-
-.
-
-Panns: Large-scale pretrained audio neural networks for audio pattern recognition.
-
-.
-
-[20] <div class="APACrefauthors">
-
-Ming, R., Wu, J., Huang, Z., Ju, Z., Hu, J., Peng, L.  Zhou, S.
-
-</div>
-
- 
-
-.
-
-Advancing auto-regressive continuation for video frames.
-
-.
-
-[21] <div class="APACrefauthors">
-
-Nguyen, TA., Muller, B., Yu, B., Costa-Jussa, MR., Elbayad, M., Popuri, S.others
-
-</div>
-
- 
-
-.
-
-Spirit-lm: Interleaved spoken and written language model.
-
-.
-
-[22] <div class="APACrefauthors">
-
-Radford, A., Kim, JW., Xu, T., Brockman, G., McLeavey, C.  Sutskever, I.
-
-</div>
-
- 
-
-.
-
-Robust speech recognition via large-scale weak supervision.
+[22] Radford, A., Kim, JW., Xu, T., Brockman, G., McLeavey, C.  Sutskever, I. Robust speech recognition via large-scale weak supervision.
 
 International conference on machine learning ( 28492–28518).
 
-[23] <div class="APACrefauthors">
-
-Rouard, S., Massa, F.  Défossez, A.
-
-</div>
-
- 
-
-.
-
-Hybrid transformers for music source separation.
+[23] Rouard, S., Massa, F.  Défossez, A. Hybrid transformers for music source separation.
 
 Icassp 23.
 
-[24] <div class="APACrefauthors">
+[24] Schulman, J., Wolski, F., Dhariwal, P., Radford, A.  Klimov, O. Proximal policy optimization algorithms.
 
-Schulman, J., Wolski, F., Dhariwal, P., Radford, A.  Klimov, O.
+[25] StepFun. Step-1: A 130b large language model.
 
-</div>
+[26] StepFun. Step-2.
 
- 
+[27] Wang, X., Li, Y., Fu, C., Shen, Y., Xie, L., Li, K.Ma, L. Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen llm.
 
-.
+[28] Xie, Z.  Wu, C. Mini-omni: Language models can hear, talk while thinking in streaming.
 
-Proximal policy optimization algorithms.
+[29] Zeng, A., Du, Z., Liu, M., Wang, K., Jiang, S., Zhao, L.Tang, J. Glm-4-voice: Towards intelligent and human-like end-to-end spoken chatbot.
 
-.
-
-[25] <div class="APACrefauthors">
-
-StepFun.
-
-</div>
-
- 
-
-.
-
-Step-1: A 130b large language model.
-
-.
-
-[26] <div class="APACrefauthors">
-
-StepFun.
-
-</div>
-
- 
-
-.
-
-Step-2.
-
-.
-
-[27] <div class="APACrefauthors">
-
-Wang, X., Li, Y., Fu, C., Shen, Y., Xie, L., Li, K.Ma, L.
-
-</div>
-
- 
-
-.
-
-Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen llm.
-
-.
-
-[28] <div class="APACrefauthors">
-
-Xie, Z.  Wu, C.
-
-</div>
-
- 
-
-.
-
-Mini-omni: Language models can hear, talk while thinking in streaming.
-
-.
-
-[29] <div class="APACrefauthors">
-
-Zeng, A., Du, Z., Liu, M., Wang, K., Jiang, S., Zhao, L.Tang, J.
-
-</div>
-
- 
-
-.
-
-Glm-4-voice: Towards intelligent and human-like end-to-end spoken chatbot.
-
-.
-
-[30] <div class="APACrefauthors">
-
-Zhang, Z., Zhong, Y., Ming, R., Hu, H., Sun, J., Ge, Z.Jin, X.
-
-</div>
-
- 
-
-.
-
-Disttrain: Addressing model and data heterogeneity with disaggregated training for multimodal large language models.
-
-.
+[30] Zhang, Z., Zhong, Y., Ming, R., Hu, H., Sun, J., Ge, Z.Jin, X. Disttrain: Addressing model and data heterogeneity with disaggregated training for multimodal large language models.
 
 [^1]: <https://huggingface.co/datasets/stepfun-ai/StepEval-Audio-360>

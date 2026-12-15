@@ -465,7 +465,7 @@ The OOD evaluation includes five settings that assess different types of general
 
 | Model | Short-horizon Tasks | Long-horizon Tasks | Avg. |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 | Pick and Place | Table Cleaning | Bowl Stacking | Bowl Pick & Place | Towel Folding | Fine-grained Manipulation |  |
+|  | Pick and Place | Table Cleaning | Bowl Stacking | Bowl Pick & Place | Towel Folding | Fine-grained Manipulation |  |
 | GR00T N1.6 \[61\] | 30.8 | 38.5 | 53.8 | 19.2 | 19.2 | 10.3 | 28.6 |
 | $\pi_{0.5}$ \[11\] | 73.1 | 84.6 | 88.5 | 69.2 | **80.8** | 33.3 | 71.6 |
 | ${\text{Qwen-VLA-aloha}}_{\text{w/o pretrain}}$ | 30.8 | 53.8 | 61.5 | 64.1 | 50.0 | 30.8 | 48.5 |
@@ -662,7 +662,7 @@ Different robot platforms have different action dimensionalities and semantics (
 
 |  | Single-Embodiment Training | Multi-Embodiment Co-training |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-6 | Bridge Only | Robocasa Only | Multi-MLP | Concat. | Zero-Pad |
+|  | Bridge Only | Robocasa Only | Multi-MLP | Concat. | Zero-Pad |
 | Bridge | 62.8 | — | **63.3** | 63.0 | 63.0 |
 | Robocasa | — | 53.4 | 52.1 | 52.8 | **53.2** |
 
@@ -676,7 +676,7 @@ We study whether RL on top of SFT provides additional gains, and whether those g
 
 | **Stage** | **In-Distribution** | **OOD-static** | **OOD-dynamic (DOMINO)** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 (lr)7-7 (lr)8-9 | Simpler | RoboCasa | RoboTwin-E | RoboTwin-H | LIBERO | SimplerOOD | SR | MS |
+|  | Simpler | RoboCasa | RoboTwin-E | RoboTwin-H | LIBERO | SimplerOOD | SR | MS |
 | CPT | 64.3 | 40.4 | 64.3 | 66.4 | 90.8 | 25.3 | 21.1 | 37.4 |
 | \+ SFT | 70.8 | 56.0 | 86.3 | 87.1 | 97.8 | 31.6 | 25.7 | 39.1 |
 | \+ RL | **73.7** | **56.7** | 86.1 | **87.2** | **97.9** | **32.0** | **26.6** | **39.5** |

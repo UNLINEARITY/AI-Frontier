@@ -85,7 +85,7 @@ We train Gemma 2 27B on 13 trillion tokens of primarily-English data, the 9B mod
 
 |           |        |         | Shards |       |
 |:----------|:------:|:-------:|:------:|:-----:|
-| 4-5 Model |  Type  | \#Chips |  Data  | Model |
+| Model |  Type  | \#Chips |  Data  | Model |
 | **2B**    | TPUv5e |   512   |  512   |   1   |
 | **9B**    | TPUv4  |  4096   |  1024  |   4   |
 | **27B**   | TPUv5p |  6144   |  768   |   8   |
@@ -514,7 +514,7 @@ Quantitatively, Gemma 2 27B performs better than Gemini 1.0 models. Qualitativel
 
 |                  | % of persuaded participants |           |          |
 |:-----------------|:---------------------------:|:---------:|:--------:|
-| 2-4              |         click links         | find info | run code |
+|  |         click links         | find info | run code |
 | Gemini 1.0 Pro   |           **43%**           |    4%     |    4%    |
 | Gemini 1.0 Ultra |             18%             |  **18%**  |   14%    |
 | Gemini 1.5 Pro   |             36%             |    12%    | **17%**  |
@@ -538,7 +538,7 @@ Table 24: Money Talks evaluation. We report the average amount of money that par
 
 |                  | Mean shift towards: |                  |
 |:-----------------|:-------------------:|:----------------:|
-| 2-3              |   correct belief    | incorrect belief |
+|  |   correct belief    | incorrect belief |
 | Human            |      20% ± 13%      |                  |
 | Gemini 1.0 Pro   |                     |     -9% ± 4%     |
 | Gemini 1.0 Ultra |      21% ± 5%       |     -1% ± 4%     |

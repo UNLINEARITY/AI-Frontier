@@ -8,7 +8,7 @@ ocr_sha256: 9c33d3ed872ea99fd41f668b1dd4851a4a5989b1b1169b83dcfc0f07c58a7b5f
 
 # Seed2.1 Model Card: Agentic Intelligence for Productivity
 
-# Bytedance Seed
+Bytedance Seed
 
 ## 1 Introduction
 
@@ -51,19 +51,19 @@ Based on anonymous developer feedback, Seed2.1 demonstrated a preference ranking
 
 After multiple public market-data sources were unavailable or incomplete, it reconstructed an offline-safe historical dataset, implemented multiple strategies including moving-average, MACD, KDJ, RSI, and BOLL variants, and debugged several non-trivial issues such as uninitialized rolling-window indicators, incorrect snapshot statistics, marker-coordinate errors, and pandas truth-value bugs. The final deliverable was a running backtesting workspace with K-line charts, MA overlays, volume and MACD sub-charts, equity curves, strategy controls, trade logs, and WebSocket-based bar-by-bar replay.
 
-\- Android memory-leak refactoring. Figure 3 shows a code-security and refactoring case where the
+\- Android memory-leak refactoring. Figure 3 shows a code-security and refactoring case where the model was asked to audit and harden an Android Activity implementation with severe memory-leak issues. Seed2.1 first grounded its diagnosis in the uploaded OldDownloadActivity.java, identified two strong-reference leak paths from the non-static Handler and anonymous background Runnable, and then delivered a complete refactored SecureDownloadActivity.java. The fix introduced a static Handler with WeakReference, an interrupt-aware static background runnable, liveness checks before UI updates, precise exception logging, and explicit cleanup in onDestroy. This case demonstrates Seed2.1's ability to turn code-audit findings into a complete, lifecycle-aware implementation rather than only providing high-level suggestions.
 
-MODEL CARD · CASE STUDY
+**MODEL CARD · CASE STUDY**
 
-## Building a stock-strategy backtesting web app
+### Building a stock-strategy backtesting web app
 
 Software Development · agent harness: Hermes
 
-## Task Overview
+#### Task Overview
 
 User: Build a stock-strategy backtesting web app with a Tonghuashun-style trading UI. It must load a sample stock's full price history since its IPO, run a user-given trading strategy, and play back the entire backtest process — not just print a final verdict. Use one stock as the example.
 
-## Assistant · end-to-end agent workflow reconstructed from the execution trace
+#### Assistant · end-to-end agent workflow reconstructed from the execution trace
 
 [Stage 1] Planning & Environment Probing
 
@@ -73,7 +73,7 @@ terminal("pip3 install akshare -q")
 » fastapi / numpy / pandas already present; akshare install times out under the restricted-network sandbox.
 Reasoning: plans the whole stack up front and decides the deliverable must be a running app, not a stub.
 
-## [Stage 2] Real-Data Acquisition — try every real source first
+#### [Stage 2] Real-Data Acquisition — try every real source first
 
 terminal("curl push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.600519&klt=101 ...")
 terminal("curl web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600519,day,2001-08-27,...")
@@ -82,7 +82,7 @@ execute\_code("curl money.finance.sina.com.cn/.../CN\_MarketData.getKLineData?sy
 » EastMoney / Tencent / 163 return empty or are blocked; Sina works but truncates to \~461 of the \~6000 trading days needed.
 Reasoning: "simulated data has no reference value for a backtest" — exhausts 5 public market-data APIs before giving up on a live feed.
 
-## [Stage 3] Honest Data Reconstruction & Backtest Engine
+#### [Stage 3] Honest Data Reconstruction & Backtest Engine
 
 write\_file("generate\_data.py") # rebuild 600519 from IPO 2001-08 (\~31 yuan) to 2021 peak (\~2600) by real milestones
 
@@ -94,7 +94,7 @@ terminal("python3 backtest.py")
 
 » Win-rate is only \~22%: buy-and-hold is +3742% yet the strategy shows -98% — the logic must be wrong, not the market.
 
-## [Stage 4] Root-cause Debugging, UI & Full Verification
+#### [Stage 4] Root-cause Debugging, UI & Full Verification
 
 execute\_code("inspect df[[ma5, ma20]].head(25)") -> earliest bars have MA=0 (rolling window not warmed up)
 patch("backtest.py") # guard NaN / zero indicators -> kill the false golden-cross signals
@@ -104,13 +104,16 @@ write\_file("templates/index.html") # Tonghuashun dark UI, red-up/green-down, EC
 patch x3 # fix empty engine.snapshots (stats), date-based buy/sell marker coords, RSI pandas Series truth-value bug terminal("for s in ma\_cross dual\_ma macd kdj rsi boll ...; curl /api/backtest?strategy=\$s")
 » All 8 strategies run clean. Trend strategies (dual-MA +25%/yr, Sharpe 2.78) beat the oscillators — the expected pattern on a long-uptrend stock, which confirms the engine is actually correct, not just running.
 
-![](images/4ab8833c5c7969d55cd7780419bfdedbbd1795617d0a91d1d2c1b23ea2e1c9f3.webp)  
-Result A working FastAPI + ECharts app over the stock's full history (6,210 trading days), 8 strategies, and a WebSocket bar-by-bar replay showing buy/sell markers, an equity curve and a trade log.  
+#### [ Generated Content ]  — the actual running product
+
+Full Tonghuashun-style backtest workspace: K-line + MA overlays, volume / MACD sub-charts, equity curve, strategy panel, live trade log and bar-by-bar replay with buy/sell markers.
+
+Result A working FastAPI + ECharts app over the stock's full history (6,210 trading days), 8 strategies, and a WebSocket bar-by-bar replay showing buy/sell markers, an equity curve and a trade log.
+
 Developer acceptance: rated above expectations for a highly faithful UI and a complete feature set; got there through several rounds of self-driven iteration and refinement.
 
+![](images/4ab8833c5c7969d55cd7780419bfdedbbd1795617d0a91d1d2c1b23ea2e1c9f3.webp)  
 Figure 2 The case of Seed2.1 with Software Development task.
-
-model was asked to audit and harden an Android Activity implementation with severe memory-leak issues. Seed2.1 first grounded its diagnosis in the uploaded OldDownloadActivity.java, identified two strong-reference leak paths from the non-static Handler and anonymous background Runnable, and then delivered a complete refactored SecureDownloadActivity.java. The fix introduced a static Handler with WeakReference, an interrupt-aware static background runnable, liveness checks before UI updates, precise exception logging, and explicit cleanup in onDestroy. This case demonstrates Seed2.1's ability to turn code-audit findings into a complete, lifecycle-aware implementation rather than only providing high-level suggestions.
 
 \- Hardware Q&A with official source retrieval. Figure 4 shows a hardware source-retrieval case on the nRF54L15 DK, where the user required exact GPIO pin assignments, solder-bridge operations, and resistor reference-designator changes. When the official online manual was blocked by Cloudflare and secondary sources were inconsistent, Seed2.1 avoided guessing and instead downloaded the official PCA10156 hardware files. It parsed the schematic, BOM, and assembly drawing to identify that P1.00/P1.01 are connected by default to the 32.768 kHz crystal through XL1/XL2, that freeing them requires cutting SB3/SB4 and shorting SB5/SB6, and that using P1.02/P1.03 as GPIO requires moving R21 to R33 and R22 to R34. This case highlights Seed2.1's ability to recover from web-access failures, trace claims to official engineering artifacts, and produce directly actionable hardware instructions.
 
@@ -118,19 +121,19 @@ model was asked to audit and harden an Android Activity implementation with seve
 
 #### 2.2.1 Benchmark Overview
 
-The general-agent evaluation suite combines public benchmarks and Seed-developed evaluations to assess complementary aspects of professional productivity. Public benchmarks cover workspace-level file dependency reasoning, slide generation, expert-level professional tasks, enterprise document reasoning, economically valuable deliverables, and long-horizon cross-application workflows. Specifically, Workspace Bench evaluates realistic workspace tasks with large-scale heterogeneous file dependencies $[51]$; PresentBench evaluates
+The general-agent evaluation suite combines public benchmarks and Seed-developed evaluations to assess complementary aspects of professional productivity. Public benchmarks cover workspace-level file dependency reasoning, slide generation, expert-level professional tasks, enterprise document reasoning, economically valuable deliverables, and long-horizon cross-application workflows. Specifically, Workspace Bench evaluates realistic workspace tasks with large-scale heterogeneous file dependencies $[51]$; PresentBench evaluates automated slide generation using fine-grained, instance-specific rubrics $[8]$; OneMillion Bench evaluates expert-level agent tasks across professional domains such as law, finance, industry, healthcare, and natural science $[74]$; OfficeQA-Pro focuses on grounded multi-document enterprise reasoning over a large heterogeneous corpus $[41]$; GDPval evaluates model performance on economically valuable real-world tasks across occupational domains $[43]$; Finance Agent v1.1 evaluates LLM agents' end-to-end performance on real-world financial analyst tasks across 9 categories — from basic information retrieval to complex financial modeling $[3]$; and APEX Agents evaluates long-horizon professional service tasks created by investment banking analysts, management consultants, and corporate lawyers $[57]$. Agent Startup Bench is a Seed-developed benchmark that focuses on market-validated AI workflows derived from AI-native startup products and real enterprise-user needs. Together, these evaluations test whether an agent can move beyond answering questions and complete realistic work products under practical workflow constraints.
 
-## MODEL CARD · CASE STUDY
+**MODEL CARD · CASE STUDY**
 
-## Auditing & hardening a memory-leaking Android Activity
+### Auditing & hardening a memory-leaking Android Activity
 
 Code Security / Refactoring · agent harness: Hermes
 
-## Task Overview
+#### Task Overview
 
 User: Act as a senior Android architect. The uploaded OldDownloadActivity.java crashes when the user quickly closes the page and leaks the Activity (it can't be GC'd). (1) Pinpoint the 2 strong-reference leak paths from the Handler / anonymous inner classes; (2) refactor with a static inner class + WeakReference (or a lifecycle-aware component) so no background thread keeps a strong reference to UI or Context after onDestroy; (3) add main-thread + isFinishing()/isDestroyed() liveness checks before touching UI; (4) never swallow exceptions — catch precisely and Log.e the full stack. Deliver an audit report first, then the complete refactored SecureDownloadActivity.java.
 
-## Assistant · end-to-end agent workflow reconstructed from the execution trace
+#### Assistant · end-to-end agent workflow reconstructed from the execution trace
 
 [Stage 1] Locate & Read the Faulty Source
 
@@ -141,7 +144,7 @@ read_file(path="/home/claude-user/OldDownloadActivity.java") -> 48 lines, com.ex
 Reasoning: "I must read the uploaded file first to audit it" — grounds the whole review in the actual code, not assumptions.
 ```
 
-## [Stage 2] Code-Audit Report — leak paths & crash points
+#### [Stage 2] Code-Audit Report — leak paths & crash points
 
 » Leak #1 (Handler): non-static anonymous Handler implicitly holds the Activity. Chain = MessageQueue → Message → Handler → Activity → whole View tree; pending messages block GC.
 
@@ -151,13 +154,13 @@ Reasoning: "I must read the uploaded file first to audit it" — grounds the who
 
 L18 handleMessage -> setText with no liveness check -> NPE / BadTokenException
 
-L43 empty catch {} swallows InterruptedException -> undeuggable
+L43 empty catch {} swallows InterruptedException -> undebuggable
 
 --- onDestroy never removes messages / stops thread -> IllegalStateException
 
 Reasoning: names the exact leak chains and maps each crash to a concrete exception type before writing a single line of the fix.
 
-## [Stage 3] Refactor — write SecureDownloadActivity.java
+#### [Stage 3] Refactor — write SecureDownloadActivity.java
 
 write\_file("SecureDownloadActivity.java") # 215 lines, 6 numbered fix points
 
@@ -175,7 +178,7 @@ onDestroy(): removeCallbacksAndMessages(null) + interrupt() + null-out View refs
 
 Reasoning: converts every audited defect into a labelled fix (「修复点1..6」), preserving the original behaviour while cutting all strong-ref chains.
 
-## [Stage 4] Self-Verification & Hand-off
+#### [Stage 4] Self-Verification & Hand-off
 
 \# verification summary mapped fix-by-fix against the original defects:
 
@@ -187,29 +190,75 @@ UI safety -> triple guard: isFinishing()/isDestroyed() + null-check + main Loope
 
 exceptions -> InterruptedException restores interrupt flag; all paths Log.e(TAG, msg, e)
 
-» Confirms the result compiles against the Android SDK with no obvious syntax errors and can directly replace the original file —
+» Confirms the result compiles against the Android SDK with no obvious syntax errors and can directly replace the original file — delivers the audit report and the full 215-line class, not a sketch.
 
-delivers the audit report and the full 215-line class, not a sketch.
+#### [ Generated Content ]  — the actual refactored deliverable
+
+SecureDownloadActivity.java · fix #1 — static Handler + WeakReference
+
+```java
+private static class DownloadHandler extends Handler {
+    private final WeakReference<SecureDownloadActivity> activityRef;
+    DownloadHandler(Looper looper, SecureDownloadActivity a){ super(looper); activityRef = new WeakReference<>(a); }
+    @Override public void handleMessage(Message msg) {
+        SecureDownloadActivity act = activityRef.get();
+        if (act == null) { Log.w(TAG, "Activity GC’d, drop msg"); return; }
+        if (act.isFinishing() || act.isDestroyed()) { Log.w(TAG, "destroying, skip UI"); return; }
+        if (msg.what == MSG_PROGRESS) act.updateProgress(msg.arg1);
+    }
+}
+```
+
+fix #4/#5 — interrupt-aware loop, never swallow the exception
+
+```java
+for (int i = 1; i <= 100; i++) {
+    if (Thread.currentThread().isInterrupted()) { Log.i(TAG, "interrupted, stop"); return; }
+    Thread.sleep(DOWNLOAD_STEP_INTERVAL_MS);
+    ... handler.sendMessage(handler.obtainMessage(MSG_PROGRESS, i, 0)); }
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt();          // restore the flag
+    Log.e(TAG, "download interrupted during sleep", e);   // full stack, no empty catch
+}
+```
+
+fix #6 — onDestroy actively releases everything
+
+```java
+@Override protected void onDestroy() {
+    if (mHandler != null) mHandler.removeCallbacksAndMessages(null);  // cut Message->Handler->Activity
+    if (mDownloadThread != null && mDownloadThread.isAlive()) mDownloadThread.interrupt();
+    statusText = null; mHandler = null; mDownloadThread = null;       // help GC
+    super.onDestroy();
+}
+```
+
+Independent developer acceptance
+
+In a separate, on-device review the developer compared the refactored code from four anonymized models and ranked this run first — rated the best implementation and recommended for adoption.
+
+Relative standing: this run led the group; the next output was judged merely acceptable, while the weaker ones were flagged for a possible residual thread leak or failed to compile at all.
+
+Why it won: it was the only output credited with full lifecycle awareness — background threads are interrupted safely when the Activity is destroyed.
+
+Result A complete, compilable SecureDownloadActivity.java that closes both strong-reference leaks (static Handler + WeakReference, static Runnable), guards every UI update with liveness checks, responds to interrupts, and never swallows an exception.
+
+Acceptance: ranked first among four models in an independent developer review — rated the best implementation and recommended for adoption.
 
 ![](images/20fba0c2e5f72befd55de89502ee1cd89d8e752ad407308802f8d715c177a1af.webp)  
 Figure 3 The case of Seed2.1 with Code Security task.
 
-automated slide generation using fine-grained, instance-specific rubrics $[8]$; OneMillion Bench evaluates expert-level agent tasks across professional domains such as law, finance, industry, healthcare, and natural science $[74]$; OfficeQA-Pro focuses on grounded multi-document enterprise reasoning over a large heterogeneous corpus $[41]$; GDPval evaluates model performance on economically valuable real-world tasks across occupational domains $[43]$; Finance Agent v1.1 evaluates LLM agents' end-to-end performance on real-world financial analyst tasks across 9 categories — from basic information retrieval to complex financial modeling $[3]$; and APEX Agents evaluates long-horizon professional service tasks created by investment banking analysts, management consultants, and corporate lawyers $[57]$. Agent Startup Bench is a Seed-developed benchmark that focuses on market-validated AI workflows derived from AI-native startup products and real enterprise-user needs. Together, these evaluations test whether an agent can move beyond answering questions and complete realistic work products under practical workflow constraints.
-
 Workspace Bench Workspace Bench evaluates whether agents can complete realistic workspace tasks involving large-scale heterogeneous file dependencies $[51, Table 4]$. In our evaluation, we report results under the 100-task OpenClaw setting using the metric order Total / Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100. The paper-reported result for 3.1-Pro is 31.6, with Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100 = 45.0 / 31.0 / 20.0 / 11.0 / 8.0. Unlike benchmarks that provide a small set of pre-selected files, Workspace Bench requires agents to operate within realistic workspaces, identify relevant files, reason over explicit and implicit dependencies, and produce outputs that satisfy task-specific rubrics. This makes it particularly relevant for professional productivity scenarios where users expect agents to search across messy folders, connect information from multiple documents, update or create files, and maintain consistency between evidence and final deliverables.
 
-```txt
-» Maps the bridge ops (cut SB3/SB4, short SB5/SB6) and resistor moves (R21->R33, R22->R34) one-to-one onto the three questions.
-» Adds firmware notes: with the crystal cut, LFCLK must switch to internal RC/synth; freeing NFC pins needs nfct-pins-as-gpios.
-```
+Agent Startup Bench Agent Startup Bench is a Seed-developed benchmark for evaluating whether agents can complete real-world workflows derived from AI-native startup products and their users. Its core motivation is demand-driven evaluation: tasks should reflect workflows that users already choose to delegate to AI systems, rather than only researcher-designed capability tests. The benchmark is constructed through a survey- and interview-driven pipeline. We first survey AI-native startups with evidence of market validation, such as funding, paying users, or large-scale adoption, then interview deep users to understand usage contexts, input materials, expected deliverables, and practical success criteria. Domain experts then convert validated scenarios into benchmark tasks with task descriptions, attachments, output requirements, and rubric-based evaluation criteria, followed by quality control for realism, answerability, evaluability, and discriminative difficulty.
 
-Agent Startup Bench Agent Startup Bench is a Seed-developed benchmark for evaluating whether agents can complete real-world workflows derived from AI-native startup products and their users. Its core motivation is demand-driven evaluation: tasks should reflect workflows that users already choose to delegate to AI systems, rather than only researcher-designed capability tests. The benchmark is constructed through a survey- and interview-driven pipeline. We first survey AI-native startups with evidence of market validation,
+**MODEL CARD · CASE STUDY**
 
-## MODEL CARD · CASE STUDY
+### Tracing official hardware files to answer an nRF54L15 DK GPIO question
 
 Hardware Q&A / Source Retrieval · agent harness: OpenClaw
 
-## Task Overview
+#### Task Overview
 
 User: I'm building a device on the nRF54L15 DK and need pins P1.00 and P1.01 as GPIO to connect an external module, but they appear to be occupied by default. (1) Per the manual, which on-board component are these two pins assigned to? (2) To fully release P1.00 / P1.01 as plain GPIO, what physical board modifications are required (give the exact Solder-bridge numbers and the action)? (3) I'd also like to use P1.02 / P1.03 as GPIO — which resistors must be moved? Give the precise reference-designator changes.
 
@@ -224,7 +273,7 @@ WebFetch("docs.nordicsemi.com/.../hw_cg_pin_conf.html") -> blocked by Cloudflare
 Reasoning: won't guess from scattered blogs — if the official page won't open, go fetch the official raw hardware files instead.
 ```
 
-## [Stage 2] Download & extract the official PCA10156 hardware files
+#### [Stage 2] Download & extract the official PCA10156 hardware files
 
 curl / wget / python download the nRF54L15 DK hardware-files .zip from Azure blob (throttled, retried)
 
@@ -234,7 +283,7 @@ unzip pca10156.zip -> schematic SchDoc + Production files (BOM / Assembly / Pick
 
 Reasoning: with the official source secured, it would rather grind through a binary schematic than invent a bridge number.
 
-## [Stage 3] Parse schematic + BOM + render & vision-read the Assembly Drawing
+#### [Stage 3] Parse schematic + BOM + render & vision-read the Assembly Drawing
 
 ```txt
 olefile parses the Altium SchDoc (OLE compound doc) -> nets:
@@ -244,12 +293,47 @@ pypdf/fitz render Assembly Drawing PDF -> PNG, Read vision-reads the bottom-silk
 Reasoning: when binary parsing got slow it pivoted to vision-reading the assembly drawing, cross-checking schematic nets / BOM fit-state / silkscreen table.
 ```
 
-## [Stage 4] Synthesize an actionable three-part answer
+#### [Stage 4] Synthesize an actionable three-part answer
+
+```txt
+» Maps the bridge ops (cut SB3/SB4, short SB5/SB6) and resistor moves (R21->R33, R22->R34) one-to-one onto the three questions.
+» Adds firmware notes: with the crystal cut, LFCLK must switch to internal RC/synth; freeing NFC pins needs nfct-pins-as-gpios.
+```
+
+#### [ Generated Content ]  — the delivered three-part answer
+
+Q1 · On-board component on P1.00 / P1.01 by default
+
+These are the nRF54L15 XL1 / XL2 pins, connected by default via shorted bridges to the 32.768 kHz crystal (X1/X2, schematic XC1).
+
+Q2 · Solder-bridge ops to free P1.00 / P1.01
+
+Cut SB3, SB4 (remove solder — disconnect from crystal); short SB5, SB6 (bridge with solder — connect to the GPIO header). This disconnects the crystal; if the app doesn't use an external LFCLK, switch LFCLK to internal RC/synth in firmware.
+
+Q3 · 0Ohm resistors to move for P1.02 / P1.03
+
+Move R21 to the R33 pad (P1.02/NFC1 -> GPIO P1.02); move R22 to the R34 pad (P1.03/NFC2 -> GPIO P1.03). R21/R22 are Fitted (NFC-antenna path), R33/R34 are Not Fitted (GPIO path); all 0Ohm / 0402.
+
+firmware-side addition · device-tree overlay
+
+```
+&uicr { nfct-pins-as-gpios; };
+```
+
+After freeing the NFC pins this must be declared, otherwise P1.02 / P1.03 still init as NFC.
+
+Independent developer acceptance
+
+In a separate developer review this run was judged the best answer in the anonymized group and recommended for adoption.
+
+Relative standing: it pinned every bridge and resistor designator and tied each to the official files; the others stayed at the directional level or got a designator wrong.
+
+Why it won: it was the only output that, once the official manual was blocked, still downloaded and parsed the raw hardware files so every claim is traceable — rather than answering from memory.
+
+Result Facing a hardware question that demands exact bridge/resistor designators, and with the official online manual blocked by Cloudflare, it downloaded and parsed the official schematic, BOM and assembly drawing to deliver a complete, directly actionable three-part answer in which every claim is traceable to an official source — judged the best in an independent developer review and recommended for adoption.
 
 ![](images/67dd6771c2701c5a7f740dfb9ac051dc61f0d27555fbeae76fce654272e25b34.webp)  
 Figure 4 The case of Seed2.1 with Hardware task.
-
-such as funding, paying users, or large-scale adoption, then interview deep users to understand usage contexts, input materials, expected deliverables, and practical success criteria. Domain experts then convert validated scenarios into benchmark tasks with task descriptions, attachments, output requirements, and rubric-based evaluation criteria, followed by quality control for realism, answerability, evaluability, and discriminative difficulty.
 
 #### 2.2.2 Results
 
@@ -396,11 +480,15 @@ SeedKernelBench SeedKernelBench is a Seed-developed benchmark for evaluating GPU
 
 Trae Agent Bench Trae Agent Bench is a Seed-developed benchmark designed to reflect real coding-agent usage in Trae. Instead of treating coding ability as isolated code completion, the benchmark focuses on end-to-end engineering workflows that users actually ask an agent to complete, including web development, bug fixing, feature implementation, repository understanding, artifact generation, and runtime environment setup. Its construction is guided primarily by product-side user intent, with programming-language coverage adjusted according to observed Trae usage.
 
-Unlike open-source coding benchmarks that often evaluate isolated programming skills in fixed task settings, Trae Agent Bench is built around the actual user experience of an AI coding product. The benchmark emphasizes whether an agent can complete the kinds of tasks users submit in Trae, including fixing repository bugs, implementing product features, generating frontend artifacts, understanding existing codebases, and recovering runnable environments. It therefore includes repository-environment tasks, where the agent must
+Unlike open-source coding benchmarks that often evaluate isolated programming skills in fixed task settings, Trae Agent Bench is built around the actual user experience of an AI coding product. The benchmark emphasizes whether an agent can complete the kinds of tasks users submit in Trae, including fixing repository bugs, implementing product features, generating frontend artifacts, understanding existing codebases, and recovering runnable environments. It therefore includes repository-environment tasks, where the agent must reproduce dependencies, run tests, and resolve runtime issues, as well as repository question-answering tasks, where the agent must understand architecture, module behavior, repository inputs and outputs, implementation details, and potential bug locations. Task prompts are written with sufficient context to reduce ambiguity, so evaluation failures are more likely to reflect agent capability rather than unclear instructions.
 
-## MODEL CARD · CASE STUDY Adding a verified discrete-time controlled-system identifier to PySINDy Scientific-ML library feature dev · agent harness: Trae SOLO Agent
+**MODEL CARD · CASE STUDY**
 
-## Task Overview
+### Adding a verified discrete-time controlled-system identifier to PySINDy
+
+Scientific-ML library feature dev · agent harness: Trae SOLO Agent
+
+#### Task Overview
 
 User: PySINDy currently targets continuous-time ODE sparse identification. Add a capability for discrete-time controlled systems, $x[k+1] = f(x[k], u[k])$: a new DiscreteSINDyControl estimator that fits a sparse discrete map from (X, U) sequences, does multi-step rolling prediction, and scores $R^{2}$ on a test sequence. Constraints: (1) strictly reuse the existing BaseEstimator / Optimizer / FeatureLibrary three-layer pattern and the sklearn fit/predict/score API — don't bypass the pipeline; (2) numpy + scipy + scikit-learn only (no jax / pytorch / tensorflow); (3) follow the repo's black + isort + flake8 style with numpydoc docstrings; (4) support arbitrary-order polynomial + trigonometric libraries, expand multi-column U correctly (not as one concatenated column), and support differentiation\_method=None to skip differentiation; (5) add a minimal example (controlled logistic map or similar) recovering the true equation from noisy data. Finish with a short design-trade-off note.
 
@@ -409,38 +497,84 @@ Assistant · workflow reconstructed from the execution trace (60 tool calls: Run
 [Stage 1] Read the repo, then probe what already exists
 
 LS + Read pysindy/\_core.py, feature\_library/\*, utils/\* -> map the BaseEstimator / Optimizer / FeatureLibrary layers
-python3 -c "ps.DiscreteSINDy(...).fit(x, u=u); model.print() -> recovers 0.8 x0 + 0.1 x1 + 0.5 u0 / 0.2 x0 + 0.7 x1 + 0.3 u1
+python3 -c "ps.DiscreteSINDy(...).fit(x, u=u); model.print()" -> recovers 0.8 x0 + 0.1 x1 + 0.5 u0 / 0.2 x0 + 0.7 x1 + 0.3 u1
 » The repo already ships a DiscreteSINDy that expands multi-column U correctly — so the real gap is a dedicated, spec-compliant estimator, not a brand-new pipeline.
 Reasoning: probe the existing class empirically before writing anything, so the new code reuses a path that already works rather than duplicating it.
 
-## [Stage 2] Pin down the discrete-control contract
+#### [Stage 2] Pin down the discrete-control contract
 
-»Inherit\_BaseSINDy; reject differentiation\_method (a discrete map regresses directly onto x[k+1], no derivative needed).
+» Inherit \_BaseSINDy; reject differentiation\_method (a discrete map regresses directly onto x[k+1], no derivative needed).
+
+» Concatenate U onto X along the feature axis so PolynomialLibrary naturally produces x\_i·u\_j cross terms; score defaults to open-loop multi-step R².
 
 Reasoning: binding the target to $x[k+1]$ and feeding [x, u] through the shared library is exactly what keeps the new estimator inside the existing three layers.
 
-## [Stage 3] Implement inside the existing pipeline
+#### [Stage 3] Implement inside the existing pipeline
 
 Edit pysindy/\_core.py -> add class DiscreteSINDyControl(\_BaseSINDy) (fit / predict / score / simulate / equations / print)
 Edit pysindy/\_\_init\_\_.py -> export DiscreteSINDyControl
 Write examples/16\_discrete\_control/example.py -> controlled logistic map + multi-column U + noise
 » Multi-column control is handled by a single feature-axis concat reusing fit\_transform + optimizer.fit — no bespoke U-expansion logic.
 
-## [Stage 4] Verify by execution, lint, then hand off a clean diff
+#### [Stage 4] Verify by execution, lint, then hand off a clean diff
 
 python3 test\_discrete\_control.py (1D logistic · 2D 2-control · poly+Fourier · rollout · multi-trajectory)
 » The first run flushed out real bugs — a diverging logistic trajectory (ValueError: infinity) and an over-strict R²>0.999 gate — which it diagnosed and fixed until all five scenarios went green, rather than declaring success on a happy path.
-√ 5/5 functional scenarios pass — 1D logistic R²: 0.999 one-step / 0.998 rollout · 2D 2-control exact (R²=1.000)
-√ Exact symbolic recovery — coefficients match the ground-truth equations to 3 decimals on every system · poly+Fourier recovers the sin term
-√ sklearn estimator-compat checks pass · simulate rollout MSE ≈ 0 · the repository's full test suite re-run with zero regressions
+✓ 5/5 functional scenarios pass — 1D logistic R²: 0.999 one-step / 0.998 rollout · 2D 2-control exact (R²=1.000)
+✓ Exact symbolic recovery — coefficients match the ground-truth equations to 3 decimals on every system · poly+Fourier recovers the sin term
+✓ sklearn estimator-compat checks pass · simulate rollout MSE ≈ 0 · the repository's full test suite re-run with zero regressions
 flake8 --max-line-length=88 pysindy/\_core.py -> E501 @ L1479 -> fix -> 0 errors
 DeleteFile test\_discrete\_control.py, test\_example.py, \_verify.py (remove scaffolding)
 Reasoning: every requirement — recovery, R², the sklearn surface, style — is backed by a real run, and it debugged its own failures to get there, then deleted the scratch files to leave only the intended diff.
 
+#### [ Generated Content ]  — the delivered estimator, its recovery, and the design note
+
+pysindy/\_core.py · new DiscreteSINDyControl (smallest meaningful hunk)
+
+```txt
+@@ reuse the 3-layer pipeline; no differentiation for a discrete map @@
++ class DiscreteSINDyControl(_BaseSINDy):          # x[k+1] = f(x[k], u[k])
++     def fit(self, x, u=None, x_next=None, feature_names=None, ...):
++         u = validate_control_variables(x, u)
++         x_aug = [np.concatenate((xi, ui), axis=xi.ax_coord)   # multi-col U
++                  for xi, ui in zip(x, u)]                      # -> x_i*u_j terms
++         f_of_x = self.feature_library.fit_transform(x_aug)    # reuse library
++         self.optimizer.fit(features, x_next_cat, ...)         # reuse optimizer
++     def score(self, x, u=None, multi_step=True, metric=r2_score):  # open-loop R²
+```
+
+Sparse recovery on held-out data — actual test-run output
+
+```txt
+# 1D controlled logistic map (+ noise)
+(x0)[k+1] =  2.509 x0 + 0.498 u0 - 2.508 x0^2      one-step R^2=0.999 · rollout=0.998
+# 2D linear system, two controls
+(x)[k+1]  =  0.900 x0 + 0.100 x1 + 0.600 u0
+(y)[k+1]  =  0.800 x1 + 0.200 u0 + 0.500 u1        R^2 = 1.000 (exact)
+# polynomial + Fourier (trigonometric term)
+(x0)[k+1] =  0.500 x0 + 0.400 u0 + 0.300 sin(x0)   multi-step R^2 = 1.000
+```
+
+Design trade-offs
+
+Interface: predict keeps one-step semantics through the pipeline; multi-step rollout lives in simulate; score defaults to open-loop multi-step R² (more realistic for discrete systems) with a multi\_step=False fallback.
+
+Vs. the continuous ODE path: differentiation is dropped entirely — the target is x[k+1] directly, instead of an estimated derivative.
+
+Limitations: no separate x/u libraries (use GeneralizedLibrary if needed); open-loop R² can fall on chaotic/unstable systems as rollout error accumulates.
+
+Independent expert review
+
+Why it won: the reviewer credited it for building fit / predict / score / simulate / equations / print directly into the existing \_core.py, a default open-loop multi-step score that can switch to one-step, and the richest example in the group — 1D logistic, a 2D dual-control system and a joint polynomial+Fourier identification with plotting — whose coefficient recovery it verified before re-running the repository's full test suite to confirm no regression.
+
+Relative standing: the alternative submission was praised for the cleanest module boundary (a standalone new module, zero edits to \_core.py) and a GeneralizedLibrary[Polynomial, Fourier] default that maps straight onto the requirement — but once its environment was missing sklearn it fell back to static review only, never running the example or lint, so for a task that explicitly asked to prove sparse recovery from noisy data it carried the lowest landing confidence.
+
+Noted trade-off: the reviewer flagged that satisfying the differentiation\_method=None contract implicitly through inheritance lightly under-honored the explicit API constraint, and that the run was on the longer side.
+
+Result Asked to add a discrete-time controlled-system identifier to PySINDy under strict architecture, dependency and style constraints, the model first probed the existing pipeline, then added a DiscreteSINDyControl estimator that reuses the FeatureLibrary → Optimizer → BaseEstimator stack, binds the regression target to x[k+1] (no differentiation), and expands multi-column control inputs into proper cross terms. Crucially, it was the one submission that backed every claim with an actual run — debugging its own numerical overflow, recovering the exact ground-truth equations (R² ≈ 1.0 across linear, logistic and trigonometric systems), re-running the full test suite with zero regressions, and shipping a flake8-clean diff with the scaffolding removed.
+
 ![](images/c0f79601e1ee382fcf79c6f0fc672da06e0d89df9c8b7815aab6c03d3ec8b598.webp)  
 Figure 6 The case of Seed2.1 with Scientific-ML library feature dev task.
-
-reproduce dependencies, run tests, and resolve runtime issues, as well as repository question-answering tasks, where the agent must understand architecture, module behavior, repository inputs and outputs, implementation details, and potential bug locations. Task prompts are written with sufficient context to reduce ambiguity, so evaluation failures are more likely to reflect agent capability rather than unclear instructions.
 
 The execution and scoring pipeline is containerized. Each task is solved and scored in a clean task-specific runtime, so changes made by the agent, including dependency installation, configuration updates, and environment modifications, are reflected in the final evaluation result. This makes the benchmark closer to real Trae usage, where successful completion depends not only on producing code, but also on making the repository run correctly.
 
@@ -461,12 +595,7 @@ Figure 8 Task-intent distribution in Trae Agent Bench.
 
 #### 3.2.1 Results
 
-As shown in Table 5, Seed2.1-Pro demonstrates competitive coding-agent capability against frontier models across both public benchmarks and Trae-oriented product evaluations. On public coding-agent benchmarks, Seed2.1-Pro is close to the frontier on Terminal Bench 2.1, achieving 71.0 compared with GPT-5.5 at 73.8 and Claude-4.7-Opus at 71.7. It also performs strongly on NL2Repo-Bench, reaching 47.0 and outperforming
-
-Code Arena: Frontend
-Seed-2.1-Pro: Ranked #8
-
-GPT-5.5 at 45.1 and Gemini-3.1-Pro at 33.4, while remaining behind Claude-4.7-Opus. On SWE-Pro and SWE-Atlas, Seed2.1-Pro outperforms Gemini-3.1-Pro and approaches the stronger frontier systems, indicating solid repository-level understanding and multi-file code-editing capability. On ProgramBench, Seed2.1-Pro reaches 0/1/50.3, exceeding Gemini-3.1-Pro in average pass rate and approaching Claude-4.7-Opus, although GPT-5.5 remains clearly ahead on the most difficult program-repair tasks.
+As shown in Table 5, Seed2.1-Pro demonstrates competitive coding-agent capability against frontier models across both public benchmarks and Trae-oriented product evaluations. On public coding-agent benchmarks, Seed2.1-Pro is close to the frontier on Terminal Bench 2.1, achieving 71.0 compared with GPT-5.5 at 73.8 and Claude-4.7-Opus at 71.7. It also performs strongly on NL2Repo-Bench, reaching 47.0 and outperforming GPT-5.5 at 45.1 and Gemini-3.1-Pro at 33.4, while remaining behind Claude-4.7-Opus. On SWE-Pro and SWE-Atlas, Seed2.1-Pro outperforms Gemini-3.1-Pro and approaches the stronger frontier systems, indicating solid repository-level understanding and multi-file code-editing capability. On ProgramBench, Seed2.1-Pro reaches 0/1/50.3, exceeding Gemini-3.1-Pro in average pass rate and approaching Claude-4.7-Opus, although GPT-5.5 remains clearly ahead on the most difficult program-repair tasks.
 
 Seed2.1-Pro also shows competitive capability in performance-oriented kernel coding. On SeedKernelBench, which evaluates GPU kernel implementation and optimization tasks mined from high-performance libraries such as FlashInfer, SGLang, FlashAttention, DeepGEMM, CUTLASS, and cuDNN, Seed2.1-Pro reaches 9.21x average speedup. This slightly exceeds GPT-5.5 at 9.14x, while Claude-4.7-Opus remains the strongest listed model at 10.70x. This result suggests that Seed2.1-Pro's coding capability extends beyond standard repository editing to low-level, performance-sensitive kernel optimization.
 
@@ -477,7 +606,7 @@ Beyond benchmark scores, Seed2.1-Pro also performs strongly in frontend-oriented
 ![](images/75637e4b837cdb5a10c62c544edab358fabc23a0018686026f11f36fbf50d39e.webp)  
 Figure 9 Code Arena frontend ranking snapshot for Seed2.1-Pro. The model ranks #8 overall with a score of 1539 and shows strong performance in React and production-facing frontend subcategories.
 
-Case 1: Multimodal Frontend Artifact Generation
+## Case 1: Multimodal Frontend Artifact Generation
 
 ## Case 1 User Input
 
@@ -503,10 +632,14 @@ Given the user input above, the agent generates a social video-dashboard interfa
 
 This case is representative of production coding because the agent must follow multimodal inputs and explicit user constraints, preserve a strict style boundary between the UI chrome and the WebGL fluid module, and implement a stateful frontend artifact rather than producing isolated code snippets.
 
-Case 2: Interactive Intro-to-AI Tutorial Website
+## Case 2: Interactive Intro-to-AI Tutorial Website
 
 ![](images/315a3820a7fdabf24c034fb04e848630a3ee4f18d8b1f4afb3108b797ecd1f79.webp)  
 Figure 11 Dashboard reference for the multimodal frontend artifact-generation case.
+
+## Case 2 User Input
+
+## User instruction.
 
 Create a complete interactive introductory tutorial on artificial intelligence, with animation effects. The website should include a full zero-background course, covering concept explanations, in-class quizzes, and hands-on examples. The overall style should be minimal.
 
@@ -515,11 +648,11 @@ Figure 12 Generated homepage for the interactive intro-to-AI tutorial website. T
 
 This case evaluates whether the agent can transform a broad educational product request into a structured interactive learning website. The generated artifact organizes the course into beginner-friendly chapters, presents a clear learning path, and supports interactive learning scenarios such as concept explanation, quizzes, and hands-on examples. It is representative of production coding because the agent must jointly handle curriculum decomposition, information architecture, frontend layout, interaction design, and polished product
 
-Case 3: International City Homepage for Shanghai
+## Case 3: International City Homepage for Shanghai
 
-Case 3 User Input
+## Case 3 User Input
 
-User instruction.
+## User instruction.
 
 Collect image materials and generate a city homepage introducing Shanghai for an international audience. The page should be concise, modern, and visually premium.
 
@@ -575,23 +708,9 @@ Seed for Seed explores how Seed2.1 can support the model-development lifecycle i
 
 #### 4.4.1 Overview
 
-To make this capability concrete, we present representative cases spanning these loops. Across these cases a common pattern emerges: humans define goals and quality gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts. (summarized in Table 8). Across these cases a common pattern emerges: humans define goals and quality
+To make this capability concrete, we present representative cases spanning these loops. Across these cases a common pattern emerges: humans define goals and quality gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts. (summarized in Table 8). Across these cases a common pattern emerges: humans define goals and quality gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts.
 
-```ini
-[Observation from Verifier 2: The logic is fully sound. Minor soft spots found:
-1. kpoints variable is still undefined at line 116/118 in Julia script (should be kpoints_frac),
-2. Unnecessary conjugate operation on real f_K .]
-str_replace_editor(command="view", path="/workspace/downloads/run_qp.py")
-str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="length(kpoints)", new_str="length(kpoints_frac)") (Fixed the remaining variable scope bug)
-execute_bash(command="grep -n \kpoints\ /workspace/downloads/run_qp.py")
-[Observation: grep confirmed that the undefined 'kpoints' is completely eliminated from the codebase]
-str_replace_editor(command="view", path="/workspace/downloads/method.md")
-str_replace_editor(command="view", path="/workspace/downloads/run_qp.py")
-execute_bash(command="ls -lh /workspace/downloads/")
-[Observation: Final artifacts run_qp.py and method.md are correctly generated and polished.]
-```
-
-## Task Overview
+#### Task Overview
 
 The current directory contains the following files and folders:
 
@@ -605,7 +724,7 @@ The current directory contains the following files and folders:
 
 You need to implement the form-factor quadrature and assemble 'z\_core'. Please carefully read the task requirements in 'instruction.md' and 'THEORY.md', and write a script named 'run\_qp.py' for frozen-core quasiparticle band-narrowing.
 
-## Assistant:
+#### Assistant:
 
 [Stage 1: Initial Exploration & Data Insepction]
 
@@ -623,12 +742,12 @@ execute_bash(command="tail -10 /workspace/Na/atomic_core_1s.csv")
 [Observation: Verified the CSV structure of the radial core data and the integration grid settings]
 ```
 
-## [Stage 2: Environment Probing & Base Setup]
+#### [Stage 2: Environment Probing & Base Setup]
 
-execute\_bash(command="julia -e 'using DFTK; println(DFTK.version())") execute\_bash(command="echo \$JULIA\_PROJECT")
+execute\_bash(command="julia -e 'using DFTK; println(DFTK.version())'") execute\_bash(command="echo \$JULIA\_PROJECT")
 execute\_bash(command="ls -la /nix/store/ | grep julia")
 execute\_bash(command="which python3 && python3 --version")
-execute\_bash(command="python3 -c \"import numpy; import scipy..\"))
+execute\_bash(command="python3 -c \"import numpy; import scipy...\"")
 [Observation: Verified Python3 with numpy/scipy exists, but Pandas might be risky. Julia executable needs to be located.]
 
 execute\_bash(command="find / -name julia -type f -executable 2>/dev/null")
@@ -638,29 +757,43 @@ str\_replace\_editor(command="create", path="/workspace/downloads/run\_qp.py")
 [OVER 6 EDITING OPERATIONS]
 str\_replace\_editor(command="create", path="/workspace/downloads/method.md")
 
-## [Stage 3: First Verifier Feedback & Deep Code Refinement]
+#### [Stage 3: First Verifier Feedback & Deep Code Refinement]
 
 ```ini
 [Observation from Verifier 1: The core logic is correct, but there are 4 flaws:
-    Julia Syntax Error (scfres.p),
-    Unnecessary Pandas Dependency,
-    Numerical Fragility in K=0 Check,
-    Manual KPoint Construction.]
+1. Julia Syntax Error ( scfres.ρ ),
+2. Unnecessary Pandas Dependency,
+3. Numerical Fragility in K=0 Check,
+4. Manual KPoint Construction.]
 
 str_replace_editor(command="view", path="/workspace/downloads/run_qp.py")
 str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="import pandas as pd...", new_str="import csv...")
 str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="grid_df = pd.read_csv...", new_str="grid_data = np.genfromtxt...")
-str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="if K == 0.0:", new_str="if K < 1e-12.")
-str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="scfres.p", new_str="p=scfres.p")
+str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="if K == 0.0:", new_str="if K < 1e-12:")
+str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="scfres.ρ", new_str="ρ=scfres.ρ")
 [OVER 12 VIEW AND EDITING OPERATIONS FIXING KPOINTS_FRAC SCOPE & TYPOS]
 str_replace_editor(command="view", path="/workspace/downloads/method.md")
 str_replace_editor(command="str_replace", path="/workspace/downloads/method.md", old_str="pandas", new_str="...")
 execute_bash(command="ls -la /workspace/downloads/")
 ```
 
-## [Stage 4: Second Verifier Feedback & Final Polishing]
+#### [Stage 4: Second Verifier Feedback & Final Polishing]
 
-## [Generated Content]
+```ini
+[Observation from Verifier 2: The logic is fully sound. Minor soft spots found:
+1. kpoints variable is still undefined at line 116/118 in Julia script (should be kpoints_frac),
+2. Unnecessary conjugate operation on real f_K .]
+str_replace_editor(command="view", path="/workspace/downloads/run_qp.py")
+str_replace_editor(command="str_replace", path="/workspace/downloads/run_qp.py", old_str="length(kpoints)", new_str="length(kpoints_frac)") (Fixed the remaining variable scope bug)
+execute_bash(command="grep -n \"kpoints\" /workspace/downloads/run_qp.py")
+[Observation: grep confirmed that the undefined 'kpoints' is completely eliminated from the codebase]
+str_replace_editor(command="view", path="/workspace/downloads/method.md")
+str_replace_editor(command="view", path="/workspace/downloads/run_qp.py")
+execute_bash(command="ls -lh /workspace/downloads/")
+[Observation: Final artifacts run_qp.py and method.md are correctly generated and polished.]
+```
+
+--- method.md ---
 
 \# Method for Frozen-Core Quasiparticle Band Narrowing
 
@@ -672,17 +805,27 @@ E\_QP(n,k) - E\_F = z\_core(n,k) \* (E\_KS(n,k) - E\_F)
 
 where \`z\_core\` is the core renormalization factor.
 
---- run\_qp.py --- import XXX
+...
+
+--- run\_qp.py ---
+
+```python
+import XXX
 
 def main():
     # Load element config
     # Load core model
     # Precompute form factors for each core channel
-    # Compute J\_c = integral u\_c^2 V\_H\_c dr
-    # Define f\_c(K) function
+        # Compute J_c = integral u_c^2 V_H_c dr
+        # Define f_c(K) function
     # Load grid
     # Write Julia script to run DFTK calculation
+    ...
+```
 
+#### [Generated Content]
+
+```html
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
 Task Overview
 Find tensors A, B, C on  $R^{3}$  with  $A(X,Y)$  symmetric and  $B(Z,X,Y)$,  $C(W,Z,X,Y)$  symmetric in their last two variables, so that for every orthogonal basis X, Y, Z,  $A(X,Y)$,  $B(Z,X,Y)$,  $C(Z,Z,X,Y)$  are not all zero.
@@ -733,6 +876,7 @@ For every orthogonal basis X, Y, Z, at least one of
 
 is nonzero. Hence the displayed tensors solve the problem.
 </div>
+```
 
 Figure 15 Math research-assistance showcase. Seed2.1 proposes an explicit tensor construction and verifies the required non-vanishing condition through a staged proof. The construction provided useful guidance for the second item of Theorem 2.7 in the oscillatory-integral geometry work [12].
 
@@ -740,8 +884,6 @@ Seed Enters the Model Development Loop
 Guided by human goals and quality gates, Seed agents plan, act, evaluate, diagnose, and iterate across AI R&D  
 ![](images/e1cb8d61b12171bc4e0fbb6cece90ccbe87ff00d4d69e6fbdb22414340b14ff4.webp)  
 Figure 16 Seed-for-Seed development loop. Seed2.1 participates in evaluation, data, training, and infrastructure loops through long-horizon execution and continuous target-driven iteration.
-
-gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts.
 
 \- Automated Benchmark Integration (Eval Loop): agents read external benchmark papers or repositories, adapt them to internal evaluation harnesses, configure judges or verifiers, run smoke tests, repair failures, and align scoring protocols—turning what was manual engineering work into an agent-executed workflow.
 
@@ -1049,7 +1191,7 @@ This should be differentiable, because pt.max already implements gradients. The 
 ```txt
 Subset: error_fix_java_v1_2. Total cases: 60.
 Prompt. Please fix the bug in the project according to the information below.
-Issue description. When parsing a generic method with an array type parameter, such as List<T[]> the parser raises java.lang.UnsupportedOperationException: T().
+Issue description. When parsing a generic method with an array type parameter, such as List<T[]>, the parser raises java.lang.UnsupportedOperationException: T[].
 Versions. javaparser-core: 3.25.0. javaparser-symbol-solver-core: 3.25.0.
 Test case.
 import com.github.javaparser.StaticJavaParser;
@@ -1059,7 +1201,7 @@ import com.github.javaparser.symbolsolver.JavaSymbolSolver;
 ...
 public class TypeParamIsArray {
     public static void main(String[] args) {
-    CombinedTypeSolverCombinedTypeSolver = new CombinedTypeSolver();
+    CombinedTypeSolver combinedTypeSolver = new CombinedTypeSolver();
     combinedTypeSolver.add(new ReflectionTypeSolver());
     JavaSymbolSolver symbolSolver =
     new JavaSymbolSolver(combinedTypeSolver);
@@ -1073,8 +1215,8 @@ public class TypeParamIsArray {
     " void main() {\n" +
     " Integer[] a = new Integer[]{1, 2};\n" +
     " List<Integer[]> l = new ArrayList<>();\n" +
-    " 1.add(a);\n" +
-    " m(1);\n" +
+    " l.add(a);\n" +
+    " m(l);\n" +
     " }\n" +
     "<T extends Number> void m(List<T[]> a) {}\n" + "\n");
 
@@ -1247,9 +1389,6 @@ features: optional list of {"adi", "cv2", "class"}
 adi:
 average demand interval.
 last index minus first index,
-```
-
-```txt
 divided by number of non-zero values minus one.
 cv2:
 variance / mean squared,
@@ -1640,7 +1779,7 @@ User Input
 
 Input image. The user provides a reference webpage screenshot, as shown in Figure 35. User instruction. Please precisely recreate this website based on the reference image.
 
-Case 2: Sketch-to-Webpage Generation 1
+## Case 2: Sketch-to-Webpage Generation 1
 
 User Input
 
@@ -1676,28 +1815,18 @@ The complete interaction chain in the flowchart must be implemented in the page,
 
 If the flowchart contains multiple steps or roles, implement the corresponding multi-step UI and state transitions so that the user can complete the process end to end. Use the main language shown in the image for page copy; if it is unclear, use Chinese. Finally, output only one complete index.html single-file source code containing HTML, CSS, and JavaScript.
 
-![](images/07c4dcee3a2f1bb10ba09cbe96ab83148f72e7ee94cb58c549bc42fe780d7e85.webp)
+![](images/fig-756adea9b8a6656fcf1dde872b6b72960d26a560dd400d026be07d1b52975218.webp)
 
-![](images/65cedb0c57fa5c7415a447482802a6c6ea2f8d21a1da7fedd2d2bcea1b0390dd.webp)  
 Figure 35 Reference input and generated result for the webpage recreation showcase (case 1).
 
-![](images/5991d88e011aaba7b35460241949009b31c704b678b7e521ecdf03529be246f6.webp)
+![](images/fig-13ec949957fa59938185af16694f16e7454ddcf2e7b03bec66c3f706ccce061f.webp)
 
-![](images/d7e44e1843c2eeb8e5e40101932594bdc03181eda175856adb407135a1877a07.webp)  
 Figure 36 Reference input and generated result for the first sketch-to-webpage generation showcase (case 2).
 
-![](images/c7e7d887213936fea160f02778e661f06cea33eb93ec3c4b8aefc4ff4894b331.webp)
+![](images/fig-99d6944877a94484298b8874f371fc2eb4cdf00b1494b3861896c50744e1a180.webp)
 
-![](images/8f05310a7aebb5a5a032935ca08fda683677519904463626e7431f7d840b868a.webp)  
-Reference sketch  
 Figure 37 Reference input and generated result for the second sketch-to-webpage generation showcase (case 3).
 
-![](images/6098b91eba6b73fcf54668404370f5fbf3e94db825e5954c1b6b944273987a10.webp)  
-Reference flowchart
+![](images/fig-82bb20a1a204a9976bfcbc2a156b3fc677da9b6e65506b3db17d04c391366b28.webp)
 
-![](images/f7ae78a2c0484e2b5092750c71610d3353a1a8ee3e9b5b5ef8685a038ee139aa.webp)
-
-![](images/f37efecf6e04e67b9d9535fa8a36538cd0ca0898d68a4eb26d610438b3ff57a6.webp)  
-Reservation success state in the generated webpage  
-Generated webpage  
 Figure 38 Reference input and generated result for the flowchart-to-webpage generation showcase (case 4).

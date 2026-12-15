@@ -6,7 +6,7 @@ source_sha256: aaee77c7f6f1a01a49c272d3372ead8b4dba2009e472296863716be7044760d8
 ocr_sha256: dfcddb677d23f6d27573b1919c7bd2c8a14008b2d47f7ddf29405e0c30bf0a14
 ---
 
-## Lyria 3 Model Card
+# Lyria 3 Model Card
 
 Model Cards are intended to provide developers with essential, summarized information on models, including overviews of known limitations and mitigation approaches. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. The model card below covers Lyria 3 and subsequent versions.
 
@@ -30,9 +30,7 @@ Training Data Processing: Data filtering and preprocessing included techniques s
 
 ## Implementation and Sustainability
 
-Hardware: Lyria 3 was trained using Google's Tensor Processing Units (TPUs). TPUs are specifically designed to handle large-scale computation involved in training and serving generative AI models, increasing training throughput and efficiency considerably when compared to CPUs. TPUs come with large amounts of high-bandwidth memory, allowing for the handling of large models and batch sizes during training, which can lead to better model quality. TPU Pods (large clusters of TPUs) also provide a scalable solution for handling the growing complexity of large foundation
-
-models. Training can be distributed across multiple TPU devices for faster and more efficient processing.
+Hardware: Lyria 3 was trained using Google's Tensor Processing Units (TPUs). TPUs are specifically designed to handle large-scale computation involved in training and serving generative AI models, increasing training throughput and efficiency considerably when compared to CPUs. TPUs come with large amounts of high-bandwidth memory, allowing for the handling of large models and batch sizes during training, which can lead to better model quality. TPU Pods (large clusters of TPUs) also provide a scalable solution for handling the growing complexity of large foundation models. Training can be distributed across multiple TPU devices for faster and more efficient processing.
 
 The efficiencies gained through the use of TPUs are aligned with Google's commitment to operate sustainably.
 
@@ -42,19 +40,19 @@ Software: Training was done using JAX and ML Pathways.
 
 Lyria 3 is distributed in the following channels; respective documentation shared in line:
 
-Gemini App
+\- Gemini App
 
-• Google Cloud / Vertex AI
+\- Google Cloud / Vertex AI
 
-Google AI Studio
+\- Google AI Studio
 
-Google Vids
+\- Google Vids
 
-YouTube
+\- YouTube
 
 \- Producer AI
 
-• Music AI Sandbox
+\- Music AI Sandbox
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model.
 
@@ -88,12 +86,12 @@ Risks & Mitigations: Safety and responsibility was built into Lyria 3 throughout
 
 \- dataset filtering;
 
-• conditional pre-training;
+\- conditional pre-training;
 
-• supervised fine-tuning;
+\- supervised fine-tuning;
 
-• reinforcement learning from human and critic feedback;
+\- reinforcement learning from human and critic feedback;
 
-• safety policies and desiderata;
+\- safety policies and desiderata;
 
 \- product-level mitigations such as safety filtering and applying SynthID watermarking.

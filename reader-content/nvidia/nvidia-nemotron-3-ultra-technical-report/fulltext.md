@@ -897,7 +897,7 @@ We note two caveats in reading Table 13. First, CritPt scores sit near the floo
 
 |  |  | **Quantization (bits-per-element)** |  |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|
-| 3-7 **Task** | **Metric** | 4.85 | **5.03**$^{\dagger}$ | 5.25 | 5.43 | 7.19 |
+| **Task** | **Metric** | 4.85 | **5.03**$^{\dagger}$ | 5.25 | 5.43 | 7.19 |
 | **Coding** |  |  |  |  |  |  |
 | SciCode | *pass@1 (avg-16), subtask acc* | 43.82 | **43.88** | 43.45 | 43.27 | 43.44 |
 | **Scientific Reasoning** |  |  |  |  |  |  |
@@ -981,7 +981,7 @@ We ran initial experiments on Nemotron 3 Super NVFP4, using emulated quantizatio
 
 | **Mamba cache precision** | **Quantization (No Checkpointing)** | **Quantization + Checkpointing (CC = 8)** |  |  |
 |:---|:---|:---|:---|:---|
-| (lr)4-5 | **Mean accuracy drop from FP32 cache** | **Average verbosity increase from FP32 cache** | **Mean accuracy drop from FP32 cache** | **Average verbosity increase from FP32 cache** |
+|  | **Mean accuracy drop from FP32 cache** | **Average verbosity increase from FP32 cache** | **Mean accuracy drop from FP32 cache** | **Average verbosity increase from FP32 cache** |
 | FP16 RTN | % | % | % | % |
 | FP16 SR | % | % | % | % |
 | INT8 RTN, block size = 128 | % | % | % | % |
@@ -1005,7 +1005,7 @@ A third option, W4A8, NVFP4 weights with FP8 activations, would in principle com
 
 |  | **BF16** | **W4A16** | **NVFP4 (W4A4)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 **Task** | **Score** | **Tok.** | **Score** | **Tok.** | **Score** | **Tok.** |
+| **Task** | **Score** | **Tok.** | **Score** | **Tok.** | **Score** | **Tok.** |
 | GPQA | **86.67** | 14408 | **86.67** | 14841 | 86.36 | 15134 |
 | HLE | **26.92** | 37479 | 25.12 | 39103 | 25.67 | 39103 |
 | IFBench | 82.12 | 5272 | **82.75** | 5466 | 82.42 | 5764 |

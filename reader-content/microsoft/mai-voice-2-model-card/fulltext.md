@@ -6,6 +6,8 @@ source_sha256: 994a7a2e6be6b3e29cb27fbb9cc94dcd1e1951d65a382dfddd67ee3b0556a68b
 ocr_sha256: 657b6fdc7b32707dbf8c80626319f15e51f849e3b221d04b882df24ca681debe
 ---
 
+# MAI-Voice-2 Model Card
+
 Date: June 2, 2026
 
 ## Model summary

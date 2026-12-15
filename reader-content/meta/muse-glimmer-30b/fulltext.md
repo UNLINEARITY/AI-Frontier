@@ -850,7 +850,6 @@ Tool names follow the `namespace.function` convention.
 
 To call a tool, the model emits:
 
-    [basicstyle=,breaklines=true] 
     to=bash.exec <atem:function_calls> <atem:invoke name="bash.exec"> <atem:parameter name="cmd">ls /workspace</atem:parameter> </atem:invoke> 
     </atem:function_calls> 
 

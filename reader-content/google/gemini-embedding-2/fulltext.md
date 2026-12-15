@@ -152,7 +152,7 @@ On the ViDoRe Benchmark V2 \[32\] document retrieval benchmark, as presented in 
 |  |  | <span class="smallcaps">Embedding 2</span> | <span class="smallcaps">MME</span> | <span class="smallcaps">Embedding</span> | <span class="smallcaps">voyage-code-3</span> |
 | **MTEB(Multilingual)** | Mean (Task) | **69.9** | 63.8 | 68.4 | 58.5 |
 |  | Mean (Type) | **61.2** |  | 59.6 | 51.9 |
-| 2-6 | \- Bitext Mining | **85.4** |  | 79.3 | 60.5 |
+|  | \- Bitext Mining | **85.4** |  | 79.3 | 60.5 |
 |  | \- Classification | **73.1** |  | 71.8 | 58.5 |
 |  | \- Clustering | **55.3** |  | 54.6 | 45.9 |
 |  | \- Inst. Retrieval | 2.9 |  | 5.2 | **6.5** |
@@ -177,7 +177,7 @@ The MMTEB results demonstrate that Gemini Embedding 2 outperforms other multimo
 
 | **Model Setup** | **Average** | **Retrieval Split (mrr@10)** |  |
 |:---|:--:|:--:|:--:|
-| 3-4 |  | Passage In-Lang | Passage Cross-Lang |
+|  |  | Passage In-Lang | Passage Cross-Lang |
 | Gemini Embedding 2 w/ ASR | 70.40 | 73.58 | 67.55 |
 | Gemini Embedding 2 w/ Native Audio | **73.99** | **75.58** | **72.56** |
 
@@ -217,7 +217,7 @@ To better understand how Gemini Embedding 2 achieves great performance across ma
 
 | **Model** | **Variant** | **MicroVQA** \[10\] | **ArtCap** \[31\] | **AstroLLaVA** \[45\] | **Recipe1M** \[34\] |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 6-7 |  |  |  |  | **Ingredients** | **Instructions** |
+|  |  |  |  |  | **Ingredients** | **Instructions** |
 | CLIP \[38\] | Base Patch32 | 34.1 | 34.1 | 21.2 | 64.6 | 61.1 |
 |  | Large Patch14 | 44.4 | 49.4 | 28.8 | 76.5 | 74.6 |
 |  | Large Patch14-336 | 46.7 | 52.2 | 31.6 | 76.0 | 75.6 |
@@ -265,7 +265,7 @@ We compare the performance of the Pre-Fine-Tuning (PFT) checkpoint and the final
 
 | **Model Configuration** | **MSR-VTT** | **YouCook2** | **Vatex** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | nDCG@10 | $\Delta$ | nDCG@10 | $\Delta$ | nDCG@10 | $\Delta$ |
+|  | nDCG@10 | $\Delta$ | nDCG@10 | $\Delta$ | nDCG@10 | $\Delta$ |
 | **Baseline** |  |  |  |  |  |  |
 | Gemini Embedding 2 | 68.2 | – | 55.9 | – | 69.2 | – |
 | **Fine-Tuned ($\text{FT}_{\text{mix}}$) Models** |  |  |  |  |  |  |

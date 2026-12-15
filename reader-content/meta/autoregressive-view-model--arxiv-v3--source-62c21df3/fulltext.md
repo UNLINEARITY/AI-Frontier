@@ -139,8 +139,8 @@ At each autoregressive step, AVM retrieves context using per-view metadata. 1) C
 
 | Method | Dimension | **Controllability** | **Visual Quality** | **Dynamics** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| (lr)3-10(lr)11-17(l)18-20 | Metric | Camera$\uparrow$ | Rot.$\downarrow$ | Trans.$\downarrow$ | Obj.$\uparrow$ | Text$\uparrow$ | Aesth.$\uparrow$ | Image$\uparrow$ | FID$\downarrow$ | VMAF$\uparrow$ | DSim$\downarrow$ | Acc.$\uparrow$ | Deg.$\uparrow$ | Smooth.$\uparrow$ |  |  |  |  |  |
-| (lr)3-4(lr)5-6(lr)7-8(lr)9-9(lr)10-10(lr)11-12(lr)13-14(lr)15-15(lr)16-16(lr)17-17(lr)18-18(lr)19-19(l)20-20 | Split | D | Ws | D | Ws | D | Ws | Ws | Ws | D | Ws | D | Ws | D | D | D | Wd | Wd | Wd |
+|  | Metric | Camera$\uparrow$ | Rot.$\downarrow$ | Trans.$\downarrow$ | Obj.$\uparrow$ | Text$\uparrow$ | Aesth.$\uparrow$ | Image$\uparrow$ | FID$\downarrow$ | VMAF$\uparrow$ | DSim$\downarrow$ | Acc.$\uparrow$ | Deg.$\uparrow$ | Smooth.$\uparrow$ |  |  |  |  |  |
+|  | Split | D | Ws | D | Ws | D | Ws | Ws | Ws | D | Ws | D | Ws | D | D | D | Wd | Wd | Wd |
 | **View-synthesis models** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | GEN3C \[63\] | 68.92 | 83.74 | 8.22 | 1.55 | 0.091 | 0.087 | 40.62 | 33.09 | 0.463 | 0.496 | 44.69 | 51.95 | 57.26 | 13.42 | 0.328 | n.a. | n.a. | n.a. |  |
 | Gen3R \[32\] | 82.55 | n.a. | 3.25 | n.a. | 0.059 | n.a. | n.a. | n.a. | 0.540 | n.a. | 62.84 | n.a. | 26.33 | 14.83 | 0.139 | n.a. | n.a. | n.a. |  |

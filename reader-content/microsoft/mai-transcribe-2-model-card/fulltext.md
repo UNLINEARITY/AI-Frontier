@@ -6,9 +6,7 @@ source_sha256: 88eaab3cd6cffeb3793c835c1d24cbff2f30c88e931c970b0c61cf094c5d8987
 ocr_sha256: b03d5f27f66bc36cb1857579992254a2c63e731e84a5d16d9265ea6461f6dc47
 ---
 
-Model Card
-
-## MAI-Transcribe-2
+# MAI-Transcribe-2 Model Card
 
 Date: September 3, 2026
 

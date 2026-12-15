@@ -189,31 +189,31 @@ Each task variation refers to the combination of a specific embodiment (e.g. sim
 
 RoboCat is trained on both expert and non-expert data. Different subsets of the data are collected in different ways. We use three types of data generation: (i) data produced by specialist RL agents, particularly employed in simulation; (ii) human teleoperated expert data, mostly used for the physical world tasks; and (iii) self-generated data. The primary difference between the two expert types of trajectories is that agent data provides fairly smooth and efficient trajectories due to the way the RL agent acts in the world, while teleoperated data often includes pauses as teleoperators employ behaviours similar to a bang-bang controller. The self-generated data is obtained by running extensive evaluations whenever a new version of RoboCat is available: the data collected this way is saved and then reused for the next RoboCat training. This data is collected from RoboCat agents fine-tuned on teleoperated expert data. Therefore, the self-generated data resemble the teleoperation behaviours. See Section B.2 for further details about the nature of the data.
 
-| 2-9 | **Embodiment** | **Task Family** | **Object Set** | **Training , Task , Variations** | **Evaluation , Task , Variations** | **Average , Task , Success** |  |  |  |
+|  | **Embodiment** | **Task Family** | **Object Set** | **Training , Task , Variations** | **Evaluation , Task , Variations** | **Average , Task , Success** |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:---|
-| 2-9 **Training** | Simulation | Sawyer 7-DoF | Stacking | RGB objects & NIST-i gears | 28 & 5 | 28 & 5 | 82% |  |  |
-| 3-9 |  | Panda 7-DoF | Stacking | RGB objects & NIST-i gears | 30 & 6 | 30 & 6 | 80% |  |  |
+| **Training** | Simulation | Sawyer 7-DoF | Stacking | RGB objects & NIST-i gears | 28 & 5 | 28 & 5 | 82% |  |  |
+|  |  | Panda 7-DoF | Stacking | RGB objects & NIST-i gears | 30 & 6 | 30 & 6 | 80% |  |  |
 |  |  |  | Tower building | RGB objects & NIST-i gears | 8 & 3 | 8 & 3 | 60% |  |  |
 |  |  |  | Pyramid building | RGB objects | 30 | 30 | 65% |  |  |
 |  |  |  | Lifting | NIST-i gears | 3 | 3 | 88% |  |  |
 |  |  |  | Insertion-peg | NIST-i gears | 3 | 3 | 75% |  |  |
-| 2-9 | Real World | Sawyer 5-DoF | Stacking (red on blue) | RGB objects | 92 | 5 | 80% |  |  |
+|  | Real World | Sawyer 5-DoF | Stacking (red on blue) | RGB objects | 92 | 5 | 80% |  |  |
 |  |  |  | Stacking (blue on green) | RGB objects | 1 | 1 | 45% | }5\*\[ Self-improvement tasks\] |  |
 |  |  |  | Tower building | RGB objects | 1 | 1 | 23% |  |  |
 |  |  |  | Inverted pyramid building | RGB objects | 1 | 1 | 17% |  |  |
 |  |  |  | Lifting | YCB-i vegetables | 4 | 4 | 54% |  |  |
-| 3-9 |  | Panda 7-DoF | Lifting | YCB fruits | 16 | 4 | 54% |  |  |
+|  |  | Panda 7-DoF | Lifting | YCB fruits | 16 | 4 | 54% |  |  |
 |  |  |  | Lifting | NIST-i gears | 3 | 3 | 94% |  |  |
 |  |  |  | Insertion-peg | NIST-i gears | 3 | 3 | 77% |  |  |
 |  |  |  | Removal-peg | NIST-i gears | 3 | 3 | 97% |  |  |
-| 2-9 |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
-| 2-9 **Fine-tuning** | Real World | Panda 7-DoF | Insertion-bowl | YCB fruits and YCB-i bowl | 3 | 3 | 84% / 84% |  |  |
+|  |  |  |  |  |  |  |  |  |  |
+| **Fine-tuning** | Real World | Panda 7-DoF | Insertion-bowl | YCB fruits and YCB-i bowl | 3 | 3 | 84% / 84% |  |  |
 |  |  |  | Removal-bowl | YCB fruits and YCB-i bowl | 3 | 3 | 64% / 72% |  |  |
 |  |  |  | Insertion-base | Shape-matching objects | 3 | 3 | 6% / 13% |  |  |
 |  |  |  | Removal-base | Shape-matching objects | 3 | 3 | 70% / 82% |  |  |
-| 3-9 |  | KUKA 14-DoF | Lifting | NIST-i gears | 1 | 1 | 56% / 86% |  |  |
-| 2-9 |  |  |  |  |  |  |  |  |  |
+|  |  | KUKA 14-DoF | Lifting | NIST-i gears | 1 | 1 | 56% / 86% |  |  |
+|  |  |  |  |  |  |  |  |  |  |
 
 # D Experimental Setup
 
@@ -305,7 +305,7 @@ Overall, we show that RoboCat-lim adapts with only 100–500 episodes to a broad
 
 | Data Source        | Task Success |              |
 |:-------------------|:------------:|:------------:|
-| 2-3                | 100 episodes | 500 episodes |
+|  | 100 episodes | 500 episodes |
 | Expert agent data  |     63%      |     84%      |
 | Demonstration data |     82%      |     88%      |
 
@@ -635,7 +635,7 @@ In this section, we provide an extensive description of the tasks and data RoboC
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Simulation | Sawyer , 7-DoF | Stacking | RGB objects | 28 | RL | 1022304 | ![image](images/76def8d00866f7821500cdd0ac9cb4ce384eadcb5cf6d20dfe5269f7ae1f04c3.webp) |
 |  |  | Stacking | NIST-i gears | 5 | RL | 182650 | ![image](images/8df4ff10e650e6e8b513cd4fe9ff5460bff0d3d7b8d4e85e71850a015dfe5519.webp) |
-| 2-8 | Panda , 7-DoF | Stacking | RGB objects | 30 | RL | 1012142 | ![image](images/a154c5b4d2d270f2c6f54f47c3825543ef239d6a4f47e28fca3db7104e771d3c.webp) |
+|  | Panda , 7-DoF | Stacking | RGB objects | 30 | RL | 1012142 | ![image](images/a154c5b4d2d270f2c6f54f47c3825543ef239d6a4f47e28fca3db7104e771d3c.webp) |
 |  |  | Stacking | NIST-i gears | 6 | RL | 129664 | ![image](images/827a04f3c63a640708497a6cbc1d63f91917ebf9660fc43fe53deea2cfa6271b.webp) |
 |  |  | Tower building | RGB objects | 8 | RL | 99725 | ![image](images/9477a233386e8805ac2e662f32668ebd62bf0850ac7511347c881ce5ce9135b9.webp) |
 |  |  | Tower building | NIST-i gears | 3 | RL | 42805 | ![image](images/669ccf4987b3fc1c056dc5ff1883c9dfe9404962f05508e93a0290f8c9e46f51.webp) |
@@ -646,7 +646,7 @@ In this section, we provide an extensive description of the tasks and data RoboC
 |  |  | Tower building | RGB objects | 1 | Teleop, RoboCat | 15241 | ![image](images/df9e0720c3f187a34c416ffaaa93842139f6d6b26eafbaafba27b11bb6d00ab6.webp) |
 |  |  | Inverted pyramid, building | RGB objects | 1 | Teleop, RoboCat | 15155 | ![image](images/3efd4c5d0a3a4f7af219801cbc455089265c5c7566cebeb3f4eba1487762d760.webp) |
 |  |  | Lifting | YCB-i vegetables | 4 | Teleop, RoboCat | 55325 | ![image](images/f0d0d2ee18c5fe278a4e3469273a8882b33e41aef1611fa216a39e780c3dd27c.webp) |
-| 2-8 | Panda , 7-DoF | Lifting | YCB fruits | 16 | Teleop, RoboCat | 49957 | ![image](images/d34783f0334918f35b4c8955d3fe8936f0352cfdabee313fe6744c9d8f043b11.webp) |
+|  | Panda , 7-DoF | Lifting | YCB fruits | 16 | Teleop, RoboCat | 49957 | ![image](images/d34783f0334918f35b4c8955d3fe8936f0352cfdabee313fe6744c9d8f043b11.webp) |
 |  |  | Lifting | NIST-i gears | 3 | Teleop | 25566 | ![image](images/04f3114bb2441150120a36bf25dccfcedec1b05ade4989417fe5e9fa6b17f62b.webp) |
 |  |  | Insertion-peg | NIST-i gears | 3 | Teleop | 21933 | ![image](images/2fb3f642376ffba015b296382e4071f9f22ca67c1b206e51a317a856d53805a6.webp) |
 |  |  | Removal-peg | NIST-i gears | 3 | Teleop | 24803 | ![image](images/9de4cad89466c623b9a0beadc6392fe6ce33b0b068cf188db7e750172b354fb1.webp) |
@@ -654,7 +654,7 @@ In this section, we provide an extensive description of the tasks and data RoboC
 |  |  | Removal-bowl | YCB fruits and , YCB-i bowl | 3 | Teleop | 1000 | ![image](images/98c7766ee2e6a85aa2027377fccc016c3a998018466b5f9477a7d077f976d6f1.webp) |
 |  |  | Insertion-base | Shape-matching objects | 3 | Teleop | 1000 | ![image](images/9aa76dd03e3bf2e7fe88feb0a1ea41e38f6315ecdfda425b9f46c5d8bb0c27cd.webp) |
 |  |  | Removal-base | Shape-matching objects | 3 | Teleop | 1000 | ![image](images/40d6c65a22686d14524b7af19df5abde3b85b79204ff9fc897041ebba25d823b.webp) |
-| 2-8 | KUKA , 14-DoF | Lifting | NIST-i gears | 1 | Teleop | 1000 | ![image](images/ee0586de1feaacdaeb77b70cf8912d76a7bd8b9036c26162d0706f4e8123918b.webp) |
+|  | KUKA , 14-DoF | Lifting | NIST-i gears | 1 | Teleop | 1000 | ![image](images/ee0586de1feaacdaeb77b70cf8912d76a7bd8b9036c26162d0706f4e8123918b.webp) |
 
 Table 5: **Training and fine-tuning tasks used by the final RoboCat agent.** See Figure 12 for more images.
 
@@ -814,26 +814,26 @@ Once human teleoperation had generated a minimum number of successful episodes f
 
 |  |  |  | **Colour permutation** | **Triplet 1** | **Triplet 2** | **Triplet 3** | **Triplet 4** | **Triplet 5** | **NIST-i gears** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-16 |  |  |  | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** |
+|  |  |  |  | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** | **Successes** | **Failures** |
 | Simulation | Panda 7-DoF | Stacking | Red-on-blue | 22416 | 10723 | 28285 | 3876 | 31096 | 3045 | 33131 | 2868 | 30336 | 1800 | 22587 | 2556 |
 |  |  |  | Red-on-green | 31923 | 3454 | 32426 | 1297 | 24052 | 6998 | 33368 | 1639 | 27048 | 2780 | 19363 | 2248 |
 |  |  |  | Blue-on-green | 32379 | 1122 | 27616 | 4407 | 31506 | 2575 | 32618 | 1708 | 30018 | 2529 | 18056 | 2582 |
 |  |  |  | Blue-on-red | 28897 | 7008 | 29709 | 2122 | 30123 | 2304 | 32499 | 1715 | 29761 | 4124 | 24036 | 659 |
 |  |  |  | Green-on-red | 31324 | 2828 | 31857 | 2458 | 26375 | 1548 | 32550 | 1511 | 28563 | 5104 | 17308 | 895 |
 |  |  |  | Green-on-blue | 32559 | 1483 | 39255 | 4432 | 32437 | 1526 | 32473 | 1392 | 27739 | 7427 | 17993 | 1381 |
-| 3-16 |  | Pyramid | Red-on-blue-and-green | 17253 | 3212 | 14987 | 5022 | 13694 | 6220 | 14215 | 5533 | 15420 | 4455 | — | — |
+|  |  | Pyramid | Red-on-blue-and-green | 17253 | 3212 | 14987 | 5022 | 13694 | 6220 | 14215 | 5533 | 15420 | 4455 | — | — |
 |  |  |  | Red-on-green-and-blue | 17834 | 2567 | 14987 | 5022 | 14558 | 5513 | 16050 | 4282 | 14723 | 5807 | — | — |
 |  |  |  | Blue-on-green-and-red | 17400 | 3001 | 15124 | 5269 | 15107 | 5232 | 18099 | 2180 | 15738 | 4388 | — | — |
 |  |  |  | Blue-on-red-and-green | 15800 | 4491 | 13971 | 6152 | 12184 | 7907 | 18237 | 1960 | 15097 | 5108 | — | — |
 |  |  |  | Green-on-red-and-blue | 11826 | 8300 | 11960 | 7923 | 11470 | 7088 | 15092 | 4663 | 17661 | 2648 | — | — |
 |  |  |  | Green-on-blue-and-red | 13787 | 6188 | 12893 | 7370 | 15797 | 4463 | 14469 | 5450 | 17100 | 3466 | — | — |
-| 3-16 |  | Tower | Red-on-blue-on-green | — | — | — | — | — | — | — | — | 9851 | 2974 | 16692 | 5150 |
+|  |  | Tower | Red-on-blue-on-green | — | — | — | — | — | — | — | — | 9851 | 2974 | 16692 | 5150 |
 |  |  |  | Red-on-green-on-blue | — | — | — | — | — | — | 9427 | 2612 | 11643 | 5617 | — | — |
 |  |  |  | Blue-on-green-and-red | — | — | 7775 | 4272 | — | — | 10775 | 2181 | — | — | 11016 | 992 |
 |  |  |  | Blue-on-red-on-green | — | — | — | — | — | — | 9649 | 2116 | — | — | 6823 | 2132 |
 |  |  |  | Green-on-red-on-blue | — | — | — | — | — | — | 10058 | 2856 | — | — | — | — |
 |  |  |  | Green-on-blue-on-red | — | — | — | — | — | — | 6112 | 1807 | — | — | — | — |
-| 2-16 | Sawyer 7-DoF | Stacking | Red-on-blue | 28586 | 14238 | 33992 | 3971 | 32709 | 3156 | 33536 | 1534 | 36993 | 2642 | 17771 | 1901 |
+|  | Sawyer 7-DoF | Stacking | Red-on-blue | 28586 | 14238 | 33992 | 3971 | 32709 | 3156 | 33536 | 1534 | 36993 | 2642 | 17771 | 1901 |
 |  |  |  | Red-on-green | 32217 | 2257 | 36067 | 2349 | 30834 | 3483 | 35457 | 1015 | 35161 | 3364 | — | — |
 |  |  |  | Blue-on-green | 36802 | 1574 | 33009 | 2657 | 36296 | 3224 | 32567 | 2499 | 32836 | 1058 | 41595 | 4760 |
 |  |  |  | Blue-on-red | 31011 | 4600 | 33877 | 2553 | 37078 | 3334 | 35258 | 2191 | 15658 | 1560 | 42044 | 2996 |
@@ -991,14 +991,14 @@ Table 6: **Quantities of RL agent data for training simulated and real tasks.** 
 
 | **Embodiment** | **Task Family** | **Object Set** | **Variant** | **Human teleop demos** | **Agent trajectories** |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-8 |  |  |  | **Successes** | **Failures** | **Successes** | **Failures** |
+|  |  |  |  | **Successes** | **Failures** | **Successes** | **Failures** |
 | **Sawyer 5-DoF** , (Real World) | Lifting | YCB-i vegetables | Carrot | 2819 | 1389 | 3195 | 6438 |
 |  |  |  | Cucumber | 3162 | 1007 | 4052 | 5676 |
 |  |  |  | Pepper | 1938 | 2317 | 2217 | 7122 |
 |  |  |  | Potato | 2553 | 1570 | 2768 | 7102 |
-| 2-8 | Stacking | RGB objects | BG, triplet 1 | 424 | 0 | 4159 | 3853 |
-| 2-8 | Tower building | RGB objects | RBG, triplet 5 | 926 | 1821 | 4718 | 7776 |
-| 2-8 | Inverted pyramid | RGB objects | RBG, blocks | 1409 | 1510 | 1081 | 11155 |
+|  | Stacking | RGB objects | BG, triplet 1 | 424 | 0 | 4159 | 3853 |
+|  | Tower building | RGB objects | RBG, triplet 5 | 926 | 1821 | 4718 | 7776 |
+|  | Inverted pyramid | RGB objects | RBG, blocks | 1409 | 1510 | 1081 | 11155 |
 | **Panda 7-DoF** , (Real World) | Lifting | YCB fruits | Apple | 1956 | 121 | 8117 | 6058 |
 |  |  |  | Banana | 2320 | 90 | 4556 | 6352 |
 |  |  |  | Peach | 2200 | 98 | 2409 | 11125 |
@@ -1006,17 +1006,17 @@ Table 6: **Quantities of RL agent data for training simulated and real tasks.** 
 
 | **Embodiment** | **Task Family** | **Object Set** | **Variant** | **Human teleop demos** |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-6 |  |  |  | **Successes** | **Failures** |
+|  |  |  |  | **Successes** | **Failures** |
 | **Panda 7-DoF** , (Real World) | Insertion-bowl | YCB fruits and , YCB-i bowl | Lemon | 4039 | 557 |
 |  |  |  | Peach | 2807 | 355 |
 |  |  |  | Strawberry | 1958 | 394 |
-| 2-6 | Removal-bowl | YCB fruits and , YCB-i bowl | Lemon | 2630 | 419 |
+|  | Removal-bowl | YCB fruits and , YCB-i bowl | Lemon | 2630 | 419 |
 |  |  |  | Peach | 2661 | 417 |
 |  |  |  | Strawberry | 1889 | 385 |
-| 2-6 | Insertion-base | Shape-matching objects | Pentagon | 2531 | 469 |
+|  | Insertion-base | Shape-matching objects | Pentagon | 2531 | 469 |
 |  |  |  | Circle | 2526 | 376 |
 |  |  |  | Square | 1492 | 383 |
-| 2-6 | Removal-base | Shape-matching objects | Pentagon | 2684 | 313 |
+|  | Removal-base | Shape-matching objects | Pentagon | 2684 | 313 |
 |  |  |  | Circle | 2534 | 336 |
 |  |  |  | Square | 1688 | 284 |
 | **KUKA 14-DoF** , (Real World) | Lifting | NIST-i gears | Large | 1956 | 121 |
@@ -1025,18 +1025,18 @@ Table 6: **Quantities of RL agent data for training simulated and real tasks.** 
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | **Panda 7-DoF** , (Real World) | 10 Hz | Stacking | 60 s | 600 | 96.5% |
 |  |  | Tower Building |  |  | 81.6% |
-| 3-6 |  | Fruit Lifting | 30 s | 300 | 95.4% |
+|  |  | Fruit Lifting | 30 s | 300 | 95.4% |
 |  |  | Fruit Inserting |  |  | 90.0% |
 |  |  | Fruit Removing |  |  | 89.1% |
-| 3-6 |  | Gear Lifting | 120 s | 1200 | 93.8% |
+|  |  | Gear Lifting | 120 s | 1200 | 93.8% |
 |  |  | Gear Inserting |  |  | 76.7% |
 |  |  | Gear Removing |  |  | 84.3% |
-| 3-6 |  | Shape Inserting | 30 s | 300 | 84% |
+|  |  | Shape Inserting | 30 s | 300 | 84% |
 |  |  | Shape Removing | 30 s | 300 | 88% |
 | **Sawyer 5-DoF** , (Real World) | 10 Hz | Stacking | 40 s | 400 | 74.3% |
-| 2-6 | 20 Hz | Vegetable lifting | 20 s | 1200 | 63.2% |
-| 3-6 |  | Tower Building | 60 s | 1200 | 50.0% |
-| 3-6 |  | Inverted Pyramid | 120 s | 2400 | 52.6% |
+|  | 20 Hz | Vegetable lifting | 20 s | 1200 | 63.2% |
+|  |  | Tower Building | 60 s | 1200 | 50.0% |
+|  |  | Inverted Pyramid | 120 s | 2400 | 52.6% |
 | **KUKA 14-DoF** , (Real World) | 10 Hz | Gear lifting | 60 s | 600 | 88.4% |
 
 # C Embodiments and Environments
@@ -1103,12 +1103,12 @@ Note that we only use a subset of proprioception observations for training RoboC
 |  |  |  | TCP position | 3 |
 |  |  |  | Gripper joint angle | 1 |
 |  |  |  | Gripper grasp status | 1 |
-| 2-5 | Panda , 7-DoF | RGB objects | Joint angles | 7 |
+|  | Panda , 7-DoF | RGB objects | Joint angles | 7 |
 |  |  |  | TCP position | 3 |
 |  |  |  | Pose of the integrated reference pose the TCP tracks | 7 |
 |  |  |  | Gripper position | 1 |
 |  |  |  | Gripper grasp status | 1 |
-| 3-5 |  | NIST-i gears and base | Joint angles | 7 |
+|  |  | NIST-i gears and base | Joint angles | 7 |
 |  |  |  | TCP pose | 7 |
 |  |  |  | Gripper position | 1 |
 |  |  |  | Gripper grasp status | 1 |
@@ -1116,16 +1116,16 @@ Note that we only use a subset of proprioception observations for training RoboC
 |  |  |  | Gripper joint angle | 1 |
 |  |  |  | Pinch pose | 7 |
 |  |  |  | TCP pose | 7 |
-| 2-5 | Panda , 7-DoF | YCB, YCB-i objects | Joint angles | 7 |
+|  | Panda , 7-DoF | YCB, YCB-i objects | Joint angles | 7 |
 |  |  |  | TCP position | 3 |
 |  |  |  | Pose of the integrated reference pose the TCP tracks | 7 |
 |  |  |  | Gripper joint angle | 1 |
 |  |  |  | Gripper grasp status | 1 |
-| 3-5 |  | NIST-i gears and base | Joint angles | 7 |
+|  |  | NIST-i gears and base | Joint angles | 7 |
 |  |  |  | TCP pose | 7 |
 |  |  |  | Gripper joint angle | 1 |
 |  |  |  | Gripper grasp status | 1 |
-| 2-5 | KUKA , 14-DoF | NIST-i gears and base | Joint angles | 7 |
+|  | KUKA , 14-DoF | NIST-i gears and base | Joint angles | 7 |
 |  |  |  | TCP position | 3 |
 |  |  |  | TCP orientation (rotation matrix) | 9 |
 |  |  |  | Pose of the integrated reference pose the TCP tracks | 7 |
@@ -1267,23 +1267,23 @@ Finally, we evaluate **embodiment generalisation** and fine-tuning using the KUK
 | Simulation | Panda 7-DoF | Stacking | 20 s | 20 Hz | 200 |
 |  |  | Tower Building |  |  |  |
 |  |  | Pyramid Building |  |  |  |
-| 3-6 |  | Lifting | 120 s | 10 Hz | 1200 |
-| 3-4 |  | Inserting | 120 s |  | 1200 |
-| 2-6 | Sawyer 7-DoF | Stacking | 20 s | 20 Hz | 400 |
+|  |  | Lifting | 120 s | 10 Hz | 1200 |
+|  |  | Inserting | 120 s |  | 1200 |
+|  | Sawyer 7-DoF | Stacking | 20 s | 20 Hz | 400 |
 | Real World | Panda 7-DoF | Stacking | 60 s | 10 Hz | 600 |
 |  |  | Tower Building |  |  |  |
-| 3-4 |  | Fruit Lifting | 30 s |  | 300 |
+|  |  | Fruit Lifting | 30 s |  | 300 |
 |  |  | Fruit Inserting |  |  |  |
 |  |  | Fruit Removing |  |  |  |
-| 3-4 |  | Gear Lifting |  |  |  |
+|  |  | Gear Lifting |  |  |  |
 |  |  | Gear Inserting | 120 s |  | 1200 |
 |  |  | Gear Removing |  |  |  |
-| 3-4 |  | Shape matching | 30 s |  | 300 |
-| 2-6 | Sawyer 5-DoF | Stacking | 40 s | 10 Hz | 400 |
-| 3-6 |  | Vegetable lifting | 20 s | 20 Hz | 400 |
-| 3-4 |  | Tower Building | 60 s |  | 1200 |
-| 3-4 |  | Inverted Pyramid | 120 s |  | 2400 |
-| 2-6 | KUKA 14-DoF | Gear lifting | 60 s | 10 Hz | 600 |
+|  |  | Shape matching | 30 s |  | 300 |
+|  | Sawyer 5-DoF | Stacking | 40 s | 10 Hz | 400 |
+|  |  | Vegetable lifting | 20 s | 20 Hz | 400 |
+|  |  | Tower Building | 60 s |  | 1200 |
+|  |  | Inverted Pyramid | 120 s |  | 2400 |
+|  | KUKA 14-DoF | Gear lifting | 60 s | 10 Hz | 600 |
 |  |  | Peg lifting |  |  |  |
 
 # F Evaluation and Real-World Deployment

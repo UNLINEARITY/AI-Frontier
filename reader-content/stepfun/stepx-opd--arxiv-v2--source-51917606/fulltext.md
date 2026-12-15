@@ -121,7 +121,7 @@ g_{\mathrm{v}}=\mathbf{1}\!\left\{s\ge s_{\mathrm{v}}\right\}\,\mathbf{1}\!\left
 |  | PickScore Teacher | 80 | 0.744 | 0.629 | 4.166 | 23.30 | 0.7756 |
 |  | Flow-OPD | 80 | 0.905 | 0.885 | 4.268 | 22.66 | 0.8788 |
 |  | DiffusionOPD | 80 | 0.945 | 0.930 | 4.113 | 23.68 | 0.9022 |
-| 2-8 | Base + TDM | 4 | 0.653 | 0.335 | 4.002 | 21.87 | 0.6573 |
+|  | Base + TDM | 4 | 0.653 | 0.335 | 4.002 | 21.87 | 0.6573 |
 |  | Flow-OPD + TDM | 4 | 0.875 | 0.751 | 4.217 | 22.60 | 0.8345 |
 |  | DiffusionOPD + TDM | 4 | 0.838 | 0.833 | 3.952 | 23.41 | 0.8403 |
 |  | `StepX-OPD` (Ours) | 4 | 0.944 | 0.899 | 4.170 | 22.98 | 0.8901 |
@@ -131,7 +131,7 @@ g_{\mathrm{v}}=\mathbf{1}\!\left\{s\ge s_{\mathrm{v}}\right\}\,\mathbf{1}\!\left
 |  | PickScore Teacher | 40 | 0.690 | 0.678 | 4.153 | 23.57 | 0.7765 |
 |  | Flow-OPD | 40 | 0.880 | 0.913 | 4.247 | 23.50 | 0.8864 |
 |  | DiffusionOPD | 40 | 0.892 | 0.933 | 4.225 | 23.58 | 0.8943 |
-| 2-8 | Base + TDM | 4 | 0.632 | 0.557 | 4.340 | 21.94 | 0.7252 |
+|  | Base + TDM | 4 | 0.632 | 0.557 | 4.340 | 21.94 | 0.7252 |
 |  | Flow-OPD + TDM | 4 | 0.864 | 0.901 | 4.087 | 23.30 | 0.8695 |
 |  | DiffusionOPD + TDM | 4 | 0.882 | 0.925 | 4.005 | 23.32 | 0.8761 |
 |  | `StepX-OPD` (Ours) | 4 | 0.890 | 0.929 | 4.233 | 23.28 | 0.8902 |
@@ -645,7 +645,7 @@ Tab. 7 extends Tab. 6 to all four prompt groups, so the counts on the group th
 | object named |  |  |  |  |  |  |  |  |  |  |  |  |
 | text |  |  |  |  |  |  |  |  |  |  |  |  |
 | content |  |  |  |  |  |  |  |  |  |  |  |  |
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 Model |  |  |  |  |  |  |  |  |  |  |  |  |
+| Model |  |  |  |  |  |  |  |  |  |  |  |  |
 | rendered |  |  |  |  |  |  |  |  |  |  |  |  |
 | recurrence |  |  |  |  |  |  |  |  |  |  |  |  |
 | Score $\uparrow$ |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -673,7 +673,7 @@ Figure 5: Count of generated images whose detected text reproduces a word drawn 
 
 |  | Prompt-word recurrence |  |  |  |
 |:---|---:|---:|---:|---:|
-| 2-3 Model | Slogan register |  |  |  |
+| Model | Slogan register |  |  |  |
 | nothing to write on | OCR $\uparrow$ | GenEval $\uparrow$ |  |  |
 | Base + TDM | 0.168 | 0.000 | 0.335 | 0.653 |
 | DiffusionOPD + TDM | 0.782 | 0.000 | 0.833 | 0.838 |
@@ -728,7 +728,7 @@ Tab. 9 reports the same two counts as Tab. 6 and Tab. 7, on the same two prom
 
 |  |  |  | No text expected | No text called for |  |  |
 |:---|:---|:--:|---:|---:|---:|---:|
-| 4-5 (lr)6-7 Initialization | Teachers |  |  |  |  |  |
+| Initialization | Teachers |  |  |  |  |  |
 | teacher |  |  |  |  |  |  |
 | rendered |  |  |  |  |  |  |
 | recurrence |  |  |  |  |  |  |
@@ -761,7 +761,7 @@ Tab. 10 reports, for the models of both base architectures, aligned quality and
 |  | DeQA Teacher | 80 | 1.011 | 0.301 | 5.622 | 1.293 | 3.903 |
 |  | DiffusionOPD | 80 | 1.033 | 0.304 | 5.676 | 1.288 | 3.874 |
 |  | Flow-OPD | 80 | 1.021 | 0.313 | 5.788 | 1.389 | 3.992 |
-| 2-8 | Base + TDM | 4 | 0.983 | 0.285 | 5.567 | 0.987 | 3.524 |
+|  | Base + TDM | 4 | 0.983 | 0.285 | 5.567 | 0.987 | 3.524 |
 |  | Flow-OPD + TDM | 4 | 1.012 | 0.304 | 5.811 | 1.344 | 3.880 |
 |  | DiffusionOPD + TDM | 4 | 1.026 | 0.307 | 5.893 | 1.263 | 3.849 |
 |  | `StepX-OPD` | 4 | 1.024 | 0.307 | 5.772 | 1.301 | 3.894 |
@@ -771,7 +771,7 @@ Tab. 10 reports, for the models of both base architectures, aligned quality and
 |  | PickScore Specialist | 40 | 1.000 | 0.325 | 6.101 | 1.412 | 3.942 |
 |  | Joint Flow-OPD | 40 | 1.017 | 0.310 | 5.790 | 1.355 | 3.987 |
 |  | Joint DiffusionOPD | 40 | 1.013 | 0.310 | 5.804 | 1.332 | 3.981 |
-| 2-8 | Base + TDM | 4 | 0.986 | 0.297 | 5.679 | 1.107 | 3.515 |
+|  | Base + TDM | 4 | 0.986 | 0.297 | 5.679 | 1.107 | 3.515 |
 |  | Flow-OPD + TDM | 4 | 1.017 | 0.308 | 5.642 | 1.327 | 3.800 |
 |  | DiffusionOPD + TDM | 4 | 1.020 | 0.307 | 5.662 | 1.329 | 3.771 |
 |  | `StepX-OPD` | 4 | 1.021 | 0.309 | 5.794 | 1.344 | 3.923 |

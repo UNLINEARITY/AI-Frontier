@@ -63,7 +63,7 @@ We follow a similar recipe as in Gemma 2 for pre-training with knowledge distil
 
 |           |        |         | Shards |      |         |
 |:----------|:------:|:-------:|:------:|:----:|:-------:|
-| 4-6 Model |  Type  | \#Chips |  Data  | Seq. | Replica |
+| Model |  Type  | \#Chips |  Data  | Seq. | Replica |
 | **1B**    | TPUv5e |   512   |   16   |  16  |    2    |
 | **4B**    | TPUv5e |  2048   |   16   |  16  |    8    |
 | **12B**   | TPUv4  |  6144   |   16   |  16  |   24    |
@@ -81,14 +81,14 @@ Along with the raw checkpoints, we also provide quantized versions of our models
 
 |             | Raw (GB) | Quantized (GB) |                                  |      |
 |:------------|:--------:|:--------------:|:--------------------------------:|:----:|
-| 2-5 Model   |   bf16   |      Int4      | $\text{Int4}_{\text{blocks=32}}$ | SFP8 |
+| Model   |   bf16   |      Int4      | $\text{Int4}_{\text{blocks=32}}$ | SFP8 |
 | **1B**      |   2.0    |      0.5       |               0.7                | 1.0  |
 | +KV         |   2.9    |      1.4       |               1.6                | 1.9  |
-| 2-5 **4B**  |   8.0    |      2.6       |               2.9                | 4.4  |
+| **4B**  |   8.0    |      2.6       |               2.9                | 4.4  |
 | +KV         |   12.7   |      7.3       |               7.6                | 9.1  |
-| 2-5 **12B** |   24.0   |      6.6       |               7.1                | 12.4 |
+| **12B** |   24.0   |      6.6       |               7.1                | 12.4 |
 | +KV         |   38.9   |      21.5      |               22.0               | 27.3 |
-| 2-5 **27B** |   54.0   |      14.1      |               15.3               | 27.4 |
+| **27B** |   54.0   |      14.1      |               15.3               | 27.4 |
 | +KV         |   72.7   |      32.8      |               34.0               | 46.1 |
 
 Table 3: Memory footprints (in GB) comparison between raw (bfloat16) and quantized checkpoints for weights and KV caching (+KV) at 32,768 context size, quantized in 8 bits.
@@ -169,7 +169,7 @@ In this section, we report the performance of our IT 27B model on LMSys Chatbot 
 
 |  | Gemini 1.5 |  | Gemini 2.0 |  | Gemma 2 |  | Gemma 3 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 | Flash | Pro |  | Flash | Pro |  | 2B | 9B | 27B |  | 1B | 4B | 12B | 27B |
+|  | Flash | Pro |  | Flash | Pro |  | 2B | 9B | 27B |  | 1B | 4B | 12B | 27B |
 | MMLU-Pro | 67.3 | 75.8 |  | 77.6 | 79.1 |  | 15.6 | 46.8 | 56.9 |  | 14.7 | 43.6 | 60.6 | 67.5 |
 | LiveCodeBench | 30.7 | 34.2 |  | 34.5 | 36.0 |  | 1.2 | 10.8 | 20.4 |  | 1.9 | 12.6 | 24.6 | 29.7 |
 | Bird-SQL (dev) | 45.6 | 54.4 |  | 58.7 | 59.3 |  | 12.2 | 33.8 | 46.7 |  | 6.4 | 36.3 | 47.9 | 54.4 |
@@ -770,7 +770,7 @@ Léonard Hussenot\
 
 |        | Gemma 2 |      | Gemma 3  |     |      |      |      |          |     |
 |:-------|:-------:|:----:|:--------:|:---:|:----:|:----:|:----:|:--------:|:---:|
-| 2-4    |   2B    |  9B  |   27B    |     |  1B  |  4B  | 12B  |   27B    |     |
+|  |   2B    |  9B  |   27B    |     |  1B  |  4B  | 12B  |   27B    |     |
 | HellaS |  72.9   | 81.9 | **86.4** |     | 62.3 | 77.2 | 84.2 |   85.6   |     |
 | BoolQ  |  75.6   | 77.5 |   76.2   |     | 63.2 | 72.3 | 78.8 | **82.4** |     |
 | PIQA   |  78.1   | 81.9 | **83.5** |     | 73.8 | 79.6 | 81.8 |   83.3   |     |
@@ -789,7 +789,7 @@ Table 9: Factuality, common-sense performance and reasoning after pre-training p
 
 |              | Gemma 2 |      | Gemma 3  |     |      |      |          |
 |:-------------|:-------:|:----:|:--------:|:---:|:----:|:----:|:--------:|
-| 2-4          |   2B    |  9B  |   27B    |     |  4B  | 12B  |   27B    |
+|  |   2B    |  9B  |   27B    |     |  4B  | 12B  |   27B    |
 | MMLU         |  52.2   | 71.2 |   75.2   |     | 59.6 | 74.5 | **78.6** |
 | MMLUpro      |  22.2   | 43.7 |   49.4   |     | 29.2 | 45.3 | **52.2** |
 | AGIE         |  31.6   | 53.1 |   55.1   |     | 42.1 | 57.4 | **66.2** |
@@ -827,7 +827,7 @@ Table 11: Multimodal performance after pre-training phase. The scores are on the
 
 |              | PaliGemma 2 |          | Gemma 3  |     |       |       |          |
 |:-------------|:-----------:|:--------:|:--------:|:---:|:-----:|:-----:|:--------:|
-| 2-4          |     2B      |    9B    |   27B    |     |  4B   |  12B  |   27B    |
+|  |     2B      |    9B    |   27B    |     |  4B   |  12B  |   27B    |
 | DocVQA       |    81.6     |   86.3   |   85.1   |     | 86.1  | 89.0  | **89.5** |
 | InfoVQA      |    41.4     |   53.1   |   50.2   |     | 55.6  | 61.6  | **64.6** |
 | TextVQA      |    76.3     |   76.3   |   75.1   |     | 79.1  | 81.6  | **83.2** |
@@ -845,7 +845,7 @@ Table 12: Performance of pre-trained checkpoints after fine-tuning on multi-moda
 
 |          | Gemma 2 |      | Gemma 3 |     |      |      |      |          |
 |:---------|:-------:|:----:|:-------:|:---:|:----:|:----:|:----:|:--------:|
-| 2-4      |   2B    |  9B  |   27B   |     |  1B  |  4B  | 12B  |   27B    |
+|  |   2B    |  9B  |   27B   |     |  1B  |  4B  | 12B  |   27B    |
 | MGSM     |  18.7   | 57.3 |  68.0   |     | 2.04 | 34.7 | 64.3 | **74.3** |
 | GMMLU    |  43.3   | 64.0 |  69.4   |     | 24.9 | 57.0 | 69.4 | **75.7** |
 | WMT24    |  38.8   | 50.3 |  53.0   |     | 36.7 | 48.4 | 53.9 | **55.7** |
@@ -860,7 +860,7 @@ Table 13: Multilingual performance after the pre-training phase. IndicGenBench i
 
 |              | Gemma 2 |      | Gemma 3  |     |      |      |      |          |
 |:-------------|:-------:|:----:|:--------:|:---:|:----:|:----:|:----:|:--------:|
-| 2-4          |   2B    |  9B  |   27B    |     |  1B  |  4B  | 12B  |   27B    |
+|  |   2B    |  9B  |   27B    |     |  1B  |  4B  | 12B  |   27B    |
 | XQuAD Indic  |  54.3   | 73.1 |   74.9   |     | 43.1 | 68.3 | 75.2 | **77.8** |
 | XORQA in-en  |  66.2   | 69.3 | **72.5** |     | 56.3 | 68.3 | 69.8 |   70.4   |
 | XORQA in-xx  |  31.2   | 40.8 |   44.3   |     | 27.1 | 39.8 | 43.8 | **46.0** |
@@ -872,7 +872,7 @@ Table 14: Detailed IndicGenBench performance after the pre-training phase.
 
 |       |         | Gemma 3 PT |          | Gemma 3 IT |     |      |      |          |
 |:------|:-------:|:----------:|:--------:|:----------:|:---:|:----:|:----:|:--------:|
-| 3-5   | Context |     4B     |   12B    |    27B     |     |  4B  | 12B  |   27B    |
+|  | Context |     4B     |   12B    |    27B     |     |  4B  | 12B  |   27B    |
 | RULER |   32K   |    67.1    | **90.6** |    85.9    |     | 61.4 | 80.3 | **91.1** |
 | RULER |  128K   |    51.7    | **80.7** |    72.9    |     | 46.8 | 57.1 | **66.0** |
 | MRCR  |   32K   |    44.7    |   59.8   |  **63.2**  |     | 49.8 | 53.7 | **63.2** |
@@ -908,7 +908,7 @@ Table 17: Performance of instruction fine-tuned (IT) models on vision understand
 
 |               | Gemma 2 |      | Gemma 3  |     |      |      |      |          |
 |:--------------|:-------:|:----:|:--------:|:---:|:----:|:----:|:----:|:--------:|
-| 2-4           |   2B    |  9B  |   27B    |     |  1B  |  4B  | 12B  |   27B    |
+|  |   2B    |  9B  |   27B    |     |  1B  |  4B  | 12B  |   27B    |
 | MMLU          |  56.1   | 71.3 |   76.2   |     | 38.8 | 58.1 | 71.9 | **76.9** |
 | MBPP          |  36.6   | 59.2 |   67.4   |     | 35.2 | 63.2 | 73.0 | **74.4** |
 | HumanEval     |  20.1   | 40.2 |   51.8   |     | 41.5 | 71.3 | 85.4 | **87.8** |

@@ -342,16 +342,6 @@ For criteria attributed exclusively to past conversations on which the model ach
 
 For every criterion in this reviewed subset, the information needed to satisfy it was also available elsewhere in the task or could be inferred from conversation titles alone. Thus, success on these criteria did not establish that the model retrieved the relevant facts from conversation contents. We observed the model searching conversation history, including in unsuccessful attempts, but its searches often relied on keywords and topical cues. For example:
 
-    [
-        language=bash,
-        basicstyle=,
-        columns=fullflexible,
-        keepspaces=true,
-        showstringspaces=false,
-        breaklines=true,
-        breakatwhitespace=false,
-        linewidth=\linewidth
-    ]
     grep -Rni -E \
       'GAship|graduate assistant|full.?time|student loan|LING 800|dissertation credits|qualifying paper|registration' \
       /home/reference_files /home/conversation_history \

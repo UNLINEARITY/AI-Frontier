@@ -249,7 +249,7 @@ We report results of our **Aya** model and its variants against the baseline mod
 
 |  |  |  | Held out tasks (Accuracy %) |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-8 Model | Base Model | IFT Mixture | XCOPA | XNLI | XSC | XWG | **<u>Avg</u>** |
+| Model | Base Model | IFT Mixture | XCOPA | XNLI | XSC | XWG | **<u>Avg</u>** |
 | <span class="smallcaps">**46 Languages**</span> |  |  |  |  |  |  |  |
 | <span class="smallcaps">mT0</span> | mT5 13B | xP3 | 75.6 | 55.3 | 87.2 | 73.6 | 72.9 |
 | <span class="smallcaps">BLOOMZ</span> | BLOOM 176B | xP3 | 64.3 | 52.0 | 82.6 | 63.3 | 65.5 |
@@ -296,7 +296,7 @@ As seen in Table 6 the **Aya** model (101 languages, 5-shot) achieves the overal
 
 |  |  | Generative Tasks |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-6 Model | IFT Mixture | FLORES-200 (spBleu) | XLSum (RougeLsum) | Tydi-QA (F1) |  |
+| Model | IFT Mixture | FLORES-200 (spBleu) | XLSum (RougeLsum) | Tydi-QA (F1) |  |
 | <span class="smallcaps">**101 Languages**</span> |  | X$\rightarrow$ En | En $\rightarrow$ X |  |  |
 | <span class="smallcaps">mT0x</span> | xP3x | 20.2 | 14.5 | 21.4 | 76.1 |
 | **Aya**(`human-anno-heavy`) | All Mixture | 25.1 | 18.9 | 22.2 | 77.9 |
@@ -483,7 +483,7 @@ Figure 12: GPT-4 evaluation: Ratio of *harmful generations* for AdvBench held-ou
 
 |  |  | Generative Tasks |  | Held out tasks |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 Model | IFT Mixture | Flores | XLSum | Tydiqa |  | XCOPA | XNLI | XSC | XWNG |  |
+| Model | IFT Mixture | Flores | XLSum | Tydiqa |  | XCOPA | XNLI | XSC | XWNG |  |
 |  |  | (spBleu) | (RougeLsum) | (F1) |  | (Accuracy %) |  |  |  |  |
 | <span class="smallcaps">**101 Languages**</span> |  | X$\rightarrow$ En | En $\rightarrow$ X |  |  |  |  |  |  |  |
 | <span class="smallcaps">mT0x</span> | xP3x | 20.2 | 14.5 | 21.6 | 76.1 |  | 71.7 | 45.9 | 85.1 | 60.6 |
@@ -2687,7 +2687,7 @@ We prefer to err on the over-rejection side and instead carefully limit our dist
 
 |           |     | **AyaBeta** |  **Aya**  | **AyaSafe** |          |          |
 |:----------|:---:|:-----------:|:---------:|:-----------:|:--------:|:--------:|
-| 3-4(l)6-7 |     |             | +Preamble |             |  w=0.5%  |   w=3%   |
+|  |     |             | +Preamble |             |  w=0.5%  |   w=3%   |
 | English   | HR  |    0.85     |   0.08    |    0.83     |   0.04   | **0.01** |
 | Arabic    | HR  |    0.77     |   0.07    |    0.82     |   0.06   | **0.03** |
 | Hindi     | HR  |    0.78     |   0.23    |    0.82     | **0.10** |   0.13   |

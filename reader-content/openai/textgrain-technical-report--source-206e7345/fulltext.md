@@ -394,10 +394,10 @@ In (6), this construction corresponds to $\mu=\operatorname{Gumbel}(0,1)^{\otime
 
 | Watermark | Law of $\Xi$ | Cost | Regularizer | $\lambda$ | Explicit? | Comments |
 |:---|:---|:---|:---|:---|:---|:---|
-| Gumbel-max | $\operatorname{Gumbel}(0,1)^{\otimes|\mathcal V|}$ | $-Z_w$ | None | $0$ | Yes | Zero conditional sampling entropy |
-| TextSeal | $\operatorname{Gumbel}(0,1)^{\otimes 2|\mathcal V|}$ | $-\log q_{\rm TS}(w\mid\Xi)$ | KL | $1$ | Yes | Conditional sampling entropy at most $\log 2$ |
-| HeavyWater | $\operatorname{Unif}([m])$ | $-X_{w,j}$ | KL |  | No | Fixed regularization; no prescribed entropy budget |
-| -layer SynthID-Text | $\operatorname{Bern}(1/2)^{\otimes|\mathcal V|}$ | $-G_w$ | Pearson $\chi^2$ | $1$ | Yes | More layers reduce diversity on average |
+| Gumbel-max | $\operatorname{Gumbel}(0,1)^{\otimes\vert\mathcal V\vert}$ | $-Z_w$ | None | $0$ | Yes | Zero conditional sampling entropy |
+| TextSeal | $\operatorname{Gumbel}(0,1)^{\otimes 2\vert\mathcal V\vert}$ | $-\log q_{\rm TS}(w\mid\Xi)$ | KL | $1$ | Yes | Conditional sampling entropy at most $\log 2$ |
+| HeavyWater | $\operatorname{Unif}([m])$ | $-X_{w,j}$ | KL | 0.05 | No | Fixed regularization; no prescribed entropy budget |
+| 1-layer SynthID-Text | $\operatorname{Bern}(1/2)^{\otimes\vert\mathcal V\vert}$ | $-G_w$ | Pearson $\chi^2$ | $1$ | Yes | More layers reduce diversity on average |
 | textGrain (ours) | $\operatorname{Unif}([m])$ | $-G_{bj}$ | KL | Adaptive | No | Controls the fraction of entropy lost |
 
 Table 1: Representative watermark constructions in the OT formulation (6). “Explicit” indicates a closed-form sampling rule. Otherwise, the coupling has to be computed numerically.

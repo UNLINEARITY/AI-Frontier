@@ -6,7 +6,7 @@ source_sha256: 805ca645079c287664890bdea737e22ebc8a66aca6e8f0a03d0ffeca86c4d17f
 ocr_sha256: d4dead7acc648053b9c12c405d6a41a72396c5903dc89f028dbbf77e401eadc9
 ---
 
-## Veo 3 Model Card
+# Veo 3 Model Card
 
 Model Cards are intended to provide developers with essential, summarized information on models, including overviews of known limitations and mitigation approaches. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. The model card below covers Veo 3 and subsequent versions.
 
@@ -58,13 +58,10 @@ Acceptable Usage: Google's Generative AI Prohibited Use Policy applies to uses o
 
 Responsibility and Safety Evaluation Approach: The development of Veo 3 was driven in partnership with safety and responsibility teams. A range of evaluations and activities were held prior to release to improve models and inform decision-making. These evaluations and activities align with Google's AI Principles and responsible AI approach. The evaluations and reviews below were used for Veo 3 at the model level:
 
-\- Development evaluations were designed internally, based on internal and external benchmarks, and conducted for the purpose of baselining and improving on responsibility criteria as Veo 3 was developed.
-
-\- Assurance evaluations were conducted for the purpose of governance and independent review, and were developed and run by a group outside of the model development team.
-
-\- Red teaming was conducted by a mix of specialist internal and external teams. Discovery of potential weaknesses was used to mitigate risks and improve evaluation approaches internally.
-
-\- Ethics & Safety Reviews were conducted ahead of the model’s release
+- Development evaluations were designed internally, based on internal and external benchmarks, and conducted for the purpose of baselining and improving on responsibility criteria as Veo 3 was developed.
+- Assurance evaluations were conducted for the purpose of governance and independent review, and were developed and run by a group outside of the model development team.
+- Red teaming was conducted by a mix of specialist internal and external teams. Discovery of potential weaknesses was used to mitigate risks and improve evaluation approaches internally.
+- Ethics & Safety Reviews were conducted ahead of the model’s release
 
 In addition to evaluations above, system-level safety evaluations and reviews are run within the context of specific applications that models are deployed within.
 
@@ -82,6 +79,5 @@ Risks: Two categories of content related risks were broadly identified:
 
 Mitigations: Safety and responsibility were built into Veo through efforts which targeted pre-training and post-training interventions, following similar approaches to Gemini efforts:
 
-\- Pre-training mitigations included measures such as safety filtering of pre-training data according to risk areas, and removing duplicated and conceptually similar videos. Synthetic captions were generated to improve the variety and diversity of concepts associated with videos in the training data, and training data was analysed for potentially harmful data and representation in consideration to fairness issues.
-
-\- Post-training mitigations included applying tools such as SynthID watermarking and production filtering to reduce information integrity harms and minimise harmful outputs.
+- Pre-training mitigations included measures such as safety filtering of pre-training data according to risk areas, and removing duplicated and conceptually similar videos. Synthetic captions were generated to improve the variety and diversity of concepts associated with videos in the training data, and training data was analysed for potentially harmful data and representation in consideration to fairness issues.
+- Post-training mitigations included applying tools such as SynthID watermarking and production filtering to reduce information integrity harms and minimise harmful outputs.

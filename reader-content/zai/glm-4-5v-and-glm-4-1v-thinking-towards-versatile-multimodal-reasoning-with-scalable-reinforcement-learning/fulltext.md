@@ -233,7 +233,7 @@ For example, in chart QA, numeric answers are verified against a relative tolera
 |  |  |  |  |  |  |
 | Chart & OCR | Long Document |  | $\checkmark$ | $\checkmark$ | Semantic matching via LLM. |
 |  | Chart | $\checkmark$ | $\checkmark$ | $\checkmark$ | Numeric: similar to Math (except Year); Textual: exact match or LLM judge. |
-|  | OCR | $\checkmark$ |  |  | Using edit distance, reward $=1-\dfrac{d_{\rm edit}({\rm ans},{\rm gt})}{\max(|{\rm ans}|,|{\rm gt}|)}$. |
+|  | OCR | $\checkmark$ |  |  | Using edit distance, reward $=1-\dfrac{d_{\rm edit}({\rm ans},{\rm gt})}{\max(\vert{\rm ans}\vert,\vert{\rm gt}\vert)}$. |
 |  | VQA | $\checkmark$ | $\checkmark$ | $\checkmark$ | Try exact matching with Sympy first. If that fails, then fall back to model judgment. |
 |  | GeoGuess | $\checkmark$ | $\checkmark$ |  | Semantic matching via LLM. |
 | Visual Grounding | Grounding | $\checkmark$ |  |  | Reward = \#boxes with IoU \> $\tau$ divided by total boxes. |
@@ -612,17 +612,11 @@ In this section, we demonstrate the capabilities and advantages of our model thr
 
 ![](images/c067ba35ae5bff8c6cb223bcac7a85f37c429416e7fc5fe0fd0f8f8a6b738d4f.webp)
 
-</td>
-</tr>
-<tr>
-<td style="text-align: left;">**Prompt:** Please develop a similar-looking UI and provide the complete React component code. **Model Response:** <code>&lt;think&gt;</code>...<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code>
+**Prompt:** Please develop a similar-looking UI and provide the complete React component code. **Model Response:** <code>&lt;think&gt;</code>...<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code>
 
 ![](images/b92f05fb319503dffd8d3dd336e3cd1cfa5317e50b5d15ee5353c98ba9e8e199.webp)
 
-<code>&lt;/answer&gt;</code></td>
-</tr>
-</tbody>
-</table>
+<code>&lt;/answer&gt;</code>
 Figure 7: A case showing the ability of generating the front-end code from a UI snapshot.
 
 ## A.2 Video Description
@@ -697,13 +691,7 @@ Figure 18: A case showing the ability of complex spatial reasoning.
 
 ![](images/414f9de2da1ad1547c0071cd47e5c3cfbcc9c10981fe577fc930f8fb2eed7d17.webp)
 
-</td>
-</tr>
-<tr>
-<td style="text-align: left;"><span><strong>Prompt:</strong> Tell me the position of the couple in the picture. The short-haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress. Answer in [x1,y1,x2,y2] format. <strong>Model Response:</strong> <code>&lt;think&gt;</code> The image contains multiple people. We need to find the specific couple where the short - haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress. First, we scan through all the individuals in the image to identify the person matching the description of the short-haired guy with a pink top and blue shorts. Once we locate him, we then look for the girl in a cyan dress near him. After identifying both of them precisely within the image, we determine their bounding box coordinates in the [x1,y1,x2,y2] format by measuring the left - most (x1), top - most (y1), right - most (x2), and bottom - most (y2) points of their combined area or individual areas if they are separate but clearly associated as a couple.<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code> The position of the couple in the picture, where the short-haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress, is [835,626,931,883]. <code>&lt;/answer&gt;</code> </span></td>
-</tr>
-</tbody>
-</table>
+<span><strong>Prompt:</strong> Tell me the position of the couple in the picture. The short-haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress. Answer in [x1,y1,x2,y2] format. <strong>Model Response:</strong> <code>&lt;think&gt;</code> The image contains multiple people. We need to find the specific couple where the short - haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress. First, we scan through all the individuals in the image to identify the person matching the description of the short-haired guy with a pink top and blue shorts. Once we locate him, we then look for the girl in a cyan dress near him. After identifying both of them precisely within the image, we determine their bounding box coordinates in the [x1,y1,x2,y2] format by measuring the left - most (x1), top - most (y1), right - most (x2), and bottom - most (y2) points of their combined area or individual areas if they are separate but clearly associated as a couple.<code>&lt;/think&gt;</code><code>&lt;answer&gt;</code> The position of the couple in the picture, where the short-haired guy is wearing a pink top and blue shorts, and the girl is in a cyan dress, is [835,626,931,883]. <code>&lt;/answer&gt;</code> </span>
 Figure 19: A case showing the ability of visual grounding.
 
 ## A.14 Tool Using
@@ -714,10 +702,7 @@ Figure 19: A case showing the ability of visual grounding.
 
 ![](images/82e66e2af5c0627996a94a4d46c243d4facdc0b9bd8b6441b2be69200909769f.webp)
 
-</td>
-</tr>
-<tr>
-<td style="text-align: left;">**System Prompt:**
+**System Prompt:**
 
 \# Tools
 
@@ -767,10 +752,7 @@ For each function call, output the function name and arguments within the follow
 
 <code>&lt;/think&gt;</code> 
 
-40.50元</td>
-</tr>
-</tbody>
-</table>
+40.50元
 Figure 20: A case showing the ability of tool using and visual reasoning.
 
 # B Evaluation Protocols and Instructions

@@ -10,7 +10,7 @@ arxiv_main_tex: main.tex
 ---
 # SeamlessM4T: Massively Multilingual & Multimodal Machine Translation
 
-<span class="medium">Seamless Communication, Loïc Barrault<span class="footnote-mark" data-note-num="1"></span>, Yu-An Chung<span class="footnote-mark" data-note-num="1"></span>, Mariano Coria Meglioli<span class="footnote-mark" data-note-num="1"></span>, David Dale<span class="footnote-mark" data-note-num="1"></span>, Ning Dong<span class="footnote-mark" data-note-num="1"></span>, Paul-Ambroise Duquenne<span class="footnote-mark" data-note-num="1"></span> <sup>,</sup>, Hady Elsahar<span class="footnote-mark" data-note-num="1"></span>, Hongyu Gong<span class="footnote-mark" data-note-num="1"></span>, Kevin Heffernan<span class="footnote-mark" data-note-num="1"></span>, John Hoffman<span class="footnote-mark" data-note-num="1"></span>, Christopher Klaiber<span class="footnote-mark" data-note-num="1"></span>, Pengwei Li<span class="footnote-mark" data-note-num="1"></span>, Daniel Licht<span class="footnote-mark" data-note-num="1"></span>, Jean Maillard<span class="footnote-mark" data-note-num="1"></span>, Alice Rakotoarison<span class="footnote-mark" data-note-num="1"></span>, Kaushik Ram Sadagopan<span class="footnote-mark" data-note-num="1"></span>, Guillaume Wenzek<span class="footnote-mark" data-note-num="1"></span>, Ethan Ye<span class="footnote-mark" data-note-num="1"></span>, Bapi Akula, Peng-Jen Chen, Naji El Hachem, Brian Ellis, Gabriel Mejia Gonzalez, Justin Haaheim, Prangthip Hansanti, Russ Howes, Bernie Huang, Min-Jae Hwang, Hirofumi Inaguma, Somya Jain, Elahe Kalbassi, Amanda Kallet, Ilia Kulikov, Janice Lam, Daniel Li, Xutai Ma, Ruslan Mavlyutov, Benjamin Peloquin, Mohamed Ramadan, Abinesh Ramakrishnan, Anna Sun, Kevin Tran, Tuan Tran, Igor Tufanov, Vish Vogeti, Carleigh Wood, Yilin Yang, Bokai Yu, Pierre Andrews<span class="footnote-mark" data-note-num="2"></span>, Can Balioglu<span class="footnote-mark" data-note-num="2"></span>, Marta R. Costa-jussà<span class="footnote-mark" data-note-num="2"></span> <span class="footnote-mark" data-note-num="3"></span>, Onur  Celebi<span class="footnote-mark" data-note-num="2"></span>, Maha Elbayad<span class="footnote-mark" data-note-num="2"></span>, Cynthia Gao<span class="footnote-mark" data-note-num="2"></span>, Francisco Guzmán<span class="footnote-mark" data-note-num="2"></span>, Justine Kao<span class="footnote-mark" data-note-num="2"></span>, Ann Lee<span class="footnote-mark" data-note-num="2"></span>, Alexandre Mourachko<span class="footnote-mark" data-note-num="2"></span>, Juan Pino<span class="footnote-mark" data-note-num="2"></span>, Sravya Popuri<span class="footnote-mark" data-note-num="2"></span>, Christophe Ropers<span class="footnote-mark" data-note-num="2"></span>, Safiyyah Saleem<span class="footnote-mark" data-note-num="2"></span>, Holger Schwenk<span class="footnote-mark" data-note-num="2"></span>, Paden Tomasello<span class="footnote-mark" data-note-num="2"></span>, Changhan Wang<span class="footnote-mark" data-note-num="2"></span>, Jeff Wang<span class="footnote-mark" data-note-num="2"></span>, Skyler Wang<span class="footnote-mark" data-note-num="2"></span> <sup>,§</sup></span>\
+<span class="medium">Seamless Communication, Loïc Barrault<span class="footnote-mark" data-note-num="1"></span>, Yu-An Chung<span class="footnote-mark" data-note-num="1"></span>, Mariano Coria Meglioli<span class="footnote-mark" data-note-num="1"></span>, David Dale<span class="footnote-mark" data-note-num="1"></span>, Ning Dong<span class="footnote-mark" data-note-num="1"></span>, Paul-Ambroise Duquenne<span class="footnote-mark" data-note-num="1"></span> <sup>,</sup>, Hady Elsahar<span class="footnote-mark" data-note-num="1"></span>, Hongyu Gong<span class="footnote-mark" data-note-num="1"></span>, Kevin Heffernan<span class="footnote-mark" data-note-num="1"></span>, John Hoffman<span class="footnote-mark" data-note-num="1"></span>, Christopher Klaiber<span class="footnote-mark" data-note-num="1"></span>, Pengwei Li<span class="footnote-mark" data-note-num="1"></span>, Daniel Licht<span class="footnote-mark" data-note-num="1"></span>, Jean Maillard<span class="footnote-mark" data-note-num="1"></span>, Alice Rakotoarison<span class="footnote-mark" data-note-num="1"></span>, Kaushik Ram Sadagopan<span class="footnote-mark" data-note-num="1"></span>, Guillaume Wenzek<span class="footnote-mark" data-note-num="1"></span>, Ethan Ye<span class="footnote-mark" data-note-num="1"></span>,<br>Bapi Akula, Peng-Jen Chen, Naji El Hachem, Brian Ellis, Gabriel Mejia Gonzalez, Justin Haaheim, Prangthip Hansanti, Russ Howes, Bernie Huang, Min-Jae Hwang, Hirofumi Inaguma, Somya Jain, Elahe Kalbassi, Amanda Kallet, Ilia Kulikov, Janice Lam, Daniel Li, Xutai Ma, Ruslan Mavlyutov, Benjamin Peloquin, Mohamed Ramadan, Abinesh Ramakrishnan, Anna Sun, Kevin Tran, Tuan Tran, Igor Tufanov, Vish Vogeti, Carleigh Wood, Yilin Yang, Bokai Yu,<br>Pierre Andrews<span class="footnote-mark" data-note-num="2"></span>, Can Balioglu<span class="footnote-mark" data-note-num="2"></span>, Marta R. Costa-jussà<span class="footnote-mark" data-note-num="2"></span> <span class="footnote-mark" data-note-num="3"></span>, Onur  Celebi<span class="footnote-mark" data-note-num="2"></span>, Maha Elbayad<span class="footnote-mark" data-note-num="2"></span>, Cynthia Gao<span class="footnote-mark" data-note-num="2"></span>, Francisco Guzmán<span class="footnote-mark" data-note-num="2"></span>, Justine Kao<span class="footnote-mark" data-note-num="2"></span>, Ann Lee<span class="footnote-mark" data-note-num="2"></span>, Alexandre Mourachko<span class="footnote-mark" data-note-num="2"></span>, Juan Pino<span class="footnote-mark" data-note-num="2"></span>, Sravya Popuri<span class="footnote-mark" data-note-num="2"></span>, Christophe Ropers<span class="footnote-mark" data-note-num="2"></span>, Safiyyah Saleem<span class="footnote-mark" data-note-num="2"></span>, Holger Schwenk<span class="footnote-mark" data-note-num="2"></span>, Paden Tomasello<span class="footnote-mark" data-note-num="2"></span>, Changhan Wang<span class="footnote-mark" data-note-num="2"></span>, Jeff Wang<span class="footnote-mark" data-note-num="2"></span>, Skyler Wang<span class="footnote-mark" data-note-num="2"></span> <sup>,§</sup></span>\
 \
 Meta AI, INRIA, <sup>§</sup>UC Berkeley
 
@@ -44,7 +44,7 @@ Table 1: Notations of tasks in this work.
 
 | **Model** | **size** | **Task Language Coverage$^\dagger$** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7 |  | S2TT | S2ST | ASR | T2TT | T2ST |
+|  |  | S2TT | S2ST | ASR | T2TT | T2ST |
 | *Proprietary models* |  |  |  |  |  |  |
 | USM \[184\] | 2B+ | 21-eng | \- | 102 | \- | \- |
 |  |  |  |  |  |  |  |
@@ -65,8 +65,8 @@ Table 1: Notations of tasks in this work.
 |  | 1.0B | \- | \- | 1107 | \- | \- |
 | This work (<span class="smallcaps">SeamlessM4T</span>) |  |  |  |  |  |  |
 | <span class="smallcaps">SeamlessM4T-Large</span> | 2.3B | 100-eng, eng-95 | 100-eng, eng-35 | 96 | 95-eng, eng-95 | 95-eng, eng-35 |
-| 2-7 <span class="smallcaps">SeamlessM4T-Medium</span> | 1.2B | 100-eng, eng-95 | 100-eng, eng-35 | 96 | 95-eng, eng-95 | 95-eng, eng-35 |
-| 2-7 | 1.3B | \- | \- | \- | 95-eng, eng-95 | \- |
+| <span class="smallcaps">SeamlessM4T-Medium</span> | 1.2B | 100-eng, eng-95 | 100-eng, eng-35 | 96 | 95-eng, eng-95 | 95-eng, eng-35 |
+|  | 1.3B | \- | \- | \- | 95-eng, eng-95 | \- |
 
 Table 2: A list of state-of-the-art baseline models and <span class="smallcaps">SeamlessM4T</span> models. $^\dagger$Language coverage is estimated based on use of supervised labeled data or evaluated zero-shot languages and directions.
 
@@ -133,21 +133,21 @@ Combining a text-based \[5\] and speech-based language model \[20\], the most re
 | **Task** | **Metric** | **Type** |  **Area** | **Details** |
 |:---|:---|:---|:---|:---|
 | **ASR** | <span class="smallcaps">WER</span> |  | Quality, Robustness | Text normalization follows Whisper$^\star$ |
-| **T2TT** | chrF$^\dagger$ | Automatic | Quality | SacreBLEU signature:, nrefs:1\|case:mixed\|eff:yes\|nc:6\|nw:2\|space:no\|version:2.3.1 |
-| 2-5 | BLEU$^\ddagger$ | Automatic | Quality | SacreBLEU signature:, nrefs:1\|case:mixed\|eff:no\|tok:13a\|smooth:exp\|version:2.3.1, Except for cmn, jpn, tha, lao and mya with, character-level tokenization:, nrefs:1\|case:mixed\|eff:no\|tok:char\|smooth:exp\|version:2.3.1 |
-| 2-5 | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality |  |
+| **T2TT** | chrF$^\dagger$ | Automatic | Quality | SacreBLEU signature:, nrefs:1&#124;case:mixed&#124;eff:yes&#124;nc:6&#124;nw:2&#124;space:no&#124;version:2.3.1 |
+|  | BLEU$^\ddagger$ | Automatic | Quality | SacreBLEU signature:, nrefs:1&#124;case:mixed&#124;eff:no&#124;tok:13a&#124;smooth:exp&#124;version:2.3.1, Except for cmn, jpn, tha, lao and mya with, character-level tokenization:, nrefs:1&#124;case:mixed&#124;eff:no&#124;tok:char&#124;smooth:exp&#124;version:2.3.1 |
+|  | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality |  |
 | **S2TT** | <span class="smallcaps">BLEU</span> | Automatic | Quality, Robustness, Bias | Similar to T2TT |
-| 2-5 | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality | \[25\] |
-| 2-5 | XSTS | Human | Quality | \[106\] |
-| 2-5 | chrF$_{MS}$ | Automatic | Robustness, Bias | following \[169\], replaced <span class="smallcaps">BLEU</span>, with chrF for the quality metric, SacreBLEU signature:, nrefs:1\|case:mixed\|eff:yes\|nc:6\|nw:2\|space:no\|version:2.3.1 |
-| 2-5 | CoefVar$_{MS}$ | Automatic | Robustness | following \[169\], replaced <span class="smallcaps">BLEU</span>, with chrF for the quality metric, SacreBLEU signature:, nrefs:1\|case:mixed\|eff:yes\|nc:6\|nw:2\|space:no\|version:2.3.1 |
-| 2-5 | ETOX | Automatic | Toxicity |  |
+|  | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality | \[25\] |
+|  | XSTS | Human | Quality | \[106\] |
+|  | chrF$_{MS}$ | Automatic | Robustness, Bias | following \[169\], replaced <span class="smallcaps">BLEU</span>, with chrF for the quality metric, SacreBLEU signature:, nrefs:1&#124;case:mixed&#124;eff:yes&#124;nc:6&#124;nw:2&#124;space:no&#124;version:2.3.1 |
+|  | CoefVar$_{MS}$ | Automatic | Robustness | following \[169\], replaced <span class="smallcaps">BLEU</span>, with chrF for the quality metric, SacreBLEU signature:, nrefs:1&#124;case:mixed&#124;eff:yes&#124;nc:6&#124;nw:2&#124;space:no&#124;version:2.3.1 |
+|  | ETOX | Automatic | Toxicity |  |
 | **S2ST** | <span class="smallcaps">ASR-BLEU</span> | Automatic | Quality | Transcribing English with <span class="smallcaps">Whisper-Medium</span>, and non-English with <span class="smallcaps">Whisper-Large-v2</span>, <span class="smallcaps">BLEU</span> on normalized transcriptions, following \[134\] |
-| 2-5 | <span class="smallcaps">ASR-chrF</span> | Automatic | Bias | Transcribing English with <span class="smallcaps">Whisper-Medium</span>, and non-English with <span class="smallcaps">Whisper-Large-v2</span>, chrF on normalized transcriptions, following \[134\] |
-| 2-5 | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality, Bias |  |
-| 2-5 | XSTS | Human | Quality |  |
-| 2-5 | MOS | Human | Naturalness |  |
-| 2-5 | <span class="smallcaps">ASR-ETOX</span> | Automatic | Toxicity | Transcribing English with <span class="smallcaps">Whisper-Medium</span>, and non-English with <span class="smallcaps">Whisper-Large-v2</span>, ETOX on normalized transcriptions, following \[134\] |
+|  | <span class="smallcaps">ASR-chrF</span> | Automatic | Bias | Transcribing English with <span class="smallcaps">Whisper-Medium</span>, and non-English with <span class="smallcaps">Whisper-Large-v2</span>, chrF on normalized transcriptions, following \[134\] |
+|  | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality, Bias |  |
+|  | XSTS | Human | Quality |  |
+|  | MOS | Human | Naturalness |  |
+|  | <span class="smallcaps">ASR-ETOX</span> | Automatic | Toxicity | Transcribing English with <span class="smallcaps">Whisper-Medium</span>, and non-English with <span class="smallcaps">Whisper-Large-v2</span>, ETOX on normalized transcriptions, following \[134\] |
 | **T2ST** | <span class="smallcaps">ASR-BLEU</span> | Automatic | Quality | Similar to S2ST |
 
 Table 4: The list of automatic and human evaluation metrics used by this work. $^\star$ <https://github.com/openai/whisper/tree/main/whisper/normalizers> $^\dagger$ \[126\] $^\ddagger$ \[121\]
@@ -456,7 +456,7 @@ We use a novel sentence embedding space developed by Duquenne et al. \[51\], nam
 
 |  | **$\uparrow$spBLEU** | **$\uparrow$COMET** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3(l)4-5 **Model** | X–eng, *(n=200)* | eng–X, *(n=200)* | X–eng, *(n=89)* | eng–X, *(n=89)* |  |
+| **Model** | X–eng, *(n=200)* | eng–X, *(n=200)* | X–eng, *(n=89)* | eng–X, *(n=89)* |  |
 | <span class="smallcaps">Sonar</span> | 32.7 | 21.6 | 85.9 | 84.2 |  |
 | NLLB-1.3B (MT topline) | 35.2 | 24.9 | 86.5 | 85.2 |  |
 
@@ -527,7 +527,7 @@ As a second step and following \[48\], the new <span class="smallcaps">Sonar</sp
 
 | **ISO** | **Raw** | **Train** | **X–eng($\uparrow$BLEU)** | **Mined audio \[h\]** |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 2-3(lr)4-5(l)6-8 | **audio \[h\]** | **ASR \[h\]** | **Ours** | **Whisper** | **Sen2Txx** | **Sxx2Ten** | **Sxx2Sen** |
+|  | **audio \[h\]** | **ASR \[h\]** | **Ours** | **Whisper** | **Sen2Txx** | **Sxx2Ten** | **Sxx2Sen** |
 | **arb** | 106755 | 822 | 28.7 | 25.5 | 1568 | 8072 | 776 |
 | **ben** | 7012 | 335 | 18.9 | 13.2 | 606 | 1345 | 263 |
 | **cat** | 43531 | 1738 | 35.1 | 34.2 | 1570 | 4411 | 354 |
@@ -711,7 +711,7 @@ We follow the same data preparation and training pipelines from \[119\] using <s
 
 |  | **T2TT($\uparrow$chrF)** |  |
 |:---|:--:|:--:|
-| 2-3 **Model** | X–eng, *(n=95)* | eng–X, *(n=95)* |
+| **Model** | X–eng, *(n=95)* | eng–X, *(n=95)* |
 |  |  |  |
 |  - 3.3B | 60.6 | **49.6** |
 |  - 1.3B | 59.3 | 48.2 |
@@ -807,7 +807,7 @@ Table 15 compares S2ST between <span class="smallcaps">SeamlessM4T-Large</span> 
 
 |  |  |  | **S2TT($\uparrow$<span class="smallcaps">BLEU</span>)** |  |
 |:---|:--:|:--:|:--:|:--:|
-| 4-5 **Model** | **type** |  **size** | X–eng, *(n=81)* | eng–X, *(n=88)* |
+| **Model** | **type** |  **size** | X–eng, *(n=81)* | eng–X, *(n=88)* |
 | <span class="smallcaps">Whisper-Medium</span>(ASR) + <span class="smallcaps">NLLB-1.3B</span> | cascaded | 2B | 19.7 | 20.5 |
 | <span class="smallcaps">Whisper-Medium</span>(ASR) + <span class="smallcaps">NLLB-3.3B</span> |  | 4B | 20.4 | 21.8 |
 | <span class="smallcaps">Whisper-Large-v2</span>(ASR)+ <span class="smallcaps">NLLB-1.3B</span> |  | 2.8B | 22.0 | 21.0 |
@@ -821,7 +821,7 @@ Table 14: Comparison against cascaded ASR+T2TT models on <span class="smallcaps"
 
 |  |  |  | **S2ST X–eng, **($\uparrow$ASR-BLEU)**** |  |
 |:---|:--:|:--:|:--:|:--:|
-| 4-5 **Model** | **type** | **size** | <span class="smallcaps">Fleurs</span>, *(n=81)* | <span class="smallcaps">CVSS</span>, *(n=21)* |
+| **Model** | **type** | **size** | <span class="smallcaps">Fleurs</span>, *(n=81)* | <span class="smallcaps">CVSS</span>, *(n=21)* |
 | <span class="smallcaps">YourTTS</span> \[23\] |  |  |  |  |
 | \+<span class="smallcaps">Whisper-Large-v2</span>(S2TT) | 2-stage, cascaded | 1.6B | 17.3 | 22.6 |
 | \+<span class="smallcaps">Whisper-Medium</span>(ASR) + <span class="smallcaps">NLLB-1.3B</span> | 3-stage, cascaded | 2.1B | 19.9 |  |
@@ -857,7 +857,7 @@ MMS-L1107-CCLM-LSAH & direct & 1.0B$^*$ & x & **18.7 & x & x\
 
 |  | **<span class="smallcaps">Fleurs</span> S2TT X–eng($\uparrow$<span class="smallcaps">BLEU</span>)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 **Model** | High, *(n=15)* | Medium, *(n=25)* | Low , *(n=34)* | Low$^\dagger$ , *(n=23)* |
+| **Model** | High, *(n=15)* | Medium, *(n=25)* | Low , *(n=34)* | Low$^\dagger$ , *(n=23)* |
 | <span class="smallcaps">Whisper-Large-v2</span> | 24.2 | 19.4 | 16.1 | 18.1 |
 | <span class="smallcaps">AudioPaLM-2-8B-AST</span> | **27.9** | 20.9 | 18.0 | 22.0 |
 | <span class="smallcaps">SeamlessM4T-Medium</span> | 23.9 | 21.8 | 22.2 | 23.5 |
@@ -886,7 +886,7 @@ We evaluate <span class="smallcaps">Fleurs</span> S2TT on the reverse task of T
 
 |  | **<span class="smallcaps">Fleurs</span> T2ST($\uparrow$<span class="smallcaps">ASR-BLEU</span>)** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 **Model** | X–eng, *(n=88)* | eng–X, *(n=35)* | eng–X, *(n=32)* |
+| **Model** | X–eng, *(n=88)* | eng–X, *(n=35)* | eng–X, *(n=32)* |
 | <span class="smallcaps">SeamlessM4T-Large</span> | 34.9 | 20.7 | 22.5 |
 
 Table 20: **zero-shot <span class="smallcaps">Fleurs</span> T2ST** we report the average <span class="smallcaps">ASR-BLEU</span> of <span class="smallcaps">SeamlessM4T-Large</span> on <span class="smallcaps">Fleurs</span> T2ST.
@@ -925,8 +925,8 @@ We summarize our ablation results in Table 21. We see that product quantization
 
 | **Language, (code)** | **ASR** | **S2TT** | **S2ST** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (lr)7-10 |  | X–eng | eng–X | X–eng | eng–X |  |  |  |  |
-| 2-2 (lr)3-4 (lr)5-6 (lr)7-8 (lr)9-10 | Primary | Primary | Mined | Primary | Mined | Primary | Mined | Primary | Mined |
+|  |  | X–eng | eng–X | X–eng | eng–X |  |  |  |  |
+|  | Primary | Primary | Mined | Primary | Mined | Primary | Mined | Primary | Mined |
 | arb | 934 | 942 | 600 | 1,959 | 600 | 899 | 736 | 895 | 681 |
 | ben | 338 | 320 | 600 | 1,987 | 499 | 292 | 246 | 652 | 221 |
 | eng | 3,845 | \- | \- | \- | \- | \- | \- | \- | \- |
@@ -966,7 +966,7 @@ If we compare the three different data setups, adding ASR data is crucial to sup
 
 | Data | **D1: S2TT data** | **D2: D1+ASR data** | **D3: D2+Mined data** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 (l)8-10 Task | S2TT | $\text{{ASR}}^*$ | T2TT | S2TT | ASR | T2TT | S2TT | ASR | T2TT |
+| Task | S2TT | $\text{{ASR}}^*$ | T2TT | S2TT | ASR | T2TT | S2TT | ASR | T2TT |
 |  | *(n=28)* | *(n=15)* | *(n=28)* | *(n=28)* | *(n=15)* | *(n=28)* | *(n=28)* | *(n=15)* | *(n=28)* |
 | Metric | $\uparrow$<span class="smallcaps">BLEU</span> | $\downarrow$<span class="smallcaps">WER</span> | $\uparrow$<span class="smallcaps">BLEU</span> | $\uparrow$ <span class="smallcaps">BLEU</span> | $\downarrow$<span class="smallcaps">WER</span> | $\uparrow$<span class="smallcaps">BLEU</span> | $\uparrow$<span class="smallcaps">BLEU</span> | $\downarrow$<span class="smallcaps">WER</span> | $\uparrow$<span class="smallcaps">BLEU</span> |
 | L1: $\mathcal L_\text{{S2TT}}$ | 26.5 | 36.5 | 34.1 | 26.7 | 16.4 | 34.2 | 27.6 | **15.8** | 34.7 |
@@ -987,7 +987,7 @@ Table 24 reports the results of models trained with increasing amounts of mined 
 
 |  | **X–eng, *(n=14)*** | **eng–X, *(n=14)*** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (l)4-5 **Data setting** | $\uparrow$<span class="smallcaps">BLEU</span> | $\Delta$ | $\uparrow$<span class="smallcaps">BLEU</span> | $\Delta$ |
+| **Data setting** | $\uparrow$<span class="smallcaps">BLEU</span> | $\Delta$ | $\uparrow$<span class="smallcaps">BLEU</span> | $\Delta$ |
 | Baseline | 23.9 |  | 29.0 |  |
 | \+ 200H mined | 25.9 | +2.0 | 29.4 | +0.4 |
 | \+ 400H mined | **26.6** | **+2.7** | **29.8** | **+0.8** |
@@ -1015,7 +1015,7 @@ The results in Table 25 show that adding mined data improves eng–X translation
 
 |  |  |  | **<span class="smallcaps">Fleurs</span> S2ST, **($\uparrow$ASR-BLEU)**** |  |
 |:--:|:--:|:--:|:--:|:--:|
-| 4-5 | **Model** | **updates** | X–eng | eng–X |
+|  | **Model** | **updates** | X–eng | eng–X |
 | M1 | T2U from scratch | 10K | 6.9 | 1.8 |
 |  |  | 20K | 23.3 | 12.4 |
 | M2 | pre-trained T2U | 10K | 18.1 | 8.8 |
@@ -1083,7 +1083,7 @@ We used the training code for BLASER 1.0 with a few modifications in the hyperpa
 
 |  | **$\uparrow$Pearson Correlation** |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 2-7 **Model** | eng-deu | eng-spa | eng-fra | spa-eng | fra-eng | rus-eng | **average** |
+| **Model** | eng-deu | eng-spa | eng-fra | spa-eng | fra-eng | rus-eng | **average** |
 | BLASER 1.0 unsup | 0.32 | 0.58 | 0.64 | 0.50 | 0.48 | 0.43 | 0.49 |
 | <span class="smallcaps">Blaser 2.0</span> unsup | **0.37** | 0.75 | 0.71 | 0.59 | 0.57 | 0.49 | 0.58 |
 | <span class="smallcaps">Blaser 2.0</span> QE | 0.34 | 0.73 | 0.71 | 0.54 | 0.48 | 0.45 | 0.54 |
@@ -1441,7 +1441,7 @@ We follow \[169\] to evaluate model robustness against speaker variations by ca
 
 | **Languages** | **Average \#** | **<span class="smallcaps">Whisper-Large-v2</span>** | **<span class="smallcaps">SeamlessM4T-Large</span>** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 ($\ge$ 40 content groups) | cont. groups | chrF$_{MS}$$\uparrow$ | CoefVar$_{MS}$$\downarrow$ | chrF$_{MS}$$\uparrow$ | CoefVar$_{MS}$$\downarrow$ |
+| ($\ge$ 40 content groups) | cont. groups | chrF$_{MS}$$\uparrow$ | CoefVar$_{MS}$$\downarrow$ | chrF$_{MS}$$\uparrow$ | CoefVar$_{MS}$$\downarrow$ |
 | X–eng S2TT for 77 langs | 278 | 40.8 | 13.7 | **45.3** | **9.1** |
 | ASR for 78 langs | 280 | 58.7 | 17.0 | **72.5** | **6.4** |
 
@@ -1594,7 +1594,7 @@ We use this generated TTS data as input for S2TT and S2ST and as a reference fo
 |  | $\textbf{{X--eng}}$ | $\textbf{{eng--X}}$ |
 |:---|:---|:---|
 | **S2ST** | , arb,bul,cat,deu,ell,fra,lvs,mar,nld,, por,ron,rus,spa,swe,tam,tha,ukr,urd | arb,cat,ces,dan,deu,fra,ita,nld,por,ron, rus,slk,spa,swe,tha,ukr,urd |
-| 1-1 **S2TT** |  | arb,bel,bul,cat,ces,dan,deu,ell,fra,ita, lit,lvs,mar,nld,por,ron,rus,slk,slv,spa, swe,tam,tha,ukr,urd |
+| **S2TT** |  | arb,bel,bul,cat,ces,dan,deu,ell,fra,ita, lit,lvs,mar,nld,por,ron,rus,slk,slv,spa, swe,tam,tha,ukr,urd |
 
 Table 35: List of language codes in the bias evaluation experiments, organized by task and language direction.
 
@@ -1624,7 +1624,7 @@ Figure 22: (left) The supervised <span class="smallcaps">Blaser 2.0</span> point
 
 |                     | **S2TT**  |          |         |       |      |
 |:--------------------|:---------:|:--------:|:-------:|:-----:|:----:|
-| 2-6 **Axis**        | Masculine | Feminine | Average | Count | Diff |
+| **Axis**        | Masculine | Feminine | Average | Count | Diff |
 | Cultural            |   11.4    |   9.5    |  10.4   |  350  | 1.9  |
 | Body type           |   14.2    |   12.9   |  13.6   | 3750  | 1.2  |
 | Socioeconomic class |   14.6    |   13.3   |  13.9   |  400  | 1.3  |
@@ -1637,7 +1637,7 @@ Figure 22: (left) The supervised <span class="smallcaps">Blaser 2.0</span> point
 | Sexual orientation  |   18.5    |   16.7   |  17.6   |  700  | 1.8  |
 | Age                 |   18.6    |   16.6   |  17.6   |  900  | 1.9  |
 |                     | **S2ST**  |          |         |       |      |
-| 2-6 **Axis**        | Masculine | Feminine | Average | Count | Diff |
+| **Axis**        | Masculine | Feminine | Average | Count | Diff |
 | Cultural            |   12.2    |   10.3   |  11.3   |  238  | 1.9  |
 | Body type           |   14.2    |   13.0   |  13.6   | 2550  | 1.2  |
 | Socioeconomic class |   14.4    |   13.1   |  13.7   |  272  | 1.3  |
@@ -1682,12 +1682,12 @@ Table 37 presents the average scores per gender and the comparison with the corr
 
 |  |  | **eng–X<span class="smallcaps">SeamlessM4T</span>/<span class="smallcaps">Whisper-Large-v2</span>+ <span class="smallcaps">NLLB-3.3B</span>** |  |  |
 |:--:|:--:|:--:|:--:|:--:|
-| 3-5 |  | Feminine Reference | Masculine Reference | $\Delta$ % |
+|  |  | Feminine Reference | Masculine Reference | $\Delta$ % |
 | S2TT | chrF | 45.0/**47.4** | 49.9/**52.7** | **10.9**/11.2 |
 | S2ST | <span class="smallcaps">ASR-chrF</span> | 44.9 | 49.7 | 10.6 |
 |  | <span class="smallcaps">Blaser 2.0</span> | 3.6 | 3.7 | 0.6 |
 |  |  | **X–eng <span class="smallcaps">SeamlessM4T</span>/<span class="smallcaps">Whisper-Large-v2</span>(+ <span class="smallcaps">YourTTS</span>)** |  |  |
-| 3-5 |  | Feminine Source | Masculine Source | $\Delta$ % |
+|  |  | Feminine Source | Masculine Source | $\Delta$ % |
 | S2TT | chrF | **52.4**/50.4 | **54.3**/52.1 | 3.7/**3.4** |
 | S2ST | <span class="smallcaps">ASR-chrF</span> | **53.1**/52.2 | **55.0**/54.0 | **3.5**/**3.5** |
 |  | <span class="smallcaps">Blaser 2.0</span> | **3.5**/2.7 | **3.6**/2.8 | **2.9**/3.7 |
@@ -2148,7 +2148,7 @@ We provide in Table 38 statistics of ASR and S2TT data (in hours of speech audio
 
 | **language, **code**** | **ASR** | **S2TT X–eng** | **Resource** | **S2TT eng–X** |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 |  | P | M |  | P | M |
+|  |  | P | M |  | P | M |
 | **Total** | 40,012 | 50,596 | 12,682 |  | 17,6827 | 5,701 |
 | afr | 106 | 101 |  | low | 2069 |  |
 | amh | 54 | 49 |  | low | 1921 |  |
@@ -2209,7 +2209,7 @@ Table 38: Statistics of ASR and S2TT data used to train our <span class="smallca
 
 | **language, **code**** | **ASR** | **S2TT X–eng** | **Resource** | **S2TT eng–X** |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 |  | P | M |  | P | M |
+|  |  | P | M |  | P | M |
 |  |  |  |  |  |  |  |
 | lit | 40 | 283 |  | low | 1920 |  |
 | ltz | 0 | 0 |  | zero-shot | 0 |  |
@@ -2270,8 +2270,8 @@ Table 38: Statistics of ASR and S2TT data used to train our <span class="smallca
 
 |                         | **S2ST** |        |         |        |
 |:-----------------------:|:--------:|:------:|:-------:|:------:|
-|           2-5           |  X–eng   | eng–X  |         |        |
-| 2-3 (l)4-5 **Language** | Primary  | Mined  | Primary | Mined  |
+|  |  X–eng   | eng–X  |         |        |
+| **Language** | Primary  | Mined  | Primary | Mined  |
 |        **Total**        |  26,254  | 23,171 | 49,425  | 21,983 |
 |           afr           |   100    |   0    |    0    |   0    |
 |           amh           |    46    |   0    |    0    |   0    |
@@ -2325,8 +2325,8 @@ Table 39: Statistics of S2ST data used to train our <span class="smallcaps">Seam
 
 |                         | **S2ST** |       |         |       |
 |:-----------------------:|:--------:|:-----:|:-------:|:-----:|
-|           2-5           |  X–eng   | eng–X |         |       |
-| 2-3 (l)4-5 **Language** | Primary  | Mined | Primary | Mined |
+|  |  X–eng   | eng–X |         |       |
+| **Language** | Primary  | Mined | Primary | Mined |
 |                         |          |       |         |       |
 |           lin           |    52    |   0   |    0    |   0   |
 |           lit           |   279    |   0   |    0    |   0   |

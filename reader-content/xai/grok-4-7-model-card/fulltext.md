@@ -190,7 +190,7 @@ We evaluate Grok 4.7 on agentic tasks that accelerate physical-world engineering
 EEBench is an electrical engineering and chip design benchmark: models design circuits and other hardware that are graded for physical correctness and functionality.\* Grok 4.7 is evaluated with the Grok Build harness; peer models use their respective provider harnesses. Grok 4.7 scores $66.0\%$ at xhigh, compared with $60.0\%$ for Grok 4.6 at xhigh. GPT-6 Astra (max) scores $69.3\%$. Opus 5 (max) scores $61.6\%$.
 
 ![](images/97bebd19c2d656c3778d010551439f3c183bb75b11bff3a161206f2e5e739a05.webp)  
-Reward $(\%)$$^{†}$
+Reward $(\%)^{†}$
 
 \*As part of the V1 core corpus of the benchmark.
 

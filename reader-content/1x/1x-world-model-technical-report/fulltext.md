@@ -75,7 +75,8 @@ Our pipeline is flexible to video resolution. In practice, we train on both $256
 Most video generation models are text-to-video (T2V), using a language prompt to generate the video and, optionally, one or more reference frames for guidance. However, world models for simulating robot policies need to be action-controllable, steered by exact robot trajectories rather than loose directives like “Grab the mug” or “Wipe the countertop.” Furthermore, the world model should react to the agent’s actions according to the laws of physics.
 
 ![](images/5584a90dcacce48749f5008141c6df63baad65db8c92b00d862c7d1368eaa543.webp)  
-Figure 3: Real versus 1XWM-predicted outcomes when Neo executes an identical sequence of low-level commands. Each stacked strip starts after a brief context clip (omitted for clarity). Strip 1: The model closely matches the dynamics of Neo opening a door for a guest.  
+Figure 3: Real versus 1XWM-predicted outcomes when Neo executes an identical sequence of low-level commands. Each stacked strip starts after a brief context clip (omitted for clarity).
+Strip 1: The model closely matches the dynamics of Neo opening a door for a guest.
 Strip 2: Notice the real scene contains a mug to grasp, but the model, unaware of that object, still moves the gripper along the commanded trajectory and closes on empty space.
 
 In Figure 2, 1XWM generates four divergent futures for NEO, all starting from the same initial frame, picking up a mug, wiping the countertop, stepping backward, and playing an imaginary air guitar, each branching into its own realistic outcome.
@@ -159,10 +160,7 @@ On the Arcade task, we run the model continuously for ten minutes and reset the 
 
 We run all real-world policy evaluations of a particular experiment as a double-blind A/B experiment conducted on one robot run in one setting to minimize confounding variables. Operators execute autonomy with a random model being selected to run, and results are aggregated afterwards.
 
-![](images/708028f37c22f0e9f64d10984024add9a4761bc8c716540dd0fa599c13f36503.webp)
-
-![](images/7953b6f7a65ee923abcccbf8eeaa722f829dc36306acd2f4bbefc427b6c79126.webp)
-
+![](images/fig-3cb41736472bff845cad286d72fcace1a1e9516ff006473387356c43237df67e.webp)  
 Figure 7: We train two policy architectures (Policy 1 and 2) and use 1XWM to sweep checkpoints on Arcade for checkpoint selection. In practice, we find that a checkpoint that scores significantly higher on the world model evaluation is also likely to score higher in real eval, although the margins are not necessarily similar.  
 ![](images/3ce198a3f69392fafb57af08d2182d2eff4ab2b85d6cee81862f1cdc7abcb226.webp)  
 (a) Comparison of ViT-B vs. ViT-L as an image encoder for a particular policy architecture.
@@ -185,13 +183,7 @@ Unlike in checkpoint selection, architecture comparisons allow us to leverage mo
 
 As another experiment, we compare using two different image encoders, ViT-B and ViT-L Dosovitskiy et al. [2020], for a policy. We compare the most promising predicted checkpoints from both policies and see that the predicted better ViT-L model indeed performs better in the real world.
 
-![](images/bd2e9ccc461a73c1312feb0fb6ea1ba1e8a59a2e2983f0d04f15e915ba305425.webp)
-
-![](images/e6dfc192107d00f520872dd5f7262b14d68a889b5b297cfdb34d387eef94e657.webp)
-
-![](images/dfbd043a95e953925b989aaf92430bc7ae43507301becade3c9e14b31f296b89.webp)
-
-![](images/b2042e1f33f02aeb360a68fa823279ba246502a5cc15f90cf688ed62c072c79e.webp)  
+![](images/fig-33f77c086b4022feb084814f2fb76a7f8848f360d5b56e70dae4d44b8e7ad688.webp)  
 Figure 9: On four different base architectures A-D, we sweep 1XWM evaluation across checkpoints on the Arcade task. We compare two inference-time sampling strategies (green, mu-only vs blue max-conf). We notice a small difference across all experiments suggesting that mu-only sampling is better, and we find this generally holds in real.
 
 We could also compare architecture changes on several different variations of a model, by varying other independent components or simply running the comparison multiple times.

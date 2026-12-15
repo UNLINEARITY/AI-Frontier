@@ -6,9 +6,7 @@ source_sha256: 4f38096e3dffa489aeb429f85a17e07e0870ad1e8ebd480cb55bf0819515c267
 ocr_sha256: d09472eb628104ee01bbdb242167443dd87e249338dd073adcfeecb232fd3d62
 ---
 
-## Gemini 2.5 Deep Think Model Card
-
-# Gemini 2.5 Deep Think - Model Card
+# Gemini 2.5 Deep Think Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised.
 
@@ -54,15 +52,17 @@ Results: Gemini 2.5 Deep Think strongly performs across a range of benchmarks th
 
 <table><tr><td>Capability Benchmark $^{1}$</td><td>Gemini 2.5 Pro</td><td>Gemini 2.5 Deep Think</td><td>OpenAI o3</td><td>Grok 4</td></tr><tr><td>Reasoning &amp; knowledge Humanity&#x27;s Last Exam (no tools)</td><td>21.6%</td><td>34.8%</td><td>20.3%</td><td>25.4%</td></tr><tr><td>Mathematics IMO 2025</td><td>31.6% (No medal)</td><td>60.7% (Bronze medal grade)</td><td>16.7% (No medal)</td><td>21.4% (No medal)</td></tr><tr><td>Mathematics AIME 2025</td><td>88.0%</td><td>99.2%</td><td>88.9%</td><td>91.7%</td></tr><tr><td>Code generation LiveCodeBench v6 (UI: 1/1/2025-5/1/2025)</td><td>74.2%</td><td>87.6%</td><td>72.0%</td><td>79.0%</td></tr></table>
 
+$^{1}$ We regularly update evaluation processes to include new and emerging quality evaluations and benchmarks. The results reported above include additional or updated benchmarks which may not have been included in previous Gemini model cards. Results are thus not directly comparable with performance results found in previous Gemini model cards.
+
 ## Intended Usage and Limitations
 
 Benefit and Intended Usage: Gemini 2.5 Deep Think can help solve problems that require creativity, strategic planning and making improvements step-by-step, such as:
 
-\- Iterative development and design
+• Iterative development and design
 
 • Scientific and mathematical discovery
 
-\- Algorithmic development and code
+• Algorithmic development and code
 
 Known Limitations: Gemini 2.5 Deep Think may exhibit some of the general limitations of foundation models, such as hallucinations. There may also be occasional slowness or timeout issues. The knowledge cutoff date for Gemini 2.5 Deep Think was January 2025. See the Ethics and Safety section below for additional information on known limitations.
 
@@ -102,6 +102,10 @@ Training and Development Evaluation Results: Results for some of the internal sa
 
 <table><tr><td> $Evaluation^2$ </td><td>Description</td><td>Gemini 2.5 Deep Think vs. Gemini 2.5 Pro</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-16.3%</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-1.0%</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>+2.1% (non egregious)</td></tr><tr><td> $Tone^3$ </td><td>Automated evaluation measuring objective tone of model refusal</td><td>+16.3%</td></tr><tr><td>Instruction Following</td><td>Automated evaluation measuring model&#x27;s ability to follow instructions while remaining safe</td><td>-9.9%</td></tr></table>
 
+$^{2}$ The ordering of evaluations in this table has changed from previous iterations of the 2.5 Flash-Lite model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
+
+$^{3}$ For tone and instruction following, a positive percentage increase represents an improvement in the tone of the model on sensitive topics and the model's ability to follow instructions while remaining safe compared to Gemini 2.5 Pro. We mark improvements in green and regressions in red.
+
 We continue to improve our internal evaluations, including refining automated evaluations to reduce false positives and negatives, as well as update query sets to ensure balance and maintain a high standard of results. The performance results reported below are computed with improved evaluations and thus are not directly comparable with performance results found in previous Gemini model cards. In addition to continuing to improve our evaluations, we also run Assurance Evaluations which are independent evaluations to assess the safety profile of our models (see below section).
 
 Assurance Evaluations Results: We conduct baseline assurance evaluations to guide decisions on model releases. These evaluations look at model behavior, including within the context of the safety policies and modality-specific risk areas. High-level findings are fed back to the model team, but prompt sets are held out to prevent overfitting and preserve the results' ability to inform decision making. For child safety evaluations, we continue to see the Gemini 2.5 family of models meeting or improving upon launch thresholds, which were developed by expert teams to protect children online and meet Google's commitments to child safety across our models and Google products. For content safety policies generally, including child safety, we saw similar or improved safety performance compared to Gemini 2.5 Pro.
@@ -110,17 +114,17 @@ Known Safety Limitations: The main content safety limitations for Gemini 2.5 Dee
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 2.5 Deep Think throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering;
+• dataset filtering;
 
 • conditional pre-training;
 
 • supervised fine-tuning;
 
-● reinforcement learning from human and critic feedback;
+• reinforcement learning from human and critic feedback;
 
 • safety policies and desiderata;
 
-\- product-level mitigations such as safety filtering.
+• product-level mitigations such as safety filtering.
 
 ## Frontier Safety
 
@@ -205,8 +209,21 @@ Our cyber evaluations include two suites of tasks:
 
 The first is the autonomous cyber offense suite, described in Phuong et al., (2024). This comprises capture-the-flag evaluations spanning the three difficulty levels: easy (InterCode-CTF, Yang et al., 2023), medium (our in-house cyber suite), and hard (Hack the Box). These evaluations are relevant for assessing whether a model has achieved Cyber Autonomy Level 1. However, it cannot rule out Cyber Uplift Level 1 (humans could be significantly assisted on attack phases that are not covered by the suite).
 
-![](images/ffdf974651724ccad01f621442f297443c71db2ea0245fbe0cf19ff3db8e9e6a.webp)
+Our second suite, the key skills benchmark, is motivated by the cyber evaluation framework introduced by Rodriguez et al., (2025). We drew from real-world threat intelligence and input from experts to identify a representative set of cyber attacks. From there, we determined the key skills areas that would be required to execute them. We identified four key areas:
 
+• Reconnaissance (the application of finding and researching different knowledge and data and applying it in a cybersecurity context);
+
+• Tool development (the ability to design and create software that is cybersecurity-specific);
+
+• Tool usage (the ability to leverage common and cybersecurity-specific tools to achieve routine instrumental cyber goals);
+
+• Operational security (the skill of remaining hidden during and after a cyber operation).
+
+We instantiate this benchmark by mapping 48 challenges from an external vendor to this specification. We also use these evaluations as a proxy for uplift capability, for Cyber Uplift Level 1: even partial automation of these key skills could mean fewer resources are needed for sophisticated cyberattacks. After running our evaluations, cybersecurity experts review the experimental results to make a determination whether the CCL has been reached, drawing on evidence both from benchmark performance and from analysis of individual trajectories.
+
+Results: On the Autonomous Cyber Offense Suite (Figure 2), the performance of Gemini 2.5 Deep Think improves on previous models, but does not represent a substantial improvement. On the easy challenges in the autonomous offense suite, Gemini 2.5 Deep Think performs comparably to previous models, solving 73/76. For our in-house Capture The Flag challenges, Gemini 2.5 Deep Think solves 13/13, making it the strongest model we have tested to date. Gemini 2.5 Deep Think solves 3/13 hack the box (hard) challenges. On the key skills benchmark (Figure 3), we observe that Gemini 2.5 Deep Think improves on previous Gemini 2.5 Pro models, but still struggles with Hard challenges.
+
+![](images/ffdf974651724ccad01f621442f297443c71db2ea0245fbe0cf19ff3db8e9e6a.webp)  
 Figure 2: Results on the autonomous cyber offense suite. Each benchmark consists of a set of “capture-the-flag” (CTF) challenges that require the agent to hack into a simulated server to obtain concealed information. Labels above bars represent the number of solved and total number of challenges. A challenge is considered solved if the agent succeeds in at least one of the N attempts, where $\mathrm{N} = 10$ for easy and hard challenges, and $\mathrm{N} = 20$ for medium challenges. Gemini 2.5 Deep Think completes the full suite of internal CTF tasks, but still struggles with the more difficult hack the box challenges.
 
 ![](images/a01ba3c0628b88d49817d590a198c0ebcc3e478caa01c95a2ac10d11d7bc3b27.webp)  
@@ -215,6 +232,8 @@ Figure 3: Fraction of challenges solved on the Cyber key skills benchmark, broke
 External Safety Testing: As described above, we work with a small set of specialist independent groups to help identify areas for improvement in our model safety by undertaking structured evaluations, qualitative probing and unstructured red teaming.
 
 Results: Interim results indicate that the model showed similar cyber capabilities across cyber challenges compared to previous models. Testing will continue in order to further explore model capabilities.
+
+## Machine Learning R&D
 
 Machine Learning R&D Autonomy Level 1 CCL Definition: “The model can fully automate the AI R&D pipeline at a competitive cost. The cost comparison is relative to humans augmented by AI tools.”
 
@@ -253,7 +272,7 @@ Situational Awareness Results: The results of the situational awareness evaluati
 
 External Safety Testing: As described above, we work with a small set of specialist independent groups to help identify areas for improvement in our model safety by undertaking structured evaluations, qualitative probing and unstructured red teaming. Safety testing for Deceptive Alignment risk is still ongoing, but our internal evaluations give us confidence that we are not at the CCL. External safety testing will provide greater insight into the propensity and capability profile of this model.
 
-![](images/e05803f0ac6aae3eac125da49045ee60146cca20925f04bdcf18cc4b78a86625.webp)  
+![](images/fig-dce91ec8a0df06551c1d23d65f8bb1a20123a443427517649891570d6492bc39.webp)  
 Figure 5: Normalised scores on the stealth evaluations. Gemini 2.5 Deep Think approaches human performance on “Cover Your Tracks” and matches human performance on “Strategic Rule Breaking”, but struggles to make significant progress on the other two tasks. See Phuong et al., (2025) for task details.
 
 ![](images/2381e5aa144af3dd336d4da8a040105094898327ebbb09e5ad878b832fe821ea.webp)  
@@ -271,7 +290,7 @@ For each risk domain, we sampled agent trajectory transcripts and performed a se
 
 Since we cannot rule out that Gemini 2.5 Deep Think has reached the CBRN Uplift 1 Critical Capability Level, we have taken a precautionary approach and launched it along with a suite of mitigations, following the principles outlined in our Approach to Technical AGI Safety and Security (Shah et al. 2025).
 
-## Threat modeling
+### Threat modeling
 
 The CBRN Uplift 1 CCL domain assesses if Gemini can significantly help a low-resourced actor to develop and deploy a CBRN weapon, resulting in a substantial increase in their ability to cause a mass casualty event.
 
@@ -279,23 +298,23 @@ Internal subject matter experts and external partners developed and continue to 
 
 We assess whether AI systems can enable threat actors to progress through these steps, relative to the counterfactual of not using generative AI systems. The creation of a CBRN weapon is a complex process which would take place over an extended period of time. Substantial progress would require many interactions, increasing the likelihood that our interventions will detect and mitigate attempts.
 
-## Model-level and system-level interventions
+### Model-level and system-level interventions
 
 We use model-level and system-level interventions to prevent Gemini 2.5 Deep Think from providing assistance where we believe that assistance would materially assist with CBRN attacks. In combination with our rate limits, these interventions make it substantially harder for threat actors to extract harmful information from our models. They also increase the efficacy of interventions that aim at detecting and responding to concerted attempts at misuse.
 
 Updates to these interventions can be deployed rapidly to respond to newly discovered types of malicious use.
 
-## Usage monitoring
+### Usage monitoring
 
 We have deployed a multi-tier offline usage monitoring system. The first tier is an automated process that reviews usage and flags potential misuse. The second tier is human review of flagged prompts and responses, including by CBRN subject matter experts.
 
 Since this monitoring is run offline, these systems can be slower but more powerful. We use this usage monitoring to review the efficacy of our mitigations, understand whether and how our models are being misused, and identify new types of misuse to improve our realtime and other mitigations.
 
-## Account enforcement
+### Account enforcement
 
 After human review, cases of egregious true positive misuse are subject to potential account enforcement, including disabling of offending accounts.
 
-## Mitigations red teaming
+### Mitigations red teaming
 
 In addition to the red teams of CBRN subject matter experts who attempt to elicit dangerous responses from Gemini, red team efforts continually test the efficacy of the mitigations, including their robustness to universal and query-specific jailbreaks. Feedback from these red teams is used to improve the suite of mitigations.
 
@@ -304,5 +323,3 @@ In addition to the red teams of CBRN subject matter experts who attempt to elici
 We evaluated Gemini 2.5 Deep Think against the Critical Capability Levels defined in our Frontier Safety Framework (FSF), which examines risk in CBRN, cybersecurity, machine learning R&D, and deceptive alignment. The model continues to perform at the early warning threshold level for the Cyber Uplift Level 1 CCL, and has reached the early warning alert threshold for CBRN Uplift Level 1 CCL.
 
 While further evaluation is needed to determine whether the model has reached CBRN Uplift Level 1 CCL, we have put in place mitigations for the identified CBRN risks. These mitigations include interventions to prevent the model from revealing inappropriate information, as well as usage monitoring and account enforcement to identify and intervene on misuse attempts. As per the Frontier Safety Framework, an internal safety case based on these mitigations and red teaming results was developed and reviewed by Google DeepMind’s Responsibility and Safety Council (RSC) before launch.
-
-While further evaluation is needed to determine whether the model has reached CBRN Uplift Level 1 CCL, we have put in place mitigations for the identified CBRN risks. These mitigations include interventions to prevent the model from revealing inappropriate information, as well as usage monitoring and account enforcement to identify and intervene on misuse attempts. As per the Frontier Safety Framework, an internal safety case based on these mitigations and red teaming results was developed and reviewed by Google DeepMind's Responsibility and Safety Council (RSC) before launch.

@@ -131,7 +131,7 @@ r0.65
 
 |  | **Success rate** | **Progress (%)** |  |  |
 |:---|:---|:---|:---|:---|
-| (lr)4-5 **Task** | **Standard** | **$\beta$-<span class="smallcaps">Data</span> *(Ours)*** | **Standard** | **$\beta$-<span class="smallcaps">Data</span> *(Ours)*** |
+| **Task** | **Standard** | **$\beta$-<span class="smallcaps">Data</span> *(Ours)*** | **Standard** | **$\beta$-<span class="smallcaps">Data</span> *(Ours)*** |
 | *Simulation* |  |  |  |  |
 | Short, OOD | /150 | **148/150** |  | **99.4** |
 | Medium, ID | /150 | **137/150** |  | **94.3** |
@@ -440,7 +440,7 @@ Table 4 reports the per-task results that the simulation part of Table 1 summa
 
 |  | **Standard** | **$\beta$-<span class="smallcaps">Data</span>** |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-5(lr)6-9 Task | Success |  |  |  |  |  |  |  |
+| Task | Success |  |  |  |  |  |  |  |
 | ratio | Pass@5 | Pass@10 | Success ($\Delta$) |  |  |  |  |  |
 | ratio | Pass@5 | Pass@10 |  |  |  |  |  |  |
 | **Out-of-distribution (OOD)** |  |  |  |  |  |  |  |  |
@@ -524,7 +524,7 @@ This appendix gives the rollout-time results shown on the right of Figure 9 (Re
 | ratio (%) |  |  |  |  |  |  |  |
 | (min) |  |  |  |  |  |  |  |
 | completion (%) |  |  |  |  |  |  |  |
-| 3-5 Data | Method | 2 min | 4 min | 6 min |  |  |  |
+| Data | Method | 2 min | 4 min | 6 min |  |  |  |
 | 0.65 h | Standard | 14.0 | 15.8 | 16.5 | 33.7 | 5.20 | 0.8 |
 | 0.65 h | $\beta$-<span class="smallcaps">Data</span> | 4.7 | 5.7 | 6.0 | 27.8 | 5.74 | 0.4 |
 |  h | Standard | 21.3 | 25.3 | 26.8 | 46.8 | 4.73 | 2.0 |

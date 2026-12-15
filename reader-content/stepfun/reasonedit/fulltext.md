@@ -130,7 +130,7 @@ width=,center
 
 | Models | **GEdit-Bench** | **KRIS-Bench** | **ImgEdit-Bench** |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(lr)6-9(lr)10-10 | Semantic, Consistency | Quality | **Overall** | Factual, Knowledge | Conceptual, Knowledge | Procedural, Knowledge | **Overall** | **Overall** |  |
+|  | Semantic, Consistency | Quality | **Overall** | Factual, Knowledge | Conceptual, Knowledge | Procedural, Knowledge | **Overall** | **Overall** |  |
 | close-source, models | Gemini 2 flash (Apr. 2025) | 6.87 | 7.44 | 6.51 | 65.26 | 59.65 | 62.90 | 62.41 | \- |
 |  | Gemini 2.5 flash (Sep. 2025) | 8.25 | 8.29 | 7.89 | 77.03 | 78.29 | 75.93 | 77.29 | 4.30 |
 |  | Doubao (seed edit 1.6, Apr. 2025) | 7.22 | 7.89 | 6.98 | 63.30 | 62.23 | 54.17 | 60.70 | \- |
@@ -185,7 +185,7 @@ width=0.5,center
 
 | **Methods** | **KRIS-Bench** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 | Factual , Knowledge | Conceptual , Knowledge | Procedural , Knowledge | **Overall** |
+|  | Factual , Knowledge | Conceptual , Knowledge | Procedural , Knowledge | **Overall** |
 | Pre-trained Generator (Step1X-Edit V1.1 \[36\]) | 53.05 | 54.34 | 44.66 | 51.59 |
 | Pre-trained Generator + Qwen Reasoning | 54.05 | 57.44 | 41.26 | 52.41 |
 | Pre-trained Generator + Qwen-tuned Reasoning | 56.32 | 62.00 | 46.17 | 56.24 |
@@ -201,7 +201,7 @@ width=0.5,center
 
 | **Methods** | **KRIS-Bench** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 | Factual , Knowledge | Conceptual , Knowledge | Procedural , Knowledge | **Overall** |
+|  | Factual , Knowledge | Conceptual , Knowledge | Procedural , Knowledge | **Overall** |
 | ReasonEdit-S (w/o thinking, w/o reflection) | 58.23 | 60.55 | 46.21 | 56.33 |
 | ReasonEdit-S (w/ thinking, w/o reflection) | 59.79 | 62.76 | 49.78 | 58.64 |
 | ReasonEdit-S (w/o thinking, w/ reflection) | 61.40 | 64.16 | 48.16 | 59.39 |
@@ -215,7 +215,7 @@ width=0.5,center
 
 | **Methods** | **KRIS-Bench** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 | Factual , Knowledge | Conceptual , Knowledge | Procedural , Knowledge | **Overall** |
+|  | Factual , Knowledge | Conceptual , Knowledge | Procedural , Knowledge | **Overall** |
 | Base Generator | 55.80 | 55.28 | 43.78 | 52.74 |
 | Base Generator + dual-image pipeline | 52.97 | 61.84 | 41.12 | 53.79 |
 | Base Generator + single-image pipeline | 54.81 | 56.92 | 43.70 | 53.04 |

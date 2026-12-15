@@ -241,7 +241,7 @@ We comprehensively validate the effectiveness of WorldPM in preference model fin
 
 | Metrics | Helpsteer2 | UltraFeedback | RLHFlow |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
+|  | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
 | **Subjective Evaluation** |  |  |  |  |  |  |
 | PPE-Human | 63.32 | 64.93 <span style="color: up4">($\uparrow$2.54%)</span> | 63.22 | 63.86 <span style="color: up4">($\uparrow$1.01%)</span> | 66.18 | 66.78 <span style="color: up4">($\uparrow$0.91%)</span> |
 | RMB-Helpful | 74.33 | 77.02 <span style="color: up4">($\uparrow$3.61%)</span> | 78.37 | 78.82 <span style="color: up4">($\uparrow$0.58%)</span> | 78.66 | 79.27 <span style="color: up4">($\uparrow$0.78%)</span> |
@@ -274,7 +274,7 @@ Table 2: Effect of WorldPM initialization on 7B model’s PM fine-tuning perform
 
 | Metrics | Helpsteer2 | UltraFeedback | RLHFlow |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
+|  | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
 | **Subjective Evaluation** |  |  |  |  |  |  |
 | PPE-Human | 64.76 | 66.68 <span style="color: up4">($\uparrow$2.97%)</span> | 65.12 | 66.94 <span style="color: up4">($\uparrow$2.80%)</span> | 68.14 | 68.93 <span style="color: up4">($\uparrow$1.16%)</span> |
 | RMB-Helpful | 77.76 | 78.53 <span style="color: up4">($\uparrow$1.00%)</span> | 79.80 | 81.73 <span style="color: up4">($\uparrow$2.41%)</span> | 79.26 | 80.89 <span style="color: up4">($\uparrow$2.05%)</span> |
@@ -337,7 +337,7 @@ We integrate WorldPM into our internal RLHF pipeline, employing GRPO as the RL o
 
 |  | **In-house benchmark** | **Open-sourced benchmark** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 (lr)7-9 | Math | Code | OpenQA | Writing | IF | Arena Hard | MT-Bench | Alpaca Eval |
+|  | Math | Code | OpenQA | Writing | IF | Arena Hard | MT-Bench | Alpaca Eval |
 | w/o WorldPM | 60.06 | 56.63 | 70.32 | 73.52 | 61.19 | 91.06 | 8.56 | 90.90 |
 | w/ WorldPM | **62.37** | **64.51** | **71.42** | **78.07** | **66.22** | **93.13** | **8.62** | **91.04** |
 
@@ -569,7 +569,7 @@ Tables 8 and 9 present the uncontrolled versions of preference fine-tuning res
 
 | Metrics | HelpSteer2 | UltraFeedback | RLHFlow |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
+|  | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
 | **Subjective Evaluation** |  |  |  |  |  |  |
 | PPE-Human | 62.05 | 63.80 <span style="color: up4">($\uparrow$2.81%)</span> | 60.88 | 61.64 <span style="color: up4">($\uparrow$1.25%)</span> | 65.54 | 66.03 <span style="color: up4">($\uparrow$0.75%)</span> |
 | RMB-Helpful | 72.49 | 75.84 <span style="color: up4">($\uparrow$4.62%)</span> | 75.62 | 75.70 <span style="color: up4">($\uparrow$0.11%)</span> | 77.64 | 78.33 <span style="color: up4">($\uparrow$0.88%)</span> |
@@ -597,7 +597,7 @@ Table 8: Effect of WorldPM initialization on 7B model’s PM fine-tuning perform
 
 | Metrics | HelpSteer2 | UltraFeedback | RLHFlow |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
+|  | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM | w/o WorldPM | w/ WorldPM |
 | **Subjective Evaluation** |  |  |  |  |  |  |
 | PPE-Human | 62.22 | 65.53 <span style="color: up4">($\uparrow$5.32%)</span> | 62.09 | 64.51 <span style="color: up4">($\uparrow$3.89%)</span> | 67.63 | 68.29 <span style="color: up4">($\uparrow$0.98%)</span> |
 | RMB-Helpful | 76.40 | 77.45 <span style="color: up4">($\uparrow$1.38%)</span> | 75.60 | 79.10 <span style="color: up4">($\uparrow$4.64%)</span> | 78.10 | 80.08 <span style="color: up4">($\uparrow$2.53%)</span> |

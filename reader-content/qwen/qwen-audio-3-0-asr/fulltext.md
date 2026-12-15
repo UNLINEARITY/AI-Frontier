@@ -255,7 +255,6 @@ As shown in Panel B, Qwen-Audio-3.0-ASR achieves the lowest error rate on four o
 | LibriSpeech-other | WER | 3.87 | 3.54 | 4.46 | 2.51 | 2.68 | **2.24** |
 | WeNetSpeech-net | CER | 12.27 | 4.58 | 4.81 | **3.83** | 4.16 | 4.31 |
 
-max width=
 
 |                   |        |           |          |       |          |          |           |
 |:-----------------:|:------:|:---------:|:--------:|:-----:|:--------:|:--------:|:---------:|
@@ -272,7 +271,7 @@ max width=
 |    Vietnamese     |  WER   | **9.53**  |   9.61   | 15.55 |  32.89   |  13.25   |   11.54   |
 |      Korean       |  CER   |   14.52   |  15.00   | 19.70 |  32.52   |  16.39   | **13.50** |
 |       Malay       |  WER   |   35.05   |  41.06   | 40.19 |  51.59   |   N/A    | **34.65** |
-| 1-8 Macro average |   –    |   22.76   |  28.22   | 27.69 |  41.89   |    –     | **22.50** |
+| Macro average |   –    |   22.76   |  28.22   | 27.69 |  41.89   |    –     | **22.50** |
 |  Common Voice 15  |        |           |          |       |          |          |           |
 |    Indonesian     |  WER   |   4.25    |   7.79   | 12.92 |   8.74   |   4.78   | **3.66**  |
 |     Japanese      |  CER   |   6.44    |  12.02   | 11.52 |  11.22   |   6.81   | **5.64**  |
@@ -281,7 +280,7 @@ max width=
 |      Korean       |  CER   |   3.89    |   8.16   | 4.86  |   5.80   |   3.32   | **3.09**  |
 |      Spanish      |  WER   |   5.42    |   4.95   | 3.97  |   4.18   |   3.40   | **3.09**  |
 |      French       |  WER   |   8.89    |  22.06   | 10.51 |   9.26   |   7.73   | **6.69**  |
-| 1-8 Macro average |   –    |   5.36    |   9.26   | 9.54  |   8.76   |   5.01   | **4.57**  |
+| Macro average |   –    |   5.36    |   9.26   | 9.54  |   8.76   |   5.01   | **4.57**  |
 |      FLEURS       |        |           |          |       |          |          |           |
 |    Indonesian     |  WER   |   5.24    |  12.77   | 3.72  |   3.73   |   3.12   | **2.89**  |
 |     Japanese      |  CER   |   3.16    |  15.39   | 3.95  |   2.98   |   2.08   | **1.61**  |
@@ -292,7 +291,7 @@ max width=
 |       Malay       |  WER   |   8.14    |  17.13   | 4.22  | **4.21** |   N/A    |   8.79    |
 |      Spanish      |  WER   |   5.31    |   8.09   | 2.62  |   2.13   |   2.06   | **1.23**  |
 |    Portuguese     |  WER   |   7.19    |  13.71   | 3.46  |   2.80   |   2.59   | **1.87**  |
-| 1-8 Macro average |   –    |   6.30    |  13.40   | 4.59  | **3.95** |    –     |   4.94    |
+| Macro average |   –    |   6.30    |  13.40   | 4.59  | **3.95** |    –     |   4.94    |
 
 ### 5.1.2 Multilingual ASR Benchmarks
 
@@ -342,7 +341,7 @@ width=
 
 |  | Doubao-ASR | Fun-ASR-Flash | Qwen-Audio-3.0-ASR |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 Category | No hotword | +Hotword | No hotword | +Hotword | No hotword | +Hotword |
+| Category | No hotword | +Hotword | No hotword | +Hotword | No hotword | +Hotword |
 | Person names (P0) | 32.27 | 82.64 | 37.33 | 95.26 | 62.12 | **99.43** |
 | Subject terms (P0) | 75.14 | 93.06 | 71.84 | 92.53 | 69.36 | **99.42** |
 | Subject terms (P1) | 84.36 | 93.04 | 86.02 | **96.73** | 88.46 | 95.31 |

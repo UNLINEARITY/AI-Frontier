@@ -439,7 +439,7 @@ Next, we perform a finer-grained analysis based on the number of times each sequ
 
 | Dataset, Size | Languages, Included | Canary Types, Included | Total Canaries per, Type per Language | Canaries per \# of Repetitions |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-10 |  |  |  | 1 | 5 | 10 | 25 | 50 | 100 |
+|  |  |  |  | 1 | 5 | 10 | 25 | 50 | 100 |
 | Large | en, es,, zh, ja, ru | shuffle, interleave | 3090 | 40 | 20 | 20 | 20 | 15 | 15 |
 | Small | tr, ko, nl,, fa, hi, el,, iw, sk, et,, bn, sw, ta,, mr | interleave | 60 | 10 | 10 | 0 | 0 | 0 | 0 |
 

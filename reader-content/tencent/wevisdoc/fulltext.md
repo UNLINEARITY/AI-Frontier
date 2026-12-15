@@ -513,7 +513,7 @@ Table 2 reports the OmniDocBench v1.6 comparison. WeVisDoc-4B establishes a new
 |  | Qianfan-OCR \[8\] | 4B | 93.90 | 0.040 | 95.08 | 90.53 | 93.31 | 0.130 |
 |  | Unlimited-OCR \[58\] | 3B-A0.5B | 93.92 | 0.042 | 95.79 | 90.16 | 93.32 | <u>0.129</u> |
 |  | HunyuanOCR-1.5 \[24\] | 1B | 94.74 | 0.039 | 94.50 | **93.67** | 94.71 | <u>0.129</u> |
-| 2-9 | WeVisDoc (Ours) | 2B | <u>95.06</u> | 0.038 | <u>95.94</u> | <u>93.03</u> | <u>95.26</u> | 0.130 |
+|  | WeVisDoc (Ours) | 2B | <u>95.06</u> | 0.038 | <u>95.94</u> | <u>93.03</u> | <u>95.26</u> | 0.130 |
 |  | WeVisDoc (Ours) | 4B | **95.38** | **0.036** | **96.81** | 92.95 | **95.34** | **0.125** |
 
 Table 2: Comparison of document parsing results on OmniDocBench v1.6. We report Overall together with text, formula, table, and reading-order metrics; our results are means over three inference runs. A superscript $*$ marks baseline results obtained with our evaluation pipeline, whereas unmarked baseline results are taken from previous work \[61, 24\]. Bold and underlining highlight the two leading results within each model series. Baseline rows are ordered by Overall from low to high; our models are reported separately at the end of the end-to-end series.
@@ -522,7 +522,7 @@ Table 3 reports the PureDocBench comparison. WeVisDoc-4B establishes the highes
 
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-8(lr)9-13(lr)14-18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | MiniCPM-V-4.5 \[60\] | 8B | 46.26 | 51.81 | 0.439 | 45.97 | 53.36 | 0.481 | 49.38 | 0.461 | 42.79 | 51.50 | 0.489 | 37.59 | 0.583 | 32.01 | 39.06 | 0.552 |
 | Step3-VL \[18\] | 10B | 50.48 | 53.65 | 0.496 | 53.41 | 57.16 | 0.509 | 52.74 | 0.516 | 53.62 | 56.15 | 0.529 | 45.06 | 0.579 | 45.42 | 47.66 | 0.573 |
@@ -582,7 +582,7 @@ We assess the aggregate effect of the complete capability-refinement stage by co
 
 |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 4-7 |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
 | 2B | Stage I: broad coverage | 93.50 | 78.90 | 74.24 | 63.23 | 72.12 |
 | 2B | Stage II: capability-aware refinement | **95.06** | **79.36** | **76.62** | **65.60** | **73.86** |
 |  | Gain | $+1.56$ | $+0.46$ | $+2.38$ | $+2.37$ | $+1.74$ |
@@ -594,7 +594,7 @@ Table 4: Stage-wise ablation at both model scales. Values are Overall scores ave
 
 At both scales, Stage II improves OmniDocBench Overall and all three PureDocBench tracks. The 2B model gains 1.56 points on OmniDocBench and 1.74 points in $\mathrm{Avg}_3$, while the 4B model gains 1.16 and 2.35 points, respectively. Improvements are largest on Digital Degraded ($+2.38$ and $+2.55$ for 2B and 4B) and Real Degraded ($+2.37$ and $+4.03$). Clean performance changes by only $+0.46$ at 2B and $+0.49$ at 4B. This pattern is consistent with the intended emphasis of Stage II on distributional tails and acquisition-induced appearance shifts, but the stage-wise comparison does not isolate residual-aware allocation from the other Stage II interventions.
 
-Stage-wise qualitative comparisons that localize representative structural and recognition errors are provided in Appendix [app:stage-case-studies]. In particular, Figure 12(b) shows the correction of a name transcription error and the restoration of formula serialization in a photographed Chinese contract. Additional end-to-end predictions across general, formula-rich, table-rich, and scanned or photographed documents are provided in Appendix [app:multiscene-case-studies].
+Stage-wise qualitative comparisons that localize representative structural and recognition errors are provided in Appendix B.1. In particular, Figure 12(b) shows the correction of a name transcription error and the restoration of formula serialization in a photographed Chinese contract. Additional end-to-end predictions across general, formula-rich, table-rich, and scanned or photographed documents are provided in Appendix B.2.
 
 # 5 Conclusion and Future Work
 

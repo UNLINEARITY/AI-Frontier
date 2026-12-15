@@ -138,7 +138,7 @@ Table 1 presents a comparison of Robostral Navigate against recent methods on R
 
 | **Model** | **Single**, **Camera** | **R2R-CE Val Unseen** | **RxR-CE Val Unseen** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (lr)7-9 |  | **NE $\downarrow$** | **OS $\uparrow$** | **SR $\uparrow$** | **SPL $\uparrow$** | **NE $\downarrow$** | **SR $\uparrow$** | **SPL $\uparrow$** |
+|  |  | **NE $\downarrow$** | **OS $\uparrow$** | **SR $\uparrow$** | **SPL $\uparrow$** | **NE $\downarrow$** | **SR $\uparrow$** | **SPL $\uparrow$** |
 | *Single RGB camera* |  |  |  |  |  |  |  |  |
 | NaVid \[12\] |  | 5.47 | 0.490 | 0.370 | 0.350 | 5.72 | 0.457 | 0.382 |
 | Uni-NaVid \[26\] |  | 5.58 | 0.535 | 0.470 | 0.427 | 6.24 | 0.487 | 0.409 |

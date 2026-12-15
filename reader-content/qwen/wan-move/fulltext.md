@@ -127,7 +127,7 @@ To quantitatively evaluate the fidelity of generated videos, we compute standard
 
 | Method | MoveBench | DAVIS |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-11 | FID$\downarrow$ | FVD$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | EPE$\downarrow$ | FID$\downarrow$ | FVD$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | EPE$\downarrow$ |
+|  | FID$\downarrow$ | FVD$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | EPE$\downarrow$ | FID$\downarrow$ | FVD$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | EPE$\downarrow$ |
 | ImageConductor \[43\] | 34.5 | 424.0 | 13.4 | 0.49 | 15.6 | 54.2 | 513.6 | 11.6 | 0.47 | 14.8 |
 | LeviTor \[77\] | 18.1 | 98.8 | 15.6 | 0.54 | 3.4 | 22.0 | 115.4 | 13.3 | 0.51 | 3.7 |
 | Tora \[90\] | 22.5 | 100.4 | 15.7 | 0.55 | 3.3 | 25.9 | 129.2 | 13.7 | 0.49 | 3.5 |

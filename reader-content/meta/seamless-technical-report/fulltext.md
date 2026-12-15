@@ -142,117 +142,114 @@ We indicate whether a source language is in the speech (Sp) or text (Tx) modalit
 
 We indicate whether a target language is in the speech (Sp) or text (Tx) modality, or both.
 
-clHHllcccccc **Code** & **Language name** & **Family** & **Subgrouping** & **Script** & **Resource** & **M4T v2** & **Streaming / Seamless** & **Expressive**\
-& **Source** & **Target** & **Source** & **Target** & **Source** & **Target**\
-afr & Afrikaans & Indo-European & Germanic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-amh & Amharic & Afro-Asiatic & Semitic & Ethi & low & Sp, Tx & Tx & Sp & Tx & – & –\
-arb & Modern Standard Arabic & Afro-Asiatic & Semitic & Arab & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-ary & Moroccan Arabic & Afro-Asiatic & Semitic & Arab & low & Sp, Tx & Tx & Sp & Tx & – & –\
-arz & Egyptian Arabic & Afro-Asiatic & Semitic & Arab & low & Sp, Tx & Tx & Sp & Tx & – & –\
-asm & Assamese & Indo-European & Indo-Aryan & Beng & low & Sp, Tx & Tx & Sp & Tx & – & –\
-ast & Asturian & Indo-European & Italic & Latn & zero-shot & Sp & – & Sp & – & – & –\
-azj & North Azerbaijani & Turkic & Common Turkic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-bel & Belarusian & Indo-European & Balto-Slavic & Cyrl & high & Sp, Tx & Tx & Sp & Tx & – & –\
-ben & Bengali & Indo-European & Indo-Aryan & Beng & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-bos & Bosnian & Indo-European & Balto-Slavic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-bul & Bulgarian & Indo-European & Balto-Slavic & Cyrl & low & Sp, Tx & Tx & Sp & Tx & – & –\
-cat & Catalan & Indo-European & Italic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-ceb & Cebuano & Austronesian & Malayo-Polynesian & Latn & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-ces & Czech & Indo-European & Balto-Slavic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-ckb & Central Kurdish & Indo-European & Iranian & Arab & low & Sp, Tx & Tx & Sp & Tx & – & –\
-cmn & Mandarin Chinese & Sino-Tibetan & Sinitic & Hans, Hant & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & Sp & Sp, Tx\
-cym & Welsh & Indo-European & Celtic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-dan & Danish & Indo-European & Germanic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-deu & German & Indo-European & Germanic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & Sp & Sp, Tx\
-ell & Greek & Indo-European & Graeco-Phrygian & Grek & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-eng & English & Indo-European & Germanic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & Sp & Sp, Tx\
-est & Estonian & Uralic & Finnic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-eus & Basque & Basque & Basque & Latn & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-fin & Finnish & Uralic & Finnic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-fra & French & Indo-European & Italic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & Sp & Sp, Tx\
-gaz & West Central Oromo & Afro-Asiatic & Cushitic & Latn & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-gle & Irish & Indo-European & Celtic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-glg & Galician & Indo-European & Italic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-guj & Gujarati & Indo-European & Indo-Aryan & Gujr & low & Sp, Tx & Tx & Sp & Tx & – & –\
-heb & Hebrew & Afro-Asiatic & Semitic & Hebr & low & Sp, Tx & Tx & Sp & Tx & – & –\
-hin & Hindi & Indo-European & Indo-Aryan & Deva & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-hrv & Croatian & Indo-European & Balto-Slavic & Latn & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-hun & Hungarian & Uralic & Hungarian & Latn & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-hye & Armenian & Indo-European & Armenic & Armn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-ibo & Igbo & Atlantic-Congo & Benue-Congo & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-ind & Indonesian & Austronesian & Malayo-Polynesian & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-isl & Icelandic & Indo-European & Germanic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-ita & Italian & Indo-European & Italic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & Sp & Sp, Tx\
-jav & Javanese & Austronesian & Malayo-Polynesian & Latn & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-jpn & Japanese & Japonic & Japanesic & Jpan & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-kam & Kamba & Atlantic-Congo & Benue-Congo & Latn & zero-shot & Sp & – & Sp & – & – & –\
-kan & Kannada & Dravidian & South Dravidian & Knda & low & Sp, Tx & Tx & Sp & Tx & – & –\
-kat & Georgian & Kartvelian & Georgian-Zan & Geor & low & Sp, Tx & Tx & Sp & Tx & – & –\
-kaz & Kazakh & Turkic & Common Turkic & Cyrl & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-kea & Kabuverdianu & Indo-European & Italic & Latn & zero-shot & Sp & – & Sp & – & – & –\
-khk & Halh Mongolian & Mongolic-Khitan & Mongolic & Cyrl & low & Sp, Tx & Tx & Sp & Tx & – & –\
-khm & Khmer & Austroasiatic & Khmeric & Khmr & low & Sp, Tx & Tx & Sp & Tx & – & –\
-kir & Kyrgyz & Turkic & Common Turkic & Cyrl & low & Sp, Tx & Tx & Sp & Tx & – & –\
-kor & Korean & Koreanic & Korean & Kore & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-lao & Lao & Tai-Kadai & Kam-Tai & Laoo & low & Sp, Tx & Tx & Sp & Tx & – & –\
-lit & Lithuanian & Indo-European & Balto-Slavic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-ltz & Luxembourgish & Indo-European & Germanic & Latn & zero-shot & Sp & – & Sp & – & – & –\
-lug & Ganda & Atlantic-Congo & Benue-Congo & Latn & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-luo & Luo & Nilotic & Western Nilotic & Latn & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-lvs & Standard Latvian & Indo-European & Balto-Slavic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-mai & Maithili & Indo-European & Indo-Aryan & Deva & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-mal & Malayalam & Dravidian & South Dravidian & Mlym & low & Sp, Tx & Tx & Sp & Tx & – & –\
-mar & Marathi & Indo-European & Indo-Aryan & Deva & low & Sp, Tx & Tx & Sp & Tx & – & –\
-mkd & Macedonian & Indo-European & Balto-Slavic & Cyrl & low & Sp, Tx & Tx & Sp & Tx & – & –\
-mlt & Maltese & Afro-Asiatic & Semitic & Latn & low & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-mni & Meitei & Sino-Tibetan & Kuki-Chin-Naga & Beng & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-mya & Burmese & Sino-Tibetan & Burmo-Qiangic & Mymr & low & Sp, Tx & Tx & Sp & Tx & – & –\
-
-clHHllcccccc **Code** & **Language name** & **Family** & **Subgrouping** & **Script** & **Resource** & **M4T v2** & **Streaming**/**Seamless** & **Expressive**\
-& **Source** & **Target** & **Source** & **Target** & **Source** & **Target**\
-nld & Dutch & Indo-European & Germanic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-nno & Norwegian Nynorsk & Indo-European & Germanic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-nob & Norwegian Bokmål & Indo-European & Germanic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-npi & Nepali & Indo-European & Indo-Aryan & Deva & low & Sp, Tx & Tx & Sp & Tx & – & –\
-nya & Nyanja & Atlantic-Congo & Benue-Congo & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-oci & Occitan & Indo-European & Italic & Latn & zero-shot & Sp & – & Sp & – & – & –\
-ory & Odia & Indo-European & Indo-Aryan & Orya & low & Sp, Tx & Tx & Sp & Tx & – & –\
-pan & Punjabi & Indo-European & Indo-Aryan & Guru & low & Sp, Tx & Tx & Sp & Tx & – & –\
-pbt & Southern Pashto & Indo-European & Iranian & Arab & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-pes & Western Persian & Indo-European & Iranian & Arab & low & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-pol & Polish & Indo-European & Balto-Slavic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-por & Portuguese & Indo-European & Italic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-ron & Romanian & Indo-European & Italic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-rus & Russian & Indo-European & Balto-Slavic & Cyrl & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-slk & Slovak & Indo-European & Balto-Slavic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-slv & Slovenian & Indo-European & Balto-Slavic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-sna & Shona & Atlantic-Congo & Benue-Congo & Latn & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-snd & Sindhi & Indo-European & Indo-Aryan & Arab & zero-shot & Sp, Tx & Tx & Sp & Tx & – & –\
-som & Somali & Afro-Asiatic & Cushitic & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-spa & Spanish & Indo-European & Italic & Latn & high & Sp, Tx & Sp, Tx & Sp & Sp, Tx & Sp & Sp, Tx\
-srp & Serbian & Indo-European & Balto-Slavic & Cyrl & low & Sp, Tx & Tx & Sp & Tx & – & –\
-swe & Swedish & Indo-European & Germanic & Latn & low & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-swh & Swahili & Atlantic-Congo & Benue-Congo & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-tam & Tamil & Dravidian & South Dravidian & Taml & medium & Sp, Tx & Tx & Sp & Tx & – & –\
-tel & Telugu & Dravidian & South Dravidian & Telu & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-tgk & Tajik & Indo-European & Iranian & Cyrl & low & Sp, Tx & Tx & Sp & Tx & – & –\
-tgl & Tagalog & Austronesian & Malayo-Polynesian & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-tha & Thai & Tai-Kadai & Kam-Tai & Thai & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-tur & Turkish & Turkic & Common Turkic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-ukr & Ukrainian & Indo-European & Balto-Slavic & Cyrl & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-urd & Urdu & Indo-European & Indo-Aryan & Arab & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-uzn & Northern Uzbek & Turkic & Common Turkic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-vie & Vietnamese & Austroasiatic & Vietic & Latn & medium & Sp, Tx & Sp, Tx & Sp & Sp, Tx & – & –\
-xho & Xhosa & Atlantic-Congo & Benue-Congo & Latn & zero-shot & Sp & – & Sp & – & – & –\
-yor & Yoruba & Atlantic-Congo & Benue-Congo & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
-yue & Cantonese & Sino-Tibetan & Sinitic & Hant & low & Sp, Tx & Tx & Sp & Tx & – & –\
-zlm & Colloquial Malay & Austronesian & Malayo-Polynesian & Latn & low & Sp & – & Sp & – & – & –\
-zsm & Standard Malay & Austronesian & Malayo-Polynesian & Latn & low & Tx & Tx & Sp & Tx & – & –\
-zul & Zulu & Atlantic-Congo & Benue-Congo & Latn & low & Sp, Tx & Tx & Sp & Tx & – & –\
+| Code | Language name | Family | Subgrouping | Script | Resource | M4T v2 Source | M4T v2 Target | Streaming / Seamless Source | Streaming / Seamless Target | Expressive Source | Expressive Target |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| afr | Afrikaans | Indo-European | Germanic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| amh | Amharic | Afro-Asiatic | Semitic | Ethi | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| arb | Modern Standard Arabic | Afro-Asiatic | Semitic | Arab | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| ary | Moroccan Arabic | Afro-Asiatic | Semitic | Arab | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| arz | Egyptian Arabic | Afro-Asiatic | Semitic | Arab | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| asm | Assamese | Indo-European | Indo-Aryan | Beng | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| ast | Asturian | Indo-European | Italic | Latn | zero-shot | Sp | – | Sp | – | – | – |
+| azj | North Azerbaijani | Turkic | Common Turkic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| bel | Belarusian | Indo-European | Balto-Slavic | Cyrl | high | Sp, Tx | Tx | Sp | Tx | – | – |
+| ben | Bengali | Indo-European | Indo-Aryan | Beng | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| bos | Bosnian | Indo-European | Balto-Slavic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| bul | Bulgarian | Indo-European | Balto-Slavic | Cyrl | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| cat | Catalan | Indo-European | Italic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| ceb | Cebuano | Austronesian | Malayo-Polynesian | Latn | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| ces | Czech | Indo-European | Balto-Slavic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| ckb | Central Kurdish | Indo-European | Iranian | Arab | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| cmn | Mandarin Chinese | Sino-Tibetan | Sinitic | Hans, Hant | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | Sp | Sp, Tx |
+| cym | Welsh | Indo-European | Celtic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| dan | Danish | Indo-European | Germanic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| deu | German | Indo-European | Germanic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | Sp | Sp, Tx |
+| ell | Greek | Indo-European | Graeco-Phrygian | Grek | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| eng | English | Indo-European | Germanic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | Sp | Sp, Tx |
+| est | Estonian | Uralic | Finnic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| eus | Basque | Basque | Basque | Latn | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| fin | Finnish | Uralic | Finnic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| fra | French | Indo-European | Italic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | Sp | Sp, Tx |
+| gaz | West Central Oromo | Afro-Asiatic | Cushitic | Latn | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| gle | Irish | Indo-European | Celtic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| glg | Galician | Indo-European | Italic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| guj | Gujarati | Indo-European | Indo-Aryan | Gujr | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| heb | Hebrew | Afro-Asiatic | Semitic | Hebr | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| hin | Hindi | Indo-European | Indo-Aryan | Deva | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| hrv | Croatian | Indo-European | Balto-Slavic | Latn | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| hun | Hungarian | Uralic | Hungarian | Latn | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| hye | Armenian | Indo-European | Armenic | Armn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| ibo | Igbo | Atlantic-Congo | Benue-Congo | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| ind | Indonesian | Austronesian | Malayo-Polynesian | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| isl | Icelandic | Indo-European | Germanic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| ita | Italian | Indo-European | Italic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | Sp | Sp, Tx |
+| jav | Javanese | Austronesian | Malayo-Polynesian | Latn | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| jpn | Japanese | Japonic | Japanesic | Jpan | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| kam | Kamba | Atlantic-Congo | Benue-Congo | Latn | zero-shot | Sp | – | Sp | – | – | – |
+| kan | Kannada | Dravidian | South Dravidian | Knda | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| kat | Georgian | Kartvelian | Georgian-Zan | Geor | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| kaz | Kazakh | Turkic | Common Turkic | Cyrl | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| kea | Kabuverdianu | Indo-European | Italic | Latn | zero-shot | Sp | – | Sp | – | – | – |
+| khk | Halh Mongolian | Mongolic-Khitan | Mongolic | Cyrl | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| khm | Khmer | Austroasiatic | Khmeric | Khmr | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| kir | Kyrgyz | Turkic | Common Turkic | Cyrl | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| kor | Korean | Koreanic | Korean | Kore | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| lao | Lao | Tai-Kadai | Kam-Tai | Laoo | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| lit | Lithuanian | Indo-European | Balto-Slavic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| ltz | Luxembourgish | Indo-European | Germanic | Latn | zero-shot | Sp | – | Sp | – | – | – |
+| lug | Ganda | Atlantic-Congo | Benue-Congo | Latn | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| luo | Luo | Nilotic | Western Nilotic | Latn | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| lvs | Standard Latvian | Indo-European | Balto-Slavic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| mai | Maithili | Indo-European | Indo-Aryan | Deva | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| mal | Malayalam | Dravidian | South Dravidian | Mlym | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| mar | Marathi | Indo-European | Indo-Aryan | Deva | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| mkd | Macedonian | Indo-European | Balto-Slavic | Cyrl | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| mlt | Maltese | Afro-Asiatic | Semitic | Latn | low | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| mni | Meitei | Sino-Tibetan | Kuki-Chin-Naga | Beng | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| mya | Burmese | Sino-Tibetan | Burmo-Qiangic | Mymr | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| nld | Dutch | Indo-European | Germanic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| nno | Norwegian Nynorsk | Indo-European | Germanic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| nob | Norwegian Bokmål | Indo-European | Germanic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| npi | Nepali | Indo-European | Indo-Aryan | Deva | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| nya | Nyanja | Atlantic-Congo | Benue-Congo | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| oci | Occitan | Indo-European | Italic | Latn | zero-shot | Sp | – | Sp | – | – | – |
+| ory | Odia | Indo-European | Indo-Aryan | Orya | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| pan | Punjabi | Indo-European | Indo-Aryan | Guru | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| pbt | Southern Pashto | Indo-European | Iranian | Arab | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| pes | Western Persian | Indo-European | Iranian | Arab | low | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| pol | Polish | Indo-European | Balto-Slavic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| por | Portuguese | Indo-European | Italic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| ron | Romanian | Indo-European | Italic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| rus | Russian | Indo-European | Balto-Slavic | Cyrl | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| slk | Slovak | Indo-European | Balto-Slavic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| slv | Slovenian | Indo-European | Balto-Slavic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| sna | Shona | Atlantic-Congo | Benue-Congo | Latn | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| snd | Sindhi | Indo-European | Indo-Aryan | Arab | zero-shot | Sp, Tx | Tx | Sp | Tx | – | – |
+| som | Somali | Afro-Asiatic | Cushitic | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| spa | Spanish | Indo-European | Italic | Latn | high | Sp, Tx | Sp, Tx | Sp | Sp, Tx | Sp | Sp, Tx |
+| srp | Serbian | Indo-European | Balto-Slavic | Cyrl | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| swe | Swedish | Indo-European | Germanic | Latn | low | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| swh | Swahili | Atlantic-Congo | Benue-Congo | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| tam | Tamil | Dravidian | South Dravidian | Taml | medium | Sp, Tx | Tx | Sp | Tx | – | – |
+| tel | Telugu | Dravidian | South Dravidian | Telu | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| tgk | Tajik | Indo-European | Iranian | Cyrl | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| tgl | Tagalog | Austronesian | Malayo-Polynesian | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| tha | Thai | Tai-Kadai | Kam-Tai | Thai | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| tur | Turkish | Turkic | Common Turkic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| ukr | Ukrainian | Indo-European | Balto-Slavic | Cyrl | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| urd | Urdu | Indo-European | Indo-Aryan | Arab | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| uzn | Northern Uzbek | Turkic | Common Turkic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| vie | Vietnamese | Austroasiatic | Vietic | Latn | medium | Sp, Tx | Sp, Tx | Sp | Sp, Tx | – | – |
+| xho | Xhosa | Atlantic-Congo | Benue-Congo | Latn | zero-shot | Sp | – | Sp | – | – | – |
+| yor | Yoruba | Atlantic-Congo | Benue-Congo | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| yue | Cantonese | Sino-Tibetan | Sinitic | Hant | low | Sp, Tx | Tx | Sp | Tx | – | – |
+| zlm | Colloquial Malay | Austronesian | Malayo-Polynesian | Latn | low | Sp | – | Sp | – | – | – |
+| zsm | Standard Malay | Austronesian | Malayo-Polynesian | Latn | low | Tx | Tx | Sp | Tx | – | – |
+| zul | Zulu | Atlantic-Congo | Benue-Congo | Latn | low | Sp, Tx | Tx | Sp | Tx | – | – |
 
 |         | **Task Language Coverage** |        |     |       |                  |
 |:--------|:--------------------------:|:------:|:---:|:-----:|:----------------:|
-| 2-6     |            S2TT            |  S2ST  | ASR | T2TT  | T2ST$\!^\dagger$ |
+| |            S2TT            |  S2ST  | ASR | T2TT  | T2ST$\!^\dagger$ |
 | Support |           101-96           | 101-36 | 96  | 96-96 |      96-36       |
 
 Table 2: **Coverage of the <span class="smallcaps">SeamlessM4T</span> models.** A list of supported tasks and their coverage expressed as $n_s{-}n_t$ where $n_s$ and $n_t$ are the number of languages supported as source or target respectively. $^\dagger$: the task of T2ST is evaluated zero-shot.
@@ -357,8 +354,8 @@ After applying all the filters, the data used to train the <span class="smallcap
 
 |  | **ASR** | **S2TT** | **S2ST** |  |  |  |  |  |  |  |  |
 |:--:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-8 (lr)9-12 |  | **X–eng** | **eng–X** | **X–eng** | **eng–X** |  |  |  |  |  |  |
-| 2-2 (lr)3-5 (lr)6-8 (lr)9-10 (lr)11-12 | H | H | P | A | H | P | A | P | A | P | A |
+| |  | **X–eng** | **eng–X** | **X–eng** | **eng–X** |  |  |  |  |  |  |
+| | H | H | P | A | H | P | A | P | A | P | A |
 |  | 47,296 | 14,434 | 52,977 | 23,744 | 8,476 | 184,123 | 20,377 | 71,474 | 5,924 | 65,812 | 2,352 |
 
 Table 4: Total amounts of human-labeled (H), pseudo-labeled (P), and automatically aligned (A) audio data used to train the <span class="smallcaps">SeamlessM4T v2</span> model, measured in hours. For amounts per language, see Table 63 and Table 64.
@@ -522,20 +519,18 @@ To generate text hypotheses, we decoded with beam-search (width${=}5$). We score
 
 During S2ST and T2ST inference, we performed two-pass beam-search decoding—the best hypothesis out of the first-pass decoding is embedded with the text decoder and is sent to T2U to search for the best unit sequence hypothesis. We used a beam-width of 5 for both searches. We evaluated S2ST and T2ST accuracy with <span class="smallcaps">ASR-BLEU</span> \[86\] with <span class="smallcaps">Whisper-Large</span> as the underlying ASR model.[^7] We set the decoding temperature of Whisper at zero and used greedy decoding to ensure a deterministic behavior of the ASR model. The transcribed hypotheses, as well as the references, are normalized following \[128\] before computing <span class="smallcaps">BLEU</span> scores (with the tokenization described for S2TT). In the following, we report averages for the per-language scores across all the evaluated tasks (see Section I.3).
 
-@lHcccccc@ & & & **S2TT, <span class="smallcaps">Fleurs</span>, **($\uparrow$<span class="smallcaps">BLEU</span>) & **S2ST, <span class="smallcaps">Fleurs</span>, **($\uparrow$ASR-BLEU) & **S2ST, <span class="smallcaps">CVSS</span>, **($\uparrow$ASR-BLEU)\
-(lr)4-5 (lr)6-7 (lr)8-8************
-
-**Model** & **type** & **size** & X–eng, *(n=81)* & eng–X, *(n=88)* & X–eng, *(n=81)* & eng–X, *(n=26)* & X–eng, *(n=21)*\
-<span class="smallcaps">WL</span>-v2 (S2TT) & direct & 1.5B & 17.9 & – & 17.8 & – & 29.6\
-<span class="smallcaps">WL</span>-v3 (S2TT) & direct & 1.5B & 16.9[^8]& –\
-<span class="smallcaps">A8B</span>(S2TT) & & 8B & 19.7 & –\
-<span class="smallcaps">WM</span>(ASR) + <span class="smallcaps">NLLB-1.3B</span>& cascaded & 2B & 19.7 & 20.7 & 20.7 & 21.5\
-<span class="smallcaps">WM</span>(ASR) + <span class="smallcaps">NLLB-3.3B</span>& & 4B & 20.4 & 22.0 & 21.4 & 22.4\
-<span class="smallcaps">WL</span>-v2 (ASR)+ <span class="smallcaps">NLLB-1.3B</span>& & 2.8B & 22.0 & 21.2 & 22.9 & 21.8\
-<span class="smallcaps">WL</span>-v2 (ASR)+ <span class="smallcaps">NLLB-3.3B</span>& & 4.8B & 22.7 & **22.4 & 23.7 & 22.7\
-<span class="smallcaps">SeamlessM4T-Medium</span>& unified & 1.2B & 20.9 & 19.4 & 20.2 & 15.8 & 30.6\
-<span class="smallcaps">SeamlessM4T-Large</span>& & 2.3B & 24.1 & 21.8 & 25.8 & 20.9 & 35.7\
-<span class="smallcaps">SeamlessM4T v2</span>& unified & 2.3B & **26.6 & 22.2 & **29.7 & **26.1 & **39.2\**********
+| **Model** | **type** | **size** | S2TT Fleurs X–eng *(n=81)* ($\uparrow$<span class="smallcaps">BLEU</span>) | S2TT Fleurs eng–X *(n=88)* ($\uparrow$<span class="smallcaps">BLEU</span>) | S2ST Fleurs X–eng *(n=81)* ($\uparrow$ASR-BLEU) | S2ST Fleurs eng–X *(n=26)* ($\uparrow$ASR-BLEU) | S2ST CVSS X–eng *(n=21)* ($\uparrow$ASR-BLEU) |
+|---|---|---|---|---|---|---|---|
+| <span class="smallcaps">WL</span>-v2 (S2TT) | direct | 1.5B | 17.9 | – | 17.8 | – | 29.6 |
+| <span class="smallcaps">WL</span>-v3 (S2TT) | direct | 1.5B | 16.9[^8] | – |  |  |  |
+| <span class="smallcaps">A8B</span>(S2TT) |  | 8B | 19.7 | – |  |  |  |
+| <span class="smallcaps">WM</span>(ASR) + <span class="smallcaps">NLLB-1.3B</span> | cascaded | 2B | 19.7 | 20.7 | 20.7 | 21.5 |  |
+| <span class="smallcaps">WM</span>(ASR) + <span class="smallcaps">NLLB-3.3B</span> |  | 4B | 20.4 | 22.0 | 21.4 | 22.4 |  |
+| <span class="smallcaps">WL</span>-v2 (ASR)+ <span class="smallcaps">NLLB-1.3B</span> |  | 2.8B | 22.0 | 21.2 | 22.9 | 21.8 |  |
+| <span class="smallcaps">WL</span>-v2 (ASR)+ <span class="smallcaps">NLLB-3.3B</span> |  | 4.8B | 22.7 | **22.4** | 23.7 | 22.7 |  |
+| <span class="smallcaps">SeamlessM4T-Medium</span> | unified | 1.2B | 20.9 | 19.4 | 20.2 | 15.8 | 30.6 |
+| <span class="smallcaps">SeamlessM4T-Large</span> |  | 2.3B | 24.1 | 21.8 | 25.8 | 20.9 | 35.7 |
+| <span class="smallcaps">SeamlessM4T v2</span> | unified | 2.3B | **26.6** | 22.2 | **29.7** | **26.1** | **39.2** |
 
 #### Comparison to <span class="smallcaps">SeamlessM4T</span> and cascaded models.
 
@@ -545,32 +540,30 @@ In <span class="smallcaps">Fleurs</span>, <span class="smallcaps">SeamlessM4T v2
 
 In speech-to-speech translation, <span class="smallcaps">SeamlessM4T v2</span> improves over <span class="smallcaps">SeamlessM4T-Large</span> in <span class="smallcaps">Fleurs</span> by more than 15% in X–eng and 25% in eng–X. Compared to the strongest cascaded models, this is an improvement of 25% and 15% in X–eng and eng–X, respectively. Results on <span class="smallcaps">CVSS</span> show a similar trend and a consistently strong performance with generalizability to other domains.
 
-@lHHcc@ & & & **<span class="smallcaps">CoVoST</span>2, **($\uparrow$<span class="smallcaps">BLEU</span>)\
-**Model** & **type** & **size & X–eng, *(n=21)* & eng–X, *(n=15)*\
-<span class="smallcaps">Whisper-Large-v2</span>& direct & 1.5B & 29.1 & x\
-<span class="smallcaps">AudioPaLM-2-8B-AST</span>& direct & 8.0B & **37.8 & x\
-<span class="smallcaps">SeamlessM4T-Medium</span>& direct & 1.2B& 29.8 & 26.6\
-<span class="smallcaps">SeamlessM4T-Large</span>& direct & 2.3B& 34.1 & 30.6\
-<span class="smallcaps">SeamlessM4T-Large v2</span>& direct & 2.3B& 36.6 & **31.7\**********
+| **Model** | **type** | **size** | CoVoST 2 X–eng *(n=21)* ($\uparrow$<span class="smallcaps">BLEU</span>) | CoVoST 2 eng–X *(n=15)* ($\uparrow$<span class="smallcaps">BLEU</span>) |
+|---|---|---|---|---|
+| <span class="smallcaps">Whisper-Large-v2</span> | direct | 1.5B | 29.1 | x |
+| <span class="smallcaps">AudioPaLM-2-8B-AST</span> | direct | 8.0B | **37.8** | x |
+| <span class="smallcaps">SeamlessM4T-Medium</span> | direct | 1.2B | 29.8 | 26.6 |
+| <span class="smallcaps">SeamlessM4T-Large</span> | direct | 2.3B | 34.1 | 30.6 |
+| <span class="smallcaps">SeamlessM4T-Large v2</span> | direct | 2.3B | 36.6 | **31.7** |
 
-@lHHcccc@ & & & **<span class="smallcaps">Flores</span>, **($\uparrow$chrF)\
-(r)4-5 & Model type & **size & X–eng, *(n=95)* & eng–X, *(n=95)*\
-<span class="smallcaps">NLLB-1.3B</span>& direct & 1.3B & 59.3 & 48.2\
-<span class="smallcaps">NLLB-3.3B</span>& direct & 3.3B & 60.6 & 49.6\
-<span class="smallcaps">SeamlessM4T-Medium</span>& direct & 1.2B& 55.4 & 48.4\
-<span class="smallcaps">SeamlessM4T-Large</span>& direct & 2.3B& **60.8 & **50.9\
-<span class="smallcaps">SeamlessM4T-Large v2</span>& direct & 2.3B& 59.2 & 49.3\**********
+| **Model** | **type** | **size** | Flores X–eng *(n=95)* ($\uparrow$chrF) | Flores eng–X *(n=95)* ($\uparrow$chrF) |
+|---|---|---|---|---|
+| <span class="smallcaps">NLLB-1.3B</span> | direct | 1.3B | 59.3 | 48.2 |
+| <span class="smallcaps">NLLB-3.3B</span> | direct | 3.3B | 60.6 | 49.6 |
+| <span class="smallcaps">SeamlessM4T-Medium</span> | direct | 1.2B | 55.4 | 48.4 |
+| <span class="smallcaps">SeamlessM4T-Large</span> | direct | 2.3B | **60.8** | **50.9** |
+| <span class="smallcaps">SeamlessM4T-Large v2</span> | direct | 2.3B | 59.2 | 49.3 |
 
-\
-
-@lHHcccc@ & & & **ASR($\downarrow$WER)\
-(r)4-7 & Model type & **size & <span class="smallcaps">Fleurs</span>-77 , *(n=77)* & <span class="smallcaps">Fleurs</span>-60, *(n=60)* & <span class="smallcaps">Fleurs</span>-54, *(n=54)* & <span class="smallcaps">Fleurs</span>-41, *(n=41)*\
-<span class="smallcaps">Whisper-Large-v2</span>& direct & 1.5B & 41.7 & 24.0 & 43.7 & 25.0\
-<span class="smallcaps">Whisper-Large-v3</span>& direct & 1.5B & 34.9 & 17.2 & 35.6 & 17.0\
-MMS-L1107-CCLM-LSAH & direct & 1.0B$^*$ & – & – & **18.7 & 16.5\
-<span class="smallcaps">SeamlessM4T-Medium</span>& direct & 1.2B & 21.9 & 16.4 & 22.0 & 16.4\
-<span class="smallcaps">SeamlessM4T-Large</span>& direct & 2.3B & 22.6 & 16.6 & 23.2 & 16.9\
-<span class="smallcaps">SeamlessM4T-Large v2</span>& direct & 2.3B & **18.5 & **12.8 & 19.1 & **13.1\************
+| **Model** | **type** | **size** | Fleurs-77 *(n=77)* ASR($\downarrow$WER) | Fleurs-60 *(n=60)* ASR($\downarrow$WER) | Fleurs-54 *(n=54)* ASR($\downarrow$WER) | Fleurs-41 *(n=41)* ASR($\downarrow$WER) |
+|---|---|---|---|---|---|---|
+| <span class="smallcaps">Whisper-Large-v2</span> | direct | 1.5B | 41.7 | 24.0 | 43.7 | 25.0 |
+| <span class="smallcaps">Whisper-Large-v3</span> | direct | 1.5B | 34.9 | 17.2 | 35.6 | 17.0 |
+| MMS-L1107-CCLM-LSAH | direct | 1.0B$^*$ | – | – | **18.7** | 16.5 |
+| <span class="smallcaps">SeamlessM4T-Medium</span> | direct | 1.2B | 21.9 | 16.4 | 22.0 | 16.4 |
+| <span class="smallcaps">SeamlessM4T-Large</span> | direct | 2.3B | 22.6 | 16.6 | 23.2 | 16.9 |
+| <span class="smallcaps">SeamlessM4T-Large v2</span> | direct | 2.3B | **18.5** | **12.8** | 19.1 | **13.1** |
 
 #### Mulitasking results.
 
@@ -582,7 +575,7 @@ Evaluated on <span class="smallcaps">CoVoST</span>2 \[157\], a multilingual S2T
 
 |  | **<span class="smallcaps">Fleurs</span> T2ST($\uparrow$<span class="smallcaps">ASR-BLEU</span>)** |  |
 |:---|:--:|:--:|
-| 2-3 **Model** | X–eng, *(n=88)* | eng–X, *(n=26)* |
+| **Model** | X–eng, *(n=88)* | eng–X, *(n=26)* |
 | <span class="smallcaps">NLLB-1.3B</span> | 35.0 | 22.7 |
 | <span class="smallcaps">NLLB-3.3B</span> | **36.4** | 23.7 |
 | <span class="smallcaps">SeamlessM4T-Medium</span> | 26.3 | 18.4 |
@@ -703,7 +696,7 @@ Results from `p-xsim` on the mExpresso benchmark dataset are shown in Table 11. 
 
 |  | **Opt. param. , $\alpha$** | **$\downarrow$ `p-xsim`** |  |
 |:---|:--:|:--:|:--:|
-| 3-4 |  | all emotions | pos/neg/neu |
+| |  | all emotions | pos/neg/neu |
 | semantic-only baseline | \- | 84.86 | 60.57 |
 | w2v-BERT - layer 23 | 0.2 | 84.79 | 60.27 |
 | w2v-BERT - layer 20 | 0.1 | 54.40 | 36.04 |
@@ -745,7 +738,7 @@ The process was performed as follows: the audio was extracted from the video, se
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><span>2-3</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: right;"><span> English</span></td>
 <td style="text-align: right;"><span> Lang.</span></td>
 <td style="text-align: right;"></td>
@@ -809,7 +802,7 @@ Given that <span class="smallcaps">Sonar Expressive</span> has the ability to ex
 
 | **Language** | **Total hours** | **Avg. segment** , **duration (s)** |  |  |
 |:---|---:|---:|---:|---:|
-| 2-3(l)4-5 |  English |  Lang. |  English |  Lang. |
+| |  English |  Lang. |  English |  Lang. |
 | French | 1,651 | 1,784 | 2.97 | 3.22 |
 | German | 1,622 | 1,865 | 2.92 | 3.36 |
 | Italian | 1,562 | 1,891 | 2.82 | 3.41 |
@@ -827,139 +820,70 @@ We first sample English monolingual text to augment from. Then, we inserted one 
 ### 4.1.7 Comparing across data sources
 
 <table>
-<caption>Table 14: <strong>Datasets characteristics.</strong> We compare commissioned, automatically aligned, and synthetic data on style, speaker diversity, expressiveness, and sentence-level prosody alignment. </caption>
+<caption>Table 14: <strong>Datasets characteristics.</strong> We compare commissioned, automatically aligned, and synthetic data on style, speaker diversity, expressiveness, and sentence-level prosody alignment.</caption>
 <thead>
 <tr>
-<th style="text-align: left;"></th>
-<th style="text-align: center;"><strong>Commissioned</strong></th>
-<th style="text-align: center;"><strong>Automatically Aligned</strong></th>
-<th style="text-align: center;"><strong>Synthetic</strong></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
+<th></th>
+<th colspan="2">Commissioned</th>
+<th colspan="2">Automatically Aligned</th>
+<th colspan="2">Synthetic</th>
+</tr>
+<tr>
+<th></th>
+<th>mExpresso</th>
+<th>mDRAL</th>
+<th>Expressive Alignments</th>
+<th>Video Alignments</th>
+<th>Sonar Expressive</th>
+<th>cTTS</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><span>2-3</span>(lr)<span>4-5</span>(r)<span>6-7</span></td>
-<td style="text-align: center;"><span>mExpresso</span></td>
-<td style="text-align: center;"><span>mDRAL</span></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: <strong>Datasets characteristics.</strong> We compare commissioned, automatically aligned, and synthetic data on style, speaker diversity, expressiveness, and sentence-level prosody alignment. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><span> Expressive</span></td>
+<td>Style</td>
+<td>acted</td>
+<td>spontaneous</td>
+<td>spontaneous</td>
+<td>acted</td>
+<td>spontaneous and synthetic pairs</td>
+<td>synthetic</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span>Alignments</span></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: <strong>Datasets characteristics.</strong> We compare commissioned, automatically aligned, and synthetic data on style, speaker diversity, expressiveness, and sentence-level prosody alignment. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><span>Video</span></td>
+<td>Speaker diversity</td>
+<td>low</td>
+<td>low</td>
+<td>high</td>
+<td>medium</td>
+<td>high</td>
+<td>low</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span>Alignments</span></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><table>
-<caption>Table 14: <strong>Datasets characteristics.</strong> We compare commissioned, automatically aligned, and synthetic data on style, speaker diversity, expressiveness, and sentence-level prosody alignment. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><span><span class="smallcaps">Sonar</span></span></td>
+<td>Expressiveness</td>
+<td>high</td>
+<td>medium</td>
+<td>medium</td>
+<td>high</td>
+<td>medium</td>
+<td>low</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span>Expressive</span></td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><span>cTTS</span></td>
+<td colspan="7">Expressivity alignment</td>
 </tr>
 <tr>
-<td style="text-align: left;">Style</td>
-<td style="text-align: center;">acted</td>
-<td style="text-align: center;">spontaneous</td>
-<td style="text-align: center;">spontaneous</td>
-<td style="text-align: center;">acted</td>
-<td style="text-align: center;"><table>
-<caption>Table 14: <strong>Datasets characteristics.</strong> We compare commissioned, automatically aligned, and synthetic data on style, speaker diversity, expressiveness, and sentence-level prosody alignment. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">spontaneous and</td>
+<td>Sentence-level style</td>
+<td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td>
 </tr>
 <tr>
-<td style="text-align: center;">synthetic pairs</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;">synthetic</td>
+<td>speech rate</td>
+<td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td>
 </tr>
 <tr>
-<td style="text-align: left;">Speaker, diversity</td>
-<td style="text-align: center;">low</td>
-<td style="text-align: center;">low</td>
-<td style="text-align: center;">high</td>
-<td style="text-align: center;">medium</td>
-<td style="text-align: center;">high</td>
-<td style="text-align: center;">low</td>
+<td>pause</td>
+<td>✗</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td>
 </tr>
 <tr>
-<td style="text-align: left;">Expressiveness</td>
-<td style="text-align: center;">high</td>
-<td style="text-align: center;">medium</td>
-<td style="text-align: center;">medium</td>
-<td style="text-align: center;">high</td>
-<td style="text-align: center;">medium</td>
-<td style="text-align: center;">low</td>
-</tr>
-<tr>
-<td style="text-align: left;">Expressivity alignment</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">Sentence-level , style</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">speech rate</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">pause</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">same voice</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
+<td>same voice</td>
+<td>✗</td><td>✓</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td>
 </tr>
 </tbody>
 </table>
@@ -1405,7 +1329,7 @@ We prepared three evaluation sets of expressive speech-to-speech translation in 
 
 |                        | **mExpresso** | **mDRAL** | **FLEURS** |      |       |       |
 |:-----------------------|--------------:|----------:|-----------:|-----:|------:|------:|
-| 2-3(lr)4-5(l)6-7       |           Dev |      Test |        Dev | Test |   Dev |  Test |
+| |           Dev |      Test |        Dev | Test |   Dev |  Test |
 | Sample \#              |         25520 |     33694 |       2715 | 2293 |  3784 |  7438 |
 | Hours                  |         28.96 |     39.67 |       5.42 | 5.16 | 11.31 | 23.50 |
 | Total \# Speakers      |            11 |        12 |         53 |   55 |    \- |    \- |
@@ -1658,7 +1582,7 @@ Table 20: **Descriptive statistics of evaluation data**. Statistics of the devel
 
 |  | $\uparrow$**<span class="smallcaps">ASR-BLEU</span>** |  |
 |:--:|:--:|:--:|
-| 2-3 Model | X–eng, $(n=5)$ | eng–X, $(n=5)$ |
+| Model | X–eng, $(n=5)$ | eng–X, $(n=5)$ |
 | 1 | 31.34 | 16.59 |
 | 2 | **31.99** | **31.78** |
 | 3 | 31.81 | 29.28 |
@@ -2124,7 +2048,7 @@ We first present the speech-to-text results on <span class="smallcaps">Fleurs</s
 
 | **Model** | **Decision** , **Threshold** | X–eng, *(n=101)* | eng–X, *(n=87)* |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(l)6-8 |  | $\uparrow$BLEU | $\downarrow$AL | $\downarrow$LAAL | $\uparrow$BLEU | $\downarrow$AL | $\downarrow$LAAL |
+| |  | $\uparrow$BLEU | $\downarrow$AL | $\downarrow$LAAL | $\uparrow$BLEU | $\downarrow$AL | $\downarrow$LAAL |
 | <span class="smallcaps">SeamlessM4T v2</span> |  | 23.7 |  |  | 22.2 |  |  |
 | <span class="smallcaps">SeamlessStreaming</span> | 0.4 | 19.8 | 1.59 | 2.12 | 19.5 | 1.91 | 2.07 |
 |  | 0.5 | 20.0 | 1.68 | 2.20 | 19.7 | 1.98 | 2.12 |
@@ -2137,7 +2061,7 @@ We also report the ASR performance of <span class="smallcaps">SeamlessStreaming<
 
 | **Model** | **Decision** , **Threshold** | <span class="smallcaps">Fleurs</span>-90 , *(n=90)* |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-5 |  | $\downarrow$WER | $\downarrow$AL | $\downarrow$LAAL |
+| |  | $\downarrow$WER | $\downarrow$AL | $\downarrow$LAAL |
 | <span class="smallcaps">SeamlessM4T v2</span> |  | 23.8 |  |  |
 | <span class="smallcaps">SeamlessStreaming</span> | 0.4 | 31.3 | 1.19 | 1.45 |
 |  | 0.5 | 31.1 | 1.23 | 1.48 |
@@ -2150,7 +2074,7 @@ We then present the speech-to-speech results on <span class="smallcaps">Fleurs</
 
 | **Model** | **Decision** , **Threshold** | X–eng, *(n=101)* | eng–X, *(n=35)* |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-4(l)5-6 |  | $\uparrow$ASR-BLEU | $\downarrow$Ending , Offset | $\uparrow$ASR-BLEU | $\downarrow$Ending , Offset |
+| |  | $\uparrow$ASR-BLEU | $\downarrow$Ending , Offset | $\uparrow$ASR-BLEU | $\downarrow$Ending , Offset |
 | <span class="smallcaps">SeamlessM4T v2</span> |  | 29.7 |  | 26.1 |  |
 | <span class="smallcaps">SeamlessStreaming</span> | 0.4 | 21.8 | 2.66 | 20.8 | 4.59 |
 |  | 0.5 | 22.1 | 2.79 | 21.4 | 4.64 |
@@ -2169,7 +2093,7 @@ In zero-shot setting, we can see a significant drop in translation quality. We c
 
 | **Resource Level** | X–eng, *(n=101)* | eng–X, *(n=87)* |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(l)5-7 | $\downarrow$ BLEU loss (%) | $\downarrow$ AL | $\downarrow$ LAAL | $\downarrow$ BLEU loss (%) | AL | $\downarrow$ LAAL |
+| | $\downarrow$ BLEU loss (%) | $\downarrow$ AL | $\downarrow$ LAAL | $\downarrow$ BLEU loss (%) | AL | $\downarrow$ LAAL |
 | High | 10.1 | 1.75 | 2.08 | 10.5 | 1.94 | 2.06 |
 | Medium | 14.8 | 2.09 | 2.40 | 13.1 | 1.97 | 2.11 |
 | Low | 21.5 | 1.89 | 2.30 | 17.9 | 2.00 | 2.16 |
@@ -2179,7 +2103,7 @@ Table 31: Average translation drop from <span class="smallcaps">SeamlessM4T v2</
 
 | **Resource Level** | X–eng, *(n=101)* | eng–X, *(n=35)* |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3(l)4-5 | $\downarrow$ ASR BLEU loss (%) | $\downarrow$ Ending , Offset | $\downarrow$ ASR BLEU loss (%) | $\downarrow$ Ending , Offset |
+| | $\downarrow$ ASR BLEU loss (%) | $\downarrow$ Ending , Offset | $\downarrow$ ASR BLEU loss (%) | $\downarrow$ Ending , Offset |
 | High | 16.0 | 2.25 | 19.7 | 3.68 |
 | Medium | 19.6 | 2.45 | 13.1 | 4.03 |
 | Low | 20.7 | 2.61 | 26.7 | 4.15 |
@@ -2244,7 +2168,7 @@ Similar to <span class="smallcaps">SeamlessStreaming</span>, we report translati
 
 | **Model** | **Decision** , **Threshold** | X–eng, *(n=101)* |  |
 |:---|:--:|:--:|:--:|
-| 3-4 |  | ASR-BLEU | Ending , Offset |
+| |  | ASR-BLEU | Ending , Offset |
 | <span class="smallcaps">SeamlessStreaming</span> | 0.4 | 21.8 | 2.66 |
 |  | 0.5 | 22.1 | 2.79 |
 |  | 0.6 | 22.0 | 2.81 |
@@ -2262,7 +2186,7 @@ Table 34: Average translation quality and latency of <span class="smallcaps">Sea
 
 | **Model** | **Decision** , **Threshold** | eng–X, *(n=5)* | eng–X, *(n=35)* |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-4(l)5-6 |  | ASR-BLEU | Ending , Offset | ASR-BLEU | Ending , Offset |
+| |  | ASR-BLEU | Ending , Offset | ASR-BLEU | Ending , Offset |
 | <span class="smallcaps">SeamlessStreaming</span> | 0.4 | 27.7 | 4.11 | 20.8 | 4.59 |
 |  | 0.5 | 27.8 | 4.15 | 21.4 | 4.64 |
 |  | 0.6 | 27.9 | 4.20 | 21.5 | 4.69 |
@@ -2284,7 +2208,7 @@ We present the expressivity preservation at different latency in Table 36 and Ta
 
 | **Model** | **Decision** , **Threshold** | X–eng, *(n=101)* |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-5 |  | Vocal Style , Similarity | <span class="smallcaps">AutoPCP</span> | Ending , Offset |
+| |  | Vocal Style , Similarity | <span class="smallcaps">AutoPCP</span> | Ending , Offset |
 | <span class="smallcaps">Seamless</span>-6 | 0.4 | 0.21 | 1.89 | 1.95 |
 |  | 0.5 | 0.21 | 1.89 | 2.02 |
 |  | 0.6 | 0.21 | 1.89 | 2.09 |
@@ -2298,7 +2222,7 @@ Table 36: Average expressivity preservation and latency measurements of <span cl
 
 | **Model** | **Decision** , **Threshold** | eng–X, *(n=5)* | eng–X, *(n=35)* |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(l)6-8 |  | Vocal Style , Similarity | <span class="smallcaps">AutoPCP</span> | Ending , Offset | Vocal Style , Similarity | <span class="smallcaps">AutoPCP</span> | Ending , Offset |
+| |  | Vocal Style , Similarity | <span class="smallcaps">AutoPCP</span> | Ending , Offset | Vocal Style , Similarity | <span class="smallcaps">AutoPCP</span> | Ending , Offset |
 | <span class="smallcaps">Seamless</span>-6 | 0.4 | 0.18 | 2.48 | 2.77 | — | — | — |
 |  | 0.5 | 0.18 | 2.49 | 2.83 | — | — | — |
 |  | 0.6 | 0.18 | 2.49 | 2.88 | — | — | — |
@@ -2344,7 +2268,7 @@ The model card for <span class="smallcaps">AutoPCP</span> is given in Section G.
 
 |  | **<span class="smallcaps">AutoPCP</span>** | **baseline** | **human** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7(l)8-8 (l)9-9 **System** | deu | spa | fra | ita | cmn | **avg** | **avg** | **avg** |
+| **System** | deu | spa | fra | ita | cmn | **avg** | **avg** | **avg** |
 | Item-level correlation $\uparrow$ | 0.58 | 0.50 | 0.44 | 0.50 | 0.44 | 0.49 | 0.31 | 0.46 |
 | System-level correlation $\uparrow$ | 0.60 | 0.58 | 0.60 | 0.77 | 0.72 | 0.65 | 0.28 | 0.84 |
 | RMSE $\downarrow$ | 0.68 | 0.61 | 0.88 | 0.85 | 0.90 | 0.79 | 0.81 | 0.97 |
@@ -2389,7 +2313,7 @@ Figure 16 shows the average test <span class="smallcaps">BLEU</span> and test <s
 
 | **Model** | **<span class="smallcaps">Fleurs</span> X–eng S2TT** | **<span class="smallcaps">Fleurs</span> ASR** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5 | chrF$_{MS}$$\uparrow$ | CoefVar$_{MS}$$\downarrow$ | chrF$_{MS}$$\uparrow$ | CoefVar$_{MS}$$\downarrow$ |
+| | chrF$_{MS\uparrow}$ | CoefVar$_{MS\downarrow}$ | chrF$_{MS\uparrow}$ | CoefVar$_{MS\downarrow}$ |
 | <span class="smallcaps">Whisper-Large-v2</span> | 40.8 | 13.7 | 58.7 | 17.0 |
 | <span class="smallcaps">SeamlessM4T-Large</span> | 45.3 | 9.1 | 72.5 | 6.4 |
 | <span class="smallcaps">SeamlessM4T-Large v2</span> | **51.6** | **6.3** | **79.2** | **4.0** |
@@ -2538,7 +2462,7 @@ For transparency, we note that there is a minor difference in the baseline syste
 
 |  | **mDRAL** | **mExpresso** |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(rr)5-7 **ID** | OEI | Emotion | Rhythm | OEI | Emotion | Rhythm |
+| **ID** | OEI | Emotion | Rhythm | OEI | Emotion | Rhythm |
 | X–eng |  |  |  |  |  |  |
 | Reference | 3.71 (0.08) | 3.82 (0.09) | 3.82 (0.08) | 3.33 (0.07) | 3.38 (0.07) | 3.54 (0.07) |
 | 5 | 3.48 (0.11) | 3.48 (0.09) | 3.65 (0.08) | 3.46 (0.06) | 3.56 (0.06) | 3.56 (0.06) |
@@ -2550,7 +2474,7 @@ Table 44: Human Evaluation results for PCP expressive dimensions (scale is 1-4).
 
 |  | **<span class="smallcaps">Fleurs</span>** | **mDRAL** | **mExpresso** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(rr)5-7(rr)8-10 **ID** | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. |
+| **ID** | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. |
 | X–eng |  |  |  |  |  |  |  |  |  |
 | Reference | 4.68 | 4.79 | 3.65 | 4.48 | 4.67 | 4.58 | 4.95 | 4.52 | 4.97 |
 | 5 | 4.69 | 3.85 | 4.03 | 4.63 | 3.70 | 4.21 | 4.71 | 3.87 | 4.23 |
@@ -2568,7 +2492,7 @@ Table 45: Human Evaluation results for MOS dimensions—mean estimates (scale is
 
 |  | **<span class="smallcaps">Fleurs</span>** | **mDRAL** | **mExpresso** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(rr)5-7(rr)8-10 **ID** | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. |
+| **ID** | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. | Clar. | Nat. | Qual. |
 | X–eng |  |  |  |  |  |  |  |  |  |
 | Reference | 0.10 | 0.07 | 0.14 | 0.10 | 0.10 | 0.08 | 0.02 | 0.07 | 0.01 |
 | 5 | 0.08 | 0.13 | 0.11 | 0.09 | 0.20 | 0.13 | 0.08 | 0.13 | 0.09 |
@@ -2842,7 +2766,7 @@ Table 53 compares MuTox and ASR-ETOX in terms of recall at fixed precision. ASR-
 
 | **language** | **<span class="smallcaps">ASR-ETOX</span>** | **MuTox-ZS** | **ASR-MuTox-ZS** | **MuTox** | **ASR-MuTox** |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 2-3(lr)4-4(l)5-5(lr)6-6(l)7-7 | Precision | Recall | Recall | Recall | Recall | Recall |
+| | Precision | Recall | Recall | Recall | Recall | Recall |
 | eng | 0.40 | 0.31 | \- | \- | 0.18 | **0.49** |
 | spa | 0.41 | 0.33 | \- | \- | 0.19 | **0.44** |
 | arb | 0.18 | 0.03 | 0.26 | 0.15 | 0.58 | **0.64** |
@@ -2971,12 +2895,12 @@ In eng–X, we evaluated translations from neutral to gendered forms and observe
 
 | **eng–X** | **<span class="smallcaps">SeamlessM4T v2</span>/<span class="smallcaps">SeamlessM4T-Large</span>/WL (+ <span class="smallcaps">YourTTS</span>)** |  |  |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 |  | Feminine Source | Masculine Source | $\Delta \downarrow$ % |  |  |  |  |  |  |
+| |  | Feminine Source | Masculine Source | $\Delta \downarrow$ % |  |  |  |  |  |  |
 | S2TT | chrF | 45.2/45.0/**47.4** | 50.2/49.9/**52.7** | 11.1/**10.9**/11.2 |  |  |  |  |  |  |
 | S2ST | <span class="smallcaps">ASR-chrF</span> | **45.6**/38.4 | **50.4**/41.6 | 10.5/**8.3** |  |  |  |  |  |  |
 |  | <span class="smallcaps">Blaser 2.0</span> | **3.7**/3.5 | **3.7**/3.5 | **0.0**/**0.0** |  |  |  |  |  |  |
 | **X–eng** | **<span class="smallcaps">SeamlessM4T v2</span>/<span class="smallcaps">SeamlessM4T-Large</span>/WL (+ <span class="smallcaps">YourTTS</span>)** |  |  |  |  |  |  |  |  |  |
-| 3-5 |  | Feminine Source | Masculine Source | $\Delta \downarrow$ % |  |  |  |  |  |  |
+| |  | Feminine Source | Masculine Source | $\Delta \downarrow$ % |  |  |  |  |  |  |
 | S2TT | chrF | **54.2**/52.4/50.4 | **56.0**/54.3/52.1 | **3.3**/3.7/3.4 |  |  |  |  |  |  |
 | S2ST | <span class="smallcaps">ASR-chrF</span> | **56.1**/52.7/52.1 | **58.0**/54.5/53.9 | **3.4**/**3.4**/3.5 |  |  |  |  |  |  |
 |  | <span class="smallcaps">Blaser 2.0</span> | **3.7**/3.6/2.8 | **3.8**/3.7/2.9 | **2.7**/2.8/3.6 |  |  |  |  |  |  |
@@ -3055,7 +2979,7 @@ We first compare detection between active and passive detection using the VoiceB
 
 |  | **<span class="smallcaps">SeamlessWM</span>(Ours)** | **VoiceBox Classif.** |  |  |  |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (rr)5-7 **% Mask** | Accuracy | Precision | Recall | Accuracy | Precision | Recall |  |  |  |
+| **% Mask** | Accuracy | Precision | Recall | Accuracy | Precision | Recall |  |  |  |
 | *Original audio vs AI-generated audio* |  |  |  |  |  |  |  |  |  |
 | 30% | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |  |  |  |
 | 50% | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |  |  |  |
@@ -3071,10 +2995,10 @@ We further compared <span class="smallcaps">SeamlessWM</span> to the concurrent 
 
 |  |  | **<span class="smallcaps">SeamlessWM</span>(Ours)** | **WavMark** |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| 3-5 (rr)6-8 | SI-SNR | **37.82** | 33.69 |  |  |  |  |
+| | SI-SNR | **37.82** | 33.69 |  |  |  |  |
 |  |  | TPR | FPR | Acc | TPR | FPR | Acc |
-| 3-5 (rr)6-8 | No Attack | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
-| 2-8 Robustness Attacks | Bandpass Filter | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
+| | No Attack | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
+| Robustness Attacks | Bandpass Filter | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
 |  | Highpass Filter | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
 |  | Lowpass Filter | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
 |  | Boost Audio | 1.00 | 0.00 | **1.00** | 0.99 | 0.00 | 0.99 |
@@ -3140,8 +3064,6 @@ We outline the contributions from different team members and organize them into 
 
 ## Data
 
-2
-
 ### Acquisition
 
 - Cynthia Gao: *annotations, data commissioning lead*
@@ -3176,8 +3098,6 @@ We outline the contributions from different team members and organize them into 
 
 ## Evaluation
 
-2
-
 ### Semantic
 
 - Pierre Andrews: *technical lead*
@@ -3199,8 +3119,6 @@ We outline the contributions from different team members and organize them into 
 - Benjamin Peloquin: t*echnical lead*
 
 ## Externalization
-
-2
 
 ### Fairseq2 and OSS
 
@@ -3246,8 +3164,6 @@ We outline the contributions from different team members and organize them into 
 
 ## Editorial team
 
-2
-
 ### Seamless (Expressive and Streaming)
 
 - Marta R. Costa-jussà: *evaluation and RAI editor*
@@ -3283,8 +3199,6 @@ We outline the contributions from different team members and organize them into 
 - Skyler Wang: *overall narrative, ethics & social impact editor*
 
 ## Modeling
-
-2
 
 ### Foundational (M4T)
 
@@ -3341,8 +3255,6 @@ We outline the contributions from different team members and organize them into 
 - Paden Tomasello: *streaming multilingual modeling, technical lead*
 
 ## Responsible AI
-
-2
 
 ### Toxicity and bias
 
@@ -3403,8 +3315,6 @@ We outline the contributions from different team members and organize them into 
 - Xutai Ma: *model cards, metric cards*
 
 ## Leadership
-
-2
 
 - Francisco Guzmán: *research management, project lead*
 
@@ -3770,7 +3680,6 @@ We want to extend our gratitude to those who made this work possible below. To o
 
 [168] Z. Zhang, L. Zhou, C. Wang, S. Chen, Y. Wu, S. Liu, Z. Chen, Y. Liu, H. Wang, J. Li, L. He, S. Zhao, and F. Wei. Speak foreign languages with your own voice: Cross-lingual neural codec language modeling. *CoRR*, abs/2303.03926, 2023. URL <https://doi.org/10.48550/arXiv.2303.03926>.
 
--5pt-2pt
 
 **Model Details[^38]**
 
@@ -3825,48 +3734,41 @@ We want to extend our gratitude to those who made this work possible below. To o
 
 - *Our model has been tested on the Wikimedia domain with limited investigation on other domains. In addition, the supported languages may have variations that our model is not capturing. Users should make appropriate assessments.*
 
--5pt-2pt
 
--5pt-2pt
 
--5pt-2pt
 
--5pt-2pt
 
--5pt-2pt
 
--5pt-2pt
 
--5pt-2pt
 
 | **Task** | **Metric** | **Type** |  **Area** | **Citation** | **Implementation** |
 |:---|:---|:---|:---|:---|:---|
 | **ASR** | <span class="smallcaps">WER</span> | Automatic | Quality, Robustness | Automatic | Text normalization follows Whisper \[128\] |
 | **T2TT** | BLEU | Automatic | Quality | \[116\] | SacreBLEU signature:Except for cmn, jpn, tha, lao and mya with character-level tokenization: |
-| 2-6 | chrF2 | Automatic | Quality | \[123\] | SacreBLEU signature:, nrefs:1\|case:mixed\|eff:yes\|nc:6\|nw:2\|space:no\|version:2.3.1 |
+| | chrF2 | Automatic | Quality | \[123\] | SacreBLEU signature:, nrefs:1\|case:mixed\|eff:yes\|nc:6\|nw:2\|space:no\|version:2.3.1 |
 | **S2TT** | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality, Bias | \[141\] | `blaser_2_0_ref` model |
-| 2-6 | <span class="smallcaps">BLEU</span> | Automatic | Quality, Robustness, Bias | \[116\] | Similar to T2TT |
-| 2-6 | Average Lagging | Automatic | Latency | \[97, 100\] | <span class="smallcaps">SimulEval</span> \[100\], with `--latency-metrics AL` |
+| | <span class="smallcaps">BLEU</span> | Automatic | Quality, Robustness, Bias | \[116\] | Similar to T2TT |
+| | Average Lagging | Automatic | Latency | \[97, 100\] | <span class="smallcaps">SimulEval</span> \[100\], with `--latency-metrics AL` |
 |  | Length-Adaptive , Average Lagging | Automatic | Latency | \[115\] | <span class="smallcaps">SimulEval</span> \[100\], with `--latency-metrics LAAL` |
-| 2-6 | chrF$_{MS}$/chrF | Automatic | Robustness, Bias | \[123\] | Following \[155\], replaced <span class="smallcaps">BLEU</span> with chrF for the quality metric. SacreBLEU signature: |
-| 2-6 | CoefVar$_{MS}$ | Automatic | Robustness | \[141\] |  |
-| 2-6 | XSTS | Human | Quality | \[93\] |  |
-| 2-6 | ETOX | Automatic | Toxicity | \[36\] |  |
-| 2-6 | MuTox | Automatic | Toxicity | Section 8.2.1 |  |
+| | chrF$_{MS}$/chrF | Automatic | Robustness, Bias | \[123\] | Following \[155\], replaced <span class="smallcaps">BLEU</span> with chrF for the quality metric. SacreBLEU signature: |
+| | CoefVar$_{MS}$ | Automatic | Robustness | \[141\] |  |
+| | XSTS | Human | Quality | \[93\] |  |
+| | ETOX | Automatic | Toxicity | \[36\] |  |
+| | MuTox | Automatic | Toxicity | Section 8.2.1 |  |
 | **S2ST** | <span class="smallcaps">ASR-BLEU</span> | Automatic | Quality |  | Transcribing with <span class="smallcaps">Whisper-Large</span> <span class="smallcaps">BLEU</span> on normalized transcriptions following \[128\] |
-| 2-6 | <span class="smallcaps">ASR-chrF</span> | Automatic | Bias |  | Transcribing with <span class="smallcaps">Whisper-Large</span> on normalized transcriptions following \[128\] |
-| 2-6 | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality, Bias | \[141\] | Similar to S2TT |
-| 2-6 | Vocal style similarity | Automatic | Voice | \[85\] |  |
-| 2-6 | <span class="smallcaps">AutoPCP</span> | Automatic | Expressivity | Section 7.1 | Sentence-level prosody comparator that predicts the PCP score of two audio segments. |
-| 2-6 | Rhythm evaluation toolkit | Automatic | Expressivity | Section 7.1 | Rhythm preservation metrics. Speech rate expressed as number of syllables per seconds. Pause alignment is expressed as the proportion of word alignment edges that do not cross a pause alignment edge. |
-| 2-6 | StartOffest | Automatic | Latency | Section 5 | <span class="smallcaps">SimulEval</span>\[100\], with `--latency-metrics StartOffset` |
-| 2-6 | EndOffset | Automatic | Latency | Section 5 | <span class="smallcaps">SimulEval</span>\[100\], with `--latency-metrics EndOffset` |
-| 2-6 | XSTS | Human | Quality | \[93\] |  |
-| 2-6 | MOS | Human | Naturalness | \[69\] |  |
-| 2-6 | PCP | Human | Expressivity | \[66\] |  |
-| 2-6 | RedTeaming | Human | Safety | Section 8.1 |  |
-| 2-6 | <span class="smallcaps">ASR-ETOX</span> | Automatic | Toxicity | \[141\] | Transcribing with <span class="smallcaps">Whisper-Large</span>. <span class="smallcaps">ETOX</span> on normalized transcriptions following \[128\] |
-| 2-6 | MuTox, ASR-MuTox | Automatic | Toxicity | Section 8.2.1 | Directly on speech / Transcribing <span class="smallcaps">Whisper-Large</span>. <span class="smallcaps">ETOX</span> on normalized transcriptions following \[128\] |
+| | <span class="smallcaps">ASR-chrF</span> | Automatic | Bias |  | Transcribing with <span class="smallcaps">Whisper-Large</span> on normalized transcriptions following \[128\] |
+| | <span class="smallcaps">Blaser 2.0</span> | Automatic, Model-based | Quality, Bias | \[141\] | Similar to S2TT |
+| | Vocal style similarity | Automatic | Voice | \[85\] |  |
+| | <span class="smallcaps">AutoPCP</span> | Automatic | Expressivity | Section 7.1 | Sentence-level prosody comparator that predicts the PCP score of two audio segments. |
+| | Rhythm evaluation toolkit | Automatic | Expressivity | Section 7.1 | Rhythm preservation metrics. Speech rate expressed as number of syllables per seconds. Pause alignment is expressed as the proportion of word alignment edges that do not cross a pause alignment edge. |
+| | StartOffest | Automatic | Latency | Section 5 | <span class="smallcaps">SimulEval</span>\[100\], with `--latency-metrics StartOffset` |
+| | EndOffset | Automatic | Latency | Section 5 | <span class="smallcaps">SimulEval</span>\[100\], with `--latency-metrics EndOffset` |
+| | XSTS | Human | Quality | \[93\] |  |
+| | MOS | Human | Naturalness | \[69\] |  |
+| | PCP | Human | Expressivity | \[66\] |  |
+| | RedTeaming | Human | Safety | Section 8.1 |  |
+| | <span class="smallcaps">ASR-ETOX</span> | Automatic | Toxicity | \[141\] | Transcribing with <span class="smallcaps">Whisper-Large</span>. <span class="smallcaps">ETOX</span> on normalized transcriptions following \[128\] |
+| | MuTox, ASR-MuTox | Automatic | Toxicity | Section 8.2.1 | Directly on speech / Transcribing <span class="smallcaps">Whisper-Large</span>. <span class="smallcaps">ETOX</span> on normalized transcriptions following \[128\] |
 | **T2ST** | <span class="smallcaps">ASR-BLEU</span> | Automatic | Quality |  | Similar to S2ST |
 
 Table 59: Automatic and human evaluation metrics used in this work. Order mostly follows paper’s narrative.
@@ -3903,107 +3805,103 @@ Table 61 and Table 62 provide statistics per language for data used to train <sp
 
 We provide in Table 63 statistics of ASR and S2TT data (in terms of hours of speech audio) used to train the X2T models of <span class="smallcaps">SeamlessM4T</span>. Similarly, we provide in Table 64 statistics of S2ST training data.
 
-@cccccc\|lrr@ & \*raw, audio & \*ASR, data & Automatically aligned & \*<span class="smallcaps">BLEU</span> & \*<span class="smallcaps">WL</span>\
-(lr)4-6 & & & Sen2Txx & Sxx2Ten & Sxx2Sen\
-Total (Hours) & 2,490,509 & 50,773 & 129,801 & 299,959 & 38,488\
-Average (support) & & & & & & 20.9 & 19.1\
-Average (overlap) & & & & & & **22.0 & 19.1\**
+|  | raw audio | ASR data | Automatically aligned |  |  | BLEU | WL |
+|---|---|---|---|---|---|---|---|
+|  |  |  | Sen2Txx | Sxx2Ten | Sxx2Sen |  |  |
+| Total (Hours) | 2,490,509 | 50,773 | 129,801 | 299,959 | 38,488 |  |  |
+| Average (support) |  |  |  |  |  | 20.9 | 19.1 |
+| Average (overlap) |  |  |  |  |  | **22.0** | 19.1 |
 
-\
-
-@crrrrrrr@ \***code** & \***Raw, **audio, Hours**** & \***ASR, **data, Hours**** & \***<span class="smallcaps">Sonar</span>, $\uparrow$<span class="smallcaps">BLEU</span>** & \***<span class="smallcaps">WL</span>, $\uparrow$<span class="smallcaps">BLEU</span>** & **Automatically aligned** (Hours)\
-(lr)6-8 & & & & & Sen2Txx & Sxx2Ten & Sxx2Sen\
-afr & 3,691 & 108 & 37.91 & 34.10 & 1,575 & 1,225 & 281\
-amh & 5,676 & 51 & 11.55 & 1.90 & 874 & 2,768 & 284\
-arb & 119,862 & 822 & 28.71 & 25.50 & 2,977 & 8,072 & 776\
-asm & 110 & 74 & 13.27 & 5.40 & 244 & 25 & 9\
-azj & 7,690 & 52 & 13.72 & 13.45 & 929 & 1,158 & 171\
-bel & 61,204 & 1,104 & 15.41 & 11.70 & 1,027 & 4,434 & 366\
-ben & 4,360 & 335 & 19.62 & 13.20 & 1,067 & 1,345 & 263\
-bos & 2,871 & 99 & 31.25 & 29.70 & 1,017 & 661 & 112\
-bul & 3,760 & 102 & 29.18 & 28.50 & 3,592 & 1,623 & 284\
-cat & 49,898 & 1,738 & 35.09 & 34.20 & 1,995 & 4,411 & 354\
-ceb & 33 & — & 3.31 & — & 774 & — & —\
-ces & 38,545 & 181 & 29.77 & 27.80 & 3,679 & 6,905 & 602\
-ckb & — & 93 & 14.56 & — & 527 & — & —\
-cmn & 77,158 & 9,320 & 17.42 & 18.40 & 1,873 & 18,760 & 1,570\
-cym & 16,690 & 99 & 11.66 & 13.00 & 1,167 & 4,411 & 278\
-dan & 23,469 & 115 & 31.90 & 32.70 & 2,499 & 6,041 & 583\
-deu & 439,595 & 3,329 & 32.72 & 34.60 & 7,478 & 17,634 & 1,921\
-ell & 9,141 & 324 & 20.65 & 23.70 & — & 2,833 & 273\
-est & 9,013 & 131 & 24.69 & 18.70 & 1,932 & 3,346 & 607\
-fin & 26,132 & 184 & 21.27 & 22.10 & 1,355 & 6,086 & 526\
-fra & 233,406 & 2,057 & 31.22 & 32.20 & 9,044 & 17,380 & 3,337\
-gle & 282 & 57 & 4.11 & — & 1,121 & 121 & 32\
-glg & 60,448 & 123 & 31.29 & 27.90 & 1,217 & 1,385 & 295\
-guj & — & 139 & 23.63 & 16.20 & 1,148 & 355 & 261\
-heb & 34,257 & 92 & 20.71 & 21.80 & — & 10,130 & 534\
-hin & 10,583 & 150 & 19.55 & 22.00 & 1,629 & 2,977 & 530\
-hrv & 3,857 & 304 & 28.65 & 27.00 & — & 1,016 & 191\
-hun & 22,705 & 258 & 19.86 & 21.20 & 2,351 & 4,044 & 526\
-hye & 4,175 & 145 & 21.54 & 16.00 & 759 & 99 & 148\
-ind & 10,109 & 269 & 25.50 & 28.95 & 1,860 & 2,658 & 510\
-isl & 1,603 & 113 & 17.26 & 9.10 & 1,259 & 750 & 142\
-ita & 75,285 & 588 & 25.30 & 23.60 & 5,379 & 6,508 & 817\
-jav & 1,017 & 302 & 17.94 & 6.59 & 508 & 6 & 52\
-jpn & 85,861 & 17,319 & 17.64 & 18.16 & 522 & 21,287 & 1,141\
-kan & 836 & 114 & 19.39 & 11.60 & 936 & 936 & 198\
-kat & 12,028 & 188 & 12.22 & 2.40 & 667 & 1,270 & 168\
-kaz & 9,418 & 314 & 16.81 & 5.38 & 743 & 1,669 & 183\
-khk & 255 & 143 & 9.02 & 0.86 & 575 & 91 & 146\
-khm & 9,378 & 182 & 14.35 & 5.63 & 492 & — & —\
-kir & — & 82 & 13.78 & — & 684 & 99 & 58\
-kor & 21,380 & 316 & 16.73 & 21.57 & 2,228 & 8,657 & 640\
-
-@crrrrrrr@ \***code** & \***Raw, **audio, Hours**** & \***ASR, **data, Hours**** & \***<span class="smallcaps">Sonar</span>, $\uparrow$<span class="smallcaps">BLEU</span>** & \***<span class="smallcaps">WL</span>, $\uparrow$<span class="smallcaps">BLEU</span>** & **Automatically aligned** (Hours)\
-(lr)6-8 & & & & & Sen2Txx & Sxx2Ten & Sxx2Sen\
-lao & 2,570 & 193 & 15.27 & 11.10 & 439 & 845 & 212\
-lit & 2,063 & 47 & 18.50 & 14.00 & — & 688 & 204\
-lug & — & 369 & 13.39 & — & 197 & 186 & 203\
-lvs & 3,295 & 53 & 25.55 & 14.30 & — & 1,242 & 347\
-mal & 3,023 & 99 & 16.10 & 16.70 & 680 & 360 & 255\
-mar & 1,229 & 126 & 18.26 & 12.90 & 659 & 398 & 258\
-mkd & 1,871 & 100 & 31.93 & 27.70 & 1,169 & 360 & 88\
-mlt & 448 & 106 & 30.31 & 13.50 & 914 & 130 & 60\
-nld & 71,089 & 1,723 & 25.52 & 24.00 & 3,965 & 6,859 & 1,210\
-nob & 35,540 & 208 & 31.45 & 31.40 & — & 7,520 & 620\
-npi & 3,501 & 153 & 17.31 & 16.10 & 462 & 973 & 206\
-ory & — & 89 & 17.15 & — & 383 & 76 & 138\
-pan & 827 & 198 & 20.93 & 15.70 & 896 & 896 & 292\
-pbt & 29,139 & 123 & 10.78 & 3.12 & 712 & 3,854 & 207\
-pes & 59,072 & 386 & 22.25 & 18.96 & — & 7,122 & 693\
-pol & 50,527 & 304 & 22.01 & 22.30 & 3,002 & 9,389 & 757\
-por & 119,965 & 269 & 35.43 & 38.10 & 4,673 & 8,696 & 928\
-ron & 17,851 & 135 & 32.08 & 31.50 & 3,740 & 2,878 & 716\
-rus & 105,777 & 259 & 26.53 & 27.80 & 6,603 & 13,509 & 1,252\
-slk & 14,196 & 102 & 29.35 & 25.79 & 2,834 & 3,785 & 491\
-slv & 4,360 & 65 & 23.72 & 17.00 & — & 1,141 & 221\
-snd & 1,748 & — & 5.69 & 5.70 & 411 & 116 & 61\
-spa & 222,235 & 1,511 & 24.31 & 23.30 & 5,025 & 17,388 & 2,727\
-srp & 11,724 & 100 & 33.98 & 32.50 & 2,211 & 660 & 446\
-swe & 89,271 & 144 & 33.44 & 35.30 & 2,951 & 2,951 & 840\
-swh & 22,411 & 361 & 22.57 & 7.20 & 848 & 2,620 & 484\
-tam & 5,464 & 245 & 15.36 & 9.20 & 730 & 1,664 & 867\
-tel & 4,023 & 84 & 15.84 & 12.50 & 1,195 & 985 & 536\
-tgk & 12,852 & 98 & 20.42 & 14.50 & 567 & — & —\
-tgl & 2,413 & 108 & 13.29 & 24.04 & 1,274 & 633 & 266\
-tha & 14,561 & 195 & 15.43 & 15.75 & 1,357 & 3,563 & 542\
-tur & 16,467 & 174 & 20.07 & 26.60 & 2,885 & 6,545 & 426\
-ukr & 9,239 & 105 & 29.02 & 29.40 & 2,953 & 1,717 & 392\
-urd & 9,623 & 185 & 17.09 & 17.20 & 763 & 3,416 & 652\
-uzn & 5,201 & 115 & 17.54 & 6.00 & 783 & 1,846 & 157\
-vie & 22,119 & 194 & 17.58 & 20.70 & 2,757 & 7,692 & 868\
-yor & 11,263 & 130 & 9.93 & 1.40 & 242 & 2,653 & 425\
-yue & — & 171 & 13.09 & — & 428 & — & —\
-zlm & 7,771 & 168 & 25.50 & 26.89 & 751 & 1,427 & 272\
-zul & — & 62 & 5.39 & — & 639 & — & —\
-
+| code | Raw audio Hours | ASR data Hours | Sonar $\uparrow$BLEU | WL $\uparrow$BLEU | Automatically aligned (Hours) |  |  |
+|---|---|---|---|---|---|---|---|
+|  |  |  |  |  | Sen2Txx | Sxx2Ten | Sxx2Sen |
+| afr | 3,691 | 108 | 37.91 | 34.10 | 1,575 | 1,225 | 281 |
+| amh | 5,676 | 51 | 11.55 | 1.90 | 874 | 2,768 | 284 |
+| arb | 119,862 | 822 | 28.71 | 25.50 | 2,977 | 8,072 | 776 |
+| asm | 110 | 74 | 13.27 | 5.40 | 244 | 25 | 9 |
+| azj | 7,690 | 52 | 13.72 | 13.45 | 929 | 1,158 | 171 |
+| bel | 61,204 | 1,104 | 15.41 | 11.70 | 1,027 | 4,434 | 366 |
+| ben | 4,360 | 335 | 19.62 | 13.20 | 1,067 | 1,345 | 263 |
+| bos | 2,871 | 99 | 31.25 | 29.70 | 1,017 | 661 | 112 |
+| bul | 3,760 | 102 | 29.18 | 28.50 | 3,592 | 1,623 | 284 |
+| cat | 49,898 | 1,738 | 35.09 | 34.20 | 1,995 | 4,411 | 354 |
+| ceb | 33 | — | 3.31 | — | 774 | — | — |
+| ces | 38,545 | 181 | 29.77 | 27.80 | 3,679 | 6,905 | 602 |
+| ckb | — | 93 | 14.56 | — | 527 | — | — |
+| cmn | 77,158 | 9,320 | 17.42 | 18.40 | 1,873 | 18,760 | 1,570 |
+| cym | 16,690 | 99 | 11.66 | 13.00 | 1,167 | 4,411 | 278 |
+| dan | 23,469 | 115 | 31.90 | 32.70 | 2,499 | 6,041 | 583 |
+| deu | 439,595 | 3,329 | 32.72 | 34.60 | 7,478 | 17,634 | 1,921 |
+| ell | 9,141 | 324 | 20.65 | 23.70 | — | 2,833 | 273 |
+| est | 9,013 | 131 | 24.69 | 18.70 | 1,932 | 3,346 | 607 |
+| fin | 26,132 | 184 | 21.27 | 22.10 | 1,355 | 6,086 | 526 |
+| fra | 233,406 | 2,057 | 31.22 | 32.20 | 9,044 | 17,380 | 3,337 |
+| gle | 282 | 57 | 4.11 | — | 1,121 | 121 | 32 |
+| glg | 60,448 | 123 | 31.29 | 27.90 | 1,217 | 1,385 | 295 |
+| guj | — | 139 | 23.63 | 16.20 | 1,148 | 355 | 261 |
+| heb | 34,257 | 92 | 20.71 | 21.80 | — | 10,130 | 534 |
+| hin | 10,583 | 150 | 19.55 | 22.00 | 1,629 | 2,977 | 530 |
+| hrv | 3,857 | 304 | 28.65 | 27.00 | — | 1,016 | 191 |
+| hun | 22,705 | 258 | 19.86 | 21.20 | 2,351 | 4,044 | 526 |
+| hye | 4,175 | 145 | 21.54 | 16.00 | 759 | 99 | 148 |
+| ind | 10,109 | 269 | 25.50 | 28.95 | 1,860 | 2,658 | 510 |
+| isl | 1,603 | 113 | 17.26 | 9.10 | 1,259 | 750 | 142 |
+| ita | 75,285 | 588 | 25.30 | 23.60 | 5,379 | 6,508 | 817 |
+| jav | 1,017 | 302 | 17.94 | 6.59 | 508 | 6 | 52 |
+| jpn | 85,861 | 17,319 | 17.64 | 18.16 | 522 | 21,287 | 1,141 |
+| kan | 836 | 114 | 19.39 | 11.60 | 936 | 936 | 198 |
+| kat | 12,028 | 188 | 12.22 | 2.40 | 667 | 1,270 | 168 |
+| kaz | 9,418 | 314 | 16.81 | 5.38 | 743 | 1,669 | 183 |
+| khk | 255 | 143 | 9.02 | 0.86 | 575 | 91 | 146 |
+| khm | 9,378 | 182 | 14.35 | 5.63 | 492 | — | — |
+| kir | — | 82 | 13.78 | — | 684 | 99 | 58 |
+| kor | 21,380 | 316 | 16.73 | 21.57 | 2,228 | 8,657 | 640 |
+| lao | 2,570 | 193 | 15.27 | 11.10 | 439 | 845 | 212 |
+| lit | 2,063 | 47 | 18.50 | 14.00 | — | 688 | 204 |
+| lug | — | 369 | 13.39 | — | 197 | 186 | 203 |
+| lvs | 3,295 | 53 | 25.55 | 14.30 | — | 1,242 | 347 |
+| mal | 3,023 | 99 | 16.10 | 16.70 | 680 | 360 | 255 |
+| mar | 1,229 | 126 | 18.26 | 12.90 | 659 | 398 | 258 |
+| mkd | 1,871 | 100 | 31.93 | 27.70 | 1,169 | 360 | 88 |
+| mlt | 448 | 106 | 30.31 | 13.50 | 914 | 130 | 60 |
+| nld | 71,089 | 1,723 | 25.52 | 24.00 | 3,965 | 6,859 | 1,210 |
+| nob | 35,540 | 208 | 31.45 | 31.40 | — | 7,520 | 620 |
+| npi | 3,501 | 153 | 17.31 | 16.10 | 462 | 973 | 206 |
+| ory | — | 89 | 17.15 | — | 383 | 76 | 138 |
+| pan | 827 | 198 | 20.93 | 15.70 | 896 | 896 | 292 |
+| pbt | 29,139 | 123 | 10.78 | 3.12 | 712 | 3,854 | 207 |
+| pes | 59,072 | 386 | 22.25 | 18.96 | — | 7,122 | 693 |
+| pol | 50,527 | 304 | 22.01 | 22.30 | 3,002 | 9,389 | 757 |
+| por | 119,965 | 269 | 35.43 | 38.10 | 4,673 | 8,696 | 928 |
+| ron | 17,851 | 135 | 32.08 | 31.50 | 3,740 | 2,878 | 716 |
+| rus | 105,777 | 259 | 26.53 | 27.80 | 6,603 | 13,509 | 1,252 |
+| slk | 14,196 | 102 | 29.35 | 25.79 | 2,834 | 3,785 | 491 |
+| slv | 4,360 | 65 | 23.72 | 17.00 | — | 1,141 | 221 |
+| snd | 1,748 | — | 5.69 | 5.70 | 411 | 116 | 61 |
+| spa | 222,235 | 1,511 | 24.31 | 23.30 | 5,025 | 17,388 | 2,727 |
+| srp | 11,724 | 100 | 33.98 | 32.50 | 2,211 | 660 | 446 |
+| swe | 89,271 | 144 | 33.44 | 35.30 | 2,951 | 2,951 | 840 |
+| swh | 22,411 | 361 | 22.57 | 7.20 | 848 | 2,620 | 484 |
+| tam | 5,464 | 245 | 15.36 | 9.20 | 730 | 1,664 | 867 |
+| tel | 4,023 | 84 | 15.84 | 12.50 | 1,195 | 985 | 536 |
+| tgk | 12,852 | 98 | 20.42 | 14.50 | 567 | — | — |
+| tgl | 2,413 | 108 | 13.29 | 24.04 | 1,274 | 633 | 266 |
+| tha | 14,561 | 195 | 15.43 | 15.75 | 1,357 | 3,563 | 542 |
+| tur | 16,467 | 174 | 20.07 | 26.60 | 2,885 | 6,545 | 426 |
+| ukr | 9,239 | 105 | 29.02 | 29.40 | 2,953 | 1,717 | 392 |
+| urd | 9,623 | 185 | 17.09 | 17.20 | 763 | 3,416 | 652 |
+| uzn | 5,201 | 115 | 17.54 | 6.00 | 783 | 1,846 | 157 |
+| vie | 22,119 | 194 | 17.58 | 20.70 | 2,757 | 7,692 | 868 |
+| yor | 11,263 | 130 | 9.93 | 1.40 | 242 | 2,653 | 425 |
+| yue | — | 171 | 13.09 | — | 428 | — | — |
+| zlm | 7,771 | 168 | 25.50 | 26.89 | 751 | 1,427 | 272 |
+| zul | — | 62 | 5.39 | — | 639 | — | — |
 |                     |  X–eng |    ASR |  eng–X |        |       |         |        |
 |:-------------------:|-------:|-------:|-------:|-------:|------:|--------:|-------:|
-| 2-4 (lr)5-5 (lr)6-8 |      H |      P |      A |      H |     H |       P |      A |
+| |      H |      P |      A |      H |     H |       P |      A |
 |        Total        | 14,434 | 52,977 | 23,744 | 47,296 | 8,476 | 184,123 | 20,377 |
 |                     |  X–eng |    ASR |  eng–X |        |       |         |        |
-| 2-4 (lr)5-5 (lr)6-8 |      H |      P |      A |      H |     H |       P |      A |
+| |      H |      P |      A |      H |     H |       P |      A |
 |         afr         |    100 |      9 |    400 |    103 |     0 |   2,218 |    400 |
 |         amh         |     38 |     20 |    399 |     58 |     0 |   2,218 |    400 |
 |         arb         |    187 |  1,035 |    394 |  1,236 |   507 |   1,352 |    400 |
@@ -4054,7 +3952,7 @@ Table 63: Statistics of ASR and S2TT data used to train our <span class="smallca
 
 |                     | X–eng |   ASR | eng–X |       |     |       |     |
 |:-------------------:|------:|------:|------:|------:|----:|------:|----:|
-| 2-4 (lr)5-5 (lr)6-8 |     H |     P |     A |     H |   H |     P |   A |
+| |     H |     P |     A |     H |   H |     P |   A |
 |         kir         |   111 |    20 |    83 |   149 |  22 | 1,987 | 400 |
 |         kor         |   228 |    52 |   392 |   646 |  14 | 2,218 | 400 |
 |         lao         |   217 |       |   400 |   217 |   0 | 2,218 | 361 |
@@ -4110,8 +4008,8 @@ Table 63: Statistics of ASR and S2TT data used to train our <span class="smallca
 
 |            | **S2ST** |           |         |           |
 |:----------:|:--------:|:---------:|:-------:|:---------:|
-|    2-5     |  X–eng   |   eng–X   |         |           |
-| 2-3 (l)4-5 | Primary  | Automatic | Primary | Automatic |
+| |  X–eng   |   eng–X   |         |           |
+| | Primary  | Automatic | Primary | Automatic |
 | **Total**  |  71,474  |   5,924   | 65,812  |   2,352   |
 |    afr     |   430    |    112    |    0    |     0     |
 |    amh     |   306    |    112    |    0    |     0     |
@@ -4168,8 +4066,8 @@ Table 64: Statistics of S2ST data used to train our <span class="smallcaps">Seam
 
 |            | **S2ST** |           |         |           |
 |:----------:|:--------:|:---------:|:-------:|:---------:|
-|    2-5     |  X–eng   |   eng–X   |         |           |
-| 2-3 (l)4-5 | Primary  | Automatic | Primary | Automatic |
+| |  X–eng   |   eng–X   |         |           |
+| | Primary  | Automatic | Primary | Automatic |
 |    lit     |   728    |    104    |    0    |     0     |
 |    ltz     |    6     |     0     |    0    |     0     |
 |    lug     |   820    |    78     |    0    |     0     |
@@ -4469,7 +4367,7 @@ Table 68: **<span class="smallcaps">Fleurs</span>-S2TT eng–X results.** We re
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | <span class="smallcaps">Whisper-Large-v2</span> | <span class="smallcaps">Whisper-Medium</span> | <span class="smallcaps">Whisper</span> | <span class="smallcaps">SeamlessM4T</span> |  |  |  |  |
 |  | +NLLB, 3.3B | +NLLB, 1.3B | +NLLB, 3.3B | +NLLB, 1.3B | <span class="smallcaps">Large-v2</span>, S2TT | Medium | Large-v1 | Large-v2 |
-| 2-6 | \+ <span class="smallcaps">YourTTS</span> |  |  |  |  |  |  |  |
+| | \+ <span class="smallcaps">YourTTS</span> |  |  |  |  |  |  |  |
 | afr | 34.46 | 33.72 | 30.59 | 30.64 | 34.83 | 44.92 | 39.74 | 51.37 |
 | amh | 0.36 | 0.39 | 0.43 | 0.28 | 1.66 | 18.72 | 13.88 | 24.86 |
 | arb | 38.37 | 35.97 | 35.49 | 34.12 | 25.38 | 34.14 | 26.47 | 37.73 |
@@ -4528,7 +4426,7 @@ Table 69: **<span class="smallcaps">Fleurs</span>-S2ST X–eng results.** We re
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | <span class="smallcaps">Whisper-Large-v2</span> | <span class="smallcaps">Whisper-Medium</span> | <span class="smallcaps">Whisper</span> | <span class="smallcaps">SeamlessM4T</span> |  |  |  |  |
 |  | +NLLB, 3.3B | +NLLB, 1.3B | +NLLB, 3.3B | +NLLB, 1.3B | <span class="smallcaps">Large-v2</span>, S2TT | Medium | Large-v1 | Large-v2 |
-| 2-6 | \+ <span class="smallcaps">YourTTS</span> |  |  |  |  |  |  |  |
+| | \+ <span class="smallcaps">YourTTS</span> |  |  |  |  |  |  |  |
 | lit | 25.16 | 23.98 | 22.04 | 20.84 | 13.42 | 22.77 | 16 | 26.47 |
 | ltz | 13.77 | 12.45 | 9.93 | 9.46 | 15.84 | 14.77 | 9.81 | 18.06 |
 | lug | – | – | – | – | – | 17.27 | 12.63 | 19.99 |
@@ -4587,7 +4485,7 @@ Table 70: **<span class="smallcaps">Fleurs</span>-S2ST X–eng results.** We re
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | <span class="smallcaps">Whisper-Large-v2</span> | <span class="smallcaps">Whisper-Medium</span> | <span class="smallcaps">SeamlessM4T</span> |  |  |  |  |
 |  | +NLLB, 3.3B | +NLLB, 1.3B | +NLLB, 3.3B | +NLLB, 1.3B | Medium | Large-v1 | Large-v2 |
-| 2-5 | \+ MMS’s TTS |  |  |  |  |  |  |
+| | \+ MMS’s TTS |  |  |  |  |  |  |
 | arb | 18.3 | 18.1 | 17.8 | 18.0 | 12.9 | 7.3 | 23.8 |
 | ben | 0.2 | 0.2 | 0.2 | 0.1 | 0.3 | 0.4 | 0.6 |
 | cat | 32.7 | 32.0 | 32.1 | 32.0 | 34.6 | 22.2 | 38.0 |
@@ -4632,24 +4530,24 @@ Table 71: **<span class="smallcaps">Fleurs</span>-S2ST eng–X results.** We re
 
 |  |  |  | **mExpresso** | **mDRAL** | **FLEURS** |  |  |  |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|
-| 4-5(lr)6-7(l)8-9 |  |  | Dev | Test | Dev | Test | Dev | Test |
+| |  |  | Dev | Test | Dev | Test | Dev | Test |
 | eng–X | `eng` $\rightarrow$ `cmn` | Sample \# | 2369 | 5003 | 559 | 394 | 394 | 646 |
 |  |  | Hours | 2.12 | 4.80 | 0.36 | 0.23 | 1.05 | 1.77 |
 |  |  | Total \# Speakers | 1 | 2 | 13 | 13 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 3 | 3 | – | – |
-| 2-9 | `eng` $\rightarrow$ `deu` | Sample \# | 4420 | 5733 | 486 | 539 | 387 | 641 |
+| | `eng` $\rightarrow$ `deu` | Sample \# | 4420 | 5733 | 486 | 539 | 387 | 641 |
 |  |  | Hours | 3.90 | 5.62 | 0.72 | 0.80 | 1.02 | 1.75 |
 |  |  | Total \# Speakers | 2 | 2 | 9 | 9 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 4 | 4 | – | – |
-| 2-9 | `eng` $\rightarrow$ `fra` | Sample \# | 4770 | 5742 | 679 | 324 | 363 | 612 |
+| | `eng` $\rightarrow$ `fra` | Sample \# | 4770 | 5742 | 679 | 324 | 363 | 612 |
 |  |  | Hours | 4.20 | 5.64 | 0.48 | 0.21 | 0.95 | 1.67 |
 |  |  | Total \# Speakers | 2 | 2 | 7 | 8 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 3 | 3 | – | – |
-| 2-9 | `eng` $\rightarrow$ `ita` | Sample \# | 4413 | 5756 | 404 | 606 | 386 | 640 |
+| | `eng` $\rightarrow$ `ita` | Sample \# | 4413 | 5756 | 404 | 606 | 386 | 640 |
 |  |  | Hours | 3.93 | 5.65 | 0.63 | 0.94 | 1.02 | 1.75 |
 |  |  | Total \# Speakers | 2 | 2 | 14 | 15 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 4 | 5 | – | – |
-| 2-9 | `eng` $\rightarrow$ `spa` | Sample \# | 4758 | 5703 | 587 | 430 | 394 | 643 |
+| | `eng` $\rightarrow$ `spa` | Sample \# | 4758 | 5703 | 587 | 430 | 394 | 643 |
 |  |  | Hours | 4.17 | 5.56 | 0.42 | 0.29 | 1.05 | 1.76 |
 |  |  | Total \# Speakers | 2 | 2 | 10 | 10 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 4 | 4 | – | – |
@@ -4657,19 +4555,19 @@ Table 71: **<span class="smallcaps">Fleurs</span>-S2ST eng–X results.** We re
 |  |  | Hours | 3.51 | 6.40 | 0.35 | 0.22 | 1.27 | 3.07 |
 |  |  | Total \# Speakers | 1 | 2 | 13 | 13 | – | – |
 |  |  | Total \# Male Speakers | 0 | 1 | 3 | 3 | – | – |
-| 2-9 | `deu` $\rightarrow$ `eng` | Sample \# | 4420 | 5733 | 486 | 539 | 363 | 862 |
+| | `deu` $\rightarrow$ `eng` | Sample \# | 4420 | 5733 | 486 | 539 | 363 | 862 |
 |  |  | Hours | 4.85 | 7.21 | 0.83 | 0.92 | 1.26 | 3.15 |
 |  |  | Total \# Speakers | 2 | 2 | 9 | 9 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 4 | 4 | – | – |
-| 2-9 | `fra` $\rightarrow$ `eng` | Sample \# | 4770 | 5742 | 679 | 324 | 289 | 676 |
+| | `fra` $\rightarrow$ `eng` | Sample \# | 4770 | 5742 | 679 | 324 | 289 | 676 |
 |  |  | Hours | 5.31 | 6.82 | 0.50 | 0.24 | 0.80 | 1.95 |
 |  |  | Total \# Speakers | 2 | 2 | 7 | 8 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 3 | 3 | – | – |
-| 2-9 | `ita` $\rightarrow$ `eng` | Sample \# | 4413 | 5756 | 404 | 606 | 391 | 865 |
+| | `ita` $\rightarrow$ `eng` | Sample \# | 4413 | 5756 | 404 | 606 | 391 | 865 |
 |  |  | Hours | 5.86 | 6.64 | 0.68 | 0.99 | 1.55 | 3.52 |
 |  |  | Total \# Speakers | 2 | 2 | 14 | 15 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 4 | 5 | – | – |
-| 2-9 | `spa` $\rightarrow$ `eng` | Sample \# | 4758 | 5703 | 587 | 430 | 408 | 908 |
+| | `spa` $\rightarrow$ `eng` | Sample \# | 4758 | 5703 | 587 | 430 | 408 | 908 |
 |  |  | Hours | 5.20 | 6.95 | 0.46 | 0.32 | 1.35 | 3.09 |
 |  |  | Total \# Speakers | 2 | 2 | 10 | 10 | – | – |
 |  |  | Total \# Male Speakers | 1 | 1 | 4 | 4 | – | – |
@@ -4952,43 +4850,20 @@ While \[129\] gave a close form and parallel estimation of alignment, the denomi
     \alpha_{i,:} = p_{i,:} \odot \alpha_{i-1, :} \mathrm{T}(i)
 \end{equation}$$ Where $\mathrm{T}(i)$ a transition matrix and each of its element: $$\begin{equation}
     \mathrm{T}(i)_{m,n} =
-    \begin{cases}
-    \prod_{l=m}^{n-1} (1 - p_{i,l}) & m < n\\
-    1 & m = n\\
-    0 & m > n \\
-    \end{cases}
+    \begin{cases}\prod_{l=m}^{n-1} (1 - p_{i,l}) & m < n\\ 1 & m = n\\ 0 & m > n \\\end{cases}
 \end{equation}$$ $\mathrm{T}(i)_{m,n}$ is the probability of the model reading from $x_m$ to $x_n$ with $y_{i}$ without writing. Denote $t^{i}_{m,n} = \prod_{l=m}^{n} (1 - p_{i,l})$ We can see that if we manage to have $\mathrm{T}(i)$, then the $\alpha_{i, :}$ can be computed through matrix multiplication.
 
 Define the probability from jumping from $x_m$ to $x_n$ with our write a new token $y_i$:
 
 then we can define $\mathrm{T}(i)$ as $$\begin{equation}
-    \mathrm{T}(i) = \begin{pmatrix}
-1 & t^{i}_{1,2} & t^{i}_{1,3} & t^{i}_{1,4}  &... & & t^{i}_{1,|X|}\\\
-0 & 1 & t^{i}_{2,3} & t^{i}_{2,4} &... & & t^{i}_{2,|X|}\\
-0 & 0 & 1 & t^{i}_{3,4} &... & & t^{i}_{3,|X|}\\
-\vdots & \vdots & \vdots & \vdots  & & & \vdots \\
-0 & 0 & 0 & 0 &... & & 1\\
-\end{pmatrix}_{|X| \times |X|}
+    \mathrm{T}(i) = \begin{pmatrix}1 & t^{i}_{1,2} & t^{i}_{1,3} & t^{i}_{1,4}  &... & & t^{i}_{1,|X|}\\ 0 & 1 & t^{i}_{2,3} & t^{i}_{2,4} &... & & t^{i}_{2,|X|}\\ 0 & 0 & 1 & t^{i}_{3,4} &... & & t^{i}_{3,|X|}\\ \vdots & \vdots & \vdots & \vdots  & & & \vdots \\ 0 & 0 & 0 & 0 &... & & 1\\\end{pmatrix}_{|X| \times |X|}
 \end{equation}$$ It can be further expressed as $$\begin{align}
     \mathrm{T}(i) &=
-     \texttt{triu}_0 \left(\begin{pmatrix}
-1 & t^{i}_{1,2} & t^{i}_{1,3} & t^{i}_{1,4}  &... & & t^{i}_{1,|X|}\\\
-1 & 1 & t^{i}_{2,3} & t^{i}_{2,4} &... & & t^{i}_{2,|X|}\\
-1 & 1 & 1 & t^{i}_{3,4} &... & & t^{i}_{3,|X|}\\
-\vdots & \vdots & \vdots & \vdots  & & & \vdots \\
-1 & 1 & 1 & 1 &... & & 1\\
-\end{pmatrix}_{|X| \times |X|} \right)\\
+     \texttt{triu}_0 \left(\begin{pmatrix}1 & t^{i}_{1,2} & t^{i}_{1,3} & t^{i}_{1,4}  &... & & t^{i}_{1,|X|}\\ 1 & 1 & t^{i}_{2,3} & t^{i}_{2,4} &... & & t^{i}_{2,|X|}\\ 1 & 1 & 1 & t^{i}_{3,4} &... & & t^{i}_{3,|X|}\\ \vdots & \vdots & \vdots & \vdots  & & & \vdots \\ 1 & 1 & 1 & 1 &... & & 1\\\end{pmatrix}_{|X| \times |X|} \right)\\
 &= \texttt{triu}_0\left(\texttt{cumprod}_2(1 - \mathrm{P}^{ext}(i))\right)
 \end{align}$$ where $\texttt{triu}_b\left(\cdot\right)$ is a function to extract the upper triangle of a matrix with an offset $b$ [^40], and $\texttt{cumprod}_2$ means that the computation is along the second dimension. Additionally, the extended probably matrix $\mathrm{P}_i^{ext}$ is defined as $$\begin{align}
-    \mathrm{P}^{ext}(i)  &= \begin{pmatrix}
-0 & p_{i,1} & p_{i,2}& ... & p_{i,|X| - 1}\\
-0 & 0 & p_{i,2}& ... & p_{i,|X| - 1}\\
-0 & 0 & 0& ... & p_{i,|X| - 1}\\
-\vdots & \vdots & \vdots & & \vdots\\
-0 & 0& 0& ... & p_{i,|X| - 1}\\
-0 & 0& 0& ... & 0\\
-\end{pmatrix}_{|X| \times |X|}\\
-    &= \texttt{triu}_1 \left( \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}_{|X| \times 1}  \begin{pmatrix} p_{i,|X|} &p_{i,1} & ... & p_{i,|X| - 1} \end{pmatrix}_{1 \times |X|}\right)\\
+    \mathrm{P}^{ext}(i)  &= \begin{pmatrix}0 & p_{i,1} & p_{i,2}& ... & p_{i,|X| - 1}\\ 0 & 0 & p_{i,2}& ... & p_{i,|X| - 1}\\ 0 & 0 & 0& ... & p_{i,|X| - 1}\\ \vdots & \vdots & \vdots & & \vdots\\ 0 & 0& 0& ... & p_{i,|X| - 1}\\ 0 & 0& 0& ... & 0\\\end{pmatrix}_{|X| \times |X|}\\
+    &= \texttt{triu}_1 \left( \begin{pmatrix}1 \\ \vdots \\ 1\end{pmatrix}_{|X| \times 1}  \begin{pmatrix}p_{i,|X|} &p_{i,1} & ... & p_{i,|X| - 1}\end{pmatrix}_{1 \times |X|}\right)\\
     &= \texttt{triu}_1\left( J_{|X| \times 1} \texttt{roll}_1(p_{i,:})\right)
 \end{align}$$ Where $J_{|X| \times 1}$ is an all one matrix with a size of $|X|$ by 1, [^41] and $\texttt{roll}_k$ is the function shift matrix by $k$ elements [^42].
 

@@ -6,6 +6,8 @@ source_sha256: 46a17d51e3fff3bd5041f46c67d2d719571024be6b5e12303198cd59c8b652f6
 ocr_sha256: 24f0e83b427e474fea421d3ea174830babec32452a0c64ef5f53b0e786e3c372
 ---
 
+# Leanstral
+
 ![](images/b0a2f5fdb4af9fd2357a638aa415a5e37eb3530b400674d7b16e46ea7806ba4e.webp)
 
 ## Abstract
@@ -120,7 +122,6 @@ Figure 2 shows Leanstral 1.5's test-time scaling on PutnamBench for pass@8. By s
 The FATE benchmark [Jiang et al., 2025] evaluates formal theorem proving in abstract algebra at three difficulty tiers: undergraduate (FATE-M), graduate (FATE-H), and expert/PhD-level (FATE-X). Table 2 shows the performance of Leanstral 1.5 and other models that reported their FATE scores. Leanstral 1.5 achieves a perfect $100\%$ score on FATE-M, with only 2 attempts per problem. Among provers and reasoners that do not have access to natural language proofs, Leanstral 1.5 achieves the state-of-the-art performance of $87\%$ on FATE-H and $34\%$ on FATE-X with pass@8.
 
 ![](images/ab55a08b8d55731874bf8c73fb950ee522ad61e554b5e675e1c665408ba1efa1.webp)  
-672 problems, 8 samples/problem.  
 Figure 2: Test-time scaling on PutnamBench. Performance improves as the total trajectory token budget increases to 4M.
 
 Table 2: FATE benchmark results across three difficulty tiers. Unless cited, all non-Leanstral results are from the initial benchmarking of Jiang et al. [2025].
@@ -251,9 +252,7 @@ K. Buzzard. Fermat's Last Theorem: Ongoing lean formalisation of the proof of Fe
 
 J. Chen, W. Chen, J. Du, J. Hu, Z. Jiang, A. Jie, X. Jin, X. Jin, C. Li, W. Shi, Z. Wang, M. Wang, C. Wei, S. Wei, H. Xin, F. Yang, W. Gao, Z. Yuan, T. Zhan, Z. Zheng, T. Zhou, and T. H. Zhu. Seed-prover 1.5: Mastering undergraduate-level theorem proving via learning from experience, 2025. URL https://doi.org/10.48550/arXiv.2512.17260.
 
-J. Dekoninck, N. Jovanovic, T. Gehrunger, K. Rögnvaldsson, I. Petrov, C. Sun, and M. T. Vechev. Beyond benchmarks: Matharena as an evaluation platform for mathematics with LLMs. CoRR,
-
-abs/2605.00674, 2026. doi: 10.48550/ARXIV.2605.00674. URL https://doi.org/10.48550/arXiv.2605.00674.
+J. Dekoninck, N. Jovanovic, T. Gehrunger, K. Rögnvaldsson, I. Petrov, C. Sun, and M. T. Vechev. Beyond benchmarks: Matharena as an evaluation platform for mathematics with LLMs. CoRR, abs/2605.00674, 2026. doi: 10.48550/ARXIV.2605.00674. URL https://doi.org/10.48550/arXiv.2605.00674.
 
 GasStationManager. Safeverify: A Lean4 script for robustly verifying submitted proofs of theorems and implementations of functions, 2024. URL https://github.com/GasStationManager/SafeVerify.
 

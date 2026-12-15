@@ -6,9 +6,7 @@ source_sha256: f3221d9458b2fed961c4eb8bef0b33a8164550a7e87b3805278209d12e9f34af
 ocr_sha256: 70c89ca7b1266ac7c73ed65f6d6b15154804b6dca59bb87fa0f4e9aa82d7b1f0
 ---
 
-### 2.5 Flash and native capabilities –audio & image Model Card
-
-# Gemini 2.5 Flash - Model Card
+# Gemini 2.5 Flash and Gemini 2.5 Flash Image Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised.
 
@@ -22,13 +20,13 @@ Description: Gemini 2.5 Flash is the next iteration in the Gemini 2.0 series of 
 
 Inputs: Text strings (e.g., a question, a prompt, document(s) to be summarized), images, audio, and video files, with a 1M token context window.
 
-## Outputs:
+Outputs:
 
 • Gemini 2.5 Flash: Text, with a 64K token output
 
-\- Gemini 2.5 Flash Image: Image, with a 32K token output
+• Gemini 2.5 Flash Image: Image, with a 32K token output
 
-\- Gemini 2.5 Flash Audio, Audio, with 32K token output
+• Gemini 2.5 Flash Audio, Audio, with 32K token output
 
 Architecture: Gemini 2.5 models are sparse mixture-of-experts (MoE) (Clark et al., 2022; Du et al., 2021; Fedus et al., 2021; Jiang et al., 2024, Lepikhin et al., 2020; Riquelme et al., 2021; Roller et al., 2021; Shazeer et al., 2017) transformer-based models (Vaswani et al., 2017) with native multimodal support for text, vision, and audio inputs. Sparse MoE models activate a subset of model parameters per input token by learning to dynamically route tokens to a subset of parameters (experts); this allows them to decouple total model capacity from computation and serving cost per token. Developments to the model architecture contribute to the significantly improved performance from previous model families.
 
@@ -60,9 +58,7 @@ Approach: Gemini 2.5 Flash was evaluated using the methodology below:
 
 \- Single attempt vs multiple attempts: When two numbers were reported for the same evaluation, the higher number used majority voting with n=64 for Grok models and internal scoring with parallel test time compute for Anthropic models.
 
-\- Results sources: Where provider numbers were not available we reported numbers from leaderboards reporting results on these benchmarks: Humanity's Last Exam results were sourced from here and here, AIME 2025 numbers, LiveCodeBench results (10/1/2024 - 2/1/2025 in the UI), Aider Polyglot numbers and FACTS. For MRCR v2 we included 128k results as a cumulative score to ensure they can be comparable with previous results and a pointwise value for 1M context window to show the capability of the model at full length. For 2.5 Flash Preview (09-2025) the methodology has changed in this table vs previously published results for MRCR v2 as we have decided to focus on a harder, 8-needle version of the benchmark going forward. We also start measuring SimpleQA Verified instead of SimpleQA for a higher eval signal. See
-
-https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified for more details.
+\- Results sources: Where provider numbers were not available we reported numbers from leaderboards reporting results on these benchmarks: Humanity's Last Exam results were sourced from here and here, AIME 2025 numbers, LiveCodeBench results (10/1/2024 - 2/1/2025 in the UI), Aider Polyglot numbers and FACTS. For MRCR v2 we included 128k results as a cumulative score to ensure they can be comparable with previous results and a pointwise value for 1M context window to show the capability of the model at full length. For 2.5 Flash Preview (09-2025) the methodology has changed in this table vs previously published results for MRCR v2 as we have decided to focus on a harder, 8-needle version of the benchmark going forward. We also start measuring SimpleQA Verified instead of SimpleQA for a higher eval signal. See https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified for more details.
 
 Results: Gemini 2.5 Flash and 2.5 Flash Preview (09-2025) demonstrated strong performance across a range of benchmarks. Detailed results as of May and September 2025 are listed below. Additional information on Gemini 2.5 Flash Image follows this table.
 
@@ -84,7 +80,7 @@ Approach: Gemini 2.5 Flash Image was evaluated using the methodology below:
 
 ○ Text-to-Image: Overall Preference, Visual Quality, Text-to-Image Alignment
 
-Image Editing: Character, Creative, Infographics, Object / Environment, Product Recontextualization, and Stylization
+○ Image Editing: Character, Creative, Infographics, Object / Environment, Product Recontextualization, and Stylization
 
 Results: Gemini 2.5 Flash Image demonstrated strong performance across a range of benchmarks. Detailed results as of August 2025 are listed below.
 
@@ -98,7 +94,7 @@ Image Editing:
 
 ## Intended Usage and Limitations
 
-## Benefit and Intended Usage:
+Benefit and Intended Usage:
 
 Gemini 2.5 Flash is well suited for applications that require:
 
@@ -106,7 +102,7 @@ Gemini 2.5 Flash is well suited for applications that require:
 
 • well-rounded capabilities
 
-\- agentic tool use
+• agentic tool use
 
 Gemini 2.5 Flash Image augments Gemini 2.5 Flash's benefits and use cases, providing image generation with maintained character and style consistency, prompt-based image editing, native world knowledge, editing of high-quality, high-resolution images in a wide range of visual styles, and multi-image fusion.
 
@@ -168,7 +164,7 @@ Known Safety Limitations: The main safety limitations for Gemini 2.5 Flash are r
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 2.5 Flash throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering
+• dataset filtering
 
 • conditional pre-training
 

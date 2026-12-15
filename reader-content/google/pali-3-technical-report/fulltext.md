@@ -147,7 +147,7 @@ Overall, PaLI-3 shows very strong performance on these benchmarks despite its si
 
 |  | COCO |  | VQAv2 |  | OKVQA |  | TallyQA |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-2 Model | Karp.-test |  | test-dev | test-std |  | val |  | Simple | Complex |
+| Model | Karp.-test |  | test-dev | test-std |  | val |  | Simple | Complex |
 | SimVLM | 143.3 |  | 80.03 | 80.34 |  | \- |  | \- | \- |
 | CoCa (2.1B) | 143.6 |  | 82.3 | 82.3 |  | \- |  | \- | \- |
 | GIT (0.7B) | 144.8 |  | 78.56 | 78.81 |  | \- |  | \- | \- |
@@ -173,7 +173,7 @@ Despite not being pretrained with video data, PaLI-3 achieves excellent video QA
 
 |  | MSR-VTT | Activity-Net | VATEX | SMIT | NExT-QA |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-8 Method | Caption | QA | Caption | QA | Caption | Caption | QA |
+| Method | Caption | QA | Caption | QA | Caption | Caption | QA |
 | Prior SOTA | **80.3** | 48.0 | **54.9** | 49.4 | 94.0$^\dagger$ | **43.5** | **38.3** |
 |  | <span style="color: gray">mPLUG-2</span> | <span style="color: gray">mPLUG-2</span> | <span style="color: gray">PaLI-X</span> | <span style="color: gray">PaLI-X</span> | <span style="color: gray">GIT2</span> | <span style="color: gray">PaLI-X</span> | <span style="color: gray">Flamingo-32</span> |
 | PaLI-3 | 78.3 | **49.3** | 50.8 | **51.2** | 66.9 | 39.6 | 37.7 |
@@ -413,7 +413,7 @@ Figure 4: Text-to-image zero-shot retrieval recall@1 on crossmodal-3600 for SigL
 
 | Language | Image-to-text |               | Text-to-image |              |               |
 |:---------|:-------------:|:-------------:|--------------:|:------------:|:-------------:|
-| 2-3      | SigLIP ViT-G  | Classif ViT-e |               | SigLIP ViT-G | Classif ViT-e |
+|  | SigLIP ViT-G  | Classif ViT-e |               | SigLIP ViT-G | Classif ViT-e |
 | ar       |     62.22     |     39.69     |               |    50.33     |     32.60     |
 | bn       |     22.67     |     5.67      |               |    13.61     |     3.31      |
 | cs       |     61.69     |     44.03     |               |    50.10     |     35.24     |

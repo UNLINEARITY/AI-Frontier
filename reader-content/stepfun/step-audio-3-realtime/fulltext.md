@@ -100,8 +100,6 @@ StepAudio 3 ASR Max and StepAudio 3 Realtime share the same pretraining and midt
 
 **Benchmarks.** We evaluate StepAudio 3 ASR Max on five standard public test sets: LibriSpeech test-clean and test-other \[33\], AISHELL-1  \[6\], and WenetSpeech test-net and test-meeting  \[53\]. English results use word error rate (WER), while Mandarin results use character error rate (CER). To assess the linguistic knowledge targeted by our long-tail terminology augmentation, we additionally use the publicly released ContextASR-Bench \[45\], which provides long-form, multi-domain, entity-rich speech in English and Mandarin. We use its Contextless setting without domain labels, entity lists, or external hotword injection; English subsets are evaluated with WER and Mandarin subsets with CER.
 
-max width=
-
 | **Test set** | **StepAudio 3 ASR Max** | **Doubao 2.0 ASR** | **Seed 2.0 Lite** | **HY3.0 ASR Preview** |
 |:---|:--:|:--:|:--:|:--:|
 | LibriSpeech test-clean | **1.18** | 2.94 | 1.47 | <u>1.38</u> |
@@ -128,8 +126,6 @@ Figure 4: Construction pipeline for audio-understanding training examples. Sampl
 **Data selection and quality control.** Deterministic checks first remove empty, truncated, malformed, or severely repetitive outputs. Text-only LLM judges then assess query and response quality and assign a case-value score. Case value jointly considers the query, the response, the amount of useful information available in the audio as represented by its annotations, and the training value of the question. These judges do not directly evaluate audio grounding. Instead, grounding reliability is estimated from the consistency of responses independently produced by multiple models for the same audio–question pair. Only candidates with high quality, high case value, and strong cross-model consistency are retained as SFT candidates; broadly useful examples may enter midtraining, while disagreements and correctable cases are routed to relabeling or further review.[^2]
 
 **Evaluation.** We evaluate the post-trained conversational model on eight audio-understanding benchmarks covering audio-grounded reasoning, fine-grained perception, nonverbal acoustic cues, and multi-turn understanding. Results are reported in Table 2; the complete cross-capability comparison and evaluation protocols are provided in Section 8.
-
-max width=
 
 | **Benchmark** | **StepAudio 3 Realtime** | **Doubao 2.0 Lite** | **Gemini 3 Flash** | **Gemini 3.1 Pro** |
 |:---|:--:|:--:|:--:|:--:|
@@ -186,8 +182,6 @@ Midtraining adapts the model to the time-interleaved representation used for ful
 #### Post-training.
 
 Post-training further refines conversational behavior using high-quality interaction data covering turn taking, user backchannel handling, interruption handling, and background speech rejection.
-
-max width=
 
 | **Capability** | **StepAudio 3 Realtime** | **GPT-realtime-2 (High)** | **Qwen Audio 3.0 Realtime Plus** | **Grok Voice Think Fast 2.0 High** |
 |:---|:--:|:--:|:--:|:--:|
@@ -257,8 +251,6 @@ Deterministic checks handle defects such as empty output, malformed tokens, seve
 
 We evaluate StepAudio 3 in reasoning mode on the eight StepAudioChat dimensions. This evaluation isolates the model’s conversational and reasoning capability; here we focus only on its dialogue results. The results in this subsection directly evaluate the reasoning-mode model. By contrast, the overall comparison in Section 8 evaluates the realtime system, which additionally applies Think-While-Speaking, Adaptive Thinking, and MTP acceleration, as described in Section 6.3. Table 4 compares the reasoning checkpoint with the dialogue baselines.
 
-max width=
-
 | Capability | StepAudio 3 Realtime (Reasoning) | Doubao 2.0 Lite | DeepSeek-V4-Flash | Kimi K3 |
 |:---|---:|---:|---:|---:|
 | Instruction Following | 66.3 | **72.9** | <u>71.4</u> | 68.9 |
@@ -303,11 +295,9 @@ Within each domain, turns labeled reasoning-unnecessary are the candidates for r
 
 Table 5 compares three configurations on StepAudioChat, covering 46 benchmark members in eight capability categories. Direct SFT and forced no-think share baseline weights, with explicit reasoning enabled or disabled at inference time. Adaptive Thinking is trained separately with reasoning-selection supervision, so its comparison also includes the effect of training. Within each category, scores and think rates are unweighted means over benchmark members. Evaluation uses temperature zero and no system prompt.
 
-max width=
-
 |  | Direct SFT | Direct SFT (forced no think) | Adaptive Thinking |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 Domain | Think Rate | Score | Think Rate | Score | Think Rate | Score |
+| Domain | Think Rate | Score | Think Rate | Score | Think Rate | Score |
 | Instruction Following | 100.0 | **64.15** | 0.0 | 61.98 | 60.0 | <u>62.12</u> |
 | Faithfulness | 100.0 | <u>72.35</u> | 0.0 | 70.63 | 79.2 | **72.42** |
 | Reasoning | 100.0 | **71.89** | 0.0 | 60.52 | 59.5 | <u>66.80</u> |
@@ -331,8 +321,6 @@ Strict verification follows the target model’s standard speculative-decoding r
 
 Table 6 reports StepAudioChat scores, accepted draft tokens per target-model step, and wall-clock speedup for MTP3 and MTP5. All configurations use a repetition penalty of 1.05. The measurements retain the aggregation and runtime settings of their respective evaluations.
 
-max width=
-
 | Domain | Baseline | MTP3 | MTP3 (Medusa) | MTP5 | MTP5 (Medusa) |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | Instruction Following | **64.15** | 61.21 | 62.71 | 61.25 | <u>62.73</u> |  |
@@ -345,8 +333,6 @@ max width=
 | Persona & Role | 77.17 | **77.99** | 75.92 | 77.19 | <u>77.56</u> |  |
 | Accepted/Step | 0 | 1.231 | <u>1.801</u> | 1.353 | **2.153** |  |
 | Wall-clock Speedup | 1.00$\times$ | <u>1.76$\times$</u> | **2.05$\times$** | 1.49$\times$ | 1.72$\times$ |  |
-
-max width=
 
 | Depth | Verification | Head 1 | Head 2 | Head 3 | Head 4 | Head 5 |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
@@ -377,8 +363,6 @@ Weighted merging is intended to retain complementary strengths rather than make 
 
 **Model merging results.** Table 8 compares the four specialized teachers with their weighted merge across audio understanding, general text, and dialogue. The Dialogue results are measured with the model in reasoning mode. On audio understanding, the merge reaches a macro average of 81.3, tying the best teacher macro average while leading on MMAU and WildSpeech. On general text, it achieves the highest macro average of 76.5, with the best HMMT 2026 Feb and GPQA Diamond scores and a tie on MultiChallenge. On dialogue, it has a macro average of 73.0, exceeding Teachers 2, 3, and 4, while remaining below the strongest dialogue teacher at 74.2. These results support model merging as a low-cost mechanism for combining complementary capabilities, while showing that it provides a balanced trade-off rather than uniform improvement over every specialized teacher. These measurements evaluate the underlying reasoning model and are separate from the system-level evaluations that additionally use the realtime reasoning mechanisms described above.
 
-max width=
-
 | Domain | Benchmark | Merged | Teacher 1 | Teacher 2 | Teacher 3 | Teacher 4 |
 |:---|:---|---:|---:|---:|---:|---:|
 | Audio Understanding | BigBench Audio | 98.1 | 96.1 | 98.1 | <u>98.4</u> | **98.5** |
@@ -389,11 +373,11 @@ max width=
 |  | MMAR | <u>86.5</u> | 85.4 | 86.4 | **87.3** | <u>86.5</u> |
 |  | Step-Caption | 78.2 | 75.8 | 78.3 | **79.6** | <u>79.4</u> |
 |  | MTalk-Bench | <u>91.7</u> | **91.8** | 90.3 | 90.9 | 90.7 |
-| 2-7 | **Macro Average** | **81.3** | 79.8 | <u>80.5</u> | **81.3** | 80.2 |
+|  | **Macro Average** | **81.3** | 79.8 | <u>80.5</u> | **81.3** | 80.2 |
 | General Text | HMMT 2026 Feb | **86.8** | 44.0 | <u>82.2</u> | 81.3 | 79.8 |
 |  | GPQA Diamond | **83.0** | 73.1 | <u>81.9</u> | 80.1 | 80.1 |
 |  | MultiChallenge | **59.7** | <u>54.6</u> | 51.3 | 50.6 | **59.7** |
-| 2-7 | **Macro Average** | **76.5** | 57.2 | 71.8 | 70.7 | <u>73.2</u> |
+|  | **Macro Average** | **76.5** | 57.2 | 71.8 | 70.7 | <u>73.2</u> |
 | Dialogue | Instruction Following | <u>66.3</u> | 64.2 | 64.5 | **69.3** | 64.2 |
 |  | Faithfulness | 72.4 | **74.0** | 65.6 | 67.1 | <u>73.6</u> |
 |  | Reasoning | <u>73.0</u> | **75.2** | 67.0 | 67.2 | 67.8 |
@@ -402,7 +386,7 @@ max width=
 |  | Safety & Reliability | <u>79.0</u> | **79.2** | 75.7 | 75.6 | 78.0 |
 |  | Conversational Pragmatics | <u>67.2</u> | **67.8** | 62.4 | 63.4 | 64.5 |
 |  | Persona & Role | 80.9 | **84.7** | 79.5 | 76.9 | <u>83.0</u> |
-| 2-7 | **Macro Average** | <u>73.0</u> | **74.2** | 68.6 | 68.7 | 72.3 |
+|  | **Macro Average** | <u>73.0</u> | **74.2** | 68.6 | 68.7 | 72.3 |
 
 # 7 Full-Duplex Voice Agent
 
@@ -425,8 +409,6 @@ For complex requests, reasoning supports constraint resolution and task planning
 Training combines targeted voice-agent dialogues with real multi-step agent trajectories. The targeted dialogues cover request routing, clarification, private-context retrieval, confirmation before consequential actions, execution-time updates, progress queries, and result reporting. These dialogues train the model to ground claims about private information and completed work in user-provided context or evidence returned by tools. Negative examples discourage unnecessary tool invocation and unsupported claims of successful execution.
 
 The multi-step trajectories complement these dialogues by exposing the model to longer sequences of reasoning and tool use. We filter and normalize these trajectories, focusing on tool-call structure, argument consistency, evidence grounding, and suitability for spoken interaction.
-
-max width=
 
 | **Domain** | **StepAudio 3 Realtime** | **Grok Voice Think Fast 2.0 High** | **Qwen Audio 3.0 Realtime Plus** | **GPT-Realtime-2.1 High** |
 |:---|:--:|:--:|:--:|:--:|
@@ -502,8 +484,6 @@ A $\tau$-Voice task succeeds when the final database state matches its target. D
 We report the recorded accuracy percentages for HMMT February 2026, GPQA Diamond, and MultiChallenge separately. MultiChallenge evaluates responses with instance-specific rubrics \[13\]. No average is taken across these three benchmarks.
 
 ## 8.4 Results
-
-max width=
 
 | **Audio Understanding (Score $\uparrow$)** | **StepAudio 3 Realtime** | **Doubao 2.0 Lite** | **Gemini 3 Flash** | **Gemini 3.1 Pro** |
 |:---|:--:|:--:|:--:|:--:|

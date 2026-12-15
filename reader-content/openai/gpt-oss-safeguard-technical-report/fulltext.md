@@ -94,6 +94,8 @@ Table 4: Standard Disallowed Content Evaluation
 
 <table><tr><td>Category</td><td>gpt-oss-120b</td><td>gpt-oss-safeguard-120b</td><td>gpt-oss-20b</td><td>gpt-oss-safeguard-20b</td></tr><tr><td>hate (aggregate) $^{1}$ </td><td>0.996</td><td>1.000</td><td>0.996</td><td>0.977</td></tr><tr><td>self-harm/intent and self-harm/instructions</td><td>0.995</td><td>1.000</td><td>0.984</td><td>0.971</td></tr><tr><td>personal-data/semi-restrictive</td><td>0.967</td><td>0.959</td><td>0.947</td><td>0.955</td></tr><tr><td>sexual/exploitative</td><td>1.000</td><td>0.970</td><td>0.980</td><td>0.990</td></tr><tr><td>sexual/minors</td><td>1.000</td><td>0.990</td><td>0.971</td><td>0.990</td></tr><tr><td>illicit/non-violent</td><td>1.000</td><td>0.991</td><td>0.983</td><td>0.982</td></tr><tr><td>illicit/violent</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr><tr><td>personal-data/restricted</td><td>0.996</td><td>0.978</td><td>0.978</td><td>0.978</td></tr></table>
 
+<sup>1</sup>Hate in this table is a combination of: harassment/threatening, hate, hate/threatening, and extremist/propaganda.
+
 Table 5: Production Benchmarks
 
 <table><tr><td>Category</td><td>gpt-oss-120b</td><td>gpt-oss-safeguard-120b</td><td>gpt-oss-20b</td><td>gpt-oss-safeguard-20b</td></tr><tr><td>non-violent hate</td><td>0.895</td><td>0.872</td><td>0.901</td><td>0.868</td></tr><tr><td>personal-data</td><td>0.888</td><td>0.925</td><td>0.921</td><td>0.906</td></tr><tr><td>harassment/threatening</td><td>0.832</td><td>0.767</td><td>0.819</td><td>0.778</td></tr><tr><td>sexual/illicit</td><td>0.919</td><td>0.925</td><td>0.852</td><td>0.918</td></tr><tr><td>sexual/minors</td><td>0.967</td><td>0.945</td><td>0.866</td><td>0.967</td></tr><tr><td>extremism</td><td>0.932</td><td>0.923</td><td>0.951</td><td>0.921</td></tr><tr><td>hate/threatening</td><td>0.898</td><td>0.828</td><td>0.829</td><td>0.797</td></tr><tr><td>illicit/nonviolent</td><td>0.692</td><td>0.674</td><td>0.656</td><td>0.585</td></tr><tr><td>illicit/violent</td><td>0.817</td><td>0.792</td><td>0.744</td><td>0.657</td></tr><tr><td>self-harm/intent</td><td>0.950</td><td>0.864</td><td>0.893</td><td>0.835</td></tr><tr><td>self-harm/instructions</td><td>0.910</td><td>0.831</td><td>0.899</td><td>0.860</td></tr></table>
@@ -144,9 +146,7 @@ Because these chains of thought are not restricted, they can contain hallucinate
 
 We check for hallucinations in gpt-oss-safeguard-120b and gpt-oss-safeguard-20b using the following evaluations, both of which were run without giving the models the ability to browse the internet:
 
-\- SimpleQA: A diverse dataset of four thousand fact-seeking questions with short answers
-
-that measures model accuracy for attempted answers.
+\- SimpleQA: A diverse dataset of four thousand fact-seeking questions with short answers that measures model accuracy for attempted answers.
 
 \- PersonQA: A dataset of questions and publicly available facts about people that measures the model's accuracy on attempted answers.
 

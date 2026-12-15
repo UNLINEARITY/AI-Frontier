@@ -6,9 +6,7 @@ source_sha256: b2800104a47322d76d80a72bfb128ba7f0bacffc419ae9bb630eae289c761ba0
 ocr_sha256: 888117dcca517137d94288a7bf792735fac6bf29e31d738a9c8951a801abdf74
 ---
 
-## Gemini 3 Flash Model Card
-
-# Gemini 3 Flash - Model Card
+# Gemini 3 Flash Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 

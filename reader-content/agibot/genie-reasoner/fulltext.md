@@ -164,7 +164,6 @@ We employ a unified training framework to equip the model with both embodied rea
 
 ## 5.2 Main Results
 
-max width=
 
 | **Model** | **Spatial** | **Planning** | **Human Intent** | **Error Loop** | **Avg** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -197,7 +196,7 @@ Figure 6: Real-robot success rates which measure the full completion of the task
 
 | **Exp#** | **Pre-train** | **ERIQ** $\uparrow$ | **Post-train** | **Language Following** $\uparrow$ | **Success Rate** $\uparrow$ |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)6-7 (lr)8-10 (lr)11-13 | Gen. VQA | Emb. VQA | Action |  | Emb. VQA | Action | Target | Spatial | Color | Target | Spatial | Color |
+|  | Gen. VQA | Emb. VQA | Action |  | Emb. VQA | Action | Target | Spatial | Color | Target | Spatial | Color |
 | \#0 |  |  |  | 58.64 |  |  | 0.24 | 0.05 | 0.17 | 0.05 | 0.00 | 0.06 |
 | \#1 |  |  |  | **82.72** |  |  | 0.28 | 0.15 | 0.25 | 0.04 | 0.00 | 0.03 |
 | \#2 |  |  |  | 0.00 |  |  | 0.57 | 0.45 | 0.52 | 0.12 | 0.20 | 0.07 |
@@ -386,7 +385,7 @@ In this work, we demonstrated the necessity of evaluating VLMs independently fro
 
 |  |  | **Test Scale** | **Data Source** | **Reasoning Dimensions** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-9 **Benchmark** | **Type** | **(QA Pairs)** | **Robo View** | **Real-world Data** | **Spatial** | **Plan** | **Error** | **Human Intent** | **Evaluation Method** |
+| **Benchmark** | **Type** | **(QA Pairs)** | **Robo View** | **Real-world Data** | **Spatial** | **Plan** | **Error** | **Human Intent** | **Evaluation Method** |
 | RoboSpatial-home \[53\] | Image | 350 |  |  |  |  |  |  | MC/Rule |
 | RoboSpatial-val \[53\] | Image | 6,000 |  |  |  |  |  |  | MC/Rule |
 | EmbodiedBench \[61\] | Image | 1128 |  |  |  |  |  |  | Policy S.R. |
@@ -429,7 +428,7 @@ width=
 
 | **Model** | **Open-Source Spatial Benchmarks** | **ERIQ Benchmark** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-9 | CV-Bench | EmbSpa | BLINK-S | BLINK-R | Scene Und. | Dualview | Task Grd. | Rel. Pos. |
+|  | CV-Bench | EmbSpa | BLINK-S | BLINK-R | Scene Und. | Dualview | Task Grd. | Rel. Pos. |
 | Qwen2.5-VL-3B | 71.29 | 62.01 | 81.12 | 66.94 | 78.49 | 37.53 | 60.08 | 52.61 |
 | Qwen2.5-VL-7B | 80.78 | 70.47 | **90.21** | 79.03 | 86.66 | 50.56 | 75.93 | 73.09 |
 | Qwen3-VL-8B | 85.69 | 78.32 | 86.71 | **87.10** | **90.90** | 81.35 | 88.27 | 67.07 |
@@ -445,7 +444,7 @@ width=
 
 | **Model** | **ERIQ Benchmark** | **ERIQ-Avg** |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-12 | Act. Und. | Success | Subtask | Fine-grained | Traj. | Progress | Intention | Interact. | Exist. | Classify | Recov. |  |
+|  | Act. Und. | Success | Subtask | Fine-grained | Traj. | Progress | Intention | Interact. | Exist. | Classify | Recov. |  |
 | Qwen2.5-VL-3B | 65.50 | 52.75 | 55.67 | 46.43 | 57.62 | 25.98 | 86.22 | 78.85 | 34.43 | 73.28 | 59.05 | 58.64 |
 | Qwen2.5-VL-7B | 76.83 | 62.62 | 60.67 | 54.46 | 60.40 | 24.20 | 73.78 | 77.53 | 50.30 | 72.41 | 64.76 | 66.69 |
 | Qwen3-VL-8B | 89.17 | 69.38 | 66.33 | 65.18 | 63.76 | 33.45 | 89.78 | 76.65 | 52.99 | 86.21 | 80.00 | 75.53 |

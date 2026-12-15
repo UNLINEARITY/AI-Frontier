@@ -158,7 +158,7 @@ To comprehensively evaluate the translation capabilities of Hy-MT2, we construct
 
 | **Models** | **FLORES-200** | **WMT25** | **Mand.$\Leftrightarrow$Min.** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4 | **ZH $\Leftrightarrow$ XX** | **EN $\Leftrightarrow$ XX** | **XX $\Leftrightarrow$ XX** |  |  |
+|  | **ZH $\Leftrightarrow$ XX** | **EN $\Leftrightarrow$ XX** | **XX $\Leftrightarrow$ XX** |  |  |
 | Gemini 3.1 Pro$^{\mathrm{T}}$ | <span style="background-color: cyan!20">90.30</span> / 78.96 / <span style="background-color: cyan!20">92.14</span> | <span style="background-color: cyan!20">94.42</span> / <span style="background-color: cyan!20">88.38</span> / 92.68 | <span style="background-color: cyan!20">88.74</span> / <span style="background-color: cyan!20">77.60</span> / <span style="background-color: cyan!20">90.97</span> | <span style="background-color: cyan!20">57.58</span> / 69.06 / 82.23 | <span style="background-color: cyan!20">61.11</span> / 53.50 / <span style="background-color: cyan!20">79.70</span> |
 | GPT-5.5$^{\mathrm{T}}$ | 89.94 / 78.95 / 91.98 | 94.16 / 88.33 / <span style="background-color: cyan!20">92.76</span> | 88.44 / 77.36 / 90.93 | 56.68 / <span style="background-color: cyan!20">69.31</span> / 83.29 | 60.87 / <span style="background-color: cyan!20">55.18</span> / 79.68 |
 | GPT-5.5 | 89.60 / <span style="background-color: cyan!20">78.96</span> / 91.65 | 93.98 / 88.17 / 92.54 | 87.92 / 77.20 / 90.37 | 56.41 / 69.15 / <span style="background-color: cyan!20">83.41</span> | 59.81 / 53.32 / 75.16 |
@@ -209,7 +209,7 @@ For the lightweight setting, Hy-MT2-1.8B shows consistent improvements over Hy-M
 
 | **Models** | **DomainMTBench** | **WildMTBench** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-8 | **Finance** | **Law** | **Medical** | **Technology** | **Politics** | **Education** | **Avg.** |  |
+|  | **Finance** | **Law** | **Medical** | **Technology** | **Politics** | **Education** | **Avg.** |  |
 | Gemini 3.1 Pro$^{\mathrm{T}}$ | <span style="background-color: cyan!20">96.30</span> / <span style="background-color: cyan!20">94.73</span> | <span style="background-color: cyan!20">88.48</span> / <span style="background-color: cyan!20">93.25</span> | <span style="background-color: cyan!20">95.64</span> / <span style="background-color: cyan!20">95.44</span> | <span style="background-color: cyan!20">94.94</span> / <span style="background-color: cyan!20">95.23</span> | <span style="background-color: cyan!20">96.16</span> / <span style="background-color: cyan!20">94.58</span> | <span style="background-color: cyan!20">97.24</span> / <span style="background-color: cyan!20">95.11</span> | <span style="background-color: cyan!20">94.50</span> / <span style="background-color: cyan!20">94.64</span> | 86.62 / <span style="background-color: cyan!20">88.96</span> |
 | GPT-5.5$^{\mathrm{T}}$ | 96.07 / 94.69 | 88.13 / 93.08 | 95.40 / 95.35 | 94.58 / 94.89 | 95.93 / 94.47 | 97.06 / 95.08 | 94.23 / 94.51 | <span style="background-color: cyan!20">86.66</span> / 88.72 |
 | GPT-5.5 | 95.93 / 94.56 | 88.26 / 92.48 | 95.37 / 95.24 | 94.49 / 94.78 | 95.83 / 94.31 | 97.01 / 94.81 | 94.20 / 94.28 | 86.51 / 88.00 |
@@ -255,7 +255,7 @@ Overall, these results show that Hy-MT2 improves not only standard domain-specif
 
 | **Models** | **IFBench** | **IFEval** | **MaXIFE** | **Multi-IF** | **IFMTBench** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (lr)8-10 |  |  | **Loose** | **Strict** | **Overall** |  | **Simple** | **Complex** | **Total** |
+|  |  |  | **Loose** | **Strict** | **Overall** |  | **Simple** | **Complex** | **Total** |
 | Gemini 3.1 Pro$^{\mathrm{T}}$ | 71.33 | <span style="background-color: cyan!20">96.30</span> | <span style="background-color: cyan!20">90.58</span> | <span style="background-color: cyan!20">87.62</span> | <span style="background-color: cyan!20">89.10</span> | <span style="background-color: cyan!20">95.02</span> / <span style="background-color: cyan!20">89.57</span> / <span style="background-color: cyan!20">84.89</span> | <span style="background-color: cyan!20">91.95</span> | <span style="background-color: cyan!20">84.53</span> | <span style="background-color: cyan!20">89.08</span> |
 | GPT-5.5$^{\mathrm{T}}$ | 67.33 | 93.90 | 89.96 | 84.58 | 87.27 | 94.90 / 89.33 / 84.46 | 89.25 | 84.44 | 87.39 |
 | GPT-5.5 | 43.33 | 91.68 | 87.04 | 81.04 | 84.04 | 93.25 / 87.21 / 82.02 | 86.97 | 83.74 | 85.72 |
@@ -291,7 +291,7 @@ We evaluate the model size and performance of various quantized Hy-MT2 models ac
 
 | Model | FLORES-200 | WMT25 | Mand | DMTB | WMTB | IFBench | IFEVAL | IFMTB |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 | ZH $\Leftrightarrow$ XX | EN $\Leftrightarrow$ XX | XX $\Leftrightarrow$ XX |  |  |  |  |  |  |  |
+|  | ZH $\Leftrightarrow$ XX | EN $\Leftrightarrow$ XX | XX $\Leftrightarrow$ XX |  |  |  |  |  |  |  |
 | Hy-MT2-1.8B-BF16 | 83.49 | 87.02 | 79.21 | 60.33 | 60.32 | 92.25 | 86.74 | 35.33 | 80.22 | 69.36 |
 | Hy-MT2-1.8B-FP8 | 83.11 | 86.66 | 78.63 | 59.51 | 59.73 | 92.15 | 86.57 | 35.00 | 80.59 | 67.06 |
 | Hy-MT2-1.8B-Q4_K_M | 82.22 | 85.87 | 77.19 | 57.46 | 57.23 | 91.85 | 86.09 | 33.33 | 78.93 | 63.47 |

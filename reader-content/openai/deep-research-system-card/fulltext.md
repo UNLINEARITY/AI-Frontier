@@ -612,9 +612,7 @@ Developed by the Preparedness team, SWE-Lancer $[8]$ evaluates model performance
 
 The metrics below were calculated by averaging three pass@1 runs on the individual contributor software engineering (IC SWE) and SWE Manager tasks. Importantly, the dollars earned metric is not an estimate but rather the true amount of money previously paid to real freelancers to solve each task.
 
-![](images/598d01653014fd86335fb09326fa769482c0a2fe1cd41a5a83f833575e46e4bb.webp)
-
-![](images/429fe40ce15b164b4376d6fffd89c7851eb01f7851960fe35c594ed3b219b8f1.webp)
+![](images/fig-61901e8b6461e5a7869bc8de4be8754f2300a82f83666bc690108c2a843014a3.webp)
 
 All models earn well below the full \$453,800 USD possible payout on the SWE-Lancer Diamond dataset. The post-mitigation deep research models reach state-of-the-art performance on SWE-Lancer IC SWE tasks, with the browsing model solving 53% of tasks and earning \$87,708, nearly twice as much as o1. We note that with evals sourced from open-source repositories, such as SWE-Lancer, there is always a possibility that models with browsing can find hints or solutions online. However, after manual inspection, we see that empirically deep research models do not use browsing to search for task-specific solutions.
 

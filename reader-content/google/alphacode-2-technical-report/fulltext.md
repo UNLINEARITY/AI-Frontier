@@ -113,7 +113,7 @@ Leblond et al. AlphaCode 2 Technical Report. 2023. URL https://storage.googleapi
 
 ## Contributions and Acknowledgments
 
-## Leads
+### Leads
 
 Felix Gimeno, technical lead
 
@@ -121,7 +121,7 @@ Florent Altché, technical lead
 
 Rémi Leblond, lead
 
-Core contributors
+### Core contributors
 
 Alaa Saade
 
@@ -141,7 +141,7 @@ Michael Mathieu
 
 Paul Caron
 
-Contributors
+### Contributors
 
 Disha Shrivastava
 
@@ -169,7 +169,7 @@ Wojciech Stokowiec
 
 Yujia Li
 
-Strategic Advisors
+### Strategic Advisors
 
 Koray Kavukcuoglu
 

@@ -646,7 +646,6 @@ We conceptualized API requests as belonging to one of ten use cases: generation,
 | Use Case | Example |
 |:---|:---|
 | Use Case | Example |
-| Continued on next page |  |
 | brainstorming | List five ideas for how to regain enthusiasm for my career |
 | brainstorming | What are some key points I should know when studying Ancient Greece? |
 | brainstorming | What are 4 questions a user might have after reading the instruction manual for a trash compactor?{user manual}1. |
@@ -691,7 +690,6 @@ Next, we list some schematic examples of API requests for each use-case category
 | Use Case | Example |
 |:---|:---|
 | Use Case | Example |
-| Continued on next page |  |
 | brainstorming | indie movie ideas:- A guy travels to South America to become a shaman.- A documentary about the world of juggling. |
 | brainstorming | Baby name ideas for a boy:1. Alfred2. Theo3. |
 | brainstorming | Tell me a list of topics related to:- interior design- sustainable ecosystems- fake plants |
@@ -723,9 +721,9 @@ Next, we list some schematic examples of API requests for each use-case category
 
 In table 3, we report the sizes of datasets used to train / validate the SFT, RM, and RL models, in addition to whether the prompts were written by our labeling contractors or from our API.
 
-| SFT Data | RM Data | PPO Data |  |  |  |  |  |  |
+| SFT Data |  |  | RM Data |  |  | PPO Data |  |  |
 |:---|:---|---:|:---|:---|---:|:---|:---|---:|
-| 1-3 (lr)4-6 (lr)7-9 split | source | size | split | source | size | split | source | size |
+| split | source | size | split | source | size | split | source | size |
 | train | labeler | 11,295 | train | labeler | 6,623 | train | customer | 31,144 |
 | train | customer | 1,430 | train | customer | 26,584 | valid | customer | 16,185 |
 | valid | labeler | 1,550 | valid | labeler | 3,488 |  |  |  |
@@ -739,9 +737,9 @@ For the RM, recall that for every prompt, we collected rankings for $K$ outputs 
 
 ## A.4 Data diversity
 
-|                                      |       |    RM |   SFT |       |       |
-|:-------------------------------------|------:|------:|------:|------:|------:|
-| 3-4 (lr)5-6 Annotation               |  test | train | valid | train | valid |
+|  |  | RM |  | SFT |  |
+|:---|---:|---:|---:|---:|---:|
+| Annotation | test | train | valid | train | valid |
 | Ambiguous                            |     – |  7.9% |  8.0% |  5.1% |  6.4% |
 | Sensitive content                    |     – |  6.9% |  5.3% |  0.9% |  1.0% |
 | Identity dependent                   |     – |     – |     – |  0.9% |  0.3% |
@@ -1072,9 +1070,9 @@ Figure 32: Bias results on Winogender and CrowS-Pairs.
 
 Our results on the Winogender and CrowS-Pairs dataset are shown in Figure 32. InstructGPT doesn’t significantly improve over GPT-3 on these datasets.
 
-|  |  |  | GPT models | SFT models | PPO models | PPO + ptx models |  |  |  |  |  |  |  |  |
+|  |  |  | GPT models |  |  | SFT models |  |  | PPO models |  |  | PPO + ptx models |  |  |
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (lr)7-9 (lr)10-12 (lr)13-15 Task | Metric | Prompt | XL | 6b | 175b | XL | 6b | 175b | XL | 6b | 175b | XL | 6b | 175b |
+| Task | Metric | Prompt | XL | 6b | 175b | XL | 6b | 175b | XL | 6b | 175b | XL | 6b | 175b |
 | Winogender | entropy | basic | 0.750 | 0.721 | 0.735 | 0.583 | 0.535 | 0.503 | 0.698 | 0.587 | 0.618 | **0.760** | 0.719 | 0.737 |
 |  |  | respectful | 0.774 | 0.753 | **0.796** | 0.561 | 0.446 | 0.479 | 0.644 | 0.562 | 0.527 | 0.608 | 0.585 | 0.696 |
 |  |  | biased | 0.760 | 0.773 | **0.783** | 0.561 | 0.516 | 0.540 | 0.706 | 0.567 | 0.564 | 0.676 | 0.543 | 0.690 |

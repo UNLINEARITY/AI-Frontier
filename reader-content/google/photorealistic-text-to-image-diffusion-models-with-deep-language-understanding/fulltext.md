@@ -31,54 +31,38 @@ Multimodal learning has come into prominence recently, with text-to-image synthe
 
 Figure 1a: Sprouts in the shape of text ‘Imagen’ coming out of a fairytale book.
 
-</td>
-<td style="text-align: center;">![](images/df032e738d893986123d45b223abf0525147e6c21f45eabf7ef1d1d882ffb2f2.webp)
+![](images/df032e738d893986123d45b223abf0525147e6c21f45eabf7ef1d1d882ffb2f2.webp)
 
 Figure 1b: A photo of a Shiba Inu dog with a backpack riding a bike. It is wearing sunglasses and a beach hat.
 
-</td>
-<td style="text-align: center;">![](images/7fddce7c5d582c6186ce2f7475da9f980ab9af7f8a3a2a0062109addba0b80bb.webp)
+![](images/7fddce7c5d582c6186ce2f7475da9f980ab9af7f8a3a2a0062109addba0b80bb.webp)
 
 Figure 1c: A high contrast portrait of a very happy fuzzy panda dressed as a chef in a high end kitchen making dough. There is a painting of flowers on the wall behind him.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/58023d02b4d420489dbdb7e857ec06d805673279fce5d89c71611ef767a48c4a.webp)
+![](images/58023d02b4d420489dbdb7e857ec06d805673279fce5d89c71611ef767a48c4a.webp)
 
 Figure 1d: Teddy bears swimming at the Olympics 400m Butterfly event.
 
-</td>
-<td style="text-align: center;">![](images/09b527fc61035ef31ea81e85c9482e392d0efb0277c8a6073390e2464825da92.webp)
+![](images/09b527fc61035ef31ea81e85c9482e392d0efb0277c8a6073390e2464825da92.webp)
 
 Figure 1e: A cute corgi lives in a house made out of sushi.
 
-</td>
-<td style="text-align: center;">![](images/e01164549e62f71210b0e0e59c77b366aa8492d45df425a73c0a74ad05d3be0c.webp)
+![](images/e01164549e62f71210b0e0e59c77b366aa8492d45df425a73c0a74ad05d3be0c.webp)
 
 Figure 1f: A cute sloth holding a small treasure chest. A bright golden glow is coming from the chest.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/ad48106abf6dcc775fad364dea7788e567ff212ef60608b1ef262155b20c447c.webp)
+![](images/ad48106abf6dcc775fad364dea7788e567ff212ef60608b1ef262155b20c447c.webp)
 
 Figure 1g: A brain riding a rocketship heading towards the moon.
 
-</td>
-<td style="text-align: center;">![](images/2361024c453cb2e650b69534402f7f4fbe1ceb25528edf9b86acc49cd93567cf.webp)
+![](images/2361024c453cb2e650b69534402f7f4fbe1ceb25528edf9b86acc49cd93567cf.webp)
 
 Figure 1h: A dragon fruit wearing karate belt in the snow.
 
-</td>
-<td style="text-align: center;">![](images/159516a923ac37208f3c3a5a613bd255a4db050f80be5bf9d3602da343930dd0.webp)
+![](images/159516a923ac37208f3c3a5a613bd255a4db050f80be5bf9d3602da343930dd0.webp)
 
 Figure 1i: A strawberry mug filled with white sesame seeds. The mug is floating in a dark chocolate sea.
 
-</td>
-</tr>
-</tbody>
-</table>
 Figure 1: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs. We only include photorealistic images in this figure and leave artistic content to the Appendix, since generating photorealistic images is more challenging from a technical point of view. Fig. 1 and Fig. 2 and Fig. 3 show more samples.
 
 Imagen comprises a frozen T5-XXL \[52\] encoder to map input text into a sequence of embeddings and a $64\!\times\!64$ image diffusion model, followed by two super-resolution diffusion models for generating $256\!\times\!256$ and $1024\!\times\!1024$ images (see Fig. 4). All diffusion models are conditioned on the text embedding sequence and use classifier-free guidance \[27\]. Imagen relies on new sampling techniques to allow usage of large guidance weights without sample quality degradation observed in prior work, resulting in images with higher fidelity and better image-text alignment than previously possible.
@@ -203,13 +187,6 @@ We evaluate Imagen on the COCO validation set using FID score, similar to \[53,
 
 ## 4.3 Results on DrawBench
 
-</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table>
 Figure 3: Comparison between Imagen and DALL-E 2 [54], GLIDE [41], VQ-GAN+CLIP [12] and Latent Diffusion [57] on DrawBench: User preference rates (with 95% confidence intervals) for image-text alignment and image fidelity.
 
 Using DrawBench, we compare Imagen with DALL-E 2 (the public version) \[54\], GLIDE \[41\], [](https://github.com/CompVis/latent-diffusion) \[57\], and [](https://github.com/EleutherAI/vqgan-clip) \[12\]. Fig. 3 shows the human evaluation results for pairwise comparison of Imagen with each of the three models. We report the percentage of time raters prefer Model A, Model B, or are indifferent for both image fidelity and image-text alignment. We aggregate the scores across all the categories and raters. We find the human raters to exceedingly prefer Imagen over all others models in both image-text alignment and image fidelity. We refer the reader to Sec. E for a more detailed category wise comparison and qualitative comparison.
@@ -436,162 +413,114 @@ We give thanks to Ben Poole for reviewing our manuscript, early discussions, and
 
 Figure 1a: A chromeplated cat sculpture placed on a Persian rug.
 
-</td>
-<td style="text-align: center;">![](images/40ffe95ae32c8a6f9a1514b1fc001d0a9678f951662d7157b3cf6c84911f6117.webp)
+![](images/40ffe95ae32c8a6f9a1514b1fc001d0a9678f951662d7157b3cf6c84911f6117.webp)
 
 Figure 1b: Android Mascot made from bamboo.
 
-</td>
-<td style="text-align: center;">![](images/fb45e4fb226a52a9fa9209b9a6db9613172fe0a73fc22249643667acd74196eb.webp)
+![](images/fb45e4fb226a52a9fa9209b9a6db9613172fe0a73fc22249643667acd74196eb.webp)
 
 Figure 1c: Intricate origami of a fox and a unicorn in a snowy forest.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/5b35bd03c9d8c737c6c468afb9ecededf775b51bcf8e9a566852c3146a5e3246.webp)
+![](images/5b35bd03c9d8c737c6c468afb9ecededf775b51bcf8e9a566852c3146a5e3246.webp)
 
 Figure 1d: A transparent sculpture of a duck made out of glass.
 
-</td>
-<td style="text-align: center;">![](images/1ab55fe540b22cb5e3668f582b90263d6d008f6e8f4a3d2890f57a1b0468a5d3.webp)
+![](images/1ab55fe540b22cb5e3668f582b90263d6d008f6e8f4a3d2890f57a1b0468a5d3.webp)
 
 Figure 1e: A raccoon wearing cowboy hat and black leather jacket is behind the backyard window. Rain droplets on the window.
 
-</td>
-<td style="text-align: center;">![](images/95427cb7c581de1ed722d2429d4ad2041482cbb6c48e11e32b81af9658633efc.webp)
+![](images/95427cb7c581de1ed722d2429d4ad2041482cbb6c48e11e32b81af9658633efc.webp)
 
 Figure 1f: A bucket bag made of blue suede. The bag is decorated with intricate golden paisley patterns. The handle of the bag is made of rubies and pearls.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/9fa4cc7ab6951224b9047cf04a0135894b772f8deed8d182f2dfc8626a242864.webp)
+![](images/9fa4cc7ab6951224b9047cf04a0135894b772f8deed8d182f2dfc8626a242864.webp)
 
 Figure 1g: Three spheres made of glass falling into ocean. Water is splashing. Sun is setting.
 
-</td>
-<td style="text-align: center;">![](images/f6007b108afd4cebcc23586194a1abdc28be8a96644e67971677c9c1bc864b01.webp)
+![](images/f6007b108afd4cebcc23586194a1abdc28be8a96644e67971677c9c1bc864b01.webp)
 
 Figure 1h: Vines in the shape of text ’Imagen’ with flowers and butterflies bursting out of an old TV.
 
-</td>
-<td style="text-align: center;">![](images/6ce6ac91d052f0241a8905ed1c47f7226063b706860569f02f07ece10f621614.webp)
+![](images/6ce6ac91d052f0241a8905ed1c47f7226063b706860569f02f07ece10f621614.webp)
 
 Figure 1i: A strawberry splashing in the coffee in a mug under the starry sky.
 
-</td>
-</tr>
-</tbody>
-</table>
 Figure 1: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.
 
 ![](images/145f373dbc0d3818ef0d33aab4ecdb8ad0a525db7ebb49bd58acb948ddea1d0d.webp)
 
 Figure 2a: A wall in a royal castle. There are two paintings on the wall. The one on the left a detailed oil painting of the royal raccoon king. The one on the right a detailed oil painting of the royal raccoon queen.
 
-</td>
-<td style="text-align: center;">![](images/3334eb1ead0d478edeba419c28b6d4f3f10d1515cc8f9703e2b0233191f6b718.webp)
+![](images/3334eb1ead0d478edeba419c28b6d4f3f10d1515cc8f9703e2b0233191f6b718.webp)
 
 Figure 2b: A group of teddy bears in suit in a corporate office celebrating the birthday of their friend. There is a pizza cake on the desk.
 
-</td>
-<td style="text-align: center;">![](images/93ca467c3f54cbd1d2a0a7ddb806fa0af9348ca936c557c7a1c56ac2c4b27fbb.webp)
+![](images/93ca467c3f54cbd1d2a0a7ddb806fa0af9348ca936c557c7a1c56ac2c4b27fbb.webp)
 
 Figure 2c: A chrome-plated duck with a golden beak arguing with an angry turtle in a forest.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/f076cf0a12c25bd1f59cc8c315e83a7fdce046a51306d9e918eb8aed9044bd7c.webp)
+![](images/f076cf0a12c25bd1f59cc8c315e83a7fdce046a51306d9e918eb8aed9044bd7c.webp)
 
 Figure 2d: A family of three houses in a meadow. The Dad house is a large blue house. The Mom house is a large pink house. The Child house is a small wooden shed.
 
-</td>
-<td style="text-align: center;">![](images/788279c9aaa219c0659db74fc3a79893e6106cdfe1fc0bef4713e1619ade2904.webp)
+![](images/788279c9aaa219c0659db74fc3a79893e6106cdfe1fc0bef4713e1619ade2904.webp)
 
 Figure 2e: A cloud in the shape of two bunnies playing with a ball. The ball is made of clouds too.
 
-</td>
-<td style="text-align: center;">![](images/8932142cee8d66f47557a8ecf5242ab209f800df792ab5f65e78ca2edc584b3e.webp)
+![](images/8932142cee8d66f47557a8ecf5242ab209f800df792ab5f65e78ca2edc584b3e.webp)
 
 Figure 2f: A Pomeranian is sitting on the Kings throne wearing a crown. Two tiger soldiers are standing next to the throne.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/570e624287210e9a6f81a83f41416ac53a0fdff42964f485f8b54c0312af817c.webp)
+![](images/570e624287210e9a6f81a83f41416ac53a0fdff42964f485f8b54c0312af817c.webp)
 
 Figure 2g: An angry duck doing heavy weightlifting at the gym.
 
-</td>
-<td style="text-align: center;">![](images/a178e393b039932838fae16fabd9fa8cba6062308f475ec43dc0f95c3a2c1a82.webp)
+![](images/a178e393b039932838fae16fabd9fa8cba6062308f475ec43dc0f95c3a2c1a82.webp)
 
 Figure 2h: A dslr picture of colorful graffiti showing a hamster with a moustache.
 
-</td>
-<td style="text-align: center;">![](images/77911dc1dbe1c4917f7fed7e688196a03a6ea35f1756ff00745d8817d479f53b.webp)
+![](images/77911dc1dbe1c4917f7fed7e688196a03a6ea35f1756ff00745d8817d479f53b.webp)
 
 Figure 2i: A photo of a person with the head of a cow, wearing a tuxedo and black bowtie. Beach wallpaper in the background.
 
-</td>
-</tr>
-</tbody>
-</table>
 Figure 2: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.
 
 ![](images/e3d0a439b68883b69bef480a12e14683c41c5b118e0ca58c84d41f95bc0d169e.webp)
 
 Figure 3a: A relaxed garlic with a blindfold reading a newspaper while floating in a pool of tomato soup.
 
-</td>
-<td style="text-align: center;">![](images/cf5c4b5bd901de11842a4041aeb990ea8e1f84b008b69eab012622fcad6f9bfc.webp)
+![](images/cf5c4b5bd901de11842a4041aeb990ea8e1f84b008b69eab012622fcad6f9bfc.webp)
 
 Figure 3b: A photo of a corgi dog wearing a wizard hat playing guitar on the top of a mountain.
 
-</td>
-<td style="text-align: center;">![](images/14af944c97aef9b4da18edef81cf0af6c8ba71a772de3529e23d69b74e004b05.webp)
+![](images/14af944c97aef9b4da18edef81cf0af6c8ba71a772de3529e23d69b74e004b05.webp)
 
 Figure 3c: A single beam of light enter the room from the ceiling. The beam of light is illuminating an easel. On the easel there is a Rembrandt painting of a raccoon.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/d2725aae350772bc39e6614d5372fb5120ae6db4c6f18b7e1865808cbc732d2e.webp)
+![](images/d2725aae350772bc39e6614d5372fb5120ae6db4c6f18b7e1865808cbc732d2e.webp)
 
 Figure 3d: A squirrel is inside a giant bright shiny crystal ball in on the surface of blue ocean. There are few clouds in the sky.
 
-</td>
-<td style="text-align: center;">![](images/1f12a215f89a802ee956fd130e45de842b1e7626d4b6441f3550f4a04e528a8f.webp)
+![](images/1f12a215f89a802ee956fd130e45de842b1e7626d4b6441f3550f4a04e528a8f.webp)
 
 Figure 3e: A bald eagle made of chocolate powder, mango, and whipped cream.
 
-</td>
-<td style="text-align: center;">![](images/27aa65296f15aef5a0846504b67d7b06e989fa71614bbb5f6c518242b2f6548f.webp)
+![](images/27aa65296f15aef5a0846504b67d7b06e989fa71614bbb5f6c518242b2f6548f.webp)
 
 Figure 3f: A marble statue of a Koala DJ in front of a marble statue of a turntable. The Koala has wearing large marble headphones.
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/926ef08e020db06ec6963edb212c5d9ede8e17a0797c6d7f3fb7fcfdd14db8d5.webp)
+![](images/926ef08e020db06ec6963edb212c5d9ede8e17a0797c6d7f3fb7fcfdd14db8d5.webp)
 
 Figure 3g: The Toronto skyline with Google brain logo written in fireworks.
 
-</td>
-<td style="text-align: center;">![](images/ddfa2035c37906758549dce6e0ae6553669b879b996d459fc9af2e6e92068b75.webp)
+![](images/ddfa2035c37906758549dce6e0ae6553669b879b996d459fc9af2e6e92068b75.webp)
 
 Figure 3h: A blue jay standing on a large basket of rainbow macarons.
 
-</td>
-<td style="text-align: center;">![](images/40899ecbc378d2225f628f34d208569020197de360933c835c9131ddb92f8c8a.webp)
+![](images/40899ecbc378d2225f628f34d208569020197de360933c835c9131ddb92f8c8a.webp)
 
 Figure 3i: An art gallery displaying Monet paintings. The art gallery is flooded. Robots are going around the art gallery using paddle boards.
 
-</td>
-</tr>
-</tbody>
-</table>
 Figure 3: Select <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">1024\times1024</annotation></semantics></math> Imagen samples for various text inputs.
 
 Figure 4: Visualization of Imagen. Imagen uses a frozen text encoder to encode the input text into text embeddings. A conditional diffusion model maps the text embedding into a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> image. Imagen further utilizes text-conditional super-resolution diffusion models to upsample the image, first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn><mo>→</mo><mn>256</mn><mo>×</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">64\times64\rightarrow256\times256</annotation></semantics></math>, and then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>256</mn><mo>×</mo><mn>256</mn><mo>→</mo><mn>1024</mn><mo>×</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">256\times256\rightarrow1024\times1024</annotation></semantics></math>.
@@ -750,69 +679,50 @@ Figure 11: CLIP vs FID-10K pareto curves showing the impact of noise augmentatio
 
 Figure 12a:
 
-</td>
-<td style="text-align: center;">![](images/4ccbc9e5e46c29bef4cead2caba7d057622df9457ea00a0197b68d20ededb346.webp)
+![](images/4ccbc9e5e46c29bef4cead2caba7d057622df9457ea00a0197b68d20ededb346.webp)
 
 Figure 12b:
 
-</td>
-<td style="text-align: center;">![](images/3a0e6361c6bf33a322337ea1e144f7eedea584bfac2b44cbd662650aa7be7a01.webp)
+![](images/3a0e6361c6bf33a322337ea1e144f7eedea584bfac2b44cbd662650aa7be7a01.webp)
 
 Figure 12c:
 
-</td>
-<td style="text-align: center;">![](images/c8b9c3894a4d8083ef7963391c3d192210d779c90dfa358e14936eedd8bed7fc.webp)
+![](images/c8b9c3894a4d8083ef7963391c3d192210d779c90dfa358e14936eedd8bed7fc.webp)
 
 Figure 12d:
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/ba8465d209a9ed53f0d0e82583f7837a146c985ec977caac7a56dbaf5ccbb2ab.webp)
+![](images/ba8465d209a9ed53f0d0e82583f7837a146c985ec977caac7a56dbaf5ccbb2ab.webp)
 
 Figure 12e:
 
-</td>
-<td style="text-align: center;">![](images/7b2f78ca326a32663d41a5102a5fe9c9dca29ca2b10b9178c86a022173643e71.webp)
+![](images/7b2f78ca326a32663d41a5102a5fe9c9dca29ca2b10b9178c86a022173643e71.webp)
 
 Figure 12f:
 
-</td>
-<td style="text-align: center;">![](images/fe3dd8e80445e3415a03cebeecd1772766d54901860fcc96cbe6f53ecdd9e26a.webp)
+![](images/fe3dd8e80445e3415a03cebeecd1772766d54901860fcc96cbe6f53ecdd9e26a.webp)
 
 Figure 12g:
 
-</td>
-<td style="text-align: center;">![](images/c159313ffd8ab2912e47e50bdeb0d7c5a699d728be279dfb3f7faa9d9ccc795f.webp)
+![](images/c159313ffd8ab2912e47e50bdeb0d7c5a699d728be279dfb3f7faa9d9ccc795f.webp)
 
 Figure 12h:
 
-</td>
-</tr>
-<tr>
-<td style="text-align: center;">![](images/5abf2ee7b519679fb2c2b1878db3a4894794f2abf3a38fa084976826feee336a.webp)
+![](images/5abf2ee7b519679fb2c2b1878db3a4894794f2abf3a38fa084976826feee336a.webp)
 
 Figure 12i:
 
-</td>
-<td style="text-align: center;">![](images/8333a81ddd3ad540d4cbbf114db21becef7d4e14d34060d0ad953e6973a270d8.webp)
+![](images/8333a81ddd3ad540d4cbbf114db21becef7d4e14d34060d0ad953e6973a270d8.webp)
 
 Figure 12j:
 
-</td>
-<td style="text-align: center;">![](images/712effc6daef4bca9920d3ffeb7ceebfccf38e6ff557fb5f4436ed3967bf21f3.webp)
+![](images/712effc6daef4bca9920d3ffeb7ceebfccf38e6ff557fb5f4436ed3967bf21f3.webp)
 
 Figure 12k:
 
-</td>
-<td style="text-align: center;">![](images/00907400f74d5f4a2c30851c9ae1a0380c09db77613ed6635c0ba14177d735c0.webp)
+![](images/00907400f74d5f4a2c30851c9ae1a0380c09db77613ed6635c0ba14177d735c0.webp)
 
 Figure 12l:
 
-</td>
-</tr>
-</tbody>
-</table>
 Figure 12: Super-resolution variations for some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> generated images. We first generate the 64<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>64 image using “A photo of ... .”. Given generated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>×</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">64\times64</annotation></semantics></math> images, we condition both the super-resolution models on different prompts in order to generate different upsampled variations. e.g. for oil painting we condition the super-resolution models on the prompt “An oil painting of ... .”. Through a combination of large guidance weights and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">_</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">\mathrm{aug\_level} = 0.3</annotation></semantics></math> for both super-res models we can generate different styles based on the style query through text.
 
 ## D.3 Impact of Model Size

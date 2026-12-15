@@ -216,7 +216,7 @@ We further ablate the effect of different semantic losses on T2I generation qual
 
 | **Method** | **Tokenizer** | **Gen Model, Params** | **Epochs** | **Generation w/o guidance** | **Generation w/ guidance** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)7-10 (lr)11-14 | **rFID**$\downarrow$ | **Zero-, Shot**$\uparrow$ | **Linear, Probe**$\uparrow$ |  |  | **gFID**$\downarrow$ | **IS**$\uparrow$ | **Prec.**$\uparrow$ | **Rec.**$\uparrow$ | **gFID**$\downarrow$ | **IS**$\uparrow$ | **Prec.**$\uparrow$ | **Rec.**$\uparrow$ |
+|  | **rFID**$\downarrow$ | **Zero-, Shot**$\uparrow$ | **Linear, Probe**$\uparrow$ |  |  | **gFID**$\downarrow$ | **IS**$\uparrow$ | **Prec.**$\uparrow$ | **Rec.**$\uparrow$ | **gFID**$\downarrow$ | **IS**$\uparrow$ | **Prec.**$\uparrow$ | **Rec.**$\uparrow$ |
 | ***Perception or Unified Tokenizer Baselines*** |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | SigLIP \[32\] | \- | 80.5 | \- | \- | \- | \- | \- | \- | \- | \- | \- | \- | \- |
 | MAE \[18\] | \- | \- | 85.9 | \- | \- | \- | \- | \- | \- | \- | \- | \- | \- |

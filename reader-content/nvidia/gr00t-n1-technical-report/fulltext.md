@@ -396,7 +396,7 @@ Figure 10: Average policy success rate on simulated manipulation tasks with vary
 
 | Task | Diffusion Policy | GR00T-N1-2B |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 | 30 demos | 100 demos | 300 demos | 30 demos | 100 demos | 300 demos |
+|  | 30 demos | 100 demos | 300 demos | 30 demos | 100 demos | 300 demos |
 | RoboCasa Kitchen (24 tasks, PnP = Pick-and-Place) |  |  |  |  |  |  |
 | Close Double Door | 1.7 | 26.5 | 60.8 | 0.0 | 43.1 | 74.5 |
 | Close Drawer | 57.5 | 88.2 | 94.1 | 76.9 | 96.1 | 99.0 |
@@ -465,7 +465,7 @@ Table 4: Simulation Evaluation Results with Models Trained with Different Datase
 
 | Task | Diffusion Policy | GR00T-N1-2B |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | 10% Data | Full Data | 10% Data | Full Data |
+|  | 10% Data | Full Data | 10% Data | Full Data |
 | Tray to Plate | 0.0% | 20.0% | 40.0% | 100.0% |
 | Cutting Board to Basket | 0.0% | 30.0% | 10.0% | 100.0% |
 | Cutting Board to Pan | 0.0% | 60.0% | 60.0% | 80.0% |

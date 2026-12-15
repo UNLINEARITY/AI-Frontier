@@ -478,7 +478,7 @@ The results (Figure 8) show that MMS-lab-U+unlab enables LID with slightly lower
 
 |  | \#lang | in-domain | out-of-domain |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 3-4(lr)5-6 |  | FLEURS | VL | BABEL | VoxPopuli |  |
+|  |  | FLEURS | VL | BABEL | VoxPopuli |  |
 |  |  | (102 lang.) | (33 lang.) | (23 lang.) | (25 lang.) |  |
 | *Prior Work* |  |  |  |  |  |  |
 | mSLAM \[9\] | 102 | 77.7 | \- | \- | \- |  |

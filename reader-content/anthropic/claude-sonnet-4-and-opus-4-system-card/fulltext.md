@@ -6,8 +6,6 @@ source_sha256: c358464289e24283fc9d5613d2a676fd8aaba510f1449bcedae01a74d8232ab4
 ocr_sha256: ac5d7d94629db165b35a83cdbd9d2362485ba331a78b3c724554d57f54934152
 ---
 
-ANTHROP\C
-
 # System Card: Claude Opus 4 & Claude Sonnet 4
 
 May 2025

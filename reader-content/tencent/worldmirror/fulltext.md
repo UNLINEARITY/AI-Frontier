@@ -82,8 +82,8 @@ To address the scarcity of ground-truth normal annotations, we leverage both ann
 
 | **Method** | **7-Scenes** (scene) | **NRGBD** (scene) | **DTU** (object) |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (r)6-9 (r)10-13 | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ |  |  |  |  |  |  |
-| 2-3 (r)4-5 (r)6-7 (r)8-9 (r)10-11 (r)12-13 | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. |
+|  | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ |  |  |  |  |  |  |
+|  | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. |
 | Fast3R \[63\] | 0.096 | 0.065 | 0.145 | 0.093 | 0.135 | 0.091 | 0.163 | 0.104 | 3.340 | 1.919 | 2.929 | 1.125 |
 | CUT3R \[55\] | 0.094 | 0.051 | 0.101 | 0.050 | 0.104 | 0.041 | 0.079 | 0.031 | 4.742 | 2.600 | 3.400 | 1.316 |
 | FLARE \[72\] | 0.085 | 0.058 | 0.142 | 0.104 | 0.053 | 0.024 | 0.051 | 0.025 | 2.541 | 1.468 | 3.174 | 1.420 |
@@ -97,7 +97,7 @@ To address the scarcity of ground-truth normal annotations, we leverage both ann
 
 | **Method** | **RealEstate10K** (mixed, static) | **Sintel** (outdoor, dynamic) | **TUM-dynamics** (indoor, dynamic) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (r)5-7 (r)8-10 | RRA@30 $\uparrow$ | RTA@30 $\uparrow$ | AUC@30 $\uparrow$ | ATE$\downarrow$ | RPE trans$\downarrow$ | RPE rot$\downarrow$ | ATE$\downarrow$ | RPE trans$\downarrow$ | RPE rot$\downarrow$ |
+|  | RRA@30 $\uparrow$ | RTA@30 $\uparrow$ | AUC@30 $\uparrow$ | ATE$\downarrow$ | RPE trans$\downarrow$ | RPE rot$\downarrow$ | ATE$\downarrow$ | RPE trans$\downarrow$ | RPE rot$\downarrow$ |
 | Fast3R\[63\] | 99.05 | 81.86 | 61.68 | 0.371 | 0.298 | 13.75 | 0.090 | 0.101 | 1.425 |
 | CUT3R \[55\] | 99.82 | 95.10 | 81.47 | 0.217 | 0.070 | 0.636 | 0.047 | 0.015 | 0.451 |
 | FLARE \[72\] | 99.69 | 95.23 | 80.01 | 0.207 | 0.090 | 3.015 | 0.026 | 0.013 | 0.475 |
@@ -115,7 +115,7 @@ Simultaneously predicting Gaussian attributes, point cloud positions, and camera
 
 | **Method** | **ScanNet** | **NYUv2** | **iBims-1** |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (r)6-9 (r)10-13 | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ |
+|  | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^\circ\uparrow$ | $30^\circ\uparrow$ |
 | OASIS \[10\] | 32.8 | 28.5 | 38.5 | 52.6 | 29.2 | 23.4 | 48.4 | 60.7 | 32.6 | 24.6 | 46.6 | 57.4 |
 | EESNU \[5\] | \- | \- | \- | \- | 16.2 | 8.5 | 77.2 | 83.5 | 20.0 | 8.4 | 73.4 | 78.2 |
 | Omnidata v1 \[14\] | 22.9 | 12.3 | 66.1 | 73.2 | 23.1 | 12.9 | 66.3 | 73.6 | 19.0 | 7.5 | 76.1 | 80.1 |
@@ -127,7 +127,7 @@ Simultaneously predicting Gaussian attributes, point cloud positions, and camera
 
 | **Method** | **Prior Condition** | **Resolution** | **DL3DV** (8 Views) | **DL3DV** (24 Views) | **DL3DV** (64 Views) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (r)7-9 (r)10-12 |  |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
+|  |  |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
 | AnySplat | None | 448$\times$252 | 15.62 | 0.453 | 0.305 | 18.68 | 0.571 |  | 19.50 | 0.610 |  |
 | WorldMirror | None | 448$\times$252 |  |  |  |  |  | 0.241 |  |  | 0.239 |
 | FLARE | Intrinsics | 256$\times$256 | 14.77 | 0.412 | 0.647 | 14.11 | 0.398 | 0.761 | - | - | - |
@@ -174,7 +174,7 @@ We evaluate *WorldMirror* on comprehensive tasks: point map reconstruction, cam
 
 | **Method** | **RealEstate10K** (2 views) | **DL3DV** (8 views) | **VR-NeRF** (32 views) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (r)5-7 (r)8-10 | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
+|  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
 | w/o GT Cameras | 20.30 | 0.691 | 0.193 | 20.69 | 0.666 | 0.206 | 24.76 | 0.788 | 0.197 |
 | w/o Novel Views | 18.51 | 0.651 | 0.215 | 20.21 | 0.664 | 0.196 | 24.35 | 0.781 | 0.199 |
 | w/o GS DPT | 20.28 | 0.693 | 0.195 | 20.55 | 0.667 | 0.218 | 25.08 | 0.798 | 0.191 |
@@ -384,7 +384,7 @@ To explicitly supervise the locations of the 3D Gaussian splats, we introduce th
 
 | **Method** | **NYU-v2** (Monocular) | **Sintel** (Monocular) | **KITTI** (Video) | **Sintel** (Video) |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (r)4-5 (r)6-7 (r)8-9 | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ |
+|  | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ | Abs Rel $\downarrow$ | $\delta < 1.25 \uparrow$ |
 | DUSt3R \[54\] | 0.081 | 0.909 | 0.488 | 0.532 | 0.143 | 0.814 | 0.662 | 0.434 |
 | MASt3R \[27\] | 0.11 | 0.865 | 0.413 | 0.569 | 0.115 | 0.848 | 0.558 | 0.487 |
 | MonST3R \[71\] | 0.094 | 0.887 | 0.492 | 0.525 | 0.107 | 0.884 | 0.399 | 0.519 |
@@ -397,7 +397,7 @@ To explicitly supervise the locations of the 3D Gaussian splats, we introduce th
 
 | **Method** | **Iterations** | **RealEstate10K** (32 views) | **DL3DV** (64 views) | **VRNeRF** (64 views) |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (r)7-10 (r)11-14 |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | Time $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | Time $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | Time $\downarrow$ |
+|  |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | Time $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | Time $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | Time $\downarrow$ |
 | **Feedforward** |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | AnySplat | \- | 19.96 | 0.718 | 0.234 | $<$2s | 18.40 | 0.602 | 0.286 | $<$2s | 22.11 | 0.759 | 0.288 | $<$2s |
 | WorldMirror | \- | 25.14 | 0.859 | 0.109 | $<$2s | 21.25 | 0.703 | <u>0.223</u> | $<$2s | 25.77 | 0.830 | **0.208** | $<$2s |
@@ -428,7 +428,7 @@ Tab. 9 reports the quantitative evaluation results at a unified resolution of $
 
 | **Method** | **RealEstate10K** (2 views) | **DL3DV** (8 views) | **RealEstate10K** (32 views) | **DL3DV** (64 views) |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (r)5-7 (r)8-10 (r)11-13 | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
+|  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
 | FLARE \[72\] | 16.33 | 0.574 | 0.410 | 15.35 | 0.516 | 0.591 | \- | \- | \- | \- | \- | \- |
 | AnySplat \[20\] | 17.62 | 0.616 | 0.242 | 18.31 | 0.569 | 0.258 | 19.96 | 0.718 | 0.234 | 18.40 | 0.602 | 0.286 |
 | WorldMirror | 20.62 | 0.706 | 0.187 | 20.92 | 0.667 | 0.203 | 25.14 | 0.859 | 0.109 | 21.25 | 0.703 | 0.223 |
@@ -438,7 +438,7 @@ Tab. 9 reports the quantitative evaluation results at a unified resolution of $
 
 | **Method** | **MatrixCity** (100 views) | **MatrixCity** (150 views) | **MatrixCity** (200 views) |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (r)5-7 (r)8-10 | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
+|  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
 | 3D-GS \[25\] | 18.21 | 0.568 | 0.445 | 18.86 | 0.593 | 0.412 | 19.54 | 0.612 | 0.388 |
 | Mip-Splatting \[69\] | 17.97 | 0.536 | 0.450 | 18.24 | 0.579 | 0.438 | 18.63 | 0.588 | 0.414 |
 | AnySplat \[20\] | 20.51 | 0.620 | **0.347** | 19.24 | 0.601 | 0.399 | 19.18 | 0.605 | 0.397 |
@@ -446,7 +446,7 @@ Tab. 9 reports the quantitative evaluation results at a unified resolution of $
 
 | **Method** | **Prior-Type** | **RealEstate10K** (2 views) | **DL3DV** (2 views) |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (r)6-8 |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
+|  |  | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
 | NoPoSplat \[65\] | Intrinsics | **25.06** | **0.836** | 0.164 | 19.00 | 0.575 | 0.350 |
 | AnySplat \[20\] | None | 18.01 | 0.602 | 0.207 | 13.56 | 0.368 | 0.338 |
 | WorldMirror | None | 23.48 | 0.805 | 0.124 | 18.41 | 0.582 | 0.270 |

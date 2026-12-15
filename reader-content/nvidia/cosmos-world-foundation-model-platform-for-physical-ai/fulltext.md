@@ -351,7 +351,7 @@ Figure 10: **Example videos from *TokenBench***. This figure shows diverse examp
 
 |  |  |  | DAVIS | TokenBench |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (r)7-9 Tokenizer | Frames | Formulation | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ |
+| Tokenizer | Frames | Formulation | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ |
 | CogVideoX-Tokenizer4$\times$8$\times$8 | 17 | VAE | 29.29 | 0.864 | 19.58 | 32.06 | 0.909 | 6.97 |
 | Omni-Tokenizer4$\times$8$\times$8 | 17 | VAE | 22.23 | 0.713 | 117.66 | 24.48 | 0.830 | 35.86 |
 | Cosmos-0.1-Tokenizer-CV4$\times$8$\times$8 | 49 | AE | 32.80 | 0.900 | 15.93 | 35.45 | 0.928 | 6.85 |
@@ -364,7 +364,7 @@ Table 5: Evaluation of discrete video (DV) tokenizers on DAVIS and TokenBench.
 
 |  |  |  | DAVIS | TokenBench |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (r)7-9 Tokenizer | Frames | Quantization | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ |
+| Tokenizer | Frames | Quantization | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFVD $\downarrow$ |
 | VideoGPT-Tokenizer4$\times$4$\times$4 | \- | VQ | 28.17 | **0.850** | 72.33 | 33.66 | **0.914** | **13.85** |
 | Omni-Tokenizer4$\times$8$\times$8 | 17 | VQ | 20.02 | 0.703 | 188.60 | 25.31 | 0.827 | 53.55 |
 | Cosmos-0.1-Tokenizer-DV4$\times$8$\times$8 | 17 | FSQ | 28.81 | 0.818 | **37.36** | 31.97 | 0.888 | 19.67 |
@@ -377,7 +377,7 @@ Table 5: Evaluation of discrete video (DV) tokenizers on DAVIS and TokenBench.
 
 |  | \(a\) MS-COCO 2017 | \(b\) ImageNet-1K |  |  |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (r)7-9 Tokenizer | Height | Formulation | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ |
+| Tokenizer | Height | Formulation | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ |
 | FLUX-Tokenizer8$\times$8 | \- | VAE | 24.00 | 0.682 | 2.501 | 20.09 | 0.518 | 1.229 |
 | Cosmos-0.1-Tokenizer-CI8$\times$8 | 1024 | AE | 28.66 | **0.836** | **1.760** | 28.83 | **0.837** | **0.689** |
 | Cosmos-0.1-Tokenizer-CI16$\times$16 | 1024 | AE | 23.63 | 0.663 | 3.823 | 23.72 | 0.655 | 1.031 |
@@ -388,7 +388,7 @@ Table 6: Evaluation of discrete image (DI) tokenizers on various image datasets.
 
 |  | \(a\) MS-COCO 2017 | \(b\) ImageNet-1K |  |  |  |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (r)7-9 Tokenizer | Height | Quantization | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ |
+| Tokenizer | Height | Quantization | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | rFID $\downarrow$ |
 | Open-MAGVIT2-Tokenizer16$\times$16 | \- | LFQ | 19.50 | 0.502 | 6.649 | 17.00 | 0.398 | 2.701 |
 | LlamaGen-Tokenizer8$\times$8 | \- | VQ | 21.99 | 0.616 | 4.123 | 19.64 | 0.498 | 1.403 |
 | LlamaGen-Tokenizer16$\times$16 | \- | VQ | 19.11 | 0.491 | 6.077 | 18.38 | 0.448 | 1.657 |
@@ -861,18 +861,14 @@ WFMs are designed to simulate 3D worlds through video generation, and it is esse
 2.  **View synthesis consistency**. We evaluate the ability of world foundation models to synthesize images at interpolated novel viewpoints while maintaining coherence with the underlying 3D structure.
 
 The Sampson error is the first-order approximation of the distance from one interest point to its corresponding epipolar line in another view. Given $N$ point correspondences (represented in homogeneous coordinates) $\{\left(\bar{\mathbf{x}}_i, \bar{\mathbf{y}}_i\right)\}_{i=1}^N$ in a given frame pair, we define the Sampson error as $$\begin{align}
-    \epsilon_\text{samp} = \frac{1}{N} \sum_{i=1}^N \frac{|\bar{\mathbf{y}}_i^\top \mathbf{F} \bar{\mathbf{x}}_i|}{\sqrt{\left\|\mathbf{S}\mathbf{F} \bar{\mathbf{x}}_i\right\|_2^2 + \left\|\mathbf{S}\mathbf{F}^\top \bar{\mathbf{y}}_i\right\|_2^2}} \; , \quad \text{where} \; \mathbf{S} = \begin{bmatrix}
-        1 & 0 & 0 \\
-        0 & 1 & 0 \\
-        0 & 0 & 0
-    \end{bmatrix},
+    \epsilon_\text{samp} = \frac{1}{N} \sum_{i=1}^N \frac{|\bar{\mathbf{y}}_i^\top \mathbf{F} \bar{\mathbf{x}}_i|}{\sqrt{\left\|\mathbf{S}\mathbf{F} \bar{\mathbf{x}}_i\right\|_2^2 + \left\|\mathbf{S}\mathbf{F}^\top \bar{\mathbf{y}}_i\right\|_2^2}} \; , \quad \text{where} \; \mathbf{S} = \begin{bmatrix}1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0\end{bmatrix},
 \end{align}$$ and $\mathbf{F}$ is the fundamental matrix estimated from the correspondences. We use the square root version of the error function to make the metric more intuitive in pixel units. We use a combination of SuperPoint \[32\] and LightGlue \[117\] to detect and match keypoint correspondences from a frame pair and estimate $\mathbf{F}$ using OpenCV’s 8-point RANSAC algorithm. We normalize the average error by the diagonal length of the frame with respect to a $960 \times 540$ canvas.
 
 We also evaluate 3D consistency of a generated video with its ability to self-synthesize novel viewpoints. Following the common practice of novel view synthesis literature \[134\], we hold out every 8 frames as the test frames and fit a 3D Gaussian splatting model \[93\] with the rest of the training frames using the default settings from the Nerfstudio library \[185\]. We report the Peak Signal-to-Noise Ratio (PSNR), Structural Similarity (SSIM), and LPIPS \[244\] as the metrics to quantify the quality of the synthesized test views.
 
 |  | **Geometric Consistency** | **View Synthesis Consistency** |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (r)4-6 | Sampson error $\downarrow$ | Pose estimation | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
+| | Sampson error $\downarrow$ | Pose estimation | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ |
 | Method |  | success rate (%) $\uparrow$ |  |  |  |
 | VideoLDM \[13\] | 0.841 | 4.4% | 26.23 | 0.783 | 0.135 |
 | Cosmos-Predict1-7B-Text2World | **0.355** | 62.6% | **33.02** | **0.939** | **0.070** |
@@ -927,7 +923,7 @@ We average these metrics across frames in a video, across videos in the evaluati
 
 |  |  | **Pixel-level** | **Feature-level** | **Object-level** |  |
 |---:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (r)5-5 (r)6-6 Model | Condition(s) | PSNR $\uparrow$ | SSIM $\uparrow$ | DreamSim $\uparrow$ | Avg. IoU $\uparrow$ |
+| Model | Condition(s) | PSNR $\uparrow$ | SSIM $\uparrow$ | DreamSim $\uparrow$ | Avg. IoU $\uparrow$ |
 | Cosmos-Predict1-7B-Video2World | prompt + 1 frame | 17.34 | 0.538 | 0.836 | 0.332 |
 | Cosmos-Predict1-7B-Video2World | prompt + 9 frames | **21.06** | **0.691** | 0.859 | 0.592 |
 | Cosmos-Predict1-14B-Video2World | prompt + 1 frame | 16.81 | 0.521 | 0.836 | 0.338 |
@@ -979,7 +975,6 @@ We use DL3DV-10K \[118\], a large-scale video dataset of static scenes, for thi
 ### 6.1.2 Fine-tuning
 
 We add camera control conditioning by concatenating the sampled latent embeddings with Plücker embeddings \[179\], which has the same spatial dimensions as the latent embeddings. Specifically, given the camera pose, we compute the Plücker coordinates via $$\begin{align}
-
     \mathbf{r} = (\mathbf{d}, \mathbf{m}) \in \mathbb{R}^6 \;\;\; \text{where} \;\; \mathbf{m} = \mathbf{c} \times \mathbf{d} \;,
 \end{align}$$ where $\mathbf{c}$ is the camera center location and $\mathbf{d}$ is the unit ray direction of each latent pixel (where the latent embedding is treated as a downsampled image). All the camera poses are relative with respect to the initial frame. The Cosmos-Tokenize1-CV8$\times$8$\times$8-720p used by Cosmos-Predict1-7B-Video2World models has a temporal compression rate of $8\times$, and thus for every 8 frames, we use the Plücker embedding at the 4th frame to concatenate with the corresponding latent representation.
 
@@ -994,7 +989,6 @@ For the test data, we use the same 500 samples from the RealEstate10K \[250\] t
 **Metrics.** Following Xu et al. \[224\], we evaluate the camera controllability of the post-trained world model in two aspects: video generation quality and 3D consistency. For video quality, we use the Fréchet Inception Distance (FID) \[71\] and the Fréchet Video Distance (FVD) \[196\] to assess the qualities at the frame and video levels, respectively. We use the same test data as the reference videos to compute the metrics (note that they are not used for pixel-level comparisons).
 
 For 3D consistency, we evaluate via the ability of structure-from-motion \[174, 173, 148\] libraries to re-estimate the camera poses, and we compare the results against the input camera control trajectories. Given $N$ frames in the video, we quantify the camera trajectory error into two terms: the average rotation error $\epsilon_\text{rot}$ and translation error $\epsilon_\text{trans}$, defined respectively as $$\begin{align}
-
     \epsilon_\text{rot} = \frac{1}{N} \sum_{i=1}^N \cos^{-1}\!\left( \frac{\mathrm{trace}( \mathbf{\hat{R}}_i^\top \mathbf{R}_i ) - 1}{2} \right)
     \qquad \text{and} \qquad
     \epsilon_\text{trans} = \frac{1}{N} \sum_{i=1}^N \left\| \mathbf{\hat{t}}_i - \mathbf{t}_i \right\|_2 \;,
@@ -1006,7 +1000,7 @@ Figure 20: **Qualitative comparison of camera control models**. Given the input 
 
 |  | **Camera Trajectory Alignment** | **Video Generation Quality** |  |  |  |
 |---:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (r)5-6 | Pose estimation | Rotation | Translation |      FID $\downarrow$ | FVD $\downarrow$ |
+| | Pose estimation | Rotation | Translation |      FID $\downarrow$ | FVD $\downarrow$ |
 | Method | success rate (%) $\uparrow$ | error ($\degree$) $\downarrow$ | error $\downarrow$ |  |  |
 | CamCo \[224\] | 43.0% | 8.277 | 0.185 |      57.49 | 433.24 |
 | Cosmos-Predict1-7B-Video2World- | **82.0%** | **1.646** | **0.038** |      **14.30** | **120.49** |
@@ -1218,7 +1212,7 @@ Figure 27: **Text-conditioned samples generated by Cosmos-Predict1-7B-Text2World
 
 |  | **Generation Quality** | **Multi-View Consist.** |  |  |
 |---:|:--:|:--:|:--:|:--:|
-| 2-3 (r)4-5 Method | FID $\downarrow$ | FVD $\downarrow$ | TSE $\downarrow$ | CSE $\downarrow$ |
+| Method | FID $\downarrow$ | FVD $\downarrow$ | TSE $\downarrow$ | CSE $\downarrow$ |
 | VideoLDM-MultiView | 60.84 | 884.46 | 1.24 | 6.48 |
 | Cosmos-Predict1-7B-Text2World-, Sample-MultiView | **32.16** | **210.23** | 0.68 | 2.11 |
 | Cosmos-Predict1-7B-Text2World-, Sample-MultiView-TrajectoryCond | \- | \- | **0.59** | **2.02** |

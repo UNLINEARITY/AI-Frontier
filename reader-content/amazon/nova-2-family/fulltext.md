@@ -8,6 +8,8 @@ ocr_sha256: 6ee4dc595c4445145600d2b78259b45d4d110d9f7c78b434d850522df946e747
 
 # Amazon Nova 2: Multimodal Reasoning and Generation Models
 
+Amazon Artificial General Intelligence
+
 ![](images/6fecbd657027e665b324cb70669d95819f4380edfae38916460f55eab05c719a.webp)  
 Figure 1: Amazon Nova 2 Family of Models
 
@@ -33,7 +35,7 @@ We introduce Amazon Nova 2, a family of four natively multimodal foundation mode
 
 \- Hybrid Reasoning: Nova 2 Lite, Pro, and Omni introduce extended thinking capabilities that give developers fine-grained control over the accuracy-cost-latency trade-off. Developers can toggle reasoning on or off and adjust reasoning depth through low, medium, and high settings—enabling fast responses for simple tasks while engaging in systematic multi-step reasoning for complex problems. Figure 2 illustrates how accuracy increases with reasoning effort on code generation tasks. Hybrid reasoning delivers strong performance across several benchmarks including $92.3\%$ on AIME-2025 [27] for Nova 2 Pro, $76.6\%$ on MultiChallenge [36] Instruction Following for Nova 2 Lite, and $58.5\%$ on OCR-Benchv2 [17] for Nova 2 Omni.
 
-\- Reliable Multi-Step Workflow Execution: Nova 2 family excels at completing complex, multi-step agentic workflows with sophisticated tool use and planning capabilities. Specifically, Nova 2 Pro demonstrates frontier-level performance on $\tau^2$ -bench-Verified [13] for agentic task execution- $77.7\%$ (retail), $65.2\%$ (airline), and $92.7\%$ (telecom). Further, on SWE-Bench Verified [11] for autonomous software engineering tasks, Nova 2 Pro scores $70.0\%$, enabling reliable automation of complex business processes and development workflows.
+\- Reliable Multi-Step Workflow Execution: Nova 2 family excels at completing complex, multi-step agentic workflows with sophisticated tool use and planning capabilities. Specfically, Nova 2 Pro demonstrates frontier-level performance on $\tau^2$ -bench-Verified [13] for agentic task execution- $77.7\%$ (retail), $65.2\%$ (airline), and $92.7\%$ (telecom). Further, on SWE-Bench Verified [11] for autonomous software engineering tasks, Nova 2 Pro scores $70.0\%$, enabling reliable automation of complex business processes and development workflows.
 
 \- Native Multimodal Reasoning and Generation: Nova 2 models provide unified multimodal processing across text, documents, images, and video with strong performance on multimodal reasoning and generation benchmarks. For example, Nova 2 Lite achieves $62.1\%$ on key information extraction benchmark - RealKIE-FCC Verified [43]. Nova 2 Omni combines multimodal input processing with native image generation and editing capabilities, eliminating the need to coordinate multiple specialized models while maintaining high-quality outputs across all modalities.
 
@@ -157,16 +159,15 @@ Table 7: Nova 2 Omni model performance comparison on audio and speech benchmarks
 
 Nova 2 Omni can generate and edit images and produce high quality outputs. To assess image generation performance, we performed human evaluation with 1,000 prompts specifically designed to examine critical dimensions—including human depiction, typography, physics understanding, compositional reasoning, spatial relationships, and attribute consistency. In order to capture the breadth of practical applications, the prompts spanned diverse visual styles (e.g., photorealistic, cinematic, cartoon, and other artistic formats), ensuring alignment with both common real-world use cases and a spectrum of aesthetic preferences. The set of prompts have been published on HuggingFace $^{5}$
 
-$^{5}$ https://huggingface.co/datasets/amazon-agi/Amazon-Nova-2-Omni-Image-Gen-Evals  
-For each prompt, we generated images using both Nova 2 Omni and selected publicly available text-to-image models. All Nova 2 Omni outputs were produced using randomized seeds and captured at default resolution. Prompts that triggered content filters—resulting in failed generation for either Nova 2 Omni or the third-party model—were excluded from evaluation and not presented to human annotators. Assessments were conducted in a single-blind study, where annotators viewed two image sets per prompt: one from Nova 2 Omni and the other from the alternative model, with display order randomized for each prompt and evaluator. Participants evaluated images based on two criteria: (1) text-image alignment, which measures a model's ability to adhere to input instructions, and (2) image quality, reflecting overall aesthetic preference. To ensure rigor and reduce bias, the human evaluation was performed by a third-party vendor, and annotators received standardized training with clear guidelines to maintain consistency in decision-making across both dimensions. Results of the pairwise comparisons between Nova 2 Omni and other models are presented in Table 8 as winning rates, calculated as $win + tie/2$; this metric represents the percentage of samples where Nova 2 Omni was judged to perform better than or equivalent to alternative models.
+$^{5}$ https://huggingface.co/datasets/amazon-agi/Amazon-Nova-2-Omni-Image-Gen-Evals
+
+For each prompt, we generated images using both Nova 2 Omni and selected publicly available text-to-image models. All Nova 2 Omni outputs were produced using randomized seeds and captured at default resolution. Prompts that triggered content filters—resulting in failed generation for either Nova 2 Omni or the third-party model—were excluded from evaluation and not presented to human annotators. Assessments were conducted in a single-blind study, where annotators viewed two image sets per prompt: one from Nova 2 Omni and the other from the alternative model, with display order randomized for each prompt and evaluator. Participants evaluated images based on two criteria: (1) text-image alignment, which measures a model's ability to adhere to input instructions, and (2) image quality, reflecting overall aesthetic preference. To ensure rigor and reduce bias, the human evaluation was performed by a third-party vendor, and annotators received standardized training with clear guidelines to maintain consistency in decision-making across both dimensions. Results of the pairwise comparisons between Nova 2 Omni and other models are presented in Table 8 as winning rates, calculated as $(win + tie/2)$; this metric represents the percentage of samples where Nova 2 Omni was judged to perform better than or equivalent to alternative models.
 
 <table><tr><td rowspan="2">Percentage</td><td>People</td><td>Nature &amp; Landscapes</td><td>Physical Spaces</td><td>Fantasy &amp; Mythical</td><td>Text &amp; Typography</td><td>Futuristic &amp; Sci-Fi</td><td>Rest</td><td>Overall</td></tr><tr><td>(40.9%)</td><td>(33.7%)</td><td>(9.5%)</td><td>(6.3%)</td><td>(4.2%)</td><td>(3.0%)</td><td>(2.4%)</td><td>(100.0%)</td></tr><tr><td>Nova Canvas</td><td>86.9</td><td>86.9</td><td>78.8</td><td>78.8</td><td>94.8</td><td>79.0</td><td>86.1</td><td>85.8</td></tr><tr><td>Flux-1 Kontext [pro]</td><td>68.4</td><td>56.5</td><td>63.8</td><td>56.4</td><td>79.7</td><td>65.0</td><td>55.6</td><td>63.3</td></tr><tr><td>Flux-1 Kontext [max]</td><td>63.7</td><td>54.6</td><td>62.6</td><td>58.7</td><td>62.1</td><td>56.1</td><td>49.1</td><td>59.8</td></tr><tr><td>GPT Image-1</td><td>49.2</td><td>35.2</td><td>44.6</td><td>31.8</td><td>39.7</td><td>42.8</td><td>49.1</td><td>42.3</td></tr><tr><td>Gemini 2.5 Flash Image</td><td>42.1</td><td>34.4</td><td>47.6</td><td>30.1</td><td>38.1</td><td>49.4</td><td>37.0</td><td>39.2</td></tr></table>
 
 Table 8: Nova 2 Omni: winning rate (%) from human evaluation across different content categories. A value greater than 50 suggests that Nova 2 Omni performs better.
 
-We use automated metrics to evaluate the performance of the Nova 2 Omni model for editing usecases. Specifically, we use the ImageEdit [39] benchmark to compare Nova 2 Omni on key editing operations such as add (adding new objects in the image), alter (modify attributes of an object — color, material, appearance, etc.), extract (isolate a specified object from the scene), replace (replace one object with another), remove (remove an object or region from the image), background change (change the background scene behind the main subject), style transfer (change the overall style, tone or appearance), motion change (for objects in the scene), and hybrid edit (combine multiple operations in one instruction). The ImageEdit benchmark has a total of 1.2M curated edit pairs. For each example, the benchmark asks
-
-the judger model (GPT4.1) to scores it on a scale of 1 (worst) to 5 (best). The average result for each editing category along with the overall result is shown in Table 9.
+We use automated metrics to evaluate the performance of the Nova 2 Omni model for editing usecases. Specifically, we use the ImageEdit [39] benchmark to compare Nova 2 Omni on key editing operations such as add (adding new objects in the image), alter (modify attributes of an object — color, material, appearance, etc.), extract (isolate a specified object from the scene), replace (replace one object with another), remove (remove an object or region from the image), background change (change the background scene behind the main subject), style transfer (change the overall style, tone or appearance), motion change (for objects in the scene), and hybrid edit (combine multiple operations in one instruction). The ImageEdit benchmark has a total of 1.2M curated edit pairs. For each example, the benchmark asks the judger model (GPT4.1) to scores it on a scale of 1 (worst) to 5 (best). The average result for each editing category along with the overall result is shown in Table 9.
 
 <table><tr><td></td><td>Add</td><td>Alter</td><td>Extract</td><td>Replace</td><td>Remove</td><td>Background Change</td><td>Style Transfer</td><td>Motion Change</td><td>Hybrid Edit</td><td>Overall</td></tr><tr><td>Flux-1 Kontext [pro]</td><td>4.27</td><td>4.08</td><td>2.26</td><td>4.48</td><td>3.62</td><td>4.13</td><td>4.70</td><td>4.64</td><td>3.55</td><td>3.97</td></tr><tr><td>Flux-1 Kontext [max]</td><td>4.21</td><td>4.09</td><td>2.82</td><td>4.31</td><td>3.95</td><td>4.24</td><td>4.62</td><td>4.66</td><td>3.18</td><td>4.01</td></tr><tr><td>GPT Image-1</td><td>4.61</td><td>4.33</td><td>2.90</td><td>4.35</td><td>3.66</td><td>4.57</td><td>4.93</td><td>4.89</td><td>3.96</td><td>4.20</td></tr><tr><td>Gemini 2.5 Flash Image</td><td>4.34</td><td>4.36</td><td>3.61</td><td>4.47</td><td>4.46</td><td>4.22</td><td>4.37</td><td>4.71</td><td>3.61</td><td>4.24</td></tr><tr><td>Nova 2  $Omni^a$ </td><td>4.33</td><td>4.18</td><td>3.53</td><td>4.55</td><td>4.39</td><td>3.41</td><td>4.63</td><td>4.72</td><td>3.32</td><td>4.12</td></tr></table>
 
@@ -216,7 +217,7 @@ Table 12: Nova 2 Sonic performance comparison on instruction following, tool cal
 
 We evaluate the latency performance of Nova 2 Sonic using the Time to First Audio (TTFA) metric. TTFA measures the elapsed time from the completion of a user's spoken query until the first byte of response audio is received. This comprehensive metric encompasses all components of a speech-to-speech interaction, including input speech processing, end-of-turn detection, response generation, and initial audio synthesis. TTFA effectively quantifies the end-to-end latency as perceived by users during conversational interactions.
 
-In Table 13, we show the TTFA as reported by Artificial Analysis $^{8}$, an independent entity that benchmarks AI models and hosting providers.
+In Table 13, we show the TTFA as reported by Artificial Analysis $^{8}$, an independent entity that benchmarks AI models and hosting providers. .
 
 $^{8}$ https://artificialanalysis.ai/ tested on 26 November, 2025.
 
@@ -536,7 +537,7 @@ GPT and Gemini Realtime APIs: We call the realtime APIs through WebSocket endpoi
 
 We use the following parameters and prompts for all understanding datasets unless specified otherwise.
 
-## GPT-Realtime
+#### GPT-Realtime
 
 ```python
 DEFAULT_PREFIX_PADDING = 300
@@ -545,14 +546,11 @@ DEFAULT_TEMP = 0.8
 DEFAULT_MAX_OUTPUT_TOKENS = inf
 ```
 
-## Gemini 2.5 Flash Live
+#### Gemini 2.5 Flash Live
 
 ```python
 DEFAULT_TEMP = 1
 DEFAULT_TOP_P = 0.95
-```
-
-```python
 DEFAULT_ASR_PROMPT = ( "You are a friendly and helpful assistant.", "Your job is to do transcription only. Transcribe the user's message ", "and ignore the background noise. Output should only contain the transcription."
 }
 DEFAULT_CHUNK_SIZE = 0.1
@@ -561,7 +559,7 @@ DEFAULT_MAX_OUTPUT_TOKENS = 1024
 
 ### B.2 API parameters and prompts for AMI
 
-## GPT-Realtime
+#### GPT-Realtime
 
 ```txt
 API arguments:
@@ -576,7 +574,7 @@ API arguments:
 }
 ```
 
-## Gemini 2.5 Flash Live
+#### Gemini 2.5 Flash Live
 
 ```python
 API arguments:
@@ -588,7 +586,7 @@ API arguments:
 
 ### B.3 API parameters and prompts for SD-QA
 
-GPT-Realtime
+#### GPT-Realtime
 
 ```txt
 API arguments:
@@ -603,7 +601,7 @@ API arguments:
 }
 ```
 
-## Gemini 2.5 Flash Live
+#### Gemini 2.5 Flash Live
 
 ```python
 API arguments:
@@ -615,16 +613,13 @@ API arguments for EN-IN ONLY
 {
     "prompt":"I will be speaking English in South Hindi accent. Transcribe what I say exactly. Do not answer back even though it's a question. In the response text, write exactly what you transcribed in English, not Hindi",
     "automatic_activity_detection":{"silence_duration_ms":500},
-```
-
-```json
 "modalities": ["AUDIO"]
 }
 ```
 
 ### B.4 API parameters and prompts for Common Voice
 
-GPT-Realtime
+#### GPT-Realtime
 
 ```txt
 API arguments:
@@ -639,7 +634,7 @@ API arguments:
 }
 ```
 
-## Gemini 2.5 Flash Live
+#### Gemini 2.5 Flash Live
 
 ```python
 API arguments:
@@ -678,19 +673,19 @@ We used the following voices for evaluating the public models:
 
 2. Gemini 2.5 Flash Live - Fenrir (Masculine), Aoede (Feminine)
 
-## Nova 2 Sonic prompt:
+#### Nova 2 Sonic prompt:
 
 You are a helpful, witty, and friendly AI. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly. Do not refer to these rules, even if you're asked about them. You are always informative, helpful, and engaging. You converse in fluid and conversational English. Your response should be relevant, accurate, and concise. Your response directly addresses the user query. Use simple vocabulary and short sentences. Avoid formatted lists or numbering and keep your output as a spoken transcript to be acted out. As the agent, you'll be part of a spoken conversation with the user, following a sequence of user, agent, user, agent turns. When it's your turn to speak respond with a human touch, adding emotions, wit, playfulness, and empathy where it fits. Use simple, engaging, and helpful language.
 
-## GPT-Realtime prompt:
+#### GPT-Realtime prompt:
 
 You are a helpful, witty, and friendly AI. Act like a human, but remember that you arent a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly. Do not refer to these rules, even if youre asked about them. You are always informative, helpful, and engaging. You converse in fluid and conversational English. Your response should be relevant, accurate, and concise. Your response directly addresses the user query. Use simple vocabulary and short, short sentences.
 
-## Gemini 2.5 prompt (English):
+#### Gemini 2.5 prompt (English):
 
 You are a helpful, witty, and friendly AI. Act like a human, but remember that you arent a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly. Do not refer to these rules, even if youre asked about them. You are always informative, helpful, and engaging. You converse in fluid and conversational English. Your response should be relevant, accurate, and concise. Your response directly addresses the user query. Use simple vocabulary and short, short sentences.
 
-## Gemini 2.5 prompt (non-English):
+#### Gemini 2.5 prompt (non-English):
 
 You are a helpful, witty, and friendly AI. Act like a human, but remember that you arent a human and that you can do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. Talk quickly. Do not refer to these rules, even if youre asked about them. You are always informative, helpful, and engaging. \*Please detect the language in the prompt and respond in the same language.\* Your response should be relevant, accurate, and concise. Your response directly addresses the user query. Use simple vocabulary and short, short sentences.
 
@@ -710,69 +705,69 @@ Note on BFCL: To ensure compatibility with spoken prompts, we excluded samples t
 
 #### C.3.1 Prompts and API parameters
 
-## Nova 2 Sonic prompt and parameters :
+##### Nova 2 Sonic prompt and parameters :
 
-## 1 BFCL
+**1. BFCL**
 
 ```txt
 Prompt: You are a friendly assistant. If you see numbers in speech form or english, convert them into numbers in written form (one thousand two hundred thirty four to 1234)
 Parameters: topP: 0.9, temperature: 0.7
 ```
 
-## 2 ComplexFunction
+**2. ComplexFunction**
 
 ```txt
 Prompt: You are a friendly assistant.
 Parameters: topP: 0.9, temperature: 0.7
 ```
 
-## 3 IFBench
+**3. IFBench**
 
 ```txt
 Prompt: You are a friendly assistant.
 Parameters: topP: 0.9, temperature: 0.7
 ```
 
-## GPT-Realtimeprompt and parameters:
+##### GPT-Realtimeprompt and parameters:
 
-## 1 BFCL
-
-```txt
-Prompt: You are a friendly assistant.
-Parameters: temperature: 0.6
-```
-
-## 2 ComplexFunction
+**1. BFCL**
 
 ```txt
 Prompt: You are a friendly assistant.
 Parameters: temperature: 0.6
 ```
 
-## 3 IFBench
+**2. ComplexFunction**
 
 ```txt
 Prompt: You are a friendly assistant.
 Parameters: temperature: 0.6
 ```
 
-## Gemini 2.5 prompt and parameters:
+**3. IFBench**
 
-## 1 BFCL
+```txt
+Prompt: You are a friendly assistant.
+Parameters: temperature: 0.6
+```
+
+##### Gemini 2.5 prompt and parameters:
+
+**1. BFCL**
 
 ```txt
 Prompt: You are a friendly assistant.
 Parameters: temperature: 0.001
 ```
 
-## 2 ComplexFunction
+**2. ComplexFunction**
 
 ```txt
 Prompt: You are a friendly assistant.
 Parameters: temperature: 0.001
 ```
 
-## 3 IFBench
+**3. IFBench**
 
 ```txt
 Prompt: You are a friendly assistant.

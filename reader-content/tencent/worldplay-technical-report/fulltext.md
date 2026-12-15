@@ -115,7 +115,7 @@ Figure 5: **Context forcing** is a novel distillation method that employs memory
 
 |  | **Short-term** ($61$ ) | **Long-term** ($\geq 250$ ) |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7(lr)8-12 | **Real-time** | **PSNR** $\uparrow$ | **SSIM** $\uparrow$ | **LPIPS** $\downarrow$ | $R_{\text{dist}}$ $\downarrow$ | $T_{\text{dist}}$ $\downarrow$ | **PSNR** $\uparrow$ | **SSIM** $\uparrow$ | **LPIPS** $\downarrow$ | $R_{\text{dist}}$ $\downarrow$ | $T_{\text{dist}}$ $\downarrow$ |
+|  | **Real-time** | **PSNR** $\uparrow$ | **SSIM** $\uparrow$ | **LPIPS** $\downarrow$ | $R_{\text{dist}}$ $\downarrow$ | $T_{\text{dist}}$ $\downarrow$ | **PSNR** $\uparrow$ | **SSIM** $\uparrow$ | **LPIPS** $\downarrow$ | $R_{\text{dist}}$ $\downarrow$ | $T_{\text{dist}}$ $\downarrow$ |
 | CameraCtrl \[22\] |  | 17.93 | 0.569 | 0.298 | 0.037 | 0.341 | 10.09 | 0.241 | 0.549 | 0.733 | 1.117 |
 | SEVA \[96\] |  | 19.84 | 0.598 | 0.313 | 0.047 | 0.223 | 10.51 | 0.301 | 0.517 | 0.721 | 1.893 |
 | ViewCrafter \[88\] |  | 19.91 | 0.617 | 0.327 | 0.029 | 0.543 | 9.32 | 0.277 | 0.661 | 1.573 | 3.051 |

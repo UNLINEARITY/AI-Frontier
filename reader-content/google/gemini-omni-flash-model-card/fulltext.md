@@ -6,7 +6,7 @@ source_sha256: 6cc6e2aafcb8202d367ae36a85e12af0db7c4007b5c029b24a0559f7523475ef
 ocr_sha256: 5ca8270a14c6c3f9e6a3494cdf3c713cf9df23f41952783121cdc6685fee3c26
 ---
 
-## Gemini Omni Flash Model Card
+# Gemini Omni Flash Model Card
 
 Model Cards are intended to provide developers with essential, summarized information on models, including overviews of known limitations and mitigation approaches. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -42,9 +42,9 @@ Software: Training was done using JAX and ML Pathways.
 
 Gemini Omni Flash is distributed in the following channels; respective documentation shared in line:
 
-Gemini App
+\- Gemini App
 
-YouTube
+\- YouTube
 
 \- Google Flow
 

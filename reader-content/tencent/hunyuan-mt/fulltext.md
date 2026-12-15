@@ -181,7 +181,7 @@ We evaluate translations using two complementary approaches: automatic metrics a
 
 | **Models** | **Metrics** | **Flores-200** | **WMT24pp** | **Mand.$\Leftrightarrow$Min.** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7 |  | **ZH $\Rightarrow$ XX** | **XX $\Rightarrow$ ZH** | **EN $\Rightarrow$ XX** | **XX $\Rightarrow$ EN** | **XX $\Rightarrow$ XX** |  |  |
+|  |  | **ZH $\Rightarrow$ XX** | **XX $\Rightarrow$ ZH** | **EN $\Rightarrow$ XX** | **XX $\Rightarrow$ EN** | **XX $\Rightarrow$ XX** |  |  |
 | GPT4.1 | XCOMET-XXL | 0.8843 | 0.8593 | 0.8996 | 0.9405 | 0.8258 | 0.8032 | 0.4904 |
 |  | CometKiwi | 0.7859 | 0.7725 | 0.8702 | 0.8730 | 0.7424 | 0.7688 | 0.5020 |
 | Claude-Sonnet-4 | XCOMET-XXL | 0.9013 | 0.8590 | 0.9114 | 0.9390 | 0.8548 | 0.8120 | 0.5111 |

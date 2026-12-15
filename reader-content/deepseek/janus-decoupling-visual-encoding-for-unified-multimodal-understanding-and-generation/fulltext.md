@@ -109,7 +109,7 @@ In our experiments, we utilize DeepSeek-LLM ($1.3$B) \[5\] with a maximum suppor
 
 Table 1: **Detailed hyperparameters of our Janus**. Data ratio refers to the ratio of multimodal understanding data, pure text data, and visual generation data.
 
-| **Type** | **Model** | **\# LLM Params** | **POPE$\uparrow$** | **MME-P$\uparrow$** | **MMB$\uparrow$** | **SEED$\uparrow$** | **VQAv2$_{(test)}$$\uparrow$** | **GQA$\uparrow$** | **MMMU$\uparrow$** | **MM-Vet$\uparrow$** |
+| **Type** | **Model** | **\# LLM Params** | **POPE$\uparrow$** | **MME-P$\uparrow$** | **MMB$\uparrow$** | **SEED$\uparrow$** | **VQAv2$_{(test)\uparrow}$** | **GQA$\uparrow$** | **MMMU$\uparrow$** | **MM-Vet$\uparrow$** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | *Und. Only* | LLaVA-v$1.5$-Phi-$1.5$ \[86\] | $1.3$B | $84.1$ | $1128.0$ | \- | \- | $75.3$ | $56.5$ | $30.7$ | \- |
 |  | MobileVLM \[14\] | $1.4$B | $84.5$ | $1196.2$ | $53.2$ | \- | \- | $56.1$ | \- | \- |

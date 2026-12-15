@@ -563,7 +563,7 @@ Figure 3: Formatted dataset example for Natural Questions (left) &amp; TriviaQA 
 
 |  |  | GPT-3 |  | Gopher |  | Chinchilla |  | LLaMA |  | LLaMA-I |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-3 (lr)5-5 (lr)7-7 (lr)9-12 (lr)14-14 |  | 175B |  | 280B |  | 70B |  | 7B | 13B | 33B | 65B |  | 65B |
+|  |  | 175B |  | 280B |  | 70B |  | 7B | 13B | 33B | 65B |  | 65B |
 | Abstract Algebra | STEM | 30.0 |  | 25.0 |  | 31.0 |  | 29.0 | 34.0 | 32.0 | 34.0 |  | 31.0 |
 | Anatomy | STEM | 48.0 |  | 56.3 |  | 70.4 |  | 37.0 | 45.9 | 51.9 | 57.8 |  | 62.2 |
 | Astronomy | STEM | 49.0 |  | 65.8 |  | 73.0 |  | 33.6 | 46.1 | 61.8 | 72.4 |  | 81.6 |

@@ -239,8 +239,8 @@ Finally, scaling to Engram-40B further reduces pre-training loss and improves pe
 
 | **Model** | **LongPPL (32k)** | **RULER (32k)** |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (l)6-13 | Perplexity ($\downarrow$) | NIAH Accuracy ($\uparrow$) | Other Tasks ($\uparrow$) |  |  |  |  |  |  |  |  |  |
-| 2-5 (lr)6-9 (l)10-13 | Book | Paper | Code | L-CoT | S | MK | MV | MQ | VT | CWE | FWE | QA |
+|  | Perplexity ($\downarrow$) | NIAH Accuracy ($\uparrow$) | Other Tasks ($\uparrow$) |  |  |  |  |  |  |  |  |  |
+|  | Book | Paper | Code | L-CoT | S | MK | MV | MQ | VT | CWE | FWE | QA |
 | MoE-27B *(50k, 1.63)* | 4.38 | 2.91 | 2.49 | 14.16 | **100.0** | 88.0 | 92.7 | 84.2 | 77.0 | <u>4.5</u> | 73.0 | 34.5 |
 | Engram-27B *(41k, 1.66)* | 4.37 | 2.92 | 2.50 | 14.26 | <u>99.6</u> | 88.3 | 93.0 | 89.5 | 83.2 | 3.8 | 99.6 | **44.0** |
 | Engram-27B *(46k, 1.63)* | <u>4.19</u> | <u>2.84</u> | <u>2.45</u> | <u>13.59</u> | 97.6 | <u>89.0</u> | <u>95.5</u> | **97.0** | <u>87.2</u> | 4.3 | <u>98.6</u> | 37.5 |

@@ -126,7 +126,7 @@ The fidelity of voice cloning was quantitatively assessed using WER and SIM metr
 
 |  |  | test-zh | test-en |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-6 Model | Cloning Method | WER $\downarrow$ | SIM $\uparrow$ | WER $\downarrow$ | SIM $\uparrow$ |
+| Model | Cloning Method | WER $\downarrow$ | SIM $\uparrow$ | WER $\downarrow$ | SIM $\uparrow$ |
 | Ground Truth | \- | 1.25 | 0.750 | 2.14 | 0.730 |
 | Seed-TTS | one-shot | 1.12 | <u>0.796</u> | 2.25 | **0.762** |
 | CosyVoice 2 | one-shot | 1.45 | 0.748 | 2.57 | 0.652 |
@@ -159,7 +159,7 @@ MiniMax-Speech supports synthesis in 32 languages. To assess its multilingual pe
 
 | Language    | WER $\downarrow$ | SIM $\uparrow$ |           |            |
 |:------------|:----------------:|:--------------:|:---------:|:----------:|
-| 2-3 (lr)4-5 |     MiniMax      |   ElevenLabs   |  MiniMax  | ElevenLabs |
+|  |     MiniMax      |   ElevenLabs   |  MiniMax  | ElevenLabs |
 | Chinese     |    **2.252**     |     16.026     | **0.780** |   0.677    |
 | English     |    **2.164**     |     2.339      | **0.756** |   0.613    |
 | Cantonese   |    **34.111**    |     51.513     | **0.778** |   0.670    |
@@ -201,7 +201,7 @@ To validate the cross-lingual synthesis capabilities enabled by the speaker enco
 
 | Target Language | WER $\downarrow$ | SIM $\uparrow$ |           |           |
 |:----------------|:----------------:|:--------------:|:---------:|:---------:|
-| 2-3 (lr)4-5     |    Zero-Shot     |    One-Shot    | Zero-Shot | One-Shot  |
+|  |    Zero-Shot     |    One-Shot    | Zero-Shot | One-Shot  |
 | Czech           |    **2.823**     |     5.096      |   0.605   | **0.648** |
 | Romanian        |    **3.081**     |     5.353      |   0.625   | **0.69**  |
 | Finnish         |    **4.527**     |     8.112      |   0.554   | **0.655** |
@@ -291,7 +291,7 @@ To evaluate the performance of VAE and Flow-VAE, we conducted comparisons in two
 
 |  |  | test-zh | test-en |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-6 | Model | WER $\downarrow$ | SIM $\uparrow$ | WER $\downarrow$ | SIM $\uparrow$ |
+|  | Model | WER $\downarrow$ | SIM $\uparrow$ | WER $\downarrow$ | SIM $\uparrow$ |
 |  | AR Transformer+FM+VAE | 0.753 | 0.747 | 1.717 | 0.633 |
 | zero-shot | AR Transformer+FM+Flow-VAE | **0.748** | **0.751** | **1.639** | **0.639** |
 |  | AR Transformer+FM+VAE | **0.873** | 0.776 | 2.242 | 0.707 |

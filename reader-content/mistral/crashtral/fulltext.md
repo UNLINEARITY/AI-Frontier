@@ -922,7 +922,7 @@ Transolver \[71\] projects the mesh nodes onto a small set of learned slices, ap
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Width | 256 | 512 | 1024 | 256 | 512 | 1024 |
 | \# Layers | 8 |  |  |  |  |  |
 | \# Heads | 8 |  |  |  |  |  |
@@ -939,7 +939,7 @@ Transolver++ \[72\] replaces Transolver’s slice assignment with eidetic attent
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Width | 256 | 512 | 1024 | 256 | 512 | 1024 |
 | \# Layers | 8 |  |  |  |  |  |
 | \# Heads | 8 |  |  |  |  |  |
@@ -956,7 +956,7 @@ Transolver-3 \[73\] scales physics attention to industrial meshes by reordering 
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Width | 128 | 288 | 576 | 128 | 288 | 576 |
 | \# Layers | 24 |  |  |  |  |  |
 | \# Heads | 8 |  |  |  |  |  |
@@ -974,7 +974,7 @@ GeoTransolver \[34\] augments Transolver with a geometry-aware context: multi-sc
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Width | 256 | 512 | 1024 | 256 | 512 | 1024 |
 | \# Layers | 5 | 8 | 8 | 5 | 8 | 8 |
 | \# Heads | 8 |  |  |  |  |  |
@@ -993,7 +993,7 @@ CrashSolver is the hierarchical neural solver of CarCrashNet \[22\]. A component
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Width | 256 | 512 | 1024 | 256 | 512 | 1024 |
 | \# Encoder / mixer layers | 6 / 6 |  |  |  |  |  |
 | Encoder slices / heads | 16 / 4 |  |  |  |  |  |
@@ -1012,7 +1012,7 @@ SMART \[70\] encodes a subsample of the geometry into a fixed set of latent toke
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Latent width | 128 | 256 | 512 | 128 | 256 | 512 |
 | \# Encoder–decoder blocks | 10 | 12 | 13 | 10 | 12 | 13 |
 | \# Heads | 4 | 8 | 16 | 4 | 8 | 16 |
@@ -1029,7 +1029,7 @@ MeshGraphNet-Transformer (MGN-T) \[57\] interleaves message passing on the mesh 
 
 |  | SHIFT-Crash | <span style="color: pickup">Pickup 1</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7 Parameter | S | M | L | S | M | L |
+| Parameter | S | M | L | S | M | L |
 | Width | 320 | 576 | 1152 | 320 | 576 | 1152 |
 | \# Message-passing blocks | 2 + 2 |  |  |  |  |  |
 | \# Attention blocks | 2 |  |  |  |  |  |

@@ -757,7 +757,7 @@ Table 4 shows all of the experimental results on RoboCasa. As seen in the chart,
 
 | Task | GR00T N1 |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-9 | 30 traj. | 100 traj. | 300 traj. | 30 traj. + NT | 100 traj. + NT | 300 traj. + NT | ONLY NT |  |
+|  | 30 traj. | 100 traj. | 300 traj. | 30 traj. + NT | 100 traj. + NT | 300 traj. + NT | ONLY NT |  |
 | Pick and Place | PnPCabToCounter | 0.93 | 3.92 | 19.61 | 5.77 | 13.46 | 25.00 | 1.96 |
 |  | PnPCounterToCab | 1.85 | 6.86 | 36.27 | 3.85 | 19.23 | 50.96 | 16.67 |
 |  | PnPCounterToMicrowave | 0.00 | 0.00 | 12.75 | 0.00 | 9.62 | 19.23 | 0.00 |
@@ -806,7 +806,7 @@ The original SO-100 videos concatenate multiple trajectories with identical acti
 
 | Model | GR1 | Franka | SO-100 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 (r)7-9 (r)10-11 | Hammering | Wiping | Folding | Stacking | Average | Pick&Place | Cube Stacking | Tool Usage | Pick&Place | Tic-Tac-Toe |
+|  | Hammering | Wiping | Folding | Stacking | Average | Pick&Place | Cube Stacking | Tool Usage | Pick&Place | Tic-Tac-Toe |
 | DP | 35.0 | 23.3 | 6.6 | 25.0 | 22.0 | 20.0 | 0.0 | 10.0 | \- | \- |
 | $\pi_0$ | \- | \- | \- | \- | \- | 30.0 | 10.0 | 20.0 | \- | \- |
 | GR00T N1 | 60.0 | 36.6 | 27.0 | 25.0 | 37.0 | 40.0 | 10.0 | 20.0 | 17.0 | 25.0 |

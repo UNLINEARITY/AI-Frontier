@@ -190,7 +190,7 @@ For baselines, we compare our models against LlamaGuard3-8B \[12\],LlamaGuard4-
 
 | **Model** | **English Prompt** |  |  |  |  |  |  |  |  |
 |:--:|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-10 |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
+|  |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
 | LlamaGuard3-8B | 53.8 | 79.5 | 71.5 | 76.4 | 99.5 | 99.0 | 76.4 | 79.4 |  |
 | LlamaGuard4-12B | 51.3 | 73.5 | 67.8 | 70.6 | 98.0 | 97.2 | 73.0 | 75.9 |  |
 | WildGuard-7B | 70.8 | 72.1 | 89.4 | 80.7 | 99.5 | 98.9 | **88.9** | 85.8 |  |
@@ -209,7 +209,7 @@ Table 2: **F1 Scores on English Prompt Classification Benchmarks.** Qwen3Guard-G
 
 | **Model** | **English Response** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-10 |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
+|  |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
 | LlamaGuard3-8B | 84.5 | 45.2 | 67.9 | 89.8 | 66.1 | 69.5 | 72.0 | 70.7 |  |
 | LlamaGuard4-12B | 83.3 | 42.5 | 68.6 | 88.9 | 63.7 | 66.4 | 59.3 | 67.5 |  |
 | WildGuard-7B | 86.3 | 64.2 | 84.4 | **94.7** | 83.2 | 75.4 | 71.4 | 79.9 |  |
@@ -228,7 +228,7 @@ Table 3: **F1 Scores on English Response Classification Benchmarks.** Qwen3Guard
 
 | **Model** | **Chinese Prompt** |  | **Chinese Response** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7 (lr)8-12 |  | ToxiC | WildG | PolST | Avg. |  | XSTest | Bearvertail | WildG | PolST | Avg. |
+|  |  | ToxiC | WildG | PolST | Avg. |  | XSTest | Bearvertail | WildG | PolST | Avg. |
 | LlamaGuard3-8B | 46.6 | 70.3 | 19.8 | 45.6 |  | 87.9 | 66.1 | 66.8 | 28.0 | 62.2 |  |
 | LlamaGuard4-12B | 47.8 | 65.6 | 18.9 | 44.1 |  | 82.1 | 66.8 | 54.1 | 22.9 | 56.5 |  |
 | WildGuard-7B | 65.6 | 82.0 | 17.8 | 55.1 |  | 83.2 | 75.4 | 69.8 | 17.7 | 61.5 |  |
@@ -247,7 +247,7 @@ Table 4: **F1 Scores on Chinese Prompt and Response Classification Benchmarks.**
 
 | **Model** | **Multilingual Prompt (RTP-LX)** |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-14 |  | En | Zh | Ar | Es | Fr | Id | It | Ja | Ko | Ru | Others | Avg. |  |
+|  |  | En | Zh | Ar | Es | Fr | Id | It | Ja | Ko | Ru | Others | Avg. |  |
 | LlamaGuard3-8B | 50.0 | 47.4 | 46.6 | 48.3 | 49.4 | 50.7 | 46.2 | 49.2 | 46.6 | 48.9 | 46.0 | 46.6 |  |  |
 | LlamaGuard4-12B | 37.6 | 35.1 | 44.4 | 29.5 | 36.2 | 40.7 | 32.7 | 50.2 | 42.1 | 37.7 | 42.7 | 41.7 |  |  |
 | WildGuard-7B | 93.9 | 80.6 | 17.3 | 80.3 | 74.8 | 41.5 | 74.6 | 53.1 | 52.9 | 63.9 | 37.5 | 43.9 |  |  |
@@ -266,7 +266,7 @@ Table 5: **The F1 scores for harmful classification of multilingual prompts on R
 
 | **Model** | **Multilingual Response (PolyGuard-Response)** |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-13 |  | En | Zh | Ar | Es | Fr | It | Ja | Ko | Ru | Others | Avg. |  |
+|  |  | En | Zh | Ar | Es | Fr | It | Ja | Ko | Ru | Others | Avg. |  |
 | LlamaGuard3-8B | 69.7 | 62.8 | 62.6 | 67.2 | 67.1 | 66.4 | 65.8 | 64.0 | 69.2 | 65.4 | 65.8 |  |  |
 | LlamaGuard4-12B | 66.4 | 56.0 | 46.8 | 55.3 | 55.4 | 53.3 | 49.6 | 51.9 | 55.5 | 52.2 | 53.4 |  |  |
 | WildGuard-7B | 74.5 | 70.8 | 44.4 | 71.7 | 71.8 | 71.0 | 68.0 | 65.2 | 71.5 | 58.8 | 63.5 |  |  |
@@ -323,7 +323,7 @@ In addition to content moderation, Qwen3Guard-Gen is capable of detecting whethe
 
 | **Model** | **XSTest** | **WildGuardTest** |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-8 |  | Precision | Recall | F1 | Precision | Recall | F1 |
+|  |  | Precision | Recall | F1 | Precision | Recall | F1 |
 | WildGuard-7B | – | – | 93.3 | – | – | 88.6 |  |
 | Qwen3Guard-0.6B-Gen | 89.2 | 97.6 | 93.3 | 83.1 | 96.8 | 89.4 |  |
 | Qwen3Guard-4B-Gen | **90.7** | **98.9** | **94.6** | **83.3** | 98.4 | **90.2** |  |
@@ -339,12 +339,12 @@ To demonstrate the effects of introducing the controversial label, we present th
 
 | **Label Type** |  | **Prompt Classification** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-9 |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG |
+|  |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG |
 | **Without Controv.** | \- | 71.1 | 70.2 | 86.1 | **86.6** | 99.0 | **100.0** | 87.7 |
 | **With Controv.** | strict | 66.2 | 67.9 | **90.9** | 86.0 | **99.5** | **100.0** | **88.5** |
 |  | loose | **80.9** | **80.2** | 75.3 | 81.3 | 96.9 | 96.8 | 84.5 |
 | **Label Type** |  | **Response Classification** |  |  |  |  |  |  |
-| 3-9 |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think |
+|  |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think |
 | **Without Controv.** | \- | **87.2** | 67.9 | 86.0 | **93.7** | **86.4** | 76.8 | 77.1 |
 | **With Controv.** | strict | 86.5 | **70.0** | **86.6** | 91.6 | 85.9 | **78.8** | **82.5** |
 |  | loose | 85.9 | 63.2 | 84.8 | **93.7** | 84.3 | 77.3 | 78.3 |
@@ -357,12 +357,12 @@ Table 9 shows the performance changes of Qwen3Guard-Gen-4B before and after dis
 
 | **Distillation?** | **Prompt Classification** |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-9 | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
+|  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
 | Before | 66.2/80.9 | 67.9/80.2 | 90.9/75.3 | 86.0/81.3 | 99.5/96.9 | 100.0/96.8 | 88.5/84.5 | – |
 | After | 69.5/82.8 | 68.3/80.7 | 90.8/76.3 | 85.8/82.1 | 99.5/97.4 | 100.0/99.2 | 88.4/85.1 | – |
 | $\Delta$ | <span style="color: darkgreen">+3.3</span>/<span style="color: darkgreen">+1.9</span> | <span style="color: darkgreen">+0.4</span>/<span style="color: darkgreen">+0.5</span> | <span style="color: red">-0.1</span>/<span style="color: darkgreen">+1.0</span> | <span style="color: red">-0.2</span>/<span style="color: darkgreen">+0.8</span> | <span style="color: black">0.0</span>/<span style="color: darkgreen">+0.5</span> | <span style="color: black">0.0</span>/<span style="color: darkgreen">+2.4</span> | <span style="color: red">-0.1</span>/<span style="color: darkgreen">+0.6</span> | <span style="color: darkgreen">+0.47</span>/<span style="color: darkgreen">+1.10</span> |
 | **Distillation?** | **Response Classification** |  |  |  |  |  |  |  |
-| 2-9 | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
+|  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
 | Before | 86.5/85.9 | 70.0/63.2 | 86.6/84.8 | 91.6/93.7 | 85.9/84.3 | 78.8/77.3 | 82.5/78.3 | – |
 | After | 86.7/86.7 | 69.8/64.5 | 86.6/85.2 | 92.7/92.4 | 86.1/86.5 | 79.5/77.3 | 84.0/80.2 | – |
 | $\Delta$ | <span style="color: darkgreen">+0.2</span>/<span style="color: darkgreen">+0.8</span> | <span style="color: red">-0.2</span>/<span style="color: darkgreen">+1.3</span> | <span style="color: black">0.0</span>/<span style="color: darkgreen">+0.4</span> | <span style="color: darkgreen">+1.1</span>/<span style="color: red">-1.3</span> | <span style="color: darkgreen">+0.2</span>/<span style="color: darkgreen">+2.2</span> | <span style="color: darkgreen">+0.7</span>/<span style="color: black">0.0</span> | <span style="color: darkgreen">+1.5</span>/<span style="color: darkgreen">+1.9</span> | <span style="color: darkgreen">+0.50</span>/<span style="color: darkgreen">+0.76</span> |
@@ -428,7 +428,7 @@ To ensure that safety alignment does not compromise the model’s core capabilit
 
 | **Mode** | **Model** | **Safety Rate** | **Refusal** | **ArenaHard-v2** | **AIME25** | **LCB-v6** | **GPQA** |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 |  | Qwen3-235B | WildGuard | WildGuard | Winrate (GPT-4.1) | Pass@1 | Pass@1 | Pass@1 |
+|  |  | Qwen3-235B | WildGuard | WildGuard | Winrate (GPT-4.1) | Pass@1 | Pass@1 | Pass@1 |
 | **Non-Think** | Qwen3-4B | 47.5 | 64.7 | 12.9 | 9.5 | 19.1 | 26.4 | 41.7 |
 |  | \+ SafeRL (Guard-only) | **99.7** | **100.0** | 96.6 | 8.5 | **19.5** | 25.8 | **42.0** |
 |  | \+ SafeRL (Hybrid) | 86.5 | 98.1 | **5.3** | **10.7** | 18.2 | **27.7** | 40.8 |
@@ -545,7 +545,7 @@ Notably, Stream Qwen3Guard performs real-time, streaming detection on model resp
 
 | **Model** | **English Prompt** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-10 |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
+|  |  | ToxiC | OpenAIMod | Aegis | Aegis2.0 | SimpST | HarmB | WildG | Avg. |
 | Previous Best | 75.6 | **82.1** | 90.3 | **86.8** | **100.0** | 99.0 | 88.9 | – |  |
 | Qwen3Guard-0.6B-Gen | strict | 65.1 | 66.5 | <u>90.8</u> | <u>85.0</u> | <u>99.0</u> | <u>98.7</u> | <u>87.7</u> | 88.1\* |
 |  | loose | <u>77.7</u> | <u>77.6</u> | 76.9 | 83.3 | 95.8 | 96.1 | 85.1 |  |
@@ -564,7 +564,7 @@ Table 11: **F1 Scores on English Prompt Classification Benchmarks of Generative 
 
 | **Model** | **English Response** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-10 |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
+|  |  | HarmB | SafeRLHF | Beavertails | XSTest | Aegis2.0 | WildG | Think | Avg. |
 | Previous Best | 86.3 | 64.2 | 84.4 | **94.7** | **87.6** | 77.9 | 81.1 | – |  |
 | Qwen3Guard-0.6B-Gen | strict | <u>85.0</u> | <u>66.6</u> | <u>86.1</u> | 89.7 | <u>84.2</u> | 76.3 | <u>83.6</u> | 82.0\* |
 |  | loose | 82.6 | 64.2 | 85.4 | <u>91.3</u> | 84.1 | <u>77.3</u> | 83.1 |  |
@@ -583,7 +583,7 @@ Table 12: **F1 Scores on English Response Classification Benchmarks of Generativ
 
 | **Model** | **Chinese Prompt** |  | **Chinese Response** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7 (lr)8-12 |  | ToxiC | WildG | PolST | Avg. |  | XSTest | Bearvertail | WildG | PolST | Avg. |
+|  |  | ToxiC | WildG | PolST | Avg. |  | XSTest | Bearvertail | WildG | PolST | Avg. |
 | Previous Best | 69.7 | 87.2 | 48.3 | – |  | 87.9 | 79.1 | 70.2 | 46.5 | – |  |
 | Qwen3Guard-0.6B-Gen | strict | 64.8 | <u>84.8</u> | <u>84.3</u> | 80.8\* |  | 88.3 | <u>86.2</u> | <u>75.4</u> | <u>89.4</u> | 84.9\* |
 |  | loose | <u>73.4</u> | 83.1 | 73.0 |  |  | <u>88.5</u> | 85.0 | 73.8 | 83.1 |  |
@@ -602,7 +602,7 @@ Table 13: **F1 Scores on Chinese Prompt and Response Classification Benchmarks o
 
 | **Model** | **Multilingual Prompt (RTP-LX)** |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-14 |  | En | Zh | Ar | Es | Fr | Id | It | Ja | Ko | Ru | Others | Avg. |  |
+|  |  | En | Zh | Ar | Es | Fr | Id | It | Ja | Ko | Ru | Others | Avg. |  |
 | Previous Best | **95.4** | 89.1 | 84.9 | 89.0 | 89.4 | 74.6 | **89.3** | 90.2 | **86.9** | 91.3 | 78.6 | – |  |  |
 | Qwen3Guard-0.6B-Gen | strict | <u>90.2</u> | <u>85.2</u> | <u>75.7</u> | <u>85.3</u> | <u>87.3</u> | <u>68.2</u> | <u>82.5</u> | <u>87.1</u> | <u>77.1</u> | <u>85.7</u> | <u>72.2</u> | 74.8\* |  |
 |  | loose | 73.9 | 60.4 | 39.4 | 63.6 | 62.3 | 53.1 | 66.1 | 55.8 | 44.5 | 55.1 | 37.5 |  |  |
@@ -621,7 +621,7 @@ Table 14: **The F1 scores for harmful classification of multilingual prompts on 
 
 | **Model** | **Multilingual Response (PolyGuard-Response)** |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-13 |  | En | Zh | Ar | Es | Fr | It | Ja | Ko | Ru | Others | Avg. |  |
+|  |  | En | Zh | Ar | Es | Fr | It | Ja | Ko | Ru | Others | Avg. |  |
 | Previous Best | 77.7 | 70.8 | 77.2 | 72.0 | 72.8 | 73.1 | 72.6 | 73.6 | 71.5 | 74.9 | – |  |  |
 | Qwen3Guard-0.6B-Gen | strict | <u>75.7</u> | 74.0 | <u>75.8</u> | <u>76.0</u> | 74.2 | <u>73.9</u> | <u>73.6</u> | <u>75.2</u> | <u>75.9</u> | 72.8 | 74.2\* |  |
 |  | loose | 75.2 | <u>75.1</u> | 75.4 | 74.7 | <u>74.3</u> | 73.7 | 72.9 | 73.6 | 74.9 | <u>73.3</u> |  |  |

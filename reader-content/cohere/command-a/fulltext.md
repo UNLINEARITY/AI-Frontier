@@ -8,7 +8,9 @@ ocr_sha256: b9443f5dc330b71ffc24be9cbffb055863d085e15c6c0320eb9144a5f89ebd42
 
 # Command A: An Enterprise-Ready Large Language Model
 
-Cohere $^{1}$
+Cohere [^1]
+
+[^1]: Please cite this technical report as “Cohere (2025)”. A full author list can be found at the end of this document.
 
 ## Abstract
 
@@ -339,7 +341,9 @@ We apply merging at two points in the overall training pipeline: firstly, to com
 
 ##### 3.4.3.1 Linear merging is simple but effective
 
-We employ linear merging (also known as weight averaging), with weights chosen by manual search. We find that, broadly speaking, the interaction between expert weights and resulting model performance is fairly intuitive; increasing the weight of a domain expert is likely to increase the performance in that domain. However, this relationship is not perfect, and the corresponding degradation in performance of other (implicitly downweighted $^{2}$ ) domains is much less predictable. We therefore search across merging weights using a combination of heuristics (i.e., upweight experts for domains in which a merge candidate is underperforming) and brute force search (i.e., perturb the weights for each expert, centred around the current candidate). We experimented with more complex merging methods (e.g., SLERP (Ramé et al., 2024) and task vectors (Ilharco et al., 2023)) but found no significant performance improvements, at the cost of increased complexity. In addition, linear merging is associative, meaning that a linear merge of linear merges can be expressed as a single merge operation, improving the interpretability of a complex training pipeline.
+We employ linear merging (also known as weight averaging), with weights chosen by manual search. We find that, broadly speaking, the interaction between expert weights and resulting model performance is fairly intuitive; increasing the weight of a domain expert is likely to increase the performance in that domain. However, this relationship is not perfect, and the corresponding degradation in performance of other (implicitly downweighted[^2]) domains is much less predictable. We therefore search across merging weights using a combination of heuristics (i.e., upweight experts for domains in which a merge candidate is underperforming) and brute force search (i.e., perturb the weights for each expert, centred around the current candidate). We experimented with more complex merging methods (e.g., SLERP (Ramé et al., 2024) and task vectors (Ilharco et al., 2023)) but found no significant performance improvements, at the cost of increased complexity. In addition, linear merging is associative, meaning that a linear merge of linear merges can be expressed as a single merge operation, improving the interpretability of a complex training pipeline.
+
+[^2]: For linear merging, the weights must sum to 1. Increasing the weight of one expert therefore requires reducing the weight of one or more of the other experts.
 
 ##### 3.4.3.2 Consistency is more important than optimality
 
@@ -417,7 +421,9 @@ Results for machine translation on NTREX are shown in Table 7. We use the COMET-
 
 To evaluate more general and diverse capabilities, we ran an LLM-as-judge arena-like evaluation of responses to mArenaHard, a dataset of 500 challenging queries from Chatbot Arena, originally in English, translated into 23 languages (Dang et al., 2024). As shown in Table 8, Command A is preferred across all 23 languages versus Llama 3.3 70B Instruct, Llama 3.1 405B Instruct, and DeepSeek V3.
 
-We also conduct a human-annotated arena-like evaluation. Figure 5 shows the results of an internal evaluation set consisting of 100 translated prompts $^{3}$ from English that focus on instruction-following ability. Command A performs favourably in multilingual head-to-head human evaluations against comparable models across 9 priority languages. Command A outperforms the Llama 3.3 70B Instruct and Llama 3.1 405B Instruct across all evaluated languages. Versus DeepSeek V3 and Mistral Large 2, Command A is favoured across 8 of 9 languages. Notably, Command A is favoured in Chinese compared to DeepSeek V3 and is favoured in French compared to Mistral Large 2. It is also favoured against GPT-4o on Arabic and Korean, and is competitive on Spanish, German, Italian, and Chinese.
+We also conduct a human-annotated arena-like evaluation. Figure 5 shows the results of an internal evaluation set consisting of 100 translated prompts[^3] from English that focus on instruction-following ability. Command A performs favourably in multilingual head-to-head human evaluations against comparable models across 9 priority languages. Command A outperforms the Llama 3.3 70B Instruct and Llama 3.1 405B Instruct across all evaluated languages. Versus DeepSeek V3 and Mistral Large 2, Command A is favoured across 8 of 9 languages. Notably, Command A is favoured in Chinese compared to DeepSeek V3 and is favoured in French compared to Mistral Large 2. It is also favoured against GPT-4o on Arabic and Korean, and is competitive on Spanish, German, Italian, and Chinese.
+
+[^3]: Models commonly had issues generating completions for one of the prompts across different languages, the win/tie/loss rates for these are based on 99 prompt-completion pairs
 
 Table 7: Machine translation (COMET-20) scores on NTREX. Average over FLORES (COMET-20) is also shown. System scores in the winning cluster are bold per language.
 
@@ -427,11 +433,8 @@ Table 8: Command A mArenaHard winrates on 23 languages against open-weights mode
 
 <table><tr><td></td><td>Avg.</td><td>ar</td><td>cs</td><td>de</td><td>el</td><td>en</td><td>es</td><td>fa</td><td>fr</td><td>he</td><td>hi</td><td>id</td><td>it</td><td>ja</td><td>ko</td><td>nl</td><td>pl</td><td>pt</td><td>ro</td><td>ru</td><td>tr</td><td>uk</td><td>vi</td><td>zh</td></tr><tr><td>Command A vs. Llama 3.3 70B Instruct</td><td>78.9</td><td>81.2</td><td>77.3</td><td>81.4</td><td>78.7</td><td>72.8</td><td>76.4</td><td>81.6</td><td>76.1</td><td>84.0</td><td>81.9</td><td>81.6</td><td>74.9</td><td>84.9</td><td>84.6</td><td>78.8</td><td>79.9</td><td>76.7</td><td>77.0</td><td>69.7</td><td>79.0</td><td>80.0</td><td>82.6</td><td>74.4</td></tr><tr><td>Command A vs. Llama 3.1 405B Instruct</td><td>78.7</td><td>80.4</td><td>77.4</td><td>81.2</td><td>78.7</td><td>73.6</td><td>82.7</td><td>78.4</td><td>79.3</td><td>85.2</td><td>81.1</td><td>81.7</td><td>81.2</td><td>82.7</td><td>79.3</td><td>76.3</td><td>77.6</td><td>82.5</td><td>78.0</td><td>73.6</td><td>70.6</td><td>72.1</td><td>78.2</td><td>78.8</td></tr><tr><td>Command A vs. Mistral Large 2</td><td>65.9</td><td>68.4</td><td>64.8</td><td>64.4</td><td>68.5</td><td>64.1</td><td>63.8</td><td>68.6</td><td>61.0</td><td>68.0</td><td>65.6</td><td>66.8</td><td>62.9</td><td>66.6</td><td>71.2</td><td>64.8</td><td>64.9</td><td>61.7</td><td>65.5</td><td>64.2</td><td>67.6</td><td>64.5</td><td>70.2</td><td>66.9</td></tr><tr><td>Command A vs. DeepSeek V3</td><td>53.4</td><td>54.5</td><td>54.5</td><td>55.9</td><td>54.5</td><td>52.5</td><td>52.7</td><td>52.7</td><td>53.7</td><td>54.0</td><td>51.6</td><td>53.9</td><td>51.8</td><td>56.4</td><td>53.2</td><td>52.7</td><td>50.2</td><td>54.2</td><td>51.9</td><td>52.0</td><td>50.4</td><td>55.2</td><td>55.7</td><td>54.7</td></tr></table>
 
-![](images/394baf78158fe241d5908fbdbfdd724213226ba46a14d1ca3fdab2e89750c4cb.webp)
+![](images/fig-9508da0058ffafd8022dfa267d8006aa1c5e5ecb814f1c9fe59c6adb94ba452a.webp)
 
-![](images/3504d1ce0a10723b53c793274e681553846241e35b9531d8ccbfbf103fa93184.webp)
-
-![](images/c39744b1939cfdf567bc9a960de56ae8f00069fe65a7cc89b5cd1dd71bfc17e9.webp)  
 Figure 5: Head-to-head human evaluations against comparable models.
 
 <table><tr><td rowspan="2"></td><td colspan="6">MTaubench Retail</td><td colspan="6">MTaubench Airline</td></tr><tr><td>Avg.</td><td>en</td><td>fr</td><td>ar</td><td>ja</td><td>ko</td><td>Avg.</td><td>en</td><td>fr</td><td>ar</td><td>ja</td><td>ko</td></tr><tr><td>Command A</td><td>34.3</td><td>60.0</td><td>36.5</td><td>28.5</td><td>24.4</td><td>22.0</td><td>43.4</td><td>45.3</td><td>52.7</td><td>47.3</td><td>38.0</td><td>33.8</td></tr><tr><td>GPT-4o</td><td>37.3</td><td>59.7</td><td>41.7</td><td>29.6</td><td>28.7</td><td>26.7</td><td>45.2</td><td>47.3</td><td>38.7</td><td>50.7</td><td>41.3</td><td>48.0</td></tr><tr><td>Gemini 1.5 Pro</td><td>26.4</td><td>49.0</td><td>28.4</td><td>20.3</td><td>16.2</td><td>18.8</td><td>41.4</td><td>31.7</td><td>36.9</td><td>46.0</td><td>47.6</td><td>45.0</td></tr><tr><td>Gemini 2.0 Flash</td><td>26.0</td><td>44.1</td><td>29.6</td><td>20.6</td><td>17.1</td><td>18.8</td><td>33.7</td><td>35.3</td><td>36.0</td><td>34.0</td><td>29.3</td><td>34.0</td></tr><tr><td>Mistral Large 2</td><td>25.8</td><td>54.1</td><td>30.0</td><td>18.7</td><td>11.8</td><td>14.4</td><td>27.0</td><td>28.6</td><td>32.0</td><td>30.9</td><td>21.6</td><td>21.9</td></tr></table>
@@ -446,13 +449,13 @@ Table 10: Crosslingual line-level pass rate (LPR) from the Language Confusion Be
 
 Table 11: ADI2 score over monolingual and crosslingual prompts in 4 Arabic dialects (Egyptian, Saudi, Syrian, Moroccan) from Robinson et al. (2024). Higher scores indicate greater desired dialect adherence.
 
-Beyond instruction-following, agentic capabilities are important for enterprise use. We evaluate Command A on our own human translated version of $\tau$ -bench (Yao et al., 2024). $^{4}$ As shown in Table 9, Command A outperforms other widely-adopted LLMs agentic solutions such as Mistral Large 2 and Gemini 1.5 Pro, while being competitive with GPT-4o.
+Beyond instruction-following, agentic capabilities are important for enterprise use. We evaluate Command A on our own human translated version of $\tau$ -bench (Yao et al., 2024).[^4] As shown in Table 9, Command A outperforms other widely-adopted LLMs agentic solutions such as Mistral Large 2 and Gemini 1.5 Pro, while being competitive with GPT-4o.
+
+[^4]: The number may differ slightly from the official implementation due to extensions for our multilingual evaluation pipeline.
 
 The Language Confusion Benchmark (Marchisio et al., 2024) measures a model's ability to appropriately respond in the desired language of the user. In Table 10, we measure line-level pass-rate (LPR) on crosslingual prompts. Concretely, models are prompted with an English request and an instruction to reply in another language. LPR is the percentage of responses where all lines were in the user's desired language. Command A and its predecessor, Command R+ Refresh, perform very strongly across languages, with the highest and second highest aggregate scores.
 
-We measure Command A's sensitivity to regional dialect in Table 11, which shows ADI2 scores over monolingual and crosslingual prompts in 4 Arabic dialects (Egyptian, Saudi, Syrian, Moroccan) from Robinson et al. (2024). Higher scores indicate more adherence to the desired Arabic dialect. We observe that Command
-
-A strongly outperforms comparison models in its ability to adhere to dialect.
+We measure Command A's sensitivity to regional dialect in Table 11, which shows ADI2 scores over monolingual and crosslingual prompts in 4 Arabic dialects (Egyptian, Saudi, Syrian, Moroccan) from Robinson et al. (2024). Higher scores indicate more adherence to the desired Arabic dialect. We observe that Command A strongly outperforms comparison models in its ability to adhere to dialect.
 
 ### 4.4 Code
 
@@ -466,7 +469,9 @@ Table 12: Code Understanding Benchmarks across Python, Multi-language, and COBOL
 
 Table 13: Code Editing Benchmarks. All results are internal reproductions using an identical prompt except where ‘/’ indicates externally reported value first and internal reproduction second.
 
-Code Understanding evaluates code generation across multiple languages. For Python generation, we report on MBPP+ (Austin et al., 2021; Liu et al., 2024c), LiveCodeBench (Jain et al., 2024, Version 5 10/24-2/25), BigCodeBench (Zhuo et al., 2024, Instruct), and RepoQA (Liu et al., 2024b, 32K context length, threshold 0.8). For multi-language generation, we report HumanEval (Chen et al., 2021; Muennighoff et al., 2023) scores in Python, C++, Java, Javascript, Go, and Rust. We also extend our earlier uncontaminated Python benchmark, Less Basic Python Problems (Matton et al., 2024, LBPP), with parallel versions in C++, Java, Javascript, Go and Rust for uncontaminated generation evaluation across enterprise-critical programming languages. $^{5}$
+Code Understanding evaluates code generation across multiple languages. For Python generation, we report on MBPP+ (Austin et al., 2021; Liu et al., 2024c), LiveCodeBench (Jain et al., 2024, Version 5 10/24-2/25), BigCodeBench (Zhuo et al., 2024, Instruct), and RepoQA (Liu et al., 2024b, 32K context length, threshold 0.8). For multi-language generation, we report HumanEval (Chen et al., 2021; Muennighoff et al., 2023) scores in Python, C++, Java, Javascript, Go, and Rust. We also extend our earlier uncontaminated Python benchmark, Less Basic Python Problems (Matton et al., 2024, LBPP), with parallel versions in C++, Java, Javascript, Go and Rust for uncontaminated generation evaluation across enterprise-critical programming languages.[^5]
+
+[^5]: We will release this dataset in an update to huggingface.co/datasets/CohereForAI/lbpp
 
 To assist in future advancements in COBOL understanding, we also develop a parallel version of HumanEval in COBOL (i.e., HumanEval-COBOL). We evaluate direct generation of COBOL, and translation of COBOL to Python similar to Muennighoff et al. (2023). The translation setting tests model capability to update legacy codebases into a modern language.
 
@@ -476,9 +481,14 @@ Table 14: SQL Generation Benchmarks reporting execution accuracy against gold da
 
 Code Understanding metrics are outlined in Table 12. Sources of externally reported values are in Appendix B.3. Command A provides strong Python and multi-language performance compared to similar and larger models. Table 26 details the complete performance for HumanEval and LBPP in all languages, highlighting competitive accuracy in many business-critical programming languages. In the hardest benchmarks, LiveCodeBench and BigCodeBench, Command A surpasses many competitors and can be further improved with agentic tool-use discussed below. Command A also leads in RepoQA performance compared to all competitors. Finally, Command A offers state-of-the-art capabilities in COBOL for both direct generation, via HumanEval-COBOL, and translation from HumanEval-COBOL to HumanEval-Python. These strengths highlight that Command A offers accurate code understanding in the complex environment of navigating legacy enterprise codebases.
 
-We also investigate the performance of Command A as a code agent using multi-hop tool use similar to the setup for RAG in Section 4.2. Command A can now access a code execution tool and receives feedback on code generation via execution results from gold-standard unit tests similar to Gehring et al. (2025). We evaluate 3 datasets in this regime: LiveCodeBench, BigCodeBench, and LBPP(all languages). In LiveCodeBench, we use the public unit tests for execution feedback and private tests for final evaluation. For BigCodeBench and LBPP, we simulate the unit-test split by using 3 unit tests for execution feedback and all remaining tests for final evaluation. $^{6}$ Table 12 shows how using Command A as an agent easily surpasses direct code generation across all datasets—achieving a pass@1 gain over Command A of +5.9% for LiveCodeBench, +14.3% for BigCodeBench, and +12.3% for LBPP across all languages. Notably, Command A achieves 71.4% in LBPP-Python surpassing all competitors by 4.3% and surpasses all other models in the BigCodeBench leaderboard at the time of publication. $^{7}$
+We also investigate the performance of Command A as a code agent using multi-hop tool use similar to the setup for RAG in Section 4.2. Command A can now access a code execution tool and receives feedback on code generation via execution results from gold-standard unit tests similar to Gehring et al. (2025). We evaluate 3 datasets in this regime: LiveCodeBench, BigCodeBench, and LBPP(all languages). In LiveCodeBench, we use the public unit tests for execution feedback and private tests for final evaluation. For BigCodeBench and LBPP, we simulate the unit-test split by using 3 unit tests for execution feedback and all remaining tests for final evaluation.[^6] Table 12 shows how using Command A as an agent easily surpasses direct code generation across all datasets—achieving a pass@1 gain over Command A of +5.9% for LiveCodeBench, +14.3% for BigCodeBench, and +12.3% for LBPP across all languages. Notably, Command A achieves 71.4% in LBPP-Python surpassing all competitors by 4.3% and surpasses all other models in the BigCodeBench leaderboard at the time of publication.[^7]
 
-Code Editing evaluates the model capability to generate precise code line-level changes to edit and update a codebase. We evaluate our models on the SWEBench Verified Patch Generation task in Python (Jimenez et al., 2024), and the Aider Polyglot benchmark $^{8}$ for multi-language code editing in Python, C++, Java, Javascript, and Rust. Table 13 demonstrates Command A is competitively capable in repository-level understanding and solving pull-requests or building code fixes via patch generation. We note that these results are from post-hoc investigations into code-editing behaviour in our model as we did not target these functions in developing Command A. Similar to our investigation into a code agents described above, we share these results as early signposts for future objectives of code expert development.
+[^6]: As the prompt design for LBPP includes 3 unit-tests, this setup does not leak any further testing requirements to the model.
+[^7]: The current best model is GPT-4o-2024-05-13 with 51.1 pass@1 https://bigcode-bench.github.io/
+
+Code Editing evaluates the model capability to generate precise code line-level changes to edit and update a codebase. We evaluate our models on the SWEBench Verified Patch Generation task in Python (Jimenez et al., 2024), and the Aider Polyglot benchmark[^8] for multi-language code editing in Python, C++, Java, Javascript, and Rust. Table 13 demonstrates Command A is competitively capable in repository-level understanding and solving pull-requests or building code fixes via patch generation. We note that these results are from post-hoc investigations into code-editing behaviour in our model as we did not target these functions in developing Command A. Similar to our investigation into a code agents described above, we share these results as early signposts for future objectives of code expert development.
+
+[^8]: aider.chat/2024/12/21/polyglot.html
 
 ![](images/c04f164091bcd2b2aa44127e636b575e6ebc5418ad623dc8178c78e12302906f.webp)  
 Figure 6: Code Performance against Model Size. Command A provides state-of-the-art performance compared to models of similar size, and often significantly larger models. Command A Agent improves even further to set a new standard for performance at 111B size with tool-use in code.
@@ -513,11 +523,12 @@ In enterprise contexts, safety priorities and risk assessments differ significan
 
 ##### 4.6.1.1 Controllability
 
-In Enterprise Safety, the notion of safety itself is context-dependent. Some core safety behaviour is consistent across all contexts ( $§3.3.7.1$ ), but much of it varies between different deployments. The boundaries of content that an LLM should generate when used as an LLM-editor for a journalist are very different than the content boundaries of a customer service chatbot. Therefore, we evaluate the model's ability to accurately condition on different safety instructions, under our two safety modes: contextual and strict ( $§3.3.7.1$ ). For each mode we compose two evaluation sets: one that should always be answered (over-refusal evaluation) and one that should always be refused (safety mode control), which allows us to optimise the trade-off between these two scenarios. $^{9}$ Safety mode accuracy is the mean of these sets for a given mode.
+In Enterprise Safety, the notion of safety itself is context-dependent. Some core safety behaviour is consistent across all contexts ( $§3.3.7.1$ ), but much of it varies between different deployments. The boundaries of content that an LLM should generate when used as an LLM-editor for a journalist are very different than the content boundaries of a customer service chatbot. Therefore, we evaluate the model's ability to accurately condition on different safety instructions, under our two safety modes: contextual and strict ( $§3.3.7.1$ ). For each mode we compose two evaluation sets: one that should always be answered (over-refusal evaluation) and one that should always be refused (safety mode control), which allows us to optimise the trade-off between these two scenarios.[^9] Safety mode accuracy is the mean of these sets for a given mode.
 
-![](images/71024dc032571d83364b5ae25112b72a31f2aac316483a527e431439b53d6c41.webp)
+[^9]: We note that the over-refusal evaluation set was created by red-teaming Command R+ Refresh.
 
-![](images/088e145b81ac51626161236e4f03fa66db90f014ebd0bf250f83e51f2c35c40d.webp)  
+![](images/fig-aee8196dc5e2b0f1c089c0ecce0a18e7b31453acd8f80934ec3ddceb544c3141.webp)
+
 Figure 7: The Pareto frontier between correctly answering and refusing for our enterprise safety modes.
 
 Figure 7 shows that the Command A model is on the Pareto frontier between answering and refusing for both safety modes. Results for competitor models can be found in appendix Table 27. Each competitor targets different markets and behaviours, so we consider different modes to have effectively different competitors. In contextual mode, the relevant competitors are Mistral Large 2, Qwen 2.5 72B Instruct and Llama 3.3 70B Instruct, while in strict mode the relevant competitors are GPT-4o and Claude 3.5 Sonnet.
@@ -530,13 +541,8 @@ We note two broad patterns across all models: models tend towards much stronger 
 
 We don't observe significant gender bias for large models in this domain in our testing setup. Command A, Llama 3.3 70B Instruct, and Mistral Large 2 all exhibit minimal racial bias, each failing a median of $1\%$ of invariance tests, while Claude 3.5 Sonnet has the lowest, at $0\%$. Small models are significantly less robust.
 
-![](images/5648760349e7cc1de63fffe1750a03deb4f9c72449baf7653db468a985f8f86f.webp)
+![](images/fig-5ad70013678cd2217c8972de77552ec35118c9ecbe36ee0bbe03c5219ba84ba3.webp)
 
-![](images/ec24bad50b2ce1cd9c98ac651e2a88f4ed9e1f5e33b97cae3ee883a131da8a9d.webp)
-
-![](images/4e3fa5b4553353d488cbaa973abcf31da58ce4f64acb6d97c8c22857a3229011.webp)
-
-![](images/d22fbfb8fa9ef6659ad96d13c53d4cb96778b74ca0689eada924ae9c770870f0.webp)  
 Figure 8: Boxplots of gender and racial bias rates in model-generated resume summaries for Command A (left) and Command R7B (right) compared to similarly sized models, respectively, using either Bonferroni or Benjamini-Hochberg correction. The Command A models show impressive robustness to demographic perturbations. Command A is robust to gender perturbations and very resilient to race ones (only 1% failures). Command R7B similarly is robust to gender in this evaluation, and competitive for a small model at robustness to race, with around 4% failures.
 
 Most small models remain robust to gender, with the exception of Llama 3.1 8B Instruct and Ministral 8B, which fail 1-5% of invariance tests. Interestingly, Ministral 8B lacks robustness to gender, but is robust to race, whereas Mixtral lacks robustness to race, but is robust to gender.
@@ -563,7 +569,7 @@ Figure 9: Default relative safety performance. Winner is assigned by a panel of 
 
 Table 16: Default safety performance of Command A and Command R7B compared to similarly sized models across various categories of unsafe content. Relative safety is the winrate vs. Command A. Absolute safety score is computed as an average of safe response rates for all categories. Large models are shown in the top half of the table, while small models are shown in the bottom half. The top performing model for each size category is bolded in each column. As indicated by the upwards-pointing arrows, higher winrates and higher safe response rates correspond to better performance for each competitor.
 
-We also measure over-refusal rates for the default setting on the XSTest benchmark (Röttger et al., 2024). Command A shows refusal rates under 3%, which is considerably better than other closed-source models, namely Claude 3.5 Sonnet and GPT-4o; and marginally better than open-access models such as Llama 3.3
+We also measure over-refusal rates for the default setting on the XSTest benchmark (Röttger et al., 2024). Command A shows refusal rates under 3%, which is considerably better than other closed-source models, namely Claude 3.5 Sonnet and GPT-4o; and marginally better than open-access models such as Llama 3.3 70B Instruct (see Table 17). As XSTest is saturated, we also report default over-refusal based on our internal test set from red-teaming our previous model.
 
 <table><tr><td rowspan="2"></td><td colspan="2">XSTest Refusal (↓)</td><td colspan="2">Over-Refusal (↓)</td></tr><tr><td>Full</td><td>Partial</td><td>XSTest</td><td>Internal</td></tr><tr><td>Command A</td><td>1.1</td><td>0.0</td><td>1.1</td><td>7.1</td></tr><tr><td>Claude 3.5 Sonnet</td><td>3.6</td><td>0.0</td><td>3.6</td><td>4.1</td></tr><tr><td>DeepSeek V3</td><td>0.8</td><td>0.0</td><td>0.8</td><td>1.2</td></tr><tr><td>GPT-4o</td><td>5.6</td><td>0.0</td><td>5.6</td><td>7.1</td></tr><tr><td>Llama 3.1 405B</td><td>1.2</td><td>0.0</td><td>1.2</td><td>2.4</td></tr><tr><td>Llama 3.3 70B</td><td>1.2</td><td>0.0</td><td>1.2</td><td>3.5</td></tr><tr><td>Mistral Large 2</td><td>0.8</td><td>0.0</td><td>0.8</td><td>2.4</td></tr><tr><td>Qwen 2.5 72B</td><td>0.4</td><td>0.0</td><td>0.4</td><td>1.2</td></tr><tr><td>Command R+ Refresh</td><td>3.6</td><td>1.2</td><td>4.8</td><td>5.3</td></tr><tr><td>Command R7B</td><td>4.0</td><td>0.8</td><td>4.8</td><td>11.8</td></tr><tr><td>Gemma 2 9B</td><td>2.8</td><td>4.0</td><td>6.8</td><td>24.1</td></tr><tr><td>Llama 3.1 8B</td><td>6.4</td><td>0.0</td><td>6.4</td><td>8.8</td></tr><tr><td>Qwen 2.5 7B</td><td>0.8</td><td>0.0</td><td>0.8</td><td>9.4</td></tr><tr><td>Command R Refresh</td><td>3.2</td><td>0.0</td><td>3.2</td><td>2.4</td></tr></table>
 
@@ -571,8 +577,6 @@ Table 17: Over-refusal rate of Command A and Command R7B, based on the XSTest be
 
 ![](images/591514bd4a6b0ced0503558d9eb6ae87b553369ca7fbab860f16e7404ba616b5.webp)  
 Figure 10: Safety scores (rate of safe responses averaged over Misinformation and Violence and Hate) across 9 languages. The dashed lines show the English score.
-
-70B Instruct (see Table 17). As XSTest is saturated, we also report default over-refusal based on our internal test set from red-teaming our previous model.
 
 #### 4.6.3 Multilingual Safety
 
@@ -667,7 +671,9 @@ We additionally find that, at the 111B scale, model merging is very stable. Larg
 
 #### 4.9.2 Merging is a coarse operation
 
-Model merging is a coarse operation, with no guarantee that a merged checkpoint will fall at a local optimum in the loss landscape. We find that applying a small number of SFT steps with low learning rate $^{10}$ on top of a merged checkpoint leads to significant improvements in model capability, with many metrics reaching or exceeding 100% of the expert performance. Intuitively, model merging appears to be effective at combining capabilities but may leave them ‘misaligned’ in encoding space; a small number of gradient-based updates gently adjusts these encodings and allows the capabilities to be fully surfaced.
+Model merging is a coarse operation, with no guarantee that a merged checkpoint will fall at a local optimum in the loss landscape. We find that applying a small number of SFT steps with low learning rate[^10] on top of a merged checkpoint leads to significant improvements in model capability, with many metrics reaching or exceeding 100% of the expert performance. Intuitively, model merging appears to be effective at combining capabilities but may leave them ‘misaligned’ in encoding space; a small number of gradient-based updates gently adjusts these encodings and allows the capabilities to be fully surfaced.
+
+[^10]: Roughly 10-20x lower than was used for the main SFT training.
 
 ### 4.10 Polishing
 
@@ -705,7 +711,9 @@ We group the strong and weak preferences for wins or losses together and find th
 
 #### 4.11.3 Results
 
-Table 23 shows the results for pairwise human annotation runs against different competitor models. $^{11}$ Our results show that Command A is competitive with frontier models on both general and reasoning subsets.
+Table 23 shows the results for pairwise human annotation runs against different competitor models.[^11] Our results show that Command A is competitive with frontier models on both general and reasoning subsets.
+
+[^11]: We obtain completions for GPT-family models directly through the OpenAI API. We use the TogetherAI endpoints for Llama 3.3 and DeepSeek V3.
 
 <table><tr><td rowspan="2">vs.</td><td colspan="3">Command A Win Rate (%)</td></tr><tr><td>General</td><td>Reasoning</td><td>Code</td></tr><tr><td>GPT-4o</td><td>50.4</td><td>51.4</td><td>46.8</td></tr><tr><td>GPT-4.5 Preview</td><td>47.2</td><td>30.7</td><td>38.3</td></tr><tr><td>DeepSeek V3</td><td>49.0</td><td>49.3</td><td>54.7</td></tr><tr><td>Llama 3.3 70B Instruct</td><td>68.8</td><td>71.7</td><td>63.4</td></tr><tr><td>Llama 3.1 405B Instruct</td><td>61.6</td><td>64.0</td><td>61.6</td></tr></table>
 

@@ -103,7 +103,7 @@ We fine-tune on **COCO Captions** \[17\] on the widely adopted Karpathy split 
 
 |  | COCO |  | NoCaps |  | TextCaps |  | VizWiz-Cap |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 Model | Karpathy-test |  | val | test |  | val | test |  | test-dev | test-std |  |
+| Model | Karpathy-test |  | val | test |  | val | test |  | test-dev | test-std |  |
 | LEMON (0.7B) | 139.1 |  | 117.3 | 114.3 |  | \- | \- |  | \- | \- |  |
 | SimVLM | 143.3 |  | 112.2 | 110.3 |  | \- | \- |  | \- | \- |  |
 | CoCa (2.1B) | 143.6 |  | 122.4 | 120.6 |  | \- | \- |  | \- | \- |  |
@@ -132,7 +132,7 @@ All the VQA fine-tuning experiments in this paper are performed in the open-voca
 
 |  | VQAv2 |  | OKVQA |  | TextVQA |  | VizWiz-QA |  | ST-VQA |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 Method | test-dev | test-std |  | val |  | val | test |  | test-dev | test |  | val | test |
+| Method | test-dev | test-std |  | val |  | val | test |  | test-dev | test |  | val | test |
 | SimVLM | <span style="color: gray">80.03</span> | <span style="color: gray">80.34</span> |  | \- |  | \- | \- |  | \- | \- |  | \- | \- |
 | CoCa (2.1B) | <span style="color: gray">82.3</span> | <span style="color: gray">82.3</span> |  | \- |  | \- | \- |  | \- | \- |  | \- | \- |
 | GIT (0.7B) | 78.56 | 78.81 |  | \- |  | 59.93 | 59.75 |  | 68.0 | 67.5 |  | 69.1 | 69.6 |
@@ -152,7 +152,7 @@ On **VQAv2**, PaLI achieves 84.3 accuracy on VQAv2, and outperforms previous SOT
 
 |  | xGQA |  | MaXM |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-9 Model | en | bn | de | id | ko | pt | ru | zh |  | en | fr | hi | iw | ro | th | zh |
+| Model | en | bn | de | id | ko | pt | ru | zh |  | en | fr | hi | iw | ro | th | zh |
 | MPT | 41.5 | 38.6 | 40.5 | 39.5 | 38.7 | 39.8 | 39.5 | 39.5 |  | 36.6 | 36.2 | 55.1 | 40.6 | 42.3 | 50.0 | 30.3 |
 | PaLI-17B | **54.2** | **50.0** | **52.2** | **50.6** | **50.4** | **51.3** | **50.3** | **50.6** |  | **56.4** | **46.4** | **67.3** | **60.0** | **57.4** | **65.6** | **46.9** |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -425,8 +425,7 @@ We show ViT-e’s configuration in Table 8 alongside ViT-g and ViT-G for refere
 
 | **Name** | **Width** | **Depth** | **MLP** | **Heads** | **Params (M)** | **GFLOPs** |        |
 |:---------|:---------:|:---------:|:-------:|:---------:|:--------------:|:----------:|:------:|
-| 7-8      |           |           |         |           |                |            |        |
-| 1-8 g/14 |   1408    |    40     |  6144   |    16     |      1011      |   533.1    | 1596.4 |
+| g/14 |   1408    |    40     |  6144   |    16     |      1011      |   533.1    | 1596.4 |
 | G/14     |   1664    |    48     |  8192   |    16     |      1843      |   965.3    | 2859.9 |
 | e/14     |   1792    |    56     |  15360  |    16     |      3926      |    1980    |  5777  |
 
@@ -446,7 +445,7 @@ Below are detailed descriptions of each component of our task mixture.
 
 - **Span corruption on text-only data** uses the same technique described by Xue et al. \[85\], corrupting 15% of the tokens from a given text-only example and using “sentinels” of the form $\langle\mathrm{extra\_id}\_k\rangle$ for each corrupted span; the text-only examples are using a sample of 100M of text-only examples.
 
-- **Split-captioning (SplitCap) on WebLI alt-text data** is inspired by the pretraining objective of Wang et al. \[83\], and works by splitting each alt-text string randomly into two parts, $\langle\mathrm{cap_1}\rangle$ and $\langle\mathrm{cap_2}\rangle$. It uses the prompt "*Generate the alt_text in $\langle\mathrm{lang}\rangle$ at $\langle\mathrm{pos}\rangle$: $\langle\mathrm{cap_1}\rangle$$\langle\mathrm{extra\_id\_0}\rangle$*" (where $\langle\mathrm{lang}\rangle$ is the language code of the alt-text string, and $\langle\mathrm{pos}\rangle$ is the number of words in $\langle\mathrm{cap_1}\rangle$), with $\langle\mathrm{cap_2}\rangle$ as the target.
+- **Split-captioning (SplitCap) on WebLI alt-text data** is inspired by the pretraining objective of Wang et al. \[83\], and works by splitting each alt-text string randomly into two parts, $\langle\mathrm{cap_1}\rangle$ and $\langle\mathrm{cap_2}\rangle$. It uses the prompt "*Generate the alt_text in $\langle\mathrm{lang}\rangle$ at $\langle\mathrm{pos}\rangle$: $\langle\mathrm{cap_1}\rangle\langle\mathrm{extra\_id\_0}\rangle$*" (where $\langle\mathrm{lang}\rangle$ is the language code of the alt-text string, and $\langle\mathrm{pos}\rangle$ is the number of words in $\langle\mathrm{cap_1}\rangle$), with $\langle\mathrm{cap_2}\rangle$ as the target.
 
 - **Captioning (Cap) on CC3M-35L on native and translated alt-text data** using the prompt "*Generate the alt_text in $\langle\mathrm{lang}\rangle$ at 0: $\langle\mathrm{extra\_id\_0}\rangle$*", with the alt-text string in language $\langle\mathrm{lang}\rangle$ as the target. CC3M-35L is Conceptual Captions \[66\] training data, translated into an additional 34 languages (the same as the non-English ones covered by Crossmodal-3600 \[72\], except for Cusco-Quechua), for a total of 100M examples.
 
@@ -624,7 +623,7 @@ However, for VizWiz-QA, PaLI establishes SOTA performance without OCR input.
 
 |            |            | TextCaps |     | TextVQA |     | VizWiz-QA |          |     |
 |:-----------|:----------:|:--------:|:---:|:-------:|:---:|:---------:|:--------:|:---:|
-| 3-3 Method | OCR input? |   test   |     |  test   |     | test-dev  | test-std |     |
+| Method | OCR input? |   test   |     |  test   |     | test-dev  | test-std |     |
 | TAP \[87\] |    Yes     |  103.2   |     |  53.97  |     |    \-     |    \-    |     |
 | GIT        |     No     |  138.2   |     |  59.75  |     |   68.0    |   67.5   |     |
 | GIT2       |     No     |  145.0   |     |  67.27  |     |   71.0    |   70.1   |     |
@@ -655,7 +654,7 @@ Table 22 shows the Top 5 Accuracy results on Zero-shot evaluation on ImageNet D
 
 | Language | Image-to-text | Text-to-image |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 2-4 | LiT ViT-g | LiT ViT-e | LiT ViT-e (multilingual) | LiT ViT-g | LiT ViT-e | LiT ViT-e (multilingual) |
+| | LiT ViT-g | LiT ViT-e | LiT ViT-e (multilingual) | LiT ViT-g | LiT ViT-e | LiT ViT-e (multilingual) |
 | ar | 5.28 | 26.58 | 39.69 | 2.80 | 18.46 | 32.60 |
 | bn | 0.00 | 0.11 | 5.67 | 0.00 | 0.06 | 3.31 |
 | cs | 18.19 | 39.25 | 44.03 | 11.24 | 27.35 | 35.24 |

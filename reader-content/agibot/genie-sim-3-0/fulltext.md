@@ -187,7 +187,7 @@ Figure 7: **Correlation Analysis of Sim and Real Performance**. All 16 model con
 
 | **Tasks** | Sim Env | Real Env |  |  |
 |:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | *Sim Data* | *Real Data* | *Sim Data* | *Real Data* |
+|  | *Sim Data* | *Real Data* | *Sim Data* | *Real Data* |
 |  | (sim-to-sim) | (real-to-sim) | (sim-to-real) | (real-to-real) |
 | Select Color | **0.86** | 0.75 | **0.85** | 0.73 |
 | Recognize Size | **0.93** | 0.75 | **0.94** | 0.75 |
@@ -231,7 +231,7 @@ Grounded in the validated reliability of GenieSim, we present a systematic compa
 
 |  | $\boldsymbol{\pi_{0.5}}$ | ACoT-VLA | GR00T-N1.7 | $\boldsymbol{\pi_0}$ |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7(lr)8-9 **Perturbation** | Score | $\Delta$ | Score | $\Delta$ | Score | $\Delta$ | Score | $\Delta$ |
+| **Perturbation** | Score | $\Delta$ | Score | $\Delta$ | Score | $\Delta$ | Score | $\Delta$ |
 | Reference | 0.750 | – | **0.760** | – | 0.650 | – | 0.370 | – |
 | Instruction | 0.689 | $-0.061$ | **0.739** | $-0.021$ | 0.678 | $+0.028$ | 0.332 | $-0.038$ |
 | Robot Pose | 0.492 | $-0.258$ | **0.543** | $-0.217$ | 0.429 | $-0.221$ | 0.240 | $-0.130$ |

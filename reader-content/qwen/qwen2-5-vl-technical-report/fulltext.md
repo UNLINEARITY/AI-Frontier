@@ -153,17 +153,17 @@ Below is the QwenVL HTML format:
 <span style="color: blue">\# table</span>\
 &lt;style\><span style="color: red">table{id} style</span>&lt;/style\>&lt;table data-bbox="<span style="color: red">x1 y1 x2 y2</span>" class="table<span style="color: red">{id}</span>"\> <span style="color: red">table content</span> &lt;/table\>\
 <span style="color: blue">\# chart</span>\
-&lt;div class="chart" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>&lt;table\> <span style="color: red">chart content</span> &lt;/table\>&lt;/div\>\
+&lt;div class="chart" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\>&lt;table\> <span style="color: red">chart content</span> &lt;/table\>&lt;/div\>\
 <span style="color: blue">\# formula</span>\
-&lt;div class="formula" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">formula content</span> &lt;/div\>&lt;/div\>\
+&lt;div class="formula" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">formula content</span> &lt;/div\>&lt;/div\>\
 <span style="color: blue">\# image caption</span>\
-&lt;div class="image caption" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image caption</span> &lt;/p\>&lt;/div\>\
+&lt;div class="image caption" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image caption</span> &lt;/p\>&lt;/div\>\
 <span style="color: blue">\# image ocr</span>\
-&lt;div class="image ocr" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image ocr</span> &lt;/p\>&lt;/div\>\
+&lt;div class="image ocr" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\>&lt;p\> <span style="color: red">image ocr</span> &lt;/p\>&lt;/div\>\
 <span style="color: blue">\# music sheet</span>\
-&lt;div class="music sheet" format="abc notation" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">music sheet content</span> &lt;/div\>&lt;/div\>\
+&lt;div class="music sheet" format="abc notation" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">music sheet content</span> &lt;/div\>&lt;/div\>\
 <span style="color: blue">\# chemical formula content</span>\
-&lt;div class="chemical formula" format="smile" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> \x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">chemical formula content</span> &lt;/div\>&lt;/div\>\
+&lt;div class="chemical formula" format="smile" data-bbox="<span style="color: red">x1 y1 x2 y2</span>"\> &lt;img data-bbox="<span style="color: red">x1 y1 x2 y2</span>" /\> &lt;div\> <span style="color: red">chemical formula content</span> &lt;/div\>&lt;/div\>\
 &lt;/html\>&lt;/body\>
 
 This format ensures that all document elements are represented in a structured and accessible manner, enabling efficient processing and understanding by Qwen2.5-VL.
@@ -337,7 +337,7 @@ Furthermore, for OCR-related comprehensive benchmarks as OCRBench_v2 including a
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | *OCR-related Parsing Tasks* |  |  |  |  |  |  |  |  |
 | CC-OCR | 62.5 | 73.0 | 66.9 | 64.7 | **79.8** | 77.8 | 74.5 |  |
-| OmniDocBench$_{\text{edit en/zh}}$$\downarrow$ | 0.330/0.381 | 0.230/**0.281** | 0.265/0.435 | 0.275/0.324 | **0.226**/0.324 | 0.308/0.398 | 0.409/0.543 |  |
+| OmniDocBench$_{\text{edit en/zh}\downarrow}$ | 0.330/0.381 | 0.230/**0.281** | 0.265/0.435 | 0.275/0.324 | **0.226**/0.324 | 0.308/0.398 | 0.409/0.543 |  |
 | *OCR-related Understanding Tasks* |  |  |  |  |  |  |  |  |
 | AI2D$_{\text{w. M.}}$ | 81.2 | 88.4 | 84.6 | **89.1** | 88.7 | 83.9 | 81.6 |  |
 | TextVQA$_{\text{val}}$ | 76.5 | 78.8 | 77.4 | 83.4 | 83.5 | **84.9** | 79.3 |  |

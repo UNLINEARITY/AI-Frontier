@@ -146,7 +146,7 @@ The energy score rewards both accuracy and spread, so we also check the spread o
 
 |  | Future prediction | Hands$\to$obj. | Obj.$\to$hands | Temporal infilling | Goal, all given | Goal, hands given | Goal, object given |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-3 (lr)4-4 (lr)5-5 (lr)6-7 (lr)8-9 (lr)10-11 (lr)12-13 Entity | object | hands | object | hands | object | hands | object | hands | object | hands | object | hands |
+| Entity | object | hands | object | hands | object | hands | object | hands | object | hands | object | hands |
 | Error at | end | end | end | end | middle | middle | middle | middle | end | middle | middle | end |
 | Stay-put | 142.6 | 145.6 | 149.0 | 156.6 | 51.7 | 69.3 | 98.8 | 127.7 | 149.0 | 127.7 | 98.8 | 156.6 |
 | Constant velocity | 627.1 | 819.3 | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> | <span style="color: gray"></span> |
@@ -175,7 +175,7 @@ Table 2 compares our model with released forecasting methods. Under the energy 
 
 |  | Inputs at inference |  | ADE | FDE |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|---:|---:|---:|---:|---:|---:|
-| 2-6 (lr)8-10 (lr)11-13 Method | RGB | Depth | Hands | Object | Text | $N$ | L wrist | R wrist | Object | L wrist | R wrist | Object |
+| Method | RGB | Depth | Hands | Object | Text | $N$ | L wrist | R wrist | Object | L wrist | R wrist | Object |
 | USST \[4\] |  | <span style="color: gray">$\times$</span> |  | <span style="color: gray">$\times$</span> | <span style="color: gray">$\times$</span> | 1 | 134.6 | 135.2 | <span style="color: gray"></span> | 196.3 | 182.3 | <span style="color: gray"></span> |
 | ForeHand4D \[23\] |  | <span style="color: gray">$\times$</span> | <span style="color: gray">$\times$</span> | <span style="color: gray">$\times$</span> | <span style="color: gray">$\times$</span> | 20 | <u>92.4</u> | <u>103.1</u> | <span style="color: gray"></span> | <u>122.8</u> | <u>133.6</u> | <span style="color: gray"></span> |
 | EgoH4 \[20\] |  | <span style="color: gray">$\times$</span> | 2D | <span style="color: gray">$\times$</span> | <span style="color: gray">$\times$</span> | 1 | 223.4 | 266.9 | <span style="color: gray"></span> | 292.5 | 327.8 | <span style="color: gray"></span> |
@@ -475,7 +475,7 @@ The denoiser receives the hand and object poses at each frame, including finger 
 
 |  | DexYCB | HOT3D |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-5 (lr)6-10 Variant | wrist | depth | surface | obj. depth | wrist | depth | surface | obj. depth | drift |
+| Variant | wrist | depth | surface | obj. depth | wrist | depth | surface | obj. depth | drift |
 | Raw extraction | $106.4$ | $-93.5$ | $26.1$ | $-56.2$ | $191.2$ | $153.3$ | $67.4$ | $69.7$ | $30.1$ |
 | All denoiser corrections | $97.6$ | $-4.3$ | $41.9$ | $-12.3$ | $162.5$ | $72.5$ | $93.6$ | $19.6$ | $43.5$ |
 | Moving-average smoothing | $99.2$ | $-62.4$ | $29.1$ | $-48.6$ | $205.7$ | $173.2$ | $72.1$ | $75.7$ | $32.2$ |
@@ -511,7 +511,7 @@ Table 8 repeats the comparison when every input comes from the video, as for an
 
 |  | EPIC-Contact | HOT3D | DexYCB |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 2-3(lr)4-5(lr)6-7 Method | Hand $\downarrow$ | Object $\downarrow$ | Hand $\downarrow$ | Object $\downarrow$ | Hand $\downarrow$ | Object $\downarrow$ |
+| Method | Hand $\downarrow$ | Object $\downarrow$ | Hand $\downarrow$ | Object $\downarrow$ | Hand $\downarrow$ | Object $\downarrow$ |
 | HOPformer | 23.9 | 24.0 | **52.2** | 38.5 | 96.6 | 28.0 |
 | Ours | **15.8** | **18.3** | 55.0 | **25.5** | **10.3** | **20.7** |
 
@@ -623,7 +623,7 @@ Under the energy score, the shared model is lower than the specialists in $7$ of
 
 |  | Future prediction | Hands$\to$obj. | Obj.$\to$hands | Temporal infilling | Goal, all given | Goal, hands given | Goal, object given |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-3 (lr)4-4 (lr)5-5 (lr)6-7 (lr)8-9 (lr)10-11 (lr)12-13 Entity | object | hands | object | hands | object | hands | object | hands | object | hands | object | hands |
+| Entity | object | hands | object | hands | object | hands | object | hands | object | hands | object | hands |
 | Error at | end | end | end | end | middle | middle | middle | middle | end | middle | middle | end |
 | Energy score of the $20$ samples |  |  |  |  |  |  |  |  |  |  |  |  |
 | Specialist | 95.2 | 101.2 | 37.5 | 62.0 | **21.7** | **28.7** | 53.6 | 60.0 | **53.0** | **61.3** | 54.7 | **61.0** |

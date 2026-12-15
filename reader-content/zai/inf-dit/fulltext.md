@@ -128,7 +128,7 @@ width=,center
 
 | **Method** | $2048 \times 2048$ | $4096 \times 4096$ | **Mean** $\downarrow$ |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 | FID $\downarrow$ | FID$_{\text{crop}}$ $\downarrow$ | FID $\downarrow$ | FID$_{\text{crop}}$ $\downarrow$ |  |
+|  | FID $\downarrow$ | FID$_{\text{crop}}$ $\downarrow$ | FID $\downarrow$ | FID$_{\text{crop}}$ $\downarrow$ |  |
 | Direct Inference | $92.2$ | $92.3$ | OOM | OOM | $92.3$ |
 | MultiDiffusion | $99.7$ | $109.3$ | OOM | OOM | $104.5$ |
 | SDXL+BSRGAN | $\underline{66.3}$ | $81.7$ | $\textbf{66.0}$ | $85.0$ | $74.8$ |

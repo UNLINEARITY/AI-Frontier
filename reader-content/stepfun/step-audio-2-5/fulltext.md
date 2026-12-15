@@ -116,7 +116,6 @@ The evaluation of StepAudio 2.5 ASR focuses on three primary objectives: recogni
 
 We also compare StepAudio 2.5 ASR against the base ASR model after SFT but before MTP training. Across Chinese, English, and long-form benchmarks, the addition of MTP-5 leaves recognition accuracy essentially unchanged, with average fluctuations within 0.06 absolute points. This stability is the result of the staged training recipe and the autoregressive verification process, which ensures that the final transcript is always determined by the verified path.
 
-max width=
 
 | Category | Test set | VibeVoice-ASR | FunASR-Nano | Doubao-ASR-2603 | Qwen3-ASR-1.7B | StepAudio 2.5 ASR | <span style="color: gray">StepAudio 2.5 ASR, w/o MTP training</span> |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -125,18 +124,18 @@ max width=
 |  | WenetSpeech testnet | 14.79 | 5.30 | **4.03** | <u>4.44</u> | 4.54 | <span style="color: gray">4.57</span> |  |
 |  | WenetSpeech testmeeting | 17.09 | 5.31 | 5.09 | **4.66** | <u>4.70</u> | <span style="color: gray">4.73</span> |  |
 |  | FLEURS zh | 8.77 | 3.19 | 2.83 | <u>2.74</u> | **2.63** | <span style="color: gray">2.63</span> |  |
-| 2-8 | Average | 10.19 | 3.66 | 3.34 | <u>3.17</u> | **2.97** | <span style="color: gray">3.00</span> |  |
+|  | Average | 10.19 | 3.66 | 3.34 | <u>3.17</u> | **2.97** | <span style="color: gray">3.00</span> |  |
 | English | LibriSpeech clean | 2.30 | 1.80 | 2.94 | <u>1.69</u> | **1.38** | <span style="color: gray">1.40</span> |  |
 |  | LibriSpeech other | 5.79 | 4.43 | 5.98 | <u>3.57</u> | 3.16 | <span style="color: gray">3.14</span> |  |
 |  | Common Voice v11 en | 20.03 | 11.05 | 14.06 | **7.50** | <u>7.57</u> | <span style="color: gray">7.62</span> |  |
 |  | FLEURS en | 5.20 | 4.96 | 6.74 | **3.23** | <u>3.55</u> | <span style="color: gray">3.74</span> |  |
 |  | VoxPopuli cleaned AA | **2.38** | 3.97 | 3.61 | 3.28 | <u>2.76</u> | <span style="color: gray">3.23</span> |  |
-| 2-8 | Average | 7.14 | 5.24 | 6.67 | <u>3.85</u> | **3.68** | <span style="color: gray">3.83</span> |  |
+|  | Average | 7.14 | 5.24 | 6.67 | <u>3.85</u> | **3.68** | <span style="color: gray">3.83</span> |  |
 | Long-form | LibriSpeech clean long | <u>1.66</u> | 2.34 | 2.81 | 1.95 | **1.27** | <span style="color: gray">1.27</span> |  |
 |  | LibriSpeech other long | 3.48 | 4.89 | 5.59 | <u>3.81</u> | 2.90 | <span style="color: gray">2.81</span> |  |
 |  | WenetSpeech testnet long | 8.73 | 4.74 | **3.72** | 4.15 | <u>4.09</u> | <span style="color: gray">4.09</span> |  |
 |  | Earnings22 cleaned AA | **5.62** | 10.38 | 12.33 | 6.90 | <u>6.52</u> | <span style="color: gray">6.34</span> |  |
-| 2-8 | Average | 4.87 | 5.59 | 6.11 | 4.20 | <u>3.70</u> | <span style="color: gray">3.63</span> |  |
+|  | Average | 4.87 | 5.59 | 6.11 | 4.20 | <u>3.70</u> | <span style="color: gray">3.63</span> |  |
 
 Table 1: ASR results on Chinese, English, and long-form benchmarks (Error Rate, %). Lower is better. The second-best results are underlined.
 
@@ -150,7 +149,6 @@ Table 2: RTF comparison.
 
 **MTP acceptance behavior.** Experiments evaluate the strict per-position acceptance rate on the WenetSpeech meeting set \[33\]. To determine the optimal lookahead horizon, three configurations are compared: MTP-3, MTP-5, and MTP-7. Results in Table 3 reveal two primary trends. First, the acceptance rates of earlier positions are nearly invariant to the total number of branches, indicating that each MTP head learns a stable, independent prediction task. Second, starting from the second position, the acceptance rate decays at a consistent factor of approximately $0.9$ per branch. While increasing branches from three to five yields a substantial 39% gain in average accepted length, the additional step to MTP-7 provides a more modest improvement about 22%. This diminishing return is driven by the high failure rates of the sixth and seventh positions, which frequently trigger KV cache rollbacks and interrupt the decoding stream, and finally offset the marginal utility of a longer lookahead. Consequently, MTP-5 represents a deliberate choice for the optimal efficiency-complexity trade-off.
 
-max width=
 
 | Config | 1st  | 2nd  | 3rd  | 4th  | 5th  | 6th  | 7th  | Avg. Length |
 |:-------|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:-----------:|

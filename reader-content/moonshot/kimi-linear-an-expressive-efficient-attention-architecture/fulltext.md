@@ -365,7 +365,7 @@ width=1, center
 
 |  | RULER | MRCR | HELMET-ICL | LongBench V2 | Frames | RepoQA | Long Code Arena | Avg. |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 8-9 |  |  |  |  |  |  | Lib | Commit |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Lib | Commit |  |  |  |  |  |  |  |  |
 | MLA | 81.3 | 22.6 | 88.0 | **36.1** | **60.5** | 63.0 | 32.8 | **33.2** | 52.2 |  |  |  |  |  |  |  |
 | GDN-H | 80.5 | 23.9 | 85.5 | 32.6 | 58.7 | 63.0 | 34.7 | 30.5 | 51.2 |  |  |  |  |  |  |  |
 | Kimi Linear (RoPE) | 78.8 | 22.0 | 88.0 | 35.4 | 59.9 | 66.5 | 31.3 | 32.5 | 51.8 |  |  |  |  |  |  |  |
@@ -495,15 +495,15 @@ width=1, center
 |  | Objective $\mathcal{L}$ | Update rule $\mathbf{S}_t = \mathbf{S}_{t-1} - \nabla_{\mathbf{S}_{t-1}}\mathcal{L}$ |
 |---:|:---|:---|
 | LA | $-\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle$ | $\mathbf{S}_t = \mathbf{S}_{t-1}+\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| RetNet | $-{\beta_t}\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}}}~\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\alpha}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| Mamba2 | $-{\beta_t}\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\alpha_t}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| GLA | $-\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\operatorname{Diag}(\boldsymbol{\alpha}_t)}\mathbf{S}_{t-1}+\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| HGRN2 | $-\left\langle\mathbf{S}_{t-1}^\top \textcolor{brickred}{(\mathbf{1-\boldsymbol{\alpha}}_t)}, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\operatorname{Diag}(\boldsymbol{\alpha}_t)}\mathbf{S}_{t-1}+\textcolor{brickred}{(\mathbf{\bm{1}-\boldsymbol{\alpha}}_t)}\boldsymbol{v}_t^\top$ |
-| Longhorn | $\frac{1}{2}\left\|\mathbf{S}_{t-1}^\top \boldsymbol{k}_t-\boldsymbol{v}_t \right\|^2_{\operatorname{Diag}(\bm{\beta}_t)}$ | $\mathbf{S}_t = {\left(\mathbf{I} -\frac{\bm{\beta}_t}{\bm{1}+\bm{\beta}_t\bm{k}_t^\intercal\bm{k}_t}\bm{k}_t\bm{k}_t^\intercal\right)}\mathbf{S}_{t-1}+{\beta_t}\bm{k}_t\bm{v}_t^\intercal$ |
-| Comba | $\frac{{\beta_t}}{2}\left\|\mathbf{S}_{t-1}^\top \boldsymbol{k}_t -\boldsymbol{v}_t\right\|^2+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\alpha_t} -\beta_t\boldsymbol{k}_t\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| RWKV7 | $\frac{1}{2}\left\|\mathbf{S}_{t-1} ^\top\tilde{\boldsymbol{k}}_t-\boldsymbol{v}_t\right\|^2+\frac{1}{2}\left\|\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\|_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}-\left(\bm{b}_s\odot\hat{\bm{k}}_s\right)\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\boldsymbol{k}}_t\boldsymbol{v}_t^\top$ |
-| GDN | $\frac{{\beta_t}}{2}\left\|\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} \boldsymbol{k}_t-\boldsymbol{v}_t\right\|^2$ | $\mathbf{S}_t = {\left(\mathbf{I}-{\beta}_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\alpha_t}}\mathbf{S}_{t-1}+{\beta}_t\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
-| **KDA** (ours) | $\frac{\beta_t}{2}\left\|\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} {\boldsymbol{k}_t}-\boldsymbol{v}_t\right\|^2$ | $\mathbf{S}_t = \left(\mathbf{I} -\beta_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| RetNet | $-{\beta_t}\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\Vert\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}}}~\mathbf{S}_{t-1}\right\Vert_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\alpha}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| Mamba2 | $-{\beta_t}\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\Vert\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\Vert_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\alpha_t}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| GLA | $-\left\langle\mathbf{S}_{t-1}^\top \boldsymbol{k}_t, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\Vert\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\Vert_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\operatorname{Diag}(\boldsymbol{\alpha}_t)}\mathbf{S}_{t-1}+\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| HGRN2 | $-\left\langle\mathbf{S}_{t-1}^\top \textcolor{brickred}{(\mathbf{1-\boldsymbol{\alpha}}_t)}, \boldsymbol{v}_t\right\rangle+\frac{1}{2}\left\Vert\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\Vert_F^2$ | $\mathbf{S}_t = \textcolor{brickred}{\operatorname{Diag}(\boldsymbol{\alpha}_t)}\mathbf{S}_{t-1}+\textcolor{brickred}{(\mathbf{\bm{1}-\boldsymbol{\alpha}}_t)}\boldsymbol{v}_t^\top$ |
+| Longhorn | $\frac{1}{2}\left\Vert\mathbf{S}_{t-1}^\top \boldsymbol{k}_t-\boldsymbol{v}_t \right\Vert^2_{\operatorname{Diag}(\bm{\beta}_t)}$ | $\mathbf{S}_t = {\left(\mathbf{I} -\frac{\bm{\beta}_t}{\bm{1}+\bm{\beta}_t\bm{k}_t^\intercal\bm{k}_t}\bm{k}_t\bm{k}_t^\intercal\right)}\mathbf{S}_{t-1}+{\beta_t}\bm{k}_t\bm{v}_t^\intercal$ |
+| Comba | $\frac{{\beta_t}}{2}\left\Vert\mathbf{S}_{t-1}^\top \boldsymbol{k}_t -\boldsymbol{v}_t\right\Vert^2+\frac{1}{2}\left\Vert\sqrt{\textcolor{brickred}{1-\mathbf{\alpha}_t}}\mathbf{S}_{t-1}\right\Vert_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\alpha_t} -\beta_t\boldsymbol{k}_t\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| RWKV7 | $\frac{1}{2}\left\Vert\mathbf{S}_{t-1} ^\top\tilde{\boldsymbol{k}}_t-\boldsymbol{v}_t\right\Vert^2+\frac{1}{2}\left\Vert\sqrt{\textcolor{brickred}{\operatorname{Diag}\left(\bm{1}-\bm{\alpha}_t\right)}}\mathbf{S}_{t-1}\right\Vert_F^2$ | $\mathbf{S}_t = \left(\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}-\left(\bm{b}_s\odot\hat{\bm{k}}_s\right)\hat{\boldsymbol{k}}_t^\top\right)\mathbf{S}_{t-1}+{\boldsymbol{k}}_t\boldsymbol{v}_t^\top$ |
+| GDN | $\frac{{\beta_t}}{2}\left\Vert\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} \boldsymbol{k}_t-\boldsymbol{v}_t\right\Vert^2$ | $\mathbf{S}_t = {\left(\mathbf{I}-{\beta}_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\alpha_t}}\mathbf{S}_{t-1}+{\beta}_t\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
+| **KDA** (ours) | $\frac{\beta_t}{2}\left\Vert\textcolor{brickred}{\tilde{\mathbf{S}}_{t-1}^\top} {\boldsymbol{k}_t}-\boldsymbol{v}_t\right\Vert^2$ | $\mathbf{S}_t = \left(\mathbf{I} -\beta_t\boldsymbol{k}_t\boldsymbol{k}_t^\top\right)\textcolor{brickred}{\operatorname{Diag}\left(\boldsymbol{\alpha}_t\right)}\mathbf{S}_{t-1}+{\beta_t}\boldsymbol{k}_t\boldsymbol{v}_t^\top$ |
 
 Table 7: An overview of different attention mechanisms through the lens of state updating rules and their learning objective under the TTT framework . We ignore all normalizer terms and activation/kernel functions for brevity.
 
@@ -559,7 +559,7 @@ We introduce Kimi Linear, a hybrid linear attention architecture designed to mee
 
 The authors are listed in order of the significance of their contributions, with those in project leadership roles appearing last. The project is developed at Moonshot AI, with several external collaborators that are marked with \#. Names marked with an asterisk (\*) indicate people who are no longer part of our team.
 
-1 Yu Zhang$^{1}$\
+Yu Zhang$^{1}$\
 Zongyu Lin$^{*}$\
 Xingcheng Yao\
 Jiaxi Hu$^2$\

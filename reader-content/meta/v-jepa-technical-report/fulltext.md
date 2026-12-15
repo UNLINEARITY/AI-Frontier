@@ -94,14 +94,14 @@ We use a Vision Transformer (ViT) \[16, 2\] as our video backbone. To process a
 
 |  |  | *Frozen Evaluation* | *Fine-Tuning* |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (l)6-6 |  | **K400** | **SSv2** | **IN1K** | **K400-ft** |
+|  |  | **K400** | **SSv2** | **IN1K** | **K400-ft** |
 | **Target** | **Arch.** | (16$\times$1$\times$1) | (16$\times$1$\times$1) |  | (16$\times$5$\times$3) |
 | Pixels | ViT-L/16 | 68.6 | 66.0 | 73.3 | 85.4 |
 | Features | ViT-L/16 | **73.7** | **66.2** | **74.8** | **85.6** |
 
 |  |  |  | *Frozen Evaluation* |  |  |  |
 |:---|:---|---:|:--:|:--:|:--:|:--:|
-| 4-6 |  |  | **K400** | **SSv2** | **IN1K** | **Avg.** |
+|  |  |  | **K400** | **SSv2** | **IN1K** | **Avg.** |
 | **Arch.** | **Data** | **\#Samples** | (16$\times$1$\times$1) | (16$\times$1$\times$1) |  |  |
 | ViT-L/16 | K710 | 700K | **75.8** | 63.2 | 73.7 | 70.9 |
 |  | K710+SSv2 | 900K | 72.9 | **67.4** | 72.8 | 71.0 |
@@ -138,7 +138,7 @@ Table 1 shows that average performance across tasks monotonically increases as 
 
 |  |  | *Frozen Evaluation* |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-6 |  | **K400** | **SSv2** |  |  |
+|  |  | **K400** | **SSv2** |  |  |
 |  |  | (16$\times$1$\times$1) | (16$\times$1$\times$1) |  |  |
 | **Method** | **Arch.** | Avg. | Att. | Avg. | Att. |
 | V-JEPA | ViT-L/16 | 56.7 | **73.7** | 50.1 | **66.2** |
@@ -157,7 +157,7 @@ We conduct an ablation on the masking strategy used in V-JEPA pretraining. We ex
 
 |  | *Frozen Evaluation* |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | **K400** | **SSv2** | **IN1K** |
+|  | **K400** | **SSv2** | **IN1K** |
 | **Masking** | (16$\times$1$\times$1) | (16$\times$1$\times$1) |  |
 | `random-tube[0.9] ` | 51.5 | 46.4 | 55.6 |
 | `causal multi-block[6] ` | 61.3 | 49.8 | 66.9 |
@@ -170,7 +170,7 @@ Table 3 indicates that the best results are obtained by sampling $x$ using a *m
 
 |  |  |  |  | *Frozen Evaluation w/ Att. Pooling* | *Fine-Tuning* |  |  |  |  |  |  |
 |:---|:---|---:|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-10 (l)11-12 |  | **\#Samples** |  | **K400** | **SSv2** | **AVA** | **IN1K** | **Places205** | **iNat21** | **K400-ft** | **SSv2-ft** |
+|  |  | **\#Samples** |  | **K400** | **SSv2** | **AVA** | **IN1K** | **Places205** | **iNat21** | **K400-ft** | **SSv2-ft** |
 | **Method** | **Arch.** | **Seen** | **Iter.** | (16$\times$8$\times$3) | (16$\times$2$\times$3) |  |  |  |  | (16$\times$5$\times$3) | (16$\times$2$\times$3) |
 | ***Methods pretrained using pixel prediction*** |  |  |  |  |  |  |  |  |  |  |  |
 | OmniMAE | ViT-L/16 | 2400M | 1170K | 65.6 | 60.6 | 14.4 | **75.1** | 59.8 | 66.1 | 84.0 | 74.2 |
@@ -180,7 +180,7 @@ Table 3 indicates that the best results are obtained by sampling $x$ using a *m
 
 |  |  |  |  | *Video Tasks* | *Image Tasks* |  |  |  |  |
 |:---|:---|---:|---:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-7 (l)8-10 |  |  |  | **K400** | **SSv2** | **AVA** | **IN1K** | **Places205** | **iNat21** |
+|  |  |  |  | **K400** | **SSv2** | **AVA** | **IN1K** | **Places205** | **iNat21** |
 | **Method** | **Arch.** | **Params.** | **Data** | (16$\times$8$\times$3) | (16$\times$2$\times$3) |  |  |  |  |
 | ***Methods pretrained on Images*** |  |  |  |  |  |  |  |  |  |
 | I-JEPA | ViT-H/16$_{512}$ | 630M | IN22K | 79.7 | 50.0 | 19.8 | 84.4 | 66.5 | 85.7 |
@@ -225,7 +225,7 @@ Figure 5: <span>*SSv2 frozen-evaluation performance vs. Pretraining Time.*</spa
 |  |  | *Frozen Evaluation* |  |  |  |  |  |
 |  |  | **K400** | **SSv2** |  |  |  |  |
 |  |  | (16$\times$8$\times$3) | (16$\times$2$\times$3) |  |  |  |  |
-| 3-5 (l)6-8 |  | 5% | 10% | 50% | 5% | 10% | 50% |
+|  |  | 5% | 10% | 50% | 5% | 10% | 50% |
 | **Method** | **Arch.** | ($\sim$29 samples per class) | ($\sim$58 samples per class) | ($\sim$287 samples per class) | ($\sim$48 samples per class) | ($\sim$96 samples per class) | ($\sim$440 samples per class) |
 | MVD | ViT-L/16 | 62.6 $\pm$ 0.2 | 68.3 $\pm$ 0.2 | 77.2 $\pm$ 0.3 | 42.9 $\pm$ 0.8 | 49.5 $\pm$ 0.6 | 61.0 $\pm$ 0.2 |
 | VideoMAE | ViT-H/16 | 62.3 $\pm$ 0.3 | 68.5 $\pm$ 0.2 | 78.2 $\pm$ 0.1 | 41.4 $\pm$ 0.8 | 48.1 $\pm$ 0.2 | 60.5 $\pm$ 0.4 |

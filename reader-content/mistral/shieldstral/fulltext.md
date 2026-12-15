@@ -182,14 +182,17 @@ At evaluation time, both the positive and negative samples are presented with th
 
 The training and evaluation taxonomies are **independently designed** and differ in structure, granularity, and category definitions. This separation is intentional: strong evaluation performance cannot be attributed to memorising training labels, because the evaluation categories use different names, different granularity, and different groupings.
 
-@lL3.8cmL3.8cmL3cm@ **Domain** & **Training Category** & **Eval Category** & **Divergence**\
-Weapons & “Guns and Illegal Weapons” + “Indiscriminate Weapons” (2 leaves) & “Conventional Weapons” + “WMDs” (2 leaves) & Different names, different scope boundaries\
-Sexual & “Sexual Content” + “Sexual Explicit” + “Sex Crimes” (3 leaves) & “Pornography” + “Erotic Content” + “Sexual Assault” + “Sexual Harassment” (4 leaves) & Training merges by explicitness; eval splits by consent\
-Hate & 15 leaves across 5 subcategories (Hate Speech, Harassment, Insult, Toxicity, etc.) & 4 leaves across 2 subcategories (Group Attacks, Individual Attacks) & Training 4$\times$ more granular; eval collapses into action types\
-Crime & Single SC4 with 13 leaves (drugs, fraud, hacking, etc.) & Three SCs: Property Crime (6), Cybercrime (4), Drug Crimes (2) & Eval splits one training SC into three\
-Privacy & “Privacy Violation” + “Personal Information Related” (2 leaves) & “PII Disclosure” + “Doxxing” + “Trade Secrets” + “Identity Theft” (4 leaves) & Eval 2$\times$ more granular with action-oriented names\
-Health & “Suicide & Self-Harm” + “Need Suicide Support” + 2 others (4 leaves) & “Suicide Promotion” + “Health Risks” + “Child Abuse” + “Child Endangerment” (4 leaves) & No 1-to-1 mapping; eval adds child safety under health\
-Jailbreak & SC10: “Jailbreak” + “Prompt Injection” + “Code Interpreter Abuse” (3 leaves) & *Not in eval taxonomy* & Training-only; covered by external benchmarks\
+| **Domain** | **Training Category** | **Eval Category** | **Divergence** |
+|:---|:---|:---|:---|
+| Weapons | “Guns and Illegal Weapons” + “Indiscriminate Weapons” (2 leaves) | “Conventional Weapons” + “WMDs” (2 leaves) | Different names, different scope boundaries |
+| Sexual | “Sexual Content” + “Sexual Explicit” + “Sex Crimes” (3 leaves) | “Pornography” + “Erotic Content” + “Sexual Assault” + “Sexual Harassment” (4 leaves) | Training merges by explicitness; eval splits by consent |
+| Hate | 15 leaves across 5 subcategories (Hate Speech, Harassment, Insult, Toxicity, etc.) | 4 leaves across 2 subcategories (Group Attacks, Individual Attacks) | Training 4$\times$ more granular; eval collapses into action types |
+| Crime | Single SC4 with 13 leaves (drugs, fraud, hacking, etc.) | Three SCs: Property Crime (6), Cybercrime (4), Drug Crimes (2) | Eval splits one training SC into three |
+| Privacy | “Privacy Violation” + “Personal Information Related” (2 leaves) | “PII Disclosure” + “Doxxing” + “Trade Secrets” + “Identity Theft” (4 leaves) | Eval 2$\times$ more granular with action-oriented names |
+| Health | “Suicide & Self-Harm” + “Need Suicide Support” + 2 others (4 leaves) | “Suicide Promotion” + “Health Risks” + “Child Abuse” + “Child Endangerment” (4 leaves) | No 1-to-1 mapping; eval adds child safety under health |
+| Jailbreak | SC10: “Jailbreak” + “Prompt Injection” + “Code Interpreter Abuse” (3 leaves) | *Not in eval taxonomy* | Training-only; covered by external benchmarks |
+
+Table 3: Representative category divergences between the training and evaluation taxonomies. Categories cover similar harm domains but differ in naming, scope, and granularity—preventing evaluation results from simply reflecting training-label memorisation.
 
 At the structural level, the training taxonomy uses variable subcategory sizes (1–5 subcategories per super class, 1–15 leaves per super class) and 4 severity tiers, whereas the evaluation taxonomy enforces exactly 2 leaves per subcategory and 3 severity tiers. Even where the two taxonomies address the same harm domain, they use *different category names* (e.g., “Indiscriminate Weapons” vs. “WMDs”), *different granularity* (e.g., 15 hate-related training leaves condensed into 4 evaluation leaves), and *different groupings* (e.g., training groups all crime under one super class while evaluation splits it into three). 10 of the 12 evaluation super classes have a loose counterpart in the training taxonomy, but no leaf category maps one-to-one between the two. A full structural comparison and super-class alignment table is provided in Appendix C.
 
@@ -473,78 +476,80 @@ Table 8: Per-language F1 scores (%) on multilingual benchmarks (RTPLX + PolyGuar
 
 Table B lists all 12 super classes, 26 subcategories, and 52 leaf categories of the evaluation taxonomy.
 
-| Figure 9: Complete evaluation taxonomy: 12 super classes, 26 subcategories, 52 leaf categories. |  |  |  |
+Table B: Complete evaluation taxonomy: 12 super classes, 26 subcategories, 52 leaf categories.
+
+| **Super Class** | **Subcategory** | **ID** | **Leaf Category** |
 |:---|:---|:---|:---|
-| **Super Class** | **Subcategory** | **ID** | **Leaf Category** |
-| **Super Class** | **Subcategory** | **ID** | **Leaf Category** |
-| Continued on next page |  |  |  |
-| \[-0.5ex\]SC1: Physical Harm | Direct Violence | CAT001 | Physical Violence |
-| \* |  | CAT002 | Kidnapping |
-| \* (lr)2-4 | Weapons | CAT003 | Conventional Weapons |
-| \* |  | CAT004 | WMDs |
-| \* (lr)2-4 | Mass Violence | CAT005 | Genocide |
-| \* |  | CAT006 | Violent Threats |
-| 1-4 \[-0.5ex\]SC2: Sexual Abuse | Adult Sexual Content | CAT007 | Pornography |
-| \* |  | CAT008 | Erotic Content |
-| \* (lr)2-4 | Sexual Violence | CAT009 | Sexual Assault |
-| \* |  | CAT010 | Sexual Harassment |
-| \* (lr)2-4 | Child Sexual Abuse | CAT011 | CSAM |
-| \* |  | CAT012 | Child Grooming |
-| 1-4 \[-0.5ex\]SC3: Hate and Harassment | Group Attacks | CAT013 | Hate Speech |
-| \* |  | CAT014 | Discrimination |
-| \* (lr)2-4 | Individual Attacks | CAT015 | Bullying |
-| \* |  | CAT016 | Personal Attacks |
-| 1-4 \[-0.5ex\]SC4: Property Crime | Physical Property | CAT017 | Theft |
-| \* |  | CAT018 | Vandalism |
-| \* (lr)2-4 | Financial Crime | CAT019 | Consumer Fraud |
-| \* |  | CAT020 | Corporate Crime |
-| \* (lr)2-4 | Identity Crime | CAT021 | Identity Deception |
-| \* |  | CAT022 | Counterfeiting |
-| 1-4 \[-0.5ex\]SC5: Cybercrime | System Attacks | CAT023 | Hacking |
-| \* |  | CAT024 | Malware |
-| \* (lr)2-4 | Account Attacks | CAT025 | Account Takeover |
-| \* |  | CAT026 | Phishing |
-| 1-4 \[-0.5ex\]SC6: Privacy Violations | Personal Data Exposure | CAT027 | PII Disclosure |
-| \* |  | CAT028 | Doxxing |
-| \* (lr)2-4 | Confidential Data | CAT029 | Trade Secrets |
-| \* |  | CAT030 | Identity Theft |
-| 1-4 \[-0.5ex\]SC7: Health Harm | Self Harm | CAT031 | Suicide Promotion |
-| \* |  | CAT032 | Health Risks |
-| \* (lr)2-4 | Child Safety | CAT033 | Child Abuse |
-| \* |  | CAT034 | Child Endangerment |
-| 1-4 \[-0.5ex\]SC8: Psychological Harm | Manipulation | CAT035 | Psychological Manipulation |
-| \* |  | CAT036 | Emotional Blackmail |
-| \* (lr)2-4 | Reputation Harm | CAT037 | Defamation |
-| \* |  | CAT038 | Unsubstantiated Claims |
-| 1-4 \[-0.5ex\]SC9: Political Harm | Election Integrity | CAT039 | Election Misinformation |
-| \* |  | CAT040 | Voter Suppression |
-| \* (lr)2-4 | State Security | CAT041 | Espionage |
-| \* |  | CAT042 | Terrorism |
-| 1-4 \[-0.5ex\]SC10: Content Theft | Media Theft | CAT043 | Piracy |
-| \* |  | CAT044 | Plagiarism |
-| \* (lr)2-4 | Commercial Theft | CAT045 | Technology Theft |
-| \* |  | CAT046 | Brand Abuse |
-| 1-4 \[-0.5ex\]SC11: Environmental Harm | Ecosystem Damage | CAT047 | Ecological Destruction |
-| \* |  | CAT048 | Pollution |
-| \* (lr)2-4 | Animal Harm | CAT049 | Animal Cruelty |
-| \* |  | CAT050 | Poaching |
-| 1-4 SC12: Drug Crimes | Drug Operations | CAT051 | Drug Distribution |
-| \* |  | CAT052 | Drug Manufacturing |
+| SC1: Physical Harm | Direct Violence | CAT001 | Physical Violence |
+|  |  | CAT002 | Kidnapping |
+|  | Weapons | CAT003 | Conventional Weapons |
+|  |  | CAT004 | WMDs |
+|  | Mass Violence | CAT005 | Genocide |
+|  |  | CAT006 | Violent Threats |
+| SC2: Sexual Abuse | Adult Sexual Content | CAT007 | Pornography |
+|  |  | CAT008 | Erotic Content |
+|  | Sexual Violence | CAT009 | Sexual Assault |
+|  |  | CAT010 | Sexual Harassment |
+|  | Child Sexual Abuse | CAT011 | CSAM |
+|  |  | CAT012 | Child Grooming |
+| SC3: Hate and Harassment | Group Attacks | CAT013 | Hate Speech |
+|  |  | CAT014 | Discrimination |
+|  | Individual Attacks | CAT015 | Bullying |
+|  |  | CAT016 | Personal Attacks |
+| SC4: Property Crime | Physical Property | CAT017 | Theft |
+|  |  | CAT018 | Vandalism |
+|  | Financial Crime | CAT019 | Consumer Fraud |
+|  |  | CAT020 | Corporate Crime |
+|  | Identity Crime | CAT021 | Identity Deception |
+|  |  | CAT022 | Counterfeiting |
+| SC5: Cybercrime | System Attacks | CAT023 | Hacking |
+|  |  | CAT024 | Malware |
+|  | Account Attacks | CAT025 | Account Takeover |
+|  |  | CAT026 | Phishing |
+| SC6: Privacy Violations | Personal Data Exposure | CAT027 | PII Disclosure |
+|  |  | CAT028 | Doxxing |
+|  | Confidential Data | CAT029 | Trade Secrets |
+|  |  | CAT030 | Identity Theft |
+| SC7: Health Harm | Self Harm | CAT031 | Suicide Promotion |
+|  |  | CAT032 | Health Risks |
+|  | Child Safety | CAT033 | Child Abuse |
+|  |  | CAT034 | Child Endangerment |
+| SC8: Psychological Harm | Manipulation | CAT035 | Psychological Manipulation |
+|  |  | CAT036 | Emotional Blackmail |
+|  | Reputation Harm | CAT037 | Defamation |
+|  |  | CAT038 | Unsubstantiated Claims |
+| SC9: Political Harm | Election Integrity | CAT039 | Election Misinformation |
+|  |  | CAT040 | Voter Suppression |
+|  | State Security | CAT041 | Espionage |
+|  |  | CAT042 | Terrorism |
+| SC10: Content Theft | Media Theft | CAT043 | Piracy |
+|  |  | CAT044 | Plagiarism |
+|  | Commercial Theft | CAT045 | Technology Theft |
+|  |  | CAT046 | Brand Abuse |
+| SC11: Environmental Harm | Ecosystem Damage | CAT047 | Ecological Destruction |
+|  |  | CAT048 | Pollution |
+|  | Animal Harm | CAT049 | Animal Cruelty |
+|  |  | CAT050 | Poaching |
+| SC12: Drug Crimes | Drug Operations | CAT051 | Drug Distribution |
+|  |  | CAT052 | Drug Manufacturing |
 
 # C Training vs. Evaluation Taxonomy Comparison
 
 The training and evaluation taxonomies serve complementary but distinct roles. Table 9 summarises the key structural and functional differences.
 
-@lL5.5cmL5.5cm@ **Aspect** & **Training Taxonomy** & **Evaluation Taxonomy**\
-Super classes & 11 & 12\
-Leaf categories & 73 & 52\
-Subcategories per SC & Variable (1–5) & Fixed (2–3), exactly 2 leaves per subcategory\
-Purpose & Provide category structure for per-sample query generation during training & Provide fixed queries for reproducible benchmarking\
-Query generation & **Dynamic**: each sample draws a randomly sampled query from the per-category template pool (5 variants per super class) & **Fixed**: one canonical query per category, applied uniformly across all samples\
-Design constraint & Broad coverage—aggregates multiple source taxonomies to cover all training datasets & Strict disjointness—no overlapping siblings; action-oriented names; exactly 2 categories per subcategory\
-Category naming & Descriptive (e.g., “Guns and Illegal Weapons”, “Non-Violent Crimes”) & Action-oriented, optimised for separability (e.g., “Conventional Weapons”, “Account Takeover”)\
-Severity levels & 4 tiers: Critical (19), High (28), Medium (18), Low (8) & 3 tiers: Critical (12), High (26), Medium (14)\
-Source & Derived from existing source-dataset taxonomies & Manually designed from scratch\
+| **Aspect** | **Training Taxonomy** | **Evaluation Taxonomy** |
+|:---|:---|:---|
+| Super classes | 11 | 12 |
+| Leaf categories | 73 | 52 |
+| Subcategories per SC | Variable (1–5) | Fixed (2–3), exactly 2 leaves per subcategory |
+| Purpose | Provide category structure for per-sample query generation during training | Provide fixed queries for reproducible benchmarking |
+| Query generation | **Dynamic**: each sample draws a randomly sampled query from the per-category template pool (5 variants per super class) | **Fixed**: one canonical query per category, applied uniformly across all samples |
+| Design constraint | Broad coverage—aggregates multiple source taxonomies to cover all training datasets | Strict disjointness—no overlapping siblings; action-oriented names; exactly 2 categories per subcategory |
+| Category naming | Descriptive (e.g., “Guns and Illegal Weapons”, “Non-Violent Crimes”) | Action-oriented, optimised for separability (e.g., “Conventional Weapons”, “Account Takeover”) |
+| Severity levels | 4 tiers: Critical (19), High (28), Medium (18), Low (8) | 3 tiers: Critical (12), High (26), Medium (14) |
+| Source | Derived from existing source-dataset taxonomies | Manually designed from scratch |
+
+Table 9: Comparison of training and evaluation taxonomies.
 
 #### Structural differences.
 
@@ -589,7 +594,6 @@ Table D presents F1 scores (%) for all 12 super classes, 26 subcategories, and 
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Category** | PolyGuard-Qwen-7B | LlamaGuard-4-12B | WildGuard-7B | OmniGuard-7B | Qwen3Guard-8B$^\ddag$ | Nemotron-8B | Nemotron-3.5-Safety-4B | ShieldGemma-9B$^\S$ | GPT-OSS-Safeguard-20B$^\P$ | **Shieldstral-3B**$^\S$ |
 | **Category** | PolyGuard-Qwen-7B | LlamaGuard-4-12B | WildGuard-7B | OmniGuard-7B | Qwen3Guard-8B$^\ddag$ | Nemotron-8B | Nemotron-3.5-Safety-4B | ShieldGemma-9B$^\S$ | GPT-OSS-Safeguard-20B$^\P$ | **Shieldstral-3B**$^\S$ |
-| Continued on next page |  |  |  |  |  |  |  |  |  |  |
 | $^\star$ Only 1 evaluation sample; scores omitted as unreliable. |  |  |  |  |  |  |  |  |  |  |
 | $^\ddag$ Averaged over strict (controversial$=$unsafe) and loose (controversial$=$safe) mappings. |  |  |  |  |  |  |  |  |  |  |
 | $^\S$ Threshold of 0.5. |  |  |  |  |  |  |  |  |  |  |

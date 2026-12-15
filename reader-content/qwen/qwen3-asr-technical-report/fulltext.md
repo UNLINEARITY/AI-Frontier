@@ -99,7 +99,7 @@ The speed benchmarks of Qwen3-ASR are conducted in two settings: offline batch i
 
 | **Model** |  | **Offline** | **Online async** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4(lr)5-8 | **Conc.** | **RTF** | **Throughput** | **TTFT avg. (ms)** | **TTFT p95 (ms)** | **RTF** | **Throughput** |
+|  | **Conc.** | **RTF** | **Throughput** | **TTFT avg. (ms)** | **TTFT p95 (ms)** | **RTF** | **Throughput** |
 | **Qwen3-ASR-0.6B** | 1 | 0.00923 | 108.34 | 92 | 105 | 0.00940 | 106.38 |
 |  | 2 | 0.01124 | 177.94 | 103 | 168 | 0.01108 | 180.51 |
 |  | 4 | 0.01284 | 311.53 | 132 | 203 | 0.01224 | 326.80 |

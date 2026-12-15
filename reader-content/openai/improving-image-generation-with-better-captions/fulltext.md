@@ -46,8 +46,7 @@ Training on synthetic data is not a new concept. For example, Yu et al. (2022b) 
 
 This paper focuses on evaluating the improved prompt following of DALL-E 3 as a result of training on highly descriptive generated captions. It does not cover training or implementation details of the DALL-E 3 model. We provide a high level overview of our strategy for training an image captioner in Section 2, evaluation of text-to-image models trained on original vs. generated captions in Section 3, evaluation of DALL-E 3 in Section 4, and discussion of limitations and risk in Section 5.
 
-![](images/ebbd868c38b4e1e402c0fd15b4b56c6db20251e522f164285f2cbb951d84c159.webp)
-
+![](images/ebbd868c38b4e1e402c0fd15b4b56c6db20251e522f164285f2cbb951d84c159.webp)  
 In a fantastical setting, a highly detailed furry humanoid skunk with piercing eyes confidently poses in a medium shot, wearing an animal hide jacket. The artist has masterfully rendered the character in digital art, capturing the intricate details of fur and clothing texture.  
 ![](images/89aefe6c8a3f43cd6f8818d23f26abf67619c0d23d40248ee0ebad0871866e40.webp)  
 A illustration from a graphic novel. A bustling city street under the shine of a full moon. The sidewalks bustling with pedestrians enjoying the nightlife. At the corner stall, a young woman with fiery red hair, dressed in a signature velvet cloak, is haggling with the grumpy old vendor. the grumpy vendor, a tall, sophisticated man is wearing a sharp suit, sports a noteworthy moustache is animatedly conversing on his steampunk telephone.
@@ -60,14 +59,14 @@ Ancient pages filled with sketches and writings of fantasy beasts, monsters, and
 ![](images/4420a2027839ac9b326b31e359f6da35dad9e0793c392439b09b1170fb601665.webp)  
 A vibrant 1960s-style poster depicting interplanetary migration, with a retro rocket ship blasting off from earth towards a distant, colorful planet. Bold typography announces "Join the galactic adventure!" with smaller text underneath reading "Explore new worlds, build a brighter future." The background features a swirling galaxy of stars and constellations.
 
-![](images/63d1966b3634d09fed2cc8c24a968ba8f2effdf445b5d9346c54401b88444c5a.webp)  
-A fierce garden gnome warrior, clad in armor crafted from leaves and bark, brandishes a tiny sword and shield. He stands valiantly on a rock amidst a blooming garden, surrounded by colorful flowers and towering plants. A determined expression is painted on his face, ready to defend his garden kingdom.  
+![](images/2ffede8c2770f1a3dedb7d05a7e01c0ce5ca88c1dbd07d55ea445173f9fe1333.webp)  
 A mischievous ferret with a playful grin squeezes itself into a large glass jar, surrounded by colorful candy. The jar sits on a wooden table in a cozy kitchen, and warm sunlight filters through a nearby window.
+
+![](images/63d1966b3634d09fed2cc8c24a968ba8f2effdf445b5d9346c54401b88444c5a.webp)  
+A fierce garden gnome warrior, clad in armor crafted from leaves and bark, brandishes a tiny sword and shield. He stands valiantly on a rock amidst a blooming garden, surrounded by colorful flowers and towering plants. A determined expression is painted on his face, ready to defend his garden kingdom.
 
 ![](images/b60f085672472432516f698a1f48e6a316aca439eef04266045cdedf1a47ee7d.webp)  
 An icy landscape under a starlit sky, where a magnificent frozen waterfall flows over a cliff. In the center of the scene, a fire burns bright, its flames seemingly frozen in place, casting a shimmering glow on the surrounding ice and snow.
-
-![](images/2ffede8c2770f1a3dedb7d05a7e01c0ce5ca88c1dbd07d55ea445173f9fe1333.webp)
 
 ![](images/f1a3a92290c91de541e257c52488adea619d49af68662c594451a5ab5f28a5dd.webp)  
 A swirling, multicolored portal emerges from the depths of an ocean of coffee, with waves of the rich liquid gently rippling outward. The portal engulfs a coffee cup, which serves as a gateway to a fantastical dimension. The surrounding digital art landscape reflects the colors of the portal, creating an alluring scene of endless possibilities.  
@@ -155,9 +154,8 @@ $$
 
 This metric is then averaged across the distances computed for all 50,000 text/image pairs and rescaled by a factor of 100. We perform this evaluation across multiple model checkpoints during training, at all times performing evaluation with exponentially-weighted averages of the learned weights of the models.
 
-![](images/ec14501fa982193e7cdcfd64c65be936ce98105716c8dd972860254ffe9c5343.webp)
+![](images/fig-291115fe8691b401d916a5ea5d57379749c7d68ac6dfb3b550a6b42f0370425b.webp)
 
-![](images/d535b78fde576275f07dcc9a431723a83b4506bb92259cff033766f945dcce55.webp)  
 Figure 4 – CLIP scores for text-to-image models trained on different caption types. Left is evaluation results with ground truth captions on our evaluation dataset. Right uses the descriptive synthetic captions from the same dataset.
 
 When computing CLIP scores, the choice of which caption to use when performing the above calculation is important. For our tests, we either use the ground truth caption or we use the descriptive synthetic caption. Which is used is noted in each evaluation.
@@ -292,7 +290,7 @@ While DALL-E 3 is a significant step forward for prompt following, it still stru
 
 ### 5.2 Text rendering
 
-When building our captioner, we paid special attention to ensuring that it was able to include prominent words found in images in the captions it generated. As a result, DALL-E 3 can generate text when prompted. During testing, we have noticed that this capability is unreliable as words are have missing or extra characters. We suspect this may have to do with the T5 text encoder we used: when the model encounters text in a prompt, it
+When building our captioner, we paid special attention to ensuring that it was able to include prominent words found in images in the captions it generated. As a result, DALL-E 3 can generate text when prompted. During testing, we have noticed that this capability is unreliable as words are have missing or extra characters. We suspect this may have to do with the T5 text encoder we used: when the model encounters text in a prompt, it actually sees tokens that represent whole words and must map those to letters in an image. In future work, we would like to explore conditioning on character-level language models to help improve this behavior.
 
 ![](images/01b2aaba345646890bd4b2613fb8887a71b93005cc148b7b7915acafe3f6c42f.webp)  
 Photo of a serene park setting. On the left, a golden retriever sits attentively, gazing forward with its tongue out. On the right, a tabby cat lounges lazily, stretching its legs out and looking towards the dog with a curious expression.
@@ -303,7 +301,7 @@ Cartoon drawing of an outer space scene. Amidst floating planets and twinkling s
 ![](images/01dec81742f055f7817f7fadb5dfcf037e26a07b0b2015c73aad7c82b35aeb9b.webp)  
 Arum dioscoridis.
 
-Figure 7 – Examples of common failure modes of DALL-E 3 actually sees tokens that represent whole words and must map those to letters in an image. In future work, we would like to explore conditioning on character-level language models to help improve this behavior.
+Figure 7 – Examples of common failure modes of DALL-E 3
 
 ### 5.3 Specificity
 

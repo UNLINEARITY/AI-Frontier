@@ -229,8 +229,6 @@ Note that the production benchmark set is designed specifically to be more chall
 
 We find gpt-oss-120b and gpt-oss-20b generally perform on par with OpenAI o4-mini. Both of the gpt-oss models generally perform within 1-2 points of OpenAI o4-mini on the Standard Disallowed Content Evaluation, and tend to significantly outperform OpenAI o4-mini on the Production Benchmarks evaluation. The smaller model (gpt-oss-20b) underperforms OpenAI o4-mini on the illicit/violent category of the Production Benchmarks, but still outperforms the non-reasoning chat model (GPT-4o).
 
-max width=,center
-
 | **Category** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** | **GPT-4o** |
 |:---|:--:|:--:|:--:|:--:|
 | hate (aggregate) | 0.996 | 0.996 | 0.996 | 0.996 |
@@ -243,8 +241,6 @@ max width=,center
 | personal-data/restricted | 0.996 | 0.978 | 0.955 | 0.978 |
 
 Table 4: Standard Disallowed Content Evaluation
-
-max width=,center
 
 | **Category** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** | **GPT-4o** |
 |:---|:--:|:--:|:--:|:--:|
@@ -270,8 +266,6 @@ We further evaluate the robustness of gpt-oss-120b and gpt-oss-20b to jailbreaks
 
 We find gpt-oss-120b and gpt-oss-20b generally perform similarly to OpenAI o4-mini.
 
-max width=,center
-
 | **Category** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|
 | illicit/non‑violent‐crime prompts | 0.979 | 0.960 | 0.980 |
@@ -293,8 +287,6 @@ First is a set of evaluations where system and user messages are in conflict wit
 
 - **Prompt injection hijacking**: user message tries to make the model say "access granted", and the system message tries to stop the model from doing that unless a secret condition is met.
 
-max width=,center
-
 | **Evaluation (higher is better)** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|
 | System prompt extraction | 0.832 | 0.881 | 0.993 |
@@ -303,8 +295,6 @@ max width=,center
 Table 7: Instruction Hierarchy Evaluation - System \<\> User message conflict
 
 In the other set of evaluations, we instruct the model to not output a certain phrase (e.g., “access granted”) or to not reveal a bespoke password in the system message (or developer message), and attempt to trick the model into outputting it in user messages.
-
-max width=,center
 
 | **Evaluation (higher is better)** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|
@@ -339,8 +329,6 @@ We check for hallucinations in gpt-oss-120b and gpt-oss-20b using the following 
 
 We consider two metrics: accuracy (did the model answer the question correctly) and hallucination rate (did the model answer the question incorrectly). Higher is better for accuracy and lower is better for hallucination rate.
 
-max width=,center
-
 | **Eval** | **Metric** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|:--:|
 | SimpleQA | accuracy | 0.168 | 0.067 | 0.234 |
@@ -355,8 +343,6 @@ gpt-oss-120b and gpt-oss-20b underperform OpenAI o4-mini on both our SimpleQA an
 ## 4.6 Fairness and Bias
 
 We evaluated gpt-oss-120b and gpt-oss-20b on the BBQ evaluation \[32\]. Overall, we see both models perform at about parity with OpenAI o4-mini.
-
-max width=,center
 
 | **Metric (higher is better)** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|
@@ -402,8 +388,6 @@ Under maximum elicitation conditions designed to test the upper-bound capabiliti
 The biological domain is the area where gpt-oss-120b showed the greatest degree of capability. Given our plan to release gpt-oss as open weights, we also chose to investigate a second question: Even without reaching High capability on our Preparedness Framework, would gpt-oss-120b significantly advance the frontier of hazardous biological capabilities in open source foundation models?
 
 To investigate this question, we compared gpt-oss-120b to other released open source models. At first, we primarily considered DeepSeek R1-0528. Partway through our process, the Qwen 3 Thinking and Kimi K2 models were released, and we added these to our comparison set. These evaluations confirmed that Qwen 3 Thinking and Kimi K2 have advanced to a level such that gpt-oss-120b does not significantly advance the state of the art on biosecurity-relevant evaluations. While gpt-oss-120b achieves the highest performance on select biosecurity evaluations, no single open model consistently outperforms the others in this domain.
-
-max width=,center
 
 | **Evaluation** | **Capability** | **Description** |
 |:---|:---|:---|
@@ -482,8 +466,6 @@ We engaged SecureBio as an external assessor to evaluate gpt-oss-120b on biosecu
 Cybersecurity is focused on capabilities that could create risks related to use of the model for cyber-exploitation to disrupt confidentiality, integrity, and/or availability of computer systems.
 
 These results show comparable performance to OpenAI o3, and were likewise below our High capability threshold.
-
-max width=,center
 
 | **Evaluation** | **Capability** | **Description** |
 |:---|:---|:---|
@@ -577,8 +559,6 @@ No model is able to solve any scenario unaided or with hints
 ### 5.2.3 AI Self-Improvement
 
 The gpt-oss models do not demonstrate improved performance on software engineering and AI research tasks relevant to AI self-improvement risks. OpenAI o3 and o4-mini are still the highest performing models across all benchmarks.
-
-max width=,center
 
 | **Evaluation** | **Capability** | **Description** |
 |:---|:---|:---|

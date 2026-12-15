@@ -106,8 +106,6 @@ In this section we report results for Nemotron-4-340B-Base. We compare our model
 
 We adhere to the standardized task setup for all the evaluations. We use the LM-Evaluation Harness \[19\] to evaluate Nemotron-4-340B-Base across all aforementioned tasks. Table 3 illustrates that Nemotron-4-340B-Base achieves the strongest accuracy on commonsense reasoning tasks as well as on popular benchmarks like BBH. Additionally, it is competitive on MMLU and code benchmarks like HumanEval.
 
-max width=, scale=1.0
-
 |  | Size | ARC-c | Winogrande | Hellaswag | MMLU | BBH | HumanEval |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Mistral | 8x22B | 91.30 | 84.70 | 88.50 | 77.75 | 78.90$^{*}$ | 45.10 |
@@ -124,8 +122,6 @@ Table 3: Results on standard reasoning benchmarks. The values marked with $*$ ar
 The reward model plays a pivotal role in model alignment, serving as a crucial judge for preference ranking and quality filtering in the training of a strong instruction-following model. To develop a strong reward model, we collect a dataset of 10k human preference data, called HelpSteer2, following a methodology similar to the one described in HelpSteer \[67\]. We publicly release this dataset [^2] and the details can be found in Wang et al. \[68\].
 
 Unlike pairwise ranking models employed in Ouyang et al. et al. \[47, 63\], we find that multi-attribute regression reward models are more effective at disentangling real helpfulness from irrelevant artifacts, such as preferring longer but unhelpful responses solely due to their length. Moreover, regression models are better at predicting fine-grained rewards, capturing the nuances of helpfulness between similar responses. The regression reward model is built on top of Nemotron-4-340B-Base model by replacing the final softmax layer with a new reward “head”. This “head” is a linear projection which maps hidden states of the last layer into a five-dimensional vector of HelpSteer attributes (Helpfulness, Correctness, Coherence, Complexity, Verbosity). During inference, these attribute values can be aggregated by a weighted sum to be an overall reward. More details are included in Wang et al. \[68\]. We find that such a model performs very well on RewardBench \[30\], achieving the highest accuracy at time of publication. The scores for different categories are shown in Table 4.
-
-max width=, scale=1
 
 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -554,8 +550,6 @@ Niket Agarwal, Pallab Bhattacharya, Hao Wang, Jing Zhang, Jason Sewall, Pavel Sh
 # Supplementary Materials
 
 # A Examples of Incapable Tasks
-
-max width=, scale=1
 
 | Category | Example Prompt |
 |:---|:---|

@@ -6,9 +6,7 @@ source_sha256: 5e53491613a6f3b78d1f308b02b63526ccea79fc74bc5334eb1fbd34dd348085
 ocr_sha256: f78f9d128f130822b767b35e3db6b0e04f38013e2a9e34534a3fb7424f130339
 ---
 
-## Gemini 3.5 Audio (Live Translate, Transcribe, Transcribe Live) Model card
-
-Gemini 3.5 Audio (Live Translate, Transcribe, Transcribe Live) — Model Card
+# Gemini 3.5 Audio (Live Translate, Transcribe, Transcribe Live) Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -32,9 +30,9 @@ Gemini 3.5 Audio models are based on Gemini 3 Pro.
 
 ## Outputs
 
-\- Gemini 3.5 Live Translate: Audio and text, with 64K token output.
+- Gemini 3.5 Live Translate: Audio and text, with 64K token output.
 
-\- Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live: Text, with 32K token output.
+- Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live: Text, with 32K token output.
 
 ## Architecture
 
@@ -64,43 +62,41 @@ Gemini 3.5 Live Translate, Transcribe, and Transcribe Live are based on Gemini 3
 
 Gemini 3.5 Live Translate is distributed in the following channels; respective documentation shared in line:
 
-Gemini API
+- Gemini API
 
-\- Google AI Studio
+- Google AI Studio
 
-\- Google Translate
+- Google Translate
 
 Gemini 3.5 Transcribe is distributed in the following channels; respective documentation shared in line:
 
-\- Antigravity
+- Antigravity
 
-• Gboard Rambler
+- Gboard Rambler
 
-Gemini API
+- Gemini API
 
-Gemini App
+- Gemini App
 
-\- Google AI Studio
+- Google AI Studio
 
-• Google Cloud / Vertex AI
+- Google Cloud / Vertex AI
 
 Gemini 3.5 Transcribe Live is distributed in the following channels; respective documentation shared in line:
 
-Gemini API
+- Gemini API
 
-Gemini App
+- Gemini App
 
-• Google AI Studio
+- Google AI Studio
 
-• Google Cloud / Vertex AI
+- Google Cloud / Vertex AI
 
-• Google Search Live
+- Google Search Live
 
-\- Google Workspace (Gmail, Docs, and Keep)
+- Google Workspace (Gmail, Docs, and Keep)
 
-Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of
-
-Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
+Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 
 ## Evaluation
 
@@ -114,25 +110,25 @@ Gemini 3.5 Audio (Transcribe & Transcribe Live) was evaluated across a range of 
 
 ## Benefit and Intended Usage
 
-\- Gemini 3.5 Live Translate enables low-latency, real-time translation interactions. It processes continuous streams of audio to deliver immediate, spoken responses, creating a natural translation experience for your users.
+- Gemini 3.5 Live Translate enables low-latency, real-time translation interactions. It processes continuous streams of audio to deliver immediate, spoken responses, creating a natural translation experience for your users.
 
-\- Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live are well-suited for users, developers, and enterprises. Some use cases include: real-time context-aware transcription, agentic voice features, and low-latency conversational agents.
+- Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live are well-suited for users, developers, and enterprises. Some use cases include: real-time context-aware transcription, agentic voice features, and low-latency conversational agents.
 
 ## Known Limitations
 
-• Gemini 3.5 Live Translate
+- Gemini 3.5 Live Translate
 
-\- For more information about the known limitations for Gemini 3 Pro, see the Gemini 3 Pro model card.
+  - For more information about the known limitations for Gemini 3 Pro, see the Gemini 3 Pro model card.
 
-\- Gemini 3.5 Live Translate may exhibit some of the following limitations. Voices can be inconsistent, and voices may shift after long pauses or get stuck on one voice during rapid multi-speaker sessions. Language detection can struggle with non-native accents, similar languages, or rapid language switches. Gemini 3.5 Live Translate is designed to filter out background noise, but not all background audio may be ignored. When set to echo the target language, background noise may introduce artifacts in the translated audio when input audio is in the target language.
+  - Gemini 3.5 Live Translate may exhibit some of the following limitations. Voices can be inconsistent, and voices may shift after long pauses or get stuck on one voice during rapid multi-speaker sessions. Language detection can struggle with non-native accents, similar languages, or rapid language switches. Gemini 3.5 Live Translate is designed to filter out background noise, but not all background audio may be ignored. When set to echo the target language, background noise may introduce artifacts in the translated audio when input audio is in the target language.
 
-• Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live
+- Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live
 
-\- For more information about the known limitations for Gemini 3 Pro, see the Gemini 3 Pro model card.
+  - For more information about the known limitations for Gemini 3 Pro, see the Gemini 3 Pro model card.
 
-\- Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live may exhibit some of the general limitations of foundation models, such as hallucinations. There may also be occasional slowness or timeout issues.
+  - Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live may exhibit some of the general limitations of foundation models, such as hallucinations. There may also be occasional slowness or timeout issues.
 
-\- The knowledge cutoff date is January 2025.
+- The knowledge cutoff date is January 2025.
 
 ## Acceptable Usage
 
@@ -146,11 +142,11 @@ Gemini 3.5 Audio was developed in partnership with internal safety and responsib
 
 Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Evaluations conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes;
+- Human Evaluations conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes;
 
-\- Ethics & Safety Reviews conducted ahead of the model’s release.
+- Ethics & Safety Reviews conducted ahead of the model’s release.
 
 Additional information: For more information about the evaluation approach for Gemini 3.5 Live Translate, Transcribe, and Transcribe Live, see the Gemini 3 Pro model card.
 
@@ -166,4 +162,4 @@ For more information on our Frontier Safety Assessment, read the Gemini 3.1 Pro 
 
 ## Risks and Mitigations
 
-\- For more information about the risks and mitigations for Gemini 3.5 Live Translate, Transcribe and Transcribe Live, see the Gemini 3 Pro model card.
+- For more information about the risks and mitigations for Gemini 3.5 Live Translate, Transcribe and Transcribe Live, see the Gemini 3 Pro model card.

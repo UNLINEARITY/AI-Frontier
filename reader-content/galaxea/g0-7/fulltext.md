@@ -10,7 +10,7 @@ arxiv_main_tex: main.tex
 ---
 # G0.7: Scaling Up a Fast World Action Model with Long Context
 
-Galaxea Team\
+Galaxea Team
 <https://www.galaxea-ai.com/model-g07.html>
 
 **Abstract**
@@ -71,13 +71,17 @@ G0.7 is pretrained on a large-scale corpus of robot teleoperation and human ego 
 
 Figure 4: Sample frames from the pretraining data: robot teleoperation (top) and human ego video (bottom).
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Hierarchical language annotation. Teleoperation episodes are annotated at three temporal scales (Figure 5): a complex instruction for the full episode, compound instructions for sub-goals, and atomic labels covering a few seconds of motion. Relying on episode-level instructions alone creates a supervision mismatch. Early in a shirt-folding episode, for instance, the arms are unfolding the garment while the episode label says to fold and stack it. Supervising each training window at its matching granularity eliminates this mismatch between high-level language and low-level actions, and strengthens fine-grained instruction following so the same policy can execute both short atomic commands and multi-stage goals. Episodes also carry quality scores for motion smoothness and annotation reliability to filter out pause-heavy trajectories.
+#### Hierarchical language annotation
+
+Teleoperation episodes are annotated at three temporal scales (Figure 5): a complex instruction for the full episode, compound instructions for sub-goals, and atomic labels covering a few seconds of motion. Relying on episode-level instructions alone creates a supervision mismatch. Early in a shirt-folding episode, for instance, the arms are unfolding the garment while the episode label says to fold and stack it. Supervising each training window at its matching granularity eliminates this mismatch between high-level language and low-level actions, and strengthens fine-grained instruction following so the same policy can execute both short atomic commands and multi-stage goals. Episodes also carry quality scores for motion smoothness and annotation reliability to filter out pause-heavy trajectories.
 
 ![](images/04db016dbe38b877e0e239594175f369d2cd7da23e0024f1c271523c753a0fd4.webp)
 
 Figure 5: Three-level language annotation of a two-minute R1 Lite shirt-folding episode: one complex instruction for the full episode, three compound instructions for its sub-tasks, and five atomic labels, each paired with a representative frame and time span. Each training window is supervised at the matching temporal granularity. From 0:06 to 0:16 (outlined), the arms are unfolding the shirt, a step captured only by the atomic label.
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Actions from ego video. To train on human ego video with the same objective as robot data, we built a custom data pipeline that extracts 3D hand trajectories from raw video and maps each hand into a unified end-effector action representation: the 6-DoF wrist pose aligned to the tool-center point (TCP) convention of the R1 gripper (+Z along the fingers) together with the 3D positions of all five fingertips (Figure 6). Human hands are treated as an additional embodiment under the joint video-action objective, while clips with noisy hand tracking still contribute to video prediction.
+#### Actions from ego video
+
+To train on human ego video with the same objective as robot data, we built a custom data pipeline that extracts 3D hand trajectories from raw video and maps each hand into a unified end-effector action representation: the 6-DoF wrist pose aligned to the tool-center point (TCP) convention of the R1 gripper (+Z along the fingers) together with the 3D positions of all five fingertips (Figure 6). Human hands are treated as an additional embodiment under the joint video-action objective, while clips with noisy hand tracking still contribute to video prediction.
 
 ![](images/fb93ca35d0649e241cf93cc9d11ed5a471425d4185c79d2cf88a4df79294a0ba.webp)
 
@@ -87,9 +91,13 @@ Figure 6: Extracting robot-compatible actions from human ego video. Estimated 3D
 
 We evaluate G0.7 (running in Fast mode) across four settings: public simulation benchmarks, zero-shot deployment on real robots, in-context learning, and post-training on real-world manipulation tasks.
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Baselines. Across these evaluations we compare against leading open-source and internal baselines: $\pi_{0.5}$ \[23\], the most widely adopted open-source VLA; OpenWAM \[21\], the state-of-the-art open-source WAM; and G0.5 \[10\], our previous-generation VLA. In zero-shot experiments we also include Dream-1 \[3\], a recent WAM from Dream Labs designed for zero-shot bimanual control, and in in-context learning we compare against Long-WAM \[18\], a WAM built specifically for long-horizon memory.
+#### Baselines
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Checkpoints. To isolate the effect of pretraining scale and data composition, we compare three checkpoints that share the same architecture and differ only in their pretraining data (Table 1).
+Across these evaluations we compare against leading open-source and internal baselines: $\pi_{0.5}$ \[23\], the most widely adopted open-source VLA; OpenWAM \[21\], the state-of-the-art open-source WAM; and G0.5 \[10\], our previous-generation VLA. In zero-shot experiments we also include Dream-1 \[3\], a recent WAM from Dream Labs designed for zero-shot bimanual control, and in in-context learning we compare against Long-WAM \[18\], a WAM built specifically for long-horizon memory.
+
+#### Checkpoints
+
+To isolate the effect of pretraining scale and data composition, we compare three checkpoints that share the same architecture and differ only in their pretraining data (Table 1).
 
 | Checkpoint | Pretraining data                                    |
 |:-----------|:----------------------------------------------------|
@@ -123,7 +131,9 @@ G0.7 succeeds in 12 of 25 trials (48%) on R1 Pro and 27 of 50 trials (54%) on R1
 
 We next test whether G0.7 can act on information available only through extended visual contexts and generalize to unseen task configurations. We evaluate two complementary capabilities: *long-horizon visual memory* and *one-shot human demonstration following*. In the *shell game*, the robot must track hidden targets through repeated shuffling. In *sorting by example*, the robot must infer human intent from sparse cues in a single demonstration and generalize to unseen configurations (Figure 9).
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Benchmark and generalization settings. Models are post-trained on task demonstrations and evaluated over 15 trials each in distribution (ID) and out of distribution (OOD). For the shell game, training and ID evaluation use three cups with 1–3 swaps, while OOD evaluation covers unseen cup types, target objects, layouts, cup counts (4–5 cups), shuffling styles, and longer sequences ($\geq$6 swaps). For sorting by example, training and ID evaluation focus on single-object sorting by demonstration, while OOD evaluation includes unseen objects, object counts, container colors and shapes, spatial layouts, and multi-object sequential sorting. Alongside standard post-training, we evaluate **ICL mid-training**, an intermediate stage between pretraining and task post-training that extends G0.7’s context window and exposes the model to longer in-context demonstration sequences. We compare against Long-WAM, a competitive long-context WAM baseline, as well as G0.5 and $\pi_{0.5}$, all post-trained under aligned settings with multi-frame visual contexts provided to G0.5 and $\pi_{0.5}$.
+#### Benchmark and generalization settings
+
+Models are post-trained on task demonstrations and evaluated over 15 trials each in distribution (ID) and out of distribution (OOD). For the shell game, training and ID evaluation use three cups with 1–3 swaps, while OOD evaluation covers unseen cup types, target objects, layouts, cup counts (4–5 cups), shuffling styles, and longer sequences ($\geq$6 swaps). For sorting by example, training and ID evaluation focus on single-object sorting by demonstration, while OOD evaluation includes unseen objects, object counts, container colors and shapes, spatial layouts, and multi-object sequential sorting. Alongside standard post-training, we evaluate **ICL mid-training**, an intermediate stage between pretraining and task post-training that extends G0.7’s context window and exposes the model to longer in-context demonstration sequences. We compare against Long-WAM, a competitive long-context WAM baseline, as well as G0.5 and $\pi_{0.5}$, all post-trained under aligned settings with multi-frame visual contexts provided to G0.5 and $\pi_{0.5}$.
 
 Figure 9: In-context learning tasks. *Shell game* (top): a person hides an object under a cup and shuffles the cups; G0.7 tracks the hidden target and lifts the correct cup. *Sorting by example* (bottom): a person shows where a few objects go, and G0.7 follows the human intent to sort objects into matching containers. Frames are from autonomous rollouts.
 
@@ -131,11 +141,17 @@ Figure 9: In-context learning tasks. *Shell game* (top): a person hides an objec
 
 Figure 10: In-context learning success rates (%) in distribution (ID) and out of distribution (OOD), evaluated over 15 trials per setting. Left and center: comparison with prior models on the shell game and sorting by example, respectively. Right: effect of ICL mid-training on G0.7-Robot and G0.7, averaged across both tasks.
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Native long-context pretraining enables stronger downstream ICL. On the shell game, G0.7 achieves 93.3% ID and 80.0% OOD, outperforming Long-WAM (53.3% / 26.7%), G0.5 (33.3% / 20.0%), and $\pi_{0.5}$ (26.7% / 20.0%) (Figure 10). On sorting by example, G0.7 reaches 93.3% ID and 66.7% OOD, compared with Long-WAM (60.0% / 40.0%), G0.5 (13.3% / 6.7%), and $\pi_{0.5}$ (6.7% / 6.7%). Despite receiving multi-frame visual contexts, G0.5 and $\pi_{0.5}$ remain substantially behind G0.7, highlighting the importance of learning to effectively utilize extended visual histories rather than simply providing additional context frames.
+#### Native long-context pretraining enables stronger downstream ICL
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Human-to-robot transfer via egocentric pretraining. Across both post-training settings, G0.7 substantially outperforms G0.7-Robot on OOD evaluation, improving mean OOD success from 50.0% to 73.3% without mid-training and from 66.7% to 93.3% (+26.7 percentage points) with ICL mid-training. These gains suggest that egocentric human video pretraining learns transferable representations of human interactions, facilitating the transfer of human intent and task knowledge to downstream robotic manipulation.
+On the shell game, G0.7 achieves 93.3% ID and 80.0% OOD, outperforming Long-WAM (53.3% / 26.7%), G0.5 (33.3% / 20.0%), and $\pi_{0.5}$ (26.7% / 20.0%) (Figure 10). On sorting by example, G0.7 reaches 93.3% ID and 66.7% OOD, compared with Long-WAM (60.0% / 40.0%), G0.5 (13.3% / 6.7%), and $\pi_{0.5}$ (6.7% / 6.7%). Despite receiving multi-frame visual contexts, G0.5 and $\pi_{0.5}$ remain substantially behind G0.7, highlighting the importance of learning to effectively utilize extended visual histories rather than simply providing additional context frames.
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Effect of ICL mid-training. ICL mid-training further improves mean OOD success from 50.0% to 66.7% on G0.7-Robot and from 73.3% to 93.3% on G0.7. Learning from paired human–robot demonstrations helps strengthen the correspondence between human intent and robot execution, enabling more reliable demonstration following across unseen configurations. Together with egocentric video pretraining, ICL mid-training brings G0.7 to 96.7% ID and 93.3% OOD success across both tasks.
+#### Human-to-robot transfer via egocentric pretraining
+
+Across both post-training settings, G0.7 substantially outperforms G0.7-Robot on OOD evaluation, improving mean OOD success from 50.0% to 73.3% without mid-training and from 66.7% to 93.3% (+26.7 percentage points) with ICL mid-training. These gains suggest that egocentric human video pretraining learns transferable representations of human interactions, facilitating the transfer of human intent and task knowledge to downstream robotic manipulation.
+
+#### Effect of ICL mid-training
+
+ICL mid-training further improves mean OOD success from 50.0% to 66.7% on G0.7-Robot and from 73.3% to 93.3% on G0.7. Learning from paired human–robot demonstrations helps strengthen the correspondence between human intent and robot execution, enabling more reliable demonstration following across unseen configurations. Together with egocentric video pretraining, ICL mid-training brings G0.7 to 96.7% ID and 93.3% OOD success across both tasks.
 
 ## 4.4 Real-World Post-Training
 
@@ -151,9 +167,13 @@ Figure 11: Post-training tasks. Top two rows: long-horizon production tasks, eac
 
 Figure 12: Task progress (%) after real-robot post-training. Top: three long-horizon production tasks (roughly five hours of data each) and the mean across all seven evaluated tasks. Bottom: four tool-use tasks (20 demonstrations per tool).
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Long-horizon production tasks. Across all seven evaluated post-training tasks, G0.7 achieves 86.9% mean task progress, compared with 64.3% for G0.5, 41.7% for $\pi_{0.5}$, and 18.6% for OpenWAM (Figure 12). On shipping-box folding, G0.7 achieves a 90% success rate and 95% task progress from five hours of demonstrations, compared with 75% success (79% progress) for G0.5 and 55% success (59% progress) for $\pi_{0.5}$, while OpenWAM fails to complete a full box (29.7% progress). On lemon tea, G0.7 completes every trial (100% success and task progress), compared with 80% success (88.5% progress) for G0.5 and 45% success (72% progress) for $\pi_{0.5}$, while OpenWAM never finishes the drink (33.5% progress). On product bagging, G0.7 reaches 63% success and 84% task progress, compared with 50% success (52% progress) for G0.5 and 20% success and progress for $\pi_{0.5}$, while OpenWAM makes no progress.
+#### Long-horizon production tasks
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Few-shot tool use. From 20 demonstrations per tool, G0.7 reaches 82% mean task progress across the four tools, outperforming G0.5 (58%), $\pi_{0.5}$ (35%), and OpenWAM (17%). G0.7 maintains high progress across all four tools (93% on spatula scooping, 84% on table sweeping, and 76% on both tong grasping and barcode scanning), whereas $\pi_{0.5}$ and OpenWAM make little or no progress (0%–2%) on precision-critical tasks such as lifting a bowl with tongs.
+Across all seven evaluated post-training tasks, G0.7 achieves 86.9% mean task progress, compared with 64.3% for G0.5, 41.7% for $\pi_{0.5}$, and 18.6% for OpenWAM (Figure 12). On shipping-box folding, G0.7 achieves a 90% success rate and 95% task progress from five hours of demonstrations, compared with 75% success (79% progress) for G0.5 and 55% success (59% progress) for $\pi_{0.5}$, while OpenWAM fails to complete a full box (29.7% progress). On lemon tea, G0.7 completes every trial (100% success and task progress), compared with 80% success (88.5% progress) for G0.5 and 45% success (72% progress) for $\pi_{0.5}$, while OpenWAM never finishes the drink (33.5% progress). On product bagging, G0.7 reaches 63% success and 84% task progress, compared with 50% success (52% progress) for G0.5 and 20% success and progress for $\pi_{0.5}$, while OpenWAM makes no progress.
+
+#### Few-shot tool use
+
+From 20 demonstrations per tool, G0.7 reaches 82% mean task progress across the four tools, outperforming G0.5 (58%), $\pi_{0.5}$ (35%), and OpenWAM (17%). G0.7 maintains high progress across all four tools (93% on spatula scooping, 84% on table sweeping, and 76% on both tong grasping and barcode scanning), whereas $\pi_{0.5}$ and OpenWAM make little or no progress (0%–2%) on precision-critical tasks such as lifting a bowl with tongs.
 
 ## 4.5 Data Scaling
 
@@ -165,13 +185,21 @@ Figure 13: Scaling performance across the three pretraining checkpoints (G0.7-20
 
 # 5 Related Work
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Vision-language-action and world action models. Vision-language-action models (VLAs) such as $\pi_0$ \[22\] and $\pi_{0.5}$ \[23\] adapt pretrained vision-language backbones to output continuous robot actions via flow matching or autoregressive tokenization. World action models (WAMs) instead initialize from pretrained video generation models and co-train future video prediction alongside action decoding to transfer physical dynamics priors into control \[4, 16, 17, 30, 21, 9\]. Most recent WAMs, including DreamZero \[4\], LingBot-VA \[16\], and VPP2 \[30\], follow an imagine-then-act paradigm at deployment, denoising future video frames before predicting the corresponding actions. Fast-WAM \[9\] demonstrated that video supervision is crucial during representation learning but unnecessary at test time. G0.7 scales this finding to long-context autoregressive pretraining on large-scale data while retaining both direct action decoding (Fast mode) and imagine-then-act inference (IDM mode) within a single checkpoint.
+#### Vision-language-action and world action models
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Long-context, memory, and in-context robot policies. Standard visuomotor policies condition on only one or two recent observations, making them memoryless under partial observability. Recent WAMs have explored extending temporal context through persistent key-value (KV) caching across rollout chunks \[16, 17\], studying autoregressive context scaling \[18\], or introducing dedicated memory modules that compress history into anchor and gist tokens \[19\]. G0.7 adopts a streamlined architectural path: it maintains a sliding-window KV cache containing only clean latents from real camera observations, trains autoregressively over multi-chunk sequences from the beginning of pretraining without auxiliary memory heads, and extends its context window during downstream ICL adaptation to follow one-shot human video demonstrations and track hidden state over multi-minute horizons.
+Vision-language-action models (VLAs) such as $\pi_0$ \[22\] and $\pi_{0.5}$ \[23\] adapt pretrained vision-language backbones to output continuous robot actions via flow matching or autoregressive tokenization. World action models (WAMs) instead initialize from pretrained video generation models and co-train future video prediction alongside action decoding to transfer physical dynamics priors into control \[4, 16, 17, 30, 21, 9\]. Most recent WAMs, including DreamZero \[4\], LingBot-VA \[16\], and VPP2 \[30\], follow an imagine-then-act paradigm at deployment, denoising future video frames before predicting the corresponding actions. Fast-WAM \[9\] demonstrated that video supervision is crucial during representation learning but unnecessary at test time. G0.7 scales this finding to long-context autoregressive pretraining on large-scale data while retaining both direct action decoding (Fast mode) and imagine-then-act inference (IDM mode) within a single checkpoint.
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Low-latency action chunking and asynchronous control. Predicting multi-step action chunks improves temporal consistency in high-frequency manipulation, but synchronous control loops still pause at chunk boundaries while waiting for model inference, a bottleneck that is exacerbated when WAMs must first denoise future video latents. Real-time chunking (RTC) \[28\] eliminates inter-chunk pauses for flow-matching policies at inference time by denoising the next chunk asynchronously while the current chunk executes, freezing committed prefix steps and inpainting the remaining horizon. Because G0.7’s Fast mode bypasses video generation and reduces inference to a 60 ms flow-matching action denoising pass over cached context latents, it serves as a drop-in fit for RTC without modifying the training objective.
+#### Long-context, memory, and in-context robot policies
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Learning manipulation from human egocentric video. Collecting first-person human manipulation video is significantly more scalable than robot teleoperation and captures much broader scene, object, and behavioral diversity. Prior work has leveraged human video by learning latent action spaces from action-free video \[11, 20\], or by estimating 3D hand and wrist trajectories and mapping them into robot action spaces \[7, 8, 1, 6\]. G0.7 follows the explicit 3D kinematic alignment route at scale: we extract 6-DoF wrist poses aligned to the tool-center point (TCP) axis convention of our robot grippers together with 3D five-fingertip positions, treating human hands as an additional embodiment co-trained alongside robot teleoperation under the same joint video-action objective.
+Standard visuomotor policies condition on only one or two recent observations, making them memoryless under partial observability. Recent WAMs have explored extending temporal context through persistent key-value (KV) caching across rollout chunks \[16, 17\], studying autoregressive context scaling \[18\], or introducing dedicated memory modules that compress history into anchor and gist tokens \[19\]. G0.7 adopts a streamlined architectural path: it maintains a sliding-window KV cache containing only clean latents from real camera observations, trains autoregressively over multi-chunk sequences from the beginning of pretraining without auxiliary memory heads, and extends its context window during downstream ICL adaptation to follow one-shot human video demonstrations and track hidden state over multi-minute horizons.
+
+#### Low-latency action chunking and asynchronous control
+
+Predicting multi-step action chunks improves temporal consistency in high-frequency manipulation, but synchronous control loops still pause at chunk boundaries while waiting for model inference, a bottleneck that is exacerbated when WAMs must first denoise future video latents. Real-time chunking (RTC) \[28\] eliminates inter-chunk pauses for flow-matching policies at inference time by denoising the next chunk asynchronously while the current chunk executes, freezing committed prefix steps and inpainting the remaining horizon. Because G0.7’s Fast mode bypasses video generation and reduces inference to a 60 ms flow-matching action denoising pass over cached context latents, it serves as a drop-in fit for RTC without modifying the training objective.
+
+#### Learning manipulation from human egocentric video
+
+Collecting first-person human manipulation video is significantly more scalable than robot teleoperation and captures much broader scene, object, and behavioral diversity. Prior work has leveraged human video by learning latent action spaces from action-free video \[11, 20\], or by estimating 3D hand and wrist trajectories and mapping them into robot action spaces \[7, 8, 1, 6\]. G0.7 follows the explicit 3D kinematic alignment route at scale: we extract 6-DoF wrist poses aligned to the tool-center point (TCP) axis convention of our robot grippers together with 3D five-fingertip positions, treating human hands as an additional embodiment co-trained alongside robot teleoperation under the same joint video-action objective.
 
 # 6 Conclusion
 
@@ -179,7 +207,29 @@ G0.7 extends the Fast-WAM recipe to context windows of up to five minutes and de
 
 # Contributions
 
-startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Model design and pretraining. Tianyuan Yuan, Baijun Ye, Zijie Zhao, Zibin Dong, Haonan Liu, Feiyang Xue, Yicheng Liu. startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Post-training and experiments. Shiduo Zhang, Xiaopeng Yu, Yizhao Xu, Baijun Ye, Zijie Zhao, Zheng Liu, Haobo Jia, Bowen Zhang, Haodong Yang, Haoyu Zhang, Yang Wen. startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Data. Xing Nie, Shicheng Cao, Ke Dong, Anqi Yang, Jianpeng Yu, Shenling Qiu, Haobo Jia, Tailai Cheng, Longhao Wei. startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Policy infrastructure. Tianyuan Yuan, Anqi Yang, Jiahui Niu, Yue Sun. startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Project lead. Tianyuan Yuan. startsectionparagraph4@ 1.5ex plus 0.5ex minus 0.2ex -0.5em Project PI. Hang Zhao.
+#### Model design and pretraining
+
+Tianyuan Yuan, Baijun Ye, Zijie Zhao, Zibin Dong, Haonan Liu, Feiyang Xue, Yicheng Liu.
+
+#### Post-training and experiments
+
+Shiduo Zhang, Xiaopeng Yu, Yizhao Xu, Baijun Ye, Zijie Zhao, Zheng Liu, Haobo Jia, Bowen Zhang, Haodong Yang, Haoyu Zhang, Yang Wen.
+
+#### Data
+
+Xing Nie, Shicheng Cao, Ke Dong, Anqi Yang, Jianpeng Yu, Shenling Qiu, Haobo Jia, Tailai Cheng, Longhao Wei.
+
+#### Policy infrastructure
+
+Tianyuan Yuan, Anqi Yang, Jiahui Niu, Yue Sun.
+
+#### Project lead
+
+Tianyuan Yuan.
+
+#### Project PI
+
+Hang Zhao.
 
 ## References
 

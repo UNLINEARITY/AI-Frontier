@@ -268,8 +268,6 @@ To identify where these gains arise and how they translate into agent behavior, 
 
 ## 5.1 Action-Relevant State Understanding
 
-max width=
-
 |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Subcategory** | **Benchmark** | Hy-Embodied |  | Qwen3.6 | Embodied-R1.5 | Cosmos3-Nano | Hy-Embodied |
@@ -321,8 +319,6 @@ Figure 5: **Qualitative analysis of action-relevant state understanding.** Hy-Em
 
 **Benchmarks.** We assess this capability with eight benchmarks organized into three groups. *Interaction Understanding* is evaluated with FineBench \[18\] and CrossHOI-Bench \[27\], which require recognizing human–object and cross-object interactions. *Action Decision and Grounding* is evaluated with PIO \[61\], VABench-Point and VABench-Visual-Trace \[73\], and the affordance and trajectory tracks of ShareRobot-Bench \[24\]; these tasks test interaction-point localization, affordance prediction, action grounding, and trajectory-level reasoning. Finally, RoboBench-MCQ \[34\] evaluates robotics-oriented action selection and local task reasoning. Collectively, these benchmarks measure whether a model can convert an observed physical state into a grounded action while anticipating the resulting local transition.
 
-max width=
-
 @ll\|cccccc **Subcategory** & **Benchmark** & Hy-Embodied & & Qwen3.6 & Embodied-R1.5 & Cosmos3-Nano & Hy-Embodied\
 & & 0.5 MoT-2B & $^{\dagger}$ & A3B & 8B & 8B & VLM-1.0 A3B\
 & & thinking & & thinking & Instruct & non-thinking & thinking\
@@ -366,8 +362,6 @@ Figure 6: **Qualitative analysis of action-transition reasoning.** Hy-Embodied-V
 **Capability.** Real-world tasks unfold over multiple steps and rarely proceed exactly as planned. A capable agent must preserve relevant history, determine how far execution has progressed, compose local actions into a long-horizon plan, detect when an intended subtask has failed, and revise its behavior accordingly. Sequential and adaptive reasoning enables persistent agency: it prevents the model from treating each observation independently and allows it to continue making progress under changing or imperfect execution conditions.
 
 **Benchmarks.** We evaluate this capability on seven benchmarks spanning three groups. *History- and Progress-Aware Reasoning* uses SITE-Bench-Video \[56\], VSIBench \[63\], EgoPlan2 \[39\], and Cosmos \[4\] to test whether the model can integrate temporal observations with action history and task progress. *Long-Horizon Planning and Composition* is evaluated on VLABench \[77\] and RoboBench-Planning \[34\], which require composing multiple actions toward a distant objective. Finally, RoboFAC \[66\] evaluates *Reflection, Repair, and Recovery*, testing whether the model can identify a failure and revise its behavior. Together, these benchmarks assess the temporal memory, planning, self-correction, and recovery capabilities required in dynamic physical environments.
-
-max width=
 
 @ll\|cccccc **Subcategory** & **Benchmark** & Hy-Embodied & & Qwen3.6 & Embodied-R1.5 & Cosmos3-Nano & Hy-Embodied\
 & & 0.5 MoT-2B & $^{\dagger}$ & A3B & 8B & 8B & VLM-1.0 A3B\
@@ -415,8 +409,6 @@ We deploy Hy-Embodied-VLM-1.0 A3B as the decision-making core of two closed-loop
 ![](images/997be90ca85fb3ba636f42d69117e013508204ce979ee02d81de840fdb2c2d93.webp)
 
 Figure 8: **Closed-loop navigation with Hy-Embodied-VLM-1.0 A3B.** R2R-CE and MP3D ObjectNav trajectories illustrate how the policy maps successive observations and navigation states to action sequences, replanning decisions, subgoals, and termination predictions.
-
-max width=,center
 
 **Results.** As shown in Table 4, Hy-Embodied-VLM-1.0 A3B achieves the best SR (57.9%), SPL (54.2%), and NE (4.5 m), while ranking second in OS (66.4%). Compared with the strongest baseline for each metric, it improves SR and SPL by 0.4 and 2.1 percentage points, respectively, and reduces NE by 0.3 m. Although Qwen-VLA-Instruct obtains a higher OS, Hy-Embodied-VLM-1.0 A3B achieves higher SR with lower NE, a pattern consistent with more reliable terminal-state estimation once the trajectory approaches the destination. Its leading SPL additionally demonstrates higher success-weighted path efficiency during closed-loop execution.
 

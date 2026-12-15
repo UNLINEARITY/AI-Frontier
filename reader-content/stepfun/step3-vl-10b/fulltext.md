@@ -247,7 +247,7 @@ width=, max totalheight=0.92
 
 | **Benchmark** | **Model** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 3-7 |  | **<span class="smallcaps">Step3-VL-10B</span>** | **GLM-4.6V** | **Qwen3-VL** | **InternVL** | **MiMo-VL** |
+|  |  | **<span class="smallcaps">Step3-VL-10B</span>** | **GLM-4.6V** | **Qwen3-VL** | **InternVL** | **MiMo-VL** |
 |  |  |  | **Flash** | **Thinking** | **3.5** | **RL-2508** |
 |  |  | *10B* | *9B* | *8B* | *8B* | *7B* |
 | **STEM / Multimodal Reasoning** | MMMU | **78.11** | 71.17 | <u>73.53</u> | 71.69 | 71.14 |
@@ -332,11 +332,10 @@ In actionable intelligence, <span class="smallcaps">Step3-VL-10B</span> dominat
 
 Table 2 illustrates that <span class="smallcaps">Step3-VL-10B</span> preserves high-fidelity linguistic intelligence while scaling multimodal training. Unlike prior VL models, <span class="smallcaps">Step3-VL-10B</span> effectively avoids the performance trade-off between text and vision modalities.
 
-max width=, max totalheight=0.92
 
 | **Benchmark** | **Model** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 3-7 |  | **<span class="smallcaps">Step3-VL-10B</span>** | **GLM-4.6V** | **Qwen3-VL** | **InternVL** | **MiMo-VL** |
+|  |  | **<span class="smallcaps">Step3-VL-10B</span>** | **GLM-4.6V** | **Qwen3-VL** | **InternVL** | **MiMo-VL** |
 |  |  |  | **Flash** | **Thinking** | **3.5** | **RL-2508** |
 |  |  | *10B* | *9B* | *8B* | *8B* | *7B* |
 | **Exam** | MMLU-Pro | 76.02 | 72.30 | **77.09** | <u>76.03</u> | 73.81 |
@@ -373,8 +372,8 @@ width=, max totalheight=0.95
 
 | **Benchmark** | **Model** |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-8 |  | **<span class="smallcaps">Step3-VL-10B</span>** | **GLM-4.6V** | **Qwen3-VL** | **Gemini-2.5** | **Seed-1.5-VL** |  |
-| 3-4 |  | **SeRe** | **PaCoRe** |  | **Thinking** | **Pro** | **Thinking** |
+|  |  | **<span class="smallcaps">Step3-VL-10B</span>** | **GLM-4.6V** | **Qwen3-VL** | **Gemini-2.5** | **Seed-1.5-VL** |  |
+|  |  | **SeRe** | **PaCoRe** |  | **Thinking** | **Pro** | **Thinking** |
 |  |  | *10B* | *10B* | *106B-A12B* | *235B-A22B* | *—* | *—* |
 | **Multimodal Benchmarks** |  |  |  |  |  |  |  |
 | **STEM / Multimodal Reasoning** | MMMU | 78.11 | <u>80.11</u> | 75.20 | 78.70 | **83.89** | 79.11 |

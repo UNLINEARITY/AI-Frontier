@@ -165,7 +165,6 @@ We benchmark the performance and decoding speed of Seed Diffusion across a range
 
 Table 1: Performance on Aider ("whole" format) and CanItEdit.
 
-max width=
 
 | **Model** | **Size** | **Python** | **Java** | **C++** | **C#** | **TS** | **JS** | **PHP** | **Go** | **Kotlin** | **Perl** | **Ruby** | **Scala** | **Swift** | **Average** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -204,7 +203,7 @@ To provide a rigorous assessment of Seed Diffusion Preview, we evaluate its perf
 
 | **Model** | **Size** | **NCB (zh)** | **NCB (en)** | **Total** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-8 |  | **Python** | **Java** | **Total** | **Python** | **Java** | **Total** |  |
+|  |  | **Python** | **Java** | **Total** | **Python** | **Java** | **Total** |  |
 | **$\leq$15B Models** |  |  |  |  |  |  |  |  |
 | CodeLlama-7B-Instruct | 7B | 18.6 | 8.6 | 13.6 | 17.1 | 14.3 | 15.7 | 14.6 |
 | DeepSeek-Coder-6.7B-Instruct | 6.7B | 38.6 | 31.4 | 35.0 | 32.9 | 32.9 | 32.9 | 33.9 |

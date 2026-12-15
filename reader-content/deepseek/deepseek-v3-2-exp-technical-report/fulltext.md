@@ -119,7 +119,7 @@ J. Yuan, H. Gao, D. Dai, J. Luo, L. Zhao, Z. Zhang, Z. Xie, Y. Wei, L. Wang, Z. 
 
 ## Appendices
 
-## A MHA and MQA Modes of MLA
+## A. MHA and MQA Modes of MLA
 
 ![](images/2a0f37242a98fc107f139cbf0109792eb334851733267b20c5e8978e7cd2ff82.webp)  
 Figure 4 | Illustration of the MHA and MQA modes of MLA. For DeepSeek-V3.1-Terminus, the MHA mode is used for training and prefilling, while the MQA mode is used for decoding.

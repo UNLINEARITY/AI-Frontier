@@ -93,7 +93,7 @@ Finally, we combine models from our finetuning runs by averaging their parameter
 
 |  | MTEB(Multi, v2) | MTEB(Eng, v2) | MTEB(Code) |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-6 Precision | Mean(Task) | Mean(Type) | Mean(Task) | Mean(Type) | Mean(Task) |
+| Precision | Mean(Task) | Mean(Type) | Mean(Task) | Mean(Type) | Mean(Task) |
 | bf16 | 61.15 | 54.31 | 69.67 | 65.11 | 68.76 |
 | int8$^*$ | 60.93 | 53.95 | 69.49 | 64.84 | 68.70 |
 | Mixed$^\dagger$ | 60.69 | 53.82 | 69.32 | 64.82 | 68.03 |
@@ -404,7 +404,7 @@ We evaluate EmbeddingGemma on a comprehensive set of benchmarks covering diverse
 
 |  |  | Open Models |  |  |  |  |  |  | Commercial API Models |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 1-9 |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Gemma |  |  |  |  |  |  |  |  |  |  |  |  |
 | Embedding$^\dagger$ |  |  |  |  |  |  |  |  |  |  |  |  |
 | Multilingual Base |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -414,11 +414,11 @@ We evaluate EmbeddingGemma on a comprehensive set of benchmarks covering diverse
 | Embedding |  |  |  |  |  |  |  |  |  |  |  |  |
 | Multilingual v3 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 3-large |  |  |  |  |  |  |  |  |  |  |  |  |
-| 1-9 **Parameters** |  | 308M | 278M | 305M | 560M | 568M | 572M | 595M |  | – | – | – |
-| 1-9 **Memory Usage (MB)** |  | 578 | – | 582 | 1068 | 2167 | 1092 | 2272 |  | – | – | – |
-| 1-9 **MTEB(Multi, v2)** | Mean (Task) | 61.15 | 53.47 | 58.24 | 63.22 | 59.56 | 58.37 | **64.34** |  | 68.37 | 61.12 | 58.93 |
+| **Parameters** |  | 308M | 278M | 305M | 560M | 568M | 572M | 595M |  | – | – | – |
+| **Memory Usage (MB)** |  | 578 | – | 582 | 1068 | 2167 | 1092 | 2272 |  | – | – | – |
+| **MTEB(Multi, v2)** | Mean (Task) | 61.15 | 53.47 | 58.24 | 63.22 | 59.56 | 58.37 | **64.34** |  | 68.37 | 61.12 | 58.93 |
 |  | Mean (Type) | 54.31 | 46.23 | 51.44 | 55.08 | 52.18 | 50.66 | **56.01** |  | 59.59 | 53.23 | 51.41 |
-| 2-9 | \- Bitext Mining | 64.40 | 43.57 | 71.79 | **80.13** | 79.11 | 65.25 | 72.23 |  | 79.28 | 70.50 | 62.17 |
+|  | \- Bitext Mining | 64.40 | 43.57 | 71.79 | **80.13** | 79.11 | 65.25 | 72.23 |  | 79.28 | 70.50 | 62.17 |
 |  | \- Classification | 60.90 | 55.99 | 57.17 | 64.94 | 60.35 | 58.77 | **66.83** |  | 71.82 | 62.95 | 60.27 |
 |  | \- Clustering | 51.17 | 43.83 | 44.33 | 50.75 | 40.88 | 45.65 | **52.33** |  | 54.59 | 46.89 | 46.89 |
 |  | \- Inst. Retrieval | <span style="color: blue">**5.61**</span> | 0.42 | -0.74 | -0.40 | -3.11 | -1.34 | 5.09 |  | 5.18 | -1.89 | -2.68 |
@@ -427,13 +427,13 @@ We evaluate EmbeddingGemma on a comprehensive set of benchmarks covering diverse
 |  | \- Reranking | <span style="color: blue">**63.25**</span> | 57.07 | 60.72 | 62.61 | 62.79 | 57.09 | 61.41 |  | 65.58 | 64.07 | 63.89 |
 |  | \- Retrieval | 62.49 | 53.77 | 56.50 | 57.12 | 54.60 | 55.76 | **64.65** |  | 67.71 | 59.16 | 59.27 |
 |  | \- STS | 74.73 | 68.83 | 72.75 | 76.81 | 74.12 | **77.13** | 76.17 |  | 79.40 | 74.80 | 71.68 |
-| 1-9 **MTEB(Eng, v2)** | Mean (Task) | 69.67 | 66.38 | – | 65.53 | – | – | **70.70** |  | 73.30 | 66.01 | 66.43 |
+| **MTEB(Eng, v2)** | Mean (Task) | 69.67 | 66.38 | – | 65.53 | – | – | **70.70** |  | 73.30 | 66.01 | 66.43 |
 |  | Mean (Type) | <span style="color: blue">**65.11**</span> | 62.33 | – | 61.21 | – | – | 64.88 |  | 67.67 | 61.43 | 62.15 |
-| 1-9 **MTEB(Code)**$^*$ |  | 68.14 | – | 55.33 | 60.55 | – | 58.03 | **74.57** |  | 75.54 | 57.26 | 65.73 |
+| **MTEB(Code)**$^*$ |  | 68.14 | – | 55.33 | 60.55 | – | 58.03 | **74.57** |  | 75.54 | 57.26 | 65.73 |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 1-9 **XOR-Retrieve** |  | <span style="color: blue">**84.14**</span> | 41.24 | – | – | – | – | – |  | 90.42 | – | 68.76 |
+| **XOR-Retrieve** |  | <span style="color: blue">**84.14**</span> | 41.24 | – | – | – | – | – |  | 90.42 | – | 68.76 |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 1-9 **XTREME-UP** |  |  |  |  |  |  |  |  |  |  |  |  |
+| **XTREME-UP** |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  | <span style="color: blue">**47.72**</span> | 7.61 | 19.05 | 18.68 | 26.91 | 8.54 | 6.64 |  | 64.33 | – | 18.80 |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1700,7 +1700,7 @@ Table 11: Full results of EmbeddingGemma on MTEB(English, v2) (left) and MTEB(Co
 
 |              |          | Performance |       |
 |:-------------|---------:|:-----------:|:-----:|
-| 3-4 Language | R@5000kt |  R@2000kt   |       |
+| Language | R@5000kt |  R@2000kt   |       |
 | Arabic       |     (ar) |    83.50    | 75.08 |
 | Bengali      |     (bn) |    91.45    | 85.86 |
 | Finnish      |     (fi) |    78.34    | 71.97 |

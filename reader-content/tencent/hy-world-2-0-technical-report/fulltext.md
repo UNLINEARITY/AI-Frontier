@@ -469,7 +469,7 @@ We present qualitative comparisons in Figure 19 to intuitively demonstrate the n
 
 | Methods | Tanks-and-Temples \[36\] | MipNeRF360 \[5\] |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-9 | Precision$\uparrow$ | Recall$\uparrow$ | F1-Score$\uparrow$ | AUC$\uparrow$ | Precision$\uparrow$ | Recall$\uparrow$ | F1-Score$\uparrow$ | AUC$\uparrow$ |
+|  | Precision$\uparrow$ | Recall$\uparrow$ | F1-Score$\uparrow$ | AUC$\uparrow$ | Precision$\uparrow$ | Recall$\uparrow$ | F1-Score$\uparrow$ | AUC$\uparrow$ |
 | SEVA \[86\] | 33.59 | 35.34 | 36.73 | 51.03 | 22.38 | 55.63 | 28.75 | 46.81 |
 | Gen3C \[55\] | <u>46.73</u> | 25.51 | 31.24 | 42.44 | 23.28 | **75.37** | 35.26 | 52.10 |
 | Lyra \[4\] | **50.38** | 28.67 | 32.54 | 43.05 | 30.02 | 58.60 | 36.05 | 49.89 |
@@ -481,7 +481,7 @@ Table 5: **Point cloud results of one-view-generated 3D reconstruction.** Precis
 
 | Methods | Camera Metrics | Visual Quality |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-8 | RotErr$\downarrow$ | TransErr$\downarrow$ | ATE$\downarrow$ | Q-Align$\uparrow$ | CLIP-IQA+$\uparrow$ | Laion-Aes$\uparrow$ | CLIP-I$\uparrow$ |
+|  | RotErr$\downarrow$ | TransErr$\downarrow$ | ATE$\downarrow$ | Q-Align$\uparrow$ | CLIP-IQA+$\uparrow$ | Laion-Aes$\uparrow$ | CLIP-I$\uparrow$ |
 | SEVA \[86\] | 1.690 | 1.578 | 2.879 | 3.232 | 0.479 | 4.623 | 77.16 |
 | Gen3C \[55\] | 0.944 | 1.580 | 2.789 | 3.353 | 0.489 | 4.863 | 82.33 |
 | WorldPlay \[61\] | 3.481 | 1.288 | 2.722 | 3.628 | **0.552** | 5.103 | 86.79 |
@@ -497,7 +497,7 @@ Following WorldStereo \[70\], we evaluate WorldStereo 2.0 on the single-view sc
 
 | Frozen Parts | VAE Types | Camera Metrics | Visual Quality | User Study |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(lr)6-8(lr)9-10 |  | RotErr$\downarrow$ | TransErr$\downarrow$ | ATE$\downarrow$ | Q-Align$\uparrow$ | CLIP-IQA+$\uparrow$ | Laion-Aes$\uparrow$ | Camera$\uparrow$ | Quality$\uparrow$ |
+|  |  | RotErr$\downarrow$ | TransErr$\downarrow$ | ATE$\downarrow$ | Q-Align$\uparrow$ | CLIP-IQA+$\uparrow$ | Laion-Aes$\uparrow$ | Camera$\uparrow$ | Quality$\uparrow$ |
 | Main DiT | Video-VAE | 0.762 | 1.245 | 2.141 | 4.149 | <u>0.547</u> | 5.257 | 84.85% | 46.46% |
 | Main DiT | Keyframe-VAE | 0.768 | 1.149 | <u>2.027</u> | 4.060 | 0.520 | 5.210 | – | – |
 | None | Keyframe-VAE | <u>0.578</u> | <u>1.115</u> | 2.245 | **4.237** | **0.554** | **5.278** | **93.81%** | 60.61% |
@@ -512,7 +512,7 @@ We quantitatively evaluate the camera control capability of WorldStereo 2.0 in T
 
 |  | Configuration | Photometric Metrics | Consistency | Camera Metrics |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(lr)6-7(lr)8-10 |  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$_{m}\uparrow$ | SSIM$_{m}\uparrow$ | RotErr$\downarrow$ | TransErr$\downarrow$ | ATE$\downarrow$ |
+|  |  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$_{m}\uparrow$ | SSIM$_{m}\uparrow$ | RotErr$\downarrow$ | TransErr$\downarrow$ | ATE$\downarrow$ |
 |  | Camera control baseline | 16.13 | 0.474 | 0.349 | 28.81 | 0.448 | 0.396 | 0.053 | 0.071 |
 | A | GGM and SSM++ (A) | 20.94 | 0.640 | 0.170 | 30.27 | 0.623 | 0.407 | 0.047 | 0.046 |
 | B | Trainable FFN (A,B) | 21.56 | <u>0.667</u> | <u>0.162</u> | 30.44 | 0.624 | 0.351 | **0.036** | **0.035** |
@@ -601,8 +601,8 @@ We evaluate point map reconstruction on scene-level datasets (7-Scenes, NRGBD) a
 
 | **Method** | **7-Scenes** (scene) | **NRGBD** (scene) | **DTU** (object) |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-9 (lr)10-13 | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ |  |  |  |  |  |  |
-| 2-3 (lr)4-5 (lr)6-7 (lr)8-9 (lr)10-11 (lr)12-13 | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. |
+|  | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ | Acc. $\downarrow$ | Comp. $\downarrow$ |  |  |  |  |  |  |
+|  | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. | Mean | Med. |
 | Fast3R \[75\] | 0.096 | 0.065 | 0.145 | 0.093 | 0.135 | 0.091 | 0.163 | 0.104 | 3.340 | 1.919 | 2.929 | 1.125 |
 | CUT3R \[64\] | 0.094 | 0.051 | 0.101 | 0.050 | 0.104 | 0.041 | 0.079 | 0.031 | 4.742 | 2.600 | 3.400 | 1.316 |
 | FLARE \[84\] | 0.085 | 0.058 | 0.142 | 0.104 | 0.053 | 0.024 | 0.051 | 0.025 | 2.541 | 1.468 | 3.174 | 1.420 |
@@ -629,7 +629,7 @@ In Table 12, we jointly report camera pose estimation and depth estimation on R
 
 | **Method** | **Camera Pose** (Avg.) | **Depth** (Avg.) |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (r)4-5 | AUC@30$\uparrow$ | RTA@30$\uparrow$ | AbsRel$\downarrow$ | $\delta{<}1.25\uparrow$ |
+|  | AUC@30$\uparrow$ | RTA@30$\uparrow$ | AbsRel$\downarrow$ | $\delta{<}1.25\uparrow$ |
 | Fast3R \[75\] | 61.68 | 81.86 | 0.353 | 0.666 |
 | CUT3R \[64\] | 81.47 | 95.10 | 0.260 | 0.704 |
 | FLARE \[84\] | 80.01 | 95.23 | 0.445 | 0.551 |
@@ -644,7 +644,7 @@ In Table 12, we jointly report camera pose estimation and depth estimation on R
 
 | **Method** | **NVS** (Avg.) |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
+|  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
 | FLARE \[84\] | 15.84 | 0.545 | 0.500 |
 | AnySplat \[29\] | 18.57 | 0.626 | 0.255 |
 | WorldMirror 1.0 (L) | 20.38 | 0.658 | 0.163 |
@@ -660,7 +660,7 @@ Following \[3\], we evaluate surface normal estimation on ScanNet \[12\], NYUv
 
 | **Method** | **ScanNet** | **NYUv2** | **iBims-1** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (r)5-7 (r)8-10 | mean $\downarrow$ | med $\downarrow$ | $22.5^{\circ}\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^{\circ}\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^{\circ}\uparrow$ |
+|  | mean $\downarrow$ | med $\downarrow$ | $22.5^{\circ}\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^{\circ}\uparrow$ | mean $\downarrow$ | med $\downarrow$ | $22.5^{\circ}\uparrow$ |
 | OASIS \[11\] | 32.8 | 28.5 | 38.5 | 29.2 | 23.4 | 48.4 | 32.6 | 24.6 | 46.6 |
 | EESNU \[2\] | – | – | – | 16.2 | 8.5 | 77.2 | 20.0 | 8.4 | 73.4 |
 | Omnidata v1 \[17\] | 22.9 | 12.3 | 66.1 | 23.1 | 12.9 | 66.3 | 19.0 | 7.5 | 76.1 |
@@ -703,7 +703,7 @@ Figure 27: **Comparison with Pow3R and MapAnything under different prior conditi
 
 | **Configuration** | **\#GPUs** | **32 views** | **64 views** | **128 views** | **256 views** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (r)5-6 (r)7-8 (r)9-10 |  | Mem. (GB) | Time (s) | Mem. (GB) | Time (s) | Mem. (GB) | Time (s) | Mem. (GB) | Time (s) |
+|  |  | Mem. (GB) | Time (s) | Mem. (GB) | Time (s) | Mem. (GB) | Time (s) | Mem. (GB) | Time (s) |
 | Baseline (FP32, 1 GPU) | 1 | 24.95 | 2.45 | 38.56 | 6.27 | 59.26 | 18.00 | OOM | OOM |
 | \+ BF16 | 1 | 15.10 | 2.11 | 25.06 | 5.65 | 41.73 | 16.96 | 75.05 | 56.96 |
 | \+ SP ($\times$2 GPUs) | 2 | 26.32 | 1.59 | 41.31 | 3.73 | 64.75 | 10.53 | OOM | OOM |

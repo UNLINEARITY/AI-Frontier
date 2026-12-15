@@ -182,7 +182,7 @@ Figure 6: **<span><span>TxGemma</span>-Chat</span> can be prompted to explain it
 
 | **Model** | ChemBench | GPQA (Diamond) | Humanity’s Last Exam |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 | Mini | Preference | Chemistry | Chemistry & Biology |
+|  | Mini | Preference | Chemistry | Chemistry & Biology |
 | Agentic-Tx(Gemini 2.5-Pro) | **84.5** | **66.2** | **81.7** | **20.1** |
 | Agentic-Tx(Gemini 2.0-Pro) | 83.4 | 65.5 | 62.4 | 14.5 |
 | Agentic-Tx(Gemini 1.5-Pro) | 80.6 | 65.0 | 51.8 | 11.9 |

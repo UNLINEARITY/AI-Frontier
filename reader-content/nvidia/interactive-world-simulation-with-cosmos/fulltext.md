@@ -595,7 +595,7 @@ SF-DMD recovers much of this loss while retaining 4-step generation. Relative to
 
 | **Stage** | **Steps** | **Quality $\uparrow$** | **Reference-frame agreement** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 4-6 |  |  | **PSNR (dB) $\uparrow$** | **SSIM $\uparrow$** | **LPIPS $\downarrow$** |
+|  |  |  | **PSNR (dB) $\uparrow$** | **SSIM $\uparrow$** | **LPIPS $\downarrow$** |
 | Bidirectional | 35 | <u>73.385</u> | <u>13.452</u> | **0.591** | <u>0.454</u> |
 | Causal TF | 35 | 72.367 | 12.482 | 0.502 | 0.516 |
 | TF-dCM | 4 | 72.375 | 11.847 | 0.525 | 0.512 |
@@ -2068,7 +2068,7 @@ The runtime specializes the parallelism in Sec. 4.2 with two rank axes. Context 
 
 | **Views** | **Mode** | **GPUs** | **Layout** | **Chunk wall time (ms)** | **Change** | **FPS** | **Mem.** |  |
 |:--:|:---|:--:|:---|---:|---:|---:|:--:|:--:|
-| 5-6 |  |  |  | eager | shipped |  |  | GiB |
+|  |  |  |  | eager | shipped |  |  | GiB |
 | *Single GPU* |  |  |  |  |  |  |  |  |
 | 1 | RGB | 1 | 1 model | 524 (512–535) | 364 (362–423) | $-$30% | 32.6 | 33.6 |
 | 4 | RGB | 1 | 1 model | 1,457 | 1,166 | $-$20% | 10.2 | 37.6 |
@@ -2124,7 +2124,7 @@ To characterize latency variation and small-GPU joint generation, Tab. D.8 suppl
 
 | **Views** | **GPUs** | **Mode** | **Chunk wall time (ms)** | **Chunks** | **Runs** |  |
 |:--:|:--:|:---|---:|---:|---:|---:|
-| 4-5 |  |  | p50 | p95 |  |  |
+|  |  |  | p50 | p95 |  |  |
 | 1 | 1 | RGB | 433 | 453 | 700 | 5 |
 | 1 | 1 | RGB + LiDAR | 1,535 | 1,690 | 140 | 1 |
 | 1 | 2 | RGB + LiDAR | 927 | 1,029 | 140 | 1 |

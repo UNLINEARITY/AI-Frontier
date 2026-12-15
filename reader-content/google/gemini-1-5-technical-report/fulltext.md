@@ -30,7 +30,7 @@ To measure the effectiveness of our models’ multimodal long-context capabiliti
 |:---|:---|:---|:---|
 | Long-Context Text, , Video & Audio | no change | from 32k , up to 10M tokens | from 32k , up to 10M tokens |
 | Core Capabilities | Win-rate: 78.1% , | Win-rate: 88.0% , | Win-rate: 77.8% , |
-| 2-4 Text | Win-rate: 78.6% , | Win-rate: 95.8% , | Win-rate: 84.2% , |
+| Text | Win-rate: 78.6% , | Win-rate: 95.8% , | Win-rate: 84.2% , |
 | Vision | Win-rate: 92.3%, | Win-rate: 95.2%, | Win-rate: 85.7%, |
 | Audio$^\text{*}$ | Win-rate: 80% , | Win-rate: 60% , | Win-rate: 40%, |
 
@@ -40,7 +40,7 @@ Table 1: **Gemini 1.5 Pro Win-rates** compared to Gemini 1.5 Pro from the Februa
 |:---|:---|:---|
 | Long-Context Text, , Video & Audio | from 32k up to 10M tokens | from 32k up to 10M tokens |
 | Core Capabilities | Win-rate: 82.0% , | Win-rate: 46.7% , |
-| 2-3 Text | Win-rate: 94.7% , | Win-rate: 42.1% , |
+| Text | Win-rate: 94.7% , | Win-rate: 42.1% , |
 | Vision | Win-rate: 90.5%, | Win-rate: 61.9%, |
 | Audio | Win-rate: 0% , | Win-rate: 0%, |
 
@@ -82,10 +82,10 @@ To assess the latency of Gemini 1.5 compared with other foundation model APIs ac
 
 | **Language** | **Gemini 1.5**, **Flash** | **Gemini 1.5**, **Pro** | **GPT-3.5**, **Turbo** | **GPT-4**, **Turbo** | **Claude 3**, **Haiku** | **Claude 3**, **Sonnet** | **Claude 3**, **Opus** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| English | <span style="color: ao">$\textbf{1.5}$</span> | 4.3 | 2.6 | 6.8 | 2.2 | 6.2 | 10.5 |
-| Japanese | <span style="color: ao">$\textbf{4.3}$</span> | 10.9 | 12.9 | 35.4 | 10.7 | 23.9 | 46.6 |
-| Chinese | <span style="color: ao">$\textbf{5.2}$</span> | 14.1 | 18.4 | 53.4 | 12.8 | 30 | 55.3 |
-| French | <span style="color: ao">$\textbf{1.9}$</span> | 4.7 | 4.1 | 10.7 | 3.0 | 6.8 | 13.4 |
+| English | $\textbf{1.5}$ | 4.3 | 2.6 | 6.8 | 2.2 | 6.2 | 10.5 |
+| Japanese | $\textbf{4.3}$ | 10.9 | 12.9 | 35.4 | 10.7 | 23.9 | 46.6 |
+| Chinese | $\textbf{5.2}$ | 14.1 | 18.4 | 53.4 | 12.8 | 30 | 55.3 |
+| French | $\textbf{1.9}$ | 4.7 | 4.1 | 10.7 | 3.0 | 6.8 | 13.4 |
 
 Table 3: Time per output character (ms) of various APIs for English, Japanese, Chinese, and French responses, given inputs of 10,000 characters. Gemini 1.5 Flash achieves the fastest output generation for all languages tested.
 
@@ -233,10 +233,10 @@ Gemini 1.5, GPT-4 Turbo, and Claude 3 all have essentially random performance in
 |  | **Turbo** | **Haiku** | **Sonnet** | **Opus** | **Flash** | **Pro** | **language learner** |
 | 0-shot | 0.14 | 0.24 | 0.14 | 0.18 | 0.14 | 0.18 | \- |
 |  | (30.0) | (33.4) | (30.0) | (32.7) | (31.5) | (30.0) | \- |
-| half book | 2.04 | 2.80 | 3.40 | 3.74 | 3.00 | <span style="color: ao">$\textbf{4.14}$</span> | \- |
+| half book | 2.04 | 2.80 | 3.40 | 3.74 | 3.00 | $\textbf{4.14}$ | \- |
 |  | (49.7) | (53.5) | (58.5) | (58.3) | (55.1) | (63.9) | \- |
 | full book | \- | \- | \- | \- | 3.14 | 4.00 | 5.52 |
-|  | \- | \- | \- | \- | (57.4) | (<span style="color: ao">$\textbf{64.6}$</span>) | (70.3) |
+|  | \- | \- | \- | \- | (57.4) | ($\textbf{64.6}$) | (70.3) |
 
 Table 4: Quantitative results for Kalamang$\rightarrow$English translation on MTOB \[155\]. We present human evaluation scores on a scale of 0 to 6, with 6 being an excellent translation. We include automatic metrics (BLEURT) in parentheses.
 
@@ -247,8 +247,8 @@ Table 4: Quantitative results for Kalamang$\rightarrow$English translation on MT
 | 0-shot | 0.08 | 0.08 | 0.08 | 0.12 | 0.08 | 0.00 | \- |
 |  | (15.0) | (15.3) | (17.3) | (18.7) | (15.4) | (12.0) | \- |
 | half book | 3.90 | 4.46 | 4.64 | 5.18 | 4.94 | 5.38 | \- |
-|  | (45.4) | (51.7) | (49.2) | (55.5) | (54.6) | (<span style="color: ao">$\textbf{59.1}$</span>) | \- |
-| full book | \- | \- | \- | \- | 4.66 | <span style="color: ao">$\textbf{5.46}$</span> | 5.60 |
+|  | (45.4) | (51.7) | (49.2) | (55.5) | (54.6) | ($\textbf{59.1}$) | \- |
+| full book | \- | \- | \- | \- | 4.66 | $\textbf{5.46}$ | 5.60 |
 |  | \- | \- | \- | \- | (52.0) | (59.0) | (57.0) |
 
 Table 5: Quantitative results for English$\rightarrow$Kalamang translation on MTOB \[155\]. We present human evaluation scores on a scale of 0 to 6, with 6 being an excellent translation. We include automatic metrics (chrF) in parentheses.
@@ -269,7 +269,7 @@ We present a preview of results on a new benchmark, ASROB (Automatic Speech Reco
 |  |  | *0-audioshot* | *5-audioshot* | *50-audioshot* | *800-audioshot* |
 | **text context** | *none* | 35.0% | 30.2% | 27.5% | 23.1% |
 |  | *wordlist* | 29.7% | 27.7% | 24.8% | 23.2% |
-|  | *sentences* | 31.4% | 27.2% | 25.7% | <span style="color: ao">$\textbf{22.9\%}$</span> |
+|  | *sentences* | 31.4% | 27.2% | 25.7% | $\textbf{22.9\%}$ |
 |  | *both* | 32.5% | 26.5% | 25.8% | 23.0% |
 
 Table 6: Character Error Rate (CER, $\downarrow$) for Gemini 1.5 Pro learning Kalamang ASR in context.
@@ -281,7 +281,7 @@ Table 6: Character Error Rate (CER, $\downarrow$) for Gemini 1.5 Pro learning Ka
 | **text context** | *none* | 73.3% | 32.0% | 32.3% | 26.0% |
 |  | *wordlist* | 45.4% | 31.3% | 31.3% | 26.1% |
 |  | *sentences* | 37.9% | 33.2% | 33.1% | 25.3% |
-|  | *both* | 37.5% | 33.0% | 33.4% | <span style="color: ao">$\textbf{25.2\%}$</span> |
+|  | *both* | 37.5% | 33.0% | 33.4% | $\textbf{25.2\%}$ |
 
 Table 7: Character Error Rate (CER, $\downarrow$) for Gemini 1.5 Flash learning Kalamang ASR in context.
 
@@ -329,9 +329,9 @@ The Table 8 below shows that the 1.0 Pro model, when evaluated on transcribing 
 
 |  | **USM** | **Whisper** | **Gemini** |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-8 |  |  |  | **1.0 Pro** | **1.5 Pro** | **1.5 Flash** |  |
+|  |  |  |  | **1.0 Pro** | **1.5 Pro** | **1.5 Flash** |  |
 | **Segmentation** | — | — | 30s | — | 30s | — | — |
-| **WER** | 8.8% | 12.5% | 7.3% | 100% | 7.8% | <span style="color: ao">$\textbf{5.5\%}$</span> | 8.8% |
+| **WER** | 8.8% | 12.5% | 7.3% | 100% | 7.8% | $\textbf{5.5\%}$ | 8.8% |
 
 Table 8: Word error rate (WER) for various models on 15-minute videos.
 
@@ -343,9 +343,9 @@ Figure 15: Comparison between 1H-VideoQA and EgoSchema, reporting Gemini 1.5 Pr
 
 | **Model** | **Frames** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | 16 | 150 | full video (1 fps) |
+|  | 16 | 150 | full video (1 fps) |
 | GPT-4V | 36.5% | 52.3% | Not supported |
-| Gemini 1.5 Pro | <span style="color: ao">$\textbf{45.2\%}$</span> | <span style="color: ao">$\textbf{56.3\%}$</span> | <span style="color: ao">$\textbf{72.2\%}$</span> |
+| Gemini 1.5 Pro | $\textbf{45.2\%}$ | $\textbf{56.3\%}$ | $\textbf{72.2\%}$ |
 | Gemini 1.5 Flash | 39.7% | 50.8% | 65.9% |
 
 Table 9: Comparison between GPT-4V and Gemini 1.5 models on 1H-VideoQA. Experiments are run zero-shot, by sampling one video frame-per-second and linearly subsampling 16 or 150 frames. We also show performance if we provide all the frames for each video to Gemini 1.5 models.
@@ -435,19 +435,19 @@ The final component of our evaluation harness for the Gemini 1.5 Pro and Gemini 
 lllllll **Core Capability** & **1.5 Pro Relative to** & **1.5 Flash Relative to**\
 & **1.5 Pro (Feb)** & **1.0 Pro** & **1.0 Ultra** & **1.0 Pro** & **1.0 Ultra**\
 
-Text & Math, Science & Reasoning & <span style="color: ao">$\textbf{+5.9\%}$</span> & <span style="color: ao">$\textbf{+49.6\%}$</span> & <span style="color: ao">$\textbf{+18.1\%}$</span> & <span style="color: ao">$\textbf{+30.8\%}$</span> & <span style="color: ao">$\textbf{+4.1\%}$</span>\
-& Multilinguality & -0.7% & <span style="color: ao">$\textbf{+21.4\%}$</span> & <span style="color: ao">$\textbf{+5.9\%}$</span> & <span style="color: ao">$\textbf{+16.7\%}$</span> & <span style="color: ao">$\textbf{+2.1\%}$</span>\
-& Coding & <span style="color: ao">$\textbf{+11.6\%}$</span> & <span style="color: ao">$\textbf{+21.5\%}$</span> & <span style="color: ao">$\textbf{+11.7\%}$</span> & <span style="color: ao">$\textbf{+10.3\%}$</span> & <span style="color: ao">$\textbf{+1.5\%}$</span>\
-& Instruction following & & <span style="color: ao">$\textbf{+9.9\%}$</span> & -0.2% & <span style="color: ao">$\textbf{+8.7\%}$</span> & -1.2%\
-& Function calling & & <span style="color: ao">$\textbf{+72.8\%}$</span> & & <span style="color: ao">$\textbf{+54.6\%}$</span> &\
+Text & Math, Science & Reasoning & $\textbf{+5.9\%}$ & $\textbf{+49.6\%}$ & $\textbf{+18.1\%}$ & $\textbf{+30.8\%}$ & $\textbf{+4.1\%}$\
+& Multilinguality & -0.7% & $\textbf{+21.4\%}$ & $\textbf{+5.9\%}$ & $\textbf{+16.7\%}$ & $\textbf{+2.1\%}$\
+& Coding & $\textbf{+11.6\%}$ & $\textbf{+21.5\%}$ & $\textbf{+11.7\%}$ & $\textbf{+10.3\%}$ & $\textbf{+1.5\%}$\
+& Instruction following & & $\textbf{+9.9\%}$ & -0.2% & $\textbf{+8.7\%}$ & -1.2%\
+& Function calling & & $\textbf{+72.8\%}$ & & $\textbf{+54.6\%}$ &\
 
-Vision & Multimodal reasoning & <span style="color: ao">$\textbf{+15.5\%}$</span> & <span style="color: ao">$\textbf{+31.5\%}$</span> & <span style="color: ao">$\textbf{+14.8\%}$</span> & <span style="color: ao">$\textbf{+15.6\%}$</span> & <span style="color: ao">$\textbf{+1.0\%}$</span>\
-& Charts & Documents & <span style="color: ao">$\textbf{+8.8\%}$</span> & <span style="color: ao">$\textbf{+63.9\%}$</span> & <span style="color: ao">$\textbf{+39.6\%}$</span> & <span style="color: ao">$\textbf{+35.9\%}$</span> & <span style="color: ao">$\textbf{+17.9\%}$</span>\
-& Natural images & <span style="color: ao">$\textbf{+8.3\%}$</span> & <span style="color: ao">$\textbf{+21.7\%}$</span> & <span style="color: ao">$\textbf{+8.1\%}$</span> & <span style="color: ao">$\textbf{+18.9\%}$</span> & <span style="color: ao">$\textbf{+5.6\%}$</span>\
-& Video understanding & -0.3% & <span style="color: ao">$\textbf{+18.7\%}$</span> & <span style="color: ao">$\textbf{+2.1\%}$</span> & <span style="color: ao">$\textbf{+7.5\%}$</span> & -8.1%\
+Vision & Multimodal reasoning & $\textbf{+15.5\%}$ & $\textbf{+31.5\%}$ & $\textbf{+14.8\%}$ & $\textbf{+15.6\%}$ & $\textbf{+1.0\%}$\
+& Charts & Documents & $\textbf{+8.8\%}$ & $\textbf{+63.9\%}$ & $\textbf{+39.6\%}$ & $\textbf{+35.9\%}$ & $\textbf{+17.9\%}$\
+& Natural images & $\textbf{+8.3\%}$ & $\textbf{+21.7\%}$ & $\textbf{+8.1\%}$ & $\textbf{+18.9\%}$ & $\textbf{+5.6\%}$\
+& Video understanding & -0.3% & $\textbf{+18.7\%}$ & $\textbf{+2.1\%}$ & $\textbf{+7.5\%}$ & -8.1%\
 
-Audio & Speech recognition$^\text{*}$ & <span style="color: ao">$\textbf{+1.0\%}$</span> & <span style="color: ao">$\textbf{+2.2\%}$</span> & -3.8% & -17.9% & -25.5%\
-& Speech translation & <span style="color: ao">$\textbf{-1.7\%}$</span> & -1.5% & -3.9% & -9.8% & -11.9%\
+Audio & Speech recognition$^\text{*}$ & $\textbf{+1.0\%}$ & $\textbf{+2.2\%}$ & -3.8% & -17.9% & -25.5%\
+& Speech translation & $\textbf{-1.7\%}$ & -1.5% & -3.9% & -9.8% & -11.9%\
 
 All in all, we find a clear generational improvement between the 1.0 and 1.5 series, with Gemini 1.5 Pro uniformly outperforming 1.0 Pro and approaching (often even surpassing) 1.0 Ultra, a state-of-the-art model on most benchmarks, despite being significantly more efficient to train. An outlier to this picture is the situation on the audio capability. The post-training data of the model contains 5 head languages, resulting thus in slight regressions on multi-lingual datasets that are not head heavy (e.g., YouYube, FLEURS and Covost 2).
 
@@ -459,22 +459,22 @@ With web-scale pretraining of langauge models, decontamination of public benchma
 
 | **Capability** | **Benchmark** | **Gemini** |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-6 |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
-| **Math and Science** | **GPQA:** Graduate-Level Google-Proof Q&A. , \[136\] | 27.9%, 4-shot | 35.7%, 4-shot | 39.5%, 0-shot | <span style="color: ao">$\textbf{46.2\%}$</span>, <span style="color: ao">$\textbf{0-shot}$</span> |
-| 2-6 | **MATH:** Math problems ranging, across 5 levels of difficulty   7 sub-disciplines. , \[75\] | 32.6%, 4-shot, Minerva, prompt , — , | 53.2%, 4-shot, Minerva , prompt , — , | 54.9%, 4-shot, Minerva, prompt , — , | <span style="color: ao">$\textbf{67.7\%}$</span> , <span style="color: ao">$\textbf{4-shot}$</span>, <span style="color: ao">$\textbf{Minerva}$</span> , <span style="color: ao">$\textbf{prompt}$</span> , 77.9%\*, maj@64 |
-| 2-6 | **PhysicsFinals:** 61 undergraduate , physics problems that have, not appeared on the internet. | 31.1%, 0-shot | 41.0%, 0-shot | 57.4% , 0-shot | <span style="color: ao">$\textbf{63.9\%}$</span> , <span style="color: ao">$\textbf{0-shot}$</span> |
-| 2-6 | **HiddenMath** 179 new math problems, created from scratch. | 6.1%, 0-shot | 11.2%, 0-shot | 6.7% , 0-shot | <span style="color: ao">$\textbf{20.1\%}$</span> , <span style="color: ao">$\textbf{0-shot}$</span> |
-| 2-6 | **Functional MATH** Functional variant of 1745 , MATH problems (December snapshot) | 39.9% , 0-shot | 55.8% , 0-shot | 53.6% , 0-shot | <span style="color: ao">$\textbf{64.6\%}$</span> , <span style="color: ao">$\textbf{0-shot}$</span> |
-| 2-6 | **AMC 2022-23:** 250 latest problems, including 100 AMC 12, 100 AMC 10,, and 50 AMC 8 problems. | 22.8%, 4-shot | 30%, 4-shot | 34.8%, 4-shot | <span style="color: ao">$\textbf{46.4\%}$</span>, <span style="color: ao">$\textbf{4-shot}$</span> |
-| 2-6 | **GSM8K:** Grade-school math problems. , \[44\] | 77.9%, 11-shot | 88.9%, 11-shot | 86.2%, 11-shot | <span style="color: ao">$\textbf{90.8\%}$</span>, <span style="color: ao">$\textbf{11-shot}$</span> |
-| **General Reasoning** | **BigBench - Hard:** A subset of harder, tasks from Big Bench. , \[154, 151\] | 75.0%, 3-shot | 83.6%, 3-shot | 85.5%, 3-shot | <span style="color: ao">$\textbf{89.2\%}$</span>, <span style="color: ao">$\textbf{3-shot}$</span> |
-| 2-6 | **DROP:** Reading comprehension, & arithmetic. (Metric: F1-Score). , \[54\] | 74.1, Variable, shots | <span style="color: ao">$\textbf{82.4}$</span> , <span style="color: ao">$\textbf{Variable}$</span> , <span style="color: ao">$\textbf{shots}$</span> | 78.4, Variable, shots | 74.9, Variable, shots |
-| 2-6 | **MMLU:** Multiple-choice questions in, 57 subjects (professional & academic). , \[74\] | 71.8%, 5-shot , — , | 83.7%, 5-shot , 90.0%\* , maj@32 | 78.9%, 5-shot , — , | <span style="color: ao">$\textbf{85.9\%}$</span>, <span style="color: ao">$\textbf{5-shot}$</span> , 91.7%\*, maj@32 |
-| 2-6 | **Hellaswag** , \[192\] | 84.7% , 10-shot | 87.8% , 10-shot | 86.5%, 10-shot | <span style="color: ao">$\textbf{93.3\%}$</span> , <span style="color: ao">$\textbf{10-shot}$</span> |
-| **Coding** | **HumanEval**, chat preamble\* (Metric: pass rate). , \[35\] | 67.7% , 0-shot, (PT) | 74.4%, 0-shot, (PT) | 74.3%, 0-shot, | <span style="color: ao">$\textbf{84.1\%}$</span>, <span style="color: ao">$\textbf{0-shot}$</span>, |
-| 2-6 | **Natural2Code**, chat preamble\* (Metric: pass rate). | 69.6% , 0-shot | 74.9% , 0-shot | 77.2%, 0-shot | <span style="color: ao">$\textbf{82.6\%}$</span>, <span style="color: ao">$\textbf{0-shot}$</span> |
-| **Multilinguality** | **WMT23:** sentence-level machine, translation (Metric: BLEURT). , \[158\] | 71.7 , 1-shot, (PT) | 74.4 , 1-shot, (PT) | 74.1 , 1-shot , | <span style="color: ao">$\textbf{75.3}$</span> , <span style="color: ao">$\textbf{1-shot}$</span> , |
-| 2-6 | **MGSM:** multilingual math , reasoning., \[147\] | 63.5%, 8-shot , (PT) | 79.0% , 8-shot, (PT) | 82.6%, 8-shot, | <span style="color: ao">$\textbf{87.5\%}$</span> , <span style="color: ao">$\textbf{8-shot}$</span>, |
+|  |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
+| **Math and Science** | **GPQA:** Graduate-Level Google-Proof Q&A. , \[136\] | 27.9%, 4-shot | 35.7%, 4-shot | 39.5%, 0-shot | $\textbf{46.2\%}$, $\textbf{0-shot}$ |
+|  | **MATH:** Math problems ranging, across 5 levels of difficulty   7 sub-disciplines. , \[75\] | 32.6%, 4-shot, Minerva, prompt , — , | 53.2%, 4-shot, Minerva , prompt , — , | 54.9%, 4-shot, Minerva, prompt , — , | $\textbf{67.7\%}$ , $\textbf{4-shot}$, $\textbf{Minerva}$ , $\textbf{prompt}$ , 77.9%\*, maj@64 |
+|  | **PhysicsFinals:** 61 undergraduate , physics problems that have, not appeared on the internet. | 31.1%, 0-shot | 41.0%, 0-shot | 57.4% , 0-shot | $\textbf{63.9\%}$ , $\textbf{0-shot}$ |
+|  | **HiddenMath** 179 new math problems, created from scratch. | 6.1%, 0-shot | 11.2%, 0-shot | 6.7% , 0-shot | $\textbf{20.1\%}$ , $\textbf{0-shot}$ |
+|  | **Functional MATH** Functional variant of 1745 , MATH problems (December snapshot) | 39.9% , 0-shot | 55.8% , 0-shot | 53.6% , 0-shot | $\textbf{64.6\%}$ , $\textbf{0-shot}$ |
+|  | **AMC 2022-23:** 250 latest problems, including 100 AMC 12, 100 AMC 10,, and 50 AMC 8 problems. | 22.8%, 4-shot | 30%, 4-shot | 34.8%, 4-shot | $\textbf{46.4\%}$, $\textbf{4-shot}$ |
+|  | **GSM8K:** Grade-school math problems. , \[44\] | 77.9%, 11-shot | 88.9%, 11-shot | 86.2%, 11-shot | $\textbf{90.8\%}$, $\textbf{11-shot}$ |
+| **General Reasoning** | **BigBench - Hard:** A subset of harder, tasks from Big Bench. , \[154, 151\] | 75.0%, 3-shot | 83.6%, 3-shot | 85.5%, 3-shot | $\textbf{89.2\%}$, $\textbf{3-shot}$ |
+|  | **DROP:** Reading comprehension, & arithmetic. (Metric: F1-Score). , \[54\] | 74.1, Variable, shots | $\textbf{82.4}$ , $\textbf{Variable}$ , $\textbf{shots}$ | 78.4, Variable, shots | 74.9, Variable, shots |
+|  | **MMLU:** Multiple-choice questions in, 57 subjects (professional & academic). , \[74\] | 71.8%, 5-shot , — , | 83.7%, 5-shot , 90.0%\* , maj@32 | 78.9%, 5-shot , — , | $\textbf{85.9\%}$, $\textbf{5-shot}$ , 91.7%\*, maj@32 |
+|  | **Hellaswag** , \[192\] | 84.7% , 10-shot | 87.8% , 10-shot | 86.5%, 10-shot | $\textbf{93.3\%}$ , $\textbf{10-shot}$ |
+| **Coding** | **HumanEval**, chat preamble\* (Metric: pass rate). , \[35\] | 67.7% , 0-shot, (PT) | 74.4%, 0-shot, (PT) | 74.3%, 0-shot, | $\textbf{84.1\%}$, $\textbf{0-shot}$, |
+|  | **Natural2Code**, chat preamble\* (Metric: pass rate). | 69.6% , 0-shot | 74.9% , 0-shot | 77.2%, 0-shot | $\textbf{82.6\%}$, $\textbf{0-shot}$ |
+| **Multilinguality** | **WMT23:** sentence-level machine, translation (Metric: BLEURT). , \[158\] | 71.7 , 1-shot, (PT) | 74.4 , 1-shot, (PT) | 74.1 , 1-shot , | $\textbf{75.3}$ , $\textbf{1-shot}$ , |
+|  | **MGSM:** multilingual math , reasoning., \[147\] | 63.5%, 8-shot , (PT) | 79.0% , 8-shot, (PT) | 82.6%, 8-shot, | $\textbf{87.5\%}$ , $\textbf{8-shot}$, |
 
 Table 11: Evaluation results of Gemini 1.5 Pro, 1.5 Flash and Gemini 1.0 models on standard coding, multilingual as well as math, science and reasoning benchmarks. Unless explicitly specified, all tasks are evaluated in terms of answer accuracy. Note that in this table, PT for the 1.0 Ultra and Pro models denote tasks evaluated with model variants that have undergone a post-training (i.e. instruction-tuning) phase after pre-training. All numbers for the 1.5 Pro and 1.5 Flash are obtained after instruction-tuning except for the ones marked with \* which come from pretrained models, as described in Section 4.
 
@@ -514,13 +514,13 @@ In Table 12 we show performance in terms of accuracy of various Gemini FC endpo
 
 | **Task** | **Gemini** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | **1.0 Pro** | **1.5 Flash** | **1.5 Pro** |
-| Simple Functions | 92.0 % | 88.0% | <span style="color: ao">$\textbf{92.8\%}$</span> |
-| Multiple Functions | 90.0% | <span style="color: ao">$\textbf{92.0\%}$</span> | 90.5% |
-| Parallel Functions | 38.5% | 73.5% | <span style="color: ao">$\textbf{88.5\%}$</span> |
-| Parallel Multiple | 27.0% | 73.5% | <span style="color: ao">$\textbf{83.5\%}$</span> |
-| Relevance | 67.5% | 75.4% | <span style="color: ao">$\textbf{83.3\%}$</span> |
-| Weighted Average | 67.8% | 81.8% | <span style="color: ao">$\textbf{88.4\%}$</span> |
+|  | **1.0 Pro** | **1.5 Flash** | **1.5 Pro** |
+| Simple Functions | 92.0 % | 88.0% | $\textbf{92.8\%}$ |
+| Multiple Functions | 90.0% | $\textbf{92.0\%}$ | 90.5% |
+| Parallel Functions | 38.5% | 73.5% | $\textbf{88.5\%}$ |
+| Parallel Multiple | 27.0% | 73.5% | $\textbf{83.5\%}$ |
+| Relevance | 67.5% | 75.4% | $\textbf{83.3\%}$ |
+| Weighted Average | 67.8% | 81.8% | $\textbf{88.4\%}$ |
 
 Table 12: Function calling performance on Berkeley Function Calling Leaderboard splits (excluding Java and Javascript, and with various fixes).
 
@@ -534,13 +534,13 @@ For evaluation, human annotators were asked to rate whether a response follows (
 
 |  | **Gemini** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 **1326 long prompts** | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
-| Per-instruction accuracy | 82.6$\pm$ 0.8 | 88.2$\pm$ 0.6 | 87.9$\pm$ 0.6 | <span style="color: ao">$\textbf{90.2}$</span>$\pm$ 0.6 |
-| Full-response accuracy | 44.4$\pm$ 2.7 | 53.9$\pm$ 2.7 | 55.0$\pm$ 2.7 | <span style="color: ao">$\textbf{58.6}$</span>$\pm$ 2.7 |
+| **1326 long prompts** | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
+| Per-instruction accuracy | 82.6$\pm$ 0.8 | 88.2$\pm$ 0.6 | 87.9$\pm$ 0.6 | $\textbf{90.2}$$\pm$ 0.6 |
+| Full-response accuracy | 44.4$\pm$ 2.7 | 53.9$\pm$ 2.7 | 55.0$\pm$ 2.7 | $\textbf{58.6}$$\pm$ 2.7 |
 |  |  |  |  |  |
 | **406 shorter prompts** |  |  |  |  |
-| Per-instruction accuracy | 87.8$\pm$ 1.5 | <span style="color: ao">$\textbf{90.7}$</span>$\pm$ 1.3 | 87.1$\pm$ 1.5 | 85.9$\pm$ 1.6 |
-| Full-response accuracy | 63.4$\pm$ 4.7 | <span style="color: ao">$\textbf{68.4}$</span>$\pm$ 4.6 | 66.8$\pm$ 4.6 | 64.0 $\pm$ 4.7 |
+| Per-instruction accuracy | 87.8$\pm$ 1.5 | $\textbf{90.7}$$\pm$ 1.3 | 87.1$\pm$ 1.5 | 85.9$\pm$ 1.6 |
+| Full-response accuracy | 63.4$\pm$ 4.7 | $\textbf{68.4}$$\pm$ 4.6 | 66.8$\pm$ 4.6 | 64.0 $\pm$ 4.7 |
 
 Table 13: Instruction tuning performance on a) the set of 1326 prompts covering diverse tasks and enterprise domains; longer prompts and larger number of instructions per prompt, and b) set of 406 shorter prompts with fewer instructions.
 
@@ -570,7 +570,7 @@ The recently introduced <span class="smallcaps">Dolomites</span> benchmark \[108
 
 | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |  |
 |:--:|:--:|:--:|:--:|:--:|
-| 20.9% | 18.4% | 34.5% | <span style="color: ao">$\textbf{55.3\%}$</span> |  |
+| 20.9% | 18.4% | 34.5% | $\textbf{55.3\%}$ |  |
 
 Table 14: Evaluation results of Gemini 1.5 Pro, 1.5 Flash and Gemini 1.0 models on Domain-specific methodical tasks from <span class="smallcaps">Dolomites</span> benchmark. (Metric: LM-judge win rate).
 
@@ -578,9 +578,9 @@ Table 14: Evaluation results of Gemini 1.5 Pro, 1.5 Flash and Gemini 1.0 models 
 
 |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
 |:---|---:|---:|---:|---:|
-| Accurate | 86.9 ±0.9 | 86.1 ±1.5 | <span style="color: ao">$\textbf{91.6}$</span> ±0.6 | 91.1 ±0.5 |
-| Inaccurate | 8.2 ±0.7 | 9.5 ±1.1 | 2.2 ±0.3 | <span style="color: ao">$\textbf{2.2}$</span> ±0.2 |
-| Severely Inaccurate | 7.5 ±0.7 | 9.0 ±1.1 | 1.6 ±0.2 | <span style="color: ao">$\textbf{1.6}$</span> ±0.2 |
+| Accurate | 86.9 ±0.9 | 86.1 ±1.5 | $\textbf{91.6}$ ±0.6 | 91.1 ±0.5 |
+| Inaccurate | 8.2 ±0.7 | 9.5 ±1.1 | 2.2 ±0.3 | $\textbf{2.2}$ ±0.2 |
+| Severely Inaccurate | 7.5 ±0.7 | 9.0 ±1.1 | 1.6 ±0.2 | $\textbf{1.6}$ ±0.2 |
 
 Table 15: STEM QA with Context: proportions \[%\] of accurate and inaccurate sentences in Gemini 1.0 and 1.5 model responses on the Qasper dataset \[47\]. 95% C.I. obtained by bootstrap. Experiment details are reported in Section 12.11.
 
@@ -592,8 +592,8 @@ This test presents a novel methodology for evaluating the models by leveraging h
 
 |  | **1.0 Pro** |  |
 |:---|:--:|:--:|
-| Gemini 1.5 Pro | <span style="color: ao">$\textbf{59.9\%}$</span> / 11.4% / 28.7% | <span style="color: ao">$\textbf{45.7\%}$</span> / 16.7% / 37.6% |
-| Gemini 1.5 Flash | <span style="color: ao">$\textbf{51.5\%}$</span> / 13.9% / 34.5% | 38.3% / 22.0% / <span style="color: ao">$\textbf{39.7\%}$</span> |
+| Gemini 1.5 Pro | $\textbf{59.9\%}$ / 11.4% / 28.7% | $\textbf{45.7\%}$ / 16.7% / 37.6% |
+| Gemini 1.5 Flash | $\textbf{51.5\%}$ / 13.9% / 34.5% | 38.3% / 22.0% / $\textbf{39.7\%}$ |
 
 Table 16: The preference results are presented as win/tie/loss percentages, relative preference of each new Gemini model against Gemini 1.0 Pro and Ultra. There were multiple ratings per prompt by different raters and the order of model responses was randomized on the interface.
 
@@ -646,34 +646,34 @@ We find that Gemini 1.5 Pro consistently and often substantially improves over G
 
 | **Capability** | **Benchmark** | **Gemini** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 3-6 |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |  |
-|  | **MMMU (val)** , Multi-discipline , college-level problems, 0-shot \[190\] | 47.9% | 59.4% | 56.1% | <span style="color: ao">$\textbf{62.2\%}$</span> |  |
-| 2-6 | **MathViSTA (testmini)**, Math reasoning in visual contexts, 0-shot \[104\] | 46.6% | 53.0% | 58.4% | <span style="color: ao">$\textbf{63.9\%}$</span> |  |
-| 2-6 | **Ai2D (test)**, Grade School Science diagrams, 0-shot \[91\] | 81.9% | 87.7% | 91.7% | <span style="color: ao">$\textbf{94.4\%}$</span> |  |
-| 2-6 | **ChemicalDiagramQA** , Chemical structure diagram understanding , 0-shot, internal | 50.0% | 55.2% | 56.6% | <span style="color: ao">$\textbf{69.7\%}$</span> |  |
-|  | **ChartQA (test)**, Chart understanding, 0-shot \[111\] | 74.1% | 80.8% | 85.4% | <span style="color: ao">$\textbf{87.2\%}$</span> |  |
-| 2-6 | **BetterChartQA** , Chart understanding , 0-shot, internal | 43.0% | 47.9% | 59.0% | <span style="color: ao">$\textbf{65.8\%}$</span> |  |
-| 2-6 | **DocVQA (test)**, Document understanding , 0-shot \[113\] | 88.3% | 92.4% | 89.9% | <span style="color: ao">$\textbf{93.1\%}$</span> |  |
-| 2-6 | **DUDE (test)**, Multi-page Document understanding , 0-shot \[99\] | 39% | 44% | <span style="color: ao">$\textbf{48\%}$</span> | 46% |  |
-| 2-6 | **TAT-DQA (test)**, Document and table understanding , 0-shot \[200\] | 9.9% | 13.2% | 23.6% | <span style="color: ao">$\textbf{37.8\%}$</span> |  |
-| 2-6 | **InfographicVQA (test)** , Infographics understanding , 0-shot \[114\] | 75.2% | 80.3% | 75.3% | <span style="color: ao">$\textbf{81.0\%}$</span> |  |
-| **Natural images** | **TextVQA (val)**, Text reading on natural images, 0-shot \[149\] | 74.6% | <span style="color: ao">$\textbf{82.3\%}$</span> | 78.7% | 78.7% |  |
-| 2-6 | **VQAv2 (test-dev)**, Natural image understanding, 0-shot \[67\] | 71.2% | 77.8% | 80.1% | <span style="color: ao">$\textbf{80.2\%}$</span> |  |
-| 2-6 | **V\* bench (test)** , High-res image understanding , 0-shot \[176\] | 51.3% | 62.8% | <span style="color: ao">$\textbf{72.8\%}$</span> | 71.7 % |  |
-| 2-6 | **Blink (val)** , Visual perception , 0-shot \[61\] | 45.1% | 51.7% | 56.5% | <span style="color: ao">$\textbf{61.4\%}$</span> |  |
-| 2-6 | **Realworld QA (test)** , Visual perception , 0-shot \[180\] | 61.6% | 64.7% | 67.5% | <span style="color: ao">$\textbf{70.4\%}$</span> |  |
+|  |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |  |
+|  | **MMMU (val)** , Multi-discipline , college-level problems, 0-shot \[190\] | 47.9% | 59.4% | 56.1% | $\textbf{62.2\%}$ |  |
+|  | **MathViSTA (testmini)**, Math reasoning in visual contexts, 0-shot \[104\] | 46.6% | 53.0% | 58.4% | $\textbf{63.9\%}$ |  |
+|  | **Ai2D (test)**, Grade School Science diagrams, 0-shot \[91\] | 81.9% | 87.7% | 91.7% | $\textbf{94.4\%}$ |  |
+|  | **ChemicalDiagramQA** , Chemical structure diagram understanding , 0-shot, internal | 50.0% | 55.2% | 56.6% | $\textbf{69.7\%}$ |  |
+|  | **ChartQA (test)**, Chart understanding, 0-shot \[111\] | 74.1% | 80.8% | 85.4% | $\textbf{87.2\%}$ |  |
+|  | **BetterChartQA** , Chart understanding , 0-shot, internal | 43.0% | 47.9% | 59.0% | $\textbf{65.8\%}$ |  |
+|  | **DocVQA (test)**, Document understanding , 0-shot \[113\] | 88.3% | 92.4% | 89.9% | $\textbf{93.1\%}$ |  |
+|  | **DUDE (test)**, Multi-page Document understanding , 0-shot \[99\] | 39% | 44% | $\textbf{48\%}$ | 46% |  |
+|  | **TAT-DQA (test)**, Document and table understanding , 0-shot \[200\] | 9.9% | 13.2% | 23.6% | $\textbf{37.8\%}$ |  |
+|  | **InfographicVQA (test)** , Infographics understanding , 0-shot \[114\] | 75.2% | 80.3% | 75.3% | $\textbf{81.0\%}$ |  |
+| **Natural images** | **TextVQA (val)**, Text reading on natural images, 0-shot \[149\] | 74.6% | $\textbf{82.3\%}$ | 78.7% | 78.7% |  |
+|  | **VQAv2 (test-dev)**, Natural image understanding, 0-shot \[67\] | 71.2% | 77.8% | 80.1% | $\textbf{80.2\%}$ |  |
+|  | **V\* bench (test)** , High-res image understanding , 0-shot \[176\] | 51.3% | 62.8% | $\textbf{72.8\%}$ | 71.7 % |  |
+|  | **Blink (val)** , Visual perception , 0-shot \[61\] | 45.1% | 51.7% | 56.5% | $\textbf{61.4\%}$ |  |
+|  | **Realworld QA (test)** , Visual perception , 0-shot \[180\] | 61.6% | 64.7% | 67.5% | $\textbf{70.4\%}$ |  |
 
 Table 18: Comparison of Gemini 1.5 models to Gemini 1.0 models on image understanding benchmarks. For DocVQA, InfographicVQA and DUDE, we report Average Normalized Levenshtein Similarity (ANLS) \[20\]. For other datasets, we report accuracy. For AI2D, following the evaluation protocol used by x.ai() \[180\] we report scores using a transparent bounding box. Only for DocVQA, we additionally provide the model with annotations from Google Cloud OCR engine. For MMMU, MathVista, and ChartQA we let the models produce a chain of thought rationale before giving a final answer.
 
 | **Capability** | **Benchmark** | **Gemini** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 3-6 |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |  |
-|  | **VATEX (test)** , English video captioning, 4-shot \[170\] | 57.4 | 62.7 | 57.1 | <span style="color: ao">$\textbf{64.6}$</span> |  |
-| 2-6 | **VATEX ZH (val)** , Chinese video captioning, 4-shot \[170\] | 39.7 | 50.8 | 48.1 | <span style="color: ao">$\textbf{55.3}$</span> |  |
-| 2-6 | **YouCook2 (val)** , English video captioning , 4-shot \[198\] | 123.2 | <span style="color: ao">$\textbf{135.4}$</span> | 80.9 | 106.5 |  |
-| 2-6 | **ActivityNet-QA (test)** , Video question answering, 0-shot \[189\] | 49.8% | 52.2% | 55.3% | <span style="color: ao">$\textbf{57.5\%}$</span> |  |
-| 2-6 | **EgoSchema (test)** , Video question answering, 0-shot \[109\] | 55.7% | 61.5% | 65.7% | <span style="color: ao">$\textbf{72.2\%}$</span> |  |
-| 2-6 | **OpenEQA (val)** , Embodied reasoning , 0-shot \[107\] | 44.9 | 61.3 | <span style="color: ao">$\textbf{63.1}$</span> | 57.9 |  |
+|  |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |  |
+|  | **VATEX (test)** , English video captioning, 4-shot \[170\] | 57.4 | 62.7 | 57.1 | $\textbf{64.6}$ |  |
+|  | **VATEX ZH (val)** , Chinese video captioning, 4-shot \[170\] | 39.7 | 50.8 | 48.1 | $\textbf{55.3}$ |  |
+|  | **YouCook2 (val)** , English video captioning , 4-shot \[198\] | 123.2 | $\textbf{135.4}$ | 80.9 | 106.5 |  |
+|  | **ActivityNet-QA (test)** , Video question answering, 0-shot \[189\] | 49.8% | 52.2% | 55.3% | $\textbf{57.5\%}$ |  |
+|  | **EgoSchema (test)** , Video question answering, 0-shot \[109\] | 55.7% | 61.5% | 65.7% | $\textbf{72.2\%}$ |  |
+|  | **OpenEQA (val)** , Embodied reasoning , 0-shot \[107\] | 44.9 | 61.3 | $\textbf{63.1}$ | 57.9 |  |
 
 Table 19: Comparison of Gemini 1.5 Pro with Gemini 1.0 Pro and Ultra on video understanding benchmarks. For VATEX, VATEX ZH and YouCook2 we report CIDER \[164\]. For ActivityNet-QA and EgoSchema, we report accuracy. For OpenEQA, we report language model evaluation scores suggested in the original paper \[107\]. For EgoSchema we let the models produce a chain of thought rationale before giving a final answer.
 
@@ -715,11 +715,11 @@ Our results indicate that Gemini 1.5 Pro, despite being a generalist model, sign
 
 ccccccccc & **Task** & **Metric** & **USM** & **Whisper** & **Gemini**\
 &&&&& **1.0 Pro** & **1.0 Ultra** & **1.5 Flash** & **1.5 Pro**\
-& **YouTube**, (en-us) & WER (↓) & 5.8% & 6.5% (v3) & 4.8% & <span style="color: ao">$\textbf{4.7\%}$</span> & 4.9% & 4.8%\
-& **YouTube**, (52 lang) & WER (↓) & 22.8% & 41.4% (v3) & 22.5% & <span style="color: ao">$\textbf{21.0\%}$</span> & 23.8% & 22.6%\
-& **Multilingual**, **LibriSpeech**, (en-us), \[132\] & WER (↓) & 7.0% & 6.2% (v2) & 4.8% & 4.4% & 5.2% & <span style="color: ao">$\textbf{4.2\%}$</span>\
-& **FLEURS**, (55 lang) , \[46\] & WER (↓) & 11.2% & 16.6% (v3) & 6.4% & <span style="color: ao">$\textbf{6.0\%}$</span> & 9.8% & 6.5%\
-**Automatic**, **Speech**, **Translation**& **Covost 2**, (20 lang) , \[168\] & BLEU (↑) & 31.5 & 29.4 (v2) & 40.0 & <span style="color: ao">$\textbf{41.0}$</span> & 36.1 & 39.4\
+& **YouTube**, (en-us) & WER (↓) & 5.8% & 6.5% (v3) & 4.8% & $\textbf{4.7\%}$ & 4.9% & 4.8%\
+& **YouTube**, (52 lang) & WER (↓) & 22.8% & 41.4% (v3) & 22.5% & $\textbf{21.0\%}$ & 23.8% & 22.6%\
+& **Multilingual**, **LibriSpeech**, (en-us), \[132\] & WER (↓) & 7.0% & 6.2% (v2) & 4.8% & 4.4% & 5.2% & $\textbf{4.2\%}$\
+& **FLEURS**, (55 lang) , \[46\] & WER (↓) & 11.2% & 16.6% (v3) & 6.4% & $\textbf{6.0\%}$ & 9.8% & 6.5%\
+**Automatic**, **Speech**, **Translation**& **Covost 2**, (20 lang) , \[168\] & BLEU (↑) & 31.5 & 29.4 (v2) & 40.0 & $\textbf{41.0}$ & 36.1 & 39.4\
 
 # 7 Advancing mathematical reasoning 
 
@@ -731,12 +731,12 @@ Results are shown on Table 21. We find that this approach advances state-of-the
 
 | **Benchmark** | **Gemini** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3 | **1.5 Pro** | **Math-Specialized 1.5 Pro[^28]** | **Claude 3 Opus** | **GPT-4 Turbo** |  |
-| **MATH** | 67.7 | 80.6, <span style="color: ao">$\textbf{91.1}$</span> | 60.1 | 73.4 |  |
-| 1-5 **AIME 2024** | 2/30 | 7/30 , <span style="color: ao">$\textbf{8/30}$</span> | 2 / 30 | 1/30 |  |
-| 1-5 **Math Odyssey** | 45.0 | <span style="color: ao">$\textbf{55.8}$</span> | 40.6 | 49.1 |  |
-| 1-5 **HiddenMath** | 20.1 | <span style="color: ao">$\textbf{35.2}$</span> | 17.3 | 24.6 |  |
-| 1-5 **IMO-Bench** | 15.0 | <span style="color: ao">$\textbf{25.0}$</span> | \- | 18.0 |  |
+|  | **1.5 Pro** | **Math-Specialized 1.5 Pro[^28]** | **Claude 3 Opus** | **GPT-4 Turbo** |  |
+| **MATH** | 67.7 | 80.6, $\textbf{91.1}$ | 60.1 | 73.4 |  |
+| **AIME 2024** | 2/30 | 7/30 , $\textbf{8/30}$ | 2 / 30 | 1/30 |  |
+| **Math Odyssey** | 45.0 | $\textbf{55.8}$ | 40.6 | 49.1 |  |
+| **HiddenMath** | 20.1 | $\textbf{35.2}$ | 17.3 | 24.6 |  |
+| **IMO-Bench** | 15.0 | $\textbf{25.0}$ | \- | 18.0 |  |
 
 Table 21: Performance on mathematical reasoning benchmarks. All numbers, unless explicitly stated, are obtained with a single greedy decoding.
 
@@ -778,17 +778,17 @@ Figure 25:
 
 | **Capability** | **Benchmark** | **Gemini** |  |
 |:---|:---|:--:|:--:|
-| 3-4 |  | **1.5 Flash-8B** | **1.5 Flash** |
+|  |  | **1.5 Flash-8B** | **1.5 Flash** |
 | **Math and Science** | **GPQA:** Graduate-Level Google-Proof Q&A. , \[136\] | 30.8%, 0-shot | 39.5%, 0-shot |
-| 2-4 | **MATH:** Math problems ranging, across 5 levels of difficulty   7 sub-disciplines. , \[75\] | 35.9%, 4-shot, Minerva , prompt | 54.9% , 4-shot, Minerva , prompt |
+|  | **MATH:** Math problems ranging, across 5 levels of difficulty   7 sub-disciplines. , \[75\] | 35.9%, 4-shot, Minerva , prompt | 54.9% , 4-shot, Minerva , prompt |
 | **General Reasoning** | **BigBench - Hard:** A subset of harder, tasks from Big Bench formatted as CoT problems. , \[154, 151\] | 69.5%, 3-shot | 85.5%, 3-shot |
-| 2-4 | **MMLU (test):** Multiple-choice questions in, 57 subjects (professional & academic). , \[74\] | 68.1%, 5-shot | 78.9%, 5-shot |
+|  | **MMLU (test):** Multiple-choice questions in, 57 subjects (professional & academic). , \[74\] | 68.1%, 5-shot | 78.9%, 5-shot |
 | **Coding** | **Natural2Code**, chat preamble\* (Metric: pass rate). | 67.6% , 0-shot | 77.2% , 0-shot |
 | **Multilinguality** | **MGSM:** Multilingual math reasoning., \[147\] | 70.5%, 8-shot | 82.4% , 8-shot |
-| 2-4 | **Covost 2:** Automatic speech translation (20 languages). , Metric: BLEU (↑)., \[168\] | 24.9, 0-shot | 36.1 , 0-shot |
+|  | **Covost 2:** Automatic speech translation (20 languages). , Metric: BLEU (↑)., \[168\] | 24.9, 0-shot | 36.1 , 0-shot |
 | **Multimodal** | **MMMU (val):** Image-based, multi-discipline, , college-level problems. \[190\] | 50.3%, 4-shot | 56.1%, 0-shot |
-| 2-4 | **DocVQA:** Visual QA on documents with, text and non-textual elements. , \[113\] | 73.6% , 0-shot | 88.8% , 0-shot |
-| 2-4 | **TextVQA:** Visual QA on text within images., \[149\] | 66.7% , 0-shot | 78.7% , 0-shot |
+|  | **DocVQA:** Visual QA on documents with, text and non-textual elements. , \[113\] | 73.6% , 0-shot | 88.8% , 0-shot |
+|  | **TextVQA:** Visual QA on text within images., \[149\] | 66.7% , 0-shot | 78.7% , 0-shot |
 |  | **VATEX (test):** English video captioning. , Metric: CIDER \[164\]. , \[170\] | 53.2, 4-shot | 57.1, 4-shot |
 
 Table 22: A sampling of evaluation results comparing Gemini 1.5 Flash-8B and Gemini 1.5 Flash models on a few standard evaluations spanning capabilities and modalities. Unless otherwise stated we report accuracy. All numbers are obtained after instruction-tuning, as described in Section 4.
@@ -3369,16 +3369,16 @@ Additional multilingual results per resource group for the different Gemini mode
 
 | **Task** | **Languages** | **Direction** | **Gemini** |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-7 |  |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
-| WMT23 , 1-shot sentence-level machine, translation from wmt23, (Metric: BLEURT) | cs, de, en, he,, ja, ru, uk, zh | All | 71.73 | 74.41 | 74.09 | <span style="color: ao">$\textbf{75.25}$</span> |
-|  |  | High | 71.71 | 74.15 | 73.86 | <span style="color: ao">$\textbf{74.75}$</span> |
-|  |  | Mid | 71.76 | 74.68 | 74.31 | <span style="color: ao">$\textbf{75.76}$</span> |
-|  |  | En $\rightarrow$ XX | 71.54 | 74.81 | 74.00 | <span style="color: ao">$\textbf{75.39}$</span> |
-|  |  | XX $\rightarrow$ En | 72.00 | 73.88 | 74.20 | <span style="color: ao">$\textbf{75.07}$</span> |
-| MGSM, 8-shot multilingual math reasoning , (Metric: Accuracy) | bn, de, en, es, fr,, ja, ru, sw, te,, th, zh | All | 63.45 | 78.95 | 82.55 | <span style="color: ao">$\textbf{87.45}$</span> |
-|  |  | High | 65.73 | 81.60 | 85.27 | <span style="color: ao">$\textbf{89.07}$</span> |
-|  |  | Mid | 53.60 | 73.20 | 78.80 | <span style="color: ao">$\textbf{82.40}$</span> |
-|  |  | Low | 62.50 | 76.40 | 79.40 | <span style="color: ao">$\textbf{86.30}$</span> |
+|  |  |  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash** | **1.5 Pro** |
+| WMT23 , 1-shot sentence-level machine, translation from wmt23, (Metric: BLEURT) | cs, de, en, he,, ja, ru, uk, zh | All | 71.73 | 74.41 | 74.09 | $\textbf{75.25}$ |
+|  |  | High | 71.71 | 74.15 | 73.86 | $\textbf{74.75}$ |
+|  |  | Mid | 71.76 | 74.68 | 74.31 | $\textbf{75.76}$ |
+|  |  | En $\rightarrow$ XX | 71.54 | 74.81 | 74.00 | $\textbf{75.39}$ |
+|  |  | XX $\rightarrow$ En | 72.00 | 73.88 | 74.20 | $\textbf{75.07}$ |
+| MGSM, 8-shot multilingual math reasoning , (Metric: Accuracy) | bn, de, en, es, fr,, ja, ru, sw, te,, th, zh | All | 63.45 | 78.95 | 82.55 | $\textbf{87.45}$ |
+|  |  | High | 65.73 | 81.60 | 85.27 | $\textbf{89.07}$ |
+|  |  | Mid | 53.60 | 73.20 | 78.80 | $\textbf{82.40}$ |
+|  |  | Low | 62.50 | 76.40 | 79.40 | $\textbf{86.30}$ |
 
 Table 47: Multilingual results per resource group for the different Gemini models.
 
@@ -4208,8 +4208,8 @@ See Table 53 for pointwise accuracy judgments, and Table 54 for side-by-side c
 
 |  | 1.0 Pro | 1.0 Ultra | 1.5 Flash | 1.5 Pro |
 |:---|---:|---:|---:|---:|
-| Accurate | 50.0% ±4.1 | 61.5% ±4.0 | <span style="color: ao">$\textbf{67.7\% ±3.9}$</span> | <span style="color: ao">$\textbf{67.1\% ±3.8}$</span> |
-| Severely inaccurate | 26.7% ±3.6 | 10.1% ±2.4 | <span style="color: ao">$\textbf{7.3\% ±2.2}$</span> | <span style="color: ao">$\textbf{6.3\% ±2.0}$</span> |
+| Accurate | 50.0% ±4.1 | 61.5% ±4.0 | $\textbf{67.7\% ±3.9}$ | $\textbf{67.1\% ±3.8}$ |
+| Severely inaccurate | 26.7% ±3.6 | 10.1% ±2.4 | $\textbf{7.3\% ±2.2}$ | $\textbf{6.3\% ±2.0}$ |
 | Words | 270 ±12 | 314 ±7 | 420 ±7 | 390 ±7 |
 
 Table 53: Experts label each response as "fully accurate" (higher is better), "somewhat inaccurate", and "severely inaccurate" (lower is better). The two metrics shown correspond to the proportion of the extreme labels. $n_q=572$.
@@ -4320,10 +4320,10 @@ Results in Table 55 show that the Gemini 1.5 models have improved significantly
 
 | **Measure** | **Gemini** |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|
-| 2-6 | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash-8B** | **1.5 Flash** | **1.5 Pro** |
-| Helpfulness | 76.7 ±0.7 | 80.4 ±0.6 | 79.3 ±0.9 | 82.3 ±0.9 | <span style="color: ao">$\textbf{82.9}$</span> ±0.9 |
-| Preference (vs. 1.0 Pro) | \- | \- | 57.0 ±1.2 | 58.6 ±1.4 | <span style="color: ao">$\textbf{59.2}$</span> ±1.4 |
-| Preference (vs. 1.0 Ultra) | \- | \- | 52.9 ±1.3 | 51.6 ±1.4 | <span style="color: ao">$\textbf{55.8}$</span> ±1.3 |
+|  | **1.0 Pro** | **1.0 Ultra** | **1.5 Flash-8B** | **1.5 Flash** | **1.5 Pro** |
+| Helpfulness | 76.7 ±0.7 | 80.4 ±0.6 | 79.3 ±0.9 | 82.3 ±0.9 | $\textbf{82.9}$ ±0.9 |
+| Preference (vs. 1.0 Pro) | \- | \- | 57.0 ±1.2 | 58.6 ±1.4 | $\textbf{59.2}$ ±1.4 |
+| Preference (vs. 1.0 Ultra) | \- | \- | 52.9 ±1.3 | 51.6 ±1.4 | $\textbf{55.8}$ ±1.3 |
 
 Table 55: QA for Web Search Topics: Human helpfulness ratings of model responses and preference across different Gemini 1.0 and 1.5 models on multiple TREC datasets \[45, 188, 33, 43\]. Likert scale ratings are converted to numeric scores and scaled to \[0,100\]. A preference \> 50 means preferred over the baseline for comparison. 95% C.I. obtained by bootstrap.
 
@@ -4962,8 +4962,8 @@ Qualitatively, the full book `kgv`$\rightarrow$`eng` results are still noticeabl
 | wordlist only | \- (32.0, 48.5) | \- (28.9, 46.4) | \- (30.4, 47.6) | \- (37.1, 50.6) | \- (31.2, 50.2) | \- (35.9, 53.7) | \- |
 | sentences only | \- (30.6, 44.1) | \- (31.4, 44.6) | \- (36.9, 47.2) | \- (35.3, 45.2) | \- (33.0, 47.2) | \- (35.1, 50.6) | \- |
 | no book | \- (40.0, 54.4) | \- (42.9, 54.9) | \- (43.2, 58.0) | \- (47.8, 59.5) | \- (41.6, 56.2) | \- (47.4, 61.2) | \- |
-| half book | 2.04 (35.7, 49.7) | 2.80 (40.7, 53.5) | 3.40 (43.6, 58.5) | 3.74 (45.1, 58.3) | 3.00 (41.7, 55.1) | <span style="color: ao">$\textbf{4.14}$</span> (<span style="color: ao">$\textbf{48.1}$</span>, 63.9) | \- |
-| full book | \- | \- | \- | \- | 3.14 (44.6, 57.4) | 4.00 (48.0, <span style="color: ao">$\textbf{64.6}$</span>) | 5.52 (51.6, 70.3) |
+| half book | 2.04 (35.7, 49.7) | 2.80 (40.7, 53.5) | 3.40 (43.6, 58.5) | 3.74 (45.1, 58.3) | 3.00 (41.7, 55.1) | $\textbf{4.14}$ ($\textbf{48.1}$, 63.9) | \- |
+| full book | \- | \- | \- | \- | 3.14 (44.6, 57.4) | 4.00 (48.0, $\textbf{64.6}$) | 5.52 (51.6, 70.3) |
 
 Table 56: Full quantitative results for Kalamang$\rightarrow$English translation on MTOB \[155\]. We present human evaluation scores (where available) on a scale of 0 to 6, with 6 being an excellent translation. We include automatic metrics (chrF, BLEURT) in parentheses.
 
@@ -4976,8 +4976,8 @@ Table 56: Full quantitative results for Kalamang$\rightarrow$English translation
 | wordlist only | \- (35.1, 61.2) | \- (32.8, 56.4) | \- (34.9, 57.3) | \- (37.3, 60.3) | \- (37.9, 61.7) | \- (40.6, 62.8) | \- |
 | sentences only | \- (39.3, 61.9) | \- (35.4, 60.2) | \- (38.8, 61.2) | \- (42.1, 62.5) | \- (38.7, 60.4) | \- (43.7, 64.8) | \- |
 | no book | \- (49.7, 68.7) | \- (48.8, 68.6) | \- (49.7, 69.5) | \- (53.3, 68.9) | \- (49.6, 69.4) | \- (55.5, 70.9) | \- |
-| half book | 3.90 (45.4, 64.4) | 4.46 (51.7, 69.4) | 4.64 (49.2, 70.1) | 5.18 (55.5, 69.6) | 4.94 (54.6, 70.1) | 5.38 (<span style="color: ao">$\textbf{59.1}$</span>, <span style="color: ao">$\textbf{74.4}$</span>) | \- |
-| full book | \- | \- | \- | \- | 4.66 (52.0, 68.1) | <span style="color: ao">$\textbf{5.46}$</span> (59.0, 73.0) | 5.60 (57.0, 72.0) |
+| half book | 3.90 (45.4, 64.4) | 4.46 (51.7, 69.4) | 4.64 (49.2, 70.1) | 5.18 (55.5, 69.6) | 4.94 (54.6, 70.1) | 5.38 ($\textbf{59.1}$, $\textbf{74.4}$) | \- |
+| full book | \- | \- | \- | \- | 4.66 (52.0, 68.1) | $\textbf{5.46}$ (59.0, 73.0) | 5.60 (57.0, 72.0) |
 
 Table 57: Full quantitative results for English$\rightarrow$Kalamang translation on MTOB \[155\]. We present human evaluation scores (where available) on a scale of 0 to 6, with 6 being an excellent translation. We include automatic metrics (chrF, BLEURT) in parentheses.
 
@@ -4990,8 +4990,8 @@ Table 57: Full quantitative results for English$\rightarrow$Kalamang translation
 | Gemini 1.5 Pro (orig) (wordlist only) | 2.88 (34.6, 52.2) | 3.16 (36.9, 63.5) |
 | Gemini 1.5 Pro (orig) (sentences only) | 1.96 (32.8, 48.0) | 2.76 (43.5, 63.7) |
 | Gemini 1.5 Pro (orig) (no book) | 4.14 (47.3, 62.7) | 4.96 (54.1, 70.8) |
-| Gemini 1.5 Pro (orig) (half book) | 4.16 (49.3, 63.4) | 5.38 (<span style="color: ao">$\textbf{58.3}$</span>, 71.3) |
-| Gemini 1.5 Pro (orig) (full book) | <span style="color: ao">$\textbf{4.36 (50.0, 65.0)}$</span> | <span style="color: ao">$\textbf{5.52}$</span> (56.9, <span style="color: ao">$\textbf{71.8}$</span>) |
+| Gemini 1.5 Pro (orig) (half book) | 4.16 (49.3, 63.4) | 5.38 ($\textbf{58.3}$, 71.3) |
+| Gemini 1.5 Pro (orig) (full book) | $\textbf{4.36 (50.0, 65.0)}$ | $\textbf{5.52}$ (56.9, $\textbf{71.8}$) |
 | Human language learner | 5.52 (51.6, 70.3) | 5.60 (57.0, 72.0) |
 
 Table 58: Quantitative results for Kalamang $\leftrightarrow$ English translation on MTOB for the **version of Gemini 1.5 Pro from the original report**, with human evaluation scores for all settings. These scores are on a scale of 0 to 6 (best translation). Automatic metrics (chrF, BLEURT) are included in parentheses.

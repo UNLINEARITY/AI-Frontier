@@ -205,7 +205,7 @@ We find in Table 4 that for RT-1, we do not lose performance adding simulation 
 
 |  | Real Objects | Sim Objects (not seen in real) |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-3 (lr)4-5 |  | Seen Skill | Seen Skill | Unseen Skill |
+|  |  | Seen Skill | Seen Skill | Unseen Skill |
 | Models | Training Data | w/ Objects | w/ Objects | w/ Objects |
 | RT-1 | <span style="color: blue">Real Only</span> | 92 | 23 | 7 |
 | RT-1 | <span style="color: blue">Real</span> + | 90(-2) | **87(+64)** | **33(+26)** |
@@ -242,7 +242,7 @@ Table 6 shows our results (on instructions in Appendix Table 12). Except for o
 
 |  | SayCan tasks in Kitchen1 | SayCan tasks in Kitchen2 |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | Planning | Execution | Planning | Execution |  |  |
+|  | Planning | Execution | Planning | Execution |  |  |
 | Original SayCan \[1\]$^*$ | 73 | 47 | \- | \- |  |  |
 | SayCan w/ Gato \[42\] | 87 | 33 | 87 | 0 |  |  |
 | SayCan w/ BC-Z \[19\] | 87 | 53 | 87 | 13 |  |  |
@@ -256,7 +256,7 @@ While previous works have shown the scaling abilities of Transformer-based model
 
 |  | Generalization |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 6-9 Models | % Tasks | % Data | Seen Tasks |  | All | Unseen Tasks | Distractors | Backgrounds |  |
+| Models | % Tasks | % Data | Seen Tasks |  | All | Unseen Tasks | Distractors | Backgrounds |  |
 | Smaller Data |  |  |  |  |  |  |  |  |  |
 | RT-1(ours) | 100 | 100 | 97 |  | 73 | 76 | 83 | 59 |  |
 | RT-1 | 100 | 51 | 71 |  | 50 | 52 | 39 | 59 |  |
@@ -574,7 +574,7 @@ We find in Table 9 that for RT-1, we do not lose performance adding simulation 
 
 |  | Real Objects | Sim Objects (not seen in real) |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-3 (lr)4-5 |  | Seen Skill | Seen Skill | Unseen Skill |
+|  |  | Seen Skill | Seen Skill | Unseen Skill |
 | Models | Training Data | w/ Objects | w/ Objects | w/ Objects |
 | RT-1 | Real Only | 92 | 23 | 7 |
 | RT-1 | Real + Sim | 90 | **87** | **33** |
@@ -619,7 +619,7 @@ As shown in Table 11, except for original SayCan, all methods get 87% as planni
 
 |  | SayCan tasks in Kitchen1 | SayCan tasks in Kitchen2 |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | Planning | Execution | Planning | Execution |  |  |
+|  | Planning | Execution | Planning | Execution |  |  |
 | Original SayCan \[1\]$^*$ | 73 | 47 | \- | \- |  |  |
 | SayCan w/ Gato \[42\] | 87 | 33 | 87 | 0 |  |  |
 | SayCan w/ BC-Z \[19\] | 87 | 53 | 87 | 13 |  |  |
@@ -659,7 +659,7 @@ As described in Sec. 5.1, in order to run large Transformer models on real robo
 
 |  |  |  | Distractors | Backgrounds |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-7 (lr)8-8 Model | Seen Tasks | Unseen Tasks | All | Easy | Medium | Hard | All | Inference Time (ms) |  |  |  |  |
+| Model | Seen Tasks | Unseen Tasks | All | Easy | Medium | Hard | All | Inference Time (ms) |  |  |  |  |
 | Gato \[42\] | 65 (-32) | 52 (-24) | 43 (-40) | 71 | 44 | 29 | 35 (-24) | 129 |  |  |  |  |
 | BC-Z \[19\] | 72 (-25) | 19 (-57) | 47 (-36) | 100 | 67 | 7 | 41 (-18) | 5.3 |  |  |  |  |
 | BC-Z XL | 56 (-41) | 43 (-33) | 23 (-60) | 57 | 33 | 0 | 35 (-24) | 5.9 |  |  |  |  |

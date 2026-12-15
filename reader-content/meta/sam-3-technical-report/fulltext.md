@@ -190,16 +190,12 @@ We evaluate SAM 3 across image and video segmentation, few-shot adaptation to d
 | SAM 2.1 L | 77.9 | 90.7 | 79.6 | 77.9 | 78.4 | 89.3 | 47.9<sup>†</sup> |
 | **SAM 3** | **78.4** | **92.2** | **88.5** | **83.5** | **84.4** | **89.7** | **60.3** |
 
-9
-
-|              |           |          |          |          |
-|:-------------|:---------:|:--------:|:--------:|:--------:|
-|              |           |          |          |          |
-|              | Avg. mIoU |          |          |          |
-| 2-4**Model** |  1-click  | 3-clicks | 5-clicks |   FPS    |
-| SAM 1 H      |   58.5    |   77.0   |   82.1   |   41.0   |
-| SAM 2.1 L    | **66.4**  |   80.3   |   84.3   | **93.0** |
-| **SAM 3**    |   66.1    | **81.3** | **85.1** |   43.5   |
+|  | **Avg. mIoU** |  |  |  |
+|---|---|---|---|---|
+| **Model** | **1-click** | **3-clicks** | **5-clicks** | **FPS** |
+| SAM 1 H | 58.5 | 77.0 | 82.1 | 41.0 |
+| SAM 2.1 L | **66.4** | 80.3 | 84.3 | **93.0** |
+| **SAM 3** | 66.1 | **81.3** | **85.1** | 43.5 |
 
 Table 7: Interactive image segmentation on the SA-37 benchmark.
 
@@ -311,7 +307,6 @@ Training with presence can be considered as a form of post-training and occurs i
 
 **SAM 3 and AI Verifiers.** AI verifiers improve performance over the final SAM 3 model alone on the PCS task, as shown in Table 9d, with per-domain results in Table 14. We first replace the presence score from SAM 3 with a presence score from the Exhaustivity Verification (EV) AI verifier (given the image and noun phrase with no objects as input, the probability of *not exhaustive*, defined in Table 22). This results in a +7.2 point gain in cgF<sub>1</sub>, from both IL_MCC and pmF<sub>1</sub>. The reason why EV presence score can even improve pmF<sub>1</sub> is because it serves as a better calibration of object scores. Then we apply the Mask Verification (MV) AI verifier to each mask, and remove the rejected masks. This results in a further +1.1 point gain in cgF<sub>1</sub>. The system closes nearly half the gap between SAM 3 and human performance, which indicates potential further improvements of SAM 3 by scaling up the SA-Co/SYN data and SAM 3 model size.
 
-max width=
 
 |  | **Average** | **Metaclip** | **SA-1B** | **Crowded** | **Food&Drink** | **Sports Equip.** | **Attributes** | **Wiki-Common** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -550,25 +545,25 @@ This stage retains only the highest quality, exhaustivity verified data (e.g., S
 | **Dataset** | **Ingested As** | **Train** | **Test** | **Stage 1** | **Stage 2** | **Stage 3** | **Stage 4** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | *Promptable Visual Segmentation- In Images* |  |  |  |  |  |  |  |
-| SA-1B | Image |  |  |  |  |  |  |
-| SA-Co/VIDEO | Frames |  |  |  |  |  |  |
-| SA-Co/VIDEO-EXT | Frames |  |  |  |  |  |  |
-| SA-37 | Image |  |  |  |  |  |  |
+| SA-1B | Image | $\checkmark$ |  |  | $\checkmark$ | $\checkmark$ | $\checkmark$ |
+| SA-Co/VIDEO | Frames | $\checkmark$ |  |  | $\checkmark$ | $\checkmark$ | $\checkmark$ |
+| SA-Co/VIDEO-EXT | Frames | $\checkmark$ |  |  | $\checkmark$ | $\checkmark$ | $\checkmark$ |
+| SA-37 | Image |  | $\checkmark$ |  | $\checkmark$ | $\checkmark$ | $\checkmark$ |
 | *Promptable Visual Segmentation- In Videos* |  |  |  |  |  |  |  |
-| SA-Co/VIDEO | Video |  |  |  |  |  |  |
-| SA-Co/VIDEO-EXT | Video |  |  |  |  |  |  |
-| SA-V val | Video |  |  |  |  |  |  |
-| LVOSv2 | Video |  |  |  |  |  |  |
+| SA-Co/VIDEO | Video | $\checkmark$ |  |  |  |  | $\checkmark$ |
+| SA-Co/VIDEO-EXT | Video | $\checkmark$ |  |  |  |  | $\checkmark$ |
+| SA-V val | Video |  | $\checkmark$ |  |  |  | $\checkmark$ |
+| LVOSv2 | Video |  | $\checkmark$ |  |  |  | $\checkmark$ |
 | *Promptable Concept Segmentation- In Images* |  |  |  |  |  |  |  |
-| SA-Co/SYN | Image |  |  |  |  |  |  |
-| SA-Co/HQ | Image |  |  |  |  |  |  |
-| SA-Co/EXT | Image |  |  |  |  |  |  |
-| SA-Co/VIDEO | Frames |  |  |  |  |  |  |
-| SA-Co/Gold | Image |  |  |  |  |  |  |
-| SA-Co/Silver | Image |  |  |  |  |  |  |
-| SA-Co/Bronze, SA-Co/Bio | Image |  |  |  |  |  |  |
+| SA-Co/SYN | Image | $\checkmark$ |  |  | $\checkmark$ |  |  |
+| SA-Co/HQ | Image | $\checkmark$ |  |  | $\checkmark$ | $\checkmark$ |  |
+| SA-Co/EXT | Image | $\checkmark$ |  |  | $\checkmark$ | $\checkmark$ |  |
+| SA-Co/VIDEO | Frames | $\checkmark$ |  |  | $\checkmark$ | $\checkmark$ |  |
+| SA-Co/Gold | Image |  | $\checkmark$ |  | $\checkmark$ | $\checkmark$ |  |
+| SA-Co/Silver | Image |  | $\checkmark$ |  | $\checkmark$ | $\checkmark$ |  |
+| SA-Co/Bronze, SA-Co/Bio | Image |  | $\checkmark$ |  | $\checkmark$ | $\checkmark$ |  |
 | *Promptable Concept Segmentation- In Videos* |  |  |  |  |  |  |  |
-| SA-Co/VEval | Video |  |  |  |  |  |  |
+| SA-Co/VEval | Video |  | $\checkmark$ |  |  |  | $\checkmark$ |
 
 Table 18: Dataset usage across different tasks and training stages.
 
@@ -982,7 +977,6 @@ For OWLv2, GroundingDino, and LLMDet, we swept over the detection threshold at 0
 
 For Gemini 2.5 Flash, we run inference via the Gemini API. For each (image, text query) pair, we prompt Gemini 2.5 using the same prompt template that is used in Gemini Flash 2.5 image segmentation demo  \[105\] with the same generation settings. In addition, we prompt the model multiple times if there are any errors in generation, or parsing the result into a set of masks and bounding boxes.
 
-max width=
 
 |  | **Average** | **Metaclip** | **SA-1B** | **Crowded** | **Food&Drink** | **Sports Equip.** | **Attributes** | **Wiki-Common** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -999,7 +993,6 @@ max width=
 
 Table 30: Per-domain results of instance segmentation on SA-Co/Gold. $\star$: partially trained on LVIS.
 
-max width=
 
 |  | **Average** | **BDD100k** | **DROID** | **Ego4D** | **MyFoodRepo-273** | **GeoDE** |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -1014,7 +1007,6 @@ max width=
 
 Table 31: Per-domain results of instance segmentation on SA-Co/Silver. $\star$: partially trained on LVIS.
 
-max width=
 
 |  | **iNaturalist-2017** | **National Gallery of Art** | **SA-V** | **YT-Temporal-1B** | **Fathomnet** |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -1046,7 +1038,7 @@ Table 32: Per-domain results of instance segmentation on SA-Co/Silver continued.
 
 |  | **Semantic Segmentation** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-6 | **ADE-847** | **ADE-150** | **PC-59** | **PC-459** | **Cityscapes** |
+|  | **ADE-847** | **ADE-150** | **PC-59** | **PC-459** | **Cityscapes** |
 | **Model** | mIoU | mIoU | mIoU | mIoU | mIoU |
 | APE-D | 9.2 | 30.0 | 58.5 | **21.8** | 44.2 |
 | **SAM 3** | **13.8** | **39.0** | **60.8** | 18.8 | **65.2** |

@@ -6,9 +6,7 @@ source_sha256: 24499259e9f202cf2264bd9cdd1f9155d5f648e86daf58e1126586d84738b411
 ocr_sha256: 2f38ee9d9d965e436cdd24f858575ff889b131941e381d10e3aab5c6b80728ce
 ---
 
-## Gemini 3.8 Audio (Live, Live Extended Thinking, Flash TTS, Flash-Lite TTS) Model card
-
-## Gemini 3.8 Audio — Model Card
+# Gemini 3.8 Audio (Live, Live Extended Thinking, Flash TTS, Flash-Lite TTS) Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -26,15 +24,15 @@ Gemini 3.8 Audio is based on Gemini 3 Pro.
 
 ## Inputs
 
-\- Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking: Audio, images, video, and text with a token context window of up to 128K.
+- Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking: Audio, images, video, and text with a token context window of up to 128K.
 
-\- Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS: Text up to 8K.
+- Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS: Text up to 8K.
 
 ## Outputs
 
-\- Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking: Audio and text, with 64K token output. With Live Avatar: Audio, video, and text, with 24K token output.
+- Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking: Audio and text, with 64K token output. With Live Avatar: Audio, video, and text, with 24K token output.
 
-\- Gemini 3.8 Flash TTS and 3.8 Flash-Lite TTS: Audio, with 64K token output.
+- Gemini 3.8 Flash TTS and 3.8 Flash-Lite TTS: Audio, with 64K token output.
 
 ## Architecture
 
@@ -66,43 +64,43 @@ Gemini 3.8 Audio is distributed in the following channels; respective documentat
 
 ## Gemini 3.8 Live
 
-Gemini API
+- Gemini API
 
-Gemini App
+- Gemini App
 
-• Google AI Studio
+- Google AI Studio
 
-• Gemini Enterprise Agent Platform
+- Gemini Enterprise Agent Platform
 
-\- Google Search Live
+- Google Search Live
 
 ## Gemini 3.8 Live Extended Thinking
 
-Gemini App
+- Gemini App
 
-Gemini API
+- Gemini API
 
-• Google AI Studio
+- Google AI Studio
 
-• Gemini Enterprise Agent Platform
+- Gemini Enterprise Agent Platform
 
-• Google Workspace (Gmail, Docs, and Keep)
+- Google Workspace (Gmail, Docs, and Keep)
 
 ## Gemini 3.8 Flash TTS
 
-Gemini API
+- Gemini API
 
-\- Google AI Studio
+- Google AI Studio
 
-• Gemini Notebook
+- Gemini Notebook
 
 ## Gemini 3.8 Flash-Lite TTS
 
-Gemini API
+- Gemini API
 
-\- Google AI Studio
+- Google AI Studio
 
-\- Google Vids
+- Google Vids
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 
@@ -112,9 +110,9 @@ Our models are available to downstream providers via an application program inte
 
 Gemini 3.8 Audio models were evaluated across a range of benchmarks. For more details, see:
 
-• Evals & Methodology for 3.8 for Live and Live Extended Thinking
+- Evals & Methodology for 3.8 for Live and Live Extended Thinking
 
-• Evals & Methodology for 3.8 Flash TTS and Flash-Lite TTS
+- Evals & Methodology for 3.8 Flash TTS and Flash-Lite TTS
 
 ## Intended Usage and Limitations
 
@@ -146,11 +144,11 @@ Gemini 3.8 Audio was developed in partnership with internal safety and responsib
 
 Evaluation types included, but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Evaluations conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes.
+- Human Evaluations conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes.
 
-\- Child Safety Evaluations were conducted using techniques developed by expert teams to protect children online and to meet Google's commitments to child safety across our models and Google products.
+- Child Safety Evaluations were conducted using techniques developed by expert teams to protect children online and to meet Google's commitments to child safety across our models and Google products.
 
 Additional information: For more information about the evaluation approach for Gemini 3.8 Audio, see the Gemini 3 Pro model card.
 

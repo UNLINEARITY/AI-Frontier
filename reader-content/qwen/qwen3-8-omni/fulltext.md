@@ -184,8 +184,6 @@ We first examine four complementary capability domains. Text and visual evaluati
 
 We evaluate software engineering, repository-level code generation, and office-oriented agent tasks using DeepSWE 1.1 \[28\], SWE-bench Pro \[67\], SWE-bench Multilingual \[66\], NL2Repo-Bench \[48\], and CoWorkBench \[57\]. General text capabilities are assessed using IFBench \[36\], GPQA Diamond \[31\], HLE \[35\], and LiveCodeBench v6 \[39\], covering instruction following, scientific and multidisciplinary reasoning, and competitive coding.
 
-max width=
-
 <table>
 <caption>Table 2: <strong>Text capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
@@ -392,8 +390,6 @@ The same pattern extends to general text tasks: Qwen3.8-Omni-Flash achieves 81.5
 
 We assess visual agent capabilities with ClawEval-MM \[25\], AndroidWorld \[16\], and Vision2Web \[69\]. General visual evaluation covers embodied reasoning with ERQA \[29\], long-video understanding with LVBench \[40\], real-world perception with RealWorldQA \[62\], and mathematical and chart reasoning with MathVision \[43\] and CharXiv (RQ) \[70\]. For the latter two benchmarks, we report both the default setting and the additional CI setting.
 
-max width=
-
 <table>
 <caption>Table 3: <strong>Visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
@@ -576,8 +572,6 @@ For general visual capabilities, Qwen3.8-Omni-Flash achieves 76.9 on LVBench and
 ### 6.1.3 Audio Capabilities
 
 Our audio evaluation covers multi-speaker automatic speech recognition (ASR), general ASR, multilingual recognition, speech-to-text translation (S2TT), and instruction following, audio grounding and understanding, long-audio reasoning, music understanding, and audio-conditioned interaction. Multi-speaker ASR is assessed on AliMeeting Test \[15\], AISHELL-4 \[14\], MagicData-RAMC \[42\], and MLC-SLM (en) \[44\], using DER and cpWER. WenetSpeech \[3\] complements these tasks with the Net and Meeting ASR subsets. The multilingual evaluation includes FLEURS-ASR and FLEURS-S2TT \[2\], covering the 60 languages listed in Table 4, together with OmniLingua-LongAudioASR, OmniLingua-AudioMaxIfe, and OmniLingua-MultiSpeaker from Omnilingua-Bench \[51\], and MuLA-Bench \[74\]. These additional benchmarks assess multilingual long-form transcription, spoken instruction following, multi-speaker transcription, and long-form audio understanding, respectively. We assess grounding with SpotSoundBench \[65\], general audio understanding with MMAU \[63\], MMAR \[45\], and MMSU \[46\], and long-audio reasoning with LongAudioSpan \[1\], Vox-Infinity \[24\] and LAMAR-Bench \[71\]. We further use MuchoMusic-RUL \[75\], HumMusQA \[4\], and MusTBench \[7\] for music understanding, and Audio MultiChallenge \[18\], WildSpeech \[76\], and VoiceBench \[22\] for audio-conditioned interaction. All results in this subsection concern textual outputs from audio inputs.
-
-width=.9
 
 <table>
 <caption>Table 4: <strong>Audio capability evaluation of Qwen3.8-Omni-Flash and baseline models. The best scores are shown in bold.</strong></caption>
@@ -982,8 +976,6 @@ Qwen3.8-Omni-Flash obtains the lowest WenetSpeech (Meeting) error rate of 4.6, w
 
 ### 6.1.4 Audio-Visual Capabilities
 
-width=.95
-
 <table>
 <caption>Table 5: <strong>Audio-visual capability evaluation of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
@@ -1261,8 +1253,6 @@ Building on these capability-specific evaluations, we focus on agent workflows t
 
 WildClawBench-MM \[72\], UniClawBench \[68\], and AgenticVBench \[13\] assess multimodal tool use, while OmniGAIA \[50\] assesses tasks involving web search. WildClawBench-MM is restricted to WildClawBench tasks that involve images, video, or audio. WildClawBench-MM and AgenticVBench use Claude Code, UniClawBench uses OpenClaw, and OmniGAIA is evaluated without an external agent harness. These are distinct execution settings rather than a single shared harness.
 
-max width=
-
 <table>
 <caption>Table 6: <strong>Omni agentic performance of Qwen3.8-Omni-Flash and baseline models. The highest scores are shown in bold.</strong></caption>
 <thead>
@@ -1364,8 +1354,6 @@ Table 6 shows improvements over Qwen3.5-Omni-Plus on all four benchmarks. WildC
 
 Long audio-visual inputs often distribute relevant evidence across multiple segments. We compare two settings on OmniVideoBench, Video-MME-v2, and LVOmniBench: **Static**, in which the model directly interprets the input, and **Qwen Code**, in which an agent plans its approach, invokes tools, and iteratively locates and verifies relevant evidence. We apply both settings to Qwen3.8-Omni-Flash and Gemini 3.8 Flash to examine how agentic execution changes each model’s performance.
 
-max width=
-
 <table>
 <caption>Table 7: <strong>Agentic omni understanding performance under Static and Qwen Code settings. The highest scores are shown in bold.</strong></caption>
 <thead>
@@ -1457,8 +1445,6 @@ Table 7 shows that Qwen3.8-Omni-Flash benefits from agentic execution on all th
 
 On OmniVideoBench, agentic understanding improves accuracy while reducing reported token consumption per query from 145,736 to 79,117, a reduction of approximately 45.7% (Table 8). The agentic mode preserves context across turns. This result shows an improved accuracy–token trade-off in the evaluated setting; it does not establish a corresponding reduction in end-to-end latency or monetary cost.
 
-max width=
-
 | **Metric**                      | **Static** | **Qwen Code** |
 |:--------------------------------|:----------:|:-------------:|
 | Accuracy ($\uparrow$)           |    63.4    |   **67.8**    |
@@ -1522,8 +1508,6 @@ The harness combines recorded dialogue, explicit working memory, and selected us
 ## 7.4 Performance
 
 We evaluate Qwen3.8-Omni-Flash-Realtime against Qwen3.5-Omni-Plus, Gemini 3.8 Flash, Seed 2.0 Lite, and Muse Spark 1.2 on several representative omni-modal interaction benchmarks. As shown in Table 10, the model delivers strong interaction performance, despite operating in a non-thinking mode to prioritize responsiveness.
-
-max width=.85
 
 <table>
 <caption>Table 10: <strong>Multimodal interaction performance comparison of Qwen3.8-Omni-Flash-Realtime and baseline models. The highest scores are shown in bold.</strong></caption>
@@ -1677,8 +1661,6 @@ ODUbench results are reported as Audio $\mid$ VA; the highest score for each set
 Omni2Web results are reported as Track A $\mid$ Track B; the highest score for each setting is shown in bold.
 
 In particular, it achieves substantial gains over Gemini 3.8 Flash on OmniVChat-Bench, ODUbench, and Omni2Web (Track B). On OmniVChat-Bench, which evaluates conversational ability in everyday interaction scenarios, the model obtains 82.3, significantly outperforming 65.6 from Gemini 3.8 Flash. This result highlights its strong omni-modal dialogue capability in practical user-facing settings. On ODUbench, which evaluates the understanding of user intent across omni-modal inputs, the model obtains the best listed scores in both the audio and audio-visual settings, demonstrating that it can accurately capture user intention even under realtime constraints. Meanwhile, Omni2Web (Track B) evaluates the understanding of GUI-based interactions, and the strong result indicates that Qwen3.8-Omni-Flash-Realtime can serve as a capable agent for GUI interaction, a key requirement of Qwen-Live-Harness. Overall, these results demonstrate that the model preserves strong interaction quality while maintaining realtime responsiveness, making it well suited for practical live agentic applications.
-
-max width=
 
 <table>
 <caption>Table 11: <strong>Voice cloning capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>
@@ -1869,8 +1851,6 @@ timbre consistency is measured by speaker similarity (higher is better).
 Multiple values are separated by $\mid$, in the order of the subset shown under each benchmark.
 
 To evaluate real-time speech response capabilities, we benchmark Qwen3.8-Omni-Flash-Realtime against leading industry baselines, including SeedAudio, MiniMax-Speech-2.8, Gemini 3.1 TTS Flash, SeedTTS 2.0, and ElevenLabs V3, across both public and in-house evaluation suites. As detailed in Table 11 and Table 12, Qwen3.8-Omni-Flash-Realtime demonstrates superior content stability, timbre consistency, controllability, and naturalness. **Voice Cloning**. In zero-shot voice cloning (Table 11), Qwen3.8-Omni-Flash-Realtime consistently achieves the best content stability (lowest WER/CER) and highest timbre similarity across the SEED, multilingual, cross-lingual, and accented speech benchmarks. Notably, for long-horizon generation, it substantially mitigates degradation, maintaining robust stability on both SwanBench-Speech and LongSpeechGeneration. In challenging in-the-wild evaluations (SpeechSuperClue), Qwen3.8-Omni-Flash-Realtime achieves overall cloning scores of 3.749 (multilingual) and 3.306 (cross-lingual), outperforming SeedAudio and MiniMax-Speech-2.8 by a clear margin. **Custom Voice**. As shown in Table 12, Qwen3.8-Omni-Flash-Realtime maintains leading content stability, excelling in phonetic precision (93.3% accuracy on PhonePronunciation) and ultra-long speech generation (1.83 WER and 0.693 similarity). For stylistic controllability, Qwen3.8-Omni-Flash-Realtime attains a 95.0% success rate, closely matching Gemini 3.1 TTS Flash (97.5%). Furthermore, in speech naturalness arena, Qwen3.8-Omni-Flash-Realtime achieves a competitive 72.7% win rate, approaching Gemini 3.1 TTS Flash (74.2%) while significantly outperforming MiniMax 2.8 HD (48.0%), SeedTTS 2.0 (66.2%), and ElevenLabs V3 (23.1%).
-
-max width=
 
 <table>
 <caption>Table 12: <strong>Comprehensive Custom-Voice capability comparison. Benchmarks marked with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math> are in-house.</strong></caption>

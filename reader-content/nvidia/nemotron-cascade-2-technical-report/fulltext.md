@@ -298,7 +298,7 @@ Figure 3: Training dynamics and downstream evaluation.
 
 |            |       | ArenaHard v2 |                  |
 |:-----------|:-----:|:------------:|:----------------:|
-| 3-4 Method | Steps | Hard Prompt  | Creative Writing |
+| Method | Steps | Hard Prompt  | Creative Writing |
 | Initial    |   0   |     71.5     |       40.6       |
 | RLHF       |  100  |     81.7     |       68.6       |
 |            |  160  |     80.7     |       71.2       |
@@ -360,7 +360,7 @@ Table 4 shows that agentless RL training not only improves model performance wi
 
 |      Scaffold      | Agentless Mini | OpenHands |       |        |
 |:------------------:|:--------------:|:---------:|:-----:|:------:|
-|    2-3 (lr)4-5     |     avg@4      |  pass@4   | avg@4 | pass@4 |
+|  |     avg@4      |  pass@4   | avg@4 | pass@4 |
 |       Init.        |     41.9%      |   55.2%   | 49.8% | 64.2%  |
 | after Agentless RL |     44.3%      |   57.4%   | 50.8% | 65.0%  |
 
@@ -384,7 +384,7 @@ In Table 2, we evaluate Nemotron-Cascade-2-30B-A3B on the IMO 2025 problem set 
 
 | **Model** | **IMO-ProofBench** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | *Basic (30)* | *Advanced (30)* | *Overall (60)* |
+|  | *Basic (30)* | *Advanced (30)* | *Overall (60)* |
 | Aletheia \[16\] | \- | 91.9 | \- |
 | Gemini 3 Deep Think \[20\] | \- | 76.7 | \- |
 | Gemini Deep Think (IMO Gold) \[19\] | 89.0 | 65.7 | 76.7 |

@@ -94,7 +94,7 @@ Figure 8: Comparison of different image-text joint positional encoding strategie
 
 | **Configuration**     | **VLM** | **VAE** | **MMDiT** |     |         |
 |:----------------------|:-------:|:-------:|:---------:|:---:|:-------:|
-| 2-5                   |   ViT   |   LLM   |    Enc    | Dec |         |
+| |   ViT   |   LLM   |    Enc    | Dec |         |
 | \# Layers             |   32    |   28    |    11     | 15  |   60    |
 | \# Num Heads (Q / KV) | 16 / 16 | 28 / 4  |    \-     | \-  | 24 / 24 |
 | Head Size             |   80    |   128   |    \-     | \-  |   128   |
@@ -359,7 +359,7 @@ We quantitatively evaluate several state-of-the-art image tokenizers, reporting 
 
 | **Model** | **\# Params** | **\# Image Params** | **Imagenet_256x256** | **Text_256x256** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 (lr)8-9 | Enc | Dec | Enc | Dec | PSNR($\uparrow$) | SSIM($\uparrow$) | PSNR($\uparrow$) | SSIM($\uparrow$) |
+| | Enc | Dec | Enc | Dec | PSNR($\uparrow$) | SSIM($\uparrow$) | PSNR($\uparrow$) | SSIM($\uparrow$) |
 | Wan2.1-VAE \[74\] | 54M | 73M | 19M | 25M | 31.29 | 0.8870 | 26.77 | 0.9386 |
 | Hunyuan-VAE \[39\] | 100M | 146M | 34M | 50M | 33.21 | 0.9143 | 32.83 | 0.9773 |
 | FLUX-VAE \[3\] | 34M | 50M | 34M | 50M | 32.84 | 0.9155 | 32.65 | 0.9792 |
@@ -373,7 +373,6 @@ Table 2: Quantitative Evaluation results of VAE.
 
 We evaluate Qwen-Image’s performance on the text-to-image (T2I) task from two perspectives: general generation capability and text rendering capability. To assess the model’s general generation performance, we conduct evaluations on four publicly available benchmarks — DPG \[35\], GenEval \[26\], OneIG-Bench \[7\], and TIIF \[79\]. These benchmarks provide a comprehensive measurement of the model’s ability to generate high-quality and semantically consistent images from text prompts. To further evaluate the model’s text rendering capability, we separately evaluate its performance on English and Chinese text generation. For English text rendering, we use the CVTG-2K \[19\] benchmark, which is specifically designed to assess the readability of the rendered English text. To address the lack of standardized evaluation for Chinese text rendering, we introduce a new benchmark named ChineseWord, which evaluates the model’s ability to render Chinese characters, allowing us to systematically assess the model’s text rendering performance. Furthermore, to fully evaluate Qwen-Image’s ability to accurately render long texts, we conducted an evaluation on LongText-Bench \[25\], a benchmark designed to evaluate the performance on rendering longer texts in both English and Chinese.
 
-width=
 
 | **Model** | **Global** | **Entity** | **Attribute** | **Relation** | **Other** | **Overall$\uparrow$** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -403,7 +402,6 @@ Table 3: Quantitative evaluation results on DPG \[35\].
 
 Table 3 shows the performance comparison on **DPG** \[35\]. This benchmark consists of 1K dense prompts, enabling fine-grained assessment of different aspects of prompt adherence. In general, Qwen-Image achieves the highest overall score, indicating its superior prompt-following capability. In particular, Qwen-Image excels at interpreting prompts involving attributes and other facets, outperforming all other models in the comparison.
 
-width=
 
 |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -478,11 +476,10 @@ Table 6: Quantitative evaluation results on OneIG-ZH \[7\]. The overall score i
 
 Table. 5 and Table. 6 report the quantitative results on OneIG-Bench \[7\], a comprehensive benchmark designed for fine-grained evaluation of T2I models across multiple dimensions. For a fair overall comparison, we average the scores across all dimensions to obtain the final overall score. In general, Qwen-Image achieves the highest overall score on both the Chinese and English tracks, demonstrating its strong general-purpose generation capability. Notably, it ranks first in the Alignment and Text categories, evidencing its superior prompt following and text rendering capabilities.
 
-width=
 
 | **Model** | **Overall** | **Basic Following** | **Advanced Following** | **Designer** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-11 (lr)12-23 (lr)24-25 |  |  | Avg | Attribute | Relation | Reasoning | Avg | Attribute, +Relation | Attribute, +Reasoning | Relation, +Reasoning | Style | Text | Real, World |  |  |  |  |  |  |  |  |  |  |  |
+| |  |  | Avg | Attribute | Relation | Reasoning | Avg | Attribute, +Relation | Attribute, +Reasoning | Relation, +Reasoning | Style | Text | Real, World |  |  |  |  |  |  |  |  |  |  |  |
 |  | short | long | short | long | short | long | short | long | short | long | short | long | short | long | short | long | short | long | short | long | short | long | short | long |
 | FLUX.1 \[dev\] \[3\] | 71.09 | 71.78 | 83.12 | 78.65 | 87.05 | 83.17 | 87.25 | 80.39 | 75.01 | 72.39 | 65.79 | 68.54 | 67.07 | 73.69 | 73.84 | 73.34 | 69.09 | 71.59 | 66.67 | 66.67 | 43.83 | 52.83 | 70.72 | 71.47 |
 | FLUX.1 \[Pro\] \[3\] | 67.32 | 69.89 | 79.08 | 78.91 | 78.83 | 81.33 | 82.82 | 83.82 | 75.57 | 71.57 | 61.10 | 65.37 | 62.32 | 65.57 | 69.84 | 71.47 | 65.96 | 67.72 | 63.00 | 63.00 | 35.83 | 55.83 | 71.80 | 68.80 |
@@ -507,11 +504,10 @@ Table 7: Quantitative evaluation results on TIIF Bench testmini \[79\]. The bes
 
 Table 7 shows the performance comparison on **TIIF Bench mini** \[79\], a benchmark designed to systematically evaluate T2I model’s ability to interpret and follow intricate textual instructions. Overall, Qwen-Image ranks second, surpassed only by GPT Image 1 \[57\], underscoring its strong instruction-following capabilities.
 
-width=
 
 | **Model** | **Word Accuracy$\uparrow$** | **NED$\uparrow$** | **CLIPScore$\uparrow$** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 | 2 regions | 3 regions | 4 regions | 5 regions | average |  |  |
+| | 2 regions | 3 regions | 4 regions | 5 regions | average |  |  |
 | SD3.5 Large \[21\] | 0.7293 | 0.6825 | 0.6574 | 0.5940 | 0.6548 | 0.8470 | 0.7797 |
 | FLUX.1 \[dev\] \[3\] | 0.6089 | 0.5531 | 0.4661 | 0.4316 | 0.4965 | 0.6879 | 0.7401 |
 | AnyText \[71\] | 0.0513 | 0.1739 | 0.1948 | 0.2249 | 0.1804 | 0.4675 | 0.7432 |
@@ -567,7 +563,7 @@ We further train a multi-task version of Qwen-Image for image editing (TI2I) tas
 
 | **Model** | **GEdit-Bench-EN (Full set)$\uparrow$** | **GEdit-Bench-CN (Full set)$\uparrow$** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 | G_SC | G_PQ | G_O | G_SC | G_PQ | G_O |
+| | G_SC | G_PQ | G_O | G_SC | G_PQ | G_O |
 | Instruct-Pix2Pix \[5\] | 3.58 | 5.49 | 3.68 | \- | \- | \- |
 | AnyEdit \[93\] | 3.18 | 5.82 | 3.21 | \- | \- | \- |
 | MagicBrush \[96\] | 4.68 | 5.66 | 4.52 | \- | \- | \- |
@@ -625,7 +621,7 @@ Table 13 shows the results of novel view synthesis on GSO \[18\] dataset. We c
 
 | **Model** | **KITTI** | **NYUv2** | **ScanNet** | **DIODE** | **ETH3D** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-11 | AbsRel$\downarrow$ | $\delta_1$$\uparrow$ | AbsRel$\downarrow$ | $\delta_1$$\uparrow$ | AbsRel$\downarrow$ | $\delta_1$$\uparrow$ | AbsRel$\downarrow$ | $\delta_1$$\uparrow$ | AbsRel$\downarrow$ | $\delta_1$$\uparrow$ |
+| | AbsRel$\downarrow$ | $\delta_1\uparrow$ | AbsRel$\downarrow$ | $\delta_1\uparrow$ | AbsRel$\downarrow$ | $\delta_1\uparrow$ | AbsRel$\downarrow$ | $\delta_1\uparrow$ | AbsRel$\downarrow$ | $\delta_1\uparrow$ |
 | MiDaS \[62\] | 0.236 | 0.630 | 0.111 | 0.885 | 0.121 | 0.846 | 0.332 | 0.715 | 0.184 | 0.752 |
 | DPT-large \[63\] | 0.100 | 0.901 | 0.098 | 0.903 | 0.082 | 0.934 | 0.182 | 0.758 | 0.078 | 0.946 |
 | DepthAnything \[90\] | 0.080 | 0.946 | 0.043 | 0.980 | 0.043 | 0.981 | 0.261 | 0.759 | 0.058 | **0.984** |

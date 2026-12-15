@@ -91,15 +91,7 @@ Particularly, let $x$ be a $d$-dimensional patch vector (either a key or query f
 
 $$\begin{align*}
     &\textsc{RoPE-2D}\left(x^{(i,j)}, \Theta \right) = M^{(i,j)}_\Theta x^{(i,j)}  \,,  \\
-    \text{where} \qquad M^{(i,j)}_\Theta = & \begin{pmatrix}
-\cos i\theta_1 & -\sin i\theta_1 & 0 & 0 & \cdots & 0 & 0 \\
-\sin i\theta_1 & \cos i\theta_1 & 0 & 0 & \cdots & 0 & 0 \\
-0 & 0 & \cos j\theta_2 & -\sin j\theta_2 & \cdots & 0 & 0 \\
-0 & 0 & \sin j\theta_2 & \cos j\theta_2 & \cdots & 0 & 0 \\
-\vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
-0 & 0 & 0 & 0 & \cdots & \cos j\theta_\frac{d}{2} & -\sin j\theta_\frac{d}{2} \\
-0 & 0 & 0 & 0 & \cdots & \sin j\theta_\frac{d}{2} & \cos j\theta_\frac{d}{2}
-\end{pmatrix} \,.
+    \text{where} \qquad M^{(i,j)}_\Theta = & \begin{pmatrix}\cos i\theta_1 & -\sin i\theta_1 & 0 & 0 & \cdots & 0 & 0 \\ \sin i\theta_1 & \cos i\theta_1 & 0 & 0 & \cdots & 0 & 0 \\ 0 & 0 & \cos j\theta_2 & -\sin j\theta_2 & \cdots & 0 & 0 \\ 0 & 0 & \sin j\theta_2 & \cos j\theta_2 & \cdots & 0 & 0 \\ \vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\ 0 & 0 & 0 & 0 & \cdots & \cos j\theta_\frac{d}{2} & -\sin j\theta_\frac{d}{2} \\ 0 & 0 & 0 & 0 & \cdots & \sin j\theta_\frac{d}{2} & \cos j\theta_\frac{d}{2}\end{pmatrix} \,.
 \end{align*}$$
 
 Here, sub-matrices $M^{(i,j)}_\Theta[k:k+2,k:k+2]$ capture the height position of the feature ($i$) for odd values of dimension $k$, and capture the width position ($j$) for even values of $k$ (1-based indexing). Furthermore, $\Theta = [\theta_1 \dots \theta_{d/2}]$ is a vector of frequencies for the various dimensions of $x$, where $\theta_m$ is defined following standard practice for <span class="smallcaps">RoPE-1D</span> \[20\].
@@ -188,7 +180,7 @@ Figure 5: **Effect of ‘Naive’ vs. ‘Explicit’ prompts on leading models.*
 
 |  | **VQAv2** | **ChartQA** | **MMMU** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 Prompt $\longrightarrow$ | Naive | Explicit | Naive | Explicit | Naive | Explicit |
+| Prompt $\longrightarrow$ | Naive | Explicit | Naive | Explicit | Naive | Explicit |
 | GPT-4o <span style="color: gray">(0513)</span> \[16\] | 64.2 | 77.8 | 58.0 | 85.1 | 55.0 | 68.6 |
 | Sonnet-3.5 \[1\] | 50.2 | 70.7 | 39.6 | 87.6 | 48.6 | 68.0 |
 | Qwen-2-VL 7B \[23\] | 82.1 | 75.9 | 83.4 | 41.2 | 46.7 | 48.1 |
@@ -419,84 +411,36 @@ The history of the conversation is passed to the judge with reference answers as
 In this section, we show the relative position encoding property of <span class="smallcaps">RoPE</span>-2D. The goal is prove that: $$\langle \textsc{RoPE-2D}(x^{(p,q)}, \Theta), \textsc{RoPE-2D}(y^{(r,s)}, \Theta) \rangle = \langle \textsc{RoPE-2D}(x^{(p-r,q-s)}, \Theta), \textsc{RoPE-2D}(y^{(0,0)}, \Theta) \rangle$$ for any feature $x, y \in \mathbb{R}^d$ for all positions $p,r \in \{0 \dots H\}$ and $q,s\in \{0 \dots W\}$. To keep the discussion simple, we will illustrate this property for $d=4$ (the extension to higher dimension is straightforward).
 
 $$\begin{align*}
-    \textsc{RoPE-2D}\left(x^{(p,q)}, \Theta \right) &= \begin{pmatrix}
-\cos p \theta_1 & -\sin p\theta_1 & 0 & 0 \\
-\sin p \theta_1 & \cos p\theta_1 & 0 & 0 \\
-0 & 0 & \cos q\theta_2 & -\sin q\theta_2 \\
-0 & 0 & \sin q\theta_2 & \cos q\theta_2\\
-\end{pmatrix} \cdot  \begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4
-\end{pmatrix}
+    \textsc{RoPE-2D}\left(x^{(p,q)}, \Theta \right) &= \begin{pmatrix}\cos p \theta_1 & -\sin p\theta_1 & 0 & 0 \\ \sin p \theta_1 & \cos p\theta_1 & 0 & 0 \\ 0 & 0 & \cos q\theta_2 & -\sin q\theta_2 \\ 0 & 0 & \sin q\theta_2 & \cos q\theta_2\\\end{pmatrix} \cdot  \begin{pmatrix}x_1 \\ x_2 \\ x_3 \\ x_4\end{pmatrix}
 \end{align*}$$
 
 $$\begin{align*}
-    \textsc{RoPE-2D}\left(y^{(r,s)}, \Theta \right) &= \begin{pmatrix}
-\cos r \theta_1 & -\sin r\theta_1 & 0 & 0 \\
-\sin r \theta_1 & \cos r\theta_1 & 0 & 0 \\
-0 & 0 & \cos s\theta_2 & -\sin s\theta_2 \\
-0 & 0 & \sin s\theta_2 & \cos s\theta_2\\
-\end{pmatrix} \cdot  \begin{pmatrix} y_1 \\ y_2 \\ y_3 \\ y_4
-\end{pmatrix}
+    \textsc{RoPE-2D}\left(y^{(r,s)}, \Theta \right) &= \begin{pmatrix}\cos r \theta_1 & -\sin r\theta_1 & 0 & 0 \\ \sin r \theta_1 & \cos r\theta_1 & 0 & 0 \\ 0 & 0 & \cos s\theta_2 & -\sin s\theta_2 \\ 0 & 0 & \sin s\theta_2 & \cos s\theta_2\\\end{pmatrix} \cdot  \begin{pmatrix}y_1 \\ y_2 \\ y_3 \\ y_4\end{pmatrix}
 \end{align*}$$
 
 Now, we compute
 
 $$\begin{align*}
     & \langle \textsc{RoPE-2D}(x^{(p,q)}, \Theta), \textsc{RoPE-2D}(y^{(r,s)}, \Theta) \rangle \\
-    & \qquad = \begin{pmatrix} x_1 \ \ x_2 
-\end{pmatrix} \cdot  \begin{pmatrix}
-\cos p \theta_1 & -\sin p\theta_1\\
-\sin p \theta_1 & \cos p\theta_1 \\
-\end{pmatrix}^T
- \begin{pmatrix}
-\cos r \theta_1 & -\sin r\theta_1\\
-\sin r \theta_1 & \cos r\theta_1 \\
-\end{pmatrix} \cdot 
-\begin{pmatrix} y_1 \\ y_2 
-\end{pmatrix} \\
+    & \qquad = \begin{pmatrix}x_1 \ \ x_2\end{pmatrix} \cdot  \begin{pmatrix}\cos p \theta_1 & -\sin p\theta_1\\ \sin p \theta_1 & \cos p\theta_1 \\\end{pmatrix}^T
+ \begin{pmatrix}\cos r \theta_1 & -\sin r\theta_1\\ \sin r \theta_1 & \cos r\theta_1 \\\end{pmatrix} \cdot 
+\begin{pmatrix}y_1 \\ y_2\end{pmatrix} \\
 & \qquad \qquad  + 
- \begin{pmatrix} x_3 \ \ x_4
-\end{pmatrix} \cdot 
- \begin{pmatrix}
-\cos q\theta_2 & -\sin q\theta_2 \\
-\sin q\theta_2 & \cos q\theta_2
-\end{pmatrix}^T
- \begin{pmatrix}
-\cos s\theta_2 & -\sin s\theta_2 \\
-\sin s\theta_2 & \cos s\theta_2
-\end{pmatrix} \cdot  \begin{pmatrix} y_3 \\ y_4
-\end{pmatrix} \\
-    & \qquad = \begin{pmatrix} x_1 \ \ x_2 
-\end{pmatrix} \cdot  \begin{pmatrix}
-\cos p \theta_1 \cos r\theta_1 + \sin p \theta_1 \sin r\theta_1 &  - \sin r \theta_1 \cos p\theta_1 + \sin p \theta_1 \cos r\theta_1 \\
-\sin r \theta_1 \cos p\theta_1 - \sin p \theta_1 \cos r\theta_1 & \cos p \theta_1 \cos r\theta_1 + \sin p \theta_1 \sin r\theta_1\\
-\end{pmatrix}^T
+ \begin{pmatrix}x_3 \ \ x_4\end{pmatrix} \cdot 
+ \begin{pmatrix}\cos q\theta_2 & -\sin q\theta_2 \\ \sin q\theta_2 & \cos q\theta_2\end{pmatrix}^T
+ \begin{pmatrix}\cos s\theta_2 & -\sin s\theta_2 \\ \sin s\theta_2 & \cos s\theta_2\end{pmatrix} \cdot  \begin{pmatrix}y_3 \\ y_4\end{pmatrix} \\
+    & \qquad = \begin{pmatrix}x_1 \ \ x_2\end{pmatrix} \cdot  \begin{pmatrix}\cos p \theta_1 \cos r\theta_1 + \sin p \theta_1 \sin r\theta_1 &  - \sin r \theta_1 \cos p\theta_1 + \sin p \theta_1 \cos r\theta_1 \\ \sin r \theta_1 \cos p\theta_1 - \sin p \theta_1 \cos r\theta_1 & \cos p \theta_1 \cos r\theta_1 + \sin p \theta_1 \sin r\theta_1\\\end{pmatrix}^T
  \cdot 
-\begin{pmatrix} y_1 \\ y_2 
-\end{pmatrix} \\
+\begin{pmatrix}y_1 \\ y_2\end{pmatrix} \\
 & \qquad \qquad  + 
- \begin{pmatrix} x_3 \ \ x_4
-\end{pmatrix} \cdot 
- \begin{pmatrix}
-\cos q \theta_2 \cos s\theta_2 + \sin q \theta_2 \sin s\theta_2 &  - \sin q \theta_2 \cos s\theta_2 + \sin q \theta_2 \cos s\theta_2\\
-\sin q \theta_2 \cos s\theta_2 - \sin q \theta_2 \cos s\theta_2 & \cos q \theta_2 \cos s\theta_2 + \sin q \theta_2 \sin s\theta_2\\
-\end{pmatrix} \cdot  \begin{pmatrix} y_3 \\ y_4
-\end{pmatrix}\\
-    & \qquad = \begin{pmatrix} x_1 \ \ x_2 
-\end{pmatrix} \cdot  \begin{pmatrix}
-\cos \left( (p -r) \cdot \theta_1 \right) &  - \sin \left( (p-r) \cdot \theta_1 \right) \\
-\sin \left( (p-r) \cdot \theta_1 \right) & \cos \left( (p-r) \cdot \theta_1 \right) \\
-\end{pmatrix}^T
+ \begin{pmatrix}x_3 \ \ x_4\end{pmatrix} \cdot 
+ \begin{pmatrix}\cos q \theta_2 \cos s\theta_2 + \sin q \theta_2 \sin s\theta_2 &  - \sin q \theta_2 \cos s\theta_2 + \sin q \theta_2 \cos s\theta_2\\ \sin q \theta_2 \cos s\theta_2 - \sin q \theta_2 \cos s\theta_2 & \cos q \theta_2 \cos s\theta_2 + \sin q \theta_2 \sin s\theta_2\\\end{pmatrix} \cdot  \begin{pmatrix}y_3 \\ y_4\end{pmatrix}\\
+    & \qquad = \begin{pmatrix}x_1 \ \ x_2\end{pmatrix} \cdot  \begin{pmatrix}\cos \left( (p -r) \cdot \theta_1 \right) &  - \sin \left( (p-r) \cdot \theta_1 \right) \\ \sin \left( (p-r) \cdot \theta_1 \right) & \cos \left( (p-r) \cdot \theta_1 \right) \\\end{pmatrix}^T
  \cdot 
-\begin{pmatrix} y_1 \\ y_2 
-\end{pmatrix} \\
+\begin{pmatrix}y_1 \\ y_2\end{pmatrix} \\
 & \qquad \qquad  + 
- \begin{pmatrix} x_3 \ \ x_4
-\end{pmatrix} \cdot 
-\begin{pmatrix}
-\cos \left( (q-s) \cdot \theta_2 \right) &  - \sin \left( (q-s) \cdot \theta_2 \right) \\
-\sin \left( (q-s) \cdot \theta_2 \right) & \cos \left( (q-s) \cdot \theta_2 \right) \\
-\end{pmatrix}^T \cdot  \begin{pmatrix} y_3 \\ y_4
-\end{pmatrix} \\
+ \begin{pmatrix}x_3 \ \ x_4\end{pmatrix} \cdot 
+\begin{pmatrix}\cos \left( (q-s) \cdot \theta_2 \right) &  - \sin \left( (q-s) \cdot \theta_2 \right) \\ \sin \left( (q-s) \cdot \theta_2 \right) & \cos \left( (q-s) \cdot \theta_2 \right) \\\end{pmatrix}^T \cdot  \begin{pmatrix}y_3 \\ y_4\end{pmatrix} \\
 & \qquad = \langle \textsc{RoPE-2D}(y^{(p-r,q-s)}, \Theta), \textsc{RoPE-2D}(y^{(0,0)}, \Theta) \rangle
 \end{align*}$$
 
@@ -526,7 +470,7 @@ In Table 6, we show the results for models both with the default prompts from A
 
 |  |  | **Mathvista** | **MMMU** | **ChartQA** |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-3 (lr)4-4 (lr)5-5 |  | Exact Match | Exact Match | Exact Match |  |
+| |  | Exact Match | Exact Match | Exact Match |  |
 | Llama-3.2 11B \[6\] | Default prompt | 24.3 | 23.0 | 14.8 |  |
 |  | Llama-specific prompt | 41.6 | 41.9 | 33.7 |  |
 | Llama-3.2 90B \[6\] | Default prompt | 49.1 | 53.7 | 33.8 |  |
@@ -546,7 +490,7 @@ We find that the trends follow those from the main paper, with Pixtral outperfor
 
 |  | **Mathvista** | **MMMU** | **ChartQA** |
 |:---|:--:|:--:|:--:|
-| 2-2 (lr)3-3 (lr)4-4 | Flexible Level 3 | Flexible Level 3 | Flexible Level 3 |
+| | Flexible Level 3 | Flexible Level 3 | Flexible Level 3 |
 | Llama-3.2 11B \[6\] | 42.1 <span style="color: gray">($\pm$1.9)</span> | 45.3 <span style="color: gray">($\pm$1.0)</span> | 77.2 <span style="color: gray">($\pm$0.8)</span> |
 | Llama-3.2 90B \[6\] | 56.0 <span style="color: gray">($\pm$1.5)</span> | **56.7** <span style="color: gray">($\pm$0.5)</span> | 80.1 <span style="color: gray">($\pm$0.5)</span> |
 | Qwen2-VL 7B \[23\] | 53.7 <span style="color: gray">($\pm$2.1)</span> | 46.9 <span style="color: gray">($\pm$1.9)</span> | 77.0 <span style="color: gray">($\pm$0.8)</span> |

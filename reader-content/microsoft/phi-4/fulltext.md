@@ -42,7 +42,7 @@ With these innovations, the performance of <span class="sans-serif">phi-4</span>
 
 |  |  | **Small models** | **Large models** |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6(lr)7-9 |  | **phi-4**, 14b | **phi-3**, 14b | **Qwen 2.5**, 14b instruct | **GPT**, 4o-mini | **Llama-3.3**, 70b instruct | **Qwen 2.5**, 72b instruct | **GPT**, 4o |
+|  |  | **phi-4**, 14b | **phi-3**, 14b | **Qwen 2.5**, 14b instruct | **GPT**, 4o-mini | **Llama-3.3**, 70b instruct | **Qwen 2.5**, 72b instruct | **GPT**, 4o |
 | **simple-evals** | MMLU | 84.8 | 77.9 | 79.9 | 81.8 | 86.3 | 85.3 | **88.1** |
 |  | GPQA | **56.1** | 31.2 | 42.9 | 40.9 | 49.1 | 49.0 | 50.6 |
 |  | MATH | **80.4** | 44.6 | 75.6 | 73.0 | 66.3[^2] | 80.0 | 74.6 |

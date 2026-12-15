@@ -862,7 +862,7 @@ Table 15: Comparison of DeepSeek-R1 distilled models and other comparable models
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Model** |  |  |  |  | **CodeForces** |  |
 |  |  |  |  |  |  |  |
-| 2-3 | pass@1 | cons@64 | pass@1 | pass@1 | pass@1 | rating |
+|  | pass@1 | cons@64 | pass@1 | pass@1 | pass@1 | rating |
 | **GPT-4o-0513** | 9.3 | 13.4 | 74.6 | 49.9 | 32.9 | 759 |
 | **Claude-3.5-Sonnet-1022** | 16.0 | 26.7 | 78.3 | 65.0 | 38.9 | 717 |
 | **DeepSeek-R1-Distill-Qwen-1.5B** | 28.9 | 52.7 | 83.9 | 33.8 | 16.9 | 954 |
@@ -882,7 +882,7 @@ Our experimental results demonstrate that smaller models can achieve strong perf
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Model** |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |
-| 2-3 | pass@1 | cons@64 | pass@1 | pass@1 | pass@1 |  |
+|  | pass@1 | cons@64 | pass@1 | pass@1 | pass@1 |  |
 | **QwQ-32B-Preview** | 50.0 | 60.0 | 90.6 | 54.5 | 41.9 |  |
 | **Qwen2.5-32B-Zero** | 47.0 | 60.0 | 91.6 | 55.0 | 40.2 |  |
 | **DeepSeek-R1-Distill-Qwen-32B** | **72.6** | **83.3** | **94.3** | **62.1** | **57.2** |  |

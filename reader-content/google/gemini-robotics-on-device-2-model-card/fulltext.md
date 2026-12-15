@@ -6,7 +6,7 @@ source_sha256: d7fe703c0fba456137c7e9cd7c22c997c78e67a24be6a44ed1078b25a492a568
 ocr_sha256: 9a68fc66495c5902465bd07ebf9fc674d400dd72601e70bf8187c8366d879083
 ---
 
-## Gemini Robotics On-Device 2 Model Card
+# Gemini Robotics On-Device 2 Model Card
 
 *Model Cards are intended to provide essential information about models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised.*
 

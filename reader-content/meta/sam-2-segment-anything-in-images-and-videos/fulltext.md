@@ -118,7 +118,7 @@ Despite an improvement in annotation time, this approach requires annotating mas
 | Frames |  |  |  |  |  |  |  |  |
 | Clicked |  |  |  |  |  |  |  |  |
 | Frame | Phase 1 Mask Alignment Score (IoU\>0.75) |  |  |  |  |  |  |  |
-| (lr)6-9 |  |  |  |  | All | Small | Medium | Large |
+|  |  |  |  |  | All | Small | Medium | Large |
 | Phase 1 | SAM only | 37.8 s | 100.00 % | 4.80 | \- | \- | \- | \- |
 | Phase 2 | SAM + SAM 2 Mask | 7.4 s | 23.25 % | 3.61 | 86.4 $\%$ | 71.3 $\%$ | 80.4 $\%$ |   97.9 $\%$ |
 | Phase 3 | **SAM 2** | **4.5 s** | **19.04 %** | **2.68** | **89.1 $\%$** | **72.8 $\%$** | **81.8 $\%$** | **100.0 $\%$** |
@@ -205,7 +205,7 @@ The bottom row shows how training on our SA-1B and video data mix can further im
 
 |  |  | 1 (5) click mIoU |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|---:|
-| 3-6 Model | Data | SA-23 All | SA-23 Image | SA-23 Video | 14 new Video | FPS |
+| Model | Data | SA-23 All | SA-23 Image | SA-23 Video | 14 new Video | FPS |
 | SAM | SA-1B | 58.1 (81.3) | 60.8 (82.1) | 54.5 (80.3) | 59.1 (83.4) | 21.7 |
 | **SAM 2** | SA-1B | 58.9 (81.7) | 60.8 (82.1) | 56.4 (81.2) | 56.6 (83.7) | **130.1** |
 | **SAM 2** | our mix | **61.9 (83.5)** | **63.3 (83.8)** | **60.1 (83.2)** | **69.6 (85.8)** | **130.1** |
@@ -299,7 +299,7 @@ Figure 6: SAM 2 accuracy as a function of the SA-V quantity. We report <math dis
 
 |  | $\mathcal{J}\&\mathcal{F}$ | mIoU |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-6 Setting | SA-V val | Internal-test | MOSE dev | 9 zero-shot | SA-23 |
+| Setting | SA-V val | Internal-test | MOSE dev | 9 zero-shot | SA-23 |
 | SA-1B + SA-V 50k random | 63.7 | 70.3 | 72.3 | 68.7 | <u>59.1</u> |
 | SA-1B + SA-V 50k most edited | <u>66.2</u> | <u>73.0</u> | <u>72.5</u> | <u>69.2</u> | 58.6 |
 | SA-1B + SA-V | **69.9** | **73.8** | **73.9** | **70.8** | **59.8** |
@@ -320,7 +320,7 @@ In this section, we present model ablations that guided design decisions, conduc
 
 |  | $\mathcal{J}\&\mathcal{F}$ |  | mIoU |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6(lr)8-8 RPB | 2d-RoPE | MOSE dev | SA-V val | LVOSv2 val | 9 zero-shot | speed | SA-23 |  |
+| RPB | 2d-RoPE | MOSE dev | SA-V val | LVOSv2 val | 9 zero-shot | speed | SA-23 |  |
 |  |  | 73.0 | **68.3** | **71.6** | 70.7 | 1.00$\times$ | 59.7 |  |
 |  |  | **73.6** | 67.9 | 71.0 | **71.5** | 0.93$\times$ | **60.0** |  |
 |  |  | 72.8 | 67.1 | 70.3 | 70.3 | **1.04$\times$** | 59.9 |  |
@@ -339,7 +339,7 @@ While SAM \[58\] follows Li et al. \[62\] in adding relative positional biases (
 
 |  | $\mathcal{J}\&\mathcal{F}$ |  | mIoU |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6(lr)8-8 Object Pointers | GRU | MOSE dev | SA-V val | LVOSv2 val | 9 zero-shot | speed | SA-23 |
+| Object Pointers | GRU | MOSE dev | SA-V val | LVOSv2 val | 9 zero-shot | speed | SA-23 |
 |  |  | **73.1** | 64.5 | 67.0 | **70.9** | **1.00$\times$** | 59.9 |
 |  |  | 72.3 | 65.3 | 68.9 | 70.5 | 0.97$\times$ | **60.0** |
 |  |  | 73.0 | **68.3** | **71.6** | 70.7 | **1.00$\times$** | 59.7 |
@@ -566,7 +566,7 @@ The last two rows in Table 15 illustrate the benefits of training with our mix 
 
 |  |  | 1 (5) click mIoU |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 Model | Data | SA-23 All | SA-23 Image | SA-23 Video | 14 new Video | FPS |
+| Model | Data | SA-23 All | SA-23 Image | SA-23 Video | 14 new Video | FPS |
 | SAM (ViT-B) | SA-1B | 55.9 (80.9) | 57.4 (81.3) | 54.0 (80.4) | 54.5 (82.6) | 76.7 |
 | SAM (ViT-H) | SA-1B | 58.1 (81.3) | 60.8 (82.1) | 54.5 (80.3) | 59.1 (83.4) | 21.7 |
 | HQ-SAM (ViT-B) | HQSEG-44k | 53.9 (72.1) | 56.3 (73.9) | 50.7 (69.9) | 54.5 (75.0) | 73.5 |

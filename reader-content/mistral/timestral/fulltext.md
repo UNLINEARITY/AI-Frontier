@@ -216,7 +216,7 @@ We time the `forecast` method of the released inference package with the release
 
 |  |  |  | CPU | GPU |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 4-6 (l)7-7 Model | Parameters | Checkpoint size | 8 threads | 1 thread | series/s | series/s |
+| Model | Parameters | Checkpoint size | 8 threads | 1 thread | series/s | series/s |
 | Timestral-5M | 5.2M | 21 MB | 17 ms | 16 ms | 106 | 18,770 |
 | Timestral-28M | 27.8M | 111 MB | 31 ms | 56 ms | 24 | 10,730 |
 | Timestral-123M | 122.6M | 490 MB | 85 ms | 210 ms | 5.9 | 4,990 |
@@ -342,7 +342,7 @@ Table 3 reports aggregate scores for all models included in the benchmark bars o
 
 |  | GIFT-Eval | TIME | fev-bench |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| 2-3(lr)4-5(l)6-7 Model | <span data-acronym-label="mase" data-acronym-form="singular+abbrv">mase</span> $\downarrow$ | <span data-acronym-label="crps" data-acronym-form="singular+abbrv">crps</span> $\downarrow$ | <span data-acronym-label="mase" data-acronym-form="singular+abbrv">mase</span> $\downarrow$ | <span data-acronym-label="crps" data-acronym-form="singular+abbrv">crps</span> $\downarrow$ |  |  |
+| Model | <span data-acronym-label="mase" data-acronym-form="singular+abbrv">mase</span> $\downarrow$ | <span data-acronym-label="crps" data-acronym-form="singular+abbrv">crps</span> $\downarrow$ | <span data-acronym-label="mase" data-acronym-form="singular+abbrv">mase</span> $\downarrow$ | <span data-acronym-label="crps" data-acronym-form="singular+abbrv">crps</span> $\downarrow$ |  |  |
 | score (%) $\uparrow$ |  |  |  |  |  |  |
 | score (%) $\uparrow$ |  |  |  |  |  |  |
 | Timestral-209M | **0.6575** | **0.4460** | **0.6262** | **0.5223** | **39.49** | **50.39** |

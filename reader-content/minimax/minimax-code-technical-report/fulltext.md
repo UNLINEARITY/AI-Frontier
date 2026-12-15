@@ -158,8 +158,6 @@ Abandoning hard, below-average-efficiency tasks $F$ artificially inflates $W/C$ 
   Q(m,h)\;\ge\; Q(m,h_0)-\varepsilon ,
 \end{equation}$$ with $\varepsilon=0.05$ on the native $0$–$1$ scale—equivalent to $5$ points on $100$-point suites and $5$ percentage points on pass-rate suites—fixed *before* execution and tested via the lower bound $\ell$ of the 95% paired task-bootstrap interval $[\ell,u]$ for $\widehat{\Delta Q}=Q(m,h)-Q(m,h_0)$ \[17\] (one-sided $\alpha=0.025$; Table 2 and Figure 7). Comparisons run without a pre-specified margin report intervals without claiming a formal optimization verdict, reporting resource savings accompanied by a score drop separately as cost–quality trade-offs.
 
-max width=,center
-
 L5.1cm L2.9cm L6.0cm Quality ($\widehat{\Delta Q}$ with 95% CI $[\ell,u]$) & Target resource ($C_k$) & Verdict\
 Superior ($\ell>0$) & Not higher & Valid optimization\
 Non-inferior ($-\varepsilon<\ell\le 0$) & Lower & Valid optimization\
@@ -202,11 +200,9 @@ Figure 9: Tool-definition tokens per request as 32 MCP servers (162 tools) conne
 
 We evaluated Tool Search on an M4 checkpoint (direct tool calls, five epochs, pre-specified margins \[43\]; Appendix 9.2.3) across a 42-task bilingual suite over 32 MCP-Atlas servers \[7\] ($-5$ pt margin) and a 16-task threshold suite across seven 25k–44k pools ($-3$ pt margin), pricing $\tau$ at $\alpha_{\mathrm{c}}=0.2, \alpha_{\mathrm{o}}=4$ (Table 3, Figure 10). With 162 tools, deferral halves input tokens ($1{,}016$k to $545$k) and cuts estimated cost $\tau$ by 44% \[26, 64\] ($-43.8\%$ point estimate) at $+4.5$ pt non-inferior pass rate: the first request carries 43k fewer tool tokens while uncached input barely moves, because the saving comes from cached prefix that every request re-reads. On the threshold suite, the 27.5k budget saves 45% of input and 39.2% of cost across 25k–44k pools (38%–64% at each pool size); the 1.3k-token catalog cuts total input by 11% by moving the first valid tool call 39% earlier (request 6.3 to 3.8); and the window freeze raises post-change byte-identical prefixes from 0% to 100% across 54 paired sessions, cutting uncached input by 95.9% (matching M3.1-Flash’s $-94.7\%$). Deferral’s overhead shows up in process metrics rather than pass rate: searching shifts the first valid tool call about one request later ($2.9\to 3.9$ on the main suite, $2.0\to 2.8$ on the threshold suite), adds 3.5 requests per session ($13.3\to 16.8$, $+26\%$), doubles call errors from 0.13 to 0.26/session, and triggers benign searches on 2 of 30 no-tool sessions—yet total input still falls by half because every request re-reads 43k fewer prefix tokens.
 
-max width=,center
-
 |  | Tool Search, 162 tools | Catalog | Budget, 25k–44k sets |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 Per session (mean) | All inline | On | Without | With | All inline | 27.5k |
+| Per session (mean) | All inline | On | Without | With | All inline | 27.5k |
 | Pass rate (%) | 88.5 | 93.0 | 92.0 | 93.0 | 84.7 | 87.4 |
 | $\Delta$ pass, pt \[95% CI\] | $+4.5$ \[$-0.5$, $+10.5$\] | $+1.0$ \[$-3.5$, $+5.5$\] | $+2.7$ \[$-1.1$, $+7.9$\] |  |  |  |
 | Margin, pt | $-5$ | $-5$ | $-3$ |  |  |  |
@@ -235,8 +231,6 @@ With PTC active, the model writes an async JavaScript body for `run_code` that i
 
 On an M4 checkpoint at max reasoning effort across our 150-task internal coding benchmark and 63 GDPval tasks \[42\] (three runs per task; Table 4 and Figure 11), PTC cuts tokens per run by 23% and 44% ($0.77\times$ and $0.56\times$) and model requests by 28% and 36% ($0.72\times$ and $0.64\times$), mainly by eliminating repeated reads of cached context. Coding score rises by $+2.0$ pt ($49.1\to 51.1$, 95% CI $[-0.2,+4.7]$, with no pre-registered margin). On GDPval, mean score shifts by $-1.7$ pt ($81.9\to 80.2$, 95% CI $[-4.6,+0.7]$). Timed-out and prematurely terminated zero-score runs (four vs. two) account for most of that difference (excluding affected pairs leaves $-0.7$ pt across 184 matched runs), but post-hoc exclusion violates Section 2.4 and no margin was fixed in advance: under Table 2, PTC on GDPval cannot be claimed as a valid optimization and is reported separately as a cost-saving quality trade-off. An earlier matched-build M3.1-Flash round on the same suites similarly cut tokens by 13% and 35% and requests by 11% and 31% without significant score change (Appendix 9.2.5, Table 18).
 
-max width=,center
-
 | Benchmark | Score (0–100) | Tokens/run (M) | Requests/run |
 |:---|:---|:---|:---|
 | Internal coding benchmark (150 tasks) | 49.1 $\rightarrow$ 51.1 | 8.08 $\rightarrow$ 6.24 ($-23\%$) | 73.4 $\rightarrow$ 52.8 ($-28\%$) |
@@ -254,11 +248,9 @@ Serving prefix caches \[19\] match only up to the first differing byte; every s
 
 Replaying request assembly across 61 installed skills (17 built-in, 44 user; 512k window, stub provider; Appendix 9.2.4) shows that mutating skills without freezing alters the 6.8k system prompt starting at token 863–4,531 and invalidates the entire conversation history—adding $\sim 120$k weighted tokens on a 150k history at $\alpha_{\mathrm{c}}=0.2$—whereas freezing keeps the system prompt byte-identical in every scenario for a one-turn 140–296-token notice (Table 5). To bound catalog size when users install hundreds of skills, every enabled skill appears by name while whole descriptions fill a $\min(2\%\text{ of window}, 5{,}000)$-token budget ranked by 30-day-decayed usage: from 25 to 2,000 skills, the catalog grows only from 3.1k to 9.6k tokens on a 128k window (3.3k to 12.6k on 1M), capping marginal skill holding cost to its name (Section 5).
 
-max width=,center
-
 |  | Freeze off | Freeze on |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-6 Change between two turns | Identical | First differing token | System prompt after it | Identical | Notice |
+| Change between two turns | Identical | First differing token | System prompt after it | Identical | Notice |
 | Add one skill | no | 1,068 | 5,737 | yes | 142 |
 | Remove one skill | no | 4,352 | 2,404 | yes | 140 |
 | Edit one description | no | 4,531 | 2,257 | yes | 296 |
@@ -280,8 +272,6 @@ Figure 12: Coordinator and task sessions in MiniMax Code. Task sessions never in
 #### Asynchronous compaction, retrieval, and long-term memory.
 
 When coordinator input crosses $L_{\mathrm{soft}}=0.6\,L_{\max}$, the runtime summarizes covered turns in the background ($\le\min(0.2\,L_{\mathrm{soft}},25\text{k})$ tokens) and swaps the header before the next turn without rewriting the constraint ledger, while older details remain searchable on demand and cross-session notes are extracted during idle/archive windows. On an audited 8-conversation, 144-question subset of BEAM’s 1M tier \[51\] with M3.1-Flash (Appendix 9.2.4; Table 6 and Figure 13), lowering the compaction trigger from $0.95\,L_{\max}$ to $0.6\,L_{\max}$ with retrieval cuts main-request cost by 28% ($1.03\times\to 0.74\times$, $-26\%$ vs. default compaction) at unchanged score ($+0.033$, 95% CI $[-0.03,+0.09]$), whereas turning retrieval off drops score from $0.65$ back to $0.47$. Main-request cost excludes background compaction calls: although lowering the trigger from $0.95\,L_{\max}$ to $0.6\,L_{\max}$ raises compactions per conversation from $4.25$ (default) to $7.9$, each call summarizes a proportionally shorter segment ($1.55\text{M}$–$1.62\text{M}$ vs. $1.40\text{M}$ cumulative compactor input tokens), keeping uncached upper-bound compactor spend flat across all four thresholds (\$0.23–\$0.27 per conversation, or $11\%$–$12\%$ of main-request cost at $0.6\,L_{\max}$) for a combined replay-plus-compaction cost of $0.77\times$ ($-23\%$ vs. default compaction).
-
-max width=,center
 
 | Configuration | Compaction line | On-demand retrieval | Main-request cost | Per-turn context | Mean score (95% CI) |
 |:---|:---|:---|:---|:---|:---|
@@ -324,7 +314,7 @@ Computer-use agents operate over an accessibility tree and pixels rather than a 
 
 |  |  |  | Resources |  |  |
 |:---|:---|---:|---:|---:|---:|
-| 4-6 Suite | Configuration | Score | Tokens (M) | Requests |  |
+| Suite | Configuration | Score | Tokens (M) | Requests |  |
 | success (M) |  |  |  |  |  |
 | WebArena Verified | Programs off | 81.0 | 1.974 | 31.8 | 2.44 |
 | hard subset, 210 $\times$ 1 | Programs on | 82.9 | 1.192 | 17.5 | 1.44 |
@@ -415,8 +405,6 @@ Figure 20: Planned pairwise attention ratios (<math display="inline" xmlns="http
 
 Second, *cross-$K$ scaling stays flat under Bunny*: raising concurrency from $K=3$ to $K=5$ yields $A_{K=5}/A_{K=3}$ of $1.300\times$ (G5), $0.893\times$ (G6), and $0.912\times$ (G7), whereas single-task controls G2 and G3 climb to $1.445\times$ and $2.392\times$. Third, *quality holds close while raw solver tokens expose role asymmetry*: binary passes total $217/256$ ($84.8\%$) and GDPval averages $0.8136$ across all 128 runs (at $K=3$, G7 matches G4 at $14/16$ binary passes with $0.8380$ vs. $0.8571$ GDPval, while G6’s single-run $8$-task GDPval dip to $0.7804$ reflects small-sample variance without paired intervals and recovers to $0.8124$ at $K=5$, where all Bunny arms score $13/16$ and $0.8028$–$0.8138$ GDPval). However, Flash Bunny G5 spends $2.00\times$–$2.27\times$ G2’s solver tokens, and while G7 (Flash coordinator + M4 High workers) shortens user-facing summaries, leaving $\sim 90\%$ of multi-session tokens on M4 High fails to lower monetary cost $C_{\mathrm{cost}}$ and risks weaker coordinator judgment on subtle constraints—motivating the role-flipped evaluation in Section 4.4.
 
-max width=,center
-
 |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | $K$ | Group | Binary $W$ | GDPval $Q$ | Example $A$ | Write+sw | $E_{\mathrm{hr}}$ | First-read | Raw $\tau_{\mathrm{raw}}$ | $\tau_{\mathrm{raw}}/W$ |
@@ -502,8 +490,6 @@ Combining Eqs. (8) and (15) on the token ledger (with $B_c$, $M_c^{\mathrm{upk
 \end{equation}$$ At sustained per-request *reuse rate* $r_c=n_c/N_P$ (so $N_P=n_c/r_c$ grows with $n_c$), each reuse absorbs $\alpha_{\mathrm{c}}h_c/r_c$ in background holding tax, shifting the amortized task-cost asymptote of Eq. (8) from $c_0-\bar\Delta_c$ to $c_0-(\bar\Delta_c-\alpha_{\mathrm{c}}h_c/r_c)$ and finite break-even to $n_c^\ast=(B_c+M_c^{\mathrm{upkeep}})/(\bar\Delta_c-\alpha_{\mathrm{c}}h_c/r_c)$. Because $B_c$ is paid once and $M_c^{\mathrm{upkeep}}$ once per revision whereas $\alpha_{\mathrm{c}}h_c N_P$ grows with every request, breaking even at all requires exceeding the asymptotic reuse-rate threshold: $$\begin{equation}
   r_c \;>\; r_c^\ast \;=\; \frac{\alpha_{\mathrm{c}}\,h_c}{\bar\Delta_c} .
 \end{equation}$$ Because $r_c^\ast$ scales linearly with $h_c$, shrinking $h_c$ by a factor $k$ (at unchanged $\bar\Delta_c$) lowers the reuse frequency a capability needs to pay for itself $k$-fold. For MCP tools, deferring schemas from $\sim 285$ to $\sim 12$ tokens cuts $r_c^\ast$ roughly **23-fold**: at $\alpha_{\mathrm{c}}=0.2$, a tool saving a hypothetical $1{,}000$ weighted tokens per use must be invoked in roughly $1$ of $18$ requests when declared inline, versus roughly $1$ of $400$ requests when deferred (modulo one search round trip in $\bar\Delta_c$, Section 3.2). Table 11 summarizes what the harness changes on each term and what remains unmeasured.
-
-max width=,center
 
 l L4.6cm L4.8cm L3.4cm Term & What the harness changes & Evidence in this report & Open measurement\
 $B_c$ & Declarative contract, validator, client-decoupled catalog publish, intake pipeline, creator skills & Official China and overseas catalogs populated without client releases & Authoring effort per capability\
@@ -604,11 +590,9 @@ The rows illustrate all three regimes of Eq. (2). *Context-bounding mechanisms 
 
 Because many public benchmarks test standalone model intelligence rather than joint model-and-harness capability, we curate 230 tasks that heavily exercise the harness from public suites across software engineering, terminal and collaborative workflows, computer and artifact use, cybersecurity, deep web search, tool-assisted reasoning, and multimodal understanding (hereafter the *230-task benchmark*). We compare MiniMax Code against seven external harnesses—Claude Code \[5\], oh-my-pi (omp) \[50\], OpenCode \[37\], Codex \[36\], DeepSeek Harness \[14\], standalone pi \[68\], and Hermes Agent \[35\]—on the 230-task benchmark using one M4 checkpoint and frozen verifiers, each under its native default configuration (Appendix 9.4.2; Table 15 and Figure 26).
 
-max width=,center
-
 |  |  |  | Raw candidate tokens | Weighted cost |  |
 |:---|:---|---:|---:|---:|---:|
-| 4-5 Harness | Version | Score (%) | Total (B) | Per task (M) | $\tau$ per task (M) |
+| Harness | Version | Score (%) | Total (B) | Per task (M) | $\tau$ per task (M) |
 | claude-code | 2.1.280 | 58.18 | 11.092 | 48.23 | 11.16 |
 | omp | 18.2.7 | 57.64 | 5.478 | 23.82 | 6.14 |
 | minimax-code | 0.8.0 | 57.59 | 4.755 | 20.68 | 5.01 |
@@ -649,8 +633,6 @@ Skill-accumulating agents improve benchmark reuse \[55, 57\], while \[49\] form
 ## 8.1 Trade-offs Between Layers
 
 The model of Section 2 is useful partly because it shows where the three layers pull against one another (Table 16). Spending tokens on pre-delivery verification pays only when the gain in $\rho$ exceeds the cost in $\tau$; skipping verification saves machine tokens only until human rework inflates $A^{\mathrm{task}}$ and lowers $Y$. Delegating work to isolated task sessions bounds the coordinator’s context and human switching $A_{\mathrm{recap}}$, but each worker pays its own static prefix and misses the coordinator’s cache on its first turn unless worker volume is routed onto Flash-tier models (Section 4.4). Suppressing user questions raises $\gamma$ at the risk of intent drift ($Y$ down), so both factors of Eq. (7) must be read together; and because large instruction files and plugins “rot” without upkeep \[29\], any capability with $\Lambda_c<1$ lowers composed efficiency in Eq. (11).
-
-max width=,center
 
 L3.1cm L3.0cm L3.4cm L4.6cm Lever & Helps & Can hurt & What to report\
 Less verification & $\tau$ down & Rework: $A^{\mathrm{task}}$ up, $Y$ down & First-pass rate and interventions next to token savings\
@@ -847,8 +829,6 @@ Bowen Mao, Canyu Cai, Chenhao Zhang, Chunfu Zhou, Dian Li, Dongyang Lian, Fanjin
 
 Table 17 summarizes the notation shared across Sections 2–8.
 
-max width=,center
-
 l L12.6cm Symbol & Meaning\
 $s=(m,h),\ (\mathbf{m},h)$ & Single model $m$ or multi-model policy $\mathbf{m}$ inside harness $h$ ($h_0$: reference harness)\
 $x\in\mathcal{X},\ q(x;s),\ a(x;s),\ w(x)$ & Task in suite $\mathcal{X}$, normalized score in $[0,1]$, binary acceptance in $\{0,1\}$, and task weight ($w\equiv 1$ here)\
@@ -887,8 +867,6 @@ The skill-catalog replay runs the production local configuration builder and win
 
 *PTC historical M3.1-Flash round and summary aggregates.* Table 18 records the matched-build M3.1-Flash PTC evaluation referenced in Section 3.3 (reported, like BEAM and the kernel suites, from evaluation summaries; Table 4 uses 10,000 paired task-cluster bootstrap resamples over per-run records).
 
-max width=,center
-
 | Benchmark | Score (0–100) | Tokens/run (M) | Requests/run |
 |:---|:---|:---|:---|
 | Internal coding benchmark (150 tasks $\times$ 3) | 45.1 $\rightarrow$ 46.0 | 10.96 $\rightarrow$ 9.54 ($-13\%$) | 104.3 $\rightarrow$ 92.6 ($-11\%$) |
@@ -899,8 +877,6 @@ Table 18: Historical PTC off $\rightarrow$ on round with M3.1-Flash on a fixed h
 ## 9.3 Evaluation Task Sets
 
 Table 19 indexes the task suites not detailed in Table 12.
-
-max width=,center
 
 @L3.2cm L3.1cm L4.4cm L3.1cm@ Task set & Size & Source & Used in\
 Internal coding benchmark & 150 tasks & Internal & §3.3\
@@ -1017,8 +993,6 @@ Table 25: Exact summed token ledger of the perception experiments on M4 and Deep
 
 Table 26 evaluates all 10 planned pairwise comparisons from Table 9 across the 45-combination session-switch sensitivity grid ($\nu_r\in\{200,300,500\}$ tok/min $\times\ \nu_w\in\{20,30,60\}$ tok/min $\times\ \bar r\in\{0,5,15,30,60\}$ s, i.e., $0$–$1$ min in Eq. (14)). Every core Bunny comparison (G5/G2, G6/G4, G7/G4, G7/G6) stays strictly below $1.0$ across all 45 settings at both $K=3$ and $K=5$, with non-reading overhead equal to $0.00$ min in five of six Bunny cells ($3.60$ min on G5 at $K=5$) versus $8.03$–$16.83$ min on single-task controls. Tables 27 and 28 document the human-factors literature rates and exact run-log record fields behind Eq. (14).
 
-max width=,center
-
 |  |  |  |  |  |  |  |  |
 |:--:|:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | $K$ | Control $\to$ Candidate | Example $A$ | Session-switch | $\Delta W$ | GDPval | $G_{\mathrm{att}}-1$ | Direction |
@@ -1036,14 +1010,10 @@ max width=,center
 
 Table 26: Pairwise attention ratios ($A_{\mathrm{cand}}/A_{\mathrm{ctrl}}$, $<1$ favors candidate) and 45-combination sensitivity ranges at $K=3$ and $K=5$.
 
-max width=,center
-
 L3.2cm L1.8cm L4.5cm L6.2cm Action & Term & Example A \[grid / lit. range\] & Literature basis\
 Read result / artifact & $A_{\mathrm{read},i}$ & 300 tok/min \[200–500; 175–300 wpm\] & Adult non-fiction silent reading meta-analysis (238 wpm) \[10\]\
 Compose instruction & $A_{\mathrm{write},i}$ & 30 tok/min \[20–60; 15–35 wpm\] & Copy-typing 52 wpm across 168,960 users \[16\]; composition at half keying rate\
 Session-return switch & $A_{\mathrm{recap}}$ & 5 s ($1/12$ min) \[0–60 s; lit. 3.8 s–5 min\] & Lab resumption lag \[1\] to IDE task resumption \[40\]\
-
-max width=,center
 
 L2.0cm L5.4cm L6.4cm Term & What is counted & Source log / grader\
 $A_{\mathrm{read},i},\ A_{\mathrm{write},i}$ & First-exposure shown text + 4-file quota (hash-deduplicated); follow-up user messages after initial prompt & User-facing thread and observer logs, `tiktoken 0.12.0` (`o200k_base`)\

@@ -6,7 +6,7 @@ source_sha256: f30b285064f2a5f1fd7c4e6cb063d87e6a265c35f5b05712dd3df6eb739866f3
 ocr_sha256: 282c5e882e2db65dd85a2ef5ad11b1bc8cd74aa4fababef4d71ad784f995d6e4
 ---
 
-## Veo 3.1 Lite Model Card
+# Veo 3.1 Lite Model Card
 
 Model Cards are intended to provide developers with essential, summarized information on models, including overviews of known limitations and mitigation approaches. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised.
 
@@ -38,15 +38,11 @@ Software: Veo 3.1 Lite is based on Veo 3. For more information about the softwar
 
 Veo 3.1 Lite is distributed in the following channels; respective documentation shared in line:
 
-Gemini API
-
-Gemini AI Studio
-
-• Google Cloud / Vertex AI
-
-\- Google Flow
-
-\- Google Workspace
+- Gemini API
+- Gemini AI Studio
+- Google Cloud / Vertex AI
+- Google Flow
+- Google Workspace
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service. For more information, see Gemini Model API instructions.
 

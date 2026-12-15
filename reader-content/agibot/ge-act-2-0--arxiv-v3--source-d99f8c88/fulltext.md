@@ -472,7 +472,7 @@ We report two complementary metrics. In the four-object protocol, the follow sco
 | **KASO** | 100 | 100 | 90 | 90 | 95 |  |
 | *(b) Pick success* |  |  |  |  |  |  |
 |  | Single-object scene (25 trials) | Four-object scene (10 trials per target) |  |  |  |  |
-| 2-2(lr)3-7 Method | Small block | Sponge | Red apple | Mouse | Remote | Macro avg. |
+| Method | Small block | Sponge | Red apple | Mouse | Remote | Macro avg. |
 | E2E | 12 | 30 | 60 | 20 | 0 | 27.5 |
 | E2E+PT | 12 | 40 | 40 | 10 | 0 | 22.5 |
 | **KASO** | 40 | 60 | 60 | 20 | 10 | 37.5 |
@@ -1002,10 +1002,10 @@ Table 8 reports the empirical SR for every task, data scale, and embodiment. G1
 | Table 8: Task-level zero-shot OOD success rate (SR, %) across data scales. Every G1-OP and G2-90D result is shown separately; each SR is computed over 10 trials, and all 100 tasks are included. |  |  |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
 | Task | G1-OP SR (%) | G2-90D SR (%) |  |  |  |  |  |  |
-| 2-5(l)6-9 | 0.3k h | 1.2k h | 5k h | 30k h | 0.3k h | 1.2k h | 5k h | 30k h |
+|  | 0.3k h | 1.2k h | 5k h | 30k h | 0.3k h | 1.2k h | 5k h | 30k h |
 | Table 8: Task-level zero-shot OOD success rate across data scales (continued). |  |  |  |  |  |  |  |  |
 | Task | G1-OP SR (%) | G2-90D SR (%) |  |  |  |  |  |  |
-| 2-5(l)6-9 | 0.3k h | 1.2k h | 5k h | 30k h | 0.3k h | 1.2k h | 5k h | 30k h |
+|  | 0.3k h | 1.2k h | 5k h | 30k h | 0.3k h | 1.2k h | 5k h | 30k h |
 | **Pick** (13 tasks) |  |  |  |  |  |  |  |  |
 | pick up red apple |  |  |  |  |  |  |  |  |
 | pick up toothpaste |  |  |  |  |  |  |  |  |

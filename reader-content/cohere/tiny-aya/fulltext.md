@@ -814,7 +814,7 @@ Table 17 lists the official language selected for each country for NormAd, and 
 
 |  | **English Stories** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-10 Region | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> |
+| Region | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> |
 | Europe | 72.35 | 71.23 | 77.92 | 80.85 | 76.64 | 74.91 | 75.90 | 74.22 | 75.18 |
 | West Asia | 64.63 | 73.84 | 76.06 | 58.06 | 76.15 | 68.17 | 72.98 | 68.09 | 70.99 |
 | South Asia | 71.20 | 81.17 | 81.67 | 68.70 | 80.33 | 69.03 | 69.87 | 68.37 | 73.43 |
@@ -826,7 +826,7 @@ Table 18: Per-Region accuracy on NormAd with stories all in English.
 
 |  | **Source-Language Stories** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-10 Region | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> |
+| Region | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> |
 | Europe | 75.37 | 67.24 | 74.40 | 77.42 | 72.70 | 72.27 | 71.95 | 71.98 | 75.02 |
 | West Asia | 63.11 | 66.47 | 68.83 | 53.32 | 69.53 | 67.44 | 69.27 | 66.35 | 68.87 |
 | South Asia | 67.77 | 65.97 | 64.97 | 57.03 | 77.80 | 69.07 | 69.60 | 70.47 | 67.77 |
@@ -859,7 +859,7 @@ Table 20: Countries and Languages in BLEnD dataset with Geographic Grouping
 
 |  |  | **Source-Language Prompts** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-11 Region | Country | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> |
+| Region | Country | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> |
 | **Africa** | DZ | 27.73 | 15.03 | 15.90 | **28.54** | 23.53 | 24.89 | 27.29 | 24.40 | 38.34 |
 |  | ET | 7.92 | 0.00 | 5.21 | 60.42 | 0.21 | 11.67 | 11.88 | 11.46 | **12.08** |
 |  | NG | 3.66 | 1.29 | 1.29 | 5.39 | 1.94 | 11.21 | 10.34 | **11.45** | 11.21 |
@@ -882,7 +882,7 @@ Table 21: **BLEnD SQA Results** Accuracy for BLEnD Short Question Answer Split w
 
 |  |  | **English-Only Prompts** |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-11 Region | Country | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> |
+| Region | Country | <span class="smallcaps">Gemma3-4B</span> | <span class="smallcaps">Ministral-3-3B</span> | <span class="smallcaps">Qwen3-4B</span> | <span class="smallcaps">Qwen3.5-4B</span> | <span class="smallcaps">SmolLM3-3B</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Global</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Earth</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Fire</span> | <span class="smallcaps">Tiny Aya</span> <span class="smallcaps">Water</span> |
 | **Africa** | DZ | 38.34 | 35.89 | **42.48** | 42.05 | 35.51 | 39.08 | 39.08 | 41.18 | 39.04 |
 |  | ET | 26.46 | 30.90 | 27.77 | 28.18 | 25.68 | 31.25 | **32.08** | 31.87 | 31.46 |
 |  | NG | 26.29 | **26.46** | 23.28 | 25.86 | 19.05 | 23.54 | 23.53 | 25.49 | 22.46 |

@@ -395,13 +395,19 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             if fulltext:
                 full_path, chunks = full_documents[fulltext['id']]
                 tfd_href = prefix + str(Path(full_path).with_suffix('.tfd'))
+                assets_prefix = escape(prefix) + 'assets/textfold/'
                 preload_links = (
-                    '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>'
+                    '<link rel="preconnect" href="https://raw.githubusercontent.com">'
                     '<link rel="dns-prefetch" href="https://raw.githubusercontent.com">'
                     f'<link rel="preload" href="{escape(tfd_href)}" as="fetch" crossorigin>'
-                    f'<link rel="preload" href="{escape(prefix)}assets/textfold/inline.js" as="script">'
-                    f'<link rel="preload" href="{escape(prefix)}assets/textfold/i18n.js" as="script">'
-                    f'<link rel="preload" href="{escape(prefix)}assets/textfold/reader.js" as="script">'
+                    f'<link rel="preload" href="{assets_prefix}inline.html" as="fetch" crossorigin>'
+                    f'<link rel="preload" href="{assets_prefix}reader.css" as="fetch" crossorigin>'
+                    f'<link rel="preload" href="{assets_prefix}site-overrides.css" as="fetch" crossorigin>'
+                    f'<link rel="preload" href="{assets_prefix}inline.css" as="fetch" crossorigin>'
+                    f'<link rel="preload" href="{assets_prefix}inline.js" as="script">'
+                    f'<link rel="preload" href="{assets_prefix}citations.js" as="script">'
+                    f'<link rel="preload" href="{assets_prefix}i18n.js" as="script">'
+                    f'<link rel="preload" href="{assets_prefix}reader.js" as="script">'
                 )
                 entries = []
                 for chunk in chunks:

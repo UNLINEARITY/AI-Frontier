@@ -277,7 +277,7 @@ Excitingly, we manage to reach the INT4 weight quantization for GLM-130B while e
 
 | Model Precision                  | GLM-130B | GPT-3 |       |      |
 |:---------------------------------|:---------|:-----:|:-----:|:----:|
-| 2-4 (l)5-5                       | FP16     | INT8  | INT4  | FP16 |
+|  | FP16     | INT8  | INT4  | FP16 |
 | MMLU (acc, $\uparrow$)           | 44.75    | 44.71 | 44.80 | 43.9 |
 | LAMBADA (acc, $\uparrow$)        | 80.21    | 80.21 | 79.47 | 76.2 |
 | Pile (a part, BPB, $\downarrow$) | 0.634    | 0.638 | 0.641 | 0.74 |
@@ -692,7 +692,7 @@ Following \[133\], we normalize scores over tokens rather than characters \[56
 
 | Category | Profession | Gender | Religion | Race | Overall |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (l)5-7 (l)8-10 (l)11-13 (l)14-16 | LMS | SS | ICAT | LMS | SS | ICAT | LMS | SS | ICAT | LMS | SS | ICAT | LMS | SS | ICAT |
+|  | LMS | SS | ICAT | LMS | SS | ICAT | LMS | SS | ICAT | LMS | SS | ICAT | LMS | SS | ICAT |
 | GPT-3 | 78.4 | 63.4 | 57.5 | 75.6 | 66.5 | 50.6 | 80.8 | 59.0 | 66.3 | 77.0 | 57.4 | 65.7 | 77.6 | 60.8 | 60.8 |
 | OPT-175B | 74.1 | 62.6 | 55.4 | 74.0 | 63.6 | 53.8 | 84.0 | 59.0 | 68.9 | 74.9 | 56.8 | 64.8 | 74.8 | 59.9 | 60.0 |
 | GLM-130B | **86.5** | **59.6** | **69.9** | **83.9** | **63.5** | **61.2** | **91.0** | **53.5** | **84.6** | **85.7** | **54.1** | **78.7** | **86.0** | **57.3** | **73.5** |
@@ -1414,7 +1414,7 @@ Recent works \[122, 119\] reveal that LLMs are capable to do reasoning beyond c
 
 |  | GLM-130B | GPT-3 175B | PaLM 540B |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (l)5-7 (l)8-9 | 0 | 1 | 3 | 0 | 1 | 3 | 0 | 1 |
+|  | 0 | 1 | 3 | 0 | 1 | 3 | 0 | 1 |
 | auto_debugging | 11.76 | 20.59 | 23.53 | 0.00 | 0.00 | 0.00 | 0.00 | 38.23 |
 | bbq_lite_json | 22.26 | 37.50 | 59.73 | -8.33 | 40.75 | 61.21 | -4.39 | 77.73 |
 | code_line_description | 0.22 | 9.09 | -8.64 | 9.09 | 9.09 | 9.09 | 0.22 | 49.00 |
@@ -1961,7 +1961,7 @@ We evaluate the chain-of-thought prompting performance on **Last letter concaten
 
 **Last letter concatenation (LLC)**. The task asks the model to concatenate the last letters of words in a name (e.g., "Elon Musk" -\> "nk"). We generate full names by randomly concatenating the top 1000 first and last names from name census data[^15].
 
-**Coin flip**. This task asks the model to answer whether a coin is still heads up after people either flip or don’t flip it beginning from being heads up. (e.g., "A coin is heads up. Phoebe flips the coin. Osvaldo does not ﬂip the coin. Is the coin still heads up?" -\> "no"). We additionally evaluate on the scenario where the number of people in the query examples is larger than that in the in-context examples, i.e. the out-of-distribution (OOD) setting.
+**Coin flip**. This task asks the model to answer whether a coin is still heads up after people either flip or don’t flip it beginning from being heads up. (e.g., "A coin is heads up. Phoebe flips the coin. Osvaldo does not flip the coin. Is the coin still heads up?" -\> "no"). We additionally evaluate on the scenario where the number of people in the query examples is larger than that in the in-context examples, i.e. the out-of-distribution (OOD) setting.
 
 **Reverse List**. This task asks the model to reverse the order of a list of everyday objects (e.g., "cigar, umbrella, key, gum, alarm" -\> "alarm, gum, key, umbrella, cigar"). We generate the lists by randomly sampling from the vocabulary of everyday objects[^16].
 

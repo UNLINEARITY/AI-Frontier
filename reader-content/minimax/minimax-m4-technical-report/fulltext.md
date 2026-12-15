@@ -1026,7 +1026,7 @@ AFlow is structured into three decoupled layers—*Task Representation*, *Abstra
 
 | **Benchmark** | MiniMax-M4 | **Open-Weight** | **Proprietary** |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5(l)6-9 |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
 | **Pro** | **DeepSeek-** | **GLM-5.3** |  |  |  |  |  |  |
 | **Fable 5.2** |  |  |  |  |  |  |  |  |
 | **Opus 5.5** |  |  |  |  |  |  |  |  |

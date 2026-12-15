@@ -561,7 +561,7 @@ In this section, we exclude the training of SRWT tasks from multi-task pretraini
 
 | **Method** | **LibriSpeech** | **AISHELL1** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 | dev-clean | dev-other | test-clean | test-other | dev | test |
+|  | dev-clean | dev-other | test-clean | test-other | dev | test |
 | w/o SRWT | 1.93 | 4.18 | 2.22 | 4.21 | 1.54 | 1.71 |
 | Qwen-Audio | **1.79** | **4.00** | **2.04** | **4.19** | **1.22** | **1.29** |
 
@@ -569,7 +569,7 @@ Table 4: Results of ASR tasks with or without training word-level timestamps tas
 
 | **Method** | **ClothoAQA** | **MusicAVQA** |                |
 |:-----------|:-------------:|:-------------:|:--------------:|
-| 2-4        |     test      |  test-binary  | audio question |
+|  |     test      |  test-binary  | audio question |
 | w/o SRWT   |    0.5648     |    0.7418     |     0.7027     |
 | Qwen-Audio |  **0.5795**   |  **0.7491**   |   **0.7211**   |
 

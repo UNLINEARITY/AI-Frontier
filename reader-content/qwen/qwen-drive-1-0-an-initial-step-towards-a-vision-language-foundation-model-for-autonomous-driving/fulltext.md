@@ -61,16 +61,22 @@ Fig. 2 presents the unified architecture of Qwen-Drive-1.0. A shared vision enc
 
 A visual token sequence does not explicitly identify the view and timestep of each image, so we provide this information through view and frame tags. The view tags denote eight canonical directions, namely `<FRONT VIEW>`, `<FRONT RIGHT VIEW>`, `<RIGHT VIEW>`, `<BACK RIGHT VIEW>`, `<BACK VIEW>`, `<BACK LEFT VIEW>`, `<LEFT VIEW>`, and `<FRONT LEFT VIEW>`. The frame tag `frame: `$k$ associates each image with timestep $k$.
 
-Input serialization depends on the task. Question answering examples use frame-major order, which places all views at one timestep before those at the next timestep: $$\texttt{frame: 0 <FRONT VIEW> <image> <FRONT RIGHT VIEW> <image>}\,\cdots\,\texttt{frame: 1}\,\cdots\, .$$ Planning examples, including our self-constructed planning-reasoning data, use view-major order: $$\texttt{<FRONT VIEW> frame: 0 <image> frame: 1 <image>}\,\cdots\,\texttt{<FRONT RIGHT VIEW>}\,\cdots\, .$$ View-major serialization places consecutive observations from each view adjacent in the token sequence and exposes temporal variation within that view, which is important for control in dynamic environments \[21\]. Single-view and single-frame inputs omit the corresponding redundant tags. Both tag types use ordinary vocabulary tokens and require no additional special tokens or architectural modifications.
+Input serialization depends on the task. Question answering examples use frame-major order, which places all views at one timestep before those at the next timestep: `frame: 0 <FRONT VIEW> <image> <FRONT RIGHT VIEW> <image>` … `frame: 1` … Planning examples, including our self-constructed planning-reasoning data, use view-major order: `<FRONT VIEW> frame: 0 <image> frame: 1 <image>` … `<FRONT RIGHT VIEW>` … View-major serialization places consecutive observations from each view adjacent in the token sequence and exposes temporal variation within that view, which is important for control in dynamic environments \[21\]. Single-view and single-frame inputs omit the corresponding redundant tags. Both tag types use ordinary vocabulary tokens and require no additional special tokens or architectural modifications.
 
 #### Autoregressive Text Generation.
 
-Given a serialized multimodal input $\mathbf{x}$ and a target response $\mathbf{y}=(y_1,\ldots,y_T)$, the VLM predicts each response token conditioned on the input and preceding tokens. We use the standard next-token prediction objective: $$\begin{equation}
+Given a serialized multimodal input $\mathbf{x}$ and a target response $\mathbf{y}=(y_1,\ldots,y_T)$, the VLM predicts each response token conditioned on the input and preceding tokens. We use the standard next-token prediction objective:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{ntp}}
 =
 -\sum_{t=1}^{T}
 \log p\!\left(y_t \mid \mathbf{x},y_{<t}\right).
-\end{equation}$$ We use the same objective for driving-specific and general-purpose vision-language samples.
+\end{equation}
+$$
+
+We use the same objective for driving-specific and general-purpose vision-language samples.
 
 #### BEV Perception Head.
 
@@ -78,9 +84,15 @@ As shown in Fig. 3(a), the BEV perception head performs single-frame surround-v
 
 The BEV perception head reads two complementary feature streams from each view $i$. The vision encoder feature $\mathbf{F}^{v}_{i}$ captures low-level appearance before the image tokens enter the VLM. After traversing the full VLM, the corresponding image tokens yield the feature $\mathbf{F}^{m}_{i}$, which encodes broader scene context and serves as the semantic source for BEV construction. We denote the feature sequences across views by $\mathbf{F}^{v}=(\mathbf{F}^{v}_{i})_{i=1}^{N_v}$ and $\mathbf{F}^{m}=(\mathbf{F}^{m}_{i})_{i=1}^{N_v}$. During joint training, the perception losses propagate through $\mathbf{F}^{m}_{i}$, providing an additional gradient path to the vision encoder alongside the direct path through $\mathbf{F}^{v}_{i}$.
 
-To construct an explicit geometric representation, a depth-based view transform \[41, 65\] lifts the single-scale features $\mathbf{F}^{v}$ into a 3D volume without a feature pyramid. A lightweight depth network comprising residual blocks and an atrous spatial pyramid predicts a per-pixel categorical distribution $\mathbf{D}_{i}$ over $N_d$ depth bins without depth supervision. Each voxel center $\mathbf{p}$ within the perception range is projected into view $i$ using the calibration matrix $\mathbf{P}_i$, yielding image coordinates $(u_i,v_i)$ and depth bin $d_i$. Its voxel feature is computed as: $$\begin{equation}
+To construct an explicit geometric representation, a depth-based view transform \[41, 65\] lifts the single-scale features $\mathbf{F}^{v}$ into a 3D volume without a feature pyramid. A lightweight depth network comprising residual blocks and an atrous spatial pyramid predicts a per-pixel categorical distribution $\mathbf{D}_{i}$ over $N_d$ depth bins without depth supervision. Each voxel center $\mathbf{p}$ within the perception range is projected into view $i$ using the calibration matrix $\mathbf{P}_i$, yielding image coordinates $(u_i,v_i)$ and depth bin $d_i$. Its voxel feature is computed as:
+
+$$
+\begin{equation}
 \mathbf{V}(\mathbf{p}) = \sum_{i \in \Omega(\mathbf{p})} \mathbf{D}_{i}(u_i,v_i,d_i)\,\mathbf{F}^{v}_{i}(u_i,v_i),
-\end{equation}$$ where $\Omega(\mathbf{p})$ contains the views in which $\mathbf{p}$ has a valid image projection. This operation distributes image features along camera rays according to the predicted depth probabilities. The resulting volume $\mathbf{V}$ retains the height dimension for occupancy prediction.
+\end{equation}
+$$
+
+where $\Omega(\mathbf{p})$ contains the views in which $\mathbf{p}$ has a valid image projection. This operation distributes image features along camera rays according to the predicted depth probabilities. The resulting volume $\mathbf{V}$ retains the height dimension for occupancy prediction.
 
 ![](images/d2a05eca8e0d80ef9732a18564b7ad0a266e4a01d7637bdec4c4e234860d2ec5.webp)
 
@@ -88,7 +100,10 @@ Figure 3: Architectures of the external modules. (a) The BEV perception head fus
 
 Because $\mathbf{F}^{m}$ is available at a single coarse scale, a simple feature pyramid \[39\] expands it into multiscale features. A query-based BEV transformer \[38, 95\] then aggregates these features onto the BEV plane. Its queries are initialized using the height-collapsed feature $\bar{\mathbf{V}}$ derived from $\mathbf{V}$, which provides an explicit geometric prior. Each encoder layer alternates self-attention over the BEV grid with deformable cross-attention to the feature pyramid. The resulting ego-frame feature $\mathbf{B}$ integrates geometry from $\mathbf{V}$ with context from $\mathbf{F}^{m}$ and serves all three task-specific branches.
 
-For 3D detection, a DETR-style decoder with deformable attention \[112\] refines object queries against $\mathbf{B}$. For semantic occupancy, we expand $\mathbf{B}$ along the height dimension and fuse it with $\mathbf{V}$ before a shallow 3D UNet predicts per-voxel semantics. This fusion restores the vertical structure retained in $\mathbf{V}$. For map segmentation, a UNet-style head predicts rasterized map elements on the BEV plane. We jointly optimize the three branches using the perception objective: $$\begin{equation}
+For 3D detection, a DETR-style decoder with deformable attention \[112\] refines object queries against $\mathbf{B}$. For semantic occupancy, we expand $\mathbf{B}$ along the height dimension and fuse it with $\mathbf{V}$ before a shallow 3D UNet predicts per-voxel semantics. This fusion restores the vertical structure retained in $\mathbf{V}$. For map segmentation, a UNet-style head predicts rasterized map elements on the BEV plane. We jointly optimize the three branches using the perception objective:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{perc}}
 =
 \mathcal{L}_{\mathrm{det}}
@@ -96,32 +111,65 @@ For 3D detection, a DETR-style decoder with deformable attention \[112\] refine
 \mathcal{L}_{\mathrm{occ}}
 +
 \mathcal{L}_{\mathrm{map}}.
-\end{equation}$$
+\end{equation}
+$$
 
-Detection follows the set-prediction formulation. The Hungarian algorithm matches object queries to ground-truth boxes, and deep supervision at each decoder layer combines a focal loss \[47\] with an $\ell_1$ regression loss: $$\begin{equation}
+
+
+Detection follows the set-prediction formulation. The Hungarian algorithm matches object queries to ground-truth boxes, and deep supervision at each decoder layer combines a focal loss \[47\] with an $\ell_1$ regression loss:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{det}} = \sum_{l=1}^{L} \Big( 2\, \mathcal{L}^{(l)}_{\mathrm{focal}} + 0.75\, \mathcal{L}^{(l)}_{\ell_1} \Big).
-\end{equation}$$ Following FlashOcc \[97\], the occupancy objective is defined as: $$\begin{equation}
+\end{equation}
+$$
+
+Following FlashOcc \[97\], the occupancy objective is defined as:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{occ}} = 100\, \mathcal{L}_{\mathrm{focal}} + \mathcal{L}_{\mathrm{geo}} + \mathcal{L}_{\mathrm{sem}} + \mathcal{L}_{\mathrm{lov}},
-\end{equation}$$ where $\mathcal{L}_{\mathrm{focal}}$ is a class-balanced focal loss, $\mathcal{L}_{\mathrm{geo}}$ and $\mathcal{L}_{\mathrm{sem}}$ are the geometric and semantic scene-class affinity losses of MonoScene \[7\], and $\mathcal{L}_{\mathrm{lov}}$ is the Lovász-softmax loss \[5\]. The map objective is $\mathcal{L}_{\mathrm{map}}=100\,\mathcal{L}_{\mathrm{focal}}+\mathcal{L}_{\mathrm{lov}}$.
+\end{equation}
+$$
+
+where $\mathcal{L}_{\mathrm{focal}}$ is a class-balanced focal loss, $\mathcal{L}_{\mathrm{geo}}$ and $\mathcal{L}_{\mathrm{sem}}$ are the geometric and semantic scene-class affinity losses of MonoScene \[7\], and $\mathcal{L}_{\mathrm{lov}}$ is the Lovász-softmax loss \[5\]. The map objective is $\mathcal{L}_{\mathrm{map}}=100\,\mathcal{L}_{\mathrm{focal}}+\mathcal{L}_{\mathrm{lov}}$.
 
 #### Planning Expert.
 
-For motion planning, the Planning Expert predicts future ego motion from the multimodal context encoded by the VLM. We formulate trajectory prediction as conditional generation: $$\begin{equation}
+For motion planning, the Planning Expert predicts future ego motion from the multimodal context encoded by the VLM. We formulate trajectory prediction as conditional generation:
+
+$$
+\begin{equation}
 \boldsymbol{\tau} \sim p\!\left(
 \boldsymbol{\tau} \mid
 \mathbf{s}, \ell, \boldsymbol{\tau}_{\mathrm{hist}}, \mathbf{n}, \mathbf{e}, \mathbf{r}
 \right),
 \qquad
 \boldsymbol{\tau} = \{(x_k, y_k, \theta_k)\}_{k=1}^{50},
-\end{equation}$$ where $\mathbf{s}$ denotes the vehicle sensor inputs and $\ell$ denotes their serialized layout. The variables $\boldsymbol{\tau}_{\mathrm{hist}}$, $\mathbf{n}$, and $\mathbf{e}$ denote the historical ego trajectory, navigation instruction, and current ego state, respectively. The optional textual planning reason $\mathbf{r}$ is set to $\varnothing$ when unavailable. The prompt describes $\ell$, provides $\boldsymbol{\tau}_{\mathrm{hist}}$ and $\mathbf{n}$, and includes $\mathbf{r}$ when available. Each trajectory contains 50 waypoints spanning 5 s at 10 Hz. At waypoint $k$, $x_k$ and $y_k$ denote the longitudinal and lateral positions in the current ego frame, while $\theta_k$ denotes the heading relative to the current ego orientation. For joint training across datasets, we divide $x_k$, $y_k$, and $\theta_k$ by fixed scales of 165 m, 25 m, and $\pi/2$ rad, respectively.
+\end{equation}
+$$
+
+where $\mathbf{s}$ denotes the vehicle sensor inputs and $\ell$ denotes their serialized layout. The variables $\boldsymbol{\tau}_{\mathrm{hist}}$, $\mathbf{n}$, and $\mathbf{e}$ denote the historical ego trajectory, navigation instruction, and current ego state, respectively. The optional textual planning reason $\mathbf{r}$ is set to $\varnothing$ when unavailable. The prompt describes $\ell$, provides $\boldsymbol{\tau}_{\mathrm{hist}}$ and $\mathbf{n}$, and includes $\mathbf{r}$ when available. Each trajectory contains 50 waypoints spanning 5 s at 10 Hz. At waypoint $k$, $x_k$ and $y_k$ denote the longitudinal and lateral positions in the current ego frame, while $\theta_k$ denotes the heading relative to the current ego orientation. For joint training across datasets, we divide $x_k$, $y_k$, and $\theta_k$ by fixed scales of 165 m, 25 m, and $\pi/2$ rad, respectively.
 
 As illustrated in Fig. 3(b), the Planning Expert uses a 32-layer diffusion transformer. The VLM alternates gated linear attention with grouped-query softmax attention \[69\]. We cache the keys after rotary position embedding (RoPE) and the corresponding values from all eight grouped-query softmax attention layers. Each cache conditions four consecutive Planning Expert layers. Each Planning Expert layer concatenates the cached keys and values with those of the trajectory tokens for joint attention. A trajectory token combines a noisy waypoint with an encoding of $\boldsymbol{\tau}_{\mathrm{hist}}$. Shared adaptive layer normalization injects the flow time, navigation instruction $\mathbf{n}$, and current ego state $\mathbf{e}$. The hidden dimension is 1024, yielding $\sim$1.1B parameters.
 
-We train the Planning Expert by flow matching \[48\] with an $x$-prediction parameterization that directly estimates the clean trajectory. Let $\boldsymbol{\tau}_1$ denote the normalized ground-truth trajectory, and let $\boldsymbol{\tau}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ denote a Gaussian noise sample of the same shape. We define the linear interpolation path at flow time $t$ as: $$\begin{equation}
+We train the Planning Expert by flow matching \[48\] with an $x$-prediction parameterization that directly estimates the clean trajectory. Let $\boldsymbol{\tau}_1$ denote the normalized ground-truth trajectory, and let $\boldsymbol{\tau}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ denote a Gaussian noise sample of the same shape. We define the linear interpolation path at flow time $t$ as:
+
+$$
+\begin{equation}
 \boldsymbol{\tau}_t = (1 - t)\, \boldsymbol{\tau}_0 + t\, \boldsymbol{\tau}_1.
-\end{equation}$$ The Planning Expert predicts the clean endpoint $\hat{\boldsymbol{\tau}}_1$ rather than the flow velocity or noise. The predicted endpoint induces the flow velocity field $(\hat{\boldsymbol{\tau}}_1-\boldsymbol{\tau}_t)/(1-t)$. This endpoint parameterization reduces sensitivity to sensor noise in trajectories recorded across heterogeneous datasets. To keep this conversion well conditioned, we sample $\tilde{t} \sim \mathrm{Beta}(1.5, 1.0)$ and set $t = \min\{\tilde{t}, 0.9\}$, ensuring $1-t \geq 0.1$. The complete objective combines flow matching with temporal regularization: $$\begin{equation}
+\end{equation}
+$$
+
+The Planning Expert predicts the clean endpoint $\hat{\boldsymbol{\tau}}_1$ rather than the flow velocity or noise. The predicted endpoint induces the flow velocity field $(\hat{\boldsymbol{\tau}}_1-\boldsymbol{\tau}_t)/(1-t)$. This endpoint parameterization reduces sensitivity to sensor noise in trajectories recorded across heterogeneous datasets. To keep this conversion well conditioned, we sample $\tilde{t} \sim \mathrm{Beta}(1.5, 1.0)$ and set $t = \min\{\tilde{t}, 0.9\}$, ensuring $1-t \geq 0.1$. The complete objective combines flow matching with temporal regularization:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{plan}} = \mathcal{L}_{\mathrm{fm}} + 2\times10^{-4}\, \mathcal{L}_{\Delta^{1}} + 2\times10^{-5}\, \mathcal{L}_{\Delta^{2}},
-\end{equation}$$ where $\mathcal{L}_{\mathrm{fm}}$ is the squared error between the induced flow velocity and the target flow velocity $\boldsymbol{\tau}_1-\boldsymbol{\tau}_0$. For $j \in \{1,2\}$, $\mathcal{L}_{\Delta^{j}}$ is a Huber penalty that matches the $j$th-order temporal differences of $\hat{\boldsymbol{\tau}}_1$ and $\boldsymbol{\tau}_1$. Together, these temporal regularizers discourage waypoint jitter and abrupt changes in acceleration.
+\end{equation}
+$$
+
+where $\mathcal{L}_{\mathrm{fm}}$ is the squared error between the induced flow velocity and the target flow velocity $\boldsymbol{\tau}_1-\boldsymbol{\tau}_0$. For $j \in \{1,2\}$, $\mathcal{L}_{\Delta^{j}}$ is a Huber penalty that matches the $j$th-order temporal differences of $\hat{\boldsymbol{\tau}}_1$ and $\boldsymbol{\tau}_1$. Together, these temporal regularizers discourage waypoint jitter and abrupt changes in acceleration.
 
 At inference, Gaussian noise initializes the trajectory tokens. A 10-step Euler solver then integrates the induced flow velocity field to obtain the final trajectory.
 
@@ -151,7 +199,10 @@ We keep the vision encoder and VLM fixed and optimize only the Planning Expert. 
 
 Stage 3 trains the Planning Expert to reproduce a single recorded future per scene using $\mathcal{L}_{\mathrm{plan}}$. This imitation objective provides stable trajectory supervision but only partially reflects how a plan is evaluated in practice. A recorded trajectory represents only one of several acceptable futures, so other safe behaviors may be penalized, particularly when the four training sources exhibit different ego-motion distributions. Moreover, trajectory regression does not explicitly capture collision avoidance, drivable-area compliance, progress, or agreement with human preference. This stage therefore optimizes the Planning Expert with task-level rewards that measure these properties. We keep the vision encoder and VLM fixed, confining the adaptation to the Planning Expert and preserving the shared representations learned in Stage 2. We refer to the resulting model as **Qwen-Drive-1.0-RL**.
 
-These task-level rewards are nondifferentiable through trajectory generation and therefore require sampled rollouts for optimization. The inference sampler in Sec. 2.1 initializes the trajectory tokens from Gaussian noise and then applies deterministic Euler integration. Once the initial noise is drawn, the remaining integration path is deterministic and defines no transition probabilities that a policy gradient could differentiate. We therefore share the initial trajectory noise within each rollout group and introduce stochastic transitions over a contiguous block of the final integration steps. This converts the deterministic flow into a stochastic policy whose transition likelihood depends on the Planning Expert parameters. Indexing the $K=10$ Euler steps from zero, with $t_k=k/K$ and $\Delta t=1/K$, we introduce stochasticity only over the final three transitions, $\mathcal{W}=\{7,8,9\}$. Under the endpoint parameterization, perturbations near $t=1$ affect the emitted trajectory more directly, while earlier perturbations are increasingly attenuated by subsequent integration steps. Concentrating exploration near the output therefore yields effective trajectory diversity while limiting deviation from the pretrained flow. Stochastic perturbations can move an intermediate trajectory away from regions favored by the pretrained flow. We therefore construct an approximate restoring score from the Gaussian conditional associated with the interpolation in Eq. 7. Under the Gaussian conditional implied by Eq. 7, we substitute the predicted endpoint $\hat{\boldsymbol{\tau}}_1^{(k)}$ for the unknown clean trajectory and obtain the score correction: $$\begin{equation}
+These task-level rewards are nondifferentiable through trajectory generation and therefore require sampled rollouts for optimization. The inference sampler in Sec. 2.1 initializes the trajectory tokens from Gaussian noise and then applies deterministic Euler integration. Once the initial noise is drawn, the remaining integration path is deterministic and defines no transition probabilities that a policy gradient could differentiate. We therefore share the initial trajectory noise within each rollout group and introduce stochastic transitions over a contiguous block of the final integration steps. This converts the deterministic flow into a stochastic policy whose transition likelihood depends on the Planning Expert parameters. Indexing the $K=10$ Euler steps from zero, with $t_k=k/K$ and $\Delta t=1/K$, we introduce stochasticity only over the final three transitions, $\mathcal{W}=\{7,8,9\}$. Under the endpoint parameterization, perturbations near $t=1$ affect the emitted trajectory more directly, while earlier perturbations are increasingly attenuated by subsequent integration steps. Concentrating exploration near the output therefore yields effective trajectory diversity while limiting deviation from the pretrained flow. Stochastic perturbations can move an intermediate trajectory away from regions favored by the pretrained flow. We therefore construct an approximate restoring score from the Gaussian conditional associated with the interpolation in Eq. 7. Under the Gaussian conditional implied by Eq. 7, we substitute the predicted endpoint $\hat{\boldsymbol{\tau}}_1^{(k)}$ for the unknown clean trajectory and obtain the score correction:
+
+$$
+\begin{equation}
 s_\theta
 \left(
 \boldsymbol{\tau}^{(k)}, t_k
@@ -173,7 +224,13 @@ t_k\hat{\boldsymbol{\tau}}_1^{(k)}
 }{
 (1-t_k)^2
 }.
-\end{equation}$$ This score points toward the conditional center and stabilizes perturbed states. Let $\sigma_k$ denote the standard deviation of one discrete stochastic transition. For a continuous diffusion coefficient $g(t)$, the corresponding discrete standard deviation is $\sigma_k=g(t_k)\sqrt{\Delta t}$. The score drift accumulated over one Euler interval is therefore $\frac{1}{2}g(t_k)^2s_\theta\Delta t=\frac{1}{2}\sigma_k^2s_\theta$. The resulting transition mean is: $$\begin{equation}
+\end{equation}
+$$
+
+This score points toward the conditional center and stabilizes perturbed states. Let $\sigma_k$ denote the standard deviation of one discrete stochastic transition. For a continuous diffusion coefficient $g(t)$, the corresponding discrete standard deviation is $\sigma_k=g(t_k)\sqrt{\Delta t}$. The score drift accumulated over one Euler interval is therefore $\frac{1}{2}g(t_k)^2s_\theta\Delta t=\frac{1}{2}\sigma_k^2s_\theta$. The resulting transition mean is:
+
+$$
+\begin{equation}
 \boldsymbol{\mu}^{(k)}
 =
 \boldsymbol{\tau}^{(k)}
@@ -188,15 +245,27 @@ s_\theta
 \left(
 \boldsymbol{\tau}^{(k)}, t_k
 \right).
-\end{equation}$$ We set $\sigma_k=\sigma=0.03$ for $k\in\mathcal{W}$ and $\sigma_k=0$ otherwise. Since $\sigma_k$ denotes the standard deviation of the discrete transition, $\sigma_k^2$ already incorporates the integration interval and requires no additional factor of $\Delta t$ in the score correction. In implementation, $1-t_k$ is lower-bounded by $\epsilon=0.1$, and $\hat{\boldsymbol{\tau}}_1^{(k)}$ is clipped to $[-1,1]$ in normalized coordinates before computing the flow velocity and restoring score.
+\end{equation}
+$$
 
-Independent waypoint noise primarily introduces high-frequency jitter rather than meaningful maneuver diversity, making the resulting samples poorly suited to comparisons of driving quality. We therefore restrict stochastic exploration to a smooth low-frequency temporal subspace. Let $\boldsymbol{\Phi}\in\mathbb{R}^{N\times M}$ contain the first $M=6$ orthonormal cosine modes over the $N=50$ future waypoints, with $\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi}=\mathbf{I}_M$. At each stochastic transition, we sample $\mathbf{Z}_k\in\mathbb{R}^{M\times3}$ with independent standard Gaussian entries and update by: $$\begin{equation}
+We set $\sigma_k=\sigma=0.03$ for $k\in\mathcal{W}$ and $\sigma_k=0$ otherwise. Since $\sigma_k$ denotes the standard deviation of the discrete transition, $\sigma_k^2$ already incorporates the integration interval and requires no additional factor of $\Delta t$ in the score correction. In implementation, $1-t_k$ is lower-bounded by $\epsilon=0.1$, and $\hat{\boldsymbol{\tau}}_1^{(k)}$ is clipped to $[-1,1]$ in normalized coordinates before computing the flow velocity and restoring score.
+
+Independent waypoint noise primarily introduces high-frequency jitter rather than meaningful maneuver diversity, making the resulting samples poorly suited to comparisons of driving quality. We therefore restrict stochastic exploration to a smooth low-frequency temporal subspace. Let $\boldsymbol{\Phi}\in\mathbb{R}^{N\times M}$ contain the first $M=6$ orthonormal cosine modes over the $N=50$ future waypoints, with $\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi}=\mathbf{I}_M$. At each stochastic transition, we sample $\mathbf{Z}_k\in\mathbb{R}^{M\times3}$ with independent standard Gaussian entries and update by:
+
+$$
+\begin{equation}
 \boldsymbol{\tau}^{(k+1)}
 =
 \boldsymbol{\mu}^{(k)}
 +
 \sigma_k\boldsymbol{\Phi}\mathbf{Z}_k.
-\end{equation}$$ The low-frequency modes vary smoothly over the prediction horizon, so their combinations produce coherent shifts and bends in the trajectory rather than pointwise oscillations. Since $\boldsymbol{\Phi}$ has orthonormal columns, the perturbation of an individual waypoint has an average standard deviation of $\sigma\sqrt{M/N}\approx0.010$ across waypoints, corresponding to roughly $1.7$ m longitudinally and $0.26$ m laterally per stochastic step. The perturbation lies in the $3M$-dimensional subspace of the full $3N$-dimensional trajectory space. We therefore evaluate a Gaussian likelihood surrogate for the injected stochastic action in the corresponding low-dimensional basis coordinates, rather than treating the transition as a full-rank density in trajectory space. Using $\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi}=\mathbf{I}_M$, this likelihood surrogate takes the form: $$\begin{equation}
+\end{equation}
+$$
+
+The low-frequency modes vary smoothly over the prediction horizon, so their combinations produce coherent shifts and bends in the trajectory rather than pointwise oscillations. Since $\boldsymbol{\Phi}$ has orthonormal columns, the perturbation of an individual waypoint has an average standard deviation of $\sigma\sqrt{M/N}\approx0.010$ across waypoints, corresponding to roughly $1.7$ m longitudinally and $0.26$ m laterally per stochastic step. The perturbation lies in the $3M$-dimensional subspace of the full $3N$-dimensional trajectory space. We therefore evaluate a Gaussian likelihood surrogate for the injected stochastic action in the corresponding low-dimensional basis coordinates, rather than treating the transition as a full-rank density in trajectory space. Using $\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi}=\mathbf{I}_M$, this likelihood surrogate takes the form:
+
+$$
+\begin{equation}
 \log
 \pi_\theta
 \left(
@@ -217,9 +286,15 @@ Independent waypoint noise primarily introduces high-frequency jitter rather tha
 \right\|_F^2
 +
 \mathrm{const}.
-\end{equation}$$ The implementation averages the squared residual over the $3M$ mode coefficients instead of summing them, which rescales $\mathcal{L}_{\mathrm{rl}}$ by a constant factor of $1/(3M)$ and is absorbed into the learning rate. Since the score correction in Eq. 10 is derived for isotropic diffusion while our perturbation is restricted to a low-dimensional subspace, we interpret it as an approximate restoring correction rather than an exact marginal-preserving transformation.
+\end{equation}
+$$
 
-For each scene, the frozen VLM samples $G=8$ reasoning traces, whose cached keys and values independently condition the $G$ trajectory rollouts from the Planning Expert. The group rollouts share the same initial trajectory noise $\boldsymbol{\tau}^{(0)}$ and sample independent low-frequency perturbations within $\mathcal{W}$, leaving stochastic transitions and sampled reasoning as the sources of within-group diversity. Given rollout rewards $\{R_i\}_{i=1}^{G}$, we compute the group-relative advantage as: $$\begin{equation}
+The implementation averages the squared residual over the $3M$ mode coefficients instead of summing them, which rescales $\mathcal{L}_{\mathrm{rl}}$ by a constant factor of $1/(3M)$ and is absorbed into the learning rate. Since the score correction in Eq. 10 is derived for isotropic diffusion while our perturbation is restricted to a low-dimensional subspace, we interpret it as an approximate restoring correction rather than an exact marginal-preserving transformation.
+
+For each scene, the frozen VLM samples $G=8$ reasoning traces, whose cached keys and values independently condition the $G$ trajectory rollouts from the Planning Expert. The group rollouts share the same initial trajectory noise $\boldsymbol{\tau}^{(0)}$ and sample independent low-frequency perturbations within $\mathcal{W}$, leaving stochastic transitions and sampled reasoning as the sources of within-group diversity. Given rollout rewards $\{R_i\}_{i=1}^{G}$, we compute the group-relative advantage as:
+
+$$
+\begin{equation}
 A_i
 =
 \frac{
@@ -231,7 +306,13 @@ R_i-\bar{R}
 \bar{R}
 =
 \frac{1}{G}\sum_{j=1}^{G}R_j,
-\end{equation}$$ where $\sigma_R$ is the population standard deviation over the group and $\epsilon_R$=1e-8 is used for numerical stability. This group-relative advantage provides a baseline without a learned value function \[73\]. During optimization, the sampled states and advantages are treated as constants, while the transition means are recomputed with the current Planning Expert. Only the stochastic transitions in $\mathcal{W}$ contribute to the objective. Writing $k_w$ for the $w$-th element of $\mathcal{W}$ in ascending order, we optimize the Planning Expert with a discounted policy gradient over the $W=|\mathcal{W}|$ stochastic steps: $$\begin{equation}
+\end{equation}
+$$
+
+where $\sigma_R$ is the population standard deviation over the group and $\epsilon_R$=1e-8 is used for numerical stability. This group-relative advantage provides a baseline without a learned value function \[73\]. During optimization, the sampled states and advantages are treated as constants, while the transition means are recomputed with the current Planning Expert. Only the stochastic transitions in $\mathcal{W}$ contribute to the objective. Writing $k_w$ for the $w$-th element of $\mathcal{W}$ in ascending order, we optimize the Planning Expert with a discounted policy gradient over the $W=|\mathcal{W}|$ stochastic steps:
+
+$$
+\begin{equation}
 \mathcal{L}_{\mathrm{rl}}
 =
 -\frac{1}{GW}
@@ -239,7 +320,10 @@ R_i-\bar{R}
 \sum_{w=0}^{W-1}
 \gamma^{\,W-1-w} A_i
 \log \pi_\theta\!\left(\boldsymbol{\tau}_i^{(k_w+1)} \mid \boldsymbol{\tau}_i^{(k_w)}\right),
-\end{equation}$$ where $\gamma=0.6$ assigns greater credit to the steps closest to the output. Each rollout group is sampled and consumed by a single on-policy update. The objective therefore uses the current model log-likelihood directly and requires no off-policy importance correction.
+\end{equation}
+$$
+
+where $\gamma=0.6$ assigns greater credit to the steps closest to the output. Each rollout group is sampled and consumed by a single on-policy update. The objective therefore uses the current model log-likelihood directly and requires no off-policy importance correction.
 
 Multi-source reinforcement learning must accommodate each benchmark’s distinct evaluation criteria. We use the Predictive Driver Model Score (PDMS) for NAVSIM and the Rater Feedback Score for WOD-E2E, and add a shared displacement term to each source so that a single policy receives a comparable learning signal from all three. Appendix A provides the exact reward definitions. Training uses 15K NAVSIM scenes drawn from `navtrain` and balanced across navigation commands, 15K PhysicalAI-AV (PAI-AV) scenes, and 479 WOD-E2E scenarios with rater-preference annotations.
 
@@ -341,8 +425,8 @@ To enable fair comparisons, we reproduce the single-frame variants of BEVFormerV
 
 | Method | Visual Encoder | nuScenes | OpenScene |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7 (lr)8-12 |  | 3D Det | Map | Occ | 3D Det | Map | Occ |  |  |  |  |
-| 3-4 (lr)5-5 (lr)6-7 (lr)8-9 (lr)10-10 (lr)11-12 |  | mAP | NDS | mIoU | mIoU | RayIoU | mAP | NDS | mIoU | mIoU | RayIoU |
+| |  | 3D Det | Map | Occ | 3D Det | Map | Occ |  |  |  |  |
+| |  | mAP | NDS | mIoU | mIoU | RayIoU | mAP | NDS | mIoU | mIoU | RayIoU |
 | BEVFormerV2 | ResNet-50 | 33.04 | 33.02 | – | – | – | – |  |  |  |  |
 | PETR | ResNet-50-DCN | 29.77 | 26.65 | – | – | – | – |  |  |  |  |
 | PETRv2 | ResNet-50-DCN | 25.98 | 23.90 | 52.52 | – | – | – |  |  |  |  |
@@ -389,8 +473,8 @@ We compare against recent vision-language models that target physical AI and aut
 
 | Method | Driving QA & Spatial Understanding | Causal Reasoning |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-9 (lr)10-14 | LingoQA | Ego3D | VLAD | SURDS | WaymoQA | Avg. | PAI-AV-CoC | IH | Avg. |  |  |  |  |
-| 3-4 (lr)7-8 (lr)10-12 |  | Acc. | RMSE$\downarrow$ |  |  | Safety | All |  | Key | Plan | All |  |  |
+| | LingoQA | Ego3D | VLAD | SURDS | WaymoQA | Avg. | PAI-AV-CoC | IH | Avg. |  |  |  |  |
+| |  | Acc. | RMSE$\downarrow$ |  |  | Safety | All |  | Key | Plan | All |  |  |
 | InternVL3.5-8B-Inst. | 46.40 | 47.38 | 23.01 | 54.47 | 32.80 | 54.47 | 58.09 | 48.94 | – | – | – | 47.50 | 11.88 |
 | LLaVA-OV2-8B | 41.20 | 42.07 | 24.97 | 58.71 | 38.60 | 49.65 | 55.23 | 47.58 | 0.86 | 12.32 | 0.57 | 54.00 | 16.94 |
 | Gemma4-12B | 50.00 | 56.31 | 27.30 | 57.90 | 52.25 | 63.59 | 68.82 | 58.15 | 12.89 | 10.32 | 4.01 | <u>61.00</u> | <u>22.05</u> |
@@ -425,7 +509,7 @@ Fig. 8 compares four complementary capabilities. In (a), Qwen-Drive-1.0-SFT res
 
 | Method | MM, Bench | MM, Star | MMMU | MMMU-Pro | CharXiv | OCR, Bench | RealWorld, QA | Simple, VQA | Count, QA | Avg. |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-6 |  |  |  | Std | Vis |  |  |  |  |  |  |
+| |  |  |  | Std | Vis |  |  |  |  |  |  |
 | InternVL3.5-8B-Inst. | 80.03 | 64.13 | 62.00 | 46.42 | 42.25 | 41.70 | 83.20 | 66.93 | 40.77 | 20.94 | 54.84 |
 | LLaVA-OV2-8B | 82.66 | 64.93 | 54.67 | 36.30 | 25.95 | 40.10 | 79.30 | 71.76 | 36.68 | 22.58 | 51.49 |
 | Gemma4-12B | 85.53 | 72.33 | 69.56 | 59.94 | 49.25 | 64.10 | 77.80 | 68.89 | 40.82 | **39.46** | 62.77 |
@@ -523,8 +607,8 @@ We evaluate Qwen-Drive-1.0-SFT with and without the planning-reasoning condition
 
 | Method | 644-example split | 700-frame subset |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-9 | Avg. ADE$\downarrow$ | minADE$\downarrow$ | Avg. ADE$\downarrow$ | minADE$\downarrow$ |  |  |  |  |
-| 2-3 (lr)4-5 (lr)6-7 (lr)8-9 | 3 s | 5 s | 3 s | 5 s | 3 s | 5 s | 3 s | 5 s |
+| | Avg. ADE$\downarrow$ | minADE$\downarrow$ | Avg. ADE$\downarrow$ | minADE$\downarrow$ |  |  |  |  |
+| | 3 s | 5 s | 3 s | 5 s | 3 s | 5 s | 3 s | 5 s |
 | Alpamayo-R1-10B \[83\] | 0.37 | 1.13 | 0.16 | 0.48 | 0.41 | 1.22 | 0.18 | 0.51 |
 | Alpamayo-1.5-10B \[83\] | 0.35 | 1.05 | 0.16 | 0.50 | 0.36 | 1.06 | 0.17 | 0.49 |
 | DriveWAM \[75\] | 0.67 | – | 0.37 | – | 0.69 | – | 0.38 | – |
@@ -561,7 +645,7 @@ Complementing the preference-based evaluation on WOD-E2E, PAI-AV assesses both t
 
 | Method | Params. | Close Encounter Rate (%)$\downarrow$ | Off-Road, Rate (%)$\downarrow$ | Progress (%)$\uparrow$ | AlpaSim Score$\uparrow$ |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)7-8 |  | all | at-fault |  |  | all | at-fault |
+| |  | all | at-fault |  |  | all | at-fault |
 | Alpamayo-R1 \[83\] | 9.8 B | 19.0 | 6.0 | 17.0 | 67.0 | 0.36 | 0.58 |
 | Alpamayo-1.5 \[83\] | 9.8 B | 37.0 | 11.0 | 16.0 | 59.0 | 0.23 | 0.45 |
 | DriveWAM \[75\] | 15.0 B | 56.0 | 5.0 | 8.0 | 35.0 | 0.10 | 0.53 |
@@ -593,7 +677,7 @@ Fig. 10 further illustrates how reinforcement learning adapts trajectory predic
 
 | ID | Stage 2 Training Mixture | Vision-Language Evaluation | Planning |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-6 (lr)7-7 | Vision-, Language | 3D, Perception | Driving QA, Avg.$\uparrow$ | CoC, Overall$\uparrow$ | General VQA, Avg.$\uparrow$ | WOD-E2E, RFS$\uparrow$ |
+| | Vision-, Language | 3D, Perception | Driving QA, Avg.$\uparrow$ | CoC, Overall$\uparrow$ | General VQA, Avg.$\uparrow$ | WOD-E2E, RFS$\uparrow$ |
 | <span class="smallcaps">i</span> |  |  | 63.52 | 2.58 | 62.60 | 7.88 |
 | <span class="smallcaps">ii</span> |  |  | 70.07 | 40.97 | 63.18 | 7.91 |
 | <span class="smallcaps">iii</span> |  |  | 69.43 | 41.26 | 62.26 | 7.96 |
@@ -878,7 +962,10 @@ Stronger cross-task transfer is another promising direction. The three tasks cur
 
 # A Reward Definitions for Reinforcement Learning
 
-This appendix specifies the per-source rewards used in Stage 4. A rollout produces the trajectory $\boldsymbol{\tau}^{\mathrm{out}}=\{(\hat{x}_k,\hat{y}_k,\hat{\theta}_k)\}_{k=1}^{50}$ of Eq. 6, covering 5 s at 10 Hz and expressed in metric units. Let $\boldsymbol{\tau}^{\mathrm{gt}}$ denote the recorded future trajectory. The displacement error over the first $n$ waypoints is: $$\begin{equation}
+This appendix specifies the per-source rewards used in Stage 4. A rollout produces the trajectory $\boldsymbol{\tau}^{\mathrm{out}}=\{(\hat{x}_k,\hat{y}_k,\hat{\theta}_k)\}_{k=1}^{50}$ of Eq. 6, covering 5 s at 10 Hz and expressed in metric units. Let $\boldsymbol{\tau}^{\mathrm{gt}}$ denote the recorded future trajectory. The displacement error over the first $n$ waypoints is:
+
+$$
+\begin{equation}
 \mathrm{ADE}_{n}\!\left(\boldsymbol{\tau}^{\mathrm{out}},\boldsymbol{\tau}^{\mathrm{gt}}\right)
 =
 \frac{1}{n}
@@ -888,40 +975,67 @@ This appendix specifies the per-source rewards used in Stage 4. A rollout produc
 -
 (x^{\mathrm{gt}}_k,y^{\mathrm{gt}}_k)
 \right\|_2,
-\end{equation}$$ which uses the positional channels only, excludes heading, and is measured in meters. Abbreviating it as $\mathrm{ADE}_{n}$, we write the shifted and scaled displacement term as: $$\begin{equation}
+\end{equation}
+$$
+
+which uses the positional channels only, excludes heading, and is measured in meters. Abbreviating it as $\mathrm{ADE}_{n}$, we write the shifted and scaled displacement term as:
+
+$$
+\begin{equation}
 \Delta(n;\delta,\kappa) = \frac{\delta - \mathrm{ADE}_{n}}{\kappa},
-\end{equation}$$ where $\delta$ centers the term and $\kappa$ sets its scale, both in meters. Every reward below is affine in the displacement errors. For a displacement term $w\Delta(n;\delta,\kappa)$, $w$ denotes its weight. Because the group-relative advantage of Sec. 2.2 standardizes rewards within a group, an additive constant and a common positive factor leave the policy gradient unchanged. The offsets $\delta$ therefore affect only the logged reward magnitude, while the ratios $w/\kappa$ determine the relative influence of the terms.
+\end{equation}
+$$
+
+where $\delta$ centers the term and $\kappa$ sets its scale, both in meters. Every reward below is affine in the displacement errors. For a displacement term $w\Delta(n;\delta,\kappa)$, $w$ denotes its weight. Because the group-relative advantage of Sec. 2.2 standardizes rewards within a group, an additive constant and a common positive factor leave the policy gradient unchanged. The offsets $\delta$ therefore affect only the logged reward magnitude, while the ratios $w/\kappa$ determine the relative influence of the terms.
 
 #### NAVSIM.
 
-The reward combines PDMS with the full-horizon displacement term: $$\begin{equation}
+The reward combines PDMS with the full-horizon displacement term:
+
+$$
+\begin{equation}
 R_{\mathrm{NAVSIM}}
 =
 w_{\mathrm{pdms}}\,\mathrm{PDMS}
 +
 w_{\mathrm{ade}}\,\Delta(50;\delta,\kappa),
-\end{equation}$$ with $w_{\mathrm{pdms}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=10$. The NAVSIM PDM scorer evaluates the PDMS term against the scene metric cache. Each rollout is subsampled to the 8 poses at 2 Hz over the 4 s scoring horizon that the scorer expects, and the simulation interval is 0.1 s. Within this reward, the sub-score weights of ego progress, time-to-collision, and comfort are 6, 4, and 2, whereas the evaluation reported in Sec. 3.3 follows the official protocol.
+\end{equation}
+$$
+
+with $w_{\mathrm{pdms}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=10$. The NAVSIM PDM scorer evaluates the PDMS term against the scene metric cache. Each rollout is subsampled to the 8 poses at 2 Hz over the 4 s scoring horizon that the scorer expects, and the simulation interval is 0.1 s. Within this reward, the sub-score weights of ego progress, time-to-collision, and comfort are 6, 4, and 2, whereas the evaluation reported in Sec. 3.3 follows the official protocol.
 
 #### WOD-E2E.
 
-The reward combines the Rater Feedback Score with the same displacement term: $$\begin{equation}
+The reward combines the Rater Feedback Score with the same displacement term:
+
+$$
+\begin{equation}
 R_{\mathrm{WOD}}
 =
 w_{\mathrm{rfs}}\,\mathrm{RFS}
 +
 w_{\mathrm{ade}}\,\Delta(50;\delta,\kappa),
-\end{equation}$$ with $w_{\mathrm{rfs}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=1$. The RFS term is computed using the official rater-feedback utility against the scene’s human preference trajectories and their rater scores. The rollout is linearly resampled to 20 positions at 4 Hz over 5 s to match the format the utility expects. Since RFS spans $[0,10]$ compared with $[0,1]$ for PDMS, we adopt a smaller $\kappa$ to keep the displacement term comparable in scale to the corresponding task reward.
+\end{equation}
+$$
+
+with $w_{\mathrm{rfs}}=1$, $w_{\mathrm{ade}}=2$, $\delta=2$, and $\kappa=1$. The RFS term is computed using the official rater-feedback utility against the scene’s human preference trajectories and their rater scores. The rollout is linearly resampled to 20 positions at 4 Hz over 5 s to match the format the utility expects. Since RFS spans $[0,10]$ compared with $[0,1]$ for PDMS, we adopt a smaller $\kappa$ to keep the displacement term comparable in scale to the corresponding task reward.
 
 #### PAI-AV.
 
-PAI-AV defines no task-level score beyond displacement error, so its reward consists of displacement terms alone. Since near-term accuracy governs the immediate control decision, we combine the full horizon with shorter horizons under separate weights: $$\begin{equation}
+PAI-AV defines no task-level score beyond displacement error, so its reward consists of displacement terms alone. Since near-term accuracy governs the immediate control decision, we combine the full horizon with shorter horizons under separate weights:
+
+$$
+\begin{equation}
 R_{\mathrm{PAI}}
 =
 w_{0}\,\Delta(50;\delta,\kappa_{0})
 +
 \sum_{h \in \{1,2,3,4\}}
 w_{h}\,\Delta(10h;\delta,\kappa_{h}),
-\end{equation}$$ with $\delta=2$, $w_{0}=1$, $\kappa_{0}=1$, weights $(w_1,w_2,w_3,w_4)=(5,4,3,2)$, and scales $(\kappa_1,\kappa_2,\kappa_3,\kappa_4)=(2,4,6,8)$. The horizon $h$ corresponds to the first $10h$ waypoints. The resulting coefficients $w_h/\kappa_h$ are $2.5$, $1$, $0.5$, and $0.25$ for the 1 s to 4 s horizons against $1$ for the full 5 s horizon, so an error in the first second carries the largest weight.
+\end{equation}
+$$
+
+with $\delta=2$, $w_{0}=1$, $\kappa_{0}=1$, weights $(w_1,w_2,w_3,w_4)=(5,4,3,2)$, and scales $(\kappa_1,\kappa_2,\kappa_3,\kappa_4)=(2,4,6,8)$. The horizon $h$ corresponds to the first $10h$ waypoints. The resulting coefficients $w_h/\kappa_h$ are $2.5$, $1$, $0.5$, and $0.25$ for the 1 s to 4 s horizons against $1$ for the full 5 s horizon, so an error in the first second carries the largest weight.
 
 #### Summary.
 

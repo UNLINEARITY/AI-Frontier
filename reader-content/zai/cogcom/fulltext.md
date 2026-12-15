@@ -181,7 +181,7 @@ The task of visual grounding requires models to precisely provide the correspond
 
 | **Type** |   **Model** | **RefCOCO** | **RefCOCO+** | **RefCOCOg** |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (r)6-8 (r)9-10 (r)11-11 |  | val | test-A | test-B | val | test-A | test-B | val | test |  |
+|  |  | val | test-A | test-B | val | test-A | test-B | val | test |  |
 | Generalist | OFA-L\* \[59\] | 79.96 | 83.67 | 76.39 | 68.29 | 76.00 | 61.75 | 67.57 | 67.58 |  |
 |  | Shikra-7B \[11\] | 87.01 | 90.61 | 80.24 | 81.60 | 87.36 | 72.12 | 82.27 | 82.19 |  |
 |  | Shikra-13B \[11\] | 87.83 | 91.11 | 81.81 | 82.89 | 87.79 | 74.41 | 82.64 | 83.16 |  |

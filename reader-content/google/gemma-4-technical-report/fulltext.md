@@ -44,7 +44,7 @@ Gemma 4 models follow a decoder-only Transformer architecture \[43\]. Our model
 
 |               |     |         | Shards |     |         |
 |:--------------|:---:|:-------:|:------:|:---:|:-------:|
-| 4-6 Model     | TPU | \#Chips |  Data  | Seq | Replica |
+| Model     | TPU | \#Chips |  Data  | Seq | Replica |
 | **E2B**       | v6e |  4,096  |   16   |  8  |   32    |
 | **E4B**       | v6e |  6,144  |   16   | 16  |   24    |
 | **12B**       | v4  | 12,288  |   16   | 16  |   48    |
@@ -124,7 +124,7 @@ In Table 3, we report the memory filled by raw and quantized models with and wi
 
 |  | Gemma 4 |  | Gemma 3 |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 | 31B | 26B-A4B | 12B | E4B | E2B |  | 27B, non-thinking |
+|  | 31B | 26B-A4B | 12B | E4B | E2B |  | 27B, non-thinking |
 | MMLU Pro | 85.2 | 82.6 | 77.2 | 69.4 | 60.0 |  | 67.6 |
 | AIME 2026 no tools | 89.2 | 88.3 | 77.5 | 42.5 | 37.5 |  | 20.8 |
 | LiveCodeBench v6 | 80.0 | 77.1 | 72.0 | 52.0 | 44.0 |  | 29.1 |
@@ -161,7 +161,7 @@ The optimizer state is sharded using an implementation of ZeRO-3 \[36\]. For mu
 
 |                               | Gemma 4 |         | Gemma 3 |       |       |     |       |
 |:------------------------------|:-------:|:-------:|:-------:|:-----:|:-----:|:---:|:-----:|
-| 2-6                           |   31B   | 26B-A4B |   12B   |  E4B  |  E2B  |     |  27B  |
+|  |   31B   | 26B-A4B |   12B   |  E4B  |  E2B  |     |  27B  |
 | MMMU Pro                      |  76.9   |  73.8   |  69.1   | 52.6  | 44.2  |     | 49.7  |
 | MATH-Vision                   |  85.6   |  82.4   |  79.7   | 59.5  | 52.4  |     | 46.0  |
 | MedXPertQA MM                 |  61.3   |  58.1   |  48.7   | 28.7  | 23.5  |     |  \-   |
@@ -526,7 +526,7 @@ In this technical report, we presented Gemma 4, an open-weight model family feat
 
 **Core contributors**\
 
-3 Sherif El Abd\
+Sherif El Abd\
 Vaibhav Aggarwal\
 Robin Algayres\
 Alek Andreev\
@@ -605,7 +605,7 @@ Joe Zou\
 
 **Contributors**\
 
-3 Nicolas Aagnes\
+Nicolas Aagnes\
 Abdelrahman Abdelhamed\
 Jakub Adamek\
 Shivani Agrawal\
@@ -873,24 +873,24 @@ Image $\mathbf{I} \in \mathbb{R}^{H \times W \times C}$, patch size $p$, max tok
 
 | **Context** | **Formatting** |
 |:---|:---|
-| Thinking toggle | `<|think|>` |
-| Function declaration | `<|tool>declaration:...<tool|>` |
-| Function call | `<|tool_call>call:...<tool_call|>` |
-| Thinking trace | `<|channel>thought …` |
-| System turn | `<|turn>system` |
-| User turn | `<|turn>user` |
-| Model turn | `<|turn>model` |
-| End of turn | `<turn|>` |
+| Thinking toggle | `<\|think\|>` |
+| Function declaration | `<\|tool>declaration:...<tool\|>` |
+| Function call | `<\|tool_call>call:...<tool_call\|>` |
+| Thinking trace | `<\|channel>thought …<channel\|>` |
+| System turn | `<\|turn>system` |
+| User turn | `<\|turn>user` |
+| Model turn | `<\|turn>model` |
+| End of turn | `<turn\|>` |
 | **Example of discussion:** |  |
 | **Toggle thinking mode.Declare function.User:** `I want you to book a train ticket for me.`**Model:** `<…> Where would you like to go?`**User:** `To Rome.`**Model:** `<…> Looking for available tickets: <function call>` |  |
 | **Model input:** |  |
-| `[BOS]``<|turn>system``<|think|>``<|tool>declaration:search_train{…}<turn|>``<|turn>user``I want you to book a train ticket for me.``<turn|>``<|turn>model``<|channel>thought …Where would you like to go?<turn|>``<|turn>user``To Rome.``<turn|>``<|turn>model` |  |
+| `[BOS]``<\|turn>system``<\|think\|>``<\|tool>declaration:search_train{…}<tool\|><turn\|>``<\|turn>user``I want you to book a train ticket for me.``<turn\|>``<\|turn>model``<\|channel>thought …<channel\|>Where would you like to go?<turn\|>``<\|turn>user``To Rome.``<turn\|>``<\|turn>model` |  |
 | **Model output:** |  |
-| `<|channel>thought …Looking for available tickets:``<|tool_call>call:search_train{from:<|"|>Athens<|"|>,to:<|"|>Rome<|"|>}``<tool_call|>``<turn|>` |  |
+| `<\|channel>thought …<channel\|>Looking for available tickets:``<\|tool_call>call:search_train{from:<\|"\|>Athens<\|"\|>,to:<\|"\|>Rome<\|"\|>}``<tool_call\|>``<turn\|>` |  |
 
 |                               | Gemma 4 |         |       |       |       |     |
 |:------------------------------|:-------:|:-------:|:-----:|:-----:|:-----:|:---:|
-| 2-6                           |   31B   | 26B-A4B |  12B  |  E4B  |  E2B  |     |
+|  |   31B   | 26B-A4B |  12B  |  E4B  |  E2B  |     |
 | MMMU Pro                      |  75.8   |  73.2   | 67.7  | 51.4  | 43.2  |     |
 | MATH-Vision                   |  83.4   |  80.3   | 76.7  | 59.2  | 53.0  |     |
 | MedXPertQA MM                 |  60.7   |  55.7   | 47.4  | 28.7  | 22.5  |     |

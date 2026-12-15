@@ -322,7 +322,7 @@ Figure 12: **Additional fine-grained real-robot tasks for FlowPRO post-training.
 
 | Fine-tune | <span class="smallcaps">Bottle</span> | <span class="smallcaps">Cap</span> | <span class="smallcaps">USB</span> | <span class="smallcaps">Zip</span> |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7(lr)8-9 | SR | CT | SR | CT | SR | CT | SR | CT |
+|  | SR | CT | SR | CT | SR | CT | SR | CT |
 | DAgger | $\,$93$\,\pm\,$2.1$\,$% | 27 s | $\,$88$\,\pm\,$1.8$\,$% | 29 s | $\,$86$\,\pm\,$2.4$\,$% | 25 s | $\,$83$\,\pm\,$2.0$\,$% | 55 s |
 | $\pi_{0.6}$\* | $\,$95$\,\pm\,$1.5$\,$% | 24 s | $\,$95$\,\pm\,$1.2$\,$% | 27 s | $\,$95$\,\pm\,$1.4$\,$% | 23 s | $\,$89$\,\pm\,$1.6$\,$% | 45 s |
 | **RPRO** | $\bm{99\!\pm\!0.6}$**%** | **16 s** | $\bm{99\!\pm\!0.7}$**%** | **21 s** | $\bm{98\!\pm\!0.9}$**%** | **22 s** | $\bm{94\!\pm\!1.1}$**%** | **37 s** |

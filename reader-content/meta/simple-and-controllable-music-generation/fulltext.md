@@ -112,7 +112,7 @@ For the main results and comparison with prior work, we evaluate the proposed me
 
 |  | <span class="smallcaps">MusicCaps</span> Test Set |  |  |  |  |
 |:---|---:|---:|---:|:--:|:--:|
-| 2-6 <span class="smallcaps">Model</span> | <span class="smallcaps">Fad</span>$_{vgg} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{scr} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| <span class="smallcaps">Model</span> | <span class="smallcaps">Fad</span>$_{vgg} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{scr} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | Riffusion | 14.8 | 2.06 | 0.19 | 79.31$\pm$1.37 | 74.20$\pm$2.17 |
 | Mousai | 7.5 | 1.59 | 0.23 | 76.11$\pm$1.56 | 77.35$\pm$1.72 |
 | MusicLM | 4.0 | \- | \- | 80.51$\pm$1.07 | 82.35$\pm$1.36 |
@@ -150,7 +150,7 @@ We evaluate <span class="smallcaps">MusicGen</span>, conditioned jointly on text
 
 |  | In Domain Test Set |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-6 <span class="smallcaps">Train condition</span> | <span class="smallcaps">Test condition</span> | <span class="smallcaps">Sim.</span> $\uparrow$ | <span class="smallcaps">Mel.</span> $\uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| <span class="smallcaps">Train condition</span> | <span class="smallcaps">Test condition</span> | <span class="smallcaps">Sim.</span> $\uparrow$ | <span class="smallcaps">Mel.</span> $\uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | Text | Text | 0.10 | 64.44$\pm$0.83 | 82.18$\pm$1.21 | 81.54$\pm$1.22 |
 | Text+Chroma | Text | 0.10 | 61.89$\pm$0.96 | 81.65$\pm$1.13 | **82.50**$\pm$0.98 |
 | Text+Chroma | Text+Chroma | **0.66** | **72.87$\pm$0.93** | **83.94**$\pm$1.99 | 80.28$\pm$1.06 |
@@ -173,7 +173,7 @@ Figure 2: Stereo codebooks (left) and memorization results (right)
 
 |  | <span class="smallcaps">MusicCaps</span> Test Set |  |  |
 |:---|:---|:--:|:--:|
-| 3-4 <span class="smallcaps">Cb. Pattern</span> | <span class="smallcaps">Stereo?</span> | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| <span class="smallcaps">Cb. Pattern</span> | <span class="smallcaps">Stereo?</span> | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | *Mono Delay* |  | 84.95$\pm$1.60 | **80.61**$\pm$1.22 |
 | *Stereo Partial Delay* | \* | 84.49$\pm$1.80 | 79.39$\pm$1.16 |
 | *Stereo Partial Delay* |  | **86.73**$\pm$1.06 | **80.41**$\pm$1.15 |
@@ -190,7 +190,7 @@ This section provides an ablation study for the different codebook patterns, tog
 
 |  | In Domain Test Set |  |  |  |  |  |
 |:---|:--:|---:|---:|---:|:--:|:--:|
-| 3-7 <span class="smallcaps">Configuration</span> | Nb. steps | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{\text{scr}} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| <span class="smallcaps">Configuration</span> | Nb. steps | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{\text{scr}} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | Delay | 1500 | 0.96 | 0.52 | 0.35 | **79.69**$\pm$1.46 | 79.67$\pm$1.41 |
 | Partial delay | 1500 | 1.51 | 0.54 | 0.32 | 79.13$\pm$1.56 | 79.67$\pm$1.46 |
 | Parallel | 1500 | 2.58 | 0.62 | 0.27 | 72.21$\pm$2.49 | 80.30$\pm$1.43 |
@@ -208,7 +208,7 @@ Following \[10\], we analyze the memorization abilities of <span class="smallcap
 
 |  | In Domain Test Set |  |  |  |  |  |  |  |  |
 |---:|---:|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-10 Dim. | Heads | Depth | \# Param. | <span class="smallcaps">Ppl</span>$\downarrow$ | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{\text{scr}} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| Dim. | Heads | Depth | \# Param. | <span class="smallcaps">Ppl</span>$\downarrow$ | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{\text{scr}} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | 1024 | 16 | 24 | 300M | 56.1 | 0.96 | 0.52 | 0.35 | 78.3$\pm$1.4 | 82.5 $\pm$1.6 |
 | 1536 | 24 | 48 | 1.5B | 48.4 | 0.86 | **0.50** | 0.35 | **81.9**$\pm$1.4 | 82.9$\pm$1.5 |
 | 2048 | 32 | 48 | 3.3B | **46.1** | **0.82** | **0.50** | **0.36** | 79.2$\pm$1.3 | **83.5**$\pm$1.3 |
@@ -369,7 +369,7 @@ We investigate the impact of the text encoder, comparing three different encoder
 
 |  | <span class="smallcaps">MusicCaps</span> Test Set |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-6 <span class="smallcaps">Model</span> | <span class="smallcaps">Fad</span>$_{vgg} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{scr} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| <span class="smallcaps">Model</span> | <span class="smallcaps">Fad</span>$_{vgg} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{scr} \uparrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | T5 | **3.12** | **1.29** | 0.31 | 85.04$\pm$1.23 | **87.33$\pm$1.9** |
 | Flan-T5 | 3.36 | 1.30 | 0.32 | **85.54$\pm$1.01** | 85.00$\pm$1.63 |
 | CLAP | 4.16 | 1.36 | 0.35 | 82.13$\pm$1.29 | 83.56$\pm$1.54 |
@@ -382,7 +382,7 @@ We examine the impact of text augmentation strategies for the proposed method. I
 
 |  | <span class="smallcaps">MusicCaps</span> Test Set |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-6 <span class="smallcaps">Configuration</span> | <span class="smallcaps">Fad</span>$_{vgg} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{scr}$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
+| <span class="smallcaps">Configuration</span> | <span class="smallcaps">Fad</span>$_{vgg} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Clap</span>$_{scr}$ | <span class="smallcaps">Ovl.</span> $\uparrow$ | <span class="smallcaps">Rel.</span> $\uparrow$ |
 | No augmentation | 3.68 | 1.28 | **0.31** | **83.40**$\pm$1.44 | 81.16$\pm$1.29 |
 | Condition Merging (CM) | **3.28** | **1.26** | **0.31** | 82.60$\pm$1.41 | 84.45 $\pm$1.16 |
 | CM + Text-norm. (TN) | 3.78 | 1.30 | 0.29 | 80.57$\pm$2.14 | 82.40$\pm$1.09 |
@@ -395,7 +395,7 @@ We experiment with replacing EnCodec with Descript Audio Codec (DAC) \[47\][^11
 
 |  | In Domain Test Set | <span class="smallcaps">MusicCaps</span> Test Set |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-6 <span class="smallcaps">Model</span> | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ |
+| <span class="smallcaps">Model</span> | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Fad</span>$_{\text{vgg}} \downarrow$ | <span class="smallcaps">Kl</span> $\downarrow$ | <span class="smallcaps">Ovl.</span> $\uparrow$ |
 | <span class="smallcaps">MusicGen</span>+ DAC small | 3.45 | 0.58 | 4.46 | 1.35 | 83.32$\pm$0.95 |
 | <span class="smallcaps">MusicGen</span>+ DAC medium | 2.42 | 0.57 | **4.32** | 1.30 | 84.46$\pm$0.97 |
 | <span class="smallcaps">MusicGen</span>+ EnCodec small | 0.67 | 0.54 | 5.26 | 1.27 | 84.69$\pm$0.90 |

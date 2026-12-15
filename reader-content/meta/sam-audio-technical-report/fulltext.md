@@ -595,7 +595,7 @@ In this section, we present the main results of <span class="smallcaps">SAM Audi
 
 |  | **General SFX** | **Speech** | **Speaker** | **Music** | **Instr(wild)** | **Instr(pro)** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (lr)7-9 (lr)10-12 (lr)13-15 (lr)16-18 (lr)19-21 **Model** | **OSS** | **Promptable** | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR |
+| **Model** | **OSS** | **Promptable** | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR |
 | MossFormer2 \[140\] |  |  | \- | \- | \- | \- | \- | \- | 2.43 | 0.14 | 2.54 | \- | \- | \- | \- | \- | \- | \- | \- | \- |
 | Tiger \[136\] |  |  | \- | \- | \- | \- | \- | \- | 2.47 | 0.15 | 2.50 | \- | \- | \- | \- | \- | \- | \- | \- | \- |
 | Fast-GeCo \[125\] |  |  | \- | \- | \- | \- | \- | \- | 2.66 | 0.16 | 2.71 | \- | \- | \- | \- | \- | \- | \- | \- | \- |
@@ -625,7 +625,7 @@ Overall, <span class="smallcaps">SAM Audio</span> consistently outperforms all p
 
 |  |  | **General SFX** | **Speaker** | **Instr (wild)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4(lr)5-6(l)7-8 **Model** | **Generic** | IB | OVR | IB | OVR | IB | OVR |
+| **Model** | **Generic** | IB | OVR | IB | OVR | IB | OVR |
 | AV-MossFormer2 \[141\] |  | \- | \- | 0.20 | 2.62 | \- | \- |
 | IIANet \[67\] |  | \- | \- | 0.16 | 2.41 | \- | \- |
 | ClipSep \[30\] |  | 0.16 | 1.53 | 0.14 | 1.47 | 0.15 | 1.12 |
@@ -653,7 +653,7 @@ Nevertheless, visual prompting plays a complementary role in scenarios where tex
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **Modality** | **General** | **Speech** | **Speaker** | **Music** | **Instr(wild)** |  |  |  |  |  |  |  |  |  |  |
-| 2-4(lr)5-7(lr)8-10(lr)11-13(lr)14-16 | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR |
+|  | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR |
 | text | 4.11 | 0.31 | 3.32 | 4.59 | 0.33 | 4.18 | 4.08 | 0.17 | 3.63 | 4.30 | 0.28 | 4.09 | **4.45** | 0.30 | 3.78 |
 | span | 3.27 | 0.30 | 3.54 | 3.37 | 0.28 | 3.65 | 3.26 | 0.26 | 4.08 | 2.18 | -0.04 | 2.57 | 1.81 | 0.01 | 2.20 |
 | text + span | **4.25** | **0.31** | **4.04** | **4.66** | **0.35** | **4.33** | **4.51** | **0.18** | **4.22** | **4.38** | **0.27** | **4.19** | 4.42 | **0.32** | **3.88** |
@@ -1666,14 +1666,14 @@ Scaling model capacity provides the greatest benefit in specialized domains. For
 
 |  | **General SFX** | **Speech** | **Speaker** | **Music** | **Instr(wild)** | **Instr(pro)** |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16 (lr)17-19 **Model** | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR |
+| **Model** | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR | SAJ | CLAP | OVR |
 | <span class="smallcaps">SAM Audio-Small</span> | **4.25** | 0.30 | **3.62** | 4.55 | **0.35** | 3.99 | 3.89 | **0.17** | 3.12 | 4.32 | **0.28** | 4.11 | 4.27 |  | 3.56 | 4.78 | **0.30** | 4.24 |
 | <span class="smallcaps">SAM Audio-Base</span> |  | 0.28 | 3.28 | **4.61** |  | **4.25** |  | 0.15 |  | 4.26 | 0.27 | 3.87 |  |  | **3.66** | 4.78 | **0.30** | 4.27 |
 | <span class="smallcaps">SAM Audio-Large</span> | 4.11 | **0.31** | 3.50 | 4.59 | 0.33 | 4.03 | **4.08** | **0.17** | **3.60** | **4.30** | **0.28** | **4.22** | **4.45** | **0.30** | **3.66** | **4.83** | 0.28 | **4.49** |
 
 |  | **General SFX** | **Speaker** | **Instr (wild)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(l)6-7 **Model** | IB | OVR | IB | OVR | IB | OVR |
+| **Model** | IB | OVR | IB | OVR | IB | OVR |
 | <span class="smallcaps">SAM Audio-Small</span> | 0.24 | 2.62 |  | 2.79 | 0.21 | 2.25 |
 | <span class="smallcaps">SAM Audio-Base</span> | **0.25** | **2.63** | 0.24 | **3.25** |  | **2.76** |
 | <span class="smallcaps">SAM Audio-Large</span> | **0.25** | 2.61 | **0.24** | 2.95 | **0.24** | 2.58 |
@@ -1686,7 +1686,7 @@ Figure 17: Net Win Rate (%) of <span class="smallcaps">SAM Audio-Base</span> and
 
 |  | **General SFX (Text)** | **General SFX (Visual)** |  |
 |:---|:--:|:--:|:--:|
-| 2-3 (lr)4-4 Auxiliary target | SAJ | CLAP | IB |
+| Auxiliary target | SAJ | CLAP | IB |
 | None | 2.48 | 0.24 | 0.17 |
 | Target AED | **3.18** | **0.29** | **0.18** |
 
@@ -1700,7 +1700,7 @@ As shown in Table 21, adding the AED-based alignment objective yields consisten
 
 |  |  | **Text** | **Visual** |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-8(l)9-11 **Separation Task** | **Stage** | General SFX | Speech | Speaker | Music | Instr(wild) | Instr(pro) | General SFX | Speaker | Instr(wild) |
+| **Separation Task** | **Stage** | General SFX | Speech | Speaker | Music | Instr(wild) | Instr(pro) | General SFX | Speaker | Instr(wild) |
 | SAJ ($\uparrow$) | PT | 3.93 | 2.90 | 3.28 | 4.14 | 3.17 | 3.36 | \- | \- | \- |
 |  | FT | **4.14** | **4.55** | **4.07** | **4.38** | **4.48** | **4.82** | \- | \- | \- |
 | CLAP ($\uparrow$) | PT | **0.31** | 0.28 | **0.23** | **0.31** | 0.21 | 0.15 | \- | \- | \- |
@@ -1726,7 +1726,7 @@ Table 23 shows a comparison of using or not using pseudo-labeled audio data in 
 
 |  |  | **Text** | **Visual** |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-8(l)9-11 **Separation Task** | **Setting** | General SFX | Speech | Speaker | Music | Instr(wild) | Instr(pro) | General SFX | Speaker | Instr(wild) |
+| **Separation Task** | **Setting** | General SFX | Speech | Speaker | Music | Instr(wild) | Instr(pro) | General SFX | Speaker | Instr(wild) |
 | SAJ ($\uparrow$) | w/o PL | 4.02 | 4.50 | 4.06 | 4.34 | 4.34 | 4.80 | \- | \- | \- |
 |  | PL | **4.14** | **4.55** | **4.07** | **4.38** | **4.48** | **4.82** | \- | \- | \- |
 | CLAP ($\uparrow$) | w/o PL | **0.30** | 0.34 | **0.21** | **0.31** | 0.29 | 0.28 | \- | \- | \- |

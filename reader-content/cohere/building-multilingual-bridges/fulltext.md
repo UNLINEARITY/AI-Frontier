@@ -118,7 +118,7 @@ For <span class="smallcaps">Qwen3.5-4B</span>, we use two approaches for forcing
 
 | **Model** | **Langs.** | **MGSM** | **PolyMath** | **MIST-OEG** | **Marco-Bench-MIF** | **GlobalPIQA** | **Macaron-MCQ** |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| 3-4(lr)5-6(lr)7-8(lr)9-10(lr)11-12(lr)13-14 |  | Acc | L2% | Acc | L2% | Acc | L2% | Acc | L2% | Acc | L2% | Acc | L2% |
+|  |  | Acc | L2% | Acc | L2% | Acc | L2% | Acc | L2% | Acc | L2% | Acc | L2% |
 | **English Reasoning** |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  | English | $92.8$ | $100.0$ | $17.3$ | $99.3$ | $95.3$ | $100.0$ | $71.2$ | $97.6$ | $75.0$ | $100.0$ | – | – |
 | <span class="smallcaps">Tiny Aya En-Thinker</span>, (Ours) | Other | $\mathbf{70.8}_{\pm14.9}$ | $0.8_{\pm3.1}$ | $18.6_{\pm1.4}$ | $0.1_{\pm0.1}$ | $85.3_{\pm5.4}$ | $10.5_{\pm8.5}$ | $\mathbf{52.8}_{\pm5.0}$ | $7.9_{\pm6.4}$ | $72.3_{\pm9.5}$ | $28.4_{\pm28.1}$ | $42.6_{\pm10.1}$ | $15.2_{\pm16.0}$ |

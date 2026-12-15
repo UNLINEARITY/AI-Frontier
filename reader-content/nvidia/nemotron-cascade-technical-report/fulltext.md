@@ -10,7 +10,7 @@ arxiv_main_tex: paper.tex
 ---
 # Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models
 
-Boxin Wang[^1], Chankyu Lee$^*$, Nayeon Lee$^*$, Sheng-Chieh Lin$^*$, Wenliang Dai$^*$, Yang Chen$^*$, Yangyi Chen$^*$, Zhuolin Yang$^*$, ** Zihan Liu$^*$, Mohammad Shoeybi,  Bryan Catanzaro,  Wei Ping$^*$[^2]**
+Boxin Wang<sup><a href="#note-1">1</a></sup>, Chankyu Lee$^*$, Nayeon Lee$^*$, Sheng-Chieh Lin$^*$, Wenliang Dai$^*$, Yang Chen$^*$, Yangyi Chen$^*$, Zhuolin Yang$^*$, **Zihan Liu$^*$, Mohammad Shoeybi,  Bryan Catanzaro,  Wei Ping$^*$<sup><a href="#note-2">2</a></sup>**
 
 ![](images/6b846ca2df86c624376ac717b245de5ecf3b44182667aab97d7557ac7d3bb7fc.webp)
 
@@ -291,7 +291,7 @@ Our reward modeling preference dataset is a mixture of open-source and in-house 
 
 Inspired by Park et al. \[77\], we generated additional data to improve our final preference data blend. The core idea is to construct preference pairs with bad responses from the stronger LLM and good responses from the weaker one. Note that, inducing the stronger LLM to generate bad responses is crucial for making the data effective; otherwise, the preference pairs would be too easy for the reward model to distinguish.
 
-One specific approach is to generate a slightly off-topic prompt and use it to obtain a bad response from the stronger model. DeepSeek-V3 was employed to produce these off-topic prompts by rewriting the original prompt, and the quality of the rewrites was verified to be high through both manual inspection and automatic evaluation using LLM-as-a-Judge. For detailed prompts, please refer to Appendix . We explored different combinations of LLMs as the weaker and stronger models and ultimately selected DeepSeek-V3-0324 and DeepSeek-V3 as the stronger and weaker models, respectively. We also tried explicitly instructing strong LLMs to produce subtly erroneous answers to the given prompts; however, this approach was unsuccessful.
+One specific approach is to generate a slightly off-topic prompt and use it to obtain a bad response from the stronger model. DeepSeek-V3 was employed to produce these off-topic prompts by rewriting the original prompt, and the quality of the rewrites was verified to be high through both manual inspection and automatic evaluation using LLM-as-a-Judge. For detailed prompts, please refer to Appendix §C.1. We explored different combinations of LLMs as the weaker and stronger models and ultimately selected DeepSeek-V3-0324 and DeepSeek-V3 as the stronger and weaker models, respectively. We also tried explicitly instructing strong LLMs to produce subtly erroneous answers to the given prompts; however, this approach was unsuccessful.
 
 ### 4.2.2 Training Recipe
 
@@ -476,7 +476,7 @@ The key driver of performance improvement lies in the model’s ability to think
 
 - **32K (Extension Stage).** Once the reasoning chains are stabilized at 24K, we extend the token budget to 32K. However, checkpoints emerging from the 24K stage vary considerably in how efficiently they use tokens: some start the 32K phase with as little as 5% incomplete ratio, while others hover around 10%. This variability motivates treating the 32K phase as a *controlled extension stage*. Here, we do not apply overlong filtering to regularize reasoning length to fit the 32K context (i.e., assigning a reward of 0 for overlong generation). As training progresses, models not only adapt to the larger budget but also begin to surpass their starting accuracy, reflecting a balanced trade-off between length and correctness.
 
-- **40K (Long Reasoning Stage).** After 32K training, model accuracy on easy and medium problems[^3] nearly saturates (99% and 85% respectively) on AIME24/25, but hard problems remain challenging, with accuracy plateauing below 30%. Since our evaluation is performed with a 64K token budget, we observed that models were not fully exploiting the available context even with YARN length extension (factor of 2). To address this gap, we push the model on a final 40K training stage. This extension explicitly incentivizes the model to leverage more tokens during reasoning. As a result, performance on hard AIME problems improves significantly from 30 to 40%, while performance on other problems remains at high level.
+- **40K (Long Reasoning Stage).** After 32K training, model accuracy on easy and medium problems<sup><a href="#note-3">3</a></sup> nearly saturates (99% and 85% respectively) on AIME24/25, but hard problems remain challenging, with accuracy plateauing below 30%. Since our evaluation is performed with a 64K token budget, we observed that models were not fully exploiting the available context even with YARN length extension (factor of 2). To address this gap, we push the model on a final 40K training stage. This extension explicitly incentivizes the model to leverage more tokens during reasoning. As a result, performance on hard AIME problems improves significantly from 30 to 40%, while performance on other problems remains at high level.
 
 #### Dynamic filtering:
 
@@ -605,7 +605,7 @@ r(\hat{p}, p^*) =
 0, &  \hat{p} \text{ is identical to the original code snippet}  \\
 -1, & \text{if } \hat{p} \text{ cannot be parsed}, \\ s_{\text{sem}}(\hat{p}, p^*), & \text{otherwise},
 \end{cases}
-\end{align}$$ where $s_{\text{lex}}(\hat{p}, p^*)$ denotes the lexical similarity computed with *Unidiff* library following Wei et al. \[98\], and $s_{\text{sem}}(\hat{p}, p^*)$ represents the semantic similarity score produced by a LLM. Specifically, we prompt the Kimi-Dev-72B model[^4] \[39\] with a yes/no question to assess the semantic similarity between the generated and golden patches (see the reward modeling prompt in Appendix C.2). The probability assigned to the “YES” token is directly used as the reward score. Note that we assign a reward of $-1$ when the model’s generated patch fails to parse, and a reward of 0 when the generated patch is identical to the original code snippet. We refer readers to § 7.2 for ablation studies on reward functions.
+\end{align}$$ where $s_{\text{lex}}(\hat{p}, p^*)$ denotes the lexical similarity computed with *Unidiff* library following Wei et al. \[98\], and $s_{\text{sem}}(\hat{p}, p^*)$ represents the semantic similarity score produced by a LLM. Specifically, we prompt the Kimi-Dev-72B model<sup><a href="#note-4">4</a></sup> \[39\] with a yes/no question to assess the semantic similarity between the generated and golden patches (see the reward modeling prompt in Appendix C.2). The probability assigned to the “YES” token is directly used as the reward score. Note that we assign a reward of $-1$ when the model’s generated patch fails to parse, and a reward of 0 when the generated patch is identical to the original code snippet. We refer readers to § 7.2 for ablation studies on reward functions.
 
 #### Multi-stage RL training for input context extension:
 
@@ -745,7 +745,7 @@ Figure 9: RLHF training results for unified 8B SFT model using the 72B reward mo
 
 Figure 10: RLHF training results for AceReason-Nemotron-1.0-7B [13] using reward models ranging from 7B to 72B. Corresponding RewardBench scores for the reward models are provided in Table 3. Using the largest reward model yields the best ArenaHard performance under style control, while smaller reward models lead to noticeable degradation in ArenaHard scores as well as math and code capabilities.
 
-A key research question in RLHF is how to select the most effective reward model. To study this systematically, we train a series of reward models ranging from 7B to 72B, and apply the same RLHF recipe described in § 4.3.2 to the AceReason-Nemotron-1.0-7B policy model [^5] \[13\]. We report ArenaHard scores as well as performance on math and code benchmarks in Figure 10. Our key findings are summarized below.
+A key research question in RLHF is how to select the most effective reward model. To study this systematically, we train a series of reward models ranging from 7B to 72B, and apply the same RLHF recipe described in § 4.3.2 to the AceReason-Nemotron-1.0-7B policy model <sup><a href="#note-5">5</a></sup> \[13\]. We report ArenaHard scores as well as performance on math and code benchmarks in Figure 10. Our key findings are summarized below.
 
 1.  Larger reward models yield stronger ArenaHard performance. RLHF trained with the largest reward model achieves the highest ArenaHard scores, under style control \[14\] that disentangles substance and style in the ArenaHard leaderboard. Notably, we observe a substantial gap for the 7B reward model depending on whether style control is enabled. This suggests that the 7B reward model is prone to reward hacking, e.g., improving ArenaHard scores primarily by increasing response length. We also examine the RLHF taining curves, and confirm that RLHF with the 7B reward model tends to improve reward scores by generating longer outputs, whereas training with the 72B reward model produces much more stable response lengths.
 
@@ -792,7 +792,7 @@ In this section, we present the improved techniques for SWE tasks and provide th
 
 For the file-localization stage, we adopt a dual approach that combines generation-based and retrieval-based methods. In the generation-based approach, the model is guided to infer potentially buggy files based on the issue description and repository structure, as shown in Appendix C.2. To further enhance this method, we aggregate results from multiple rollouts and rank candidate files by their frequency of appearance, with higher-ranked files appearing more consistently across rollouts \[93\].
 
-However, this generation-based approach only has access to the repository structure (i.e., folder and file names) rather than code contents. To complement this, we employ a code embedding model, NV-Embed-Code \[89\], to retrieve candidate files whose code contents are semantically similar to the problem context.[^6] The final set of relevant files is then determined by aggregating the results from both approaches using reciprocal rank fusion \[15\] with the hyperparameter $k$ set to 0, which effectively integrates the complementary strengths of the two localization signals.
+However, this generation-based approach only has access to the repository structure (i.e., folder and file names) rather than code contents. To complement this, we employ a code embedding model, NV-Embed-Code \[89\], to retrieve candidate files whose code contents are semantically similar to the problem context.<sup><a href="#note-6">6</a></sup> The final set of relevant files is then determined by aggregating the results from both approaches using reciprocal rank fusion \[15\] with the hyperparameter $k$ set to 0, which effectively integrates the complementary strengths of the two localization signals.
 
 ![](images/122bf0ab646ddddf85029081c8bb773efdc5935c8fe640f10b5301d9a568fe9d.webp)
 
@@ -816,7 +816,7 @@ In our ablation study, we compare these two approaches to compute the similarity
 
 | **Cond.** | **Reward Function** | **Repair w/ Ground-truth Loc.** | **Repair w/ Top-4 Loc.** |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 | **Similarity** | **Reward shaping** | **avg@4** | **pass@4** | **avg@4** | **pass@4** |
+|  | **Similarity** | **Reward shaping** | **avg@4** | **pass@4** | **avg@4** | **pass@4** |
 | 0 | Init. 14B model | 41.7% | 55.8% | 38.8% | 54.4% |  |
 | 1 | Lexical Sim. | no | 42.6% | 57.0% | 41.2% | 54.0% |
 | 2 |  | yes | 42.8% | 58.0% | 41.6% | 55.2% |
@@ -837,7 +837,7 @@ To ensure prompts including all buggy code patches, we form a long prompt with c
 
 | **Cond.** | **Max Prompt Len.** | **Repair w/ Ground-truth Loc.** | **Repair w/ Top-4 Loc.** |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 |  | **avg@4** | **pass@4** | **avg@4** | **pass@4** |
+|  |  | **avg@4** | **pass@4** | **avg@4** | **pass@4** |
 | 0 | Init. 14B model | 41.7% | 55.8% | 38.8% | 54.4% |
 | 1 | 16K | 44.0% | **58.8%** | 41.6% | 54.6% |
 | 2 | 24K | 43.0% | 58.6% | 42.3% | **56.4%** |
@@ -1034,7 +1034,7 @@ Every **SEARCH/REPLACE** edit must use this format:
 
 Here is an example:
 
-```` python
+~~~ python
 ```diff
 ### mathweb/flask/app.py
 <<<<<<< SEARCH
@@ -1044,7 +1044,7 @@ import math
 from flask import Flask
 >>>>>>> REPLACE
 ```
-````
+~~~~
 
 Please note that the **SEARCH/REPLACE** edit REQUIRES PROPER INDENTATION. If you would like to add the line `’ print(x)’`, you must fully write that out, with all those spaces before the code!
 
@@ -1104,7 +1104,7 @@ The test should not be generic; it must directly validate the correctness of the
 
 Here is an example:
 
-``` python
+~~~ python
 ```python
 from sqlfluff import lint
 
@@ -1129,7 +1129,7 @@ def test__rules__std_L060_raised() -> None:
     return
 
 test_rules_std_L060_raised()
-```
+~~~~
 
 #### Reward Modeling
 
@@ -1368,214 +1368,116 @@ We adopt the standard codeforces contest rules: for regular codeforces round, we
 
 We observe large variance in the model’s estimated performance rating across contests. For instances, the Nemotron-Cascade-14B-Thinking model achieves the estimated performance rating above 2600 on Codeforces Round 1015, yet fails to solve any problems (even with 8 attempts) and receives Elo rating below 1000 on Round 1024 Div.1. We also find inconsistent behavior on coding problem solving: while the model is sometimes able to solve very difficult problems, it can also become stuck on relatively easy ones, even within the same contest. Furthermore, the model tends to perform well on problems solvable by standard techniques, heavy implementation, or straightforward intuition, but often struggles on problems that require hypothesis-driven exploration on small-scale data or ad hoc ideas, such as constructive or interactive problems. It could be an interesting direction for understanding and improving such reasoning abilities in the future.
 
-c\| \*11P1.1cm \|c c c c Contest Name & Contest Problems & Score & Penalty & Est. Rank & ELO\
-Hello 2025 & **A & **B & **C & **D & **E1 & **E2 & **F & **G & **H & & & 2893.75 & - & 1695/16703 & 1942\
-& 493.75 & 1000.00 & 1400.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & &\
-Codeforces Round 996 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2931.43 & - & 749/21232 & 1979\
-& 460.00 & 985.71 & 1485.71 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 997 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 2735.71 & - & 2025/18823 & 1695\
-& 0.0 & 1250.00 & 1485.71 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 998 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 23.00 & 22/24247 & 1699\
-& + & + & + & + & + & + & - & & & & &\
-IAEPC Preliminary Contest (Codeforces Round 999, Div. 1 + Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & **G & **H1 & **H2 & **I & 4256.25 & - & 1200/12647 & 1988\
-& 500.00 & 937.50 & 1493.75 & 1325.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 &\
-Codeforces Round 1000 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 7804.46 & - & 14/17169 & 2200\
-& 500.00 & 985.71 & 1500.00 & 2243.75 & 2575.00 & 0.0 & 0.0 & & & & &\
-Ethflow Round 1 (Codeforces Round 1001, Div. 1 + Div. 2) & **A & **B & **C & **D & **E1 & **E2 & **F & **G & **H & & & 2337.50 & - & 2336/16234 & 1771\
-& 500.00 & 900.00 & 937.50 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & &\
-Codeforces Round 1002 (Div. 2) & **A & **B & **C & **D & **E1 & **E2 & & & & & & 1325.00 & - & 4240/19443 & 1454\
-& 500.00 & 825.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1003 (Div. 4) & **A & **B & **C1 & **C2 & **D & **E & **F & **G & **H & & & 9 & 45.86 & 1/28033 & 1522\
-& + & + & + & + & + & + & + & + & + & & &\
-Codeforces Round 1004 (Div. 1) & **A & **B & **C & **D1 & **D2 & **E & **F & & & & & 2375.00 & - & 252/1030 & 2482\
-& 0.0 & 650.00 & 1075.00 & 650.00 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1004 (Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 4225.00 & - & 174/16749 & 2098\
-& 500.00 & 0.0 & 0.0 & 0.0 & 1650.00 & 2075.00 & 0.0 & & & & &\
-Codeforces Round 1005 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 900.00 & - & 9718/17621 & 1021\
-& 0.0 & 900.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Educational Codeforces Round 174 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 3 & 4.11 & 1298/16701 & 1810\
-& + & + & + & - & - & - & & & & & &\
-Codeforces Round 1006 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 7 & 21.25 & 1/24140 & 1699\
-& + & + & + & + & + & + & + & & & & &\
-Educational Codeforces Round 175 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 4 & 2.86 & 234/16060 & 2195\
-& + & + & + & + & - & - & & & & & &\
-Codeforces Round 1007 (Div. 2) & **A & **B & **C & **D1 & **D2 & **E & **F & & & & & 5487.50 & - & 4/16254 & 2198\
-& 500.00 & 937.50 & 0.0 & 1725.00 & 0.0 & 2325.00 & 0.0 & & & & &\
-Codeforces Round 1008 (Div. 1) & **A & **B & **C & **D & **E & **F & **G & & & & & 1931.25 & - & 371/909 & 2294\
-& 437.50 & 0.0 & 1493.75 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1008 (Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 6806.25 & - & 9/14641 & 2008\
-& 500.00 & 725.00 & 1187.50 & 1650.00 & 0.0 & 2743.75 & 0.0 & & & & &\
-Codeforces Round 1009 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 5 & 22.86 & 178/23635 & 1708\
-& + & + & + & + & - & - & + & & & & &\
-Educational Codeforces Round 176 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 4 & 41.25 & 73/18159 & 2198\
-& + & - & + & + & + & - & & & & & &\
-Codeforces Round 1011 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 4587.50 & - & 170/15906 & 2200\
-& 500.00 & 1187.50 & 1075.00 & 0.0 & 0.0 & 1825.00 & 0.0 & & & & &\
-Codeforces Round 1012 (Div. 1) & **A & **B1 & **B2 & **C1 & **C2 & **D & **E & & & & & 0 & - & 653/653 & 977\
-& 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1012 (Div. 2) & **A & **B & **C & **D & **E1 & **E2 & **F1 & **F2 & & & & 1460.00 & - & 2197/8536 & 1466\
-& 500.00 & 960.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & &\
-Codeforces Round 1013 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 5 & 0.00 & 852/24379 & 1715\
-& + & + & + & + & + & - & - & & & & &\
-Codeforces Round 1014 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 6400.00 & - & 2/15842 & 2213\
-& 500.00 & 750.00 & 1250.00 & 1650.00 & 2250.00 & 0.0 & & & & & &\
-Teza Round 1 (Codeforces Round 1015, Div. 1 + Div. 2) & **A & **B & **C & **D & **E & **F & **G1 & **G2 & **H & & & 4885.71 & - & 489/11206 & 2320\
-& 750.00 & 1000.00 & 1485.71 & 1650.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & &\
-Codeforces Round 1016 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 36.25 & 67/21249 & 1699\
-& + & + & + & + & + & + & - & & & & &\
-Codeforces Round 1017 (Div. 4) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 8 & 52.50 & 1/22234 & 1503\
-& + & + & + & + & + & + & + & + & & & &\
-Neowise Labs Contest 1 (Codeforces Round 1018, Div. 1 + Div. 2) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 2723.21 & - & 1382/12771 & 1929\
-& 485.71 & 743.75 & 1493.75 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & &\
-Codeforces Round 1019 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2953.75 & - & 849/14465 & 1903\
-& 500.00 & 993.75 & 1460.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1020 (Div. 3) & **A & **B & **C & **D & **E & **F & **G1 & **G2 & & & & 5 & 43.00 & 311/17451 & 1708\
-& + & + & + & + & + & - & - & - & & & &\
-Codeforces Round 1021 (Div. 1) & **A & **B & **C & **D & **E & **F & & & & & & 0 & - & 651/651 & 982\
-& 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1021 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 1735.71 & - & 1799/5824 & 1431\
-& 500.00 & 1235.71 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Educational Codeforces Round 178 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 5 & 50.36 & 76/11706 & 2215\
-& + & + & + & + & + & - & - & & & & &\
-Codeforces Round 1022 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 1825.00 & - & 3110/11127 & 1454\
-& 500.00 & 0.0 & 1325.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1023 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 993.75 & - & 2848/11636 & 1485\
-& 250.00 & 743.75 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1024 (Div. 1) & **A & **B & **C & **D & **E & **F & & & & & & 0 & - & 857/857 & 938\
-& 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1024 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 750.00 & - & 4640/11201 & 1246\
-& 250.00 & 500.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1025 (Div. 2) & **A & **B & **C1 & **C2 & **C3 & **D & **E & **F & & & & 3945.71 & - & 270/15945 & 2156\
-& 500.00 & 985.71 & 0.0 & 0.0 & 0.0 & 0.0 & 2460.00 & 0.0 & & & &\
-Codeforces Round 1026 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 7581.25 & - & 15/17668 & 2198\
-& 500.00 & 743.75 & 1437.50 & 0.0 & 2075.00 & 2825.00 & & & & & &\
-Codeforces Round 1027 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 9.11 & 12/22295 & 1709\
-& + & + & + & + & + & + & - & & & & &\
-Codeforces Round 1028 (Div. 1) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 400.00 & - & 803/956 & 1840\
-& 400.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1028 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2300.00 & - & 339/18314 & 2018\
-& 400.00 & 750.00 & 1150.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Educational Codeforces Round 179 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 3 & 37.86 & 4100/12301 & 1371\
-& + & + & + & - & - & - & - & & & & &\
-Codeforces Round 1029 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 5 & 15.36 & 460/20324 & 1707\
-& + & + & + & + & - & - & + & - & & & &\
-Codeforces Round 1030 (Div. 2) & **A & **B & **C & **D1 & **D2 & **E & **F & & & & & 2568.75 & - & 1960/18335 & 1715\
-& 500.00 & 0.0 & 825.00 & 1243.75 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1031 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 493.75 & - & 5469/11032 & 1134\
-& 493.75 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1032 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 7 & 20.00 & 17/22170 & 1733\
-& + & + & + & + & + & + & + & - & & & &\
-Codeforces Round 1033 (Div. 2) and CodeNite 2025 & **A & **B & **C & **D & **E & **F & **G & & & & & 4762.50 & - & 183/12948 & 2216\
-& 500.00 & 750.00 & 1187.50 & 0.0 & 2325.00 & 0.0 & 0.0 & & & & &\
-Educational Codeforces Round 180 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 4 & 37.50 & 345/17128 & 2114\
-& + & + & + & - & + & - & & & & & &\
-Codeforces Round 1035 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2985.71 & - & 587/15624 & 2008\
-& 500.00 & 1000.00 & 1485.71 & 0.0 & 0.0 & 0.0 & & & & & &\********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************
+| Contest | Problems | Score | Penalty | Est. Rank | ELO |
+|:---|:---|---:|---:|:---|---:|
+| Hello 2025 | A 493.75; B 1000.00; C 1400.00; D 0.0; E1 0.0; E2 0.0; F 0.0; G 0.0; H 0.0 | 2893.75 | - | 1695/16703 | 1942 |
+| Codeforces Round 996 (Div. 2) | A 460.00; B 985.71; C 1485.71; D 0.0; E 0.0; F 0.0 | 2931.43 | - | 749/21232 | 1979 |
+| Codeforces Round 997 (Div. 2) | A 0.0; B 1250.00; C 1485.71; D 0.0; E 0.0; F1 0.0; F2 0.0 | 2735.71 | - | 2025/18823 | 1695 |
+| Codeforces Round 998 (Div. 3) | A +; B +; C +; D +; E +; F +; G - | 6 | 23.00 | 22/24247 | 1699 |
+| IAEPC Preliminary Contest (Codeforces Round 999, Div. 1 + Div. 2) | A 500.00; B 937.50; C 1493.75; D 1325.00; E 0.0; F1 0.0; F2 0.0; G 0.0; H1 0.0; H2 0.0; I 0.0 | 4256.25 | - | 1200/12647 | 1988 |
+| Codeforces Round 1000 (Div. 2) | A 500.00; B 985.71; C 1500.00; D 2243.75; E 2575.00; F1 0.0; F2 0.0 | 7804.46 | - | 14/17169 | 2200 |
+| Ethflow Round 1 (Codeforces Round 1001, Div. 1 + Div. 2) | A 500.00; B 900.00; C 937.50; D 0.0; E1 0.0; E2 0.0; F 0.0; G 0.0; H 0.0 | 2337.50 | - | 2336/16234 | 1771 |
+| Codeforces Round 1002 (Div. 2) | A 500.00; B 825.00; C 0.0; D 0.0; E1 0.0; E2 0.0 | 1325.00 | - | 4240/19443 | 1454 |
+| Codeforces Round 1003 (Div. 4) | A +; B +; C1 +; C2 +; D +; E +; F +; G +; H + | 9 | 45.86 | 1/28033 | 1522 |
+| Codeforces Round 1004 (Div. 1) | A 0.0; B 650.00; C 1075.00; D1 650.00; D2 0.0; E 0.0; F 0.0 | 2375.00 | - | 252/1030 | 2482 |
+| Codeforces Round 1004 (Div. 2) | A 500.00; B 0.0; C 0.0; D 0.0; E 1650.00; F 2075.00; G 0.0 | 4225.00 | - | 174/16749 | 2098 |
+| Codeforces Round 1005 (Div. 2) | A 0.0; B 900.00; C 0.0; D 0.0; E 0.0; F 0.0 | 900.00 | - | 9718/17621 | 1021 |
+| Educational Codeforces Round 174 (Rated for Div. 2) | A +; B +; C +; D -; E -; F - | 3 | 4.11 | 1298/16701 | 1810 |
+| Codeforces Round 1006 (Div. 3) | A +; B +; C +; D +; E +; F +; G + | 7 | 21.25 | 1/24140 | 1699 |
+| Educational Codeforces Round 175 (Rated for Div. 2) | A +; B +; C +; D +; E -; F - | 4 | 2.86 | 234/16060 | 2195 |
+| Codeforces Round 1007 (Div. 2) | A 500.00; B 937.50; C 0.0; D1 1725.00; D2 0.0; E 2325.00; F 0.0 | 5487.50 | - | 4/16254 | 2198 |
+| Codeforces Round 1008 (Div. 1) | A 437.50; B 0.0; C 1493.75; D 0.0; E 0.0; F 0.0; G 0.0 | 1931.25 | - | 371/909 | 2294 |
+| Codeforces Round 1008 (Div. 2) | A 500.00; B 725.00; C 1187.50; D 1650.00; E 0.0; F 2743.75; G 0.0 | 6806.25 | - | 9/14641 | 2008 |
+| Codeforces Round 1009 (Div. 3) | A +; B +; C +; D +; E -; F -; G + | 5 | 22.86 | 178/23635 | 1708 |
+| Educational Codeforces Round 176 (Rated for Div. 2) | A +; B -; C +; D +; E +; F - | 4 | 41.25 | 73/18159 | 2198 |
+| Codeforces Round 1011 (Div. 2) | A 500.00; B 1187.50; C 1075.00; D 0.0; E 0.0; F1 1825.00; F2 0.0 | 4587.50 | - | 170/15906 | 2200 |
+| Codeforces Round 1012 (Div. 1) | A 0.0; B1 0.0; B2 0.0; C1 0.0; C2 0.0; D 0.0; E 0.0 | 0 | - | 653/653 | 977 |
+| Codeforces Round 1012 (Div. 2) | A 500.00; B 960.00; C 0.0; D 0.0; E1 0.0; E2 0.0; F1 0.0; F2 0.0 | 1460.00 | - | 2197/8536 | 1466 |
+| Codeforces Round 1013 (Div. 3) | A +; B +; C +; D +; E +; F -; G - | 5 | 0.00 | 852/24379 | 1715 |
+| Codeforces Round 1014 (Div. 2) | A 500.00; B 750.00; C 1250.00; D 1650.00; E 2250.00; F 0.0 | 6400.00 | - | 2/15842 | 2213 |
+| Teza Round 1 (Codeforces Round 1015, Div. 1 + Div. 2) | A 750.00; B 1000.00; C 1485.71; D 1650.00; E 0.0; F 0.0; G1 0.0; G2 0.0; H 0.0 | 4885.71 | - | 489/11206 | 2320 |
+| Codeforces Round 1016 (Div. 3) | A +; B +; C +; D +; E +; F +; G - | 6 | 36.25 | 67/21249 | 1699 |
+| Codeforces Round 1017 (Div. 4) | A +; B +; C +; D +; E +; F +; G +; H + | 8 | 52.50 | 1/22234 | 1503 |
+| Neowise Labs Contest 1 (Codeforces Round 1018, Div. 1 + Div. 2) | A 485.71; B 743.75; C 1493.75; D 0.0; E 0.0; F 0.0; G 0.0; H 0.0 | 2723.21 | - | 1382/12771 | 1929 |
+| Codeforces Round 1019 (Div. 2) | A 500.00; B 993.75; C 1460.00; D 0.0; E 0.0; F 0.0 | 2953.75 | - | 849/14465 | 1903 |
+| Codeforces Round 1020 (Div. 3) | A +; B +; C +; D +; E +; F -; G1 -; G2 - | 5 | 43.00 | 311/17451 | 1708 |
+| Codeforces Round 1021 (Div. 1) | A 0.0; B 0.0; C 0.0; D 0.0; E 0.0; F 0.0 | 0 | - | 651/651 | 982 |
+| Codeforces Round 1021 (Div. 2) | A 500.00; B 1235.71; C 0.0; D 0.0; E 0.0; F 0.0 | 1735.71 | - | 1799/5824 | 1431 |
+| Educational Codeforces Round 178 (Rated for Div. 2) | A +; B +; C +; D +; E +; F -; G - | 5 | 50.36 | 76/11706 | 2215 |
+| Codeforces Round 1022 (Div. 2) | A 500.00; B 0.0; C 1325.00; D 0.0; E 0.0; F 0.0 | 1825.00 | - | 3110/11127 | 1454 |
+| Codeforces Round 1023 (Div. 2) | A 250.00; B 743.75; C 0.0; D 0.0; E 0.0; F1 0.0; F2 0.0 | 993.75 | - | 2848/11636 | 1485 |
+| Codeforces Round 1024 (Div. 1) | A 0.0; B 0.0; C 0.0; D 0.0; E 0.0; F 0.0 | 0 | - | 857/857 | 938 |
+| Codeforces Round 1024 (Div. 2) | A 250.00; B 500.00; C 0.0; D 0.0; E 0.0; F 0.0 | 750.00 | - | 4640/11201 | 1246 |
+| Codeforces Round 1025 (Div. 2) | A 500.00; B 985.71; C1 0.0; C2 0.0; C3 0.0; D 0.0; E 2460.00; F 0.0 | 3945.71 | - | 270/15945 | 2156 |
+| Codeforces Round 1026 (Div. 2) | A 500.00; B 743.75; C 1437.50; D 0.0; E 2075.00; F 2825.00 | 7581.25 | - | 15/17668 | 2198 |
+| Codeforces Round 1027 (Div. 3) | A +; B +; C +; D +; E +; F +; G - | 6 | 9.11 | 12/22295 | 1709 |
+| Codeforces Round 1028 (Div. 1) | A 400.00; B 0.0; C 0.0; D 0.0; E 0.0; F1 0.0; F2 0.0 | 400.00 | - | 803/956 | 1840 |
+| Codeforces Round 1028 (Div. 2) | A 400.00; B 750.00; C 1150.00; D 0.0; E 0.0; F 0.0 | 2300.00 | - | 339/18314 | 2018 |
+| Educational Codeforces Round 179 (Rated for Div. 2) | A +; B +; C +; D -; E -; F -; G - | 3 | 37.86 | 4100/12301 | 1371 |
+| Codeforces Round 1029 (Div. 3) | A +; B +; C +; D +; E -; F -; G +; H - | 5 | 15.36 | 460/20324 | 1707 |
+| Codeforces Round 1030 (Div. 2) | A 500.00; B 0.0; C 825.00; D1 1243.75; D2 0.0; E 0.0; F 0.0 | 2568.75 | - | 1960/18335 | 1715 |
+| Codeforces Round 1031 (Div. 2) | A 493.75; B 0.0; C 0.0; D 0.0; E 0.0; F 0.0 | 493.75 | - | 5469/11032 | 1134 |
+| Codeforces Round 1032 (Div. 3) | A +; B +; C +; D +; E +; F +; G +; H - | 7 | 20.00 | 17/22170 | 1733 |
+| Codeforces Round 1033 (Div. 2) and CodeNite 2025 | A 500.00; B 750.00; C 1187.50; D 0.0; E 2325.00; F 0.0; G 0.0 | 4762.50 | - | 183/12948 | 2216 |
+| Educational Codeforces Round 180 (Rated for Div. 2) | A +; B +; C +; D -; E +; F - | 4 | 37.50 | 345/17128 | 2114 |
+| Codeforces Round 1035 (Div. 2) | A 500.00; B 1000.00; C 1485.71; D 0.0; E 0.0; F 0.0 | 2985.71 | - | 587/15624 | 2008 |
 
-c\| \*11P1.1cm \|c c c c Contest Name & Contest Problems & Score & Penalty & Est. Rank & ELO\
-Hello 2025 & **A & **B & **C & **D & **E1 & **E2 & **F & **G & **H & & & 4975.00 & - & 679/16703 & 2290\
-& 500.00 & 1000.00 & 1400.00 & 2075.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & &\
-Codeforces Round 996 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2887.50 & - & 755/21232 & 1977\
-& 475.00 & 937.50 & 1475.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 997 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 5110.71 & - & 41/18823 & 2198\
-& 437.50 & 1250.00 & 1485.71 & 1937.50 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 998 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 30.86 & 22/24247 & 1699\
-& + & + & + & + & + & + & - & & & & &\
-IAEPC Preliminary Contest (Codeforces Round 999, Div. 1 + Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & **G & **H1 & **H2 & **I & 4397.50 & - & 1170/12647 & 1998\
-& 500.00 & 937.50 & 1500.00 & 1460.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 &\
-Codeforces Round 1000 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 6825.00 & - & 39/17169 & 2200\
-& 500.00 & 0.0 & 1500.00 & 2250.00 & 2575.00 & 0.0 & 0.0 & & & & &\
-Ethflow Round 1 (Codeforces Round 1001, Div. 1 + Div. 2) & **A & **B & **C & **D & **E1 & **E2 & **F & **G & **H & & & 2445.71 & - & 1737/16234 & 1895\
-& 500.00 & 985.71 & 960.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & &\
-Codeforces Round 1002 (Div. 2) & **A & **B & **C & **D & **E1 & **E2 & & & & & & 1325.00 & - & 4240/19443 & 1454\
-& 500.00 & 825.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1003 (Div. 4) & **A & **B & **C1 & **C2 & **D & **E & **F & **G & **H & & & 9 & 6.61 & 1/28033 & 1522\
-& + & + & + & + & + & + & + & + & + & & &\
-Codeforces Round 1004 (Div. 1) & **A & **B & **C & **D1 & **D2 & **E & **F & & & & & 1950.00 & - & 373/1030 & 2339\
-& 0.0 & 0.0 & 1225.00 & 725.00 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1004 (Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 3625.00 & - & 282/16749 & 2087\
-& 500.00 & 900.00 & 0.0 & 0.0 & 0.0 & 2225.00 & 0.0 & & & & &\
-Codeforces Round 1005 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2543.75 & - & 1433/17621 & 1806\
-& 493.75 & 975.00 & 1075.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Educational Codeforces Round 174 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 3 & 0.00 & 1298/16701 & 1810\
-& + & + & + & - & - & - & & & & & &\
-Codeforces Round 1006 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 7 & 12.11 & 1/24140 & 1699\
-& + & + & + & + & + & + & + & & & & &\
-Educational Codeforces Round 175 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 4 & 0.00 & 234/16060 & 2195\
-& + & + & + & + & - & - & & & & & &\
-Codeforces Round 1007 (Div. 2) & **A & **B & **C & **D1 & **D2 & **E & **F & & & & & 6910.71 & - & 2/16254 & 2198\
-& 485.71 & 975.00 & 1325.00 & 1725.00 & 0.0 & 2400.00 & 0.0 & & & & &\
-Codeforces Round 1008 (Div. 1) & **A & **B & **C & **D & **E & **F & **G & & & & & 1985.71 & - & 359/909 & 2307\
-& 485.71 & 0.0 & 1500.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1008 (Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 6885.71 & - & 8/14641 & 2008\
-& 500.00 & 750.00 & 1235.71 & 1650.00 & 0.0 & 2750.00 & 0.0 & & & & &\
-Codeforces Round 1009 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 44.25 & 15/23635 & 1708\
-& + & + & + & + & - & + & + & & & & &\
-Educational Codeforces Round 176 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 4 & 29.25 & 73/18159 & 2198\
-& + & - & + & + & + & - & & & & & &\
-Codeforces Round 1011 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 8670.71 & - & 1/15906 & 2200\
-& 500.00 & 1075.00 & 1210.00 & 1735.71 & 2325.00 & 1825.00 & 0.0 & & & & &\
-Codeforces Round 1012 (Div. 1) & **A & **B1 & **B2 & **C1 & **C2 & **D & **E & & & & & 1650.00 & - & 365/653 & 2135\
-& 0.0 & 825.00 & 0.0 & 825.00 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1012 (Div. 2) & **A & **B & **C & **D & **E1 & **E2 & **F1 & **F2 & & & & 6737.50 & - & 12/8536 & 2007\
-& 500.00 & 937.50 & 1650.00 & 0.0 & 1825.00 & 0.0 & 1825.00 & 0.0 & & & &\
-Codeforces Round 1013 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 6.96 & 22/24379 & 1715\
-& + & + & + & + & + & + & - & & & & &\
-Codeforces Round 1014 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 6441.25 & - & 2/15842 & 2213\
-& 500.00 & 743.75 & 1243.75 & 1710.00 & 2243.75 & 0.0 & & & & & &\
-Teza Round 1 (Codeforces Round 1015, Div. 1 + Div. 2) & **A & **B & **C & **D & **E & **F & **G1 & **G2 & **H & & & 7037.50 & - & 186/11206 & 2631\
-& 743.75 & 1000.00 & 1493.75 & 1725.00 & 2075.00 & 0.0 & 0.0 & 0.0 & 0.0 & & &\
-Codeforces Round 1016 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 7 & 52.50 & 1/21249 & 1699\
-& + & + & + & + & + & + & + & & & & &\
-Codeforces Round 1017 (Div. 4) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 8 & 24.00 & 1/22234 & 1503\
-& + & + & + & + & + & + & + & + & & & &\
-Neowise Labs Contest 1 (Codeforces Round 1018, Div. 1 + Div. 2) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 4398.21 & - & 493/12771 & 2312\
-& 485.71 & 750.00 & 1475.00 & 1687.50 & 0.0 & 0.0 & 0.0 & 0.0 & & & &\
-Codeforces Round 1019 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2931.25 & - & 852/14465 & 1902\
-& 500.00 & 993.75 & 1437.50 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1020 (Div. 3) & **A & **B & **C & **D & **E & **F & **G1 & **G2 & & & & 6 & 25.00 & 54/17451 & 1708\
-& + & + & + & + & + & + & - & - & & & &\
-Codeforces Round 1021 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 3068.75 & - & 162/5824 & 2019\
-& 500.00 & 1243.75 & 1325.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1021 (Div. 1) & **A & **B & **C & **D & **E & **F & & & & & & 325.00 & - & 625/651 & 1568\
-& 325.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Educational Codeforces Round 178 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 4 & 2.86 & 1810/11706 & 1661\
-& + & + & - & + & + & - & - & & & & &\
-Codeforces Round 1022 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 1900.00 & - & 3073/11127 & 1459\
-& 500.00 & 0.0 & 1400.00 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1023 (Div. 2) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 4337.50 & - & 79/11636 & 2209\
-& 250.00 & 750.00 & 1437.50 & 1900.00 & 0.0 & 0.0 & 0.0 & & & & &\
-Codeforces Round 1024 (Div. 1) & **A & **B & **C & **D & **E & **F & & & & & & 0 & - & 857/857 & 938\
-& 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1024 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 750.00 & - & 4640/11201 & 1246\
-& 250.00 & 500.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1025 (Div. 2) & **A & **B & **C1 & **C2 & **C3 & **D & **E & **F & & & & 3885.71 & - & 304/15945 & 2131\
-& 500.00 & 985.71 & 0.0 & 0.0 & 0.0 & 0.0 & 2400.00 & 0.0 & & & &\
-Codeforces Round 1026 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 7725.00 & - & 10/17668 & 2198\
-& 500.00 & 750.00 & 1500.00 & 0.0 & 2150.00 & 2825.00 & & & & & &\
-Codeforces Round 1027 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & & & & & 6 & 28.00 & 12/22295 & 1709\
-& + & + & + & + & + & + & - & & & & &\
-Codeforces Round 1028 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 4610.00 & - & 5/18314 & 2018\
-& 325.00 & 750.00 & 1210.00 & 0.0 & 2325.00 & 0.0 & & & & & &\
-Codeforces Round 1028 (Div. 1) & **A & **B & **C & **D & **E & **F1 & **F2 & & & & & 2035.00 & - & 135/956 & 2673\
-& 460.00 & 0.0 & 1575.00 & 0.0 & 0.0 & 0.0 & 0.0 & & & & &\
-Educational Codeforces Round 179 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & **G & & & & & 4 & 76.25 & 998/12301 & 1848\
-& + & + & + & + & - & - & - & & & & &\
-Codeforces Round 1029 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 5 & 32.50 & 460/20324 & 1707\
-& + & + & + & + & - & - & + & - & & & &\
-Codeforces Round 1030 (Div. 2) & **A & **B & **C & **D1 & **D2 & **E & **F & & & & & 5025.00 & - & 35/18335 & 2205\
-& 500.00 & 0.0 & 900.00 & 1187.50 & 0.0 & 2437.50 & 0.0 & & & & &\
-Codeforces Round 1031 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 500.00 & - & 5433/11032 & 1138\
-& 500.00 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & & & & & &\
-Codeforces Round 1032 (Div. 3) & **A & **B & **C & **D & **E & **F & **G & **H & & & & 7 & 3.75 & 17/22170 & 1733\
-& + & + & + & + & + & + & + & - & & & &\
-Codeforces Round 1033 (Div. 2) and CodeNite 2025 & **A & **B & **C & **D & **E & **F & **G & & & & & 6481.25 & - & 31/12948 & 2216\
-& 493.75 & 750.00 & 1225.00 & 1575.00 & 2437.50 & 0.0 & 0.0 & & & & &\
-Educational Codeforces Round 180 (Rated for Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 5 & 43.00 & 8/17128 & 2253\
-& + & + & + & + & + & - & & & & & &\
-Codeforces Round 1035 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2985.71 & - & 587/15624 & 2008\
-& 500.00 & 1000.00 & 1485.71 & 0.0 & 0.0 & 0.0 & & & & & &\********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************
+Table 21: Nemotron-Cascade-8B performance details on 51 Codeforces Rounds ranging from 2501-2507. We attempt each problem with $N=8$ times in total. For regular codeforces rounds, we present the score after considering expected penalties for each problem. For ICPC style rounds, we mark passed/failed problems as + and − correspondingly. We compute the estimated rank to human contestants and the corresponding Elo score as shown in the rightmost two columns.
+| Contest | Problems | Score | Penalty | Est. Rank | ELO |
+|:---|:---|---:|---:|:---|---:|
+| Hello 2025 | A 500.00; B 1000.00; C 1400.00; D 2075.00; E1 0.0; E2 0.0; F 0.0; G 0.0; H 0.0 | 4975.00 | - | 679/16703 | 2290 |
+| Codeforces Round 996 (Div. 2) | A 475.00; B 937.50; C 1475.00; D 0.0; E 0.0; F 0.0 | 2887.50 | - | 755/21232 | 1977 |
+| Codeforces Round 997 (Div. 2) | A 437.50; B 1250.00; C 1485.71; D 1937.50; E 0.0; F1 0.0; F2 0.0 | 5110.71 | - | 41/18823 | 2198 |
+| Codeforces Round 998 (Div. 3) | A +; B +; C +; D +; E +; F +; G - | 6 | 30.86 | 22/24247 | 1699 |
+| IAEPC Preliminary Contest (Codeforces Round 999, Div. 1 + Div. 2) | A 500.00; B 937.50; C 1500.00; D 1460.00; E 0.0; F1 0.0; F2 0.0; G 0.0; H1 0.0; H2 0.0; I 0.0 | 4397.50 | - | 1170/12647 | 1998 |
+| Codeforces Round 1000 (Div. 2) | A 500.00; B 0.0; C 1500.00; D 2250.00; E 2575.00; F1 0.0; F2 0.0 | 6825.00 | - | 39/17169 | 2200 |
+| Ethflow Round 1 (Codeforces Round 1001, Div. 1 + Div. 2) | A 500.00; B 985.71; C 960.00; D 0.0; E1 0.0; E2 0.0; F 0.0; G 0.0; H 0.0 | 2445.71 | - | 1737/16234 | 1895 |
+| Codeforces Round 1002 (Div. 2) | A 500.00; B 825.00; C 0.0; D 0.0; E1 0.0; E2 0.0 | 1325.00 | - | 4240/19443 | 1454 |
+| Codeforces Round 1003 (Div. 4) | A +; B +; C1 +; C2 +; D +; E +; F +; G +; H + | 9 | 6.61 | 1/28033 | 1522 |
+| Codeforces Round 1004 (Div. 1) | A 0.0; B 0.0; C 1225.00; D1 725.00; D2 0.0; E 0.0; F 0.0 | 1950.00 | - | 373/1030 | 2339 |
+| Codeforces Round 1004 (Div. 2) | A 500.00; B 900.00; C 0.0; D 0.0; E 0.0; F 2225.00; G 0.0 | 3625.00 | - | 282/16749 | 2087 |
+| Codeforces Round 1005 (Div. 2) | A 493.75; B 975.00; C 1075.00; D 0.0; E 0.0; F 0.0 | 2543.75 | - | 1433/17621 | 1806 |
+| Educational Codeforces Round 174 (Rated for Div. 2) | A +; B +; C +; D -; E -; F - | 3 | 0.00 | 1298/16701 | 1810 |
+| Codeforces Round 1006 (Div. 3) | A +; B +; C +; D +; E +; F +; G + | 7 | 12.11 | 1/24140 | 1699 |
+| Educational Codeforces Round 175 (Rated for Div. 2) | A +; B +; C +; D +; E -; F - | 4 | 0.00 | 234/16060 | 2195 |
+| Codeforces Round 1007 (Div. 2) | A 485.71; B 975.00; C 1325.00; D1 1725.00; D2 0.0; E 2400.00; F 0.0 | 6910.71 | - | 2/16254 | 2198 |
+| Codeforces Round 1008 (Div. 1) | A 485.71; B 0.0; C 1500.00; D 0.0; E 0.0; F 0.0; G 0.0 | 1985.71 | - | 359/909 | 2307 |
+| Codeforces Round 1008 (Div. 2) | A 500.00; B 750.00; C 1235.71; D 1650.00; E 0.0; F 2750.00; G 0.0 | 6885.71 | - | 8/14641 | 2008 |
+| Codeforces Round 1009 (Div. 3) | A +; B +; C +; D +; E -; F +; G + | 6 | 44.25 | 15/23635 | 1708 |
+| Educational Codeforces Round 176 (Rated for Div. 2) | A +; B -; C +; D +; E +; F - | 4 | 29.25 | 73/18159 | 2198 |
+| Codeforces Round 1011 (Div. 2) | A 500.00; B 1075.00; C 1210.00; D 1735.71; E 2325.00; F1 1825.00; F2 0.0 | 8670.71 | - | 1/15906 | 2200 |
+| Codeforces Round 1012 (Div. 1) | A 0.0; B1 825.00; B2 0.0; C1 825.00; C2 0.0; D 0.0; E 0.0 | 1650.00 | - | 365/653 | 2135 |
+| Codeforces Round 1012 (Div. 2) | A 500.00; B 937.50; C 1650.00; D 0.0; E1 1825.00; E2 0.0; F1 1825.00; F2 0.0 | 6737.50 | - | 12/8536 | 2007 |
+| Codeforces Round 1013 (Div. 3) | A +; B +; C +; D +; E +; F +; G - | 6 | 6.96 | 22/24379 | 1715 |
+| Codeforces Round 1014 (Div. 2) | A 500.00; B 743.75; C 1243.75; D 1710.00; E 2243.75; F 0.0 | 6441.25 | - | 2/15842 | 2213 |
+| Teza Round 1 (Codeforces Round 1015, Div. 1 + Div. 2) | A 743.75; B 1000.00; C 1493.75; D 1725.00; E 2075.00; F 0.0; G1 0.0; G2 0.0; H 0.0 | 7037.50 | - | 186/11206 | 2631 |
+| Codeforces Round 1016 (Div. 3) | A +; B +; C +; D +; E +; F +; G + | 7 | 52.50 | 1/21249 | 1699 |
+| Codeforces Round 1017 (Div. 4) | A +; B +; C +; D +; E +; F +; G +; H + | 8 | 24.00 | 1/22234 | 1503 |
+| Neowise Labs Contest 1 (Codeforces Round 1018, Div. 1 + Div. 2) | A 485.71; B 750.00; C 1475.00; D 1687.50; E 0.0; F 0.0; G 0.0; H 0.0 | 4398.21 | - | 493/12771 | 2312 |
+| Codeforces Round 1019 (Div. 2) | A 500.00; B 993.75; C 1437.50; D 0.0; E 0.0; F 0.0 | 2931.25 | - | 852/14465 | 1902 |
+| Codeforces Round 1020 (Div. 3) | A +; B +; C +; D +; E +; F +; G1 -; G2 - | 6 | 25.00 | 54/17451 | 1708 |
+| Codeforces Round 1021 (Div. 2) | A 500.00; B 1243.75; C 1325.00; D 0.0; E 0.0; F 0.0 | 3068.75 | - | 162/5824 | 2019 |
+| Codeforces Round 1021 (Div. 1) | A 325.00; B 0.0; C 0.0; D 0.0; E 0.0; F 0.0 | 325.00 | - | 625/651 | 1568 |
+| Educational Codeforces Round 178 (Rated for Div. 2) | A +; B +; C -; D +; E +; F -; G - | 4 | 2.86 | 1810/11706 | 1661 |
+| Codeforces Round 1022 (Div. 2) | A 500.00; B 0.0; C 1400.00; D 0.0; E 0.0; F 0.0 | 1900.00 | - | 3073/11127 | 1459 |
+| Codeforces Round 1023 (Div. 2) | A 250.00; B 750.00; C 1437.50; D 1900.00; E 0.0; F1 0.0; F2 0.0 | 4337.50 | - | 79/11636 | 2209 |
+| Codeforces Round 1024 (Div. 1) | A 0.0; B 0.0; C 0.0; D 0.0; E 0.0; F 0.0 | 0 | - | 857/857 | 938 |
+| Codeforces Round 1024 (Div. 2) | A 250.00; B 500.00; C 0.0; D 0.0; E 0.0; F 0.0 | 750.00 | - | 4640/11201 | 1246 |
+| Codeforces Round 1025 (Div. 2) | A 500.00; B 985.71; C1 0.0; C2 0.0; C3 0.0; D 0.0; E 2400.00; F 0.0 | 3885.71 | - | 304/15945 | 2131 |
+| Codeforces Round 1026 (Div. 2) | A 500.00; B 750.00; C 1500.00; D 0.0; E 2150.00; F 2825.00 | 7725.00 | - | 10/17668 | 2198 |
+| Codeforces Round 1027 (Div. 3) | A +; B +; C +; D +; E +; F +; G - | 6 | 28.00 | 12/22295 | 1709 |
+| Codeforces Round 1028 (Div. 2) | A 325.00; B 750.00; C 1210.00; D 0.0; E 2325.00; F 0.0 | 4610.00 | - | 5/18314 | 2018 |
+| Codeforces Round 1028 (Div. 1) | A 460.00; B 0.0; C 1575.00; D 0.0; E 0.0; F1 0.0; F2 0.0 | 2035.00 | - | 135/956 | 2673 |
+| Educational Codeforces Round 179 (Rated for Div. 2) | A +; B +; C +; D +; E -; F -; G - | 4 | 76.25 | 998/12301 | 1848 |
+| Codeforces Round 1029 (Div. 3) | A +; B +; C +; D +; E -; F -; G +; H - | 5 | 32.50 | 460/20324 | 1707 |
+| Codeforces Round 1030 (Div. 2) | A 500.00; B 0.0; C 900.00; D1 1187.50; D2 0.0; E 2437.50; F 0.0 | 5025.00 | - | 35/18335 | 2205 |
+| Codeforces Round 1031 (Div. 2) | A 500.00; B 0.0; C 0.0; D 0.0; E 0.0; F 0.0 | 500.00 | - | 5433/11032 | 1138 |
+| Codeforces Round 1032 (Div. 3) | A +; B +; C +; D +; E +; F +; G +; H - | 7 | 3.75 | 17/22170 | 1733 |
+| Codeforces Round 1033 (Div. 2) and CodeNite 2025 | A 493.75; B 750.00; C 1225.00; D 1575.00; E 2437.50; F 0.0; G 0.0 | 6481.25 | - | 31/12948 | 2216 |
+| Educational Codeforces Round 180 (Rated for Div. 2) | A +; B +; C +; D +; E +; F - | 5 | 43.00 | 8/17128 | 2253 |
+| Codeforces Round 1035 (Div. 2) | A 500.00; B 1000.00; C 1485.71; D 0.0; E 0.0; F 0.0 | 2985.71 | - | 587/15624 | 2008 |
 
+Table 22: Nemotron-Cascade-14B-Thinking performance details on 51 Codeforces Rounds ranging from 2501-2507. We attempt each problem with $N=8$ times in total. For regular codeforces rounds, we present the score after considering expected penalties for each problem. For ICPC style rounds, we mark passed/failed problems as + and − correspondingly. We compute the estimated rank to human contestants and the corresponding Elo score as shown in the rightmost two columns.
 ## References
 
 [1] Bo Adler, Niket Agarwal, Ashwath Aithal, Dong H Anh, Pallab Bhattacharya, Annika Brundyn, Jared Casper, Bryan Catanzaro, Sharon Clay, Jonathan Cohen, et al. Nemotron-4 340b technical report. *arXiv preprint arXiv:2406.11704*, 2024.
@@ -1806,14 +1708,16 @@ Codeforces Round 1035 (Div. 2) & **A & **B & **C & **D & **E & **F & & & & & & 2
 
 [114] Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi Luan, Denny Zhou, and Le Hou. Instruction-following evaluation for large language models, 2023. URL <https://arxiv.org/abs/2311.07911>.
 
-[^1]: Equal technical contribution, with author names ordered alphabetically by first name.
+## Notes
 
-[^2]: Leads the effort. Correspondence to: \<wping@nvidia.com\>.
+<a id="note-1"></a>**1.** Equal technical contribution, with author names ordered alphabetically by first name.
 
-[^3]: We categorize each problem in AIME24/25 into easy (80-100%)/medium (30-80%)/hard (0-30%) based on the problem accuracy of an early checkpoint.
+<a id="note-2"></a>**2.** Leads the effort. Correspondence to: \<wping@nvidia.com\>.
 
-[^4]: <https://huggingface.co/moonshotai/Kimi-Dev-72B>
+<a id="note-3"></a>**3.** We categorize each problem in AIME24/25 into easy (80-100%)/medium (30-80%)/hard (0-30%) based on the problem accuracy of an early checkpoint.
 
-[^5]: We run early RLHF experiments with AceReason-Nemotron-1.0-7B as the policy model and perform ablations on it.
+<a id="note-4"></a>**4.** <https://huggingface.co/moonshotai/Kimi-Dev-72B>
 
-[^6]: <https://build.nvidia.com/nvidia/nv-embedcode-7b-v1>
+<a id="note-5"></a>**5.** We run early RLHF experiments with AceReason-Nemotron-1.0-7B as the policy model and perform ablations on it.
+
+<a id="note-6"></a>**6.** <https://build.nvidia.com/nvidia/nv-embedcode-7b-v1>

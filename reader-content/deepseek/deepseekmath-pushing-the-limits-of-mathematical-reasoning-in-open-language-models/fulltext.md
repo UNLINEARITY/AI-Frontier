@@ -241,7 +241,7 @@ As shown in Table 2, DeepSeekMath-Base 7B leads in performance across all eight 
 
 | Model | Size | English Benchmarks | Chinese Benchmarks |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-7(lr)8-10 |  | GSM8K | MATH | OCW | SAT | MMLU , STEM | CMATH | Gaokao , MathCloze | Gaokao , MathQA |
+|  |  | GSM8K | MATH | OCW | SAT | MMLU , STEM | CMATH | Gaokao , MathCloze | Gaokao , MathQA |
 | Closed-Source Base Model |  |  |  |  |  |  |  |  |  |
 | Minerva | 7B | 16.2% | 14.1% | 7.7% | \- | 35.6% | \- | \- | \- |
 | Minerva | 62B | 52.4% | 27.6% | 12.0% | \- | 53.9% | \- | \- | \- |
@@ -258,7 +258,7 @@ We evaluate program-aided mathematical reasoning on GSM8K and MATH using few-sho
 
 | Model | Size | Problem Solving w/ Tools | Informal-to-Formal Proving |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-4(lr)5-6 |  | GSM8K+Python | MATH+Python | miniF2F-valid | miniF2F-test |
+|  |  | GSM8K+Python | MATH+Python | miniF2F-valid | miniF2F-test |
 | Mistral | 7B | 48.5% | 18.2% | 18.9% | 18.0% |
 | CodeLlama | 7B | 27.1% | 17.2% | 16.3% | 17.6% |
 | CodeLlama | 34B | 52.7% | 23.5% | 18.5% | 18.0% |
@@ -303,7 +303,7 @@ We evaluate models’ mathematical performance both without and with tool use, o
 
 | Model | Size | English Benchmarks | Chinese Benchmarks |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-4 (r)5-6 |  | GSM8K | MATH | MGSM-zh | CMATH |
+|  |  | GSM8K | MATH | MGSM-zh | CMATH |
 | **Chain-of-Thought Reasoning** |  |  |  |  |  |
 | Closed-Source Model |  |  |  |  |  |
 | Gemini Ultra | \- | <span style="color: gray">94.4%</span> | 53.2% | \- | \- |
@@ -420,7 +420,7 @@ To study how code training affects mathematical reasoning, we experimented with 
 
 | Training Setting | Training Tokens | w/o Tool Use | w/ Tool Use |  |  |  |  |  |
 |:---|:---|:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-7(lr)8-9 | General | Code | Math | GSM8K | MATH | CMATH | GSM8K+Python | MATH+Python |
+|  | General | Code | Math | GSM8K | MATH | CMATH | GSM8K+Python | MATH+Python |
 | No Continual Training | – | – | – | 2.9% | 3.0% | 12.3% | 2.7% | 2.3% |
 | Two-Stage Training |  |  |  |  |  |  |  |  |
 | Stage 1: General Training | 400B | – | – | 2.9% | 3.2% | 14.8% | 3.3% | 2.3% |
@@ -433,7 +433,7 @@ To study how code training affects mathematical reasoning, we experimented with 
 
 | Training Setting | Training Tokens | MMLU | BBH | HumanEval (Pass@1) | MBPP (Pass@1) |  |  |
 |:---|:---|:---|:---|:--:|:--:|:--:|:--:|
-| 2-4 | General | Code | Math |  |  |  |  |
+|  | General | Code | Math |  |  |  |  |
 | No Continual Training | – | – | – | 24.5% | 28.1% | 12.2% | 13.0% |
 | Two-Stage Training |  |  |  |  |  |  |  |
 | Stage 1: General Training | 400B | – | – | 25.9% | 27.7% | 15.2% | 13.6% |
@@ -454,12 +454,12 @@ Code training also improves mathematical reasoning without tool use. Under the t
 
 | Model | Size | ArXiv Corpus | English Benchmarks | Chinese Benchmarks |  |  |  |  |  |  |
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-8(lr)9-11 |  |  | GSM8K | MATH | OCW | SAT | MMLU , STEM | CMATH | Gaokao , MathCloze | Gaokao , MathQA |
+|  |  |  | GSM8K | MATH | OCW | SAT | MMLU , STEM | CMATH | Gaokao , MathCloze | Gaokao , MathQA |
 | DeepSeek-LLM | 1.3B | No Math Training | 2.9% | 3.0% | 2.9% | 15.6% | 19.5% | 12.3% | 0.8% | 17.9% |
-| 3-11 |  | MathPile | 2.7% | 3.3% | 2.2% | 12.5% | 15.7% | 1.2% | 0.0% | 2.8% |
+|  |  | MathPile | 2.7% | 3.3% | 2.2% | 12.5% | 15.7% | 1.2% | 0.0% | 2.8% |
 |  |  | ArXiv-RedPajama | 3.3% | 3.4% | 4.0% | 9.4% | 9.0% | 7.4% | 0.8% | 2.3% |
 | DeepSeek-Coder-Base-v1.5 | 7B | No Math Training | 29.0% | 12.5% | 6.6% | 40.6% | 38.1% | 45.9% | 5.9% | 21.1% |
-| 3-11 |  | MathPile | 23.6% | 11.5% | 7.0% | 46.9% | 35.8% | 37.9% | 4.2% | 25.6% |
+|  |  | MathPile | 23.6% | 11.5% | 7.0% | 46.9% | 35.8% | 37.9% | 4.2% | 25.6% |
 |  |  | ArXiv-RedPajama | 28.1% | 11.1% | 7.7% | 50.0% | 35.2% | 42.6% | 7.6% | 24.8% |
 
 | ArXiv Corpus     | miniF2F-valid | miniF2F-test |
@@ -499,11 +499,11 @@ In this section, we provide a unified paradigm to analyze different training met
 | **Methods** | **Data Source** | **Reward Function** | **Gradient Coefficient** |
 |:---|:--:|:--:|:--:|
 | SFT | $q, o \sim P_{sft}(Q, O)$ | \- | 1 |
-| RFT | $q \sim P_{sft}(Q)$, $o \sim \pi_{sft}(O|q)$ | Rule | Equation 11 |
-| DPO | $q \sim P_{sft}(Q)$, $o^+, o^- \sim \pi_{sft}(O|q)$ | Rule | Equation 16 |
-| Online RFT | $q \sim P_{sft}(Q)$, $o \sim \pi_{\theta}(O|q)$ | Rule | Equation 11 |
-| PPO | $q \sim P_{sft}(Q)$, $o \sim \pi_{\theta}(O|q)$ | Model | Equation 20 |
-| GRPO | $q \sim P_{sft}(Q)$, $\{o_i\}_{i=1}^G \sim \pi_{\theta}(O|q)$ | Model | Equation 25 |
+| RFT | $q \sim P_{sft}(Q)$, $o \sim \pi_{sft}(O\vert q)$ | Rule | Equation 11 |
+| DPO | $q \sim P_{sft}(Q)$, $o^+, o^- \sim \pi_{sft}(O\vert q)$ | Rule | Equation 16 |
+| Online RFT | $q \sim P_{sft}(Q)$, $o \sim \pi_{\theta}(O\vert q)$ | Rule | Equation 11 |
+| PPO | $q \sim P_{sft}(Q)$, $o \sim \pi_{\theta}(O\vert q)$ | Model | Equation 20 |
+| GRPO | $q \sim P_{sft}(Q)$, $\{o_i\}_{i=1}^G \sim \pi_{\theta}(O\vert q)$ | Model | Equation 25 |
 
 - **Supervised Fine-tuning (SFT)**: SFT fine-tunes pretrained model on human selected SFT data.
 

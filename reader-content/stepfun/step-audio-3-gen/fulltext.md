@@ -218,7 +218,7 @@ We compare systems with and without the RVQ Adaptor after pretraining to evaluat
 
 | System | AISHELL-1 | LibriSpeech | MMAU | CoVoST BLEU $\uparrow$ | SpeechMMLU (T2S) |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-2 (lr)3-3 (lr)4-4 (lr)5-6 (lr)7-7 | CER (%) $\downarrow$ | WER (%) $\downarrow$ | Acc. (%) $\uparrow$ | En$\to$Zh | Zh$\to$En | Acc. (%) $\uparrow$ |
+|  | CER (%) $\downarrow$ | WER (%) $\downarrow$ | Acc. (%) $\uparrow$ | En$\to$Zh | Zh$\to$En | Acc. (%) $\uparrow$ |
 | w/o RVQ Adaptor | 5.25 | 6.00 | 40.70 | 12.05 | 5.99 | 12.13 |
 | w/ RVQ Adaptor | **3.00** | **3.41** | **51.70** | **30.56** | **18.59** | **58.76** |
 
@@ -228,7 +228,7 @@ To evaluate the effectiveness of our interference-aware progressive pretraining 
 
 | System | FinEval | C-Eval | MMLU | CMMLU | MATH | GSM8K | BBH | HumanEval |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-9 | Acc. (%) $\uparrow$ | Acc. (%) $\uparrow$ | Acc. (%) $\uparrow$ | Acc. (%) $\uparrow$ | EM (%) $\uparrow$ | EM (%) $\uparrow$ | EM (%) $\uparrow$ | Pass@1 (%) $\uparrow$ |
+|  | Acc. (%) $\uparrow$ | Acc. (%) $\uparrow$ | Acc. (%) $\uparrow$ | Acc. (%) $\uparrow$ | EM (%) $\uparrow$ | EM (%) $\uparrow$ | EM (%) $\uparrow$ | Pass@1 (%) $\uparrow$ |
 | Baseline | 65.86 | 66.34 | 64.99 | 66.69 | 36.62 | 67.94 | 59.61 | 47.56 |
 | Interference-aware | **71.68** | **71.92** | **69.20** | **71.73** | **45.07** | **74.05** | **67.03** | **54.27** |
 
@@ -260,11 +260,10 @@ Figure 2 further presents direct head-to-head results between StepAudio 3 Gen a
 
 The baseline systems include Qwen3-TTS-12Hz-1.7B-VoiceDesign \[17\], MOSS-VoiceGenerator \[20\], Ming-omni-tts-0.5B \[22\], and VoiceSculptor \[18\]. Table 4 reports Gemini style-consistency scores on the full benchmark. Among the evaluated systems, StepAudio 3 Gen achieves the best Chinese performance across APS, DSD, and RP, with an average score of 85.2%, and also attains the best English performance with an average score of 77.7%.
 
-max width=
 
 |  | **InstructTTSEval-EN** | **InstructTTSEval-ZH** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-9 | APS$\uparrow$ | DSD$\uparrow$ | RP$\uparrow$ | AVG$\uparrow$ | APS$\uparrow$ | DSD$\uparrow$ | RP$\uparrow$ | AVG$\uparrow$ |
+|  | APS$\uparrow$ | DSD$\uparrow$ | RP$\uparrow$ | AVG$\uparrow$ | APS$\uparrow$ | DSD$\uparrow$ | RP$\uparrow$ | AVG$\uparrow$ |
 | Qwen3-TTS-12Hz-1.7B-VoiceDesign | 74.7 | 83.8 | 61.9 | 73.5 | 79.0 | 86.7 | 56.2 | 74.0 |
 | MOSS-VoiceGenerator | 59.5 | 79.0 | 56.1 | 64.9 | 63.7 | 78.1 | 53.4 | 65.1 |
 | Ming-omni-tts-0.5B | 71.6 | 67.7 | 55.9 | 65.1 | 75.2 | 83.8 | 54.0 | 71.0 |

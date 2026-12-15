@@ -259,7 +259,7 @@ For planning, given an initial context embedding and a goal, we use the Cross-En
 
 | Model | Time | Recon | Tartan Drive | Scand | Sacson | Average |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 (lr)9-10 (lr)11-12 |  | ATE | RTE | ATE | RTE | ATE | RTE | ATE | RTE | ATE | RTE |
+|  |  | ATE | RTE | ATE | RTE | ATE | RTE | ATE | RTE | ATE | RTE |
 | NWM \[9\] | $103.2$ (s) | 1.146 | 0.339 | 5.831 | 1.219 | 1.113 | 0.297 | 4.037 | 0.928 | 3.032 | 0.696 |
 | V-JEPA 2.1 ViT-g | 10.6 (s) | **1.146** | **0.338** | 5.758 | 1.200 | 1.094 | 0.299 | **3.904** | **0.921** | **2.975** | 0.690 |
 | V-JEPA 2.1 ViT-G | **10.6** (s) | 1.179 | 0.340 | **5.687** | **1.187** | **1.038** | **0.285** | 4.054 | 0.938 | 2.990 | **0.688** |
@@ -268,7 +268,7 @@ Table 7: **Open Loop Navigation Planning.** We finetune V-JEPA 2.1 on robot nav
 
 | **Method** | **Param.** | **Depth** | **Segmentation** | **VOS** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-7 (lr)8-9 |  | NYUv2$\downarrow$ | KITTI$\downarrow$ | ADE20k | Citysc. | VOC | DAVIS-S | YT VOS-S |  |
+|  |  | NYUv2$\downarrow$ | KITTI$\downarrow$ | ADE20k | Citysc. | VOC | DAVIS-S | YT VOS-S |  |
 | *7B models* |  |  |  |  |  |  |  |  |  |
 | Web-DINO \[38\] | 7B/14 | 0.466 | 3.158 | 42.7 | 68.3 | 76.1 | 57.2 | 43.9 |  |
 | DINOv3 \[108\] | 7B/16 | **0.309** | **2.346** | **55.9** | **81.1** | **86.6** | **71.1** | **74.1** |  |
@@ -340,7 +340,7 @@ V-JEPA 2.1 achieves 69.0 $\mathcal{J}\&\mathcal{F}$ on DAVIS-17 and 72.7 $\mathc
 
 | **Method** | **Param.** | **Motion Understanding** | **Appearance Understanding** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 |  | SSv2 | Diving-48 | K400 | IN1K |
+|  |  | SSv2 | Diving-48 | K400 | IN1K |
 | *Results Reported in the Literature* |  |  |  |  |  |
 | VideoMAEv2 \[118\] | 1B | 56.1 | – | 82.8 | 71.4 |
 | InternVideo2-1B \[121\] | 1B | 67.3 | – | 87.9 | – |

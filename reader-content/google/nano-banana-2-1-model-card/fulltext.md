@@ -88,15 +88,15 @@ Nano Banana 2.1 was evaluated using the methodology below:
 
 Results as of October, 2026 are listed below:
 
-## Capabilities: Text-to-Image
+**Capabilities: Text-to-Image**
 
 <table><tr><td>Capability Benchmark</td><td>Nano Banana 2.1 (Thinking)</td><td>Nano Banana 2.1 (No Thinking)</td><td>Gemini 3.1 Flash Image (“Nano Banana 2” Thinking)</td><td>Gemini 3 Pro Image (“Nano Banana Pro”)</td></tr><tr><td>Overall Preference</td><td>1050 +/- 14</td><td>1015 +/- 13</td><td>990 +/- 7</td><td>935 +/- 8</td></tr><tr><td>Infographic Design</td><td>1048 +/- 17</td><td>1001 +/- 17</td><td>961 +/- 12</td><td>912 +/- 12</td></tr><tr><td>Infographic Factuality</td><td>0.521</td><td>0.328</td><td>0.179</td><td>0.265</td></tr></table>
 
-## Capabilities: Editing
+**Capabilities: Editing**
 
 <table><tr><td>Capability Benchmark</td><td>Nano Banana 2.1 (Thinking)</td><td>Nano Banana 2.1 (No Thinking)</td><td>Gemini 3.1 Flash Image (“Nano Banana 2 Thinking”)</td><td>Gemini 3 Pro Image (“Nano Banana Pro”)</td></tr><tr><td>General Editing</td><td>1026 +/- 12</td><td>980 +/- 15</td><td>938 +/- 11</td><td>939 +/- 10</td></tr><tr><td>Single-Character Consistency</td><td>1028 +/- 14</td><td>1021 +/- 14</td><td>981 +/- 10</td><td>991 +/- 9</td></tr><tr><td>Multi-Character Consistency</td><td>1106 +/- 14</td><td>1068 +/- 14</td><td>978 +/- 10</td><td>1011 +/- 10</td></tr><tr><td>Mask/Ink-Based Editing</td><td>1049 +/- 15</td><td>1042 +/- 16</td><td>965 +/- 12</td><td>927 +/- 12</td></tr><tr><td>Product Consistency</td><td>1024 +/- 18</td><td>981 +/- 18</td><td>955 +/- 22</td><td>965 +/- 14</td></tr><tr><td>Stylization</td><td>1062 +/- 20</td><td>1036 +/- 17</td><td>991 +/- 12</td><td>990 +/- 12</td></tr><tr><td>Multi-Reference Editing</td><td>1066 +/- 22</td><td>1041 +/- 20</td><td>988 +/- 13</td><td>989 +/- 12</td></tr></table>
 
-# Intended Usage and Limitations
+## Intended Usage and Limitations
 
 ## Benefit and Intended Usage
 

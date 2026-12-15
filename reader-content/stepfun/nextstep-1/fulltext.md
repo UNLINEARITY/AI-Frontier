@@ -111,7 +111,7 @@ Our image tokenizer is initialized from the Flux.1-dev VAE \[32\], selected for
 
 |  | **Pre-Training** | **Post-Training** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-6 | **Stage1** | **Stage2** | **Annealing** | **SFT** | **DPO** |
+|  | **Stage1** | **Stage2** | **Annealing** | **SFT** | **DPO** |
 | **Hyperparameters** |  |  |  |  |  |
 | Learning Rate (Min, Max) | $1 \times 10^{-4}$ | $1 \times 10^{-5}$ | (0, $1 \times 10^{-5}$) | (0, $1 \times 10^{-5}$) | $2 \times 10^{-6}$ |
 | LR Scheduler | Constant | Constant | Cosine | Cosine | Constant |
@@ -165,7 +165,7 @@ To align our model with human preferences, we employ Direct Policy Optimization 
 
 | **Method** | **    GenEval$\uparrow$    ** | **GenAI-Bench$\uparrow$** | **    DPG-Bench$\uparrow$    ** |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-4 |  | **      Basic      ** | **  Advanced  ** |  |
+|  |  | **      Basic      ** | **  Advanced  ** |  |
 | ***Proprietary*** |  |  |  |  |
 | DALL-E 3 \[3\] | 0.67 | *0.90* | 0.70 | 83.50 |
 | Seedream 3.0 \[22\] | 0.84 | \- | \- | *88.27* |
@@ -273,7 +273,7 @@ Table 4: Comparison of world knowledge reasoning on WISE \[50\]. $\dag$ result 
 
 | **Model** | **GEdit-Bench-EN (Full Set)$\uparrow$** | **GEdit-Bench-CN (Full Set)$\uparrow$** | **ImgEdit-Bench$\uparrow$** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 | **G_SC** | **G_PQ** | **G_O** | **G_SC** | **G_PQ** | **G_O** |  |
+|  | **G_SC** | **G_PQ** | **G_O** | **G_SC** | **G_PQ** | **G_O** |  |
 | ***Proprietary*** |  |  |  |  |  |  |  |
 | Gemini 2.0 \[24\] | 6.87 | 7.44 | 6.51 | 5.26 | 7.60 | 5.14 | \- |
 | Doubao \[63\] | 7.22 | 7.89 | 6.98 | 7.17 | *7.79* | 6.84 | \- |
@@ -381,7 +381,7 @@ A theoretical analysis of per-token latency on an H100 GPU (983 TFLOPS, 3.36 TB/
 
 | **Sequence Length** | **Last-token Latency (ms)** | **Accumulated Latency (s)** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-6 | **LLM Decoder** | **LM Head** | **FM Head** | **Total** | **w/o FM Head** |
+|  | **LLM Decoder** | **LM Head** | **FM Head** | **Total** | **w/o FM Head** |
 | 256 | 7.20 | 0.40 | 3.40 | 2.82 | 1.95 |
 | 1024 | 7.23 | 0.40 | 3.40 | 11.31 | 7.83 |
 | 4096 | 7.39 | 0.40 | 3.40 | 45.77 | 31.86 |

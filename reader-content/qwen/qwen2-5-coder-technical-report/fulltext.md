@@ -66,13 +66,13 @@ Table 1: Architecture of Qwen2.5-Coder.
 
 | **Token**        | **Token ID** | **Description**      |
 |:-----------------|:-------------|:---------------------|
-| `<|endoftext|>`  | 151643       | end of text/sequence |
-| `<|fim_prefix|>` | 151659       | FIM prefix           |
-| `<|fim_middle|>` | 151660       | FIM middle           |
-| `<|fim_suffix|>` | 151661       | FIM suffix           |
-| `<|fim_pad|>`    | 151662       | FIM pad              |
-| `<|repo_name|>`  | 151663       | repository name      |
-| `<|file_sep|>`   | 151664       | file separator       |
+| `<\|endoftext\|>`  | 151643       | end of text/sequence |
+| `<\|fim_prefix\|>` | 151659       | FIM prefix           |
+| `<\|fim_middle\|>` | 151660       | FIM middle           |
+| `<\|fim_suffix\|>` | 151661       | FIM suffix           |
+| `<\|fim_pad\|>`    | 151662       | FIM pad              |
+| `<\|repo_name\|>`  | 151663       | repository name      |
+| `<\|file_sep\|>`   | 151664       | file separator       |
 
 Table 2: Overview of the special tokens.
 
@@ -380,7 +380,7 @@ In real-world scenarios, code completion often depends on accessing cross-file c
 
 | **Model** | Python | Java | TypeScript | C# | Average |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7(lr)8-9(lr)10-11 | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* |
+|  | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* |
 | **0.5B+ Models** |  |  |  |  |  |  |  |  |  |  |
 | **Qwen2.5-Coder-0.5B** | **22.7** | **66.2** | **21.7** | **66.8** | **21.9** | **67.2** | **32.1** | **75.4** | **24.6** | **68.9** |
 | **1B+ Models** |  |  |  |  |  |  |  |  |  |  |
@@ -409,7 +409,7 @@ CrossCodeLongEval is a long context benchmark on cross file code completion task
 
 | **Model** | Chunk Completion | Function completion | Average |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7 | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* |
+|  | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* |
 | **0.5B+ Models** |  |  |  |  |  |  |
 | **Qwen2.5-Coder-0.5B** | **29.8** | **64.2** | **9.5** | **38.0** | **19.7** | **51.1** |
 | **1B+ Models** |  |  |  |  |  |  |
@@ -438,7 +438,7 @@ RepoEval is a benchmark designed to evaluate repository-level code completion ca
 
 | **Model** | Line | Function | API | Average |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7(lr)8-9(lr)10-11 | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* |  |  |
+|  | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* | *EM* | *ES* |  |  |
 | **0.5B+ Models** |  |  |  |  |  |  |  |  |  |  |
 | **Qwen2.5-Coder-0.5B** | **44.2** | **72.6** | **4.6** | **48.0** | **35.6** | **68.5** | **28.1** | **63.0** |  |  |
 | **1B+ Models** |  |  |  |  |  |  |  |  |  |  |

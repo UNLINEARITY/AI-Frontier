@@ -512,7 +512,7 @@ As shown in Tables 5 and 6, our subset of simulation and real data differs from 
 
 |                   |   LBM | VLA Foundry |       |          |
 |:------------------|------:|------------:|------:|---------:|
-| 2-3 (lr)4-5 Split | Tasks |    Episodes | Tasks | Episodes |
+| Split | Tasks |    Episodes | Tasks | Episodes |
 | Real              |   362 |      46,063 |   361 |   47,068 |
 | Sim               |    41 |       7,348 |    42 |    7,548 |
 | Total             |   403 |      53,411 |   403 |   54,616 |
@@ -521,7 +521,7 @@ Table 5: Dataset overview. Previous work incorrectly categorized the â€œPushBoxâ
 
 |  |  | Episodes |  |
 |---:|:---|---:|---:|
-| 3-4 \# | Task | LBM | VLA Foundry |
+| \# | Task | LBM | VLA Foundry |
 | *Seen tasks* |  |  |  |
 | 1 | BimanualPlaceAppleFromBowlIntoBin | 196 | 200 |
 | 2 | BimanualPlaceFruitFromBowlIntoBin | 196 | 200 |

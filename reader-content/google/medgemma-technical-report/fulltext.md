@@ -395,7 +395,7 @@ To further evaluate MedGemma across the modalities that are most highly represen
 
 |  | **Small Models** | **Large Models** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 1-8 Type | MedGemma 4B | Gemma 3 4B | MedGemma 27B | Gemma 3 27B | Gemini 2.5 Flash | Gemini 2.5 Pro | o3 |
+| Type | MedGemma 4B | Gemma 3 4B | MedGemma 27B | Gemma 3 27B | Gemini 2.5 Flash | Gemini 2.5 Pro | o3 |
 | Text-only | 14.2 | 11.6 | **25.7** | 15.7 | 36.2 | 43.1 | **54.6** |
 | Multi-modal only | 24.4 | 22.3 | N/A | **29.8** | 47.4 | 58.9 | **67.5** |
 |  |  |  |  |  |  |  |  |
@@ -639,9 +639,9 @@ Figure 2: <span>**Example of CXR and dermatology image dialogue via open-ended q
 
 Figure 3: <span>**Example of histopathology open-ended question answering with MedGemma 4B.**</span>
 
-|  | **SLAKE (English)** | **VQA-RAD**  , Test split from \[76\] |  |  |  |
+|  | **SLAKE (English)** |  |  | **VQA-RAD**, Test split from \[76\] |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-6 **Model** | overall , token f1 | open-ended , token recall | closed-ended , accuracy | overall , token f1 | closed Q&A , accuracy |
+| **Model** | overall, token f1 | open-ended, token recall | closed-ended, accuracy | overall, token f1 | closed Q&A, accuracy |
 | **Small Models** |  |  |  |  |  |
 | MedGemma 4B | 72.3 | 63.3 | 87.6 | **49.9** | **69.1** |
 | Gemma 3 4B | 40.2 | 33.3 | 53.0 | 33.6 | 48.7 |
@@ -664,7 +664,7 @@ $\S$ Prior reported results
 
 | **Model**                          | **Sections** | **Clinical Metric (%)**  |
 |:-----------------------------------|:------------:|:------------------------:|
-| 3-3                                |              | RadGraph F1 <sup>§</sup> |
+|  |  | RadGraph F1 <sup>§</sup> |
 | CXR-RePaiR \[18\]                  |    F only    |           9.1            |
 | $\mathcal{M}^2$ Transformer \[50\] |    F only    |           22.0           |
 | Med-PaLM M, 12B \[70\]             |    F only    |           25.2           |
@@ -739,12 +739,12 @@ We conducted four fine-tuning experiments to demonstrate MedGemma’s capacity t
 
 | **Task** | **Dataset** | **Metric** | **MedGemma 4B** | **SOTA**<sup>§</sup> |  |
 |:---|:---|:---|:--:|:--:|:---|
-| 4-5 |  |  | **Out-of-box** | **Fine-tuned** |  |
+|  |  |  | **Out-of-box** | **Fine-tuned** |  |
 | CXR report generation | MIMIC-CXR | RadGraph F1 | 29.5 | **30.3** | 30.0    |
 |  |  |  |  |  | MedVersa \[82\] |
 | CXR binary classification | SIIM-ACR , Pneumothorax , (OOD) | Accuracy | 85.9 | 87.8 | **88.9** |
 |  |  |  |  |  | Unichest FT \[14\] |
-| 3-6 |  | F1 | 59.7 | 71.5 | **72.5** |
+|  |  | F1 | 59.7 | 71.5 | **72.5** |
 |  |  |  |  |  | Unichest FT \[14\] |
 | Histopathology classification | CRC100k (OOD) | Weighted F1 | 32.8 | 94.5 | **97.3** |
 |  |  |  |  |  | Virchow \[71\] |
@@ -764,7 +764,7 @@ $\S$ Prior reported results
 
 |  | **Small Models** | **Large Models** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 **Type** | **MedGemma 27B** , **Text-only** | **Gemma 3 27B** | **MedGemma 27B** , **Text-only (RL)** | **Gemini 2.5 Flash** | **Gemini 2.5 Pro** | **o3** |
+| **Type** | **MedGemma 27B** , **Text-only** | **Gemma 3 27B** | **MedGemma 27B** , **Text-only (RL)** | **Gemini 2.5 Flash** | **Gemini 2.5 Pro** | **o3** |
 | **EHRQA** | 86.3 | 84.2 | **93.6** | 95.0 | **95.4** | 92.5 |
 |  |  |  |  |  |  |  |
 
@@ -808,7 +808,7 @@ On CXR, MedSigLIP is compared to the HAI-DEF CXR Foundation model, which is base
 |  | Radical Prostatectomy | 5000 | 4 |  | 0.896 | 0.887 |  | 0.921 |  |
 |  | TCGA Study Types | 5000 | 10 |  | 0.922 | 0.970 |  | 0.964 |  |
 |  | Tissue Types | 5000 | 16 |  | 0.930 | 0.972 |  | 0.947 |  |
-| 5-9 **Average** |  |  |  | 0.870 | 0.878 |  | **0.897** |  |  |
+| **Average** |  |  |  | 0.870 | 0.878 |  | **0.897** |  |  |
 
 Table 15: **AUCs for dermatology, ophthalmology, and histopathology findings with MedSigLIP and HAI-DEF image models \[33\].**
 
@@ -833,7 +833,7 @@ Dermatology, ophthalmology and histopathology results are summarized in Table 15
 |  | Pleural Other |  |  |  | 0.650 |  | 0.729 |
 |  | Fracture |  |  |  | 0.708 |  | 0.637 |
 |  | Support Devices |  |  |  | 0.852 |  | 0.894 |
-| 5-8 **Average** |  |  |  | **0.844** |  | 0.824 |  |
+| **Average** |  |  |  | **0.844** |  | 0.824 |  |
 
 Table 16: **Zero-shot AUCs for chest X-ray findings with MedSigLIP and HAI-DEF’s chest X-ray foundation model based on ELIXR \[76\].**
 
@@ -1043,9 +1043,9 @@ The models have been released openly at the main Google Health AI Developer Foun
 
 - Daniel Golden<sup>$\dagger$</sup>
 
-- 
+-
 
-- 
+-
 
 ### Acknowledgements
 
@@ -1316,11 +1316,6 @@ Table A4: Zero shot prompts for CXR
 <td style="text-align: left;"><strong>Condition</strong></td>
 <td style="text-align: left;"><strong>Class</strong></td>
 <td style="text-align: left;"><strong>Prompt</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>(Continued on next page)</em></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Invasive Breast Cancer</strong></td>
@@ -2021,12 +2016,6 @@ Tables A10, A11, A12 and A13 show additional medical reasoning examples, with c
 <td style="text-align: left;"><strong>Prompt</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;">Table  – <em>Continued from previous page</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Continued on next page</em></td>
-</tr>
-<tr>
 <td style="text-align: left;"><p>A 55-year old woman with active smoking history, type II diabetes, hypertension, history of coronary artery disease was recently hospitalized for heart failure with an ejection fraction of 35%. She is presenting for follow-up post discharge. Her discharge medications included lisinopril 10 mg daily, carvedilol 2.5 mg twice daily, and eplerenone 25 mg daily, in addition to her usual medications for diabetes. In clinic, she reports feeling symptomatic with dyspnea after going up 1 flight of stairs though is asymptomatic at rest.</p>
 <p>Vital signs at rest: BP 130/90, HR 75, RR 10, Temperature 97.2F, SpO2 98% on room air. Labs are remarkable for Na 132 mEq/L, K 4.9 mEq/L, BUN 22 mg/dL, Cr 1.04 mg/dL.</p>
 <p>The patient reports having a friend on Entresto. Please review whether Entresto is indicated in this patient and why or why not.</p></td>
@@ -2118,12 +2107,6 @@ Tables A10, A11, A12 and A13 show additional medical reasoning examples, with c
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Prompt</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Table  – <em>Continued from previous page</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Continued on next page</em></td>
 </tr>
 <tr>
 <td style="text-align: left;"><p>A 17-year old otherwise healthy man presents in the emergency room for fatigue and spiking fevers. Two weeks prior, he reports having felt flu-like symptoms with fever, nausea, vomiting, and cough. Symptoms persisted but have worsened, with new onset shortness of breath, headache, and abdominal discomfort. There have been no sick contacts at home. He has been backpacking across various regions in the United States, most recently in Hawaii.</p>

@@ -426,7 +426,7 @@ We perform linear probing on top of the dense features for two tasks: semantic s
 
 |  |  |  | Segmentation |  | Depth |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 Method | ViT |  | ADE20k | Citysc. | VOC |  | NYUv2 $\downarrow$ | KITTI $\downarrow$ |
+| Method | ViT |  | ADE20k | Citysc. | VOC |  | NYUv2 $\downarrow$ | KITTI $\downarrow$ |
 |  |  |  |  |  |  |  |  |  |
 | AM-RADIOv2.5 | g/14 |  | 53.0 | 78.4 | 85.4 |  | 0.340 | 2.918 |
 | PEspatial | G/14 |  | 49.3 | 73.2 | 82.7 |  | 0.362 | 3.082 |
@@ -455,7 +455,7 @@ Understanding the 3D world has always been an important goal of computer vision 
 
 |              |       |     | Geometric |     | Semantic |
 |:-------------|:------|:---:|:---------:|:---:|:--------:|
-| 4-4 Method   | ViT   |     |   NAVI    |     |  SPair   |
+| Method   | ViT   |     |   NAVI    |     |  SPair   |
 |              |       |     |           |     |          |
 | AM-RADIOv2.5 | g/14  |     |   59.4    |     |   56.8   |
 | PEspatial    | G/14  |     |   53.8    |     |   49.6   |
@@ -490,7 +490,7 @@ Beyond static images, an important property of visual representations is their *
 
 |  |  | DAVIS | YouTube-VOS | MOSE |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-8 (lr)9-11 Method | ViT | S | M | L | S | M | L | S | M | L |
+| Method | ViT | S | M | L | S | M | L | S | M | L |
 |  |  |  |  |  |  |  |  |  |  |  |
 | AM-RADIOv2.5 | g/14 | 66.5 | 77.3 | 81.4 | 70.1 | 78.1 | 79.2 | 44.0 | 52.6 | 54.3 |
 | PEspatial | G/14 | 68.4 | 74.5 | 70.5 | 68.5 | 67.5 | 55.6 | 39.3 | 40.2 | 34.0 |
@@ -547,7 +547,7 @@ The previous results have shown the low-level temporal consistency of DINOv3’s
 
 |  |  | UCF101 | SSv2 | K400 |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 Method | ViT | Single | TTA | Single | TTA | Single | TTA |
+| Method | ViT | Single | TTA | Single | TTA | Single | TTA |
 |  |  |  |  |  |  |  |  |
 | AM-RADIOv2.5 | g/14 | 92.8 | 92.5 | 69.1 | 70.0 | 84.8 | 85.2 |
 | PEspatial | G/14 | 92.7 | 92.8 | 66.4 | 68.4 | 83.5 | 84.8 |
@@ -582,7 +582,7 @@ DINOv3 significantly surpasses all previous self-supervised backbones, with gain
 
 |  |  |  | ImageNet |  | Rendition |  | Hard |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 Method | ViT |  | Val | V2 | ReaL |  | R | S |  | A | C $\downarrow$ | Obj. |
+| Method | ViT |  | Val | V2 | ReaL |  | R | S |  | A | C $\downarrow$ | Obj. |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Zhai et al. \[233\]$^\ast$ | G/14 |  | 89.0 | 81.3 | 90.6 |  | 91.7 | — |  | 78.8 | — | 69.6 |
 | Chen et al. \[34\]$^\ast$ | e/14 |  | 89.3 | 82.5 | 90.7 |  | 94.3 | — |  | 81.6 | — | 71.5 |
@@ -672,7 +672,7 @@ We compare our system with four models: EVA-02 with a Cascade detector \[65\], 
 
 |  |  |  | Parameters | COCO | COCO-O |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (lr)7-8 (lr)9-10 Model | Detector | FT | Encoder | Decoder | Trainable | Simple | TTA | mAP | ER |
+| Model | Detector | FT | Encoder | Decoder | Trainable | Simple | TTA | mAP | ER |
 | EVA-02 | Cascade |  | 300M | — | 300M | 64.1 | — | 63.6 | 34.7 |
 | InternImage-G | DINO |  | 6B | — | 6B | 65.1 | 65.3 | — | — |
 | EVA-02 | Co-DETR |  | 300M | — | 300M | 65.4 | 65.9 | 63.7 | 34.3 |
@@ -699,7 +699,7 @@ We compare our model’s performance with several state-of-the-art baselines, in
 
 |                   |     | Parameters |  mIoU   |           |          |          |
 |:------------------|:---:|:----------:|:-------:|:---------:|:--------:|:--------:|
-| 3-5 (lr)6-7 Model | FT  |  Encoder   | Decoder | Trainable |  Simple  |   TTA    |
+| Model | FT  |  Encoder   | Decoder | Trainable |  Simple  |   TTA    |
 | BEIT3             |     |    1.0B    |  550M   |   1.6B    |   62.0   |   62.8   |
 | InternImage-H     |     |    1.1B    |  230M   |   1.3B    |   62.5   |   62.9   |
 | ONE-PEACE         |     |    1.5B    |  710M   |   2.2B    |   62.0   | **63.0** |
@@ -725,7 +725,7 @@ We compare to the state of the art for relative depth estimation: MiDaS \[146\]
 
 |  |  |  | NYUv2 |  | KITTI |  | ETH3D |  | ScanNet |  | DIODE |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 Method | FT |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |
+| Method | FT |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |  | ARel $\downarrow$ | $\delta_1 \uparrow$ |
 | MiDaS |  |  | 11.1 | 88.5 |  | 23.6 | 63.0 |  | 18.4 | 75.2 |  | 12.1 | 84.6 |  | 33.2 | 71.5 |
 | LeReS |  |  | 9.0 | 91.6 |  | 14.9 | 78.4 |  | 17.1 | 77.7 |  | 9.1 | 91.7 |  | 27.1 | 76.6 |
 | Omnidata |  |  | 7.4 | 94.5 |  | 14.9 | 83.5 |  | 16.6 | 77.8 |  | 7.5 | 93.6 |  | 33.9 | 74.2 |
@@ -816,7 +816,7 @@ Our ViT family spans architectures from the compact ViT-S to the larger 840 mill
 
 |  |  |  | Global Tasks |  | Dense Tasks |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-7 Size | Model |  | IN-ReaL | IN-R | Obj. | Ox.-H |  | ADE20k | NYU$\downarrow$ | DAVIS | NAVI | SPair |
+| Size | Model |  | IN-ReaL | IN-R | Obj. | Ox.-H |  | ADE20k | NYU$\downarrow$ | DAVIS | NAVI | SPair |
 | S | DINOv2 |  | 87.3 | 54.0 | 47.8 | 39.5 |  | 45.5 | 0.446 | 73.6 | 53.4 | 51.6 |
 | S | DINOv3 |  | 87.0 | 60.4 | 50.9 | 49.5 |  | 47.0 | 0.403 | 72.7 | 56.3 | 50.4 |
 | S+ | DINOv3 |  | 88.0 | 68.8 | 54.6 | 50.0 |  | 48.8 | 0.399 | 75.5 | 57.1 | 55.2 |
@@ -845,8 +845,8 @@ In this section, we evaluate the quality of our ConvNeXt (CNX) models distilled 
 
 |  |  |  | Global Tasks |  | Dense Tasks |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-11 Size | Model |  | IN-ReAL |  | IN-R |  | Obj. |  | ADE20k | NYU$\downarrow$ |  |  |  |
-| 4-5 |  |  | 256 | 512 |  | 256 | 512 |  | 256 | 512 |  |  |  |
+| Size | Model |  | IN-ReAL |  | IN-R |  | Obj. |  | ADE20k | NYU$\downarrow$ |  |  |  |
+|  |  |  | 256 | 512 |  | 256 | 512 |  | 256 | 512 |  |  |  |
 | T | Sup. |  | 87.3 | 83.0 |  | 45.0 | 33.0 |  | 44.5 | 27.1 |  | 24.8 | 0.666 |
 | T | DINOv3 |  | 86.6 | 87.7 |  | 73.7 | 74.1 |  | 52.6 | 58.7 |  | 42.7 | 0.448 |
 | S | Sup. |  | 88.9 | 86.8 |  | 52.8 | 39.1 |  | 50.8 | 40.0 |  | 22.6 | 0.630 |
@@ -872,7 +872,7 @@ We compare our text-aligned DINOv3 ViT-L with competitors in the same size class
 
 |  |  | Classification |  | Retrieval |  | Segmentation |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (lr)8-9 (lr)11-12 Method |  | IN1k | A | R | Obj. |  | I $\rightarrow$ T | T $\rightarrow$ I |  | ADE20k | Cityscapes |
+| Method |  | IN1k | A | R | Obj. |  | I $\rightarrow$ T | T $\rightarrow$ I |  | ADE20k | Cityscapes |
 | CLIP |  | 76.6 | 77.5 | 89.0 | 72.3 |  | 57.9 | 37.1 |  | 6.0 | 11.5 |
 | EVA-02-CLIP |  | 80.4 | 82.9 | 93.2 | 78.5 |  | 64.1 | 47.9 |  | 10.9 | 14.1 |
 | `dino.txt` |  | 81.6 | 83.2 | 88.8 | 74.5 |  | 62.5 | 45.0 |  | 19.2 | 27.4 |
@@ -894,8 +894,8 @@ We evaluate DINOv3 satellite and web models on multiple earth observation tasks.
 
 | Method | Arch. |  | SatLidar |  | Open Canopy |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 |  |  | SatLidar Val |  | SatLidar Test | Neon Test | São Paulo |  |  |  |  |  |  |
-| 4-5 |  |  | MAE↓ | $R^2$↑ |  | MAE↓ | $R^2$↑ | MAE↓ | $R^2$↑ | MAE↓ | $R^2$↑ |  | MAE↓ |
+|  |  |  | SatLidar Val |  | SatLidar Test | Neon Test | São Paulo |  |  |  |  |  |  |
+|  |  |  | MAE↓ | $R^2$↑ |  | MAE↓ | $R^2$↑ | MAE↓ | $R^2$↑ | MAE↓ | $R^2$↑ |  | MAE↓ |
 | Tolan et al. \[180\]$^\ast$ | ViT-L |  | 2.8 | 0.86 |  | 4.0 | 0.61 | 2.7 | 0.73 | **5.4** | 0.42 |  | — |
 | Tolan et al. \[180\] | ViT-L |  | 2.4 | 0.90 |  | 3.4 | 0.81 | 2.9 | 0.69 | **5.4** | 0.48 |  | 2.42 |
 | DINOv3 Web | ViT-7B |  | 2.4 | 0.90 |  | 3.6 | 0.74 | 2.7 | 0.75 | 5.9 | 0.34 |  | 2.17 |
@@ -1528,7 +1528,7 @@ In Fig. 1, we provide a rough evolution of state-of-the-art performance along ye
 
 |  |  | Supervised |  | Weakly-Supervised |  | Self-Supervised |  |  |  |
 |:---|:--:|:---|:---|:--:|:---|:---|:--:|:---|:---|
-| 3-4 Year |  | Top-1 | Reference |  | Top-1 | Reference |  | Top-1 | Reference |
+| Year |  | Top-1 | Reference |  | Top-1 | Reference |  | Top-1 | Reference |
 | 2012 |  | 59.3 | Krizhevsky et al. \[110\] |  |  |  |  |  |  |
 | 2013 |  |  |  |  |  |  |  |  |  |
 | 2014 |  |  |  |  |  |  |  |  |  |
@@ -1597,7 +1597,7 @@ Table 21: Per-dataset results for finegrained classification on small datasets w
 
 |              |        |     | Oxford |      | Paris |      | Met  |     | AmsterTime |      |      |     |      |
 |:-------------|:-------|:---:|:------:|:----:|:-----:|:----:|:----:|:---:|:----------:|:----:|:----:|:---:|:----:|
-| 4-5 Method   | ViT    |     |   M    |  H   |       |  M   |  H   |     |    GAP     | GAP- | ACC  |     | mAP  |
+| Method   | ViT    |     |   M    |  H   |       |  M   |  H   |     |    GAP     | GAP- | ACC  |     | mAP  |
 |              |        |     |        |      |       |      |      |     |            |      |      |     |      |
 | AM-RADIOv2.5 | g/16   |     |  72.8  | 50.7 |       | 93.3 | 85.3 |     |    30.5    | 65.9 | 69.0 |     | 46.7 |
 |              |        |     |        |      |       |      |      |     |            |      |      |     |      |
@@ -1615,7 +1615,7 @@ Table 22: Full results for instance recognition, presenting additional metrics f
 
 | Method | FT | COCO-Stuff 164k | Cityscapes | VOC 2012 |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 |  | Single | TTA | Single | TTA | Single | TTA |
+|  |  | Single | TTA | Single | TTA | Single | TTA |
 | Previous Best |  | 53.7 | 53.7 | **86.3** | **87.0** | — | 90.0 |
 | DINOv3 |  | **53.8** | **54.0** | 86.1 | 86.7 | **90.1** | **90.4** |
 
@@ -1641,7 +1641,7 @@ We evaluate the geographical fairness and diversity of the DINOv3 7B model acros
 
 |  |  | Income Buckets | Regions |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-9 Method | Arch. | low | medium | high | Africa | Asia | Americas | Europe |  |
+| Method | Arch. | low | medium | high | Africa | Asia | Americas | Europe |  |
 | SEERv2 | RG-10B | 59.7 | 78.5 | 86.6 | 65.9 | 76.3 | 81.1 | 85.6 |  |
 | DINOv2 | ViT-g/14 | 67.4 | 83.3 | 90.5 | 74.0 | 81.6 | 86.2 | 89.7 |  |
 | DINOv3 | ViT-7B | 69.6 | 85.7 | 90.9 | 76.7 | 83.0 | 88.0 | 90.7 |  |

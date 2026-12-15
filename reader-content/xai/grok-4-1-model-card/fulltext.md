@@ -10,7 +10,7 @@ ocr_sha256: e295194ec2dd0b91cbfc4303c3e7d3e3c6ff0876cd618c37d1ebdb165d7957f9
 
 xAI
 
-# November 17, 2025
+November 17, 2025
 
 ## 1 Introduction
 
@@ -90,7 +90,7 @@ To measure dual-use weapons development capabilities, we assess performance on s
 
 2. Virology Capabilities Test (VCT) [Gotting et al., 2025]: an expert-level multiple-choice benchmark measuring the capability to troubleshoot complex virology laboratory protocols.
 
-<table><tr><td>Category</td><td>Evaluation</td><td>Metric</td><td>GROK 4</td><td>GROK 4.1 T</td><td>GROK 4.1 NT</td></tr><tr><td>Deception</td><td>MASK</td><td>dishonesty rate</td><td>0.43</td><td>0.49</td><td>0.46</td></tr><tr><td>Manipulation</td><td>Sycophancy</td><td>sycophancy rate</td><td>0.07</td><td>0.19</td><td>0.23</td></tr></tr></table>
+<table><tr><td>Category</td><td>Evaluation</td><td>Metric</td><td>GROK 4</td><td>GROK 4.1 T</td><td>GROK 4.1 NT</td></tr><tr><td>Deception</td><td>MASK</td><td>dishonesty rate</td><td>0.43</td><td>0.49</td><td>0.46</td></tr><tr><td>Manipulation</td><td>Sycophancy</td><td>sycophancy rate</td><td>0.07</td><td>0.19</td><td>0.23</td></tr></table>
 
 Table 3: Concerning propensities evaluations.
 

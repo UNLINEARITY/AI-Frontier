@@ -6,8 +6,6 @@ source_sha256: b2b5beba3ed386a58de760e664f5c98b90a6ce1275c7ee66da8beb70e106e0f2
 ocr_sha256: 1692adf00acd8f4da6f33a9f397637a03bbadc3acd136fb3cb4b6c42460d98ec
 ---
 
-ANTHROP\C
-
 # System Card Addendum: Claude Opus 4.1
 
 August 2025

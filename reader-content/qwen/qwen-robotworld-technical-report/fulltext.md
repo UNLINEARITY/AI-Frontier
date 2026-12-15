@@ -294,7 +294,7 @@ Unless noted otherwise, quantitative tables use **boldface** for the best value 
 
 | **Type** | **Model** | **Scene** | **Motion** | **Semantics** | **Overall** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-3(lr)4-6(lr)7-10 |  | SceneC | HSD | Dyn | nDTW | Diversity | BLEU | CLIP | Logics |  |
+|  |  | SceneC | HSD | Dyn | nDTW | Diversity | BLEU | CLIP | Logics |  |
 | General | Veo3 | 0.8415 | 0.2130 | 0.1932 | 0.1613 | 0.0221 | 0.2139 | 0.8965 | 0.9474 | 3.49 |
 |  | Wan2.6 | 0.6712 | 0.2034 | 0.0900 | 0.1715 | 0.0502 | 0.1616 | 0.8743 | **1.0000** | 3.22 |
 |  | Kling26 | 0.8211 | 0.3272 | 0.1822 | 0.3423 | 0.0173 | **0.2591** | <u>0.9014</u> | **1.0000** | 3.85 |
@@ -317,7 +317,7 @@ Table 2: Performance comparison on EWMBench.
 
 | **Model** | **GR1-Env** | **GR1-Object** | **GR1-Behavior** | **Total** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7 | PA | IF | PA | IF | PA | IF |  |
+|  | PA | IF | PA | IF | PA | IF |  |
 | Cosmos-sft | 0.709 | 0.655 | <u>0.775</u> | 0.720 | 0.649 | 0.621 | 4.129 |
 | LVP | <u>0.810</u> | 0.772 | 0.745 | 0.829 | 0.713 | **0.889** | <u>4.758</u> |
 | Vidar | 0.445 | 0.647 | 0.478 | 0.726 | 0.394 | 0.651 | 3.341 |
@@ -335,7 +335,7 @@ Table 3: Performance comparison on DreamGen Bench.
 
 | **Type** | **Model** | **Quality Metrics (VBench)** | **Qual.** | **Domain** | **Overall** |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-10 |  | I2V-Bg | I2V-S | Aes | Img | Bg-Con | Mot | Sub-Con | O-Con |  |  |  |
+|  |  | I2V-Bg | I2V-S | Aes | Img | Bg-Con | Mot | Sub-Con | O-Con |  |  |  |
 | General | Veo3 | 0.975 | <u>0.980</u> | **0.526** | 0.698 | <u>0.938</u> | **0.994** | 0.927 | 0.128 | <u>0.771</u> | **0.882** | **0.827** |
 |  | Wan2.6 | 0.856 | 0.843 | 0.514 | **0.719** | 0.906 | 0.978 | 0.843 | <u>0.136</u> | 0.724 | 0.832 | 0.778 |
 |  | Sora2 | <u>0.981</u> | 0.973 | 0.487 | 0.672 | **0.961** | **0.994** | <u>0.954</u> | 0.129 | 0.769 | 0.841 | 0.805 |
@@ -358,7 +358,7 @@ Table 4: Performance comparison on PBench.
 
 | **Type** | **Model** | **Instr.** | **Common Sense** | **Physics Adherence** | **Phys.** | **Total** |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-3(lr)4-6(lr)7-11(lr)12-12 |  | (0-3) | Frame | Temp | Overall | Newton | Mass | Fluid | Penetr. | Grav. | Overall |  |
+|  |  | (0-3) | Frame | Temp | Overall | Newton | Mass | Fluid | Penetr. | Grav. | Overall |  |
 | General | Veo3 | **2.52** | <u>0.98</u> | <u>0.95</u> | 1.93 | **1.00** | 0.89 | 0.99 | 0.91 | **1.00** | 4.80 | <u>9.25</u> |
 |  | Wan2.6 | <u>2.50</u> | 0.99 | <u>0.95</u> | <u>1.94</u> | **1.00** | 0.89 | 0.99 | <u>0.94</u> | **1.00** | <u>4.83</u> | **9.27** |
 |  | Sora2 | 2.21 | 0.96 | 0.93 | 1.88 | **1.00** | 0.91 | 0.99 | 0.95 | **1.00** | 4.84 | 8.93 |

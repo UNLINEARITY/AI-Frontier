@@ -250,12 +250,9 @@ To focus on cases where factuality issues are harming the user experience, this 
 
 We find that GPT-5.5's individual claims are $23\%$ more likely to be factually correct, and its responses contain a factual error $3\%$ less often. GPT-5.5 tends to make more factual claims per response than GPT-5.4, explaining the discrepancy between claim-level and response-level improvements.
 
-![](images/b15fd6091ec0b29c27ae21065790f6e2feb69fb9e88d19ee931b67cf2acabd54.webp)
+![](images/fig-e0483a708f9d3deaca6e608b700d7470bf4ac2c6d819c35a781c6f3cadc66f69.webp)
 
-![](images/308bc9c473d96948208a5afebbe267b3cd35452fb837c8e68f7d76e1110c3f3e.webp)  
 Figure 3
-
-![](images/97001aea18003e3493b1420941351ed9dfc30976be0a0fb11ec1d0b2db8226e4.webp)
 
 ## 7 Alignment
 

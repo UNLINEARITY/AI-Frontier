@@ -111,7 +111,7 @@ In Table 2, we report the theoretical first-packet latency of Qwen3.5-Omni unde
 
 |  | **Qwen3.5-Omni-Flash** | **Qwen3.5-Omni-Plus** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 | **1 Conc.** | **4 Conc.** | **8 Conc.** | **1 Conc.** | **4 Conc.** | **8 Conc.** |
+|  | **1 Conc.** | **4 Conc.** | **8 Conc.** | **1 Conc.** | **4 Conc.** | **8 Conc.** |
 | Thinker TTFT | 80/255ms | 86/446ms | 103/765ms | 162/377ms | 183/907ms | 260/1243ms |
 | Talker TTFC | 56/61ms | 68/108ms | 81/116ms | 54/56ms | 72/88ms | 95/116ms |
 | Thinker TPOP | 5.6/5.9ms | 8.2/9.2ms | 9.6/15.8ms | 17.4/18.5ms | 25.6/26.9ms | 33.3/40.2ms |
@@ -254,11 +254,11 @@ Table 4: **Text $\to$ Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct
 | MMAR | **83.7** | 74.0 | 80.0 |
 | MMSU | 81.3 | 72.2 | **82.8** |
 | RUL-MuchoMusic | 59.6 | 60.5 | **72.4** |
-| SongFormBench-HarmonixSet$_{\text{(acc|hr.5f|hr3f)}}$ | 75.6 \| 46.8 \| 77.9 | 80.6 \| 67.8 \| 83.4 | **81.1 \| 72.9 \| 85.3** |
-| SongFormBench-CN$_{\text{(acc|hr.5f|hr3f)}}$ | 78.1 \| 43.2 \| 71.9 | 86.7 \| **66.4** \| **84.6** | **87.1** \| 65.7 \| 84.2 |
+| SongFormBench-HarmonixSet$_{\text{(acc\textbar{}hr.5f\textbar{}hr3f)}}$ | 75.6 &#124; 46.8 &#124; 77.9 | 80.6 &#124; 67.8 &#124; 83.4 | **81.1 &#124; 72.9 &#124; 85.3** |
+| SongFormBench-CN$_{\text{(acc\textbar{}hr.5f\textbar{}hr3f)}}$ | 78.1 &#124; 43.2 &#124; 71.9 | 86.7 &#124; **66.4** &#124; **84.6** | **87.1** &#124; 65.7 &#124; 84.2 |
 | *Dialogue* ($\uparrow$) |  |  |  |
 | VoiceBench | 88.9 | 87.8 | **93.1** |
-| URO-Bench-pro$_{\text{(U|R|O)}}$ | **69.1** \| 84.0 \| 99.2 | 64.1 \| 83.8 \| 98.7 | 66.3 \| **86.3** \| **99.8** |
+| URO-Bench-pro$_{\text{(U\textbar{}R\textbar{}O)}}$ | **69.1** &#124; 84.0 &#124; 99.2 | 64.1 &#124; 83.8 &#124; 98.7 | 66.3 &#124; **86.3** &#124; **99.8** |
 | SpeechRole | **124.2** | 119.8 | 123.5 |
 | WildSpeech-Bench | **76.3** | 72.2 | 75.4 |
 | *S2TT* ($\uparrow$) |  |  |  |
@@ -267,10 +267,10 @@ Table 4: **Text $\to$ Text performance of Qwen3.5-Omni and Qwen3.5-Plus-Instruct
 | Fleurs$_{\text{xx}\leftrightarrow\text{zh/en (top59)}}$ | 32.1 | 29.4 | **32.8** |
 | *ASR (WER$\downarrow$)* |  |  |  |
 | Fleurs$_{\text{(top60)}}$ | 7.32 | 10.75 | **6.55** |
-| CV15$_{\text{(zh|yue|zh-tw)}}$ | 8.59 \| 13.40 \| 6.78 | 4.25 \| 3.45 \| 2.68 | **3.46 \| 1.95 \| 2.27** |
+| CV15$_{\text{(zh\textbar{}yue\textbar{}zh-tw)}}$ | 8.59 &#124; 13.40 &#124; 6.78 | 4.25 &#124; 3.45 &#124; 2.68 | **3.46 &#124; 1.95 &#124; 2.27** |
 | CV15$_{\text{(en)}}$ | 8.73 | 5.90 | **4.83** |
-| Librispeech$_{\text{(clean|other)}}$ | 3.36 \| 4.41 | 1.30 \| 2.43 | **1.11 \| 2.23** |
-| Weneetspeech$_{\text{(net|meeting)}}$ | 11.53 \| 14.21 | 4.41 \| **5.51** | **4.30** \| 5.84 |
+| Librispeech$_{\text{(clean\textbar{}other)}}$ | 3.36 &#124; 4.41 | 1.30 &#124; 2.43 | **1.11 &#124; 2.23** |
+| Weneetspeech$_{\text{(net\textbar{}meeting)}}$ | 11.53 &#124; 14.21 | 4.41 &#124; **5.51** | **4.30** &#124; 5.84 |
 | Kespeech | 23.67 | 4.47 | **3.46** |
 | MIR-1K$_{\text{(vocal-only)}}$ | 8.76 | 4.94 | **4.56** |
 | Opencpop | 6.83 | **1.11** | 1.49 |
@@ -1368,8 +1368,6 @@ In this work, we present Qwen3.5-Omni, a fully omnimodal large language model th
 
 **Core Contributors[^2]**
 
-6
-
 Bing Han\
 Baosong Yang\
 Bin Zhang\
@@ -1410,8 +1408,6 @@ Zishan Guo\
 Ziyang Ma\
 
 **Contributors**
-
-6
 
 Andong Chen\
 Anfeng Li\

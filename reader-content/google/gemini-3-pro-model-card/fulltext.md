@@ -6,9 +6,7 @@ source_sha256: 9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8
 ocr_sha256: 3fad83464f7e22845f73b72c8684d4332b2c6b61a73ea190c660f990eb4a5362
 ---
 
-## Gemini 3 Pro Model Card
-
-# Gemini 3 Pro - Model Card
+# Gemini 3 Pro Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 

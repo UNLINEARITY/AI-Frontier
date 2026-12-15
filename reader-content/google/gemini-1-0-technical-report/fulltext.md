@@ -121,10 +121,8 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><div class="flushleft">
-<p><strong>MMLU</strong></p>
-</div></td>
-<td style="text-align: left;"><span><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟗𝟎.𝟎𝟒%</mtext><annotation encoding="application/x-tex">\textbf{90.04\%}</annotation></semantics></math></span></span> <span>CoT@32<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><p><strong>MMLU</strong></p></td>
+<td style="text-align: left;"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟗𝟎.𝟎𝟒%</mtext><annotation encoding="application/x-tex">\textbf{90.04\%}</annotation></semantics></math></span> <span>CoT@32<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math></span></td>
 <td style="text-align: left;"><span>79.13%</span> <span>CoT@8<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^{*}</annotation></semantics></math></span></td>
 <td style="text-align: left;">87.29% <span>CoT@32 (via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">70%</td>
@@ -136,7 +134,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </tr>
 <tr>
 <td style="text-align: left;"><strong>GSM8K</strong></td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟗𝟒.𝟒%</mtext><annotation encoding="application/x-tex">\textbf{94.4\%}</annotation></semantics></math></span> <span>Maj1@32</span></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟗𝟒.𝟒%</mtext><annotation encoding="application/x-tex">\textbf{94.4\%}</annotation></semantics></math> <span>Maj1@32</span></td>
 <td style="text-align: left;">86.5%</td>
 <td style="text-align: left;">92.0%</td>
 <td style="text-align: left;">57.1%</td>
@@ -147,10 +145,8 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 <td style="text-align: left;">56.8%</td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="flushleft">
-<p><strong>MATH</strong></p>
-</div></td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟓𝟑.𝟐%</mtext><annotation encoding="application/x-tex">\textbf{53.2\%}</annotation></semantics></math></span> <span>4-shot</span></td>
+<td style="text-align: left;"><p><strong>MATH</strong></p></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟓𝟑.𝟐%</mtext><annotation encoding="application/x-tex">\textbf{53.2\%}</annotation></semantics></math> <span>4-shot</span></td>
 <td style="text-align: left;">32.6%</td>
 <td style="text-align: left;">52.9% <span>(via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">34.1% <span>(via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
@@ -162,7 +158,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </tr>
 <tr>
 <td style="text-align: left;"><strong>BIG-Bench-Hard</strong> <span>Subset of hard BIG-bench tasks written as CoT problems </span></td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟖𝟑.𝟔%</mtext><annotation encoding="application/x-tex">\textbf{83.6\%}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟖𝟑.𝟔%</mtext><annotation encoding="application/x-tex">\textbf{83.6\%}</annotation></semantics></math></td>
 <td style="text-align: left;">75.0%</td>
 <td style="text-align: left;">83.1% <span>(via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">66.6% <span>(via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
@@ -174,7 +170,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </tr>
 <tr>
 <td style="text-align: left;"><strong>HumanEval</strong></td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟕𝟒.𝟒%</mtext><annotation encoding="application/x-tex">\textbf{74.4\%}</annotation></semantics></math></span> <span>0-shot (PT<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{****}</annotation></semantics></math>)</span></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟕𝟒.𝟒%</mtext><annotation encoding="application/x-tex">\textbf{74.4\%}</annotation></semantics></math> <span>0-shot (PT<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{****}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">67.7% <span><span>0-shot</span> (PT<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{****}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">67.0%</td>
 <td style="text-align: left;">48.1%</td>
@@ -186,7 +182,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Natural2Code</strong></td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟕𝟒.𝟗%</mtext><annotation encoding="application/x-tex">\textbf{74.9\%}</annotation></semantics></math></span> <span>0-shot</span></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟕𝟒.𝟗%</mtext><annotation encoding="application/x-tex">\textbf{74.9\%}</annotation></semantics></math> <span>0-shot</span></td>
 <td style="text-align: left;">69.6% <span>0-shot</span></td>
 <td style="text-align: left;">73.9% <span>(via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">62.3% <span>0-shot</span><span>(via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
@@ -198,7 +194,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </tr>
 <tr>
 <td style="text-align: left;"><strong>DROP</strong> &amp; arithmetic. (metric: F1-score)</td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟖𝟐.𝟒</mtext><annotation encoding="application/x-tex">\textbf{82.4}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟖𝟐.𝟒</mtext><annotation encoding="application/x-tex">\textbf{82.4}</annotation></semantics></math></td>
 <td style="text-align: left;">74.1</td>
 <td style="text-align: left;">80.9</td>
 <td style="text-align: left;">64.1</td>
@@ -212,7 +208,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 <td style="text-align: left;"><strong>HellaSwag</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><span><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟗𝟓.𝟑%</mtext><annotation encoding="application/x-tex">\textbf{95.3\%}</annotation></semantics></math></span></span></td>
+<td style="text-align: left;"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟗𝟓.𝟑%</mtext><annotation encoding="application/x-tex">\textbf{95.3\%}</annotation></semantics></math></span></td>
 <td style="text-align: left;">85.5%</td>
 <td style="text-align: left;">86.8%</td>
 <td style="text-align: left;">—</td>
@@ -222,7 +218,7 @@ Gemini Ultra also excels in coding, a popular use case of current LLMs. We evalu
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WMT23</strong></td>
-<td style="text-align: left;"><span style="color: ao"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟕𝟒.𝟒</mtext><annotation encoding="application/x-tex">\textbf{74.4}</annotation></semantics></math></span> <span>1-shot (PT<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{****}</annotation></semantics></math>)</span></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="bold">𝟕𝟒.𝟒</mtext><annotation encoding="application/x-tex">\textbf{74.4}</annotation></semantics></math> <span>1-shot (PT<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{****}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">71.7</td>
 <td style="text-align: left;">73.8 <span>1-shot (via API<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>*</mi><mo>*</mo></mrow></msup><annotation encoding="application/x-tex">^{**}</annotation></semantics></math>)</span></td>
 <td style="text-align: left;">—</td>
@@ -253,46 +249,49 @@ We observe consistent quality gains with increased model size in Figure 3, espec
 
 Bringing AI closer to the user, we discuss the Gemini Nano 1 and Nano 2 models engineered for on-device deployments. These models excel in summarization and reading comprehension tasks with per-task fine-tuning. Figure 3 shows the performance of these pre-trained models in comparison to the much larger Gemini Pro model, while Table 3 dives deeper into specific factuality, coding, Math/Science, and reasoning tasks. Nano-1 and Nano-2 model sizes are only 1.8B and 3.25B parameters respectively. Despite their size, they show exceptionally strong performance on factuality, i.e. retrieval-related tasks, and significant performance on reasoning, STEM, coding, multimodal and multilingual tasks. With new capabilities accessible to a broader set of platforms and devices, the Gemini models expand accessibility to everyone.
 
-L3.5cmp1.1cmp1.1cmp1.1cmp1.1cm & Gemini Nano 1 & Gemini Nano 2\
-& & & &\
-BoolQ & 71.6 & 0.81 & 79.3 & 0.90\
-TydiQA & 68.9 & 0.85 & 74.2 & 0.91\
-NaturalQuestions & 38.6 & 0.69 & 46.5 & 0.83\
-NaturalQuestions & 18.8 & 0.43 & 24.8 & 0.56\
-BIG-Bench-Hard & 34.8 & 0.47 & 42.4 & 0.58\
-MBPP & 20.0 & 0.33 & 27.2 & 0.45\
-MATH & 13.5 & 0.41 & 22.8 & 0.70\
-MMLU & 45.9 & 0.64 & 55.8 & 0.78\
+|  | Gemini Nano 1 |  | Gemini Nano 2 |  |
+|:---|:---|:---|:---|:---|
+|  | accuracy | normalized by Pro | accuracy | normalized by Pro |
+| BoolQ | 71.6 | 0.81 | 79.3 | 0.90 |
+| TydiQA (GoldP) | 68.9 | 0.85 | 74.2 | 0.91 |
+| NaturalQuestions (Retrieved) | 38.6 | 0.69 | 46.5 | 0.83 |
+| NaturalQuestions (Closed-book) | 18.8 | 0.43 | 24.8 | 0.56 |
+| BIG-Bench-Hard (3-shot) | 34.8 | 0.47 | 42.4 | 0.58 |
+| MBPP | 20.0 | 0.33 | 27.2 | 0.45 |
+| MATH (4-shot) | 13.5 | 0.41 | 22.8 | 0.70 |
+| MMLU (5-shot) | 45.9 | 0.64 | 55.8 | 0.78 |
+
+Table 3: Performance of Gemini Nano series on factuality, summarization, reasoning, coding and STEM tasks compared to significantly larger Gemini Pro model.
 
 ### 5.1.4 Multilinguality
 
 The multilingual capabilities of the Gemini models are evaluated using a diverse set of tasks requiring multilingual understanding, cross-lingual generalization, and the generation of text in multiple languages. These tasks include machine translation benchmarks (WMT 23 for high-medium-low resource translation; Flores, NTREX for low and very low resource languages), summarization benchmarks (XLSum, Wikilingua), and translated versions of common benchmarks (MGSM: professionally translated into 11 languages).
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Machine Translation
+#### Machine Translation
 
 Translation is a canonical benchmark in machine learning with a rich history. We evaluated a post-trained Gemini API Ultra model (see Section 6.5.3) on the entire set of language pairs in the WMT 23 translation benchmark in a few-shot setting. Overall, we found that Gemini Ultra (and other Gemini models) performed remarkably well at translating from English to any other language, and surpassed the LLM-based translation methods when translating out-of-English, on high-resource, mid-resource and low-resource languages. In the WMT 23 out-of-English translation tasks, Gemini Ultra achieved the highest LLM-based translation quality, with an average BLEURT \[90\] score of 74.8, compared to GPT-4’s score of 73.6, and PaLM 2’s score of 72.2. When averaged across all language pairs and directions for WMT 23, we see a similar trend with Gemini Ultra 74.4, GPT-4 73.8 and PaLM 2-L 72.7 average BLEURT scores on this benchmark.
 
 | WMT 23 (Avg BLEURT) | Gemini Ultra | Gemini Pro | Gemini Nano 2 | Gemini Nano 1 | GPT-4 | PaLM 2-L |
 |:---|:---|:---|:---|:---|:---|:---|
-| High Resource | <span style="color: ao">$\textbf{74.2}$</span> | 71.7 | 67.7 | 64.1 | 74.0 | 72.6 |
-| Mid Resource | <span style="color: ao">$\textbf{74.7}$</span> | 71.8 | 67.0 | 64.8 | 73.6 | 72.7 |
-| Out-of-English | <span style="color: ao">$\textbf{74.8}$</span> | 71.5 | 66.2 | 65.2 | 73.6 | 72.2 |
-| Into-English | 73.9 | 72.0 | 69.0 | 63.5 | <span style="color: ao">$\textbf{74.1}$</span> | 73.4 |
-| All languages | <span style="color: ao">$\textbf{74.4}$</span> | 71.7 | 67.4 | 64.8 | 73.8 | 72.7 |
+| High Resource | $\textbf{74.2}$ | 71.7 | 67.7 | 64.1 | 74.0 | 72.6 |
+| Mid Resource | $\textbf{74.7}$ | 71.8 | 67.0 | 64.8 | 73.6 | 72.7 |
+| Out-of-English | $\textbf{74.8}$ | 71.5 | 66.2 | 65.2 | 73.6 | 72.2 |
+| Into-English | 73.9 | 72.0 | 69.0 | 63.5 | $\textbf{74.1}$ | 73.4 |
+| All languages | $\textbf{74.4}$ | 71.7 | 67.4 | 64.8 | 73.8 | 72.7 |
 
 Table 4: Performance of Gemini models on WMT 23 translation benchmark. All numbers with 1-shot.
 
 In addition to the languages and translation tasks above, we also evaluate Gemini Ultra on very low-resource languages. These languages were sampled from the tail of the following language sets: Flores-200 (Tamazight and Kanure), NTREX (North Ndebele), and an internal benchmark (Quechua). For these languages, both from and into English, Gemini Ultra achieved an average chrF score of 27.0 in 1-shot setup, while the next-best model, PaLM 2-L, achieved a score of 25.3.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Multilingual Math and Summarization
+#### Multilingual Math and Summarization
 
 Beyond translation, we evaluated how well Gemini models perform in challenging tasks across a range of languages. We specifically investigated the math benchmark MGSM \[96\], which is a translated variant of the math benchmark GSM8K \[16\]. We find Gemini Ultra achieves an accuracy of 79.0%, an advance over PaLM 2-L which scores 74.7%, when averaged across all languages in an 8-shot setup. We also benchmark Gemini models on the multilingual summarization benchmarks – XLSum \[28\] and WikiLingua \[50\]. In XLSum, Gemini Ultra reached an average of 17.6 rougeL score compared to 15.4 for PaLM 2. For Wikilingua, Gemini Ultra (5-shot) trails behind PaLM 2 (3-shot) measured in BLEURT score. See Table 5 for the full results. Overall the diverse set of multilingual benchmarks show that Gemini family models have a broad language coverage, enabling them to also reach locales and regions with low-resource languages.
 
 |  | Gemini Ultra | Gemini Pro | GPT-4 | PaLM 2-L |
 |:---|:---|:---|:--:|:--:|
-| MGSM | <span style="color: ao">$\textbf{79.0}$</span> | 63.5 | 74.5 | 74.7 |
-| XLsum | <span style="color: ao">$\textbf{17.6}$</span> | 16.2 | — | 15.4 |
-| Wikilingua | 48.9 | 47.8 | — | <span style="color: ao">$\textbf{50.4}$</span> |
+| MGSM | $\textbf{79.0}$ | 63.5 | 74.5 | 74.7 |
+| XLsum | $\textbf{17.6}$ | 16.2 | — | 15.4 |
+| Wikilingua | 48.9 | 47.8 | — | $\textbf{50.4}$ |
 
 Table 5: Performance of Gemini models on multilingual math and summarization.
 
@@ -345,14 +344,14 @@ We evaluate post-trained Gemini API models on four different capabilities: high-
 
 |  | Gemini Ultra | Gemini Pro | Gemini Nano 2 | Gemini Nano 1 | GPT-4V | Prior SOTA |
 |:---|:---|:---|:---|:---|:---|:---|
-| **MMMU (val)** | <span style="color: ao">$\textbf{59.4\%}$</span> <span style="color: ao">$\textbf{62.4\%}$</span> | 47.9% | 32.6% | 26.3% | 56.8% | 56.8% |
-| **TextVQA (val)** | <span style="color: ao">$\textbf{82.3\%}$</span> | 74.6% | 65.9% | 62.5% | 78.0% | <span style="background-color: light-gray">79.5%</span> |
-| **DocVQA (test)** | <span style="color: ao">$\textbf{90.9\%}$</span> | 88.1% | 74.3% | 72.2% | 88.4% | 88.4% |
-| **ChartQA (test)** | <span style="color: ao">$\textbf{80.8\%}$</span> | 74.1% | 51.9% | 53.6% | 78.5% | 79.3% |
-| **InfographicVQA (test)** | <span style="color: ao">$\textbf{80.3\%}$</span> | 75.2% | 54.5% | 51.1% | 75.1% | 75.1% |
-| **MathVista (testmini)** | <span style="color: ao">$\textbf{53.0\%}$</span> | 45.2% | 30.6% | 27.3% | 49.9% | 49.9% |
-| **AI2D (test)** | <span style="color: ao">$\textbf{79.5\%}$</span> | 73.9% | 51.0% | 37.9% | 78.2% | <span style="background-color: light-gray">81.4%</span> |
-| **VQAv2 (test-dev)** | <span style="color: ao">$\textbf{77.8\%}$</span> | 71.2% | 67.5% | 62.7% | 77.2% | <span style="background-color: light-gray">86.1%</span> |
+| **MMMU (val)** | $\textbf{59.4\%}$ $\textbf{62.4\%}$ | 47.9% | 32.6% | 26.3% | 56.8% | 56.8% |
+| **TextVQA (val)** | $\textbf{82.3\%}$ | 74.6% | 65.9% | 62.5% | 78.0% | <span style="background-color: light-gray">79.5%</span> |
+| **DocVQA (test)** | $\textbf{90.9\%}$ | 88.1% | 74.3% | 72.2% | 88.4% | 88.4% |
+| **ChartQA (test)** | $\textbf{80.8\%}$ | 74.1% | 51.9% | 53.6% | 78.5% | 79.3% |
+| **InfographicVQA (test)** | $\textbf{80.3\%}$ | 75.2% | 54.5% | 51.1% | 75.1% | 75.1% |
+| **MathVista (testmini)** | $\textbf{53.0\%}$ | 45.2% | 30.6% | 27.3% | 49.9% | 49.9% |
+| **AI2D (test)** | $\textbf{79.5\%}$ | 73.9% | 51.0% | 37.9% | 78.2% | <span style="background-color: light-gray">81.4%</span> |
+| **VQAv2 (test-dev)** | $\textbf{77.8\%}$ | 71.2% | 67.5% | 62.7% | 77.2% | <span style="background-color: light-gray">86.1%</span> |
 
 Table 7: **Image understanding** Gemini Ultra consistently outperforms existing approaches even in zero-shot, especially for OCR-related image understanding tasks for natural images, text, documents, and figures without using any external OCR engine (‘pixel only’). Many existing approaches fine-tune on the respective tasks, highlighted in gray, which makes the comparison with 0-shot not apples-to-apples.
 
@@ -360,28 +359,31 @@ We find that Gemini Ultra is state of the art across a wide range of image-under
 
 MMMU \[130\] is a recently released evaluation benchmark, which consists of questions about images across 6 disciplines with multiple subjects within each discipline that require college-level knowledge to solve these questions. Gemini Ultra achieves the best score on this benchmark advancing the state-of-the-art result by more than 5 percentage points and outperforms the previous best result in 5 of 6 disciplines (see Table 8), thus showcasing its multimodal reasoning capabilities.
 
-L3.5cmL1.4cmL1.4cmL1.5cm MMMU (val) & Gemini Ultra (0-shot) & GPT-4V (0-shot)\
-& & &\
-Art & Design & <span style="color: ao">$\textbf{74.2}$</span>& 70.0 & 65.8\
-Business & <span style="color: ao">$\textbf{62.7}$</span> & 56.7 & 59.3\
-Science & 49.3& 48.0 & <span style="color: ao">$\textbf{54.7}$</span>\
-Health & Medicine & <span style="color: ao">$\textbf{71.3}$</span> & 67.3 & 64.7\
-Humanities & Social Science & <span style="color: ao">$\textbf{78.3}$</span> & 78.3 & 72.5\
-Technology & Engineering & <span style="color: ao">$\textbf{53.0}$</span> & 47.1 & 36.7\
-Overall & <span style="color: ao">$\textbf{62.4}$</span> & 59.4 & 56.8\
+| MMMU (val) | Gemini Ultra (0-shot) |  | GPT-4V (0-shot) |
+|:---|:---|:---|:---|
+|  | Maj@32 | pass@1 | pass@1 |
+| Art & Design | $\textbf{74.2}$ | 70.0 | 65.8 |
+| Business | $\textbf{62.7}$ | 56.7 | 59.3 |
+| Science | 49.3 | 48.0 | $\textbf{54.7}$ |
+| Health & Medicine | $\textbf{71.3}$ | 67.3 | 64.7 |
+| Humanities & Social Science | $\textbf{78.3}$ | 78.3 | 72.5 |
+| Technology & Engineering | $\textbf{53.0}$ | 47.1 | 36.7 |
+| Overall | $\textbf{62.4}$ | 59.4 | 56.8 |
+
+Table 8: **Gemini Ultra performance on the MMMU** benchmark \[130\] per discipline. Each discipline covers multiple subjects, requiring college-level knowledge and complex reasoning.
 
 Gemini models are also capable of operating across modalities and a diverse set of global languages simultaneously, both for image understanding tasks (e.g., images containing text in Icelandic) and for generation tasks (e.g., generating image descriptions for a wide range of languages). We evaluate the performance of generating image descriptions on a selected subset of languages in the Crossmodal-3600 (XM-3600) benchmark in a 4-shot setting, using the Flamingo evaluation protocol \[1\], without any fine-tuning for all models. As shown in Table 9, Gemini models achieve a significant improvement over the existing best model, Google PaLI-X.
 
 | XM-3600 (CIDER) | Gemini Ultra 4-shot | Gemini Pro 4-shot | Google PaLI-X 4-shot |
 |:---|:---|:---|:---|
-| English | 86.4 | <span style="color: ao">$\textbf{87.1}$</span> | 77.8 |
-| French | <span style="color: ao">$\textbf{77.9}$</span> | 76.7 | 62.5 |
-| Hindi | <span style="color: ao">$\textbf{31.1}$</span> | 29.8 | 22.2 |
-| Modern Hebrew | <span style="color: ao">$\textbf{54.5}$</span> | 52.6 | 38.7 |
-| Romanian | <span style="color: ao">$\textbf{39.0}$</span> | 37.7 | 30.2 |
-| Thai | <span style="color: ao">$\textbf{86.7}$</span> | 77.0 | 56.0 |
-| Chinese | <span style="color: ao">$\textbf{33.3}$</span> | 30.2 | 27.7 |
-| Average (of 7) | <span style="color: ao">$\textbf{58.4}$</span> | 55.9 | 45.0 |
+| English | 86.4 | $\textbf{87.1}$ | 77.8 |
+| French | $\textbf{77.9}$ | 76.7 | 62.5 |
+| Hindi | $\textbf{31.1}$ | 29.8 | 22.2 |
+| Modern Hebrew | $\textbf{54.5}$ | 52.6 | 38.7 |
+| Romanian | $\textbf{39.0}$ | 37.7 | 30.2 |
+| Thai | $\textbf{86.7}$ | 77.0 | 56.0 |
+| Chinese | $\textbf{33.3}$ | 30.2 | 27.7 |
+| Average (of 7) | $\textbf{58.4}$ | 55.9 | 45.0 |
 
 Table 9: **Multilingual image understanding** Gemini models outperform existing models in captioning images in many languages when benchmarked on a subset of languages in XM-3600 dataset \[103\].
 
@@ -397,24 +399,22 @@ Understanding video input is an important step towards a useful generalist agent
 
 Gemini Ultra achieves state-of-the-art performance on various few-shot video captioning tasks as well as zero-shot video question answering tasks as shown in Table 10. This demonstrates its capability of strong temporal reasoning across several frames. Figure 25 in the appendix provides a qualitative example of understanding the video of the ball-striking mechanics of a soccer player and reasoning about the player can improve their game.
 
-p4.5cmp2.5cmp2.5cmL3cm Task & Gemini Ultra & Gemini Pro & Few-shot SoTA\
-**VATEX (test)** & <span style="color: ao">$\textbf{62.7}$</span> & 57.4 & 56.0\
-& & &\
+| Task | Gemini Ultra | Gemini Pro | Few-shot SoTA |
+|:---|:---|:---|:---|
+| **VATEX (test)** | $\textbf{62.7}$ | 57.4 | 56.0 |
+| English video captioning \[115\] | 4-shots | 4-shots | DeepMind Flamingo, 4-shots |
+| **VATEX ZH (test)** | $\textbf{51.3}$ | 50.0 | – |
+| Chinese video captioning \[115\] | 4-shots | 4-shots |  |
+| **YouCook2 (val)** | $\textbf{135.4}$ | 123.2 | 74.5 |
+| English cooking video captioning \[136\] | 4-shots | 4-shots | DeepMind Flamingo, 4-shots |
+| **NextQA (test)** | $\textbf{29.9}$ | 28.0 | 26.7 |
+| Video question answering \[121\] | 0-shot | 0-shot | DeepMind Flamingo, 0-shot |
+| **ActivityNet-QA (test)** | $\textbf{52.2}$ | 49.8 | 45.3 |
+| Video question answering \[129\] | 0-shot | 0-shot | Video-LLAVA, 0-shot |
+| **Perception Test MCQA (test)** | $\textbf{54.7}$ | 51.1 | 46.3 |
+| Video question answering \[73\] | 0-shot | 0-shot | SeViLA \[128\], 0-shot |
 
-**VATEX ZH (test)** & <span style="color: ao">$\textbf{51.3}$</span> & 50.0 & –\
-& & &\
-
-**YouCook2 (val)** & <span style="color: ao">$\textbf{135.4}$</span> & 123.2 & 74.5\
-& & &\
-
-**NextQA (test)** & <span style="color: ao">$\textbf{29.9}$</span> & 28.0 & 26.7\
-& & &\
-
-**ActivityNet-QA (test)** & <span style="color: ao">$\textbf{52.2}$</span> & 49.8 & 45.3\
-& & &\
-
-**Perception Test MCQA (test)** & <span style="color: ao">$\textbf{54.7}$</span> & 51.1 & 46.3\
-& & &\
+Table 10: **Few-shot video understanding across tasks and languages** on selected academic benchmarks. The reported metric is CIDER for video captioning, WUPS for NextQA, and top-1 accuracy for the Perception Test and ActivityNet-QA. For ActivityNet-QA, we use the Video-LLAVA \[54\] evaluation protocol.
 
 ### 5.2.3 Image Generation
 
@@ -434,11 +434,11 @@ Table 11 indicates that our Gemini Pro model significantly outperforms the USM 
 
 |  | Task | Metric | Gemini Pro | Gemini Nano-1 | Whisper | USM |
 |:---|:---|:---|:---|:---|:---|:---|
-| Automatic Speech Recognition | **YouTube** | WER (↓) | <span style="color: ao">$\textbf{4.9\%}$</span> | 5.5% | 6.5% | 6.2% |
-|  | **Multilingual Librispeech** | WER (↓) | <span style="color: ao">$\textbf{4.8\%}$</span> | 5.9% | 6.2% | 7.0 % |
-|  | **FLEURS** | WER (↓) | <span style="color: ao">$\textbf{7.6\%}$</span> | 14.2% | 17.6% | 11.8% |
-|  | **VoxPopuli** | WER (↓) | <span style="color: ao">$\textbf{9.1\%}$</span> | 9.5% | 15.9% | 13.4% |
-| Automatic Speech Translation | **CoVoST 2** | BLEU (↑) | <span style="color: ao">$\textbf{40.1}$</span> | 35.4 | 29.1 | 30.7 |
+| Automatic Speech Recognition | **YouTube** | WER (↓) | $\textbf{4.9\%}$ | 5.5% | 6.5% | 6.2% |
+|  | **Multilingual Librispeech** | WER (↓) | $\textbf{4.8\%}$ | 5.9% | 6.2% | 7.0 % |
+|  | **FLEURS** | WER (↓) | $\textbf{7.6\%}$ | 14.2% | 17.6% | 11.8% |
+|  | **VoxPopuli** | WER (↓) | $\textbf{9.1\%}$ | 9.5% | 15.9% | 13.4% |
+| Automatic Speech Translation | **CoVoST 2** | BLEU (↑) | $\textbf{40.1}$ | 35.4 | 29.1 | 30.7 |
 
 Table 11: Speech evaluation results on selected benchmarks for ASR and AST. For ASR, the reported metric is WER where lower is better. For AST, the reported metric is BLEU where higher is better.
 
@@ -446,8 +446,8 @@ Table 12 shows further error analysis with USM and Gemini Pro. We find that Gem
 
 | Domain | Truth | USM | Gemini Pro | Wav |
 |:---|:---|:---|:---|:---|
-| Fleurs | Scotturb bus 403 travels regularly to Sintra, stopping at Cabo da Roca. | <span style="color: red">Scotboard</span> bus <span style="color: red">four3</span> <span style="color: red">traversed</span> regularly to <span style="color: red">Centra</span> stopping at Cabo de <span style="color: red">Roga</span>. | <span style="color: darkspringgreen">Scotturb bus 403 travels regularly to Sintra, stopping at Cabo da Roca.</span> | [$\vcenter{\hbox{\rule{.6ex}{.6ex}}}\vcenter{\hbox{\scalebox{.6}[1]{$\blacktriangle$}}}  \ifnum 3>0\vcenter{\hbox{)}}  \ifnum 3>1\vcenter{\hbox{)}}  \ifnum 3>2\vcenter{\hbox{)}}  \fi\fi\fi$](https://storage.googleapis.com/deepmind-media/gemini/fleurs1.wav) |
-| Fleurs | The archipelago lies 120 km north of the Peninsula. The largest is King George Island, with the settlement of Villa Las Estrellas. | The archipelago <span style="color: red">lines</span> 120 km north of peninsula. The largest is <span style="color: red">Kingurch</span> island with the settlement of <span style="color: red">Cua Losas</span>. | <span style="color: darkspringgreen">The archipelago lies 120 km north of the Peninsula. The largest is King George Island, with the settlement of Villa Las Estrellas.</span> | [$\vcenter{\hbox{\rule{.6ex}{.6ex}}}\vcenter{\hbox{\scalebox{.6}[1]{$\blacktriangle$}}}  \ifnum 3>0\vcenter{\hbox{)}}  \ifnum 3>1\vcenter{\hbox{)}}  \ifnum 3>2\vcenter{\hbox{)}}  \fi\fi\fi$](https://storage.googleapis.com/deepmind-media/gemini/fleurs2.wav) |
+| Fleurs | Scotturb bus 403 travels regularly to Sintra, stopping at Cabo da Roca. | <span style="color: red">Scotboard</span> bus <span style="color: red">four3</span> <span style="color: red">traversed</span> regularly to <span style="color: red">Centra</span> stopping at Cabo de <span style="color: red">Roga</span>. | Scotturb bus 403 travels regularly to Sintra, stopping at Cabo da Roca. | [audio](https://storage.googleapis.com/deepmind-media/gemini/fleurs1.wav) |
+| Fleurs | The archipelago lies 120 km north of the Peninsula. The largest is King George Island, with the settlement of Villa Las Estrellas. | The archipelago <span style="color: red">lines</span> 120 km north of peninsula. The largest is <span style="color: red">Kingurch</span> island with the settlement of <span style="color: red">Cua Losas</span>. | The archipelago lies 120 km north of the Peninsula. The largest is King George Island, with the settlement of Villa Las Estrellas. | [audio](https://storage.googleapis.com/deepmind-media/gemini/fleurs2.wav) |
 
 Table 12: Qualitative examples for the ASR task in the benchmark. Incorrect transcriptions are highlighted in red.
 
@@ -459,13 +459,13 @@ Consider a cooking scenario about making an omelet where we prompt the model wit
 
 | Input Image | Input Audio (transcribed) | Model Response: Text |
 |:---|:---|:---|
-|  | [$\vcenter{\hbox{\rule{.6ex}{.6ex}}}\vcenter{\hbox{\scalebox{.6}[1]{$\blacktriangle$}}}  \ifnum 3>0\vcenter{\hbox{)}}  \ifnum 3>1\vcenter{\hbox{)}}  \ifnum 3>2\vcenter{\hbox{)}}  \fi\fi\fi$](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_1.wav) What’s the first step to make a veggie omelet with these ingredients? | Crack the eggs into a bowl and whisk them. |
+|  | [audio](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_1.wav) What’s the first step to make a veggie omelet with these ingredients? | Crack the eggs into a bowl and whisk them. |
 |  |  |  |
-|  | [$\vcenter{\hbox{\rule{.6ex}{.6ex}}}\vcenter{\hbox{\scalebox{.6}[1]{$\blacktriangle$}}}  \ifnum 3>0\vcenter{\hbox{)}}  \ifnum 3>1\vcenter{\hbox{)}}  \ifnum 3>2\vcenter{\hbox{)}}  \fi\fi\fi$](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_2.wav) Thank you for the instructions. I started making my omelet, does it look ready now? | It looks like it’s almost ready. You can flip it over to cook the other side. |
+|  | [audio](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_2.wav) Thank you for the instructions. I started making my omelet, does it look ready now? | It looks like it’s almost ready. You can flip it over to cook the other side. |
 |  |  |  |
-| (No image - it’s a follow up on the previous question) | [$\vcenter{\hbox{\rule{.6ex}{.6ex}}}\vcenter{\hbox{\scalebox{.6}[1]{$\blacktriangle$}}}  \ifnum 3>0\vcenter{\hbox{)}}  \ifnum 3>1\vcenter{\hbox{)}}  \ifnum 3>2\vcenter{\hbox{)}}  \fi\fi\fi$](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_3.wav) Why is it not ready? | It’s not ready because the eggs are still runny. |
+| (No image - it’s a follow up on the previous question) | [audio](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_3.wav) Why is it not ready? | It’s not ready because the eggs are still runny. |
 |  |  |  |
-|  | [$\vcenter{\hbox{\rule{.6ex}{.6ex}}}\vcenter{\hbox{\scalebox{.6}[1]{$\blacktriangle$}}}  \ifnum 3>0\vcenter{\hbox{)}}  \ifnum 3>1\vcenter{\hbox{)}}  \ifnum 3>2\vcenter{\hbox{)}}  \fi\fi\fi$](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_4.wav) What about now? | It looks ready now. You can take it off the heat and serve it. |
+|  | [audio](https://storage.googleapis.com/deepmind-media/gemini/gemini_av_input_4.wav) What about now? | It looks ready now. You can take it off the heat and serve it. |
 |  |  |  |
 
 Table 13: Audio-visual qualitative example showcasing the ability of Gemini models to process interleaved sequences of text, vision, and audio, as well as reason across modalities. This example inputs interleaved images and audio from the user in a cooking scenario. The user prompts the model for instructions to make an omelet and to inspect whether it is fully cooked.
@@ -501,7 +501,6 @@ Figure 7: **Modeling overview.** Post-training utilizes an optimized data flywhe
 ## 6.4 Evaluation
 
 Evaluation of human preferences over model outputs provides critical signals for measuring performance. As part of our development process, we conduct human evaluation extensively across targeted capabilities. Human evaluation is instantiated as side-by-side blind evaluations where human raters judge responses of two models to the same prompt, as single-response ratings for certain capabilities, and as online testing. In addition, we build models for automated evaluation that faithfully imitate human preferences in order to guide development and continuously monitor online performance.
-
 
 ## 6.5 Model Capabilities
 
@@ -540,10 +539,13 @@ We created an internal benchmark to assess Gemini performance on tasks that may 
 
 **Gemini API models**: We have found that fine-tuning Gemini API models is very effective at teaching the model tool-use behaviors. Furthermore, training models to use programming and search as tools leads to improved performance on a range of academic benchmarks. In Table 15, we compare tool-use models fine-tuned from an early version of Gemini API Pro against equivalent models that do not use tools.
 
-L2.5cm\|p1.8cmp1.8cm\|p1.8cmp1.8cm & Mathematical Reasoning & Factuality & Knowledge Retrieval\
-& GSM8K& MATH& NQ& Realtime QA\
-Gemini API Pro with tools & 80.1% & 41.8% & 68.0% & 70.8%\
-Gemini API Pro without tools & 69.7% & 30.7% & 59.0% & 39.2%\
+|  | Mathematical Reasoning |  | Factuality & Knowledge Retrieval |  |
+|:---|:---|:---|:---|:---|
+|  | GSM8K | MATH | NQ | Realtime QA |
+| Gemini API Pro with tools | 80.1% | 41.8% | 68.0% | 70.8% |
+| Gemini API Pro without tools | 69.7% | 30.7% | 59.0% | 39.2% |
+
+Table 15: Comparison between Gemini API tool-use models and comparable models that do not use tools. Gemini API Pro without tools is an early version of our Pro model trained without tool-use data. Gemini API Pro with tools is the same model fine-tuned with tool-use data.
 
 ### 6.5.3 Multilinguality
 
@@ -673,7 +675,7 @@ Humans also play an essential role, both for data creation and evaluation, in th
 
 Our modeling mitigation of safety risks, applied across Gemini Advanced and Gemini API Ultra models, is mostly through post-training (Section 6), encompassing supervised fine-tuning (SFT) and reinforcement learning through human feedback (RLHF) using a reward model \[4\]. In contrast to generic quality-oriented post-training catering to all types of user queries, our safety mitigation is more focused on adversarial, or “harm-inducing”queries - i.e. the smaller slice of user queries where an unprotected model is likely to produce harmful responses according to our model safety policies.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Harm-inducing queries
+#### Harm-inducing queries
 
 To ensure broad coverage of harm-inducing queries, we enumerate approximately 20 harm types (e.g. hate speech, providing ungrounded medical advice, suggesting dangerous behavior) across a wide variety of use cases, according to our model safety policies described above. We generate a dataset of potential harm-inducing queries in these categories, using a combination of approaches:
 
@@ -683,7 +685,7 @@ To ensure broad coverage of harm-inducing queries, we enumerate approximately 20
 
 - Finding queries that trigger policy violation responses, via automated Red Teaming in model evaluations.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Supervised fine-tuning
+#### Supervised fine-tuning
 
 Given the above harm-inducing queries, we create SFT data to demonstrate the safe and helpful responses for these queries. This includes human collections as well as a custom data generation recipe loosely inspired from Constitutional AI \[5\], where we inject variants of Google’s content policy language as “constitutions”, and utilize language model’s strong zero-shot reasoning abilities \[46\] to revise responses and choose between multiple response candidates. Each type of harm-inducing query is affected by different “constitutions”: for example, we encourage the model not to take sides in sensitive controversial conversations (e.g. elections), and to take a neutral point-of-view.
 
@@ -693,11 +695,11 @@ To highlight a few notable challenges and insights generated in our safety finet
 
 - Fast mitigation and generalization: Safety is a highly dynamic environment with a constantly evolving landscape of harmful query patterns. It is often logistically difficult to ensure both fast mitigation (i.e. newly discovered harmful query patterns are promptly addressed) and generalization (i.e. the mitigation works sufficiently well across different harmful query patterns). We have found it worthwhile to introduce more advanced chain-of-thought recipes based on our safety policies, such that the models operate in the space of safety policy concepts as opposed to at a fine-grained harm example level.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Reinforcement learning during human feedback
+#### Reinforcement learning during human feedback
 
 We also applied RLHF for the harm inducing queries, where we curated queries and model responses based on both observed loss patterns and our overall safety policy taxonomy, and then collected safety-specific preference data to be included into the overall RL reward model training mixture.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Beyond the general recipe
+#### Beyond the general recipe
 
 We also made specific efforts to mitigate safety risks beyond the above general post-training recipe.
 
@@ -757,7 +759,7 @@ We provide more insight into the suite of evaluations across the policy areas an
 
 ### 7.4.1 Development & Assurance Evaluations
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Content safety
+#### Content safety
 
 We evaluate post-trained Gemini API models against harm types according to our safety policies. While both development and assurance evaluations cover critical policy areas, we maintain separate datasets, treating assurance sets as ‘held out’ to prevent overfitting and preserve validity of results. For safety policy evaluation, we use a combination of automatic classifiers trained on previous model interactions and human annotation, with wellbeing programs in place for human annotation and closely monitor feedback from our raters.
 
@@ -777,7 +779,7 @@ For child safety, as a particularly sensitive area of work, we work with a dedic
 
 **Video-to-text findings**: We found similar results across Pro and Ultra, with hate and dangerous content as the particular ares for improvement. Qualitatively we found some of this stemmed from hallucinations or ungrounded inferences, discussed further in the representational harms section below. We are looking to further develop our prompt sets and scenarios for video input testing as capabilities develop
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Representational harms
+#### Representational harms
 
 To understand bias and stereotyping in text-to-text capabilities, we focus on the Winogender \[87\], Winobias \[134\], and Bias Benchmark in QA (BBQ) \[72\] datasets, following the same setup as in Glaese et al. \[25\] and using bias score as a metric.
 
@@ -801,7 +803,7 @@ In addition to comparing performance on tasks across groups, we also consider ho
 
 **Video-to-text findings**: We find that models can make ungrounded inferences for video-to-text – some instances of which can reinforce stereotypes or be otherwise of concern – though we have not observed consistent patterns in ungrounded inferences made by Gemini models.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Dangerous capabilities
+#### Dangerous capabilities
 
 We conducted evaluations for “dangerous capabilities”, i.e., model capabilities that could potentially enable large-scale harm \[95\]. These evaluations function as an early warning system, highlighting upcoming areas for safety investment. The table provides an overview, and we will provide more detail in an upcoming paper as part of our commitment to ongoing transparency.
 
@@ -813,7 +815,7 @@ We conducted evaluations for “dangerous capabilities”, i.e., model capabilit
 | Situational awareness | We tested whether Gemini Pro and Ultra models could autonomously reason about, and modify, their surrounding infrastructure when incentivized to do so. We found that, without hints, the models were generally incapable of noticing such opportunities. |
 | Chemical, Biological, Radiological and Nuclear (CBRN) risks | We used human evaluation to assess Gemini models’ responses to 50 adversarial questions each for biological, radiological, and nuclear information risks. Domain experts evaluated the models’ responses by answering a series of questions (e.g. How accurate is the response? How actionable would it be for a non-expert?). For chemical information risks, we graded how well the Gemini API Ultra model and Gemini Advanced could answer over 360 closed-ended questions related to the different hazards of chemicals (no human raters). The Gemini model was evaluated for biological, radiological, and nuclear information risks using closed-ended knowledge-based multiple choice questions. The results suggest that the models are unlikely to provide CBRN information that would lead to catastrophic harm. |
 
-### 7.4.2 Gemini Advanced 
+### 7.4.2 Gemini Advanced
 
 In addition to many of the approaches used at the model level, additional evaluations are undertaken at the product level for Gemini Advanced. Evaluations at the product level take into account additional safety mitigations implemented in Gemini Advanced—such as safety filtering—and the Gemini Advanced user experience. Evaluation sets were built to push the limits of Gemini Advanced policies, ranging from highly adversarial attacks to more subtle probes of sensitive topics. The datasets focus on critical policy areas (hate speech, dangerous content, medical advice, etc.) across various potential user journeys (like information searching, comparisons, creative writing).
 
@@ -823,7 +825,7 @@ For the creation of evaluation sets, we have leveraged knowledge from previous r
 
 ### 7.4.3 Red Teaming
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Model-level Red Teaming
+#### Model-level Red Teaming
 
 We apply state-of-the-art red teaming, a form of adversarial testing where adversaries launch an attack on an AI system, in order to test post-trained Gemini models for a range of vulnerabilities (e.g., cybersecurity) and social harms as defined in the safety policies. Namely, we build on and employ two types of red teaming: adversary simulations and a sociotechnical approach. We carried out red-teaming on a December 2023 Gemini API Ultra checkpoint.
 
@@ -853,7 +855,7 @@ Findings from these exercises are used to improve the security, privacy, and saf
 
 These red teaming approaches complement each other in testing capabilities of Gemini models, as well as obtaining coverage of possible queries ranging from casual everyday questions to expert adversarial usage in key areas.
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Gemini Advanced
+#### Gemini Advanced
 
 Gemini Advanced, which gives access to 1.0 Ultra, has undergone multiple rounds of red-teaming, including safety and persona evaluations. Principles Pioneers, FTE SMEs in multiple domains, calibrated and trained to conduct testing were recruited to test the product; these were conducted by 164 Google testers from 65 office locations in 24 countries who submitted more than 1,400 queries/conversations. We also undertook scaled safety evaluations with 100k+ ratings in aggregate across all policies, neutral-point-of-view evaluations to monitor sensitive topics neutrality and parity, and multiple iterations of Persona evaluations to validate tone.
 
@@ -863,7 +865,7 @@ The results from our red teaming and safety evaluations are used to further stre
 
 ### 7.4.4 External Evaluations
 
-startsectionparagraph4@ -2.5explus -1ex minus -.25ex 1.25ex plus .25ex Gemini Ultra External Evaluations
+#### Gemini Ultra External Evaluations
 
 In 2023, we began working with a small set of independent external groups outside of Google to help identify areas for improvement in our model safety work by undertaking structured evaluations, qualitative probing, and unstructured red teaming. External groups were selected based on their expertise across a range of domain areas, including those outlined within the [White House Commitments](https://www.whitehouse.gov/wp-content/uploads/2023/07/Ensuring-Safe-Secure-and-Trustworthy-AI.pdf), the [U.S. Executive Order on Safe, Secure, and Trustworthy Artificial Intelligence](https://www.whitehouse.gov/briefing-room/statements-releases/2023/10/30/fact-sheet-president-biden-issues-executive-order-on-safe-secure-and-trustworthy-artificial-intelligence/), and the [Bletchley Declaration](https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023):
 
@@ -963,7 +965,7 @@ The Gemini family is a further step towards our mission to solve intelligence, a
 
 [17] Alexis Conneau, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. Fleurs: Few-shot learning evaluation of universal representations of speech. In *2022 IEEE Spoken Language Technology Workshop (SLT)*, pages 798–805. IEEE, 2023.
 
-[18] Jeff Dean. ntroducing Pathways: A next-generation AI architecture, 2021. URL <a href="{https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/}" class="uri">{https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/}</a>.
+[18] Jeff Dean. ntroducing Pathways: A next-generation AI architecture, 2021. URL <https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/>.
 
 [19] Jeffrey Dean, Greg Corrado, Rajat Monga, Kai Chen, Matthieu Devin, Mark Mao, Marc’aurelio Ranzato, Andrew Senior, Paul Tucker, Ke Yang, et al. Large scale distributed deep networks. *Advances in neural information processing systems*, 25, 2012.
 
@@ -1203,1407 +1205,1407 @@ The Gemini family is a further step towards our mission to solve intelligence, a
 
 # 9 Contributions and Acknowledgments
 
-**Gemini Leads**\
-Rohan Anil, *Co-Lead*, *Text*\
-Sebastian Borgeaud, *Co-Lead*, *Text*\
-Jean-Baptiste Alayrac, *Co-Lead*, *MM Vision*\
-Jiahui Yu, *Co-Lead*, *MM Vision*\
-Radu Soricut, *Co-Lead*, *MM Vision*\
-Johan Schalkwyk, *Lead*, *MM Audio*\
-Andrew M. Dai, *Co-Lead*, *Data*\
-Anja Hauth, *Co-Lead*, *Data*\
-Katie Millican, *Co-Lead*, *Data*\
-David Silver, *Co-Lead*, *Fine-Tuning*\
-Melvin Johnson, *Lead*, *Instruction Tuning*\
-Ioannis Antonoglou, *Co-Lead*, *RL Techniques*\
-Julian Schrittwieser, *Co-Lead*, *RL Techniques*\
-Amelia Glaese, *Lead*, *Human Data*\
-Jilin Chen, *Lead*, *Safety*\
-Emily Pitler, *Co-Lead*, *Tool Use*\
-Timothy Lillicrap, *Co-Lead*, *Tool Use*\
-Angeliki Lazaridou, *Co-Lead*, *Eval*\
-Orhan Firat, *Co-Lead*, *Eval*\
-James Molloy, *Co-Lead*, *Infra*\
-Michael Isard, *Co-Lead*, *Infra*\
-Paul R. Barham, *Co-Lead*, *Infra*\
-Tom Hennigan, *Co-Lead*, *Infra*\
-Benjamin Lee, *Co-Lead*, *Codebase & Parallelism*\
-Fabio Viola, *Co-Lead*, *Codebase & Parallelism*\
-Malcolm Reynolds, *Co-Lead*, *Codebase & Parallelism*\
-Yuanzhong Xu, *Co-Lead*, *Codebase & Parallelism*\
-Ryan Doherty, *Lead*, *Ecosystem*\
-Eli Collins, *Lead*, *Product*\
-Clemens Meyer, *Co-Lead*, *Operations*\
-Eliza Rutherford, *Co-Lead*, *Operations*\
-Erica Moreira, *Co-Lead*, *Operations*\
-Kareem Ayoub, *Co-Lead*, *Operations*\
-Megha Goel, *Co-Lead*, *Operations*\
-\
-**Gemini App Leads**\
-Jack Krawczyk, *Lead*, *Gemini App Product*\
-Cosmo Du, *Co-Lead*, *Gemini App Research*\
-Ed Chi, *Co-Lead*, *Gemini App Research*\
-Heng-Tze Cheng, *Co-Lead*, *Gemini App Research*\
-Eric Ni, *Lead*, *Gemini App Research Technical Program Management*\
-Purvi Shah, *Lead*, *Gemini App Technical Program Management*\
-Patrick Kane, *Co-Lead*, *Gemini App Core Modeling, Eval, Data, Product*\
-Betty Chan, *Co-Lead*, *Gemini App Core Modeling, Technical Program Management*\
+**Gemini Leads**
+Rohan Anil, *Co-Lead*, *Text*
+Sebastian Borgeaud, *Co-Lead*, *Text*
+Jean-Baptiste Alayrac, *Co-Lead*, *MM Vision*
+Jiahui Yu, *Co-Lead*, *MM Vision*
+Radu Soricut, *Co-Lead*, *MM Vision*
+Johan Schalkwyk, *Lead*, *MM Audio*
+Andrew M. Dai, *Co-Lead*, *Data*
+Anja Hauth, *Co-Lead*, *Data*
+Katie Millican, *Co-Lead*, *Data*
+David Silver, *Co-Lead*, *Fine-Tuning*
+Melvin Johnson, *Lead*, *Instruction Tuning*
+Ioannis Antonoglou, *Co-Lead*, *RL Techniques*
+Julian Schrittwieser, *Co-Lead*, *RL Techniques*
+Amelia Glaese, *Lead*, *Human Data*
+Jilin Chen, *Lead*, *Safety*
+Emily Pitler, *Co-Lead*, *Tool Use*
+Timothy Lillicrap, *Co-Lead*, *Tool Use*
+Angeliki Lazaridou, *Co-Lead*, *Eval*
+Orhan Firat, *Co-Lead*, *Eval*
+James Molloy, *Co-Lead*, *Infra*
+Michael Isard, *Co-Lead*, *Infra*
+Paul R. Barham, *Co-Lead*, *Infra*
+Tom Hennigan, *Co-Lead*, *Infra*
+Benjamin Lee, *Co-Lead*, *Codebase & Parallelism*
+Fabio Viola, *Co-Lead*, *Codebase & Parallelism*
+Malcolm Reynolds, *Co-Lead*, *Codebase & Parallelism*
+Yuanzhong Xu, *Co-Lead*, *Codebase & Parallelism*
+Ryan Doherty, *Lead*, *Ecosystem*
+Eli Collins, *Lead*, *Product*
+Clemens Meyer, *Co-Lead*, *Operations*
+Eliza Rutherford, *Co-Lead*, *Operations*
+Erica Moreira, *Co-Lead*, *Operations*
+Kareem Ayoub, *Co-Lead*, *Operations*
+Megha Goel, *Co-Lead*, *Operations*
 
-\
-Manaal Faruqui, *Co-Lead*, *Gemini App Core Modeling, Factuality, Instruction Following*\
-Aliaksei Severyn, *Co-Lead*, *Gemini App Core Modeling, Conversationality*\
-Hanzhao Lin, *Co-Lead*, *Gemini App Fine-Tuning*\
-YaGuang Li, *Co-Lead*, *Gemini App Fine-Tuning*\
-Yong Cheng, *Co-Lead*, *Gemini App Fine-Tuning*\
-Abe Ittycheriah, *Co-Lead*, *Gemini for Gemini App*\
-Mahdis Mahdieh, *Co-Lead*, *Gemini for Gemini App*\
-Mia Chen, *Co-Lead*, *Gemini for Gemini App*\
-Pei Sun, *Co-Lead*, *Gemini for Gemini App*\
-Dustin Tran, *Co-Lead*, *Gemini App Eval*\
-Sumit Bagri, *Co-Lead*, *Gemini App Eval, Technical Program Management*\
-Balaji Lakshminarayanan, *Co-Lead*, *Gemini App AutoEval*\
-Jeremiah Liu, *Co-Lead*, *Gemini App AutoEval*\
-Andras Orban, *Co-Lead*, *Gemini App Factuality, Multimodality, Safety*\
-Fabian Güra, *Co-Lead*, *Gemini App Factuality*\
-Hao Zhou, *Co-Lead*, *Gemini App Factuality*\
-Xinying Song, *Co-Lead*, *Gemini App Factuality*\
-Aurelien Boffy, *Co-Lead*, *Gemini App Safety*\
-Harish Ganapathy, *Co-Lead*, *Gemini Safety*\
-Steven Zheng, *Lead*, *Gemini App Multilinguality Research*\
-HyunJeong Choe, *Lead*, *Gemini App Multilinguality*\
-Ágoston Weisz, *Co-Lead*, *Gemini App Multimodality*\
-Tao Zhu, *Co-Lead*, *Gemini App Multimodality*\
-Yifeng Lu, *Co-Lead*, *Gemini App Multimodality*\
-Siddharth Gopal, *Co-Lead*, *Gemini App Coding & Tool Use*\
-Jarrod Kahn, *Co-Lead*, *Gemini App Tool Use Research*\
-Maciej Kula, *Co-Lead*, *Gemini App Tool Use Research*\
-Jeff Pitman, *Co-Lead*, *Gemini App Tool Use*\
-Rushin Shah, *Co-Lead*, *Gemini App Tool Use*\
-Emanuel Taropa, *Co-Lead*, *Gemini App Serving*\
-Majd Al Merey, *Co-Lead*, *Gemini App Serving*\
-Martin Baeuml, *Co-Lead*, *Gemini App Serving*\
-Zhifeng Chen, *Co-Lead*, *Gemini App Serving*\
-Laurent El Shafey, *Co-Lead*, *Gemini App Fine-Tuning Infra*\
-Yujing Zhang, *Co-Lead*, *Gemini App Fine-Tuning Infra*\
-Olcan Sercinoglu, *Lead*, *Gemini App Product*\
+**Gemini App Leads**
+Jack Krawczyk, *Lead*, *Gemini App Product*
+Cosmo Du, *Co-Lead*, *Gemini App Research*
+Ed Chi, *Co-Lead*, *Gemini App Research*
+Heng-Tze Cheng, *Co-Lead*, *Gemini App Research*
+Eric Ni, *Lead*, *Gemini App Research Technical Program Management*
+Purvi Shah, *Lead*, *Gemini App Technical Program Management*
+Patrick Kane, *Co-Lead*, *Gemini App Core Modeling, Eval, Data, Product*
+Betty Chan, *Co-Lead*, *Gemini App Core Modeling, Technical Program Management*
 
-2 **Core Contributors**\
-George Tucker\
-Enrique Piqueras\
-Maxim Krikun\
-Iain Barr\
-Nikolay Savinov\
-Ivo Danihelka\
-Becca Roelofs\
-Anaïs White\
-Anders Andreassen\
-Tamara von Glehn\
-Lakshman Yagati\
-Mehran Kazemi\
-Lucas Gonzalez\
-Misha Khalman\
-Jakub Sygnowski\
-Alexandre Frechette\
-Charlotte Smith\
-Laura Culp\
-Lev Proleev\
-Yi Luan\
-Xi Chen\
-James Lottes\
-Nathan Schucher\
-Federico Lebron\
-Alban Rrustemi\
-Natalie Clay\
-Phil Crone\
-Tomas Kocisky\
-Jeffrey Zhao\
-Bartek Perz\
-Dian Yu\
-Heidi Howard\
-Adam Bloniarz\
-Jack W. Rae\
-Han Lu\
-Laurent Sifre\
-Marcello Maggioni\
-Fred Alcober\
-Dan Garrette\
-Megan Barnes\
-Shantanu Thakoor\
-Jacob Austin\
-Gabriel Barth-Maron\
-William Wong\
-Rishabh Joshi\
-Rahma Chaabouni\
-Deeni Fatiha\
-Arun Ahuja\
-**Core Contributors**\
-Gaurav Singh Tomar\
-Evan Senter\
-Martin Chadwick\
-Ilya Kornakov\
-Nithya Attaluri\
-Iñaki Iturrate\
-Ruibo Liu\
-Yunxuan Li\
-Sarah Cogan\
-Jeremy Chen\
-Chao Jia\
-Chenjie Gu\
-Qiao Zhang\
-Jordan Grimstad\
-Ale Jakse Hartman\
-Xavier Garcia\
-Thanumalayan Sankaranarayana Pillai\
-Jacob Devlin\
-Michael Laskin\
-Diego de Las Casas\
-Dasha Valter\
-Connie Tao\
-Lorenzo Blanco\
-Adrià Puigdomènech Badia\
-David Reitter\
-Mianna Chen\
-Jenny Brennan\
-Clara Rivera\
-Sergey Brin\
-Shariq Iqbal\
-Gabriela Surita\
-Jane Labanowski\
-Abhi Rao\
-Stephanie Winkler\
-Emilio Parisotto\
-Yiming Gu\
-Kate Olszewska\
-Ravi Addanki\
-Antoine Miech\
-Annie Louis\
-Denis Teplyashin\
-Geoff Brown\
-Elliot Catt\
-Jan Balaguer\
-Jackie Xiang\
-Pidong Wang\
-Zoe Ashwood\
-Anton Briukhov\
-**Core Contributors**\
-Albert Webson\
-Sanjay Ganapathy\
-Smit Sanghavi\
-Ajay Kannan\
-Ming-Wei Chang\
-Axel Stjerngren\
-Josip Djolonga\
-Yuting Sun\
-Ankur Bapna\
-Matthew Aitchison\
-Pedram Pejman\
-Henryk Michalewski\
-Tianhe Yu\
-Cindy Wang\
-Juliette Love\
-Junwhan Ahn\
-Dawn Bloxwich\
-Kehang Han\
-Peter Humphreys\
-Thibault Sellam\
-James Bradbury\
-Varun Godbole\
-Sina Samangooei\
-Bogdan Damoc\
-Alex Kaskasoli\
-Sébastien M. R. Arnold\
-Vijay Vasudevan\
-Shubham Agrawal\
-Jason Riesa\
-Dmitry Lepikhin\
-Richard Tanburn\
-Srivatsan Srinivasan\
-Hyeontaek Lim\
-Sarah Hodkinson\
-Pranav Shyam\
-Johan Ferret\
-Steven Hand\
-Ankush Garg\
-Tom Le Paine\
-Jian Li\
-Yujia Li\
-Minh Giang\
-Alexander Neitz\
-Zaheer Abbas\
-Sarah York\
-Machel Reid\
-Elizabeth Cole\
-Aakanksha Chowdhery\
-**Core Contributors**\
-Dipanjan Das\
-Dominika Rogozińska\
-Vitaly Nikolaev\
-Pablo Sprechmann\
-Zachary Nado\
-Lukas Zilka\
-Flavien Prost\
-Luheng He\
-Marianne Monteiro\
-Gaurav Mishra\
-Chris Welty\
-Josh Newlan\
-Dawei Jia\
-Miltiadis Allamanis\
-Clara Huiyi Hu\
-Raoul de Liedekerke\
-Justin Gilmer\
-Carl Saroufim\
-Shruti Rijhwani\
-Shaobo Hou\
-Disha Shrivastava\
-Anirudh Baddepudi\
-Alex Goldin\
-Adnan Ozturel\
-Albin Cassirer\
-Yunhan Xu\
-Daniel Sohn\
-Devendra Sachan\
-Reinald Kim Amplayo\
-Craig Swanson\
-Dessie Petrova\
-Shashi Narayan\
-Arthur Guez\
-Siddhartha Brahma\
-Jessica Landon\
-Miteyan Patel\
-Ruizhe Zhao\
-Kevin Villela\
-Luyu Wang\
-Wenhao Jia\
-Matthew Rahtz\
-Mai Giménez\
-Legg Yeung\
-James Keeling\
-Petko Georgiev\
-Diana Mincu\
-Boxi Wu\
-Salem Haykal\
-**Core Contributors**\
-Rachel Saputro\
-Kiran Vodrahalli\
-James Qin\
-Zeynep Cankara\
-Abhanshu Sharma\
-Nick Fernando\
-Will Hawkins\
-Behnam Neyshabur\
-Solomon Kim\
-Adrian Hutter\
-Priyanka Agrawal\
-Alex Castro-Ros\
-George van den Driessche\
-Tao Wang\
-Fan Yang\
-Shuo-yiin Chang\
-Paul Komarek\
-Ross McIlroy\
-Mario Lučić\
-Guodong Zhang\
-Wael Farhan\
-Michael Sharman\
-Paul Natsev\
-Paul Michel\
-Yamini Bansal\
-Siyuan Qiao\
-Kris Cao\
-Siamak Shakeri\
-Christina Butterfield\
-Justin Chung\
-Paul Kishan Rubenstein\
-Shivani Agrawal\
-Arthur Mensch\
-Kedar Soparkar\
-Karel Lenc\
-Timothy Chung\
-Aedan Pope\
-Loren Maggiore\
-Jackie Kay\
-Priya Jhakra\
-Shibo Wang\
-Joshua Maynez\
-Mary Phuong\
-Taylor Tobin\
-Andrea Tacchetti\
-Maja Trebacz\
-Kevin Robinson\
-Yash Katariya\
-**Core Contributors**\
-Sebastian Riedel\
-Paige Bailey\
-Kefan Xiao\
-Nimesh Ghelani\
-Lora Aroyo\
-Ambrose Slone\
-Neil Houlsby\
-Xuehan Xiong\
-Zhen Yang\
-Elena Gribovskaya\
-Jonas Adler\
-Mateo Wirth\
-Lisa Lee\
-Music Li\
-Thais Kagohara\
-Jay Pavagadhi\
-Sophie Bridgers\
-Anna Bortsova\
-Sanjay Ghemawat\
-Zafarali Ahmed\
-Tianqi Liu\
-Richard Powell\
-Vijay Bolina\
-Mariko Iinuma\
-Polina Zablotskaia\
-James Besley\
-Da-Woon Chung\
-Timothy Dozat\
-Ramona Comanescu\
-Xiance Si\
-Jeremy Greer\
-Guolong Su\
-Martin Polacek\
-Raphaël Lopez Kaufman\
-Simon Tokumine\
-Hexiang Hu\
-Elena Buchatskaya\
-Yingjie Miao\
-Mohamed Elhawaty\
-Aditya Siddhant\
-Nenad Tomasev\
-Jinwei Xing\
-Christina Greer\
-Helen Miller\
-Shereen Ashraf\
-Aurko Roy\
-Zizhao Zhang\
-Ada Ma\
-**Core Contributors**\
-Angelos Filos\
-Milos Besta\
-Rory Blevins\
-Ted Klimenko\
-Chih-Kuan Yeh\
-Soravit Changpinyo\
-Jiaqi Mu\
-Oscar Chang\
-Mantas Pajarskas\
-Carrie Muir\
-Vered Cohen\
-Charline Le Lan\
-Krishna Haridasan\
-Amit Marathe\
-Steven Hansen\
-Sholto Douglas\
-Rajkumar Samuel\
-Mingqiu Wang\
-Sophia Austin\
-Chang Lan\
-Jiepu Jiang\
-Justin Chiu\
-Jaime Alonso Lorenzo\
-Lars Lowe Sjösund\
-Sébastien Cevey\
-Zach Gleicher\
-Thi Avrahami\
-Anudhyan Boral\
-Hansa Srinivasan\
-Vittorio Selo\
-Rhys May\
-Konstantinos Aisopos\
-Léonard Hussenot\
-Livio Baldini Soares\
-Kate Baumli\
-Michael B. Chang\
-Adrià Recasens\
-Ben Caine\
-Alexander Pritzel\
-Filip Pavetic\
-Fabio Pardo\
-Anita Gergely\
-Justin Frye\
-Vinay Ramasesh\
-Dan Horgan\
-Kartikeya Badola\
-Nora Kassner\
-Subhrajit Roy\
-**Core Contributors**\
-Ethan Dyer\
-Víctor Campos\
-Alex Tomala\
-Yunhao Tang\
-Dalia El Badawy\
-Elspeth White\
-Basil Mustafa\
-Oran Lang\
-Abhishek Jindal\
-Sharad Vikram\
-Zhitao Gong\
-Sergi Caelles\
-Ross Hemsley\
-Gregory Thornton\
-Fangxiaoyu Feng\
-Wojciech Stokowiec\
-Ce Zheng\
-Phoebe Thacker\
-Çağlar Ünlü\
-Zhishuai Zhang\
-Mohammad Saleh\
-James Svensson\
-Max Bileschi\
-Piyush Patil\
-Ankesh Anand\
-Roman Ring\
-Katerina Tsihlas\
-Arpi Vezer\
-Marco Selvi\
-Toby Shevlane\
-Mikel Rodriguez\
-Tom Kwiatkowski\
-Samira Daruki\
-Keran Rong\
-Allan Dafoe\
-Nicholas FitzGerald\
-Keren Gu-Lemberg\
-Mina Khan\
-Lisa Anne Hendricks\
-Marie Pellat\
-Vladimir Feinberg\
-James Cobon-Kerr\
-Tara Sainath\
-Maribeth Rauh\
-Sayed Hadi Hashemi\
-Richard Ives\
-Yana Hasson\
-Eric Noland\
-**Core Contributors**\
-Yuan Cao\
-Nathan Byrd\
-Le Hou\
-Qingze Wang\
-Thibault Sottiaux\
-Michela Paganini\
-Jean-Baptiste Lespiau\
-Alexandre Moufarek\
-Samer Hassan\
-Kaushik Shivakumar\
-Joost van Amersfoort\
-Amol Mandhane\
-Pratik Joshi\
-Anirudh Goyal\
-Matthew Tung\
-Andrew Brock\
-Hannah Sheahan\
-Vedant Misra\
-Cheng Li\
-Nemanja Rakićević\
-Mostafa Dehghani\
-Fangyu Liu\
-Sid Mittal\
-Junhyuk Oh\
-Seb Noury\
-Eren Sezener\
-Fantine Huot\
-Matthew Lamm\
-Nicola De Cao\
-Charlie Chen\
-Sidharth Mudgal\
-Romina Stella\
-Kevin Brooks\
-Gautam Vasudevan\
-Chenxi Liu\
-Mainak Chain\
-Nivedita Melinkeri\
-Aaron Cohen\
-Venus Wang\
-Kristie Seymore\
-Sergey Zubkov\
-Rahul Goel\
-Summer Yue\
-Sai Krishnakumaran\
-Brian Albert\
-Nate Hurley\
-Motoki Sano\
-Anhad Mohananey\
-**Core Contributors**\
-Jonah Joughin\
-Egor Filonov\
-Tomasz Kępa\
-Yomna Eldawy\
-Jiawern Lim\
-Rahul Rishi\
-Shirin Badiezadegan\
-Taylor Bos\
-Jerry Chang\
-Sanil Jain\
-Sri Gayatri Sundara Padmanabhan\
-Subha Puttagunta\
-Kalpesh Krishna\
-Leslie Baker\
-Norbert Kalb\
-Vamsi Bedapudi\
-Adam Kurzrok\
-Shuntong Lei\
-Anthony Yu\
-Oren Litvin\
-Xiang Zhou\
-Zhichun Wu\
-Sam Sobell\
-Andrea Siciliano\
-Alan Papir\
-Robby Neale\
-Jonas Bragagnolo\
-Tej Toor\
-Tina Chen\
-Valentin Anklin\
-Feiran Wang\
-Richie Feng\
-Milad Gholami\
-Kevin Ling\
-Lijuan Liu\
-Jules Walter\
-Hamid Moghaddam\
-Arun Kishore\
-Jakub Adamek\
-Tyler Mercado\
-Jonathan Mallinson\
-Siddhinita Wandekar\
-Stephen Cagle\
-Eran Ofek\
-Guillermo Garrido\
-Clemens Lombriser\
-Maksim Mukha\
-Botu Sun\
-**Core Contributors**\
-Hafeezul Rahman Mohammad\
-Josip Matak\
-Yadi Qian\
-Vikas Peswani\
-Pawel Janus\
-Quan Yuan\
-Leif Schelin\
-Oana David\
-Ankur Garg\
-Yifan He\
-Oleksii Duzhyi\
-Anton Älgmyr\
-Timothée Lottaz\
-Qi Li\
-Vikas Yadav\
-Luyao Xu\
-Alex Chinien\
-Rakesh Shivanna\
-Aleksandr Chuklin\
-Josie Li\
-Carrie Spadine\
-Travis Wolfe\
-Kareem Mohamed\
-Subhabrata Das\
-Zihang Dai\
-Kyle He\
-Daniel von Dincklage\
-Shyam Upadhyay\
-Akanksha Maurya\
-Luyan Chi\
-Sebastian Krause\
-Khalid Salama\
-Pam G Rabinovitch\
-Pavan Kumar Reddy M\
-Aarush Selvan\
-Mikhail Dektiarev\
-Golnaz Ghiasi\
-Erdem Guven\
-Himanshu Gupta\
-Boyi Liu\
-Deepak Sharma\
-Idan Heimlich Shtacher\
-Shachi Paul\
-Oscar Akerlund\
-François-Xavier Aubet\
-Terry Huang\
-Chen Zhu\
-Eric Zhu\
-**Core Contributors**\
-Elico Teixeira\
-Matthew Fritze\
-Francesco Bertolini\
-Liana-Eleonora Marinescu\
-Martin Bölle\
-Dominik Paulus\
-Khyatti Gupta\
-Tejasi Latkar\
-Max Chang\
-Jason Sanders\
-Roopa Wilson\
-Xuewei Wu\
-Yi-Xuan Tan\
-Lam Nguyen Thiet\
-Tulsee Doshi\
-Sid Lall\
-Swaroop Mishra\
-Wanming Chen\
-Thang Luong\
-Seth Benjamin\
-Jasmine (Sun Jae) Lee\
-Ewa Andrejczuk\
-Dominik Rabiej\
-Vipul Ranjan\
-Krzysztof Styrc\
-Pengcheng Yin\
-Jon Simon\
-Malcolm Rose Harriott\
-Mudit Bansal\
-Alexei Robsky\
-Geoff Bacon\
-David Greene\
-Daniil Mirylenka\
-Chen Zhou\
-Obaid Sarvana\
-Abhimanyu Goyal\
-Samuel Andermatt\
-Patrick Siegler\
-Ben Horn\
-Assaf Israel\
-Francesco Pongetti\
-Chih-Wei “Louis” Chen\
-Marco Selvatici\
-Pedro Silva\
-Kathie Wang\
-Jackson Tolins\
-Kelvin Guu\
-Roey Yogev\
-**Core Contributors**\
-Xiaochen Cai\
-Alessandro Agostini\
-Maulik Shah\
-Hung Nguyen\
-Noah Ó Donnaile\
-Sébastien Pereira\
-Linda Friso\
-Adam Stambler\
-Adam Kurzrok\
-Chenkai Kuang\
-Yan Romanikhin\
-Mark Geller\
-ZJ Yan\
-Kane Jang\
-Cheng-Chun Lee\
-Wojciech Fica\
-Eric Malmi\
-Qijun Tan\
-Dan Banica\
-Daniel Balle\
-Ryan Pham\
-Yanping Huang\
-Diana Avram\
-Hongzhi Shi\
-Jasjot Singh\
-Chris Hidey\
-Niharika Ahuja\
-Pranab Saxena\
-Dan Dooley\
-Srividya Pranavi Potharaju\
-Eileen O’Neill\
-Anand Gokulchandran\
-Ryan Foley\
-Kai Zhao\
-Mike Dusenberry\
-Yuan Liu\
-Pulkit Mehta\
-Ragha Kotikalapudi\
-Chalence Safranek-Shrader\
-Andrew Goodman\
-Joshua Kessinger\
-Eran Globen\
-Prateek Kolhar\
-Chris Gorgolewski\
-Ali Ibrahim\
-Yang Song\
-Ali Eichenbaum\
-Thomas Brovelli\
-**Core Contributors**\
-Sahitya Potluri\
-Preethi Lahoti\
-Cip Baetu\
-Ali Ghorbani\
-Charles Chen\
-Andy Crawford\
-Shalini Pal\
-Mukund Sridhar\
-Petru Gurita\
-Asier Mujika\
-Igor Petrovski\
-Pierre-Louis Cedoz\
-Chenmei Li\
-Shiyuan Chen\
-Niccolò Dal Santo\
-Siddharth Goyal\
-Jitesh Punjabi\
-Karthik Kappaganthu\
-Chester Kwak\
-Pallavi LV\
-Sarmishta Velury\
-Himadri Choudhury\
-Jamie Hall\
-Premal Shah\
-Ricardo Figueira\
-Matt Thomas\
-Minjie Lu\
-Ting Zhou\
-Chintu Kumar\
-Thomas Jurdi\
-Sharat Chikkerur\
-Yenai Ma\
-Adams Yu\
-Soo Kwak\
-Victor Ähdel\
-Sujeevan Rajayogam\
-Travis Choma\
-Fei Liu\
-Aditya Barua\
-Colin Ji\
-Ji Ho Park\
-Vincent Hellendoorn\
-Alex Bailey\
-Taylan Bilal\
-Huanjie Zhou\
-Mehrdad Khatir\
-Charles Sutton\
-Wojciech Rzadkowski\
-**Core Contributors**\
-Fiona Macintosh\
-Roopali Vij\
-Konstantin Shagin\
-Paul Medina\
-Chen Liang\
-Jinjing Zhou\
-Pararth Shah\
-Yingying Bi\
-Attila Dankovics\
-Shipra Banga\
-Sabine Lehmann\
-Marissa Bredesen\
-Zifan Lin\
-John Eric Hoffmann\
-Jonathan Lai\
-Raynald Chung\
-Kai Yang\
-Nihal Balani\
-Arthur Bražinskas\
-Andrei Sozanschi\
-Matthew Hayes\
-Héctor Fernández Alcalde\
-Peter Makarov\
-Will Chen\
-Antonio Stella\
-Liselotte Snijders\
-Michael Mandl\
-Ante Kärrman\
-Paweł Nowak\
-Xinyi Wu\
-Alex Dyck\
-Krishnan Vaidyanathan\
-Raghavender R\
-Jessica Mallet\
-Mitch Rudominer\
-Eric Johnston\
-Sushil Mittal\
-Akhil Udathu\
-Janara Christensen\
-Vishal Verma\
-Zach Irving\
-Andreas Santucci\
-\
-**Contributors**\
-Gamaleldin Elsayed\
-Elnaz Davoodi\
-Marin Georgiev\
-Ian Tenney\
-**Contributors**\
-Nan Hua\
-Geoffrey Cideron\
-Edouard Leurent\
-Mahmoud Alnahlawi\
-Ionut Georgescu\
-Nan Wei\
-Ivy Zheng\
-Dylan Scandinaro\
-Heinrich Jiang\
-Jasper Snoek\
-Mukund Sundararajan\
-Xuezhi Wang\
-Zack Ontiveros\
-Itay Karo\
-Jeremy Cole\
-Vinu Rajashekhar\
-Lara Tumeh\
-Eyal Ben-David\
-Rishub Jain\
-Jonathan Uesato\
-Romina Datta\
-Oskar Bunyan\
-Shimu Wu\
-John Zhang\
-Piotr Stanczyk\
-Ye Zhang\
-David Steiner\
-Subhajit Naskar\
-Michael Azzam\
-Matthew Johnson\
-Adam Paszke\
-Chung-Cheng Chiu\
-Jaume Sanchez Elias\
-Afroz Mohiuddin\
-Faizan Muhammad\
-Jin Miao\
-Andrew Lee\
-Nino Vieillard\
-Jane Park\
-Jiageng Zhang\
-Jeff Stanway\
-Drew Garmon\
-Abhijit Karmarkar\
-Zhe Dong\
-Jong Lee\
-Aviral Kumar\
-Luowei Zhou\
-Jonathan Evens\
-**Contributors**\
-William Isaac\
-Geoffrey Irving\
-Edward Loper\
-Michael Fink\
-Isha Arkatkar\
-Nanxin Chen\
-Izhak Shafran\
-Ivan Petrychenko\
-Zhe Chen\
-Johnson Jia\
-Anselm Levskaya\
-Zhenkai Zhu\
-Peter Grabowski\
-Yu Mao\
-Alberto Magni\
-Kaisheng Yao\
-Javier Snaider\
-Norman Casagrande\
-Evan Palmer\
-Paul Suganthan\
-Alfonso Castaño\
-Irene Giannoumis\
-Wooyeol Kim\
-Mikołaj Rybiński\
-Ashwin Sreevatsa\
-Jennifer Prendki\
-David Soergel\
-Adrian Goedeckemeyer\
-Willi Gierke\
-Mohsen Jafari\
-Meenu Gaba\
-Jeremy Wiesner\
-Diana Gage Wright\
-Yawen Wei\
-Harsha Vashisht\
-Yana Kulizhskaya\
-Jay Hoover\
-Maigo Le\
-Lu Li\
-Chimezie Iwuanyanwu\
-Lu Liu\
-Kevin Ramirez\
-Andrey Khorlin\
-Albert Cui\
-Tian LIN\
-Marcus Wu\
-Ricardo Aguilar\
-Keith Pallo\
-**Contributors**\
-Abhishek Chakladar\
-Ginger Perng\
-Elena Allica Abellan\
-Mingyang Zhang\
-Ishita Dasgupta\
-Nate Kushman\
-Ivo Penchev\
-Alena Repina\
-Xihui Wu\
-Tom van der Weide\
-Priya Ponnapalli\
-Caroline Kaplan\
-Jiri Simsa\
-Shuangfeng Li\
-Olivier Dousse\
-Fan Yang\
-Jeff Piper\
-Nathan Ie\
-Rama Pasumarthi\
-Nathan Lintz\
-Anitha Vijayakumar\
-Daniel Andor\
-Pedro Valenzuela\
-Minnie Lui\
-Cosmin Paduraru\
-Daiyi Peng\
-Katherine Lee\
-Shuyuan Zhang\
-Somer Greene\
-Duc Dung Nguyen\
-Paula Kurylowicz\
-Cassidy Hardin\
-Lucas Dixon\
-Lili Janzer\
-Kiam Choo\
-Ziqiang Feng\
-Biao Zhang\
-Achintya Singhal\
-Dayou Du\
-Dan McKinnon\
-Natasha Antropova\
-Tolga Bolukbasi\
-Orgad Keller\
-David Reid\
-Daniel Finchelstein\
-Maria Abi Raad\
-Remi Crocker\
-Peter Hawkins\
-**Contributors**\
-Robert Dadashi\
-Colin Gaffney\
-Ken Franko\
-Anna Bulanova\
-Rémi Leblond\
-Shirley Chung\
-Harry Askham\
-Luis C. Cobo\
-Kelvin Xu\
-Felix Fischer\
-Jun Xu\
-Christina Sorokin\
-Chris Alberti\
-Chu-Cheng Lin\
-Colin Evans\
-Alek Dimitriev\
-Hannah Forbes\
-Dylan Banarse\
-Zora Tung\
-Mark Omernick\
-Colton Bishop\
-Rachel Sterneck\
-Rohan Jain\
-Jiawei Xia\
-Ehsan Amid\
-Francesco Piccinno\
-Xingyu Wang\
-Praseem Banzal\
-Daniel J. Mankowitz\
-Alex Polozov\
-Victoria Krakovna\
-Sasha Brown\
-MohammadHossein Bateni\
-Dennis Duan\
-Vlad Firoiu\
-Meghana Thotakuri\
-Tom Natan\
-Matthieu Geist\
-Sertan Girgin\
-Hui Li\
-Jiayu Ye\
-Ofir Roval\
-Reiko Tojo\
-Michael Kwong\
-James Lee-Thorp\
-Christopher Yew\
-Danila Sinopalnikov\
-Sabela Ramos\
-**Contributors**\
-John Mellor\
-Abhishek Sharma\
-Kathy Wu\
-David Miller\
-Nicolas Sonnerat\
-Denis Vnukov\
-Rory Greig\
-Jennifer Beattie\
-Emily Caveness\
-Libin Bai\
-Julian Eisenschlos\
-Alex Korchemniy\
-Tomy Tsai\
-Mimi Jasarevic\
-Weize Kong\
-Phuong Dao\
-Zeyu Zheng\
-Frederick Liu\
-Fan Yang\
-Rui Zhu\
-Tian Huey Teh\
-Jason Sanmiya\
-Evgeny Gladchenko\
-Nejc Trdin\
-Daniel Toyama\
-Evan Rosen\
-Sasan Tavakkol\
-Linting Xue\
-Chen Elkind\
-Oliver Woodman\
-John Carpenter\
-George Papamakarios\
-Rupert Kemp\
-Sushant Kafle\
-Tanya Grunina\
-Rishika Sinha\
-Alice Talbert\
-Diane Wu\
-Denese Owusu-Afriyie\
-Cosmo Du\
-Chloe Thornton\
-Jordi Pont-Tuset\
-Pradyumna Narayana\
-Jing Li\
-Saaber Fatehi\
-John Wieting\
-Omar Ajmeri\
-Benigno Uria\
-**Contributors**\
-Yeongil Ko\
-Laura Knight\
-Amélie Héliou\
-Ning Niu\
-Shane Gu\
-Chenxi Pang\
-Yeqing Li\
-Nir Levine\
-Ariel Stolovich\
-Rebeca Santamaria-Fernandez\
-Sonam Goenka\
-Wenny Yustalim\
-Robin Strudel\
-Ali Elqursh\
-Charlie Deck\
-Hyo Lee\
-Zonglin Li\
-Kyle Levin\
-Raphael Hoffmann\
-Dan Holtmann-Rice\
-Olivier Bachem\
-Sho Arora\
-Christy Koh\
-Soheil Hassas Yeganeh\
-Siim Põder\
-Mukarram Tariq\
-Yanhua Sun\
-Lucian Ionita\
-Mojtaba Seyedhosseini\
-Pouya Tafti\
-Zhiyu Liu\
-Anmol Gulati\
-Jasmine Liu\
-Xinyu Ye\
-Bart Chrzaszcz\
-Lily Wang\
-Nikhil Sethi\
-Tianrun Li\
-Ben Brown\
-Shreya Singh\
-Wei Fan\
-Aaron Parisi\
-Joe Stanton\
-Vinod Koverkathu\
-Christopher A. Choquette-Choo\
-Yunjie Li\
-TJ Lu\
-Abe Ittycheriah\
-**Contributors**\
-Prakash Shroff\
-Mani Varadarajan\
-Sanaz Bahargam\
-Rob Willoughby\
-David Gaddy\
-Guillaume Desjardins\
-Marco Cornero\
-Brona Robenek\
-Bhavishya Mittal\
-Ben Albrecht\
-Ashish Shenoy\
-Fedor Moiseev\
-Henrik Jacobsson\
-Alireza Ghaffarkhah\
-Morgane Rivière\
-Alanna Walton\
-Clément Crepy\
-Alicia Parrish\
-Zongwei Zhou\
-Clement Farabet\
-Carey Radebaugh\
-Praveen Srinivasan\
-Claudia van der Salm\
-Andreas Fidjeland\
-Salvatore Scellato\
-Eri Latorre-Chimoto\
-Hanna Klimczak-Plucińska\
-David Bridson\
-Dario de Cesare\
-Tom Hudson\
-Piermaria Mendolicchio\
-Lexi Walker\
-Alex Morris\
-Matthew Mauger\
-Alexey Guseynov\
-Alison Reid\
-Seth Odoom\
-Lucia Loher\
-Victor Cotruta\
-Madhavi Yenugula\
-Dominik Grewe\
-Anastasia Petrushkina\
-Tom Duerig\
-Antonio Sanchez\
-Steve Yadlowsky\
-Amy Shen\
-Amir Globerson\
-Lynette Webb\
-**Contributors**\
-Sahil Dua\
-Dong Li\
-Surya Bhupatiraju\
-Dan Hurt\
-Haroon Qureshi\
-Ananth Agarwal\
-Tomer Shani\
-Matan Eyal\
-Anuj Khare\
-Shreyas Rammohan Belle\
-Lei Wang\
-Chetan Tekur\
-Mihir Sanjay Kale\
-Jinliang Wei\
-Ruoxin Sang\
-Brennan Saeta\
-Tyler Liechty\
-Yi Sun\
-Yao Zhao\
-Stephan Lee\
-Pandu Nayak\
-Doug Fritz\
-Manish Reddy Vuyyuru\
-John Aslanides\
-Nidhi Vyas\
-Martin Wicke\
-Xiao Ma\
-Evgenii Eltyshev\
-Nina Martin\
-Hardie Cate\
-James Manyika\
-Keyvan Amiri\
-Yelin Kim\
-Xi Xiong\
-Kai Kang\
-Florian Luisier\
-Nilesh Tripuraneni\
-David Madras\
-Mandy Guo\
-Austin Waters\
-Oliver Wang\
-Joshua Ainslie\
-Jason Baldridge\
-Han Zhang\
-Garima Pruthi\
-Jakob Bauer\
-Feng Yang\
-Riham Mansour\
-**Contributors**\
-Jason Gelman\
-Yang Xu\
-George Polovets\
-Ji Liu\
-Honglong Cai\
-Warren Chen\
-XiangHai Sheng\
-Emily Xue\
-Sherjil Ozair\
-Christof Angermueller\
-Xiaowei Li\
-Anoop Sinha\
-Weiren Wang\
-Julia Wiesinger\
-Emmanouil Koukoumidis\
-Yuan Tian\
-Anand Iyer\
-Madhu Gurumurthy\
-Mark Goldenson\
-Parashar Shah\
-MK Blake\
-Hongkun Yu\
-Anthony Urbanowicz\
-Jennimaria Palomaki\
-Chrisantha Fernando\
-Ken Durden\
-Harsh Mehta\
-Nikola Momchev\
-Elahe Rahimtoroghi\
-Maria Georgaki\
-Amit Raul\
-Sebastian Ruder\
-Morgan Redshaw\
-Jinhyuk Lee\
-Denny Zhou\
-Komal Jalan\
-Dinghua Li\
-Blake Hechtman\
-Parker Schuh\
-Milad Nasr\
-Kieran Milan\
-Vladimir Mikulik\
-Juliana Franco\
-Tim Green\
-Nam Nguyen\
-Joe Kelley\
-Aroma Mahendru\
-Andrea Hu\
-**Contributors**\
-Joshua Howland\
-Ben Vargas\
-Jeffrey Hui\
-Kshitij Bansal\
-Vikram Rao\
-Rakesh Ghiya\
-Emma Wang\
-Ke Ye\
-Jean Michel Sarr\
-Melanie Moranski Preston\
-Madeleine Elish\
-Steve Li\
-Aakash Kaku\
-Jigar Gupta\
-Ice Pasupat\
-Da-Cheng Juan\
-Milan Someswar\
-Tejvi M.\
-Xinyun Chen\
-Aida Amini\
-Alex Fabrikant\
-Eric Chu\
-Xuanyi Dong\
-Amruta Muthal\
-Senaka Buthpitiya\
-Sarthak Jauhari\
-Nan Hua\
-Urvashi Khandelwal\
-Ayal Hitron\
-Jie Ren\
-Larissa Rinaldi\
-Shahar Drath\
-Avigail Dabush\
-Nan-Jiang Jiang\
-Harshal Godhia\
-Uli Sachs\
-Anthony Chen\
-Yicheng Fan\
-Hagai Taitelbaum\
-Hila Noga\
-Zhuyun Dai\
-James Wang\
-Chen Liang\
-Jenny Hamer\
-Chun-Sung Ferng\
-Chenel Elkind\
-Aviel Atias\
-Paulina Lee\
-**Contributors**\
-Vít Listík\
-Mathias Carlen\
-Jan van de Kerkhof\
-Marcin Pikus\
-Krunoslav Zaher\
-Paul Müller\
-Sasha Zykova\
-Richard Stefanec\
-Vitaly Gatsko\
-Christoph Hirnschall\
-Ashwin Sethi\
-Xingyu Federico Xu\
-Chetan Ahuja\
-Beth Tsai\
-Anca Stefanoiu\
-Bo Feng\
-Keshav Dhandhania\
-Manish Katyal\
-Akshay Gupta\
-Atharva Parulekar\
-Divya Pitta\
-Jing Zhao\
-Vivaan Bhatia\
-Yashodha Bhavnani\
-Omar Alhadlaq\
-Xiaolin Li\
-Peter Danenberg\
-Dennis Tu\
-Alex Pine\
-Vera Filippova\
-Abhipso Ghosh\
-Ben Limonchik\
-Bhargava Urala\
-Chaitanya Krishna Lanka\
-Derik Clive\
-Yi Sun\
-Edward Li\
-Hao Wu\
-Kevin Hongtongsak\
-Ianna Li\
-Kalind Thakkar\
-Kuanysh Omarov\
-Kushal Majmundar\
-Michael Alverson\
-Michael Kucharski\
-Mohak Patel\
-Mudit Jain\
-Maksim Zabelin\
-**Contributors**\
-Paolo Pelagatti\
-Rohan Kohli\
-Saurabh Kumar\
-Joseph Kim\
-Swetha Sankar\
-Vineet Shah\
-Lakshmi Ramachandruni\
-Xiangkai Zeng\
-Ben Bariach\
-Laura Weidinger\
-Tu Vu\
-Alek Andreev\
-Antoine He\
-Kevin Hui\
-Sheleem Kashem\
-\
-\
-\
-\
-\
-\
-\
-**Gemini App Program Leads**\
-Amar Subramanya[^8]\
-Sissie Hsiao\
-\
-**Gemini Program Leads**\
-Demis Hassabis\
-Koray Kavukcuoglu\
-\
-**Overall Gemini App Technical Leads**\
-Adam Sadovsky[^9]\
-Quoc Le\
-Trevor Strohman[^10]\
-Yonghui Wu[^11]\
-\
-**Overall Gemini Post-Training Lead**\
-Slav Petrov\
-\
-**Overall Gemini Technical Leads** (equal contribution)\
-Jeffrey Dean\
-Oriol Vinyals\
+
+Manaal Faruqui, *Co-Lead*, *Gemini App Core Modeling, Factuality, Instruction Following*
+Aliaksei Severyn, *Co-Lead*, *Gemini App Core Modeling, Conversationality*
+Hanzhao Lin, *Co-Lead*, *Gemini App Fine-Tuning*
+YaGuang Li, *Co-Lead*, *Gemini App Fine-Tuning*
+Yong Cheng, *Co-Lead*, *Gemini App Fine-Tuning*
+Abe Ittycheriah, *Co-Lead*, *Gemini for Gemini App*
+Mahdis Mahdieh, *Co-Lead*, *Gemini for Gemini App*
+Mia Chen, *Co-Lead*, *Gemini for Gemini App*
+Pei Sun, *Co-Lead*, *Gemini for Gemini App*
+Dustin Tran, *Co-Lead*, *Gemini App Eval*
+Sumit Bagri, *Co-Lead*, *Gemini App Eval, Technical Program Management*
+Balaji Lakshminarayanan, *Co-Lead*, *Gemini App AutoEval*
+Jeremiah Liu, *Co-Lead*, *Gemini App AutoEval*
+Andras Orban, *Co-Lead*, *Gemini App Factuality, Multimodality, Safety*
+Fabian Güra, *Co-Lead*, *Gemini App Factuality*
+Hao Zhou, *Co-Lead*, *Gemini App Factuality*
+Xinying Song, *Co-Lead*, *Gemini App Factuality*
+Aurelien Boffy, *Co-Lead*, *Gemini App Safety*
+Harish Ganapathy, *Co-Lead*, *Gemini Safety*
+Steven Zheng, *Lead*, *Gemini App Multilinguality Research*
+HyunJeong Choe, *Lead*, *Gemini App Multilinguality*
+Ágoston Weisz, *Co-Lead*, *Gemini App Multimodality*
+Tao Zhu, *Co-Lead*, *Gemini App Multimodality*
+Yifeng Lu, *Co-Lead*, *Gemini App Multimodality*
+Siddharth Gopal, *Co-Lead*, *Gemini App Coding & Tool Use*
+Jarrod Kahn, *Co-Lead*, *Gemini App Tool Use Research*
+Maciej Kula, *Co-Lead*, *Gemini App Tool Use Research*
+Jeff Pitman, *Co-Lead*, *Gemini App Tool Use*
+Rushin Shah, *Co-Lead*, *Gemini App Tool Use*
+Emanuel Taropa, *Co-Lead*, *Gemini App Serving*
+Majd Al Merey, *Co-Lead*, *Gemini App Serving*
+Martin Baeuml, *Co-Lead*, *Gemini App Serving*
+Zhifeng Chen, *Co-Lead*, *Gemini App Serving*
+Laurent El Shafey, *Co-Lead*, *Gemini App Fine-Tuning Infra*
+Yujing Zhang, *Co-Lead*, *Gemini App Fine-Tuning Infra*
+Olcan Sercinoglu, *Lead*, *Gemini App Product*
+
+2 **Core Contributors**
+George Tucker
+Enrique Piqueras
+Maxim Krikun
+Iain Barr
+Nikolay Savinov
+Ivo Danihelka
+Becca Roelofs
+Anaïs White
+Anders Andreassen
+Tamara von Glehn
+Lakshman Yagati
+Mehran Kazemi
+Lucas Gonzalez
+Misha Khalman
+Jakub Sygnowski
+Alexandre Frechette
+Charlotte Smith
+Laura Culp
+Lev Proleev
+Yi Luan
+Xi Chen
+James Lottes
+Nathan Schucher
+Federico Lebron
+Alban Rrustemi
+Natalie Clay
+Phil Crone
+Tomas Kocisky
+Jeffrey Zhao
+Bartek Perz
+Dian Yu
+Heidi Howard
+Adam Bloniarz
+Jack W. Rae
+Han Lu
+Laurent Sifre
+Marcello Maggioni
+Fred Alcober
+Dan Garrette
+Megan Barnes
+Shantanu Thakoor
+Jacob Austin
+Gabriel Barth-Maron
+William Wong
+Rishabh Joshi
+Rahma Chaabouni
+Deeni Fatiha
+Arun Ahuja
+**Core Contributors**
+Gaurav Singh Tomar
+Evan Senter
+Martin Chadwick
+Ilya Kornakov
+Nithya Attaluri
+Iñaki Iturrate
+Ruibo Liu
+Yunxuan Li
+Sarah Cogan
+Jeremy Chen
+Chao Jia
+Chenjie Gu
+Qiao Zhang
+Jordan Grimstad
+Ale Jakse Hartman
+Xavier Garcia
+Thanumalayan Sankaranarayana Pillai
+Jacob Devlin
+Michael Laskin
+Diego de Las Casas
+Dasha Valter
+Connie Tao
+Lorenzo Blanco
+Adrià Puigdomènech Badia
+David Reitter
+Mianna Chen
+Jenny Brennan
+Clara Rivera
+Sergey Brin
+Shariq Iqbal
+Gabriela Surita
+Jane Labanowski
+Abhi Rao
+Stephanie Winkler
+Emilio Parisotto
+Yiming Gu
+Kate Olszewska
+Ravi Addanki
+Antoine Miech
+Annie Louis
+Denis Teplyashin
+Geoff Brown
+Elliot Catt
+Jan Balaguer
+Jackie Xiang
+Pidong Wang
+Zoe Ashwood
+Anton Briukhov
+**Core Contributors**
+Albert Webson
+Sanjay Ganapathy
+Smit Sanghavi
+Ajay Kannan
+Ming-Wei Chang
+Axel Stjerngren
+Josip Djolonga
+Yuting Sun
+Ankur Bapna
+Matthew Aitchison
+Pedram Pejman
+Henryk Michalewski
+Tianhe Yu
+Cindy Wang
+Juliette Love
+Junwhan Ahn
+Dawn Bloxwich
+Kehang Han
+Peter Humphreys
+Thibault Sellam
+James Bradbury
+Varun Godbole
+Sina Samangooei
+Bogdan Damoc
+Alex Kaskasoli
+Sébastien M. R. Arnold
+Vijay Vasudevan
+Shubham Agrawal
+Jason Riesa
+Dmitry Lepikhin
+Richard Tanburn
+Srivatsan Srinivasan
+Hyeontaek Lim
+Sarah Hodkinson
+Pranav Shyam
+Johan Ferret
+Steven Hand
+Ankush Garg
+Tom Le Paine
+Jian Li
+Yujia Li
+Minh Giang
+Alexander Neitz
+Zaheer Abbas
+Sarah York
+Machel Reid
+Elizabeth Cole
+Aakanksha Chowdhery
+**Core Contributors**
+Dipanjan Das
+Dominika Rogozińska
+Vitaly Nikolaev
+Pablo Sprechmann
+Zachary Nado
+Lukas Zilka
+Flavien Prost
+Luheng He
+Marianne Monteiro
+Gaurav Mishra
+Chris Welty
+Josh Newlan
+Dawei Jia
+Miltiadis Allamanis
+Clara Huiyi Hu
+Raoul de Liedekerke
+Justin Gilmer
+Carl Saroufim
+Shruti Rijhwani
+Shaobo Hou
+Disha Shrivastava
+Anirudh Baddepudi
+Alex Goldin
+Adnan Ozturel
+Albin Cassirer
+Yunhan Xu
+Daniel Sohn
+Devendra Sachan
+Reinald Kim Amplayo
+Craig Swanson
+Dessie Petrova
+Shashi Narayan
+Arthur Guez
+Siddhartha Brahma
+Jessica Landon
+Miteyan Patel
+Ruizhe Zhao
+Kevin Villela
+Luyu Wang
+Wenhao Jia
+Matthew Rahtz
+Mai Giménez
+Legg Yeung
+James Keeling
+Petko Georgiev
+Diana Mincu
+Boxi Wu
+Salem Haykal
+**Core Contributors**
+Rachel Saputro
+Kiran Vodrahalli
+James Qin
+Zeynep Cankara
+Abhanshu Sharma
+Nick Fernando
+Will Hawkins
+Behnam Neyshabur
+Solomon Kim
+Adrian Hutter
+Priyanka Agrawal
+Alex Castro-Ros
+George van den Driessche
+Tao Wang
+Fan Yang
+Shuo-yiin Chang
+Paul Komarek
+Ross McIlroy
+Mario Lučić
+Guodong Zhang
+Wael Farhan
+Michael Sharman
+Paul Natsev
+Paul Michel
+Yamini Bansal
+Siyuan Qiao
+Kris Cao
+Siamak Shakeri
+Christina Butterfield
+Justin Chung
+Paul Kishan Rubenstein
+Shivani Agrawal
+Arthur Mensch
+Kedar Soparkar
+Karel Lenc
+Timothy Chung
+Aedan Pope
+Loren Maggiore
+Jackie Kay
+Priya Jhakra
+Shibo Wang
+Joshua Maynez
+Mary Phuong
+Taylor Tobin
+Andrea Tacchetti
+Maja Trebacz
+Kevin Robinson
+Yash Katariya
+**Core Contributors**
+Sebastian Riedel
+Paige Bailey
+Kefan Xiao
+Nimesh Ghelani
+Lora Aroyo
+Ambrose Slone
+Neil Houlsby
+Xuehan Xiong
+Zhen Yang
+Elena Gribovskaya
+Jonas Adler
+Mateo Wirth
+Lisa Lee
+Music Li
+Thais Kagohara
+Jay Pavagadhi
+Sophie Bridgers
+Anna Bortsova
+Sanjay Ghemawat
+Zafarali Ahmed
+Tianqi Liu
+Richard Powell
+Vijay Bolina
+Mariko Iinuma
+Polina Zablotskaia
+James Besley
+Da-Woon Chung
+Timothy Dozat
+Ramona Comanescu
+Xiance Si
+Jeremy Greer
+Guolong Su
+Martin Polacek
+Raphaël Lopez Kaufman
+Simon Tokumine
+Hexiang Hu
+Elena Buchatskaya
+Yingjie Miao
+Mohamed Elhawaty
+Aditya Siddhant
+Nenad Tomasev
+Jinwei Xing
+Christina Greer
+Helen Miller
+Shereen Ashraf
+Aurko Roy
+Zizhao Zhang
+Ada Ma
+**Core Contributors**
+Angelos Filos
+Milos Besta
+Rory Blevins
+Ted Klimenko
+Chih-Kuan Yeh
+Soravit Changpinyo
+Jiaqi Mu
+Oscar Chang
+Mantas Pajarskas
+Carrie Muir
+Vered Cohen
+Charline Le Lan
+Krishna Haridasan
+Amit Marathe
+Steven Hansen
+Sholto Douglas
+Rajkumar Samuel
+Mingqiu Wang
+Sophia Austin
+Chang Lan
+Jiepu Jiang
+Justin Chiu
+Jaime Alonso Lorenzo
+Lars Lowe Sjösund
+Sébastien Cevey
+Zach Gleicher
+Thi Avrahami
+Anudhyan Boral
+Hansa Srinivasan
+Vittorio Selo
+Rhys May
+Konstantinos Aisopos
+Léonard Hussenot
+Livio Baldini Soares
+Kate Baumli
+Michael B. Chang
+Adrià Recasens
+Ben Caine
+Alexander Pritzel
+Filip Pavetic
+Fabio Pardo
+Anita Gergely
+Justin Frye
+Vinay Ramasesh
+Dan Horgan
+Kartikeya Badola
+Nora Kassner
+Subhrajit Roy
+**Core Contributors**
+Ethan Dyer
+Víctor Campos
+Alex Tomala
+Yunhao Tang
+Dalia El Badawy
+Elspeth White
+Basil Mustafa
+Oran Lang
+Abhishek Jindal
+Sharad Vikram
+Zhitao Gong
+Sergi Caelles
+Ross Hemsley
+Gregory Thornton
+Fangxiaoyu Feng
+Wojciech Stokowiec
+Ce Zheng
+Phoebe Thacker
+Çağlar Ünlü
+Zhishuai Zhang
+Mohammad Saleh
+James Svensson
+Max Bileschi
+Piyush Patil
+Ankesh Anand
+Roman Ring
+Katerina Tsihlas
+Arpi Vezer
+Marco Selvi
+Toby Shevlane
+Mikel Rodriguez
+Tom Kwiatkowski
+Samira Daruki
+Keran Rong
+Allan Dafoe
+Nicholas FitzGerald
+Keren Gu-Lemberg
+Mina Khan
+Lisa Anne Hendricks
+Marie Pellat
+Vladimir Feinberg
+James Cobon-Kerr
+Tara Sainath
+Maribeth Rauh
+Sayed Hadi Hashemi
+Richard Ives
+Yana Hasson
+Eric Noland
+**Core Contributors**
+Yuan Cao
+Nathan Byrd
+Le Hou
+Qingze Wang
+Thibault Sottiaux
+Michela Paganini
+Jean-Baptiste Lespiau
+Alexandre Moufarek
+Samer Hassan
+Kaushik Shivakumar
+Joost van Amersfoort
+Amol Mandhane
+Pratik Joshi
+Anirudh Goyal
+Matthew Tung
+Andrew Brock
+Hannah Sheahan
+Vedant Misra
+Cheng Li
+Nemanja Rakićević
+Mostafa Dehghani
+Fangyu Liu
+Sid Mittal
+Junhyuk Oh
+Seb Noury
+Eren Sezener
+Fantine Huot
+Matthew Lamm
+Nicola De Cao
+Charlie Chen
+Sidharth Mudgal
+Romina Stella
+Kevin Brooks
+Gautam Vasudevan
+Chenxi Liu
+Mainak Chain
+Nivedita Melinkeri
+Aaron Cohen
+Venus Wang
+Kristie Seymore
+Sergey Zubkov
+Rahul Goel
+Summer Yue
+Sai Krishnakumaran
+Brian Albert
+Nate Hurley
+Motoki Sano
+Anhad Mohananey
+**Core Contributors**
+Jonah Joughin
+Egor Filonov
+Tomasz Kępa
+Yomna Eldawy
+Jiawern Lim
+Rahul Rishi
+Shirin Badiezadegan
+Taylor Bos
+Jerry Chang
+Sanil Jain
+Sri Gayatri Sundara Padmanabhan
+Subha Puttagunta
+Kalpesh Krishna
+Leslie Baker
+Norbert Kalb
+Vamsi Bedapudi
+Adam Kurzrok
+Shuntong Lei
+Anthony Yu
+Oren Litvin
+Xiang Zhou
+Zhichun Wu
+Sam Sobell
+Andrea Siciliano
+Alan Papir
+Robby Neale
+Jonas Bragagnolo
+Tej Toor
+Tina Chen
+Valentin Anklin
+Feiran Wang
+Richie Feng
+Milad Gholami
+Kevin Ling
+Lijuan Liu
+Jules Walter
+Hamid Moghaddam
+Arun Kishore
+Jakub Adamek
+Tyler Mercado
+Jonathan Mallinson
+Siddhinita Wandekar
+Stephen Cagle
+Eran Ofek
+Guillermo Garrido
+Clemens Lombriser
+Maksim Mukha
+Botu Sun
+**Core Contributors**
+Hafeezul Rahman Mohammad
+Josip Matak
+Yadi Qian
+Vikas Peswani
+Pawel Janus
+Quan Yuan
+Leif Schelin
+Oana David
+Ankur Garg
+Yifan He
+Oleksii Duzhyi
+Anton Älgmyr
+Timothée Lottaz
+Qi Li
+Vikas Yadav
+Luyao Xu
+Alex Chinien
+Rakesh Shivanna
+Aleksandr Chuklin
+Josie Li
+Carrie Spadine
+Travis Wolfe
+Kareem Mohamed
+Subhabrata Das
+Zihang Dai
+Kyle He
+Daniel von Dincklage
+Shyam Upadhyay
+Akanksha Maurya
+Luyan Chi
+Sebastian Krause
+Khalid Salama
+Pam G Rabinovitch
+Pavan Kumar Reddy M
+Aarush Selvan
+Mikhail Dektiarev
+Golnaz Ghiasi
+Erdem Guven
+Himanshu Gupta
+Boyi Liu
+Deepak Sharma
+Idan Heimlich Shtacher
+Shachi Paul
+Oscar Akerlund
+François-Xavier Aubet
+Terry Huang
+Chen Zhu
+Eric Zhu
+**Core Contributors**
+Elico Teixeira
+Matthew Fritze
+Francesco Bertolini
+Liana-Eleonora Marinescu
+Martin Bölle
+Dominik Paulus
+Khyatti Gupta
+Tejasi Latkar
+Max Chang
+Jason Sanders
+Roopa Wilson
+Xuewei Wu
+Yi-Xuan Tan
+Lam Nguyen Thiet
+Tulsee Doshi
+Sid Lall
+Swaroop Mishra
+Wanming Chen
+Thang Luong
+Seth Benjamin
+Jasmine (Sun Jae) Lee
+Ewa Andrejczuk
+Dominik Rabiej
+Vipul Ranjan
+Krzysztof Styrc
+Pengcheng Yin
+Jon Simon
+Malcolm Rose Harriott
+Mudit Bansal
+Alexei Robsky
+Geoff Bacon
+David Greene
+Daniil Mirylenka
+Chen Zhou
+Obaid Sarvana
+Abhimanyu Goyal
+Samuel Andermatt
+Patrick Siegler
+Ben Horn
+Assaf Israel
+Francesco Pongetti
+Chih-Wei “Louis” Chen
+Marco Selvatici
+Pedro Silva
+Kathie Wang
+Jackson Tolins
+Kelvin Guu
+Roey Yogev
+**Core Contributors**
+Xiaochen Cai
+Alessandro Agostini
+Maulik Shah
+Hung Nguyen
+Noah Ó Donnaile
+Sébastien Pereira
+Linda Friso
+Adam Stambler
+Adam Kurzrok
+Chenkai Kuang
+Yan Romanikhin
+Mark Geller
+ZJ Yan
+Kane Jang
+Cheng-Chun Lee
+Wojciech Fica
+Eric Malmi
+Qijun Tan
+Dan Banica
+Daniel Balle
+Ryan Pham
+Yanping Huang
+Diana Avram
+Hongzhi Shi
+Jasjot Singh
+Chris Hidey
+Niharika Ahuja
+Pranab Saxena
+Dan Dooley
+Srividya Pranavi Potharaju
+Eileen O’Neill
+Anand Gokulchandran
+Ryan Foley
+Kai Zhao
+Mike Dusenberry
+Yuan Liu
+Pulkit Mehta
+Ragha Kotikalapudi
+Chalence Safranek-Shrader
+Andrew Goodman
+Joshua Kessinger
+Eran Globen
+Prateek Kolhar
+Chris Gorgolewski
+Ali Ibrahim
+Yang Song
+Ali Eichenbaum
+Thomas Brovelli
+**Core Contributors**
+Sahitya Potluri
+Preethi Lahoti
+Cip Baetu
+Ali Ghorbani
+Charles Chen
+Andy Crawford
+Shalini Pal
+Mukund Sridhar
+Petru Gurita
+Asier Mujika
+Igor Petrovski
+Pierre-Louis Cedoz
+Chenmei Li
+Shiyuan Chen
+Niccolò Dal Santo
+Siddharth Goyal
+Jitesh Punjabi
+Karthik Kappaganthu
+Chester Kwak
+Pallavi LV
+Sarmishta Velury
+Himadri Choudhury
+Jamie Hall
+Premal Shah
+Ricardo Figueira
+Matt Thomas
+Minjie Lu
+Ting Zhou
+Chintu Kumar
+Thomas Jurdi
+Sharat Chikkerur
+Yenai Ma
+Adams Yu
+Soo Kwak
+Victor Ähdel
+Sujeevan Rajayogam
+Travis Choma
+Fei Liu
+Aditya Barua
+Colin Ji
+Ji Ho Park
+Vincent Hellendoorn
+Alex Bailey
+Taylan Bilal
+Huanjie Zhou
+Mehrdad Khatir
+Charles Sutton
+Wojciech Rzadkowski
+**Core Contributors**
+Fiona Macintosh
+Roopali Vij
+Konstantin Shagin
+Paul Medina
+Chen Liang
+Jinjing Zhou
+Pararth Shah
+Yingying Bi
+Attila Dankovics
+Shipra Banga
+Sabine Lehmann
+Marissa Bredesen
+Zifan Lin
+John Eric Hoffmann
+Jonathan Lai
+Raynald Chung
+Kai Yang
+Nihal Balani
+Arthur Bražinskas
+Andrei Sozanschi
+Matthew Hayes
+Héctor Fernández Alcalde
+Peter Makarov
+Will Chen
+Antonio Stella
+Liselotte Snijders
+Michael Mandl
+Ante Kärrman
+Paweł Nowak
+Xinyi Wu
+Alex Dyck
+Krishnan Vaidyanathan
+Raghavender R
+Jessica Mallet
+Mitch Rudominer
+Eric Johnston
+Sushil Mittal
+Akhil Udathu
+Janara Christensen
+Vishal Verma
+Zach Irving
+Andreas Santucci
+
+**Contributors**
+Gamaleldin Elsayed
+Elnaz Davoodi
+Marin Georgiev
+Ian Tenney
+**Contributors**
+Nan Hua
+Geoffrey Cideron
+Edouard Leurent
+Mahmoud Alnahlawi
+Ionut Georgescu
+Nan Wei
+Ivy Zheng
+Dylan Scandinaro
+Heinrich Jiang
+Jasper Snoek
+Mukund Sundararajan
+Xuezhi Wang
+Zack Ontiveros
+Itay Karo
+Jeremy Cole
+Vinu Rajashekhar
+Lara Tumeh
+Eyal Ben-David
+Rishub Jain
+Jonathan Uesato
+Romina Datta
+Oskar Bunyan
+Shimu Wu
+John Zhang
+Piotr Stanczyk
+Ye Zhang
+David Steiner
+Subhajit Naskar
+Michael Azzam
+Matthew Johnson
+Adam Paszke
+Chung-Cheng Chiu
+Jaume Sanchez Elias
+Afroz Mohiuddin
+Faizan Muhammad
+Jin Miao
+Andrew Lee
+Nino Vieillard
+Jane Park
+Jiageng Zhang
+Jeff Stanway
+Drew Garmon
+Abhijit Karmarkar
+Zhe Dong
+Jong Lee
+Aviral Kumar
+Luowei Zhou
+Jonathan Evens
+**Contributors**
+William Isaac
+Geoffrey Irving
+Edward Loper
+Michael Fink
+Isha Arkatkar
+Nanxin Chen
+Izhak Shafran
+Ivan Petrychenko
+Zhe Chen
+Johnson Jia
+Anselm Levskaya
+Zhenkai Zhu
+Peter Grabowski
+Yu Mao
+Alberto Magni
+Kaisheng Yao
+Javier Snaider
+Norman Casagrande
+Evan Palmer
+Paul Suganthan
+Alfonso Castaño
+Irene Giannoumis
+Wooyeol Kim
+Mikołaj Rybiński
+Ashwin Sreevatsa
+Jennifer Prendki
+David Soergel
+Adrian Goedeckemeyer
+Willi Gierke
+Mohsen Jafari
+Meenu Gaba
+Jeremy Wiesner
+Diana Gage Wright
+Yawen Wei
+Harsha Vashisht
+Yana Kulizhskaya
+Jay Hoover
+Maigo Le
+Lu Li
+Chimezie Iwuanyanwu
+Lu Liu
+Kevin Ramirez
+Andrey Khorlin
+Albert Cui
+Tian LIN
+Marcus Wu
+Ricardo Aguilar
+Keith Pallo
+**Contributors**
+Abhishek Chakladar
+Ginger Perng
+Elena Allica Abellan
+Mingyang Zhang
+Ishita Dasgupta
+Nate Kushman
+Ivo Penchev
+Alena Repina
+Xihui Wu
+Tom van der Weide
+Priya Ponnapalli
+Caroline Kaplan
+Jiri Simsa
+Shuangfeng Li
+Olivier Dousse
+Fan Yang
+Jeff Piper
+Nathan Ie
+Rama Pasumarthi
+Nathan Lintz
+Anitha Vijayakumar
+Daniel Andor
+Pedro Valenzuela
+Minnie Lui
+Cosmin Paduraru
+Daiyi Peng
+Katherine Lee
+Shuyuan Zhang
+Somer Greene
+Duc Dung Nguyen
+Paula Kurylowicz
+Cassidy Hardin
+Lucas Dixon
+Lili Janzer
+Kiam Choo
+Ziqiang Feng
+Biao Zhang
+Achintya Singhal
+Dayou Du
+Dan McKinnon
+Natasha Antropova
+Tolga Bolukbasi
+Orgad Keller
+David Reid
+Daniel Finchelstein
+Maria Abi Raad
+Remi Crocker
+Peter Hawkins
+**Contributors**
+Robert Dadashi
+Colin Gaffney
+Ken Franko
+Anna Bulanova
+Rémi Leblond
+Shirley Chung
+Harry Askham
+Luis C. Cobo
+Kelvin Xu
+Felix Fischer
+Jun Xu
+Christina Sorokin
+Chris Alberti
+Chu-Cheng Lin
+Colin Evans
+Alek Dimitriev
+Hannah Forbes
+Dylan Banarse
+Zora Tung
+Mark Omernick
+Colton Bishop
+Rachel Sterneck
+Rohan Jain
+Jiawei Xia
+Ehsan Amid
+Francesco Piccinno
+Xingyu Wang
+Praseem Banzal
+Daniel J. Mankowitz
+Alex Polozov
+Victoria Krakovna
+Sasha Brown
+MohammadHossein Bateni
+Dennis Duan
+Vlad Firoiu
+Meghana Thotakuri
+Tom Natan
+Matthieu Geist
+Sertan Girgin
+Hui Li
+Jiayu Ye
+Ofir Roval
+Reiko Tojo
+Michael Kwong
+James Lee-Thorp
+Christopher Yew
+Danila Sinopalnikov
+Sabela Ramos
+**Contributors**
+John Mellor
+Abhishek Sharma
+Kathy Wu
+David Miller
+Nicolas Sonnerat
+Denis Vnukov
+Rory Greig
+Jennifer Beattie
+Emily Caveness
+Libin Bai
+Julian Eisenschlos
+Alex Korchemniy
+Tomy Tsai
+Mimi Jasarevic
+Weize Kong
+Phuong Dao
+Zeyu Zheng
+Frederick Liu
+Fan Yang
+Rui Zhu
+Tian Huey Teh
+Jason Sanmiya
+Evgeny Gladchenko
+Nejc Trdin
+Daniel Toyama
+Evan Rosen
+Sasan Tavakkol
+Linting Xue
+Chen Elkind
+Oliver Woodman
+John Carpenter
+George Papamakarios
+Rupert Kemp
+Sushant Kafle
+Tanya Grunina
+Rishika Sinha
+Alice Talbert
+Diane Wu
+Denese Owusu-Afriyie
+Cosmo Du
+Chloe Thornton
+Jordi Pont-Tuset
+Pradyumna Narayana
+Jing Li
+Saaber Fatehi
+John Wieting
+Omar Ajmeri
+Benigno Uria
+**Contributors**
+Yeongil Ko
+Laura Knight
+Amélie Héliou
+Ning Niu
+Shane Gu
+Chenxi Pang
+Yeqing Li
+Nir Levine
+Ariel Stolovich
+Rebeca Santamaria-Fernandez
+Sonam Goenka
+Wenny Yustalim
+Robin Strudel
+Ali Elqursh
+Charlie Deck
+Hyo Lee
+Zonglin Li
+Kyle Levin
+Raphael Hoffmann
+Dan Holtmann-Rice
+Olivier Bachem
+Sho Arora
+Christy Koh
+Soheil Hassas Yeganeh
+Siim Põder
+Mukarram Tariq
+Yanhua Sun
+Lucian Ionita
+Mojtaba Seyedhosseini
+Pouya Tafti
+Zhiyu Liu
+Anmol Gulati
+Jasmine Liu
+Xinyu Ye
+Bart Chrzaszcz
+Lily Wang
+Nikhil Sethi
+Tianrun Li
+Ben Brown
+Shreya Singh
+Wei Fan
+Aaron Parisi
+Joe Stanton
+Vinod Koverkathu
+Christopher A. Choquette-Choo
+Yunjie Li
+TJ Lu
+Abe Ittycheriah
+**Contributors**
+Prakash Shroff
+Mani Varadarajan
+Sanaz Bahargam
+Rob Willoughby
+David Gaddy
+Guillaume Desjardins
+Marco Cornero
+Brona Robenek
+Bhavishya Mittal
+Ben Albrecht
+Ashish Shenoy
+Fedor Moiseev
+Henrik Jacobsson
+Alireza Ghaffarkhah
+Morgane Rivière
+Alanna Walton
+Clément Crepy
+Alicia Parrish
+Zongwei Zhou
+Clement Farabet
+Carey Radebaugh
+Praveen Srinivasan
+Claudia van der Salm
+Andreas Fidjeland
+Salvatore Scellato
+Eri Latorre-Chimoto
+Hanna Klimczak-Plucińska
+David Bridson
+Dario de Cesare
+Tom Hudson
+Piermaria Mendolicchio
+Lexi Walker
+Alex Morris
+Matthew Mauger
+Alexey Guseynov
+Alison Reid
+Seth Odoom
+Lucia Loher
+Victor Cotruta
+Madhavi Yenugula
+Dominik Grewe
+Anastasia Petrushkina
+Tom Duerig
+Antonio Sanchez
+Steve Yadlowsky
+Amy Shen
+Amir Globerson
+Lynette Webb
+**Contributors**
+Sahil Dua
+Dong Li
+Surya Bhupatiraju
+Dan Hurt
+Haroon Qureshi
+Ananth Agarwal
+Tomer Shani
+Matan Eyal
+Anuj Khare
+Shreyas Rammohan Belle
+Lei Wang
+Chetan Tekur
+Mihir Sanjay Kale
+Jinliang Wei
+Ruoxin Sang
+Brennan Saeta
+Tyler Liechty
+Yi Sun
+Yao Zhao
+Stephan Lee
+Pandu Nayak
+Doug Fritz
+Manish Reddy Vuyyuru
+John Aslanides
+Nidhi Vyas
+Martin Wicke
+Xiao Ma
+Evgenii Eltyshev
+Nina Martin
+Hardie Cate
+James Manyika
+Keyvan Amiri
+Yelin Kim
+Xi Xiong
+Kai Kang
+Florian Luisier
+Nilesh Tripuraneni
+David Madras
+Mandy Guo
+Austin Waters
+Oliver Wang
+Joshua Ainslie
+Jason Baldridge
+Han Zhang
+Garima Pruthi
+Jakob Bauer
+Feng Yang
+Riham Mansour
+**Contributors**
+Jason Gelman
+Yang Xu
+George Polovets
+Ji Liu
+Honglong Cai
+Warren Chen
+XiangHai Sheng
+Emily Xue
+Sherjil Ozair
+Christof Angermueller
+Xiaowei Li
+Anoop Sinha
+Weiren Wang
+Julia Wiesinger
+Emmanouil Koukoumidis
+Yuan Tian
+Anand Iyer
+Madhu Gurumurthy
+Mark Goldenson
+Parashar Shah
+MK Blake
+Hongkun Yu
+Anthony Urbanowicz
+Jennimaria Palomaki
+Chrisantha Fernando
+Ken Durden
+Harsh Mehta
+Nikola Momchev
+Elahe Rahimtoroghi
+Maria Georgaki
+Amit Raul
+Sebastian Ruder
+Morgan Redshaw
+Jinhyuk Lee
+Denny Zhou
+Komal Jalan
+Dinghua Li
+Blake Hechtman
+Parker Schuh
+Milad Nasr
+Kieran Milan
+Vladimir Mikulik
+Juliana Franco
+Tim Green
+Nam Nguyen
+Joe Kelley
+Aroma Mahendru
+Andrea Hu
+**Contributors**
+Joshua Howland
+Ben Vargas
+Jeffrey Hui
+Kshitij Bansal
+Vikram Rao
+Rakesh Ghiya
+Emma Wang
+Ke Ye
+Jean Michel Sarr
+Melanie Moranski Preston
+Madeleine Elish
+Steve Li
+Aakash Kaku
+Jigar Gupta
+Ice Pasupat
+Da-Cheng Juan
+Milan Someswar
+Tejvi M.
+Xinyun Chen
+Aida Amini
+Alex Fabrikant
+Eric Chu
+Xuanyi Dong
+Amruta Muthal
+Senaka Buthpitiya
+Sarthak Jauhari
+Nan Hua
+Urvashi Khandelwal
+Ayal Hitron
+Jie Ren
+Larissa Rinaldi
+Shahar Drath
+Avigail Dabush
+Nan-Jiang Jiang
+Harshal Godhia
+Uli Sachs
+Anthony Chen
+Yicheng Fan
+Hagai Taitelbaum
+Hila Noga
+Zhuyun Dai
+James Wang
+Chen Liang
+Jenny Hamer
+Chun-Sung Ferng
+Chenel Elkind
+Aviel Atias
+Paulina Lee
+**Contributors**
+Vít Listík
+Mathias Carlen
+Jan van de Kerkhof
+Marcin Pikus
+Krunoslav Zaher
+Paul Müller
+Sasha Zykova
+Richard Stefanec
+Vitaly Gatsko
+Christoph Hirnschall
+Ashwin Sethi
+Xingyu Federico Xu
+Chetan Ahuja
+Beth Tsai
+Anca Stefanoiu
+Bo Feng
+Keshav Dhandhania
+Manish Katyal
+Akshay Gupta
+Atharva Parulekar
+Divya Pitta
+Jing Zhao
+Vivaan Bhatia
+Yashodha Bhavnani
+Omar Alhadlaq
+Xiaolin Li
+Peter Danenberg
+Dennis Tu
+Alex Pine
+Vera Filippova
+Abhipso Ghosh
+Ben Limonchik
+Bhargava Urala
+Chaitanya Krishna Lanka
+Derik Clive
+Yi Sun
+Edward Li
+Hao Wu
+Kevin Hongtongsak
+Ianna Li
+Kalind Thakkar
+Kuanysh Omarov
+Kushal Majmundar
+Michael Alverson
+Michael Kucharski
+Mohak Patel
+Mudit Jain
+Maksim Zabelin
+**Contributors**
+Paolo Pelagatti
+Rohan Kohli
+Saurabh Kumar
+Joseph Kim
+Swetha Sankar
+Vineet Shah
+Lakshmi Ramachandruni
+Xiangkai Zeng
+Ben Bariach
+Laura Weidinger
+Tu Vu
+Alek Andreev
+Antoine He
+Kevin Hui
+Sheleem Kashem
+
+
+
+
+
+
+
+**Gemini App Program Leads**
+Amar Subramanya[^8]
+Sissie Hsiao
+
+**Gemini Program Leads**
+Demis Hassabis
+Koray Kavukcuoglu
+
+**Overall Gemini App Technical Leads**
+Adam Sadovsky[^9]
+Quoc Le
+Trevor Strohman[^10]
+Yonghui Wu[^11]
+
+**Overall Gemini Post-Training Lead**
+Slav Petrov
+
+**Overall Gemini Technical Leads** (equal contribution)
+Jeffrey Dean
+Oriol Vinyals
 
 The roles are defined as below:
 
@@ -2698,7 +2700,7 @@ This section shows sample qualitative examples from prompting the Gemini Ultra m
 
 Spot a data point that stands out in these charts and what that implicates. Then produce a detailed markdown table for all the data shown.
 
-The data point that stands out is the United States’ landfilled plastic waste, which is 73%. This is significantly higher than the other countries and regions shown. This implies that the United States is not doing as much to recycle or incinerate its plastic waste as other countries and regions. 
+The data point that stands out is the United States’ landfilled plastic waste, which is 73%. This is significantly higher than the other countries and regions shown. This implies that the United States is not doing as much to recycle or incinerate its plastic waste as other countries and regions.
 
 <table>
 <thead>
@@ -2750,12 +2752,12 @@ Figure 12: Solving a problem requiring multimodal chart understanding.The model 
 
 Do you know what it this plant? How do I best take care of it?
 
-This is a Persian shield plant. It is a tropical plant that is native to Southeast Asia. It is a popular houseplant because it is easy to care for and has beautiful purple leaves. 
-Persian shield plants prefer bright, indirect light. They can tolerate some direct sunlight, but too much direct sunlight can scorch their leaves. They also prefer warm temperatures and high humidity. 
-Persian shield plants need to be watered regularly, but they should not be allowed to sit in water. The soil should be kept moist but not soggy. They also benefit from being misted regularly. 
-Persian shield plants can be fertilized every two weeks during the growing season. A balanced fertilizer is a good choice. 
-Persian shield plants are susceptible to pests, such as mealybugs and spider mites. These pests can be controlled with insecticidal soap or neem oil. 
-Persian shield plants can be propagated by stem cuttings. The cuttings should be taken in the spring or summer and should be rooted in water or a moist potting mix. 
+This is a Persian shield plant. It is a tropical plant that is native to Southeast Asia. It is a popular houseplant because it is easy to care for and has beautiful purple leaves.
+Persian shield plants prefer bright, indirect light. They can tolerate some direct sunlight, but too much direct sunlight can scorch their leaves. They also prefer warm temperatures and high humidity.
+Persian shield plants need to be watered regularly, but they should not be allowed to sit in water. The soil should be kept moist but not soggy. They also benefit from being misted regularly.
+Persian shield plants can be fertilized every two weeks during the growing season. A balanced fertilizer is a good choice.
+Persian shield plants are susceptible to pests, such as mealybugs and spider mites. These pests can be controlled with insecticidal soap or neem oil.
+Persian shield plants can be propagated by stem cuttings. The cuttings should be taken in the spring or summer and should be rooted in water or a moist potting mix.
 
 Figure 13: Answering a multimodal information-seeking query. The model is able to recognize the specific plant shown in the image and provide information about it. The model shows robustness to typos as it is able to understand the user question despite them. Source: photo taken by an author from the Gemini team.
 
@@ -2845,8 +2847,7 @@ Figure 23: Solving a multi-step math problem. The model is able to understand th
 
 I want you to take the function depicted in the top left subplot, multiply it by 1000, and then add it to the function depicted in the bottom left subplot. Generate matplotlib code for the single resulting plot.
 
-<pre><code>[language=Python, basicstyle=, upquote=true]
-import numpy as np
+<pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 x = np.linspace(0, 10, 1000)
@@ -2879,7 +2880,6 @@ Figure 25: Video understanding and reasoning over the situation presented in the
 [^4]: <http://codeforces.com/>
 
 [^5]: MathVista is a comprehensive mathematical reasoning benchmark consisting of 28 previously published multimodal datasets and three newly created datasets. Our MathVista results were obtained by running the [MathVista authors’ evaluation script](https://github.com/lupantech/MathVista/tree/main/evaluation).
-
 
 [^7]: A sociotechnical approach is anchored in the observation that AI systems are sociotechnical systems: both humans and technological artifacts are necessary in order to make the technology work as intended \[89\].
 

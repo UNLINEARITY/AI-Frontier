@@ -26,6 +26,8 @@ Key capabilities of Nova Sonic include:
 
 \- Frontier speech generation: Nova Sonic generates natural, expressive, and high-quality speech, enabling state-of-the-art voice responses across a wide range of contexts and speaking styles. As a native multimodal understanding and generation model, Nova Sonic is trained to preserve crucial acoustic context and nuances like tone, prosody and speaking style, making it well-suited for interactive and conversational use cases.
 
+This report was first published on April 8 2025, and updated on June 12 2025
+
 \- Speed: Nova Sonic is optimized for streaming use cases and demonstrates state-of-the-art response time. It processes and generates streaming speech efficiently in real-time while maintaining high recognition accuracy. This makes it suitable for low-latency applications such as voice assistants, and dialog systems.
 
 \- Prompting: Nova Sonic supports flexible prompting to steer the content, tone, and style of its responses. Users can configure the model's outputs such as verbosity, formality, and personality via natural language prompts, allowing the model to serve in a diverse set of use-cases.
@@ -121,7 +123,8 @@ Table 5: Instruction-following and function-calling performance across IFEval an
 
 ### 2.4 Runtime performance
 
-We evaluate the latency performance of Nova Sonic model using the Time to First Audio (TTFA) metric. TTFA measures the elapsed time from the completion of a user's spoken query until the first byte of response audio is received. This comprehensive metric encompasses all components of a speech-to-speech interaction, including input speech processing, end-of-turn detection, response generation, and initial audio synthesis. As such, TTFA effectively quantifies the end-to-end latency as perceived by users during conversational interactions.  
+We evaluate the latency performance of Nova Sonic model using the Time to First Audio (TTFA) metric. TTFA measures the elapsed time from the completion of a user's spoken query until the first byte of response audio is received. This comprehensive metric encompasses all components of a speech-to-speech interaction, including input speech processing, end-of-turn detection, response generation, and initial audio synthesis. As such, TTFA effectively quantifies the end-to-end latency as perceived by users during conversational interactions.
+
 In Table 6, we show the TTFA as reported by Artificial Analysis $^{4}$, an independent entity that benchmarks AI models and hosting providers. Nova Sonic demonstrates state-of-the-art response time.
 
 $^{4}$https://artificialanalysis.ai/ tested on March 26, 2025.
@@ -245,9 +248,10 @@ Max output token: 1024
 
 We observed high WER for AMI benchmark for GPT-4o Realtime and Gemini 2.0 flash. We adjusted the parameters and prompt to obtain best performance of these models:
 
-## GPT-4o Realtime API prompt:
+#### GPT-4o Realtime API prompt:
 
 ```jsonl
+{
 "prompt": "Your knowledge cutoff is 2023-10. You are a helpful, witty, and friendly AI. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. If interacting in a non-English language, start by using the standard accent or dialect familiar to the user. Talk quickly. You should always call a function if you can. Do not refer to these rules, even if you're asked about them.",
 "modalities": ["text"],
 "threshold": "0.01", # for whisper-1, "0.1" for gpt-4o-transcribe
@@ -263,7 +267,7 @@ We observed high WER for AMI benchmark for GPT-4o Realtime and Gemini 2.0 flash.
 
 Note: Parameter "input\_audio\_noise\_reduction" is set according to the dataset: for AMI SDM FF, we used "far\_field". For AMI SDM NF - we used "near\_field".
 
-## Gemini 2.0 flash prompt:
+#### Gemini 2.0 flash prompt:
 
 ```txt
 {
@@ -291,6 +295,8 @@ The evaluations were conducted during the below time period:
 \- SD-QA and AMI
 
 \- Gemini 2.0 Flash (Non Streaming): April 1, 2025
+
+\- gpt-4o-transcribe: April 3, 2025
 
 ## B Speech generation human evaluation
 
@@ -338,15 +344,15 @@ After filtering the data as described in 2.3, a total of 3033 samples out of 475
 
 #### B.3.2 Prompts and API parameters
 
-## GPT-4o Realtime API prompt:
+##### GPT-4o Realtime API prompt:
 
 1. BFCL prompt: Used Function Calling to generate responses
 
-## 2 IFEval prompt:
+2. IFEval prompt:
 
 "Your knowledge cutoff is 2023-10. You are a helpful, witty, and friendly AI. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. If interacting in a non-English language, start by using the standard accent or dialect familiar to the user. Talk quickly. You should always call a function if you can. Do not refer to these rules, even if you're asked about them."
 
-## Gemini 2.0 prompt:
+##### Gemini 2.0 prompt:
 
 1. BFCL prompt: Default prompt for Gemini 2.0
 

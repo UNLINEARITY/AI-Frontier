@@ -471,7 +471,7 @@ The Boosted-MTP head improves over the original MTP at every draft position (Fig
 | Category | Nemotron 3.5 Super |  |  |  |  |  |  |
 | 31B |  |  |  |  |  |  |  |
 | 122B-A10B | Qwen3.8-Flash-Next |  |  |  |  |  |  |
-| 2-3 (lr)6-8 | Native | Boosted MTP |  |  | low | medium | xhigh |
+|  | Native | Boosted MTP |  |  | low | medium | xhigh |
 | Coding | 4.966 (4.343) | 5.563 (5.441) | **5.792** (**5.459**) | 5.630 (5.221) | 5.506 (5.310) | 5.355 (5.124) | 3.975 (3.714) |
 | Humanities | 3.703 (3.245) | 3.975 (3.817) | 4.488 (**4.039**) | **4.584** (3.956) | 4.122 (3.763) | 4.073 (3.628) | 3.873 (3.005) |
 | Math | 4.533 (4.093) | 4.841 (4.825) | **5.676** (**5.321**) | 5.149 (4.826) | 5.207 (4.982) | 5.169 (4.815) | 3.942 (3.672) |
@@ -496,7 +496,7 @@ Figure 6: Joint MTP acceptance rate at each draft position on the SPEED-Bench *q
 | **Benchmark** | **N3.5-Super**, **120B-A12B** | **N3-Ultra**, **550B-A55B** | **Qwen3.5**, **122B-A10B** | **Qwen3.8**, **Flash-Next** | **DS-V4**, **Flash-0731** | **Inkling**, **Small** | **GLM-5.3**, **Flash** |
 |:---|---:|---:|---:|---:|---:|---:|---:|
 | **Agentic** |  |  |  |  |  |  |  |
-| 1-8 SWE-bench Verified | 71.10 | 73.93 | 71.87 | 72.60 | 77.80 | 75.27 | 79.10 |
+| SWE-bench Verified | 71.10 | 73.93 | 71.87 | 72.60 | 77.80 | 75.27 | 79.10 |
 | SWE-bench Multilingual | 67.72 | 68.78 | 62.00 | 79.00 | 72.00 | 71.44 | 78.30 |
 | SWE-bench Pro | 51.78 | 49.66 | 45.60 | 60.37 | 56.91 | 56.54 | 59.70 |
 | Tau2 Retail | 69.24 | 73.68 | 55.37 | 71.60 | 73.79 | 71.82 | 78.18 |
@@ -509,11 +509,11 @@ Figure 6: Joint MTP acceptance rate at each draft position on the SPEED-Bench *q
 | BrowseComp | 78.91 | 67.85 | 58.10 | 89.02 | 84.20 | 74.10 | 86.57 |
 | BrowseComp (OpenCode) | 72.35 | 61.06 | 45.42 | 76.07 | 64.77 | 55.37 | 81.91 |
 | **Code Generation** |  |  |  |  |  |  |  |
-| 1-8 SciCode (subtask) | 47.13 | 41.96 | 39.83 | 46.62 | 49.30 | 48.28 | 49.96 |
+| SciCode (subtask) | 47.13 | 41.96 | 39.83 | 46.62 | 49.30 | 48.28 | 49.96 |
 | SciCode (problem) | 15.10 | 13.46 | 10.77 | 14.42 | 18.27 | 18.65 | 17.50 |
 | LiveCodeBench v6 | 88.22 | 89.21 | 76.65 | 94.13 | 94.64 | 88.25 | 80.62 |
 | **Math and Science** |  |  |  |  |  |  |  |
-| 1-8 GPQAD | 89.52 | 86.99 | 86.74 | 92.68 | 89.65 | 88.57 | 91.22 |
+| GPQAD | 89.52 | 86.99 | 86.74 | 92.68 | 89.65 | 88.57 | 91.22 |
 | CritPt | 10.86 | 3.14 | 1.14 | 15.70 | 12.57 | 9.14 | 9.70 |
 | HLE (no tools, text) | 31.79 | 29.24 | 24.24 | 39.57 | 35.82 | 33.27 | 36.47 |
 | HLE (with tools, text) | 46.01 | 37.40 | 47.50 |  | 45.10 | 47.80 | 55.30 |
@@ -522,7 +522,7 @@ Figure 6: Joint MTP acceptance rate at each draft position on the SPEED-Bench *q
 | Accuracy | 26.20 | 25.30 | 26.25 | 27.87 | 44.95 | 35.38 | 34.22 |
 | Non-Hallucination | 69.96 | 77.91 | 15.5 | 58.69 | 4.09 | 40.39 | 69.75 |
 | **Multimodal** |  |  |  |  |  |  |  |
-| 1-8 BabyVision | 29.60 |  | 35.65 | 46.82 |  | 24.74 | 39.09 |
+| BabyVision | 29.60 |  | 35.65 | 46.82 |  | 24.74 | 39.09 |
 | CharXiv-RQ | 80.82 |  | 83.47 | 85.77 |  | 77.77 | 81.93 |
 | MathVision | 78.16 |  | 83.29 | 87.54 |  | 78.77 | 82.52 |
 | OCR-Reasoning | 65.08 |  | 64.27 | 67.10 |  | 54.69 | 64.61 |
@@ -534,13 +534,13 @@ Figure 6: Joint MTP acceptance rate at each draft position on the SPEED-Bench *q
 | MMLongBench-Doc | 62.82 |  | 63.74 | 67.93 |  | 49.06 | 65.83 |
 | OSWorld | 52.14 |  | 51.47 | 55.76 |  |  | 68.86 |
 | **Long Context** |  |  |  |  |  |  |  |
-| 1-8 AA-LCR | 68.63 | 75.19 | 75.13 | 78.38 | 79.69 | 77.31 | 79.50 |
+| AA-LCR | 68.63 | 75.19 | 75.13 | 78.38 | 79.69 | 77.31 | 79.50 |
 | GraphWalks ($\leq$1M) | 89.71 | 63.28 | 86.12 | 76.15 | 65.38 | 55.74 | 88.41 |
 | **Instruction Following and Chat Preference** |  |  |  |  |  |  |  |
-| 1-8 IFBench | 70.86 | 82.94 | 67.56 | 75.63 | 76.19 | 79.31 | 57.67 |
+| IFBench | 70.86 | 82.94 | 67.56 | 75.63 | 76.19 | 79.31 | 57.67 |
 | NV Chat Benchmark | 52.67 | 34.27 | 46.98 | 35.16 | 49.78 | 53.60 | 61.00 |
 | **Multilingual** |  |  |  |  |  |  |  |
-| 1-8 MMLU-ProX | 76.91 | 83.10 | 83.19 | 82.98 | 85.53 | 83.97 | 82.99 |
+| MMLU-ProX | 76.91 | 83.10 | 83.19 | 82.98 | 85.53 | 83.97 | 82.99 |
 | WMT24pp COMET | 84.80 | 82.06 | 86.34 | 86.20 | 85.50 | 84.60 | 86.13 |
 
 ### 3.8.1 Evaluation Setup
@@ -582,11 +582,11 @@ We assess instruction following with IFBench \[65\], which measures how well mo
 | **Text Arena** | **N3.5-Super**, **120B-A12B**, **NVFP4** | **N3-Ultra**, **550B-A55B**, **NVFP4** | **Qwen3.5**, **122B-A10B** | **DS-V4**, **Flash** | **Inkling**, **Small** | **GLM-5.3**, **Flash** | **Gemma-4**, **26B-A4B** |
 |:---|---:|---:|---:|---:|---:|---:|---:|
 | **Overall** |  |  |  |  |  |  |  |
-| 1-8 With Style Control | 1420 $\pm$ 12, (2,328 votes) | 1426 $\pm$ 7, (11,570 votes) | 1416 $\pm$ 4, (29,737 votes) | 1436 $\pm$ 4, (51,988 votes) | 1404 $\pm$ 5, (31,831 votes) | 1474 $\pm$ 5, (32,013 votes) | 1438 $\pm$ 7, (6,095 votes) |
+| With Style Control | 1420 $\pm$ 12, (2,328 votes) | 1426 $\pm$ 7, (11,570 votes) | 1416 $\pm$ 4, (29,737 votes) | 1436 $\pm$ 4, (51,988 votes) | 1404 $\pm$ 5, (31,831 votes) | 1474 $\pm$ 5, (32,013 votes) | 1438 $\pm$ 7, (6,095 votes) |
 | With Factuality | 1441 $\pm$ 20, (2,328 votes) | 1386 $\pm$ 12, (11,570 votes) | 1431 $\pm$ 9, (29,737 votes) | 1433 $\pm$ 6, (51,988 votes) | 1429 $\pm$ 7, (31,831 votes) | 1438 $\pm$ 7, (32,013 votes) | 1450 $\pm$ 20, (6,095 votes) |
 | No Adjustment | 1413 $\pm$ 12, (2,328 votes) | 1445 $\pm$ 7, (11,570 votes) | 1417 $\pm$ 4, (29,737 votes) | 1432 $\pm$ 4, (51,988 votes) | 1412 $\pm$ 5, (31,831 votes) | 1471 $\pm$ 5, (32,013 votes) | 1434 $\pm$ 7, (6,095 votes) |
 | **English** |  |  |  |  |  |  |  |
-| 1-8 With Style Control | 1446 $\pm$ 20, (884 votes) | 1440 $\pm$ 9, (5,381 votes) | 1430 $\pm$ 6, (13,158 votes) | 1445 $\pm$ 5, (23,133 votes) | 1417 $\pm$ 6, (13,047 votes) | 1479 $\pm$ 7, (11,852 votes) | 1450 $\pm$ 12, (2,249 votes) |
+| With Style Control | 1446 $\pm$ 20, (884 votes) | 1440 $\pm$ 9, (5,381 votes) | 1430 $\pm$ 6, (13,158 votes) | 1445 $\pm$ 5, (23,133 votes) | 1417 $\pm$ 6, (13,047 votes) | 1479 $\pm$ 7, (11,852 votes) | 1450 $\pm$ 12, (2,249 votes) |
 | With Factuality | 1444 $\pm$ 28, (884 votes) | 1397 $\pm$ 19, (5,381 votes) | 1431 $\pm$ 14, (13,158 votes) | 1437 $\pm$ 9, (23,133 votes) | 1435 $\pm$ 11, (13,047 votes) | 1442 $\pm$ 11, (11,852 votes) | 1454 $\pm$ 35, (2,249 votes) |
 | No Adjustment | 1436 $\pm$ 19, (884 votes) | 1454 $\pm$ 9, (5,381 votes) | 1428 $\pm$ 6, (13,158 votes) | 1441 $\pm$ 5, (23,133 votes) | 1421 $\pm$ 6, (13,047 votes) | 1474 $\pm$ 6, (11,852 votes) | 1444 $\pm$ 12, (2,249 votes) |
 
@@ -682,7 +682,7 @@ We explored three predefined precision recipes (Table 12). The released checkpo
 
 |  | *Reference* | *Predefined recipes* |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-6 Layer / axis | BF16 | FP8 | Conservative | **Aggressive** | Very aggressive |
+| Layer / axis | BF16 | FP8 | Conservative | **Aggressive** | Very aggressive |
 | *Vision path* |  |  |  |  |  |
 | C-RADIO encoder | BF16 | BF16 | BF16 | BF16 | BF16 |
 | VL connector | BF16 | BF16 | BF16 | BF16 | BF16 |
@@ -794,8 +794,8 @@ Note that although the 400-iteration QAD checkpoints were also evaluated, they a
 
 |  | **BF16** | **PTQ** | **QAD** |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4-9 |  |  | **Iter. 200** | **Iter. 400** | **Iter. 600** |  |  |  |
-| 4-5 (lr)6-7 (lr)8-9 **Benchmark / checkpoint** |  |  | **100/0** | **75/25** | **100/0** | **75/25** | **100/0** | **75/25** |
+|  |  |  | **Iter. 200** | **Iter. 400** | **Iter. 600** |  |  |  |
+| **Benchmark / checkpoint** |  |  | **100/0** | **75/25** | **100/0** | **75/25** | **100/0** | **75/25** |
 | MMLU-ProX | 74.49 | 71.39 | 70.81 | 71.50 | 70.49 | 71.04 | 70.79 | 71.65 |
 | GPQA-D w/o tools | 90.28 | 90.09 | 89.58 | 90.09 | 91.10 | 89.77 | 90.21 | 89.39 |
 | APEX Shortlist | 89.36 | 86.04 | 89.49 | 88.30 | 88.30 | 89.10 | 88.03 | 88.96 |
@@ -813,8 +813,8 @@ Note that although the 400-iteration QAD checkpoints were also evaluated, they a
 
 |  | **BF16** | **PTQ** | **QAD** |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4-9 |  |  | **Iter. 200** | **Iter. 400** | **Iter. 600** |  |  |  |
-| 4-5 (lr)6-7 (lr)8-9 **Benchmark / checkpoint** |  |  | **100/0** | **75/25** | **100/0** | **75/25** | **100/0** | **75/25** |
+|  |  |  | **Iter. 200** | **Iter. 400** | **Iter. 600** |  |  |  |
+| **Benchmark / checkpoint** |  |  | **100/0** | **75/25** | **100/0** | **75/25** | **100/0** | **75/25** |
 | MMLU-ProX | 3,381 | 3,395 | 3,286 | 3,480 | 3,389 | 3,477 | 3,411 | 3,492 |
 | GPQA-D w/o tools | 11,991 | 12,157 | 12,548 | 13,262 | 12,975 | 12,972 | 12,477 | 12,350 |
 | APEX Shortlist | 61,817 | 64,980 | 64,208 | 65,010 | 64,711 | 63,650 | 66,093 | 64,762 |
@@ -830,7 +830,7 @@ Note that although the 400-iteration QAD checkpoints were also evaluated, they a
 
 |  | **BF16** | **4.8 BPE** | **4.82 BPE** | **4.9 BPE** |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-5 (lr)6-8 (lr)9-11 **Benchmark / metric** | **Base** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** |
+| **Benchmark / metric** | **Base** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** |
 | MMLU-ProX | 76.92 | 73.82 | 74.03 | 73.75 | 73.66 | 74.49 | 75.07 | 75.11 | 73.26 | 74.28 |
 | GPQA-D w/o tools | 89.52 | 90.34 | 90.03 | 90.21 | 89.84 | 89.71 | 90.03 | 89.90 | 89.84 | 89.84 |
 | APEX Shortlist | 88.56 | 89.36 | 86.84 | 88.96 | 88.16 | 87.10 | 90.03 | 88.43 | 88.70 | 88.96 |
@@ -848,7 +848,7 @@ Note that although the 400-iteration QAD checkpoints were also evaluated, they a
 
 |  | **BF16** | **4.8 BPE** | **4.82 BPE** | **4.9 BPE** |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-5 (lr)6-8 (lr)9-11 **Benchmark / metric** | **Base** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** |
+| **Benchmark / metric** | **Base** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** | **PTQ** | **Q200** | **Q300** |
 | MMLU-ProX | 3,487 | 3,498 | 3,516 | 3,508 | 3,522 | 3,441 | 3,520 | 3,509 | 3,510 | 3,537 |
 | GPQA-D w/o tools | 14,424 | 14,553 | 15,284 | 14,802 | 14,774 | 14,709 | 14,388 | 14,943 | 14,867 | 14,765 |
 | APEX Shortlist | 68,401 | 66,810 | 67,748 | 67,934 | 66,830 | 66,687 | 66,721 | 66,866 | 67,717 | 64,926 |
@@ -920,7 +920,7 @@ To understand the impact of quantization on model behavior, we ablated three com
 
 |  |  | $\Delta$ accuracy (pp) against the BF16 reference |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 3-5 Benchmark | Rollouts | q/k/v BF16 | q/k/v MXFP8 | q/k/v FP8 |
+| Benchmark | Rollouts | q/k/v BF16 | q/k/v MXFP8 | q/k/v FP8 |
 | GraphWalks ($\leq$1M) <sup>C,S</sup> | $950 \times 1$ | $-0.52$ (t=-0.70) | $+0.15$ (t=+0.21) | $-0.83$ (t=-1.03) |
 | MMLongBench-Doc <sup>C,S</sup> | $1091 \times 3$ | $-0.76$ (t=-1.42) | $-0.90$ (t=-1.81) | $-0.34$ (t=-0.61) |
 | AA-LCR <sup>S</sup> | $100 \times 16$ | $+1.12$ (t=+0.89) | $-0.12$ (t=-0.10) | $+1.56$ (t=+1.19) |
@@ -999,7 +999,7 @@ We evaluate Nemotron 3.5 Lightning using the NeMo Gym evaluation framework descr
 | (pp) |  |  |  |  |  |  |
 | (%) |  |  |  |  |  |  |
 | **Agentic** |  |  |  |  |  |  |
-| 1-7 SWE-Bench Verified | 24,569 | 23,414 | 52.20 | 52.20 | 0.00 | 100.00 |
+| SWE-Bench Verified | 24,569 | 23,414 | 52.20 | 52.20 | 0.00 | 100.00 |
 | SWE-Bench Multilingual | 31,071 | 33,924 | 37.13 | 37.00 | -0.13 | 99.65 |
 | Tau2 Telecom | 7,076 | 7,075 | 59.65 | 60.96 | +1.32 | 102.21 |
 | Tau3 Banking | 19,107 | 17,998 | 9.90 | 9.48 | -0.41 | 95.83 |
@@ -1008,18 +1008,18 @@ We evaluate Nemotron 3.5 Lightning using the NeMo Gym evaluation framework descr
 | PinchBench | 7,206 | 7,115 | 83.86 | 84.78 | +0.92 | 101.09 |
 | BrowseComp | 142,589 | 138,151 | 39.50 | 39.50 | 0.00 | 100.00 |
 | **Coding** |  |  |  |  |  |  |
-| 1-7 SciCode (subtask) | 17,190 | 17,428 | 32.74 | 31.53 | -1.21 | 96.30 |
+| SciCode (subtask) | 17,190 | 17,428 | 32.74 | 31.53 | -1.21 | 96.30 |
 | **Reasoning and Knowledge** |  |  |  |  |  |  |
-| 1-7 GPQA Diamond (no tools) | 15,552 | 14,394 | 76.45 | 75.38 | -1.07 | 98.60 |
+| GPQA Diamond (no tools) | 15,552 | 14,394 | 76.45 | 75.38 | -1.07 | 98.60 |
 | HLE (no tools) | 30,352 | 27,270 | 10.80 | 10.70 | -0.09 | 99.14 |
 | AA-Omniscience Accuracy | 2,505 | 2,588 | 17.47 | 16.35 | -1.12 | 93.61 |
 | AA-Omni Non-Hallucination | 2,505 | 2,588 | 68.88 | 69.20 | +0.32 | 100.46 |
 | CritPt | 4,379 | 3,622 | 0.00 | 0.00 | 0.00 | – |
 | **Long Context** |  |  |  |  |  |  |
-| 1-7 AA-LCR | 7,679 | 7,388 | 52.38 | 50.00 | -2.38 | 95.47 |
+| AA-LCR | 7,679 | 7,388 | 52.38 | 50.00 | -2.38 | 95.47 |
 | RULER-v1 (1M) | 22 | 21 | 91.52 | 90.83 | -0.69 | 99.24 |
 | **Instruction Following and Chat Preference** |  |  |  |  |  |  |
-| 1-7 IFBench (loose) | 13,069 | 11,422 | 72.00 | 74.04 | +2.04 | 102.84 |
+| IFBench (loose) | 13,069 | 11,422 | 72.00 | 74.04 | +2.04 | 102.84 |
 | LM Arena Proxy | 3,401 | 3,496 | 12.06 | 11.10 | -0.96 | 92.01 |
 | **Median recovery** | 99.24% |  |  |  |  |  |
 | **Verbosity Change (Ratio of totals)** $\Delta$ | $-3.63\%$ |  |  |  |  |  |
@@ -1046,7 +1046,7 @@ Table 23 summarizes evals between BF16 and NVFP4 checkpoints using FP8 KV cache
 | per trajectory |  |  |  |  |  |  |
 | per trajectory | BF16 acc. | NVFP4 acc. | $\Delta$ (pp) | Recovery (%) |  |  |
 | **Agentic** |  |  |  |  |  |  |
-| 1-7 SWE-Bench Verified | 22,353 | 21,166 | 71.10 | 71.07 | -0.03 | 99.95 |
+| SWE-Bench Verified | 22,353 | 21,166 | 71.10 | 71.07 | -0.03 | 99.95 |
 | SWE-Bench Multilingual | 29,710 | 30,610 | 67.72 | 67.00 | -0.72 | 98.93 |
 | SWE-Bench Pro | 25,630 | 25,036 | 51.78 | 51.30 | -0.48 | 99.08 |
 | Tau2 Telecom | 5,784 | 5,659 | 73.19 | 73.19 | 0.00 | 100.00 |
@@ -1056,19 +1056,19 @@ Table 23 summarizes evals between BF16 and NVFP4 checkpoints using FP8 KV cache
 | Terminal-Bench v2.1 | 65,560 | 65,717 | 60.67 | 62.78 | +2.11 | 103.47 |
 | GDPVal | 49,705 | 52,688 | 49.98 | 55.74 | +5.76 | 111.53 |
 | **Coding** |  |  |  |  |  |  |
-| 1-7 SciCode (subtask) | 6,621 | 6,796 | 47.13 | 46.61 | -0.52 | 98.89 |
+| SciCode (subtask) | 6,621 | 6,796 | 47.13 | 46.61 | -0.52 | 98.89 |
 | SciCode (problem) | 6,621 | 6,796 | 15.10 | 14.13 | -0.96 | 93.63 |
 | LiveCodeBench v6 | 15,449 | 15,733 | 88.22 | 87.41 | -0.81 | 99.08 |
 | BIRD (text2sql, no tools) | 637 | 573 | 59.58 | 60.60 | 1.02 | 101.71 |
 | **Math and Science** |  |  |  |  |  |  |
-| 1-7 GPQA Diamond (no tools) | 14,383 | 14,738 | 89.52 | 89.90 | +0.38 | 100.42 |
+| GPQA Diamond (no tools) | 14,383 | 14,738 | 89.52 | 89.90 | +0.38 | 100.42 |
 | APEX Shortlist (no tools) | 68,050 | 66,926 | 88.36 | 89.36 | +1.00 | 101.13 |
 | HLE (no tools, text-only) | 39,253 | 40,170 | 31.79 | 31.44 | -0.35 | 98.91 |
 | AA-Omniscience Accuracy | 4,373 | 4,549 | 26.20 | 25.86 | -0.34 | 98.70 |
 | AA-Omni Non-Hallucination | 4,373 | 4,549 | 69.96 | 72.33 | +2.36 | 103.38 |
 | CritPt | 7,347 | 7,111 | 10.86 | 11.71 | +0.85 | 107.83 |
 | **Multimodal** |  |  |  |  |  |  |
-| 1-7 Baby Vision | 11,839 | 11,634 | 29.60 | 29.51 | -0.09 | 99.71 |
+| Baby Vision | 11,839 | 11,634 | 29.60 | 29.51 | -0.09 | 99.71 |
 | CharXiv (RQ) | 4,157 | 3,930 | 80.82 | 79.88 | -0.93 | 98.85 |
 | MathVision | 7,434 | 7,585 | 78.16 | 77.79 | -0.37 | 99.52 |
 | OCR Reasoning | 5,362 | 5,300 | 65.08 | 65.09 | +0.02 | 100.02 |
@@ -1080,13 +1080,13 @@ Table 23 summarizes evals between BF16 and NVFP4 checkpoints using FP8 KV cache
 | HLE (full) | 36,564 | 37,365 | 29.20 | 29.00 | -0.20 | 99.32 |
 | MMLongBench-Doc | 3,365 | 3,484 | 62.82 | 62.82 | 0.00 | 100.00 |
 | **Long context** |  |  |  |  |  |  |
-| 1-7 AA-LCR | 4,601 | 4,228 | 68.62 | 67.69 | -0.94 | 98.63 |
+| AA-LCR | 4,601 | 4,228 | 68.62 | 67.69 | -0.94 | 98.63 |
 | GraphWalks ($\leq$1M) | 10,635 | 10,135 | 89.71 | 90.34 | +0.63 | 100.70 |
 | **Instruction Following and Chat Preference** |  |  |  |  |  |  |
-| 1-7 IFBench | 10,016 | 9,027 | 70.86 | 71.50 | +0.64 | 100.90 |
+| IFBench | 10,016 | 9,027 | 70.86 | 71.50 | +0.64 | 100.90 |
 | NV Chat Benchmark | 3,835 | 3,977 | 52.67 | 51.93 | -0.74 | 98.60 |
 | **Multilingual** |  |  |  |  |  |  |
-| 1-7 MMLU-ProX | 3,478 | 3,460 | 76.91 | 73.76 | -3.15 | 95.90 |
+| MMLU-ProX | 3,478 | 3,460 | 76.91 | 73.76 | -3.15 | 95.90 |
 | WMT24++ (en$\rightarrow$xx) | 1,175 | 1,194 | 52.32 | 51.94 | -0.38 | 99.27 |
 | WMT24++ COMET | 1,175 | 1,194 | 84.80 | 84.76 | -0.04 | 99.95 |
 | **Median recovery** | 99.62% |  |  |  |  |  |
@@ -1168,7 +1168,7 @@ The workload comprises 20 turns with a 51,200-token shared prefix, 2,048-token i
 
 |                   |     | Output TPS/GPU | Gen. TPS/user |       |      |      |        |
 |------------------:|----:|---------------:|--------------:|------:|-----:|-----:|-------:|
-| 3-5 (lr)6-8 Conc. | MTP |            OFF |            ON |  Gain |  OFF |   ON |   Gain |
+| Conc. | MTP |            OFF |            ON |  Gain |  OFF |   ON |   Gain |
 |                64 |   3 |          4,374 |         4,628 | +5.8% | 80.2 | 86.0 |  +7.2% |
 |                64 |   4 |          4,458 |         4,729 | +6.1% | 81.6 | 86.9 |  +6.4% |
 |                64 |   5 |          4,632 |         4,856 | +4.8% | 83.0 | 89.9 |  +8.4% |
@@ -1313,7 +1313,7 @@ Because the drafter is trained on windows of at most $8{,}192$ tokens, its atten
 
 |  | BF16 drafter | NVFP4 drafter |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 Category | $temp=0$ | $temp=1$ | $temp=0$ | $temp=1$ |
+| Category | $temp=0$ | $temp=1$ | $temp=0$ | $temp=1$ |
 | coding | $5.70 \pm 0.01$ | $5.31 \pm 0.08$ | $5.65 \pm 0.03$ | $5.29 \pm 0.04$ |
 | rag | $5.67 \pm 0.01$ | $5.29 \pm 0.03$ | $5.69 \pm 0.05$ | $5.33 \pm 0.01$ |
 | multilingual | $5.56 \pm 0.04$ | $5.13 \pm 0.12$ | $5.53 \pm 0.02$ | $5.04 \pm 0.02$ |
@@ -1640,7 +1640,7 @@ Table 32 depicts a decomposition of each MoE layer’s output into its routed a
 
 | pre-MOPD Runaway? | **L59–L83 (12)**$\alpha/\beta$ under |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 1-2(lr)3-6 |  | pre-MOPD BF16 | pre-MOPD FP4 | MOPD BF16 | MOPD FP4 |
+|  |  | pre-MOPD BF16 | pre-MOPD FP4 | MOPD BF16 | MOPD FP4 |
 | No | No | 0.100/0.137 | 0.097/0.146 | 0.100/0.142 | 0.097/0.140 |
 | No | **Yes** | 0.091/0.144 | **0.061**/**0.162** | 0.092/0.149 | 0.092/0.147 |
 | **Yes** | No | **0.055**/**0.161** | 0.093/0.139 | **0.081**/0.164 | **0.081**/0.161 |
@@ -1697,7 +1697,7 @@ Even though the total attention mass is preserved, per-level key concentration d
 
 |                    |     | accuracy | recovery % |             |           |
 |:-------------------|----:|:--------:|:----------:|:-----------:|:---------:|
-| 3-3(lr)4-6 context | $n$ |   BF16   | q/k/v BF16 | q/k/v MXFP8 | q/k/v FP8 |
+| context | $n$ |   BF16   | q/k/v BF16 | q/k/v MXFP8 | q/k/v FP8 |
 | 0–8k               | 290 |  0.768   |    97.9    |    97.5     |   95.3    |
 | 8–32k              | 578 |  0.552   |    94.6    |    95.1     |   95.5    |
 | 32–64k             | 295 |  0.559   |    95.0    |    95.3     | **91.4**  |
@@ -1709,7 +1709,7 @@ On the other hand, Table 36 describes the BF16 collapse from 0.800 to 0.378 as 
 
 |  | BF16 accuracy by served context | pooled |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-7 candidates | 0–8k | 8–32k | 32–64k | 64–131k | BF16 | recovery % |
+| candidates | 0–8k | 8–32k | 32–64k | 64–131k | BF16 | recovery % |
 | 2 | 0.883 | 0.749 | 0.793 | 0.823 | 0.800 | 94.9 |
 | **4** | 0.806 | 0.585 | 0.522 | 0.694 | **0.637** | **91.7** |
 | 8 | 0.616 | 0.320 | 0.353 | 0.290 | 0.378 | 96.0 |
@@ -1878,7 +1878,7 @@ Table 42 reports each signal applied alone, at thresholds that flag no negative
 
 |  | Terminal-Bench 2.1 | GPQA Diamond |  |  |
 |:---|---:|---:|---:|---:|
-| 2-3(l)4-5 Signal (alone) | Recall (%) | False pos. | Recall (%) | False pos. |
+| Signal (alone) | Recall (%) | False pos. | Recall (%) | False pos. |
 | Verbatim overlap $\geq 0.5$ | 26.3 | 0 / 731 | 25.7 | 0 / 12,032 |
 | Semantic overlap $\geq 0.85$ | 61.2 | 0 / 731 | 47.4 | 0 / 12,032 |
 | LLM judge (severity $\geq 3$) | **87.5** | 0 / 731 | **79.1** | 1 / 12,032 |

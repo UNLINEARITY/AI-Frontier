@@ -6,7 +6,7 @@ source_sha256: c7289fa5d75d7665c2a7c981ca38393a7350390db65fa572157f0f65247e6207
 ocr_sha256: 061d16a888321a5084667aadf021929edf31b7c40ede2a5acb162002f54cebba
 ---
 
-## Gemini Robotics On-Device Model Card
+# Gemini Robotics On-Device Model Card
 
 Model Cards are intended to provide essential information about models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised.
 
@@ -42,9 +42,7 @@ Approach: Similar to the March 2025 Technical Report, Gemini Robotics On-Device 
 
 Results: The Gemini Robotics On-Device model performed similarly with our flagship Gemini Robotics model on both generalization and instruction following performance while running entirely locally.
 
-![](images/378411bc1ab8ba9e338c42dbe9bacc80d855b0711ee44ac644bb7a0d90166c2a.webp)
-
-![](images/b9cc2b5244bbf749605d7e8f74adfa8ce324e1a7f8eed0aa06917e1b2293f8b9.webp)
+![](images/fig-54ec7c4f406e777eb69d43a9c3625cd0bb9c419e9f7d2a882b973753563e239c.webp)
 
 In comparison to existing methods for fine-tuning to newer models, Gemini Robotics On-Device outperformed the current, best, on-device VLA. We used seven dexterous manipulation tasks of varying degrees of difficulty with less than 100 examples.
 

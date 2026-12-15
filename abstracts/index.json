@@ -5853,21 +5853,40 @@
         "primary": "pdfminer.six 20260107",
         "comparison": "pypdf 6.19.0"
       },
-      "manual_review": false,
-      "status": "no_summary_identified",
-      "review_reasons": [
-        "No supported summary heading or opening paragraph identified in inspected pages."
+      "manual_review": true,
+      "status": "source_reviewed",
+      "review_reasons": [],
+      "section_type": "overview",
+      "source_heading": "Muse Wonder Model Card",
+      "pages": [
+        1
       ],
-      "section_type": null,
-      "source_heading": null,
-      "pages": [],
-      "raw_text": "",
-      "text": "",
-      "source_fragments": [],
-      "text_sha256": null,
+      "raw_text": "This  card  describes  the  Muse  Wonder  models,  the  evaluations  we  ran,  and  the  limits  of  \nthat\n \ntesting.\n\nThe  Muse  Wonder  models  are  intended  for  commercial  and  research  use,  with  particular  \nstrengths\n \nin\n \npersonal\n \nand\n \nprofessional\n \nagentic\n \ntasks.",
+      "text": "This card describes the Muse Wonder models, the evaluations we ran, and the limits of that testing.\n\nThe Muse Wonder models are intended for commercial and research use, with particular strengths in personal and professional agentic tasks.",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "This  card  describes  the  Muse  Wonder  models,  the  evaluations  we  ran,  and  the  limits  of  \nthat\n \ntesting.\n\nThe  Muse  Wonder  models  are  intended  for  commercial  and  research  use,  with  particular  \nstrengths\n \nin\n \npersonal\n \nand\n \nprofessional\n \nagentic\n \ntasks."
+        }
+      ],
+      "text_sha256": "0e503f7c159b606bde34c2165f1e99edc00cd7ed19e930c3ede699b2499b009e",
       "cross_check": null,
       "initial_cross_check": null,
-      "source_review": null,
+      "source_review": {
+        "id": "meta:muse-wonder-model-card",
+        "source_sha256": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639",
+        "input_text_sha256": "69a34b9672ab5d5940c9d5eeb4c0263318cee76aefba8f6cfb5531eb6b19c2b8",
+        "output_text_sha256": "0e503f7c159b606bde34c2165f1e99edc00cd7ed19e930c3ede699b2499b009e",
+        "source_pages": [
+          1
+        ],
+        "source_fragment_indexes": [
+          0
+        ],
+        "review_method": "pdf_text_verified",
+        "reviewed_at": "2026-12-15",
+        "note": "Opening paragraph plus the lead sentence under the '2. Intended uses' heading on PDF page 1; the model-info table and numbered use-case list are skipped. Extracted with pypdf 6.19.0."
+      },
       "inspected_pages": 12,
       "markdown_path": "abstracts/meta/muse-wonder-model-card.md"
     },
@@ -8166,21 +8185,40 @@
         "primary": "pdfminer.six 20260107",
         "comparison": "pypdf 6.19.0"
       },
-      "manual_review": false,
-      "status": "no_summary_identified",
-      "review_reasons": [
-        "No supported summary heading or opening paragraph identified in inspected pages."
+      "manual_review": true,
+      "status": "source_reviewed",
+      "review_reasons": [],
+      "section_type": "overview",
+      "source_heading": "Overview of Amazon Ergo",
+      "pages": [
+        4
       ],
-      "section_type": null,
-      "source_heading": null,
-      "pages": [],
-      "raw_text": "",
-      "text": "",
-      "source_fragments": [],
-      "text_sha256": null,
+      "raw_text": "Amazon Ergo-1.0 is an open weights model built for agentic coding and professional work. Ergo \nis designed to tackle complex, long-running tasks while being fast and cost eﬃcient. Because its \nweights are open, you also decide where it runs.\n\nErgo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters. From \na single prompt, Ergo explores the problem, checks its work, and stops when the job is done. See\nIntroducing Amazon Ergo for evaluations of Ergo on software engineering and professional work \nuse cases.\n\nErgo runs at over 400 output tokens per second and costs USD $1 per million input tokens and USD \n$3 per million output tokens on Amazon Bedrock. You can also run it on your own hardware and \ncustomize it with your own data.",
+      "text": "Amazon Ergo-1.0 is an open weights model built for agentic coding and professional work. Ergo is designed to tackle complex, long-running tasks while being fast and cost eﬃcient. Because its weights are open, you also decide where it runs.\n\nErgo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters. From a single prompt, Ergo explores the problem, checks its work, and stops when the job is done. See Introducing Amazon Ergo for evaluations of Ergo on software engineering and professional work use cases.\n\nErgo runs at over 400 output tokens per second and costs USD $1 per million input tokens and USD $3 per million output tokens on Amazon Bedrock. You can also run it on your own hardware and customize it with your own data.",
+      "source_fragments": [
+        {
+          "page": 4,
+          "text": "Amazon Ergo-1.0 is an open weights model built for agentic coding and professional work. Ergo \nis designed to tackle complex, long-running tasks while being fast and cost eﬃcient. Because its \nweights are open, you also decide where it runs.\n\nErgo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters. From \na single prompt, Ergo explores the problem, checks its work, and stops when the job is done. See\nIntroducing Amazon Ergo for evaluations of Ergo on software engineering and professional work \nuse cases.\n\nErgo runs at over 400 output tokens per second and costs USD $1 per million input tokens and USD \n$3 per million output tokens on Amazon Bedrock. You can also run it on your own hardware and \ncustomize it with your own data."
+        }
+      ],
+      "text_sha256": "6ca4f2b7f17b53bdb9d01b9e5a0a2ca0ac325e934ff7da73e0b925672e5bed62",
       "cross_check": null,
       "initial_cross_check": null,
-      "source_review": null,
+      "source_review": {
+        "id": "amazon:amazon-ergo-service-card",
+        "source_sha256": "f9e9017ad670e314a88bad2f40f043c37798f6e5e73bdb3a84c26640efb30356",
+        "input_text_sha256": "6bd17409a16dd792896227915ec1662f93aa7bbd7d4e8bed4ec18d8784a296eb",
+        "output_text_sha256": "6ca4f2b7f17b53bdb9d01b9e5a0a2ca0ac325e934ff7da73e0b925672e5bed62",
+        "source_pages": [
+          4
+        ],
+        "source_fragment_indexes": [
+          0
+        ],
+        "review_method": "pdf_text_verified",
+        "reviewed_at": "2026-12-15",
+        "note": "The three paragraphs of the 'Overview of Amazon Ergo' section on PDF page 4 (printed page 1); front-matter, copyright and table-of-contents pages are skipped. The 'eﬃ cient' ffi-ligature line-break artifact is joined to 'eﬃcient' without changing the word. Extracted with pypdf 6.19.0."
+      },
       "inspected_pages": 8,
       "markdown_path": "abstracts/amazon/amazon-ergo-service-card.md"
     },
@@ -8202,21 +8240,40 @@
         "primary": "pdfminer.six 20260107",
         "comparison": "pypdf 6.19.0"
       },
-      "manual_review": false,
-      "status": "no_summary_identified",
-      "review_reasons": [
-        "No supported summary heading or opening paragraph identified in inspected pages."
+      "manual_review": true,
+      "status": "source_reviewed",
+      "review_reasons": [],
+      "section_type": "overview",
+      "source_heading": "Frontier Pre-training at Microsoft AI",
+      "pages": [
+        1
       ],
-      "section_type": null,
-      "source_heading": null,
-      "pages": [],
-      "raw_text": "",
-      "text": "",
-      "source_fragments": [],
-      "text_sha256": null,
+      "raw_text": "In June, we announced MAI-Thinking-1, a general-purpose foundation model post-trained on top of MAI-Base-1 with\nstrong reasoning performance. We’ve recently completed pre-training our new state-of-the-art model, MAI-Base-2, an\nMoE foundation model with 80 billion active and 2.8 trillion total parameters.\n\nMAI-Base-2 outperforms every open-weight model we tested on our held-out evaluations. It is 4-12x more pre-training\nFLOPs-efficient than the strongest open base model, DeepSeek-V4-Pro-Base (see Figure 3 below), and we have put that\nsaving into training a larger model.\n\nFigure 1 shows the performance of MAI-Base-2 and other models with at least one trillion total parameters across a\nrange of pre-training evaluations (lower is better).",
+      "text": "In June, we announced MAI-Thinking-1, a general-purpose foundation model post-trained on top of MAI-Base-1 with strong reasoning performance. We’ve recently completed pre-training our new state-of-the-art model, MAI-Base-2, an MoE foundation model with 80 billion active and 2.8 trillion total parameters.\n\nMAI-Base-2 outperforms every open-weight model we tested on our held-out evaluations. It is 4-12x more pre-training FLOPs-efficient than the strongest open base model, DeepSeek-V4-Pro-Base (see Figure 3 below), and we have put that saving into training a larger model.\n\nFigure 1 shows the performance of MAI-Base-2 and other models with at least one trillion total parameters across a range of pre-training evaluations (lower is better).",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "In June, we announced MAI-Thinking-1, a general-purpose foundation model post-trained on top of MAI-Base-1 with\nstrong reasoning performance. We’ve recently completed pre-training our new state-of-the-art model, MAI-Base-2, an\nMoE foundation model with 80 billion active and 2.8 trillion total parameters.\n\nMAI-Base-2 outperforms every open-weight model we tested on our held-out evaluations. It is 4-12x more pre-training\nFLOPs-efficient than the strongest open base model, DeepSeek-V4-Pro-Base (see Figure 3 below), and we have put that\nsaving into training a larger model.\n\nFigure 1 shows the performance of MAI-Base-2 and other models with at least one trillion total parameters across a\nrange of pre-training evaluations (lower is better)."
+        }
+      ],
+      "text_sha256": "aab172abf7ff689bcd310e640b5e8ccd0b471cff4a01ff41690bae54cf0f0c5d",
       "cross_check": null,
       "initial_cross_check": null,
-      "source_review": null,
+      "source_review": {
+        "id": "microsoft:frontier-pre-training-at-microsoft-ai",
+        "source_sha256": "da382bd82589c3c7f14a4994d7fd3b969d2afb735506cd5c25dc0ee7076b4d75",
+        "input_text_sha256": "c1abfe39e44c8d08a6234b0d1e5d458df981624f8652aacb4d23ebaac38c168d",
+        "output_text_sha256": "aab172abf7ff689bcd310e640b5e8ccd0b471cff4a01ff41690bae54cf0f0c5d",
+        "source_pages": [
+          1
+        ],
+        "source_fragment_indexes": [
+          0
+        ],
+        "review_method": "pdf_text_verified",
+        "reviewed_at": "2026-12-15",
+        "note": "The three opening paragraphs of PDF page 1 under the report title, ending before the Figure 1 chart data. Extracted with pypdf 6.19.0."
+      },
       "inspected_pages": 12,
       "markdown_path": "abstracts/microsoft/frontier-pre-training-at-microsoft-ai.md"
     },
@@ -45251,21 +45308,40 @@
         "primary": "pdfminer.six 20260107",
         "comparison": "pypdf 6.19.0"
       },
-      "manual_review": false,
-      "status": "no_summary_identified",
-      "review_reasons": [
-        "No supported summary heading or opening paragraph identified in inspected pages."
+      "manual_review": true,
+      "status": "source_reviewed",
+      "review_reasons": [],
+      "section_type": "overview",
+      "source_heading": "Muse Ember Evaluation Methodology",
+      "pages": [
+        1
       ],
-      "section_type": null,
-      "source_heading": null,
-      "pages": [],
-      "raw_text": "",
-      "text": "",
-      "source_fragments": [],
-      "text_sha256": null,
+      "raw_text": "We  evaluate  Muse  Ember  on  benchmarks  spanning  general  intelligence,  agents,  coding,  \nand\n \nmultimodal\n \nunderstanding.\n\nModels\n \nand\n \nconfigurations.\n \nMuse\n \nEmber\n \nresults\n \nare\n \ngenerated\n \nwith\n \nmax\n \nreasoning\n effort  through  the  Meta  Model  API.  We  compare  with  Claude  Haiku  5.5 and  GPT-6  Luna at  max  reasoning  effort.  For  controlled  internal  comparisons,  every  model  uses  the  same  benchmark-specific  harness.  External  coding  results  retain  the  \nharness\n \nor\n \nagent\n \nproduct\n \nused\n \nby\n \nthe\n \nreporting\n \nvendor\n \nor\n \nmodel\n \nprovider,\n \nand\n \nthat\n \nsource\n \nis\n \nidentified\n \nbelow.",
+      "text": "We evaluate Muse Ember on benchmarks spanning general intelligence, agents, coding, and multimodal understanding.\n\nModels and configurations. Muse Ember results are generated with max reasoning effort through the Meta Model API. We compare with Claude Haiku 5.5 and GPT-6 Luna at max reasoning effort. For controlled internal comparisons, every model uses the same benchmark-specific harness. External coding results retain the harness or agent product used by the reporting vendor or model provider, and that source is identified below.",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "We  evaluate  Muse  Ember  on  benchmarks  spanning  general  intelligence,  agents,  coding,  \nand\n \nmultimodal\n \nunderstanding.\n\nModels\n \nand\n \nconfigurations.\n \nMuse\n \nEmber\n \nresults\n \nare\n \ngenerated\n \nwith\n \nmax\n \nreasoning\n effort  through  the  Meta  Model  API.  We  compare  with  Claude  Haiku  5.5 and  GPT-6  Luna at  max  reasoning  effort.  For  controlled  internal  comparisons,  every  model  uses  the  same  benchmark-specific  harness.  External  coding  results  retain  the  \nharness\n \nor\n \nagent\n \nproduct\n \nused\n \nby\n \nthe\n \nreporting\n \nvendor\n \nor\n \nmodel\n \nprovider,\n \nand\n \nthat\n \nsource\n \nis\n \nidentified\n \nbelow."
+        }
+      ],
+      "text_sha256": "92c66133184ad78511326b14064b92cebe98f171c15fe1152b6b707c7fafd08f",
       "cross_check": null,
       "initial_cross_check": null,
-      "source_review": null,
+      "source_review": {
+        "id": "meta:muse-ember-evaluation-report",
+        "source_sha256": "9738837b51e7bcf589a7856a84de9a11bc9184c7ca9504e86aaf97ed86d71efd",
+        "input_text_sha256": "3fab68c3ec92ed3c345b48f423d49ef3599dcd8583ae129f350fed8a97bac678",
+        "output_text_sha256": "92c66133184ad78511326b14064b92cebe98f171c15fe1152b6b707c7fafd08f",
+        "source_pages": [
+          1
+        ],
+        "source_fragment_indexes": [
+          0
+        ],
+        "review_method": "pdf_text_verified",
+        "reviewed_at": "2026-12-15",
+        "note": "Opening paragraph and the first 'Overall Methodology' bullet ('Models and configurations.') on PDF page 1; bullet glyphs, section headings and per-benchmark bullets are skipped. Page title is printed on two lines ('Muse Ember' / 'Evaluation Methodology'). Extracted with pypdf 6.19.0."
+      },
       "inspected_pages": 4,
       "markdown_path": "abstracts/meta/muse-ember-evaluation-report.md"
     },
@@ -45287,21 +45363,40 @@
         "primary": "pdfminer.six 20260107",
         "comparison": "pypdf 6.19.0"
       },
-      "manual_review": false,
-      "status": "no_summary_identified",
-      "review_reasons": [
-        "No supported summary heading or opening paragraph identified in inspected pages."
+      "manual_review": true,
+      "status": "source_reviewed",
+      "review_reasons": [],
+      "section_type": "overview",
+      "source_heading": "Muse Ember 1.1 Evaluation Methodology",
+      "pages": [
+        1
       ],
-      "section_type": null,
-      "source_heading": null,
-      "pages": [],
-      "raw_text": "",
-      "text": "",
-      "source_fragments": [],
-      "text_sha256": null,
+      "raw_text": "We  evaluate  Muse  Ember  1.1  on  benchmarks  spanning  general  intelligence,  agents,  \ncoding,\n \nand\n \nmultimodal\n \nunderstanding.\n\nModels\n \nand\n \nconfigurations.\n \nMuse\n \nEmber\n \n1.1\n \nresults\n \nare\n \ngenerated\n \nwith\n \nmax\n reasoning  effort  through  the  Meta  Model  API.  We  compare  with  Muse  Ember  1.0,  Claude  Haiku  5.5 and  GPT-6  Luna at  max  reasoning  effort.  External  coding  results  retain  the  harness  or  agent  product  used  by  the  reporting  vendor  or  model  \nprovider,\n \nand\n \nthat\n \nsource\n \nis\n \nidentified\n \nbelow.",
+      "text": "We evaluate Muse Ember 1.1 on benchmarks spanning general intelligence, agents, coding, and multimodal understanding.\n\nModels and configurations. Muse Ember 1.1 results are generated with max reasoning effort through the Meta Model API. We compare with Muse Ember 1.0, Claude Haiku 5.5 and GPT-6 Luna at max reasoning effort. External coding results retain the harness or agent product used by the reporting vendor or model provider, and that source is identified below.",
+      "source_fragments": [
+        {
+          "page": 1,
+          "text": "We  evaluate  Muse  Ember  1.1  on  benchmarks  spanning  general  intelligence,  agents,  \ncoding,\n \nand\n \nmultimodal\n \nunderstanding.\n\nModels\n \nand\n \nconfigurations.\n \nMuse\n \nEmber\n \n1.1\n \nresults\n \nare\n \ngenerated\n \nwith\n \nmax\n reasoning  effort  through  the  Meta  Model  API.  We  compare  with  Muse  Ember  1.0,  Claude  Haiku  5.5 and  GPT-6  Luna at  max  reasoning  effort.  External  coding  results  retain  the  harness  or  agent  product  used  by  the  reporting  vendor  or  model  \nprovider,\n \nand\n \nthat\n \nsource\n \nis\n \nidentified\n \nbelow."
+        }
+      ],
+      "text_sha256": "03f4d36100d27ff8bd9c12cb7d4aa17bae979fe32473903bbae42f0d24f9945e",
       "cross_check": null,
       "initial_cross_check": null,
-      "source_review": null,
+      "source_review": {
+        "id": "meta:muse-ember-1-1-evaluation-methodology",
+        "source_sha256": "34ceab3098b0beb9034a81f4734857a2acf9a3f821fa9064ad502445ceb28a6f",
+        "input_text_sha256": "3cd500cfb5aa002bed560c22734beb691646ebdaa598d3364379d812eff77449",
+        "output_text_sha256": "03f4d36100d27ff8bd9c12cb7d4aa17bae979fe32473903bbae42f0d24f9945e",
+        "source_pages": [
+          1
+        ],
+        "source_fragment_indexes": [
+          0
+        ],
+        "review_method": "pdf_text_verified",
+        "reviewed_at": "2026-12-15",
+        "note": "Opening paragraph and the first 'Overall Methodology' bullet ('Models and configurations.') on PDF page 1; bullet glyphs, section headings and per-benchmark bullets are skipped. Page title is printed on two lines ('Muse Ember 1.1' / 'Evaluation Methodology'). Extracted with pypdf 6.19.0."
+      },
       "inspected_pages": 4,
       "markdown_path": "abstracts/meta/muse-ember-1-1-evaluation-methodology.md"
     },
@@ -45912,21 +46007,40 @@
         "primary": "pdfminer.six 20260107",
         "comparison": "pypdf 6.19.0"
       },
-      "manual_review": false,
-      "status": "no_summary_identified",
-      "review_reasons": [
-        "No supported summary heading or opening paragraph identified in inspected pages."
+      "manual_review": true,
+      "status": "source_reviewed",
+      "review_reasons": [],
+      "section_type": "introduction",
+      "source_heading": "1 Addendum to GPT-6 Astra System Card: GPT-6.1 Terra",
+      "pages": [
+        4
       ],
-      "section_type": null,
-      "source_heading": null,
-      "pages": [],
-      "raw_text": "",
-      "text": "",
-      "source_fragments": [],
-      "text_sha256": null,
+      "raw_text": "Today, we’re introducing GPT-6.1 Terra, the latest model in the GPT-6 series. As described in\nthe blog, GPT-6.1 Terra is a fast, efficient model for high-volume professional work, with strong\nimage analysis and computer use capabilities. This system card addendum provides updates on\nthe baseline safety metrics and evaluation results for GPT-6.1 Terra.1\n\nUnder our Preparedness Framework, we are treating GPT-6.1 Terra as Critical in cybersecurity\nand High for Biological and Chemical capability. Based on that assessment, GPT-6.1 Terra\nuses the same safeguards stack as GPT-6.1 Sol and GPT-6 Astra (with probes updated to be\ncompatible with the model), and is described in detail in the GPT-6 Astra system card.",
+      "text": "Today, we’re introducing GPT-6.1 Terra, the latest model in the GPT-6 series. As described in the blog, GPT-6.1 Terra is a fast, efficient model for high-volume professional work, with strong image analysis and computer use capabilities. This system card addendum provides updates on the baseline safety metrics and evaluation results for GPT-6.1 Terra.1\n\nUnder our Preparedness Framework, we are treating GPT-6.1 Terra as Critical in cybersecurity and High for Biological and Chemical capability. Based on that assessment, GPT-6.1 Terra uses the same safeguards stack as GPT-6.1 Sol and GPT-6 Astra (with probes updated to be compatible with the model), and is described in detail in the GPT-6 Astra system card.",
+      "source_fragments": [
+        {
+          "page": 4,
+          "text": "Today, we’re introducing GPT-6.1 Terra, the latest model in the GPT-6 series. As described in\nthe blog, GPT-6.1 Terra is a fast, efficient model for high-volume professional work, with strong\nimage analysis and computer use capabilities. This system card addendum provides updates on\nthe baseline safety metrics and evaluation results for GPT-6.1 Terra.1\n\nUnder our Preparedness Framework, we are treating GPT-6.1 Terra as Critical in cybersecurity\nand High for Biological and Chemical capability. Based on that assessment, GPT-6.1 Terra\nuses the same safeguards stack as GPT-6.1 Sol and GPT-6 Astra (with probes updated to be\ncompatible with the model), and is described in detail in the GPT-6 Astra system card."
+        }
+      ],
+      "text_sha256": "3ea14c2f9174a947914e86ba3221e7b5c43f44cf2a9bf9b844e7859987ce6bd6",
       "cross_check": null,
       "initial_cross_check": null,
-      "source_review": null,
+      "source_review": {
+        "id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-terra",
+        "source_sha256": "c9db3076cd1ced3454c57186273a08ea84ff8fcb80d6e856f24add4159e837c8",
+        "input_text_sha256": "8a37ed249c68ee72087494bf87d9e5f11c84285b4492ef842d7a7455c72b0d5f",
+        "output_text_sha256": "3ea14c2f9174a947914e86ba3221e7b5c43f44cf2a9bf9b844e7859987ce6bd6",
+        "source_pages": [
+          4
+        ],
+        "source_fragment_indexes": [
+          0
+        ],
+        "review_method": "pdf_text_verified",
+        "reviewed_at": "2026-12-15",
+        "note": "The first two paragraphs of section 1 on PDF page 3 (PDF page index 4); title page and two contents pages are skipped. Trailing superscript footnote marker '1' after 'GPT-6.1 Terra.' is retained, matching the sibling GPT-6.1 Sol addendum abstract. Extracted with pypdf 6.19.0."
+      },
       "inspected_pages": 12,
       "markdown_path": "abstracts/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra.md"
     },
@@ -51313,32 +51427,79 @@
       "source_kind": "html",
       "source_pdf": null,
       "source_url": "https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-asr",
-      "source_sha256": "c87142f7dc81141f8646bf762207886f9728e2e759fc38ac99a4edfe00bf6994",
-      "source_version": "2026-10-17",
+      "source_sha256": "f5eea1ca195004307816a2f50bb4d3a738407905004dcc1cdbad26d487dc89cc",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。\n\nStepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。",
-      "text": "StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。\n\nStepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。",
-      "text_sha256": "66ca53241bed6f4afaeac2773c90d563bfef327c3e7a6bd5c7b50cd77f6f6bd6",
-      "word_count": 11,
+      "raw_text": "StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。\n\nStepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。\n\n项目内容输入音频输出增量与最终文本协议HTTP + SSE计费7.50 元 / 音频小时\n\n语境理解：结合音频信号、上下文关系和领域知识，提升人名、地名、药品名、技术术语和同音词等复杂内容的识别准确率。\n\n跨语言、跨场景识别：覆盖中文、英文、方言、中英混说、长音频和垂类领域等场景，相较上一代模型均有提升。\n\n专业领域识别：在体育、医药、化工、汽车、法律、金融、编程开发等 20+ 垂类场景中，能够结合领域知识理解专业表达。\n\n复杂声音处理：支持悄悄话、极快语速、含糊连读、拖沓发音、环境噪声、歌唱和背景音乐等真实世界音频。\n\n歌曲与歌声转写：支持处理清唱、伴奏演唱等复杂歌声场景，直接转写歌曲内容。\n\n低误识别：无语音测试准确率达到 99%，可减少环境声、背景音乐和静音片段引发的错误转写。\n\n上下文推理：错误率为 0.57%，相比 StepAudio 2.5 ASR 的 1.59% 降低 64.2%；相比豆包 ASR 2.0 的 1.00% 降低 43.0%。\n\n垂类专名：覆盖体育、医药、化工、汽车、法律、金融和编程开发等 20+ 领域，平均错误率为 3.81%。\n\n相较上一代的全面跃升：中文、英文通用平均错误率分别降低 9.3% 和 25.0%，方言降低 22.3%，垂类领域降低 42.1%，中英混说降低 27.9%。\n\n长上下文能力：上下文推理错误率相比上一代降低 64.2%。\n\n对比主要商业模型：相比豆包 ASR 2.0，中文通用、英文、重口音、长音频和上下文推理平均错误率分别降低 18.6%、60.4%、23.3%、40.3% 和 43.0%。\n\n真实复杂声音：AISHELL-6 悄悄话测试 CER 为 3.97%，优于上一代的 5.36%；在极快语速、含糊、连读和拖沓等测试中保持稳定识别能力。\n\nStepAudio 3 ASR Max 将通过 API 提供服务，可用于会议纪要、视频字幕、直播内容理解、智能客服、车载交互、医疗记录、金融服务和专业内容生产等场景，让语音内容更准确地被理解、检索和使用。\n\n语音识别（流式返回文本）\n\nPOST /v1/audio/asr/sse\n\n一次性提交音频，SSE 流式返回识别文本。",
+      "text": "StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。\n\nStepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。\n\n项目内容输入音频输出增量与最终文本协议HTTP + SSE计费7.50 元 / 音频小时\n\n语境理解：结合音频信号、上下文关系和领域知识，提升人名、地名、药品名、技术术语和同音词等复杂内容的识别准确率。\n\n跨语言、跨场景识别：覆盖中文、英文、方言、中英混说、长音频和垂类领域等场景，相较上一代模型均有提升。\n\n专业领域识别：在体育、医药、化工、汽车、法律、金融、编程开发等 20+ 垂类场景中，能够结合领域知识理解专业表达。\n\n复杂声音处理：支持悄悄话、极快语速、含糊连读、拖沓发音、环境噪声、歌唱和背景音乐等真实世界音频。\n\n歌曲与歌声转写：支持处理清唱、伴奏演唱等复杂歌声场景，直接转写歌曲内容。\n\n低误识别：无语音测试准确率达到 99%，可减少环境声、背景音乐和静音片段引发的错误转写。\n\n上下文推理：错误率为 0.57%，相比 StepAudio 2.5 ASR 的 1.59% 降低 64.2%；相比豆包 ASR 2.0 的 1.00% 降低 43.0%。\n\n垂类专名：覆盖体育、医药、化工、汽车、法律、金融和编程开发等 20+ 领域，平均错误率为 3.81%。\n\n相较上一代的全面跃升：中文、英文通用平均错误率分别降低 9.3% 和 25.0%，方言降低 22.3%，垂类领域降低 42.1%，中英混说降低 27.9%。\n\n长上下文能力：上下文推理错误率相比上一代降低 64.2%。\n\n对比主要商业模型：相比豆包 ASR 2.0，中文通用、英文、重口音、长音频和上下文推理平均错误率分别降低 18.6%、60.4%、23.3%、40.3% 和 43.0%。\n\n真实复杂声音：AISHELL-6 悄悄话测试 CER 为 3.97%，优于上一代的 5.36%；在极快语速、含糊、连读和拖沓等测试中保持稳定识别能力。\n\nStepAudio 3 ASR Max 将通过 API 提供服务，可用于会议纪要、视频字幕、直播内容理解、智能客服、车载交互、医疗记录、金融服务和专业内容生产等场景，让语音内容更准确地被理解、检索和使用。\n\n语音识别（流式返回文本）\n\nPOST /v1/audio/asr/sse\n\n一次性提交音频，SSE 流式返回识别文本。",
+      "text_sha256": "5a817372e492fa1d4b62516c07b0e6ee8c00af5281c8ae6daf747036d840b910",
+      "word_count": 78,
       "source_fragments": [
         {
-          "text": "StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。",
-          "locator": "Introductory sentence at the top of the StepAudio 3 ASR documentation page.",
-          "source_tag": "p"
+          "text": "StepAudio 3 ASR 系列提供高准确率、低延迟的语音转写能力。"
         },
         {
-          "text": "StepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。",
-          "locator": "Paragraph introducing StepAudio 3 ASR Max, the largest ASR model in the series.",
-          "source_tag": "p"
+          "text": "StepAudio 3 ASR Max 是阶跃星辰迄今规模最大的 ASR 模型，以大语言模型为语义底座，将高精度声学建模与大语言模型的上下文理解、知识储备和推理能力深度融合，让语音识别从“辨认声音”进一步走向“理解语境”。"
+        },
+        {
+          "text": "项目内容输入音频输出增量与最终文本协议HTTP + SSE计费7.50 元 / 音频小时"
+        },
+        {
+          "text": "语境理解：结合音频信号、上下文关系和领域知识，提升人名、地名、药品名、技术术语和同音词等复杂内容的识别准确率。"
+        },
+        {
+          "text": "跨语言、跨场景识别：覆盖中文、英文、方言、中英混说、长音频和垂类领域等场景，相较上一代模型均有提升。"
+        },
+        {
+          "text": "专业领域识别：在体育、医药、化工、汽车、法律、金融、编程开发等 20+ 垂类场景中，能够结合领域知识理解专业表达。"
+        },
+        {
+          "text": "复杂声音处理：支持悄悄话、极快语速、含糊连读、拖沓发音、环境噪声、歌唱和背景音乐等真实世界音频。"
+        },
+        {
+          "text": "歌曲与歌声转写：支持处理清唱、伴奏演唱等复杂歌声场景，直接转写歌曲内容。"
+        },
+        {
+          "text": "低误识别：无语音测试准确率达到 99%，可减少环境声、背景音乐和静音片段引发的错误转写。"
+        },
+        {
+          "text": "上下文推理：错误率为 0.57%，相比 StepAudio 2.5 ASR 的 1.59% 降低 64.2%；相比豆包 ASR 2.0 的 1.00% 降低 43.0%。"
+        },
+        {
+          "text": "垂类专名：覆盖体育、医药、化工、汽车、法律、金融和编程开发等 20+ 领域，平均错误率为 3.81%。"
+        },
+        {
+          "text": "相较上一代的全面跃升：中文、英文通用平均错误率分别降低 9.3% 和 25.0%，方言降低 22.3%，垂类领域降低 42.1%，中英混说降低 27.9%。"
+        },
+        {
+          "text": "长上下文能力：上下文推理错误率相比上一代降低 64.2%。"
+        },
+        {
+          "text": "对比主要商业模型：相比豆包 ASR 2.0，中文通用、英文、重口音、长音频和上下文推理平均错误率分别降低 18.6%、60.4%、23.3%、40.3% 和 43.0%。"
+        },
+        {
+          "text": "真实复杂声音：AISHELL-6 悄悄话测试 CER 为 3.97%，优于上一代的 5.36%；在极快语速、含糊、连读和拖沓等测试中保持稳定识别能力。"
+        },
+        {
+          "text": "StepAudio 3 ASR Max 将通过 API 提供服务，可用于会议纪要、视频字幕、直播内容理解、智能客服、车载交互、医疗记录、金融服务和专业内容生产等场景，让语音内容更准确地被理解、检索和使用。"
+        },
+        {
+          "text": "语音识别（流式返回文本）"
+        },
+        {
+          "text": "POST /v1/audio/asr/sse"
+        },
+        {
+          "text": "一次性提交音频，SSE 流式返回识别文本。"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -55668,27 +55829,40 @@
       "source_kind": "html",
       "source_pdf": null,
       "source_url": "https://docs.mistral.ai/models/ocr-4-1",
-      "source_sha256": "61f5ed8092ebb425269ecc1cad1ca23e7716bbee50b0102d7343e446ede2b49c",
-      "source_version": "2026-10-17",
+      "source_sha256": "00442ca9baca3fe1fd3dd7c597db4cdaa0be76b43424e76aba6946cea7abef6b",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Our latest OCR service powering our Document AI stack, with native paragraph-level bounding box extraction, structural block labels, and block-level confidence scores. mistral-ocr-4-1+2 Speed Performance Modalities Price i USDEUR $4 /1000 Pages $5 /1000 Annotated Pages Speed Performance Modalities Price USDEUR $4 /1000 Pages $5 /1000 Annotated Pages FEATURES Features BBox Extraction /v1/ocr OCR /v1/ocr Annotations - Structured /v1/ocr Batching /v1/batch Other Models Z.ai GLM 5.3 v5.3 Z.ai GLM 5.2 v5.2 Shieldstral 1.0 v1.0 WHY MISTRAL About usOur customersCareersContact us EXPLORE AI SolutionsPartnersResearch DOCUMENTATION DocumentationAmbassadorsCookbooks BUILD StudioVibeMistral CodeMistral ComputeTry the API LEGAL Terms of servicePrivacy policyLegal noticePrivacy ChoicesBrand COMMUNITY Discord↗X↗Github↗LinkedIn↗Ambassadors Mistral AI © 2026",
-      "text": "Our latest OCR service powering our Document AI stack, with native paragraph-level bounding box extraction, structural block labels, and block-level confidence scores. mistral-ocr-4-1+2 Speed Performance Modalities Price i USDEUR $4 /1000 Pages $5 /1000 Annotated Pages Speed Performance Modalities Price USDEUR $4 /1000 Pages $5 /1000 Annotated Pages FEATURES Features BBox Extraction /v1/ocr OCR /v1/ocr Annotations - Structured /v1/ocr Batching /v1/batch Other Models Z.ai GLM 5.3 v5.3 Z.ai GLM 5.2 v5.2 Shieldstral 1.0 v1.0 WHY MISTRAL About usOur customersCareersContact us EXPLORE AI SolutionsPartnersResearch DOCUMENTATION DocumentationAmbassadorsCookbooks BUILD StudioVibeMistral CodeMistral ComputeTry the API LEGAL Terms of servicePrivacy policyLegal noticePrivacy ChoicesBrand COMMUNITY Discord↗X↗Github↗LinkedIn↗Ambassadors Mistral AI © 2026",
-      "text_sha256": "de01757a3d1ab6a6c76beaea7fe43a2c62d8bf629891aaa0cad71db1993fb7cd",
-      "word_count": 104,
+      "raw_text": "OCR 4.1\n\nOur latest OCR service with paragraph-level bounding boxes, structural block labels, and block-level confidence scores.\n\nInput (/1000 Pages)\n\n$4\n\nInput (/1000 Annotated Pages)\n\n$5",
+      "text": "OCR 4.1\n\nOur latest OCR service with paragraph-level bounding boxes, structural block labels, and block-level confidence scores.\n\nInput (/1000 Pages)\n\n$4\n\nInput (/1000 Annotated Pages)\n\n$5",
+      "text_sha256": "e73dd49e88530df24866b98758488f11a80147c06a22d642bdc79c4be7f4b9a6",
+      "word_count": 26,
       "source_fragments": [
         {
-          "text": "Our latest OCR service powering our Document AI stack, with native paragraph-level bounding box extraction, structural block labels, and block-level confidence scores. mistral-ocr-4-1+2 Speed Performance Modalities Price i USDEUR $4 /1000 Pages $5 /1000 Annotated Pages Speed Performance Modalities Price USDEUR $4 /1000 Pages $5 /1000 Annotated Pages FEATURES Features BBox Extraction /v1/ocr OCR /v1/ocr Annotations - Structured /v1/ocr Batching /v1/batch Other Models Z.ai GLM 5.3 v5.3 Z.ai GLM 5.2 v5.2 Shieldstral 1.0 v1.0 WHY MISTRAL About usOur customersCareersContact us EXPLORE AI SolutionsPartnersResearch DOCUMENTATION DocumentationAmbassadorsCookbooks BUILD StudioVibeMistral CodeMistral ComputeTry the API LEGAL Terms of servicePrivacy policyLegal noticePrivacy ChoicesBrand COMMUNITY Discord↗X↗Github↗LinkedIn↗Ambassadors Mistral AI © 2026",
-          "locator": "Official source passage located from the published model name/description.",
-          "source_tag": "p"
+          "text": "OCR 4.1"
+        },
+        {
+          "text": "Our latest OCR service with paragraph-level bounding boxes, structural block labels, and block-level confidence scores."
+        },
+        {
+          "text": "Input (/1000 Pages)"
+        },
+        {
+          "text": "$4"
+        },
+        {
+          "text": "Input (/1000 Annotated Pages)"
+        },
+        {
+          "text": "$5"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -55768,30 +55942,49 @@
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Dec. 24, 2025: 🔥 We release NextStep-1.1, a text-to-image model that substantially elevates output quality through extended training and a Flow-based Reinforcement Learning (RL) post-training paradigm. Feel free to try with checkpoints hosted on our HF repo!\n\n⚠️ Note: The models of NextStep-1 series are from the old version. Their performance is not as good as NextStep-1.1, so we do not recommend using them. Please use NextStep-1.1 series models instead.\n\nFeb. 25, 2026: vLLM-Omni supports high performance inference of NextStep-1.1. Please check here for details!\n\nFeb. 16, 2026: The training code of NextStep-1 (this repo) and the post-training blogs of NextStep-1.1 (link) have been released. Welcome to discuss and contribute. Happy Chinese New Year!",
-      "text": "Dec. 24, 2025: 🔥 We release NextStep-1.1, a text-to-image model that substantially elevates output quality through extended training and a Flow-based Reinforcement Learning (RL) post-training paradigm. Feel free to try with checkpoints hosted on our HF repo!\n\n⚠️ Note: The models of NextStep-1 series are from the old version. Their performance is not as good as NextStep-1.1, so we do not recommend using them. Please use NextStep-1.1 series models instead.\n\nFeb. 25, 2026: vLLM-Omni supports high performance inference of NextStep-1.1. Please check here for details!\n\nFeb. 16, 2026: The training code of NextStep-1 (this repo) and the post-training blogs of NextStep-1.1 (link) have been released. Welcome to discuss and contribute. Happy Chinese New Year!",
-      "text_sha256": "fca530c98757785f71407cce5882303c28431f52dd5398a2e0b64c74f54ef366",
-      "word_count": 114,
+      "raw_text": "NextStep-1: Toward Autoregressive Image Generation with Continuous Tokens at Scale\n\nAutoregressive models—generating content step-by-step like reading a sentence—excel in language but struggle with images. Traditionally, they either depend on costly diffusion models or compress images into discrete, lossy tokens via vector quantization (VQ).\n\nNextStep-1 takes a different path: a 14B-parameter autoregressive model that works directly with continuous image tokens, preserving the full richness of visual data. It models sequences of discrete text tokens and continuous image tokens jointly—using a standard LM head for text and a lightweight 157M-parameter flow matching head for visuals. This unified next-token prediction framework is simple, scalable, and capable of producing stunningly detailed images.\n\nFeb. 25, 2026: vLLM-Omni supports high performance inference of NextStep-1.1. Please check here for details!\n\nFeb. 16, 2026: The training code of NextStep-1 (this repo) and the post-training blogs of NextStep-1.1 (link) have been released. Welcome to discuss and contribute. Happy Chinese New Year!\n\nDec. 24, 2025: 🔥 We release NextStep-1.1, a text-to-image model that substantially elevates output quality through extended training and a Flow-based Reinforcement Learning (RL) post-training paradigm. Feel free to try with checkpoints hosted on our HF repo!\n\n⚠️ Note: The models of NextStep-1 series are from the old version. Their performance is not as good as NextStep-1.1, so we do not recommend using them. Please use NextStep-1.1 series models instead.\n\nCheckpoints are available on:\n\n🤗 Hugging Face:\n\nPretrain: NextStep-1.1-Pretrain\n\nPost-train: NextStep-1.1\n\n🇨🇳 ModelScope:\n\nThe following table lists all available models and their training stages:",
+      "text": "NextStep-1: Toward Autoregressive Image Generation with Continuous Tokens at Scale\n\nAutoregressive models—generating content step-by-step like reading a sentence—excel in language but struggle with images. Traditionally, they either depend on costly diffusion models or compress images into discrete, lossy tokens via vector quantization (VQ).\n\nNextStep-1 takes a different path: a 14B-parameter autoregressive model that works directly with continuous image tokens, preserving the full richness of visual data. It models sequences of discrete text tokens and continuous image tokens jointly—using a standard LM head for text and a lightweight 157M-parameter flow matching head for visuals. This unified next-token prediction framework is simple, scalable, and capable of producing stunningly detailed images.\n\nFeb. 25, 2026: vLLM-Omni supports high performance inference of NextStep-1.1. Please check here for details!\n\nFeb. 16, 2026: The training code of NextStep-1 (this repo) and the post-training blogs of NextStep-1.1 (link) have been released. Welcome to discuss and contribute. Happy Chinese New Year!\n\nDec. 24, 2025: 🔥 We release NextStep-1.1, a text-to-image model that substantially elevates output quality through extended training and a Flow-based Reinforcement Learning (RL) post-training paradigm. Feel free to try with checkpoints hosted on our HF repo!\n\n⚠️ Note: The models of NextStep-1 series are from the old version. Their performance is not as good as NextStep-1.1, so we do not recommend using them. Please use NextStep-1.1 series models instead.\n\nCheckpoints are available on:\n\n🤗 Hugging Face:\n\nPretrain: NextStep-1.1-Pretrain\n\nPost-train: NextStep-1.1\n\n🇨🇳 ModelScope:\n\nThe following table lists all available models and their training stages:",
+      "text_sha256": "08858c150946e6b80550f27e7f4c6d772b1d426a73c8435b840367b975cc80d5",
+      "word_count": 246,
       "source_fragments": [
         {
-          "text": "Dec. 24, 2025: 🔥 We release NextStep-1.1, a text-to-image model that substantially elevates output quality through extended training and a Flow-based Reinforcement Learning (RL) post-training paradigm. Feel free to try with checkpoints hosted on our HF repo!",
-          "locator": "News paragraph announcing NextStep-1.1 and its Flow-based RL post-training.",
-          "source_tag": "p"
+          "text": "NextStep-1: Toward Autoregressive Image Generation with Continuous Tokens at Scale"
         },
         {
-          "text": "⚠️ Note: The models of NextStep-1 series are from the old version. Their performance is not as good as NextStep-1.1, so we do not recommend using them. Please use NextStep-1.1 series models instead.",
-          "locator": "Note directing users from older NextStep-1 series checkpoints to NextStep-1.1.",
-          "source_tag": "blockquote"
+          "text": "Autoregressive models—generating content step-by-step like reading a sentence—excel in language but struggle with images. Traditionally, they either depend on costly diffusion models or compress images into discrete, lossy tokens via vector quantization (VQ)."
         },
         {
-          "text": "Feb. 25, 2026: vLLM-Omni supports high performance inference of NextStep-1.1. Please check here for details!",
-          "locator": "News item on vLLM-Omni inference support for NextStep-1.1.",
-          "source_tag": "li"
+          "text": "NextStep-1 takes a different path: a 14B-parameter autoregressive model that works directly with continuous image tokens, preserving the full richness of visual data. It models sequences of discrete text tokens and continuous image tokens jointly—using a standard LM head for text and a lightweight 157M-parameter flow matching head for visuals. This unified next-token prediction framework is simple, scalable, and capable of producing stunningly detailed images."
         },
         {
-          "text": "Feb. 16, 2026: The training code of NextStep-1 (this repo) and the post-training blogs of NextStep-1.1 (link) have been released. Welcome to discuss and contribute. Happy Chinese New Year!",
-          "locator": "News item on the NextStep-1.1 post-training blogs.",
-          "source_tag": "li"
+          "text": "Feb. 25, 2026: vLLM-Omni supports high performance inference of NextStep-1.1. Please check here for details!"
+        },
+        {
+          "text": "Feb. 16, 2026: The training code of NextStep-1 (this repo) and the post-training blogs of NextStep-1.1 (link) have been released. Welcome to discuss and contribute. Happy Chinese New Year!"
+        },
+        {
+          "text": "Dec. 24, 2025: 🔥 We release NextStep-1.1, a text-to-image model that substantially elevates output quality through extended training and a Flow-based Reinforcement Learning (RL) post-training paradigm. Feel free to try with checkpoints hosted on our HF repo!"
+        },
+        {
+          "text": "⚠️ Note: The models of NextStep-1 series are from the old version. Their performance is not as good as NextStep-1.1, so we do not recommend using them. Please use NextStep-1.1 series models instead."
+        },
+        {
+          "text": "Checkpoints are available on:"
+        },
+        {
+          "text": "🤗 Hugging Face:"
+        },
+        {
+          "text": "Pretrain: NextStep-1.1-Pretrain"
+        },
+        {
+          "text": "Post-train: NextStep-1.1"
+        },
+        {
+          "text": "🇨🇳 ModelScope:"
+        },
+        {
+          "text": "The following table lists all available models and their training stages:"
         }
       ],
       "source_review": {
@@ -55812,28 +56005,73 @@
       "document_type": null,
       "source_kind": "html",
       "source_pdf": null,
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
-      "source_sha256": "eee1a7b5541d718722a801f8769d27339c88a7bb5b7d5dfbe04ae5abe2c10841",
-      "source_version": "2026-10-17",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash",
+      "source_sha256": "1a37153887e52a14fe21ec68dd689d581bfb03ed9fa8ac3f1ea21ede240c8455",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Qwen3.8-Omni-Flash 支持文本、图片、音频和视频输入及文本输出，支持思考与非思考模式、Function Calling、联网搜索和上下文缓存，适用于音视频理解、多模态分析和智能体应用。 多模态翻译 2026-09-16 qwen-mt-uni Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。",
-      "text": "Qwen3.8-Omni-Flash 支持文本、图片、音频和视频输入及文本输出，支持思考与非思考模式、Function Calling、联网搜索和上下文缓存，适用于音视频理解、多模态分析和智能体应用。 多模态翻译 2026-09-16 qwen-mt-uni Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。",
-      "text_sha256": "5a358003368b7cfcdfe974ad1d87ff04efe400e0d751ee69c086133ada03d54a",
-      "word_count": 8,
+      "raw_text": "面向音视频理解和内容分析，支持文本、图片、音频、视频输入及文本输出。\n\nqwen3.8-omni-flash 模型的推理服务供应商为阿里云百炼。\n\n支持地域：华北2（北京）、新加坡、中国香港、日本（东京）、德国（法兰克福）、美国（弗吉尼亚）。需使用对应地域的 API Key。\n\n输入模态文本、图片、音频、视频输出模态文本Function Calling支持自定义工具调用\n\n联网搜索支持联网搜索；Responses 内置工具为 web_searchcache缓存支持自动生效的隐式缓存及Responses Session缓存\n\n深度思考默认开启，支持调节思考强度，详见深度思考\n\n音频输入语种113 种语言和方言，与 Qwen3.5-Omni 一致，完整列表见模型选型\n\n多通道音频支持空间音频输入；Chat Completions 通过 use_multichannel 开启\n\n上下文长度1M Token最大输入长度（非思考模式）991808 Token最大输入长度（思考模式）983616 Token最大输出长度131072 Token\n\n通过 Chat Completions 或 Responses 调用，示例见非实时调用指南。",
+      "text": "面向音视频理解和内容分析，支持文本、图片、音频、视频输入及文本输出。\n\nqwen3.8-omni-flash 模型的推理服务供应商为阿里云百炼。\n\n支持地域：华北2（北京）、新加坡、中国香港、日本（东京）、德国（法兰克福）、美国（弗吉尼亚）。需使用对应地域的 API Key。\n\n输入模态文本、图片、音频、视频输出模态文本Function Calling支持自定义工具调用\n\n联网搜索支持联网搜索；Responses 内置工具为 web_searchcache缓存支持自动生效的隐式缓存及Responses Session缓存\n\n深度思考默认开启，支持调节思考强度，详见深度思考\n\n音频输入语种113 种语言和方言，与 Qwen3.5-Omni 一致，完整列表见模型选型\n\n多通道音频支持空间音频输入；Chat Completions 通过 use_multichannel 开启\n\n上下文长度1M Token最大输入长度（非思考模式）991808 Token最大输入长度（思考模式）983616 Token最大输出长度131072 Token\n\n通过 Chat Completions 或 Responses 调用，示例见非实时调用指南。",
+      "text_sha256": "c16cb93bb45f5f90a4221b78950cf41594461650c8ad5ce5d199558db24a6c34",
+      "word_count": 33,
       "source_fragments": [
         {
-          "text": "Qwen3.8-Omni-Flash 支持文本、图片、音频和视频输入及文本输出，支持思考与非思考模式、Function Calling、联网搜索和上下文缓存，适用于音视频理解、多模态分析和智能体应用。 多模态翻译 2026-09-16 qwen-mt-uni Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。",
-          "locator": "Official source passage located from the published model name/description.",
+          "text": "面向音视频理解和内容分析，支持文本、图片、音频、视频输入及文本输出。",
+          "locator": "Model page intro line under the qwen3.8-omni-flash title on the official Model Studio model page.",
+          "source_tag": "p"
+        },
+        {
+          "text": "qwen3.8-omni-flash 模型的推理服务供应商为阿里云百炼。",
+          "locator": "推理服务供应商 (inference provider) section of the official model page.",
+          "source_tag": "p"
+        },
+        {
+          "text": "支持地域：华北2（北京）、新加坡、中国香港、日本（东京）、德国（法兰克福）、美国（弗吉尼亚）。需使用对应地域的 API Key。",
+          "locator": "模型能力 (model capabilities) section, supported-regions note.",
+          "source_tag": "p"
+        },
+        {
+          "text": "输入模态文本、图片、音频、视频输出模态文本Function Calling支持自定义工具调用",
+          "locator": "模型能力 capability table, input/output modality and Function Calling rows read left-to-right as rendered.",
+          "source_tag": "p"
+        },
+        {
+          "text": "联网搜索支持联网搜索；Responses 内置工具为 web_searchcache缓存支持自动生效的隐式缓存及Responses Session缓存",
+          "locator": "模型能力 capability table, web-search and cache rows read left-to-right as rendered.",
+          "source_tag": "p"
+        },
+        {
+          "text": "深度思考默认开启，支持调节思考强度，详见深度思考",
+          "locator": "模型能力 capability table, deep-thinking row.",
+          "source_tag": "p"
+        },
+        {
+          "text": "音频输入语种113 种语言和方言，与 Qwen3.5-Omni 一致，完整列表见模型选型",
+          "locator": "模型能力 capability table, audio input languages row.",
+          "source_tag": "p"
+        },
+        {
+          "text": "多通道音频支持空间音频输入；Chat Completions 通过 use_multichannel 开启",
+          "locator": "模型能力 capability table, multichannel-audio row.",
+          "source_tag": "p"
+        },
+        {
+          "text": "上下文长度1M Token最大输入长度（非思考模式）991808 Token最大输入长度（思考模式）983616 Token最大输出长度131072 Token",
+          "locator": "上下文限制 (context limits) table rows read left-to-right as rendered.",
+          "source_tag": "p"
+        },
+        {
+          "text": "通过 Chat Completions 或 Responses 调用，示例见非实时调用指南。",
+          "locator": "调用方式 (invocation) section closing note.",
           "source_tag": "p"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -55851,28 +56089,59 @@
       "document_type": null,
       "source_kind": "html",
       "source_pdf": null,
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
-      "source_sha256": "a6a6d7ea80a826395d609a9329ee6f9447b30238654dd05761b4b8fe5a8d45cd",
-      "source_version": "2026-10-17",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash-realtime",
+      "source_sha256": "d81cff157b319aa115ef946531eaebec88752c8be9341ec3cdbcdd27074f66be",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "qwen3.8-omni-flash-realtime 支持实时音视频交互及文本、音频输出，新增多通道音频、视频聚合和远程 MCP 工具调用，支持 WebSocket、WebRTC 和 AOQ 接入。 文本生成、深度思考、视觉理解 2026-09-21 ZHIPU/GLM-5.3-FlashX GLM-5.3-FlashX 是 GLM-5 系列的高速模型，推理速度达 200 tokens/s，提供更快、更流畅的模型体验。支持 1M 上下文与 128K 输出，原生支持图像、视频与文件输入。",
-      "text": "qwen3.8-omni-flash-realtime 支持实时音视频交互及文本、音频输出，新增多通道音频、视频聚合和远程 MCP 工具调用，支持 WebSocket、WebRTC 和 AOQ 接入。 文本生成、深度思考、视觉理解 2026-09-21 ZHIPU/GLM-5.3-FlashX GLM-5.3-FlashX 是 GLM-5 系列的高速模型，推理速度达 200 tokens/s，提供更快、更流畅的模型体验。支持 1M 上下文与 128K 输出，原生支持图像、视频与文件输入。",
-      "text_sha256": "3b3d3b44d63a8f31a7d06c3983da33d46f4ba084ad4f7726584517ce7288907f",
-      "word_count": 21,
+      "raw_text": "面向实时音视频交互，支持文本与音频输出、多通道音频和工具调用。\n\nqwen3.8-omni-flash-realtime 模型的推理服务供应商为阿里云百炼。\n\n支持地域：华北2（北京）、新加坡。需使用对应地域的 API Key。\n\n输入模态文本、流式音频、视频（连续图像帧）输出模态文本、音频Function Calling支持自定义工具调用MCP 工具支持远程 MCP 工具，详见MCP 交互流程\n\n多通道音频WebSocket 接入支持 1、2、4 声道；多通道使用 16 kHz PCM\n\n视频聚合通过 session.video.input.representation_compact 配置，默认为 none，可设为 normal\n\n支持 WebSocket、WebRTC 和 AOQ 接入，调用示例和 SDK 配置见实时调用指南。\n\n通过 WebSocket 接入时，必须使用绑定业务空间的 WebSocket 地址，配置方法见建立连接。\n\n全部输入 Token 总数上限196608音频历史最多 100 轮，累计 600 秒视频历史最多 50 轮，累计 240 秒最大输出 Token 数65536\n\n超过历史轮次或媒体累计时长上限时，自动丢弃更早的历史信息。媒体累计时长不是整个会话的持续时间。\n\n输出语音时，qwen3.8-omni-flash-realtime 的音频及对应文本分别按音频输出和文本输出单价计费\n\n北京、新加坡的限流均为 60 RPM、2,000,000 TPM。模型调用的限流说明请参见限流。",
+      "text": "面向实时音视频交互，支持文本与音频输出、多通道音频和工具调用。\n\nqwen3.8-omni-flash-realtime 模型的推理服务供应商为阿里云百炼。\n\n支持地域：华北2（北京）、新加坡。需使用对应地域的 API Key。\n\n输入模态文本、流式音频、视频（连续图像帧）输出模态文本、音频Function Calling支持自定义工具调用MCP 工具支持远程 MCP 工具，详见MCP 交互流程\n\n多通道音频WebSocket 接入支持 1、2、4 声道；多通道使用 16 kHz PCM\n\n视频聚合通过 session.video.input.representation_compact 配置，默认为 none，可设为 normal\n\n支持 WebSocket、WebRTC 和 AOQ 接入，调用示例和 SDK 配置见实时调用指南。\n\n通过 WebSocket 接入时，必须使用绑定业务空间的 WebSocket 地址，配置方法见建立连接。\n\n全部输入 Token 总数上限196608音频历史最多 100 轮，累计 600 秒视频历史最多 50 轮，累计 240 秒最大输出 Token 数65536\n\n超过历史轮次或媒体累计时长上限时，自动丢弃更早的历史信息。媒体累计时长不是整个会话的持续时间。\n\n输出语音时，qwen3.8-omni-flash-realtime 的音频及对应文本分别按音频输出和文本输出单价计费\n\n北京、新加坡的限流均为 60 RPM、2,000,000 TPM。模型调用的限流说明请参见限流。",
+      "text_sha256": "4eb0622a0f31fb034aa25e519b93198b341183afbd8c0a0d88bf7778c10cce71",
+      "word_count": 56,
       "source_fragments": [
         {
-          "text": "qwen3.8-omni-flash-realtime 支持实时音视频交互及文本、音频输出，新增多通道音频、视频聚合和远程 MCP 工具调用，支持 WebSocket、WebRTC 和 AOQ 接入。 文本生成、深度思考、视觉理解 2026-09-21 ZHIPU/GLM-5.3-FlashX GLM-5.3-FlashX 是 GLM-5 系列的高速模型，推理速度达 200 tokens/s，提供更快、更流畅的模型体验。支持 1M 上下文与 128K 输出，原生支持图像、视频与文件输入。",
-          "locator": "Official source passage located from the published model name/description.",
-          "source_tag": "p"
+          "text": "面向实时音视频交互，支持文本与音频输出、多通道音频和工具调用。"
+        },
+        {
+          "text": "qwen3.8-omni-flash-realtime 模型的推理服务供应商为阿里云百炼。"
+        },
+        {
+          "text": "支持地域：华北2（北京）、新加坡。需使用对应地域的 API Key。"
+        },
+        {
+          "text": "输入模态文本、流式音频、视频（连续图像帧）输出模态文本、音频Function Calling支持自定义工具调用MCP 工具支持远程 MCP 工具，详见MCP 交互流程"
+        },
+        {
+          "text": "多通道音频WebSocket 接入支持 1、2、4 声道；多通道使用 16 kHz PCM"
+        },
+        {
+          "text": "视频聚合通过 session.video.input.representation_compact 配置，默认为 none，可设为 normal"
+        },
+        {
+          "text": "支持 WebSocket、WebRTC 和 AOQ 接入，调用示例和 SDK 配置见实时调用指南。"
+        },
+        {
+          "text": "通过 WebSocket 接入时，必须使用绑定业务空间的 WebSocket 地址，配置方法见建立连接。"
+        },
+        {
+          "text": "全部输入 Token 总数上限196608音频历史最多 100 轮，累计 600 秒视频历史最多 50 轮，累计 240 秒最大输出 Token 数65536"
+        },
+        {
+          "text": "超过历史轮次或媒体累计时长上限时，自动丢弃更早的历史信息。媒体累计时长不是整个会话的持续时间。"
+        },
+        {
+          "text": "输出语音时，qwen3.8-omni-flash-realtime 的音频及对应文本分别按音频输出和文本输出单价计费"
+        },
+        {
+          "text": "北京、新加坡的限流均为 60 RPM、2,000,000 TPM。模型调用的限流说明请参见限流。"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -55890,28 +56159,128 @@
       "document_type": null,
       "source_kind": "html",
       "source_pdf": null,
-      "source_url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
-      "source_sha256": "3e6ff3af3c2438884547e7f2177aae3722f73d576bbc8ba6daa3a8020e3b887a",
-      "source_version": "2026-10-17",
+      "source_url": "https://help.aliyun.com/zh/model-studio/qwen-mt-uni",
+      "source_sha256": "0696dbe82abb11890077956f633adec96a859c303470437b1a48a7d41d25566d",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。 文本生成、深度思考、视觉理解 2026-09-13 deepseek-v4.1-flash DeepSeek-V4.1-Flash 是 DeepSeek 全新架构系列中的轻量旗舰模型，以 552B 总参数 MoE 实现越级智能，在多项基准上超越包括 DeepSeek-V4-Pro 在内的主流旗舰模型。采用 Causal Encoder-Decoder 非对称架构，输入激活仅 8B、输出激活 16B，并具备原生多模态视觉理解能力。KV Cache 压缩至上一代 HBM 的 1/4、SSD 的 1/8，显著降低长上下文与 Agent 任务成本。支持 1M 上下文与 384K 最大输出，兼顾高吞吐、低延迟与极致性价比。",
-      "text": "Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。 文本生成、深度思考、视觉理解 2026-09-13 deepseek-v4.1-flash DeepSeek-V4.1-Flash 是 DeepSeek 全新架构系列中的轻量旗舰模型，以 552B 总参数 MoE 实现越级智能，在多项基准上超越包括 DeepSeek-V4-Pro 在内的主流旗舰模型。采用 Causal Encoder-Decoder 非对称架构，输入激活仅 8B、输出激活 16B，并具备原生多模态视觉理解能力。KV Cache 压缩至上一代 HBM 的 1/4、SSD 的 1/8，显著降低长上下文与 Agent 任务成本。支持 1M 上下文与 384K 最大输出，兼顾高吞吐、低延迟与极致性价比。",
-      "text_sha256": "29836596a3f44e5eb10d430b855c7096e5f82761b568ea94517b7de609eb1120",
-      "word_count": 33,
+      "raw_text": "Qwen-MT-Uni 是一款面向图片、文本、音频及各类文档的全模态翻译模型，通过统一的格式识别、智能路由、内容抽取、跨模态翻译与原格式重构链路，实现多类型输入的一体化高保真翻译。\n\nqwen-mt-uni 模型的推理服务供应商为阿里云百炼。\n\n输入模态\n\nText Image Audio\n\n输出模态\n\nText Image Audio\n\nFunction Calling\n\n不支持\n\ncache缓存\n\n支持\n\n单文件大小上限\n\n100 MB\n\n文档页数上限\n\n200 页\n\n音频时长\n\n3 秒 ~ 60 分钟\n\n华北2（北京）输入模态输入单价（元/百万 Token）\n\n文本\n\n65\n\n文档\n\n20\n\n图片\n\n32\n\n音频\n\n400\n\n免费额度：100万 Token（自开通百炼、模型发布或申请通过之日起 90 天内有效，以较晚者为准）。\n\nRPM（每分钟请求数）\n\n170\n\nTPM（每分钟消耗 Token 数）\n\n2,592,000\n\n异步并发数\n\n3\n\n异步排队数\n\n500\n\n调用方式与请求响应参数请参见 Qwen-MT-Uni API 参考。",
+      "text": "Qwen-MT-Uni 是一款面向图片、文本、音频及各类文档的全模态翻译模型，通过统一的格式识别、智能路由、内容抽取、跨模态翻译与原格式重构链路，实现多类型输入的一体化高保真翻译。\n\nqwen-mt-uni 模型的推理服务供应商为阿里云百炼。\n\n输入模态\n\nText Image Audio\n\n输出模态\n\nText Image Audio\n\nFunction Calling\n\n不支持\n\ncache缓存\n\n支持\n\n单文件大小上限\n\n100 MB\n\n文档页数上限\n\n200 页\n\n音频时长\n\n3 秒 ~ 60 分钟\n\n华北2（北京）输入模态输入单价（元/百万 Token）\n\n文本\n\n65\n\n文档\n\n20\n\n图片\n\n32\n\n音频\n\n400\n\n免费额度：100万 Token（自开通百炼、模型发布或申请通过之日起 90 天内有效，以较晚者为准）。\n\nRPM（每分钟请求数）\n\n170\n\nTPM（每分钟消耗 Token 数）\n\n2,592,000\n\n异步并发数\n\n3\n\n异步排队数\n\n500\n\n调用方式与请求响应参数请参见 Qwen-MT-Uni API 参考。",
+      "text_sha256": "5908c1a3e0bb67ba93099ca57956f2329e89e3ca39672a4cc76058ed5c59ffb2",
+      "word_count": 57,
       "source_fragments": [
         {
-          "text": "Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。 文本生成、深度思考、视觉理解 2026-09-13 deepseek-v4.1-flash DeepSeek-V4.1-Flash 是 DeepSeek 全新架构系列中的轻量旗舰模型，以 552B 总参数 MoE 实现越级智能，在多项基准上超越包括 DeepSeek-V4-Pro 在内的主流旗舰模型。采用 Causal Encoder-Decoder 非对称架构，输入激活仅 8B、输出激活 16B，并具备原生多模态视觉理解能力。KV Cache 压缩至上一代 HBM 的 1/4、SSD 的 1/8，显著降低长上下文与 Agent 任务成本。支持 1M 上下文与 384K 最大输出，兼顾高吞吐、低延迟与极致性价比。",
-          "locator": "Official source passage located from the published model name/description.",
-          "source_tag": "p"
+          "text": "Qwen-MT-Uni 是一款面向图片、文本、音频及各类文档的全模态翻译模型，通过统一的格式识别、智能路由、内容抽取、跨模态翻译与原格式重构链路，实现多类型输入的一体化高保真翻译。"
+        },
+        {
+          "text": "qwen-mt-uni 模型的推理服务供应商为阿里云百炼。"
+        },
+        {
+          "text": "输入模态"
+        },
+        {
+          "text": "Text Image Audio"
+        },
+        {
+          "text": "输出模态"
+        },
+        {
+          "text": "Text Image Audio"
+        },
+        {
+          "text": "Function Calling"
+        },
+        {
+          "text": "不支持"
+        },
+        {
+          "text": "cache缓存"
+        },
+        {
+          "text": "支持"
+        },
+        {
+          "text": "单文件大小上限"
+        },
+        {
+          "text": "100 MB"
+        },
+        {
+          "text": "文档页数上限"
+        },
+        {
+          "text": "200 页"
+        },
+        {
+          "text": "音频时长"
+        },
+        {
+          "text": "3 秒 ~ 60 分钟"
+        },
+        {
+          "text": "华北2（北京）输入模态输入单价（元/百万 Token）"
+        },
+        {
+          "text": "文本"
+        },
+        {
+          "text": "65"
+        },
+        {
+          "text": "文档"
+        },
+        {
+          "text": "20"
+        },
+        {
+          "text": "图片"
+        },
+        {
+          "text": "32"
+        },
+        {
+          "text": "音频"
+        },
+        {
+          "text": "400"
+        },
+        {
+          "text": "免费额度：100万 Token（自开通百炼、模型发布或申请通过之日起 90 天内有效，以较晚者为准）。"
+        },
+        {
+          "text": "RPM（每分钟请求数）"
+        },
+        {
+          "text": "170"
+        },
+        {
+          "text": "TPM（每分钟消耗 Token 数）"
+        },
+        {
+          "text": "2,592,000"
+        },
+        {
+          "text": "异步并发数"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "异步排队数"
+        },
+        {
+          "text": "500"
+        },
+        {
+          "text": "调用方式与请求响应参数请参见 Qwen-MT-Uni API 参考。"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -55937,14 +56306,14 @@
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。 实时语音合成 2026-07-14 qwen-audio-3.0-tts-flash Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。",
-      "text": "Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。 实时语音合成 2026-07-14 qwen-audio-3.0-tts-flash Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。",
-      "text_sha256": "19e1a44b06d2a4f5b05a7eaff7ca5b149865b21048f80a4c0274fc3ab9b227a8",
-      "word_count": 11,
+      "raw_text": "Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。",
+      "text": "Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。",
+      "text_sha256": "25a2d93ec37b9260f1bbdff493f0820c27dbb9e862f65a3dac04922dcb72eb8c",
+      "word_count": 4,
       "source_fragments": [
         {
-          "text": "Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。 实时语音合成 2026-07-14 qwen-audio-3.0-tts-flash Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。",
-          "locator": "Official source passage located from the published model name/description.",
+          "text": "Qwen-Audio-3.0-TTS-Plus是面向高质量语音生成场景打造的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，显著提升方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更准确地控制情绪、语气、角色、语速、音量和合成风格。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，进一步提升了音质、清晰度、分辨率和整体表现力。Plus 版本更强调合成效果和细节表现，适用于有更高音质、自然度和表现力要求的专业场景，如内容创作、有声书、影视配音、品牌声音设计和高品质语音服务。",
+          "locator": "Official source passage: the description cell of this model's row in the newly-released-models release table; trailing category tags, release date and following table rows removed at the exact row boundary.",
           "source_tag": "p"
         }
       ],
@@ -55976,14 +56345,14 @@
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。 实时语音对话 2026-07-14 qwen-audio-3.0-realtime-plus 千问实时语音大模型 是一款登顶全球权威评测的下一代实时双工语音大模型，它在全球权威第三方评测平台 Artificial Analysis Speech-to-Speech子项中取得综合排名第一。千问实时语音大模型 兼顾了模型智商与双工对话节奏,在保持流畅、自然的实时交互体验的同时,语音推理能力不打折扣;并通过并行推理和全向流式等工程优化,将端到端响应时延控制在低水平,实现\"又快又聪明\"的对话体验。标准版更注重高质量的回复结果。",
-      "text": "Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。 实时语音对话 2026-07-14 qwen-audio-3.0-realtime-plus 千问实时语音大模型 是一款登顶全球权威评测的下一代实时双工语音大模型，它在全球权威第三方评测平台 Artificial Analysis Speech-to-Speech子项中取得综合排名第一。千问实时语音大模型 兼顾了模型智商与双工对话节奏,在保持流畅、自然的实时交互体验的同时,语音推理能力不打折扣;并通过并行推理和全向流式等工程优化,将端到端响应时延控制在低水平,实现\"又快又聪明\"的对话体验。标准版更注重高质量的回复结果。",
-      "text_sha256": "bf1cdde6c8d29c7a4476a8fa8e246ecc9820544ba36c24706efd3d6c1e53c0e3",
-      "word_count": 13,
+      "raw_text": "Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。",
+      "text": "Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。",
+      "text_sha256": "9cecab7180027d6aec2622828aa40f347504e3f9ba6f1ba7795b277b12cee4a0",
+      "word_count": 4,
       "source_fragments": [
         {
-          "text": "Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。 实时语音对话 2026-07-14 qwen-audio-3.0-realtime-plus 千问实时语音大模型 是一款登顶全球权威评测的下一代实时双工语音大模型，它在全球权威第三方评测平台 Artificial Analysis Speech-to-Speech子项中取得综合排名第一。千问实时语音大模型 兼顾了模型智商与双工对话节奏,在保持流畅、自然的实时交互体验的同时,语音推理能力不打折扣;并通过并行推理和全向流式等工程优化,将端到端响应时延控制在低水平,实现\"又快又聪明\"的对话体验。标准版更注重高质量的回复结果。",
-          "locator": "Official source passage located from the published model name/description.",
+          "text": "Qwen-Audio-3.0-TTS-Flash是面向实时交互场景优化的高性能语音合成大模型。相比前一版本，模型支持更多小语种和中文方言，提升了方言发音的正宗程度，并增强了 free-style 指令遵循能力和细粒度标签控制能力，可更灵活地控制情绪、语气、角色、语速、音量等表达方式。同时，模型在噪声、混响等复杂声学条件下具备更强鲁棒性，提升了音质、清晰度和整体表现力。Flash 版本重点优化实时合成体验，适用于语音助手、实时对话、智能客服等低延迟交互场景。",
+          "locator": "Official source passage: the description cell of this model's row in the newly-released-models release table; trailing category tags, release date and following table rows removed at the exact row boundary.",
           "source_tag": "p"
         }
       ],
@@ -56104,14 +56473,14 @@
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Qwen-Image-2.1-Pro 是通义千问（Qwen）系列中一个统一的文本到图像生成与图像编辑模型。其视觉生成组件仅包含 70 亿参数（32 层单流 DiT），在生成质量、推理效率和多功能性之间取得了良好平衡。本次发布包含四项关键改进：紧凑高效：采用轻量级架构，结合混合粒度注意力机制和前缀 KV 缓存复用，在低计算开销下实现高质量图像生成。原生透明支持，统一生成与编辑：可从文本生成普通或透明（RGBA）图像，编辑透明图层，并从照片中提取主体——全部由单一模型完成。多功能编辑：支持最多 10 张参考图像，可通过圆形、手绘标注或独立蒙版指定局部编辑区域，并保留人物与产品的身份特征。逼真纹理与精细美学：改进字体排印、人像光照和细节表现，生成更具视觉吸引力的结果。 决策模型 2026-09-24 decision-model-preview 面向高频业务判断的结构化决策模型，可根据文本或业务状态并行完成分类、是非判断与评分，并返回概率分布和置信度，适用于工单分流、内容审核、智能体路由与结果校验等场景。",
-      "text": "Qwen-Image-2.1-Pro 是通义千问（Qwen）系列中一个统一的文本到图像生成与图像编辑模型。其视觉生成组件仅包含 70 亿参数（32 层单流 DiT），在生成质量、推理效率和多功能性之间取得了良好平衡。本次发布包含四项关键改进：紧凑高效：采用轻量级架构，结合混合粒度注意力机制和前缀 KV 缓存复用，在低计算开销下实现高质量图像生成。原生透明支持，统一生成与编辑：可从文本生成普通或透明（RGBA）图像，编辑透明图层，并从照片中提取主体——全部由单一模型完成。多功能编辑：支持最多 10 张参考图像，可通过圆形、手绘标注或独立蒙版指定局部编辑区域，并保留人物与产品的身份特征。逼真纹理与精细美学：改进字体排印、人像光照和细节表现，生成更具视觉吸引力的结果。 决策模型 2026-09-24 decision-model-preview 面向高频业务判断的结构化决策模型，可根据文本或业务状态并行完成分类、是非判断与评分，并返回概率分布和置信度，适用于工单分流、内容审核、智能体路由与结果校验等场景。",
-      "text_sha256": "270166ccbb05b671048bac6a3d118e87f837fc640e1ae0f26c70bdbf5c261e16",
-      "word_count": 14,
+      "raw_text": "Qwen-Image-2.1-Pro 是通义千问（Qwen）系列中一个统一的文本到图像生成与图像编辑模型。其视觉生成组件仅包含 70 亿参数（32 层单流 DiT），在生成质量、推理效率和多功能性之间取得了良好平衡。本次发布包含四项关键改进：紧凑高效：采用轻量级架构，结合混合粒度注意力机制和前缀 KV 缓存复用，在低计算开销下实现高质量图像生成。原生透明支持，统一生成与编辑：可从文本生成普通或透明（RGBA）图像，编辑透明图层，并从照片中提取主体——全部由单一模型完成。多功能编辑：支持最多 10 张参考图像，可通过圆形、手绘标注或独立蒙版指定局部编辑区域，并保留人物与产品的身份特征。逼真纹理与精细美学：改进字体排印、人像光照和细节表现，生成更具视觉吸引力的结果。",
+      "text": "Qwen-Image-2.1-Pro 是通义千问（Qwen）系列中一个统一的文本到图像生成与图像编辑模型。其视觉生成组件仅包含 70 亿参数（32 层单流 DiT），在生成质量、推理效率和多功能性之间取得了良好平衡。本次发布包含四项关键改进：紧凑高效：采用轻量级架构，结合混合粒度注意力机制和前缀 KV 缓存复用，在低计算开销下实现高质量图像生成。原生透明支持，统一生成与编辑：可从文本生成普通或透明（RGBA）图像，编辑透明图层，并从照片中提取主体——全部由单一模型完成。多功能编辑：支持最多 10 张参考图像，可通过圆形、手绘标注或独立蒙版指定局部编辑区域，并保留人物与产品的身份特征。逼真纹理与精细美学：改进字体排印、人像光照和细节表现，生成更具视觉吸引力的结果。",
+      "text_sha256": "3872b1c97eb540f11fead02589cdb093ef57964c2be8994821d234ae24e34d64",
+      "word_count": 10,
       "source_fragments": [
         {
-          "text": "Qwen-Image-2.1-Pro 是通义千问（Qwen）系列中一个统一的文本到图像生成与图像编辑模型。其视觉生成组件仅包含 70 亿参数（32 层单流 DiT），在生成质量、推理效率和多功能性之间取得了良好平衡。本次发布包含四项关键改进：紧凑高效：采用轻量级架构，结合混合粒度注意力机制和前缀 KV 缓存复用，在低计算开销下实现高质量图像生成。原生透明支持，统一生成与编辑：可从文本生成普通或透明（RGBA）图像，编辑透明图层，并从照片中提取主体——全部由单一模型完成。多功能编辑：支持最多 10 张参考图像，可通过圆形、手绘标注或独立蒙版指定局部编辑区域，并保留人物与产品的身份特征。逼真纹理与精细美学：改进字体排印、人像光照和细节表现，生成更具视觉吸引力的结果。 决策模型 2026-09-24 decision-model-preview 面向高频业务判断的结构化决策模型，可根据文本或业务状态并行完成分类、是非判断与评分，并返回概率分布和置信度，适用于工单分流、内容审核、智能体路由与结果校验等场景。",
-          "locator": "Official source passage located from the published model name/description.",
+          "text": "Qwen-Image-2.1-Pro 是通义千问（Qwen）系列中一个统一的文本到图像生成与图像编辑模型。其视觉生成组件仅包含 70 亿参数（32 层单流 DiT），在生成质量、推理效率和多功能性之间取得了良好平衡。本次发布包含四项关键改进：紧凑高效：采用轻量级架构，结合混合粒度注意力机制和前缀 KV 缓存复用，在低计算开销下实现高质量图像生成。原生透明支持，统一生成与编辑：可从文本生成普通或透明（RGBA）图像，编辑透明图层，并从照片中提取主体——全部由单一模型完成。多功能编辑：支持最多 10 张参考图像，可通过圆形、手绘标注或独立蒙版指定局部编辑区域，并保留人物与产品的身份特征。逼真纹理与精细美学：改进字体排印、人像光照和细节表现，生成更具视觉吸引力的结果。",
+          "locator": "Official source passage: the description cell of this model's row in the newly-released-models release table; trailing category tags, release date and following table rows removed at the exact row boundary.",
           "source_tag": "p"
         }
       ],
@@ -56218,28 +56587,80 @@
       "document_type": null,
       "source_kind": "html",
       "source_pdf": null,
-      "source_url": "https://seed.bytedance.com/en/research",
-      "source_sha256": "fef4a505480af258b1d45b8d10aae356f8e85e4baaf87ba9019814e1b37bf592",
-      "source_version": "2026-10-17",
+      "source_url": "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model",
+      "source_sha256": "377057873ff3bd480db3508b1e93592a2259a166ef3f5456012141c247e6cc69",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "A unified framework for joint modeling of voice, sound effects, ambient sound, and other audio elements. Jul 20, 2026 Jul 20, 2026Learn more Beyond Generation, It Understands Design | Introducing Seedream 5.0 Pro A multimodal image generation model that features advanced reasoning and efficient content creation.",
-      "text": "A unified framework for joint modeling of voice, sound effects, ambient sound, and other audio elements. Jul 20, 2026 Jul 20, 2026Learn more Beyond Generation, It Understands Design | Introducing Seedream 5.0 Pro A multimodal image generation model that features advanced reasoning and efficient content creation.",
-      "text_sha256": "73328329e9cda0741d5b2f21d6c66e43bc45bcae028d90ff1968c4250948d3a9",
-      "word_count": 46,
+      "raw_text": "Jul 20, 2026\n\nFrom Speech to Audio Creation | Introducing the Seed Audio 1.0 Audio Creation Model\n\nA unified framework for joint modeling of voice, sound effects, ambient sound, and other audio elements.\n\nCreators rarely imagine sound as a set of isolated files.\n\nThey hear the room before a line is spoken. They hear the pressure in a pause, the footstep just outside the frame, the alarm buried under the dialogue, the background that makes a place feel real, and the cue that arrives at exactly the right moment.\n\nSeed Audio 1.0 is built around that unit of creation: the scene.\n\nIt is an audio creation model that generates speech, sound effects, ambience, and other scene-level audio elements within one unified framework. Given a prompt, Seed Audio 1.0 can produce coordinated audio with character performance, timing, background texture, and sound design shaped together.\n\nThat scene-level approach also changes what the model can do with speech itself. Even when generating voice alone, Seed Audio 1.0 can produce a broader expressive range — from restrained narration to heightened emotion, from natural conversation to dramatic performance — while keeping the voice identity consistent.\n\nThe goal is to make audio generation feel less like assembling clips, and more like directing a sound scene.\n\nSeed Audio 1.0 is now available through BytePlus.\n\nProject page: https://seed.bytedance.com/en/seedaudio1_0\n\nTry it now: https://console.byteplus.com/voice/new/setting/activate?projectName=default\n\nSeed Audio 1.0 supports prompt-level timing control for character dialogue, with current timing precision at 100 ms intervals. Creators can specify when lines should enter, making the model useful for video dubbing, re-voicing, advertising, and scripted audio where timing is part of the deliverable.\n\nFor longer content, Seed Audio 1.0 can generate up to two minutes of audio in a single pass and supports further continuation, helping a character stay recognizable across longer scenes and repeated extensions.\n\nSeed Audio 1.0 supports audio generation across 20+ languages, including Chinese, English, Japanese, Korean, Spanish, Indonesian, German, French, Thai, and Vietnamese. The model can adapt a character voice across languages while preserving its recognizable timbre and performance style.\n\nSeed Audio 1.0 connects these two levels through a unified generation framework. A language model helps structure the creative intent into scene-level controls, while a diffusion-based acoustic generator produces the final audio in a high-fidelity latent space. This latent representation is designed to preserve acoustic detail while remaining controllable by semantic instructions such as character, emotion, timing, and scene context.\n\nWe evaluated Seed Audio 1.0 across three areas: text-prompted voice generation, multi-scenario audio creation, and multilingual generation.\n\nFor multi-scenario audio creation, we tested Seed Audio 1.0 across a wide range of use cases, including film and television, TV programming, short drama, animation, podcast dialogue, live commerce, online content creation, stage performance, and text-to-speech. Across most scenarios, the usable audio rate exceeded 90%.\n\nFor multilingual generation, we used human evaluation to measure instruction following and audio naturalness. On audio naturalness, most languages achieved MOS scores above 4.0. On instruction following for complex audio generation tasks, all evaluated languages except Vietnamese scored above 3.5.",
+      "text": "Jul 20, 2026\n\nFrom Speech to Audio Creation | Introducing the Seed Audio 1.0 Audio Creation Model\n\nA unified framework for joint modeling of voice, sound effects, ambient sound, and other audio elements.\n\nCreators rarely imagine sound as a set of isolated files.\n\nThey hear the room before a line is spoken. They hear the pressure in a pause, the footstep just outside the frame, the alarm buried under the dialogue, the background that makes a place feel real, and the cue that arrives at exactly the right moment.\n\nSeed Audio 1.0 is built around that unit of creation: the scene.\n\nIt is an audio creation model that generates speech, sound effects, ambience, and other scene-level audio elements within one unified framework. Given a prompt, Seed Audio 1.0 can produce coordinated audio with character performance, timing, background texture, and sound design shaped together.\n\nThat scene-level approach also changes what the model can do with speech itself. Even when generating voice alone, Seed Audio 1.0 can produce a broader expressive range — from restrained narration to heightened emotion, from natural conversation to dramatic performance — while keeping the voice identity consistent.\n\nThe goal is to make audio generation feel less like assembling clips, and more like directing a sound scene.\n\nSeed Audio 1.0 is now available through BytePlus.\n\nProject page: https://seed.bytedance.com/en/seedaudio1_0\n\nTry it now: https://console.byteplus.com/voice/new/setting/activate?projectName=default\n\nSeed Audio 1.0 supports prompt-level timing control for character dialogue, with current timing precision at 100 ms intervals. Creators can specify when lines should enter, making the model useful for video dubbing, re-voicing, advertising, and scripted audio where timing is part of the deliverable.\n\nFor longer content, Seed Audio 1.0 can generate up to two minutes of audio in a single pass and supports further continuation, helping a character stay recognizable across longer scenes and repeated extensions.\n\nSeed Audio 1.0 supports audio generation across 20+ languages, including Chinese, English, Japanese, Korean, Spanish, Indonesian, German, French, Thai, and Vietnamese. The model can adapt a character voice across languages while preserving its recognizable timbre and performance style.\n\nSeed Audio 1.0 connects these two levels through a unified generation framework. A language model helps structure the creative intent into scene-level controls, while a diffusion-based acoustic generator produces the final audio in a high-fidelity latent space. This latent representation is designed to preserve acoustic detail while remaining controllable by semantic instructions such as character, emotion, timing, and scene context.\n\nWe evaluated Seed Audio 1.0 across three areas: text-prompted voice generation, multi-scenario audio creation, and multilingual generation.\n\nFor multi-scenario audio creation, we tested Seed Audio 1.0 across a wide range of use cases, including film and television, TV programming, short drama, animation, podcast dialogue, live commerce, online content creation, stage performance, and text-to-speech. Across most scenarios, the usable audio rate exceeded 90%.\n\nFor multilingual generation, we used human evaluation to measure instruction following and audio naturalness. On audio naturalness, most languages achieved MOS scores above 4.0. On instruction following for complex audio generation tasks, all evaluated languages except Vietnamese scored above 3.5.",
+      "text_sha256": "20a08ab8f7b1ce8ac87698b60d392c86d863265c880632d5b6f72e0e7f80a8c9",
+      "word_count": 501,
       "source_fragments": [
         {
-          "text": "A unified framework for joint modeling of voice, sound effects, ambient sound, and other audio elements. Jul 20, 2026 Jul 20, 2026Learn more Beyond Generation, It Understands Design | Introducing Seedream 5.0 Pro A multimodal image generation model that features advanced reasoning and efficient content creation.",
-          "locator": "Official source passage located from the published model name/description.",
-          "source_tag": "p"
+          "text": "Jul 20, 2026"
+        },
+        {
+          "text": "From Speech to Audio Creation | Introducing the Seed Audio 1.0 Audio Creation Model"
+        },
+        {
+          "text": "A unified framework for joint modeling of voice, sound effects, ambient sound, and other audio elements."
+        },
+        {
+          "text": "Creators rarely imagine sound as a set of isolated files."
+        },
+        {
+          "text": "They hear the room before a line is spoken. They hear the pressure in a pause, the footstep just outside the frame, the alarm buried under the dialogue, the background that makes a place feel real, and the cue that arrives at exactly the right moment."
+        },
+        {
+          "text": "Seed Audio 1.0 is built around that unit of creation: the scene."
+        },
+        {
+          "text": "It is an audio creation model that generates speech, sound effects, ambience, and other scene-level audio elements within one unified framework. Given a prompt, Seed Audio 1.0 can produce coordinated audio with character performance, timing, background texture, and sound design shaped together."
+        },
+        {
+          "text": "That scene-level approach also changes what the model can do with speech itself. Even when generating voice alone, Seed Audio 1.0 can produce a broader expressive range — from restrained narration to heightened emotion, from natural conversation to dramatic performance — while keeping the voice identity consistent."
+        },
+        {
+          "text": "The goal is to make audio generation feel less like assembling clips, and more like directing a sound scene."
+        },
+        {
+          "text": "Seed Audio 1.0 is now available through BytePlus."
+        },
+        {
+          "text": "Project page: https://seed.bytedance.com/en/seedaudio1_0"
+        },
+        {
+          "text": "Try it now: https://console.byteplus.com/voice/new/setting/activate?projectName=default"
+        },
+        {
+          "text": "Seed Audio 1.0 supports prompt-level timing control for character dialogue, with current timing precision at 100 ms intervals. Creators can specify when lines should enter, making the model useful for video dubbing, re-voicing, advertising, and scripted audio where timing is part of the deliverable."
+        },
+        {
+          "text": "For longer content, Seed Audio 1.0 can generate up to two minutes of audio in a single pass and supports further continuation, helping a character stay recognizable across longer scenes and repeated extensions."
+        },
+        {
+          "text": "Seed Audio 1.0 supports audio generation across 20+ languages, including Chinese, English, Japanese, Korean, Spanish, Indonesian, German, French, Thai, and Vietnamese. The model can adapt a character voice across languages while preserving its recognizable timbre and performance style."
+        },
+        {
+          "text": "Seed Audio 1.0 connects these two levels through a unified generation framework. A language model helps structure the creative intent into scene-level controls, while a diffusion-based acoustic generator produces the final audio in a high-fidelity latent space. This latent representation is designed to preserve acoustic detail while remaining controllable by semantic instructions such as character, emotion, timing, and scene context."
+        },
+        {
+          "text": "We evaluated Seed Audio 1.0 across three areas: text-prompted voice generation, multi-scenario audio creation, and multilingual generation."
+        },
+        {
+          "text": "For multi-scenario audio creation, we tested Seed Audio 1.0 across a wide range of use cases, including film and television, TV programming, short drama, animation, podcast dialogue, live commerce, online content creation, stage performance, and text-to-speech. Across most scenarios, the usable audio rate exceeded 90%."
+        },
+        {
+          "text": "For multilingual generation, we used human evaluation to measure instruction following and audio naturalness. On audio naturalness, most languages achieved MOS scores above 4.0. On instruction following for complex audio generation tasks, all evaluated languages except Vietnamese scored above 3.5."
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -56480,47 +56901,178 @@
       "source_kind": "html",
       "source_pdf": null,
       "source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-      "source_sha256": "fcae07600bd58f8343a3d5f5e56cbee9bcabc77a1a92720592760248f1c39e18",
-      "source_version": "2026-10-17",
+      "source_sha256": "90b4e8d7d4da7dc80961d66cb54d2eaf868aa41410d90e34f53dca550a32b673",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Our most advanced cybersecurity model for authorized vulnerability research and security testing.\n\nAn alias for our most advanced purpose-trained cybersecurity models, for approved defenders conducting advanced, authorized vulnerability research, exploit validation, and security testing.\n\nThis model requires separate approval and provisioning, you can apply to join the Daybreak program here. More details on pricing here.\n\nPrompts with >272K input tokens are priced at 2x input and 1.5x output for the full request.\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent.",
-      "text": "Our most advanced cybersecurity model for authorized vulnerability research and security testing.\n\nAn alias for our most advanced purpose-trained cybersecurity models, for approved defenders conducting advanced, authorized vulnerability research, exploit validation, and security testing.\n\nThis model requires separate approval and provisioning, you can apply to join the Daybreak program here. More details on pricing here.\n\nPrompts with >272K input tokens are priced at 2x input and 1.5x output for the full request.\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent.",
-      "text_sha256": "5c2557c64cf0fbf2a56170d40be7f422825927fe84880dbc6fff6034c8fe1f10",
-      "word_count": 90,
+      "raw_text": "Cybersecurity model for authorized vulnerability research and security testing.\n\nGPT-5.6 Cyber is an alias for purpose-trained cybersecurity models that help approved defenders investigate vulnerabilities and validate exploits in authorized environments.\n\nGPT-5.6 Cyber is available to all Daybreak Red customers. To use it through the API, enable Daybreak Red for the project that sends requests. More details on pricing here.\n\n400,000 context window\n\n128,000 max output tokens\n\nFeb 16, 2026 knowledge cutoff\n\nText tokens\n\nPer 1M tokens\n\nInput\n\n$12.50\n\nCached input\n\n$1.25\n\nOutput\n\n$75.00\n\nPrompts with >272K input tokens are priced at 2x input and 1.5x output for the full request.\n\nCache writes are billed at 1.25x the uncached input token rate.\n\nModalities\n\nText\n\nInput and output\n\nImage\n\nInput only\n\nAudio\n\nNot supported\n\nVideo\n\nNot supported\n\nTools\n\nTools supported by this model when using the Responses API.\n\nWeb search\n\nSupported\n\nFile search\n\nSupported\n\nImage generation\n\nSupported\n\nCode interpreter\n\nSupported\n\nHosted shell\n\nSupported\n\nApply patch\n\nSupported\n\nSkills\n\nSupported\n\nComputer use\n\nSupported\n\nMCP\n\nSupported\n\nTool search\n\nSupported\n\nCloud providers\n\nModel IDs across cloud providers.\n\nProviderModel IDAmazon Bedrockopenai.gpt-5.6-cyber\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.\n\nTierRPMTPMBatch queue limitFreeNot supportedBuild5,0001,000,0003,000,000Launch10,0004,000,000200,000,000Grow15,00040,000,00015,000,000,000",
+      "text": "Cybersecurity model for authorized vulnerability research and security testing.\n\nGPT-5.6 Cyber is an alias for purpose-trained cybersecurity models that help approved defenders investigate vulnerabilities and validate exploits in authorized environments.\n\nGPT-5.6 Cyber is available to all Daybreak Red customers. To use it through the API, enable Daybreak Red for the project that sends requests. More details on pricing here.\n\n400,000 context window\n\n128,000 max output tokens\n\nFeb 16, 2026 knowledge cutoff\n\nText tokens\n\nPer 1M tokens\n\nInput\n\n$12.50\n\nCached input\n\n$1.25\n\nOutput\n\n$75.00\n\nPrompts with >272K input tokens are priced at 2x input and 1.5x output for the full request.\n\nCache writes are billed at 1.25x the uncached input token rate.\n\nModalities\n\nText\n\nInput and output\n\nImage\n\nInput only\n\nAudio\n\nNot supported\n\nVideo\n\nNot supported\n\nTools\n\nTools supported by this model when using the Responses API.\n\nWeb search\n\nSupported\n\nFile search\n\nSupported\n\nImage generation\n\nSupported\n\nCode interpreter\n\nSupported\n\nHosted shell\n\nSupported\n\nApply patch\n\nSupported\n\nSkills\n\nSupported\n\nComputer use\n\nSupported\n\nMCP\n\nSupported\n\nTool search\n\nSupported\n\nCloud providers\n\nModel IDs across cloud providers.\n\nProviderModel IDAmazon Bedrockopenai.gpt-5.6-cyber\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.\n\nTierRPMTPMBatch queue limitFreeNot supportedBuild5,0001,000,0003,000,000Launch10,0004,000,000200,000,000Grow15,00040,000,00015,000,000,000",
+      "text_sha256": "ad68eaaa1d25b006a25eed6bffa5bbd5b425134f3d53b94e44b3e57ef7d03c3c",
+      "word_count": 229,
       "source_fragments": [
         {
-          "text": "Our most advanced cybersecurity model for authorized vulnerability research and security testing.",
-          "locator": "Official source passage located from the published model name/description.",
-          "source_tag": "p"
+          "text": "Cybersecurity model for authorized vulnerability research and security testing."
         },
         {
-          "text": "An alias for our most advanced purpose-trained cybersecurity models, for approved defenders conducting advanced, authorized vulnerability research, exploit validation, and security testing.",
-          "locator": "visible p",
-          "source_tag": "p"
+          "text": "GPT-5.6 Cyber is an alias for purpose-trained cybersecurity models that help approved defenders investigate vulnerabilities and validate exploits in authorized environments."
         },
         {
-          "text": "This model requires separate approval and provisioning, you can apply to join the Daybreak program here. More details on pricing here.",
-          "locator": "visible p",
-          "source_tag": "p"
+          "text": "GPT-5.6 Cyber is available to all Daybreak Red customers. To use it through the API, enable Daybreak Red for the project that sends requests. More details on pricing here."
         },
         {
-          "text": "Prompts with >272K input tokens are priced at 2x input and 1.5x output for the full request.",
-          "locator": "visible p",
-          "source_tag": "p"
+          "text": "400,000 context window"
         },
         {
-          "text": "Snapshots let you lock in a specific version of the model so that performance and behavior remain consistent.",
-          "locator": "visible div",
-          "source_tag": "div"
+          "text": "128,000 max output tokens"
+        },
+        {
+          "text": "Feb 16, 2026 knowledge cutoff"
+        },
+        {
+          "text": "Text tokens"
+        },
+        {
+          "text": "Per 1M tokens"
+        },
+        {
+          "text": "Input"
+        },
+        {
+          "text": "$12.50"
+        },
+        {
+          "text": "Cached input"
+        },
+        {
+          "text": "$1.25"
+        },
+        {
+          "text": "Output"
+        },
+        {
+          "text": "$75.00"
+        },
+        {
+          "text": "Prompts with >272K input tokens are priced at 2x input and 1.5x output for the full request."
+        },
+        {
+          "text": "Cache writes are billed at 1.25x the uncached input token rate."
+        },
+        {
+          "text": "Modalities"
+        },
+        {
+          "text": "Text"
+        },
+        {
+          "text": "Input and output"
+        },
+        {
+          "text": "Image"
+        },
+        {
+          "text": "Input only"
+        },
+        {
+          "text": "Audio"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Video"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Tools"
+        },
+        {
+          "text": "Tools supported by this model when using the Responses API."
+        },
+        {
+          "text": "Web search"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "File search"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Image generation"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Code interpreter"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Hosted shell"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Apply patch"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Skills"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Computer use"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "MCP"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Tool search"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Cloud providers"
+        },
+        {
+          "text": "Model IDs across cloud providers."
+        },
+        {
+          "text": "ProviderModel IDAmazon Bedrockopenai.gpt-5.6-cyber"
+        },
+        {
+          "text": "Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API."
+        },
+        {
+          "text": "TierRPMTPMBatch queue limitFreeNot supportedBuild5,0001,000,0003,000,000Launch10,0004,000,000200,000,000Grow15,00040,000,00015,000,000,000"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -56539,37 +57091,103 @@
       "source_kind": "html",
       "source_pdf": null,
       "source_url": "https://developers.openai.com/api/docs/models/gpt-4o-mini-tts",
-      "source_sha256": "f73e78afa0baf293d4d7df8f8c6df00cea70532ccd0846ad1c42f51ee4cc62a0",
-      "source_version": "2026-10-17",
+      "source_sha256": "7f77e00e12829114041e1b2d117077fa6ca4c1ef3a2755e309be3aa21ccd53e7",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "GPT-4o Mini TTS is a text-to-speech model built on GPT-4o Mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o Mini TTS.\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.",
-      "text": "GPT-4o Mini TTS is a text-to-speech model built on GPT-4o Mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o Mini TTS.\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.",
-      "text_sha256": "e17a38a70d7042074a272adb3967fb827cd6286ab33eea54dfa84fccb702200e",
-      "word_count": 118,
+      "raw_text": "Text-to-speech model powered by GPT-4o mini\n\nGPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.\n\nText tokens\n\nPer 1M tokens\n\nInput\n\n$0.60\n\nAudio tokens\n\nPer 1M tokens\n\nOutput\n\n$12.00\n\nModalities\n\nText\n\nInput only\n\nImage\n\nNot supported\n\nAudio\n\nOutput only\n\nVideo\n\nNot supported\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o mini TTS.\n\ngpt-4o-mini-tts\n\ngpt-4o-mini-tts-2025-12-15\n\nDeprecated\n\ngpt-4o-mini-tts-2025-03-20\n\nDeprecated\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.\n\nTierRPMTPMFreeNot supportedBuild2,000150,000Launch10,0002,000,000Grow10,0008,000,000",
+      "text": "Text-to-speech model powered by GPT-4o mini\n\nGPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.\n\nText tokens\n\nPer 1M tokens\n\nInput\n\n$0.60\n\nAudio tokens\n\nPer 1M tokens\n\nOutput\n\n$12.00\n\nModalities\n\nText\n\nInput only\n\nImage\n\nNot supported\n\nAudio\n\nOutput only\n\nVideo\n\nNot supported\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o mini TTS.\n\ngpt-4o-mini-tts\n\ngpt-4o-mini-tts-2025-12-15\n\nDeprecated\n\ngpt-4o-mini-tts-2025-03-20\n\nDeprecated\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.\n\nTierRPMTPMFreeNot supportedBuild2,000150,000Launch10,0002,000,000Grow10,0008,000,000",
+      "text_sha256": "153a3eaf9a4e5c96e6ae6c3ade5e83df17847ce09bd132b517483a103b885811",
+      "word_count": 158,
       "source_fragments": [
         {
-          "text": "GPT-4o Mini TTS is a text-to-speech model built on GPT-4o Mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.",
-          "locator": "Model overview paragraph on the GPT-4o Mini TTS docs page, including the 2000-token input limit.",
-          "source_tag": "p"
+          "text": "Text-to-speech model powered by GPT-4o mini"
         },
         {
-          "text": "Snapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o Mini TTS.",
-          "locator": "Snapshots section introduction naming GPT-4o Mini TTS.",
-          "source_tag": "div"
+          "text": "GPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000."
         },
         {
-          "text": "Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.",
-          "locator": "Rate limits section on the GPT-4o Mini TTS model page.",
-          "source_tag": "div"
+          "text": "Text tokens"
+        },
+        {
+          "text": "Per 1M tokens"
+        },
+        {
+          "text": "Input"
+        },
+        {
+          "text": "$0.60"
+        },
+        {
+          "text": "Audio tokens"
+        },
+        {
+          "text": "Per 1M tokens"
+        },
+        {
+          "text": "Output"
+        },
+        {
+          "text": "$12.00"
+        },
+        {
+          "text": "Modalities"
+        },
+        {
+          "text": "Text"
+        },
+        {
+          "text": "Input only"
+        },
+        {
+          "text": "Image"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Audio"
+        },
+        {
+          "text": "Output only"
+        },
+        {
+          "text": "Video"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Snapshots let you lock in a specific version of the model so that performance and behavior remain consistent. Below is a list of all available snapshots and aliases for GPT-4o mini TTS."
+        },
+        {
+          "text": "gpt-4o-mini-tts"
+        },
+        {
+          "text": "gpt-4o-mini-tts-2025-12-15"
+        },
+        {
+          "text": "Deprecated"
+        },
+        {
+          "text": "gpt-4o-mini-tts-2025-03-20"
+        },
+        {
+          "text": "Deprecated"
+        },
+        {
+          "text": "Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API."
+        },
+        {
+          "text": "TierRPMTPMFreeNot supportedBuild2,000150,000Launch10,0002,000,000Grow10,0008,000,000"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -56587,32 +57205,115 @@
       "source_kind": "html",
       "source_pdf": null,
       "source_url": "https://developers.openai.com/api/docs/models/gpt-realtime-translate",
-      "source_sha256": "09b0ad89096ac9e5e765d22c7d88799c4ad7e18f2a615893b82defd0e49737bb",
-      "source_version": "2026-10-17",
+      "source_sha256": "d225d9065172c8a669bafd09b1bfb7804f6e35f60dda3dc42e9a18f3673a47e3",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "GPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens.\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent.",
-      "text": "GPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens.\n\nSnapshots let you lock in a specific version of the model so that performance and behavior remain consistent.",
-      "text_sha256": "0c68ebced34e6f5e4f4a5b15b9332baf6e2e4084d7c8a14b83f4e3bf8c272070",
-      "word_count": 60,
+      "raw_text": "Streaming speech-to-speech translation model\n\nGPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens.\n\n16,000 context window\n\n2,000 max output tokens\n\nSep 30, 2024 knowledge cutoff\n\nRealtime audio duration\n\nPer minute\n\nPrice\n\n$0.034\n\nModalities\n\nText\n\nOutput only\n\nImage\n\nNot supported\n\nAudio\n\nInput and output\n\nVideo\n\nNot supported\n\nFeatures\n\nStreaming\n\nSupported\n\nFunction calling\n\nNot supported\n\nStructured outputs\n\nNot supported\n\nFine-tuning\n\nNot supported\n\nPredicted outputs\n\nNot supported\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.\n\nTierMinutes-of-audio per minuteFreeNot supportedBuild200Launch650Grow850",
+      "text": "Streaming speech-to-speech translation model\n\nGPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens.\n\n16,000 context window\n\n2,000 max output tokens\n\nSep 30, 2024 knowledge cutoff\n\nRealtime audio duration\n\nPer minute\n\nPrice\n\n$0.034\n\nModalities\n\nText\n\nOutput only\n\nImage\n\nNot supported\n\nAudio\n\nInput and output\n\nVideo\n\nNot supported\n\nFeatures\n\nStreaming\n\nSupported\n\nFunction calling\n\nNot supported\n\nStructured outputs\n\nNot supported\n\nFine-tuning\n\nNot supported\n\nPredicted outputs\n\nNot supported\n\nRate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.\n\nTierMinutes-of-audio per minuteFreeNot supportedBuild200Launch650Grow850",
+      "text_sha256": "79da2750463412edcf5b0f7563c2b80dfb85e2582887667392105cdc5f25a6ec",
+      "word_count": 152,
       "source_fragments": [
         {
-          "text": "GPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens.",
-          "locator": "visible p",
-          "source_tag": "p"
+          "text": "Streaming speech-to-speech translation model"
         },
         {
-          "text": "Snapshots let you lock in a specific version of the model so that performance and behavior remain consistent.",
-          "locator": "visible div",
-          "source_tag": "div"
+          "text": "GPT-Realtime-Translate is a streaming speech-to-speech translation model for live multilingual audio experiences. It uses a dedicated realtime translation endpoint and returns translated audio plus transcript deltas while source audio is still arriving. GPT-Realtime-Translate is priced by audio duration rather than text tokens."
+        },
+        {
+          "text": "16,000 context window"
+        },
+        {
+          "text": "2,000 max output tokens"
+        },
+        {
+          "text": "Sep 30, 2024 knowledge cutoff"
+        },
+        {
+          "text": "Realtime audio duration"
+        },
+        {
+          "text": "Per minute"
+        },
+        {
+          "text": "Price"
+        },
+        {
+          "text": "$0.034"
+        },
+        {
+          "text": "Modalities"
+        },
+        {
+          "text": "Text"
+        },
+        {
+          "text": "Output only"
+        },
+        {
+          "text": "Image"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Audio"
+        },
+        {
+          "text": "Input and output"
+        },
+        {
+          "text": "Video"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Features"
+        },
+        {
+          "text": "Streaming"
+        },
+        {
+          "text": "Supported"
+        },
+        {
+          "text": "Function calling"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Structured outputs"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Fine-tuning"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Predicted outputs"
+        },
+        {
+          "text": "Not supported"
+        },
+        {
+          "text": "Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API."
+        },
+        {
+          "text": "TierMinutes-of-audio per minuteFreeNot supportedBuild200Launch650Grow850"
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -56629,28 +57330,47 @@
       "document_type": null,
       "source_kind": "html",
       "source_pdf": null,
-      "source_url": "https://docs.x.ai/developers/release-notes",
-      "source_sha256": "eb3f11ba14ddf2ed14af96d2bdc3ab75957aad99e81fc15b9b2f0201cf0c1268",
-      "source_version": "2026-10-17",
+      "source_url": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-text",
+      "source_sha256": "0f6bfd83be348ebf3e85e6bc98a8491820b21affcc4a177337a45832e775821c",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Grok Voice Transcribe 2.0 grok-voice-transcribe-2.0 is now available.",
-      "text": "Grok Voice Transcribe 2.0 grok-voice-transcribe-2.0 is now available.",
-      "text_sha256": "14c7c4eac7ac349a9370b7092dbf5c51e9e2ca63ba6623ba56454e022e02ce08",
-      "word_count": 8,
+      "raw_text": "Transcribe audio files into text with a single API call, or stream audio in real time over WebSocket. The API supports 15 audio formats, word-level timestamps, multichannel transcription, text formatting, and redaction of sensitive data.\n\nPass model on the REST form or as a WebSocket query parameter.\n\nModelDescriptiongrok-voice-transcribe-2.0Our best transcription model. Default when model is omitted.\n\ngrok-voice-transcribe-2.0 transcribes 38+ languages, including every language listed below.\n\nThe model detects the spoken language automatically.\n\nIt follows language switches partway through a recording, so language is optional.\n\nWhen you know what's being spoken, set language to its code. The model then leans toward that language when the audio is ambiguous.\n\nSet redact to replace sensitive values in the transcript with tags such as [NAME_1], on both the REST and WebSocket endpoints.",
+      "text": "Transcribe audio files into text with a single API call, or stream audio in real time over WebSocket. The API supports 15 audio formats, word-level timestamps, multichannel transcription, text formatting, and redaction of sensitive data.\n\nPass model on the REST form or as a WebSocket query parameter.\n\nModelDescriptiongrok-voice-transcribe-2.0Our best transcription model. Default when model is omitted.\n\ngrok-voice-transcribe-2.0 transcribes 38+ languages, including every language listed below.\n\nThe model detects the spoken language automatically.\n\nIt follows language switches partway through a recording, so language is optional.\n\nWhen you know what's being spoken, set language to its code. The model then leans toward that language when the audio is ambiguous.\n\nSet redact to replace sensitive values in the transcript with tags such as [NAME_1], on both the REST and WebSocket endpoints.",
+      "text_sha256": "348e07c7f97f5487c6fc479f82940aeeac778da43de0a7eff239831738a98201",
+      "word_count": 128,
       "source_fragments": [
         {
-          "text": "Grok Voice Transcribe 2.0 grok-voice-transcribe-2.0 is now available.",
-          "locator": "Official source passage located from the published model name/description.",
-          "source_tag": "p"
+          "text": "Transcribe audio files into text with a single API call, or stream audio in real time over WebSocket. The API supports 15 audio formats, word-level timestamps, multichannel transcription, text formatting, and redaction of sensitive data."
+        },
+        {
+          "text": "Pass model on the REST form or as a WebSocket query parameter."
+        },
+        {
+          "text": "ModelDescriptiongrok-voice-transcribe-2.0Our best transcription model. Default when model is omitted."
+        },
+        {
+          "text": "grok-voice-transcribe-2.0 transcribes 38+ languages, including every language listed below."
+        },
+        {
+          "text": "The model detects the spoken language automatically."
+        },
+        {
+          "text": "It follows language switches partway through a recording, so language is optional."
+        },
+        {
+          "text": "When you know what's being spoken, set language to its code. The model then leans toward that language when the audio is ambiguous."
+        },
+        {
+          "text": "Set redact to replace sensitive values in the transcript with tags such as [NAME_1], on both the REST and WebSocket endpoints."
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },
@@ -57940,15 +58660,16 @@
       "source_heading": "已上线 API 接口服务",
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "混元生3D（专业版）：可选用混元生3D 3.0、3.1 模型，生成更高精度以及更高质量的3D 模型，支持文生3D，图生3D，多视图生3D，单几何生成（白模），草图生3D，智能拓扑生3D 功能；在此基础上，3.1 版本模型 在几何、纹理质量上实现进一步提升，支持八视图多角度输入。",
-      "text": "混元生3D（专业版）：可选用混元生3D 3.0、3.1 模型，生成更高精度以及更高质量的3D 模型，支持文生3D，图生3D，多视图生3D，单几何生成（白模），草图生3D，智能拓扑生3D 功能；在此基础上，3.1 版本模型 在几何、纹理质量上实现进一步提升，支持八视图多角度输入。",
-      "text_sha256": "3b7c98560ddfa939f2af3a5b4b39ca09b29394ea75c64c9bf0ba9842a84b41e8",
-      "word_count": 7,
+      "raw_text": "腾讯混元生3D（Tencent HY 3D）​​ 基于腾讯自研生成式 AI 大模型，提供3D 内容生成的 API 技术服务。API 支持通过文本描述或上传2D 图像自动创建高精度3D 模型，可广泛应用于3D 打印、家装家具、产品设计等领域。混元生3D API 显著降低了专业级建模的技术门槛，提升了创作效率及设计灵活性，赋能多行业高效完成3D 内容生产。\n\n混元生3D（专业版）：可选用混元生3D 3.0、3.1 模型，生成更高精度以及更高质量的3D 模型，支持文生3D，图生3D，多视图生3D，单几何生成（白模），草图生3D，智能拓扑生3D 功能；在此基础上，3.1 版本模型 在几何、纹理质量上实现进一步提升，支持八视图多角度输入。",
+      "text": "腾讯混元生3D（Tencent HY 3D）​​ 基于腾讯自研生成式 AI 大模型，提供3D 内容生成的 API 技术服务。API 支持通过文本描述或上传2D 图像自动创建高精度3D 模型，可广泛应用于3D 打印、家装家具、产品设计等领域。混元生3D API 显著降低了专业级建模的技术门槛，提升了创作效率及设计灵活性，赋能多行业高效完成3D 内容生产。\n\n混元生3D（专业版）：可选用混元生3D 3.0、3.1 模型，生成更高精度以及更高质量的3D 模型，支持文生3D，图生3D，多视图生3D，单几何生成（白模），草图生3D，智能拓扑生3D 功能；在此基础上，3.1 版本模型 在几何、纹理质量上实现进一步提升，支持八视图多角度输入。",
+      "text_sha256": "0f9725cb1b8f0956885cb3ee52d133302629295f8c0d1cc6a0d81d7d3247dfc6",
+      "word_count": 23,
       "source_fragments": [
         {
-          "text": "混元生3D（专业版）：可选用混元生3D 3.0、3.1 模型，生成更高精度以及更高质量的3D 模型，支持文生3D，图生3D，多视图生3D，单几何生成（白模），草图生3D，智能拓扑生3D 功能；在此基础上，3.1 版本模型 在几何、纹理质量上实现进一步提升，支持八视图多角度输入。",
-          "locator": "3.1 模型说明段落，位于官方产品概述页“已上线 API 接口服务”下。",
-          "source_tag": "p"
+          "text": "腾讯混元生3D（Tencent HY 3D）​​ 基于腾讯自研生成式 AI 大模型，提供3D 内容生成的 API 技术服务。API 支持通过文本描述或上传2D 图像自动创建高精度3D 模型，可广泛应用于3D 打印、家装家具、产品设计等领域。混元生3D API 显著降低了专业级建模的技术门槛，提升了创作效率及设计灵活性，赋能多行业高效完成3D 内容生产。"
+        },
+        {
+          "text": "混元生3D（专业版）：可选用混元生3D 3.0、3.1 模型，生成更高精度以及更高质量的3D 模型，支持文生3D，图生3D，多视图生3D，单几何生成（白模），草图生3D，智能拓扑生3D 功能；在此基础上，3.1 版本模型 在几何、纹理质量上实现进一步提升，支持八视图多角度输入。"
         }
       ],
       "source_review": {
@@ -58101,27 +58822,28 @@
       "source_kind": "html",
       "source_pdf": null,
       "source_url": "https://developers.openai.com/api/docs/changelog",
-      "source_sha256": "54c245ea854d814c9cf816c4e1df609186b00e0469d3bc0489fc627849fda6ce",
-      "source_version": "2026-10-17",
+      "source_sha256": "05b2848213697ff7e08ed9d83c8ce47ec89859537f594b98a08d7dcec2cc75a9",
+      "source_version": "2026-12-15",
       "method": "reviewed_visible_html",
       "manual_review": true,
       "status": "source_reviewed",
       "source_heading": null,
       "section_type": "web_overview",
       "pages": [],
-      "raw_text": "Released GPT Transcribe for accurate file transcription and final transcripts of committed Realtime turns, along with GPT Live Transcribe for low-latency streaming transcription. Both models support free-form transcription context, keyword hints, and multiple expected input languages. Compare supported outputs and workflows in the transcription guide.",
-      "text": "Released GPT Transcribe for accurate file transcription and final transcripts of committed Realtime turns, along with GPT Live Transcribe for low-latency streaming transcription. Both models support free-form transcription context, keyword hints, and multiple expected input languages. Compare supported outputs and workflows in the transcription guide.",
-      "text_sha256": "42f85d30c2511c674c906097025ed496e8616bfee371451a8475f47a8c729b98",
-      "word_count": 45,
+      "raw_text": "Released GPT-Transcribe for accurate file transcription and final transcripts of committed Realtime turns, along with GPT-Live-Transcribe for low-latency streaming transcription.\n\nBoth models support free-form transcription context, keyword hints, and multiple expected input languages. Compare supported outputs and workflows in the transcription guide.",
+      "text": "Released GPT-Transcribe for accurate file transcription and final transcripts of committed Realtime turns, along with GPT-Live-Transcribe for low-latency streaming transcription.\n\nBoth models support free-form transcription context, keyword hints, and multiple expected input languages. Compare supported outputs and workflows in the transcription guide.",
+      "text_sha256": "d467ec6e05279df83459fb6cee80626701cf9df428c835db0a52705effcbda6e",
+      "word_count": 42,
       "source_fragments": [
         {
-          "text": "Released GPT Transcribe for accurate file transcription and final transcripts of committed Realtime turns, along with GPT Live Transcribe for low-latency streaming transcription. Both models support free-form transcription context, keyword hints, and multiple expected input languages. Compare supported outputs and workflows in the transcription guide.",
-          "locator": "July 28 model-release entry in the captured official API changelog.",
-          "source_tag": "p"
+          "text": "Released GPT-Transcribe for accurate file transcription and final transcripts of committed Realtime turns, along with GPT-Live-Transcribe for low-latency streaming transcription."
+        },
+        {
+          "text": "Both models support free-form transcription context, keyword hints, and multiple expected input languages. Compare supported outputs and workflows in the transcription guide."
         }
       ],
       "source_review": {
-        "reviewed_at": "2026-10-17",
+        "reviewed_at": "2026-12-15",
         "method": "independent_native_html_paragraph_and_asset_review",
         "paragraph_boundaries_verified": true
       },

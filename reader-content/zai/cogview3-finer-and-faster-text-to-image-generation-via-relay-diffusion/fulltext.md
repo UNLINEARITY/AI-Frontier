@@ -180,7 +180,7 @@ Table 1 shows results of machine metrics on DrawBench and Partiprompts. While C
 
 |  | Steps | Time Cost | **DrawBench** | **PartiPrompts** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-9 |  |  | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ |
+|  |  |  | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ | Aes$\uparrow$ | HPS v2$\uparrow$ | ImageReward$\uparrow$ |
 | SDXL \[17\] | 50 | 19.67s | 5.54 | <u>0.288</u> | 0.676 | 5.78 | 0.287 | 0.915 |
 | StableCascade \[16\] | 20+10 | 10.83s | 5.88 | 0.285 | 0.677 | 5.93 | 0.285 | **1.029** |
 | **CogView3** | 50+10 | **10.33s** | **5.97** | **0.290** | **0.847** | **6.15** | **0.290** | <u>1.025</u> |
@@ -365,7 +365,6 @@ First, based on $$\begin{equation}
 
 We use the following passage as our template prompting GPT-4V to generate the grouth truth of the recaption model:
 
-    [language=Python, basicstyle=, breaklines=true,columns=flexible,showstringspaces=false]
     **Objective**: **Give a highly descriptive image caption. **. As an expert, delve deep into the image with a discerning eye, leveraging rich creativity, meticulous thought. Generate a list of multi-round question-answer pairs about the image as an aid and final organise a highly descriptive caption. Image has a simple description.
     **Instructions**:
     - **Simple description**: Within following double braces is the description: {{<CAPTION>}}. 
@@ -410,7 +409,6 @@ We use the following passage as our template prompting GPT-4V to generate the gr
 
 In the prompt we fill `<CAPTION>` with the original caption, the prompt is used along with the input of images. On finetuning the recaption model, we use a template as:
 
-    [language=Python, basicstyle=, breaklines=true,columns=flexible,showstringspaces=false]
     <IMAGE> Original caption: <OLD_CAPTION>. Can you provide a more comprehensive description of the image? <NEW_CAPTION>.
 
 Figure 10 shows additional examples of the finalized recaption model.

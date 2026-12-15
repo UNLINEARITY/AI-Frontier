@@ -128,7 +128,7 @@ In contrast, the adaptive multimodal control model (*Cosmos-Transfer1-7B Uniform
 
 | Model | Vis , Alignment | Edge, Alignment | Depth, Alignment | Segmentation, Alignment | Diversity | Overall, Quality |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 | Blur, SSIM $\uparrow$ | Edge, F1 $\uparrow$ | Depth, si-RMSE $\downarrow$ | Mask, mIoU $\uparrow$ | Diversity, LPIPS $\uparrow$ | Quality, Score $\uparrow$ |
+| | Blur, SSIM $\uparrow$ | Edge, F1 $\uparrow$ | Depth, si-RMSE $\downarrow$ | Mask, mIoU $\uparrow$ | Diversity, LPIPS $\uparrow$ | Quality, Score $\uparrow$ |
 | Cosmos-Transfer1-7B\[Vis\] | **0.96** | 0.16 | 0.49 | **0.72** | 0.19 | 5.94 |
 | Cosmos-Transfer1-7B\[Edge\] | 0.77 | **0.28** | 0.53 | 0.71 | 0.28 | 5.48 |
 | Cosmos-Transfer1-7B\[Depth\] | 0.71 | 0.14 | 0.49 | 0.70 | <u>0.39</u> | 6.51 |
@@ -184,7 +184,7 @@ To evaluate Cosmos-Transfer1 for robotics data generation, we curated a small si
 
 | Model | Vis , Alignment | Edge, Alignment | Depth, Alignment | Segmentation, Alignment | FG Segmentation, Alignment | Diversity | Overall, Quality |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-8 | Blur, SSIM $\uparrow$ | Edge, F1 $\uparrow$ | Depth, si-RMSE $\downarrow$ | Mask, mIoU $\uparrow$ | FG Mask, mIoU $\uparrow$ | Diversity, LPIPS $\uparrow$ | Quality, Score $\uparrow$ |
+| | Blur, SSIM $\uparrow$ | Edge, F1 $\uparrow$ | Depth, si-RMSE $\downarrow$ | Mask, mIoU $\uparrow$ | FG Mask, mIoU $\uparrow$ | Diversity, LPIPS $\uparrow$ | Quality, Score $\uparrow$ |
 | Cosmos-Transfer1-7B\[Vis\] | **0.95** | <u>0.19</u> | **0.82** | **0.65** | 0.56 | 0.20 | 9.11 |
 | Cosmos-Transfer1-7B\[Edge\] | 0.63 | **0.40** | 1.01 | <u>0.63</u> | 0.57 | 0.36 | 7.70 |
 | Cosmos-Transfer1-7B\[Depth\] | <u>0.66</u> | 0.13 | <u>0.84</u> | 0.59 | 0.57 | 0.43 | 9.17 |
@@ -343,7 +343,7 @@ Joshua Bapst, Prithvijit Chattopadhyay, TJ Galda, Mingfei Guo, Madison Huang, Ha
 
 [5] John Canny. A computational approach to edge detection. *TPAMI*, 1986.
 
-[6] Junsong Chen, Yue Wu, Simian Luo, Enze Xie, Sayak Paul, Ping Luo, Hang Zhao, and Zhenguo Li. Pixart-$\{$$\backslash$delta$\}$: Fast and controllable image generation with latent consistency models. *arXiv preprint arXiv:2401.05252*, 2024.
+[6] Junsong Chen, Yue Wu, Simian Luo, Enze Xie, Sayak Paul, Ping Luo, Hang Zhao, and Zhenguo Li. PixArt-$\delta$: Fast and controllable image generation with latent consistency models. *arXiv preprint arXiv:2401.05252*, 2024.
 
 [7] Minghao Chen, Iro Laina, and Andrea Vedaldi. Training-free layout control with cross-attention guidance. *arXiv preprint arXiv:2304.03373*, 2023.
 

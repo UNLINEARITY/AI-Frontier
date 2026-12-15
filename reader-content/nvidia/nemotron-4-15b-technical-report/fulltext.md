@@ -105,8 +105,6 @@ In our evaluations, we compare against a number of external decoder-only transfo
 
 We use the LM-Evaluation Harness \[16\] to evaluate Nemotron-4 15B across all aforementioned tasks. Table 3 showcases that Nemotron-4 15B achieves the strongest average performance on this diverse set of tasks.
 
-max width=, scale=1.0
-
 |            | Size |     SIQA     | ARC-c | ARC-e | PIQA | Winogrande | Hellaswag |   AVG    |
 |:-----------|-----:|:------------:|:-----:|:-----:|:----:|:----------:|:---------:|:--------:|
 | LLaMA-2    |  13B |     50.3     | 49.4  | 77.3  | 79.8 |    72.8    |   80.7    |   68.4   |
@@ -139,8 +137,6 @@ Table 5: Nemotron-4 15B attains highly competitive performance on popular aggreg
 
 Recently, large language models have been shown to be effective at both mathematical reasoning and a variety of coding tasks \[3, 12, 45\]. Table 7 highlights the performance of Nemotron-4 15B on such tasks. Specifically, on mathematical reasoning we find that Nemotron-4 15B achieves strong performance as it attains a similar score to Gemma 7B, but lags behind models such as Baichuan-2 and QWEN. On code tasks, we see that Nemotron-4 performs on par with QWEN 14B while remaining slightly behind Gemma 7B. Across both types of tasks, Nemotron-4 15B is able to outperform Mistral 7B and LlaMA-2 13B/34B.
 
-max width=, scale=1.0
-
 |            | Size |   GSM8K    | HumanEval |     MBPP     |
 |:-----------|-----:|:----------:|:---------:|:------------:|
 | LlaMA-2    |  13B |    28.7    |   18.3    |     30.6     |
@@ -154,8 +150,6 @@ max width=, scale=1.0
 Table 7: Comparative results on math and code benchmarks. As Mistral 7B reports MBPP performance on a different eval split and uses a different evaluation setting for GSM8K , we use the corresponding numbers reported in \[17\]
 
 Nearly all similarly-sized open models determine their code abilities solely based on performance on Python related tasks – disregarding an evaluation of their capabilities on other programming languages. In Table 8, we demonstrate results of Nemotron-4 15B on the Multiple-E \[9\] benchmark across 11 diverse programming languages and compare it against Mistral 7B and Starcoder \[27\], a 15B parameter model that has been specially trained for code. We find that Nemotron-4 15B attains strong coding performance across a wide assortment of programming languages and outperforms both Starcoder and Mistral 7B on average. We especially highlight the superior performance of Nemotron-4 15B on low-resource programming languages such as Scala, Julia, and R.
-
-max width=, scale=1.0
 
 |  | Size | JavaScript | Julia | Java | Lua | C++ | C-Sharp | PHP | Shell | TypeScript | R | Scala | AVG |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -173,8 +167,6 @@ We demonstrate the outstanding multilingual ability of Nemotron-4 15B using four
 
 We compare Nemotron-4 15B to existing multilingual language models: XGLM \[28\] , mGPT \[39\], and BLOOM \[37\]. XGLM and mGPT are models specially trained to have improved multilingual ability by up-sampling the presence of non-English languages in the training data. In contrast, BLOOM, like Nemotron-4, is a general purpose language model that was trained on a combination of English, multilingual, and code data. In Table 9, we clearly see that Nemotron-4 achieves the best performance amongst all models – realizing almost a 12% improvement in the four-shot setting.
 
-max width=, scale=1.0
-
 | Mode | Model | Size | ET | HT | ID | IT | QU | SW | TA | TH | TR | VI | ZH | AVG |  |  |
 |:---|:--:|---:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Zero-Shot | BLOOM | 176B | \- | \- | $57.5^*$ | \- | \- | $59.5^*$ | $54.7^*$ | \- | \- | $58.2^*$ | $57.7^*$ | \- |  |  |
@@ -191,8 +183,6 @@ Table 9: Comparison of Nemotron-4 15B against existing large language models on 
 
 In comparing the performance of Nemotron-4 15B on TyDiQA-GoldP to a range of models, Table 10 shows that Nemotron-4 15B achieves the best performance. Impressively, Nemotron-4 15B is able to significantly improve upon the next best model, PaLM 62B-cont.
 
-max width=, scale=1.0
-
 |   Model    |     Size |   AR |   BN |   FI |   ID |   KO |   RU |   SW |   TE |      AVG |     |     |
 |:----------:|---------:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|---------:|----:|----:|
 |    PaLM    |      62B | 31.2 | 42.5 | 41.7 | 41.6 | 49.3 | 29.2 | 58.1 | 30.6 |     40.5 |     |     |
@@ -206,8 +196,6 @@ Table 10: Comparative results in the one-shot setting on TyDiQA-GoldP. Results f
 
 Further demonstrating the impressive multilingual ability of Nemotron-4 15B, Table 11 shows the performance on MGSM. We report using the English chain-of-thought setting introduced in \[38\] where all chain of thought explanations are presented to the model in English rather than in the language of the task. On this challenging task which assesses the intersection of mathematical and multilingual ability, Nemotron-4 15B achieves the best performance amongst compared models and improves upon the closest score by nearly 30%.
 
-max width=, scale=1.0
-
 | Mode | Model | Size | DE | FR | ES | RU | ZH | JA | TH | TE | BN | SW | AVG |  |  |  |
 |:---|:--:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Native-COT | PaLM | 62B | 24.0 | 24.0 | 26.0 | 22.8 | 24.8 | 14.8 | 18.0 | 11.6 | 13.6 | 9.6 | 18.9 |  |  |  |
@@ -220,8 +208,6 @@ Table 11: Eight-shot accuracy results on MGSM. Results for Mistral are from our 
 **3. Machine Translation:** We additionally evaluate the translation ability of our models through the FLORES-101 \[19\] benchmark. The ability to translate between languages is a good test of the model’s ability to relate and understand semantic relationships between languages.
 
 As seen in Table 12, Nemotron-4 15B heftily outperforms both LLaMA-2 13B and Baichuan-2 13B – improving upon their performance by 90.2% and 44.1% respectively. Nemotron-4 15B does not solely perform well on translating from Chinese into English but is able to attain impressive results on the direct translation of Chinese into other languages. This ability highlights the strong understanding that Nemotron-4 15B has across a broad spectrum of natural languages.
-
-max width=, scale=1.0
 
 |            | Size | ZH-EN | ZH-FR | ZH-ES | ZH-AR | ZH-RU | ZH-JA | ZH-DE |      AVG |
 |:-----------|:----:|------:|------:|------:|------:|------:|------:|------:|---------:|

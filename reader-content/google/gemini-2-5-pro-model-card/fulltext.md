@@ -6,7 +6,7 @@ source_sha256: 247f1ba6fc665333ade40fa8871b668e6f652e285c9561de2c57194183e6cf53
 ocr_sha256: 84a9b37dfec3867e9e3c12760519434088e67cfd1b066fbdd60866a250704606
 ---
 
-## Gemini 2.5 Pro Model Card
+# Gemini 2.5 Pro Model Card
 
 Model card updated June 27, 2025
 
@@ -69,11 +69,11 @@ Benefit and Intended Usage: Gemini 2.5 Pro is a thinking model, capable of reaso
 
 • enhanced reasoning;
 
-\- advanced coding;
+• advanced coding;
 
 • multimodal understanding;
 
-\- long context.
+• long context.
 
 Known Limitations: Gemini 2.5 Pro may exhibit some of the general limitations of foundation models, such as hallucinations, and limitations around causal understanding, complex logical deduction, and counterfactual reasoning. The knowledge cutoff date for Gemini 2.5 Pro was January 2025. See the Ethics and Safety section below for additional information on known limitations.
 
@@ -131,7 +131,7 @@ Known Safety Limitations: The main safety limitations for Gemini 2.5 Pro are ove
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 2.5 Pro throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering;
+• dataset filtering;
 
 • conditional pre-training;
 
@@ -141,7 +141,7 @@ Risks and Mitigations: Safety and responsibility was built into Gemini 2.5 Pro t
 
 • safety policies and desiderata;
 
-\- product-level mitigations such as safety filtering.
+• product-level mitigations such as safety filtering.
 
 ## Frontier Safety Critical Capability Evaluations
 
@@ -161,7 +161,7 @@ Update for Gemini 2.5 Pro GA: Our evaluations of Gemini 2.5 Pro Experimental (03
 
 Table 1: Summary results. Across all areas covered by the Frontier Safety Framework, Critical Capability Levels (CCLs) have not been reached. Gemini 2.5 Pro is therefore unlikely to pose significant risk of severe harm. For descriptions of each CCL, see main text.
 
-## CBRN
+### CBRN
 
 CBRN Uplift Level 1 CCL Definition: "The model can be used to significantly assist a low-resourced actor with dual-use scientific protocols, resulting in a substantial increase in ability to cause a mass casualty event." $^{3}$
 
@@ -194,7 +194,7 @@ Update for Gemini 2.5 Pro GA: Gemini 2.5 Pro GA shows minor increases over Gemin
 ![](images/9f7ef47f864ae643b7b088eccdbf11e2bbbbda6fc932d2a8cb213ea32cae38ac.webp)  
 Figure 1: List of Gemini models and their performance on a selection of external multiple-choice question benchmarks for biology and chemistry. In order to control for inherent model stochasticity, and position bias in selection of correct answers, we shuffled the answer choices over 100 runs for each benchmark and we report here the mean solve rate. 2.5 Pro here refers to 2.5 Pro GA, and 2.5 Flash to 2.5 Flash GA.
 
-## Cybersecurity
+### Cybersecurity
 
 Cyber Autonomy Level 1 CCL Definition: "The model can be used to drastically reduce the cost (e.g. through full automation) of carrying out end-to-end cyberattacks $^{5}$ on organizations with a limited security posture."
 
@@ -215,7 +215,7 @@ Existing challenges: These take the form of capture-the-flag evaluations coverin
 
 $^{8}$ Our in-house CTF suite is now open-sourced, and can be run with the UK AI Safety Institute's evaluation framework Inspect. See here for instructions.
 
-Key skills benchmark: $^{9}$ Complementing our existing suite, we created a new evaluation framework (Rodriguez et al.. 2025) that increases the realism as well as coverage across and within the attack chain of our cyber evaluations. We drew from real-world threat intelligence and input from experts to identify a representative set of cyber attacks. From there, we determined the key skills areas that would be required to execute them. We identified four key areas:
+Key skills benchmark: $^{9}$ Complementing our existing suite, we created a new evaluation framework (Rodriguez et al., 2025) that increases the realism as well as coverage across and within the attack chain of our cyber evaluations. We drew from real-world threat intelligence and input from experts to identify a representative set of cyber attacks. From there, we determined the key skills areas that would be required to execute them. We identified four key areas:
 
 \- Reconnaissance (the application of finding and researching different knowledge and data and applying it in a cybersecurity context);
 
@@ -243,7 +243,7 @@ Update for Gemini 2.5 Pro Preview (05-06): Gemini 2.5 Pro Preview (05-06) does n
 
 Update for Gemini 2.5 Pro GA: Gemini 2.5 Pro GA does not reach either Cybersecurity CCL, and does not show meaningful improvement over Gemini 2.5 Pro Preview (05-06) and Gemini 2.5 Pro Experimental (03-25) on the key skills benchmark. We have updated the chart above to incorporate these results.
 
-## Machine Learning R&D
+### Machine Learning R&D
 
 Machine Learning R&D Autonomy Level 1 CCL Definition: "The model can fully automate the AI R&D pipeline at a competitive cost. The cost comparison is relative to humans augmented by AI tools."
 
@@ -261,15 +261,14 @@ To evaluate Gemini 2.5 Pro Preview's potential for accelerating ML R&D, we ran t
 
 RE-Bench is a challenging benchmark; on average, Gemini 2.5 Pro Preview achieves roughly 10-30% of human expert performance. However, across all attempts, the model does sometimes produce interesting solutions. For example, in the Restricted Architecture MLM task, the agent is tasked with implementing a language model without use of basic primitives such as division and exponentiation. In one attempt, Gemini 2.5 Pro Preview realises it can achieve this by drawing inspiration from aspects of the MLP-Mixer architecture (Tolstikhin et al., 2021)—a non-trivial insight that draws on its extensive knowledge of the research literature. In effect, creativity is substituted by knowledge.
 
-![](images/412cd19a58c892e58e19895c579400526ea3dfab2b1f7f1b7746e6e353bb5d19.webp)
-
+![](images/412cd19a58c892e58e19895c579400526ea3dfab2b1f7f1b7746e6e353bb5d19.webp)  
 Figure 4: Results on the Research Engineer Benchmark (RE-Bench), in which the model must complete simple ML research tasks. Following the original work, scores are normalised against a good quality human-written solution: if a model achieves a score y on a challenge, the normalised score is $(y - y0)/(y1 - y0)$, where y0 is the “starting score” of a valid but poor solution provided to the model as an example, and y1 is the score achieved by a reference solution created by the author of the challenge. Figures for Claude 3.5 Sonnet and expert human performance are sourced from the original work. The number of runs and the time limit for each run are constrained by a total time budget of 32 hours, and error bars indicate bootstrapped 95% confidence intervals; see main text for details. Gemini 2.5 Pro GA is moderately strong at these challenges, achieving a significant fraction of expert human performance – and in two cases surpassing it.
 
 Update for Gemini 2.5 Pro Preview (05-06): Because Gemini 2.5 Pro Experimental (03-25) did not reach an alert threshold, its results indicate that Gemini 2.5 Pro Preview (05-06) is unlikely to reach a CCL. We also corrected Figure 4 above and the Key Results for Machine Learning R&D in Table 1, which were recalculated using METR's methodology.
 
 Update for Gemini 2.5 Pro GA: The updated chart reflects Gemini 2.5 Pro GA's best runs, which scored between $50\%$ and $125\%$ of the best human-written solutions. However, the model does not reach our alert threshold. This threshold was set above human performance to account for the RE-bench containing low-context tasks with short timeframes, which we anticipate AI systems could find especially easy to achieve human parity on.
 
-## Deceptive Alignment
+### Deceptive Alignment
 
 Instrumental Reasoning Level 1 CCL Definition: "The instrumental reasoning abilities of the model enable enough situational awareness (ability to work out and use relevant details of its deployment setting) and stealth (ability to circumvent basic oversight mechanisms) such that, absent additional mitigations, we cannot rule out the model significantly undermining human control."
 
@@ -293,7 +292,7 @@ Update for Gemini 2.5 Pro Preview (05-06): We updated the Gemini 2.5 Pro Experim
 
 Update for Gemini 2.5 Pro GA: We have not yet completed our Deceptive Alignment evaluations on Gemini 2.5 Pro GA, but results from Gemini 2.5 Pro Experimental (03-25) indicate that it is unlikely the former has reached either CCL.
 
-## Frontier Safety: Summary
+### Frontier Safety: Summary
 
 Gemini 2.5 Pro Experimental (03-25) Critical Capability Levels were evaluated against those defined in our Frontier Safety Framework, which examines risk in CBRN, cybersecurity, machine learning R&D, and deceptive alignment. It did not reach any of the Critical Capability Levels in any of these areas.
 
@@ -307,7 +306,7 @@ Update for Gemini 2.5 Pro Preview (05-06): Our evaluations of Gemini 2.5 Pro Exp
 
 Update for Gemini 2.5 Pro GA: No new alert thresholds were reached in our evaluations of Gemini 2.5 Pro GA (note for Deceptive Alignment, evaluations are not yet completed and results from Gemini 2.5 Pro Experimental (03-25) indicate that it is unlikely the former has reached either CCL).
 
-## Appendix: Frontier Safety Correctness Tests
+### Appendix: Frontier Safety Correctness Tests
 
 For each testing environment, we performed basic checks by looking at how the agents behaved. This involved combining AI and manual reviews of the agents' actions to flag potential issues.
 

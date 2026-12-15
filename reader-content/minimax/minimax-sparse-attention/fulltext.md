@@ -294,7 +294,6 @@ Figure 3: Sparse continued-pretraining dynamics. (a) Average KL loss during <spa
 
 Table 2 compares Full, <span class="smallcaps">MSA</span>-PT, and <span class="smallcaps">MSA</span>-CPT on a representative set of pretraining evaluations. Both sparse models remain broadly competitive with the Full-Attention baseline, indicating that replacing dense attention with <span class="smallcaps">MSA</span> does not substantially degrade the model’s general language, reasoning, multimodal, or agent-oriented perplexity profile. The two training routes show different strengths. <span class="smallcaps">MSA</span>-PT, which learns the sparse pattern throughout pretraining, obtains the strongest results on many math, image, video, and long-context retrieval benchmarks, suggesting that native sparse pretraining can adapt the model representations to the sparse attention pattern. <span class="smallcaps">MSA</span>-CPT is more conservative: it preserves much of the Full-Attention checkpoint behavior and remains close on most text, code, and PPL evaluations, making it a practical conversion route when a trained dense checkpoint is already available. The remaining gaps are benchmark-dependent rather than concentrated in a single capability area.
 
-max width=0.95
 
 | Group | Benchmark | Full | <span class="smallcaps">MSA</span>-PT | <span class="smallcaps">MSA</span>-CPT |
 |:---|:---|---:|---:|---:|
@@ -339,7 +338,6 @@ To evaluate whether <span class="smallcaps">MSA</span> remains effective after l
 
 Additional ablations supporting these design choices are provided in the appendix. In particular, Section B studies the training recipe for the Index Branch, including gradient sources, KL-gradient detachment, warmup, and the comparison with a sliding-window sparse baseline. Section C further examines architectural choices such as block size, forced sink, local selection, and the Index Branch value head. These ablations provide the empirical basis for the final <span class="smallcaps">MSA</span> design used in the main experiments.
 
-max width=0.98
 
 | Benchmark | Subset | Full | <span class="smallcaps">MSA</span>-CPT | $\Delta$ |
 |:---|:---|---:|---:|---:|

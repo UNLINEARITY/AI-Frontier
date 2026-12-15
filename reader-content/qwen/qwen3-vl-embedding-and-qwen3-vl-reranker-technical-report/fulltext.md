@@ -854,7 +854,7 @@ Table 5 presents the evaluation results across various reranking tasks. For mul
 
 | **Model** | **Size** | **MMEB-v2(Retrieval)** | **MMTEB(Retrieval)** | **JinaVDR** | **ViDoRe(v3)** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 |  | **Avg** | **Image** | **Video** | **VisDoc** |  |  |  |  |
+|  |  | **Avg** | **Image** | **Video** | **VisDoc** |  |  |  |  |
 | Qwen3-VL-Embedding-2B | 2B | 73.4 | 74.8 | 53.6 | 79.2 | 68.1 | 71.0 | 52.9 |  |
 | jina-reranker-m0 [$\textsuperscript{\dag}$](https://huggingface.co/jinaai/jina-reranker-m0) | 2B | \- | 68.2 | \- | 85.2 | \- | 82.2 | 57.8 |  |
 | Qwen3-VL-Reranker-2B | 2B | 75.2 | 74.0 | 53.2 | 83.2 | 70.0 | 80.9 | 60.8 |  |

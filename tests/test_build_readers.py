@@ -319,15 +319,20 @@ $$
         ft_out = self.root / 'ft_output'
         build_readers(self.root, ft_out, {'pdfs/model.pdf': self.summary}, {}, self.catalog)
         en_ft = (ft_out / 'abstracts/lab/model.html').read_text()
-        self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>', en_ft)
+        self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com">', en_ft)
+        self.assertNotIn('raw.githubusercontent.com" crossorigin', en_ft)
         self.assertIn('<link rel="dns-prefetch" href="https://raw.githubusercontent.com">', en_ft)
         self.assertIn('<link rel="preload" href="../../fold/lab/model.tfd" as="fetch" crossorigin>', en_ft)
-        for name in ('inline.js', 'i18n.js', 'reader.js'):
+        for name in ('inline.html', 'reader.css', 'site-overrides.css', 'inline.css'):
+            self.assertIn(f'<link rel="preload" href="../../assets/textfold/{name}" as="fetch" crossorigin>', en_ft)
+        for name in ('inline.js', 'citations.js', 'i18n.js', 'reader.js'):
             self.assertIn(f'<link rel="preload" href="../../assets/textfold/{name}" as="script">', en_ft)
 
         standalone = (ft_out / 'fold/lab/model.html').read_text()
-        self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>', standalone)
+        self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com">', standalone)
+        self.assertNotIn('raw.githubusercontent.com" crossorigin', standalone)
         self.assertIn('<link rel="preload" href="model.tfd" as="fetch" crossorigin>', standalone)
+        self.assertIn('<link rel="preload" href="../../assets/textfold/reader.js" as="script">', standalone)
 
 
 if __name__ == '__main__':

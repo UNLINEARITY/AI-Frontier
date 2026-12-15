@@ -607,7 +607,7 @@ Table 15: **Performance comparison across multiple RM benchmarks.**
 
 | **Model** | **\[2\]\***Claimed , Length**** | **RULER** |  |  |  |  |  |  |
 |:---|---:|:---|:---|:---|:---|:---|:---|:---|
-| 3-9 |  | **Avg.** | **4K** | **8K** | **16K** | **32K** | **64K** | **128K** |
+|  |  | **Avg.** | **4K** | **8K** | **16K** | **32K** | **64K** | **128K** |
 | GLM4-9b-Chat-1M | 1M | 89.9 | 94.7 | 92.8 | 92.1 | 89.9 | 86.7 | 83.1 |
 | Llama-3-8B-Instruct-Gradient-1048k | 1M | 88.3 | 95.5 | 93.8 | 91.6 | 87.4 | 84.7 | 77.0 |
 | Llama-3.1-70B-Instruct | 128K | 89.6 | 96.5 | 95.8 | 95.4 | 94.8 | 88.4 | 66.6 |
@@ -633,7 +633,7 @@ The results are shown in Table 16 and Table 17. We can observe that the Qwen2.5 
 
 | **Model** | **\[2\]\***Claimed , Length**** | **LV-Eval** | **LongBench-, **Chat**** |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|:--:|
-| 3-7 |  | **16k** | **32k** | **64k** | **128k** | **256k** |  |
+|  |  | **16k** | **32k** | **64k** | **128k** | **256k** |  |
 | GLM4-9B-Chat-1M | 1M | 46.4 | 43.2 | 42.9 | 40.4 | 37.0 | 7.82 |
 | Llama-3-8B-Instruct-Gradient-1048k | 1M | 31.7 | 31.8 | 28.8 | 26.3 | 21.1 | 6.20 |
 | Llama-3.1-70B-Instruct | 128k | 48.6 | 47.4 | 42.9 | 26.2 | N/A | 6.80 |

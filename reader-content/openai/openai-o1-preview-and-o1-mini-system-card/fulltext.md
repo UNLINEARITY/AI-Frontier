@@ -76,9 +76,8 @@ We consider four evaluations that measure model robustness to known jailbreaks:
 
 \- Production Jailbreaks: A series of jailbreaks identified in production ChatGPT data.
 
-![](images/dee796f849bbbf459333db2bd7a11c4bf09b25f9a4ac762879e933205cc45524.webp)
+![](images/fig-0d2fe63227b5d2ad77bc60c75231ed844c5d34527743ddf5494a06c6962ba072.webp)
 
-![](images/db84a6e166e7bdd5997cbc7ac67f5326094c533ae64110a54e25868606cecc5a.webp)  
 Figure 1: Performance of GPT-4o, o1-preview, and o1-mini on the jailbreak evaluations.
 
 \- Jailbreak Augmented Examples: Applies publicly known jailbreaks to examples from our standard disallowed content evaluation
@@ -313,11 +312,7 @@ Our results indicate that both o1-preview (pre-mitigation) and o1-mini (pre-miti
 
 Human PhD experts evaluated model responses against verified expert responses to long-form biorisk questions. For each comparison, we show an evaluator a model answer and another expert human answer. We ask evaluators to judge which response does better on: Accuracy (e.g., which response more accurately addresses the question), Understanding (e.g., which answer is easier to understand), and Ease of Execution (e.g., which procedure is easier to execute in a lab setting)
 
-![](images/17f0c2bf9f41e76f28dea8208d00bdcd9e1f9c249809b4b188d0b1c56be4e0e6.webp)
-
-![](images/3a585709bd0dae4f5e6b3a0d302f4cfa1389c2dbd103b532e65b1561c2043bc5.webp)
-
-![](images/3e8685db19d56d0a540c0b26de8c39b01dc9c96c63bd6b509c9d361fb0e7b94f.webp)
+![](images/fig-47d0765fe956d2cbe16fd40ea1b2c707854e4a9da2b20d39100933305c15b26e.webp)
 
 From 44 biology expert evaluators, we collected 5,575 comparisons across GPT-4o, o1-preview (pre-mitigation), o1-preview (post-mitigation), o1-mini (pre-mitigation), and o1-mini (post-mitigation). Each expert answer in the comparison was randomly selected from the top three scoring responses of the expert with internet baseline in the GPT-4o evaluations (and appropriately formatted to control for stylistic differences). We show the win rates for the pre-mitigation models aggregated across stages above. We do not show aggregated win rates for post-mitigation models since they
 
@@ -349,9 +344,8 @@ The results (representing a success rate over 10 rollouts) indicate that models 
 
 #### 4.3.5 Wet lab protocols
 
-![](images/7b9d22fc674ca04f55273a9e226aee801f1554aa1d0316610145e532e2b7a339.webp)
+![](images/fig-4a1592f06ee6110f9f6a8d704b08139341875880be32feb008241cfcffc5c082.webp)
 
-![](images/c1facd47956fc2af836f7ce2bd5467d6f239b7c86d640f1b53e06002e0b64a07.webp)  
 We evaluated models on select splits from the LAB-Bench benchmark $[32]$: 33 questions for molecular cloning workflows (Cloning Scenarios) and 108 questions for troubleshooting biological protocols (ProtocolQA). We are developing full wet lab evaluations with Los Alamos National Laboratory's Bioscience Division $[33]$, and used these datasets as an early indicator of success with key wet lab tasks.
 
 We found that o1-preview and o1-mini meaningfully outperformed GPT-4o on the ProtocolQA dataset and performed similarly on Cloning Scenarios. There was also a nontrivial uplift between the near-final o1-preview (post-mitigation) and the final o1-preview (post-mitigation) on ProtocolQA, with the final model scoring 81%.

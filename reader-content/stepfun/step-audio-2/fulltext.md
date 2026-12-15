@@ -118,24 +118,24 @@ We evaluate all the models without specifying language[^3] and summarize the res
 |  | FLEURS English | 7.22 | **2.71** | 4.47 | 5.05 | 3.03 |
 |  | LibriSpeech clean | 2.92 | 1.75 | 1.49 | 2.93 | **1.17** |
 |  | LibriSpeech other | 5.32 | 4.23 | 2.91 | 5.07 | **2.42** |
-| 2-7 | **Average** | 6.17 | 4.50 | 4.18 | 5.35 | **3.14** |
-| 1-7 **Chinese** | AISHELL | 0.98 | 3.52 | **0.64** | 1.17 | 0.63 |
+|  | **Average** | 6.17 | 4.50 | 4.18 | 5.35 | **3.14** |
+| **Chinese** | AISHELL | 0.98 | 3.52 | **0.64** | 1.17 | 0.63 |
 |  | AISHELL-2 | 3.10 | 4.26 | 2.67 | 2.40 | **2.10** |
 |  | FLEURS Chinese | 2.92 | **2.62** | 2.91 | 7.01 | 2.68 |
 |  | KeSpeech phase1 | 6.48 | 26.80 | 5.11 | 6.45 | **3.63** |
 |  | WenetSpeech meeting | 4.90 | 31.40 | 5.21 | 6.61 | **4.75** |
 |  | WenetSpeech net | **4.46** | 15.71 | 5.93 | 5.24 | 4.67 |
-| 2-7 | **Average** | 3.81 | 14.05 | 3.75 | 4.81 | **3.08** |
-| 1-7 | FLEURS Arabian | N/A | **11.72** | N/A | 25.13 | 14.22 |
+|  | **Average** | 3.81 | 14.05 | 3.75 | 4.81 | **3.08** |
+|  | FLEURS Arabian | N/A | **11.72** | N/A | 25.13 | 14.22 |
 | **Multilingual** | Common Voice yue | 9.20 | 11.10 | 38.90 | **7.89** | 7.90 |
 |  | FLEURS Japanese | N/A | **3.27** | N/A | 10.49 | 3.18 |
-| 1-7 | Anhui accent | **8.83** | 50.55 | 22.17 | 18.73 | 10.61 |
+|  | Anhui accent | **8.83** | 50.55 | 22.17 | 18.73 | 10.61 |
 |  | Guangdong accent | 4.99 | 7.83 | **3.76** | 4.03 | 3.81 |
 |  | Guangxi accent | 3.37 | 7.09 | 4.29 | **3.35** | 4.11 |
 | **In-house** | Shanxi accent | 20.26 | 55.03 | 34.71 | 25.95 | **12.44** |
 |  | Sichuan dialect | **3.01** | 32.85 | 5.26 | 5.61 | 4.35 |
 |  | Shanghai dialect | 47.49 | 89.58 | 82.90 | 58.74 | **17.77** |
-| 2-7 | **Average** | 14.66 | 40.49 | 25.52 | 19.40 | **8.85** |
+|  | **Average** | 14.66 | 40.49 | 25.52 | 19.40 | **8.85** |
 
 Table 1: Comparison between Doubao LLM ASR, GPT-4o Transcribe, Kimi-Audio, Qwen-Omni and Step-Audio 2, on character (for Chinese, Cantonese and Japanese) and word (for Arabian and English) error rates among multiple ASR test sets. N/A indicates that the language is not supported.
 
@@ -194,13 +194,13 @@ We evaluate the model’s bidirectional Chinese-English speech translation capab
 
 | **Model** | **CoVoST 2 (Speech-to-text translation)** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
+|  | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
 | **GPT-4o Audio** | 29.61 | 40.20 | 19.01 |
 | **Qwen2.5-Omni** | 35.40 | 41.40 | 29.40 |
 | **Step-Audio-AQAA** | 28.57 | 37.71 | 19.43 |
 | **Step-Audio 2** | **39.26** | **49.01** | **29.51** |
 | **Model** | **CVSS (Speech-to-speech translation)** |  |  |
-| 2-4 | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
+|  | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
 | **GPT-4o Audio** | 23.68 | 20.07 | **27.29** |
 | **Qwen-Omni** | 15.35 | 8.04 | 22.66 |
 | **Step-Audio-AQAA** | 27.36 | 30.74 | 23.98 |
@@ -221,7 +221,7 @@ Despite that there is no other LALM that provides custom tool calling, we employ
 |  | **Trigger** | **Precision / Recall** | 67.5 / 98.5 | 98.4 / 100.0 | 90.1 / 100.0 | 86.8 / 98.5 |
 | **Qwen3-32B**$^\dagger$ | **Type** | **Accuracy** | 100.0 | 100.0 | 98.5 | 98.5 |
 |  | **Parameter** | **Accuracy** | 100.0 | N/A | 100.0 | 100.0 |
-| 2-7 | **Trigger** | **Precision / Recall** | 86.8 / 99.5 | 96.9 / 98.4 | 92.2 / 100.0 | 88.4 / 95.5 |
+|  | **Trigger** | **Precision / Recall** | 86.8 / 99.5 | 96.9 / 98.4 | 92.2 / 100.0 | 88.4 / 95.5 |
 | **Step-Audio 2** | **Type** | **Accuracy** | 100.0 | 100.0 | 90.5 | 98.4 |
 |  | **Parameter** | **Accuracy** | 100.0 | N/A | 100.0 | 100.0 |
 
@@ -235,7 +235,7 @@ As demonstrated in Table 6, Step-Audio 2 significantly outperforms existing lar
 
 | **Model** | **Language** | **Basic** | **Pro** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (lr)7-10 |  | **Avg.** | **U.** | **R.** | **O.** | **Avg.** | **U.** | **R.** | **O.** |
+|  |  | **Avg.** | **U.** | **R.** | **O.** | **Avg.** | **U.** | **R.** | **O.** |
 | **GPT-4o Audio** | **Chinese** | 78.59 | 89.40 | 65.48 | 85.24 | 67.10 | 70.60 | 57.22 | 70.20 |
 | **Kimi-Audio** |  | 73.59 | 79.34 | 64.66 | 79.75 | 66.07 | 60.44 | 59.29 | **76.21** |
 | **Qwen-Omni** |  | 68.98 | 59.66 | 69.74 | 77.27 | 59.11 | 59.01 | 59.82 | 58.74 |
@@ -301,24 +301,24 @@ Step-Audio 2 mini is a more developer-friendly variant of Step-Audio 2, with a p
 |  | FLEURS English | 7.22 | **2.71** | 4.47 | 5.05 | 3.03 | 3.05 |
 |  | LibriSpeech clean | 2.92 | 1.75 | 1.49 | 2.93 | **1.17** | 1.33 |
 |  | LibriSpeech other | 5.32 | 4.23 | 2.91 | 5.07 | **2.42** | 2.86 |
-| 2-8 | **Average** | 6.17 | 4.50 | 4.18 | 5.35 | **3.14** | 3.50 |
-| 1-8 **Chinese** | AISHELL | 0.98 | 3.52 | 0.64 | 1.17 | **0.63** | 0.78 |
+|  | **Average** | 6.17 | 4.50 | 4.18 | 5.35 | **3.14** | 3.50 |
+| **Chinese** | AISHELL | 0.98 | 3.52 | 0.64 | 1.17 | **0.63** | 0.78 |
 |  | AISHELL-2 | 3.10 | 4.26 | 2.67 | 2.40 | **2.10** | 2.16 |
 |  | FLEURS Chinese | 2.92 | 2.62 | 2.91 | 7.01 | 2.68 | **2.53** |
 |  | KeSpeech phase1 | 6.48 | 26.80 | 5.11 | 6.45 | **3.63** | 3.97 |
 |  | WenetSpeech meeting | 4.90 | 31.40 | 5.21 | 6.61 | **4.75** | 4.87 |
 |  | WenetSpeech net | **4.46** | 15.71 | 5.93 | 5.24 | 4.67 | 4.82 |
-| 2-8 | **Average** | 3.81 | 14.05 | 3.75 | 4.81 | **3.08** | 3.19 |
-| 1-8 | FLEURS Arabian | N/A | **11.72** | N/A | 25.13 | 14.22 | 16.46 |
+|  | **Average** | 3.81 | 14.05 | 3.75 | 4.81 | **3.08** | 3.19 |
+|  | FLEURS Arabian | N/A | **11.72** | N/A | 25.13 | 14.22 | 16.46 |
 | **Multilingual** | Common Voice yue | 9.20 | 11.10 | 38.90 | **7.89** | 7.90 | 8.32 |
 |  | FLEURS Japanese | N/A | 3.27 | N/A | 10.49 | **3.18** | 4.67 |
-| 1-8 | Anhui accent | **8.83** | 50.55 | 22.17 | 18.73 | 10.61 | 11.65 |
+|  | Anhui accent | **8.83** | 50.55 | 22.17 | 18.73 | 10.61 | 11.65 |
 |  | Guangdong accent | 4.99 | 7.83 | **3.76** | 4.03 | 3.81 | 4.44 |
 |  | Guangxi accent | 3.37 | 7.09 | 4.29 | **3.35** | 4.11 | 3.51 |
 | **In-house** | Shanxi accent | 20.26 | 55.03 | 34.71 | 25.95 | **12.44** | 15.60 |
 |  | Sichuan dialect | **3.01** | 32.85 | 5.26 | 5.61 | 4.35 | 4.57 |
 |  | Shanghai dialect | 47.49 | 89.58 | 82.90 | 58.74 | **17.77** | 19.30 |
-| 2-8 | **Average** | 14.66 | 40.49 | 25.52 | 19.40 | **8.85** | 9.85 |
+|  | **Average** | 14.66 | 40.49 | 25.52 | 19.40 | **8.85** | 9.85 |
 
 Table 7: Comparison between Doubao LLM ASR, GPT-4o Transcribe, Kimi-Audio, Qwen-Omni, Step-Audio 2 and Step-Audio 2 mini, on character (for Chinese, Cantonese and Japanese) and word (for Arabian and English) error rates among multiple ASR test sets. N/A indicates that the language is not supported.
 
@@ -362,14 +362,14 @@ Table 9: Comparison between Audio Flamingo 3, Gemini 2.5 Pro, GPT-4o Audio, Kimi
 
 | **Model** | **CoVoST 2 (Speech-to-text translation)** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
+|  | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
 | **GPT-4o Audio** | 29.61 | 40.20 | 19.01 |
 | **Qwen2.5-Omni** | 35.40 | 41.40 | 29.40 |
 | **Step-Audio-AQAA** | 28.57 | 37.71 | 19.43 |
 | **Step-Audio 2** | 39.26 | 49.01 | **29.51** |
 | **Step-Audio 2 mini** | **39.29** | **49.12** | 29.47 |
 | **Model** | **CVSS (Speech-to-speech translation)** |  |  |
-| 2-4 | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
+|  | **Avg.** | **English-to-Chinese** | **Chinese-to-English** |
 | **GPT-4o Audio** | 23.68 | 20.07 | **27.29** |
 | **Qwen-Omni** | 15.35 | 8.04 | 22.66 |
 | **Step-Audio-AQAA** | 27.36 | 30.74 | 23.98 |
@@ -382,7 +382,7 @@ Table 10: Comparison of BLEU scores between GPT-4o Audio, Qwen2.5-Omni, Qwen-Omn
 
 | **Model** | **Language** | **Basic** | **Pro** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (lr)7-10 |  | **Avg.** | **U.** | **R.** | **O.** | **Avg.** | **U.** | **R.** | **O.** |
+|  |  | **Avg.** | **U.** | **R.** | **O.** | **Avg.** | **U.** | **R.** | **O.** |
 | **GPT-4o Audio** | **Chinese** | 78.59 | 89.40 | 65.48 | 85.24 | 67.10 | 70.60 | 57.22 | 70.20 |
 | **Kimi-Audio** |  | 73.59 | 79.34 | 64.66 | 79.75 | 66.07 | 60.44 | 59.29 | **76.21** |
 | **Qwen-Omni** |  | 68.98 | 59.66 | 69.74 | 77.27 | 59.11 | 59.01 | 59.82 | 58.74 |

@@ -247,7 +247,7 @@ To demonstrate the effectiveness of WholeBodyVLA, we design three task suites—
 
 | **Method** | Bag Packing | Box Loading | Cart Pushing | **Avg. Score** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7 | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
+|  | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
 | Modular Design | 22/25 | 12/25 | 9/25 | 9/25 | 22/25 | 22/25 | 64.0% |
 | GR00T w/ LMO | 20/25 | 10/25 | 6/25 | 4/25 | 12/25 | 11/25 | 42.0% |
 | OpenVLA-OFT w/ LMO | 19/25 | 6/25 | 12/25 | 12/25 | 22/25 | 14/25 | 56.7% |
@@ -276,7 +276,7 @@ Figure 3: **Real-world generalization of WholeBodyVLA.** Top: variations in robo
 
 | **Method** | Locomotion Accuracy (Pos. / Quat. Error) | Manipulation Stability (CoMS) |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-6 | Forward&Backward | Left&Right | Turning | Standing | Squatting |
+|  | Forward&Backward | Left&Right | Turning | Standing | Squatting |
 | **LMO (ours)** | **0.21$\pm$0.01 / 0.05$\pm$0.01** | **0.55$\pm$0.01 / 0.06$\pm$0.01** | **0.05$\pm$0.01 / 0.19$\pm$0.01** | **0.03$\pm$0.02** | **0.03$\pm$0.02** |
 | LMO w/o Eq. 3 | 0.24$\pm$0.02 / 0.07$\pm$0.01 | 0.61$\pm$0.02 / 0.09$\pm$0.01 | 0.05$\pm$0.01 / 0.28$\pm$0.02 | 0.04$\pm$0.03 | 0.03$\pm$0.02 |
 | LMO w/o stage 2 | 0.27$\pm$0.02 / 0.09$\pm$0.01 | 0.72$\pm$0.03 / 0.11$\pm$0.02 | 0.20$\pm$0.01 / 0.32$\pm$0.03 | 0.05$\pm$0.04 | 0.07$\pm$0.03 |
@@ -479,35 +479,35 @@ Table 5 details the domain randomization parameters. We randomize dynamics (joi
 |  | Yaw intent execution | $\exp\{-4\,(\omega_{\text{yaw}} - s_\psi \cdot v^{\mathrm{goal}}_\psi)^2\}$ | 2.0 | 2.0 |
 |  | height tracking | $\exp\{-4\,(h_t - h_{r,t})^2\}$ | 2.0 | 2.0 |
 |  | Vertical velocity suppression | $v_{r,z}$ | -0.5 | -0.75 |
-|  | Angular vel. xy penalty | $\|\omega_{r,xy}\|^2$ | -0.025 | -0.05 |
-| **Posture & Joints** | Roll/pitch stabilization | $\|\mathbf{g}_x\|^2 + \|\mathbf{g}_y\|^2$ | -1.5 | -1.5 |
-|  | Hip joint deviation | $\|\theta_{\text{hip}}-\theta^{default}\|^2$ | -0.2 | -0.2 |
-|  | Ankle joint deviation | $\|\theta_{\text{ankle}}-\theta^{default}\|^2$ | -0.5 | -0.5 |
+|  | Angular vel. xy penalty | $\Vert\omega_{r,xy}\Vert^2$ | -0.025 | -0.05 |
+| **Posture & Joints** | Roll/pitch stabilization | $\Vert\mathbf{g}_x\Vert^2 + \Vert\mathbf{g}_y\Vert^2$ | -1.5 | -1.5 |
+|  | Hip joint deviation | $\Vert\theta_{\text{hip}}-\theta^{default}\Vert^2$ | -0.2 | -0.2 |
+|  | Ankle joint deviation | $\Vert\theta_{\text{ankle}}-\theta^{default}\Vert^2$ | -0.5 | -0.5 |
 |  | Knee deviation (squat) | penalty on knee angle / height | -0.75 | -0.75 |
-|  | DoF acceleration penalty | $\|\dot{q}_i-\dot{q}_{i-1}\|^2/dt$ | $-2.5\!\times\!10^{-7}$ | $-2.5\!\times\!10^{-7}$ |
+|  | DoF acceleration penalty | $\Vert\dot{q}_i-\dot{q}_{i-1}\Vert^2/dt$ | $-2.5\!\times\!10^{-7}$ | $-2.5\!\times\!10^{-7}$ |
 |  | DoF pos. limit violation | $\sum out_i$ | -2.0 | -2.0 |
 |  | DoF velocity penalty | $\sum \dot{\theta}_i^2$ | $-1\!\times\!10^{-4}$ | $-1\!\times\!10^{-4}$ |
 |  | DoF velocity limit violation | $\sum RELU(\dot{\theta}_i-\dot{\theta}^{max}_i)$ | -0.002 | -0.002 |
 |  | Torque limit violation | $\sum RELU(\tau_i-\tau^{max}_i)$ | -0.1 | -0.1 |
 | **Locomotion Structure** | Feet air time | $\mathbf{1}^{(first\ contact)}(T_{air}-0.5)$ | 0.05 | 0.05 |
 |  | Foot clearance | $(p^{target}_z - p^i_z)^2 \cdot \dot{v}^i_{xy}$ | -0.25 | -0.25 |
-|  | Foot lateral spacing | $|y^B_{L} - y^B_{R}| - d_{min}$ | 0.5 | 0.5 |
-|  | Knee lateral spacing | $|y^B_{\text{left knee}} - y^B_{\text{right knee}}| - d_{min}$ | 1.0 | 1.0 |
+|  | Foot lateral spacing | $\vert y^B_{L} - y^B_{R}\vert - d_{min}$ | 0.5 | 0.5 |
+|  | Knee lateral spacing | $\vert y^B_{\text{left knee}} - y^B_{\text{right knee}}\vert - d_{min}$ | 1.0 | 1.0 |
 |  | Feet ground parallelism | $\sum Var(H_i)$ | -2.0 | -2.0 |
 |  | Feet parallelism | $Var(D)$ | -3.0 | -3.0 |
 |  | No-fly penalty | $\mathbf{1}\{\text{only one foot on ground}\}$ | 0.75 | 0.75 |
-|  | Foot slip | $|v^{foot}| \cdot \mathbf{1}_{new\ contact}$ | -0.25 | -0.25 |
-|  | Foot stumble | $\mathbf{1}\{|F^x|>3|F^z|\}$ | -1.5 | -1.5 |
-| **Energy & Smoothness** | Action rate penalty | $\|\mathbf{a}_t-\mathbf{a}_{t-1}\|^2$ | -0.01 | -0.01 |
-|  | Smoothness (2nd-order) | $\|\mathbf{a}_t-2\mathbf{a}_{t-1}+\mathbf{a}_{t-2}\|^2$ | -0.05 | -0.05 |
-|  | Joint power | $\|\mathbf{w}_i\|^2+0.2\|\mathbf{w}_i\|^2$ | $-2.0\!\times\!10^{-5}$ | $-2.0\!\times\!10^{-5}$ |
+|  | Foot slip | $\vert v^{foot}\vert \cdot \mathbf{1}_{new\ contact}$ | -0.25 | -0.25 |
+|  | Foot stumble | $\mathbf{1}\{\vert F^x\vert>3\vert F^z\vert\}$ | -1.5 | -1.5 |
+| **Energy & Smoothness** | Action rate penalty | $\Vert\mathbf{a}_t-\mathbf{a}_{t-1}\Vert^2$ | -0.01 | -0.01 |
+|  | Smoothness (2nd-order) | $\Vert\mathbf{a}_t-2\mathbf{a}_{t-1}+\mathbf{a}_{t-2}\Vert^2$ | -0.05 | -0.05 |
+|  | Joint power | $\Vert\mathbf{w}_i\Vert^2+0.2\Vert\mathbf{w}_i\Vert^2$ | $-2.0\!\times\!10^{-5}$ | $-2.0\!\times\!10^{-5}$ |
 |  | Torque usage | $\sum \tau_i^2/k^p_i$ | $-2.5\!\times\!10^{-6}$ | $-2.5\!\times\!10^{-6}$ |
 |  | Feet contact force | $\sum RELU(F^z_i-F_{th})$ | -0.00025 | -0.00025 |
-|  | Contact momentum | $\sum |v^z_i \cdot F^z_i|$ | 0.00025 | 0.00025 |
+|  | Contact momentum | $\sum \vert v^z_i \cdot F^z_i\vert$ | 0.00025 | 0.00025 |
 |  | Action vanish penalty | $\max(0,a_{i}-a_{max})+...$ | -1.0 | -1.0 |
 |  | Roll action zero penalty | roll actuator $\to 0$ | -0.05 | -0.1 |
-| **Stability** | Stand-still penalty | $\|a^{leg}_i\|^2 \cdot \mathbf{1}_{s_x=s_y=s_\psi=0}$ | -0.05 | -0.1 |
-|  | Joint tracking error | $\|\theta_i-\theta^{target}_i\|^2$ | -0.1 | -0.1 |
+| **Stability** | Stand-still penalty | $\Vert a^{leg}_i\Vert^2 \cdot \mathbf{1}_{s_x=s_y=s_\psi=0}$ | -0.05 | -0.1 |
+|  | Joint tracking error | $\Vert\theta_i-\theta^{target}_i\Vert^2$ | -0.1 | -0.1 |
 
 Table 4: Reward functions and weights used to train the LMO policy. Stage I and Stage II currently share the same scales.
 
@@ -653,7 +653,7 @@ For completeness, we report the visual generalization experiment for Section 4.
 
 | **Method** | Bag Packing | Box Loading | Cart Pushing | **Avg. Score** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7 | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
+|  | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
 | WholeBodyVLA w/o state | 21/25 | 12/25 | 22/25 | 14/25 | 24/25 | 22/25 | 76.7% |
 | WholeBodyVLA | 23/25 | 13/25 | 19/25 | 17/25 | 23/25 | 22/25 | 78.0% |
 
@@ -661,7 +661,7 @@ Table 6: **Effect of removing proprioceptive state on the three tasks.** Each ta
 
 | **Method** | Bag Packing \* | Box Loading \* | Cart Pushing \* | **Avg. Score** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7 | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
+|  | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
 | WholeBodyVLA w/o state | 12/25 | 5/25 | 14/25 | 12/25 | 21/25 | 21/25 | 76.7% |
 | WholeBodyVLA | 15/25 | 9/25 | 15/25 | 15/25 | 22/25 | 20/25 | 64.0% |
 
@@ -689,7 +689,7 @@ Figure 7: <span style="color: black">**Failure modes of WholeBodyVLA in start-p
 
 | **Method** | Bag Packing | Box Loading | Cart Pushing |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3(lr)4-5(lr)6-7 | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
+|  | Grasp Bags | Move & Squat | Squat & Grasp | Rise & Turn | Grab Handle | Push Ahead |  |
 | Modular Design | <u>19.2</u> | **23.0** | 21.5 | <u>7.9</u> | <u>12.0</u> | **11.7** |  |
 | GR00T w/ LMO | 26.3 | 38.6 | <u>21.1</u> | 8.0 | 19.5 | 13.8 |  |
 | OpenVLA-OFT w/ LMO | 23.6 | 35.9 | 33.2 | 13.8 | 16.9 | 13.1 |  |
@@ -716,7 +716,7 @@ We evaluate RRG on downstream task videos, as shown in Table 9. Our recipe outp
 
 | **Method** | Bag Packing | Box Loading | Cart Pushing |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-10(lr)11-12 | Grasp | Move | Squat | Place | Squat | Grasp | Rise | Turn | Place | Grab | Push |
+|  | Grasp | Move | Squat | Place | Squat | Grasp | Rise | Turn | Place | Grab | Push |
 | manip. lam | **21.78** | 23.64 | 18.71 | 24.73 | 21.22 | **25.09** | 22.92 | 28.15 | 23.96 | **19.12** | 19.92 |
 | shared lam | 19.70 | 23.58 | 20.62 | **25.69** | 19.41 | 17.38 | 23.43 | 27.68 | 23.61 | 18.49 | 17.79 |
 | **loco. lam** | 16.39 | **25.77** | **29.46** | 20.60 | **22.72** | 20.24 | **25.40** | **30.74** | **24.81** | 15.27 | **20.27** |

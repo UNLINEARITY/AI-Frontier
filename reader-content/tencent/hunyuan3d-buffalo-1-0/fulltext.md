@@ -282,7 +282,7 @@ The all-task evaluation covers the understanding-related tasks in UniPart-Bench.
 
 | Model | Part Understanding Q&A | Overall 3D Object Captioning |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 (lr)7-11 | SBERT | SimCSE | BLEU-1 | ROUGE-L | METEOR | SBERT | SimCSE | BLEU-1 | ROUGE-L | METEOR |
+|  | SBERT | SimCSE | BLEU-1 | ROUGE-L | METEOR | SBERT | SimCSE | BLEU-1 | ROUGE-L | METEOR |
 | GPT4Point \[64\] | 48.32 | 45.17 | 15.16 | 22.55 | 16.19 | 25.60 | 27.00 | 11.50 | 12.00 | 12.70 |
 | PointLLM-7B \[93\] | 61.30 | 58.48 | 21.78 | 29.26 | 22.45 | 42.79 | 42.44 | 11.58 | 14.39 | 16.90 |
 | PointLLM-13B \[93\] | 56.36 | 51.47 | 21.40 | 29.16 | 21.80 | 43.51 | 43.12 | 13.54 | 15.74 | 17.45 |
@@ -352,7 +352,7 @@ To quantify editing fidelity, we report Chamfer Distance (CD) and F1 score (F1) 
 
 | Method | Add | Remove | Avg |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | CD $\downarrow$ | F1 $\uparrow$ | CD $\downarrow$ | F1 $\uparrow$ | CD $\downarrow$ | F1 $\uparrow$ |
+|  | CD $\downarrow$ | F1 $\uparrow$ | CD $\downarrow$ | F1 $\uparrow$ | CD $\downarrow$ | F1 $\uparrow$ |
 | ShapeLLM-Omni \[104\] | 0.2546 | 0.0877 | 0.2237 | 0.1166 | 0.2392 | 0.1022 |
 | 3DEditFormer \[91\] | 0.1676 | 0.1955 | 0.1342 | 0.1836 | 0.1509 | 0.1896 |
 | Tailor3D \[66\] | 0.1661 | 0.1217 | 0.1755 | 0.1352 | 0.1708 | 0.1285 |

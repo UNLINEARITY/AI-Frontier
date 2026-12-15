@@ -206,7 +206,7 @@ We evaluate using two primary axes: (1) generated image quality, and (2) alignme
 
 | **Approach** |  | **Model Type** |  | **MS-COCO FID ($\downarrow$)** |  | **LN-COCO FID ($\downarrow$)** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-6 |  |  |  | Zero-shot | Finetuned |  | Zero-shot | Finetuned |
+|  |  |  |  | Zero-shot | Finetuned |  | Zero-shot | Finetuned |
 | Random Train Images \[10\] |  | \- |  | 2.47 |  | \- |  |  |
 | Retrieval Baseline |  | \- |  | 17.97 | 6.82 |  | 33.59 | 16.48 |
 | TReCS \[46\] |  | GAN |  | \- | \- |  | \- | 48.70 |

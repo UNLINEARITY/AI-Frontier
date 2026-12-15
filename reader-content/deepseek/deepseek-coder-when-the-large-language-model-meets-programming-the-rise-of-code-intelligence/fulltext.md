@@ -298,7 +298,7 @@ In this section, we will evaluate the performance of existing open-source models
 
 | Model | Size | Python | Java | TypeScript | C# |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4(lr)5-6(lr)7-8(lr)9-10 |  | EM | ES | EM | ES | EM | ES | EM | ES |
+|  |  | EM | ES | EM | ES | EM | ES | EM | ES |
 | CodeGeex2 | 6B | 8.11% | 59.55% | 7.34% | 59.60% | 6.14% | 55.50% | 1.70% | 51.66% |
 | \+ Retrieval |  | 10.73% | 61.76% | 10.10% | 59.56% | 7.72% | 55.17% | 4.64% | 52.30% |
 | StarCoder-Base | 7B | 6.68% | 59.55% | 8.65% | 62.57% | 5.01% | 48.83% | 4.75% | 59.53% |
@@ -351,7 +351,7 @@ The results for the Base and Instruct models are presented in Table 10. It is ob
 
 |  |  | Programming | Math Reasoning | Natural Language |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-11 Models | Size | HumanEval | MBPP | GSM8K | MATH | MMLU | BBH | HellaSwag | WinoG | ARC-C |
+| Models | Size | HumanEval | MBPP | GSM8K | MATH | MMLU | BBH | HellaSwag | WinoG | ARC-C |
 | DeepSeek-Coder-Base | 6.7B | **44.7%** | **60.6%** | 43.2% | 19.2% | 36.6% | 44.3% | 53.8% | 57.1% | 32.5% |
 | DeepSeek-Coder-Base-v1.5 | 6.9B | 43.2% | 60.4% | **62.4%** | **24.7%** | **49.1%** | **55.2%** | **69.9%** | **63.8%** | **47.2%** |
 | DeepSeek-Coder-Instruct | 6.7B | **66.1%** | **65.4%** | 62.8% | 28.6% | 37.2% | 46.9% | 55.0% | 57.6% | 37.4% |

@@ -150,7 +150,7 @@ This evaluation employs an iterative approach to audio editing for emotion and s
 
 |  | **Emotion** $\uparrow$ | **Speaking Style** $\uparrow$ |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-9 **Language** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** |
+| **Language** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** |
 | Chinese | 58.7 | 73.6 | 75.1 | **77.8** | 40.4 | 62.1 | 65.3 | **68.0** |
 | English | 51.2 | 60.0 | 63.1 | **64.2** | 48.8 | 63.4 | 62.3 | **64.4** |
 | <u>Average</u> | 55.0 | 66.8 | 69.1 | **71.0** | 44.6 | 62.8 | 63.8 | **66.2** |
@@ -164,7 +164,7 @@ Table 1: Performance of Step-Audio-EditX on Emotion and Speaking Style Editing.
 
 |  |  | **Emotion**  $\uparrow$ | **Speaking Style**  $\uparrow$ |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6 (lr)7-10 **Language** | **Model** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** |
+| **Language** | **Model** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** |
 | Chinese | MiniMax-2.6-hd | 71.6 | 78.6 | 81.2 | **83.4** | 36.7 | 58.8 | 63.1 | **67.3** |
 |  | Doubao-Seed-TTS-2.0 | 67.4 | 77.8 | 80.6 | **82.8** | 38.2 | 60.2 | **65.0** | 64.9 |
 |  | GPT-4o-mini-TTS | 62.6 | 76.0 | 77.0 | **81.8** | 45.9 | 64.0 | 65.7 | **69.7** |
@@ -192,7 +192,7 @@ Table 2: Generalization of Emotion and Speaking Style Editing on Closed-Source M
 
 |  |  | **Emotion** $\uparrow$ |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-6 **Language** | **Model** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** |
+| **Language** | **Model** | **Iter<sub>0</sub>** | **Iter<sub>1</sub>** | **Iter<sub>2</sub>** | **Iter<sub>3</sub>** |
 | Chinese | Step-Audio-EditX | 58.6 | 72.1 | 75.7 | **77.8** |
 |  | MiniMax-2.6-hd (Clone) | 49.4 | 72.1 | 75.6 | **78.1** |
 |  | MiniMax-2.6-hd (Emotion Control) | \- | 59.9 | 75.2 | **78.2** |
@@ -219,7 +219,7 @@ Paralinguistic editing can be considered a time-domain operation. We evaluated t
 
 |                  | **Paralinguistic** $\uparrow$ |                      |     |
 |:-----------------|:-----------------------------:|:--------------------:|:---:|
-| 2-3 **Language** |     **Iter<sub>0</sub>**      | **Iter<sub>1</sub>** |     |
+| **Language** |     **Iter<sub>0</sub>**      | **Iter<sub>1</sub>** |     |
 | Chinese          |             1.80              |         2.89         |     |
 | English          |             2.02              |         2.89         |     |
 | <u>Average</u>   |             1.91              |         2.89         |     |
@@ -231,7 +231,7 @@ Table 4: Performance of Step-Audio-EditX on Paralinguistic Editing.\
 
 |  |  | **Paralinguistic** $\uparrow$ |  |  |
 |:---|:---|:--:|:--:|:--:|
-| 3-5 **Language** | **Model** | **Iter<sub>0</sub>** | **Substitution** | **Iter<sub>1</sub>** |
+| **Language** | **Model** | **Iter<sub>0</sub>** | **Substitution** | **Iter<sub>1</sub>** |
 | Chinese | MiniMax-speech-2.6-hd | 1.73 | 2.80 | 2.90 |
 |  | Doubao-Seed-TTS-2.0 | 1.67 | 2.81 | 2.90 |
 |  | GPT-4o-mini-TTS | 1.71 | 2.88 | 2.93 |

@@ -349,7 +349,7 @@ We evaluate Qwen-RobotNav on three standard embodied navigation benchmarks: visi
 
 | **Method** | **R2R Val-Unseen** | **RxR Val-Unseen** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-9 | NE$\downarrow$ | OS$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | NE$\downarrow$ | nDTW$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
+|  | NE$\downarrow$ | OS$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | NE$\downarrow$ | nDTW$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
 | *Monocular* |  |  |  |  |  |  |  |  |
 | NaVid \[80\] | 5.72 | 49.2 | 41.9 | 36.5 | 5.72 | – | 45.7 | 38.2 |
 | Uni-NaVid \[82\] | 5.58 | 53.3 | 47.0 | 42.7 | 6.24 | – | 48.7 | 40.9 |
@@ -373,7 +373,7 @@ Table 1: **VLN-CE Val-Unseen results** under monocular and panoramic observation
 
 | **Method** | **Fine-grained** | **Coarse-grained** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6 (lr)7-11 | TL | NE$\downarrow$ | OSR$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | TL | NE$\downarrow$ | OSR$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
+|  | TL | NE$\downarrow$ | OSR$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | TL | NE$\downarrow$ | OSR$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
 | InternVLA-N1 \[26\] | 9.23 | 5.68 | 38.69 | 28.95 | 25.00 | 4.00 | 5.71 | 23.32 | 17.51 | 16.54 |
 | Uni-NaVid \[82\] | 12.35 | 4.11 | 67.02 | 45.74 | 26.91 | 10.33 | 5.05 | 42.70 | 29.68 | 13.47 |
 | NavFoM \[83\] | 8.58 | 4.13 | 69.68 | 51.59 | 32.40 | 6.52 | 4.93 | 45.93 | 38.02 | 23.15 |
@@ -401,7 +401,7 @@ Table 3: **VLN-PE results with flash controller (R2R Val-Unseen) \[63\].** TL: 
 
 | **Method** | **MP3D** | **HM3D** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | SR$\uparrow$ | SPL$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
+|  | SR$\uparrow$ | SPL$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
 | VLFM$^{\dagger\ddagger}$ \[76\] | 36.4 | 17.5 | 52.5 | 30.4 |
 | OpenFMNav$^{\dagger\ddagger}$ \[31\] | 37.2 | 15.7 | 52.5 | 24.1 |
 | SG-Nav$^{\dagger\ddagger}$ \[71\] | 40.2 | 16.0 | 54.0 | 24.9 |
@@ -416,7 +416,7 @@ Table 4: **Closed-vocabulary object-goal navigation on MP3D and HM3D.** $^\dagge
 
 | **Method** | **Seen** | **Synonyms** | **Unseen** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | SR$\uparrow$ | SPL$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
+|  | SR$\uparrow$ | SPL$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ | SR$\uparrow$ | SPL$\uparrow$ |
 | VLFM$^\dagger$ \[76\] | 35.2 | 18.6 | 32.4 | 17.3 | 35.2 | 19.6 |
 | DAgRL+OD$^\dagger$ \[75\] | 38.5 | 21.1 | 39.0 | 21.4 | 37.1 | 19.8 |
 | MTU3D$^\dagger$ \[94\] | 55.0 | 23.6 | 45.0 | 14.7 | 40.8 | 12.1 |
@@ -456,7 +456,7 @@ Table 6 reports single-target tracking performance on EVT-Bench. Qwen-RobotNav 
 
 | **Method** | **HM-EQA** | **MT-EQA** | **EXPRESS-Bench** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | Acc. ($\uparrow$) | Steps ($\downarrow$) | Acc. ($\uparrow$) | Steps ($\downarrow$) | LLM Score ($\uparrow$) | $E_{\text{path}}$ ($\uparrow$) |
+|  | Acc. ($\uparrow$) | Steps ($\downarrow$) | Acc. ($\uparrow$) | Steps ($\downarrow$) | LLM Score ($\uparrow$) | $E_{\text{path}}$ ($\uparrow$) |
 | Explore-EQA \[18\] | 58.4 | 0.52 | 36.2$^*$ | 0.64 | – | – |
 | Graph-EQA \[23\] | 63.5 | 0.20 | 45.6$^*$ | 0.45 | – | – |
 | Memory-EQA \[44\] | 61.4 | 0.40 | 43.1 | 0.41 | – | – |

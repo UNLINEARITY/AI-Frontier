@@ -544,7 +544,7 @@ We present JanusFlow, a unified framework that successfully harmonizes autoregre
 
 We trained our model at two resolutions: $256 \times 256$ and $384 \times 384$. The main paper presents results from the $384 \times 384$ model as our primary results. Here, we provide a comprehensive evaluation of the $256 \times 256$ model’s performance. The visual understanding performances are presented in Tab. 1. The generation capabilities are evaluated using GenEval \[28\], DPG-Benchmark \[34\], and MJHQ FID-30k \[48\], with results shown in Tab. 2 and 3.
 
-| **Model** | **LLM Params** | **POPE$\uparrow$** | **MME-P$\uparrow$** | **MMB$_{dev}\uparrow$** | **SEED$\uparrow$** | **VQAv2$_{test}$$\uparrow$** | **GQA$\uparrow$** | **MM-Vet$\uparrow$** |
+| **Model** | **LLM Params** | **POPE$\uparrow$** | **MME-P$\uparrow$** | **MMB$_{dev}\uparrow$** | **SEED$\uparrow$** | **VQAv2$_{test\uparrow}$** | **GQA$\uparrow$** | **MM-Vet$\uparrow$** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **JanusFlow 256** | 1.3B | 85.3 | 1203.0 | 71.9 | 67.6 | 76.3 | 58.4 | 27.4 |
 | **JanusFlow 384** | 1.3B | 88.0 | 1333.1 | 74.9 | 70.5 | 79.8 | 60.3 | 30.9 |

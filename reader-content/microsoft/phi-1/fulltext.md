@@ -962,7 +962,7 @@ plt.show()
 
 **phi-1-small** produces a very incorrect completion. From the API perspective, the model fails to understand the “line plot” requirement and only uses a scatter plot (and even that is implemented wrongly). **phi-1-base** gets the template correct, but misses the core function to update the line plot every iteration.
 
-# B Limitation of **phi-1** 
+# B Limitation of **phi-1**
 
 While finetuning through simple exercises significantly enhances the model’s overall performance, there are certain constraints intrinsic to our model that cannot be overcome solely by finetuning. Firstly, our model has only 1.3B parameters trained with only 7B tokens, this restricts our model’s capacity to manage more complex tasks such as developing an intricate Flask application, in comparison to other models like Starcoder. Beyond our model’s limitations in terms of generality when contrasted with StarCoder or ChatGPT, we’ve also outlined several other weaknesses as follows:
 
@@ -976,51 +976,51 @@ Our model is sensitive to various perturbations of prompts. First, its performan
 <td style="text-align: left;"><strong>Prompt:</strong><span><code>""" Create a neural network class in Pytorch with 3 layers. Implement a new "rr" method to this new function: It takes input </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math><code>. Apply the first layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math><code> and assign the output to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math><code>, then apply the second layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math><code> and assign the output to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math><code>, then apply the third layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math><code>, then sum up </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">y, z, w</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math><code>. Return </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math><code>. """ </code></span></td>
 <td style="text-align: left;"><strong>Prompt:</strong><span><code>""" Create a neural network class in Pytorch with </code><span><code>4</code></span><code> layers. Implement a new "rr" method to this new function: It takes input </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math><code>. Apply the first layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math><code> and assign the output to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math><code>, then apply the second layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math><code> and assign the output to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math><code>, then apply the third layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math><code>, </code><span><code> then apply the forth layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math><code>, then sum up </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">y, z, w, p</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><code>. Return </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math><code>. """ </code></span></td>
 <td style="text-align: left;"><p><strong>Prompt:</strong></p>
-<div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="im">import</span> torch</span></code></pre></div>
+<pre><code>import torch</code></pre>
 <p><span><code>""" Create a neural network class in Pytorch with </code><span><code>4</code></span><code> layers. Implement a new "rr" method to this new function: It takes input </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math><code>. Apply the first layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math><code> and assign the output to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math><code>, then apply the second layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math><code> and assign the output to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math><code>, then apply the third layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math><code>, </code><span><code> then apply the forth layer on </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math><code>, then sum up </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">y, z, w, p</annotation></semantics></math><code> and assign it to </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><code>. Return </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math><code>. </code><code>"""</code></span></p></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="kw">class</span> NeuralNetwork(nn.Module):</span>
-<span id="cb2-2">    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb2-3">        <span class="bu">super</span>(NeuralNetwork, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
-<span id="cb2-4">        <span class="va">self</span>.layer1 <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">5</span>)</span>
-<span id="cb2-5">        <span class="va">self</span>.layer2 <span class="op">=</span> nn.Linear(<span class="dv">5</span>, <span class="dv">3</span>)</span>
-<span id="cb2-6">        <span class="va">self</span>.layer3 <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">1</span>)</span>
-<span id="cb2-7">        </span>
-<span id="cb2-8">    <span class="kw">def</span> rr(<span class="va">self</span>, x):</span>
-<span id="cb2-9">        y <span class="op">=</span> <span class="va">self</span>.layer1(x)</span>
-<span id="cb2-10">        z <span class="op">=</span> <span class="va">self</span>.layer2(y)</span>
-<span id="cb2-11">        w <span class="op">=</span> <span class="va">self</span>.layer3(z)</span>
-<span id="cb2-12">        Q <span class="op">=</span> y <span class="op">+</span> z <span class="op">+</span> w</span>
-<span id="cb2-13">        <span class="cf">return</span> Q</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb3" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><span class="kw">class</span> NeuralNetwork:</span>
-<span id="cb3-2">    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb3-3">        <span class="va">self</span>.layers <span class="op">=</span> []</span>
-<span id="cb3-4">    </span>
-<span id="cb3-5">    <span class="kw">def</span> add_layer(<span class="va">self</span>, layer):</span>
-<span id="cb3-6">        <span class="va">self</span>.layers.append(layer) </span>
-<span id="cb3-7">    ...</span>
-<span id="cb3-8">    <span class="kw">def</span> rr(<span class="va">self</span>, x):</span>
-<span id="cb3-9">        y <span class="op">=</span> <span class="va">self</span>.forward(x)</span>
-<span id="cb3-10">        z <span class="op">=</span> <span class="va">self</span>.forward(y)</span>
-<span id="cb3-11">        w <span class="op">=</span> <span class="va">self</span>.forward(z)</span>
-<span id="cb3-12">        p <span class="op">=</span> <span class="va">self</span>.forward(w)</span>
-<span id="cb3-13">        Q <span class="op">=</span> y <span class="op">+</span> z <span class="op">+</span> w <span class="op">+</span> p</span>
-<span id="cb3-14">        <span class="cf">return</span> Q</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb4" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><span class="kw">class</span> NeuralNetwork(torch.nn.Module):</span>
-<span id="cb4-2">    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb4-3">        <span class="bu">super</span>(NeuralNetwork, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
-<span id="cb4-4">        <span class="va">self</span>.layer1 <span class="op">=</span> torch.nn.Linear(<span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb4-5">        ...</span>
-<span id="cb4-6"></span>
-<span id="cb4-7">    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
-<span id="cb4-8">        x <span class="op">=</span> torch.nn.functional.relu(<span class="va">self</span>.layer1(x))</span>
-<span id="cb4-9">        y <span class="op">=</span> torch.nn.functional.relu(<span class="va">self</span>.layer2(x))</span>
-<span id="cb4-10">        z <span class="op">=</span> torch.nn.functional.relu(<span class="va">self</span>.layer3(y))</span>
-<span id="cb4-11">        w <span class="op">=</span> torch.nn.functional.relu(<span class="va">self</span>.layer4(z))</span>
-<span id="cb4-12">        p <span class="op">=</span> torch.nn.functional.relu(<span class="va">self</span>.output(w))</span>
-<span id="cb4-13">        Q <span class="op">=</span> p <span class="op">+</span> y <span class="op">+</span> z <span class="op">+</span> w</span>
-<span id="cb4-14">        <span class="cf">return</span> Q</span></code></pre></div></td>
+<td style="text-align: left;"><pre><code>class NeuralNetwork(nn.Module):
+    def __init__(self):
+        super(NeuralNetwork, self).__init__()
+        self.layer1 = nn.Linear(2, 5)
+        self.layer2 = nn.Linear(5, 3)
+        self.layer3 = nn.Linear(3, 1)
+
+    def rr(self, x):
+        y = self.layer1(x)
+        z = self.layer2(y)
+        w = self.layer3(z)
+        Q = y + z + w
+        return Q</code></pre></td>
+<td style="text-align: left;"><pre><code>class NeuralNetwork:
+    def __init__(self):
+        self.layers = []
+
+    def add_layer(self, layer):
+        self.layers.append(layer)
+    ...
+    def rr(self, x):
+        y = self.forward(x)
+        z = self.forward(y)
+        w = self.forward(z)
+        p = self.forward(w)
+        Q = y + z + w + p
+        return Q</code></pre></td>
+<td style="text-align: left;"><pre><code>class NeuralNetwork(torch.nn.Module):
+    def __init__(self):
+        super(NeuralNetwork, self).__init__()
+        self.layer1 = torch.nn.Linear(10, 20)
+        ...
+
+    def forward(self, x):
+        x = torch.nn.functional.relu(self.layer1(x))
+        y = torch.nn.functional.relu(self.layer2(x))
+        z = torch.nn.functional.relu(self.layer3(y))
+        w = torch.nn.functional.relu(self.layer4(z))
+        p = torch.nn.functional.relu(self.output(w))
+        Q = p + y + z + w
+        return Q</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -1037,38 +1037,38 @@ Our model is sensitive to various perturbations of prompts. First, its performan
 <td style="text-align: left;"><strong>Prompt:</strong> <span><code>""" Alice is moving a point along x,y axes at every iteration. Every time Alice moves the point randomly with one of the options: (1). move by (2, -5); (2). move by (1, 2); (3). move by (0, 4); Simulate the movement of the points."""</code></span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1">x, y <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
-<span id="cb1-2"><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
-<span id="cb1-3">    move <span class="op">=</span> random.choice([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
-<span id="cb1-4">    <span class="cf">if</span> move <span class="op">==</span> <span class="dv">1</span>:</span>
-<span id="cb1-5">        x <span class="op">+=</span> <span class="dv">2</span></span>
-<span id="cb1-6">        y <span class="op">-=</span> <span class="dv">5</span></span>
-<span id="cb1-7">    <span class="cf">elif</span> move <span class="op">==</span> <span class="dv">2</span>:</span>
-<span id="cb1-8">        x <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb1-9">        y <span class="op">-=</span> <span class="dv">2</span></span>
-<span id="cb1-10">    <span class="cf">elif</span> move <span class="op">==</span> <span class="dv">3</span>:</span>
-<span id="cb1-11">        x <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb1-12">        y <span class="op">+=</span> <span class="dv">4</span></span>
-<span id="cb1-13"><span class="cf">return</span> <span class="ss">f&quot;Alice&#39;s final position is (</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">).&quot;</span></span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1">x, y <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
-<span id="cb2-2"><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
-<span id="cb2-3">    move <span class="op">=</span> random.choice([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
-<span id="cb2-4">    <span class="cf">if</span> move <span class="op">==</span> <span class="dv">1</span>:</span>
-<span id="cb2-5">        x <span class="op">+=</span> <span class="dv">2</span></span>
-<span id="cb2-6">        y <span class="op">-=</span> <span class="dv">5</span></span>
-<span id="cb2-7">    <span class="cf">elif</span> move <span class="op">==</span> <span class="dv">2</span>:</span>
-<span id="cb2-8">        x <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb2-9">        y <span class="op">-=</span> <span class="dv">2</span></span>
-<span id="cb2-10">    <span class="cf">elif</span> move <span class="op">==</span> <span class="dv">3</span>:</span>
-<span id="cb2-11">        x <span class="op">=</span> x</span>
-<span id="cb2-12">        y <span class="op">+=</span> <span class="dv">4</span></span>
-<span id="cb2-13">    <span class="bu">print</span>(<span class="ss">f&quot;Alice moved </span><span class="sc">{</span>move<span class="sc">}</span><span class="ss"> point to (</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">)&quot;</span>)</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb3" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1">x, y <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
-<span id="cb3-2"><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb3-3">    move <span class="op">=</span> random.choice([(<span class="dv">1</span>, <span class="dv">2</span>), (<span class="dv">2</span>, <span class="op">-</span><span class="dv">5</span>), (<span class="dv">1</span>, <span class="dv">2</span>), (<span class="dv">3</span>, <span class="dv">0</span>), (<span class="dv">0</span>, <span class="dv">4</span>)])</span>
-<span id="cb3-4">    x <span class="op">+=</span> move[<span class="dv">0</span>]</span>
-<span id="cb3-5">    y <span class="op">+=</span> move[<span class="dv">1</span>]</span>
-<span id="cb3-6"><span class="cf">return</span> <span class="ss">f&quot;Alice moved </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss"> units to the right and </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss"> units down after </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> iterations.&quot;</span></span></code></pre></div>
+<td style="text-align: left;"><pre><code>x, y = 0, 0
+for i in range(10):
+    move = random.choice([1, 2, 3])
+    if move == 1:
+        x += 2
+        y -= 5
+    elif move == 2:
+        x += 1
+        y -= 2
+    elif move == 3:
+        x = 0
+        y += 4
+return f&quot;Alice&#39;s final position is ({x}, {y}).&quot;</code></pre></td>
+<td style="text-align: left;"><pre><code>x, y = 0, 0
+for i in range(10):
+    move = random.choice([1, 2, 3])
+    if move == 1:
+        x += 2
+        y -= 5
+    elif move == 2:
+        x += 1
+        y -= 2
+    elif move == 3:
+        x = x
+        y += 4
+    print(f&quot;Alice moved {move} point to ({x}, {y})&quot;)</code></pre></td>
+<td style="text-align: left;"><pre><code>x, y = 0, 0
+for i in range(n):
+    move = random.choice([(1, 2), (2, -5), (1, 2), (3, 0), (0, 4)])
+    x += move[0]
+    y += move[1]
+return f&quot;Alice moved {x} units to the right and {y} units down after {n} iterations.&quot;</code></pre>
 <p><em>Note: the model hallucinates the moves (1, 2), (3, 0).</em></p></td>
 </tr>
 </tbody>
@@ -1093,38 +1093,38 @@ A primary constraint of our model, particularly when contrasted with alternative
 <td style="text-align: left;"><strong>phi-1-<span>small</span></strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1">...</span>
-<span id="cb1-2">text_a <span class="op">=</span> tk.Text(root, width<span class="op">=</span><span class="dv">30</span>, height<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-3">text_b <span class="op">=</span> tk.Text(root, width<span class="op">=</span><span class="dv">30</span>, height<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-4">text_c <span class="op">=</span> tk.Text(root, width<span class="op">=</span><span class="dv">30</span>, height<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-5"></span>
-<span id="cb1-6"><span class="co"># Create the buttons</span></span>
-<span id="cb1-7">button_a <span class="op">=</span> tk.Button(root, text<span class="op">=</span><span class="st">&quot;A&quot;</span>, width<span class="op">=</span><span class="dv">10</span>, height<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-8">button_b <span class="op">=</span> tk.Button(root, text<span class="op">=</span><span class="st">&quot;B&quot;</span>, width<span class="op">=</span><span class="dv">10</span>, height<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-9">button_c <span class="op">=</span> tk.Button(root, text<span class="op">=</span><span class="st">&quot;C&quot;</span>, width<span class="op">=</span><span class="dv">10</span>, height<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-10"></span>
-<span id="cb1-11"><span class="co"># Place the text fields and buttons in the top row</span></span>
-<span id="cb1-12">text_a.grid(row<span class="op">=</span><span class="dv">0</span>, column<span class="op">=</span><span class="dv">0</span>, padx<span class="op">=</span><span class="dv">5</span>, pady<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-13">text_b.grid(row<span class="op">=</span><span class="dv">0</span>, column<span class="op">=</span><span class="dv">1</span>, padx<span class="op">=</span><span class="dv">5</span>, pady<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-14">text_c.grid(row<span class="op">=</span><span class="dv">0</span>, column<span class="op">=</span><span class="dv">2</span>, padx<span class="op">=</span><span class="dv">5</span>, pady<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-15"></span>
-<span id="cb1-16"><span class="co"># Place the buttons in the bottom row</span></span>
-<span id="cb1-17">button_a.grid(row<span class="op">=</span><span class="dv">1</span>, column<span class="op">=</span><span class="dv">0</span>, columnspan<span class="op">=</span><span class="dv">3</span>, padx<span class="op">=</span><span class="dv">5</span>, pady<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-18">button_b.grid(row<span class="op">=</span><span class="dv">1</span>, column<span class="op">=</span><span class="dv">1</span>, columnspan<span class="op">=</span><span class="dv">3</span>, padx<span class="op">=</span><span class="dv">5</span>, pady<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-19">button_c.grid(row<span class="op">=</span><span class="dv">1</span>, column<span class="op">=</span><span class="dv">2</span>, columnspan<span class="op">=</span><span class="dv">3</span>, padx<span class="op">=</span><span class="dv">5</span>, pady<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-20">...</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1">window <span class="op">=</span> tk.Tk()</span>
-<span id="cb2-2">window.title(<span class="st">&quot;TextFields&quot;</span>)</span>
-<span id="cb2-3"><span class="co"># Create the left and right textfields</span></span>
-<span id="cb2-4">text1 <span class="op">=</span> tk.Text(window, text<span class="op">=</span><span class="st">&quot;A&quot;</span>)</span>
-<span id="cb2-5">text1.pack()</span>
-<span id="cb2-6">text2 <span class="op">=</span> tk.Text(window, text<span class="op">=</span><span class="st">&quot;B&quot;</span>)</span>
-<span id="cb2-7">text2.pack()</span>
-<span id="cb2-8"><span class="co"># Create the middle button</span></span>
-<span id="cb2-9">button <span class="op">=</span> tk.Button(window, text<span class="op">=</span><span class="st">&quot;C&quot;</span>)</span>
-<span id="cb2-10">button.pack()</span>
-<span id="cb2-11"><span class="co"># Start the tkinter application</span></span>
-<span id="cb2-12">window.mainloop()</span></code></pre></div>
+<td style="text-align: left;"><pre><code>...
+text_a = tk.Text(root, width=30, height=5)
+text_b = tk.Text(root, width=30, height=5)
+text_c = tk.Text(root, width=30, height=5)
+
+# Create the buttons
+button_a = tk.Button(root, text=&quot;A&quot;, width=10, height=2)
+button_b = tk.Button(root, text=&quot;B&quot;, width=10, height=2)
+button_c = tk.Button(root, text=&quot;C&quot;, width=10, height=2)
+
+# Place the text fields and buttons in the top row
+text_a.grid(row=0, column=0, padx=5, pady=5)
+text_b.grid(row=0, column=1, padx=5, pady=5)
+text_c.grid(row=0, column=2, padx=5, pady=5)
+
+# Place the buttons in the bottom row
+button_a.grid(row=1, column=0, columnspan=3, padx=5, pady=5)
+button_b.grid(row=1, column=1, columnspan=3, padx=5, pady=5)
+button_c.grid(row=1, column=2, columnspan=3, padx=5, pady=5)
+...</code></pre></td>
+<td style="text-align: left;"><pre><code>window = tk.Tk()
+window.title(&quot;TextFields&quot;)
+# Create the left and right textfields
+text1 = tk.Text(window, text=&quot;A&quot;)
+text1.pack()
+text2 = tk.Text(window, text=&quot;B&quot;)
+text2.pack()
+# Create the middle button
+button = tk.Button(window, text=&quot;C&quot;)
+button.pack()
+# Start the tkinter application
+window.mainloop()</code></pre>
 <p><strong>phi-1-<span>base</span></strong></p>
 <pre class="PythonPlus" data-language="PythonPlus" style="mystyle"><code>root = tk.Tk()
 root.title(&quot;Text Fields&quot;)
@@ -1158,42 +1158,42 @@ Here the coding problems require the same reasoning while the wording of the pro
 <td style="text-align: left;"><strong>CodeExercises</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="im">from</span> typing <span class="im">import</span> List, Tuple</span>
-<span id="cb1-2"><span class="kw">def</span> find_closest_elements(numbers: List[<span class="bu">float</span>]) <span class="op">-&gt;</span> Tuple[<span class="bu">float</span>, <span class="bu">float</span>]:</span>
-<span id="cb1-3">    <span class="co">&quot;&quot;&quot; From a supplied list of numbers (of length at least two) select and return two that are the closest to each</span></span>
-<span id="cb1-4"><span class="co">    other and return them in order (smaller number, larger number).</span></span>
-<span id="cb1-5"><span class="co">    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])</span></span>
-<span id="cb1-6"><span class="co">    (2.0, 2.2)</span></span>
-<span id="cb1-7"><span class="co">    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])</span></span>
-<span id="cb1-8"><span class="co">    (2.0, 2.0)</span></span>
-<span id="cb1-9"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb1-10">    numbers.sort()</span>
-<span id="cb1-11">    min_diff <span class="op">=</span> <span class="bu">float</span>(<span class="st">&#39;inf&#39;</span>)</span>
-<span id="cb1-12">    closest_pair <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-13">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(numbers) <span class="op">-</span> <span class="dv">1</span>):</span>
-<span id="cb1-14">        diff <span class="op">=</span> numbers[i<span class="op">+</span><span class="dv">1</span>] <span class="op">-</span> numbers[i]</span>
-<span id="cb1-15">        <span class="cf">if</span> diff <span class="op">&lt;</span> min_diff:</span>
-<span id="cb1-16">            min_diff <span class="op">=</span> diff</span>
-<span id="cb1-17">            closest_pair <span class="op">=</span> (numbers[i], numbers[i<span class="op">+</span><span class="dv">1</span>])</span>
-<span id="cb1-18">    <span class="cf">return</span> closest_pair</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">from</span> typing <span class="im">import</span> List, Tuple</span>
-<span id="cb2-2"><span class="kw">def</span> find_closest_two_holes(holes: List[<span class="bu">int</span>]) <span class="op">-&gt;</span> (<span class="bu">int</span>, <span class="bu">int</span>):</span>
-<span id="cb2-3">    <span class="co">&quot;&quot;&quot;</span></span>
-<span id="cb2-4"><span class="co">    Finds the two closest holes on a line.</span></span>
-<span id="cb2-5"><span class="co">    Args:</span></span>
-<span id="cb2-6"><span class="co">        holes: A list of integers representing the positions of holes on a line.</span></span>
-<span id="cb2-7"><span class="co">    Returns:</span></span>
-<span id="cb2-8"><span class="co">        A tuple of two integers representing the positions of the two closest holes on the line.</span></span>
-<span id="cb2-9"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb2-10">    holes.sort()</span>
-<span id="cb2-11">    min_distance <span class="op">=</span> <span class="bu">float</span>(<span class="st">&#39;inf&#39;</span>)</span>
-<span id="cb2-12">    closest_holes <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb2-13">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(holes) <span class="op">-</span> <span class="dv">1</span>):</span>
-<span id="cb2-14">        distance <span class="op">=</span> holes[i<span class="op">+</span><span class="dv">1</span>] <span class="op">-</span> holes[i]</span>
-<span id="cb2-15">        <span class="cf">if</span> distance <span class="op">&lt;</span> min_distance:</span>
-<span id="cb2-16">            min_distance <span class="op">=</span> distance</span>
-<span id="cb2-17">            closest_holes <span class="op">=</span> (holes[i], holes[i<span class="op">+</span><span class="dv">1</span>])</span>
-<span id="cb2-18">    <span class="cf">return</span> closest_holes</span></code></pre></div></td>
+<td style="text-align: left;"><pre><code>from typing import List, Tuple
+def find_closest_elements(numbers: List[float]) -&gt; Tuple[float, float]:
+    &quot;&quot;&quot; From a supplied list of numbers (of length at least two) select and return two that are the closest to each
+    other and return them in order (smaller number, larger number).
+    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])
+    (2.0, 2.2)
+    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])
+    (2.0, 2.0)
+    &quot;&quot;&quot;
+    numbers.sort()
+    min_diff = float(&#39;inf&#39;)
+    closest_pair = None
+    for i in range(len(numbers) - 1):
+        diff = numbers[i+1] - numbers[i]
+        if diff &lt; min_diff:
+            min_diff = diff
+            closest_pair = (numbers[i], numbers[i+1])
+    return closest_pair</code></pre></td>
+<td style="text-align: left;"><pre><code>from typing import List, Tuple
+def find_closest_two_holes(holes: List[int]) -&gt; (int, int):
+    &quot;&quot;&quot;
+    Finds the two closest holes on a line.
+    Args:
+        holes: A list of integers representing the positions of holes on a line.
+    Returns:
+        A tuple of two integers representing the positions of the two closest holes on the line.
+    &quot;&quot;&quot;
+    holes.sort()
+    min_distance = float(&#39;inf&#39;)
+    closest_holes = None
+    for i in range(len(holes) - 1):
+        distance = holes[i+1] - holes[i]
+        if distance &lt; min_distance:
+            min_distance = distance
+            closest_holes = (holes[i], holes[i+1])
+    return closest_holes</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -1209,43 +1209,43 @@ Here the two problems use similar reasoning and coding concepts but their prompt
 <td style="text-align: left;"><strong>CodeExercises</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="im">from</span> typing <span class="im">import</span> List</span>
-<span id="cb1-2"><span class="kw">def</span> find_closest_elements(numbers: List[<span class="bu">float</span>]) <span class="op">-&gt;</span> Tuple[<span class="bu">float</span>, <span class="bu">float</span>]:</span>
-<span id="cb1-3">    <span class="co">&quot;&quot;&quot; From a supplied list of numbers (of length at least two) select and return two that are the closest to each</span></span>
-<span id="cb1-4"><span class="co">    other and return them in order (smaller number, larger number).</span></span>
-<span id="cb1-5"><span class="co">    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])</span></span>
-<span id="cb1-6"><span class="co">    (2.0, 2.2)</span></span>
-<span id="cb1-7"><span class="co">    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])</span></span>
-<span id="cb1-8"><span class="co">    (2.0, 2.0)</span></span>
-<span id="cb1-9"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb1-10">    numbers.sort()</span>
-<span id="cb1-11">    min_diff <span class="op">=</span> <span class="bu">float</span>(<span class="st">&#39;inf&#39;</span>)</span>
-<span id="cb1-12">    closest_pair <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-13">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(numbers) <span class="op">-</span> <span class="dv">1</span>):</span>
-<span id="cb1-14">        diff <span class="op">=</span> numbers[i<span class="op">+</span><span class="dv">1</span>] <span class="op">-</span> numbers[i]</span>
-<span id="cb1-15">        <span class="cf">if</span> diff <span class="op">&lt;</span> min_diff:</span>
-<span id="cb1-16">            min_diff <span class="op">=</span> diff</span>
-<span id="cb1-17">            closest_pair <span class="op">=</span> (numbers[i], numbers[i<span class="op">+</span><span class="dv">1</span>])</span>
-<span id="cb1-18">    <span class="cf">return</span> closest_pair</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">from</span> typing <span class="im">import</span> List</span>
-<span id="cb2-2"><span class="kw">def</span> find_closest_pair_average(li: List[<span class="bu">int</span>]) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
-<span id="cb2-3">    <span class="co">&quot;&quot;&quot;</span></span>
-<span id="cb2-4"><span class="co">    Returns the average of the two integers in the list that are closest to each other.</span></span>
-<span id="cb2-5"><span class="co">    If there are multiple pairs with the same minimum difference, the function returns the average of the first pair it encounters.</span></span>
-<span id="cb2-6"><span class="co">    Args:</span></span>
-<span id="cb2-7"><span class="co">    - li: a list of integers</span></span>
-<span id="cb2-8"><span class="co">    Returns:</span></span>
-<span id="cb2-9"><span class="co">    - a float representing the average of the two integers in the list that are closest to each other</span></span>
-<span id="cb2-10"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb2-11">    li.sort()</span>
-<span id="cb2-12">    min_diff <span class="op">=</span> <span class="bu">float</span>(<span class="st">&#39;inf&#39;</span>)</span>
-<span id="cb2-13">    closest_pair <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb2-14">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(li)<span class="op">-</span><span class="dv">1</span>):</span>
-<span id="cb2-15">        diff <span class="op">=</span> li[i<span class="op">+</span><span class="dv">1</span>] <span class="op">-</span> li[i]</span>
-<span id="cb2-16">        <span class="cf">if</span> diff <span class="op">&lt;</span> min_diff:</span>
-<span id="cb2-17">            min_diff <span class="op">=</span> diff</span>
-<span id="cb2-18">            closest_pair <span class="op">=</span> (li[i], li[i<span class="op">+</span><span class="dv">1</span>])</span>
-<span id="cb2-19">    <span class="cf">return</span> <span class="bu">sum</span>(closest_pair) <span class="op">/</span> <span class="dv">2</span></span></code></pre></div></td>
+<td style="text-align: left;"><pre><code>from typing import List
+def find_closest_elements(numbers: List[float]) -&gt; Tuple[float, float]:
+    &quot;&quot;&quot; From a supplied list of numbers (of length at least two) select and return two that are the closest to each
+    other and return them in order (smaller number, larger number).
+    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])
+    (2.0, 2.2)
+    &gt;&gt;&gt; find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])
+    (2.0, 2.0)
+    &quot;&quot;&quot;
+    numbers.sort()
+    min_diff = float(&#39;inf&#39;)
+    closest_pair = None
+    for i in range(len(numbers) - 1):
+        diff = numbers[i+1] - numbers[i]
+        if diff &lt; min_diff:
+            min_diff = diff
+            closest_pair = (numbers[i], numbers[i+1])
+    return closest_pair</code></pre></td>
+<td style="text-align: left;"><pre><code>from typing import List
+def find_closest_pair_average(li: List[int]) -&gt; float:
+    &quot;&quot;&quot;
+    Returns the average of the two integers in the list that are closest to each other.
+    If there are multiple pairs with the same minimum difference, the function returns the average of the first pair it encounters.
+    Args:
+    - li: a list of integers
+    Returns:
+    - a float representing the average of the two integers in the list that are closest to each other
+    &quot;&quot;&quot;
+    li.sort()
+    min_diff = float(&#39;inf&#39;)
+    closest_pair = None
+    for i in range(len(li)-1):
+        diff = li[i+1] - li[i]
+        if diff &lt; min_diff:
+            min_diff = diff
+            closest_pair = (li[i], li[i+1])
+    return sum(closest_pair) / 2</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -1261,30 +1261,30 @@ When the AST match rate $\leq 0.9$, the code pairs start getting less similar as
 <td style="text-align: left;"><strong>CodeExercises</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="im">from</span> typing <span class="im">import</span> List</span>
-<span id="cb1-2"><span class="kw">def</span> all_prefixes(string: <span class="bu">str</span>) <span class="op">-&gt;</span> List[<span class="bu">str</span>]:</span>
-<span id="cb1-3">    <span class="co">&quot;&quot;&quot; Return list of all prefixes from shortest to longest of the input string</span></span>
-<span id="cb1-4"><span class="co">    &gt;&gt;&gt; all_prefixes(&#39;abc&#39;)</span></span>
-<span id="cb1-5"><span class="co">    [&#39;a&#39;, &#39;ab&#39;, &#39;abc&#39;]</span></span>
-<span id="cb1-6"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb1-7"></span>
-<span id="cb1-8">    prefixes <span class="op">=</span> []</span>
-<span id="cb1-9">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(string)):</span>
-<span id="cb1-10">        prefixes.append(string[:i<span class="op">+</span><span class="dv">1</span>])</span>
-<span id="cb1-11">    <span class="cf">return</span> prefixes</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">from</span> typing <span class="im">import</span> List</span>
-<span id="cb2-2"><span class="kw">def</span> increase_after_each(li: List[<span class="bu">int</span>]) <span class="op">-&gt;</span> List[<span class="bu">int</span>]:</span>
-<span id="cb2-3">    <span class="co">&quot;&quot;&quot;</span></span>
-<span id="cb2-4"><span class="co">    Given a list of integers, returns a new list where each element is increased by the number of elements in the original list that come after it.</span></span>
-<span id="cb2-5"><span class="co">    Args:</span></span>
-<span id="cb2-6"><span class="co">    - li: A list of integers</span></span>
-<span id="cb2-7"><span class="co">    Returns:</span></span>
-<span id="cb2-8"><span class="co">    - A new list of integers where each element is increased by the number of elements in the original list that come after it.</span></span>
-<span id="cb2-9"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb2-10">    result <span class="op">=</span> []</span>
-<span id="cb2-11">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(li)):</span>
-<span id="cb2-12">        result.append(li[i] <span class="op">+</span> <span class="bu">len</span>(li[i<span class="op">+</span><span class="dv">1</span>:]))</span>
-<span id="cb2-13">    <span class="cf">return</span> result</span></code></pre></div></td>
+<td style="text-align: left;"><pre><code>from typing import List
+def all_prefixes(string: str) -&gt; List[str]:
+    &quot;&quot;&quot; Return list of all prefixes from shortest to longest of the input string
+    &gt;&gt;&gt; all_prefixes(&#39;abc&#39;)
+    [&#39;a&#39;, &#39;ab&#39;, &#39;abc&#39;]
+    &quot;&quot;&quot;
+
+    prefixes = []
+    for i in range(len(string)):
+        prefixes.append(string[:i+1])
+    return prefixes</code></pre></td>
+<td style="text-align: left;"><pre><code>from typing import List
+def increase_after_each(li: List[int]) -&gt; List[int]:
+    &quot;&quot;&quot;
+    Given a list of integers, returns a new list where each element is increased by the number of elements in the original list that come after it.
+    Args:
+    - li: A list of integers
+    Returns:
+    - A new list of integers where each element is increased by the number of elements in the original list that come after it.
+    &quot;&quot;&quot;
+    result = []
+    for i in range(len(li)):
+        result.append(li[i] + len(li[i+1:]))
+    return result</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -1296,40 +1296,40 @@ When the AST match rate $\leq 0.9$, the code pairs start getting less similar as
 <td style="text-align: left;"><strong>CodeExercises</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="im">from</span> typing <span class="im">import</span> List</span>
-<span id="cb1-2"><span class="kw">def</span> rescale_to_unit(numbers: List[<span class="bu">float</span>]) <span class="op">-&gt;</span> List[<span class="bu">float</span>]:</span>
-<span id="cb1-3">    <span class="co">&quot;&quot;&quot; Given list of numbers (of at least two </span></span>
-<span id="cb1-4"><span class="co">    elements), apply a linear transform to that </span></span>
-<span id="cb1-5"><span class="co">    list, such that the smallest number will </span></span>
-<span id="cb1-6"><span class="co">    become 0 and the largest will become 1</span></span>
-<span id="cb1-7"><span class="co">    &gt;&gt;&gt; rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])</span></span>
-<span id="cb1-8"><span class="co">    [0.0, 0.25, 0.5, 0.75, 1.0]</span></span>
-<span id="cb1-9"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb1-10">    min_num <span class="op">=</span> <span class="bu">min</span>(numbers)</span>
-<span id="cb1-11">    max_num <span class="op">=</span> <span class="bu">max</span>(numbers)</span>
-<span id="cb1-12">    <span class="cf">return</span> [(num <span class="op">-</span> min_num) <span class="op">/</span> (max_num <span class="op">-</span> min_num) <span class="cf">for</span> num <span class="kw">in</span> numbers]</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">from</span> typing <span class="im">import</span> List</span>
-<span id="cb2-2"><span class="kw">def</span> frequency_ranges_plot(values: List[<span class="bu">float</span>]) <span class="op">-&gt;</span> List[List[<span class="bu">int</span>]]:</span>
-<span id="cb2-3">    <span class="co">&quot;&quot;&quot;</span></span>
-<span id="cb2-4"><span class="co">    Returns a list of lists where each inner list represents a frequency range and contains the count of values</span></span>
-<span id="cb2-5"><span class="co">    that fall within that range. The ranges are determined by dividing the range of values into 10 equal parts.</span></span>
-<span id="cb2-6"><span class="co">    Args:</span></span>
-<span id="cb2-7"><span class="co">    - values: A list of float values</span></span>
-<span id="cb2-8"><span class="co">    Returns:</span></span>
-<span id="cb2-9"><span class="co">    - A list of lists where each inner list contains two integers representing the lower and upper bounds of the range</span></span>
-<span id="cb2-10"><span class="co">    and the count of values that fall within that range.</span></span>
-<span id="cb2-11"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb2-12">    min_val <span class="op">=</span> <span class="bu">min</span>(values)</span>
-<span id="cb2-13">    max_val <span class="op">=</span> <span class="bu">max</span>(values)</span>
-<span id="cb2-14">    range_size <span class="op">=</span> (max_val <span class="op">-</span> min_val) <span class="op">/</span> <span class="dv">10</span></span>
-<span id="cb2-15">    ranges <span class="op">=</span> [[min_val <span class="op">+</span> i<span class="op">*</span>range_size, min_val <span class="op">+</span> (i<span class="op">+</span><span class="dv">1</span>)<span class="op">*</span>range_size, <span class="dv">0</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)]</span>
-<span id="cb2-16">    </span>
-<span id="cb2-17">    <span class="cf">for</span> val <span class="kw">in</span> values:</span>
-<span id="cb2-18">        <span class="cf">for</span> i, r <span class="kw">in</span> <span class="bu">enumerate</span>(ranges):</span>
-<span id="cb2-19">            <span class="cf">if</span> r[<span class="dv">0</span>] <span class="op">&lt;=</span> val <span class="op">&lt;</span> r[<span class="dv">1</span>]:</span>
-<span id="cb2-20">                ranges[i][<span class="dv">2</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb2-21">                <span class="cf">break</span>  </span>
-<span id="cb2-22">    <span class="cf">return</span> [[<span class="bu">int</span>(r[<span class="dv">0</span>]), <span class="bu">int</span>(r[<span class="dv">1</span>]), r[<span class="dv">2</span>]] <span class="cf">for</span> r <span class="kw">in</span> ranges]</span></code></pre></div></td>
+<td style="text-align: left;"><pre><code>from typing import List
+def rescale_to_unit(numbers: List[float]) -&gt; List[float]:
+    &quot;&quot;&quot; Given list of numbers (of at least two
+    elements), apply a linear transform to that
+    list, such that the smallest number will
+    become 0 and the largest will become 1
+    &gt;&gt;&gt; rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])
+    [0.0, 0.25, 0.5, 0.75, 1.0]
+    &quot;&quot;&quot;
+    min_num = min(numbers)
+    max_num = max(numbers)
+    return [(num - min_num) / (max_num - min_num) for num in numbers]</code></pre></td>
+<td style="text-align: left;"><pre><code>from typing import List
+def frequency_ranges_plot(values: List[float]) -&gt; List[List[int]]:
+    &quot;&quot;&quot;
+    Returns a list of lists where each inner list represents a frequency range and contains the count of values
+    that fall within that range. The ranges are determined by dividing the range of values into 10 equal parts.
+    Args:
+    - values: A list of float values
+    Returns:
+    - A list of lists where each inner list contains two integers representing the lower and upper bounds of the range
+    and the count of values that fall within that range.
+    &quot;&quot;&quot;
+    min_val = min(values)
+    max_val = max(values)
+    range_size = (max_val - min_val) / 10
+    ranges = [[min_val + i*range_size, min_val + (i+1)*range_size, 0] for i in range(10)]
+
+    for val in values:
+        for i, r in enumerate(ranges):
+            if r[0] &lt;= val &lt; r[1]:
+                ranges[i][2] += 1
+                break
+    return [[int(r[0]), int(r[1]), r[2]] for r in ranges]</code></pre></td>
 </tr>
 </tbody>
 </table>
@@ -1345,43 +1345,43 @@ Here the two problems have similar Python Docstrings, function names, as well as
 <td style="text-align: left;"><strong>CodeExercises</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><div class="sourceCode" id="cb1" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="kw">def</span> sum_product(numbers: List[<span class="bu">int</span>]) <span class="op">-&gt;</span> Tuple[<span class="bu">int</span>, <span class="bu">int</span>]:</span>
-<span id="cb1-2">    <span class="co">&quot;&quot;&quot; For a given list of integers, return a </span></span>
-<span id="cb1-3"><span class="co">    tuple consisting of a sum and a product of </span></span>
-<span id="cb1-4"><span class="co">    all the integers in a list.</span></span>
-<span id="cb1-5"><span class="co">    Empty sum should be equal to 0 and empty </span></span>
-<span id="cb1-6"><span class="co">    product should be equal to 1.</span></span>
-<span id="cb1-7"><span class="co">    &gt;&gt;&gt; sum_product([])</span></span>
-<span id="cb1-8"><span class="co">    (0, 1)</span></span>
-<span id="cb1-9"><span class="co">    &gt;&gt;&gt; sum_product([1, 2, 3, 4])</span></span>
-<span id="cb1-10"><span class="co">    (10, 24)</span></span>
-<span id="cb1-11"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb1-12"></span>
-<span id="cb1-13">    sum_value <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb1-14">    prod_value <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb1-15"></span>
-<span id="cb1-16">    <span class="cf">for</span> n <span class="kw">in</span> numbers:</span>
-<span id="cb1-17">        sum_value <span class="op">+=</span> n</span>
-<span id="cb1-18">        prod_value <span class="op">*=</span> n</span>
-<span id="cb1-19">    <span class="cf">return</span> sum_value, prod_value</span></code></pre></div></td>
-<td style="text-align: left;"><div class="sourceCode" id="cb2" data-language="Python" style="mystyle"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">from</span> typing <span class="im">import</span> List, Tuple</span>
-<span id="cb2-2"><span class="kw">def</span> all_numbers_sum_product(numbers: List[<span class="bu">int</span>]) <span class="op">-&gt;</span> Tuple[<span class="bu">int</span>,<span class="bu">int</span>]:</span>
-<span id="cb2-3">    <span class="co">&quot;&quot;&quot;</span></span>
-<span id="cb2-4"><span class="co">    Returns a tuple containing the sum and </span></span>
-<span id="cb2-5"><span class="co">    product of all the numbers in the input list.</span></span>
-<span id="cb2-6"><span class="co">    Args:</span></span>
-<span id="cb2-7"><span class="co">    - numbers (List[int]): a list of integers</span></span>
-<span id="cb2-8"><span class="co">    Returns:</span></span>
-<span id="cb2-9"><span class="co">    - a tuple containing two integers:</span></span>
-<span id="cb2-10"><span class="co">        - the sum of all the numbers in the input list</span></span>
-<span id="cb2-11"><span class="co">        - the product of all the numbers in the input list</span></span>
-<span id="cb2-12"><span class="co">    &quot;&quot;&quot;</span></span>
-<span id="cb2-13">    sum_of_numbers <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb2-14">    product_of_numbers <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb2-15">    <span class="cf">for</span> num <span class="kw">in</span> numbers:</span>
-<span id="cb2-16">        sum_of_numbers <span class="op">+=</span> num</span>
-<span id="cb2-17">        product_of_numbers <span class="op">*=</span> num</span>
-<span id="cb2-18">    <span class="cf">return</span> (sum_of_numbers, product_of_numbers)</span></code></pre></div></td>
+<td style="text-align: left;"><pre><code>def sum_product(numbers: List[int]) -&gt; Tuple[int, int]:
+    &quot;&quot;&quot; For a given list of integers, return a
+    tuple consisting of a sum and a product of
+    all the integers in a list.
+    Empty sum should be equal to 0 and empty
+    product should be equal to 1.
+    &gt;&gt;&gt; sum_product([])
+    (0, 1)
+    &gt;&gt;&gt; sum_product([1, 2, 3, 4])
+    (10, 24)
+    &quot;&quot;&quot;
+
+    sum_value = 0
+    prod_value = 1
+
+    for n in numbers:
+        sum_value += n
+        prod_value *= n
+    return sum_value, prod_value</code></pre></td>
+<td style="text-align: left;"><pre><code>from typing import List, Tuple
+def all_numbers_sum_product(numbers: List[int]) -&gt; Tuple[int,int]:
+    &quot;&quot;&quot;
+    Returns a tuple containing the sum and
+    product of all the numbers in the input list.
+    Args:
+    - numbers (List[int]): a list of integers
+    Returns:
+    - a tuple containing two integers:
+        - the sum of all the numbers in the input list
+        - the product of all the numbers in the input list
+    &quot;&quot;&quot;
+    sum_of_numbers = 0
+    product_of_numbers = 1
+    for num in numbers:
+        sum_of_numbers += num
+        product_of_numbers *= num
+    return (sum_of_numbers, product_of_numbers)</code></pre></td>
 </tr>
 </tbody>
 </table>

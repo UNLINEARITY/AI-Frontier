@@ -219,7 +219,7 @@ Assuming, with AFD, we can keep the FFN part in the compute-bound region, the th
 
 | Model | Attention cost per 1M tokens (8k) | Attention cost per 1M tokens (32k) | FFN cost per 1M tokens |  |  |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-13 | H800 | H20 | A800 | 910B | H800 | H20 | A800 | 910B | H800 | H20 | A800 | 910B |
+|  | H800 | H20 | A800 | 910B | H800 | H20 | A800 | 910B | H800 | H20 | A800 | 910B |
 | DSv3 | 0.054 | 0.128 | 0.114 | 0.113 | 0.197 | 0.460 | 0.409 | 0.407 | 0.014 | 0.036 | 0.032 | 0.032 |
 | Kimi K2 | 0.051 | 0.065 | 0.057 | 0.057 | 0.194 | 0.231 | 0.205 | 0.204 | 0.014 | 0.036 | 0.032 | 0.032 |
 | Qwen3 MoE | 0.135 | 0.054 | 0.091 | 0.101 | 0.527 | 0.185 | 0.338 | 0.376 | 0.008 | 0.021 | 0.019 | 0.019 |
@@ -468,13 +468,13 @@ Note that the above scenarios are where Step-3 has the least advantage in cost s
 
 | Context, Length | Attention, Type | Time Per , Attention Layer (us) |      |      |
 |:---------------:|:---------------:|:-------------------------------:|:----:|:----:|
-|       3-5       |                 |              H800               | H20  | A800 |
+|  |                 |              H800               | H20  | A800 |
 |       8k        |    MFA-Step3    |               281               | 438  | 531  |
-|       2-5       |    MLA-DSv3     |               372               | 1252 |  \-  |
-|       2-5       |    GQA-Qwen3    |               382               | 812  | 791  |
+|  |    MLA-DSv3     |               372               | 1252 |  \-  |
+|  |    GQA-Qwen3    |               382               | 812  | 791  |
 |       32k       |    MFA-Step3    |               791               | 1452 | 1484 |
-|       2-5       |    MLA-DSv3     |              1125               | 4817 |  \-  |
-|       2-5       |    GQA-Qwen3    |              1391               | 3042 | 3010 |
+|  |    MLA-DSv3     |              1125               | 4817 |  \-  |
+|  |    GQA-Qwen3    |              1391               | 3042 | 3010 |
 
 Table 9: Performance comparison of MFA/MLA/GQA. For MLA, we use FlashMLA which does not have official SM80 implementation, so its A800 number is not tested. We use FA3 (SM90) and FA2 (SM80) for MFA/GQA. Here the attention layer includes the linear projection before and after the core attention op. Each experiment uses 4 GPUs and a total batch size of 256. Both MFA and MLA use DP attention, while GQA uses TP attention. GEMM runs with *FP8* (SM90) or *INT8* (SM80) while attention runs with *BF16*.
 

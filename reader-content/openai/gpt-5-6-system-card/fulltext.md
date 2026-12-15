@@ -6,7 +6,7 @@ source_sha256: aa8073bcfa15449167c64aab7c520c2d0c71e33220f64dff62baa0f2118e7e8b
 ocr_sha256: 6095f41e506573096fceaf2200d18af27278a1eca4f91519d906ce7c6afc6f11
 ---
 
-System Card
+# GPT-5.6 System Card
 
 2026-07-09
 

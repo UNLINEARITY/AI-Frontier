@@ -57,7 +57,7 @@ Figure 2: **Cosmos 3 offers a strong starting point for training Physical AI age
 
 |  | **Reasoning** | **Generation** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-11 | **General** | **Robotics** | **Smart infra.** | **Driving** | **Text2Image** | **Text2Video** | **Image2Video** | **Audio** | **FD: Robot** | **Policy: Robot** |
+|  | **General** | **Robotics** | **Smart infra.** | **Driving** | **Text2Image** | **Text2Video** | **Image2Video** | **Audio** | **FD: Robot** | **Policy: Robot** |
 | **Cosmos3-Super** | <u>73.7</u> | <u>57.8</u> | **62.6** | **79.3** | **91.36$^{\ast}$** | **80.0** | **82.8** | 7.31 | **26.0$^{\ast}$** | \- |
 | **Cosmos3-Nano** | 69.6 | 55.1 | <u>61.0</u> | <u>76.0</u> | 84.61 | <u>79.4</u> | <u>82.7</u> | <u>7.34</u> | <u>25.5$^{\ast}$</u> | **39.7$^{\ast}$** |
 | Gemini 3.1 Pro$^\dagger$ | **77.5** | **58.2** | 58.6 | 47.2 |  |  |  |  |  |  |
@@ -71,6 +71,8 @@ Figure 2: **Cosmos 3 offers a strong starting point for training Physical AI age
 | Wan2.2-A14B |  |  |  |  |  | 78.0 | 81.3 |  |  |  |
 | Ctrl-World |  |  |  |  |  |  |  |  | 23.0 |  |
 | $\pi_{0.5}$ |  |  |  |  |  |  |  |  |  | <u>28.1</u> |
+
+Table 1: **Cosmos 3 results overview.** Cosmos 3 consistently outperforms specialized open-source baselines across all capabilities. Detailed results can be found in Sec. 6. In the table, $^\ast$ denotes post-trained Cosmos 3 variants; $^\dagger$ denotes closed models; gray-colored cells in each row indicate the model does not possess the corresponding capabilities.
 
 We evaluate Cosmos 3 and its post-trained variants on a wide range of benchmarks, covering essential understanding and generation capabilities for Physical AI. Table 1 provides a summary of our benchmark results, detailed in Sec. 6. As shown in the table, Cosmos 3 establishes a new state-of-the-art across most capabilities, being highly competitive or outperforming specialized models.
 
@@ -397,11 +399,23 @@ Actions provide the causal variables that connect observed world states across t
 
 ![](images/e0c15244e59fd08d4f51e30d0ad28128b09b53cce67b336155fb62b40617cc8a.webp)
 
+| **Embodiment** | **Data source** | **Tasks** | **Episodes** | **Hours** |
+|:---|:---|:--:|:--:|:--:|
+| AgiBot | \[37\] | 338 | 239.4K | 4.37K |
+| Franka Panda | \[312\]; \[134\] | 67.5K | 76.3K | 442 |
+| Google Robot | \[34\] | 599 | 87.2K | 351 |
+| WidowX-250 | \[291\] | 21.8K | 50.4K | 100.1 |
+| UMI | \[164\]; \[111\]; \[171\]; \[50\]; \[176\]; \[311\] | 43 | 38.3K | 67 |
+| UR | \[312\] | 114 | 25.0K | 35 |
+| Total | -- | 90.4K | 516.7K | 5.36K |
+
+Table 4: **Robotics data breakdown.** Grouped by robot embodiment.
+
 - *Egocentric motion.* Egocentric motion data contributes $41.3$K hours ($67.4\%$), making it the largest component. It comprises $1.7$M episodes from a proprietary dataset of bimanual hand manipulation captured with a head-mounted RGB camera. Each frame is annotated with the synchronized head-camera pose and, for each hand, a 21-keypoint 3D pose \[358, 259\] that provides per-joint position and orientation in the camera coordinate frame, enabling the model to jointly learn egocentric ego-motion and fine-grained dexterous hand motion.
 
 - *Autonomous vehicle.* Autonomous vehicle data contributes $10.0$K hours ($16.3\%$), derived from high-quality, in-house driving logs collected using the NVIDIA Hyperion platform. The dataset is constructed by mining a large-scale corpus to match a target distribution spanning diverse driving scenarios. The selected scenarios cover a broad range of conditions, including diverse weather, lighting, and road conditions, as well as varied longitudinal and lateral maneuvers, rather than being limited to predominantly near-straight cruising. To align with other domains, we transform driving trajectories from the vehicle coordinate frame to the front-wide camera coordinate frame.
 
-- *Robotics.* Robotics data contributes $5.4$K hours ($8.7\%$), aggregated from open-source datasets. The subset contains $90.4$K tasks and $516.7$K episodes, as broken down by embodiment and source in Fig. 9. To avoid embodiment-specific controller details such as PID parameters or low-level actuation interfaces, we use pseudo-actions derived from state differences. We curate data from both successful and failed episodes so the model observes not only intended completions but also off-nominal action effects.
+- *Robotics.* Robotics data contributes $5.4$K hours ($8.7\%$), aggregated from open-source datasets. The subset contains $90.4$K tasks and $516.7$K episodes, as broken down by embodiment and source in Table 4. To avoid embodiment-specific controller details such as PID parameters or low-level actuation interfaces, we use pseudo-actions derived from state differences. We curate data from both successful and failed episodes so the model observes not only intended completions but also off-nominal action effects.
 
 - *Camera motion.* Camera motion data contributes $4.6$K hours ($7.5\%$), mined from our pre-training video dataset. We convert these videos into action trajectories by estimating camera poses with ViPE \[128\] and DepthAnything3 \[165\]. To ensure data quality, we rigorously filter the dataset to remove clips with unreliable pose estimation, such as those exhibiting excessive jitter or abnormal camera intrinsics. All camera poses are kept in metric scale and converted to the unified action coordinate convention. This curation process yields a dataset of $1.9$M clips.
 
@@ -447,7 +461,7 @@ During the pre-training stage, we jointly train the model to generate images, vi
 
 |  | **Video** | **Dimensions (w, h) by aspect ratio for images/videos** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-8 **Resolution** | **FPS** | **\# frames** | **16:9** | **4:3** | **1:1** | **3:4** | **9:16** |
+| **Resolution** | **FPS** | **\# frames** | **16:9** | **4:3** | **1:1** | **3:4** | **9:16** |
 | 256p | 10–30 | 5–400 | (320, 192) | (320, 256) | (256, 256) | (256, 320) | (192, 320) |
 | 480p | 10–30 | 5–400 | (832, 480) | (736, 544) | (640, 640) | (544, 736) | (480, 832) |
 | 720p | 10–30 | 5–300 | (1280, 720) | (1104, 832) | (960, 960) | (832, 1104) | (720, 1280) |
@@ -737,7 +751,7 @@ To eliminate save-induced stalls, checkpointing is fully overlapped with trainin
 
 | **Model** | **Checkpoint Save Time (s)** | **Speedup over Synchronous** |  |  |
 |:---|---:|:--:|---:|:--:|
-| 2-4 | **Mean** | **Min** | **Max** |  |
+|  | **Mean** | **Min** | **Max** |  |
 | **Cosmos3-Nano** | 72 | 43 | 250 | $4\%$ |
 | **Cosmos3-Super** | 167 | 40 | 736 | $9\%$ |
 
@@ -806,7 +820,7 @@ Table 9 reports the inference throughput obtained by request batching on the tex
 
 | **HW Backend** | **Cosmos3-Nano** | **Cosmos3-Super** |             |             |
 |:---------------|:----------------:|:-----------------:|:-----------:|:-----------:|
-| 2-3 (lr)4-5    |   **T2V-256**    |    **T2V-480**    | **T2V-256** | **T2V-480** |
+|  |   **T2V-256**    |    **T2V-480**    | **T2V-256** | **T2V-480** |
 | H100 80GB      |      $8\%$       |       $2\%$       |   $55\%$    |    $5\%$    |
 | GB200          |      $40\%$      |       $2\%$       |    $9\%$    |    $1\%$    |
 
@@ -870,8 +884,6 @@ We evaluate Cosmos 3 across a broad spectrum of understanding and generation tas
 
 ## 6.1 Reasoner Evaluation
 
-width=
-
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:--:|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | **Benchmark** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -910,7 +922,7 @@ width=
 |  | RefCOCO | <u>89.5</u> | **90.6** | 70.7 | 81.8 | 84.3 | <u>84.3</u> | **87.3** | 81.1 | 71.5 | 75.9 | 74.3 | 80.1 | **84.5** | <u>80.8</u> | 66.3 | 71.2 |
 |  | HallusionBench | 49.0 | 52.8 | 50.8 | <u>57.8</u> | **64.2** | 45.3 | **50.5** | 42.0 | 42.0 | <u>45.7</u> | 40.2 | 40.7 | <u>42.6</u> | 28.6 | 36.0 | **45.0** |
 |  | IFBench | 37.0 | 37.0 | 28.2 | **52.3** | <u>42.5</u> | 28.5 | <u>32.0</u> | 26.0 | **34.2** | 22.8 | 25.8 | <u>20.8</u> | 20.0 | 19.8 | **29.0** | 17.8 |
-| 2-18 |  | <u>73.7</u> |  | 70.0 |  |  | **69.6** |  | 66.3 |  |  |  | 59.7 |  | 57.5 |  |  |
+|  | **General Avg.** | <u>73.7</u> | 72.8 | 70.0 | 69.8 | **77.5** | **69.6** | <u>68.9</u> | 66.3 | 53.1 | 65.8 | 62.8 | 59.7 | **60.3** | 57.5 | 47.2 | <u>59.9</u> |
 |  | Cosmos-ER | <u>74.1</u> | 61.3 | **74.9** | 54.3 | 61.1 | <u>69.7</u> | 56.9 | **71.2** | 44.3 | 54.9 | 55.6 | <u>56.6</u> | 48.9 | **59.0** | 38.0 | 48.0 |
 |  | Cosmos-CS | <u>66.4</u> | 63.4 | 65.2 | 61.1 | **69.5** | **63.9** | 58.4 | <u>63.1</u> | 43.2 | 54.1 | 53.8 | <u>51.5</u> | 49.7 | **54.8** | 35.3 | 49.0 |
 |  | RefSpatial | <u>57.0</u> | 52.7 | 48.0 | 46.6 | **70.0** | **53.1** | <u>47.6</u> | 41.1 | 24.6 | 46.6 | 41.3 | **48.4** | 27.1 | 30.7 | 16.2 | <u>39.0</u> |
@@ -928,7 +940,7 @@ width=
 |  | ERQA | <u>51.2</u> | 46.5 | 42.8 | 47.8 | **65.2** | **46.0** | 44.0 | <u>44.2</u> | 30.2 | 43.0 | 42.0 | **42.0** | 37.8 | 37.2 | 32.5 | <u>38.8</u> |
 |  | RoboSpatialHome | **70.0** | <u>65.1</u> | 64.3 | 63.0 | <u>65.1</u> | <u>66.3</u> | 64.8 | 64.5 | 42.0 | **71.4** | 66.1 | **63.4** | 44.6 | 52.0 | 36.3 | <u>62.9</u> |
 |  | Where2Place | **71.0** | 56.0 | 59.0 | 52.0 | <u>61.0</u> | **64.0** | 53.0 | 50.0 | 17.0 | 11.0 | <u>58.0</u> | **55.0** | 32.0 | <u>33.0</u> | 15.0 | 11.0 |
-| 2-18 |  | <u>57.8</u> |  | 55.0 |  |  | **55.1** |  | 51.3 |  |  |  | **48.3** |  | 42.5 |  |  |
+|  | **Robotics Avg.** | <u>57.8</u> | 52.6 | 55.0 | 51.0 | **58.2** | **55.1** | 48.5 | 51.3 | 39.3 | <u>52.4</u> | 47.7 | **48.3** | 38.7 | 42.5 | 33.0 | <u>47.6</u> |
 |  | VANTAGE-2DGrounding | **76.2** | <u>72.4</u> | 45.7 | 45.1 | 46.9 | **75.6** | <u>73.3</u> | 66.9 | 10.1 | 67.6 | 59.4 | 49.8 | **65.1** | <u>56.3</u> | 5.5 | 49.2 |
 |  | VANTAGE-Astro2D | **81.5** | 76.8 | 22.6 | 68.7 | <u>77.7</u> | <u>78.3</u> | 69.2 | **81.1** | 58.8 | 10.5 | 57.8 | **76.7** | 56.6 | <u>72.5</u> | 48.4 | 0.0 |
 |  | VANTAGE-2DPointing | 72.9 | 75.6 | 74.0 | <u>76.8</u> | **85.6** | **74.8** | 68.6 | <u>68.7</u> | 43.4 | 64.9 | 55.0 | **63.0** | 53.1 | 59.7 | 31.7 | <u>60.3</u> |
@@ -938,11 +950,13 @@ width=
 |  | VANTAGE-Temporal | **51.9** | 46.8 | <u>50.5</u> | 33.0 | 41.7 | **48.0** | 43.3 | <u>47.3</u> | 16.9 | 20.1 | 5.9 | **39.1** | 35.2 | <u>39.0</u> | 9.0 | 25.9 |
 |  | VANTAGE-VQA | 69.5 | **71.3** | 70.3 | 67.0 | <u>71.2</u> | **69.0** | 66.4 | <u>68.0</u> | 51.5 | 65.4 | 67.5 | <u>64.4</u> | 63.9 | **64.7** | 46.2 | 62.9 |
 |  | TARBench | **48.4** | 28.1 | <u>36.6</u> | 31.9 | 33.6 | **43.6** | 31.5 | 34.1 | 12.8 | <u>34.8</u> | 32.6 | <u>34.1</u> | 32.7 | 26.6 | 8.5 | **34.2** |
-| 2-18 |  | **62.6** |  | 48.5 |  |  | **61.0** |  | <u>55.6</u> |  |  |  | **47.9** |  | <u>47.7</u> |  |  |
+|  | **Smart Infra. Avg.** | **62.6** | 56.1 | 48.5 | 51.3 | <u>58.6</u> | **61.0** | 52.7 | <u>55.6</u> | 29.4 | 39.5 | 38.6 | **47.9** | 42.4 | <u>47.7</u> | 22.0 | 31.0 |
 |  | LingoQA | **76.8** | 66.4 | 70.0 | 57.2 | <u>71.2</u> | <u>71.4</u> | 68.4 | **71.6** | 24.2 | 60.4 | 70.4 | <u>58.4</u> | **59.2** | 58.2 | 19.0 | 50.2 |
 |  | AVSpecialCollision | **79.3** | 37.3 | <u>77.3</u> | 32.3 | 54.0 | **79.0** | 34.0 | <u>74.0</u> | 33.3 | 33.7 | 37.3 | <u>66.7</u> | 36.3 | **74.3** | 33.7 | 33.3 |
 |  | AVSpecialStopBehavior | **81.6** | 18.4 | <u>69.4</u> | 20.4 | 16.3 | **77.5** | 36.7 | <u>59.2</u> | 20.4 | 36.7 | 42.9 | **53.1** | 32.6 | 34.7 | 20.4 | <u>36.7</u> |
-| 2-18 |  | **79.3** |  | <u>72.2</u> |  |  | **76.0** |  | <u>68.3</u> |  |  |  | **59.4** |  | <u>55.7</u> |  |  |
+|  | **Driving Avg.** | **79.3** | 40.7 | <u>72.2</u> | 36.6 | 47.2 | **76.0** | 46.4 | <u>68.3</u> | 26.0 | 43.6 | 50.2 | **59.4** | 42.7 | <u>55.7</u> | 24.4 | 40.1 |
+
+Table 10: **Reasoner benchmark results** for Cosmos 3 variants and comparison models across general multimodal understanding, robotics, smart-infrastructure, and autonomous-driving benchmarks. Rows report individual benchmarks or group averages, and columns report model scores. Within each separated model block, best and second-best scores per row are shown in **bold** and <u>underlined</u>. $^\dagger$ denotes a closed model.
 
 Cosmos 3 Reasoner is evaluated on a total of **48** benchmarks. The results are aggregated into four categories: general, robotics, smart infrastructure, and driving. Table 10 reports results for the Edge, Nano, and Super models and their comparisons to existing open-source and closed-source models. The numbers are evaluated using VLMEvalKit \[71\], which is integrated into our benchmark infrastructure.
 
@@ -1000,7 +1014,7 @@ We evaluate on two prompt sets: (a) *CVTG-500L*, an English-focused subset of 50
 
 |  |  | **UniGenBench** | **CVTG-500L** | **CVTG-102ch** | **Image-Level Metrics** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-7 (lr)8-9 (lr)10-11 **Model** | **Type** | **All** ($\uparrow$) | **Orig** ($\uparrow$) | **Phys** ($\uparrow$) | **GNED** ($\uparrow$) | **PNED** ($\uparrow$) | **GNED** ($\uparrow$) | **PNED** ($\uparrow$) | **Aesv2** ($\uparrow$) | **HPSv3** ($\uparrow$) |
+| **Model** | **Type** | **All** ($\uparrow$) | **Orig** ($\uparrow$) | **Phys** ($\uparrow$) | **GNED** ($\uparrow$) | **PNED** ($\uparrow$) | **GNED** ($\uparrow$) | **PNED** ($\uparrow$) | **Aesv2** ($\uparrow$) | **HPSv3** ($\uparrow$) |
 | **Cosmos3-Super-Text2Image** | Open-source | **91.36** | **93.34** | **89.54** | **80.88** | <u>89.08</u> | 32.02 | 41.22 | <u>5.91</u> | 11.60 |
 | **Cosmos3-Super** | Open-source | 87.33 | 85.21 | 89.64 | 66.77 | 70.97 | 8.48 | 16.31 | 5.76 | 9.49 |
 | **Cosmos3-Nano** | Open-source | 84.61 | 87.32 | 82.12 | 24.23 | 26.53 | 4.63 | 9.70 | 5.76 | 8.99 |
@@ -1009,6 +1023,8 @@ We evaluate on two prompt sets: (a) *CVTG-500L*, an English-focused subset of 50
 | Qwen-Image-2512 | Open-source | 84.25 | 87.32 | 81.44 | <u>79.68</u> | **90.86** | 46.33 | 71.26 | **5.92** | 11.03 |
 | Hunyuan 3.0 | Open-source | 84.02 | 87.68 | 80.67 | 71.40 | 87.68 | <u>49.05</u> | 71.31 | 5.90 | **11.93** |
 | Z-Image-Turbo | Open-source | 78.14 | 81.53 | 75.03 | 75.20 | 86.95 | **49.18** | <u>73.32</u> | 5.70 | 11.36 |
+
+Table 11: **Text-to-Image benchmark results.** UniGenBench scores are fractions of evaluation criteria satisfied; “All (1170)” aggregates the original 600 prompts (Orig) and 570 Physical AI prompts (Phys). PNED and GNED are character-level accuracy metrics (higher is better); CVTG-102ch tests Chinese character rendering, CVTG-500L tests English long-prompt rendering. Aesthetic v2 and HPSv3 are higher-is-better image-level metrics.$^\dagger$
 
 $^\dagger$ Gemini 3 Pro Image has a high probability of generating case-insensitive scene text (e.g., “Adventure” $\rightarrow$ “ADVENTURE”). When this error is ruled out, the CVTG-500L scores increase to GNED = 75.97 and PNED = 91.45.
 
@@ -1026,7 +1042,7 @@ We evaluate the video generation capabilities of Cosmos 3 through complementary 
 
 |  |  | **PAIBench-G Text2Video ($\uparrow$)** | **PAIBench-G Image2Video ($\uparrow$)** | **RBench Image2Video ($\uparrow$)** |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-8 **Model** | **Type** | **Overall** | **Domain** | **Quality** | **Overall** | **Domain** | **Quality** | **Score** |
+| **Model** | **Type** | **Overall** | **Domain** | **Quality** | **Overall** | **Domain** | **Quality** | **Score** |
 | **Cosmos3-Super** | Open-source | **80.0** | **86.8** | <u>73.1</u> | **82.8** | <u>87.3</u> | **78.2** | 58.1% |
 | **Cosmos3-Nano** | Open-source | <u>79.4</u> | <u>85.8</u> | 73.0 | <u>82.7</u> | 87.2 | <u>78.1</u> | <u>58.4</u>% |
 | Wan2.2-A14B | Open-source | 78.0 | 83.2 | 72.8 | 81.3 | 85.3 | 77.3 | 50.7% |
@@ -1038,6 +1054,8 @@ We evaluate the video generation capabilities of Cosmos 3 through complementary 
 | Veo-3.1 | Closed-source | 79.1 | 85.2 | 72.9 | 82.6 | **87.6** | 77.6 | 56.3% |
 | Seedance-1.5-Pro | Closed-source | 76.9 | 82.1 | 71.6 | 80.8 | 84.7 | 76.9 | <u>58.4</u>% |
 | Wan 2.6 | Closed-source | 78.6 | 85.2 | 72.0 | 81.9 | 85.9 | 77.8 | **60.7%** |
+
+Table 12: **PAIBench-G and RBench results, across Text-to-Video and Image-to-Video settings.** PAIBench-G evaluates visual quality and domain-specific accuracy across six Physical AI domains while RBench evaluates task correctness and physical plausibility in embodied robotics scenarios. **Cosmos3-Super** achieves the highest overall scores on both PAIBench-G T2V and I2V among open-source models, while **Cosmos3-Nano** leads on RBench. **Bold** indicates the winner in the column and <u>underline</u> indicates the second best.
 
 **RBench.** RBench \[65\] evaluates video generation in embodied task scenarios, emphasizing task correctness and physical plausibility in robot–object interactions over purely perceptual realism. While PAIBench-G covers Physical AI domains broadly, RBench delves deeper into robotics as a critical Physical AI use case, stress-testing models on generating physically coherent manipulation sequences across diverse robot morphologies. The benchmark comprises 650 image–text evaluation cases from two complementary splits: 250 task-oriented pairs spanning five categories (Common Manipulation, Long-horizon Planning, Multi-entity Collaboration, Spatial Relationship, and Visual Reasoning) and 400 embodiment-specific pairs covering four robot morphologies (Dual-arm, Humanoid, Single-arm, and Quadruped). Prompts are sourced from RoVid-X \[65\], a curated corpus of 4M robotics clips spanning over 1,300 skills. Each video is scored on Task Completion (TC, averaging physical-semantic plausibility and task-adherence consistency) and Visual Quality (VQ, a penalized combination of robot–subject stability and motion smoothness), and the final score is the mean of both across all 650 cases. With a Spearman correlation of $\rho = 0.96$ with human judgments across 25 evaluated models, RBench provides a reliable signal for embodied generation quality. For every prompt, we generate videos with a single seed and evaluate at 720p resolution, 16:9 aspect ratio for 121 frames. Table 12 reports Cosmos 3 image-to-video results on RBench – Cosmos 3 emerges as the best open-source model.
 
@@ -1071,6 +1089,8 @@ As shown in Table 12, Cosmos3-Super achieves the highest overall PAIBench-G scor
 | Video-GPT (Open-sourced)   | V2V                  |          35.0          |
 | VideoPoet (Closed-sourced) | V2V                  |          29.5          |
 
+Table 13: **Physics-IQ benchmark results, separated by conditioning modes**. WMReward (BoN) denotes best-of-$N$ reranking with a WMReward \[338\]. Higher Physics-IQ score is better. **Cosmos3-Super** achieved state-of-the-art results for both I2V and V2V, with and without using the WMReward+BoN. **Bold** indicates best in the column group and <u>underline</u> indicates the second best.
+
 We evaluate Cosmos3-Super in both I2V and V2V modes in Table 13 alongside leading open-source and commercial baselines in both modes. For V2V, we use the full 3 s conditioning video as input. We also use a prompt upsampler, following a similar iterative-refinement strategy to PhyT2V \[323\], to generate text prompts from the switching frame in the I2V setting and from the 3 s conditioning video in the V2V setting. Following the public Physics-IQ leaderboard and the WMReward inference-time alignment protocol \[338\], we additionally run WMReward + best-of-$N$ (BoN) scores for Cosmos3-Super in both I2V and V2V. From Table 13, we find that Cosmos3-Super achieves state-of-the-art in I2V: its direct score of $43.8$ exceeds the direct I2V baselines, and WMReward+BoN further improves the score to $48.9$, above the strongest listed I2V baseline with WMReward+BoN. In V2V, Cosmos3-Super also achieves the state-of-the-art, reaching $59.7$ directly and $63.4$ with WMReward + BoN, above the strongest listed V2V baseline with WMReward+BoN.
 
 While automated evaluation metrics are valuable for measuring quality, prompt alignment, and physical plausibility, even the strongest VLM-based metrics miss certain artifacts and failure cases. Human evaluation complements automated metrics on two fronts: coverage of long-tail failures that automated protocols systematically miss, and discriminability across a wider scoring range. For instance, on the same prompt set, the evaluated T2V generators span $\sim$10 points on human evaluation versus $\sim$4 points on the comparable automated PAIBench-G overall score (see Appendix F). We therefore complement our automated results with two human evaluation protocols: Cosmos HUE, which targets broad Physical AI video generation, and Human World Bench (HWB), which focuses specifically on realistic human motion under task-level instructions.
@@ -1079,7 +1099,7 @@ While automated evaluation metrics are valuable for measuring quality, prompt al
 
 |  |  | **Cosmos HUE** | **Human World Bench** |  |
 |:---|:---|:--:|:--:|:--:|
-| 3-4 (lr)5-5 **Model** | **Type** | **Text-to-Video ($\uparrow$)** | **Image-to-Video ($\uparrow$)** | **Image-to-Video ($\uparrow$)** |
+| **Model** | **Type** | **Text-to-Video ($\uparrow$)** | **Image-to-Video ($\uparrow$)** | **Image-to-Video ($\uparrow$)** |
 | *Ground Truth* | — | 93.6 | 94.4 | — |
 | **Cosmos3-Super** | Open-sourced | 89.3 | <u>89.6</u> | **71.9** |
 | **Cosmos3-Nano** | Open-sourced | 87.6 | 88.6 | 66.9 |
@@ -1092,11 +1112,13 @@ While automated evaluation metrics are valuable for measuring quality, prompt al
 | Veo-3.1 | Closed-sourced | **91.3** | **89.7** | <u>67.8</u> |
 | Seedance-1.5-Pro | Closed-sourced | <u>90.0</u> | 87.6 | — |
 
+Table 14: **Human evaluation results on Cosmos HUE and Human World Bench (HWB).** Cosmos HUE evaluates broad Physical AI video generation quality via atomic binary verification across four dimensions; HWB evaluates realistic human motion under task-level instructions via instruction-following and physics pass rates. *Ground Truth* scores real videos paired with the same prompts and serves as an upper reference for Cosmos-HUE. **Cosmos3-Super** achieves the highest HUE T2V score and the highest HWB score among open-source models. Full per-dimension HUE leaderboards in Appendix F. **Bold** indicates the best in the column; <u>underline</u> indicates the second best.
+
 **Human World Bench (HWB).** While Cosmos HUE evaluates broad Physical AI video generation, Human World Bench (HWB) focuses on a more targeted and challenging setting: egocentric image-to-video generation for human manipulation tasks under task-level instructions. The benchmark videos in HWB are sourced from EgoVerse \[227\] and comprise 180 samples. HWB uses an absolute failure-mode protocol: annotators judge each generated video independently for instruction following and physical plausibility. We report two top-level pass rates. *Instruction following* measures whether the video depicts the requested actions and objects. *Physical plausibility* measures temporal coherence and physical plausibility, including object dynamics, contact, and hand anatomy. The HWB score is the average of the instruction-following and physics pass rates.
 
-Table 16 reports Cosmos-HUE scores on both T2V and I2V, alongside Human World Bench (HWB) results. On HUE T2V, Cosmos3-Super is the best open-source model at 89.3, behind the closed-source Veo-3.1 (91.3) and Seedance-1.5-Pro (90.0). On HUE I2V, Cosmos3-Super is again the best open-source model and is essentially tied with the leading closed-source generator, trailing Veo-3.1 by only 0.1 points (89.6 vs. 89.7). Cosmos3-Nano is also competitive, finishing second among open-source models on I2V (88.5) and third on T2V(87.6).
+Table 14 reports Cosmos-HUE scores on both T2V and I2V, alongside Human World Bench (HWB) results. On HUE T2V, Cosmos3-Super is the best open-source model at 89.3, behind the closed-source Veo-3.1 (91.3) and Seedance-1.5-Pro (90.0). On HUE I2V, Cosmos3-Super is again the best open-source model and is essentially tied with the leading closed-source generator, trailing Veo-3.1 by only 0.1 points (89.6 vs. 89.7). Cosmos3-Nano is also competitive, finishing second among open-source models on I2V (88.5) and third on T2V(87.6).
 
-On HWB, Cosmos3-Super achieves 71.9, the state-of-the-art score among all evaluated models in Table 16, outperforming the strongest listed closed-source baseline, Veo-3.1 (67.8), by 4.1 points and the strongest non-Cosmos open-source baseline, Wan2.2-A14B (60.7), by 11.2 points. Cosmos3-Nano also performs strongly at 66.9, ranking second among open-source models and outperforming every non-Cosmos open-source baseline. Together, the two Cosmos 3 variants take the top two open-source positions on HWB, demonstrating strong egocentric human-motion generation across both model scales.
+On HWB, Cosmos3-Super achieves 71.9, the state-of-the-art score among all evaluated models in Table 14, outperforming the strongest listed closed-source baseline, Veo-3.1 (67.8), by 4.1 points and the strongest non-Cosmos open-source baseline, Wan2.2-A14B (60.7), by 11.2 points. Cosmos3-Nano also performs strongly at 66.9, ranking second among open-source models and outperforming every non-Cosmos open-source baseline. Together, the two Cosmos 3 variants take the top two open-source positions on HWB, demonstrating strong egocentric human-motion generation across both model scales.
 
 ![](images/951cb5297900def57fb6df4046f53caab0cfa77eb45d937c97a1ae7b081439e0.webp)
 
@@ -1124,7 +1146,7 @@ The final audiovisual quality score is: $$\mathrm{AVQ}=0.5\,\mathrm{SAV}+0.5\,\m
 
 |  |  | **SoundBench Audiovisual Quality ($\uparrow$)** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-8 **Model** | **Type** | **AVQ** | **SAV** | **SA** | **AVAlign** | **Visual Sup.** | **PQ** |
+| **Model** | **Type** | **AVQ** | **SAV** | **SA** | **AVAlign** | **Visual Sup.** | **PQ** |
 | **Cosmos3-Super** | Open-sourced | 7.31 | <u>8.34</u> | <u>8.30</u> | <u>8.14</u> | **9.18** | 6.28 |
 | **Cosmos3-Nano** | Open-sourced | 7.34 | **8.35** | **8.33** | **8.16** | <u>9.10</u> | 6.32 |
 | LTX-2.3 | Open-sourced | 7.10 | 7.80 | 7.86 | 7.58 | 8.12 | 6.39 |
@@ -1134,11 +1156,13 @@ The final audiovisual quality score is: $$\mathrm{AVQ}=0.5\,\mathrm{SAV}+0.5\,\m
 | Wan2.6 | Closed-sourced | 7.23 | 7.90 | 7.99 | 7.54 | 8.45 | 6.55 |
 | Sora 2 | Closed-sourced | 6.90 | 7.94 | 7.97 | 7.70 | 8.49 | 5.85 |
 
+Table 15: **Cosmos-SoundBench Audiovisual Quality.** We report the overall Audiovisual Quality (AVQ), Semantic Audiovisual quality (SAV), its sub-scores defined in Sec. 6.2.3, and audiobox-aesthetics Production Quality (PQ). **Bold** marks the best score in each column and <u>underline</u> marks the second best. Seedance-1.5-Pro achieves the highest AVQ through stronger PQ, while Cosmos 3 achieves the strongest semantic audio-visual grounding and alignment.
+
 ![](images/e525a8b38e4f1786d91f9b319cfd830fff00dd2a115c06d50b2e6a37858c3fbf.webp)
 
 Figure 20: **Audio-video event alignment.** Selected frames from a **Cosmos3-Nano** generation are paired with the spectrogram of the generated audio. Colored frames denote hammer-strike moments, and their temporal markers coincide with sharp spectral transients. The gray frame shows a non-contact moment between strikes, where no comparable acoustic transient is observed. This contrast provides qualitative evidence that the acoustic transients are aligned with visual impact moments rather than intervening motion.
 
-Table 17 shows that the strongest closed-source systems retain an advantage in overall AVQ, primarily through higher perceptual audio quality. Seedance-1.5-Pro achieves the best AVQ ($7.64$) and PQ ($7.06$), followed by Veo-3.1 ($7.45$ AVQ, $6.68$ AQ). In contrast, Cosmos 3 is strongest on the semantic and alignment components that measure whether the sound matches the visual event. Cosmos3-Nano obtains the best SAV, SA, and AVAlign scores, while Cosmos3-Super achieves the best visual-support score. This pattern suggests that Cosmos 3 mid-training is effective at grounding sound events in the generated video, with remaining headroom concentrated in low-level audio fidelity. Fig. 20 demonstrates an example of strong temporal alignment between visual and acoustic events in Cosmos3-Nano generations.
+Table 15 shows that the strongest closed-source systems retain an advantage in overall AVQ, primarily through higher perceptual audio quality. Seedance-1.5-Pro achieves the best AVQ ($7.64$) and PQ ($7.06$), followed by Veo-3.1 ($7.45$ AVQ, $6.68$ AQ). In contrast, Cosmos 3 is strongest on the semantic and alignment components that measure whether the sound matches the visual event. Cosmos3-Nano obtains the best SAV, SA, and AVAlign scores, while Cosmos3-Super achieves the best visual-support score. This pattern suggests that Cosmos 3 mid-training is effective at grounding sound events in the generated video, with remaining headroom concentrated in low-level audio fidelity. Fig. 20 demonstrates an example of strong temporal alignment between visual and acoustic events in Cosmos3-Nano generations.
 
 ### 6.2.4 Transfer Generation Evaluation
 
@@ -1152,7 +1176,7 @@ For each example, the model receives a text prompt and a control video and must 
 
 We compare Cosmos 3 against the Cosmos-Transfer2.5 baseline, which handles different modalities with a dedicated ControlNet \[4\] branch per modality. Note that Cosmos 3 is instead a unified model that consumes the control video alongside the text prompt in its input sequence, natively supporting any combination of modalities without per-modality ControlNet adapters.
 
-Table 18 shows that, despite the collapse of four dedicated ControlNet branches into a single unified backbone, Cosmos 3 matches or surpasses Cosmos-Transfer2.5 in every modality through one of its two variants: Cosmos3-Nano leads on perceptual quality (DOVER) and segmentation, while Cosmos3-Super takes the geometrically demanding edge and depth tasks. All three models are effectively on par on blur SSIM, which is already saturated near the metric’s upper bound. These results indicate that per-modality ControlNet adapters are not a prerequisite for strong control fidelity—a single unified backbone natively supports all four spatial controls and beats the dedicated-adapter baseline at one of its two scales on every metric.
+Table 16 shows that, despite the collapse of four dedicated ControlNet branches into a single unified backbone, Cosmos 3 matches or surpasses Cosmos-Transfer2.5 in every modality through one of its two variants: Cosmos3-Nano leads on perceptual quality (DOVER) and segmentation, while Cosmos3-Super takes the geometrically demanding edge and depth tasks. All three models are effectively on par on blur SSIM, which is already saturated near the metric’s upper bound. These results indicate that per-modality ControlNet adapters are not a prerequisite for strong control fidelity—a single unified backbone natively supports all four spatial controls and beats the dedicated-adapter baseline at one of its two scales on every metric.
 
 | **Model** | **DOVER** $\uparrow$ | **Seg. mIoU** $\uparrow$ | **Blur SSIM** $\uparrow$ | **Edge F1** $\uparrow$ | **Depth si-RMSE** $\downarrow$ |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -1160,7 +1184,7 @@ Table 18 shows that, despite the collapse of four dedicated ControlNet branches 
 | **Cosmos3-Nano** | **10.39** | **0.72** | **0.91** | 0.49 | 0.62 |
 | Cosmos-Transfer2.5 | 9.49 | 0.68 | 0.90 | 0.45 | 0.68 |
 
-Table 18: **PAIBench-C single-control results.** Each generation is conditioned on one of four control modalities (depth, segmentation, blur, or edge) and scored by the corresponding ground-truth-based metric: **Depth si-RMSE**, the scale-invariant root-mean-squared error between predicted and reference depth; **Seg. mIoU**, the mean intersection-over-union between predicted and reference segmentation masks; **Blur SSIM**, the structural similarity between predicted and reference blur maps; and **Edge F1**, the F1 score between predicted and reference edge maps. **DOVER** is a no-reference perceptual video-quality score, averaged across the four per-modality generations. Depth si-RMSE: lower is better; DOVER, Seg. mIoU, Blur SSIM, and Edge F1: higher is better. **Bold** indicates the best result per column.
+Table 16: **PAIBench-C single-control results.** Each generation is conditioned on one of four control modalities (depth, segmentation, blur, or edge) and scored by the corresponding ground-truth-based metric: **Depth si-RMSE**, the scale-invariant root-mean-squared error between predicted and reference depth; **Seg. mIoU**, the mean intersection-over-union between predicted and reference segmentation masks; **Blur SSIM**, the structural similarity between predicted and reference blur maps; and **Edge F1**, the F1 score between predicted and reference edge maps. **DOVER** is a no-reference perceptual video-quality score, averaged across the four per-modality generations. Depth si-RMSE: lower is better; DOVER, Seg. mIoU, Blur SSIM, and Edge F1: higher is better. **Bold** indicates the best result per column.
 
 ![](images/e20c6a02f568fbec0f589b53175d79c661eed3a9bffdca840f14626bc5fed6f9.webp)
 
@@ -1174,18 +1198,18 @@ Figure 21: **Driving scene Video Transfer results.** **Cosmos3-Nano** generates 
 
 |  | **Automatic evaluation** | **Human evaluation** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-7 **Model** | **Ego drift** $\downarrow$ | **Dyn. Obj.** $\uparrow$ | **Static Obj.** $\uparrow$ | **Environment** $\uparrow$ | **Video quality** $\uparrow$ | **Lane line** $\uparrow$ |
+| **Model** | **Ego drift** $\downarrow$ | **Dyn. Obj.** $\uparrow$ | **Static Obj.** $\uparrow$ | **Environment** $\uparrow$ | **Video quality** $\uparrow$ | **Lane line** $\uparrow$ |
 | **Cosmos3-Super** | **0.003** | 0.64 | 0.41 | **0.90** | **2.86** | 2.45 |
 | **Cosmos3-Nano** | **0.003** | **0.67** | 0.41 | **0.90** | 2.82 | **2.50** |
 | Cosmos-Transfer2.5-AV-Singleview | 0.008 | 0.62 | **0.42** | **0.90** | 2.59 | 2.47 |
 
-Table 19: **AVBench-C evaluation scores**. We report both automatic and human evaluation results. *Auto scores* are computed by three ground-truth-based checkers: **Ego drift** (lower is better), the visual-odometry trajectory drift; **Dyn. Obj.** and **Static Obj.** (higher is better), how closely scene entities match the control input; and **Environment** (higher is better), a VLM-judge score for prompt-level driving conditions. *Human scores* are 1–3 ratings from trained annotators along two axes: **Video quality**, which measures overall realism (textures, agent behavior, and temporal consistency), and **Lane line**, which measures fidelity to the world-scenario map (correct placement of lanes, crossings, and entities). Higher is better for both human metrics. **Bold** indicates the best result per column.
+Table 17: **AVBench-C evaluation scores**. We report both automatic and human evaluation results. *Auto scores* are computed by three ground-truth-based checkers: **Ego drift** (lower is better), the visual-odometry trajectory drift; **Dyn. Obj.** and **Static Obj.** (higher is better), how closely scene entities match the control input; and **Environment** (higher is better), a VLM-judge score for prompt-level driving conditions. *Human scores* are 1–3 ratings from trained annotators along two axes: **Video quality**, which measures overall realism (textures, agent behavior, and temporal consistency), and **Lane line**, which measures fidelity to the world-scenario map (correct placement of lanes, crossings, and entities). Higher is better for both human metrics. **Bold** indicates the best result per column.
 
-Table 19 shows that Cosmos 3 matches or surpasses Cosmos-Transfer2.5 on every driving-scene metric through one of its two variants. On the automatic side, ego-trajectory drift is uniformly small across all three models, and Cosmos3-Nano further leads on dynamic-object correspondence, while static structure and environment consistency are effectively on par and already saturated near the metric’s upper bound. Human evaluation reinforces this picture: Cosmos3-Super and Cosmos3-Nano deliver markedly higher video quality ($2.86$ and $2.82$ vs. $2.59$), while lane-line fidelity is comparable across all three models (within $\pm 0.05$). Taken together, these results indicate that Cosmos 3 preserves geometric and structural fidelity while delivering visibly higher-quality driving-scene generations, beating the baseline at one of its two scales on every metric. Fig. 21 shows a qualitative example of a driving-scene video generated by Cosmos3-Nano from its corresponding control input.
+Table 17 shows that Cosmos 3 matches or surpasses Cosmos-Transfer2.5 on every driving-scene metric through one of its two variants. On the automatic side, ego-trajectory drift is uniformly small across all three models, and Cosmos3-Nano further leads on dynamic-object correspondence, while static structure and environment consistency are effectively on par and already saturated near the metric’s upper bound. Human evaluation reinforces this picture: Cosmos3-Super and Cosmos3-Nano deliver markedly higher video quality ($2.86$ and $2.82$ vs. $2.59$), while lane-line fidelity is comparable across all three models (within $\pm 0.05$). Taken together, these results indicate that Cosmos 3 preserves geometric and structural fidelity while delivering visibly higher-quality driving-scene generations, beating the baseline at one of its two scales on every metric. Fig. 21 shows a qualitative example of a driving-scene video generated by Cosmos3-Nano from its corresponding control input.
 
 ### 6.2.5 Action Generation Evaluation
 
-We evaluate whether action mid-training endows Cosmos 3 with a reusable world-action prior across domains and inference modes. The central question is whether unified action mid-training accelerates adaptation to a domain-specific action interface, and whether a short post-training stage can turn the shared base model into a specialized model that is competitive with or stronger than state-of-the-art domain baselines. Table 20 reports results on camera motion, autonomous driving, robotics, and egocentric motion domains, covering forward- and inverse-dynamics settings. Table 21 reports results on robot policy settings, evaluating Cosmos 3’s ability to complete language-specified tasks.
+We evaluate whether action mid-training endows Cosmos 3 with a reusable world-action prior across domains and inference modes. The central question is whether unified action mid-training accelerates adaptation to a domain-specific action interface, and whether a short post-training stage can turn the shared base model into a specialized model that is competitive with or stronger than state-of-the-art domain baselines. Table 18 reports results on camera motion, autonomous driving, robotics, and egocentric motion domains, covering forward- and inverse-dynamics settings. Table 19 reports results on robot policy settings, evaluating Cosmos 3’s ability to complete language-specified tasks.
 
 **Setup.** We compare two initialization protocols for each downstream domain. The first, pre-training initialization (*PT-init*), starts from the Cosmos 3 pre-trained checkpoint, which has not been trained on action-domain data. The second, mid-training initialization (*MT-init*), starts from our mid-trained checkpoint, which has seen action data spanning multiple domains and prediction modes, including forward dynamics (FD), inverse dynamics (ID), and policy. For each comparison, we use the same training recipe and keep the model size, data, and compute budget fixed. We report results for both Cosmos3-Nano and Cosmos3-Super.
 
@@ -1193,7 +1217,7 @@ We evaluate whether action mid-training endows Cosmos 3 with a reusable world-ac
 
 |  | **Autonomous Vehicle (ID)** | **Camera Motion (FD)** | **Egocentric Motion (FD)** | **Robotics (FD)** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 (lr)8-8 (lr)9-9 **Model** | RRE ($^\circ$, $\downarrow$) | RTE (m, $\downarrow$) | ATE (m, $\downarrow$) | RRE ($^\circ$, $\downarrow$) | RTE (m, $\downarrow$) | ATE (m, $\downarrow$) | PSNR ($\uparrow$) | PSNR ($\uparrow$) |
+| **Model** | RRE ($^\circ$, $\downarrow$) | RTE (m, $\downarrow$) | ATE (m, $\downarrow$) | RRE ($^\circ$, $\downarrow$) | RTE (m, $\downarrow$) | ATE (m, $\downarrow$) | PSNR ($\uparrow$) | PSNR ($\uparrow$) |
 | **Cosmos3-Super** (*MT-init*) | <u>0.232</u> | **0.014** | **0.90** | **0.142** | **0.026** | **0.99** | **16.19** | **26.04** |
 | **Cosmos3-Nano** (*MT-init*) | **0.211** | **0.014** | <u>0.98</u> | <u>0.147</u> | <u>0.029</u> | <u>1.24</u> | <u>16.12</u> | <u>25.52</u> |
 | **Cosmos3-Super** (*PT-init*) | 0.284 | 0.018 | 1.32 | 0.293 | 0.036 | 1.82 | 15.34 | 22.69 |
@@ -1205,9 +1229,9 @@ We evaluate whether action mid-training endows Cosmos 3 with a reusable world-ac
 | LOME | – | – | – | – | – | – | 9.36 | – |
 | Ctrl-World | – | – | – | – | – | – | – | 22.99 |
 
-Table 20: **Post-training comparisons for forward and inverse dynamics across domains.** FD denotes forward dynamics and ID denotes inverse dynamics. *PT-init* initializes from the generic Cosmos 3 pre-trained checkpoint, while *MT-init* initializes from the mid-trained checkpoint. Domain-specific baselines are reported only for their corresponding application, while Cosmos 3 variants are compared across all evaluated action settings. **Bold** indicates the best in the column and <u>underline</u> indicates the second best.
+Table 18: **Post-training comparisons for forward and inverse dynamics across domains.** FD denotes forward dynamics and ID denotes inverse dynamics. *PT-init* initializes from the generic Cosmos 3 pre-trained checkpoint, while *MT-init* initializes from the mid-trained checkpoint. Domain-specific baselines are reported only for their corresponding application, while Cosmos 3 variants are compared across all evaluated action settings. **Bold** indicates the best in the column and <u>underline</u> indicates the second best.
 
-**Autonomous vehicle (ID).** We evaluate the inverse-dynamics capabilities of Cosmos 3 using an in-house driving dataset, which consists of 6-second video clips with accurate ego-vehicle trajectories at 10 FPS. Under this setup, the model directly predicts the ego-trajectory from video inputs. We compare our approach against two state-of-the-art general-domain baselines: VGGT \[303\] and DepthAnything3 \[165\]. As reported in Table 20, both Cosmos3-Nano and Cosmos3-Super initialized with *PT-init* outperform the baselines. Applying *MT-init* yields further improvements for Cosmos3-Nano. Notably, our method trained with specialized driving data achieves much better metric-scale translation estimation, whereas the general-domain baselines suffer from drifting errors. Overall, these results demonstrate that physical-AI-oriented video models can excel in specific embodied applications with minimal adaptation. Qualitative results are visualized in Fig. 22.
+**Autonomous vehicle (ID).** We evaluate the inverse-dynamics capabilities of Cosmos 3 using an in-house driving dataset, which consists of 6-second video clips with accurate ego-vehicle trajectories at 10 FPS. Under this setup, the model directly predicts the ego-trajectory from video inputs. We compare our approach against two state-of-the-art general-domain baselines: VGGT \[303\] and DepthAnything3 \[165\]. As reported in Table 18, both Cosmos3-Nano and Cosmos3-Super initialized with *PT-init* outperform the baselines. Applying *MT-init* yields further improvements for Cosmos3-Nano. Notably, our method trained with specialized driving data achieves much better metric-scale translation estimation, whereas the general-domain baselines suffer from drifting errors. Overall, these results demonstrate that physical-AI-oriented video models can excel in specific embodied applications with minimal adaptation. Qualitative results are visualized in Fig. 22.
 
 ![](images/d8da4ee12e2b36abe2f4adde9244809a1cc0e736b5eda12d1edf3628cacc54cc.webp)
 
@@ -1227,7 +1251,7 @@ We evaluate videos from Human World Bench (HWB, see §6.2.2 "Human World Bench (
 
 **Robotics (FD).**
 
-Robotics forward dynamics unlocks applications such as policy evaluations with video models. We conduct experiments on the DROID dataset \[134\], a large-scale real-robot manipulation dataset featuring diverse scenes and objects. Given an initial frame and the robot end-effector action chunk of size 16, the model predicts the subsequent 16 frames. We post-train both the *PT-init* and *MT-init* checkpoints on the DROID dataset. We compare against Ctrl-World \[109\] as our primary baseline. We present the qualitative results in Fig. 24 and quantitative results in Table 20. As shown in Table 20, post-training from the pre-trained checkpoint already matches the baseline at Nano scale, reaching a PSNR value of 23.24dB compared with 22.99dB for Ctrl-World. Post-training from the mid-trained checkpoint yields substantially stronger results, reaching PSNR values of 25.52dB with Cosmos3-Nano and 26.04dB with Cosmos3-Super. These results demonstrate that Cosmos 3 is a strong and flexible backbone for forward dynamics prediction.
+Robotics forward dynamics unlocks applications such as policy evaluations with video models. We conduct experiments on the DROID dataset \[134\], a large-scale real-robot manipulation dataset featuring diverse scenes and objects. Given an initial frame and the robot end-effector action chunk of size 16, the model predicts the subsequent 16 frames. We post-train both the *PT-init* and *MT-init* checkpoints on the DROID dataset. We compare against Ctrl-World \[109\] as our primary baseline. We present the qualitative results in Fig. 24 and quantitative results in Table 18. As shown in Table 18, post-training from the pre-trained checkpoint already matches the baseline at Nano scale, reaching a PSNR value of 23.24dB compared with 22.99dB for Ctrl-World. Post-training from the mid-trained checkpoint yields substantially stronger results, reaching PSNR values of 25.52dB with Cosmos3-Nano and 26.04dB with Cosmos3-Super. These results demonstrate that Cosmos 3 is a strong and flexible backbone for forward dynamics prediction.
 
 ![](images/045ed2a1955c65c8ee7633dfc6628772809b07ff9ccd62e38f5996c548bb496c.webp)
 
@@ -1235,13 +1259,13 @@ Figure 24: **Qualitative comparison for robotics forward dynamics.** The generat
 
 **Robot manipulation (policy).**
 
-To evaluate the policy mode, we post-train and submit our Cosmos3-Nano-Policy-DROID to the RoboLab simulation benchmark \[332\], the RoboArena real-world benchmark \[13\], and the MolmoSpaces simulation benchmark \[136\]. As shown in Table 21, Fig. 26, and Fig. 27, our model achieves new state-of-the-art results across all three benchmarks, demonstrating that Cosmos3 omnimodal world models can be effectively post-trained into strong robot manipulation policies.
+To evaluate the policy mode, we post-train and submit our Cosmos3-Nano-Policy-DROID to the RoboLab simulation benchmark \[332\], the RoboArena real-world benchmark \[13\], and the MolmoSpaces simulation benchmark \[136\]. As shown in Table 19, Fig. 26, and Fig. 27, our model achieves new state-of-the-art results across all three benchmarks, demonstrating that Cosmos3 omnimodal world models can be effectively post-trained into strong robot manipulation policies.
 
-RoboLab \[332\] is a high-fidelity, robot- and policy-agnostic simulation benchmark comprising 120 language-conditioned tasks designed to evaluate task-generalist robot manipulation policies across visual, relational, and procedural competencies. RoboLab evaluates each task under three instruction specificity levels, across vague prompts, default prompts and specific prompts. This split tests robustness to language phrasing rather than a single canonical command. On RoboLab, our post-trained policy surpasses all prior models on task success rate by clear margins (Table 21), including strong vision-language-action (VLA) models such as $\pi_{0.5}$ \[222\] and world-action models (WAM) such as DreamZero \[334\], across all task instruction granularities and task difficulty levels. For example, under *specific* task instructions, our policy achieves a 39.7% average success rate across 120 tasks with 10 rollouts per task, outperforming $\pi_{0.5}$ at 28.1% and DreamZero at 25.2%. Additionally, compared with a model post-trained directly from the pre-trained checkpoint, Cosmos3-Nano (*PT-init*), our final policy performs better, demonstrating the effectiveness of incorporating action-modality data from diverse sources into mid-training.
+RoboLab \[332\] is a high-fidelity, robot- and policy-agnostic simulation benchmark comprising 120 language-conditioned tasks designed to evaluate task-generalist robot manipulation policies across visual, relational, and procedural competencies. RoboLab evaluates each task under three instruction specificity levels, across vague prompts, default prompts and specific prompts. This split tests robustness to language phrasing rather than a single canonical command. On RoboLab, our post-trained policy surpasses all prior models on task success rate by clear margins (Table 19), including strong vision-language-action (VLA) models such as $\pi_{0.5}$ \[222\] and world-action models (WAM) such as DreamZero \[334\], across all task instruction granularities and task difficulty levels. For example, under *specific* task instructions, our policy achieves a 39.7% average success rate across 120 tasks with 10 rollouts per task, outperforming $\pi_{0.5}$ at 28.1% and DreamZero at 25.2%. Additionally, compared with a model post-trained directly from the pre-trained checkpoint, Cosmos3-Nano (*PT-init*), our final policy performs better, demonstrating the effectiveness of incorporating action-modality data from diverse sources into mid-training.
 
 |  | **Overall** | **Simple** | **Moderate** | **Complex** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 **Model** | Vague | Default | Specific | Vague | Default | Specific | Vague | Default | Specific | Vague | Default | Specific |
+| **Model** | Vague | Default | Specific | Vague | Default | Specific | Vague | Default | Specific | Vague | Default | Specific |
 | **Cosmos3-Nano-Policy-DROID** | **20.6** | **36.8** | **39.7** | **23.3** | **40.6** | **42.0** | **23.3** | **35.4** | **40.3** | 4.1 | **25.3** | **29.4** |
 | **Cosmos3-Nano** (*PT-init*) | 16.7 | 28.1 | 30.2 | 17.8 | 30.3 | 32.8 | 19.0 | 28.7 | 29.5 | **7.1** | 18.2 | 21.8 |
 | $\pi_{0.5}$ | 15.2 | 28.0 | 28.1 | 16.2 | 29.7 | 29.8 | 17.9 | 31.5 | 31.0 | 5.3 | 13.5 | 14.7 |
@@ -1251,7 +1275,7 @@ RoboLab \[332\] is a high-fidelity, robot- and policy-agnostic simulation bench
 | GR00T N1.6 |   5.4 |   7.2 |   5.3 |   7.2 |   8.8 |   7.5 |   4.9 |   7.9 |   4.1 | 0.0 |   0.0 |   0.0 |
 | $\pi_{0}$ |   2.8 |   5.0 |   3.5 |   2.8 |   7.2 |   5.3 |   3.8 |   3.6 |   2.1 | 0.0 |   0.0 |   0.0 |
 
-Table 21: **Cosmos3-Nano-Policy-DROID establishes a new state of the art on RoboLab.** Task success rates (%) are reported on RoboLab-120 across language specificity levels and task difficulty levels. All policies use off-the-shelf checkpoints fine-tuned on the DROID dataset. **Bold** indicates the best in the column.
+Table 19: **Cosmos3-Nano-Policy-DROID establishes a new state of the art on RoboLab.** Task success rates (%) are reported on RoboLab-120 across language specificity levels and task difficulty levels. All policies use off-the-shelf checkpoints fine-tuned on the DROID dataset. **Bold** indicates the best in the column.
 
 ![](images/c98de7b8882092ae736552a0ce8e2db9ec7a91e594402f552ba5c52f394c6104.webp)
 
@@ -1271,15 +1295,15 @@ Figure 27: **Cosmos3-Nano-Policy-DROID ranked #1 on MolmoSpaces.** Cosmos3-Nano-
 
 **Adaptation to new embodiments.** We evaluate whether *MT-init* enables Cosmos3-Nano to adapt more quickly to an unseen embodiment and environment. We use the LIBERO-10 environment \[169\] with multi-view observations from a third-person camera and a wrist camera. We report progress across post-training iterations by running 50 trials per validation task, giving 500 rollouts per checkpoint.
 
-As shown in Table 22, post-training rapidly improves closed-loop manipulation success rate for both initializations, but *MT-init* has a clear advantage early in post-training. At 500 iterations, the Cosmos3-Nano *MT-init* reaches 24.6% success, while the Cosmos3-Nano *PT-init* remains at 0.0%. By 2000 iterations, the Cosmos3-Nano *MT-init* can achieve a 97.4% success rate. These results show that *MT-init* enables faster adaptation to new embodiments and environments.
+As shown in Table 20, post-training rapidly improves closed-loop manipulation success rate for both initializations, but *MT-init* has a clear advantage early in post-training. At 500 iterations, the Cosmos3-Nano *MT-init* reaches 24.6% success, while the Cosmos3-Nano *PT-init* remains at 0.0%. By 2000 iterations, the Cosmos3-Nano *MT-init* can achieve a 97.4% success rate. These results show that *MT-init* enables faster adaptation to new embodiments and environments.
 
 | **Model**                    | **Iteration** |          |          |           |
 |:-----------------------------|--------------:|---------:|---------:|----------:|
-| 2-5                          |       **500** | **1000** | **1500** |  **2000** |
+|  |       **500** | **1000** | **1500** |  **2000** |
 | **Cosmos3-Nano** (*MT-init*) |         24.6% |    91.4% |    95.8% | **97.4%** |
 | **Cosmos3-Nano** (*PT-init*) |          0.0% |    73.8% |    93.4% |     95.2% |
 
-Table 22: **Fast adaptation to a new embodiment using LIBERO-10.** Closed-loop success rates for **Cosmos3-Nano** from *MT-init* and *PT-init*, evaluated with 500 rollouts per checkpoint. The results show that *MT-init* adapts faster than *PT-init*.
+Table 20: **Fast adaptation to a new embodiment using LIBERO-10.** Closed-loop success rates for **Cosmos3-Nano** from *MT-init* and *PT-init*, evaluated with 500 rollouts per checkpoint. The results show that *MT-init* adapts faster than *PT-init*.
 
 **Action data synergy.**
 
@@ -1317,7 +1341,7 @@ While benchmark results provide a quantitative assessment of generation quality,
 
 ### 6.3.1 Generation Guide
 
-The Cosmos 3 Generator supports flexible visual (and audio-visual) generation across a broad inference envelope: frame rates from 10–30 FPS, 5 to 400 frames, resolutions spanning 256p, 480p, and 720p, and common aspect ratios (1:1, 3:4, 4:3, 9:16, 16:9). This allows a single model to serve use cases ranging from short preview clips to longer, higher-resolution landscape or portrait video without changing the sampling interface. The Cosmos 3 Generator is trained for forward dynamics, inverse dynamics and policy modes to support different action-related applications. For action generation, the base Cosmos3-Nano and Cosmos3-Super models support action prediction at native control frequencies ranging from 10–30 FPS, with prediction horizons spanning 16–400 frames across inverse dynamics and policy modes. Post-trained models specialize to a single mode and frequency—for example, Cosmos3-Nano-Policy-DROID operates at 15 FPS with a 32-step prediction horizon. Below, we detail the key components for successful generation using Cosmos 3 Generator. These details are also summarized in Table 23.
+The Cosmos 3 Generator supports flexible visual (and audio-visual) generation across a broad inference envelope: frame rates from 10–30 FPS, 5 to 400 frames, resolutions spanning 256p, 480p, and 720p, and common aspect ratios (1:1, 3:4, 4:3, 9:16, 16:9). This allows a single model to serve use cases ranging from short preview clips to longer, higher-resolution landscape or portrait video without changing the sampling interface. The Cosmos 3 Generator is trained for forward dynamics, inverse dynamics and policy modes to support different action-related applications. For action generation, the base Cosmos3-Nano and Cosmos3-Super models support action prediction at native control frequencies ranging from 10–30 FPS, with prediction horizons spanning 16–400 frames across inverse dynamics and policy modes. Post-trained models specialize to a single mode and frequency—for example, Cosmos3-Nano-Policy-DROID operates at 15 FPS with a 32-step prediction horizon. Below, we detail the key components for successful generation using Cosmos 3 Generator. These details are also summarized in Table 21.
 
 |  | **Generation Modality** | **Sampling Hyperparameters** | **Negative Prompt** |
 |:---|:---|:---|:---|
@@ -1330,6 +1354,8 @@ The Cosmos 3 Generator supports flexible visual (and audio-visual) generation ac
 | **Cosmos3-Nano-Policy-DROID** | Policy | steps=4, guidance=3, shift=5, full-range CFG | Null |
 | **Cosmos3-Nano** | Transfer | steps=50, guidance=3, control guidance=1.5, shift=10 | Appendix B.6 |
 | **Cosmos3-Super** | Transfer | steps=50, guidance=3, control guidance=1.5, shift=10 | Appendix B.6 |
+
+Table 21: **Default sampling configurations and negative prompts for each generator and generation modality.** We summarize the generation settings for different Cosmos 3 Generator modes. Negative prompts are provided in full for each setting in the Appendix; “Null” indicates that the null string was the best-performing variant.
 
 **Media specifications and prompting guide.** The Cosmos 3 Generator is trained on structured JSON captions that provide fine-grained control over scene composition, covering subjects, background, lighting, aesthetics, cinematography, and for video, temporal fields such as actions, state changes, camera motion, and segment-level descriptions (full schema in Appendix A). At inference time, a prompt upsampler—served either by Claude Opus 4.6 or by the Cosmos 3 Reasoner—converts user requests into this same structured format, ensuring that generation prompts match the distribution seen during training (see Appendix B.1 for template instructions). The upsampler is instructed to first describe the scene layout and world state, then specify the temporal progression of events, and finally add any audio descriptions. The specific upsampler instruction varies slightly across generation modes—for instance, action and transfer generation impose additional task constraints tailored to their conditioning inputs (see Appendix B.4 for the transfer generation prompt prefix, and Appendix B.5 for the action prompt guide). The JSON specification additionally includes explicit media controls (duration, FPS, spatial height and width, and aspect ratio), keeping prompt interpretation and sampling configuration inspectable and reproducible.
 
@@ -1472,7 +1498,6 @@ The number of entries in `subjects` and the contents of `subject_details` vary a
 
 **Compact JSON skeleton.** To standardize our image annotations and prevent the omission of critical visual details, we enforce a strict, predefined JSON structure. The schema detailed below outlines the specific semantic fields—ranging from background settings to aesthetic style—used to comprehensively capture the static properties of each image.
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     {
       "subjects": [
         {
@@ -1586,7 +1611,6 @@ The number of entries in `actions`, `segments`, and `transitions` varies accordi
 
 **Compact video-specific JSON skeleton.** While the image schema captures static scene properties, video annotations require tracking temporal dynamics over time. To avoid redundancy, we use a compact JSON skeleton for video data that intentionally omits static visual attributes covered previously. Instead, the schema detailed below focuses strictly on video-specific semantic fields, such as actions, transitions, camera motion, and audio cues.
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     {
       "subjects": [
         {
@@ -1636,13 +1660,12 @@ The number of entries in `actions`, `segments`, and `transitions` varies accordi
 
 # B Default Prompts and Prompt Upsampling Templates for Generator
 
-This appendix provides the prompt upsampler instruction templates and full negative prompts used at inference time for Cosmos 3 Generator under different conditions. We specify the upsampler in each subsection and the corresponding use case. The sampling configurations that accompany these templates are summarized in  Table 23.
+This appendix provides the prompt upsampler instruction templates and full negative prompts used at inference time for Cosmos 3 Generator under different conditions. We specify the upsampler in each subsection and the corresponding use case. The sampling configurations that accompany these templates are summarized in  Table 21.
 
 ## B.1 Upsampler Prompt Template for Cosmos 3 Reasoner
 
 The following snippet shows the instruction template used to invoke the Cosmos 3 Reasoner as a prompt upsampler, converting user prompts into the structured JSON schema expected by the Cosmos 3 Generator at inference time (see Sec. 6.3.2 for details).
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     T2V user message:
     <instructions>
     Prompt upsampler for a text-to-video model. Produce exactly one fenced JSON
@@ -1747,7 +1770,6 @@ The following snippet shows the instruction template used to invoke the Cosmos 3
 
 We use the following instruction template to produce upsampled JSON prompts for post-trained Cosmos3-Super-Text2Image. See  4.2.3 for more details.
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     Given the user's natural-language request below, generate a dense structured JSON that fully describes the image to be produced. The JSON must strictly follow the template provided after the request, including every top-level key and every nested sub-field.
 
     The output is always DENSE. Even when the request is brief, you must infer plausible, scene-consistent details for every field. Do not leave fields empty merely because the request did not mention them - the purpose of this task is to upsample a sparse request into a rich, complete annotation. Be creative but stay grounded: your additions must be physically plausible and internally consistent with the request.
@@ -1840,7 +1862,6 @@ We use the following instruction template to produce upsampled JSON prompts for 
 
 The following snippet shows the instruction template used with Claude Opus 4.7 to produce upsampled JSON prompts and per-sample contextual negative prompts for the post-trained Cosmos3-Super-Image2Video model (see Sec. 4.2.4 and Sec. 6.3.1 for more details).
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     You are an expert prompt engineer for an image-to-video generative model. You are given a STARTING FRAME image (the first frame of the video) and a USER INSTRUCTION describing the desired motion or changes to animate. Your task is to produce a dense, cinematic video description that the model will use to generate the full video, together with a customized negative prompt.
 
     Complete this task in two phases.
@@ -1898,14 +1919,12 @@ The following snippet shows the instruction template used with Claude Opus 4.7 t
 
 For video transfer tasks, we prefix the user caption with a system prompt that instructs the model to condition generation on visual control signals. Specifically, the following system prompt is prepended via the chat template before the user-provided caption during both training and inference:
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     You are a helpful assistant that generates images or videos following the user's instructions and control signals (edge maps, blur, depth, or segmentation).
 
 ## B.5 Prompt Template for Action Generation
 
 For action-related tasks, the model accepts a natural-language description of the intended behavior. The metadata information related to the action and video is populated in the JSON format. This format follows the same structured-caption convention used for video generation, while exposing action-specific fields for camera framing, temporal extent, conditioning frame rate, output resolution, and aspect ratio. The resulting prompt has the following form:
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     {
       "cinematography": {
         "framing": "<viewpoint description>"
@@ -1933,7 +1952,6 @@ Figure 32: **Multiview action prompt formatting.** When multiple viewpoints are 
 
 We use the following negative prompt for the base Cosmos3-Nano and Cosmos3-Super generators.
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     "subjects": [
       {
         "description": "Blurry, poorly defined subjects with inconsistent shapes and unrealistic proportions.",
@@ -2052,7 +2070,6 @@ The loop structure is:
 
 ![](images/3d251551def3b7754acb91b2c229970f79c321a218d18d42fbf2402c34fdcd2c.webp)
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     You are an expert image quality analyst specialising in AI-generated image evaluation.
     Your job is to produce an exhaustive defect report. Be meticulous: go beyond the obvious
     problems and look carefully for subtle, fleeting, or background issues too.
@@ -2111,7 +2128,6 @@ The loop structure is:
       "rationale": "<2-4 concise sentences>"
     }
 
-    [breaklines=true,breakanywhere=true,fontsize=]
     You are a precise text-to-image prompt engineer. Return valid JSON only, no markdown.
     Jointly coordinate the positive structured prompt and generator-side negative prompt so they do not contradict each other.
 
@@ -2181,7 +2197,7 @@ The loop structure is:
 
 # C Synthetic Dataset for Generator Training
 
-This appendix provides detailed descriptions of each synthetic data generation (SDG) dataset used in the generator mid-training, the distribution of the SDG datasets with respect to the pre-training video dataset, and a detailed ablation study with these SDG datasets in Cosmos 3 training. Table 24 summarizes the scale and provided modalities across the five datasets, with URL links to Hugging Face datasets; per-dataset cards follow.
+This appendix provides detailed descriptions of each synthetic data generation (SDG) dataset used in the generator mid-training, the distribution of the SDG datasets with respect to the pre-training video dataset, and a detailed ablation study with these SDG datasets in Cosmos 3 training. Table 22 summarizes the scale and provided modalities across the five datasets, with URL links to Hugging Face datasets; per-dataset cards follow.
 
 | Dataset | Clips | Resolution / FPS | RGB | Depth | Seg | BBox | Phys | Cam | Cap |
 |:---|---:|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -2191,7 +2207,7 @@ This appendix provides detailed descriptions of each synthetic data generation (
 | [SDG-SynHuman](https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Digital-Human-Scenes) | 236,937 | $1920{\times}1080$ / 30 |  |  | — | — | — |  | — |
 | [SDG-Warehouse](https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Warehouse-Operations-Scenes) | 122,952 | $1920{\times}1080$ / 30 |  |  |  |  | — |  | — |
 
-Table 24: **Overview of SDG datasets**. RGB, depth, instance segmentation (Seg), bounding boxes (BBox), physics state (Phys), camera parameters (Cam), and captions (Cap) indicate whether the modality is provided. “part.” denotes partial coverage (subset of clips or specific generators only).
+Table 22: **Overview of SDG datasets**. RGB, depth, instance segmentation (Seg), bounding boxes (BBox), physics state (Phys), camera parameters (Cam), and captions (Cap) indicate whether the modality is provided. “part.” denotes partial coverage (subset of clips or specific generators only).
 
 ## C.1 SDG-PhyxSim
 
@@ -2239,7 +2255,7 @@ The SDG-PhyxSim release comprises 76,489 independent simulation runs. Most scene
 
 **Metadata and annotations.**
 
-In addition to the modalities listed in Table 24, every camera of every run provides:
+In addition to the modalities listed in Table 22, every camera of every run provides:
 
 - *Dynamic per-object physics (NPZ).* Four files per camera—linear velocity (m/s), angular velocity (deg/s), cumulative rotation (rad), and center-of-mass displacement (m)—each an (`objects` $\times$ `frames` $\times$ $3$) tensor indexed by segmentation color, with per-axis bounds used to normalize the physics-colorized videos.
 
@@ -2351,7 +2367,7 @@ Environment assets include internal NVIDIA scenes, indoor scenes adapted from th
 
 The final SDG-SynHuman release contains 236,937 clips totaling 5,841 hours of video. Clips are rendered at 1080p and 30 fps, with durations between 60 and 120 seconds and an average duration of approximately 88.8 seconds. This corresponds to roughly 631 million RGB frames, with paired metric depth frames and camera parameters generated at the same temporal resolution.
 
-The dataset spans 4,050 unique digital human assets, 8,184 unique animations, 198 indoor environments, 200 outdoor city environments, and 14 camera-motion scenarios including static, flythrough, tracking, arc, egocentric, zig-zag, bird’s eye, tilt, shake, drift, breathing sway, dutch angle, zoom, and crab. Each scenario contains one 3D environment, one lighting condition, one camera trajectory, and one to nine digital humans, providing broad variation across human appearance, animation, scene context, and camera motion. The statistics of camera motion in this dataset are summarized in  Table 25 and  Table 26.
+The dataset spans 4,050 unique digital human assets, 8,184 unique animations, 198 indoor environments, 200 outdoor city environments, and 14 camera-motion scenarios including static, flythrough, tracking, arc, egocentric, zig-zag, bird’s eye, tilt, shake, drift, breathing sway, dutch angle, zoom, and crab. Each scenario contains one 3D environment, one lighting condition, one camera trajectory, and one to nine digital humans, providing broad variation across human appearance, animation, scene context, and camera motion. The statistics of camera motion in this dataset are summarized in  Table 23 and  Table 24.
 
 | Motion Type | \# scenes | Percentage | Description |
 |:---|:--:|:--:|:---|
@@ -2364,7 +2380,7 @@ The dataset spans 4,050 unique digital human assets, 8,184 unique animations, 19
 | birdseye | 6,571 | 2.77% | Top-down overhead camera perspective. |
 | Total | 190,670 | 100.00% | — |
 
-Table 25: **Primary camera-motion distribution in SDG-SynHuman.** Share of 190,670 scenes across seven primary types; each scene has exactly one primary camera motion type. See Table 26 for overlapping secondary camera-motion types.
+Table 23: **Primary camera-motion distribution in SDG-SynHuman.** Share of 190,670 scenes across seven primary types; each scene has exactly one primary camera motion type. See Table 24 for overlapping secondary camera-motion types.
 
 | Motion Type | Active Time (hours) | Description |
 |:---|:--:|:---|
@@ -2377,7 +2393,7 @@ Table 25: **Primary camera-motion distribution in SDG-SynHuman.** Share of 190,6
 | crab | 373.72 | Lateral translation while maintaining viewing direction. |
 | tilt | 195.33 | Up/down rotational motion around the horizontal axis. |
 
-Table 26: **Secondary camera-motion activity durations in SDG-SynHuman.** Secondary motions are compositional layers that may overlap temporally, therefore reported durations are independent per-motion totals rather than shares of a fixed duration budget.
+Table 24: **Secondary camera-motion activity durations in SDG-SynHuman.** Secondary motions are compositional layers that may overlap temporally, therefore reported durations are independent per-motion totals rather than shares of a fixed duration budget.
 
 **Metadata and annotations.**
 
@@ -2399,11 +2415,22 @@ Figure 45: **SDG-Warehouse dataset.** Sample view of the four scenarios and the 
 
 ![](images/1b99aadd75208fe27348ff832fb695546afa4107ede77f85d001216994d3931c.webp)
 
-To verify that synthetic content is genuinely complementary to the pre-training corpus, we analyze its position in the Cosmos-Embed1 video embedding space relative to clusters from the pre-training distribution. Fig. 46 visualizes the joint geometry of pre-training and SDG embeddings, while Fig. 46 quantifies the distance from each SDG source to the pre-training manifold using an in-distribution self-reference as a baseline. Together, these results show that SDG occupies long-tail regions of the embedding space that are not sufficiently covered by web-scale pre-training alone.
+| Source | CosSim $\uparrow$ | MMD$^2$ $\downarrow$ | \#Local |
+|:---|:--:|:--:|:--:|
+| *Pre-train (ref.)* | **0.796** | **0.005** | 19,934 |
+| SDG-DriveSim | 0.667 | 0.119 | 5,577 |
+| SDG-PhyxSim | 0.589 | 0.221 | 6,644 |
+| SDG-RobotSim | 0.627 | 0.162 | 9,760 |
+| SDG-SynHuman | 0.650 | 0.191 | 4,975 |
+| SDG-Warehouse | 0.712 | 0.361 | 1,920 |
+
+Table 25: **Distance from SDG to the pre-training manifold.** Computed on 100K random clips per source against the 20,000 centroids. *CosSim* is the mean of $\max_j \cos(\mathbf{g}_i, \mathbf{c}_j)$. *MMD$^2$* is an unbiased local Maximum Mean Discrepancy (RBF kernel, median-heuristic bandwidth). *\#Local* is the number of distinct centroids the source's neighborhood spans. All SDG sources sit far from the pre-training distribution—a necessary complement rather than a redundant subset.
+
+To verify that synthetic content is genuinely complementary to the pre-training corpus, we analyze its position in the Cosmos-Embed1 video embedding space relative to clusters from the pre-training distribution. Fig. 46 visualizes the joint geometry of pre-training and SDG embeddings, while Table 25 quantifies the distance from each SDG source to the pre-training manifold using an in-distribution self-reference as a baseline. Together, these results show that SDG occupies long-tail regions of the embedding space that are not sufficiently covered by web-scale pre-training alone.
 
 ## C.7 Ablation Study: Impact of SDG Datasets
 
-We study how different synthetic data generation (SDG) sources affect video generation quality and domain understanding by fine-tuning our pre-trained model (Cosmos3-Nano) on each source individually and jointly. We evaluate all variants using PAIBench-G T2V benchmark \[354\], which reports an overall score, a perceptual Quality score, and six domain-specific sub-scores: Common Sense, AV (autonomous vehicles), Robot, Industry, Human, and Physics. Results are summarized in Table 28.
+We study how different synthetic data generation (SDG) sources affect video generation quality and domain understanding by fine-tuning our pre-trained model (Cosmos3-Nano) on each source individually and jointly. We evaluate all variants using PAIBench-G T2V benchmark \[354\], which reports an overall score, a perceptual Quality score, and six domain-specific sub-scores: Common Sense, AV (autonomous vehicles), Robot, Industry, Human, and Physics. Results are summarized in Table 26.
 
 | **Model** | **Overall** | **Domain** | **Quality** | **Comm. Sense** | **AV** | **Robot** | **Industry** | **Human** | **Physics** |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -2415,7 +2442,7 @@ We study how different synthetic data generation (SDG) sources affect video gene
 | + SDG-SynHuman | <u>**79.79**</u> | <u>**87.16**</u> | 72.41 | <u>**92.55**</u> | <u>**71.33**</u> | <u>**88.60**</u> | 88.51 | 85.08 | 94.56 |  |
 | + SDG-All | **79.77** | **86.97** | <u>**72.56**</u> | **92.40** | **71.19** | **87.68** | **88.79** | 84.99 | **94.67** |  |
 
-Table 28: **Ablation study on synthetic data generation (SDG) datasets, evaluated on PAIBench-G T2V \[354\]**. Each model is fine-tuned from the same pre-trained baseline with data from one SDG source; SDG-All mixes all five sources. **Bold** denotes improvement over the baseline; <u>underline</u> marks the best score in each column. Colored deltas show change relative to the baseline (<span style="color: green!50!black">green</span> = improvement, <span style="color: red!70!black">red</span> = degradation).
+Table 26: **Ablation study on synthetic data generation (SDG) datasets, evaluated on PAIBench-G T2V \[354\]**. Each model is fine-tuned from the same pre-trained baseline with data from one SDG source; SDG-All mixes all five sources. **Bold** denotes improvement over the baseline; <u>underline</u> marks the best score in each column. Colored deltas show change relative to the baseline (<span style="color: green!50!black">green</span> = improvement, <span style="color: red!70!black">red</span> = degradation).
 
 **Domain-specific improvements.** A consistent pattern across all SDG variants is that each source lifts *different* domain-specific scores, reflecting the unique content distribution of each simulator. SDG-DriveSim yields the largest gain in the Robot domain ($+0.89$) and a strong Common Sense improvement ($+0.52$), reflecting the rich structured dynamics of driving scenarios. SDG-RobotSim improves perceptual Quality most among all sources ($+0.26$) and moderately lifts the Robot score ($+0.23$). SDG-Warehouse provides broad positive deltas across Overall, Domain, AV ($+0.29$), and Physics ($+0.21$), while maintaining strong in Robot ($+0.60$). SDG-PhyxSim delivers the largest single-domain gain: a $+0.85$ uplift in Industry and a $+0.80$ gain in Robot, driven by its physics-grounded industrial and manipulation content. SDG-SynHuman is the standout individual source, posting the best overall score ($79.79$) with the highest positive deltas in Domain ($+0.29$), Common Sense ($+0.66$), AV ($+0.47$), and Robot ($+1.23$). The breadth of human-centric synthetic content appears to provide a strong general-purpose signal that transfers across multiple evaluation domains.
 
@@ -2435,14 +2462,14 @@ Cosmos3-Edge uses a dense 2B backbone trained from scratch. Its training follows
 
 We evaluate our SFT model on a set of text benchmarks spanning reasoning, science, instruction following, long context, and general capabilities: HMMT25 Feb \[123\], GPQA \[239\], MMLU-Pro \[296\], AA-LCR \[10\], IFBench \[228\], and Scale AI Multi-Challenge \[261\]. We compare against Qwen3.5-2B \[234\], a strong baseline with the same model size.
 
-As shown in  Table 29, our text SFT model substantially outperforms Qwen3.5-2B on math reasoning and science benchmarks, such as HMMT25 Feb and GPQA. It yields comparable results on instruction-following and long-context evaluations, including IFBench and AA-LCR. However, it lags behind Qwen3.5-2B on general-domain benchmarks such as MMLU-Pro.
+As shown in  Table 27, our text SFT model substantially outperforms Qwen3.5-2B on math reasoning and science benchmarks, such as HMMT25 Feb and GPQA. It yields comparable results on instruction-following and long-context evaluations, including IFBench and AA-LCR. However, it lags behind Qwen3.5-2B on general-domain benchmarks such as MMLU-Pro.
 
 | **Model**        |          | **GPQA** |          | **AA-LCR** |          |          |
 |:-----------------|:--------:|:--------:|:--------:|:----------:|:--------:|:--------:|
 | Qwen3.5-2B       |   22.9   |   51.6   | **66.5** |  **25.6**  |   41.3   | **33.7** |
 | **Cosmos3-Edge** | **76.3** | **56.4** |   62.6   |    22.8    | **43.6** |   28.1   |
 
-Table 29: **Text benchmark results.** Comparing **Cosmos3-Edge** and Qwen3.5-2B across reasoning, science, instruction-following, and long-context evaluations. **Cosmos3-Edge** substantially improves mathematical and scientific reasoning capability on HMMT25 Feb and GPQA, while achieving comparable scores on IFBench and AA-LCR.
+Table 27: **Text benchmark results.** Comparing **Cosmos3-Edge** and Qwen3.5-2B across reasoning, science, instruction-following, and long-context evaluations. **Cosmos3-Edge** substantially improves mathematical and scientific reasoning capability on HMMT25 Feb and GPQA, while achieving comparable scores on IFBench and AA-LCR.
 
 # E Additional Ablation Study
 
@@ -2454,15 +2481,15 @@ In this study, we investigate how the Reasoner benefits the Generator model. We 
 
 |  | **Summary** | **Domain** | **Quality** | **I2V** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-11 (lr)12-17 (lr)18-19 **Bench** | **Und. tower** | Overall | Domain | Quality | C.S. | AV | Rob. | Ind. | Hum. | Phy. | Subj. | Bg. | Motion | Aesth. | Imag. | Cons. | Subj. | Bg. |
+| **Bench** | **Und. tower** | Overall | Domain | Quality | C.S. | AV | Rob. | Ind. | Hum. | Phy. | Subj. | Bg. | Motion | Aesth. | Imag. | Cons. | Subj. | Bg. |
 | T2V | Cosmos3 Reasoner | **74.3** | **75.7** | 73.0 | **81.2** | **54.9** | **71.3** | **78.4** | **76.2** | **89.2** | **96.0** | **96.8** | 99.4 | **55.2** | 71.4 | **19.1** | – | – |
 |  | Qwen-3 VL | 73.3 | 73.7 | **73.0** | 80.5 | 52.6 | 66.5 | 77.4 | 74.0 | 88.7 | 95.8 | 96.6 | **99.4** | 55.0 | **72.2** | 19.0 | – | – |
 | I2V | Cosmos3 Reasoner | **79.4** | **80.8** | **78.1** | 89.0 | 59.4 | **77.0** | **84.8** | **79.3** | **91.6** | **92.4** | **94.7** | 99.4 | **53.2** | 68.7 | **20.2** | **98.0** | **98.0** |
 |  | Qwen-3 VL | 79.0 | 80.0 | 78.0 | **89.7** | **59.8** | 74.0 | 84.0 | 78.3 | 91.4 | 92.0 | 94.5 | **99.4** | 53.1 | **69.3** | 20.1 | 97.9 | 97.9 |
 
-Table 30: **Understanding tower ablation.** We report domain and quality scores on PAIBench T2V and I2V for two variants that differ only in the pretrained model used to initialize the understanding tower while the Generator tower is trained from scratch: (1) Cosmos 3 Reasoner and (2) Qwen3-VL. Subject and background consistency are I2V-specific and not applicable to T2V. Initializing the understanding tower from the Cosmos3 Reasoner yields better domain scores on Physical AI domains than the Qwen3-VL variant.
+Table 28: **Understanding tower ablation.** We report domain and quality scores on PAIBench T2V and I2V for two variants that differ only in the pretrained model used to initialize the understanding tower while the Generator tower is trained from scratch: (1) Cosmos 3 Reasoner and (2) Qwen3-VL. Subject and background consistency are I2V-specific and not applicable to T2V. Initializing the understanding tower from the Cosmos3 Reasoner yields better domain scores on Physical AI domains than the Qwen3-VL variant.
 
-As shown in Table 30, replacing Qwen3-VL-8B with our Cosmos3-Nano Reasoner in the understanding tower yields consistent improvements in domain scores, particularly in Physical AI domains. On T2V, the Reasoner improves the overall Domain score from 73.7 to 75.7, with the largest gains concentrated in physically-grounded categories: Robot (+4.8, 66.5 → 71.3), Physics (+0.5, 88.7 → 89.2), AV (+2.3, 52.6 → 54.9), and Industry (+1.0, 77.4 → 78.4). A similar pattern holds on I2V, where the Domain score rises from 80.0 to 80.8, driven by gains in Common sense (+0.7), Industry (+0.8), Human (+1.0), and Physics (+0.2). These results suggest that the reasoner provides better embeddings for Physical AI domains for generator to learn. The quality scores for both models are comparable.
+As shown in Table 28, replacing Qwen3-VL-8B with our Cosmos3-Nano Reasoner in the understanding tower yields consistent improvements in domain scores, particularly in Physical AI domains. On T2V, the Reasoner improves the overall Domain score from 73.7 to 75.7, with the largest gains concentrated in physically-grounded categories: Robot (+4.8, 66.5 → 71.3), Physics (+0.5, 88.7 → 89.2), AV (+2.3, 52.6 → 54.9), and Industry (+1.0, 77.4 → 78.4). A similar pattern holds on I2V, where the Domain score rises from 80.0 to 80.8, driven by gains in Common sense (+0.7), Industry (+0.8), Human (+1.0), and Physics (+0.2). These results suggest that the reasoner provides better embeddings for Physical AI domains for generator to learn. The quality scores for both models are comparable.
 
 ## E.2 Choice of FPS Control
 
@@ -2474,7 +2501,7 @@ We score each clip on Video Quality (VQ; DOVER perceptual quality score \[67\])
     \text{MF} = (1 - |\text{DD} - \text{DD}_{\text{ref}}|)\,(1 - \text{MC}),
 \end{equation}$$ where $\text{DD}_{\text{ref}}$ is the per-band mean DD over the real-video reference set. The final Composite Score is the product of Video Quality and Motion Fidelity, reflecting adherence to motion magnitude without impacting the perceptual quality of generated videos. This is computed as $\mathbb{E}_{\text{FPS-band}}\!\left[(\text{VQ}) \cdot \text{MF}\right]$, computed per FPS band and then averaged across bands.
 
-Table 31 reports averages across the four FPS bands. Both mechanisms improve over Base individually; MRoPE FPS modulation alone yields a larger gain than the Text Control ($+1.12$ vs. $+0.77$ in composite). Combining the two produces the best composite score ($+1.30$ over Base). VQ stays within a 0.2-point window across all four settings, indicating that the gains are concentrated in motion fidelity rather than video perceptual quality, i.e. , the controls primarily improve temporal behavior. Based on these results, we adopt the Text Control + MRoPE FPS Modulation configuration for Cosmos 3 Generator.
+Table 29 reports averages across the four FPS bands. Both mechanisms improve over Base individually; MRoPE FPS modulation alone yields a larger gain than the Text Control ($+1.12$ vs. $+0.77$ in composite). Combining the two produces the best composite score ($+1.30$ over Base). VQ stays within a 0.2-point window across all four settings, indicating that the gains are concentrated in motion fidelity rather than video perceptual quality, i.e. , the controls primarily improve temporal behavior. Based on these results, we adopt the Text Control + MRoPE FPS Modulation configuration for Cosmos 3 Generator.
 
 | **Model** | **FPS Control Setting** | **Avg. VQ ($\uparrow$)** | **Avg. MF ($\uparrow$)** | **Avg. Composite ($\uparrow$)** |
 |:---|:---|:--:|:--:|:--:|
@@ -2483,7 +2510,7 @@ Table 31 reports averages across the four FPS bands. Both mechanisms improve ove
 | Cosmos3-Nano | MRoPE FPS Modulation | **13.03** | 0.7409 | 9.63 |
 | Cosmos3-Nano | **Text Control + MRoPE FPS Modulation** | 12.84 | **0.7649** | **9.81** |
 
-Table 31: **FPS control ablation on Cosmos3-Nano.** Scores are averaged across four FPS bands (10, 15, 24, 30). VQ is the DOVER video quality score; MF is motion fidelity (0–1); Composite $= \mathbb{E}_{\text{band}}[(\text{VQ}) \cdot \text{MF}]$. **Bold** indicates best in the column. Text Control + MRoPE FPS Modulation is the most performant control setting that demonstrates adherence to reference FPS band motion while preserving perceptual quality.
+Table 29: **FPS control ablation on Cosmos3-Nano.** Scores are averaged across four FPS bands (10, 15, 24, 30). VQ is the DOVER video quality score; MF is motion fidelity (0–1); Composite $= \mathbb{E}_{\text{band}}[(\text{VQ}) \cdot \text{MF}]$. **Bold** indicates best in the column. Text Control + MRoPE FPS Modulation is the most performant control setting that demonstrates adherence to reference FPS band motion while preserving perceptual quality.
 
 ## E.3 Audio Data in Pre-Training
 
@@ -2491,32 +2518,32 @@ We investigate the impact of including audio during continued pre-training on vi
 
 |  | **Summary** | **Domain** | **Quality** | **I2V** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-11 (lr)12-17 (lr)18-19 **Bench** | **Variant** | Overall | Domain | Quality | C.S. | AV | Rob. | Ind. | Hum. | Phy. | Subj. | Bg. | Motion | Aesth. | Imag. | Cons. | Subj. | Bg. |
+| **Bench** | **Variant** | Overall | Domain | Quality | C.S. | AV | Rob. | Ind. | Hum. | Phy. | Subj. | Bg. | Motion | Aesth. | Imag. | Cons. | Subj. | Bg. |
 | T2V | Without Audio | 78.6 | 83.8 | **73.4** | 90.7 | 64.7 | 81.9 | 84.4 | 82.7 | **94.8** | **95.9** | **97.1** | **99.5** | **57.3** | **70.6** | 19.8 | – | – |
 |  | With Audio | **79.1** | **85.0** | 73.2 | **91.5** | **67.9** | **83.8** | **86.1** | **83.7** | 93.8 | 95.5 | 96.9 | **99.5** | 57.1 | 70.2 | **19.9** | – | – |
 | I2V | Without Audio | 81.7 | 85.1 | **78.4** | 93.2 | 67.5 | 82.0 | 86.0 | 83.2 | **95.1** | **93.3** | **95.1** | **99.5** | **55.0** | 67.6 | **20.4** | **98.4** | **98.3** |
 |  | With Audio | **82.2** | **85.9** | **78.4** | **93.6** | **68.6** | **84.2** | **86.5** | **84.3** | 94.8 | 92.9 | 94.9 | 99.4 | **55.0** | **67.9** | **20.4** | 98.2 | 98.2 |
 
-Table 32: **Effect of introducing audio data during pre-training.** We report PAIBench T2V and I2V scores after continued pre-training of two generator variants that differ only in whether audio is used during training. The video data is shared across both experiments.
+Table 30: **Effect of introducing audio data during pre-training.** We report PAIBench T2V and I2V scores after continued pre-training of two generator variants that differ only in whether audio is used during training. The video data is shared across both experiments.
 
-The results in Table 32 show that continued training without audio leads to a drop in both T2V and I2V scores, suggesting that joint video-audio pre-training does not degrade video generation quality and may provide a modest benefit even when evaluated purely on video-centric metrics.
+The results in Table 30 show that continued training without audio leads to a drop in both T2V and I2V scores, suggesting that joint video-audio pre-training does not degrade video generation quality and may provide a modest benefit even when evaluated purely on video-centric metrics.
 
 ## E.4 Synergy Between Action Modes
 
-As described in Sec. 2.2.2 and summarized in Fig. 4, Cosmos 3 supports three action generation modes: forward dynamics (FD), inverse dynamics (ID), and joint video-action prediction (policy). We ablate whether a single joint action model can share useful structure across these modes. We use the PushT dataset and Cosmos3-Edge for this experiment. The model is trained for three single-mode action checkpoints for 2K steps each against one joint FD/ID/policy checkpoint trained for 6K steps, so that each mode is trained for the same amount of optimization steps. We report the PSNR for FD and MSE for ID. For policy mode, we report the policy coverage ratio of the T block and target region aggregated across 50 different initializations, with 10 rollouts from each starting point. The results are summarized in Table 33.
+As described in Sec. 2.2.2 and summarized in Fig. 4, Cosmos 3 supports three action generation modes: forward dynamics (FD), inverse dynamics (ID), and joint video-action prediction (policy). We ablate whether a single joint action model can share useful structure across these modes. We use the PushT dataset and Cosmos3-Edge for this experiment. The model is trained for three single-mode action checkpoints for 2K steps each against one joint FD/ID/policy checkpoint trained for 6K steps, so that each mode is trained for the same amount of optimization steps. We report the PSNR for FD and MSE for ID. For policy mode, we report the policy coverage ratio of the T block and target region aggregated across 50 different initializations, with 10 rollouts from each starting point. The results are summarized in Table 31.
 
 | **Training setting** | **FD PSNR $\uparrow$** | **ID MSE $\downarrow$** | **Policy Coverage $\uparrow$** |
 |:---|:--:|:--:|:--:|
 | 2K single-mode | **27.13** | $1.11 \times 10^{-3}$ | 74.1% |
 | 6K joint FD/ID/policy | 26.22 | $\boldsymbol{3.09 \times 10^{-4}}$ | **77.3%** |
 
-Table 33: **PushT action-mode synergy.** We compare single-mode FD, ID, and policy checkpoints trained for 2K steps each against one joint FD/ID/policy checkpoint trained for 6K steps. Lower is better for ID MSE; higher is better for FD PSNR and policy coverage. **Bold** indicates the better value in each column.
+Table 31: **PushT action-mode synergy.** We compare single-mode FD, ID, and policy checkpoints trained for 2K steps each against one joint FD/ID/policy checkpoint trained for 6K steps. Lower is better for ID MSE; higher is better for FD PSNR and policy coverage. **Bold** indicates the better value in each column.
 
 The joint FD/ID/policy checkpoint improves the action-side metrics while preserving comparable forward-dynamics quality. Compared with the single-mode checkpoints, ID MSE decreases from $1.11 \times 10^{-3}$ to $3.09 \times 10^{-4}$, a 72% relative reduction, and policy coverage increases from 74.1% to 77.3%. FD PSNR decreases from 27.13 to 26.22, indicating a modest tradeoff in reconstruction fidelity. Overall, the joint checkpoint provides the best policy coverage and ID accuracy under the same per-mode optimization budget, suggesting that the action modes share useful structure even though FD quality benefits slightly from single-mode specialization.
 
 ## E.5 Video-Action Consistency
 
-In addition to the closed-loop success rate reported in §6.2.5 "Robot manipulation (policy)", we evaluate how well the video and action streams jointly predicted by Cosmos3-Nano-Policy-DROID remain aligned on RoboLab. Cosmos3-Nano-Policy-DROID is trained only on DROID, so RoboLab provides a held-out environment for testing this video-action consistency. For each predicted action chunk, we execute the same chunk in the RoboLab simulator and compute PSNR between the model-predicted video and the resulting simulator rollout, then aggregate the scores across action chunks for the left and wrist camera views. The left third-person view achieves 23.19 dB, comparable to the PSNR levels achieved by our robotics forward-dynamics models on DROID (Table 20). The wrist (eye-in-hand) view is more challenging because the camera moves with the end-effector and the model must infer newly revealed content; nevertheless, it reaches 17.33 dB. These results indicate strong consistency between the predicted actions and predicted videos. Figure 47 visualizes this consistency: the predicted frames closely match the corresponding frames from simulator rollouts initialized from the same state.
+In addition to the closed-loop success rate reported in §6.2.5 "Robot manipulation (policy)", we evaluate how well the video and action streams jointly predicted by Cosmos3-Nano-Policy-DROID remain aligned on RoboLab. Cosmos3-Nano-Policy-DROID is trained only on DROID, so RoboLab provides a held-out environment for testing this video-action consistency. For each predicted action chunk, we execute the same chunk in the RoboLab simulator and compute PSNR between the model-predicted video and the resulting simulator rollout, then aggregate the scores across action chunks for the left and wrist camera views. The left third-person view achieves 23.19 dB, comparable to the PSNR levels achieved by our robotics forward-dynamics models on DROID (Table 18). The wrist (eye-in-hand) view is more challenging because the camera moves with the end-effector and the model must infer newly revealed content; nevertheless, it reaches 17.33 dB. These results indicate strong consistency between the predicted actions and predicted videos. Figure 47 visualizes this consistency: the predicted frames closely match the corresponding frames from simulator rollouts initialized from the same state.
 
 ![](images/ad3011e92c026fd0b66dbc2d6202bf44ff795e654a175f690e80e714f0c6bd6c.webp)
 
@@ -2535,13 +2562,13 @@ Figure 47: **Predicted video vs. simulator rollout on RoboLab.** For the wrist 
 
 **Annotation protocol.** Each video receives up to 16 atomic binary questions from the three-layer pipeline above, and each (video, question) pair is independently rated by *two* human annotators. If the two annotators agree, the consensus answer is recorded as the canonical response; if they disagree, the question is escalated to a third *quality-control (QC) reviewer*, whose answer is final. This double-rating + QC-tiebreaker workflow yields a single canonical answer per (video, question) pair, bounds the contribution of any single annotator, and produces the auditable response stream that the scoring formulas in Equations 12–13 operate on.
 
-**Question design and iteration.** Authoring and refining atomic questions targets two goals: **low variance** (re-running the same model on the same prompts produces a similar score), and **GT saturation** (real videos paired with the prompts score at or near $100\%$). We use these criteria to evaluate candidate questions and to iterate the question bank, revising or dropping items that fail any criterion. The process is ongoing: the GT score remains below $100\%$ (Table 34 and Table 35), so question-bank refinement continues.
+**Question design and iteration.** Authoring and refining atomic questions targets two goals: **low variance** (re-running the same model on the same prompts produces a similar score), and **GT saturation** (real videos paired with the prompts score at or near $100\%$). We use these criteria to evaluate candidate questions and to iterate the question bank, revising or dropping items that fail any criterion. The process is ongoing: the GT score remains below $100\%$ (Table 32 and Table 33), so question-bank refinement continues.
 
-**Reliability and confidence intervals.** The current T2V evaluation pool samples 100 prompts from PAIBench-G, with 5 random-seed generations per prompt and up to 20 questions per video, yielding up to 10,000 binary observations per model checkpoint. Treating each as an independent Bernoulli trial with underlying Yes-rate $p = \mathrm{HUE}(m)/100$, the 95% confidence interval on the model-level HUE score (in percentage points) is $\mathrm{HUE}(m) \pm 100 \cdot 1.96\sqrt{p(1-p)/N}$ with $N$ the observation count; in practice this gives CI$_{95}$ widths around $\pm 0.6$ points for top-tier scores on the scale of Table 34. Atomic binary judgments reduce within-annotator variance compared to Likert-scale grading, where the annotator must integrate multiple observations, weigh them, and map onto an arbitrary scale. Each of these three operations introduces noise. The *Real video GT* row scores 93.6 on T2V prompts and 94.4 on I2V prompts, reflecting (i) minor residual prompt–video mismatches in the sampled PAIBench-G pairs despite manual review, and (ii) imperfections in the auto-generated question set, where overly strict, ambiguous, or off-target questions can yield No or Unclear on a real video. We treat the gap from GT to $100\%$ as a north-star for ongoing question-bank refinement.
+**Reliability and confidence intervals.** The current T2V evaluation pool samples 100 prompts from PAIBench-G, with 5 random-seed generations per prompt and up to 20 questions per video, yielding up to 10,000 binary observations per model checkpoint. Treating each as an independent Bernoulli trial with underlying Yes-rate $p = \mathrm{HUE}(m)/100$, the 95% confidence interval on the model-level HUE score (in percentage points) is $\mathrm{HUE}(m) \pm 100 \cdot 1.96\sqrt{p(1-p)/N}$ with $N$ the observation count; in practice this gives CI$_{95}$ widths around $\pm 0.6$ points for top-tier scores on the scale of Table 32. Atomic binary judgments reduce within-annotator variance compared to Likert-scale grading, where the annotator must integrate multiple observations, weigh them, and map onto an arbitrary scale. Each of these three operations introduces noise. The *Real video GT* row scores 93.6 on T2V prompts and 94.4 on I2V prompts, reflecting (i) minor residual prompt–video mismatches in the sampled PAIBench-G pairs despite manual review, and (ii) imperfections in the auto-generated question set, where overly strict, ambiguous, or off-target questions can yield No or Unclear on a real video. We treat the gap from GT to $100\%$ as a north-star for ongoing question-bank refinement.
 
-**T2V leaderboard.** Table 34 reports current T2V results across our model panel and the strongest external T2V baselines. Veo-3.1 leads overall (91.3) and Seedance-1.5-Pro is second (90.0); Cosmos3-Super is the best open-source generator at 89.3, ahead of Wan2.2-A14B (88.2) and Cosmos3-Nano (87.6). The per-dimension picture is more favorable to Cosmos3-Super: it is the best open-source model on 9 of 12 axes, and beats every generator, including closed-source, on AV (87.7) and Physics (91.5). The gap from the strongest generator to real video (*Real video GT*, 93.6) is $\sim$2.3 points overall, leaving meaningful headroom for the next round.
+**T2V leaderboard.** Table 32 reports current T2V results across our model panel and the strongest external T2V baselines. Veo-3.1 leads overall (91.3) and Seedance-1.5-Pro is second (90.0); Cosmos3-Super is the best open-source generator at 89.3, ahead of Wan2.2-A14B (88.2) and Cosmos3-Nano (87.6). The per-dimension picture is more favorable to Cosmos3-Super: it is the best open-source model on 9 of 12 axes, and beats every generator, including closed-source, on AV (87.7) and Physics (91.5). The gap from the strongest generator to real video (*Real video GT*, 93.6) is $\sim$2.3 points overall, leaving meaningful headroom for the next round.
 
-**I2V leaderboard.** Table 35 reports the parallel I2V evaluation. Veo-3.1 leads overall (89.7), with Cosmos3-Super trailing by only $0.1$ points (89.6); Cosmos3-Nano (88.6) edges Wan2.2-A14B (88.4) and Seedance-1.5-Pro (87.6). Cosmos3-Super beats every generator outright on Visual Integrity (94.2), Robotics (91.1), and Miscellaneous (94.8), and ties Veo-3.1 for the lead on Semantic Alignment (both 90.3); Cosmos3-Nano wins AV (87.6) outright; Wan2.2-A14B wins Physics (91.9). The full I2V slate spans $\sim$9 points across generators.
+**I2V leaderboard.** Table 33 reports the parallel I2V evaluation. Veo-3.1 leads overall (89.7), with Cosmos3-Super trailing by only $0.1$ points (89.6); Cosmos3-Nano (88.6) edges Wan2.2-A14B (88.4) and Seedance-1.5-Pro (87.6). Cosmos3-Super beats every generator outright on Visual Integrity (94.2), Robotics (91.1), and Miscellaneous (94.8), and ties Veo-3.1 for the lead on Semantic Alignment (both 90.3); Cosmos3-Nano wins AV (87.6) outright; Wan2.2-A14B wins Physics (91.9). The full I2V slate spans $\sim$9 points across generators.
 
 | **Model** | **Type** | **Overall** | **Sem.**, **Align.** | **Phys.**, **Laws** | **Geo.**, **Reas.** | **Vis.**, **Integ.** | **C.S.** | **AV** | **Rob.** | **Ind.** | **Hum.** | **Phy.** | **Misc.** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -2557,7 +2584,7 @@ Figure 47: **Predicted video vs. simulator rollout on RoboLab.** For the wrist 
 | Veo-3.1 | Closed-sourced | **91.3** | **94.3** | <u>87.7</u> | **91.0** | **93.9** | **92.7** | 85.6 | **91.5** | **94.7** | <u>90.3</u> | 90.4 | **95.8** |
 | Seedance-1.5-Pro | Closed-sourced | <u>90.0</u> | 91.2 | **88.4** | <u>89.8</u> | 92.8 | <u>90.5</u> | 83.6 | <u>89.0</u> | <u>92.9</u> | **90.7** | <u>91.4</u> | 91.7 |
 
-Table 34: **Cosmos HUE T2V leaderboard.** Per-dimension and per-domain breakdowns (%; higher is better). Left block: Overall HUE plus the four dimensions (Semantic Alignment, Physical Laws, Geometric Reasoning, Visual Integrity). Right block (after the rule): Overall HUE restricted to each PAIBench-G prompt domain (**C.S.**, **AV**, **Rob.**, **Ind.**, **Hum.**, **Phy.**, **Misc.** abbreviate Common Sense, Autonomous Vehicle, Robotics, Industry, Human, Physics, Miscellaneous). <span style="color: nvidiagreen!60!black">**Cosmos 3 generators (ours)**</span> are shaded green; *Real video GT* is the upper reference. **Bold** marks the best in the column, <u>underline</u> the second best. **Cosmos3-Super** leads open-source on 9 of 12 axes and beats every generator, including closed-source, on AV (87.7) and Physics (91.5).
+Table 32: **Cosmos HUE T2V leaderboard.** Per-dimension and per-domain breakdowns (%; higher is better). Left block: Overall HUE plus the four dimensions (Semantic Alignment, Physical Laws, Geometric Reasoning, Visual Integrity). Right block (after the rule): Overall HUE restricted to each PAIBench-G prompt domain (**C.S.**, **AV**, **Rob.**, **Ind.**, **Hum.**, **Phy.**, **Misc.** abbreviate Common Sense, Autonomous Vehicle, Robotics, Industry, Human, Physics, Miscellaneous). <span style="color: nvidiagreen!60!black">**Cosmos 3 generators (ours)**</span> are shaded green; *Real video GT* is the upper reference. **Bold** marks the best in the column, <u>underline</u> the second best. **Cosmos3-Super** leads open-source on 9 of 12 axes and beats every generator, including closed-source, on AV (87.7) and Physics (91.5).
 
 | **Model** | **Type** | **Overall** | **Sem.**, **Align.** | **Phys.**, **Laws** | **Geo.**, **Reas.** | **Vis.**, **Integ.** | **C.S.** | **AV** | **Rob.** | **Ind.** | **Hum.** | **Phy.** | **Misc.** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -2573,7 +2600,7 @@ Table 34: **Cosmos HUE T2V leaderboard.** Per-dimension and per-domain breakdown
 | Veo-3.1 | Closed-sourced | **89.7** | **90.3** | **87.7** | **89.2** | 93.2 | **92.3** | 86.0 | 88.6 | **93.4** | **87.2** | 91.2 | <u>94.3</u> |
 | Seedance-1.5-Pro | Closed-sourced | 87.6 | 87.7 | 85.4 | 86.5 | 91.8 | 89.5 | 82.9 | 85.7 | 90.6 | 85.7 | 90.6 | 93.0 |
 
-Table 35: **Cosmos HUE I2V leaderboard.** Per-dimension and per-domain breakdowns (%; same protocol as Table 34, with image conditioning). Layout, domain abbreviations, color shading, and **bold**/<u>underline</u> conventions match Table 34.
+Table 33: **Cosmos HUE I2V leaderboard.** Per-dimension and per-domain breakdowns (%; same protocol as Table 32, with image conditioning). Layout, domain abbreviations, color shading, and **bold**/<u>underline</u> conventions match Table 32.
 
 # G Contributors and Acknowledgments
 

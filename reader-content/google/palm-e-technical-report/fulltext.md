@@ -126,7 +126,7 @@ Figure 4: Planning success results in the TAMP environment (1% data) for PaLM-E-
 
 |  | Object- | LLM | Embodied VQA | Planning |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-7(lr)8-9 |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
 |  | centric | pre-train | $\text{q}_1$ | $\text{q}_2$ | $\text{q}_3$ | $\text{q}_4$ | $\text{p}_1$ | $\text{p}_2$ |
 | SayCan (oracle afford.) \[1\] |  | \- | \- | \- | \- | 38.7 | 33.3 |  |
 | PaLI (zero-shot) \[10\] |  | \- | 0.0 | 0.0 | \- | \- | \- |  |
@@ -143,7 +143,7 @@ Table 1: Comparison of different input representations on TAMP environment (in t
 
 | *Zero-shot Baselines* |  |  | Task 1 | Task 2 | Task 3 |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 7-9 (lr)10-12 (lr)13-15 SayCan (oracle afford.) \[1\] |  |  |  | 0.0 |  |  | \- |  |  | \- |  |  |  |  |
+| SayCan (oracle afford.) \[1\] |  |  |  | 0.0 |  |  | \- |  |  | \- |  |  |  |  |
 | PaLI \[10\] |  |  |  | 0.0 |  |  | \- |  |  | \- |  |  |  |  |
 |  | trained | from | LLM+ViT | LLM | Task | *\# Demos* |  |  |  |  |  |  |  |  |
 | *PaLM-E-* | on | scratch | pretrain | frozen | finetune | *10* | *20* | *40* | *10* | *20* | *40* | *10* | *20* | *80* |

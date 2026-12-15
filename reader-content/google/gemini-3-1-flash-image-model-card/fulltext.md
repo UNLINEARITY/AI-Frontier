@@ -8,8 +8,6 @@ ocr_sha256: c36f30d97e53a6cb3095ddc7c4ba2aa3166da6282aea28f0bc447ec7806aa272
 
 # Gemini 3.1 Flash Image Model Card
 
-# Gemini 3.1 Flash Image - Model Card
-
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
 Published / Model Release: February 2026
@@ -96,11 +94,11 @@ Regression sets: popular use cases observed on Gemini 2.5 Flash Image and Gemini
 
 Results: Results for Gemini 3.1 Flash Image are below.
 
-## Capabilities: Text-to-Image
+**Capabilities: Text-to-Image**
 
 <table><tr><td>Capability Benchmark</td><td>Gemini 3.1 Flash Image (Thinking + Text Search + Image Search)</td><td>Gemini 3.1 Flash Image</td><td>Gemini 2.5 Flash Image (“Nano Banana”)</td><td>Gemini 3 Pro Image (“Nano Banana Pro”)</td><td>GPT-Image 1.5</td><td>Seedream 5.0 Lite</td><td>Grok Imagine Image Pro</td></tr><tr><td>Overall Preference (GenAI-Bench)</td><td> $1079.0 \pm 7.0$ </td><td> $1073.0 \pm 5.0$ </td><td> $942.0 \pm 6.0$ </td><td> $1021.0 \pm 5.0$ </td><td> $1047.0 \pm 5.0$ </td><td> $928.0 \pm 8.0$ </td><td> $906.0 \pm 6.0$ </td></tr><tr><td>Visual Quality (GenAI-Bench)</td><td> $1140.0 \pm 6.0$ </td><td> $1129.0 \pm 6.0$ </td><td> $929.0 \pm 6.0$ </td><td> $1043.0 \pm 5.0$ </td><td> $975.0 \pm 5.0$ </td><td> $759.0 \pm 10.0$ </td><td> $953.0 \pm 5.0$ </td></tr><tr><td>Infographics (Factuality)</td><td> $1114.0 \pm 14.0$ </td><td> $1074.0 \pm 12.0$ </td><td> $881.0 \pm 13.0$ </td><td> $1102.0 \pm 13.0$ </td><td> $985.0 \pm 12.0$ </td><td> $890.0 \pm 22.0$ </td><td> $942.0 \pm 21.0$ </td></tr></table>
 
-## Capabilities: Editing
+**Capabilities: Editing**
 
 <table><tr><td>Capability Benchmark</td><td>Gemini 3.1 Flash Image (Thinking + Text Search + Image Search</td><td>Gemini 3.1 Flash Image</td><td>Gemini 2.5 Flash Image (“Nano Banana”)</td><td>Gemini 3 Pro Image (“Nano Banana Pro”)</td><td>GPT-Image 1.5</td><td>Seedream 5.0 Lite</td><td>Grok Imagine Image Pro</td></tr><tr><td>General Editing</td><td> $1065.0 \pm 9.0$ </td><td> $1047.0 \pm 9.0$ </td><td> $913.0 \pm 9.0$ </td><td> $1051.0 \pm 10.0$ </td><td> $995.0 \pm 8.0$ </td><td> $937.0 \pm 9.0$ </td><td> $989.0 \pm 8.0$ </td></tr><tr><td>Character Editing</td><td> $1056.0 \pm 7.0$ </td><td> $1049.0 \pm 7.0$ </td><td> $952.0 \pm 7.0$ </td><td> $1050.0 \pm 8.0$ </td><td> $1025.0 \pm 7.0$ </td><td> $894.0 \pm 8.0$ </td><td> $972.0 \pm 7.0$ </td></tr><tr><td>Creative</td><td> $1023.0 \pm 7.0$ </td><td> $1031.0 \pm 7.0$ </td><td> $976.0 \pm 7.0$ </td><td> $1004.0 \pm 7.0$ </td><td> $1017.0 \pm 7.0$ </td><td> $938.0 \pm 7.0$ </td><td> $1016.0 \pm 7.0$ </td></tr><tr><td>Object/Environment Editing</td><td> $1029.0 \pm 8.0$ </td><td> $1018.0 \pm 8.0$ </td><td> $945.0 \pm 8.0$ </td><td> $1042.0 \pm 10.0$ </td><td> $976.0 \pm 8.0$ </td><td> $946.0 \pm 9.0$ </td><td> $1022.0 \pm 8.0$ </td></tr><tr><td>Multi-Input (1-3)</td><td> $1037.0 \pm 8.0$ </td><td> $1016.0 \pm 8.0$ </td><td> $919.0 \pm 9.0$ </td><td> $1056.0 \pm 12.0$ </td><td> $1014.0 \pm 9.0$ </td><td> $951.0 \pm 9.0$ </td><td>N/A</td></tr><tr><td>Stylization</td><td> $1045.0 \pm 7.0$ </td><td> $1031.0 \pm 7.0$ </td><td> $862.0 \pm 8.0$ </td><td> $1045.0 \pm 9.0$ </td><td> $996.0 \pm 7.0$ </td><td> $984.0 \pm 7.0$ </td><td> $1021.0 \pm 8.0$ </td></tr></table>
 

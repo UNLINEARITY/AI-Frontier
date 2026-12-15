@@ -237,12 +237,12 @@ The training recipe is summarized in Table 3. We maintain a validation set of u
 | 256 px T2I | $\mathcal{O}$(1)B images | 1 | 1 | 48 | 1536 | 9216 | 1e-4 | 210k | 1.94B |
 | 256 px T2I/V | $\mathcal{O}$(100)M clips | 4 | 1 | 4 | 3072 | 1536 | 6e-5 | 123k | 173.6M |
 |  |  | 4 | 1 | 4 | 6144 | 3072 | 6e-5 | 72k | 221.2M |
-| 2-10 | **Total** |  |  |  |  |  |  | **185k** | **394.8M** |
+|  | **Total** |  |  |  |  |  |  | **185k** | **394.8M** |
 | 768 px T2I/V |  | 4 | 1 | 2 | 6144 | 1536 | 6e-5 | 19.6k | 30.1M |
 |  |  | 4 | 1 | 2 | 6144 | 1536 | 3e-5 | 11k | 16.9M |
 |  |  | 4 | 2 | 1 | 6144 | 768 | 2e-5 | 15.9k | 12.2M |
 |  |  | 4 | 2 | 1 | 4096 | 512 | 1e-5 | 28k | 14.6M |
-| 2-10 | **Total** |  |  |  |  |  |  | **74.5k** | **73.8M** |
+|  | **Total** |  |  |  |  |  |  | **74.5k** | **73.8M** |
 
 Table 3: **Progressive recipe and datasets for T2I/V pre-training.** Note that: (1) besides the listed video datasets, the same image dataset used for T2I training is also used in T2I/V training with a ratio of 1:10 over video data, and (2) the video datasets of difference sources are sampled with ratios respecting to the volume of the dataset
 
@@ -998,11 +998,11 @@ Next, we map the remaining events to one of three categories: speech, non-vocal 
 |   Diegetic   |         sound         |                                   |
 |              |         voice         |              $> 0.2$              |
 |              |     voice + sound     |                                   |
-|     2-3      |         music         |                                   |
+|  |         music         |                                   |
 |              |     music + sound     |              $> 0.3$              |
 |              | voice + music + sound |                                   |
 | Non-diegetic |         music         |              $< 0.1$              |
-|     2-3      |     sound + music     |       $> 0.1$ and $< 0.25$        |
+|  |     sound + music     |       $> 0.1$ and $< 0.25$        |
 |    Mixed     | sound + voice + music |       $> 0.1$ and $< 0.25$        |
 
 Table 24: **Pre-training data categorization.** We show the categories, AED tags, and CAVTP thresholds used for grouping.
@@ -1147,8 +1147,8 @@ Figure 30: **Video to SFX generation samples of <span class="smallcaps">Movie Ge
 
 | Dataset | Baseline | Type | <span class="smallcaps">Movie Gen Audio</span> net win rate vs. baseline |  |  |  |  |
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 4-8 |  |  | Quality | Video-SFX Alignment |  |  |  |
-| 4-6 (lr)7-8 |  |  | Ovr. | Nat. | Pro. | Corr. | Sync. |
+|  |  |  | Quality | Video-SFX Alignment |  |  |  |
+|  |  |  | Ovr. | Nat. | Pro. | Corr. | Sync. |
 |  | Diff-Foley \[110\] | V2A | $76.6_{\pm 12.6}$ | $48.1_{\pm 15.6}$ | $79.5_{\pm 11.1}$ | $61.6_{\pm 13.0}$ | $46.1_{\pm 14.3}$ |
 |  | FoleyCraft \[208\] | V2A | $69.2_{\pm 14.1}$ | $57.2_{\pm 16.3}$ | $69.2_{\pm 14.1}$ | $50.4_{\pm 13.4}$ | $49.7_{\pm 17.0}$ |
 |  | VTA-LDM \[191\] | V2A | $32.9_{\pm 18.5}$ | $31.5_{\pm 18.5}$ | $38.2_{\pm 18.9}$ | $47.4_{\pm 16.7}$ | $50.4_{\pm 16.3}$ |
@@ -1184,10 +1184,10 @@ Among the baselines, commercial models generally outperforms open-sourced models
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  |  | <span class="smallcaps">Movie Gen Audio</span> net win rate vs. baseline |  |  |  |  |  |  |
 | Dataset | Baseline method | Quality | Video-SFX Alignment | Video-Music Alignment |  |  |  |  |  |
-| 2-3 (lr)4-6 (lr)7-8 (lr)9-10 | SFX Model | Music Model | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
+|  | SFX Model | Music Model | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
 | *joint sound effect and music generation* |  |  |  |  |  |  |  |  |  |
 | MGen SFX+music | S&H TV2A | $89.9_{\pm 5.0}$ | $82.4_{\pm 5.9}$ | $89.9_{\pm 5.0}$ | $76.1_{\pm 6.7}$ | $81.3_{\pm 6.5}$ | $67.5_{\pm 8.8}$ | $71.8_{\pm 8.3}$ |  |
-| 2-10 *separate sound effect and music generation* |  |  |  |  |  |  |  |  |  |
+| *separate sound effect and music generation* |  |  |  |  |  |  |  |  |  |
 |  | S&H TV2A | S&H TV2A | $67.7_{\pm 8.6}$ | $69.3_{\pm 8.4}$ | $66.4_{\pm 8.7}$ | $48.6_{\pm 9.4}$ | $42.3_{\pm 7.6}$ | $59.3_{\pm 8.4}$ | $65.1_{\pm 9.6}$ |
 |  | S&H TV2A | External API T2A | $12.5_{\pm 11.8}$ | $11.3_{\pm 11.4}$ | $11.3_{\pm 11.9}$ | $55.2_{\pm 9.8}$ | $57.4_{\pm 9.0}$ | $32.5_{\pm 12.3}$ | $26.8_{\pm 9.3}$ |
 |  | Diff-Foley V2A | External API T2A | $27.4_{\pm 11.1}$ | $20.6_{\pm 11.1}$ | $28.0_{\pm 10.9}$ | $25.2_{\pm 11.1}$ | $22.7_{\pm 8.4}$ | $49.2_{\pm 9.3}$ | $42.2_{\pm 11.0}$ |
@@ -1246,7 +1246,7 @@ Table 32 presents the pairwise subjective evaluation results on audio quality an
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | Subjective: <span class="smallcaps">Movie Gen Audio</span> extension net win rate vs. baseline |  |  |  |  |  |  |
 | Dataset | Baseline method | Quality | Video-SFX Alignment | Video-Music Alignment |  |  |  |  |
-| 3-5 (lr)6-7 (lr)8-9 |  | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
+|  |  | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
 | SGen SFX+music | <span class="smallcaps">Movie Gen Audio</span> stitch | $34.5_{\pm 11.4}$ | $33.7_{\pm 11.1}$ | $34.5_{\pm 11.6}$ | $19.6_{\pm 10.0}$ | $5.6_{\pm 11.9}$ | $20.3_{\pm 10.8}$ | $26.5_{\pm 9.9}$ |
 |  | Seeing&Hearing | $85.1_{\pm 5.6}$ | $79.5_{\pm 6.5}$ | $85.1_{\pm 5.6}$ | $66.2_{\pm 7.9}$ | $61.0_{\pm 9.8}$ | $54.6_{\pm 10.5}$ | $26.2_{\pm 8.8}$ |
 
@@ -1262,7 +1262,7 @@ We ablate critical design decisions for <span class="smallcaps">Movie Gen Audio<
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Dataset | Prompted audio qual. | A net win rate vs. B |  |  |  |  |  |
 |  |  |  | Quality | Video-SFX Alignment |  |  |  |
-| 4-6 (lr)7-8 | Model A | Model B | Ovr. | Nat. | Pro. | Corr. | Sync. |
+|  | Model A | Model B | Ovr. | Nat. | Pro. | Corr. | Sync. |
 | SFX | 5.5 | 5.0 | $54.6_{\pm 20.0}$ | $50.0_{\pm 21.7}$ | $54.6_{\pm 20.0}$ | $3.3_{\pm 16.7}$ | $5.1_{\pm 22.2}$ |
 |  | 6.0 | 5.5 | $32.4_{\pm 21.5}$ | $37.7_{\pm 17.6}$ | $32.3_{\pm 21.7}$ | $5.9_{\pm 15.0}$ | $3.1_{\pm 19.4}$ |
 |  | 6.5 | 6.0 | $29.8_{\pm 23.4}$ | $27.9_{\pm 22.8}$ | $30.8_{\pm 22.8}$ | $-9.8_{\pm 18.6}$ | $-15.9_{\pm 23.5}$ |
@@ -1309,7 +1309,7 @@ Results are presented in Table 34. We first note that on subjective tests, using
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | A net win rate vs. B |  |  |  |  |
 |  |  | Quality | Video-SFX Alignment |  |  |  |
-| 3-5 (lr)6-7 Model A | Model B | Ovr. | Nat. | Pro. | Corr. | Sync. |
+| Model A | Model B | Ovr. | Nat. | Pro. | Corr. | Sync. |
 | FT | PT | $41.7_{\pm 15.3}$ | $37.8_{\pm 16.3}$ | $43.0_{\pm 14.7}$ | $31.0_{\pm 16.0}$ | $24.9_{\pm 17.7}$ |
 
 Table 36: **Effectiveness of fine-tuning <span class="smallcaps">Movie Gen Audio</span>.** When comparing the pre-trained(PT) model to the finetuned (FT) model, we observe that generations from the finetuned model are significantly better.
@@ -1320,7 +1320,7 @@ Table 36: **Effectiveness of fine-tuning <span class="smallcaps">Movie Gen Audio
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | FT data | A net win rate vs. B |  |  |  |  |  |  |  |
 |  |  |  | Quality | Video-SFX Alignment | Video-Music Alignment |  |  |  |  |
-| 4-6 (lr)7-8 (lr)9-10 Dataset | Model A | Model B | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
+| Dataset | Model A | Model B | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
 | SFX | Cin-AV + HQ-A | Cin-AV | $21.5_{\pm 18.7}$ | $24.3_{\pm 17.3}$ | $22.8_{\pm 18.7}$ | $11.7_{\pm 17.4}$ | $9.6_{\pm 18.1}$ | n/a | n/a |
 | SFX+music | Cin-AV + HQ-A | Cin-AV | $1.7_{\pm 18.0}$ | $3.0_{\pm 18.0}$ | $0.4_{\pm 18.3}$ | $0.0_{\pm 14.7}$ | $8.6_{\pm 16.0}$ | $16.4_{\pm 12.8}$ | $14.9_{\pm 11.8}$ |
 
@@ -1332,19 +1332,19 @@ Table 37: **Using high quality audio-only data in fine-tuning <span class="small
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | A net win rate vs. B |  |  |  |  |  |  |
 |  |  | Quality | Video-SFX Alignment | Video-Music Alignment |  |  |  |  |
-| 3-5 (lr)6-7 (lr)8-9 Model | Extension method B | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
+| Model | Extension method B | Ovr. | Nat. | Pro. | Corr. | Sync. | Mood | Action |
 | 3B | *Extension method A: MD with triangle window* |  |  |  |  |  |  |  |
 |  | AR w/ context cond. & beam | $26.7_{\pm 12.5}$ | $24.7_{\pm 11.1}$ | $28.6_{\pm 13.1}$ | $8.2_{\pm 11.4}$ | $7.9_{\pm 11.3}$ | $7.2_{\pm 10.2}$ | $5.4_{\pm 8.4}$ |
 |  | AR w/ traj. reg. & tri. win. | $18.5_{\pm 10.2}$ | $16.5_{\pm 10.3}$ | $18.4_{\pm 10.0}$ | $4.1_{\pm 10.5}$ | $10.6_{\pm 11.8}$ | $2.4_{\pm 10.4}$ | $-4.0_{\pm 8.3}$ |
 |  | AR w/ traj. reg. & tri. win. & beam | $10.6_{\pm 11.0}$ | $11.7_{\pm  9.7}$ | $10.6_{\pm 11.0}$ | $-6.4_{\pm 10.8}$ | $-1.7_{\pm 11.6}$ | $10.8_{\pm 9.7}$ | $10.8_{\pm 9.4}$ |
-| 2-9 | MD w/ uni. win. | $11.5_{\pm  7.9}$ | $12.4_{\pm  7.8}$ | $10.7_{\pm  8.2}$ | $1.1_{\pm  8.5}$ | $2.3_{\pm  9.0}$ | $5.2_{\pm 8.5}$ | $7.2_{\pm 8.7}$ |
-| 2-9 | One-shot generation (topline) | $4.9_{\pm 12.7}$ | $9.6_{\pm 11.7}$ | $4.6_{\pm 12.8}$ | $2.4_{\pm  8.8}$ | $-4.6_{\pm 10.4}$ | $2.7_{\pm 9.6}$ | $3.7_{\pm 7.7}$ |
+|  | MD w/ uni. win. | $11.5_{\pm  7.9}$ | $12.4_{\pm  7.8}$ | $10.7_{\pm  8.2}$ | $1.1_{\pm  8.5}$ | $2.3_{\pm  9.0}$ | $5.2_{\pm 8.5}$ | $7.2_{\pm 8.7}$ |
+|  | One-shot generation (topline) | $4.9_{\pm 12.7}$ | $9.6_{\pm 11.7}$ | $4.6_{\pm 12.8}$ | $2.4_{\pm  8.8}$ | $-4.6_{\pm 10.4}$ | $2.7_{\pm 9.6}$ | $3.7_{\pm 7.7}$ |
 | 13B | *Extension method A: MD with triangle window* |  |  |  |  |  |  |  |
 |  | AR w/ context cond. & beam | $3.4_{\pm 11.1}$ | $4.1_{\pm 11.4}$ | $4.0_{\pm 11.0}$ | $10.0_{\pm 11.1}$ | $12.5_{\pm 11.3}$ | $9.8_{\pm 10.1}$ | $13.9_{\pm  8.6}$ |
 |  | AR w/ traj. reg. & tri. win. | $3.6_{\pm 11.4}$ | $0.7_{\pm 10.3}$ | $3.0_{\pm 11.4}$ | $7.6_{\pm 10.0}$ | $3.1_{\pm 11.6}$ | $16.5_{\pm 11.4}$ | $3.7_{\pm  8.7}$ |
 |  | AR w/ traj. reg. & tri. win. & beam | $1.5_{\pm 10.2}$ | $6.0_{\pm 10.3}$ | $3.6_{\pm 10.3}$ | $-2.0_{\pm  9.0}$ | $3.0_{\pm 10.8}$ | $13.9_{\pm  9.5}$ | $15.4_{\pm 10.1}$ |
-| 2-9 | MD w/ uni. win. | $0.7_{\pm 11.1}$ | $-3.2_{\pm 10.2}$ | $0.7_{\pm 11.1}$ | $-1.6_{\pm  9.6}$ | $-2.5_{\pm 10.7}$ | $-1.5_{\pm 10.5}$ | $0.6_{\pm  8.6}$ |
-| 2-9 | One-shot generation (topline) | $11.7_{\pm 11.6}$ | $9.3_{\pm 10.6}$ | $12.3_{\pm 11.7}$ | $0.3_{\pm  9.9}$ | $-1.6_{\pm 11.3}$ | $-0.5_{\pm 10.3}$ | $-3.0_{\pm  8.9}$ |
+|  | MD w/ uni. win. | $0.7_{\pm 11.1}$ | $-3.2_{\pm 10.2}$ | $0.7_{\pm 11.1}$ | $-1.6_{\pm  9.6}$ | $-2.5_{\pm 10.7}$ | $-1.5_{\pm 10.5}$ | $0.6_{\pm  8.6}$ |
+|  | One-shot generation (topline) | $11.7_{\pm 11.6}$ | $9.3_{\pm 10.6}$ | $12.3_{\pm 11.7}$ | $0.3_{\pm  9.9}$ | $-1.6_{\pm 11.3}$ | $-0.5_{\pm 10.3}$ | $-3.0_{\pm  8.9}$ |
 
 Table 38: **Ablation study on audio extension methods and configurations.** We compare different audio extension methods across two model scales and evaluate the generations.
 
@@ -2080,7 +2080,7 @@ We present results on objective metrics and additional subjective metrics for th
 
 | Dataset | Baseline | Type | Subjective | Objective |  |  |  |
 |:---|:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-8 |  |  | TA Align | Quality | VA Align | TA Align |  |
+|  |  |  | TA Align | Quality | VA Align | TA Align |  |
 |  |  |  | Recall (%) $\uparrow$ | Precision (%) $\uparrow$ | AQual $\uparrow$ | IB $\uparrow$ | CLAP $\uparrow$ |
 |  | Diff-Foley | V2A | \- | \- | 5.68 | 0.28 | 0.36\* |
 |  | FoleyCraft | V2A | \- | \- | 6.03 | 0.31 | 0.35\* |
@@ -2090,7 +2090,7 @@ We present results on objective metrics and additional subjective metrics for th
 |  | PikaLabs | V2A | \- | \- | 6.45 | 0.18 | 0.28\* |
 |  | PikaLabs | TV2A | $64.5_{\pm 7.7}$ | $62.4_{\pm 8.3}$ | 6.69 | 0.21 | 0.43 |
 |  | ElevenLabs | T2A | $82.1_{\pm 5.9}$ | $78.8_{\pm 6.6}$ | 6.53 | 0.24 | 0.54 |
-| 2-8 | <span class="smallcaps">Movie Gen Audio</span> | TV2A | $84.7_{\pm 4.8}$ | $75.5_{\pm 5.0}$ | 6.76 | 0.38 | 0.51 |
+|  | <span class="smallcaps">Movie Gen Audio</span> | TV2A | $84.7_{\pm 4.8}$ | $75.5_{\pm 5.0}$ | 6.76 | 0.38 | 0.51 |
 |  | Diff-Foley | V2A | \- | \- | 5.48 | 0.18 | 0.17\* |
 |  | FoleyCraft | V2A | \- | \- | 6.03 | 0.24 | 0.25\* |
 |  | VTA-LDM | V2A | \- | \- | 6.03 | 0.22 | 0.25\* |
@@ -2099,13 +2099,13 @@ We present results on objective metrics and additional subjective metrics for th
 |  | PikaLabs | V2A | \- | \- | 6.18 | 0.16 | 0.26\* |
 |  | PikaLabs | TV2A | $63.0_{\pm 4.6}$ | $68.7_{\pm 5.1}$ | 6.20 | 0.18 | 0.41 |
 |  | ElevenLabs | T2A | $71.0_{\pm 3.8}$ | $68.7_{\pm 3.9}$ | 6.39 | 0.19 | 0.45 |
-| 2-8 | <span class="smallcaps">Movie Gen Audio</span> | TV2A | $73.9_{\pm 3.7}$ | $71.8_{\pm 3.8}$ | 6.47 | 0.34 | 0.46 |
+|  | <span class="smallcaps">Movie Gen Audio</span> | TV2A | $73.9_{\pm 3.7}$ | $71.8_{\pm 3.8}$ | 6.47 | 0.34 | 0.46 |
 
 Table 42: **Additional sound effect generation subjective and objective evaluations.** This table reports additional metrics on the SReal and SGen SFX benchmarks. TA and VA are abbreviations for text-audio and video-audio respectively. We put “\*” on CLAP results when text is not used at inference.
 
 | Dataset | Baseline | Type | Objective |  |  |
 |:---|:---|:---|:--:|:--:|:--:|
-| 4-6 |  |  | Quality | VA Align | TA Align |
+|  |  |  | Quality | VA Align | TA Align |
 |  |  |  | AQual $\uparrow$ | IB $\uparrow$ | CLAP $\uparrow$ |
 |  | Diff-Foley | V2A | 5.26 | 0.21 | 0.19\* |
 |  | FoleyCraft | V2A | 5.73 | 0.25 | 0.24\* |
@@ -2113,7 +2113,7 @@ Table 42: **Additional sound effect generation subjective and objective evaluati
 |  | Seeing&Hearing | V2A | 5.21 | 0.37 | 0.25\* |
 |  | Seeing&Hearing | TV2A | 5.52 | 0.33 | 0.43 |
 |  | ElevenLabs | T2A | 6.17 | 0.20 | 0.47 |
-| 2-6 | <span class="smallcaps">Movie Gen Audio</span> | TV2A | 6.39 | 0.36 | 0.45 |
+|  | <span class="smallcaps">Movie Gen Audio</span> | TV2A | 6.39 | 0.36 | 0.45 |
 
 Table 43: **Sound effect generation objective evaluation on Movie Gen Audio Bench.** TA and VA are abbreviations for text-audio and video-audio respectively. We put “\*” on CLAP results when text is not used at inference. Similar trends as in Table 30 and Table 42 are observed.
 

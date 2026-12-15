@@ -217,7 +217,7 @@ Figure 6: Temporal replay quality across different time ranges. We divide each r
 
 |  | Head View | Multi-View |  |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-6(lr)7-11 Method | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | FID$\downarrow$ | FVD$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | FID$\downarrow$ | FVD$\downarrow$ |
+| Method | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | FID$\downarrow$ | FVD$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | FID$\downarrow$ | FVD$\downarrow$ |
 | Ctrl-World \[22\] | 19.09 | 0.786 | 0.296 | 62.70 | 1083.7 | 16.65 | 0.735 | 0.407 | 56.85 | 1527.5 |
 | DreamDojo \[18\] | 17.38 | 0.728 | 0.353 | 79.82 | 1155.0 | — | — | — | — | — |
 | GE-Sim 2.0 (ours) | **23.05** | **0.846** | **0.145** | **32.28** | **481.3** | **20.80** | **0.796** | **0.217** | **24.92** | **613.5** |
@@ -254,7 +254,7 @@ Table 3 summarizes the results. On WM rollouts, our world judge reaches $79\%$ 
 
 |  | Ours | Qwen3.5-122B-A10B |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-9 | WM | GT | WM | GT |  |  |  |  |
+|  | WM | GT | WM | GT |  |  |  |  |
 | Task | acc$\uparrow$ | dist$\downarrow$ | acc$\uparrow$ | dist$\downarrow$ | acc$\uparrow$ | dist$\downarrow$ | acc$\uparrow$ | dist$\downarrow$ |
 | Borrow flame | **.96** | **37.0** | **.95** | **24.4** | .71 | 96.5 | .70 | 115.3 |
 | Clean mirror stains | **.82** | **9.3** | **.90** | **12.4** | .50 | — | .50 | — |

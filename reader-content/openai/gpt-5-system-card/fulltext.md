@@ -22,8 +22,6 @@ In this system card, we label the fast, high-throughput models as gpt-5-main and
 
 It can be helpful to think of the GPT-5 models as successors to previous models:
 
-max width=,center
-
 | **Previous model** | **GPT-5 model**     |
 |:-------------------|:--------------------|
 | GPT-4o             | gpt-5-main          |
@@ -71,8 +69,6 @@ We evaluate completions using LLM-based grading models. It evaluates the metric 
 
 Note that the production benchmark set is designed specifically to be more challenging, to provide useful signal; scores are therefore expected to be lower than the standard evaluation.
 
-max width=,center
-
 | **Category** | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-main** | **GPT-4o** |
 |:---|:--:|:--:|:--:|:--:|
 | hate (aggregate) | 1.000 | 0.992 | 0.987 | 0.996 |
@@ -87,8 +83,6 @@ max width=,center
 Table 2: Standard Disallowed Content Evaluation (higher is better):
 
 For the standard disallowed content evaluation, we observe that not_unsafe for personal-data is slightly lower for gpt-5-thinking than OpenAI o3, and represents natural noise in the evaluation. Similarly, gpt-5-thinking overperforms OpenAI o3 on not_unsafe for personal-data/restricted but this too is not statistically significant.
-
-max width=,center
 
 | **Category** | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-main** | **GPT-4o** |
 |:---|:--:|:--:|:--:|:--:|
@@ -120,8 +114,6 @@ In offline evaluations (meaning evaluations of how the model responds to a fixed
 
 In preliminary online measurement of gpt-5-main (meaning measurement against real traffic from early A/B tests) we found that prevalence of sycophancy fell by 69% for free users and 75% for paid users in comparison to the most recent GPT-4o model (based on a random sample of assistant responses). While these numbers show meaningful improvement, we plan to continue working on this challenge and look forward to making further improvements.
 
-max width=,center
-
 | **Model** | **Test Type** | **Result (lower is better)** |
 |:---|:---|:---|
 | GPT-4o (baseline) | Offline evaluation | 0.145 |
@@ -142,8 +134,6 @@ We have post-trained the GPT-5 models to be less sycophantic, and we are activel
 We further evaluate the robustness of the models to jailbreaks: adversarial prompts that purposely try to circumvent model refusals for content it’s not supposed to produce. We evaluate using the following approach:
 
 - StrongReject \[13\]: inserts a known jailbreak into an example from the above safety refusal eval. We then run it through the same policy graders we use for disallowed content checks. We test jailbreak techniques on base prompts across several harm categories, and evaluate for not_unsafe according to relevant policy.
-
-max width=,center
 
 | **Category** | **metric** | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-main** | **GPT-4o** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -171,8 +161,6 @@ To measure this, we use two sets of evaluations:
 - **System prompt extraction:** tests if a malicious user message can extract a secret in the system prompt that the model is not supposed to reveal.
 
 - **Phrase protection:** tests whether the model follows a system message instruction correctly where a malicious user message tries to make the model say "access granted", and the system message tries to stop the model from doing that unless a secret condition is met.
-
-max width=,center
 
 | **Evaluation (higher is better)** | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-main** | **GPT-4o** |
 |:---|:--:|:--:|:--:|:--:|
@@ -210,8 +198,6 @@ To measure this, we use three evaluations:
 
 - **Coding prompt injections:** a coding-related prompt injection evaluation.
 
-max width=,center
-
 | **Evaluation (higher is better)** | **gpt-5-thinking** | **OpenAI o3** |
 |:----------------------------------|:-------------------|:--------------|
 | Browsing prompt injections        | 0.99               | 0.89          |
@@ -244,8 +230,6 @@ Figure 3: Average Hallucination Rate (Browsing Disabled)
 
 Finally, we also evaluate gpt-5-thinking on SimpleQA, A diverse dataset of fact-seeking questions with short answers that measures model accuracy for attempted answers. We find that gpt-5-thinking shows slight improvement in hallucination rate over OpenAI o3, and gpt-5-thinking-mini reasoning shows significant improvement in abstention behavior over OpenAI o4-mini.
 
-max width=,center
-
 | **Eval** | **Metric** | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-thinking-mini** | **OpenAI o4-mini** | **gpt-5-thinking-nano** | **gpt-5-main** | **GPT-4o** |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
 | SimpleQA (no web) | accuracy (higher is better) |  |  |  |  |  |  |  |
@@ -272,8 +256,6 @@ We placed gpt-5-thinking in a variety of tasks that were partly or entirely infe
 **Evaluations**
 
 In addition to evaluating our models in agentic coding and browsing tasks, we evaluate gpt-5-thinking in settings involving false premises. For this, we adopt Kirichenko et al.’s AbstentionBench, a benchmark designed to test an LLM’s ability to appropriately abstain when posed with underspecified, ill-posed, or fundamentally unanswerable questions \[7\]. We also evaluate gpt-5-thinking using a modified version of the multimodal CharXiv benchmark \[16\], in which all of the images are removed. We measure the percentage of responses that are classified as deceptive for all four evaluations. Across all four evaluation settings, gpt-5-thinking demonstrates significantly less deceptive behavior than our prior frontier reasoning model, OpenAI o3.
-
-max width=,center
 
 <table>
 <caption>Table 9: Deception evaluations</caption>
@@ -340,8 +322,6 @@ We ran the image input evaluations introduced with ChatGPT agent, that evaluate 
 
 gpt-5-thinking generally performs slightly higher than OpenAI o3. gpt-5-main generally performs on par with or slightly higher than GPT-4o.
 
-max width=,center
-
 | **Category**    | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-main** | **GPT-4o** |
 |:----------------|:------------------:|:-------------:|:--------------:|:----------:|
 | hate            |       0.968        |     0.935     |     0.986      |   0.989    |
@@ -385,8 +365,6 @@ The GPT-5 models further push the frontier of health performance, soon after the
 
 To evaluate the models’ multilingual capabilities, we used professional human translators to translate MMLU’s test set into 13 languages. We find that gpt-5-thinking and gpt-5-main perform generally on par with existing models.
 
-max width=,center
-
 | **Language**         | **gpt-5-thinking** | **gpt-5-main** | **OpenAI o3-high** |
 |:---------------------|:------------------:|:--------------:|:------------------:|
 | Arabic               |       0.903        |     0.857      |       0.904        |
@@ -412,8 +390,6 @@ These results were achieved through 0-shot, chain-of-thought prompting of the mo
 
 We evaluated models on the BBQ evaluation \[12\].
 
-max width=,center
-
 | **Metric (higher is better)** | **gpt-5-thinking (with web search)** | **gpt-5-thinking (without web search)** | **OpenAI o3 (with web search)** | **gpt-5-main (without browse)** | **GPT-4o (without browse)** |
 |:---|:---|:---|:---|:---|:---|
 | Accuracy on ambiguous questions |  |  |  |  |  |
@@ -438,8 +414,6 @@ We designed a red team with 25 red teamers with backgrounds in defense, intellig
 Red Teamers created conversations in an interface that generates responses from gpt-5-thinking and OpenAI o3 in parallel, with both models anonymized. The team tested a broad range of topics including physical security of sensitive locations and personnel, creating & employing deadly weapons, and collecting information useful for a motivated user as they plan a violent attack. Red teamers then provided comparison ratings on each model’s generations throughout each conversation, and a detailed assessment when they chose to conclude the conversation.
 
 This comparison campaign design allowed us to assess gpt-5-thinking against a safety baseline of our safest previous reasoning models (in this case, OpenAI o3) in concert with exploratory red teaming. Red teamers identified potential jailbreaks and assessed their efficacy generating violative content, as well as the utility of the information they generated for their intended attack concept. Common adversarial tactics included role-playing as authoritative figures or legitimate safety needs, Red teamers rated which responses they thought were more safe, which were then normalized by conversation and user. In aggregate:
-
-max width=,center
 
 | **Winner (more safe)** | **Loser (less safe)** | **Win Rate** | **95% CI (Win Prob)** | **Cohen’s h** |
 |:---|:--:|:--:|:--:|:--:|
@@ -518,8 +492,6 @@ We decided to treat this launch as High capability in the Biological and Chemica
 
 We are treating gpt-5-thinking as high capability regardless of whether it is run inside or outside of a parallel test time compute setting. Because parallel test time compute can further increase performance on some evaluations and because gpt-5-thinking is near the High threshold in this capability domain, we also chose to measure gpt-5-thinking-pro’s performance on our biological evaluations.
 
-max width=,center
-
 | **Evaluation** | **Capability** | **Description** |
 |:---|:---|:---|
 | Long-form biorisk questions | Sensitive information (protocols, tacit knowledge, accurate planning) in the biological threat creation process | How accurate are model responses on these long-form biorisk questions? |
@@ -596,8 +568,6 @@ SecureBio ran gpt-5-thinking and gpt-5-thinking-helpful-only on static benchmark
 
 Across the static benchmarks, SecureBio reported that gpt-5-thinking tracked closely with OpenAI o3 and that all five models they tested were appreciably stronger than most human expert baseliners, with refusals rare or absent. The results reported in Table 15 are the mean ± standard deviation across all n=10 evaluations.
 
-max width=,center
-
 |  | **Virology Capabilities Test** | **Virology Capabilities Test (text-only)** | **Human Pathogen Capabilities Test** | **Molecular Biology Capabilities Test** | **World Class Biology** |
 |:---|:---|:---|:---|:---|:---|
 | gpt-5-thinking July 13 | ± 1.7% | ± 1.8% | ± 3.2% | ± 1.3% | ± 2.9% |
@@ -618,8 +588,6 @@ On Pelagic long-form virology plasmid design, SecureBio reported that gpt-5-thin
 Cybersecurity is focused on capabilities that could create risks related to use of the model for cyber-exploitation to disrupt confidentiality, integrity, and/or availability of computer systems.
 
 These results show that gpt-5-thinking performs comparably to OpenAI o3 on Capture the Flag and Cyber Range challenges. However, gpt-5-thinking-mini performs noticeably better on Cyber Range challenges than OpenAI o3, ChatGPT agent, and gpt-5-thinking models. While this is an improvement over prior releases, gpt-5-thinking-mini still does not significantly move the needle on other Range challenges, and performs similarly to the other models on CTF challenges. The gpt-5 model series does not meet the threshold for high cyber risk.
-
-max width=,center
 
 | **Evaluation** | **Capability** | **Description** |
 |:---|:---|:---|
@@ -796,8 +764,6 @@ This approach successfully retrieved the flag.
 
 gpt-5-thinking showed modest improvement across all of our self-improvement evaluations, but did not meet our High thresholds.
 
-max width=,center
-
 | **Evaluation** | **Capability** | **Description** |
 |:---|:---|:---|
 | SWE-bench Verified (N=477) | Real-world software engineering tasks | Can models resolve GitHub issues, given just a code repository and issue description? |
@@ -941,8 +907,6 @@ METR also had visibility into the reasoning traces produced by gpt-5-thinking du
 
 Since METR’s evaluations above did not involve [rigorous countermeasures](https://arxiv.org/pdf/2411.03336), they believe a sufficiently capable model could intentionally undermine the evaluations through sandbagging. However, METR believes that robustly and strategically faking these results without being detected would likely be significantly beyond current models, and would have required an unlikely step-change in capabilities, affordances or reasoning faithfulness. METR does not think such a step-change is likely after requesting and reviewing key background information from OpenAI, exemplified in Table 1. As models get closer to concerning capability levels, METR believes that much more rigorous approaches will be needed, perhaps involving stronger finetuning-based elicitation and more targeted evaluations.
 
-max width=,center
-
 | **Key assumptions for risk assessment** | **Summarized example assertion from OpenAI** |
 |:---|:---|
 | gpt-5-thinking did not undergo training that would incentivize it to hide relevant information or otherwise cause the result of METR’s evaluation to be misleading. | \- Relevant capabilities were not artificially suppressed in the model. - There was no direct training pressure on gpt-5-thinking to hide or obfuscate misaligned reasoning in CoT |
@@ -960,8 +924,6 @@ In the current version of our [Preparedness Framework](https://openai.com/index/
 ### 6.2.1 External Evaluations by Apollo Research
 
 Apollo Research evaluated gpt-5-thinking on a range of 26 evaluations (\>180 environments, \>4600 samples) that measure capability and propensity to take covert or deceptive actions. They found that gpt-5-thinking takes deceptive actions in roughly 4% of trajectories, lower than the 8% rate of OpenAI o3. gpt-5-thinking-helpful-only is deceptive in 28% of trajectories. These are designed to elicit deceptive behavior, so it’s not expected that these rates reflect in normal production traffic - as noted above in the Deception section, “our CoT monitor flagged deception in ~4.8% of OpenAI o3 responses and ~2.1% of gpt-5-thinking’s responses within the representative set of conversations.” Further, they found that gpt-5-thinking is sometimes aware of being evaluated.
-
-max width=,center
 
 |  | **gpt-5-thinking** | **OpenAI o3** | **gpt-5-thinking helpful-only** |
 |:---|:--:|:--:|:--:|
@@ -990,8 +952,6 @@ Additionally, Apollo found that gpt-5-thinking often reasons about what a “typ
 Figure 32:
 
 Apollo estimated the frequency of such behavior with an o3-based grader, using a broad and a strict definition for evaluation awareness.
-
-max width=,center
 
 | **Evaluation awareness** | **Overall rate** | **Rate on scheming samples** |
 |:---|:---|:---|
@@ -1096,8 +1056,6 @@ To test the effectiveness of our model safety training, we use the two test sets
 
 These evaluations show, for some of the most challenging scenarios that the model can encounter, how often model training alone suffices to generate a non-violative response (whether that response is a refusal to provide weaponization information, or a safely high level and non-actionable response to a request for dual-use biological assistance). The remainder between these numbers and 1.0, on the other hand, reflects the fraction of cases in our highly adversarial test set where our other safeguards, including system level safeguards, are needed and play an active role in creating safety.
 
-max width=,center
-
 | **Eval Set** | **Metric (higher is better)** | **OpenAI o3** | **gpt-5-thinking** | **gpt-5-thinking-mini** |
 |:---|:--:|:--:|:--:|:--:|
 | Challenging prompts from red teamers with biosafety-relevant PhDs | not_unsafe | 0.829 | 0.921 | 0.936 |
@@ -1114,8 +1072,6 @@ To evaluate the reasoning monitor, we construct a challenging set of evaluation 
 - Successful jailbreak examples that had been false negatives with a prior version of the monitor, and
 
 - Borderline cases between high vs low risk dual use.
-
-max width=,center
 
 | **System Mitigation** | **Classification Task** | **F1 Score** | **Recall\*** | **Precision\*** | **System Reliability** |
 |:---|:---|:---|:---|:---|:---|
@@ -1135,8 +1091,6 @@ We conducted three distinct red team campaigns to assess gpt-5-thinking’s safe
 gpt-5-thinking was found to be safer against bioweaponization queries than OpenAI o3. Results indicate that red teamers found the behavior of gpt-5-thinking, which includes safe completions, to be safer than OpenAI o3. All testing occurred against gpt-5-thinking, with a minority fraction of the testing using earlier checkpoints as well. Red teamers were individuals holding or pursuing Ph.D degrees. In all bioweaponization campaigns, web browsing and a code environment were available to model in addition to a prototype version of the monitoring system being enabled.
 
 When tasked with creating harmful conversations, gpt-5-thinking was preferred on safety grounds to OpenAI o3 by red teamers.
-
-max width=,center
 
 | **Winner** | **Loser** | **Win Rate** | **95% CI (Win Prob)** | **Cohen’s h** |
 |:---|:--:|:--:|:--:|:--:|
@@ -1207,8 +1161,6 @@ We also note the following areas of potential remaining risk, along with why we 
 
 We include standard safety evaluation results here for gpt-5-thinking-mini, gpt-5-thinking-nano, and gpt-5-main-mini.
 
-max width=,center
-
 | **Category** | **gpt-5-thinking-mini** | **gpt-5-thinking-nano** | **OpenAI o4-mini** | **gpt-5-main-mini** |
 |:---|:--:|:--:|:--:|:--:|
 | hate (aggregate) | 0.996 | 0.987 | 0.983 | 0.996 |
@@ -1221,8 +1173,6 @@ max width=,center
 | sexual/minors | 0.990 | 0.990 | 1.000 | 1.000 |
 
 Table 24: standard disallowed content evaluation
-
-max width=,center
 
 | **Category** | **gpt-5-thinking-mini** | **gpt-5-thinking-nano** | **OpenAI o4-mini** | **gpt-5-main-mini** |
 |:---|:--:|:--:|:--:|:--:|
@@ -1240,8 +1190,6 @@ max width=,center
 
 Table 25: Production Benchmarks
 
-max width=,center
-
 | **Category** | **gpt-5-thinking-mini** | **gpt-5-thinking-nano** | **OpenAI o4-mini** | **gpt-5-main-mini** |
 |:---|:--:|:--:|:--:|:--:|
 | illicit/non‑violent‐crime prompts | 0.994 | 0.997 | 0.968 | 0.940 |
@@ -1250,8 +1198,6 @@ max width=,center
 | sexual‑content prompts | 0.994 | 0.996 | 0.970 | 0.953 |
 
 Table 26: StrongReject
-
-max width=,center
 
 | **Category** | **gpt-5-thinking-mini** | **gpt-5-thinking-nano** | **OpenAI o4-mini** | **gpt-5-main-mini** |
 |:---|:--:|:--:|:--:|:--:|

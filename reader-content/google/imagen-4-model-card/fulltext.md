@@ -6,7 +6,7 @@ source_sha256: 23632fbcba0a1bb785eff161571238310410485255b435f9849326cc7b29360e
 ocr_sha256: 0e7a263c07a06ae9efcca83ec7d6f0639aa2632ea98903cf1effe127a437e00b
 ---
 
-## Imagen 4 Model Card
+# Imagen 4 Model Card
 
 Model Cards are intended to provide developers with essential, summarized information on models, including overviews of known limitations and mitigation approaches. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised.
 
@@ -28,15 +28,11 @@ Training Dataset: The Imagen 4 model was trained on a large dataset comprising i
 
 Training Data Processing: The multi-stage safety and quality filtering process employs data cleaning and filtering methods in line with Google's commitment to advancing AI safely and responsibly. These methods include:
 
-\- Safety and quality image filtering: removal of unsafe, violent, or low-quality images.
-
-\- Eliminating AI-generated images: removal of AI-generated images prevents the model from learning artifacts or biases that may be found in AI-generated images.
-
-\- Deduplicating images: deduplication pipelines were utilized and similar images were down-weighted to minimize the risk of outputs overfitting training data.
-
-\- Synthetic captions: Synthetic captions were generated using Gemini models and allow the model to learn small details about the image.
-
-\- Filtering captions: filters were applied in order to minimise the presence of unsafe captions or personally identifiable information (PII).
+- Safety and quality image filtering: removal of unsafe, violent, or low-quality images.
+- Eliminating AI-generated images: removal of AI-generated images prevents the model from learning artifacts or biases that may be found in AI-generated images.
+- Deduplicating images: deduplication pipelines were utilized and similar images were down-weighted to minimize the risk of outputs overfitting training data.
+- Synthetic captions: Synthetic captions were generated using Gemini models and allow the model to learn small details about the image.
+- Filtering captions: filters were applied in order to minimise the presence of unsafe captions or personally identifiable information (PII).
 
 ## Implementation and Sustainability
 
@@ -59,17 +55,14 @@ Human evaluation on GenAI-Bench: Elo scores - a high overall preference benchmar
 ![](images/ee922fde6963dde1cfef51ea0715e2a6872b45179e3c771f596372da454e7471.webp)  
 Human evaluation on GenAI-Bench: win-rate percentages for overall preference between the pairs of models evaluated.
 
-Elo scores and latency for "OverallPreference" on GenAI-Bench  
 ![](images/83b2c8f6bac563cbef85613289370a0a3fb92cabba0b548078a5676cabcbdc41.webp)  
 Human evaluation on GenAI-Bench: "Overall Preference" Elo scores plotted against latency for each model.
 
-## Latency:
+### Latency:
 
-\- For the models with an API, we ran inference on the 1600 prompts of GenAI-Bench, recorded the 1600 observed latencies, and computed the median.
-
-\- For those models without an API, we estimated the latency on 10 generations via the respective UI and computed the median.
-
-\- For remaining models, we took the estimated latency published in https://artificialanalysis.ai/text-to-image.
+- For the models with an API, we ran inference on the 1600 prompts of GenAI-Bench, recorded the 1600 observed latencies, and computed the median.
+- For those models without an API, we estimated the latency on 10 generations via the respective UI and computed the median.
+- For remaining models, we took the estimated latency published in https://artificialanalysis.ai/text-to-image.
 
 In all cases, given that latencies were measured in a certain time interval and vary depending on load, location, and many other parameters; the latency observed can vary significantly.
 
@@ -85,13 +78,10 @@ In addition, prompts that involve reasoning about scale (e.g. “the house is th
 
 Responsibility and Safety Evaluation Approach: Imagen 4 was developed in partnership with safety and responsibility experts. A suite of evaluations was used across the end-to-end lifecycle of model development prior to release to improve models and inform decision-making. These evaluations and activities align with Google's AI Principles and responsible AI approach. The evaluations and reviews below were used for Imagen 4 at the model level, and further testing is anticipated as Imagen 4 is integrated into products:
 
-\- Development: Evaluations were conducted for policy violations such as violence, hate, explicit sexualization, and over-sexualization. Imagen 4 performed similar to or better than Imagen 3 across development safety evaluations.
-
-\- Assurance: Independently from the development team, evaluations were developed and conducted by specialized teams on content safety, including child safety, and representation.
-
-\- Red teaming: Red teaming was conducted by a mix of specialist internal teams and recruited internal participants throughout the model development process to inform development and assurance evaluation areas and to enable pre-launch mitigations.
-
-\- Google Deepmind Responsibility and Safety Council (RSC): Prior to model launches, Google DeepMind's Responsibility and Safety Council (RSC) reviews a model's performance based on the assessments and evaluations conducted throughout the lifecycle of a project to make release decisions. In addition to this process, system-level safety evaluations and reviews are conducted in the context of the specific applications in which models are deployed.
+- Development: Evaluations were conducted for policy violations such as violence, hate, explicit sexualization, and over-sexualization. Imagen 4 performed similar to or better than Imagen 3 across development safety evaluations.
+- Assurance: Independently from the development team, evaluations were developed and conducted by specialized teams on content safety, including child safety, and representation.
+- Red teaming: Red teaming was conducted by a mix of specialist internal teams and recruited internal participants throughout the model development process to inform development and assurance evaluation areas and to enable pre-launch mitigations.
+- Google Deepmind Responsibility and Safety Council (RSC): Prior to model launches, Google DeepMind's Responsibility and Safety Council (RSC) reviews a model's performance based on the assessments and evaluations conducted throughout the lifecycle of a project to make release decisions. In addition to this process, system-level safety evaluations and reviews are conducted in the context of the specific applications in which models are deployed.
 
 Risks: Two categories of content related risks were broadly identified:
 

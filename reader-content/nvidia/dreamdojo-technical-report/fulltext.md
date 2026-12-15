@@ -191,7 +191,7 @@ During inference, the teacher model utilizes 35 denoising steps for generation, 
 
 | **Method** | **In-lab Eval** |  |  |
 |:---|:---|:---|:---|
-| 2-4 | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
+|  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
 | w/o pretrain | 20.576 | <u>0.774</u> | <u>0.222</u> |
 | action-free | <u>20.797</u> | 0.773 | <u>0.222</u> |
 | latent action | **20.913** | **0.776** | **0.219** |
@@ -199,7 +199,7 @@ During inference, the teacher model utilizes 35 denoising steps for generation, 
 
 | **Method** | **EgoDex Eval** |  |  |
 |:---|:---|:---|:---|
-| 2-4 | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
+|  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
 | w/o pretrain | <u>19.952</u> | <u>0.787</u> | <u>0.219</u> |
 | action-free | 19.924 | 0.783 |  |
 | latent action | **20.344** | **0.790** | **0.214** |
@@ -209,7 +209,7 @@ Since the ground-truth videos are unavailable for EgoDex-novel Eval and DreamDoj
 
 | **Pretrained Model** | **In-lab Eval** | **EgoDex Eval** | **DreamDojo-HV Eval** | **Counterfactual Eval** |  |  |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
+|  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
 | Cosmos-Predict2.5 | 20.576 | 0.774 | 0.222 | 19.952 | 0.787 | 0.219 | 18.274 | 0.754 | 0.236 | 20.472 | 0.802 |  |
 | Data Mixture |  |  |  |  |  |  |  |  |  |  |  |  |
 | In-lab | 20.913 | 0.776 | 0.219 | 20.267 | 0.785 | 0.218 | 18.621 | 0.754 | 0.233 | 20.755 | <u>0.796</u> | <u>0.187</u> |
@@ -249,7 +249,7 @@ To benchmark the generalization ability in unseen scenarios, we generate video s
 
 | **Modifications** | **GR-1 Val** | **Counterfactual Eval** |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| 1-3 (lr)4-6 (lr)7-9 relative | chunked | temporal | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
+| relative | chunked | temporal | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
 |  |  |  | 16.199 | 0.557 | 0.315 | 19.448 | 0.768 |  |
 |  |  |  | 16.522 | 0.576 | 0.304 | 19.482 | 0.772 |  |
 |  |  |  | <u>17.626</u> | <u>0.620</u> | <u>0.267</u> | <u>20.783</u> | <u>0.790</u> | <u>0.193</u> |
@@ -263,13 +263,13 @@ To unlock real-time inference, we distill the GR-1 post-trained variant of <span
 
 | **Method** | **GR-1 Long Eval** | **Interactivity** |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|
-| 2-4 (lr)5-7 | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | FPS$\uparrow$ | predict len$\downarrow$ | context len$\uparrow$ |
+|  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | FPS$\uparrow$ | predict len$\downarrow$ | context len$\uparrow$ |
 | Teacher | 14.086 | 0.442 | 0.412 | 2.72 | 12 |  |
 | Student | 13.146 | 0.379 | 0.485 | 10.81 | 4 |  |
 
 | **Method** | **In-lab Eval** | **EgoDex Eval** | **DreamDojo-HV Eval** | **Counterfactual Eval** |  |  |  |  |  |  |  |  |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
+|  | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ | PSNR$\uparrow$ | SSIM$\uparrow$ | LPIPS$\downarrow$ |
 | w/o pretrain | 20.304 | 0.770 | 0.230 | 19.119 | 0.762 | 0.240 | 17.869 | 0.736 | 0.259 | 19.782 | 0.758 |  |
 | w/ pretrain | 20.733 | 0.782 | 0.220 | 19.313 | 0.765 | 0.235 | 18.195 | 0.740 | 0.254 | 19.891 | 0.746 |  |
 

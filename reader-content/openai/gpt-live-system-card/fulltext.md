@@ -6,11 +6,9 @@ source_sha256: 8a1bac366bbe4e7ac08fbd86614186b2743ae5253517ca06c902f3497115805d
 ocr_sha256: 64b43e5c5ca48edd2252b199327d02402b5312fcea011cccff51d1f983f2c77d
 ---
 
-OpenAI
+# GPT-Live System Card
 
 ![](images/4b82810bfd337a55977fcbe95cd3f49427f02efb046f76670a75670c3822ad25.webp)
-
-System Card
 
 2026-07-08
 
@@ -90,7 +88,7 @@ The Safety Advisory Group reviewed this launch and determined that neither GPT-L
 
 \- AI Self-Improvement capability evals were not run, as GPT-Live-1 and GPT-Live-1 mini are less capable than GPT-5.5 Thinking across several intelligence evaluations.
 
-# Appendix A: Original and corrected values for model safety evaluations
+## Appendix A: Original and corrected values for model safety evaluations
 
 This section was added on August 4, 2026.
 

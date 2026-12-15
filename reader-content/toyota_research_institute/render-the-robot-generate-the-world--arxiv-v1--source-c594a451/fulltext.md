@@ -197,7 +197,7 @@ Table 1: Training corpus. Validation clips come from held-out trajectories in se
 
 |  |  |  |  | Validation: unseen trajectories | OOD test |  |  |  |  |  |  |
 |:---|:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5-8 (lr)9-12 Dataset | Method | Input | Trained on | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ |
+| Dataset | Method | Input | Trained on | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ |
 | <span class="smallcaps">Droid</span> | Action-only | Actions | This dataset | 22.888 | 0.841 | 0.078 | 0.927 | 20.069 | 0.779 | 0.131 | 0.873 |
 |  | OSCAR (fine-tuned) | Skeleton | This dataset | 20.427 | 0.751 | 0.135 | 0.903 | 18.619 | 0.705 | 0.174 | 0.854 |
 |  | <span class="smallcaps">Doppel</span> | Render + actions | This dataset | <u>24.357</u> | <u>0.864</u> | <u>0.065</u> | <u>0.940</u> | <u>21.276</u> | 0.802 | 0.113 | <u>0.902</u> |
@@ -218,7 +218,7 @@ Best in **bold**, second-best <u>underlined</u>; ties share emphasis. 200 clips 
 
 |  | Validation: unseen trajectories | Test: held-out shift |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-5 (lr)6-9 Dataset | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ |
+| Dataset | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ |
 | ABC | 24.653 | 0.850 | 0.096 | 0.920 | 25.217 | 0.861 | 0.089 | 0.927 |
 | T-Rex | 28.327 | 0.871 | 0.050 | 0.961 | 28.346 | 0.867 | 0.051 | 0.956 |
 | Ego-Exo4D | 27.935 | 0.895 | 0.045 | 0.966 | 27.611 | 0.892 | 0.044 | 0.965 |
@@ -754,7 +754,7 @@ Table 10: <span class="smallcaps">Doppel-3</span> versus <span class="smallcaps"
 
 |  |  | <span class="smallcaps">Doppel-3</span> | $\Delta$ PSNR (<span class="smallcaps">Doppel-8</span> $-$ <span class="smallcaps">Doppel-3</span>) |  |  |
 |:---|:---|---:|---:|---:|---:|
-| 4-6 Dataset | Split | passes | ${\approx}30$ passes | 51 passes | final |
+| Dataset | Split | passes | ${\approx}30$ passes | 51 passes | final |
 | <span class="smallcaps">Droid</span> | Val. | 24.8 | $+0.70$ | $+0.45$ | $+0.52$ |
 |  | OOD | 24.8 | $+0.51$ | $+0.17$ | $+0.21$ |
 | <span class="smallcaps">Bridge</span> | Val. | 33.4 | $+0.25$ | $+0.13$ | $-0.01$ |
@@ -766,7 +766,7 @@ Table 11: PSNR of <span class="smallcaps">Doppel-8</span> minus <span class="sma
 
 |  |  |  |  | Validation: unseen trajectories | OOD test |  |  |  |  |  |  |
 |:---|:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5-8 (lr)9-12 Dataset | Method | Input | Trained on | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ |
+| Dataset | Method | Input | Trained on | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ | PSNR $\uparrow$ | SSIM $\uparrow$ | LPIPS $\downarrow$ | SCS $\uparrow$ |
 | <span class="smallcaps">Droid</span> | Action-only | Actions | This dataset | 22.847 | 0.841 | 0.079 | 0.927 | 20.047 | 0.780 | 0.131 | 0.873 |
 |  | <span class="smallcaps">Doppel</span> | Render + actions | This dataset | <u>24.322</u> | <u>0.864</u> | <u>0.065</u> | <u>0.940</u> | <u>21.278</u> | 0.802 | 0.113 | **0.903** |
 |  | <span class="smallcaps">Doppel-3</span> | Render + actions | 3 robot datasets | 24.297 | 0.862 | 0.066 | <u>0.940</u> | 21.250 | <u>0.803</u> | <u>0.111</u> | 0.899 |
@@ -786,7 +786,7 @@ We report the numerical values underlying both training-curve comparisons. Each 
 
 |  |  |  |  | Validation: unseen trajectories | OOD test |  |  |  |  |  |  |
 |:---|:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5-8 (lr)9-12 Dataset | Method | Input | Trained on | $\mathrm{PSNR}_{\mathrm{arm}}$ | $\mathrm{PSNR}_{\mathrm{obj}}$ | $\mathrm{SCS}_{\mathrm{arm}}$ | $\mathrm{SCS}_{\mathrm{obj}}$ | $\mathrm{PSNR}_{\mathrm{arm}}$ | $\mathrm{PSNR}_{\mathrm{obj}}$ | $\mathrm{SCS}_{\mathrm{arm}}$ | $\mathrm{SCS}_{\mathrm{obj}}$ |
+| Dataset | Method | Input | Trained on | $\mathrm{PSNR}_{\mathrm{arm}}$ | $\mathrm{PSNR}_{\mathrm{obj}}$ | $\mathrm{SCS}_{\mathrm{arm}}$ | $\mathrm{SCS}_{\mathrm{obj}}$ | $\mathrm{PSNR}_{\mathrm{arm}}$ | $\mathrm{PSNR}_{\mathrm{obj}}$ | $\mathrm{SCS}_{\mathrm{arm}}$ | $\mathrm{SCS}_{\mathrm{obj}}$ |
 | <span class="smallcaps">Droid</span> | Action-only | Actions | This dataset | 18.74 | 27.26 | 0.808 | 0.839 | 17.64 | 24.67 | 0.712 | 0.746 |
 |  | OSCAR (fine-tuned) | Skeleton | This dataset | 16.54 | 22.92 | 0.778 | 0.801 | 16.05 | 22.08 | 0.712 | 0.728 |
 |  | <span class="smallcaps">Doppel</span> | Render + actions | This dataset | 20.88 | <u>28.63</u> | 0.843 | 0.867 | <u>19.33</u> | <u>26.50</u> | 0.773 | **0.805** |
@@ -811,7 +811,7 @@ Tables 14 and 15 give the four-checkpoint curves for the separately trained ac
 
 |  |  | <span class="smallcaps">Droid</span> | <span class="smallcaps">Bridge</span> | <span class="smallcaps">RoboMind</span> |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 3-4(lr)5-6(lr)7-8 Method |  |  |  |  |  |  |  |
+| Method |  |  |  |  |  |  |  |
 | \(M\) | Val | OOD | Val | OOD | Val | OOD |  |
 | Action-only expert | $\sim 0.5$ | 19.194 | 18.058 | 22.136 | 21.119 | 25.199 | 25.848 |
 | <span class="smallcaps">Doppel-3</span> | $\sim 0.5$ | 20.815 | 19.505 | 24.253 | 22.314 | 28.560 | 28.634 |
@@ -826,7 +826,7 @@ $^\dagger$Val. and OOD PSNR differ only beyond 3 decimals.
 
 |  |  | <span class="smallcaps">Droid</span> | <span class="smallcaps">Bridge</span> | <span class="smallcaps">RoboMind</span> |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 3-4(lr)5-6(lr)7-8 Method |  |  |  |  |  |  |  |
+| Method |  |  |  |  |  |  |  |
 | \(M\) | Val | OOD | Val | OOD | Val | OOD |  |
 | Action-only expert | $\sim 0.5$ | 0.868 | 0.826 | 0.901 | 0.875 | 0.897 | 0.899 |
 | <span class="smallcaps">Doppel-3</span> | $\sim 0.5$ | 0.914 | 0.876 | 0.927 | 0.917 | 0.927 | 0.926 |
@@ -843,7 +843,7 @@ Tables 16 and 17 give the three-checkpoint curves for the matched batch-64 sha
 
 |  |  | <span class="smallcaps">Droid</span> | <span class="smallcaps">Bridge</span> | <span class="smallcaps">RoboMind</span> |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 3-4(lr)5-6(lr)7-8 Method |  |  |  |  |  |  |  |
+| Method |  |  |  |  |  |  |  |
 | \(M\) | Val | OOD | Val | OOD | Val | OOD |  |
 | Action-only (multi) | $\sim 1.2$ | 19.126 | 18.029 | 21.703 | 20.762 | 24.520 | 24.958 |
 | <span class="smallcaps">Doppel-3</span> (batch 64) | $\sim 1.2$ | 22.070 | 20.251 | 24.098 | 22.781 | 28.504 | 29.082 |
@@ -854,7 +854,7 @@ Tables 16 and 17 give the three-checkpoint curves for the matched batch-64 sha
 
 |  |  | <span class="smallcaps">Droid</span> | <span class="smallcaps">Bridge</span> | <span class="smallcaps">RoboMind</span> |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 3-4(lr)5-6(lr)7-8 Method |  |  |  |  |  |  |  |
+| Method |  |  |  |  |  |  |  |
 | \(M\) | Val | OOD | Val | OOD | Val | OOD |  |
 | Action-only (multi) | $\sim 1.2$ | 0.864 | 0.824 | 0.892 | 0.859 | 0.886 | 0.886 |
 | <span class="smallcaps">Doppel-3</span> (batch 64) | $\sim 1.2$ | 0.919 | 0.883 | 0.927 | 0.914 | 0.927 | 0.932 |

@@ -183,7 +183,7 @@ The two stages address complementary failure regimes. Early in deployment, weak 
 
 | **Method** | **Seen Tasks** | **Unseen Tasks** | **Avg.** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-8 |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
 | **Qwen3.5-4B** |  |  |  |  |  |  |  |  |
 | $\drsh$ ReasoningBank | 24.4 | 22.3 | 28.3 | 25.0 | 22.8 | 10.8 | 16.8 | 20.9 |
 | $\drsh$ MemEvolve | 25.0 | 25.0 | 25.4 | 25.1 | 20.9 | 11.1 | 16.0 | 20.6 |
@@ -246,7 +246,7 @@ Table 4 compares STT with SFT-only and RL-only variants using Qwen3.5-4B; each 
 
 | **Method** | **Seen Tasks** | **Unseen Tasks** | **Avg.** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-8 |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
 | STT w/o RL (SFT only) | 26.0 | 30.1 | 28.6 | 28.2 | 25.0 | 15.9 | 20.4 | 24.3 |
 | STT w/o SFT (RL only) | 22.9 | 28.3 | 28.5 | 26.6 | 28.0 | 13.5 | 20.8 | 23.7 |
 | STT | **45.4** | **48.4** | **50.6** | **48.1** | **40.3** | **26.4** | **33.4** | **40.8** |

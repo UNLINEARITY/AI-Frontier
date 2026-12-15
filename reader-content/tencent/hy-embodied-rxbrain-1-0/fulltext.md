@@ -387,8 +387,6 @@ Finally, we evaluate joint subgoal planning on RxBrain-Bench-JointPlan, which re
 
 ## 6.2 Evaluation Results
 
-max width=
-
 |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 |  | Qwen3.5 | Qwen3.5 | Bagel | RoboBrain2.5 | Cosmos-3-Nano | **RxBrain** |
@@ -431,8 +429,6 @@ On *embodied and spatial reasoning*, RxBrain leads CV-Bench ($88.59$), EmbSpatia
 
 Table 2 reports the per-subtask results on RxBrain-Bench-EVQA. RxBrain achieves an overall score of **72.7** across the 1,123 multiple-choice questions and 258 simulation-planning samples. Its clearest strengths lie in outcome-aware reasoning and multi-round planning: the model obtains the best results on Success Detection (**85.1**) and Simulation Planning (**51.6**), and achieves the second-best result on State Estimation (<u>69.8</u>). In particular, the Simulation Planning result indicates that Hy-Embodied-RxBrain can update its decisions over multiple rounds according to intermediate simulated states and execution outcomes, rather than producing only a one-shot task decomposition. Overall performance remains below Qwen3.5-4B (78.1) and Cosmos3-Nano (76.7), with the main gaps appearing in fine-grained spatial grounding, trajectory and temporal reasoning, and error recovery. These results suggest that Hy-Embodied-RxBrain is particularly effective at judging task outcomes and maintaining goal-directed plans, while more precise perception and physical-state reasoning remain important directions for improvement.
 
-max width=
-
 |  |  |  |  |  |  |  |  |
 |:---|---:|:--:|:--:|:--:|:--:|:--:|:--:|
 |  |  | Qwen3.5 | Qwen3.5 | Bagel | RoboBrain2.5 | Cosmos-3-Nano | **RxBrain** |
@@ -460,8 +456,6 @@ Table 2: **RxBrain-Bench-EVQA: per-subtask accuracy breakdown (%).** Ten multipl
 
 Tables 4 and 3 summarize RxBrain on the two *generative* tracks of RxBrain-Bench, including both the per-subset/per-criterion breakdowns and comparisons with the baselines described in Section 6.1. We report the weighted MLLM-judge scores $S_{\mathrm{plan}}$ and $S_{\mathrm{gen}}$ (§5.3) as the primary metrics.
 
-max width=
-
 | Method | $S_{\mathrm{gen}}$ | ObsCont | ActCorr | GoalComp | TempPlaus | GTMatch | $n$ |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **RxBrain** | **0.62** | 0.67 | **0.65** | **0.62** | **0.53** | **0.59** | 420 |
@@ -473,8 +467,6 @@ Table 3: **RxBrain-Bench-WorldPred: method comparison.** Held-out, short-horizon
 On RxBrain-Bench-WorldPred, RxBrain achieves $S_{\mathrm{gen}}=0.62$. Observation continuity ($0.67$) and action correctness ($0.65$) receive the highest scores, while temporal and physical plausibility ($0.53$) remains the weakest aspect, suggesting that motion consistency is the main limitation of the current model. Performance ranges from $0.73$ on *umi* to $0.35$ on *arctic*, with two-frame conditioning providing the best overall results. Compared with the baselines (Table 3), RxBrain substantially outperforms the general-purpose video model Wan2.2-TI2V-5B ($0.429$) and edges out Cosmos3-Nano ($0.591$), despite the latter being a specialized embodied world model pretrained on substantially larger-scale video data. Overall, these results indicate that a single unified model can match dedicated world models on future prediction while significantly outperforming modular pipelines on interleaved multimodal planning. Across both tasks, language reasoning consistently exceeds visual generation quality, with goal-image correctness and temporal plausibility remaining the two primary bottlenecks. Figure 7 illustrates this behavior on two held-out actions: conditioned on the initial observation and the action instruction, RxBrain predicts four future frames that preserve scene layout and reproduce the intended manipulation, closely tracking the ground-truth rollout, while the general-purpose Wan2.2-TI2V baseline introduces spurious objects and appearance changes and Cosmos3-Nano advances the motion more slowly.
 
 Figure 7: **RxBrain-Bench-WorldPred (*UMI*).** Four-frame future prediction for handheld manipulation. Rows compare the ground truth (*GT*), RxBrain (*HY-Unified*), the general-purpose I2V model *Wan2.2-TI2V*, and the embodied world model *Cosmos3*. RxBrain preserves the scene layout and reproduces the intended grasping behavior.
-
-max width=
 
 | Method | $S_{\mathrm{plan}}$ | Obs | Plan | GoalImg | Consist | Chain | DINO | $n$ |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|

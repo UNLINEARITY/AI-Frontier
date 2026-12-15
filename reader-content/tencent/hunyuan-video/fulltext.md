@@ -125,7 +125,7 @@ Table 1 compares our VAE with open-source state-of-the-art VAEs. On video data, 
 
 |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| Model | Downsample | $|z|$ | ImageNet (256$\times$256) | MCL-JCV (33$\times$360$\times$640) |
+| Model | Downsample | $\vert z\vert$ | ImageNet (256$\times$256) | MCL-JCV (33$\times$360$\times$640) |
 |  | Factor |  | PSNR$\uparrow$ | PSNR$\uparrow$ |
 | FLUX-VAE \[47\] | $1 \times 8 \times 8$ | 16 | 32.70 | \- |
 | OpenSora-1.2 \[102\] | $4 \times 8 \times 8$ | 4 | 28.11 | 30.15 |

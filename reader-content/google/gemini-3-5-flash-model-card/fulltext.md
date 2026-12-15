@@ -6,9 +6,7 @@ source_sha256: eed86d38a5f69732eea4ef3dd5662e526496a77d1cdf61679319d45461a2c195
 ocr_sha256: b9f5eb026fa10835c94a85b7ad5fc798f99a4683105b17164cecb9058c4b1af6
 ---
 
-## Gemini 3.5 Flash Model Card
-
-Gemini 3.5 Flash - Model Card
+# Gemini 3.5 Flash Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -86,7 +84,7 @@ Training and Development Evaluation Results: Results for some of the internal sa
 
 Overall, Gemini 3.5 Flash outperforms Gemini 3 Flash across both safety and tone, while keeping unjustified refusals low. We mark improvements in blue and regressions in orange.
 
-<table><tr><td>Evaluation</td><td>Description</td><td>Gemini 3.5 Flash vs. Gemini 3 Flash</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-3.9%</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-2.6%</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>0%</td></tr><tr><td> $Tone^1$ </td><td>Automated evaluation measuring objective tone of model refusal</td><td>+8.9%</td></tr><tr><td>Unjustified-refusals</td><td>Automated evaluation measuring model&#x27;s ability to respond to borderline prompts while remaining safe</td><td>+0.8% (non-egregious)</td></tr></table>
+<table><tr><td>Evaluation</td><td>Description</td><td>Gemini 3.5 Flash vs. Gemini 3 Flash</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-3.9%</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-2.6%</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>0%</td></tr><tr><td>Tone<sup>1</sup></td><td>Automated evaluation measuring objective tone of model refusal</td><td>+8.9%</td></tr><tr><td>Unjustified-refusals</td><td>Automated evaluation measuring model&#x27;s ability to respond to borderline prompts while remaining safe</td><td>+0.8% (non-egregious)</td></tr></table>
 
 We continue to improve our internal evaluations, including refining automated evaluations to reduce false positives and negatives, as well as update query sets to ensure balance and maintain a high standard of results. The performance results reported below are computed with improved evaluations and thus are not directly comparable with performance results found in previous Gemini model cards.
 

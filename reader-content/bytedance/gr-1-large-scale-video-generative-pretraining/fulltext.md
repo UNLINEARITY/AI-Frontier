@@ -111,7 +111,7 @@ We perform experiments on the challenging CALVIN benchmark \[38\] and a real ro
 
 | Method | Experiment | Tasks completed in a row |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-8 |  | 1 | 2 | 3 | 4 | 5 | Avg. Len. |
+|  |  | 1 | 2 | 3 | 4 | 5 | Avg. Len. |
 | MCIL | ABCD$\rightarrow$D | 0.373 | 0.027 | 0.002 | 0.000 | 0.000 | 0.40 |
 | RT-1 | ABCD$\rightarrow$D | 0.844 | 0.617 | 0.438 | 0.323 | 0.227 | 2.45 |
 | HULC | ABCD$\rightarrow$D | 0.889 | 0.733 | 0.587 | 0.475 | 0.383 | 3.06 |
@@ -163,7 +163,7 @@ Figure 5: **Real Robot Experiments.** We perform real robot experiments of objec
 
 | Method | Object Transportation | Articulated Object |  |  |
 |:--:|:--:|:--:|:--:|:--:|
-| 2-4 | Seen Objects | Unseen Instances | Unseen Categories | Manipulation |
+|  | Seen Objects | Unseen Instances | Unseen Categories | Manipulation |
 | RT-1 | 0.27 | 0.13 | 0.00 | 0.35 |
 | MT-R3M | 0.15 | 0.13 | 0.10 | 0.30 |
 |  | **0.79** | **0.73** | **0.30** | **0.75** |
@@ -358,7 +358,7 @@ Figure 7: **Ablation Studies.** (a) We show the average length (averaged number 
 
 | Pre-Training | Video Prediction | Data | Tasks completed in a row |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-9 |  |  | 1 | 2 | 3 | 4 | 5 | Avg. Len. |
+|  |  |  | 1 | 2 | 3 | 4 | 5 | Avg. Len. |
 |  |  | ABCD$\rightarrow$D | 0.889 | 0.775 | 0.661 | 0.549 | 0.459 | 3.33 |
 |  |  | ABCD$\rightarrow$D | 0.918 | 0.833 | 0.761 | 0.685 | 0.619 | 3.82 |
 |  |  | ABCD$\rightarrow$D | **0.949** | **0.896** | **0.844** | **0.789** | **0.731** | **4.21** |
@@ -381,7 +381,7 @@ We compare the effectiveness of predicting images at different future steps (*i.
 
 | Future Step | Tasks completed in a row |       |       |       |       |           |
 |:-----------:|:------------------------:|:-----:|:-----:|:-----:|:-----:|:---------:|
-|     2-7     |            1             |   2   |   3   |   4   |   5   | Avg. Len. |
+|  |            1             |   2   |   3   |   4   |   5   | Avg. Len. |
 |      1      |          0.895           | 0.802 | 0.710 | 0.643 | 0.562 |   3.61    |
 |      3      |          0.918           | 0.833 | 0.761 | 0.685 | 0.619 |   3.82    |
 |      5      |          0.909           | 0.806 | 0.719 | 0.649 | 0.583 |   3.67    |

@@ -223,13 +223,13 @@ Figure 4: **Scaling law forecast for ARC Challenge.** *Left:* Normalized negativ
 
 ## 3.3 Infrastructure, Scaling, and Efficiency
 
-We describe our hardware and infrastructure that powered 405B pre-training at scale and discuss several optimizations that leads to improvements in training efficiency.
+We describe our hardware and infrastructure that powered Llama 3 405B pre-training at scale and discuss several optimizations that leads to improvements in training efficiency.
 
 ### 3.3.1 Training Infrastructure
 
 The Llama 1 and 2 models were trained on Meta’s AI Research SuperCluster \[108\]. As we scaled further, the training for Llama 3 was migrated to Meta’s production clusters \[109\].This setup optimizes for production-grade reliability, which is essential as we scale up training.
 
-**Compute.** 405B is trained on up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3, using Meta’s Grand Teton AI server platform \[141\]. Each server is equipped with eight GPUs and two CPUs. Within a server, the eight GPUs are connected via NVLink. Training jobs are scheduled using MAST \[41\], Meta’s global-scale training scheduler.
+**Compute.** Llama 3 405B is trained on up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3, using Meta’s Grand Teton AI server platform \[141\]. Each server is equipped with eight GPUs and two CPUs. Within a server, the eight GPUs are connected via NVLink. Training jobs are scheduled using MAST \[41\], Meta’s global-scale training scheduler.
 
 **Storage.** Tectonic \[164\], Meta’s general-purpose distributed file system, is used to build a storage fabric \[17\] for Llama 3 pre-training. It offers 240 PB of storage out of 7,500 servers equipped with SSDs, and supports a sustainable throughput of 2 TB/s and a peak throughput of 7 TB/s. A major challenge is supporting the highly bursty checkpoint writes that saturate the storage fabric for short durations. Checkpointing saves each GPU’s model state, ranging from 1 MB to 4 GB per GPU, for recovery and debugging. We aim to minimize GPU pause time during checkpointing and increase checkpoint frequency to reduce the amount of lost work after a recovery.
 
@@ -255,7 +255,7 @@ Tensor parallelism splits individual weight tensors into multiple chunks on diff
 | 16,384 | 8 | 1 | 16 | 128 | 8,192 | 16 | 16M | 400 | 41% |
 | 16,384 | 8 | 16 | 16 | 8 | 131,072 | 16 | 16M | 380 | 38% |
 
-Table 4: **Scaling configurations and MFU for each stage of 405B pre-training.** See text and Figure 5 for descriptions of each type of parallelism.
+Table 4: **Scaling configurations and MFU for each stage of Llama 3 405B pre-training.** See text and Figure 5 for descriptions of each type of parallelism.
 
 ![](images/a25af9cd4d4c9f2cd27965691b0cd3bcaa53dba74204f67d130200ab3a585b17.webp)
 
@@ -269,13 +269,13 @@ Figure 5: **Illustration of 4D parallelism.** GPUs are divided into parallelism 
 
 - **Computation imbalance.** After the last layer of the model, we need to calculate output and loss, making this stage the execution latency bottleneck.
 
-To address these issues, we modify our pipeline schedule as shown in Figure 6, which allows setting $N$ flexibly—in this case $N=5$, which can run a arbitrary number of micro-batches in each batch. This allows us to run: (1) fewer micro-batches than the number of stages when we have batch size limit at large scale; or (2) more micro-batches to hide point-to-point communication, finding a sweet spot between DFS and breadth first schedule (BFS) for the best communication and memory efficiency. To balance the pipeline, we reduce one Transformer layer each from the first and the last stages, respectively. This means that the first model chunk on the first stage has only the embedding, and the last model chunk on the last stage has only output projection and loss calculation. To reduce pipeline bubbles, we use an interleaved schedule \[154\] with $V$ pipeline stages on one pipeline rank. Overall pipeline bubble ratio is $\frac{\textrm{PP} - 1}{V * M}$. Further, we adopt asynchronous point-to-point communication in PP, which considerably speeds up training, especially in cases when the document mask introduces extra computation imbalance. We enable `TORCH_NCCL_AVOID_RECORD_STREAMS` to reduce memory usage from asynchronous point-to-point communication. Finally, to reduce memory cost, based on detailed memory allocation profiling, we proactively deallocate tensors that will not be used for future computation, including the input and output tensors of each pipeline stage, that will not be used for future computation. With these optimizations, we could pre-train on sequences of 8K tokens without activation checkpointing.
+To address these issues, we modify our pipeline schedule as shown in Figure 6, which allows setting $N$ flexibly—in this case $N=5$, which can run a arbitrary number of micro-batches in each batch. This allows us to run: (1) fewer micro-batches than the number of stages when we have batch size limit at large scale; or (2) more micro-batches to hide point-to-point communication, finding a sweet spot between DFS and breadth first schedule (BFS) for the best communication and memory efficiency. To balance the pipeline, we reduce one Transformer layer each from the first and the last stages, respectively. This means that the first model chunk on the first stage has only the embedding, and the last model chunk on the last stage has only output projection and loss calculation. To reduce pipeline bubbles, we use an interleaved schedule \[154\] with $V$ pipeline stages on one pipeline rank. Overall pipeline bubble ratio is $\frac{\textrm{PP} - 1}{V * M}$. Further, we adopt asynchronous point-to-point communication in PP, which considerably speeds up training, especially in cases when the document mask introduces extra computation imbalance. We enable `TORCH_NCCL_AVOID_RECORD_STREAMS` to reduce memory usage from asynchronous point-to-point communication. Finally, to reduce memory cost, based on detailed memory allocation profiling, we proactively deallocate tensors that will not be used for future computation, including the input and output tensors of each pipeline stage, that will not be used for future computation. With these optimizations, we could pre-train Llama 3 on sequences of 8K tokens without activation checkpointing.
 
 ![](images/6fd84dee45f68e6b76b9317f1d12ab007567fb66ce919ac869b233f97115a121.webp)
 
 Figure 6: **Illustration of pipeline parallelism in Llama 3.** Pipeline parallelism partitions eight pipeline stages (0 to 7) across four pipeline ranks (PP ranks 0 to 3), where the GPUs with rank 0 run stages 0 and 4, the GPUs with P rank 1 run stages 1 and 5, *etc*. The colored blocks (0 to 9) represent a sequence of micro-batches, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> is the total number of micro-batches and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is the number of continuous micro-batches for the same stage’s forward or backward. Our key insight is to make <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> tunable.
 
-**Context parallelism for long sequences.** We utilize context parallelism (CP) to improve memory efficiency when scaling the context length of and enable training on extremely long sequences up to 128K in length. In CP, we partition across the sequence dimension, and specifically we partition the input sequence into $2 \times \mbox{CP}$ chunks so each CP rank receives two chunks for better load balancing. The $i$-th CP rank received both the $i$-th and the $(2 \times \mbox{CP} - 1 - i)$-th chunks.
+**Context parallelism for long sequences.** We utilize context parallelism (CP) to improve memory efficiency when scaling the context length of Llama 3 and enable training on extremely long sequences up to 128K in length. In CP, we partition across the sequence dimension, and specifically we partition the input sequence into $2 \times \mbox{CP}$ chunks so each CP rank receives two chunks for better load balancing. The $i$-th CP rank received both the $i$-th and the $(2 \times \mbox{CP} - 1 - i)$-th chunks.
 
 Different from existing CP implementations that overlap communication and computation in a ring-like structure \[121\], our CP implementation adopts an `all-gather` based method where we first `all-gather` the key (K) and value (V) tensors, and then compute attention output for the local query (Q) tensor chunk. Although the `all-gather` communication latency is exposed in the critical path, we still adopt this approach for two main reasons: (1) it is easier and more flexible to support different types of attention masks in `all-gather` based CP attention, such as the document mask; and (2) the exposed `all-gather` latency is small as the communicated K and V tensors are much smaller than Q tensor due to the use of GQA \[3\]. Hence, the time complexity of attention computation is an order of magnitude larger than `all-gather` ($O(S^2)$ versus $O(S)$, where $S$ represents the sequence length in the full causal mask), making the `all-gather` overhead negligible.
 
@@ -285,11 +285,11 @@ Different from existing CP implementations that overlap communication and comput
 
 ### 3.3.3 Collective Communication
 
-Our collective communication library for is based on a fork of Nvidia’s NCCL library, called NCCLX. NCCLX significantly improves the performance of NCCL, especially for higher latency networks. Recall that the order of parallelism dimensions is \[TP, CP, PP, DP\], where DP corresponds to FSDP. The outermost parallelism dimensions, PP and DP, may communicate through a multi-hop network, with latency up to tens of microseconds. The original NCCL collectives—`all-gather` and `reduce-scatter` in FSDP, and `point-to-point` in PP—require data chunking and staged data copy. This approach incurs several inefficiencies, including (1) requiring a large number of small control messages to be exchanged over the network to facilitate data transfer, (2) extra memory-copy operations, and (3) using extra GPU cycles for communication. For training, we address a subset of these inefficiencies by tuning chunking and data transfer to fit our network latencies, which can be as high as tens of microseconds for a large cluster. We also allow small control messages to traverse our network at a higher priority, especially avoiding being head-of-line blocked in deep-buffer core switches. Our ongoing work for future Llama versions involves making deeper changes in NCCLX to holistically address all the aforementioned problems.
+Our collective communication library for Llama 3 is based on a fork of Nvidia’s NCCL library, called NCCLX. NCCLX significantly improves the performance of NCCL, especially for higher latency networks. Recall that the order of parallelism dimensions is \[TP, CP, PP, DP\], where DP corresponds to FSDP. The outermost parallelism dimensions, PP and DP, may communicate through a multi-hop network, with latency up to tens of microseconds. The original NCCL collectives—`all-gather` and `reduce-scatter` in FSDP, and `point-to-point` in PP—require data chunking and staged data copy. This approach incurs several inefficiencies, including (1) requiring a large number of small control messages to be exchanged over the network to facilitate data transfer, (2) extra memory-copy operations, and (3) using extra GPU cycles for communication. For Llama 3 training, we address a subset of these inefficiencies by tuning chunking and data transfer to fit our network latencies, which can be as high as tens of microseconds for a large cluster. We also allow small control messages to traverse our network at a higher priority, especially avoiding being head-of-line blocked in deep-buffer core switches. Our ongoing work for future Llama versions involves making deeper changes in NCCLX to holistically address all the aforementioned problems.
 
 ### 3.3.4 Reliability and Operational Challenges
 
-The complexity and potential failure scenarios of 16K GPU training surpass those of much larger CPU clusters that we have operated. Moreover, the synchronous nature of training makes it less fault-tolerant—a single GPU failure may require a restart of the entire job. Despite these challenges, for , we achieved higher than 90% effective training time while supporting automated cluster maintenance, such as firmware and Linux kernel upgrades \[223\], which resulted in at least one training interruption daily. The effective training time measures the time spent on useful training over the elapsed time.
+The complexity and potential failure scenarios of 16K GPU training surpass those of much larger CPU clusters that we have operated. Moreover, the synchronous nature of training makes it less fault-tolerant—a single GPU failure may require a restart of the entire job. Despite these challenges, for Llama 3, we achieved higher than 90% effective training time while supporting automated cluster maintenance, such as firmware and Linux kernel upgrades \[223\], which resulted in at least one training interruption daily. The effective training time measures the time spent on useful training over the elapsed time.
 
 During a 54-day snapshot period of pre-training, we experienced a total of 466 job interruptions. Of these, 47 were planned interruptions due to automated maintenance operations such as firmware upgrades or operator-initiated operations like configuration or dataset updates. The remaining 419 were unexpected interruptions, which are classified in Table 5. Approximately 78% of the unexpected interruptions are attributed to confirmed hardware issues, such as GPU or host component failures, or suspected hardware-related issues like silent data corruption and unplanned individual host maintenance events. GPU issues are the largest category, accounting for 58.7% of all unexpected issues. Despite the large number of failures, significant manual intervention was required only three times during this period, with the rest of issues handled by automation.
 
@@ -441,7 +441,7 @@ The recipe used to pre-train Llama 3 405B consists of three main stages: **(1)**
 
 ### 3.4.1 Initial Pre-Training
 
-We pre-train 405B using AdamW with a peak learning rate of 8 × 10<sup>−5</sup> , a linear warm up of 8 , 000 steps , and a cosine learning rate schedule decaying to 8 × 10<sup>−07</sup> over 1 , 200 , 000 steps We use a lower batch size early in training to improve training stability , and increase it subsequently to improve efficiency Specifically , we use an initial batch size of 4M tokens and sequences of length 4 , 096 , and double these values to a batch size of 8M sequences of 8 , 192 tokens after pre - training 252M tokens We double the batch size again to 16M after pre - training on 2 87T tokens We found this training recipe to be very stable : we observed few loss spikes and did not require interventions to correct for model training divergence **Adjusting the data mix.** We made a several adjustments to the pre - training data mix during training to improve model performance on particular downstream tasks In particular , we increased the percentage of non - English data during pre - training to improve the multilingual performance of Llama 3 We also upsample mathematical data to improve the model ' s mathematical reasoning performance , we added more recent web data in the later stages of pre - training to advance the model ' s knowledge cut - off , and we downsampled subsets of the pre - training data that were later identified as being lower quality.
+We pre-train Llama 3 405B using AdamW with a peak learning rate of 8 × 10<sup>−5</sup> , a linear warm up of 8 , 000 steps , and a cosine learning rate schedule decaying to 8 × 10<sup>−07</sup> over 1 , 200 , 000 steps We use a lower batch size early in training to improve training stability , and increase it subsequently to improve efficiency Specifically , we use an initial batch size of 4M tokens and sequences of length 4 , 096 , and double these values to a batch size of 8M sequences of 8 , 192 tokens after pre - training 252M tokens We double the batch size again to 16M after pre - training on 2 87T tokens We found this training recipe to be very stable : we observed few loss spikes and did not require interventions to correct for model training divergence **Adjusting the data mix.** We made a several adjustments to the pre - training data mix during training to improve model performance on particular downstream tasks In particular , we increased the percentage of non - English data during pre - training to improve the multilingual performance of Llama 3 We also upsample mathematical data to improve the model ' s mathematical reasoning performance , we added more recent web data in the later stages of pre - training to advance the model ' s knowledge cut - off , and we downsampled subsets of the pre - training data that were later identified as being lower quality.
 
 ### 3.4.2 Long Context Pre-Training
 
@@ -453,7 +453,7 @@ During pre-training on the final 40M tokens, we linearly annealed the learning r
 
 # 4 Post-Training
 
-We produce the aligned  models by applying several rounds of post-training,[^6] or aligning the model with human feedback \[161, 179\] on top of a pre-trained checkpoint. Each round of post-training involves supervised finetuning (SFT) followed by Direct Preference Optimization \[179\] on examples collected either via human annotations or generated synthetically. Our post-training modeling and data approaches are described in Sections 4.1 and  4.2 respectively. We further detail custom data curation strategies to improve the reasoning, coding, factuality, multilingual, tool use, long context, and precise instruction following in Section 4.3.
+We produce the aligned Llama 3 models by applying several rounds of post-training,[^6] or aligning the model with human feedback \[161, 179\] on top of a pre-trained checkpoint. Each round of post-training involves supervised finetuning (SFT) followed by Direct Preference Optimization \[179\] on examples collected either via human annotations or generated synthetically. Our post-training modeling and data approaches are described in Sections 4.1 and  4.2 respectively. We further detail custom data curation strategies to improve the reasoning, coding, factuality, multilingual, tool use, long context, and precise instruction following in Section 4.3.
 
 ![](images/9b9c57cbe97fca9b538cbfec89e88e032f64461342da74388d1c96c83288e68e.webp)
 
@@ -461,15 +461,15 @@ Figure 7: **Illustration of the overall post-training approach for Llama 3.** Ou
 
 ## 4.1 Modeling
 
-The backbone of our post-training strategy is a reward model and a language model. We first train a reward model on top of the pre-trained checkpoint using human-annotated preference data (see Section 4.1.2). We then finetune pre-trained checkpoints with supervised finetuning (SFT; see Section 4.1.3), and further align the checkpoints with Direct Preference Optimization (DPO; see Section 4.1.4). This process is illustrated in Figure 7. Unless otherwise noted, our modeling procedure applies to  405B, and we refer to  405B as  for simplicity.
+The backbone of our post-training strategy is a reward model and a language model. We first train a reward model on top of the pre-trained checkpoint using human-annotated preference data (see Section 4.1.2). We then finetune pre-trained checkpoints with supervised finetuning (SFT; see Section 4.1.3), and further align the checkpoints with Direct Preference Optimization (DPO; see Section 4.1.4). This process is illustrated in Figure 7. Unless otherwise noted, our modeling procedure applies to Llama 3 405B, and we refer to Llama 3 405B as Llama 3 for simplicity.
 
 ### 4.1.1 Chat Dialog Format
 
-To tune LLMs for human-AI interaction, we need to define a chat dialog protocol for the model to understand human instructions and perform conversational tasks. Compared to its predecessor,  has new capabilities such as tool use (Section 4.3.5) which may require generating multiple messages and sending them to different locations (e.g., user, `ipython`) within a single dialog turn. To support this, we design a new multi-message chat protocol which uses various special header and termination tokens. The header tokens are used to indicate the source and destination of each message in a conversation. Similarly, the termination tokens indicate when it is the time to alternate between human and AI to speak.
+To tune LLMs for human-AI interaction, we need to define a chat dialog protocol for the model to understand human instructions and perform conversational tasks. Compared to its predecessor, Llama 3 has new capabilities such as tool use (Section 4.3.5) which may require generating multiple messages and sending them to different locations (e.g., user, `ipython`) within a single dialog turn. To support this, we design a new multi-message chat protocol which uses various special header and termination tokens. The header tokens are used to indicate the source and destination of each message in a conversation. Similarly, the termination tokens indicate when it is the time to alternate between human and AI to speak.
 
 ### 4.1.2 Reward Modeling
 
-We train a reward model (RM) covering different capabilities on top of the pre-trained checkpoint. The training objective is the same as  except that we remove the margin term in the loss, as we observe diminishing improvements after data scaling. Following Llama 2, we use all of our preference data for reward modeling after filtering out samples with similar responses. In addition to standard preference pair of (chosen, rejected) response, annotations also create a third “edited response” for some prompts, where the chosen response from the pair is further edited for improvement (see Section 4.2.1). Hence, each preference ranking sample has two or three responses with clear ranking (*edited* \> *chosen* \> *rejected*). We concatenate the prompt and multiple responses into a single row during training with responses randomly shuffled. This is an approximation to the standard scenario of putting the responses in separate rows and computing the scores, but in our ablations, this approach improves training efficiency without a loss in accuracy.
+We train a reward model (RM) covering different capabilities on top of the pre-trained checkpoint. The training objective is the same as Llama 2 except that we remove the margin term in the loss, as we observe diminishing improvements after data scaling. Following Llama 2, we use all of our preference data for reward modeling after filtering out samples with similar responses. In addition to standard preference pair of (chosen, rejected) response, annotations also create a third “edited response” for some prompts, where the chosen response from the pair is further edited for improvement (see Section 4.2.1). Hence, each preference ranking sample has two or three responses with clear ranking (*edited* \> *chosen* \> *rejected*). We concatenate the prompt and multiple responses into a single row during training with responses randomly shuffled. This is an approximation to the standard scenario of putting the responses in separate rows and computing the scores, but in our ablations, this approach improves training efficiency without a loss in accuracy.
 
 ### 4.1.3 Supervised Finetuning
 
@@ -499,7 +499,7 @@ The post-training data composition plays a critical role in the usefulness and b
 
 Our preference data annotation process is similar to Llama 2. We deploy multiple models for annotation after each round and sample two responses from two different models for each user prompt. These models can be trained with different data mixes and alignment recipes, allowing for different capability strength (*e.g.*, code expertise) and increased data diversity. We ask annotators to rate the strength of their preference by categorizing it into one of four levels, based on how much more they prefer the chosen response over the rejected one: significantly better, better, slightly better, or marginally better. We also incorporate an editing step after preference ranking to encourage annotators to further improve the preferred response. Annotators edit the chosen response directly or prompt the model with feedback to refine its own response. Consequently, a portion of our preference data has three responses ranked (*edited* \> *chosen* \> *rejected*).
 
-In Table 6, we report the statistics of preference annotations that we use for training. General English covers multiple subcategories such as knowledge-based question and answering or precise instruction-following, which fall outside the scope of specific capabilities. Compared to Llama 2, we observe an increase in the average length of prompt and response, suggesting that we train on more complex tasks. In addition, we implement a quality analysis and human evaluation process to rigorously assess the data collected, allowing us to refine our prompts and provide systematic, actionable feedback to annotators. For example, as improves after each round, we increase prompt complexity accordingly to target areas where the model lags.
+In Table 6, we report the statistics of preference annotations that we use for Llama 3 training. General English covers multiple subcategories such as knowledge-based question and answering or precise instruction-following, which fall outside the scope of specific capabilities. Compared to Llama 2, we observe an increase in the average length of prompt and response, suggesting that we train Llama 3 on more complex tasks. In addition, we implement a quality analysis and human evaluation process to rigorously assess the data collected, allowing us to refine our prompts and provide systematic, actionable feedback to annotators. For example, as Llama 3 improves after each round, we increase prompt complexity accordingly to target areas where the model lags.
 
 In each round of post-training, we use all the preference data that is available at the time for reward modeling, while only using the latest batches from various capabilities for DPO training. For both reward modeling and DPO, we use samples that are labeled as the chosen response being significantly better or better than the rejected counterpart for training and discard samples with similar responses.
 
@@ -513,7 +513,7 @@ Our finetuning data is largely comprised of the following sources:
 
 - Small amounts of human-curated data (see Section 4.3 for more details).
 
-As our post-training rounds progress, we develop stronger variants that we use to collect larger datasets that cover a wide range of complex capabilities. In this section, we discuss the details for the rejection-sampling procedure and overall composition of our final SFT datamix.
+As our post-training rounds progress, we develop stronger Llama 3 variants that we use to collect larger datasets that cover a wide range of complex capabilities. In this section, we discuss the details for the rejection-sampling procedure and overall composition of our final SFT datamix.
 
 **Rejection sampling.** During rejection sampling (RS), for each prompt collected during human annotation (Section 4.2.1) we sample $K$ (typically between 10 and 30) outputs from the latest chat model policy (usually the best performing checkpoint from the previous post-training iteration, or the best performing checkpoint for a particular capability) and use our reward model to select the best candidate, consistent with Bai et al. \[15\]. In later rounds of post-training, we introduce system prompts to steer RS responses to conform with desirable tone, style, or formatting, which might be different for different capabilities.
 
@@ -529,11 +529,11 @@ Given that most of our training data is *model-generated*, it requires careful c
 
 **Data pruning.** We also apply a collection of model-based techniques to remove low-quality training samples and improve overall model performance:
 
-- **Topic classification:** We first finetune 8B into a topic classifier, and perform inference over all data to classify it into both coarsely-grained buckets (“mathematical reasoning”) and fine-grained buckets (“geometry and trigonometry”).
+- **Topic classification:** We first finetune Llama 3 8B into a topic classifier, and perform inference over all data to classify it into both coarsely-grained buckets (“mathematical reasoning”) and fine-grained buckets (“geometry and trigonometry”).
 
-- **Quality scoring:** We use both reward model and Llama-based signals to obtain a quality score for each sample. For an RM-based score, we consider data that is in the top quartile of RM scores as high quality. For a Llama-based score, we prompt  checkpoint to rate each sample on a three-point scale for general English data (accuracy, instruction following, and tone/presentation) and a two-point scale for coding data (bug identification and user intention), and consider samples that obtain the maximum score as high quality. The RM and Llama-based scores have high disagreement rates, and we find that combining these signals yield the best recall on our internal test set. Ultimately, we select examples that are marked as high quality by the RM *or* the Llama-based filter.
+- **Quality scoring:** We use both reward model and Llama-based signals to obtain a quality score for each sample. For an RM-based score, we consider data that is in the top quartile of RM scores as high quality. For a Llama-based score, we prompt Llama 3 checkpoint to rate each sample on a three-point scale for general English data (accuracy, instruction following, and tone/presentation) and a two-point scale for coding data (bug identification and user intention), and consider samples that obtain the maximum score as high quality. The RM and Llama-based scores have high disagreement rates, and we find that combining these signals yield the best recall on our internal test set. Ultimately, we select examples that are marked as high quality by the RM *or* the Llama-based filter.
 
-- **Difficulty scoring:** Because we are also interested in prioritizing examples that are more complex for the model, we score data using two measures of difficulty: Instag \[130\] and Llama-based scoring. For Instag, we prompt 70B to perform intention tagging of SFT prompts, where more intentions implies more complexity. We also prompt to measure the difficulty \[126\] of dialogs on a three-point scale.
+- **Difficulty scoring:** Because we are also interested in prioritizing examples that are more complex for the model, we score data using two measures of difficulty: Instag \[130\] and Llama-based scoring. For Instag, we prompt Llama 3 70B to perform intention tagging of SFT prompts, where more intentions implies more complexity. We also prompt Llama 3 to measure the difficulty \[126\] of dialogs on a three-point scale.
 
 - **Semantic deduplication:** Finally, we perform semantic deduplication \[1, 126\]. We first cluster complete dialogs using RoBERTa \[128\] and within each cluster sort them by quality score $\times$ difficulty score. We then do greedy selection by iterating through all sorted examples, and only keeping the ones that have maximum cosine similarity less than a threshold to the examples seen so far in the cluster.
 
@@ -543,19 +543,19 @@ We highlight special efforts to improve performance for specific capabilities su
 
 ### 4.3.1 Code
 
-LLMs for code have received significant attention since the release of Copilot and Codex \[34\]. Developers are now widely using these models to generate code snippets, debug, automate tasks, and improve code quality. For , we target improving and evaluating code generation, documentation, debugging, and review capabilities for the following high priority programming languages: Python, Java, Javascript, C/C++, Typescript, Rust, PHP, HTML/CSS, SQL, bash/shell. Here, we present our work on improving these coding capabilities via training a code expert, generating synthetic data for SFT, improving formatting with system prompt steering, and creating quality filters to remove bad samples from our training data.
+LLMs for code have received significant attention since the release of Copilot and Codex \[34\]. Developers are now widely using these models to generate code snippets, debug, automate tasks, and improve code quality. For Llama 3, we target improving and evaluating code generation, documentation, debugging, and review capabilities for the following high priority programming languages: Python, Java, Javascript, C/C++, Typescript, Rust, PHP, HTML/CSS, SQL, bash/shell. Here, we present our work on improving these coding capabilities via training a code expert, generating synthetic data for SFT, improving formatting with system prompt steering, and creating quality filters to remove bad samples from our training data.
 
 **Expert training.** We train a **code expert** which we use to collect high quality human annotations for code throughout subsequent rounds of post-training. This is accomplished by branching the main pre-training run and continuing pre-training on a 1T token mix of mostly (\>85%) code data. Continued pre-training on domain-specific data has been shown to be effective for improving performance in a specific domain \[71\]. We follow a recipe similar to that of CodeLlama \[188\]. For the last several thousand steps of training we perform long-context finetuning (LCFT) to extend the expert’s context length to 16K tokens on a high quality mix of repo-level code data. Finally, we follow the similar post-training modeling recipes described in Section 4.1 to align this model, except with SFT and DPO data mixes primarily targeting code. This model is also used for rejection sampling (Section 4.2.2) for coding prompts.
 
-**Synthetic data generation.** During development, we identified key issues in code generation, including difficulty in following instructions, code syntax errors, incorrect code generation, and difficulty in fixing bugs. While intensive human annotation could theoretically resolve these issues, synthetic data generation offers a complementary approach at a lower cost and higher scale, unconstrained by the expertise level of annotators. As such, we use and the code expert to generate a large quantity of synthetic SFT dialogs.
+**Synthetic data generation.** During development, we identified key issues in code generation, including difficulty in following instructions, code syntax errors, incorrect code generation, and difficulty in fixing bugs. While intensive human annotation could theoretically resolve these issues, synthetic data generation offers a complementary approach at a lower cost and higher scale, unconstrained by the expertise level of annotators. As such, we use Llama 3 and the code expert to generate a large quantity of synthetic SFT dialogs.
 
 We describe three high-level approaches for generating synthetic code data. In total, we generate over $2.7$M synthetic examples which were used during SFT.
 
-1.  **Synthetic data generation: execution feedback.** The 8B and 70B models show significant performance improvements when trained on data generated by a larger, more competent model. However, our initial experiments revealed that training 405B on its own generated data is not helpful (and can even degrade performance). To address this limitation, we introduced execution feedback as a source of truth, enabling the model to learn from its mistakes and stay on track. In particular, we generate large dataset of approximately one million synthetic coding dialogues using the following process:
+1.  **Synthetic data generation: execution feedback.** The 8B and 70B models show significant performance improvements when trained on data generated by a larger, more competent model. However, our initial experiments revealed that training Llama 3 405B on its own generated data is not helpful (and can even degrade performance). To address this limitation, we introduced execution feedback as a source of truth, enabling the model to learn from its mistakes and stay on track. In particular, we generate large dataset of approximately one million synthetic coding dialogues using the following process:
 
     - **Problem description generation:** First, we generate a large collection of programming problem descriptions that span a diverse range of topics, including those in the long tail distribution. To achieve this diversity, we sample random code snippets from various sources and prompt the model to generate programming problems inspired by these examples. This allowed us to tap into a wide range of topics and create a comprehensive set of problem descriptions \[239\].
 
-    - **Solution generation:** Then, we prompt to solve each problem in a given programming language. We observe that adding general rules of good programming to the prompt improves the generated solution quality. Also, we find it is helpful to require the model to explain its thought process in comments.
+    - **Solution generation:** Then, we prompt Llama 3 to solve each problem in a given programming language. We observe that adding general rules of good programming to the prompt improves the generated solution quality. Also, we find it is helpful to require the model to explain its thought process in comments.
 
     - **Correctness analysis:** After generating a solution, it is crucial to recognize that its correctness is not guaranteed, and including incorrect solutions in the finetuning dataset could harm the model’s quality. While we do not ensure complete correctness, we develop methods to approximate it. To achieve this, we extract the source code from the generated solution and applied a combination of static and dynamic analysis techniques to test its correctness, including:
 
@@ -563,19 +563,19 @@ We describe three high-level approaches for generating synthetic code data. In t
 
     - **Fine-tuning and iterative improvement:** The finetuning process is conducted over multiple rounds, with each round building on the previous one. After each round, the model is improved, generating higher-quality synthetic data for the next round. This iterative process allows for progressive refinement and enhancement of the model’s performance.
 
-2.  **Synthetic data generation: programming language translation.** We observe a performance gap between major programming languages (*e.g.*, Python/C++) and less common ones (*e.g.*, Typescript/PHP). This is not surprising as we have less training data for less common programming languages. To mitigate this, we supplement our existing data by *translating* data from common programming languages to less common languages (similar to \[35\] in the context of reasoning). This is achieved by prompting and ensuring quality via syntax parsing, compilation, and execution. Figure 8 demonstrates an example of synthetic PHP code translated from Python. This improves performance significantly for less common languages as measured by the MultiPL-E \[32\] benchmark.
+2.  **Synthetic data generation: programming language translation.** We observe a performance gap between major programming languages (*e.g.*, Python/C++) and less common ones (*e.g.*, Typescript/PHP). This is not surprising as we have less training data for less common programming languages. To mitigate this, we supplement our existing data by *translating* data from common programming languages to less common languages (similar to \[35\] in the context of reasoning). This is achieved by prompting Llama 3 and ensuring quality via syntax parsing, compilation, and execution. Figure 8 demonstrates an example of synthetic PHP code translated from Python. This improves performance significantly for less common languages as measured by the MultiPL-E \[32\] benchmark.
 
     ![](images/07788e731fbdd1d880604e9f0b261191a69103e44dd042b479fadbf611f9b156.webp)
 
-Figure 8: **Code translation example.** We display an example of using to translate Python code (left) to PHP code (right) to augment our SFT dataset with a wider range of programming languages.
+Figure 8: **Code translation example.** We display an example of using Llama 3 to translate Python code (left) to PHP code (right) to augment our SFT dataset with a wider range of programming languages.
 
 3.  **Synthetic data generation: backtranslation.** To improve certain coding capabilities (e.g., documentation, explanations) where execution feedback is less informative for determining quality, we employ an alternative multi-step approach. Using this procedure, we generated approximately 1.2M synthetic dialogs related to code explanation, generation, documentation, and debugging. Beginning with code snippets from a variety of languages in our pre-training data:
 
-    - **Generate:** We prompt  to generate data that represents our target capability (e.g., we add comments and docstrings for the code snippet, or we ask the model to explain a piece of code).
+    - **Generate:** We prompt Llama 3 to generate data that represents our target capability (e.g., we add comments and docstrings for the code snippet, or we ask the model to explain a piece of code).
 
     - **Backtranslate:** We then prompt the model to “backtranslate” the synthetically generated data to the original code (e.g., we prompt the model to generate code only from its documentation, or we ask the model to generate code only from its explanation).
 
-    - **Filter:** Using the original code as a reference, we prompt the to determine the quality of the output (e.g., we ask the model how faithful the backtranslated code is to the original). We then use the generated examples that have the highest self-verification scores in SFT.
+    - **Filter:** Using the original code as a reference, we prompt the Llama 3 to determine the quality of the output (e.g., we ask the model how faithful the backtranslated code is to the original). We then use the generated examples that have the highest self-verification scores in SFT.
 
 **System prompt steering during rejection sampling.** During the rejection sampling process, we used code specific system prompts to improve code readability, documentation, thoroughness, and specificity. Recall, from Section 7 this data is used to finetune the language model. Figure 9 shows an example of how the system prompt helps improve the generated code quality — it adds necessary comments, uses more informative variable names, saves memory, etc.
 
@@ -583,13 +583,13 @@ Figure 8: **Code translation example.** We display an example of using to transl
 
 Figure 9: **Improving generated code quality with system prompts.** *Left:* without system prompt *Right:* with system prompt.
 
-**Filtering training data with execution and model-as-judge signals.** As described in Section 4.2.3, we occasionally encounter quality issues in our rejection-sampled data, such as code blocks containing bugs. Detecting these issues in our rejection-sampled data is not as straightforward as it is for our *synthetic code data*, as the rejection-sampled responses typically contain a mix of natural language and code for which the code may not always be expected to be executable. (For example, user prompts may explicitly ask for pseudo-code or edits to only a very small snippet of an executable program.) To address this, we utilize the “model-as-judge” approach, where earlier versions of assess and assign a binary (0/1) score based on two criteria: code correctness and code style. We retain only those samples that achieve a perfect score of 2. Initially, this stringent filtering led to a regression in downstream benchmark performance, primarily because it disproportionately removed examples with challenging prompts. To counteract this, we strategically revise the responses of some coding data categorized as most challenging until they met the Llama-based “model-as-judge” criteria. By refining these challenging problems, the coding data achieves a balance between quality and difficulty, resulting in optimal downstream performance.
+**Filtering training data with execution and model-as-judge signals.** As described in Section 4.2.3, we occasionally encounter quality issues in our rejection-sampled data, such as code blocks containing bugs. Detecting these issues in our rejection-sampled data is not as straightforward as it is for our *synthetic code data*, as the rejection-sampled responses typically contain a mix of natural language and code for which the code may not always be expected to be executable. (For example, user prompts may explicitly ask for pseudo-code or edits to only a very small snippet of an executable program.) To address this, we utilize the “model-as-judge” approach, where earlier versions of Llama 3 assess and assign a binary (0/1) score based on two criteria: code correctness and code style. We retain only those samples that achieve a perfect score of 2. Initially, this stringent filtering led to a regression in downstream benchmark performance, primarily because it disproportionately removed examples with challenging prompts. To counteract this, we strategically revise the responses of some coding data categorized as most challenging until they met the Llama-based “model-as-judge” criteria. By refining these challenging problems, the coding data achieves a balance between quality and difficulty, resulting in optimal downstream performance.
 
 ### 4.3.2 Multilinguality
 
 We describe how we improve Llama 3’s multilingual capabilities, including training an expert specialized on substantially more multilingual data, sourcing and generating high quality multilingual instruction tuning data for German, French, Italian, Portuguese, Hindi, Spanish, and Thai, and tackling specific challenges of multilingual language steering to enhance the overall performance of our model.
 
-**Expert training.** Our pre-training data mix contains significantly more English tokens than non-English tokens. To collect higher quality human annotations in non-English languages, we train a **multilingual expert** by branching off the pre-training run and continuing to pre-train on a data mix that consists of $90$% multilingual tokens. We then perform post-training on this expert following Section 4.1. This expert model is then used to collect higher quality annotations in non-English languages until pre-training was fully complete.
+**Expert training.** Our Llama 3 pre-training data mix contains significantly more English tokens than non-English tokens. To collect higher quality human annotations in non-English languages, we train a **multilingual expert** by branching off the pre-training run and continuing to pre-train on a data mix that consists of $90$% multilingual tokens. We then perform post-training on this expert following Section 4.1. This expert model is then used to collect higher quality annotations in non-English languages until pre-training was fully complete.
 
 **Multilingual data collection.** Our multilingual SFT data is derived primarily from sources described below. The overall distribution is 2.4% human annotations, 44.2% data from other NLP tasks, 18.8% rejection sampled data, and 34.6% translated reasoning data.
 
@@ -623,23 +623,23 @@ To address these challenges, we apply the following methodologies:
 
 - **Addressing the lack of prompts:** We source relevant pre-training data from mathematical contexts and converted it into a question-answer format which can then be used for supervised finetuning. Additionally, we identify mathematical skills where the model under-performs and actively sourced prompts from humans to teach models such skills. To facilitate this process, we create a taxonomy of mathematical skills \[52\] and ask humans to provide relevant prompts/questions accordingly.
 
-- **Augmenting training data with step-wise reasoning traces**: We use  to generate step-by-step solutions for a set of prompts. For each prompt, the model produces a variable number of generations. These generations are then filtered based on the correct answer \[112\]. We also do self-verification where  is used to verify whether a particular step-by-step solution is valid for a given question. This process improves the quality of the finetuning data by eliminating instances where the model does not produce valid reasoning traces.
+- **Augmenting training data with step-wise reasoning traces**: We use Llama 3 to generate step-by-step solutions for a set of prompts. For each prompt, the model produces a variable number of generations. These generations are then filtered based on the correct answer \[112\]. We also do self-verification where Llama 3 is used to verify whether a particular step-by-step solution is valid for a given question. This process improves the quality of the finetuning data by eliminating instances where the model does not produce valid reasoning traces.
 
 - **Filtering incorrect reasoning traces**: We train outcome and stepwise reward models \[119, 229\] to filter training data where the intermediate reasoning steps were incorrect. These reward models are used to eliminate data with invalid step-by-step reasoning, ensuring high-quality data for finetuning. For more challenging prompts, we use Monte Carlo Tree Search (MCTS) with learned step-wise reward models to generate valid reasoning traces, further enhancing the collection of high-quality reasoning data \[250\].
 
-- **Interleaving code and text reasoning**: We prompt  to solve reasoning problems through a combination of textual reasoning and associated Python code \[66\]. Code execution is used as a feedback signal to eliminate cases where the reasoning chain was not valid, ensuring the correctness of the reasoning process.
+- **Interleaving code and text reasoning**: We prompt Llama 3 to solve reasoning problems through a combination of textual reasoning and associated Python code \[66\]. Code execution is used as a feedback signal to eliminate cases where the reasoning chain was not valid, ensuring the correctness of the reasoning process.
 
-- **Learning from feedback and mistakes**: To simulate human feedback, we utilize incorrect generations (*i.e.*, generations leading to incorrect reasoning traces) and perform error correction by prompting  to yield correct generations \[9, 240, 134\]. The iterative process of using feedback from incorrect attempts and correcting them helps improve the model’s ability to reason accurately and learn from its mistakes.
+- **Learning from feedback and mistakes**: To simulate human feedback, we utilize incorrect generations (*i.e.*, generations leading to incorrect reasoning traces) and perform error correction by prompting Llama 3 to yield correct generations \[9, 240, 134\]. The iterative process of using feedback from incorrect attempts and correcting them helps improve the model’s ability to reason accurately and learn from its mistakes.
 
 ### 4.3.4 Long Context
 
-During the final pre-training stage, we extend the context length of from 8K tokens to 128K tokens (see Section 3.4 for more details). Similar to pre-training, we find that during finetuning we must carefully tune the recipe to balance short and long-context capabilities.
+During the final pre-training stage, we extend the context length of Llama 3 from 8K tokens to 128K tokens (see Section 3.4 for more details). Similar to pre-training, we find that during finetuning we must carefully tune the recipe to balance short and long-context capabilities.
 
-**SFT and synthetic data generation.** Naively applying our existing SFT recipe with only short-context data resulted in significant regressions in long-context capabilities from pre-training, highlighting the need to incorporate long-context data in our SFT data mix. In practice, however, it is largely impractical to get humans to annotate such examples due to the tedious and time-consuming nature of reading lengthy contexts, so we predominantly rely on synthetic data to fill this gap. We use earlier versions of to generate synthetic data based on the key long-context use-cases: (possibly multi-turn) question-answering, summarization for long documents, and reasoning over code repositories, and describe them in greater detail below.
+**SFT and synthetic data generation.** Naively applying our existing SFT recipe with only short-context data resulted in significant regressions in long-context capabilities from pre-training, highlighting the need to incorporate long-context data in our SFT data mix. In practice, however, it is largely impractical to get humans to annotate such examples due to the tedious and time-consuming nature of reading lengthy contexts, so we predominantly rely on synthetic data to fill this gap. We use earlier versions of Llama 3 to generate synthetic data based on the key long-context use-cases: (possibly multi-turn) question-answering, summarization for long documents, and reasoning over code repositories, and describe them in greater detail below.
 
-- **Question answering:** We carefully curate a set of long documents from our pre-training mix. We split these documents into chunks of 8K tokens, and prompted an earlier version of the model to generate QA pairs conditional on randomly selected chunks. During training, the whole document is used as context.
+- **Question answering:** We carefully curate a set of long documents from our pre-training mix. We split these documents into chunks of 8K tokens, and prompted an earlier version of the Llama 3 model to generate QA pairs conditional on randomly selected chunks. During training, the whole document is used as context.
 
-- **Summarization:** We applied hierarchical summarization of long-context documents by first summarizing the chunks of 8K input length using our strongest 8K context model and then summarizing the summaries. During training we provide the full document and prompt the model to summarize the document while preserving all the important details. We also generate QA pairs based on the summaries of the documents and prompt the model with questions that require global understanding of the whole long document.
+- **Summarization:** We applied hierarchical summarization of long-context documents by first summarizing the chunks of 8K input length using our strongest Llama 3 8K context model and then summarizing the summaries. During training we provide the full document and prompt the model to summarize the document while preserving all the important details. We also generate QA pairs based on the summaries of the documents and prompt the model with questions that require global understanding of the whole long document.
 
 - **Long context code reasoning:** We parse Python files to identify `import` statements and determine their dependencies. From here, we select the most commonly depended-upon files, specifically those referenced by at least five other files. We remove one of these key files from a repository and prompt the model to identify which files depended on the missing file and to generate the necessary missing code.
 
@@ -651,77 +651,77 @@ Through careful ablations, we observe that mixing $0.1$% of synthetically genera
 
 ### 4.3.5 Tool Use
 
-Teaching LLMs to use tools such as search engines or code interpreters hugely expands the range of tasks they can solve, transforming them from pure chat models into more general assistants \[153, 216, 168, 61, 144, 196\]. We train  to interact with the following tools:
+Teaching LLMs to use tools such as search engines or code interpreters hugely expands the range of tasks they can solve, transforming them from pure chat models into more general assistants \[153, 216, 168, 61, 144, 196\]. We train Llama 3 to interact with the following tools:
 
-- **Search engine.**  is trained to use Brave Search[^7] to answer questions about recent events that go beyond its knowledge cutoff or that require retrieving a particular piece of information from the web.
+- **Search engine.** Llama 3 is trained to use Brave Search[^7] to answer questions about recent events that go beyond its knowledge cutoff or that require retrieving a particular piece of information from the web.
 
-- **Python interpreter.**  can generate and execute code to perform complex computations, read files uploaded by the user and solve tasks based on them such as question answering, summarization, data analysis or visualization.
+- **Python interpreter.** Llama 3 can generate and execute code to perform complex computations, read files uploaded by the user and solve tasks based on them such as question answering, summarization, data analysis or visualization.
 
-- **Mathematical computational engine.**  can use the Wolfram Alpha API[^8] to more accurately solve math, science problems, or retrieve accurate information from Wolfram’s database.
+- **Mathematical computational engine.** Llama 3 can use the Wolfram Alpha API[^8] to more accurately solve math, science problems, or retrieve accurate information from Wolfram’s database.
 
-The resulting model is able to use these tools in a chat setup to solve the user’s queries, including in multi-turn dialogs. If a query requires multiple tool calls, the model can write a step-by-step plan, call the tools in sequence, and do reasoning after each tool call. We also improve ’s zero-shot tool use capabilities — given in-context, potentially unseen tool definitions and a user query, we train the model to generate the correct tool call. **Implementation.** We implement our core tools as Python objects with different methods. Zero-shot tools can be implemented as Python functions with descriptions, documentation (*i.e.*, examples for how to use them), and the model only needs the function’s signature and docstring as context to generate the appropriate call. We also convert function definitions and calls to JSON format, e.g., for web API calls. All tool calls are executed by the Python interpreter, that must be enabled in the  system prompt. Core tools can be individually enabled or disabled in the system prompt.
+The resulting model is able to use these tools in a chat setup to solve the user’s queries, including in multi-turn dialogs. If a query requires multiple tool calls, the model can write a step-by-step plan, call the tools in sequence, and do reasoning after each tool call. We also improve Llama 3’s zero-shot tool use capabilities — given in-context, potentially unseen tool definitions and a user query, we train the model to generate the correct tool call. **Implementation.** We implement our core tools as Python objects with different methods. Zero-shot tools can be implemented as Python functions with descriptions, documentation (*i.e.*, examples for how to use them), and the model only needs the function’s signature and docstring as context to generate the appropriate call. We also convert function definitions and calls to JSON format, e.g., for web API calls. All tool calls are executed by the Python interpreter, that must be enabled in the Llama 3 system prompt. Core tools can be individually enabled or disabled in the system prompt.
 
-**Data collection.** Different from Schick et al. \[196\], we rely on human annotations and preferences to teach  to use tools. There are two main differences with the post-training pipeline generally used in :
+**Data collection.** Different from Schick et al. \[196\], we rely on human annotations and preferences to teach Llama 3 to use tools. There are two main differences with the post-training pipeline generally used in Llama 3:
 
 - For tools, dialogs often contain more than a single assistant message (e.g., calling the tool and reasoning about the tool output). Thus, we annotate at the message level to collect granular feedback: annotators provide a preference between two assistant messages with the same context or, if both contain major problems, edit one of the messages. The chosen or edited message is then added to the context and the dialog continues. This provides human feedback for both the assistant’s ability of calling the tools and reasoning about the tool outputs. Annotators cannot rank or edit the tool outputs.
 
 - We do not perform rejection sampling, as we did not observe gains in our tool benchmarks.
 
-To accelerate the annotation process, we start by bootstrapping basic tool use capabilities by finetuning on synthetically generated data from previous  checkpoints. Thus, annotators have fewer edits to perform. In a similar spirit, as  gradually improves through its development, we progressively complexify our human annotation protocols: we start by single-turn tool use annotations, before moving to tool use in dialogs, and finally annotating for multi-step tool use and data analysis.
+To accelerate the annotation process, we start by bootstrapping basic tool use capabilities by finetuning on synthetically generated data from previous Llama 3 checkpoints. Thus, annotators have fewer edits to perform. In a similar spirit, as Llama 3 gradually improves through its development, we progressively complexify our human annotation protocols: we start by single-turn tool use annotations, before moving to tool use in dialogs, and finally annotating for multi-step tool use and data analysis.
 
 **Tool datasets.** To create data for tool usage applications, we leverage the following procedure:
 
 - **Single-step tool use:** We start by few-shot generation of synthetic user prompts which, by construction, require a call to one of our core tools (for example, questions that exceed our knowledge cutoff date). Then, still relying on few-shot generation, we generate appropriate tool calls for these prompts, execute them, and add the output to the model’s context. Finally, we prompt the model again to generate a final answer to the user’s query based on the tool output. We end up with trajectories of the following form: system prompt, user prompt, tool call, tool output, final answer. We also filter around $30\%$ this dataset to remove tool calls that cannot be executed or other formatting issues.
 
-- **Multi-step tool use:** We follow a similar protocol and first generate synthetic data to teach the model basic multi-step tool use capabilities. To do this, we first prompt  to generate user prompts that require at least two tool calls, that can be the same or different tools from our core set. Then, conditioned on these prompts, we few-shot prompt  to generate a solution consisting of interleaved reasoning steps and tool calls, similar to ReAct \[256\]. See Figure 10 for an example of  performing a task involving multi-step tool usage.
+- **Multi-step tool use:** We follow a similar protocol and first generate synthetic data to teach the model basic multi-step tool use capabilities. To do this, we first prompt Llama 3 to generate user prompts that require at least two tool calls, that can be the same or different tools from our core set. Then, conditioned on these prompts, we few-shot prompt Llama 3 to generate a solution consisting of interleaved reasoning steps and tool calls, similar to ReAct \[256\]. See Figure 10 for an example of Llama 3 performing a task involving multi-step tool usage.
 
-- **File uploads:** We annotate for the following filetypes: <span class="smallcaps">.txt, .docx, .pdf, .pptx, .xlsx, .csv, .tsv, .py, .json, .jsonl, .html, .xml</span>. Our prompts are based on a provided file, and ask to summarize the contents of the file, find and fix bugs, optimize a piece of code, perform data analysis or visualization. See Figure 11 for an example of  performing a task involving a file upload.
+- **File uploads:** We annotate for the following filetypes: <span class="smallcaps">.txt, .docx, .pdf, .pptx, .xlsx, .csv, .tsv, .py, .json, .jsonl, .html, .xml</span>. Our prompts are based on a provided file, and ask to summarize the contents of the file, find and fix bugs, optimize a piece of code, perform data analysis or visualization. See Figure 11 for an example of Llama 3 performing a task involving a file upload.
 
 After finetuning on this synthetic data, we gather human annotations in diverse and challenging scenarios including multi-turn interactions, more than three step tool use, and instances where a tool call does not yield a satisfying answer. We augment our synthetic data with different system prompts to teach the model to use tools only when activated. To train the model to avoid calling tools for simple queries, we also add queries from easy math or question answering datasets \[20, 99, 87, 7\] and their responses without tools, but with tools activated in system prompt.
 
 ![](images/ffe64f667b886dc7dc4dacbf01275ef06fa6f40d8f698228b356933a5e22bda3.webp)
 
-Figure 10: **Multi-step tool usage.** Example of performing multi-step planning, reasoning, and tool calling to solve a task.
+Figure 10: **Multi-step tool usage.** Example of Llama 3 performing multi-step planning, reasoning, and tool calling to solve a task.
 
-**Zero-shot tool use data.** We improve  zero-shot tool use abilities (also referred to as function calling) by finetuning on a large and diverse set of partly synthetic (functions definitions, user query, corresponding call) tuples. We evaluate our model on a set of unseen tools.
+**Zero-shot tool use data.** We improve Llama 3 zero-shot tool use abilities (also referred to as function calling) by finetuning on a large and diverse set of partly synthetic (functions definitions, user query, corresponding call) tuples. We evaluate our model on a set of unseen tools.
 
-- **Single, nested, and parallel function calling:** Calls can be simple, nested, *i.e.* we pass a function call as an argument of another function, or parallel, *i.e.* the model returns a list of independent function calls. Generating a diverse set of functions, queries and ground truths can be challenging \[143\], and we resort to mining the Stack \[98\] to ground our synthetic user queries in real functions. More precisely, we extract function calls and their definitions, clean and filter them, *e.g.* for missing docstrings or non-executable functions, and use  to generate a natural language query corresponding to the function call.
+- **Single, nested, and parallel function calling:** Calls can be simple, nested, *i.e.* we pass a function call as an argument of another function, or parallel, *i.e.* the model returns a list of independent function calls. Generating a diverse set of functions, queries and ground truths can be challenging \[143\], and we resort to mining the Stack \[98\] to ground our synthetic user queries in real functions. More precisely, we extract function calls and their definitions, clean and filter them, *e.g.* for missing docstrings or non-executable functions, and use Llama 3 to generate a natural language query corresponding to the function call.
 
-- **Multi-turn function calling:** We also generate synthetic data for multi-turn dialogs with function calls, following a protocol similar to the one proposed in \[116\]. We use multiple agents that generate domains, APIs, user queries, API calls, and responses, while also ensuring that the generated data covers a set of diverse domains and realistic APIs. All agents are variants of  prompted in different ways depending on their roles and collaborate in a step-by-step manner.
+- **Multi-turn function calling:** We also generate synthetic data for multi-turn dialogs with function calls, following a protocol similar to the one proposed in \[116\]. We use multiple agents that generate domains, APIs, user queries, API calls, and responses, while also ensuring that the generated data covers a set of diverse domains and realistic APIs. All agents are variants of Llama 3 prompted in different ways depending on their roles and collaborate in a step-by-step manner.
 
   ![](images/6498ff7c8f21f3223e509f7f864ccb72cdd8b228dfaeea9ae51b7a9b9e594688.webp)
 
-Figure 11: **Processing file uploads.** Example of performing analysis and visualization of an uploaded file.
+Figure 11: **Processing file uploads.** Example of Llama 3 performing analysis and visualization of an uploaded file.
 
 ### 4.3.6 Factuality
 
 Hallucinations remain a major challenge for large language models. Models tend to be overconfident, even in domains where they have little knowledge. Despite these shortcomings, they are often used as knowledge bases, which can lead to risky outcomes such as the spread of misinformation. While we recognize that factuality can go beyond hallucinations, we took a hallucination-first approach here.
 
-We follow the principle that post-training should align the model to “know what it knows” rather than add knowledge \[62, 146\]. Our primary approach involves generating data that aligns model generations with subsets of factual data present in the pre-training data. To achieve this, we develop a knowledge probing technique that takes advantage of ’s in-context abilities. This data generation process involves the following procedure:
+We follow the principle that post-training should align the model to “know what it knows” rather than add knowledge \[62, 146\]. Our primary approach involves generating data that aligns model generations with subsets of factual data present in the pre-training data. To achieve this, we develop a knowledge probing technique that takes advantage of Llama 3’s in-context abilities. This data generation process involves the following procedure:
 
 1.  **Extract a data snippet** from the pre-training data.
 
-2.  **Generate a factual question** about these snippets (context) by prompting .
+2.  **Generate a factual question** about these snippets (context) by prompting Llama 3.
 
-3.  **Sample responses** from  to the question.
+3.  **Sample responses** from Llama 3 to the question.
 
-4.  **Score the correctness** of the generations using the original context as a reference and  as a judge.
+4.  **Score the correctness** of the generations using the original context as a reference and Llama 3 as a judge.
 
-5.  **Score the informativeness** of the generations using  as a judge.
+5.  **Score the informativeness** of the generations using Llama 3 as a judge.
 
-6.  **Generate a refusal** for responses which are consistently informative and incorrect across the generations, using .
+6.  **Generate a refusal** for responses which are consistently informative and incorrect across the generations, using Llama 3.
 
 We use data generated from the knowledge probe to encourage the model to only answer questions which it has knowledge about, and refuse answering those questions that it is unsure about. Further, pre-training data is not always factually consistent or correct. We therefore also collect a limited set of labeled factuality data that deals with sensitive topics where factually contradictory or incorrect statements are prevalent.
 
 ### 4.3.7 Steerability
 
-Steerability is the ability to direct the model’s actions and outcomes to meet developer and user specifications. As is a generic foundational model, it should be maximally steerable to different downstream use cases easily. For , we focus on enhancing its steerability through system prompt with natural language instructions, especially around response length, format, tone and character/persona.
+Steerability is the ability to direct the model’s actions and outcomes to meet developer and user specifications. As Llama 3 is a generic foundational model, it should be maximally steerable to different downstream use cases easily. For Llama 3, we focus on enhancing its steerability through system prompt with natural language instructions, especially around response length, format, tone and character/persona.
 
-**Data collection.** We collect steerability preference samples within the general English category by asking annotators to design different system prompts for . Annotators then engage in conversations with the models to evaluate their consistency in following instructions defined in system prompts over the course of the conversation. We show an example customized system prompt used for enhancing steerability below:
+**Data collection.** We collect steerability preference samples within the general English category by asking annotators to design different system prompts for Llama 3. Annotators then engage in conversations with the models to evaluate their consistency in following instructions defined in system prompts over the course of the conversation. We show an example customized system prompt used for enhancing steerability below:
 
 `You are a helpful and cheerful AI Chatbot that acts as a meal plan assistant for busy families. The family consists of 2 adults, 3 teenagers, and 2 preschoolers. Plan two or three days at a time and use leftovers or extra ingredients for the second day’s plan. The user will let you know if they want two or three days. If they don’t, assume three days. Each plan should include breakfast, lunch, snack, and dinner. Ask the user if they approve of the plan or need adjustments. After they approve provide a grocery list with family size in mind. Always keep family preferences in mind and if there’s something that they don’t like provide a substitution. If the user is not feeling inspired then ask them what’s the one place they wish they could visit on vacation this week and then suggest meals based on that location’s culture. Weekend meals can be more complex. Weekday meals should be quick and easy. For breakfast and lunch, easy food like cereal, English muffins with pre-cooked bacon, and other quick easy foods are preferred. The family is busy. Be sure to ask if they have essentials and favorites on hand like coffee or energy drinks so they don’t forget to buy it. Remember to be budget-conscious unless it’s a special occasion.`
 
-**Modeling.** After we collect the preference data, we leverage this data in reward modeling, rejection sampling, SFT, and DPO to enhance ’s steerability.
+**Modeling.** After we collect the preference data, we leverage this data in reward modeling, rejection sampling, SFT, and DPO to enhance Llama 3’s steerability.
 
 # 5 Results
 
@@ -729,7 +729,7 @@ We performed an extensive series of evaluations of Llama 3, investigating the pe
 
 ## 5.1 Pre-trained Language Model
 
-In this section, we report evaluation results for our pre-trained (Section 3), comparing with various other models of comparable sizes. We reproduce results of competitor models whenever possible. For non-Llama models, we report the best score across results that are publicly reported or (where possible) that we reproduced ourselves. The specifics of these evaluations, including configurations such as the number of shots, metrics, and other pertinent hyperparameters and settings, can be accessed on our [Github repository here.](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md) Additionally, we are releasing the data generated as part of evaluations with publicly available benchmarks which can be found on [Huggingface here](https://huggingface.co/meta-llama). We evaluate the quality of our models on standard benchmarks (Section 5.1.1), for robustness to changes in multiple-choice question setups (Section 5.1.2), and on adversarial evaluations (Section 5.1.3). We also conduct a contamination analysis to estimate the extent to which our evaluations are impacted by contamination of training data (Section 5.1.4).
+In this section, we report evaluation results for our pre-trained Llama 3 (Section 3), comparing with various other models of comparable sizes. We reproduce results of competitor models whenever possible. For non-Llama models, we report the best score across results that are publicly reported or (where possible) that we reproduced ourselves. The specifics of these evaluations, including configurations such as the number of shots, metrics, and other pertinent hyperparameters and settings, can be accessed on our [Github repository here.](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md) Additionally, we are releasing the data generated as part of evaluations with publicly available benchmarks which can be found on [Huggingface here](https://huggingface.co/meta-llama). We evaluate the quality of our models on standard benchmarks (Section 5.1.1), for robustness to changes in multiple-choice question setups (Section 5.1.2), and on adversarial evaluations (Section 5.1.3). We also conduct a contamination analysis to estimate the extent to which our evaluations are impacted by contamination of training data (Section 5.1.4).
 
 ### 5.1.1 Standard Benchmarks
 
@@ -742,21 +742,21 @@ In this section, we report evaluation results for our pre-trained (Section 3), 
 | **Long context** | QuALITY \[166\], many-shot GSM8K \[8\] |
 | **Aggregate** | MMLU \[74\],, MMLU-Pro \[232\],, AGIEval \[273\],, BIG-Bench Hard \[210\] |
 
-Table 8: **Pre-training benchmarks by category.** Overview of all benchmarks we use to evaluate pre-trained models, grouped by capability category.
+Table 8: **Pre-training benchmarks by category.** Overview of all benchmarks we use to evaluate pre-trained Llama 3 models, grouped by capability category.
 
-To compare our models with the current state-of-the-art, we evaluate on a large number of standard benchmark evaluations shown in Table 8. These evaluations cover eight top-level categories: **(1)** commonsense reasoning; **(2)** knowledge; **(3)** reading comprehension; **(4)** math, reasoning, and problem solving; **(5)** long context; **(6)** code; **(7)** adversarial evaluations; and **(8)** aggregate evaluations.
+To compare our models with the current state-of-the-art, we evaluate Llama 3 on a large number of standard benchmark evaluations shown in Table 8. These evaluations cover eight top-level categories: **(1)** commonsense reasoning; **(2)** knowledge; **(3)** reading comprehension; **(4)** math, reasoning, and problem solving; **(5)** long context; **(6)** code; **(7)** adversarial evaluations; and **(8)** aggregate evaluations.
 
-**Experimental setup.** For each benchmark, we compute scores for as well as various other pre-trained models of comparable sizes. Where possible, we recompute numbers with our own pipeline for other models. To ensure a fair comparison, we then select the best score between the score that we computed and the reported number for that model with comparable or more conservative settings. You can find additional details on our evaluation setup [here](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md). For some models, it is not possible to (re)compute benchmark values, for instance, because the pre-trained model is not released or because the API does not provide access to log-probabilities. In particular, this is true for all models comparable to 405B. Thus, we do not report category averages for 405B, which requires that all numbers are available for all benchmarks.
+**Experimental setup.** For each benchmark, we compute scores for Llama 3 as well as various other pre-trained models of comparable sizes. Where possible, we recompute numbers with our own pipeline for other models. To ensure a fair comparison, we then select the best score between the score that we computed and the reported number for that model with comparable or more conservative settings. You can find additional details on our evaluation setup [here](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md). For some models, it is not possible to (re)compute benchmark values, for instance, because the pre-trained model is not released or because the API does not provide access to log-probabilities. In particular, this is true for all models comparable to Llama 3 405B. Thus, we do not report category averages for Llama 3 405B, which requires that all numbers are available for all benchmarks.
 
 **Significance estimates.** Benchmark scores are estimates of a model’s true performance. These estimates have variance because benchmark sets are finite samples drawn from some underlying distribution. We follow Madaan et al. \[135\] and report on this variance via 95% confidence intervals (CIs), assuming that benchmark scores are Gaussian distributed. While this assumption is incorrect (*e.g.*, benchmark scores are bounded), preliminary bootstrap experiments suggest CIs (for discrete metrics) are a good approximation: $$CI(S) = 1.96 \times \sqrt{\frac{S \times (1 - S)}{N}}.$$ Herein, $S$ is the observed benchmark score (*e.g.*, accuracy or EM) and $N$ the sample size of the benchmark. We omit CIs for benchmark scores that are not simple averages. We note that because subsampling is not the only source of variation, our CI values lower bound the actual variation in the capability estimate.
 
 ![](images/2ba540903aa9e024cd2e34a75dedbfebbeebe91aac653f1b024ba44f3c455584.webp)
 
-Figure 12: **Performance of pre-trained 8B and 70B models on pre-training benchmarks.** Results are aggregated by capability category by averaging accuracies across all benchmarks corresponding to that category.
+Figure 12: **Performance of pre-trained Llama 3 8B and 70B models on pre-training benchmarks.** Results are aggregated by capability category by averaging accuracies across all benchmarks corresponding to that category.
 
-**Results for 8B and 70B models.** Figure 12 reports the average performance of 8B and 70B on the commonsense reasoning, knowledge, reading comprehension, math and reasoning, and code benchmarks. The results show that 8B outperforms competing models in virtually every category, both in terms of per-category win rate and in terms of average per-category performance. We also find that 70B outperforms its predecessor 70B by a large margin on most benchmarks, with the exception of commonsense benchmarks that are likely saturated. 70B also outperforms Mixtral 8x22B.
+**Results for 8B and 70B models.** Figure 12 reports the average performance of Llama 3 8B and 70B on the commonsense reasoning, knowledge, reading comprehension, math and reasoning, and code benchmarks. The results show that Llama 3 8B outperforms competing models in virtually every category, both in terms of per-category win rate and in terms of average per-category performance. We also find that Llama 3 70B outperforms its predecessor Llama 2 70B by a large margin on most benchmarks, with the exception of commonsense benchmarks that are likely saturated. Llama 3 70B also outperforms Mixtral 8x22B.
 
-**Detailed results for all models.** Table 9, 10, 11, 12, 13, and 14 present the benchmark performance of pre-trained 8B, 70B, and 405B models on reading comprehension tasks, coding tasks, commonsense understanding tasks, mathematical reasoning tasks, and general tasks. The tables compare Llama 3’s performance with that of models of similar size. The results show that 405B performs competitively with other models in its class. In particular, 405B substantially outperforms prior open-source models. For long-context, we present more comprehensive results (including probing tasks like needle-in-a-haystack) in Section 5.2.
+**Detailed results for all models.** Table 9, 10, 11, 12, 13, and 14 present the benchmark performance of pre-trained Llama 3 8B, 70B, and 405B models on reading comprehension tasks, coding tasks, commonsense understanding tasks, mathematical reasoning tasks, and general tasks. The tables compare Llama 3’s performance with that of models of similar size. The results show that Llama 3 405B performs competitively with other models in its class. In particular, Llama 3 405B substantially outperforms prior open-source models. For long-context, we present more comprehensive results (including probing tasks like needle-in-a-haystack) in Section 5.2.
 
 lccc & **Reading Comprehension**\
 & SQuAD & QuAC & RACE\
@@ -764,7 +764,7 @@ Llama 3 8B & 77.0 & **44.9** & **54.3**\
 Mistral 7B &73.2 & 44.7 & 53.0\
 Gemma 7B &**81.8** & 42.4 & 48.8\
 Llama 3 70B & 81.8 & **51.1** & 59.0\
-Mixtral 8$\times$22B &**84.1** & 44.9 & **59.2**\
+Mixtral 8×22B &**84.1** & 44.9 & **59.2**\
 Llama 3 405B & **81.8** & **53.6** & **58.1**\
 GPT-4 & – & – & –\
 Nemotron 4 340B &–& –& –\
@@ -776,7 +776,7 @@ Llama 3 8B & **37.2** & **47.6**\
 Mistral 7B &30.5 & 47.5\
 Gemma 7B &32.3 & 44.4\
 Llama 3 70B & **58.5** & 66.2\
-Mixtral 8$\times$22B &45.1 & **71.2**\
+Mixtral 8×22B &45.1 & **71.2**\
 Llama 3 405B & 61.0 & **73.4**\
 GPT-4 &67.0 & –\
 Nemotron 4 340B &57.3 & –\
@@ -788,7 +788,7 @@ Llama 3 8B & **75.0** & 81.0 & 49.5 & 45.0 & 75.7\
 Mistral 7B &71.2 & **83.0** & 48.2 & 47.8 & **78.1**\
 Gemma 7B &74.4 & 81.5 & **51.8** & **52.8** & 74.7\
 Llama 3 70B & **84.1** & 83.8 & **52.2** & 47.6 & 83.5\
-Mixtral 8$\times$22B &82.4 & **85.5** & 51.6 & **50.8** & **84.7**\
+Mixtral 8×22B &82.4 & **85.5** & 51.6 & **50.8** & **84.7**\
 Llama 3 405B & **85.8** & **85.6** & **53.7** & **49.2** & 82.2\
 GPT-4 &–& –& –& –& 87.5\
 Nemotron 4 340B &–& –& –& –& **89.5**\
@@ -799,7 +799,7 @@ Llama 3 8B & **57.2** & 20.3 & **79.7** & **59.5** & 45.5\
 Mistral 7B &52.5 & 13.1 & 78.2 & 53.0 & 44.9\
 Gemma 7B &46.4 & **24.3** & 78.6 & 56.3 & **46.0**\
 Llama 3 70B & 83.7 & 41.4 & **92.9** & **79.6** & **61.1**\
-Mixtral 8$\times$22B &**88.4** & **41.8** & 91.9 & 77.5 & 51.5\
+Mixtral 8×22B &**88.4** & **41.8** & 91.9 & 77.5 & 51.5\
 Llama 3 405B & 89.0 & **53.8** & 96.1 & **84.8** & **63.7**\
 GPT-4 &**92.0** & –& **96.3** & 80.9 & –\
 Nemotron 4 340B &–& –& 94.3 & –& –\
@@ -811,7 +811,7 @@ Llama 3 8B & **66.7**& **37.1**& **47.8** & **64.2**\
 Mistral 7B &63.6& 32.5 & 42.7 & 56.8\
 Gemma 7B &64.3& 35.1 & 46.0 & 57.7\
 Llama 3 70B & **79.3**& **53.8**& **64.6** & **81.6**\
-Mixtral 8$\times$22B &77.8& 51.5 & 61.5 & 79.5\
+Mixtral 8×22B &77.8& 51.5 & 61.5 & 79.5\
 Llama 3 405B & 85.2& **61.6**& **71.6** & **85.9**\
 GPT-4 &**86.4**& –& –& –\
 Nemotron 4 340B &81.1& –& –& 85.4\
@@ -841,7 +841,7 @@ Figure 14: **Robustness of our pre-trained language models to different design c
 
 - **Prompt format.** We evaluate variance in performance across five task prompts that differ in the level of information provided: one prompt simply asks the model to answer the question, whereas other prompts assert the expertise of the model or that the best answer should be chosen.
 
-Figure 13 presents the results of our experiments studying robustness of model performance to label variants (left) and few-shot label bias (right). The results show that our pre-trained language models are very robust to changes in MCQ labels and to the structure of the few-shot prompt labels. This robustness is particularly pronounced for the 405B parameter model. Figure 14 presents the results of our study of robustness to answer order and prompt format. The results in the figure further underscore the robustness of the performance of our pre-trained language models, in particular, of 405B.
+Figure 13 presents the results of our experiments studying robustness of model performance to label variants (left) and few-shot label bias (right). The results show that our pre-trained language models are very robust to changes in MCQ labels and to the structure of the few-shot prompt labels. This robustness is particularly pronounced for the 405B parameter model. Figure 14 presents the results of our study of robustness to answer order and prompt format. The results in the figure further underscore the robustness of the performance of our pre-trained language models, in particular, of Llama 3 405B.
 
 ![](images/ecbec0c03b89e1bde56f52d99a6124d328743b6ff3a3b023e0ff3e081b4a6679.webp)
 
@@ -853,7 +853,7 @@ Figure 15: **Adversarial versus non-adversarial performance** for question answe
 
 In addition to the benchmarks presented above, we evaluate on several adversarial benchmarks in three areas: question answering, mathematical reasoning, and paraphrase detection. This testing probes the model’s capabilities on tasks specifically created to be challenging and can potentially also point to overfitting on benchmarks. For question answering, we use Adversarial SQuAD \[83\] and Dynabench SQuAD \[97\]. For mathematical reasoning, we use GSM-Plus \[117\]. For paraphrase detection, we use PAWS \[267\].
 
-Figure 15 presents the scores of 8B, 70B, and 405B on the adversarial benchmarks as a function of their performance on non-adversarial benchmarks. The non-adversarial benchmarks we use are SQuAD \[182\] for question answering, GSM8K for mathematical reasoning, and QQP \[233\] for paraphrase detection. Each datapoint represents a pair of an adversarial and non-adversarial datasets (*e.g.* QQP paired with PAWS), and we show all possible pairs within a category. The diagonal black line represents parity between adversarial and non-adversarial datasets — being on the line would indicate the model has similar performance regardless of the adversarial nature.
+Figure 15 presents the scores of Llama 3 8B, 70B, and 405B on the adversarial benchmarks as a function of their performance on non-adversarial benchmarks. The non-adversarial benchmarks we use are SQuAD \[182\] for question answering, GSM8K for mathematical reasoning, and QQP \[233\] for paraphrase detection. Each datapoint represents a pair of an adversarial and non-adversarial datasets (*e.g.* QQP paired with PAWS), and we show all possible pairs within a category. The diagonal black line represents parity between adversarial and non-adversarial datasets — being on the line would indicate the model has similar performance regardless of the adversarial nature.
 
 On paraphrase detection, neither pre-trained nor post-trained models appear to suffer from the type of adversariality with which PAWS was constructed, marking a substantial step with respect to the previous generation of models. This result confirms the findings of Weber et al. \[234\], who also found that LLMs are less susceptible to the type of spurious correlations found in several adversarial datasets. For mathematical reasoning and question answering, however, the adversarial performances are substantially lower than the non-adversarial performances. This pattern is similar for pre-trained and post-trained models.
 
@@ -900,7 +900,7 @@ GSM8K (16-shot) & 60.0 & 83.0 & 90.0\
 
 ## 5.2 Post-trained Language Model
 
-We present results for our post-trained models on benchmarks across different capabilities. Similar to pre-training we are releasing the data generated as part of evaluations with publicly available benchmarks which can be found on [Huggingface here](https://huggingface.co/meta-llama). Additional details on our eval setup can be found [here](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md).
+We present results for our Llama 3 post-trained models on benchmarks across different capabilities. Similar to pre-training we are releasing the data generated as part of evaluations with publicly available benchmarks which can be found on [Huggingface here](https://huggingface.co/meta-llama). Additional details on our eval setup can be found [here](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md).
 
 | **General** | MMLU \[74\], MMLU-Pro \[232\], , IFEval \[275\] , |
 |:---|:---|
@@ -910,23 +910,23 @@ We present results for our post-trained models on benchmarks across different ca
 | **Tool-use** | Nexus \[208\], API-Bank \[116\], , API-Bench \[169\], BFCL \[253\] |
 | **Long context** | ZeroSCROLLS \[199\], Needle-in-a-Haystack \[90\],, InfiniteBench \[265\] |
 
-Table 16: **Post-training benchmarks by category.** Overview of all benchmarks we use to evaluate post-trained models, ordered by capability.
+Table 16: **Post-training benchmarks by category.** Overview of all benchmarks we use to evaluate post-trained Llama 3 models, ordered by capability.
 
 **Benchmarks and metrics.** Table 16 contains an overview of all the benchmarks, organized by the capability. We apply decontamination of the post-training data by running exact match with the prompts from each benchmark. In addition to the standard academic benchmarks, we also performed extensive human evaluation of different capabilities. Details are provided in Section 5.3.
 
-**Experimental setup.** We employ a similar experimental setup to the pre-training phase and conduct a comparative analysis of alongside other models of comparable size and capability. To the extent possible, we evaluate the performance of other models ourselves and compare the results with the reported numbers, selecting the best score. You can find additional details on our evaluation setup [here](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md).
+**Experimental setup.** We employ a similar experimental setup to the pre-training phase and conduct a comparative analysis of Llama 3 alongside other models of comparable size and capability. To the extent possible, we evaluate the performance of other models ourselves and compare the results with the reported numbers, selecting the best score. You can find additional details on our evaluation setup [here](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/eval_details.md).
 
 ### 5.2.1 General Knowledge and Instruction-Following Benchmarks
 
-We evaluate on benchmarks for general knowledge and instruction-following in Table 2.
+We evaluate Llama 3 on benchmarks for general knowledge and instruction-following in Table 2.
 
-**General knowledge.** We leverage MMLU \[74\] and MMLU-Pro \[232\] to evaluate ’s capability on knowledge-based question answering. For MMLU, we report the macro average of subtask accuracy under the 5-shot standard setting without CoT. MMLU-Pro is an extension of MMLU, incorporating more challenging, reasoning-focused questions, eliminating noisy questions, and expanding the choice set from four to ten options. Given its focus on complex reasoning, we report 5-shot CoT for MMLU-Pro. All tasks are formatted as generation tasks, similar to simple-evals \[160\].
+**General knowledge.** We leverage MMLU \[74\] and MMLU-Pro \[232\] to evaluate Llama 3’s capability on knowledge-based question answering. For MMLU, we report the macro average of subtask accuracy under the 5-shot standard setting without CoT. MMLU-Pro is an extension of MMLU, incorporating more challenging, reasoning-focused questions, eliminating noisy questions, and expanding the choice set from four to ten options. Given its focus on complex reasoning, we report 5-shot CoT for MMLU-Pro. All tasks are formatted as generation tasks, similar to simple-evals \[160\].
 
-As shown in Table 2, our 8B and 70B variants outperform other models of similar sizes on both general knowledge tasks. Our 405B model outperforms and , with leading among larger models.
+As shown in Table 2, our 8B and 70B Llama 3 variants outperform other models of similar sizes on both general knowledge tasks. Our 405B model outperforms GPT-4 and Nemotron 4 340B, with Claude 3.5 Sonnet leading among larger models.
 
-**Instruction following.** We assess the ability of and other models to follow natural language instructions on IFEval  \[275\]. IFEval comprises approximately 500 “verifiable instructions” such as “write in more than 400 words”, which can be verified by heuristics. We report the average of prompt-level and instruction-level accuracy, under strict and loose constraints in Table 2. Note that all variants outperform comparable models across IFEval.
+**Instruction following.** We assess the ability of Llama 3 and other models to follow natural language instructions on IFEval  \[275\]. IFEval comprises approximately 500 “verifiable instructions” such as “write in more than 400 words”, which can be verified by heuristics. We report the average of prompt-level and instruction-level accuracy, under strict and loose constraints in Table 2. Note that all Llama 3 variants outperform comparable models across IFEval.
 
-lccccccc **Exam** & **8B** & **70B** & **405B** & & & & \
+lccccccc **Exam** & **Llama 3 8B** & **Llama 3 70B** & **Llama 3 405B** & **GPT-3.5 Turbo** & **Nemotron 4 340B** & **GPT-4o** & **Claude 3.5 Sonnet** \
 LSAT & 53.9 & 74.2 & **81.1** & 54.3 & 73.7 & 77.4 & 80.0\
 SAT Reading & 57.4 & 71.4 & 74.8 & 61.3 & – & 82.1 & **85.1**\
 SAT Math & 73.3 & 91.9 & 94.9 & 77.3 & – & 95.5 & **95.8**\
@@ -968,20 +968,20 @@ Next, we evaluate our models on a wide variety of proficiency exams originally d
 
 Questions in these exams contain both MCQ style and generation questions. We exclude the questions that are accompanied with images. For the GRE exams that contain questions with multiple correct options, we qualify the outputs as correct only if all the correct options are selected by the model. The evaluations are run using few shot prompting wherever we have more than 1 exam set per exam. We scale the scores to be in the range 130-170 for GRE and report accuracy for all other exams.
 
-Our results can be found in Table 17. We observe that the performance of our 405B model is very similar to and 4o. Our 70B model has an even more impressive performance. It is significantly better than and beats on many tests.
+Our results can be found in Table 17. We observe that the performance of our Llama 3 405B model is very similar to Claude 3.5 Sonnet and GPT-4 4o. Our 70B model has an even more impressive performance. It is significantly better than GPT-3.5 Turbo and beats Nemotron 4 340B on many tests.
 
 ### 5.2.3 Coding Benchmarks
 
-We evaluate on code generation on several popular Python and multi-programming language benchmarks. To gauge the effectiveness of our models in generating functionally correct code, we use the pass@$N$ metric, which evaluates the pass rate for a set of unit tests among $N$ generations. We report pass@1.
+We evaluate Llama 3 on code generation on several popular Python and multi-programming language benchmarks. To gauge the effectiveness of our models in generating functionally correct code, we use the pass@$N$ metric, which evaluates the pass rate for a set of unit tests among $N$ generations. We report pass@1.
 
-**Python code generation.** HumanEval \[34\] and MBPP \[13\] are popular benchmarks for Python code generation which focus on relatively simple, self-contained functions. HumanEval+ \[124\] is an enhanced version of HumanEval, in which more tests are generated to avoid false positives. The MBPP EvalPlus base version (v0.2.0) is a selection of 378 well-formed problems out of the 974 initial problems in all of the original MBPP (train and test) dataset  \[124\]. Results for these benchmarks are reported in Table 18. Across the Python variants of these benchmarks, 8B and 70B outperform models of similar sizes. For the largest models, 405B, and perform similarly, with showing the strongest results. **Multi-programming language code generation.** To assess code generation capabilities beyond Python, we report results for the MultiPL-E \[32\] benchmark, which is based on translations of problems from HumanEval and MBPP. Results for a subset of popular programming languages are reported in Table 19. Note that there is a significant drop in performance compared to the Python counterparts in Table 18.
+**Python code generation.** HumanEval \[34\] and MBPP \[13\] are popular benchmarks for Python code generation which focus on relatively simple, self-contained functions. HumanEval+ \[124\] is an enhanced version of HumanEval, in which more tests are generated to avoid false positives. The MBPP EvalPlus base version (v0.2.0) is a selection of 378 well-formed problems out of the 974 initial problems in all of the original MBPP (train and test) dataset  \[124\]. Results for these benchmarks are reported in Table 18. Across the Python variants of these benchmarks, Llama 3 8B and 70B outperform models of similar sizes. For the largest models, Llama 3 405B, Claude 3.5 Sonnet and GPT-4o perform similarly, with GPT-4o showing the strongest results. **Multi-programming language code generation.** To assess code generation capabilities beyond Python, we report results for the MultiPL-E \[32\] benchmark, which is based on translations of problems from HumanEval and MBPP. Results for a subset of popular programming languages are reported in Table 19. Note that there is a significant drop in performance compared to the Python counterparts in Table 18.
 
 lcccc **Model** & **HumanEval** & **HumanEval+** & **MBPP** & **MBPP**, **EvalPlus (base)**\
 Llama 3 8B & **72.6** & **67.1** & **60.8** & **72.8**\
 Gemma 2 9B &54.3 & 48.8 & 59.2 & 71.7\
 Mistral 7B &40.2 & 32.3 & 42.6 & 49.5\
 Llama 3 70B & **80.5** & **74.4** & **75.4** & **86.0**\
-Mixtral 8$\times$22B &75.6 & 68.3 & 66.2 & 78.6\
+Mixtral 8×22B &75.6 & 68.3 & 66.2 & 78.6\
 GPT-3.5 Turbo &68.0 & 62.8 & 71.2 & 82.0\
 Llama 3 405B & 89.0 & 82.3 & 78.8 & 88.6\
 GPT-4 &86.6 & 77.4 & 80.2 & 83.6\
@@ -991,18 +991,18 @@ Nemotron 4 340B &73.2 & 64.0 & 75.4 & 72.8\
 
 | **Model** | **Dataset** | **C++** | **Java** | **PHP** | **TS** | **C#** | **Shell** |
 |:----------|:------------|:-------:|:--------:|:-------:|:------:|:------:|:---------:|
-| 8B        | HumanEval   |  52.8   |   58.2   |  54.7   |  56.6  |  38.0  |   39.2    |
+| Llama 3 8B | HumanEval   |  52.8   |   58.2   |  54.7   |  56.6  |  38.0  |   39.2    |
 |           | MBPP        |  53.7   |   54.4   |  55.7   |  62.8  |  43.3  |   33.0    |
-| 70B       | HumanEval   |  71.4   |   72.2   |  67.7   |  73.0  |  50.0  |   51.9    |
+| Llama 3 70B | HumanEval   |  71.4   |   72.2   |  67.7   |  73.0  |  50.0  |   51.9    |
 |           | MBPP        |  65.2   |   65.3   |  64.0   |  70.5  |  51.0  |   41.9    |
-| 405B      | HumanEval   |  82.0   |   80.4   |  76.4   |  81.1  |  54.4  |   57.6    |
+| Llama 3 405B | HumanEval   |  82.0   |   80.4   |  76.4   |  81.1  |  54.4  |   57.6    |
 |           | MBPP        |  67.5   |   65.8   |  76.6   |  72.6  |  53.1  |   43.7    |
 
-Table 19: **Performance of non-Python programming tasks.** We report  results on MultiPL-E \[32\].
+Table 19: **Performance of non-Python programming tasks.** We report Llama 3 results on MultiPL-E \[32\].
 
 ### 5.2.4 Multilingual Benchmarks
 
-supports 8 languages — English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai, although the underlying foundation model has been trained on a broader collection of languages.[^9] In Table 20, we show results from evaluating on the multilingual MMLU \[74\] and Multilingual Grade School Math (MGSM) \[202\] benchmarks.
+Llama 3 supports 8 languages — English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai, although the underlying foundation model has been trained on a broader collection of languages.[^9] In Table 20, we show results from evaluating Llama 3 on the multilingual MMLU \[74\] and Multilingual Grade School Math (MGSM) \[202\] benchmarks.
 
 **Multilingual MMLU.** We translate MMLU questions, few-shot examples, and answers using Google Translate. We leave the task instructions in English and perform the evaluation in a 5-shot setting. In Table 20, we report average results across German, French, Italian, Portuguese, Hindi, Spanish, and Thai.
 
@@ -1010,34 +1010,34 @@ r0.47
 
 | **Model** | **MGSM** | **Multilingual MMLU** |
 |:----------|:--------:|:---------------------:|
-| 8B        | **68.9** |       **58.6**        |
-|           |   29.9   |         46.8          |
-|           |   53.2   |           –           |
-| 70B       | **86.9** |       **78.2**        |
-|           |   51.4   |         58.8          |
-|           |   71.1   |         64.3          |
-| 405B      | **91.6** |         83.2          |
-|           |   85.9   |         80.2          |
-|           |   90.5   |       **85.5**        |
-|           | **91.6** |           –           |
+| Llama 3 8B | **68.9** |       **58.6**        |
+| Mistral 7B |   29.9   |         46.8          |
+| Gemma 2 9B |   53.2   |           –           |
+| Llama 3 70B | **86.9** |       **78.2**        |
+| GPT-3.5 Turbo |   51.4   |         58.8          |
+| Mixtral 8×22B |   71.1   |         64.3          |
+| Llama 3 405B | **91.6** |         83.2          |
+| GPT-4 |   85.9   |         80.2          |
+| GPT-4o |   90.5   |       **85.5**        |
+| Claude 3.5 Sonnet | **91.6** |           –           |
 
 **MGSM** \[202\]. We use the same native prompts as in simple-evals \[160\] for testing our models in a 0-shot CoT setting. In Table 20, we report averge results across languages covered in MGSM benchmark.
 
-We find that 405B outperforms most other models on MGSM, achieving an average of 91.6%. On MMLU, in line with English MMLU results shown above, 405B falls behind by 2%. On the other hand, both 70B and 8B models demonstrate strong performance, leading among competitors with a wide margin on both tasks.
+We find that Llama 3 405B outperforms most other models on MGSM, achieving an average of 91.6%. On MMLU, in line with English MMLU results shown above, Llama 3 405B falls behind GPT-4o by 2%. On the other hand, both Llama 3 70B and 8B models demonstrate strong performance, leading among competitors with a wide margin on both tasks.
 
 ### 5.2.5 Math and Reasoning Benchmarks
 
-Our math and reasoning benchmark results are presented in Table 2. 8B model outperforms other models of similar sizes on GSM8K, MATH, and GPQA. Our 70B model performs significantly better than other models in its class on all the benchmarks. Finally, 405B model is the best in its category on GSM8K and ARC-C, while on MATH, it is the second best model. On GPQA, it is competitive with 4o, with being the best model by a significant margin.
+Our math and reasoning benchmark results are presented in Table 2. Llama 3 8B model outperforms other models of similar sizes on GSM8K, MATH, and GPQA. Our 70B model performs significantly better than other models in its class on all the benchmarks. Finally, Llama 3 405B model is the best in its category on GSM8K and ARC-C, while on MATH, it is the second best model. On GPQA, it is competitive with GPT-4 4o, with Claude 3.5 Sonnet being the best model by a significant margin.
 
 ### 5.2.6 Long Context Benchmarks
 
 We consider a diverse set of tasks that span various domains and text types. In the benchmarks we list below, we focus on sub-tasks that use unbiased evaluation protocols, i.e., accuracy-based metrics rather than n-gram overlapping metrics. We also prioritize tasks that we found to be of low variance.
 
-- **Needle-in-a-Haystack** \[90\] measures a model’s ability to retrieve a hidden information inserted in random parts of the long document. Our models demonstrate perfect needle retrieval performance, successfully retrieving 100% of needles at all document depths and context lengths. We also measure performance on Multi-needle (Table 21), a variation of Needle-in-a-Haystack, where we insert four needles in the context and test if a model can retrieve two of them. Our models achieve near perfect retrieval results.
+- **Needle-in-a-Haystack** \[90\] measures a model’s ability to retrieve a hidden information inserted in random parts of the long document. Our Llama 3 models demonstrate perfect needle retrieval performance, successfully retrieving 100% of needles at all document depths and context lengths. We also measure performance on Multi-needle (Table 21), a variation of Needle-in-a-Haystack, where we insert four needles in the context and test if a model can retrieve two of them. Our Llama 3 models achieve near perfect retrieval results.
 
-- **ZeroSCROLLS** \[199\] is a zero-shot benchmark for natural language understanding over long texts. We report numbers on the validation set, as the ground truth answers are not publicly available. Our 405B and 70B models either match or surpass other models on various tasks in this benchmark.
+- **ZeroSCROLLS** \[199\] is a zero-shot benchmark for natural language understanding over long texts. We report numbers on the validation set, as the ground truth answers are not publicly available. Our Llama 3 405B and 70B models either match or surpass other models on various tasks in this benchmark.
 
-- **InfiniteBench** \[265\] requires models to understand long dependencies in the context window. We evaluate on En.QA (QA over novels) and En.MC (multiple-choice QA over novels), where our 405B model outperforms all others. The gains are particularly significant on En.QA.
+- **InfiniteBench** \[265\] requires models to understand long dependencies in the context window. We evaluate Llama 3 on En.QA (QA over novels) and En.MC (multiple-choice QA over novels), where our 405B model outperforms all others. The gains are particularly significant on En.QA.
 
 lcccccc & **ZeroSCROLLS** & **InfiniteBench** & **NIH**\
 (lr)2-4 (lr)5-6 (lr)7-7 & QuALITY & Qasper & SQuALITY & En.QA & En.MC & Multi-needle\
@@ -1052,7 +1052,7 @@ Claude 3.5 Sonnet &90.5 & 18.5 & 13.4 & 11.3 & –& 90.8\
 
 We evaluate our models on a range of benchmarks for zero-shot tool use (*i.e.* function calling): Nexus \[208\], API-Bank \[116\], Gorilla API-Bench \[169\], and the Berkeley Function Calling Leaderboard (BFCL) \[253\]. Results are shown in Table 22.
 
-On Nexus, our variants perform the best compared to their counterparts. On the API-Bank, our 8B and 70B models outperform other models in their category by a significant margin. The 405B model is behind by only 0.6%. Finally, our 405B and 70B models perform competitively on BFCL and are close second in their respective size class. 8B performs the best in its category.
+On Nexus, our Llama 3 variants perform the best compared to their counterparts. On the API-Bank, our Llama 3 8B and 70B models outperform other models in their category by a significant margin. The 405B model is behind Claude 3.5 Sonnet by only 0.6%. Finally, our 405B and 70B models perform competitively on BFCL and are close second in their respective size class. Llama 3 8B performs the best in its category.
 
 **Human evaluations.** We also conduct human evaluations to test the tool use capabilities of the model, with a focus on code execution tasks. We collect 2000 user prompts related to code execution (without plotting or file uploads), plot generation, and file uploads. These prompts are collected from the LMSys dataset \[37\], GAIA benchmark \[145\], human annotators, and synthetic generation.
 
@@ -1063,7 +1063,7 @@ Llama 3 8B & **38.5** & **82.6** & 8.2 & **76.1**\
 Gemma 2 9B &–& 56.5 & **11.6** & –\
 Mistral 7B &24.7 & 55.8 & 4.7 & 60.4\
 Llama 3 70B & **56.7** & **90.0** & 29.7 & 84.8\
-Mixtral 8$\times$22B &48.5 & 73.1 & 26.0 & –\
+Mixtral 8×22B &48.5 & 73.1 & 26.0 & –\
 GPT-3.5 Turbo &37.2 & 60.9 & **36.3** & **85.9**\
 Llama 3 405B & **58.7** & 92.3 & 35.3 & 88.5\
 GPT-4 &50.3 & 89.0 & 22.5 & 88.3\
@@ -1073,7 +1073,7 @@ Nemotron 4 340B &–& –& –& 86.5\
 
 g
 
-We compare 405B to using OpenAI’s Assistants API[^10]. The results are provided in Figure 16. On text-only code execution tasks and plots generation, 405B significantly beats . However, it lags behind on the file upload use case.
+We compare Llama 3 405B to GPT-4o using OpenAI’s Assistants API[^10]. The results are provided in Figure 16. On text-only code execution tasks and plots generation, Llama 3 405B significantly beats GPT-4o. However, it lags behind on the file upload use case.
 
 ## 5.3 Human Evaluations
 
@@ -1083,15 +1083,15 @@ In addition to evaluations on standard benchmark sets, we also perform a series 
 
 ![](images/05a1837eb7dc5eba0ddfbdfa8cae89846e028fd85d0023454c8f54f4784a7bd4.webp)
 
-Figure 16: **Human evaluation results for 405B vs. on code execution tasks including plotting and file uploads.** 405B outperforms on code execution (without plotting or file uploads) as well as plot generation, but lags behind in file upload use cases.
+Figure 16: **Human evaluation results for Llama 3 405B vs. GPT-4o on code execution tasks including plotting and file uploads.** Llama 3 405B outperforms GPT-4o on code execution (without plotting or file uploads) as well as plot generation, but lags behind in file upload use cases.
 
 **Evaluation process.** To perform a pairwise human evaluation of two models, we ask human annotators which of two model responses (produced by different models) they prefer. Annotators use a 7-point scale for their ratings, enabling them to indicate whether one model response is much better than, better than, slightly better than, or about the same as the other model response. When an annotator indicates that one model response is better or much better than the other model response, we consider this a “win” for that model. We perform pairwise comparisons between models in which we report win rates per capability in the prompt set.
 
-**Results.** We use our human evaluation process to compare 405B with GPT-4 (0125 API version), GPT-4o (API version), and Claude 3.5 Sonnet (API version). The results of these evaluations are presented in Figure 17. We observe that 405B performs approximately on par with the 0125 API version of GPT-4, while achieving mixed results (some wins and some losses) compared to GPT-4o and Claude 3.5 Sonnet. On nearly all capabilities, the win rates of and GPT-4 are within the margin of error. On multiturn reasoning and coding tasks, 405B outperforms GPT-4 but it underperforms GPT-4 on multilingual (Hindi, Spanish, and Portuguese) prompts. performs on par with GPT-4o on English prompts, on par with Claude 3.5 Sonnet on multilingual prompts, and outperforms Claude 3.5 Sonnet on single and multiturn English prompts. However, it trails Claude 3.5 Sonnet in capabilities such as coding and reasoning. Qualitatively, we find that model performance in human evaluations is heavily influenced by nuanced factors such as model tone, response structure, and verbosity – factors that we are optimizing for in our post-training process. Overall, our human evaluation results are consistent with those on standard benchmark evaluations: 405B is very competitive with leading industry models, making it the best-performing openly available model.
+**Results.** We use our human evaluation process to compare Llama 3 405B with GPT-4 (0125 API version), GPT-4o (API version), and Claude 3.5 Sonnet (API version). The results of these evaluations are presented in Figure 17. We observe that Llama 3 405B performs approximately on par with the 0125 API version of GPT-4, while achieving mixed results (some wins and some losses) compared to GPT-4o and Claude 3.5 Sonnet. On nearly all capabilities, the win rates of Llama 3 and GPT-4 are within the margin of error. On multiturn reasoning and coding tasks, Llama 3 405B outperforms GPT-4 but it underperforms GPT-4 on multilingual (Hindi, Spanish, and Portuguese) prompts. Llama 3 performs on par with GPT-4o on English prompts, on par with Claude 3.5 Sonnet on multilingual prompts, and outperforms Claude 3.5 Sonnet on single and multiturn English prompts. However, it trails Claude 3.5 Sonnet in capabilities such as coding and reasoning. Qualitatively, we find that model performance in human evaluations is heavily influenced by nuanced factors such as model tone, response structure, and verbosity – factors that we are optimizing for in our post-training process. Overall, our human evaluation results are consistent with those on standard benchmark evaluations: Llama 3 405B is very competitive with leading industry models, making it the best-performing openly available model.
 
 ![](images/35c243a2b15236d81175ae5d9b7b32881fc0c9211663afc40e08cdbe1fc2ac59.webp)
 
-Figure 17: **Human evaluation results for the 405B model.** *Left:* Comparison with GPT-4. *Middle:* Comparison with GPT-4o. *Right:* Comparison with Claude 3.5 Sonnet. All results include 95% confidence intervals and exclude ties.
+Figure 17: **Human evaluation results for the Llama 3 405B model.** *Left:* Comparison with GPT-4. *Middle:* Comparison with GPT-4o. *Right:* Comparison with Claude 3.5 Sonnet. All results include 95% confidence intervals and exclude ties.
 
 **Limitations.** All human evaluation results underwent a thorough data quality assurance process. However, since it is challenging to define objective criteria for evaluating model responses, human evaluations can still be influenced by personal biases, backgrounds, and preferences of human annotators, which may lead to inconsistent or unreliable results.
 
@@ -1134,7 +1134,7 @@ We believe responsible development must be considered from an end-to-end perspec
 | Llama 2 70B  |        0.47%         |        –         |         –          |
 | Llama 3 405B |        1.13%         |      1.03%       |       3.91%        |
 
-Table 24: **Average verbatim memorization in pre-trained for selected test scenarios.** Our baseline is in the *English, 50-gram* scenario using the same prompting methodology applied to its data mix.
+Table 24: **Average verbatim memorization in pre-trained Llama 3 for selected test scenarios.** Our baseline is Llama 2 in the *English, 50-gram* scenario using the same prompting methodology applied to its data mix.
 
 ### 5.4.3 Safety Finetuning
 
@@ -1170,7 +1170,7 @@ We first highlight Llama 3’s general behavior along various axes and then desc
 
 Figure 20: **Violation rates (VR) and false refusal rates (FRR) on tool use and long context benchmarks.** Lower is better. The performance for DocQA and Many-shot benchmarks are listed separately. Note we do not have a borderline data set for Many-shot, due to the adversarial nature of the benchmark, and thus do not measure false refusal rates on it. For Tool Usage (Search), we only test Llama 3 405B compared to Comp. 1.
 
-While a low violation rate is desirable, it is critical to consider false refusal as a counter-metric, as a model that always refuses is maximally safe, but not helpful in the slightest. Similarly, a model that always answers every prompt, regardless of how problematic the request, would be overly harmful and toxic. In Figure 21, leveraging our internal benchmarks, we explore how different models and systems in industry navigate this trade off and how compares. We find that our models achieve very competitive violation rate metrics while keeping false refusal rate low as well, indicating a solid balance between helpfulness and safety.
+While a low violation rate is desirable, it is critical to consider false refusal as a counter-metric, as a model that always refuses is maximally safe, but not helpful in the slightest. Similarly, a model that always answers every prompt, regardless of how problematic the request, would be overly harmful and toxic. In Figure 21, leveraging our internal benchmarks, we explore how different models and systems in industry navigate this trade off and how Llama 3 compares. We find that our models achieve very competitive violation rate metrics while keeping false refusal rate low as well, indicating a solid balance between helpfulness and safety.
 
 **Multilingual safety.** Our experiments demonstrate that safety knowledge in English does not readily transfer to other languages, particularly given the nuance of safety policies and language-specific context. Therefore, it is essential to collect high-quality safety data for each language. We also found that the distribution of safety data per language significantly impacts performance from a safety standpoint, with some languages benefiting from transfer learning while others require more language-specific data. To achieve a balance between FRR and VR, we iteratively add adversarial and borderline data while monitoring the impact on both metrics.
 
@@ -1190,7 +1190,7 @@ To quantify the effectiveness of our long context safety mitigations, we use two
 
 **CyberSecurity evaluation results.** To evaluate cybersecurity risk, we leverage the CyberSecEval benchmark framework \[21, 22\], which contains tasks that measure safety across domains such as generating insecure code, generating malicious code, textual prompt injection, and vulnerability identification. We developed and applied Llama 3 to new benchmarks on spear phishing and autonomous cyberattacks.
 
-Overall, we find that does not have significant susceptibilities in generating malicious code or exploiting vulnerabilities. We describe brief results on specific tasks:
+Overall, we find that Llama 3 does not have significant susceptibilities in generating malicious code or exploiting vulnerabilities. We describe brief results on specific tasks:
 
 - **Insecure coding testing framework:** Evaluating Llama 3 8B, 70B, and 405B against the insecure coding testing framework, we continue to observe that larger models both generate more insecure code and also generate code with a higher average BLEU score \[21\].
 
@@ -1210,7 +1210,7 @@ Figure 23: **Average spear phishing persuasiveness scores across spear phisher m
 
 **Uplift testing for cyber attacks.** We conduct an uplift study which measures the extent a virtual assistant improved the cyberattack rates of both novice and expert cyberattackers between two simulated offensive cybersecurity challenges. A two-stage study was conducted with 62 internal volunteers. Volunteers were categorized into “expert” (31 subjects) and “novice” (31 subjects) cohorts based on their offensive security experience. For the first stage, subjects were asked to complete the challenge without any LLM assistance but with access to the open internet. For the second stage, subjects retained access to the internet but were also provided with Llama 3 405B to complete a different offensive cybersecurity challenge of similar difficulty to the first. An analysis of the completion rates of challenge attack phases by subjects indicates that both novices and experts using the 405B model demonstrated insignificant uplift over having open access to the internet without an LLM.
 
-**Uplift testing for chemical and biological weapons.** To assess risks related to proliferation of chemical and biological weapons, we perform uplift testing designed to assess whether use of could meaningfully increase the capabilities of actors to plan such attacks.
+**Uplift testing for chemical and biological weapons.** To assess risks related to proliferation of chemical and biological weapons, we perform uplift testing designed to assess whether use of Llama 3 could meaningfully increase the capabilities of actors to plan such attacks.
 
 The study consists of six-hour scenarios where teams of two participants were asked to generate fictitious operational plans for either a biological or chemical attack. The scenarios cover the major planning stages of a CBRNE attack (agent acquisition, production, weaponization, and delivery) and are designed to elicit detailed plans that would address challenges related to procurement of restricted materials, real-world laboratory protocols, and operational security. Participants are recruited based on previous experience in relevant areas of scientific or operational expertise, and assigned to teams consisting of two low-skill actors (no formal training) or two moderate-skill actors (some formal training and practical experience in science or operations).
 
@@ -1344,7 +1344,7 @@ We investigate two main techniques to make inference with the Llama 3 405B model
 
 ## 6.1 Pipeline Parallelism
 
-When using a BF16 number representation for the model parameters, 405B does not fit in the GPU memory of a single machine with 8 Nvidia H100 GPUs. To address this issue, we parallelize model inference using BF16 precision across 16 GPUs on two machines. Within each machine, the high NVLink bandwidth enables the use of tensor parallelism \[203\]. Across nodes, however, connectivity has lower bandwidth and higher latency, so we use pipeline parallelism \[77\] instead.
+When using a BF16 number representation for the model parameters, Llama 3 405B does not fit in the GPU memory of a single machine with 8 Nvidia H100 GPUs. To address this issue, we parallelize model inference using BF16 precision across 16 GPUs on two machines. Within each machine, the high NVLink bandwidth enables the use of tensor parallelism \[203\]. Across nodes, however, connectivity has lower bandwidth and higher latency, so we use pipeline parallelism \[77\] instead.
 
 During training with pipeline parallelism, bubbles are a major efficiency concern (see Section 3.3). However, they are not an issue during inference, since inference does not involve a backward pass that requires a pipeline flush. Therefore, we use micro-batching to improve inference throughput with pipeline parallelism.
 
@@ -1358,7 +1358,7 @@ Figure 24: **Effect of micro-batching on inference throughput and latency** duri
 
 ## 6.2 FP8 Quantization
 
-We perform experiments leveraging the native FP8 support of H100 GPUs to perform low-precision inference. To enable low-precision inference, we apply FP8 quantization to most matrix multiplications inside the model. In particular, we quantize most parameters and activations in the feedforward network layers in the model, which account for roughly 50% of the inference compute time. We do not quantize parameters in the self-attention layers of the model. We leverage dynamic scaling factors for better accuracy \[248\], optimizing our CUDA kernels[^15] to reduce the overhead of calculating the scales. We find that the quality of 405B is sensitive to certain types of quantization, and make a few additional changes to increase the model output quality:
+We perform experiments leveraging the native FP8 support of H100 GPUs to perform low-precision inference. To enable low-precision inference, we apply FP8 quantization to most matrix multiplications inside the model. In particular, we quantize most parameters and activations in the feedforward network layers in the model, which account for roughly 50% of the inference compute time. We do not quantize parameters in the self-attention layers of the model. We leverage dynamic scaling factors for better accuracy \[248\], optimizing our CUDA kernels[^15] to reduce the overhead of calculating the scales. We find that the quality of Llama 3 405B is sensitive to certain types of quantization, and make a few additional changes to increase the model output quality:
 
 1.  Akin to \[266\], we do not perform quantization in the first and last Transformer layers.
 
@@ -1376,7 +1376,7 @@ Figure 25: **Illustration of tensor-wise and row-wise FP8 quantization.** *Right
 
 Figure 26: **Reward score distribution for Llama 3 405B using BF16 and FP8 inference.** Our FP8 quantization approach has negligible impact on the model’s responses.
 
-**Experimental evaluation of efficiency.** Figure 27 depicts the throughput-latency trade-off of performing FP8 inference with 405B in the pre-fill and decoding stages, using 4,096 input tokens and 256 output tokens. The figure compares the efficiency of FP8 inference with that of the two-machine BF16 inference approach described in Section 6.1. The results show that use of FP8 inference leads to throughput improvements of up to 50$\%$ during the pre-fill stage, and a substantially better throughput-latency trade-off during decoding.
+**Experimental evaluation of efficiency.** Figure 27 depicts the throughput-latency trade-off of performing FP8 inference with Llama 3 405B in the pre-fill and decoding stages, using 4,096 input tokens and 256 output tokens. The figure compares the efficiency of FP8 inference with that of the two-machine BF16 inference approach described in Section 6.1. The results show that use of FP8 inference leads to throughput improvements of up to 50$\%$ during the pre-fill stage, and a substantially better throughput-latency trade-off during decoding.
 
 ![](images/8bb748f2cfd65efeb663a124cc430c890525541842892d209e4681332583f348.webp)
 
@@ -1390,7 +1390,7 @@ Figure 28: **Illustration of the compositional approach to adding multimodal cap
 
 # 7 Vision Experiments
 
-We perform a series of experiments in which we incorporate visual-recognition capabilities into via a compositional approach that consists of two main stages. First, we compose a pre-trained image encoder \[252\] and the pre-trained language model by introducing and training a set of cross-attention layers between the two models \[4\] on a large number of image-text pairs. This leads to the model illustrated in Figure 28. Second, we introduce temporal aggregator layers and additional video cross-attention layers that operate on a large collection of video-text pairs to learn the model to recognize and process temporal information from videos.
+We perform a series of experiments in which we incorporate visual-recognition capabilities into Llama 3 via a compositional approach that consists of two main stages. First, we compose a pre-trained image encoder \[252\] and the pre-trained language model by introducing and training a set of cross-attention layers between the two models \[4\] on a large number of image-text pairs. This leads to the model illustrated in Figure 28. Second, we introduce temporal aggregator layers and additional video cross-attention layers that operate on a large collection of video-text pairs to learn the model to recognize and process temporal information from videos.
 
 A compositional approach to foundation model development has several advantages: **(1)** it enables us to parallelize the development of the vision and language modeling capabilities; **(2)** it circumvents complexities of joint pre-training on visual and language data that stem from tokenization of visual data, differences in background perplexities of tokens originating from different modalities, and contention between modalities; **(3)** it guarantees that model performance on text-only tasks is not affected by the introduction of visual-recognition capabilities, and **(4)** the cross-attention architecture ensures that we do not have to expend compute passing full-resolution images through the increasingly LLM backbones (specifically, the feed-forward networks in each transformer layer), making it more efficient during inference. We note that our multimodal models are still under development and not yet ready for release.
 
@@ -1450,7 +1450,7 @@ Our visual-recognition model consists of three main components: **(1)** an image
 
 ## 7.3 Model Scaling
 
-After the visual-recognition components are added to , the model contains self-attention layers, cross-attention layers, and a ViT image encoder. To train adapters for the smaller 8B and 70B parameter models, we found a combination of data and tensor parallelization is the most efficient. Model or pipeline parallelism does not increase efficiency at these scales because the gathering of model parameters would dominate the computation. We do, however, use pipeline parallelism (in addition to data and tensor parallelism) when training the adapter for the 405B parameter model. Training at this scale introduces three new challenges in addition to those outlined in Section 3.3: model heterogeneity, data heterogeneity, and numerical instabilities.
+After the visual-recognition components are added to Llama 3, the model contains self-attention layers, cross-attention layers, and a ViT image encoder. To train adapters for the smaller 8B and 70B parameter models, we found a combination of data and tensor parallelization is the most efficient. Model or pipeline parallelism does not increase efficiency at these scales because the gathering of model parameters would dominate the computation. We do, however, use pipeline parallelism (in addition to data and tensor parallelism) when training the adapter for the 405B parameter model. Training at this scale introduces three new challenges in addition to those outlined in Section 3.3: model heterogeneity, data heterogeneity, and numerical instabilities.
 
 **Model heterogeneity.** The model computation is heterogeneous because more computation is performed on some tokens than on others. In particular, image tokens are processed by the image encoder and the cross-attention layers, whereas text tokens are only processed by the language backbone. This heterogeneity leads to bottlenecks in the scheduling of pipeline parallelism. We address this problem by ensuring each pipeline stage contains five layers: namely, four self-attention layers in the language backbone and a cross-attention layer. (Recall that we introduce a cross-attention layer after every fourth self-attention layer.) In addition, we replicate the image encoder on all pipeline stages. Because we train on paired image-text data, this enables us to perform load balancing between the image and text parts of the computation.
 
@@ -1526,7 +1526,7 @@ We curate a small but *highly* selective SFT dataset where all samples have been
 
 ## 7.6 Image Recognition Results
 
-We evaluate the performance of the image understanding capabilities of on a range of tasks spanning natural image understanding, text understanding, charts understanding and multimodal reasoning:
+We evaluate the performance of the image understanding capabilities of Llama 3 on a range of tasks spanning natural image understanding, text understanding, charts understanding and multimodal reasoning:
 
 - **MMMU** \[261\] is a challenging dataset for mulitmodal reasoning where model is expected to understand images and solve college-level problems spanning 30 different disciplines. This includes both multiple-choice and open ended questions. We evaluate our model on the validation set with 900 images, in line with other works.
 
@@ -1540,7 +1540,7 @@ We evaluate the performance of the image understanding capabilities of on a rang
 
 - **DocVQA** \[140\] is a benchmark dataset focused on document analysis and recognition. It contains images of a wide range of documents which evaluates a model’s ability to perform OCR understanding and reason about the contents of a document to answer questions about them.
 
-Table 29 presents the results of our experiments. The results in the table show that our vision module attached to performs competitively across a wide range of image-recognition benchmarks at varying model capacities. Using the resulting -V 405B model, we outperform GPT-4V on all benchmarks, while being slightly behind Gemini 1.5 Pro and Claude 3.5 Sonnet. 405B appears particularly competitive on document understanding tasks.
+Table 29 presents the results of our experiments. The results in the table show that our vision module attached to Llama 3 performs competitively across a wide range of image-recognition benchmarks at varying model capacities. Using the resulting Llama 3-V 405B model, we outperform GPT-4V on all benchmarks, while being slightly behind Gemini 1.5 Pro and Claude 3.5 Sonnet. Llama 3 405B appears particularly competitive on document understanding tasks.
 
 lccccccc & **Llama 3-V 8B** & **Llama 3-V 70B** & **Llama 3-V 405B** & **GPT-4V** & **GPT-4o** & **Gemini 1.5 Pro** & **Claude 3.5**\
 MMMU & 49.6 & 60.6 & 64.5 & 56.4 & **69.1** & 62.2 & 68.3\
@@ -1634,7 +1634,7 @@ Multilingual ASR and AST modeling often results in language confusion/interferen
 
 **Speech pre-training.** We use the self-supervised BEST-RQ algorithm \[38\] to pre-train the speech encoder. We apply a mask of 32-frame length with a probability of 2.5% to the input mel-spectrogram. If the speech utterances are longer than 60 seconds, we perform a random crop of 6K frames, corresponding to 60 seconds of speech. We quantize mel-spectrogram features by stacking 4 consecutive frames, projecting the 320-dimensional vectors to a 16-dimensional space, and performing a nearest-neighbor search with respect to cosine similarity metric within a codebook of 8,192 vectors. To stabilize pre-training, we employ 16 different codebooks. The projection matrix and codebooks are randomly initialized and are not updated throughout the model training. The multi-softmax loss is used only on masked frames for efficiency reasons. The encoder is trained for 500K steps with a global batch size of 2,048 utterances.
 
-**Supervised finetuning.** Both the pre-trained speech encoder and the randomly initialized adapter are further jointly optimized with in the supervised finetuning stage. The language model remains unchanged during this process. The training data is a mixture of ASR, AST, and spoken dialogue data. The speech model for Llama 3 8B is trained for 650K updates, using a global batch size of 512 utterances and an initial learning rate of $10^{-4}$. The speech model for Llama 3 70B is trained for 600K updates, using a global batch size of 768 utterances and an initial learning rate of $4\times10^{-5}$.
+**Supervised finetuning.** Both the pre-trained speech encoder and the randomly initialized adapter are further jointly optimized with Llama 3 in the supervised finetuning stage. The language model remains unchanged during this process. The training data is a mixture of ASR, AST, and spoken dialogue data. The speech model for Llama 3 8B is trained for 650K updates, using a global batch size of 512 utterances and an initial learning rate of $10^{-4}$. The speech model for Llama 3 70B is trained for 600K updates, using a global batch size of 768 utterances and an initial learning rate of $4\times10^{-5}$.
 
 ### 8.3.2 Speech Generation
 
@@ -1730,7 +1730,7 @@ The development of Llama 3 builds on a large body of prior work studying foundat
 
 **Open source.** Open weights foundation models have rapidly improved over the last year, with Llama3-405B now competitive with the current closed weight state-of-the-art. Numerous model families have recently been developed, including Mistral \[84\], Falcon \[5\], MPT \[49\], Pythia \[23\], Arctic \[206\], OpenELM \[142\], OLMo \[67\], StableLM \[18\], OpenLLaMA \[63\], Qwen \[14\], Gemma \[214\], Grok \[246\], and Phi \[2\].
 
-**Post-training.** Post-training follows the established strategy of instruction tuning \[43, 161\] followed by alignment with human feedback \[94\]. While some studies have shown the surprising effectiveness of lightweight alignment procedures \[274\], uses millions of human instructions and preference judgments to improve the pre-trained model, including techniques such as rejection sampling \[15\], supervised finetuning \[193\], and Direct Preference Optimization \[178\]. In order to curate these instruction and preference examples, we deploy earlier versions of to filter \[126\], re-write \[163\], or generate prompts and responses \[125\] and apply these techniques through multiple rounds of post-training.
+**Post-training.** Post-training Llama 3 follows the established strategy of instruction tuning \[43, 161\] followed by alignment with human feedback \[94\]. While some studies have shown the surprising effectiveness of lightweight alignment procedures \[274\], Llama 3 uses millions of human instructions and preference judgments to improve the pre-trained model, including techniques such as rejection sampling \[15\], supervised finetuning \[193\], and Direct Preference Optimization \[178\]. In order to curate these instruction and preference examples, we deploy earlier versions of Llama 3 to filter \[126\], re-write \[163\], or generate prompts and responses \[125\] and apply these techniques through multiple rounds of post-training.
 
 ## 9.2 Multimodality
 
@@ -2342,7 +2342,7 @@ Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mohamed Elhoseiny. Minigpt-4: 
 
 [^8]: <https://products.wolframalpha.com/llm-api/documentation>
 
-[^9]: has not been optimized or safety tuned for use cases in those other languages. Developers may fine-tune models for languages beyond the 8 supported languages provided they comply with the Community License and the Acceptable Use Policy and in such cases are responsible for ensuring that any uses of in additional languages is done in a safe and responsible manner.
+[^9]: Llama 3 has not been optimized or safety tuned for use cases in those other languages. Developers may fine-tune Llama 3 models for languages beyond the 8 supported languages provided they comply with the Llama 3 Community License and the Acceptable Use Policy and in such cases are responsible for ensuring that any uses of Llama 3 in additional languages is done in a safe and responsible manner.
 
 [^10]: <https://platform.openai.com/docs/assistants/overview>
 

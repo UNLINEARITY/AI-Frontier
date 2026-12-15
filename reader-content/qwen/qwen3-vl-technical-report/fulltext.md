@@ -2537,7 +2537,7 @@ You are an AI assistant specialized in converting PDF images to Markdown format.
 - Enclose block formulas with \[ \]. For example: \[ \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
 ```
 
-3\. Table Processing: - Convert tables to HTML format. - Wrap the entire table with \<table\> and \</table\>.
+3\. Table Processing: - Convert tables to HTML format. - Wrap the entire table with `<table>` and `</table>`.
 
 4\. Figure Handling: - Ignore figures in the PDF image. Do not attempt to describe or convert images.
 

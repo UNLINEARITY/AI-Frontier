@@ -100,7 +100,7 @@ We compare the performance of LocoFormer with several baselines in simulation. W
 
 | **Method** | **Biped** | **Quadruped** | **Wheeled** | **Average** |  |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-6(lr)7-9(lr)10-11 | G1 | H1 | GR1 | TRON1 | BK-H | A1 | Spot | AnyMal C | TRON1-W | Go2-W |  |
+|  | G1 | H1 | GR1 | TRON1 | BK-H | A1 | Spot | AnyMal C | TRON1-W | Go2-W |  |
 | Ours (zero-shot) | 0.96$\pm$0.16 | 0.98$\pm$0.12 | 0.95$\pm$0.21 | 0.87$\pm$0.31 | 0.98$\pm$0.11 | 0.92$\pm$0.26 | 1.00$\pm$0.06 | 0.95$\pm$0.22 | 0.99$\pm$0.07 | 0.97$\pm$0.16 | 0.96$\pm$0.19 |
 | Ours (few-shot) | 0.98$\pm$0.11 | 0.99$\pm$0.08 | 0.99$\pm$0.09 | 0.96$\pm$0.18 | 0.99$\pm$0.09 | 0.94$\pm$0.23 | 1.00$\pm$0.05 | 0.96$\pm$0.19 | 1.00$\pm$0.04 | 0.98$\pm$0.10 | 0.98$\pm$0.13 |
 | GRU | 0.09$\pm$0.06 | 0.08$\pm$0.11 | 0.09$\pm$0.11 | 0.03$\pm$0.03 | 0.47$\pm$0.40 | 0.46$\pm$0.44 | 0.68$\pm$0.37 | 0.42$\pm$0.45 | 0.66$\pm$0.34 | 0.74$\pm$0.36 | 0.37$\pm$0.41 |

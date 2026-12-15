@@ -114,7 +114,7 @@ We compare three checkpoints evaluated by the same evaluation pipeline: a full-a
 
 |  | Knowledge | STEM | Reasoning | Multilingual | Code |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-4 (lr)5-6 (lr)7-7 (lr)8-8 (lr)9-10 Architecture | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
+| Architecture | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
 | Full attention | 62.65 | 37.59 | 21.76 | 49.40 | 75.13 | 63.78 | 47.74 | 51.01 | 39.73 | 49.87 |
 | SWA hybrid | **66.30** | 40.67 | 22.45 | 45.48 | 74.22 | 65.88 | 51.33 | **52.12** | 41.93 | 51.15 |
 | GDN hybrid | 66.26 | **42.82** | **23.45** | **53.98** | **77.07** | **68.72** | **54.83** | 49.71 | **47.48** | **53.81** |
@@ -230,13 +230,13 @@ We evaluate QSA by comparing Qwen3.8-Flash-Next equipped with QSA against its fu
 
 |  | Knowledge | STEM | Reasoning | Multilingual | Code |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-6 (lr)7-7 (lr)8-9 Method | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
+| Method | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
 | Full Attn | 72.9 | 51.7 | 69.8 | 91.0 | 90.4 | **81.8** | 70.8 | 78.4 | 75.9 |
 | w/ QSA | **73.7** | **52.1** | **71.6** | **92.2** | **91.6** | 81.1 | **72.3** | **79.8** | **76.8** |
 
 |  | RULER | MRCR |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-9 Method | $\leq$128K | 128–256K | 256–512K | 512K–1M | 128K | 256K | 512K | 1M | Avg. |
+| Method | $\leq$128K | 128–256K | 256–512K | 512K–1M | 128K | 256K | 512K | 1M | Avg. |
 | Full Attn | 99.84 | **99.81** | 97.65 | 90.08 | **97.14** | **94.20** | 30.66 | 20.71 | 78.76 |
 | w/ QSA | **99.89** | 99.62 | **98.95** | **93.00** | 95.98 | 93.00 | **40.53** | **26.44** | **80.93** |
 
@@ -328,7 +328,7 @@ Starting from the static operators, we kept the added expressiveness only where 
 
 |  |  | Knowledge | STEM | Reasoning | Multilingual | Code |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-11 Residual | Loss | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
+| Residual | Loss | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | EvalPlus | MultiPL-E | Avg. |
 | Pre-norm | 1.617 | 64.29 | 38.40 | 21.78 | 53.92 | 77.41 | 64.73 | 51.26 | 49.25 | 37.15 | 50.91 |
 | mHC (static) | 1.596 | 64.62 | 43.69 | 22.20 | 55.08 | 78.05 | 65.42 | 52.78 | 49.59 | 40.94 | 52.49 |
 | mHC (dynamic) | 1.594 | 66.11 | 45.84 | **24.20** | 59.54 | **78.51** | 66.01 | **56.61** | **52.16** | 41.30 | 54.47 |
@@ -626,7 +626,7 @@ We further explore the effect of scaling the vocabulary size of N-gram embedding
 
 | Vocab. Scale | Loss | Uncheatable | Knowledge | STEM | Reasoning | Chinese | Multilingual |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (lr)7-8 (lr)9-9 (lr)10-11 (lr)12-12 (Param. Ratio) |  | PPL | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | C-Eval | CMMLU | MMMLU |
+| (Param. Ratio) |  | PPL | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | C-Eval | CMMLU | MMMLU |
 | None (0%) | 1.202 | 5.55 | **68.25** | 44.38 | 25.22 | 46.02 | **74.79** | **65.71** | 70.78 | 73.01 | **58.32** |
 | 5$\times$ (10%) | 1.200 | **5.54** | 68.15 | 44.49 | 24.25 | 45.64 | 72.86 | 65.39 | 70.93 | **73.44** | 57.49 |
 | 10$\times$ (25%) | **1.197** | 5.55 | 67.71 | **44.66** | **25.64** | **46.56** | 73.65 | 65.54 | 70.71 | 73.31 | 56.22 |
@@ -821,7 +821,7 @@ The previous recipe ends $7.8\times10^{-3}$ above the predicted optimum, while t
 
 |  |  |  | Knowledge | STEM | Reasoning | Multilingual |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-6 (lr)7-8 (lr)9-9 (lr)10-10 Setting | $B$ | $\eta$ | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | Avg. |
+| Setting | $B$ | $\eta$ | MMLU | MMLU-Pro | SuperGPQA | MATH | GSM8K | BBH | MMMLU | Avg. |
 | New fit, predicted optimum | $8.4$M | $1.76\times10^{-3}$ | **73.84** | 48.35 | **29.31** | **49.98** | **80.89** | 73.25 | 68.23 | **60.55** |
 | New fit, $\eta\div\sqrt{2}$ | $8.4$M | $1.24\times10^{-3}$ | 73.59 | 47.00 | 28.10 | 48.92 | 77.48 | 72.00 | 66.88 | 59.14 |
 | New fit, $\eta\times\sqrt{2}$ | $8.4$M | $2.49\times10^{-3}$ | **73.84** | 46.92 | 28.04 | 49.58 | 80.06 | **73.82** | **68.46** | 60.10 |

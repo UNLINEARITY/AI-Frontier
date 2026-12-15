@@ -67,9 +67,8 @@ We saw large improvements in core capabilities like coding, documents, creative 
 
 $^{3}$Section 5.5 of the main model card explains how win rates are calculated.
 
-![](images/993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390.webp)
+![](images/fig-a6010ece4718befba4268d4846aa404dcf5a52393c30573ac559dd90a1710cfd.webp)
 
-![](images/e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017.webp)  
 Figure 1 This plot shows recall on the Needle In A Haystack evaluation with a modified prompt. Like Claude 3 Opus, Claude 3.5 Sonnet achieves near perfect recall.
 
 ![](images/1b8b746e2d39b335728013718808a7333abcdaf1c8980187b013c8eb468e9b46.webp)  

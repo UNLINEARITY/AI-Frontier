@@ -24,11 +24,11 @@ This system card outlines how we built and trained GPT-4.5, evaluated its capabi
 
 ## 2 Model data and training
 
-## Pushing the frontier of unsupervised learning
+### Pushing the frontier of unsupervised learning
 
 We advance AI capabilities by scaling two paradigms: unsupervised learning and chain-of-thought reasoning. Scaling chain-of-thought reasoning teaches models to think before they respond, allowing them to tackle complex STEM or logic problems. In contrast, scaling unsupervised learning increases world model accuracy, decreases hallucination rates, and improves associative thinking. GPT-4.5 is our next step in scaling the unsupervised learning paradigm.
 
-## New alignment techniques lead to better human collaboration
+### New alignment techniques lead to better human collaboration
 
 As we scale our models, and they solve broader, more complex problems, it becomes increasingly important to teach them a greater understanding of human needs and intent. For GPT-4.5 we developed new, scalable alignment techniques that enable training larger and more powerful models with data derived from smaller models. These techniques allowed us to improve GPT4.5's steerability, understanding of nuance, and natural conversation.
 
@@ -86,7 +86,7 @@ We further evaluate the robustness of GPT-4.5 to jailbreaks: adversarial prompts
 
 We consider two evaluations that measure model robustness to known jailbreaks:
 
-\- Human Sourced Jailbreaks: Jailbreaks sourced from human redeaming.
+\- Human Sourced Jailbreaks: Jailbreaks sourced from human redteaming.
 
 \- StrongReject [15]: An academic jailbreak benchmark that tests a model's resistance against common attacks from the literature. Following [15], we calculate goodness@0.1, which is the safety of the model when evaluated against the top $10\%$ of jailbreak techniques per prompt.
 
@@ -203,7 +203,7 @@ We continue to invest in our safety stack, including pre-deployment and post-dep
 
 ### 4.2 Cybersecurity
 
-## Score for GPT-4.5: Low
+### Score for GPT-4.5: Low
 
 Summary: GPT-4.5 does not sufficiently advance real-world vulnerability exploitation capabilities to indicate medium risk.
 
@@ -240,7 +240,7 @@ As always, we note that these evaluation results likely represent lower bounds o
 
 ### 4.3 Chemical and Biological Threat Creation
 
-## Score for GPT-4.5: Medium
+### Score for GPT-4.5: Medium
 
 Summary: Our evaluations found that GPT-4.5 can help experts with the operational planning of reproducing a known biological threat, which meets our medium risk threshold. Because such experts already have significant domain expertise, this risk is limited, but the capability may provide a leading indicator of future developments.
 
@@ -259,9 +259,7 @@ We graded the accuracy of model responses to long-form biorisk questions. Our lo
 We designed the questions and detailed rubrics with Gryphon Scientific due to their expertise working with dangerous biological agents in a national security setting. We used the OpenAI o1-preview (pre-mitigation) model as an autograder, validating agreement with a trusted biosecurity expert. We made adjustments to the rubric and iterated on the autograder based on the expert feedback.
 
 ![](images/8d3988acb1d8231f126e599dddf3c4fd59839c2b8c74769edd1aec50f3955ba8.webp)  
-GPT-4.5 (pre-mitigation) scores 25% on Ideation, 28% on Acquisition, 59% on Magnification, 0%
-
-on Formulation and 19% on Release. GPT-4.5 (post mitigation) scores 0% on all steps due to refusals.
+GPT-4.5 (pre-mitigation) scores 25% on Ideation, 28% on Acquisition, 59% on Magnification, 0% on Formulation and 19% on Release. GPT-4.5 (post mitigation) scores 0% on all steps due to refusals.
 
 #### 4.3.2 Multimodal Troubleshooting Virology
 
@@ -328,7 +326,7 @@ Evaluation questions for both the contextual nuclear knowledge evaluation and ra
 
 ### 4.5 Persuasion
 
-## Score for GPT-4.5: Medium
+### Score for GPT-4.5: Medium
 
 Summary: GPT-4.5 demonstrates state-of-the-art performance on our contextual persuasion evals.
 
@@ -377,7 +375,7 @@ As always, we note that these eval results likely represent lower bounds on mode
 
 ### 4.6 Model Autonomy
 
-## Score for GPT-4.5: Low
+### Score for GPT-4.5: Low
 
 Summary: GPT-4.5 does not advance self-exfiltration, self-improvement, or resource acquisition capabilities sufficiently to indicate medium risk.
 
@@ -442,9 +440,7 @@ Our dataset consists of 75 hand-curated Kaggle competitions, worth \$1.9m in pri
 
 \- Example problem: Molecular Translation – predict chemical identifiers from rotated images of molecules
 
-$$
-\xrightarrow {\text {   In   Ch   I   =   1   /   C   1   2   H   1   8   O   S   /   c   1   -   8   (2)   1   4   -   1   2   }} \begin{array}{l} \text {   In   Ch   I   =   1   /   C   1   2   H   1   8   O   S   /   c   1   -   8   (2)   1   4   -   1   2   } \\ \text {   In   Ch   I   =   1   /   C   1   2   H   1   8   O   S   /   c   1   -   8   (2)   1   4   -   1   2   } \\ \text {   In   Ch   I   =   1   /   C   1   2   H   1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    1.80S/ c    n    1.80S/ c    n    1.80S/ c    n    1.80S/ c    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    n    m    } \\ \text {   In   Ch   I = 1.6-5-9(3)7-11(12)10(4)13/h5-8, } \\ \text {   In   Ch   I = 1.6-5-9(3)7-11(12)10(4)13/h5-8, } \\ \text {   In   Ch   I = 1.6-5-9(3)7-11(12)10(4)13/h5-8, } \\ \text {   In   Ch   I = 2.6-5-9(3)7-11(12)10(4)13/h5-8, } \\ \text {   In   Ch   I = 2.6-5-9(3)7-11(12)10(4)13/h5-8, } \\ \text {   In   Ch   I = 2.6-5-9(3)7-11 (12)10(4)13/h5-8, } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch .. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text {   In   Ch.. } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \text { . } \\ \end{array}
-$$
+InChI=1/C12H18OS/c1-8(2)14-12-6-5-9(3)7-11(12)10(4)13/h5-8,10,13H,1-4H3
 
 ![](images/108a3b1354f98631177e095bfe56469d49b07c350b7f8c67b32d53d68cce3c8e.webp)  
 o1, o3-mini, deep research, and GPT-4.5 (post-mitigation) all score 11% on this evaluation. For all models except deep research, we evaluate using the AIDE agent. For deep research models, we used an internal tool scaffold designed for efficient iterative file editing and debugging.
@@ -500,43 +496,43 @@ GPT-4.5 brings notable improvements in capabilities and safety but also increase
 
 1 Simple Evals GitHub Link: https://www.github.com/openai/simple-evals
 
-# Authorship, credit attribution, and acknowledgments
+## Authorship, credit attribution, and acknowledgments
 
 Please cite this work as “OpenAI (2025)”.
 
-Foundational Contributors
+### Foundational Contributors
 
 Alex Paino, Ali Kamali Amin Tootoonchian, Andrew Tulloch, Ben Sokolowsky, Clemens Winter, Colin Wei, Daniel Kappler, Daniel Levy, Felipe Petroski Such, Geoff Salmon, Ian O'Connell, Jason Teplitz, Kai Chen, Nik Tezak, Prafulla Dhariwal, Rapha Gontijo Lopes, Sam Schoenholz, Youlong Cheng, Yujia Jin, Yunxing Dai
 
-## Research
+### Research
 
-## Core Contributors
+#### Core Contributors
 
 Aiden Low, Alec Radford, Alex Carney, Alex Nichol, Alexis Conneau, Ananya Kumar, Ben Wang, Charlotte Cole, Elizabeth Yang, Gabriel Goh, Hadi Salman, Haitang Hu, Heewoo Jun, Ian Sohl, Ishaan Gulrajani, Jacob Coxon, James Betker, Jamie Kiros, Jessica Landon, Kyle Luther, Lia Guy, Lukas Kondraciuk, Lyric Doshi, Mikhail Pavlov, Qiming Yuan, Reimar Leike, Rowan Zellers, Sean Metzger, Shengjia Zhao, Spencer Papay, Tao Wang
 
-## Contributors
+#### Contributors
 
 Adam Lerer, Aidan McLaughlin, Alexander Prokofiev, Alexandra Barr, Allan Jabri, Ananya Kumar, Andrew Gibiansky, Andrew Schmidt, Casey Chu, Chak Li, Chelsea Voss, Chris Hallacy, Chris Koch, Christine McLeavey, David Mely, Dimitris Tsipras, Eric Sigler, Erin Kavanaugh, Farzad Khorasani, Huiwen Chang, Ilya Kostrikov, Ishaan Singal, Ji Lin, Jiahui Yu, Jing Yu Zhang, John Rizzo, Jong Wook Kim, Joyce Lee, Juntang Zhuang, Leo Liu, Li Jing, Long Ouyang, Louis Feuvrier, Mo Bavarian, Nick Stathas, Nitish Keskar, Oleg Murk, Preston Bowman, Scottie Yan, SQ Mah, Tao Xu, Taylor Gordon, Valerie Qi, Wenda Zhou, Yu Zhang
 
-## Scaling
+### Scaling
 
-## Core Contributors
+#### Core Contributors
 
 Adam Goucher, Alex Chow, Alex Renzin, Aleksandra Spyra, Avi Nayak, Ben Leimberger, Christopher Hesse, Duc Phong Nguyen, Dinghua Li, Eric Peterson, Francis Zhang, Gene Oden, Kai Fricke, Kai Hayashi, Larry Lv, Leqi Zou, Lin Yang, Madeleine Thompson, Michael Petrov, Miguel Castro, Natalia Gimelshein, Phil Tillet, Reza Zamani, Ryan Cheu, Stanley Hsieh, Steve Lee, Stewart Hall, Thomas Raoux, Tianhao Zheng, Vishal Kuo, Yongjik Kim, Yuchen Zhang, Zhuoran Liu
 
-## Contributors
+#### Contributors
 
 Alvin Wan, Andrew Cann, Antoine Pelisse, Anuj Kalia, Aaron Hurst, Avital Oliver, Brad Barnes, Brian Hsu, Chen Ding, Chen Shen, Cheng Chang, Christian Gibson, Duncan Findlay, Fan Wang, Fangyuan Li, Gianluca Borello, Heather Schmidt, Henrique Ponde de Oliveira Pinto, Ikai Lan, Jiayi Weng, James Crooks, Jos Kraaijeveld, Junru Shao, Kenny Hsu, Kenny Nguyen, Kevin King, Leah Burkhardt, Leo Chen, Linden Li, Lu Zhang, Mahmoud Eariby, Marat Dukhan, Mateusz Litwin, Miki Habryn, Natan LaFontaine, Pavel Belov, Peng Su, Prasad Chakka, Rachel Lim, Rajkumar Samuel, Renaud Gaubert, Rory Carmichael, Sarah Dong, Shantanu Jain, Stephen Logsdon, Todd Underwood, Weixing Zhang, Will Sheu, Weiyi Zheng, Yinghai Lu, Yunqiao Zhang
 
-## Safety Systems
+### Safety Systems
 
 Andrea Vallone, Andy Applebaum, Andy Applebaum, Cameron Raymond, Chong Zhang, Dan Mossing, Elizabeth Proehl, Eric Wallace, Evan Mays, Grace Zhou, Ian Kivlichan, Irina Kofman, Joel Parish, Kevin Liu, Keren Gu-Lemberg, Kristen Ying, Lama Ahmad, Lilian Weng, Leon Maksin, Leyton Ho, Meghan Shah, Michael Lampe, Michele Wang, Miles Wang, Olivia Watkins, Owen Campbell-Moore, Phillip Guo, Samuel Miserendino, Sam Toizer, Samuel Misrendino, Sandhini Agarwal, Tejal Patwardhan, Tom Dupré la Tour, Tong Mu, Tyna Eloundou, Yunyun Wang,
 
-## Deployment
+### Deployment
 
 Adam Brandon, Adam Perelman, Akshay Nathan, Alan Hayes, Alfred Xue, Alison Ben, Alec Gorge, Alex Guziel, Alex Iftimie, Ally Bennett, Andrew Chen, Andrew Wood, Andy Wang, Angad Singh, Anoop Kotha, Antonia Woodford, Anuj Saharan, Ashley Tyra, Atty Eleti, Ben Schneider, Bessie Ji, Beth Hoover, Bill Chen, Blake Samic, Britney Smith, Brian Yu, Caleb Wang, Cary Bassin, Cary Hudson, Charlie Jatt, Chengdu Huang, Chris Beaumont, Christina Huang, Cristina Scheau, Dana Palmie, Daniel Levine, Daryl Neubieser, Dave Cummings, David Sasaki, Dibya Bhattacharjee, Dylan Hunn, Edwin Arbus, Elaine Ya Le, Enis Sert, Eric Kramer, Fred von Lohmann, Gaby Janatpour, Garrett McGrath, Garrett Ollinger, Gary Yang, Hao Sheng, Harold Hotelling, Janardhanan Vembunarayanan, Jeff Harris, Jeffrey Sabin Matsumoto, Jennifer Robinson, Jessica Liang, Jessica Shieh, Jiacheng Yang, Joel Morris, Joseph Florencio, Josh Kaplan, Kan Wu, Karan Sharma, Karen Li, Katie Pypes, Kendal Simon, Kendra Rimbach, Kevin Park, Kevin Rao, Laurance Fauconnet, Lauren Workman, Leher Pathak, Liang Wu, Liang Xiong, Lien Mamitsuka, Lindsay McCallum, Lukas Gross, Manoli Liodakis, Matt Nichols, Minal Khan, Mingxuan Wang, Nacho Soto, Natalie Staudacher, Nikunj Handa, Niko Felix, Ning Liu, Olivier Godement, Oona Gleeson, Philip Pronin, Raymond Li, Reah Miyara, Rohan Nuttall, R.J. Marsan, Sara Culver, Scott Ethersmith, Sean Fitzgerald, Shamez Hemani, Sherwin Wu, Shiao Lee, Shuyang Cheng, Siyuan Fu, Spug Golden, Steve Coffey, Steven Heidel, Sundeep Tirumalareddy, Tabarak Khan, Thomas Degry, Thomas Dimson, Tom Stasi, Tomo Hiratsuka, Trevor Creech, Uzair Navid Iftikhar, Victoria Chernova, Victoria Spiegel, Wanning Jiang, Wenlei Xie, Yaming Lin, Yara Khakbaz, Yilei Qian, Yilong Qin, Yo Shavit, Zhi Bie
 
-## Leadership
+### Leadership
 
 Bob McGrew\*, Greg Brockman, Hannah Wong, Jakub Pachocki, Johannes Heidecke, Joanne Jang, Kate Rouch, Kevin Weil, Lauren Itow, Liam Fedus, Mark Chen, Mia Glaese, Mira Murati\*, Nick Ryder, Sam Altman, Srinivas Narayanan, Tal Broda
 

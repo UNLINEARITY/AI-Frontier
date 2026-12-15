@@ -138,11 +138,9 @@ Modeling the action factor in Equation 1, Action reads the shared perception KV
 
 Modeling the consequence factor in Equation 1, Prediction forecasts $O_{t+H} = (s_{t+1:t+H+1}, v_{t+H})$ in the same calibrated feature-and-state space via conditional flow matching (§4.3), conditioned solely on the shared perception KV cache and clean action tokens $A_t$ (ground-truth actions during training; final committed actions at deployment). Predicting only the terminal visual frame avoids per-frame video synthesis while remaining sufficient for runtime verification, and operating directly in frozen DINOv3 space eliminates pixel decoding at deployment. Crucially, we run 1-step flow denoising online not merely for speed: under mild uncertainty, 1-step integration estimates the minimum-MSE (MMSE) conditional expectation, yielding lower online feature-verification error than multi-step sampling (which draws one sharp sample prone to slight spatial mismatch; multi-step decoding is reserved for offline visualization, Appendix B.3). Because Equation 3 blocks prediction gradients from entering Action or Cognition-Sys1, co-training consequence prediction incurs no statistically significant penalty on action accuracy (§5.6).
 
-max width=
-
 |  |  | **MoT** | **FFN** | **Cognition-Sys1** | **PerAction** | **Latency (ms)** $\downarrow$ |  |
 |:---|:--:|:--:|:--:|:--:|---:|:--:|:--:|
-| 7-8 **Tier** | **Visual Encoder** | $D \times L$ **(Heads)** | **Mult.** | **(Cached Outside Loop)** | **Params** | **Action** | **Loop** |
+| **Tier** | **Visual Encoder** | $D \times L$ **(Heads)** | **Mult.** | **(Cached Outside Loop)** | **Params** | **Action** | **Loop** |
 | `nano` | DINOv3 ViT-B/16 | $768 \times 16$ (12) | $4/6/2$ | `HY-Embodied-0.5`, (4B total, 2.2B active) | 0.47B | 7.8 | 9.7 |
 | `s` | DINOv3 ViT-L/16 | $1024 \times 28$ (16) | $4/6/2$ |  | 1.46B | 17.5 | 20.6 |
 | `m` | DINOv3 ViT-L/16 | $1664 \times 28$ (26) | $4/6/2$ |  | 3.26B | 28.1 | 34.9 |
@@ -166,8 +164,6 @@ Once the $H$-step ($1.0$ s) prediction horizon matures, the Event Trigger compa
 ## 4.1 Cross-Embodiment Pre-Training Corpus
 
 Because the PerAction core is trained from scratch rather than initialized from a pre-trained video generator, its architecture and scale are decoupled from any inherited backbone (§3.3). To populate this capacity with broad sensorimotor experience, we curate a cross-embodiment pre-training corpus spanning 17 data sources and 2,934,783 episodes (Table 2; scaling verified in §5.5). The corpus combines 8 real-robot manipulation datasets (our in-house X-Trainer v0/v1 collections alongside 6 public corpora \[43, 7, 34, 16, 22, 20\]), 6 simulation sources across diverse embodiments \[19, 44, 13\], and 3 Universal Manipulation Interface (UMI) \[72\] egocentric human manipulation datasets (our in-house UMI collection \[39\], DAS Ego-Finger \[76\], and RealOmni-Open \[77\]).
-
-max width=
 
 | **Source** | **Type** | **Episodes** | **Raw h** | **Kept h** | **Effective h** | **Weight** | **Share** |
 |:---|:---|---:|---:|---:|---:|---:|---:|
@@ -277,11 +273,9 @@ On RoboTwin 2.0 (50 bimanual tasks on Aloha-AgileX, `clean-only` protocol \[13\
 
 To answer Q1, we run `Tea-room-Dynamic` end-to-end and compare Apexio-1.0 against the Fixed-period agent and Harness VLA on task completion and Cognition-Sys2 cost across standard 4-round trials and 30-minute reset-free sessions (Table 3). We analyze the underlying wake-up signals of the same runs next in §5.3.
 
-max width=
-
 |  | **Task Completion** |  | **Cognition-Sys2 Cost (/min)** |  |  |  |
 |:---|:--:|:--:|:--:|---:|---:|---:|
-| 2-3 (lr)5-7 **Configuration** | **Success (%)** $\uparrow$ | **Rounds** $\uparrow$ | **Decision F1 (%)** $\uparrow$ | **Calls** $\downarrow$ | **Standby** $\downarrow$ | **Input Tokens** $\downarrow$ |
+| **Configuration** | **Success (%)** $\uparrow$ | **Rounds** $\uparrow$ | **Decision F1 (%)** $\uparrow$ | **Calls** $\downarrow$ | **Standby** $\downarrow$ | **Input Tokens** $\downarrow$ |
 | *Standard 4-round benchmark ($n=20$ trials per configuration)* |  |  |  |  |  |  |
 | **Hy-Embodied-Apexio-1.0** | **95** (19/20) | **3.95** / 4 | **100** | **2.96** | **3.20** | **18,294** |
 | Fixed-period agent (5 s $\cdot$ $\pi_{0.5}$) | **95** (19/20) | **3.95** / 4 | **100** | 11.32 | 11.93 | 71,585 |
@@ -337,11 +331,9 @@ To answer Q3, we evaluate top-down delegation via cached goal tokens from two pe
 
 Table 4 compares pure model-forward latency on an RTX 5090 D v2 against VLA, WAM, and System-2-as-Policy baselines. Because Apexio-1.0 caches Cognition-Sys1 goal tokens outside the control loop and operates in compact DINOv3 feature space, the `s` tier (1.46B) generates a 15-step action chunk in 17.5 ms under 4-step denoising. Reusing the Stage 1 Perception Expert’s per-layer KV cache (and skipping the train-only Query Decoder), 1-step consequence rollout takes only 4.4 ms in isolation (2.3 ms on `nano` and 7.4 ms on `m`), with the separately timed full perception–action–prediction loop completing in 20.6 ms. Across all three tiers, the full loops of `nano` (9.7 ms), `s` (20.6 ms), and even `m` (34.9 ms) all run faster than the action-only forward pass of every VLA and WAM baseline (39.5–398.6 ms), whereas routing every chunk through GPT-6 Astra pushes System-2-as-Policy to seconds per chunk. Because actions are dispatched before consequence rollout (§3.4), online verification adds zero blocking latency to actuation, delivering 29–103 Hz full-loop pure model-forward throughput on a single consumer GPU.
 
-max width=
-
 |  |  |  | **4 Denoise Steps (ms)** $\downarrow$ | **10 Denoise Steps (ms)** $\downarrow$ |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-7 **Model** | **Compile Mode** | **Category** | **Action** | **Loop (+Pred.)** | **Action** | **Loop (+Pred.)** |
+| **Model** | **Compile Mode** | **Category** | **Action** | **Loop (+Pred.)** | **Action** | **Loop (+Pred.)** |
 | $\pi_{0.5}$ \[10\] | full graph | VLA | 44.0 | — | 55.9 | — |
 | LingBot-VLA 2.0 \[45\] | full graph | VLA | 63.4 | — | 107.8 | — |
 | GR00T N1.7 \[9\] | full graph | VLA | 67.2 | — | 111.2 | — |
@@ -352,11 +344,9 @@ max width=
 | **Hy-Embodied-Apexio-1.0 (`s`)** | staged graph | Stratified | <u>17.5</u> | <u>20.6</u> | <u>27.9</u> | <u>31.8</u> |
 | **Hy-Embodied-Apexio-1.0 (`m`)** | staged graph | Stratified | 28.1 | 34.9 | 50.6 | 57.4 |
 
-max width=
-
 |  |  |  |  |  | **Probes** $\uparrow$ | **RoboTwin 2.0** $\uparrow$ |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 6-7 (lr)8-11 **Encoder** | **Type** | **Params** | **Co-Train** | **Readout** | **Swap L1** | $\Delta a_{\text{color}}$ | **C2C** | **C2R** | $\Delta$**C2R** | **Paired $z$ ** |
+| **Encoder** | **Type** | **Params** | **Co-Train** | **Readout** | **Swap L1** | $\Delta a_{\text{color}}$ | **C2C** | **C2R** | $\Delta$**C2R** | **Paired $z$ ** |
 | `UMT5-small` | Text | 35M | No | Pool | $1.11\times$ | $0.086$ | 83.7 | 25.8 | — | — |
 | `UMT5-small` | Text | 35M | Yes | Pool | $1.07\times$ | $0.086$ | 83.0 | 28.2 | $+2.4$ | $+1.4$ |
 | `Qwen3.5-0.8B` | VLM | 0.85B | No | Pool | $1.08\times$ | $0.076$ | 81.4 | 23.2 | $-2.6$ | $-1.7$ |
@@ -379,8 +369,6 @@ Figure 7: **Cross-embodiment pre-training data scaling of the PerAction core on 
 #### Cross-Embodiment Pre-Training.
 
 With Cognition-Sys1 fixed to frozen `UMT5-small-trim32k` (§4.4), scaling robot pre-training data for the `s` tier across 3k, 5k, and 10k hours (1 epoch each; Figure 7) monotonically lifts RoboTwin 2.0 C2C from 75.8% to 79.6% ($+3.8$ pp, $z=+2.9$) and 83.7% ($+7.9$ pp over 3k h, $z=+4.2$), and C2R from 11.8% to 20.6% ($+8.8$ pp, $z=+5.0$) and 25.8% ($+14.0$ pp over 3k h, $z=+6.5$). Adding 10k hours of egocentric human UMI data (20k h total) extends both curves to 85.0% C2C and 27.0% C2R. In §5.6 (Table 7, Group 2), we further show that skipping Stage 1 pre-training altogether under a VLM Cognition-Sys1 causes C2R to collapse by 36.7 pp. Complementing these downstream policy gains, Appendix B.4 verifies via offline frozen-RAEv2 pixel decoding that Stage 1 pre-training already imparts zero-shot action-conditioned manipulation dynamics on unseen real-world AgiBot G2 scenes prior to any target-embodiment fine-tuning.
-
-max width=
 
 | **Method** | **C2C (%)** $\uparrow$ | **C2R (%)** $\uparrow$ | **Avg (%)** $\uparrow$ |
 |:---|:--:|:--:|:--:|
@@ -420,8 +408,6 @@ On bimanual manipulation (Figure 8), Apexio-1.0 leads every skill: 95.0% (38/40
 ## 5.6 Which PerAction Core Designs Matter?
 
 To answer Q5, Table 7 isolates three core design choices inside the PerAction backbone:
-
-max width=
 
 | **Ablation Variant** | **C2C (%)** | $\Delta$**C2C** | **C2R (%)** | $\Delta$**C2R** | **Paired $z$** |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -689,8 +675,6 @@ Within the current tiers, practical next steps also include learning adaptive tr
 
 Table 8 specifies the 100-D whole-body state–action representation shared across all pre-training embodiments. Left and right arm–hand channels occupy symmetric 40-D blocks starting at indices $0$ and $40$ (single-arm embodiments map to the right block), interleaved with torso, vertical lift, head joint, and mobile base slots in `[0, 80)`, followed by egocentric head 6-DoF pose and 6-axis IMU slots in `[80, 100)`. Unavailable channels for a given embodiment are zero-padded and masked out of the loss. During Stage 2 post-training, the input and output linear projections of the 100-D vector are sliced directly to the target robot’s overlapping semantic slots, while projections for any new robot-specific channels (*e.g.*, wrist force–torque sensors on AgiBot G2) are randomly initialized.
 
-max width=
-
 | **Slot Indices** | **Dim** | **Body Part / Modality** | **State Representation** | **Action Representation** |
 |:---|:--:|:---|:---|:---|
 | `[0, 7)` / `[40, 47)` | $7 \times 2$ | Left / right arm joints | Joint angles (rad, up to 7 DoF) | Target joint angles (rad) |
@@ -712,8 +696,6 @@ max width=
 ## A.2 Pre-Training and Post-Training Hyperparameters
 
 All Stage 1 runs train the PerAction core and Query Decoder from scratch for 1 epoch (ZeRO-2, `bf16`) using AdamW ($\beta=(0.9, 0.95)$, weight decay $0.01$ on non-1D parameters, gradient clip $1.0$), peak LR $2.8\times 10^{-4}$ ($0.1\times$ multiplier with frozen vocabulary embeddings for co-trained VLM Cognition-Sys1 encoders; 5% warmup), and loss weights $(\lambda_{\mathrm{act}}, \lambda_{\mathrm{state}}, \lambda_{\mathrm{vis}}, \lambda_{\mathrm{int}}, \lambda_{\mathrm{prog}}, \lambda_{\mathrm{subgoal}}) = (1.0, 0.5, 0.5, 0.5, 0.1, 0)$; the codebase uses the equivalent reversed parameterization $\sigma = 1 - \tau$ ($x^\sigma = (1 - \sigma)x + \sigma\epsilon$, predicting $\epsilon - x$). The released Apexio-1.0 family (with `HY-Embodied-0.5` as Cognition-Sys1) uses global bs 3,840 (cosine); ablations use global bs 4,096 (cosine for co-trained VLMs, WSD with 10% decay for `UMT5-small-trim32k` and frozen-pool runs, where 10k kept robot hours equal 9.5k effective hours). Stage 2 reuses the same optimizer and cosine schedule (5% warmup) with $\lambda_{\mathrm{vis}}=\lambda_{\mathrm{int}}=1.5$ and $\lambda_{\mathrm{subgoal}}=0.05$ (Table 9).
-
-max width=
 
 | **Experiment / Benchmark** | **PerAction** | **Cognition-Sys1 (Readout, Status)** | **Data / Schedule / Stage-2 Settings** |
 |:---|:--:|:---|:---|
@@ -776,17 +758,15 @@ Figure 11: **Flow-denoising step trade-off between 1-step MMSE scoring and multi
 
 We compare our 1-step online consequence rollout (§3.3) against multi-step flow denoising (4 and 10 steps) under identical initial noise seeds. On the deployed AgiBot G2 checkpoint, 1-step flow achieves slightly lower visual feature MSE than 4-step sampling across navigation, manipulation, and standby (*e.g.*, $0.265$ vs. $0.292$ on `navigate_to_sink`, $0.096$ vs. $0.099$ on `put_cup_right_of_sink`, and $0.158$ vs. $0.173$ during stationary standby) with indistinguishable spatial PCA structure. Decoding the predicted head-camera latents offline through a frozen RAEv2 decoder () clarifies the underlying mechanism (Figure 11): across both Stage 1 zero-shot manipulation and Stage 2 navigation, 1-step integration estimates the minimum-MSE (MMSE) conditional expectation, yielding the lowest feature MSE across all 533 real-robot windows (Table 10) at the cost of modest patch-norm shrinkage (relative to the ground-truth mean norm of $31.5$) and slight edge ghosting on fast-moving arms or rotating counters. Increasing integration to 4 and 10 steps progressively restores the patch feature norm toward the ground-truth manifold and sharpens decoded contours into single crisp edges. Online deployment therefore retains 1-step rollout for minimal MSE discrepancy scoring at only $4.4$ ms isolated prediction time (§5.4, Table 4), whereas the offline pixel-space visualizations in report both 1-step and 10-step decodings.
 
-max width=
-
 |  |  | **Head Feature MSE** $\downarrow$ | **Cosine ($a_{\mathrm{real}}$)** $\downarrow$ | **Win (%)** $\uparrow$ | **RAEv2 Pixel vs. GT (`ub`)** |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-5 (lr)6-7 (lr)9-11 **Subset** | **Model (Flow Steps)** | $a_{\mathrm{real}}$ | $a=0$ | $a_{\mathrm{rev}}$ | `cos` | `vis_err` | $a_{\mathrm{real}} < a_{\mathrm{rev}}$ | **PSNR** $\uparrow$ | **SSIM** $\uparrow$ | **LPIPS** $\downarrow$ |
+| **Subset** | **Model (Flow Steps)** | $a_{\mathrm{real}}$ | $a=0$ | $a_{\mathrm{rev}}$ | `cos` | `vis_err` | $a_{\mathrm{real}} < a_{\mathrm{rev}}$ | **PSNR** $\uparrow$ | **SSIM** $\uparrow$ | **LPIPS** $\downarrow$ |
 | *Manipulation ($N=190$: `put_cup` 84 + `wipe_stains` 106; Static Copy MSE $=0.1260$, `cos` $=0.0658$, `vis_err` $=0.2787$)* |  |  |  |  |  |  |  |  |  |  |
 | All Manip. | **Stage-1 Zero-Shot (1-step)** | <u>0.1185</u> | 0.1233 | 0.1275 | <u>0.0645</u> | <u>0.2179</u> | 86.3 | <u>29.24</u> | <u>0.933</u> | <u>0.028</u> |
 | All Manip. | Stage-1 Zero-Shot (10-step) | 0.1470 | 0.1442 | 0.1573 | 0.0804 | 0.2917 | 78.9 | 28.25 | 0.922 | 0.033 |
 | All Manip. | **Stage-2 Matched (1-step)** | **0.1105** | 0.1142 | 0.1197 | **0.0599** | **0.2117** | **88.4** | **29.28** | **0.937** | **0.026** |
 | All Manip. | Stage-2 Matched (10-step) | 0.1275 | 0.1306 | 0.1372 | 0.0685 | 0.2521 | <u>86.8</u> | 29.01 | <u>0.933</u> | <u>0.028</u> |
-| 1-11 `wipe_stains` ($106$) | Stage-1 Zero-Shot (1-step) | 0.1277 | 0.1342 | 0.1396 | 0.0708 | 0.2487 | 90.6 | **28.15** | 0.925 | 0.033 |
+| `wipe_stains` ($106$) | Stage-1 Zero-Shot (1-step) | 0.1277 | 0.1342 | 0.1396 | 0.0708 | 0.2487 | 90.6 | **28.15** | 0.925 | 0.033 |
 | `wipe_stains` ($106$) | Stage-2 Matched (1-step) | **0.1198** | 0.1244 | 0.1320 | **0.0662** | **0.2443** | **94.3** | 28.01 | **0.929** | **0.030** |
 | *Navigation ($N=343$: `nav_to_sink` 156 + `nav_to_home` 187; Static Copy MSE $=0.8731$, `cos` $=0.4591$, `vis_err` $=0.6834$)* |  |  |  |  |  |  |  |  |  |  |
 | All Nav. | Stage-1 Zero-Shot (1-step, base masked) | 0.6981 | 0.6979 | 0.6979 | 0.4166 | 0.6440 | 49.0 | 15.66 | 0.525 | 0.370 |
@@ -831,8 +811,6 @@ Complementing the bottom-up Prediction Expert diagnostics in Appendix B, this a
 
 In §5.4 (Table 5), switching Cognition-Sys1 readout from post-hoc query pooling to 32 in-sequence learnable registers produced the largest single-step C2R jump ($+13.0$ pp). To understand how these 32 cached goal tokens $G_t$ operate internally, we analyze a Stage 1 pre-training diagnostic pair at 40k steps sharing the same `s`-scale PerAction core and pre-training mixture, comparing a frozen 2B embodied post-trained VLM with single-layer 32-query cross-attention pooling against the same VLM co-trained with 32 in-sequence registers (fusing six layers into $G_t$). Because this diagnostic pair varies readout and VLM trainability together, it characterizes representation geometry rather than isolating readout alone (which is isolated in Table 5). We evaluate 240 samples per source across 11 pre-training sources (excluding one source whose action normalization differed between runs), measuring both $G_t$ token geometry and PerAction open-loop action L1 changes ($\Delta\%$) under causal interventions with matched noise seeds (Table 11).
 
-max width=
-
 | **Token Geometry Metric ($G_t$)** | **Frozen Pool** | **Co-Trained Reg.** | **Causal Intervention (11-Src Mean)** | **Frozen Pool** | **Co-Trained Reg.** |
 |:---|:--:|:--:|:---|:--:|:--:|
 | Effective rank (32 tokens, per sample) | $\approx 9.5$ | $\mathbf{\approx 1.7}$ | Prompt swap (`prompt_swap`) | $+27\%$ | $\mathbf{+62\%}$ |
@@ -861,8 +839,6 @@ In §5.5 (Table 6), calling a generative Cognition-Sys2 once at episode start t
 #### Factor Decomposition and Why Auxiliary 3D Supervision Stalled.
 
 Enabling RoboTwin 2.0’s four domain-randomization factors one at a time shows that **tabletop clutter ($\approx 10$ distractor objects) accounts for $73\%\text{--}86\%$ of the full C2R drop**, while table-height shifts account for $\approx 10\%$, surface textures for $5\text{--}7$ pp, and lighting variations for $\approx 0\%$ (removing all four restores $82.9\%$, matching clean $83.8\%$). This immediately explains an earlier negative result: across seven controlled post-training runs adding implicit 3D/4D spatial supervision (aligning intermediate perceptual or intent representations to a frozen 3D foundation teacher with zero inference overhead), C2R stayed at $50.3\%\text{--}52.8\%$, indistinguishable from an un-augmented same-platform reproduction ($51.1\%$). Although failure videos visually resembled geometric imprecision (“reaching near a handle without grasping”), the dominant bottleneck was visual target disambiguation rather than 3D geometry.
-
-max width=
 
 | **Evaluation Suite** | **Rendering / Top-Down Intervention (Physics Unchanged)** | **Success (%)** | **Loss Recovered / Gain** |
 |:---|:---|:--:|:--:|

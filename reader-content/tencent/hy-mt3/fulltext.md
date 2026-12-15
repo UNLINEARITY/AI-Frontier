@@ -110,7 +110,7 @@ Table 2 reports results on general translation benchmarks.
 
 | **Models** | **FLORES-200** (33 languages, all pairs) | **FLORES-200** (low-resource $\Leftrightarrow$ ZH/EN) | **WMT26** | **Mand.**$\Leftrightarrow$**Min.** | **Avg.** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-6 | ZH$\Leftrightarrow$XX | EN$\Leftrightarrow$XX | XX$\Leftrightarrow$XX | ZH$\Leftrightarrow$XX | EN$\Leftrightarrow$XX |  |  |  |
+|  | ZH$\Leftrightarrow$XX | EN$\Leftrightarrow$XX | XX$\Leftrightarrow$XX | ZH$\Leftrightarrow$XX | EN$\Leftrightarrow$XX |  |  |  |
 | **Hy-MT3-30B-A3B** | <span style="background-color: orange!20">94.06</span> / 90.72 | <span style="background-color: orange!20">94.82</span> / 91.37 | <span style="background-color: orange!20">92.12</span> / 89.14 | <span style="background-color: orange!20">91.52</span> / 86.59 | 92.74 / 87.15 | 85.63 / 81.07 | <span style="background-color: orange!20">83.85</span> / <span style="background-color: orange!20">70.17</span> | <span style="background-color: orange!20">88.50</span> / <span style="background-color: orange!20">81.87</span> |
 | **Hy-MT3-7B** | 92.30 / 89.61 | 93.64 / 90.66 | 90.26 / 88.01 | 88.38 / 84.29 | 90.35 / 85.36 | 81.74 / 79.82 | 82.79 / 68.66 | 86.12 / 80.39 |
 | **Hy-MT3-1.8B** | 85.89 / 85.02 | 88.18 / 86.58 | 81.82 / 81.65 | 73.48 / 72.28 | 77.40 / 74.14 | 70.62 / 70.39 | 71.72 / 60.88 | 75.05 / 71.66 |
@@ -172,7 +172,7 @@ Table 3 reports results on WildMTBench-202611, HardMTBench and IFMTBench.
 
 | **Models** | **WildMTBench-202611** | **HardMTBench** | **IFMTBench** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 4-6 |  |  | Simple | Complex | Total |
+|  |  |  | Simple | Complex | Total |
 | **Hy-MT3-30B-A3B** | <span style="background-color: orange!20">91.30</span> | 88.93 / 89.80 | <span style="background-color: orange!20">91.02</span> | 79.74 | <span style="background-color: orange!20">86.66</span> |
 | **Hy-MT3-7B** | 89.09 | 83.91 / 86.50 | 88.36 | 76.19 | 83.66 |
 | **Hy-MT3-1.8B** | 84.45 | 76.44 / 81.77 | 76.40 | 55.56 | 68.34 |
@@ -365,7 +365,7 @@ To support deployment under different resource budgets, we evaluate Hy-MT3 under
 
 | **Models** | **FLORES-200** | **WMT26** | **Mand** | **WMTB** | **HMTB** | **IFMTB** |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 | **All-33** | **Low-Res.** |  |  |  |  |  |
+|  | **All-33** | **Low-Res.** |  |  |  |  |  |
 | Hy-MT3-1.8B-BF16 | 82.44 | 75.44 | 70.62 | 71.72 | 84.45 | 76.44 | 68.34 |
 | Hy-MT3-1.8B-FP8 | 81.41 | 73.61 | 69.08 | 70.16 | 83.88 | 76.09 | 65.09 |
 | Hy-MT3-1.8B-Q8 | 82.11 | 74.96 | 70.08 | 71.68 | 84.36 | 76.38 | 66.74 |

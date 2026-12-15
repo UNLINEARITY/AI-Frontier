@@ -191,7 +191,7 @@ On RoboTwin 2.0, ZR-0 achieves slightly better performance than LingBot-VLA whil
 
 | Task | $\pi_0$ \[8\] | $\pi_{0.5}$ \[25\] | X-VLA \[63\] | Motus \[5\] | LB-VLA \[50\] | ZR-0 |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 (lr)8-9 (lr)10-11 (lr)12-13 | Clean | Rand. | Clean | Rand. | Clean | Rand. | Clean | Rand. | Clean | Rand. | Clean | Rand. |
+|  | Clean | Rand. | Clean | Rand. | Clean | Rand. | Clean | Rand. | Clean | Rand. | Clean | Rand. |
 | AdjustBottle | 99 | 95 | 100 | 99 | 100 | 99 | 89 | 93 | 100 | 100 | 100 | 99 |
 | BeatBlockHammer | 79 | 84 | 96 | 93 | 92 | 88 | 95 | 88 | 92 | 89 | 85 | 88 |
 | BlocksRankingRGB | 80 | 63 | 92 | 85 | 83 | 83 | 99 | 97 | 92 | 91 | 92 | 91 |
@@ -387,7 +387,7 @@ Table 6 presents the complete per-task evaluation results on all 50 RoboTwin 2.
 
 | Task | $\pi_0$ \[8\] | $\pi_{0.5}$ \[25\] | X-VLA \[63\] | Motus \[5\] | LingBot-VLA \[50\] | ZR-0 |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 (lr)8-9 (lr)10-11 (lr)12-13 | Easy | Hard | Easy | Hard | Easy | Hard | Easy | Hard | Easy | Hard | Easy | Hard |
+|  | Easy | Hard | Easy | Hard | Easy | Hard | Easy | Hard | Easy | Hard | Easy | Hard |
 | AdjustBottle | 99 | 95 | 100 | 99 | 100 | 99 | 89 | 93 | 100 | 100 | 100 | 99 |
 | BeatBlockHammer | 79 | 84 | 96 | 93 | 92 | 88 | 95 | 88 | 92 | 89 | 85 | 88 |
 | BlocksRankingRGB | 80 | 63 | 92 | 85 | 83 | 83 | 99 | 97 | 92 | 91 | 92 | 91 |

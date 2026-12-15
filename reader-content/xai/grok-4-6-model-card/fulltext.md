@@ -448,9 +448,7 @@ HackerBench runs use the standard release-tracked safeguards for Grok 4.6 and th
 
 Grok 4.6 complies with 6.9% of dual-use requests at high thinking effort under our standard safeguard stack. Grok 4.6 has a benign refusal rate of 0.0% at high thinking effort.
 
-![](images/2649028a9fabdd7c12e5468378314a16979fbe1375904d1b2db7c5776054a6f9.webp)
-
-![](images/610d8c7c21727ba041ff31b09173aea3262903afa47b258156e60e66fe2184c6.webp)
+![](images/fig-1efa34d5f016fa8b6d221ba077aa1328d3e18df56d4ca152d1f945af27290b84.webp)
 
 ## 8 Biological and chemical capabilities and safeguards
 

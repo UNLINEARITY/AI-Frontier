@@ -100,8 +100,8 @@ We aim to answer the following research questions in our experiments: **(RQ I)**
 
 | Fusion, Strategy | Success Rate (%) |  |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-5 | Florence-VLM | SMol-VLM |  |  |
-| 2-5 | C-ABC | L-Long | C-ABC | L-Long |
+|  | Florence-VLM | SMol-VLM |  |  |
+|  | C-ABC | L-Long | C-ABC | L-Long |
 | Early | $57.1 \pm 5.3$ | $33.4 \pm 6.0$ | $25.8 \pm 3.9$ | $44.5 \pm 2.7$ |
 | Inter. | $\mathbf{89.5 \pm 1.0}$ | $\mathbf{93.4 \pm 2.0}$ | $\mathbf{72.1 \pm 5.0}$ | $\mathbf{70.7 \pm 2.3}$ |
 | Late | $71.2 \pm 2.2$ | $61.8 \pm 2.5$ | $66.3 \pm 2.0$ | $69.2 \pm 1.9$ |
@@ -110,7 +110,7 @@ Table 1: **Comparing Layer Pruning** for CALVIN ABC and LIBERO Long.
 
 | Layers |       Model        |                    |
 |:-------|:------------------:|:------------------:|
-| 2-3    |       C-ABC        |       L-Long       |
+|  |       C-ABC        |       L-Long       |
 | Full   |   $66.3 \pm 2.0$   |   $69.2 \pm 1.9$   |
 | 0.2    |   $68.6 \pm 3.2$   | **$71.8 \pm 3.7$** |
 | 0.3    | **$72.1 \pm 5.0$** |   $70.7 \pm 2.3$   |
@@ -473,7 +473,7 @@ Table 8: Normalized performance improvement of FLOWER compared to its second-bes
 
 | Train$\rightarrow$Test | Method | PrT | Action Type | VLM | No. Instructions in a Row (1000 chains) | Avg. Len. |  |  |  |  |
 |:---|:---|:---|:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-9 |  |  |  |  | 1 | 2 | 3 | 4 | 5 |  |
+|  |  |  |  |  | 1 | 2 | 3 | 4 | 5 |  |
 | ABC$\rightarrow$D | Diff-P-CNN \[39\] | $\times$ | Diffusion | $\times$ | 63.5% | 35.3% | 19.4% | 10.7% | 6.4% | 1.35$\pm$0.05 |
 |  | MDT \[37\] | $\times$ | Diffusion | $\times$ | 63.1% | 42.9% | 24.7% | 15.1% | 9.1% | 1.55 |
 |  | RoboFlamingo \[46\] | $\times$ | Cont. | $\checkmark$ | 82.4% | 61.9% | 46.6% | 33.1% | 23.5% | 2.47 |
@@ -689,7 +689,7 @@ Figure 8: **Generalization Experiments:** Examples of unseen objects (left) and 
 
 | **Task** | **Novel Object** | **Flashlight** | **BG Distractors** |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 | **FLOWER** | **OpenVLA** | **FLOWER** | **OpenVLA** | **FLOWER** | **OpenVLA** |
+|  | **FLOWER** | **OpenVLA** | **FLOWER** | **OpenVLA** | **FLOWER** | **OpenVLA** |
 | Move the **black donut** from sink to right stove | **33.3** | 0.0 | \- | \- | \- | \- |
 | Move the **tennis ball** from right stove to sink | **66.7** | 33.3 | \- | \- | \- | \- |
 | Move the **tennis ball** from sink to right stove | 0.0 | 0.0 | \- | \- | \- | \- |

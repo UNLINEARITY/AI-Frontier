@@ -6,7 +6,7 @@ source_sha256: a8e5bd114c0fee3cd25d518a3168579c9e649a39b4f8fe348fb01e82abc29b43
 ocr_sha256: 7f13993b7f2eee2d7f01a374a33f349480f3a73d17a24112be7e49532fceb9c3
 ---
 
-## Gemini Robotics ER 1.6 Model Card
+# Gemini Robotics-ER 1.6 Model Card
 
 Model Cards are intended to provide developers with essential, summarized information on models, including overviews of known limitations and mitigation approaches. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. The model card below covers Gemini Robotics-ER 1.6.
 

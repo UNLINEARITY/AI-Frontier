@@ -117,7 +117,7 @@ Interestingly, the alternating $S1F1$ layout delivers the best overall SFT quali
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Layout** | **SWA** , **Heads** | **Rel. FLOPs** |  |  |  |  |  |  |  |  |
 | **Avg.** | **Downstream Performance** |  |  |  |  |  |  |  |  |  |
-| 3-3 (lr)5-11 |  |  |  | **Reasoning** | **Math** | **Code** | **Sci** | **General** | **LongCtx** | **Avg.** |
+|  |  |  |  | **Reasoning** | **Math** | **Code** | **Sci** | **General** | **LongCtx** | **Avg.** |
 | $FFFF$ | 32 | $\sim$2.68 / 2.90 | 54.1 | 40.8 | 40.9 | **19.6** | 42.7 | 26.5 | 28.8 | 33.2 |
 | $S1F1$ | 32 | $\sim$1.58 / 1.65 | 54.6 | **42.1** | **42.3** | 19.3 | **44.5** | **26.8** | **29.6** | **34.1** |
 | $S3F1$ | 32 | **1.00 / 1.00** | 53.6 | 40.2 | 40.4 | 18.9 | 42.4 | 25.4 | 27.5 | 32.5 |
@@ -809,7 +809,7 @@ We conduct simulations with MTP-3 to evaluate the latency overheads of the two e
 
 | **Backbone** | **SWA** , **Heads** | **Setting** | **Decode (FLOPs / Lat.)** | **Prefill (FLOPs / Lat.)** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-7 |  |  | 64k | 256k | 64k | 256k |
+|  |  |  | 64k | 256k | 64k | 256k |
 | Step 3.5 Flash, ($S3F1$ layout) | 64 | no gate | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
 |  | 96 | no gate | 1.02 / 1.01 | 1.01 / 1.00 | 1.08 / 1.06 | 1.04 / 1.03 |
 |  | 64 | head-wise | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.02 | 1.00 / 1.01 |
@@ -819,7 +819,7 @@ Table 7: Relative increment under different SWA head counts and gating strategie
 
 | **Backbone** | **Layout** | **SWA** , **Heads** | **Decode** | **Prefill** |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-7 |  |  | 64K | 256K | 64K | 256K |
+|  |  |  | 64K | 256K | 64K | 256K |
 | Step 3.5 Flash | $S3F1$ | 64 | 1.00 | 1.00 | 1.00 | 1.00 |
 |  | $S3F1+$`Head` | 96 | 1.02 | 1.01 | 1.08 | 1.04 |
 |  | $S1F1$ | 64 | 1.18 | 1.47 | 1.38 | 1.71 |
@@ -873,7 +873,7 @@ Table 9: Training configuration for the 100B-A10B and the 30B-A3B architecture a
 
 | **Layout** | **SWA** , **Heads** | **Pre-train Evaluation** |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-14 |  | **BBH** | **MMLU** | **MMLU-Redux** | **MMLU-Pro** | **SimpleQA** | **GSM8K** | **MATH** | **HumanEval** | **MBPP** | **C-EVAL** | **CMMLU** | **Avg.** |
+|  |  | **BBH** | **MMLU** | **MMLU-Redux** | **MMLU-Pro** | **SimpleQA** | **GSM8K** | **MATH** | **HumanEval** | **MBPP** | **C-EVAL** | **CMMLU** | **Avg.** |
 | $FFFF$ | 32 | **66.0** | 64.5 | 69.7 | 35.7 | 7.2 | 70.0 | 39.2 | **48.8** | 53.4 | 69.7 | 70.5 | 54.1 |
 | $S1F1$ | 32 | 64.1 | 64.7 | 69.8 | **37.7** | 7.5 | 70.1 | 43.9 | 47.0 | 56.2 | 69.8 | 69.8 | 54.6 |
 | $S3F1$ | 32 | 61.7 | 64.2 | 69.4 | 33.7 | **8.0** | 67.4 | 41.5 | 47.6 | 56.0 | 69.5 | 70.9 | 53.6 |
@@ -1400,7 +1400,7 @@ Recent studies and advanced benchmarks emphasize the critical need to evaluate m
 
 |  | **Accuracy (avg@8)** | **Codeforces C++** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-4 **Model** | **C++** | **Python** | **Java** | **pass@8 Rating** |
+| **Model** | **C++** | **Python** | **Java** | **pass@8 Rating** |
 | Step 3.5 Flash | **86.1%** | **81.5%** | 77.1% | **2489** |
 | Deepseek V3.2 | 81.6% | 66.5% | 80.7% | 2319 |
 | GLM-4.7 | 74.1% | 63.0% | 70.5% | 2156 |

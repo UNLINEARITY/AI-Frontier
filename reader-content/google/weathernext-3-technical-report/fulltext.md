@@ -500,7 +500,7 @@ Table 2: **Training hyperparameters for WeatherNext 3 stages**. Across all stag
 
 |  | **"Coarse" grid** | **"Fine" grid** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 **Target Variables** | **Main (6h)** | **Subtime (1h)** | **Main (6h)** | **Subtime (1h)** |
+| **Target Variables** | **Main (6h)** | **Subtime (1h)** | **Main (6h)** | **Subtime (1h)** |
 | *t*, *u*, *v*, *q*, *w* | 1.0 | \- | \- | \- |
 | *z* | 0.2 | \- | \- | \- |
 | 300/500 hPa *t*/*z*; 1000 hPa *u*/*v* | \- | 0.1 | \- | \- |

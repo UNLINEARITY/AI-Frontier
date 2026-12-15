@@ -18,7 +18,7 @@ First authors$\dagger$ Corresponding authors
 
 Genie Sim Benchmark connects simulation evaluation with real-robot performance through paired manipulation tasks. Across 22 robot–task pairs spanning 16 task names, the evaluated Scores show strong real–simulation correspondence (Pearson r = 0.9686), with signed simulation–real differences from $-$0.110 to +0.080. Together with robot- and object-level physical validation, these results establish an evidence-led basis for assessing simulation fidelity at both the task and interaction levels.
 
-The report begins with this task-level correspondence, then develops the Real2Sim pipeline and system-identification methods that support it. Section [sec:2] details the evaluation protocol and task coverage; Sections 3–4 examine execution and contact consistency. Complete Scores, identification comparisons and test quantities are retained in Tables B1–B2.
+The report begins with this task-level correspondence, then develops the Real2Sim pipeline and system-identification methods that support it. Section 2 details the evaluation protocol and task coverage; Sections 3–4 examine execution and contact consistency. Complete Scores, identification comparisons and test quantities are retained in Tables B1–B2.
 
 | **Task family** | **Tasks** | **G1 Omnipicker** | **G2 Swiftpicker** | **G2 Wuji** | **Arx X5** |
 |:---|:---|:---|:---|:---|:---|
@@ -32,7 +32,7 @@ The report begins with this task-level correspondence, then develops the Real2Si
 
 A simulation benchmark is useful only when its task outcomes remain informative about real robots.
 
-Matching joint and gripper behavior addresses only one part of the reality gap. Object geometry, contact response, rotational resistance and initial state can determine whether a grasp, handover or placement succeeds. We organize the report around Genie Sim Benchmark: which task families are covered, which execution and interaction errors can change their outcomes, and whether frozen real–simulation evaluations preserve task scores and failure stages. Section [sec:2] presents benchmark coverage, the paired-evaluation protocol, reported scores and failure boundaries. Sections 3 and 4 then explain the Real2Sim pipeline and the robot/object identification methods supporting this evaluation.
+Matching joint and gripper behavior addresses only one part of the reality gap. Object geometry, contact response, rotational resistance and initial state can determine whether a grasp, handover or placement succeeds. We organize the report around Genie Sim Benchmark: which task families are covered, which execution and interaction errors can change their outcomes, and whether frozen real–simulation evaluations preserve task scores and failure stages. Section 2 presents benchmark coverage, the paired-evaluation protocol, reported scores and failure boundaries. Sections 3 and 4 then explain the Real2Sim pipeline and the robot/object identification methods supporting this evaluation.
 
 We examine 22 final Score pairs and 14 G2/Arx before/after system-identification comparisons. Robot-identification replay and five G2 object recordings provide complementary evidence on execution and contact response. The evaluation compares real and simulated task Scores and physical responses, and examines how these discrepancies change after system identification \[1, 4, 5\].
 
@@ -72,7 +72,7 @@ Table 1 summarizes the complete task coverage; Figure 2 illustrates representa
 
 Paired layouts and scoring. Simulation evaluation uses a fixed Genie Sim experimental branch. Each simulation layout corresponds to a real-robot test layout instance by instance. Evaluation criteria, scene layouts, test conditions and test settings are aligned between the two environments. Test personnel participate throughout real-robot testing, assign the scores manually and adjudicate failures and timeouts. Simulation scores are assigned automatically using the aligned evaluation criteria.
 
-Identification comparison. G2 Swiftpicker, G2 Wuji and Arx X5 have simulation Scores reported before and after system identification. G1 Omnipicker data are taken from the experiments reported in Genie Sim 3.0 \[28\]; we did not perform system identification specifically for G1 in this study. All newly added experiments underwent system identification. The 22 final pairs use the G1 reference Scores and the post-identification Scores of the other configurations; the 14 before/after comparisons revisit existing robot–task pairs (Tables B1–B2). Section [sec:4] details representative robot and object studies; the X5 study retains its simplified-model scope.
+Identification comparison. G2 Swiftpicker, G2 Wuji and Arx X5 have simulation Scores reported before and after system identification. G1 Omnipicker data are taken from the experiments reported in Genie Sim 3.0 \[28\]; we did not perform system identification specifically for G1 in this study. All newly added experiments underwent system identification. The 22 final pairs use the G1 reference Scores and the post-identification Scores of the other configurations; the 14 before/after comparisons revisit existing robot–task pairs (Tables B1–B2). Section 4 details representative robot and object studies; the X5 study retains its simplified-model scope.
 
 The evaluator distinguishes stage-averaged Score from its separate E2E field. Task families and instruction modes can use different scored stages. We retain the final results table’s Score label and report $\Delta$ = Sim $-$ Real.
 
@@ -112,7 +112,7 @@ The object-replay study uses the full G2 model, initializing robot and mimic joi
 |:---|:---|:---|:---|
 | MuJoCo | .0 CPU | Frozen native G2 + task model | Source fit; soft contact settings |
 | Newton / MJWarp | MuJoCo-Warp 3.10.0 CUDA; Newton 1.4.0 | Frozen MJB via SolverMuJoCo | Same contact family; GPU repeat variation |
-| PhysX | Isaac Sim 6.0.0 RC $\cdot$ CPU TGS | USD built from frozen numeric arrays | Original hard-contact transfer; updated native contact/damping adaptations (Appendix [sec:D]) |
+| PhysX | Isaac Sim 6.0.0 RC $\cdot$ CPU TGS | USD built from frozen numeric arrays | Original hard-contact transfer; updated native contact/damping adaptations (Appendix D) |
 
 ![](images/b642504051cab0bac25cec127c0271659b9403fdb89eccf2ee3cf04d514b2a1c.webp)
 
@@ -138,15 +138,15 @@ Benchmark fidelity depends on two separately testable responses: robot command e
 
 ## 4.1 Robot Dual-Arm System Identification: G2 crsB
 
-The G2 crsB study identifies both seven-joint arms using friction, sine and Fourier experiments. Sections 4.1.1–4.1.3 describe the model, staged estimation and recorded-data reconstruction; Section [sec:4.1.4] tests an unused teleoperation recording. These robot-level evaluations do not establish an asset-linked benchmark benefit.
+The G2 crsB study identifies both seven-joint arms using friction, sine and Fourier experiments. Sections 4.1.1–4.1.3 describe the model, staged estimation and recorded-data reconstruction; Section 4.1.4 tests an unused teleoperation recording. These robot-level evaluations do not establish an asset-linked benchmark benefit.
 
 The earlier Simulation Closed-Loop Validation in Figure 5 comprises one 60 s coupled Fourier run, seven 30 s single-joint friction runs and seven 30 s single-joint sine runs, all for the left arm. The 15 runs yield 21 joint–excitation cells (J1–J7 $\times$ Fourier/friction/sine), with only the designated driven joint scored in each single-joint run. Position RMSE spans 0.035$^{\circ}$–1.002$^{\circ}$ (median 0.293$^{\circ}$), and all runs complete without numerical warnings.
 
 ![](images/700d0ebdefe78c7e30c3d2d52daf6a7adf06ca32118f56f36d0ae452d47a07b8.webp)
 
-Figure 5: Long-horizon closed-loop consistency with frozen parameters. Top: seven-joint RMSE across three excitation families, with separate position/torque scales. Bottom: absolute-error CDFs, equally weighted by family per joint; logarithmic error axes include the full observed upper tail. Full native rows score each cell; time samples are correlated. Torque is uncentred, and the J2 mismatch remains visible. Separate joint-side sensor diagnostics appear in <span>Appendix [[sec:C.4]](#sec:C.4)</span>.
+Figure 5: Long-horizon closed-loop consistency with frozen parameters. Top: seven-joint RMSE across three excitation families, with separate position/torque scales. Bottom: absolute-error CDFs, equally weighted by family per joint; logarithmic error axes include the full observed upper tail. Full native rows score each cell; time samples are correlated. Torque is uncentred, and the J2 mismatch remains visible. Separate joint-side sensor diagnostics appear in Appendix C.4.
 
-Position tracking and torque agreement are separate evidence. Common torque residuals and reversal/cross-frequency failures remain in Appendix [sec:C]. These are same-recording diagnostics under stated control/posture assumptions, not independent benchmark task validation.
+Position tracking and torque agreement are separate evidence. Common torque residuals and reversal/cross-frequency failures remain in Appendix C. These are same-recording diagnostics under stated control/posture assumptions, not independent benchmark task validation.
 
 ### 4.1.1 Dynamics model and identifiable parameter groups
 
@@ -190,7 +190,7 @@ $$\begin{equation}
 \begin{aligned}\min_{\boldsymbol\pi,\mathbf b_\tau}\quad &\frac1{N_\tau}\sum_r\rho_1(u_r)\\&+0.5\|\mathbf D_\pi(\boldsymbol\pi-\boldsymbol\pi^{(2)})\|_2^2\end{aligned}
 \end{equation}$$ Here r indexes stacked sample–joint rows, N<sub>$\tau$</sub> is their training count, and $u_{r}$ is predicted minus current-derived measured torque for row r. Prediction follows the dynamics model above, with armature $\boldsymbol{J_{a}^{(2)}}$ and friction $\boldsymbol{f}$<sup>(2)</sup> fixed at their second-stage estimates; only $\boldsymbol{\pi }$ and $\boldsymbol{b_{\tau }}$ are optimized. The first term is the mean Huber loss with the same 1 N$\cdot$m threshold. The second term regularizes inertia toward $\boldsymbol{\pi }$<sup>(2)</sup> with weight 0.5. $\boldsymbol{D_{\pi }}$ now scales by $\boldsymbol{\pi }$<sup>(2)</sup>, with a floor of 10<sup>-</sup>${}^3$ times the positive-scale median and an absolute floor of 10<sup>-</sup>${}^8$. CLARABEL is preferred, with SCS as fallback; only optimal or optimal_inaccurate solver statuses are accepted.
 
-Identification data are time-sorted, deduplicated, split at gaps longer than 0.10 s and linearly resampled. General dynamic processing uses 100 Hz with a 0.11 s, second-order Savitzky–Golay velocity/acceleration window; sine processing uses 200 Hz with a 0.035 s, third-order window. These method settings are separate from the archived scoring harness and display sampling described in Appendix [sec:C.1].
+Identification data are time-sorted, deduplicated, split at gaps longer than 0.10 s and linearly resampled. General dynamic processing uses 100 Hz with a 0.11 s, second-order Savitzky–Golay velocity/acceleration window; sine processing uses 200 Hz with a 0.035 s, third-order window. These method settings are separate from the archived scoring harness and display sampling described in Appendix C.1.
 
 ### 4.1.3 Identified parameters and Fourier reconstruction
 
@@ -203,7 +203,7 @@ Table 3 reports the final identified model on the original approximately 100 s 
 
 Table 3: Final-model Fourier torque reconstruction, approximately 100 s. One recording per arm; all seven joints; own-offset RMS. Same-recording diagnostics, including fitting intervals.
 
-Figure C3 shows the full left-arm torque reconstruction. Its plotted curves use the archived recording/joint centring, while its Own RMS annotations follow Table 3’s own-offset convention. Tables C1–C2 preserve the complete joint/family breakdown. The full-recording archive does not supply a matching approximately 100 s simulated-position score; position and torque response on an unused trajectory are evaluated together in Section [sec:4.1.4].
+Figure C3 shows the full left-arm torque reconstruction. Its plotted curves use the archived recording/joint centring, while its Own RMS annotations follow Table 3’s own-offset convention. Tables C1–C2 preserve the complete joint/family breakdown. The full-recording archive does not supply a matching approximately 100 s simulated-position score; position and torque response on an unused trajectory are evaluated together in Section 4.1.4.
 
 | **Arm** | **Joint** | **Armature J$_a$** | **Coulomb f_c** | **Viscous f_v** | **Bias b$\tau$** |
 |:---|:---|:---|:---|:---|:---|
@@ -222,13 +222,13 @@ Figure C3 shows the full left-arm torque reconstruction. Its plotted curves use
 | Right | J6 |  |  |  |  |
 | Right | J7 |  |  |  |  |
 
-Both arms show armature groups near 1.5 kg$\cdot$m<sup>2</sup> for J1–J2, 0.57 kg$\cdot$m<sup>2</sup> for J3–J4 and 0.29 kg$\cdot$m<sup>2</sup> for J5–J7. This is a plausibility check, not an independent rotor measurement. Link inertias, armature, motor friction and current-to-torque bias remain distinct from the joint-side sensor observation terms examined in Appendix [sec:C.4]. Those diagnostics retain their original simulation PD configuration in Table D1 and their seven-joint results in Table C6.
+Both arms show armature groups near 1.5 kg$\cdot$m<sup>2</sup> for J1–J2, 0.57 kg$\cdot$m<sup>2</sup> for J3–J4 and 0.29 kg$\cdot$m<sup>2</sup> for J5–J7. This is a plausibility check, not an independent rotor measurement. Link inertias, armature, motor friction and current-to-torque bias remain distinct from the joint-side sensor observation terms examined in Appendix C.4. Those diagnostics retain their original simulation PD configuration in Table D1 and their seven-joint results in Table C6.
 
 **Reading the parameter groups.** These parameter groups describe complementary contributions to the simulated execution chain. The regressor represents configuration-dependent link dynamics, armature represents acceleration-proportional drive effects, and friction represents velocity-dependent resistance. Keeping them separate makes the estimated model directly usable for replay and control. Fourier reconstruction inspects their combined response during coupled motion, while the independent teleoperation recording evaluates identified mechanics within the calibrated command-to-motion chain.
 
 ### 4.1.4 Independent teleoperation validation
 
-A separate 32.6503 s teleoperation recording was excluded from mechanical identification and servo-gain search. External position targets pass through simulated motion-controller (MC) command shaping before an equivalent joint PD servo drives the identified MuJoCo model. The servo uses both shaped position and velocity commands: $$\begin{aligned}\tau_{\mathrm{PD},j}&=K_{p,j}(q_j^c-q_j)\\&\quad+K_{d,j}(\dot q_j^c-\dot q_j).\end{aligned}$$ Here superscript c denotes the MC command and the unmarked variables are simulated states. The derivative term tracks commanded velocity; it is not zero-target damping. Mechanics and servo gains remain fixed for this recording. Appendix [sec:C.3] specifies the execution chain and gains; Table C3 retains both arms.
+A separate 32.6503 s teleoperation recording was excluded from mechanical identification and servo-gain search. External position targets pass through simulated motion-controller (MC) command shaping before an equivalent joint PD servo drives the identified MuJoCo model. The servo uses both shaped position and velocity commands: $$\begin{aligned}\tau_{\mathrm{PD},j}&=K_{p,j}(q_j^c-q_j)\\&\quad+K_{d,j}(\dot q_j^c-\dot q_j).\end{aligned}$$ Here superscript c denotes the MC command and the unmarked variables are simulated states. The derivative term tracks commanded velocity; it is not zero-target damping. Mechanics and servo gains remain fixed for this recording. Appendix C.3 specifies the execution chain and gains; Table C3 retains both arms.
 
 Across both arms, per-joint position RMSE spans 0.00614–0.03522 rad and current-derived torque RMSE spans 0.73545–4.00099 N$\cdot$m. Scores use 3,165 measured-time samples after excluding the first 1 s of warmup. Figure C4 shows the complete left-arm recording; Table C3 retains all fourteen arm/joint results. This single-recording test evaluates the combined execution chain rather than isolating the contribution of mechanical identification.
 
@@ -242,7 +242,7 @@ We deliberately select five signature assets from Genie Sim Benchmark to validat
 
 ### 4.2.1 Representative assets and identification workflow
 
-With the G2–Swiftpicker execution configuration fixed, we fit bounded effective object parameters against recorded real interactions. The original study freezes each MuJoCo candidate for transfer to MJWarp and PhysX; separate native PhysX adaptation is reported in Section [sec:4.2.2]. Kettle fitting adjusts geometry, COM, initial yaw and contact; other cases emphasize contact, with an additional pen-radius search. Object mass priors remain fixed.
+With the G2–Swiftpicker execution configuration fixed, we fit bounded effective object parameters against recorded real interactions. The original study freezes each MuJoCo candidate for transfer to MJWarp and PhysX; separate native PhysX adaptation is reported in Section 4.2.2. Kettle fitting adjusts geometry, COM, initial yaw and contact; other cases emphasize contact, with an additional pen-radius search. Object mass priors remain fixed.
 
 Observation and fitting protocol. Each asset has one recorded real interaction. Observations are compared at valid timestamps. For the gum box and sponge, the reported objective combines training centre RMSE $e_{\mathrm{3D}}$ and holding-gripper RMSE ehold: $$\begin{equation}
 J_{\mathrm{3D}}=\left(\frac{e_{\mathrm{3D}}}{0.01\,\mathrm m}\right)^2
@@ -259,11 +259,11 @@ J_{\mathrm{3D}}=\left(\frac{e_{\mathrm{3D}}}{0.01\,\mathrm m}\right)^2
 
 ![](images/a4d979d1991e4dc601edfe83cbdf6a043d3784c288c698ed5f8cd195dcda62ac.webp)
 
-Figure 6: Fifteen case–stack mean pairs, compacted for the main text. PhysX<sup><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>†</mi><annotation encoding="application/x-tex">\dagger</annotation></semantics></math></sup> uses the matched native configurations in <span>Table D3</span>; other rows retain source results. Hollow markers are baseline, filled markers are fitted / candidate models; red marks increased error. The source pen candidate remains unaccepted. Units and log axes differ between panels. Historical repeat ranges and failures remain in <span>Appendix [[sec:D]](#sec:D)</span>; no confidence intervals are inferred.
+Figure 6: Fifteen case–stack mean pairs, compacted for the main text. PhysX<sup><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>†</mi><annotation encoding="application/x-tex">\dagger</annotation></semantics></math></sup> uses the matched native configurations in <span>Table D3</span>; other rows retain source results. Hollow markers are baseline, filled markers are fitted / candidate models; red marks increased error. The source pen candidate remains unaccepted. Units and log axes differ between panels. Historical repeat ranges and failures remain in Appendix D; no confidence intervals are inferred.
 
 ### 4.2.2 Replay results and native PhysX recovery
 
-Section [sec:4.2.1] describes the original frozen-parameter transfer study. Recorded real joint and gripper position commands drive each replay. The later native PhysX comparisons use separate engine adaptations; the sponge additionally uses a declared native friction refit. Figure 7 distinguishes these two protocols.
+Section 4.2.1 describes the original frozen-parameter transfer study. Recorded real joint and gripper position commands drive each replay. The later native PhysX comparisons use separate engine adaptations; the sponge additionally uses a declared native friction refit. Figure 7 distinguishes these two protocols.
 
 **Original cross-engine results.** Kettle lid-centre RMSE decreases from **39.56 to 25.24 mm** in MuJoCo, 40.98 to 25.12 mm in MJWarp, and 38.66 to 26.23 mm in PhysX. The gum box improves slightly in MuJoCo (12.78 $\rightarrow$ 12.23 mm), while errors increase in MJWarp (13.37 $\rightarrow$ 13.58 mm) and PhysX (10.99 $\rightarrow$ 11.46 mm). The source pen candidate remains rejected. Figure 6 and Table D3 retain all fifteen case–stack comparisons, including these mixed outcomes.
 
@@ -283,7 +283,7 @@ Section [sec:4.2.1] describes the original frozen-parameter transfer study. Rec
 
 Figure 7: Two evaluated object-replay protocols. The source study freezes the MuJoCo candidate for three-stack comparison. The native PhysX experiments apply the same accepted engine settings to both parameter sets and separately declare the sponge friction refit. Both protocols evaluate task completion and observation error. The dashed strip outlines future VLM priors, agent-selected interactions and independent real evaluation; these steps have not been executed. Author-created schematic, not an additional experiment.
 
-Complete results: Appendix [sec:D], Tables D1–D9 and Figures D1–D9.
+Complete results: Appendix D, Tables D1–D9 and Figures D1–D9.
 
 **Future work.** VLM-based priors and agent-selected interactions are proposed extensions, not yet validated in this study.
 
@@ -411,7 +411,7 @@ Figure 9: Final benchmark Scores for all 22 robot–task pairs. $\Delta$ = Sim $
 
 Figure 10: All 14 G2/Arx before/after identification or calibration comparisons. The Real reference is the same in the two source columns. Change in \|gap\| = \|Sim $-$ Real\|after $-$ \|Sim $-$ Real\|before; negative denotes a smaller discrepancy. Mini-plots share the $-$0.12 to +0.12 scale of Table B1: open circles show before, filled circles after.
 
-| **Config.** | **Task** | **Real** | **Sim before $\rightarrow$ after** | **Gap before $\rightarrow$ after** | **Change in \|gap\|** |
+| **Config.** | **Task** | **Real** | **Sim before $\rightarrow$ after** | **Gap before $\rightarrow$ after** | **Change in &#124;gap&#124;** |
 |:---|:---|:---|:---|:---|:---|
 | G2 SP | Grasp Target Object |  | $\rightarrow$ 0.82 | $\rightarrow$ -0.02 |  |
 | G2 SP | Select by Color |  | $\rightarrow$ 0.76 | $\rightarrow$ -0.10 |  |
@@ -428,7 +428,7 @@ Figure 10: All 14 G2/Arx before/after identification or calibration comparisons.
 | Arx X5 | Fold The Clothes In Half |  | $\rightarrow$ 0.80 | $\rightarrow$ -0.04 | +0.00 |
 | Arx X5 | Folding Clothes |  | $\rightarrow$ 0.80 | +0.10 $\rightarrow$ +0.08 |  |
 
-2 Result definitions and reporting convention. Table B1 reports final Scores; Table B2 separates all 14 G2/Arx before/after conditions. Stage-rate records retain their own definitions and are excluded from the final paired correspondence statistics.
+Result definitions and reporting convention. Table B1 reports final Scores; Table B2 separates all 14 G2/Arx before/after conditions. Stage-rate records retain their own definitions and are excluded from the final paired correspondence statistics.
 
 Score is task-specific and distinct from the stage-level rates in Figure E1. Figure 1 displays the 22 final pairs in Table B1, with all 14 G2/Arx comparisons in Table B2.
 
@@ -436,13 +436,9 @@ Score is task-specific and distinct from the stage-level rates in Figure E1. Fi
 
 # 8 G2 crsB identification evidence
 
-2
-
 ## 8.1 Evaluation data and metric conventions
 
-2
-
-Each arm has 18 identification recordings: seven single-joint friction recordings, ten sine recordings and one coupled Fourier recording. J1–J3 sine recordings cover two background postures; J4–J7 cover one. The three-stage mechanical-identification method is described in Section [sec:4.1] and is not repeated here.
+Each arm has 18 identification recordings: seven single-joint friction recordings, ten sine recordings and one coupled Fourier recording. J1–J3 sine recordings cover two background postures; J4–J7 cover one. The three-stage mechanical-identification method is described in Section 4.1 and is not repeated here.
 
 The recorded-data summaries use 3,696 scored time rows per arm: 25,872 all-joint rows and 9,684 driven-joint rows. Tables C1–C2 retain the complete joint/family breakdown, including held joints. These are correlated recording diagnostics, not independent trials. Centred residuals remove one constant per recording and joint; their RMS and pooled R<sup>2</sup> are not validation-set scores.
 
@@ -462,7 +458,7 @@ Figure 11: Per-joint centred torque residuals; all recorded motions, including u
 
 Figure 12: Excitation-family breakdown. Joint samples are correlated time-series rows, not independent trials.
 
-| **Excitation** | **Arm** | **Joint samples** | **RMS (N$\cdot$m)** | **R<sup>2</sup>** | **Max \|error\| (N$\cdot$m)** |
+| **Excitation** | **Arm** | **Joint samples** | **RMS (N$\cdot$m)** | **R<sup>2</sup>** | **Max &#124;error&#124; (N$\cdot$m)** |
 |:---|:---|:---|:---|:---|:---|
 | friction | left |  |  |  |  |
 | friction | right |  |  |  |  |
@@ -471,11 +467,11 @@ Figure 12: Excitation-family breakdown. Joint samples are correlated time-series
 | fourier | left |  |  |  |  |
 | fourier | right |  |  |  |  |
 
-2 Figures C1–C2 retain the left-arm friction and sine recording diagnostics, showing source-designated driven joints only. Displayed curves are centred per recording/joint; Own RMS labels use full-row residuals with the identified constant offset. The displayed curves and labels therefore use different offset conventions.
+Figures C1–C2 retain the left-arm friction and sine recording diagnostics, showing source-designated driven joints only. Displayed curves are centred per recording/joint; Own RMS labels use full-row residuals with the identified constant offset. The displayed curves and labels therefore use different offset conventions.
 
 **Joint and excitation-family views**
 
-2The two tables organize the identification archive along complementary axes. The per-joint view makes the distribution of residual error across the arm visible, whereas the excitation-family view shows how that distribution changes with the imposed motion. Friction sweeps, sine excitation and coupled Fourier motion therefore remain separate entries instead of being collapsed into a single apparent accuracy. The RMS and R<sup>2</sup> columns are read together: one measures error in torque units, while the other describes agreement relative to the variation in the recorded signal. Maximum error further identifies departures that an average can soften. Together, these views connect the compact parameter summary in the main text to the complete recording-level evidence behind the following diagnostic figures.
+The two tables organize the identification archive along complementary axes. The per-joint view makes the distribution of residual error across the arm visible, whereas the excitation-family view shows how that distribution changes with the imposed motion. Friction sweeps, sine excitation and coupled Fourier motion therefore remain separate entries instead of being collapsed into a single apparent accuracy. The RMS and R<sup>2</sup> columns are read together: one measures error in torque units, while the other describes agreement relative to the variation in the recorded signal. Maximum error further identifies departures that an average can soften. Together, these views connect the compact parameter summary in the main text to the complete recording-level evidence behind the following diagnostic figures.
 
 ![](images/0893db3a9ed2e36f18f2e670652ed99739b3772f231749935dc859d3f51e624b.webp)
 
@@ -487,13 +483,11 @@ Figure 14: Left-arm sine recording diagnostics, driven joints only. All backgrou
 
 **Interpreting the recording overlays**
 
-2Each panel pairs the recorded and identified-model torque over the displayed source interval. Their common time axis makes repeated periods, reversals and waveform shape directly comparable. The panels retain the driven joints and background-posture variants used by the source experiments, so the reader can inspect a collection of motions rather than one selected instant. The overlays and their numeric annotations answer related questions: the centred curves expose temporal structure, while the Own RMS labels retain the scoring convention stated in the caption. Reading both avoids attributing a constant display alignment to improved absolute torque calibration. All shown joints and the complete metrics remain part of the comparison.
+Each panel pairs the recorded and identified-model torque over the displayed source interval. Their common time axis makes repeated periods, reversals and waveform shape directly comparable. The panels retain the driven joints and background-posture variants used by the source experiments, so the reader can inspect a collection of motions rather than one selected instant. The overlays and their numeric annotations answer related questions: the centred curves expose temporal structure, while the Own RMS labels retain the scoring convention stated in the caption. Reading both avoids attributing a constant display alignment to improved absolute torque calibration. All shown joints and the complete metrics remain part of the comparison.
 
 @=@ by -
 
 ## 8.2 Full-recording Fourier reconstruction
-
-2
 
 The approximately 100 s Fourier recording is evaluated over its full recorded interval. Figure C3 shows all seven driven left-arm joints, comparing current-derived torque with inverse-dynamics reconstruction. Curves use recording/joint centring; Own RMS labels retain full-row own-offset scores. This is a same-recording reconstruction diagnostic, not an independent holdout test. Tables C1–C2 retain both arms and their complete metric denominators.
 
@@ -505,9 +499,7 @@ Figure 15: Full-recording Fourier torque reconstruction, left-arm J1–J7, appro
 
 ## 8.3 Independent teleoperation validation
 
-2
-
-The teleoperation replay uses external position targets, MC command shaping and the joint PD law in Section [sec:4.1.4]. Both arms use separate identified gains (Table C3). The mechanical model, armature and torque-bias parameters remain fixed. Native MuJoCo Coulomb frictionloss and linear damping are active; this replay does not evaluate the exact fitted smooth friction function.
+The teleoperation replay uses external position targets, MC command shaping and the joint PD law in Section 4.1.4. Both arms use separate identified gains (Table C3). The mechanical model, armature and torque-bias parameters remain fixed. Native MuJoCo Coulomb frictionloss and linear damping are active; this replay does not evaluate the exact fitted smooth friction function.
 
 MC settings. Position–velocity–time (PVT) interpolation, configured position/velocity/acceleration and coupling limits, and a second-order 5 Hz Butterworth low-pass filter are enabled. The optional joint-delay filter and position-lead compensation are disabled. The documented command publication order includes one control-tick staging. Simulation control and physics run at 1 kHz (1 ms steps). The MC control-period scale is 1.1; the validation summary records an 11 ms command period. This command-period setting is distinct from the 1 ms simulation step.
 
@@ -539,9 +531,7 @@ Figure 17: Independent teleoperation validation, left-arm J1–J7: position and 
 
 ## 8.4 Joint-side sensor diagnostics under the original configuration
 
-2
-
-These sensor diagnostics retain their separately frozen, gripper-free full-robot configuration. They use joint-side sensor torque rather than the current-derived torque of Section [sec:C.3]. Both grippers are removed; remaining degrees of freedom remain live, with XML-rest non-arm targets and a compliant base fixture. The original controller uses Kp = 1000 N$\cdot$m/rad and Kd = \[1,5,1,1,1,1,1\] N$\cdot$m$\cdot$s/rad, with damping on simulated velocity and no target-velocity term. Table D1 retains these gains alongside the object-replay settings.
+These sensor diagnostics retain their separately frozen, gripper-free full-robot configuration. They use joint-side sensor torque rather than the current-derived torque of Section C.3. Both grippers are removed; remaining degrees of freedom remain live, with XML-rest non-arm targets and a compliant base fixture. The original controller uses Kp = 1000 N$\cdot$m/rad and Kd = \[1,5,1,1,1,1,1\] N$\cdot$m$\cdot$s/rad, with damping on simulated velocity and no target-velocity term. Table D1 retains these gains alongside the object-replay settings.
 
 At each 1 ms step, the controller applies position-error torque minus velocity damping. No explicit drive saturation is applied. Motor-side Coulomb friction and the fixed offset are subtracted once from applied force; viscous friction is installed once as joint damping and armature once as joint inertia. The six live base coordinates use fixture gains of 200000 N/m and 20000 N$\cdot$s/m for translation, and 200000 N$\cdot$m/rad and 20000 N$\cdot$m$\cdot$s/rad for rotation, relative to the initial base state. These are simulation boundary assumptions.
 
@@ -595,7 +585,7 @@ Figure 19: Consolidated joint-side sensor diagnostics for wrist, speed-group and
 
 Position RMSE is not reported for the speed and frequency rows. The wrist-failure rows report torque errors; no additional position RMSE is supplied.
 
-2 Wrist sensor coefficients use seven training and six held-out speed groups per joint, matched within 1 degree across all seven arm angles, with no intercept. Near-zero checks use measured \|joint speed\| \< 0.02 rad/s. J5 reversal errors remain; wrist memory worsens full-window J6/J7 error. The J1 lag model improves 0.7 Hz and degrades 1.3 Hz; only six and nine near-zero rows are available, respectively. Mounting, filtering and zeroing are incompletely documented, so these residuals have no uniquely established mechanical cause.
+Wrist sensor coefficients use seven training and six held-out speed groups per joint, matched within 1 degree across all seven arm angles, with no intercept. Near-zero checks use measured \|joint speed\| \< 0.02 rad/s. J5 reversal errors remain; wrist memory worsens full-window J6/J7 error. The J1 lag model improves 0.7 Hz and degrades 1.3 Hz; only six and nine near-zero rows are available, respectively. Mounting, filtering and zeroing are incompletely documented, so these residuals have no uniquely established mechanical cause.
 
 ![](images/eeacd49632bc02e4c37de7524e32c2a2648440a4ed19df9663f663ce86d2d3e3.webp)
 
@@ -613,7 +603,7 @@ Figure 21: Adopted simulation PD gains and complete seven-joint Fourier-window r
 | J5–J7 | J6 |  |  |  |  | +0.24271 |
 | J5–J7 | J7 |  |  |  |  |  |
 
-2 The original gain search used 29 training windows and position-preservation guards. No tested alternative passed all guards; the original gains were retained. Table C6 preserves all seven-joint results. This controller belongs to these sensor diagnostics and the separately documented configurations; it is not substituted for the calibrated teleoperation servo.
+The original gain search used 29 training windows and position-preservation guards. No tested alternative passed all guards; the original gains were retained. Table C6 preserves all seven-joint results. This controller belongs to these sensor diagnostics and the separately documented configurations; it is not substituted for the calibrated teleoperation servo.
 
 @=@ by -
 
@@ -624,7 +614,7 @@ Figure 22: Separately frozen robot configurations. Object arm arrays are verifie
 | **Setting** | **G2 crsB robot validation** | **G2–Swiftpicker object replay** |
 |:---|:---|:---|
 | Robot and load | G2 crsB; both grippers removed; flange frames retained | G2 with both Swiftpicker grippers; fixed within the object study |
-| Dynamics / drive source | Identified arm inertials and A/F/D/b; explicit simulation PD (Appendix [sec:C]) | G2 simulation priors; accepted gripper settings reported below |
+| Dynamics / drive source | Identified arm inertials and A/F/D/b; explicit simulation PD (Appendix C) | G2 simulation priors; accepted gripper settings reported below |
 | Arm Kp (N$\cdot$m/rad) | Left: \[1000, 1000, 1000, 1000, 1000, 1000, 1000\] | Each arm: \[13500, 13500, 7200, 7200, 7200, 1800, 1800\] |
 | Arm Kd (N$\cdot$m$\cdot$s/rad) | Left: \[1, 5, 1, 1, 1, 1, 1\] | Each arm: \[360, 360, 138, 138, 138, 74, 74\] |
 | Passive / effort settings | Frozen identified A/F/D/b; no explicit drive saturation in the validation controller | Native armature: \[0.05, 0.05, 0.05, 0.05, 0.05, 0.02, 0.02\]; native friction tuple $\approx$\[0.3, 0.3, 1\]; arm effort limit 10<sup>7</sup> N$\cdot$m (simulation prior) |
@@ -634,7 +624,7 @@ Figure 22: Separately frozen robot configurations. Object arm arrays are verifie
 | Gripper effort / damping | Grippers absent | N$\cdot$m / 1.253346 (source setting) |
 | Gripper armature / friction loss | Grippers absent | / 0.072053 (source settings) |
 
-2 Configuration scope. The 14 mappings have identical joint names, drive gains, armatures, native friction tuples and effort limits, with parameter readback verified. This establishes fixed settings within those replays, not equality with the gripper-free configuration. Model-to-PhysX FK agreement is a numerical mapping check; the rendering camera is separate from the scoring camera. Simulation effort limits are not measured hardware ratings.
+Configuration scope. The 14 mappings have identical joint names, drive gains, armatures, native friction tuples and effort limits, with parameter readback verified. This establishes fixed settings within those replays, not equality with the gripper-free configuration. Model-to-PhysX FK agreement is a numerical mapping check; the rendering camera is separate from the scoring camera. Simulation effort limits are not measured hardware ratings.
 
 Configuration records pending. The original gripper-calibration dataset/version, original per-case robot/model bindings (including kettle and gum box), and scoring-camera, finger-geometry and FK versions remain to be archived. Complete run/asset manifests are needed for parameter-level traceability. Fixed use does not exclude robot-model error.
 
@@ -649,9 +639,9 @@ Figure 23: Original object searches and same-episode windows: original recording
 | Shuttlecock $\cdot$ MuJoCo | candidates | –8.5 / 8.5–end | Sliding / rotational friction, contact time, impedance | $J_{\mathrm{RGB}}$ |
 | Pen $\cdot$ MuJoCo | contact + 42 radius candidates | –6.2 / 6.2–end | Contact parameters and radius | $J_{\mathrm{RGB}}$; source candidate rejected |
 
-2 **Configuration and search scope.** The configuration table describes the robot and load assumptions; the search table describes what was varied in the object study. Keeping these records together separates fixed execution settings from fitted effective object parameters. The following results retain the original observation units and compare each candidate within its stated replay protocol.
+**Configuration and search scope.** The configuration table describes the robot and load assumptions; the search table describes what was varied in the object study. Keeping these records together separates fixed execution settings from fitted effective object parameters. The following results retain the original observation units and compare each candidate within its stated replay protocol.
 
-2 Objective definitions. $$\begin{equation}
+Objective definitions. $$\begin{equation}
 J_{\mathrm{3D}}=\left(\frac{e_{\mathrm{3D}}}{0.01\,\mathrm m}\right)^2
 +0.1\left(\frac{e_{\mathrm{hold}}}{0.03\,\mathrm{rad}}\right)^2.
 \end{equation}$$ Here $e_{\mathrm{3D}}$ is training centre RMSE and ehold is holding-gripper RMSE. $J_{\mathrm{RGB}}=e_{\mathrm{RGB}}+150e_{\mathrm{dual}}$, with training RGB RMSE in pixels and dual-gripper RMSE in radians; 150 is the reported numerical weight. Later-segment error is excluded from the documented $J_{\mathrm{3D}}$ and $J_{\mathrm{RGB}}$ objectives; development checks, including kettle inspection and full-trajectory feasibility, are not independent blind tests. The pen candidate is rejected because its small training gain accompanies worse full/later error.
@@ -684,7 +674,7 @@ Figure 24: Object alignment before and after identification. PhysX<sup>$\dagger$
 | Pen handover | Newton / MJWarp | px | $\rightarrow$ 9.52 | $\rightarrow$ 8.51 | $\rightarrow$ 11.86 | % | /3 $\rightarrow$ 3/3 |
 | Whiteboard-pen handover | PhysX<sup>$\dagger$</sup> | px | $\rightarrow$ 9.31 | $\rightarrow$ 8.43 | $\rightarrow$ 11.47 | +4.20% | /2 $\rightarrow$ 2/2 |
 
-2 <sup>$\dagger$</sup> Both baseline and identified models receive the same accepted PhysX settings within each case. Sponge friction is fitted separately in native PhysX; handovers compare the source parameter sets with shared angular damping. See the configuration notes below and D.1–D.3. Historical failures remain in the diagnostics and source figures; these rows do not claim unchanged-parameter equivalence across engines.
+<sup>$\dagger$</sup> Both baseline and identified models receive the same accepted PhysX settings within each case. Sponge friction is fitted separately in native PhysX; handovers compare the source parameter sets with shared angular damping. See the configuration notes below and D.1–D.3. Historical failures remain in the diagnostics and source figures; these rows do not claim unchanged-parameter equivalence across engines.
 
 Figure 25: Source recordings and observation coverage.
 
@@ -698,9 +688,7 @@ Figure 25: Source recordings and observation coverage.
 
 **Connecting alignment and observation coverage**
 
-2The coverage table identifies which observations support each trajectory metric. Dense command streams drive complete replays, while object error is evaluated where the recorded feature is available. Missing depth for most shuttlecock annotations therefore does not become a fabricated three-dimensional path. Keeping observation counts next to replay durations makes the measurement basis visible. Across engines, completion and feature alignment remain separate evidence: a model can execute the interaction while following a different object path. Reading the tables together preserves both outcomes and gives the trajectory figures a concrete source, time range and unit.
-
-2
+The coverage table identifies which observations support each trajectory metric. Dense command streams drive complete replays, while object error is evaluated where the recorded feature is available. Missing depth for most shuttlecock annotations therefore does not become a fabricated three-dimensional path. Keeping observation counts next to replay durations makes the measurement basis visible. Across engines, completion and feature alignment remain separate evidence: a model can execute the interaction while following a different object path. Reading the tables together preserves both outcomes and gives the trajectory figures a concrete source, time range and unit.
 
 #### Model geometry, fixed mass priors and limitations
 
@@ -714,7 +702,7 @@ Figure 26: Model choices, fixed mass priors and limitations.
 | Whiteboard pen | pen/benchmark_pen_006 | mm cylinder with black cap appearance; diameter approximately 15 mm; 0.1 kg | Category proxy; exact physical-object geometry not established |
 | Shuttlecock | Approximate yellow-shuttlecock reconstruction | Solid head plus 16 convex skirt sectors with openings; length 75 mm, skirt diameter 62 mm; 0.005 kg | Exact object match not established; no skirt deformation or aerodynamics; equivalent-cylinder inertia prior |
 
-2 These representative and approximate models support an object-identification workflow across interaction families. They do not establish exact asset identity for every scored benchmark task, coverage of all benchmark assets, or an independent robot $\times$ object ablation.
+These representative and approximate models support an object-identification workflow across interaction families. They do not establish exact asset identity for every scored benchmark task, coverage of all benchmark assets, or an independent robot $\times$ object ablation.
 
 #### Identified effective contact settings and mass-sensitivity measurements
 
@@ -728,7 +716,7 @@ Figure 27: Original MuJoCo identification parameters. Native PhysX settings are 
 | Shuttlecock |  | $\rightarrow$0.499165 | $\rightarrow$0.004626972 | $\rightarrow$0.9387749 | Torsional friction 0.005$\rightarrow$0.0003694332 m; rolling 0.003$\rightarrow$0.0003632741 m |
 | Pen candidate |  | $\rightarrow$0.6440305 | $\rightarrow$0.002277796 | $\rightarrow$0.9004645 | Radius 7.5$\rightarrow$7.4 mm; torsional 0.005$\rightarrow$0.004163496 m; rolling 0.003$\rightarrow$0.001974794 m |
 
-2 **Updated native PhysX configuration.** Both baseline and identified models share the accepted engine settings and initial state within each case. Native integration uses CPU TGS, 32/1 solver iterations and a 1 ms step; recorded real joint and gripper position commands, robot settings, camera calibration and scoring times are retained.
+**Updated native PhysX configuration.** Both baseline and identified models share the accepted engine settings and initial state within each case. Native integration uses CPU TGS, 32/1 solver iterations and a 1 ms step; recorded real joint and gripper position commands, robot settings, camera calibration and scoring times are retained.
 
 **Sponge:** right-finger contact stiffness 800 N/m and damping 5 N$\cdot$s/m for both models; native object sliding friction 3.0 $\rightarrow$ 1.2. **Shuttlecock:** target angular damping 20 s<sup>-1</sup> for both models; sliding friction 0.500000 $\rightarrow$ 0.499165, with fixed geometry and a 5 g mass prior. **Pen:** target angular damping 500 s<sup>-1</sup> and the same frozen baseline initial state; sliding friction 0.500000 $\rightarrow$ 0.644031, radius 7.5 $\rightarrow$ 7.4 mm with associated source inertia, and a fixed 100 g mass prior. Unmapped MuJoCo contact terms are not counted as applied native differences.
 
@@ -742,7 +730,7 @@ Figure 28: Mass sensitivity with fixed contact settings.
 | Gum box | / 0.03 / 0.1 / 0.3 | / 11.6 / 11.8 / 12.8 | All complete; 0.1 kg is not uniquely identified |
 | Sponge | / 0.03 / 0.1 / 0.3 | / 396.2 / 28.4 / 30.3 | First two settings fail; parameter coupling does not establish unique mass identification |
 
-2 Contact time and impedance are MuJoCo settings, not independent stiffness measurements. Rotational-friction terms follow MuJoCo’s length-unit convention. Pen settings are a rejected candidate.
+Contact time and impedance are MuJoCo settings, not independent stiffness measurements. Rotational-friction terms follow MuJoCo’s length-unit convention. Pen settings are a rejected candidate.
 
 ## 9.1 Handover diagnostics and task stages
 
@@ -755,19 +743,15 @@ Figure 29: Handover completion counts; baseline $\rightarrow$ identified / candi
 | Shuttlecock | RGB / 3 depth points | /1 $\rightarrow$ 1/1 | /3 $\rightarrow$ 3/3 | /2 $\rightarrow$ 2/2 |
 | Whiteboard pen | RGB / 11 depth points | /1 $\rightarrow$ 1/1 | /3 $\rightarrow$ 3/3 | /2 $\rightarrow$ 2/2 |
 
-2
-
 ## 9.2 A separate rotational-resistance diagnostic
 
 The rotational-resistance ablation reproduces pre-grasp rolling in MuJoCo, supporting a contact-representation explanation for the shuttlecock and pen failures. It does not rule out other model and solver differences. The identification study did not flatten the table to hide the failure or claim an independent PhysX identification for these two objects.
 
 **Updated native rotational damping.** Applying target angular damping to both object parameter sets prevents pre-grasp roll-away without changing the recorded commands, task geometry or success predicates. Historical full RGB errors were 97.38 $\rightarrow$ 97.36 px for the shuttlecock and 203.52 $\rightarrow$ 251.12 px for the pen; these failures remain archived. With shared 20 s<sup>-1</sup> damping, both shuttlecock models complete the handover and container placement, but full RGB error rises 20.47 $\rightarrow$ 21.05 px and later-time error rises 26.67 $\rightarrow$ 28.37 px. There is no matched-setting identification gain; the baseline remains recommended.
 
-2 With shared 500 s<sup>-1</sup> damping, both pen models also complete the task. Full RGB error falls 9.72 $\rightarrow$ 9.31 px, only 0.408 px; this is below approximately 3 px annotation uncertainty. Auxiliary full 3D error is nearly unchanged at 19.39 $\rightarrow$ 19.35 mm, while training 3D error worsens 17.15 $\rightarrow$ 18.01 mm. Strong damping is an effective engine adaptation rather than measured rolling friction. A fixed 100 g mass prior, unvalidated contact forces and approximately 0.8–0.9 mm final conservative clearance limit physical conclusions.
+With shared 500 s<sup>-1</sup> damping, both pen models also complete the task. Full RGB error falls 9.72 $\rightarrow$ 9.31 px, only 0.408 px; this is below approximately 3 px annotation uncertainty. Auxiliary full 3D error is nearly unchanged at 19.39 $\rightarrow$ 19.35 mm, while training 3D error worsens 17.15 $\rightarrow$ 18.01 mm. Strong damping is an effective engine adaptation rather than measured rolling friction. A fixed 100 g mass prior, unvalidated contact forces and approximately 0.8–0.9 mm final conservative clearance limit physical conclusions.
 
 Each updated handover pair completes 2/2 $\rightarrow$ 2/2 replays of one real episode. Later-time segments were inspected during recovery; they are not blind independent tests. MuJoCo/MJWarp values are archived source results, not newly integrated runs. Task recovery and identification gains are reported separately.
-
-2
 
 ## 9.3 Historical transfer failure and native PhysX recovery
 
@@ -796,7 +780,7 @@ Figure 31: Native PhysX sponge comparisons, separated by experiment. Matched 800
 | Matched 800/5: full-replay improvement     | —          | +35.64    | %        |
 | Matched 800/5: completed replays           | /2         | /4        | count    |
 
-2 **What the earlier correction establishes.** Holding-gripper RMSE improves from 0.8221 to 0.0120 rad, while full-replay centre error changes only from 25.5031 to 24.8778 mm. Later-time error worsens from 27.2964 to 29.5705 mm. Reported finger-pad penetration changes from about 0.10 to 35.92 mm. The model can approximate compression through effective contact; it does not validate real volumetric deformation, generalization or measured material stiffness.
+**What the earlier correction establishes.** Holding-gripper RMSE improves from 0.8221 to 0.0120 rad, while full-replay centre error changes only from 25.5031 to 24.8778 mm. Later-time error worsens from 27.2964 to 29.5705 mm. Reported finger-pad penetration changes from about 0.10 to 35.92 mm. The model can approximate compression through effective contact; it does not validate real volumetric deformation, generalization or measured material stiffness.
 
 **Updated matched-contact comparison.** Both models complete grasp, lift, transport and release onto the specified support. Under the same 800 N/m stiffness and 5 N$\cdot$s/m damping, native friction refitting from 3.0 to 1.2 reduces full centre RMSE by 35.64%; training and later-time errors also decrease (Table D9). The full-trajectory gain is driven mainly by horizontal x alignment (38.31 $\rightarrow$ 16.79 mm axis RMSE); vertical z error worsens from 13.40 to 19.38 mm, so lift-height agreement does not improve. Maximum effective hand penetration remains 35.82 $\rightarrow$ 32.79 mm, so successful rigid-contact motion does not validate volumetric deformation or measured material stiffness. Common engine recovery is not included in the identification improvement. The earlier baseline belongs to a different contact configuration and is not substituted into this matched pair.
 
@@ -804,15 +788,13 @@ Figure 31: Native PhysX sponge comparisons, separated by experiment. Matched 800
 
 Figure 32: Handover recovery and alignment diagnostics: shuttlecock (top) and whiteboard pen (bottom) under shared native angular damping. Task completion is recovered in both conditions; the shuttlecock error increases and the pen gain is below annotation uncertainty. Complete tracked-feature horizontal x and vertical z trajectories are curves; valid real depth points remain scatter. The right column shows Euclidean RGB residuals only at valid annotation times: 12 for the shuttlecock and 11 for the pen. Full x/y/z data are retained in the editable snapshots. Blue dashed / crosses: baseline; teal solid / circles: after / candidate; charcoal: real observations. The shuttlecock has only three valid depth points. Sparse residuals are not joined.
 
-2
-
 ## 9.4 Original identification and fixed-parameter transfer
 
 Reading Figures D3 and D5–D7. Each cell retains before $\rightarrow$ after means, signed error reduction and repeat ranges; logarithmic RMSE axes are shared across engines within each object row, with units shown per row. Crosses mark incomplete tasks; pen after-results use an unaccepted candidate. Repeat ranges are all-repeat min–max, not confidence intervals. Reduction = 100 $\times$ (1 $-$ after/before); millimetre and pixel errors are not pooled.
 
 **Reading recovery alongside alignment**
 
-2The trajectory panels make a distinction that a completion label alone cannot show. With shared native settings, both parameter sets can carry out a handover, while their predicted feature paths remain distinguishable. The real points provide the same visual anchor for judging each path; residual panels retain errors only at the available annotations. In particular, smooth simulated curves do not increase the number of real observations. The supplementary matrices that follow widen this view from individual trajectories to the recorded case–stack comparisons. They preserve increases as well as reductions in error and keep the original transfer study separate from the adapted native comparisons. Together, these presentations connect the recovered interaction to its measured path instead of reducing the result to a single success indicator.
+The trajectory panels make a distinction that a completion label alone cannot show. With shared native settings, both parameter sets can carry out a handover, while their predicted feature paths remain distinguishable. The real points provide the same visual anchor for judging each path; residual panels retain errors only at the available annotations. In particular, smooth simulated curves do not increase the number of real observations. The supplementary matrices that follow widen this view from individual trajectories to the recorded case–stack comparisons. They preserve increases as well as reductions in error and keep the original transfer study separate from the adapted native comparisons. Together, these presentations connect the recovered interaction to its measured path instead of reducing the result to a single success indicator.
 
 ![](images/f1ffbed0410d9da16df58ca48fb9be27bc18b0d733bc64eb47d8eec071773c4f.webp)
 
@@ -842,7 +824,7 @@ Figure 36: Later-time observation errors from the same recorded episodes; these 
 
 Figure 37: Gripper-feedback errors across the original replays. Gum box and sponge use the holding phase; other cases use full replay. A missed grasp may still produce a small angle error.
 
-2 **Two complementary error views.** The upper matrix reports object-observation error later in each recorded episode; the lower matrix reports gripper feedback over its stated phase. Their units, time windows and denominators differ. A small gripper-angle error can occur even when object contact fails, so it is read alongside the retained completion counts and object trajectories rather than as a substitute for them. These panels also preserve cases where the candidate increases error.
+**Two complementary error views.** The upper matrix reports object-observation error later in each recorded episode; the lower matrix reports gripper feedback over its stated phase. Their units, time windows and denominators differ. A small gripper-angle error can occur even when object contact fails, so it is read alongside the retained completion counts and object trajectories rather than as a substitute for them. These panels also preserve cases where the candidate increases error.
 
 **Cross-reading the two matrices.** Cross-read the matrices by object, retaining each panel’s units and phase. Their complementary view distinguishes gripper feedback from object-path agreement and keeps unsuccessful contacts visible even when an angle-based error is small.
 
@@ -858,7 +840,7 @@ Figure 39: Recorded 3D feature observations and corresponding simulated trajecto
 
 # 10 Supplementary Real2Sim evaluation results
 
-This appendix reports stage-level success rates and supplementary task Scores for Real2Sim evaluation. Complete benchmark results are reported in Appendix [sec:B]. Table values are displayed to two decimal places; calculations use full precision.
+This appendix reports stage-level success rates and supplementary task Scores for Real2Sim evaluation. Complete benchmark results are reported in Appendix B. Table values are displayed to two decimal places; calculations use full precision.
 
 | **Source task** | **Capability** | **Real follow** | **Real grasp** | **Sim follow** | **Sim grasp** |
 |:---|:---|:---|:---|:---|:---|

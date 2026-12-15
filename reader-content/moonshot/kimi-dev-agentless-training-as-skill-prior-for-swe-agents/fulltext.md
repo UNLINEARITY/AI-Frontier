@@ -390,7 +390,6 @@ After data crawling, we incorporate two complementary forms for the natural code
 A total of $\sim$50B tokens for natural diff patches are obtained after applying these filtering rules.
 
 ````
-[t]
 Please look through the following GitHub problem description and Repository structure and provide a list of files that one would need to edit to fix the problem.
 
 ### GitHub Problem Description ###
@@ -413,7 +412,6 @@ file2.py
 ````
 
 ````
-[t]
 Please look through the following GitHub problem description and Repository structure and provide a list of test files that should be run after applying the patch to fix the issue.
 
 ### GitHub Problem Description ###
@@ -436,7 +434,6 @@ file2.py
 ````
 
 ````
-[t]
 We are currently solving the following issue within our repository. Here is the issue text:
 --- BEGIN ISSUE ---
 {related issue / PR title content}
@@ -483,7 +480,6 @@ Wrap the *SEARCH/REPLACE* edit in blocks ```python...```.
 ````
 
 ````
-[t]
 We are currently solving the following issue within our repository. Here is the issue text:
 --- BEGIN ISSUE ---
 {related issue / PR title content}
@@ -570,7 +566,6 @@ In addition, we incorporate synthetic data to further enhance both the reasoning
 **Synthetic agentic interactions.** To strengthen agentic capabilities, we simulate agent–environment interactions with a custom tool set designed to mimic file-system operations without execution. This design is motivated by practical constraints: while repository snapshots from GitHub are available, not all snapshots are equipped with an executable Docker environment. As a result, shell commands are disabled. Instead, we introduce synthetic tools that allow the agent to view file contents and perform keyword-based search for localization, which effectively reproduces the first stage of Agentless but in an agentic manner. The specification of this tool set is covered in the system prompt, which is then used to elicit agentic interaction rollouts from the Qwen-2.5-72B-Instruct model. The complete system prompt is provided in Prompt 5. We apply a loss mask only to the system prompt, and enable the model to simultaneously learn both actions and observations along the trajectory, inspired by \[45\]. This approach integrates both policy and world modeling into mid training.
 
 ````
-[t]
 Your job is to look through the given GitHub problem description and Repository structure, and edit updates to the files in the repo to resolve the problem.
 The job is divided into two stages:
 + In Stage 1, you should localize the files the files that you would need to edit to fix the problem.
@@ -769,7 +764,6 @@ The system employs a sidecar container pattern to efficiently orchestrate and ma
 We provide a Bugfixer’s response trace during the code repair stage (see Listing 6). From this, we can observe that the initial code given was `return self[i, j - pos - other.cols]`, but the model quickly realized its mistake and corrected it to `return self[i, j - other.cols]`. Although some repetitive self-reflections followed, the increasing response length indeed improved answer accuracy and robustness in our experiments.
 
 ````
-[t]
 ◁think▷
 Okay, let's tackle this problem. The user reported an issue where the Matrix.col_insert() method isn't working correctly. The example given shows that after inserting a matrix V into M at position 3, the resulting matrix has the inserted columns shifted incorrectly. The expected result would have the inserted columns at positions 3 and 4, but the actual output shows them starting at position 3, but the original matrix's columns after the insert are shifted upwards instead of remaining in their original positions.
 
@@ -1119,7 +1113,6 @@ r0.4 ![image](images/9c1af101766becf38fe55a3cefe0f3ba5905634f19d0df10c67ea8fca34
 Compared to the self-play method that leverages execution during test time, parallel scaling \[16, 33\] is a recently-introduced test-time scaling method that aggregates multiple independent rollouts for additional improvement. While previous works incentivize the ability of parallel scaling through training, or train a separate reward model \[32, 25\] for patch selection, we observe that the parallel scaling effect emerges in our model *without any specific training*. Specifically, patch candidates from parallel rollouts of BugFixer are used to prompt the model to summarize their differences and compose a new bugfix patch. Listing 11 is the prompt template of parallel scaling. In the template, `promblem_statement` is the GitHub issue, and `trajs_content` represents the content of multiple patch candidates.
 
 ````
-[t]
 We are currently solving the following issue within our repository. Here is the issue text:
 --- BEGIN ISSUE ---
 {problem_statement}
@@ -1162,7 +1155,6 @@ The summary of the key differences between the trajectories should be in the thi
 The results in Figure 10 show that the performance of the parallel aggregation improves as the number of patch candidates in the prompt increases. The advantage of this scaling paradigm over majority voting lies in its ability to leverage the model’s own capacity to analyze multiple candidate patches, thereby surpassing the simplistic approach of weighting answers merely by their frequency of occurrence. Listing 12 covers a full prompt example with 14 different input patch candidates. *Note: As Listing 12 is long, it is OK to jump to Listing 13 to directly observe the model behavior.*
 
 ````
-[t]
 We are currently solving the following issue within our repository. Here is the issue text:
 --- BEGIN ISSUE ---
 Data <@filename isn't relative to the YAML file
@@ -2018,7 +2010,6 @@ The summary of the key differences between the trajectories should be in the thi
 Listing 13 shows how the model successfully recognizes the correct answer candidate in Listing 12, and generates a novel patch with additional reasoning to solve the issue:
 
 ````
-[t]
 ◁think▷
 Okay, let's tackle this problem. The user is having an issue where when they specify a data file in their YAML test using the <@ syntax, the path isn't resolved relative to the YAML file's location. Instead, it's using the current working directory. They want the path to be relative to the YAML file so they can run tests from any directory.
 
@@ -2174,7 +2165,6 @@ The net effect is that data files specified with `<@filename` in YAML tests will
 In this section, we present how we use a frontier LLM to annotate the SWE-Agent stage to which each interaction turn within the trajectory rollout belongs. While we have briefly introduced the five stages suggested in the prompt of the SWE-Agent prompt in Section 4, we attach the excerpt in Listing 14 for greater clarity:
 
 ```
-[t]
 ...
 Follow these steps to resolve the issue:
 1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>
@@ -2190,7 +2180,6 @@ It should be noted that the agent could flexibly transit across the five stages 
 To further analyze the BugFixer and the reflection skill prior, we need to realize which stage each turn along the SWE-Agent trajectory belongs to. As no strict boundaries or special prompt notes are set between each consecutive stage, we leverage an LLM for annotation. The annotation system prompt we set in kimi-k2-0711-preview is shown in Listing 15:
 
 ```
-[t]
 You are a professional inspector that can analyze the provided agentic interaction trajectory.
 
 The trajectory you are going to analyze is made by an agent that interacts with a computer to solve tasks. This agent has access to the following functions:
@@ -2262,7 +2251,6 @@ Based on the automatic stage annotation in the above section, we present a compa
 The problem statement of `sympy__sympy-20590` is listed in Listing 16:
 
 ````
-[t]
 Symbol instances have __dict__ since 1.7?
 In version 1.6.2 Symbol instances had no `__dict__` attribute
 ```python
@@ -2284,7 +2272,6 @@ I may misinterpret this, but given the purpose of `__slots__`, I assume this is 
 It is observed that the main difficulty in resolving the issue lies in the realization of the “*some* parent class” referenced in the problem. In fact, the hints text of this problem, which reflects the discussion of the developers under the original issue, reveals a much more in-depth investigation into the issue (Listing 17):
 
 ```
-[t]
 It seems that Basic now inherits `DefaultPrinting` which I guess doesn't have slots. I'm not sure if it's a good idea to add `__slots__` to that class as it would then affect all subclasses.
 
 ...
@@ -2302,7 +2289,6 @@ We first examine Kimi-Dev under Agentless. None of the 40 runs succeeded in prod
 The limitation of the Agentless framework becomes more obvious when the focus is shifted to the inspection over the SWE-Agent trajectories. For all of the Base, MT, SFT, and RL priors with SWE-Agent adaptation, the resulting trajectories always contain a test-reproducing phase (marked as Stage “2” by the annotator), with the generated script reads like:
 
 ```
-[t]
 from sympy import Symbol
 
 # Try to access __dict__ on a Symbol instance
@@ -2319,7 +2305,6 @@ It is trivial for an agent to generate a reproducing script of this form, as it 
 We continue to analyze the behavior of the agents adapted from the Base, MT, and SFT priors. Due to the difficulty of the issue, it is non-trivial to correctly localize the error through their agentic reasoning: the interactions show that the agents were switching among several file candidates, but failed to reach the correct one. The only exception comes from the agent adapted from the RL prior, which marks its unique success on this instance through accurate agentic reasoning. We attach the intermediate process from the initial Stage-3 moment to the Stage-3 revisit (refining the initial code repair) within the successful trajectory, tagged by the stage annotator:
 
 ```
-[t]
 ...
 
 **OBSERVATION:**
@@ -2474,7 +2459,6 @@ We select an instance solved by both methods, `matplotlib__matplotlib-13989`, as
 The action patterns of the heavy SFT model read as Listing 20:
 
 ````
-[t]
 **ACTION 0:**
 I'll help you implement the necessary changes to fix the issue where `hist()` doesn't respect `range=...` when `density=True`. Let's follow the steps:
 
@@ -2597,7 +2581,6 @@ The fix looks good and handles all edge cases correctly. Let me submit the chang
 The action patterns of the light SFT + end-to-end RL model read as Listing 21:
 
 ```
-[t]
 **ACTION 0:**
 Understood. Let's tackle this problem step by step.
 

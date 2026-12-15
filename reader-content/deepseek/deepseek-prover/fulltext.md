@@ -10,11 +10,13 @@ arxiv_main_tex: neurips_2024.tex
 ---
 # DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data
 
-Huajian Xin<sup>1,2</sup> Daya Guo<sup>1</sup> Zhihong Shao<sup>1</sup> **Z.Z. Ren<sup>1</sup> Qihao Zhu<sup>1</sup> Bo Liu<sup>1</sup>**\
-**Chong Ruan<sup>1</sup> Wenda Li<sup>3</sup> Xiaodan Liang<sup>2,4</sup>**\
-$^1$DeepSeek $^2$Sun Yat-sen University $^3$University of Edinburgh $^4$MBZUAI\
-{xinhj, guoday, zhihongshao, rzz, zhuqh, chong.ruan}@deepseek.com,\
-benjaminliu.eecs@gmail.com, wli8@ed.ac.uk, xdliang328@gmail.com
+Huajian Xin<sup>1,2</sup> Daya Guo<sup>1</sup> Zhihong Shao<sup>1</sup> **Z.Z. Ren<sup>1</sup> Qihao Zhu<sup>1</sup> Bo Liu<sup>1</sup>**
+
+**Chong Ruan<sup>1</sup> Wenda Li<sup>3</sup> Xiaodan Liang<sup>2,4</sup>** (corresponding author)
+
+<sup>1</sup>DeepSeek <sup>2</sup>Sun Yat-sen University <sup>3</sup>University of Edinburgh <sup>4</sup>MBZUAI
+
+{xinhj, guoday, zhihongshao, rzz, zhuqh, chong.ruan}@deepseek.com, benjaminliu.eecs@gmail.com, wli8@ed.ac.uk, xdliang328@gmail.com
 
 **Abstract**
 
@@ -193,11 +195,7 @@ This section presents two case studies to demonstrate the application of our met
 
 ## 5.1 Autoformalized Theorem with Complete Proof
 
-**Example a.** *Problem*: Prove that the determinant of the following matrix is zero. $$\begin{bmatrix}
-1 & \cos(a - b) & \cos(a) \\
-\cos(a - b) & 1 & \cos(b) \\
-\cos(a) & \cos(b) & 1
-\end{bmatrix}$$
+**Example a.** *Problem*: Prove that the determinant of the following matrix is zero. $$\begin{bmatrix}1 & \cos(a - b) & \cos(a) \\ \cos(a - b) & 1 & \cos(b) \\ \cos(a) & \cos(b) & 1\end{bmatrix}$$
 
 *Autoformalized Theorem in Lean*:
 
@@ -208,7 +206,7 @@ This approach effectively translates the algebraic expression of the matrix and 
 
 ## 5.2 Autoformalization of Theorem with Inconsistent Hypotheses
 
-**Example b.** *Problem*: Given a real number $D$ and the condition that for non-zero real numbers $a, b, c$, the determinant of the matrix $\begin{bmatrix} a & b & c \\ 1 & 4 & 9 \\ 3 & 1 & 2 \end{bmatrix}$ equals $D$, prove that $D^2 = 154$.
+**Example b.** *Problem*: Given a real number $D$ and the condition that for non-zero real numbers $a, b, c$, the determinant of the matrix $\begin{bmatrix}a & b & c \\ 1 & 4 & 9 \\ 3 & 1 & 2\end{bmatrix}$ equals $D$, prove that $D^2 = 154$.
 
 *Autoformalized Theorem in Lean*:
 

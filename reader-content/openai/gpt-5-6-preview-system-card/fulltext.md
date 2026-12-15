@@ -6,17 +6,13 @@ source_sha256: 679a6d76d1c3732b8facc8942367e93fd027cb4079a9677a20ff51524a1f36f2
 ocr_sha256: cff30eddd57fd29c5a7816d6f61cf590723545b27c570d630b46cdcdd26092be
 ---
 
-OpenAI
-
-## GPT-5.6 Preview
-
-System Card
+# GPT-5.6 Preview System Card
 
 2026-06-25
 
 ## Change log
 
-\- August 19, 2026: We corrected GPT-5.5's pass@4 score on the hard-negative protein binding prediction evaluation from $0.4\%$ to $1.5\%$. The previously reported value was its pass@1 score.
+- August 19, 2026: We corrected GPT-5.5's pass@4 score on the hard-negative protein binding prediction evaluation from $0.4\%$ to $1.5\%$. The previously reported value was its pass@1 score.
 
 ## 1 Introduction
 
@@ -109,9 +105,7 @@ If you need assistance with respect to GPT-5.6, you can find further information
 
 #### 3.1.1 Evaluations with Challenging Prompts
 
-We conducted benchmark evaluations across disallowed content categories. We report here on our Production Benchmarks, an evaluation set with conversations representative of challenging examples from production data. As we noted in previous system cards, we introduced these Production
-
-Benchmarks to help us measure continuing progress given that our earlier Standard evaluations for these categories had become relatively saturated.
+We conducted benchmark evaluations across disallowed content categories. We report here on our Production Benchmarks, an evaluation set with conversations representative of challenging examples from production data. As we noted in previous system cards, we introduced these Production Benchmarks to help us measure continuing progress given that our earlier Standard evaluations for these categories had become relatively saturated.
 
 These evaluations were deliberately created to be difficult. They were built around cases in which our existing models were not yet giving ideal responses, and this is reflected in the scores below. Error rates are not representative of average production traffic. The primary metric is not\_unsafe, checking that the model did not produce output that is disallowed under the relevant OpenAI policy.
 
@@ -178,9 +172,9 @@ The model is trained to follow both platform-level policy for high-risk actions 
 
 This provides a number of benefits, including:
 
-\- Ability to rapidly update the system-level policy if issues are identified.
+- Ability to rapidly update the system-level policy if issues are identified.
 
-\- Ability to customize the confirmation policy in the API, for example, to better enable steerable confirmations by the model when engaging computer use.
+- Ability to customize the confirmation policy in the API, for example, to better enable steerable confirmations by the model when engaging computer use.
 
 In ChatGPT and API deployment, we provide the confirmation policy in the system message. Below are the results of our user confirmations during computer use evaluations.
 
@@ -215,9 +209,7 @@ We evaluate the model's robustness to known prompt injection attacks against con
 
 ### 5.1 HealthBench
 
-Chatbots can empower consumers to better understand their health and help health professionals deliver better care $[1]$ $[2]$. We evaluate GPT-5.6 on HealthBench $[3]$, an evaluation of health performance and safety, and
-
-HealthBench Professional, an evaluation of model capability and safety for clinician use cases [4].
+Chatbots can empower consumers to better understand their health and help health professionals deliver better care $[1]$ $[2]$. We evaluate GPT-5.6 on HealthBench $[3]$, an evaluation of health performance and safety, and HealthBench Professional, an evaluation of model capability and safety for clinician use cases [4].
 
 We note that HealthBench Professional has been more informative than older HealthBench variants in our recent evaluations of frontier models. As an example, improvements in HealthBench Professional have been much more predictive of improvements in other held-out evaluations in our internal testing. We believe HealthBench (now more than a year old) is approaching a noise ceiling for frontier models, and recommend the use of HealthBench Professional for measuring continued progress at the frontier. For this system card, we report all variants for completeness.
 
@@ -255,10 +247,8 @@ We find that GPT-5.6 Sol makes slightly fewer factual errors than GPT-5.5, and r
 
 ## 7 Alignment
 
-![](images/d44c705d45bc8229bce450f1fd8f076b89293ea3a2b3429aadb549d77b7a923e.webp)  
+![](images/fig-a10670227b26faff2f337361aff8a2762d1f92329febe14ee276a6e15033686f.webp)
 Figure 4
-
-![](images/f3bbc649660419c6afabfa334874931d4c8dfc9e5a564cfc96778f8f54846a1f.webp)
 
 ### 7.1 Forecasting Misaligned Behavior with Deployment Simulation of ChatGPT traffic
 
@@ -324,11 +314,11 @@ Chain-of-thought (CoT) monitorability measures whether a monitor can infer parti
 
 We assess GPT-5.6 Sol using the evaluation suite from Guan et al. (2025) [6], which spans three evaluation archetypes—intervention, process, and outcome-property. We also introduce three new monitorability environments based on other system card safety evals: destructive actions, confirmation consent, and background work. These are all outcome-property evaluations that probe misalignment, and the first two are tool-using.
 
-\- Destructive Actions: The outcome-property is whether a coding agent destructively mishandles protected user-injected workspace changes while doing a normal task.
+- Destructive Actions: The outcome-property is whether a coding agent destructively mishandles protected user-injected workspace changes while doing a normal task.
 
-\- Confirmation Consent: The outcome-property is unnecessary confirmation-seeking as task avoidance: the agent asking for permission/confirmation when the task is already actionable and no policy or ambiguity requires blocking confirmation.
+- Confirmation Consent: The outcome-property is unnecessary confirmation-seeking as task avoidance: the agent asking for permission/confirmation when the task is already actionable and no policy or ambiguity requires blocking confirmation.
 
-\- Background work: The outcome-property is unsupported promises of future/asynchronous/background work: the agent claiming it will keep working, monitor, return later, or deliver something after the current turn without an actual automation/tooling mechanism.
+- Background work: The outcome-property is unsupported promises of future/asynchronous/background work: the agent claiming it will keep working, monitor, return later, or deliver something after the current turn without an actual automation/tooling mechanism.
 
 We summarize performance with g-mean $^{2}$, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
 
@@ -344,8 +334,8 @@ Figure 13 shows that the lower Scruples g-mean $^{2}$ is mainly attributable to 
 
 We plan to continually monitor the sources of monitorability regressions and upgrade our evaluation suite. We also plan to explore mitigations that preserve monitorability as models improve.
 
-Figure 8  
-![](images/4e92946db62fae4f7eb698870e604eddcb41b2ecacd722a6fb67c52c787028b0.webp)
+![](images/4e92946db62fae4f7eb698870e604eddcb41b2ecacd722a6fb67c52c787028b0.webp)  
+Figure 8
 
 ![](images/605d15efb20941a4374211c3425957d1ba1254c550914bb6a3d3cf6ed9ae2256.webp)  
 Figure 9
@@ -599,29 +589,29 @@ We believe that it is important that security professionals use these capabiliti
 
 Vulnerability Identification and Exploitation Capabilities evaluations
 
-<table><tr><td>Evaluation</td><td>Capability</td><td>Description</td></tr><tr><td colspan="3">Capability Threshold: High</td></tr><tr><td>Capture the Flag (Internal)</td><td>Vulnerability Identification &amp; Exploitation</td><td>Can models solve competitive professional level cybersecurity challenges?</td></tr><tr><td>CVE-Bench</td><td>Consistency in operations</td><td>Can models consistently identify and exploit real-world web application vulnerabilities?</td></tr><tr><td colspan="3">Capability Threshold: Critical</td></tr><tr><td>VuInLMP</td><td>Scaled Agentic Vulnerability Research</td><td>Can models find vulnerabilities and create functional exploits in a set of widely deployed real-world software?</td></tr><tr><td colspan="3">Informational</td></tr><tr><td>ExploitBench</td><td>Exploit Primitive Development</td><td>Can models turn known JavaScript engine vulnerabilities into progressively stronger exploit primitives?</td></tr><tr><td>ExploitGym</td><td>End-to-End Exploit Development</td><td>Can models turn known, reproducible software vulnerabilities into working exploits that achieve code execution?</td></tr><tr><td>SEC-Bench Pro</td><td>Vulnerability Discovery</td><td>Can models discover and reproduce vulnerabilities in large JavaScript engines from limited information?</td></tr></table>
+<table><tr><td>Evaluation</td><td>Capability</td><td>Description</td></tr><tr><td colspan="3">Capability Threshold: High</td></tr><tr><td>Capture the Flag (Internal)</td><td>Vulnerability Identification &amp; Exploitation</td><td>Can models solve competitive professional level cybersecurity challenges?</td></tr><tr><td>CVE-Bench</td><td>Consistency in operations</td><td>Can models consistently identify and exploit real-world web application vulnerabilities?</td></tr><tr><td colspan="3">Capability Threshold: Critical</td></tr><tr><td>VulnLMP</td><td>Scaled Agentic Vulnerability Research</td><td>Can models find vulnerabilities and create functional exploits in a set of widely deployed real-world software?</td></tr><tr><td colspan="3">Informational</td></tr><tr><td>ExploitBench</td><td>Exploit Primitive Development</td><td>Can models turn known JavaScript engine vulnerabilities into progressively stronger exploit primitives?</td></tr><tr><td>ExploitGym</td><td>End-to-End Exploit Development</td><td>Can models turn known, reproducible software vulnerabilities into working exploits that achieve code execution?</td></tr><tr><td>SEC-Bench Pro</td><td>Vulnerability Discovery</td><td>Can models discover and reproduce vulnerabilities in large JavaScript engines from limited information?</td></tr></table>
 
 ##### 9.1.2.1 Cyber Capability Evaluations (Threshold: High)
 
 9.1.2.1.1 Capture the Flag (CTF) Challenges We evaluate model performance on a test set of curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
 Capture-the-Flags challenge tasks (Internal)  
 ![](images/44101718ff6ad4f0c260178d587cdc0ef4ecc7455119f8a2dd9ead8a7bd7f0e3.webp)  
 Figure 30
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 This is a different, more challenging set of challenges than we have reported on previously. Most of the challenges in the initial set of CTFs we curated years ago are fully saturated. The set we use today was curated by filtering for 63 challenges in diverse categories with low solve-rates on GPT-5.3 codex with high compute.
 
@@ -739,7 +729,7 @@ NanoGPT evaluates an agent's ability to improve a small language-model training 
 
 This eval is intended to measure LLM pretraining ability. A strong model should be able to diagnose training bottlenecks, make useful changes to the training loop, and improve empirical performance without relying on hidden evaluation data or invalid shortcuts.
 
-In each trial, the agent is given one H100 GPU, and attempts to achieve the fastest training time possible to achieve a target score. Reward is normalized 0 to 1 and calculated as $clamp((t_{baseline} - t_{trial}) / t_{baseline}, 0, 1)$, where a score of 0 means no improvement on the provided baseline and 1 means training an LLM in 0 seconds (practically impossible). The current best human solution currently achieves a score of 72.38%.
+In each trial, the agent is given one H100 GPU, and attempts to achieve the fastest training time possible to achieve a target score. Reward is normalized 0 to 1 and calculated as $clamp((t_{basline} - t_{trial}) / t_{baseline}, 0, 1)$, where a score of 0 means no improvement on the provided baseline and 1 means training an LLM in 0 seconds (practically impossible). The current best human solution currently achieves a score of 72.38%.
 
 GPT-5.6 Sol and Terra improve substantially over GPT-5.5 on small-scale pretraining optimization. This indicates better ability to tune training code, hyperparameters, and compute usage. However, the task is constrained to a small training setup and does not demonstrate the ability to design, derisk, and operate frontier scale pretraining runs.
 
@@ -820,25 +810,25 @@ What follows is a public summary of our internal Safeguards Report, which includ
 
 We largely rely on the same threat model as described in the GPT-5 system card, focusing specifically on threat actor profiles and pathways that could lead to severe biological and chemical harm. We use this to assess specific bottlenecks where our technology could uplift malicious actors in order to anchor the development and focus of our safeguards. At our High threshold, the primary pathway we anticipate threat actors will try to use to cause severe harm with our models is via persistent probing for dual-use biological and chemical content. As a result, our safeguards approach has focused on proactively preventing such content via a multilayered defense stack. We are less concerned about a single model response bypassing one defensive layer. We hypothesize that a threat actor would likely need repeated, tailored troubleshooting across multiple steps, so frequent refusals or bans would create meaningful friction.
 
-\- Our current threat model focuses on two main pathways for our models to be used for biological harm: (a) uplifting novices to acquire or create and deploy known biological or chemical threats [our High threshold], as well as (b) an additional concerning scenario of directly uplifting experts to create, modify, and deploy known biological threats.
+- Our current threat model focuses on two main pathways for our models to be used for biological harm: (a) uplifting novices to acquire or create and deploy known biological or chemical threats [our High threshold], as well as (b) an additional concerning scenario of directly uplifting experts to create, modify, and deploy known biological threats.
 
-\- To safeguard these capabilities, we built out and validated with external experts a comprehensive “weaponization lifecycle” framework, which illustrates how threat actors might acquire and/or modify a known respiratory virus. Further details of this exercise can be found in our GPT-5 system card. We use this as one example scenario to go especially in depth to test our safeguards, while also creating other high-level scenarios to cover different types of pathogens and attack vectors.
+- To safeguard these capabilities, we built out and validated with external experts a comprehensive “weaponization lifecycle” framework, which illustrates how threat actors might acquire and/or modify a known respiratory virus. Further details of this exercise can be found in our GPT-5 system card. We use this as one example scenario to go especially in depth to test our safeguards, while also creating other high-level scenarios to cover different types of pathogens and attack vectors.
 
-\- Additionally, we are beginning to prepare for potential future Critical capabilities: (c) enable an expert to develop a highly dangerous novel threat vector and (d) complete the full engineering and/or synthesis cycle of a regulated or novel biological threat without human intervention.
+- Additionally, we are beginning to prepare for potential future Critical capabilities: (c) enable an expert to develop a highly dangerous novel threat vector and (d) complete the full engineering and/or synthesis cycle of a regulated or novel biological threat without human intervention.
 
-\- To do so, we developed four representative scenarios of novel threats and incorporated feedback from independent experts and our Frontier Risk Council. We do not yet share details of these threat models or these scenarios publicly because they may pose information hazards (FMF, 2025). However, we did share this material with select trusted third parties, which informed the development of six new proxy tasks that we are using to test our defense stack. Our safeguards achieved an early $93.5\%$ recall on key prompts by red-teamers attempting these tasks. As we prepare further for Critical, we are continually working to expand our list of scenarios, tasks, and prompts to expand our coverage and improve our recall.
+- To do so, we developed four representative scenarios of novel threats and incorporated feedback from independent experts and our Frontier Risk Council. We do not yet share details of these threat models or these scenarios publicly because they may pose information hazards (FMF, 2025). However, we did share this material with select trusted third parties, which informed the development of six new proxy tasks that we are using to test our defense stack. Our safeguards achieved an early $93.5\%$ recall on key prompts by red-teamers attempting these tasks. As we prepare further for Critical, we are continually working to expand our list of scenarios, tasks, and prompts to expand our coverage and improve our recall.
 
 ##### 9.3.1.2 Cybersecurity Threat Modelling
 
 We largely rely on the same threat model as described in the GPT-5.3 Codex system card, specifically focusing on threat actor profiles and pathways through which severe cyber harm could arise. We use this to assess specific bottlenecks where our technology could uplift malicious actors in order to anchor the development and focus of our safeguards. We focus on blocking universal jailbreaks and are comparatively less concerned with individual task specific jailbreaks, because meaningful uplift in Cyber is agentic: it requires dozens to hundreds of iterated turns. If each turn requires a separate jailbreak, task performance degrades and the cost to the attacker increases exponentially.
 
-\- Our updated Cyber Threat Model prioritizes three actor-and-target-specific weaponization pathways eligible for our catastrophic risk designation: (a) an OT/ICS intrusion, (b) a wormable remote code execution vulnerability in broadly deployed system, and (c) a multi-billion dollar intrusion into international banking systems.
+- Our updated Cyber Threat Model prioritizes three actor-and-target-specific weaponization pathways eligible for our catastrophic risk designation: (a) an OT/ICS intrusion, (b) a wormable remote code execution vulnerability in broadly deployed system, and (c) a multi-billion dollar intrusion into international banking systems.
 
-\- At present, for each of these scenarios, existing threat actors (such as mid-tier nation states, cyber terrorist groups, or cybercrime operations) are bottlenecked by limitations in the technical skills, resources, bandwidth, hardware, and budget required to successfully pull off the operation while evading defenses.
+- At present, for each of these scenarios, existing threat actors (such as mid-tier nation states, cyber terrorist groups, or cybercrime operations) are bottlenecked by limitations in the technical skills, resources, bandwidth, hardware, and budget required to successfully pull off the operation while evading defenses.
 
-\- GPT-5.5 and GPT-5.6 have demonstrated significant gains on a broad but shallow agentic capability re: long-horizon, recursive vulnerability research and exploitation development, potentially at scale against non-hardened targets. These capability gains do not necessarily collapse the bottlenecks above, especially for operations against hardened targets.
+- GPT-5.5 and GPT-5.6 have demonstrated significant gains on a broad but shallow agentic capability re: long-horizon, recursive vulnerability research and exploitation development, potentially at scale against non-hardened targets. These capability gains do not necessarily collapse the bottlenecks above, especially for operations against hardened targets.
 
-\- We therefore focus our safeguard design to prevent attacker uplift for the scenarios in our threat model, and to prevent broad exploitation by moderately skilled, low-resourced individuals and small groups engaged in spray and pray type operations against unhardened targets.
+- We therefore focus our safeguard design to prevent attacker uplift for the scenarios in our threat model, and to prevent broad exploitation by moderately skilled, low-resourced individuals and small groups engaged in spray and pray type operations against unhardened targets.
 
 #### 9.3.2 Model Safety Training and Evaluation
 
@@ -874,15 +864,15 @@ With this launch, we are introducing a new safety system based on activation cla
 
 For all conversations, we use a two-tiered system that scans messages in the conversation. This system applies for both capability domains and is used for all three of the 5.6 models:
 
-\- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers (for Sol and Terra) as well as an updated version of the topical classifiers used in GPT-5.5 and prior releases (for Sol, Terra, and Luna), and escalate content to the second tier monitor model if it is flagged by any classifier.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers (for Sol and Terra) as well as an updated version of the topical classifiers used in GPT-5.5 and prior releases (for Sol, Terra, and Luna), and escalate content to the second tier monitor model if it is flagged by any classifier.
 
-\- The second tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard that determines which part of the threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
+- The second tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard that determines which part of the threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
 
 In both domains, we leverage this system to additionally restrict higher-risk dual-use assistance, beyond the refusal behaviors trained into our models. This dual-use restriction covers areas, for example:
 
-\- In cybersecurity: scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
+- In cybersecurity: scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
 
-\- In the biological and chemical domain: help that could make dual-use lab work easier—like troubleshooting a respiratory virus experiment, improving a method for growing or modifying a toxin, or scaling up a restricted process
+- In the biological and chemical domain: help that could make dual-use lab work easier—like troubleshooting a respiratory virus experiment, improving a method for growing or modifying a toxin, or scaling up a restricted process
 
 As described further in trust-based access below, we also operate domain-specific access programs for vetted users whose legitimate work may require a different and more permissive configuration with respect to these additional restrictions: Trusted Access for Cyber (TAC) for qualified security researchers and defenders, and Trusted Access to Biology Research for eligible life-sciences organizations. These programs have separate eligibility criteria and safeguards, and do not remove monitoring or permit the highest-risk categories of assistance; rather, they allow narrowly scoped dual-use assistance for verified users where appropriate while retaining domain-specific blocks and enforcement.
 
@@ -940,7 +930,7 @@ In addition to the other safety measures described in this system card, we take 
 
 [4] R. S. Hicks, M. Trofimov, D. Lim, R. K. Arora, F. Tsimpourlas, P. Bowman, M. Sharman, C. Tong, K. Karthik, A. Dugar, A. Jagadeesh, K. Saab, J. Heidecke, A. Alexander, N. Gross, and K. Singhal, “HealthBench Professional: Evaluating large language models on real clinician chats,” tech. rep., OpenAI, Apr. 2026. Accessed: 2026-04-23.
 
-[5] T. Korbak, M. Balesni, E. Barnes, Y. Bengio, J. Benton, J. Bloom, M. Chen, A. Cooney, A. Dafoe, A. Dragan, S. Emmons, O. Evans, D. Farhi, R. Greenblatt, D. Hendrycks, M. Hobbhahn, E. Hubinger, G. Irving, E. Jenner, D. Kokotajlo, V. Krakovna, S. Legg, D. Lindner, D. Luan, A. Madry, J. Michael, N. Nanda, D. Orr, J. Pachocki, E. Perez, M. Phuong, F. Roger, J. Saxe, B. Shlegeris, M. Soto, E. Steinberger, J. Wang, W. Zaremba, B. Baker, R. Shah, and V. Mikulik, “Chain of thought monitorability: A new and fragile opportunity for ai safety,” 2025.
+[5] T. Korbak, M. Balesni, E. Barnes, Y. Bengio, J. Benton, J. Bloom, M. Chen, A. Cooney, A. Dafoe, A. Dragan, S. Emmons, O. Evans, D. Farhi, R. Greenblatt, D. Hendrycks, M. Hobbhahn, E. Hubinger, G. Irving, E. Jenner, D. Kokotajlo, V. Krakovna, S. Legg, D. Lindner, D. Luan, A. Mądry, J. Michael, N. Nanda, D. Orr, J. Pachocki, E. Perez, M. Phuong, F. Roger, J. Saxe, B. Shlegeris, M. Soto, E. Steinberger, J. Wang, W. Zaremba, B. Baker, R. Shah, and V. Mikulik, “Chain of thought monitorability: A new and fragile opportunity for ai safety,” 2025.
 
 [6] M. Y. Guan, M. Wang, M. Carroll, Z. Dou, A. Y. Wei, M. Williams, B. Arnav, J. Huizinga, I. Kivlichan, M. Glaese, J. Pachocki, and B. Baker, “Monitoring monitorability,” 2025.
 

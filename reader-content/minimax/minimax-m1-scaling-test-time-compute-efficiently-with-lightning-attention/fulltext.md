@@ -198,7 +198,7 @@ Our first RL training is performed with an output length limit of 40K tokens. Gi
 
 | **Tasks** | **Leading Close-Weights Models** | **Open-Weights Models** | **Our Models** |  |  |  |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5 (lr)6-8 (lr)9-10 | **OpenAI-o3** | **Gemini 2.5** , **Pro (06-05)** | **Claude** , **4 Opus** | **Seed-**, **Thinking-**, **v1.5** | **DeepSeek-**, **R1** | **DeepSeek-**, **R1-0528** | **Qwen3-**, **235B-A22B** | **MiniMax-**, **M1-40k** | **MiniMax-**, **M1-80k** |
+|  | **OpenAI-o3** | **Gemini 2.5** , **Pro (06-05)** | **Claude** , **4 Opus** | **Seed-**, **Thinking-**, **v1.5** | **DeepSeek-**, **R1** | **DeepSeek-**, **R1-0528** | **Qwen3-**, **235B-A22B** | **MiniMax-**, **M1-40k** | **MiniMax-**, **M1-80k** |
 | Extended, Thinking | *100K* | *64K* | *64K* | *32K* | *32K* | *64K* | *32K* | *40K* | *80K* |
 | *Mathematics* |  |  |  |  |  |  |  |  |  |
 | AIME 2024 | 91.6 | 92.0 | 76.0 | 86.7 | 79.8 | 91.4 | 85.7 | 83.3 | 86.0 |

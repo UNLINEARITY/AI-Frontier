@@ -197,28 +197,28 @@ Next, we perform an extensive ablation study: (i) we study the impact of trainin
 | <span class="smallcaps">Code Llama</span> | 7B | 5 | 10.76% | 2.01% | 0.77% |
 |  |  | 10 | 15.59% | 3.12% | 1.41% |
 |  |  | 100 | 33.52% | 9.40% | 7.13% |
-| 2-6 | 13B | 5 | 23.74% | 5.63% | 2.05% |
+|  | 13B | 5 | 23.74% | 5.63% | 2.05% |
 |  |  | 10 | 30.19% | 8.12% | 3.35% |
 |  |  | 100 | 48.99% | 18.40% | 11.98% |
-| 2-6 | 34B | 5 | **<u>32.81%</u>** | **<u>8.75%</u>** | 2.88% |
+|  | 34B | 5 | **<u>32.81%</u>** | **<u>8.75%</u>** | 2.88% |
 |  |  | 10 | **<u>38.97%</u>** | **<u>12.16%</u>** | 4.69% |
 |  |  | 100 | **<u>56.32%</u>** | **<u>24.31%</u>** | 15.39% |
 | <span class="smallcaps">Code Llama - Python</span> | 7B | 5 | 12.72% | 4.18% | 1.31% |
 |  |  | 10 | 18.50% | 6.25% | 2.24% |
 |  |  | 100 | 38.26% | 14.94% | 9.12% |
-| 2-6 | 13B | 5 | 26.33% | 7.06% | 2.79% |
+|  | 13B | 5 | 26.33% | 7.06% | 2.79% |
 |  |  | 10 | 32.77% | 10.03% | 4.33% |
 |  |  | 100 | 51.60% | 21.46% | 14.60% |
-| 2-6 | 34B | 5 | 28.94% | 7.80% | **<u>3.45%</u>** |
+|  | 34B | 5 | 28.94% | 7.80% | **<u>3.45%</u>** |
 |  |  | 10 | 35.91% | 11.12% | **<u>5.53%</u>** |
 |  |  | 100 | 54.92% | 23.90% | **<u>16.81%</u>** |
 | <span class="smallcaps">Code Llama - Instruct</span> | 7B | 5 | 12.85% | 2.07% | 1.13% |
 |  |  | 10 | 17.86% | 3.12% | 1.95% |
 |  |  | 100 | 35.37% | 9.44% | 8.45% |
-| 2-6 | 13B | 5 | 24.01% | 6.93% | 2.39% |
+|  | 13B | 5 | 24.01% | 6.93% | 2.39% |
 |  |  | 10 | 30.27% | 9.58% | 3.83% |
 |  |  | 100 | 48.73% | 19.55% | 13.12% |
-| 2-6 | 34B | 5 | 31.56% | 7.86% | 3.21% |
+|  | 34B | 5 | 31.56% | 7.86% | 3.21% |
 |  |  | 10 | 37.80% | 11.08% | 5.12% |
 |  |  | 100 | 55.72% | 22.80% | 16.38% |
 
@@ -315,7 +315,7 @@ Table 5: **Comparison of models with and without FIM training.** pass@1, pass@10
 | SantaCoder | 1.1B |  | 44% |  | 62% |  | 60% |  |
 | StarCoder | 15.5B |  | 62% |  | 73% |  | 74% |  |
 | <span class="smallcaps">Code Llama</span> | 7B | 67.6% | 72.7% | 74.3% | 77.6% | 80.2% | 82.6% |  |
-| 2-9 | 13B | **68.3%** | **74.5%** | **77.6%** | **80.0%** | **80.7%** | **85.0%** |  |
+|  | 13B | **68.3%** | **74.5%** | **77.6%** | **80.0%** | **80.7%** | **85.0%** |  |
 
 Table 6: **Multilingual HumanEval single line infilling with MultiPL-E.** Exact match rates on the line infilling benchmark from Allal et al. \[3\] with greedy decoding. Evaluated in both prefix-suffix-middle (PSM) and suffix-prefix-middle (SPM) format. Numbers for InCoder, SantaCoder and StarCoder are reported from Li et al. \[41\].
 
@@ -834,7 +834,7 @@ The Python subsection of the CodeXGLUE code summarization benchmark \[48\] can b
 | StarCoder                                 | 15.5B |      | **21.99** |     |
 | <span class="smallcaps">Code Llama</span> |    7B |      |     20.39 |     |
 |                                           |       |      |     20.37 |     |
-| 2-5                                       |   13B |      |     21.05 |     |
+|  |   13B |      |     21.05 |     |
 |                                           |       |      |     21.15 |     |
 
 Table 13: **CodeXGLUE docstring generation.** Smoothed 4-gram BLEU on the docstring generation infilling benchmark from Fried et al. \[23\] based on Lu et al. \[48\]. Evaluated with greedy decoding in PSM format. LCFT refers to long-context fine-tuned models. Numbers for InCoder, SantaCoder and StarCoder are reported from Li et al. \[41\].
@@ -848,7 +848,7 @@ Table 13: **CodeXGLUE docstring generation.** Smoothed 4-gram BLEU on the docstr
 | code-davinci-002 | 175B |  |  | 91.6% |  | 69.9% |  | 74.2% |
 | <span class="smallcaps">Code Llama</span> | 7B |  | 77.0% | 83.3% | 49.7% | 51.2% | 60.7% | 39.6% |
 |  |  |  | 74.1% | 83.3% | 48.2% | 50.8% | 59.7% | 39.0% |
-| 2-9 | 13B |  | 80.7% | 85.9% | 53.7% | 56.7% | 64.3% | 42.7% |
+|  | 13B |  | 80.7% | 85.9% | 53.7% | 56.7% | 64.3% | 42.7% |
 |  |  |  | 75.9% | 85.6% | 51.0% | 56.1% | 63.6% | 41.9% |
 
 Table 14: **HumanEval single line infilling.** pass@1 on the infilling benchmarks from Fried et al. \[23\] and Bavarian et al. \[9\]. Evaluated with greedy decoding in both prefix-suffix-middle (PSM) and suffix-prefix-middle (SPM) format. LCFT refers to long-context fine-tuned models. Numbers are reported from Bavarian et al. \[9\] and use nucleus sampling \[32\] ($p=0.95$) at temperature 0.1 for OpenAI FIM90 7B and code-davinci-002, and sampling at temperature 0.2 for InCoder 6B.

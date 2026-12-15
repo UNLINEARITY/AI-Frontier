@@ -1171,10 +1171,8 @@ The VLA predicts action chunks $$\begin{equation}
 
 All learned-policy evaluation trials are executed autonomously, without human intervention or corrective actions. This section specifies the task completion requirements and failure conditions used to score these trials.
 
-| Figure 13: Task prompts and observation crop parameters. Wrist crops apply to both the left and right cameras. |  |  |
+| Table: Task prompts and observation crop parameters. Wrist crops apply to both the left and right cameras. |  |  |
 |:---|:---|:---|
-| Table  continued |  |  |
-| Continued on next page |  |  |
 | **Task** | **Language prompt** |  |
 | Flower arrangement | ‘‘Put the flowers into the vase.’’ |  |
 | Clothes folding | ‘‘Fold the cloth.’’ |  |
@@ -1309,27 +1307,27 @@ C_i-\mathcal{L}_{\mathrm{den}}^{\zeta}(\theta;A_i,o_i,g_i)
 
 Section F summarizes the key training parameters of FERT. Each FERT run involves approximately 7 to 8 hours of online training. We use the checkpoint obtained at convergence for the final evaluation.
 
-| Figure 14: Key FERT settings. Batch sizes are global. |  |
+| **Parameter** | **Setting** |
 |:---|:---|
-| **Parameter** | **Setting** |
-| **Parameter** | **Setting** |
 | Max learning rate | $2.5\times10^{-5}$ |
-| Global batch size |  |
+| Global batch size | 1024 |
 | Learning-rate schedule | Cosine |
-| Learning-rate warmup | optimizer steps |
-| Learning-rate schedule horizon | ,000 optimizer steps |
-| Gradient norm clipping |  |
-| Rolling buffer window per training worker | ,000 frames |
-| Minimum training data per worker | ,000 frames |
-| Failure-query length $L$ | frames |
-| Failure endpoint offset $\delta$ | frames |
-| Best retrieval segment number $K$ |  |
-| Retrieval extensions $h_{\mathrm{pre}},h_{\mathrm{post}}$ | frames |
-| Priority retention factor $\rho$ |  |
-| Initial sampling priority $w_{\mathrm{init}}$ |  |
-| Down-sampling ratio |  |
-| Weight Sync. Interval |  |
-| Training worker to robot ratio |  |
+| Learning-rate warmup | 80 optimizer steps |
+| Learning-rate schedule horizon | 10,000 optimizer steps |
+| Gradient norm clipping | 4.0 |
+| Rolling buffer window per training worker | 350,000 frames |
+| Minimum training data per worker | 60,000 frames |
+| Failure-query length $L$ | 90 frames |
+| Failure endpoint offset $\delta$ | 10 frames |
+| Best retrieval segment number $K$ | 10 |
+| Retrieval extensions $h_{\mathrm{pre}},h_{\mathrm{post}}$ | 30 frames |
+| Priority retention factor $\rho$ | 0.88 |
+| Initial sampling priority $w_{\mathrm{init}}$ | 0.5 |
+| Down-sampling ratio | 3 |
+| Weight Sync. Interval | 500 |
+| Training worker to robot ratio | 0.25 |
+
+Table: Key FERT settings. Batch sizes are global.
 
 # G Baseline Details
 
@@ -1351,38 +1349,34 @@ We replace the original multitask, language-conditioned value model learned from
 
 We estimate advantages over the action-chunk horizon and label frames above the dataset’s 70th advantage percentile as positive. Human-intervention frames are always labeled positive, overriding both the threshold and indicator dropout. We replace the original natural-language advantage indicators with dedicated positive, negative, and null tokens. Non-intervention samples use indicator dropout with probability 0.3. The policy is fine-tuned with the conditional flow-matching objective and evaluated with the positive indicator at guidance scale 1. Section G.1 summarizes the key settings.
 
-| Figure 15: RECAP training data sources and composition. Intervention fractions are measured over frames. |  |  |  |  |  |
-|:---|:---|:---|:---|:---|:---|
-| **Task** | **Data source** | **Trajectories** | **Intervention** |  |  |
-|  |  | Total | Successful | Failed | **fraction** |
-| Table  continued |  |  |  |  |  |
-| **Task** | **Data source** | **Trajectories** | **Intervention** |  |  |
-|  |  | Total | Successful | Failed | **fraction** |
-| Continued on next page |  |  |  |  |  |
-| **Flower arrangement** | (M)HG-DAgger |  |  |  | % |
-|  | Newly collected data |  |  |  | % |
-| **Clothes folding** | (M)HG-DAgger |  |  |  | % |
-|  | Newly collected data |  |  |  | % |
-| **Phone charging** | (M)HG-DAgger |  |  |  | % |
-|  | Newly collected data |  |  |  | % |
-| **Stool assembly** | (M)HG-DAgger |  |  |  | % |
-|  | Newly collected data |  |  |  | % |
-| **Phone packaging** | (M)HG-DAgger |  |  |  | % |
-|  | Newly collected data |  |  |  | % |
+Table: RECAP training data sources and composition. Intervention fractions are measured over frames.
 
-| Figure 16: Key RECAP settings. Batch sizes are global. |                  |
-|:-------------------------------------------------------|:-----------------|
-| **Parameter**                                          | **Setting**      |
-| **Parameter**                                          | **Setting**      |
+| **Task** | **Data source** | Total | Successful | Failed | Intervention fraction |
+|:---|:---|---:|---:|---:|---:|
+| **Flower arrangement** | (M)HG-DAgger | 160 | 160 | 0 | 74.6% |
+|  | Newly collected data | 48 | 13 | 35 | 2.4% |
+| **Clothes folding** | (M)HG-DAgger | 148 | 148 | 0 | 68.0% |
+|  | Newly collected data | 118 | 39 | 79 | 18.0% |
+| **Phone charging** | (M)HG-DAgger | 716 | 716 | 0 | 39.9% |
+|  | Newly collected data | 358 | 211 | 147 | 7.4% |
+| **Stool assembly** | (M)HG-DAgger | 328 | 328 | 0 | 55.8% |
+|  | Newly collected data | 559 | 347 | 212 | 21.0% |
+| **Phone packaging** | (M)HG-DAgger | 978 | 978 | 0 | 58.4% |
+|  | Newly collected data | 458 | 371 | 87 | 4.5% |
+
+Table: Key RECAP settings. Batch sizes are global.
+
+| **Parameter** | **Setting** |
+|:---|:---|
 | Value peak learning rate                               | $10^{-4}$        |
-| Value global batch size                                | ,048             |
+| Value global batch size                                | 2,048            |
 | Policy peak learning rate                              | $5\times10^{-5}$ |
-| Policy global batch size                               |                  |
-| Number of value bins                                   |                  |
+| Policy global batch size                               | 256              |
+| Number of value bins                                   | 201              |
 | Value support                                          | $[-1,0]$         |
-| Advantage lookahead                                    | frames           |
+| Advantage lookahead                                    | 30 frames        |
 | Advantage threshold                                    | 70th percentile  |
-| Indicator dropout probability                          |                  |
+| Indicator dropout probability                          | 0.3              |
 
 ## G.2 RLT
 
@@ -1404,44 +1398,42 @@ Experience is collected on one robot using a sparse reward of 1 at successful te
 
 We use twin critics, delayed actor updates, and RLT’s chunk-level backup, together with behavior-cloning regularization. The VLA and RL-token encoder remain frozen during online learning. At evaluation time, switching between VLA and RLT execution is automatic, without operator phase selection or corrective actions. The actor uses its mean without exploration noise, followed by the same trust-region mapping used during training.
 
-| Figure 17: Key RLT settings shared across tasks, except for the overrides in Section G.2. Deviation budgets are in normalized action coordinates. |  |
+Table: Key RLT settings shared across tasks, except for the overrides in Section G.2. Deviation budgets are in normalized action coordinates.
+
+| **Parameter** | **Setting** |
 |:---|:---|
-| **Parameter** | **Setting** |
-| **Parameter** | **Setting** |
 | Actor learning rate | $3\times10^{-4}$ |
 | Critic learning rate | $3\times10^{-4}$ |
-| Global batch size |  |
-| Discount factor |  |
-| Update-to-data ratio |  |
+| Global batch size | 256 |
+| Discount factor | 0.99 |
+| Update-to-data ratio | 5 |
 | Critic-to-actor update ratio | $2:1$ |
-| Behavior-cloning weight |  |
-| Actions executed per VLA-phase chunk |  |
-| Actions executed per RLT-phase chunk |  |
-| Default arm deviation budget |  |
-| Gripper deviation budget |  |
-| Default exploration standard deviation |  |
+| Behavior-cloning weight | 2 |
+| Actions executed per VLA-phase chunk | 30 |
+| Actions executed per RLT-phase chunk | 10 |
+| Default arm deviation budget | 0.2 |
+| Gripper deviation budget | 0 |
+| Default exploration standard deviation | 0.01 |
 
-| Figure 18: Task-specific RLT settings. Unlisted settings follow Section G.2. Deviation budgets are in normalized action coordinates. |  |  |
-|:---|:---|:---|
-| **Task** | **Parameter** | **Setting** |
-| **Task** | **Parameter** | **Setting** |
-| **Phone Charging** | Deviation budget | for the 7 right-arm dimensions; 0 for the left arm and grippers |
-| **Flower Arrangement** | Deviation budget | for the 14 arm dimensions; 0 for the grippers |
-|  | Exploration standard deviation |  |
-| **Clothes Folding** | Deviation budget | for the 14 arm dimensions; 0 for the grippers |
-|  | Exploration standard deviation |  |
+Table: Task-specific RLT settings. Unlisted settings follow Section G.2. Deviation budgets are in normalized action coordinates.
 
-| Figure 19: Online RLT intervention fractions and complete-episode counts by task. All values are approximate. |  |  |
+| **Task** | **Parameter** | **Setting** |
 |:---|:---|:---|
+| **Phone Charging** | Deviation budget | 0.2 for the 7 right-arm dimensions; 0 for the left arm and grippers |
+| **Flower Arrangement** | Deviation budget | 0.5 for the 14 arm dimensions; 0 for the grippers |
+|  | Exploration standard deviation | 0.005 |
+| **Clothes Folding** | Deviation budget | 0.5 for the 14 arm dimensions; 0 for the grippers |
+|  | Exploration standard deviation | 0.005 |
+
+Table: Online RLT intervention fractions and complete-episode counts by task. All values are approximate.
+
 | **Task** | **Intervention fraction** | **Complete episodes** |
-| Table  continued |  |  |
-| **Task** | **Intervention fraction** | **Complete episodes** |
-| Continued on next page |  |  |
-| Flower Arrangement | % |  |
-| Clothes Folding | % |  |
-| Phone Packaging | % |  |
-| Stool Assembly | % |  |
-| Phone Charging | % |  |
+|:---|---:|---:|
+| Flower Arrangement | 30% | 30 |
+| Clothes Folding | 20% | 30 |
+| Phone Packaging | 40% | 40 |
+| Stool Assembly | 80% | 100 |
+| Phone Charging | 40% | 70 |
 
 # H Extended Experimental Results
 
@@ -1451,87 +1443,67 @@ This appendix reports the task-level measurements, system traces and retrieval e
 
 Table 4 reports the detailed evaluation results for SFT, (M)HG-DAgger, RLT, RECAP and FERT across the five tasks and evaluated training fleet sizes.
 
-|  |  |  |  |  |  |  |  |  |  |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-|  | SFT | **(M)HG-DAgger** <span style="color: black!60">(num of robots)</span> | RLT | RECAP | **FERT** <span style="color: black!60">(num of robots)</span> |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |
-| Robot 1 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Robot 2 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Avg. (%) |  |  |  |  |  |  |  | **99.17** | **99.17** |
+Table 4a: Flower Arrangement
+
+|  | SFT | (M)HG-DAgger, 1 | (M)HG-DAgger, 4 | (M)HG-DAgger, 8 | RLT | RECAP | FERT, 4 | FERT, 8 | FERT, 16 |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Robot 1 | 23/60 | 47/60 | 53/60 | 60/60 | 56/60 | 58/60 | 59/60 | 60/60 | 60/60 |
+| Robot 2 | 20/60 | 56/60 | 56/60 | 58/60 | 58/60 | 56/60 | 57/60 | 59/60 | 59/60 |
+| Avg. (%) | 35.83 | 85.83 | 90.83 | 98.33 | 95.00 | 95.00 | 96.67 | **99.17** | **99.17** |
+
+Table 4b: Clothes Folding
+
+|  | SFT | (M)HG-DAgger, 1 | (M)HG-DAgger, 4 | (M)HG-DAgger, 8 | RLT | RECAP | FERT, 4 | FERT, 8 | FERT, 16 |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Robot 1 | 44/60 | 48/60 | 50/60 | 51/60 | 50/60 | 54/60 | 49/60 | 56/60 | 58/60 |
+| Robot 2 | 34/60 | 44/60 | 47/60 | 52/60 | 56/60 | 56/60 | 51/60 | 57/60 | 60/60 |
+| Avg. (%) | 65.00 | 76.67 | 80.83 | 85.83 | 88.33 | 91.67 | 83.33 | 94.17 | **98.33** |
+
+Table 4c: Phone Charging
+
+|  | SFT | (M)HG-DAgger, 1 | (M)HG-DAgger, 4 | (M)HG-DAgger, 8 | (M)HG-DAgger, Mixed | RLT | RECAP | FERT, 2 | FERT, 4 | FERT, 8 | FERT, 16 |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Robot 1 | 7/60 | 1/60 | 39/60 | 43/60 | 41/60 | 46/60 | 45/60 | 20/60 | 52/60 | 58/60 | 58/60 |
+| Robot 2 | 12/60 | 0/60 | 32/60 | 28/60 | 31/60 | 45/60 | 54/60 | 28/60 | 56/60 | 56/60 | 59/60 |
+| Avg. (%) | 15.83 | 0.83 | 59.17 | 59.17 | 60.00 | 75.83 | 82.50 | 40.00 | 90.00 | 95.00 | **97.50** |
+
+Table 4d: Stool Assembly
+
+|  | SFT | (M)HG-DAgger, 1 | (M)HG-DAgger, 4 | (M)HG-DAgger, 8 | (M)HG-DAgger, 16 | (M)HG-DAgger, Mixed | RLT | RECAP | FERT, 8 | FERT, 16 | FERT, 32 |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Robot 1 | 41/60 | 2/60 | 50/60 | 52/60 | 39/60 | 50/60 | 48/60 | 53/60 | 41/60 | 57/60 | 57/60 |
+| Robot 2 | 35/60 | 0/60 | 46/60 | 44/60 | 37/60 | 48/60 | 49/60 | 49/60 | 49/60 | 54/60 | 55/60 |
+| Avg. (%) | 63.33 | 1.67 | 80.00 | 80.00 | 63.33 | 81.67 | 80.83 | 85.00 | 75.00 | 92.50 | **93.33** |
 
 Table 4e: Phone Packaging
 
-|  |  |  |  |  |  |  |  |  |  |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-|  | SFT | **(M)HG-DAgger** <span style="color: black!60">(num of robots)</span> | RLT | RECAP | **FERT** <span style="color: black!60">(num of robots)</span> |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |
-| Robot 1 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Robot 2 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Avg. (%) |  |  |  |  |  |  |  |  | **98.33** |
-
-Table 4e: Phone Packaging
-
-|  |  |  |  |  |  |  |  |  |  |  |  |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-|  | SFT | **(M)HG-DAgger** <span style="color: black!60">(num of robots)</span> | RLT | RECAP | **FERT** <span style="color: black!60">(num of robots)</span> |  |  |  |  |  |  |
-|  |  |  |  |  | Mixed |  |  |  |  |  |  |
-| Robot 1 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Robot 2 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Avg. (%) |  |  |  |  |  |  |  |  |  |  | **97.50** |
-
-Table 4e: Phone Packaging
-
-|  |  |  |  |  |  |  |  |  |  |  |  |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-|  | SFT | **(M)HG-DAgger** <span style="color: black!60">(num of robots)</span> | RLT | RECAP | **FERT** <span style="color: black!60">(num of robots)</span> |  |  |  |  |  |  |
-|  |  |  |  |  |  | Mixed |  |  |  |  |  |
-| Robot 1 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Robot 2 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Avg. (%) |  |  |  |  |  |  |  |  |  |  | **93.33** |
-
-Table 4e: Phone Packaging
-
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-|  | SFT | **(M)HG-DAgger** <span style="color: black!60">(num of robots)</span> | RLT | RECAP | **FERT** <span style="color: black!60">(num of robots)</span> |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  | Mixed |  |  |  |  |  |  |  |  |
-| Robot 1 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Robot 2 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 | /60 |
-| Avg. (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | **98.33** |
-
-Table 4e: Phone Packaging
+|  | SFT | (M)HG-DAgger, 1 | (M)HG-DAgger, 4 | (M)HG-DAgger, 8 | (M)HG-DAgger, 16 | (M)HG-DAgger, Mixed | RLT | RECAP | FERT, 4 | FERT, 8 | FERT, 16 | FERT, 32 | FERT, 64 | FERT, 96 |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Robot 1 | 0/60 | 0/60 | 14/60 | 37/60 | 42/60 | 47/60 | 54/60 | 47/60 | 32/60 | 45/60 | 53/60 | 56/60 | 57/60 | 59/60 |
+| Robot 2 | 2/60 | 2/60 | 25/60 | 41/60 | 39/60 | 48/60 | 48/60 | 43/60 | 29/60 | 40/60 | 51/60 | 55/60 | 57/60 | 59/60 |
+| Avg. (%) | 1.67 | 1.67 | 32.50 | 65.00 | 67.50 | 79.17 | 85.00 | 75.00 | 50.83 | 70.83 | 86.67 | 92.50 | 95.00 | **98.33** |
 
 Table 5 reports the detailed results for the FERT ablation configurations on Phone Packaging with 16 training robots.
 
-|             |                  |               |     |     |     |     |     |
-|:------------|:-----------------|:--------------|:----|:----|:----|:----|:----|
-|             |                  |               |     |     |     |     |     |
-| (16 robots) | w/o FR           |               |     |     |     |     |     |
-| extension   | Retention $\rho$ | Sync interval |     |     |     |     |     |
-| (lr)7-8     |                  |               |     |     |     |     |     |
-| Robot 1     | /60              | /60           | /60 | /60 | /60 | /60 | /60 |
-| Robot 2     | /60              | /60           | /60 | /60 | /60 | /60 | /60 |
-| Avg. (%)    | **86.67**        |               |     |     |     |     |     |
+|  | FERT (16 robots) | w/o FR | No extension | Retention $\rho$ 0.8 | Retention $\rho$ 0.95 | Sync interval 100 | Sync interval 1500 |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| Robot 1 | 53/60 | 33/60 | 34/60 | 44/60 | 50/60 | 46/60 | 48/60 |
+| Robot 2 | 51/60 | 44/60 | 35/60 | 41/60 | 49/60 | 44/60 | 48/60 |
+| Avg. (%) | **86.67** | 64.17 | 57.50 | 70.83 | 82.50 | 75.00 | 80.00 |
 
 Table 5: Success rates for the FERT ablation study on Phone Packaging with 16 training robots. FERT denotes the full configuration; w/o FR disables failure-guided retrieval; No extension sets $h_{\mathrm{pre}}=h_{\mathrm{post}}=0$. Retention $\rho$ is the priority retention factor, and Sync interval is the policy synchronization interval in optimizer steps. Each configuration is evaluated over 60 trials on each of two held-out test robots. The robot rows report successful trials out of 60, and Avg. (%) pools successes over 120 trials. Bold indicates the highest average success rate.
 
 Table 6 and Figure 20 report human teleoperation performance. Performance varies substantially across operators on some tasks. For example, on Phone Packaging, individual success rates range from 25% (5/20) to 95% (19/20), with an overall average of 75%.
 
-|             |     |     |     |     |     |
-|:------------|:----|:----|:----|:----|:----|
-| **ID**      |     |     |     |     |     |
-| Arrangement |     |     |     |     |     |
-| Folding     |     |     |     |     |     |
-| Charging    |     |     |     |     |     |
-| Assembly    |     |     |     |     |     |
-| Packaging   |     |     |     |     |     |
-|             | /20 | /20 | /20 | /20 | /20 |
-|             | /20 | /20 | /20 | /20 | /20 |
-|             | /20 | /20 | /20 | /20 | /20 |
-|             | /20 | /20 | /20 | /20 | /20 |
-|             | /20 | /20 | /20 | /20 | /20 |
-|             | /20 | /20 | /20 | /20 | /20 |
-| Avg. (%)    |     |     |     |     |     |
+| **ID** | Flower Arrangement | Clothes Folding | Phone Charging | Stool Assembly | Phone Packaging |
+|:---|---:|---:|---:|---:|---:|
+| 1 | 20/20 | 20/20 | 12/20 | 20/20 | 16/20 |
+| 2 | 19/20 | 16/20 | 18/20 | 20/20 | 13/20 |
+| 3 | 20/20 | 19/20 | 12/20 | 17/20 | 19/20 |
+| 4 | 12/20 | 15/20 | 12/20 | 15/20 | 19/20 |
+| 5 | 18/20 | 14/20 | 19/20 | 14/20 | 18/20 |
+| 6 | 20/20 | 15/20 | 13/20 | 14/20 | 5/20 |
+| Avg. (%) | 90.83 | 82.50 | 71.67 | 83.33 | 75.00 |
 
 Table 6: Human teleoperation success rates across five tasks. Each of the six operators completes 20 trials per task, yielding 120 trials per task in total. ID denotes the operator; each entry reports successful trials out of 20. Avg. (%) pools successes over all 120 trials per task.
 

@@ -557,7 +557,7 @@ Table 6 reports results across the three evaluation suites. <span class="smallc
 
 |  | **Table Top** | **Simple PnP** | **Long Horizon** | **Overall** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 (lr)6-7 (lr)8-9 | SR | Score | SR | Score | SR | Score | SR | Score |
+|  | SR | Score | SR | Score | SR | Score | SR | Score |
 | $\pi_{0}$ \[10\] | 15.7 | 30 | 35.0 | 39 | 17.0 | 41 | 23.6 | 37 |
 | $\pi_{0.5}$ \[69\] | 12.9 | 32 | 45.0 | 50 | 18.1 | 39 | 27.1 | 41 |
 | X-VLA \[90\] | 8.6 | 24 | 50.0 | 54 | 6.2 | 25 | 23.7 | 36 |

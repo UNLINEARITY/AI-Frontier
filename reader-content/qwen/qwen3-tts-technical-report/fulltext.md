@@ -290,7 +290,7 @@ Qwen3-TTS supports high-fidelity speech generation across 10 distinct languages.
 
 | **Language** | **Qwen3-TTS-25Hz** | **Qwen3-TTS-12Hz** | **MiniMax** | **ElevenLabs** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | **0.6B-Base** | **1.7B-Base** | **0.6B-Base** | **1.7B-Base** |  |  |
+|  | **0.6B-Base** | **1.7B-Base** | **0.6B-Base** | **1.7B-Base** |  |  |
 | *Content Consistency* |  |  |  |  |  |  |
 | Chinese | 1.108 | **0.777** | 1.145 | 0.928 | 2.252 | 16.026 |
 | English | 1.048 | 1.014 | **0.836** | 0.934 | 2.164 | 2.339 |
@@ -535,7 +535,7 @@ We assess the effectiveness of speaker fine-tuning for high-fidelity speaker ada
 
 | **Language** | **Qwen3-TTS-25Hz** | **Qwen3-TTS-12Hz** | **GPT-4o-Audio, Preview** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-5 | **0.6B-CustomVoice** | **1.7B-CustomVoice** | **0.6B-CustomVoice** | **1.7B-CustomVoice** |  |
+|  | **0.6B-CustomVoice** | **1.7B-CustomVoice** | **0.6B-CustomVoice** | **1.7B-CustomVoice** |  |
 | Chinese | 0.874 | **0.708** | 0.944 | 0.903 | 3.519 |
 | English | 1.332 | 0.936 | 1.188 | **0.899** | 2.197 |
 | German | 0.990 | **0.634** | 2.722 | 1.057 | 1.161 |

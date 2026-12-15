@@ -1,5 +1,73 @@
 # Qwen-MT-Uni
 
-[Official source](https://help.aliyun.com/zh/model-studio/newly-released-models)
+[Official source](https://help.aliyun.com/zh/model-studio/qwen-mt-uni)
 
-Qwen-MT-Uni 一次调用即可完成文本、文档（PDF/Word/PPT/Excel/HTML/Markdown/TXT）、图片、音频的翻译；服务端自动识别输入模态并进行版面还原、语音克隆等处理，输出翻译后的文本或文件下载链接。支持同步与异步两种调用方式，适用于跨模态大规模翻译场景。 文本生成、深度思考、视觉理解 2026-09-13 deepseek-v4.1-flash DeepSeek-V4.1-Flash 是 DeepSeek 全新架构系列中的轻量旗舰模型，以 552B 总参数 MoE 实现越级智能，在多项基准上超越包括 DeepSeek-V4-Pro 在内的主流旗舰模型。采用 Causal Encoder-Decoder 非对称架构，输入激活仅 8B、输出激活 16B，并具备原生多模态视觉理解能力。KV Cache 压缩至上一代 HBM 的 1/4、SSD 的 1/8，显著降低长上下文与 Agent 任务成本。支持 1M 上下文与 384K 最大输出，兼顾高吞吐、低延迟与极致性价比。
+Qwen-MT-Uni 是一款面向图片、文本、音频及各类文档的全模态翻译模型，通过统一的格式识别、智能路由、内容抽取、跨模态翻译与原格式重构链路，实现多类型输入的一体化高保真翻译。
+
+qwen-mt-uni 模型的推理服务供应商为阿里云百炼。
+
+输入模态
+
+Text Image Audio
+
+输出模态
+
+Text Image Audio
+
+Function Calling
+
+不支持
+
+cache缓存
+
+支持
+
+单文件大小上限
+
+100 MB
+
+文档页数上限
+
+200 页
+
+音频时长
+
+3 秒 ~ 60 分钟
+
+华北2（北京）输入模态输入单价（元/百万 Token）
+
+文本
+
+65
+
+文档
+
+20
+
+图片
+
+32
+
+音频
+
+400
+
+免费额度：100万 Token（自开通百炼、模型发布或申请通过之日起 90 天内有效，以较晚者为准）。
+
+RPM（每分钟请求数）
+
+170
+
+TPM（每分钟消耗 Token 数）
+
+2,592,000
+
+异步并发数
+
+3
+
+异步排队数
+
+500
+
+调用方式与请求响应参数请参见 Qwen-MT-Uni API 参考。

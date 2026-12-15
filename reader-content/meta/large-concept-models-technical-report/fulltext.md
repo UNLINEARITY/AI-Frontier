@@ -1216,16 +1216,16 @@ When considering a short and concise document that has similar properties to tho
 | <span class="smallcaps">CNN DailyMail</span> |  |  |  |  |  |  |
 |:---|---:|---:|:--:|:--:|:--:|:--:|
 | <span class="smallcaps">Method</span> | WR | $\rougel$($\uparrow$) | <span class="smallcaps">OVL-3</span>($\uparrow$) | <span class="smallcaps">REP-4</span>($\downarrow$) | <span class="smallcaps">CoLA</span>($\uparrow$) |  |
-| 2-6 <span class="smallcaps">Gemma-7B-IT</span> | 6.8 | 35.54 | 0.801 | 2.104 | 0.951 |  |
+| <span class="smallcaps">Gemma-7B-IT</span> | 6.8 | 35.54 | 0.801 | 2.104 | 0.951 |  |
 | <span class="smallcaps">Mistral-7B-v0.3-IT</span> | 6.4 | 34.24 | 0.817 | **2.063** | **0.959** |  |
 | <span class="smallcaps">Llama-3.1-8B-IT</span> | 8.5 | **37.76** | **0.822** | 2.582 | 0.844 |  |
-| 0-6 <span class="smallcaps">Two-Tower-7B-IT</span> | 6.3 | 30.85 | 0.726 | 2.911 | 0.474 |  |
+| <span class="smallcaps">Two-Tower-7B-IT</span> | 6.3 | 30.85 | 0.726 | 2.911 | 0.474 |  |
 | <span class="smallcaps">XSum</span> |  |  |  |  |  |  |
 | <span class="smallcaps">Method</span> | WR | $\rougel$($\uparrow$) | <span class="smallcaps">OVL-3</span>($\uparrow$) | <span class="smallcaps">REP-4</span>($\downarrow$) | <span class="smallcaps">CoLA</span>($\uparrow$) |  |
-| 2-6 <span class="smallcaps">Gemma-7B-IT</span> | 19.5 | 17.89 | **0.963** | 10.238 | 0.116 |  |
+| <span class="smallcaps">Gemma-7B-IT</span> | 19.5 | 17.89 | **0.963** | 10.238 | 0.116 |  |
 | <span class="smallcaps">Mistral-7B-v0.3-IT</span> | 1.6 | **29.31** | 0.893 | 2.268 | **0.939** |  |
 | <span class="smallcaps">Llama-3.1-8B-IT</span> | 19.8 | 28.84 | 0.915 | 2.543 | 0.898 |  |
-| 0-6 <span class="smallcaps">Two-Tower-7B-IT</span> | 7.1 | 23.82 | 0.561 | **1.542** | 0.603 |  |
+| <span class="smallcaps">Two-Tower-7B-IT</span> | 7.1 | 23.82 | 0.561 | **1.542** | 0.603 |  |
 
 #### Results.
 

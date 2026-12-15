@@ -6,7 +6,7 @@ source_sha256: ee70c1f2fed8ff9f57327eff04a6c252adee215e564524de5fd7dd018751c63b
 ocr_sha256: c82e6ea06f38961a48384452e0b6dbed4170ca4ed7aa365454d61ef55b36f34c
 ---
 
-## Gemini Robotics ER 2 Model Card
+# Gemini Robotics-ER 2 Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -62,9 +62,9 @@ Gemini Robotics ER 2 is distributed in the following channels; respective links 
 
 \- Google AI Studio
 
-Gemini API
+\- Gemini API
 
-• Gemini Enterprise Agent Platform (private preview)
+\- Gemini Enterprise Agent Platform (private preview)
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 
@@ -90,9 +90,7 @@ For more information about the known limitations for Gemini Robotics ER 2, see t
 
 ## Acceptable Usage
 
-For more information about the acceptable usage for Gemini Robotics ER 2, see the Gemini 3.5 Flash model card. Additionally, users are required to use discretion before using the Robotics Models in a production, commercial, or public environments, and to not use the Robotics Models for safety-critical applications or work, such as in the following settings: (i) healthcare, (ii)
-
-transportation, or (iii) other areas where safety protocols are vital, and a malfunction could reasonably foreseeably lead to death, personal injury, or property damage.
+For more information about the acceptable usage for Gemini Robotics ER 2, see the Gemini 3.5 Flash model card. Additionally, users are required to use discretion before using the Robotics Models in a production, commercial, or public environments, and to not use the Robotics Models for safety-critical applications or work, such as in the following settings: (i) healthcare, (ii) transportation, or (iii) other areas where safety protocols are vital, and a malfunction could reasonably foreseeably lead to death, personal injury, or property damage.
 
 ## Ethics and Safety
 

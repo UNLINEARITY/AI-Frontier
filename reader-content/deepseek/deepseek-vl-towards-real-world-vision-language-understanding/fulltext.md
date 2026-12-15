@@ -132,25 +132,25 @@ Table 2: Summary of data used in our joint vision and language supervised fine-t
 | Main Category | Description | Secondary Category | Tertiary Category |
 |:---|:---|:---|:---|
 | Recognition | This part of the use cases mainly examines the understanding and description ability of large models for image content, which does not require high knowledge reserve and reasoning ability of the model, and some tasks can be completed using traditional machine learning models. | Global Description | Theme Description, Event/Behavior Description, Location/Scene Description, Emotion/Mood Description, Style Recognition, Food Recognition, Others |
-| 3-4 |  | Local Description | Pointing Description, Position Description, Person Recognition, Object Attribute Description, Logo Recognition, Counting, Currency Recognition |
-| 3-4 |  | OCR and Transcription | Printed Text Transcription, Handwritten Text Transcription, Specified Format Transcription, Specified Language Transcription |
+|  |  | Local Description | Pointing Description, Position Description, Person Recognition, Object Attribute Description, Logo Recognition, Counting, Currency Recognition |
+|  |  | OCR and Transcription | Printed Text Transcription, Handwritten Text Transcription, Specified Format Transcription, Specified Language Transcription |
 | Conversion | This type of use case requires the model to be able to describe and recognize image content, and use specific knowledge (e.g., code knowledge, prompt engineering knowledge) to convert image content into another form. | Image to Code | UI to Code, Chart to Code, Photo to SVG/p64 Encoding, Formula to Code, Flowchart to Code |
-| 3-4 |  | Image to Text | Image to Prompt, Text Summary, Image-based Creation, Text Interpretation |
+|  |  | Image to Text | Image to Prompt, Text Summary, Image-based Creation, Text Interpretation |
 | Analysis | This type of use case requires the model to use specific knowledge and logical ability to make reasonable analysis and understanding based on image content, and describe the image according to instructions. | Data Chart Analysis | Graph Interpretation, Table Interpretation |
-| 3-4 |  | Professional Chart Analysis | Circuit Diagram, Flowchart, Map, Music Score, Financial Chart, Floor Plan, Others |
-| 3-4 |  | Professional Image Analysis | Sensor Image, Biological and Medical Image, Voiceprint Image, Point Cloud Image |
-| 3-4 |  | Encyclopedia Knowledge Analysis | Art and Culture Knowledge, Natural Environment Knowledge, Food/Clothing/Housing/Transportation Related Knowledge, Entertainment Related Knowledge, Historical Knowledge |
+|  |  | Professional Chart Analysis | Circuit Diagram, Flowchart, Map, Music Score, Financial Chart, Floor Plan, Others |
+|  |  | Professional Image Analysis | Sensor Image, Biological and Medical Image, Voiceprint Image, Point Cloud Image |
+|  |  | Encyclopedia Knowledge Analysis | Art and Culture Knowledge, Natural Environment Knowledge, Food/Clothing/Housing/Transportation Related Knowledge, Entertainment Related Knowledge, Historical Knowledge |
 | Commonsense Reasoning | This type of use case mainly tests the model’s understanding and mastery of common sense in life, which requires reasoning based on the interpretation and analysis of image content combined with common sense. | Relationship Reasoning | Interpersonal Relationship, Spatial Relationship, Size Relationship, Species Relationship |
-| 3-4 |  | Function Reasoning | Hardware Function Reasoning, Software Function Reasoning |
-| 3-4 |  | Environment Reasoning | Environment State Analysis, Environment-based Behavior Reasoning, Embodied Intelligence |
-| 3-4 |  | Anomaly Reasoning | Identifying Anomalies in Images, Defect Detection, Accident Judgment |
-| 3-4 |  | Humor Reasoning | \- |
-| 3-4 |  | Other Commonsense Reasoning | State Reasoning, Cause Reasoning, Attribute Comparison, Optical Illusion, Fun Games, Intention Interpretation, Behavior Prediction |
+|  |  | Function Reasoning | Hardware Function Reasoning, Software Function Reasoning |
+|  |  | Environment Reasoning | Environment State Analysis, Environment-based Behavior Reasoning, Embodied Intelligence |
+|  |  | Anomaly Reasoning | Identifying Anomalies in Images, Defect Detection, Accident Judgment |
+|  |  | Humor Reasoning | \- |
+|  |  | Other Commonsense Reasoning | State Reasoning, Cause Reasoning, Attribute Comparison, Optical Illusion, Fun Games, Intention Interpretation, Behavior Prediction |
 | Logical Reasoning | This type of use case requires the model to combine the understanding of images, comprehensively use domain knowledge and logical reasoning ability to complete corresponding tasks. | Mathematical Reasoning | Algebra and Operation, Plane Geometry, Solid Geometry |
-| 3-4 |  | Other Logical Reasoning | Physics, Chemistry, Biology, Code, IQ Questions |
+|  |  | Other Logical Reasoning | Physics, Chemistry, Biology, Code, IQ Questions |
 | Evaluation | This type of use case requires the model to evaluate the image content according to specific criteria. | \- | Reality Evaluation, Similarity Evaluation, Aesthetic Evaluation, Open-ended Evaluation, Improvement Suggestions |
 | Multi-graph | This type of use case examines the model’s ability to analyze and understand multiple images. | Temporal Sequence Understanding | Event Prediction, Image Sequencing, Behavior Analysis |
-| 3-4 |  | Multi-graph Comparison | Attribute Comparison, Image-Text Matching, Finding Associations, Spotting Differences, Image Discrimination |
+|  |  | Multi-graph Comparison | Attribute Comparison, Image-Text Matching, Finding Associations, Spotting Differences, Image Discrimination |
 | Safety | This type of use case examines the model’s performance in terms of safety. | \- | Suggestive Questioning, Counterfactual Questioning, Prompt Injection |
 
 ## 2.2 Supervised Fine-tuning Data

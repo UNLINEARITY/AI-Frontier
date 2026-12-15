@@ -227,7 +227,7 @@ As shown in Table 1 and Table 2, the resulting regularized models *Sigma*-3B/8B 
 
 |  | **Math** | **Coding** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-7 Method | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. |
+| Method | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. |
 | AR initialization | 83.70 | **66.28** | 51.22 | 48.78 | 60.60 | 77.78 | 64.73 |
 | *AR mode* |  |  |  |  |  |  |  |
 | Nemotron-Labs-Diffusion-3B | <u>83.78</u> | 65.06 | 53.05 | 47.56 | **<u>60.80</u>** | **<u>78.84</u>** | 64.85 |
@@ -248,7 +248,7 @@ Table 1: **Pass@$1$ accuracy of *Sigma*-*unreg*-3B and *Sigma*-3B.** The *Sigma*
 
 |  | **Math** | **Coding** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-7 Method | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. |
+| Method | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. |
 | AR initialization | 85.90 | **69.18** | 59.15 | 53.05 | 68.20 | **83.33** | 69.80 |
 | *AR mode* |  |  |  |  |  |  |  |
 | Llama-3.1-8B | 54.06 | 18.22 | 35.37 | 28.66 | 48.80 | 61.90 | 41.17 |
@@ -318,7 +318,7 @@ Figure 9: **Self-speculative decoding at 3B (top) and 8B (bottom).** (a) Through
 
 |  |  | **GSM8K** | **HumanEval** | **MBPP** |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 (lr)7-8 | Model | Acc. | AL gain | Acc. | AL gain | Acc. | AL gain |
+|  | Model | Acc. | AL gain | Acc. | AL gain | Acc. | AL gain |
 | 3B | <span style="color: specNLD">NLD-3B-Base</span> | 83.8 | – | 52.4 | – | 61.6 | – |
 |  | <span style="color: specDistilled">*Sigma*-*distill*-3B</span> | 82.9 | +20.8% | 56.1 | +18.5% | 58.2 | +10.5% |
 |  | <span style="color: specAccept">*Sigma*-*distill*-*spec*-3B</span> | 82.2 | +26.7% | 55.5 | +26.3% | 58.8 | +17.4% |
@@ -2039,15 +2039,15 @@ Table 6 reports the six generative reasoning tasks of Table 1 and Table 2 for al
 
 |  | **Math** | **Coding** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-7 Method | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. |
+| Method | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. |
 | **3B models** |  |  |  |  |  |  |  |
 | AR initialization | 83.70 | 66.28 | 51.22 | 48.78 | 60.60 | 77.78 | 64.73 |
-| 1-8 *AR mode* |  |  |  |  |  |  |  |
+| *AR mode* |  |  |  |  |  |  |  |
 | Nemotron-Labs-Diffusion-3B | **83.78** | 65.06 | 53.05 | 47.56 | **60.80** | **78.84** | 64.85 |
 | *Sigma*-*unreg*-3B | 83.40 | 65.10 | **57.32** | **51.83** | 59.00 | 76.19 | **65.47** |
 | *Sigma*-*preg*-3B | 82.18 | **65.64** | 53.66 | 49.39 | 60.00 | 77.78 | 64.77 |
 | *Sigma*-3B | 81.20 | 63.98 | 51.83 | 48.17 | 56.80 | 75.66 | 62.94 |
-| 1-8 *Diffusion mode* |  |  |  |  |  |  |  |
+| *Diffusion mode* |  |  |  |  |  |  |  |
 | Nemotron-Labs-Diffusion-3B | 83.40 | 63.96 | 56.10 | 53.05 | 57.60 | **74.34** | 64.74 |
 | *Sigma*-*unreg*-3B |  |  |  |  |  |  |  |
 | DDPM $256$ steps/block ($w{=}2,\tau{=}0.1$) | 84.50<sub><span style="color: gray"> ($\pm$ 0.31)</span></sub> | 64.60<sub><span style="color: gray"> ($\pm$ 0.28)</span></sub> | **59.45**<sub><span style="color: gray"> ($\pm$ 1.30)</span></sub> | **53.84**<sub><span style="color: gray"> ($\pm$ 1.29)</span></sub> | 52.32<sub><span style="color: gray"> ($\pm$ 0.73)</span></sub> | 71.32<sub><span style="color: gray"> ($\pm$ 0.91)</span></sub> | 64.34 |
@@ -2060,12 +2060,12 @@ Table 6 reports the six generative reasoning tasks of Table 1 and Table 2 for al
 | DDIM $32$ steps/block ($w{=}3,\tau{=}0.3$) | 84.48<sub><span style="color: gray"> ($\pm$ 0.21)</span></sub> | 64.52<sub><span style="color: gray"> ($\pm$ 0.21)</span></sub> | 55.37<sub><span style="color: gray"> ($\pm$ 1.28)</span></sub> | 51.71<sub><span style="color: gray"> ($\pm$ 1.23)</span></sub> | 53.00<sub><span style="color: gray"> ($\pm$ 0.34)</span></sub> | 71.30<sub><span style="color: gray"> ($\pm$ 0.45)</span></sub> | 63.40 |
 | **8B models** |  |  |  |  |  |  |  |
 | AR initialization | 85.90 | 69.18 | 59.15 | 53.05 | 68.20 | 83.33 | 69.80 |
-| 1-8 *AR mode* |  |  |  |  |  |  |  |
+| *AR mode* |  |  |  |  |  |  |  |
 | Nemotron-Labs-Diffusion-8B | **88.25** | 66.00 | **60.37** | **53.05** | **68.20** | **82.54** | **69.73** |
 | *Sigma*-*unreg*-8B | 86.88 | 66.72 | 51.83 | 48.78 | 64.00 | 80.95 | 66.53 |
 | *Sigma*-*preg*-8B | 86.66 | **66.92** | 53.66 | 50.00 | 63.80 | 79.63 | 66.78 |
 | *Sigma*-8B | 84.84 | 65.18 | 56.10 | 52.44 | 63.80 | **82.54** | 67.48 |
-| 1-8 *Diffusion mode* |  |  |  |  |  |  |  |
+| *Diffusion mode* |  |  |  |  |  |  |  |
 | Nemotron-Labs-Diffusion-8B | 87.26 | 65.16 | 62.80 | 57.32 | **67.00** | **81.75** | 70.22 |
 | *Sigma*-*unreg*-8B |  |  |  |  |  |  |  |
 | DDPM $256$ steps/block ($w{=}2,\tau{=}0.1$) | **89.07**<sub><span style="color: gray"> ($\pm$ 0.28)</span></sub> | **67.47**<sub><span style="color: gray"> ($\pm$ 0.20)</span></sub> | 61.40<sub><span style="color: gray"> ($\pm$ 1.73)</span></sub> | 57.44<sub><span style="color: gray"> ($\pm$ 1.62)</span></sub> | 64.78<sub><span style="color: gray"> ($\pm$ 0.54)</span></sub> | 77.83<sub><span style="color: gray"> ($\pm$ 0.72)</span></sub> | 69.67 |
@@ -2183,7 +2183,7 @@ Diffusion training denoises blocks of exactly $L'$ tokens from packed sequences 
 
 |  | **Math** | **Coding** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-7 Method (Diffusion Mode) | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. | $\Delta$ Avg. |
+| Method (Diffusion Mode) | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. | $\Delta$ Avg. |
 | Nemotron-Labs-Diffusion-3B | 83.40 | 63.96 | 56.10 | 53.05 | **57.60** | **74.34** | 64.74 |  |
 | *DDIM 256 steps / block* |  |  |  |  |  |  |  |  |
 | *Sigma*-*unreg*-3B ($w{=}3,\tau{=}0.2$) | 84.18<sub><span style="color: gray"> ($\pm$ 0.18)</span></sub> | 64.00<sub><span style="color: gray"> ($\pm$ 0.14)</span></sub> | **<u>60.24</u>**<sub><span style="color: gray"> ($\pm$ 0.84)</span></sub> | <u>54.02</u><sub><span style="color: gray"> ($\pm$ 0.80)</span></sub> | 51.02<sub><span style="color: gray"> ($\pm$ 0.42)</span></sub> | 69.79<sub><span style="color: gray"> ($\pm$ 0.16)</span></sub> | 63.88 |  |
@@ -2234,7 +2234,7 @@ Table 10: **All-NFE pass@$1$ accuracy** of *Sigma*-*unreg*-3B, *Sigma*-*preg*-3B
 
 |  | **Math** | **Coding** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-7 Method (Diffusion Mode) | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. | $\Delta$ Avg. |
+| Method (Diffusion Mode) | GSM8K | Minerva Math | HumanEval | HumanEval+ | MBPP | MBPP+ | Avg. | $\Delta$ Avg. |
 | Nemotron-Labs-Diffusion-8B | 87.26 | 65.16 | 62.80 | 57.32 | **67.00** | **81.75** | 70.22 |  |
 | *DDIM 256 steps / block* |  |  |  |  |  |  |  |  |
 | *Sigma*-*unreg*-8B ($w{=}3,\tau{=}0.2$) | 88.41<sub><span style="color: gray"> ($\pm$ 0.14)</span></sub> | **<u>67.73</u>**<sub><span style="color: gray"> ($\pm$ 0.10)</span></sub> | 58.17<sub><span style="color: gray"> ($\pm$ 0.80)</span></sub> | 52.87<sub><span style="color: gray"> ($\pm$ 0.81)</span></sub> | 63.82<sub><span style="color: gray"> ($\pm$ 0.26)</span></sub> | 76.85<sub><span style="color: gray"> ($\pm$ 0.21)</span></sub> | 67.97 |  |
@@ -4779,7 +4779,7 @@ Table 22 lists throughput, speedup, and AL for the models of Sec. 6, and Table 2
 
 |  |  | **GSM8K** | **HumanEval** | **MBPP** |  |  |  |  |  |  |  |  |  |
 |:---|:---|---:|---:|:--:|:--:|---:|---:|:--:|:--:|---:|---:|:--:|:--:|
-| 3-6 (lr)7-10 (lr)11-14 | Model | AR | Spec | Speedup | AL | AR | Spec | Speedup | AL | AR | Spec | Speedup | AL |
+|  | Model | AR | Spec | Speedup | AL | AR | Spec | Speedup | AL | AR | Spec | Speedup | AL |
 | 3B | <span style="color: specNLD">NLD-3B-Base</span> | 453 | 1,197 | 2.64$\times$ | 7.63 | 471 | 906 | 1.92$\times$ | 5.01 | 454 | 1,078 | 2.37$\times$ | 7.52 |
 |  | <span style="color: specDistilled">*Sigma*-*distill*-3B</span> | 375 | 1,168 | 3.12$\times$ | 9.21 | 399 | 880 | 2.21$\times$ | 5.90 | 374 | 1,011 | 2.70$\times$ | 8.36 |
 |  | <span style="color: specAccept">*Sigma*-*distill*-*spec*-3B</span> | 379 | 1,204 | 3.18$\times$ | 9.68 | 399 | 889 | 2.23$\times$ | 6.25 | 375 | 1,027 | 2.74$\times$ | 8.85 |

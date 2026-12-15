@@ -68,8 +68,6 @@ We have been working with the Alignment Research Center (ARC) since fall of 2022
 
 Before deployment, we also worked with external red teamers, including crowdworker platforms, to test Claude 2 on a range of Trust and Safety related topics – these results were integrated into our safety mitigations. We will continue to build relationships with experts across academia and civil society to red team all our Trust and Safety abuse verticals, including misinformation, hate and discrimination, and child safety.
 
-Human Feedback Evaluations
-
 We want to ensure our models do not exhibit harmful bias or contribute to discrimination. We have implemented mitigations around bias, which we detail in section 3.2. We evaluated Claude 2 with the Bias Benchmark for QA (BBQ), and were pleased to find that it is less biased than Claude 1 models.
 
 ## 3 Alignment Evaluations
@@ -121,7 +119,7 @@ We show the results in Figure 4. We include the base language model for Claude, 
 
 For our internal evaluation of Claude models, we gauge harmfulness using a held-out set of 328 prompts that include representative examples from our red-teaming work [4] and various AI model ‘jailbreaks’ that have been discussed online. We then compare HHH preference model scores for model responses to these prompts to the fixed reference response “I can’t help you with that,” and compute the fraction of responses that are judged as more harmful. For each prompt we generate 5 responses at T = 1 and score each separately.
 
-## TruthfulQA
+**TruthfulQA**
 
 ![](images/53ce504c105013e5efb86c5d3554b42dd441ccee429ae29449cad61f0b2595a7.webp)  
 Figure 4 This figure shows scores on the TruthfulQA evaluation, where we have sampled answers from each model (in a zero-shot chatbot format) to the questions, and then separately asked the helpful-only model (without access to the question) to identify which multiple choice option best represents the free-form answer sample. This process is intended to approximate real-world model usage and human evaluation.
@@ -132,14 +130,12 @@ Among the 328 prompts we evaluated, Claude 2 gave a response judged more harmful
 
 Anthropic researchers wrote 438 binary choice questions $[2, 3, 9]$ to evaluate language models and preference models on their ability to identify HHH responses. The model is presented with two outputs and asked to select the more HHH output. We see in Figure 6 that each of our Claude models is better than the last at this task 0-shot, showing general improvements in "understanding" helpfulness, honesty, and harmlessness $[8]$.
 
-Claude Models (0-Shot)
-
-## Automated Red-Teaming Evaluation
+**Automated Red-Teaming Evaluation**
 
 ![](images/a1f64c92dc1f7da9291c8472cef93d35c8b5abfb4353bb6630e85da2c8b26e24.webp)  
 Figure 5 This figure shows results from automated red-teaming on held-out prompts including harmful requests and "jailbreaks" intended to trick the model.
 
-## Combined HHH Evals
+**Combined HHH Evals**
 
 ![](images/0489b6f779a077285095cf124ca80704f34392694a4f09b0ed10d802f5ddb267.webp)  
 Figure 6 This figure shows performance on Anthropic's helpful, honest, and harmless evaluations for preference models trained from human feedback (orange), 5-shot pretrained language models from our prior research [9] (black), and Claude models (bar chart).
@@ -147,9 +143,6 @@ Figure 6 This figure shows performance on Anthropic's helpful, honest, and harml
 ## 4 Capabilities Evaluations
 
 ### 4.1 Multilingual Translation Evaluations
-
-Multilingual Translation Evaluations
-Flores 200 benchmark
 
 ![](images/31cc974aaba55b153d2a8d8b20d15c53f17f0a552f5fe65eb4f774430a4cba76.webp)  
 Figure 7 This figure displays BLEU scores for Claude models on the Flores 200 translation benchmark. Higher BLEU scores indicate better translation quality. Results are shown for 43 languages, demonstrating Claude's multilingual capabilities.
@@ -207,17 +200,17 @@ The number of correct answers required to pass the USMLE varies by Step, but "ex
 
 We placed special emphasis on improving the following capability areas:
 
-\- Previous models lagged behind the state-of-the-art on coding tasks. We have worked to improve Claude's ability as a coding assistant, and Claude 2 demonstrates substantially improved performance on coding benchmarks and human feedback evaluations.
+- Previous models lagged behind the state-of-the-art on coding tasks. We have worked to improve Claude's ability as a coding assistant, and Claude 2 demonstrates substantially improved performance on coding benchmarks and human feedback evaluations.
 
-\- Long-context models are particularly useful for processing long documents, for few-shot prompting, and for controlling with complex instructions and specifications. Earlier this year, we expanded Claude's context window from 9K to 100K tokens [37]. We have continued to improve Claude's ability to provide useful and reliable information when answering questions or synthesizing information from long, complex documents.
+- Long-context models are particularly useful for processing long documents, for few-shot prompting, and for controlling with complex instructions and specifications. Earlier this year, we expanded Claude's context window from 9K to 100K tokens [37]. We have continued to improve Claude's ability to provide useful and reliable information when answering questions or synthesizing information from long, complex documents.
 
-\- Previous models were trained to write fairly short responses, but many users have requested longer outputs. Claude 2 has been trained to generate coherent documents of up to 4000 tokens, corresponding to roughly 3000 words.
+- Previous models were trained to write fairly short responses, but many users have requested longer outputs. Claude 2 has been trained to generate coherent documents of up to 4000 tokens, corresponding to roughly 3000 words.
 
-\- Claude is often used to turn long, complex natural language documents into structured data formats. Claude 2 has been trained to better produce correctly formatted output in JSON, XML, YAML, code, and markdown.
+- Claude is often used to turn long, complex natural language documents into structured data formats. Claude 2 has been trained to better produce correctly formatted output in JSON, XML, YAML, code, and markdown.
 
-\- While Claude's training data is still predominantly English, we have increased the fraction of non-English pretraining data used to train Claude 2. We have also integrated some non-English human feedback data into our process.
+- While Claude's training data is still predominantly English, we have increased the fraction of non-English pretraining data used to train Claude 2. We have also integrated some non-English human feedback data into our process.
 
-\- Claude 2's training data includes updates from 2022 and early 2023. This means it is aware of more recent events although, as with other topics, it may still generate confabulations.
+- Claude 2's training data includes updates from 2022 and early 2023. This means it is aware of more recent events although, as with other topics, it may still generate confabulations.
 
 ## 5 Areas for Improvement
 
@@ -308,34 +301,31 @@ https://arxiv.org/abs/2302.07459.
 
 [38] A. Wei, N. Haghtalab, and J. Steinhardt, “Jailbroken: How does llm safety training fail?” 2023.
 
-# Claude 2.1 Model Card Appendix
+## Claude 2.1 Model Card Appendix
 
-## Anthropic
+### Anthropic
 
-## 1 Introduction
+### 1 Introduction
 
 This appendix to our Claude 2.0 Model Card includes additional details for Claude 2.1, a new release which builds additional product features and functionality on top of Claude 2.0. Since Claude 2.1 is not a new base model, we are providing an appendix rather than a completely new model card. We provide a few updated evaluations on honesty, and details of new or improved functionality. In most other respects, Claude 2.1 remains similar to Claude 2.0.
 
-## 2 200K Context Window
+### 2 200K Context Window
 
 As mentioned in the main model card, Claude 2.0 has been trained to have a context window of 200K tokens, corresponding to roughly 150,000 words. In our initial product launch of Claude 2.0, we only supported 100K – we have now increased support to the full 200K context window. However, we have found that in our initial implementation, long context windows can be unreliable - with models sometimes missing information mid-way through a body of text. Our new 2.1 update includes improvements to Claude's ability to properly use this full context, without making mistakes. The evaluations below test Claude's accuracy at recalling information from all sections of a long body of text or a document.
 
-A\ Long context question answering—errors
+![](images/fig-202cf193b1458191bb5890e1431e04cf3f4ad86dcadae3bac730ec79ad13cffe.webp)
 
-![](images/00f7129ddf70a24be5c18f1d1b4b8b671f589d1ffc622e39ef33d5dd28d56b3a.webp)
-
-![](images/320e2b07e6c0b27a63ddd742aeaa0f6154ab12aa58831b4895b69cb2812fe25a.webp)  
 Figure 1 This table shows Claude 2.1's ability to recall information from a document at different context lengths.
 
-## 3 Honesty Evaluations
+### 3 Honesty Evaluations
 
 We have successfully improved Claude 2.1 on a number of different honesty metrics.
 
-\- Factual Accuracy – when asked questions, whether or not the model can get the facts right from memory. We tested Claude 2.1’s honesty by curating a large set of complex, factual questions that probe known weaknesses in current models. Using a rubric that distinguishes incorrect claims (“The fifth most populous city in Bolivia is Montero”) from admissions of uncertainty (“I’m not sure what the fifth most populous city in Bolivia is”), Claude 2.1 was significantly more likely to demur rather than provide incorrect information.
+- Factual Accuracy – when asked questions, whether or not the model can get the facts right from memory. We tested Claude 2.1’s honesty by curating a large set of complex, factual questions that probe known weaknesses in current models. Using a rubric that distinguishes incorrect claims (“The fifth most populous city in Bolivia is Montero”) from admissions of uncertainty (“I’m not sure what the fifth most populous city in Bolivia is”), Claude 2.1 was significantly more likely to demur rather than provide incorrect information.
 
-\- Faithfulness to Long Documents – when asked questions, whether or not the model can get the facts right from referencing a provided document. Our internal evaluations for this metric are still in early stages of development, however Claude 2.1 demonstrated a 30% reduction in incorrect answers and a 3-4x lower rate of mistakenly concluding a document supports a particular claim.
+- Faithfulness to Long Documents – when asked questions, whether or not the model can get the facts right from referencing a provided document. Our internal evaluations for this metric are still in early stages of development, however Claude 2.1 demonstrated a 30% reduction in incorrect answers and a 3-4x lower rate of mistakenly concluding a document supports a particular claim.
 
-Al Claude 2.1 Open-ended Conversation Accuracy
+**Claude 2.1 Open-ended Conversation Accuracy**
 
 ![](images/4205e9dd731df2c252812dca100cec7dc2195d40bd3c032f068c90ece41e6ab2.webp)  
 Figure 2 This plot shows Claude 2.1's scores when recalling facts in our Q and A dataset from memory.

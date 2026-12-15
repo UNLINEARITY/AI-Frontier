@@ -195,7 +195,7 @@ Table 2: Performance of GLM4-Voice-tokenizer and GLM-TTS-tokenizer on seed_test_
 
 | **Model** | **Params** |  | ***test-zh*** | ***test-en*** |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-5 (lr)6-7 |  |  | **CER** $\downarrow$ | **SIM** $\uparrow$ | **WER** $\downarrow$ | **SIM** $\uparrow$ |
+|  |  |  | **CER** $\downarrow$ | **SIM** $\uparrow$ | **WER** $\downarrow$ | **SIM** $\uparrow$ |
 | MegaTTS3 \[25\] | 0.5B | No | 1.52 | 79.0 | 2.79 | 77.1 |
 | DiTAR \[24\] | 0.6B | No | 1.02 | 75.3 | 1.69 | 73.5 |
 | CosyVoice3 \[18\] | 1.5B | No | 1.12 | 78.1 | 2.22 | 72.0 |

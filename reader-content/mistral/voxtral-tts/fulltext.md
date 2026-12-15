@@ -195,11 +195,10 @@ The data for DPO is gathered using a rejection-sampling pipeline that takes as i
 
 Table 2 shows a comparison between Voxtral Codec and Mimi on the Expresso dataset \[16\]. We evaluate on the following objective metrics: Mel distance, STFT distance, perceptual evaluation of speech quality (PESQ), extended short-time objective intelligibility (ESTOI), word error rate between transcriptions generated using an ASR model corresponding to the source and reconstruction (ASR-WER), speaker similarity score computed using a speaker embedding model. We also report the bitrates and frames per second (fps), which are relevant as these codecs are used in the context of auto-regressive decoder models. Given Mimi uses an RVQ design for acoustic codebooks, it has the flexibility to choose a subset of codebooks to trade-off bitrate and quality. When Voxtral Codec is compared to Mimi in a 16 codebook configuration, such that the bitrates are similar, Voxtral Codec outperforms on all the objective metrics. On an internal subjective assessment, we found Voxtral Codec to be comparable or better than Mimi at 16 codebooks on audios consisting of speech which is our main focus.
 
-max width=
 
 | **Model** | fps | token/frame $\times$ vocab. size | bitrate | Reconstruction ($\downarrow$) | Intrusive ($\uparrow$) | Perceptual |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 5-6 (lr)7-8 (lr)9-10 |  |  | (kbps) | Mel | STFT | PESQ | ESTOI | ASR-WER (%)$\downarrow$ | Speaker Sim$\uparrow$ |
+|  |  |  | (kbps) | Mel | STFT | PESQ | ESTOI | ASR-WER (%)$\downarrow$ | Speaker Sim$\uparrow$ |
 | Mimi – 8cb (Moshi) | 12.5 | 8 $\times$ (2048) | 1.1 | 0.702 | 1.177 | 2.07 | 0.803 | 11.75 | 0.672 |
 | Mimi – 16cb | 12.5 | 16 $\times$ (2048) | 2.2 | 0.618 | 1.100 | 2.67 | 0.865 | 11.01 | 0.829 |
 | Mimi – full 32cb | 12.5 | 32 $\times$ (2048) | 4.4 | 0.552 | 1.040 | 3.18 | 0.910 | 10.25 | 0.902 |
@@ -221,7 +220,7 @@ The results for the three models are presented in Table 3. While both ElevenLab
 
 |  | WER (%) $\downarrow$ | UTMOS $\uparrow$ | Speaker Sim $\uparrow$ |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4 (lr)5-7 (lr)8-10 Task | Voxtral | ElevenLabs v3 | ElevenLabs Flash | Voxtral | ElevenLabs v3 | ElevenLabs Flash | Voxtral | ElevenLabs v3 | ElevenLabs Flash |
+| Task | Voxtral | ElevenLabs v3 | ElevenLabs Flash | Voxtral | ElevenLabs v3 | ElevenLabs Flash | Voxtral | ElevenLabs v3 | ElevenLabs Flash |
 | *MiniMax* |  |  |  |  |  |  |  |  |  |
 | Arabic | **2.68** | 3.67 | 2.86 | **3.07** | 2.50 | 2.89 | **0.746** | 0.546 | 0.539 |
 | German | 0.83 | **0.45** | 1.08 | 3.12 | 2.90 | **3.27** | **0.721** | 0.457 | 0.489 |
@@ -291,7 +290,7 @@ Table 6 shows the WER and UTMOS metrics for the pretrained and DPO checkpoints.
 
 |                  | WER (%) $\downarrow$ | UTMOS $\uparrow$ |          |          |
 |:-----------------|---------------------:|-----------------:|---------:|---------:|
-| 2-3 (lr)4-5 Task |             Pretrain |              DPO | Pretrain |      DPO |
+| Task |             Pretrain |              DPO | Pretrain |      DPO |
 | *MiniMax*        |                      |                  |          |          |
 | Arabic           |                 2.80 |         **2.68** |     3.01 | **3.07** |
 | German           |                 4.08 |         **0.83** |     3.05 | **3.12** |

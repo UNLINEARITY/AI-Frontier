@@ -1164,8 +1164,8 @@ Comparison: \<concise comparison and explanation in English\> Preferred: \<’Re
 
 |  | **Aya-Vision-8B** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-19 **Language** | **Gemini-Flash-1.5-8B** | **Llama-3.2-11B-Vision** | **Qwen-2.5-VL-7B** | **Molmo-7B-D** | **Pixtral-12B** | **Pangea-7B** |  |  |  |  |  |  |  |  |  |  |  |  |
-| 2-4(lr)5-7(lr)8-10(lr)11-13(lr)14-16(lr)17-19 | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
+| **Language** | **Gemini-Flash-1.5-8B** | **Llama-3.2-11B-Vision** | **Qwen-2.5-VL-7B** | **Molmo-7B-D** | **Pixtral-12B** | **Pangea-7B** |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
 | eng_Latn | 25.8 | 74.0 | 0.2 | 44.4 | 54.2 | 1.4 | 38.8 | 60.4 | 0.8 | 86.0 | 13.0 | 1.0 | 30.6 | 69.0 | 0.4 | 71.6 | 27.2 | 1.2 |
 | fra_Latn | 21.9 | 77.9 | 0.2 | 46.6 | 53.2 | 0.2 | 42.2 | 57.2 | 0.6 | 87.3 | 11.7 | 1.0 | 29.5 | 70.3 | 0.2 | 66.9 | 32.1 | 1.0 |
 | arb_Arab | 35.6 | 64.4 | 0.0 | 77.2 | 22.6 | 0.2 | 74.6 | 25.4 | 0.0 | 98.8 | 1.2 | 0.0 | 57.5 | 42.5 | 0.0 | 79.6 | 20.2 | 0.2 |
@@ -1195,8 +1195,8 @@ Table 7: Win/Loss/Tie rates by Language for Aya-Vision-8B on m-ArenaHard
 
 |  | **Aya-Vision-8B** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-19 **Language** | **Gemini-Flash-1.5-8B** | **Llama-3.2-11B-Vision** | **Qwen-2.5-VL-7B** | **Molmo-7B-D** | **Pixtral-12B** | **Pangea-7B** |  |  |  |  |  |  |  |  |  |  |  |  |
-| 2-4(lr)5-7(lr)8-10(lr)11-13(lr)14-16(lr)17-19 | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
+| **Language** | **Gemini-Flash-1.5-8B** | **Llama-3.2-11B-Vision** | **Qwen-2.5-VL-7B** | **Molmo-7B-D** | **Pixtral-12B** | **Pangea-7B** |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
 | eng_Latn | 27.6 | 56.7 | 15.7 | 50.8 | 30.6 | 18.7 | 31.3 | 48.5 | 20.1 | 48.3 | 33.0 | 18.6 | 33.6 | 56.7 | 9.7 | 56.0 | 26.9 | 17.2 |
 | fra_Latn | 61.2 | 31.3 | 7.5 | 69.4 | 19.4 | 11.2 | 49.2 | 40.3 | 10.4 | 67.8 | 23.7 | 8.5 | 38.1 | 51.5 | 10.4 | 70.9 | 17.9 | 11.2 |
 | arb_Arab | 70.9 | 19.4 | 9.7 | 79.8 | 9.0 | 11.2 | 61.9 | 30.6 | 7.5 | 83.9 | 7.6 | 8.5 | 58.2 | 36.6 | 5.2 | 66.4 | 20.9 | 12.7 |
@@ -1226,8 +1226,8 @@ Table 8: Win/Loss/Tie rates by Language for Aya-Vision-8B on AyaVisionBench
 
 |  | **Aya-Vision-8B** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-19 **Language** | **Gemini-Flash-1.5-8B** | **Llama-3.2-11B-Vision** | **Qwen-2.5-VL-7B** | **Molmo-7B-D** | **Pixtral-12B** | **Pangea-7B** |  |  |  |  |  |  |  |  |  |  |  |  |
-| 2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16 (lr)17-19 | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
+| **Language** | **Gemini-Flash-1.5-8B** | **Llama-3.2-11B-Vision** | **Qwen-2.5-VL-7B** | **Molmo-7B-D** | **Pixtral-12B** | **Pangea-7B** |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
 | eng_Latn | 42.2 | 53.4 | 4.4 | 59.8 | 37.4 | 2.8 | 37.4 | 58.4 | 4.2 | 59.0 | 35.0 | 6.0 | 46.2 | 49.0 | 4.8 | 59.0 | 35.0 | 6.0 |
 | fra_Latn | 61.2 | 36.6 | 3.6 | 74.4 | 22.0 | 3.6 | 49.2 | 49.4 | 3.4 | 69.8 | 26.2 | 4.0 | 49.8 | 45.2 | 5.0 | 70.9 | 17.9 | 11.2 |
 | arb_Arab | 70.9 | 19.4 | 9.7 | 84.8 | 13.0 | 2.2 | 61.9 | 30.6 | 7.5 | 72.0 | 22.6 | 5.4 | 67.8 | 29.2 | 3.0 | 72.0 | 22.6 | 5.4 |
@@ -1257,8 +1257,8 @@ Table 9: Win/Loss/Tie rates by Language for Aya-Vision-8B on m-WildVision
 
 |  | **Aya-Vision-32B** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-10 **Language** | **Llama-3.2-90B-Vision** | **Molmo-72B** | **Qwen-2.5-VL-72B** |  |  |  |  |  |  |
-| 2-4(lr)5-7(lr)8-10 | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
+| **Language** | **Llama-3.2-90B-Vision** | **Molmo-72B** | **Qwen-2.5-VL-72B** |  |  |  |  |  |  |
+|  | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
 | eng_Latn | 26.2 | 73.6 | 0.2 | 66.0 | 32.8 | 1.2 | 35.8 | 63.6 | 0.6 |
 | fra_Latn | 39.6 | 60.4 | 0.0 | 72.2 | 27.6 | 0.2 | 46.8 | 52.8 | 0.4 |
 | hin_Deva | 47.4 | 52.0 | 0.6 | 86.0 | 14.0 | 0.0 | 69.2 | 30.8 | 0.0 |
@@ -1288,8 +1288,8 @@ Table 10: Win/Loss/Tie rates by Language for Aya-Vision-32B on m-ArenaHard
 
 |  | **Aya-Vision-32B** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-10 **Language** | **Llama-3.2-90B-Vision** | **Molmo-72B** | **Qwen-2.5-VL-72B** |  |  |  |  |  |  |
-| 2-4(lr)5-7(lr)8-10 | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
+| **Language** | **Llama-3.2-90B-Vision** | **Molmo-72B** | **Qwen-2.5-VL-72B** |  |  |  |  |  |  |
+|  | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
 | eng_Latn | 49.25 | 38.81 | 11.94 | 35.82 | 54.48 | 9.70 | 62.69 | 24.63 | 12.69 |
 | fra_Latn | 64.93 | 24.63 | 10.45 | 53.73 | 39.55 | 6.72 | 49.25 | 42.54 | 8.21 |
 | hin_Deva | 74.63 | 23.13 | 2.24 | 72.39 | 25.37 | 2.24 | 35.82 | 61.19 | 2.99 |
@@ -1319,8 +1319,8 @@ Table 11: Win/Loss/Tie rates by Language for Aya-Vision-32B on AyaVisionBench
 
 |  | **Aya-Vision-32B** |  |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-10 **Language** | **Qwen-2.5-VL-72B** | **Llama-3.2-90B-Vision** | **Molmo-72B** |  |  |  |  |  |  |
-| 2-4(lr)5-7(lr)8-10 | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
+| **Language** | **Qwen-2.5-VL-72B** | **Llama-3.2-90B-Vision** | **Molmo-72B** |  |  |  |  |  |  |
+|  | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** | **Win** | **Loss** | **Tie** |
 | eng_Latn | 37.4 | 56.4 | 6.2 | 67.6 | 29.2 | 3.2 | 56.2 | 39.2 | 4.6 |
 | fra_Latn | 46.2 | 50.0 | 3.8 | 69.9 | 26.4 | 3.6 | 59.0 | 37.2 | 3.8 |
 | hin_Deva | 67.4 | 30.6 | 2.0 | 78.4 | 17.6 | 4.0 | 75.6 | 20.0 | 4.4 |

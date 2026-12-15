@@ -114,7 +114,7 @@ Both the MTP module and codec decoder are lightweight modules, which have low co
 
 |  | **Qwen3-Omni-30B-A3B** |  |  |
 |:---|:--:|:--:|:--:|
-| 2-4 | **1 Concurrency** | **4 Concurrency** | **6 Concurrency** |
+|  | **1 Concurrency** | **4 Concurrency** | **6 Concurrency** |
 | Thinker-Talker Tail Packet Preprocessing Latency | 72/160ms | 94/180ms | 100/200ms |
 | Thinker Time-to-First-Token (TTPT) | 88/160ms | 468/866ms | 673/1330ms |
 | Talker Time-to-First-Token (TTPT) | 57/210ms | 145/450ms | 376/734ms |

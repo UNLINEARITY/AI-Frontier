@@ -17,7 +17,7 @@ Russell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat,\
 Vasu Sharma, Gabriel Synnaeve, Hu Xu, Hervé Jegou, Julien Mairal$^1$,\
 Patrick Labatut$^*$, Armand Joulin$^*$, Piotr Bojanowski$^*$\
 $\;\;\;\;\;\;\;\;$\
-$^*$core team $\;\;\;\;\;\;\;$$^{**}$equal contribution
+$^*$core team $\;\;\;\;\;\;\;$ $^{**}$equal contribution
 
 **Abstract**
 

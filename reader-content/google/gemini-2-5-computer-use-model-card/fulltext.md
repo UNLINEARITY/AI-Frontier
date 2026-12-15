@@ -6,9 +6,7 @@ source_sha256: b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d
 ocr_sha256: 1f125a5ad1d8d9a3ef1657151624c4dc0a6189fcdaf4641072c6596689704bd7
 ---
 
-## Gemini 2.5 Computer Use Model Card
-
-# Gemini 2.5 Computer Use - Model Card
+# Gemini 2.5 Computer Use Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised.
 

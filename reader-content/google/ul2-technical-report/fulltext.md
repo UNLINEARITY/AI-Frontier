@@ -368,9 +368,7 @@ This section describes the overview results of our experiments.
 | Figure 4: Summary of UL20B results compared to state-of-the-art. $(l)$ denotes leaderboard submission. $(^\sharp)$ denotes the best published we could find on the leaderboard. $(e)$ denotes SOTA used an ensembled approach. Because we evaluate finetuning and in-context trade-offs for SuperGLUE, SuperGLUE scores have their own dedicated section below. |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |
 | **Dataset** | **Metric** | **Eval** | **Sota Reference** | **SOTA** | **Ours** |  |
-| Table  – continued from previous page |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |
-| Continued on next page |  |  |  |  |  |  |
 | CNN/DM | Rouge-2 | Test | Zoph et al. | 21.7 | **21.9** |  |
 | XSUM | Rouge-2 | Test | Zoph et al. | **27.1** | 26.6 |  |
 | MultiNews | Rouge-2 | Test | Xiao et al. | 21.1 | **21.7** |  |

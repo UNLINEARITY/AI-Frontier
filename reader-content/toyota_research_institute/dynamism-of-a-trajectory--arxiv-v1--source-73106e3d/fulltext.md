@@ -276,7 +276,7 @@ Methods that enforce the command more strongly at inference also succeed. Veloci
 
 |  | Claude Sonnet 5 | Claude Opus 5 |  |
 |:---|:--:|:--:|:--:|
-| 2-3(lr)4-4 Task | Waypoints | Ours | Ours |
+| Task | Waypoints | Ours | Ours |
 | Find the mannequin (start facing away) |   0/5 |   3/5 |   4/5 |
 | One circle around the center gate |   4/5 |   2/5 |   3/5 |
 | Left gate, then find the mannequin |   1/5 |   2/5 |   4/5 |

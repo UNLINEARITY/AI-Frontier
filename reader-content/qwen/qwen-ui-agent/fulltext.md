@@ -581,7 +581,7 @@ We further present two GUI execution demos illustrating complementary ways in wh
 
 | **<span class="smallcaps">Models</span>** | **<span class="smallcaps">Grounding Benchmarks</span>** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-6 | **<span class="smallcaps">SS-Pro(zoom in)</span>** | **<span class="smallcaps">SS-V2</span>** | **<span class="smallcaps">MM-GUI-L2</span>** | **<span class="smallcaps">OSW-G-R</span>** | **<span class="smallcaps">UI-Vision</span>** |
+|  | **<span class="smallcaps">SS-Pro(zoom in)</span>** | **<span class="smallcaps">SS-V2</span>** | **<span class="smallcaps">MM-GUI-L2</span>** | **<span class="smallcaps">OSW-G-R</span>** | **<span class="smallcaps">UI-Vision</span>** |
 | *Baselines* |  |  |  |  |  |
 | Qwen 3.7 Plus\* \[42\] |  |  |  |  |  |
 | Seed 2.1 Pro\* \[5\] |  |  |  |  |  |
@@ -619,8 +619,6 @@ As shown in Table 7, the 27B variant achieves strong grounding performance acro
 The grounding capability also remains strong across model scales. On ScreenSpot-Pro, the 35B-A3B and 4B variants achieve 76.1% and 67.8% without zoom-in, with their scores increasing to 80.2% and 74.0% with zoom-in. The 35B-A3B variant further reaches 96.7% on ScreenSpot-V2, 92.0% on MMBench-GUI L2, 74.6% on OSWorld-G-Refined, and 65.9% on UI-Vision, while activating only 3B parameters per token. The corresponding scores of the 4B variant are 94.9%, 87.9%, 70.5%, and 51.6%. Together, these results show that Qwen-UI-Agent provides reliable GUI grounding across common interfaces, professional software, and instruction types, from compact to moderate model scales.
 
 ### 3.3.5 General and Agentic Capabilities
-
-max width=
 
 | **Benchmark** | **Qwen-UI-Agent** | **Qwen3.5-27B** | **UI-Venus-1.5**, **30B-A3B** | **GUI-Owl-1.5**, **32B-Instruct** | **EvoCUA-32B**, **20260105** | **OpenCUA**, **72B** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -782,8 +780,6 @@ One particularly interesting trajectory asks Qwen-UI-Agent to play a browser-bas
 The trajectory reveals a tightly coupled pattern of GUI–CLI composition. Successive GUI observations provide the evidence needed to measure jump dynamics, calibrate obstacle-trigger distances, and diagnose errors in jump timing and duration. CLI code converts these observations into explicit perception and control procedures. When repeated trials expose the limitations of stateless, fixed-duration taps, the model introduces explicit action state and holds the jump key until the obstacle has passed. A further challenge arises when the game switches from day to night mode. The resulting contrast inversion invalidates the initial assumption that obstacles correspond to dark pixels. After identifying this change from the rendered frames, Qwen-UI-Agent replaces fixed color thresholding with background-relative segmentation and uses obstacle geometry to handle both ground-level cacti and airborne birds.
 
 The resulting controller survives for 60 seconds while executing 50 jumps and reaches a visible last-run score of 156. This case shows that GUI and CLI provide different but interdependent functions within a single trajectory. The GUI supplies perceptual evidence and execution feedback, while CLI execution turns that evidence into repeatable perception and control procedures that do not require model inference at every game step. By repeatedly moving from GUI observation to CLI-based revision and back to GUI verification, Qwen-UI-Agent constructs an effective controller without privileged access to the application.
-
-max width=
 
 |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
@@ -1051,11 +1047,9 @@ Hongliang Lu, Miaoyi Zhou, Chen Liu, Yuchen Sun, Yucheng Zhao, Yiran Zhong, Jiah
 
 Unlike sandbox benchmarks, real-device tasks generally cannot rely on deterministic, state-based verifiers. Third-party Apps do not expose their internal states, while task outcomes may depend on changing online content, account status, or interactions across multiple Apps. Manually reviewing every trajectory is also difficult to scale and can introduce variation between annotators. We therefore validate AutoJudge against independent human annotations before using it for large-scale real-device evaluation.
 
-max width=
-
 |  | **Human annotation** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-5 **AutoJudge decision** | **Pass** | **Model**, **failure** | **Environment**, **error** | **Unclear** | **Class**, **agreement** |
+| **AutoJudge decision** | **Pass** | **Model**, **failure** | **Environment**, **error** | **Unclear** | **Class**, **agreement** |
 | `pass` | **455** | 17 | 1 | 1 | 96.2% |
 | `failed` | 15 | **144** | 9 | 1 | 85.7% |
 | `env_error` | 1 | 5 | **19** | 0 | 76.0% |

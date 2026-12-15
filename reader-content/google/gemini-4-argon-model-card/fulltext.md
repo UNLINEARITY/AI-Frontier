@@ -6,9 +6,7 @@ source_sha256: 562cd3c5deddf75dd2aff7a59dcf6dcc273277eae7d82fe957b6a607d84f7763
 ocr_sha256: 40dcf954da1e44e3bfcbf560128a5fd8d881f11ce457bbdbab56258cad01455d
 ---
 
-## Gemini 4 Argon Model card
-
-## Gemini 4 Argon — Model Card
+# Gemini 4 Argon Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -48,7 +46,7 @@ The training dataset also includes: publicly available datasets that are readily
 
 Data filtering and preprocessing included techniques such as deduplication, honoring robots.txt, safety filtering in-line with Google's commitment to advancing AI safely and responsibly, and quality filtering to mitigate risks and improve training data reliability. This process involves, on a case-by-case basis, filtering harmful content, text, and other modalities, including filtering content that is pornographic, violent, or violative of child sexual abuse material (CSAM) laws.
 
-# Implementation and Sustainability
+## Implementation and Sustainability
 
 ## Hardware
 

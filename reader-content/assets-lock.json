@@ -85,28 +85,6 @@
         "license": "unrecorded",
         "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:703102795a8f14fd2a0d10e403058eb8c96f6e726982b620952c067db1038cd8.webp"
       },
-      "assets/textfold-images/1x/1x-world-model-technical-report/708028f37c22f0e9f64d10984024add9a4761bc8c716540dd0fa599c13f36503.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "886addb9ffd1dcd0d7e0cb233a7a8474cb4b49cd4488f5c2d0adc612f1a66e1c",
-        "source_sha256": "708028f37c22f0e9f64d10984024add9a4761bc8c716540dd0fa599c13f36503",
-        "bytes": 25078,
-        "width": 506,
-        "height": 298,
-        "license": "unrecorded",
-        "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:708028f37c22f0e9f64d10984024add9a4761bc8c716540dd0fa599c13f36503.webp"
-      },
-      "assets/textfold-images/1x/1x-world-model-technical-report/7953b6f7a65ee923abcccbf8eeaa722f829dc36306acd2f4bbefc427b6c79126.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "d0a5f48feb70805a2593799c8964a754bbe3e0c27d7e32a70e55b0aee47baee7",
-        "source_sha256": "7953b6f7a65ee923abcccbf8eeaa722f829dc36306acd2f4bbefc427b6c79126",
-        "bytes": 18206,
-        "width": 507,
-        "height": 301,
-        "license": "unrecorded",
-        "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:7953b6f7a65ee923abcccbf8eeaa722f829dc36306acd2f4bbefc427b6c79126.webp"
-      },
       "assets/textfold-images/1x/1x-world-model-technical-report/a528e7e0d01c363552402ad830f0dc57c82b18295d29e0ff34d4d3b55a109b48.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -118,28 +96,6 @@
         "license": "unrecorded",
         "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:a528e7e0d01c363552402ad830f0dc57c82b18295d29e0ff34d4d3b55a109b48.webp"
       },
-      "assets/textfold-images/1x/1x-world-model-technical-report/b2042e1f33f02aeb360a68fa823279ba246502a5cc15f90cf688ed62c072c79e.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "e7dbf1c9fa72bcd57a3c070f37e0058e6295d7b93e450da41ecd5487252beb7e",
-        "source_sha256": "b2042e1f33f02aeb360a68fa823279ba246502a5cc15f90cf688ed62c072c79e",
-        "bytes": 22128,
-        "width": 507,
-        "height": 304,
-        "license": "unrecorded",
-        "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:b2042e1f33f02aeb360a68fa823279ba246502a5cc15f90cf688ed62c072c79e.webp"
-      },
-      "assets/textfold-images/1x/1x-world-model-technical-report/bd2e9ccc461a73c1312feb0fb6ea1ba1e8a59a2e2983f0d04f15e915ba305425.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "622511f57c3e6c2c479909dfc5fc7058aeaf18ef838af83439405fea77b40150",
-        "source_sha256": "bd2e9ccc461a73c1312feb0fb6ea1ba1e8a59a2e2983f0d04f15e915ba305425",
-        "bytes": 28514,
-        "width": 506,
-        "height": 298,
-        "license": "unrecorded",
-        "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:bd2e9ccc461a73c1312feb0fb6ea1ba1e8a59a2e2983f0d04f15e915ba305425.webp"
-      },
       "assets/textfold-images/1x/1x-world-model-technical-report/c3f9fee090bec3e581c3a6d8dbfd35a78f3947654c7eefb3e9161de8d3473e96.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -150,28 +106,6 @@
         "height": 343,
         "license": "unrecorded",
         "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:c3f9fee090bec3e581c3a6d8dbfd35a78f3947654c7eefb3e9161de8d3473e96.webp"
-      },
-      "assets/textfold-images/1x/1x-world-model-technical-report/dfbd043a95e953925b989aaf92430bc7ae43507301becade3c9e14b31f296b89.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "bbe2a57f152d1f296cb376b0a6d890d64860ae6da229d072208acc3903e6b546",
-        "source_sha256": "dfbd043a95e953925b989aaf92430bc7ae43507301becade3c9e14b31f296b89",
-        "bytes": 20874,
-        "width": 509,
-        "height": 307,
-        "license": "unrecorded",
-        "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:dfbd043a95e953925b989aaf92430bc7ae43507301becade3c9e14b31f296b89.webp"
-      },
-      "assets/textfold-images/1x/1x-world-model-technical-report/e6dfc192107d00f520872dd5f7262b14d68a889b5b297cfdb34d387eef94e657.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ca785ff50f3a03423b9eb748dbc2c58b8aba7754f6def63be8c3c9468315650d",
-        "source_sha256": "e6dfc192107d00f520872dd5f7262b14d68a889b5b297cfdb34d387eef94e657",
-        "bytes": 19546,
-        "width": 507,
-        "height": 301,
-        "license": "unrecorded",
-        "use_id": "1x:1x-world-model-technical-report@snapshot-2026-10-17:e6dfc192107d00f520872dd5f7262b14d68a889b5b297cfdb34d387eef94e657.webp"
       },
       "assets/textfold-images/1x/1x-world-model-technical-report/e784e4d5b38de6e13a94998857e4319317110f63a6ad7fc261f8449de81af1dc.webp": {
         "provider": "assets-01",
@@ -2657,17 +2591,6 @@
       }
     },
     "anthropic:claude-2-model-card": {
-      "assets/textfold-images/anthropic/claude-2-model-card/00f7129ddf70a24be5c18f1d1b4b8b671f589d1ffc622e39ef33d5dd28d56b3a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1f36dbb45f39b2d781c588858fc8c1769047749af325a0e465f8a22af52ad0a1",
-        "source_sha256": "00f7129ddf70a24be5c18f1d1b4b8b671f589d1ffc622e39ef33d5dd28d56b3a",
-        "bytes": 11094,
-        "width": 967,
-        "height": 328,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-2-model-card@appendix-v1:00f7129ddf70a24be5c18f1d1b4b8b671f589d1ffc622e39ef33d5dd28d56b3a.webp"
-      },
       "assets/textfold-images/anthropic/claude-2-model-card/0489b6f779a077285095cf124ca80704f34392694a4f09b0ed10d802f5ddb267.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -2700,17 +2623,6 @@
         "height": 1309,
         "license": "unrecorded",
         "use_id": "anthropic:claude-2-model-card@appendix-v1:31cc974aaba55b153d2a8d8b20d15c53f17f0a552f5fe65eb4f774430a4cba76.webp"
-      },
-      "assets/textfold-images/anthropic/claude-2-model-card/320e2b07e6c0b27a63ddd742aeaa0f6154ab12aa58831b4895b69cb2812fe25a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "58fd8448a46336f8a394fc22617d41ccbb4f1476154e35dc72a1c0fe89cbe8d6",
-        "source_sha256": "320e2b07e6c0b27a63ddd742aeaa0f6154ab12aa58831b4895b69cb2812fe25a",
-        "bytes": 11602,
-        "width": 973,
-        "height": 337,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-2-model-card@appendix-v1:320e2b07e6c0b27a63ddd742aeaa0f6154ab12aa58831b4895b69cb2812fe25a.webp"
       },
       "assets/textfold-images/anthropic/claude-2-model-card/4205e9dd731df2c252812dca100cec7dc2195d40bd3c032f068c90ece41e6ab2.webp": {
         "provider": "assets-01",
@@ -2780,39 +2692,6 @@
       }
     },
     "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum": {
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/160f5020f49de89e16896e9028c9150e3889a288464614e5ef273f38c3a997c9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "72ed667208bc7b4c1426f1ca0f2268a9623ad1a6f3bb55f5d18ef273f3d220c4",
-        "source_sha256": "160f5020f49de89e16896e9028c9150e3889a288464614e5ef273f38c3a997c9",
-        "bytes": 7330,
-        "width": 559,
-        "height": 223,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:160f5020f49de89e16896e9028c9150e3889a288464614e5ef273f38c3a997c9.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "d6041114838f33772d5e4c2abb70575aed2fff3a9f3d8256c340fd1c459eeb58",
-        "source_sha256": "1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07",
-        "bytes": 6808,
-        "width": 543,
-        "height": 223,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/1fe18bc1c19b4b913c92c99426ad63f9f3d2acef488bf810011e960579ca2dbe.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "78bf7e3533756b86ea6e47831585ecd201057e93b0da34c16c135c5b38f1f8fe",
-        "source_sha256": "1fe18bc1c19b4b913c92c99426ad63f9f3d2acef488bf810011e960579ca2dbe",
-        "bytes": 7410,
-        "width": 520,
-        "height": 201,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:1fe18bc1c19b4b913c92c99426ad63f9f3d2acef488bf810011e960579ca2dbe.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/34ded2d403ec4e0842a3b85569b8ae69797b600a9d07a52b1bf1481a3c6dcc73.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -2824,50 +2703,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:34ded2d403ec4e0842a3b85569b8ae69797b600a9d07a52b1bf1481a3c6dcc73.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/3b97c18dff1937cab149c7d33023c66a6d6fee3ee3179c57729915394e3e7e77.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "e62ec25bda46510989b7fdd7c9d83825b78c0ad7b80966e41ea81381bb7353d5",
-        "source_sha256": "3b97c18dff1937cab149c7d33023c66a6d6fee3ee3179c57729915394e3e7e77",
-        "bytes": 7604,
-        "width": 526,
-        "height": 220,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:3b97c18dff1937cab149c7d33023c66a6d6fee3ee3179c57729915394e3e7e77.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/4aab22ed610d68aa5f8fce27bbe88837fe0b4878ef9e26fa31a507100095456b.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "d14352597b53d25a1d20d80e7c75d08d5fdd66cf0637a7ba05d31e8487c7a56e",
-        "source_sha256": "4aab22ed610d68aa5f8fce27bbe88837fe0b4878ef9e26fa31a507100095456b",
-        "bytes": 6620,
-        "width": 526,
-        "height": 221,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:4aab22ed610d68aa5f8fce27bbe88837fe0b4878ef9e26fa31a507100095456b.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/52258c02a6793650b800ec1b5632721fe34f4222c10c3f6cc73582507d7f4835.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ebaccc0fcda75fd3b9385aa70397948249348afb7706638755701b4c09603c7b",
-        "source_sha256": "52258c02a6793650b800ec1b5632721fe34f4222c10c3f6cc73582507d7f4835",
-        "bytes": 7286,
-        "width": 534,
-        "height": 220,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:52258c02a6793650b800ec1b5632721fe34f4222c10c3f6cc73582507d7f4835.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/5bf0fc628145d23ec0b4a9e1444a8c39ed5163133e1ab07b15040429dd036520.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "e2fef2aee4214dcd7d3a44573b8253a10b65109d59e09cff522d80a3603aacc1",
-        "source_sha256": "5bf0fc628145d23ec0b4a9e1444a8c39ed5163133e1ab07b15040429dd036520",
-        "bytes": 7134,
-        "width": 537,
-        "height": 220,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:5bf0fc628145d23ec0b4a9e1444a8c39ed5163133e1ab07b15040429dd036520.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/7770ecfa52500eb7c7b0b16ef1f29529ac2fd1599208f26f5b4f090fd7cae07e.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -2878,28 +2713,6 @@
         "height": 445,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:7770ecfa52500eb7c7b0b16ef1f29529ac2fd1599208f26f5b4f090fd7cae07e.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f7e0616cd0c6d288452ffefe87274c13564f3fcd64d2fe9db2220f163556cd51",
-        "source_sha256": "7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60",
-        "bytes": 8704,
-        "width": 243,
-        "height": 165,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/9c8bb9b5c74d10d03bf7999e527b08c41d18d64c2c3970361a9518394e3067d1.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "9a59a8d82822ab3fa982a0935c890b38ae0ee1b54c344303e9647f1c2bf36688",
-        "source_sha256": "9c8bb9b5c74d10d03bf7999e527b08c41d18d64c2c3970361a9518394e3067d1",
-        "bytes": 7242,
-        "width": 531,
-        "height": 221,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum@snapshot-2026-09-30:9c8bb9b5c74d10d03bf7999e527b08c41d18d64c2c3970361a9518394e3067d1.webp"
       },
       "assets/textfold-images/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/d97e8b5102674d4e684e8daee37b700751b0ce88320517f2e585949091b9204d.webp": {
         "provider": "assets-01",
@@ -2914,17 +2727,6 @@
       }
     },
     "anthropic:claude-3-model-card": {
-      "assets/textfold-images/anthropic/claude-3-model-card/00aae3fe3c35da5f4869ffeba3f265dc463f383de6fb861d7a807c57c2282aa3.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "7b3798d21369812b1188bf15be1b637fd702d1a6cdeae602ecb914ef5a5c5183",
-        "source_sha256": "00aae3fe3c35da5f4869ffeba3f265dc463f383de6fb861d7a807c57c2282aa3",
-        "bytes": 16946,
-        "width": 921,
-        "height": 415,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:00aae3fe3c35da5f4869ffeba3f265dc463f383de6fb861d7a807c57c2282aa3.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/07fe9958b2e6e914e565398e3a5488e3d5a207f31a93c77da3d516935751b02c.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -2947,17 +2749,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:0f4b4e094ad44387b0e3794797a92d6468abbd2d303ff3e2224b72f3d3d5178c.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-model-card/1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "d6041114838f33772d5e4c2abb70575aed2fff3a9f3d8256c340fd1c459eeb58",
-        "source_sha256": "1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07",
-        "bytes": 6808,
-        "width": 543,
-        "height": 223,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:1832ebbf911183c22e8dd6ba2c110f27633a20f8cde0b62914ca421a0f03ef07.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/1b8b746e2d39b335728013718808a7333abcdaf1c8980187b013c8eb468e9b46.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -2968,17 +2759,6 @@
         "height": 757,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:1b8b746e2d39b335728013718808a7333abcdaf1c8980187b013c8eb468e9b46.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/239866362c35eac3ddcb49912b168428375258f24e45f148405c1169108226c9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "c59077a3d318a63ed88633c7ca76f61890df6d24fc1114507e9f9e9aca836c7a",
-        "source_sha256": "239866362c35eac3ddcb49912b168428375258f24e45f148405c1169108226c9",
-        "bytes": 9304,
-        "width": 1171,
-        "height": 270,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:239866362c35eac3ddcb49912b168428375258f24e45f148405c1169108226c9.webp"
       },
       "assets/textfold-images/anthropic/claude-3-model-card/2a66fd3248200e032be283a07562cf43954ecc35285d2ef0bd2eb1fe5a30c49d.webp": {
         "provider": "assets-01",
@@ -2991,39 +2771,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:2a66fd3248200e032be283a07562cf43954ecc35285d2ef0bd2eb1fe5a30c49d.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-model-card/2f85096be2e05311eeb3e9808a746129ad5c2ccef783f065ca0e9268036ab33c.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "c5fe9bd273559462fbb8b823fe685a0951fba2bbaac5fc3ca37bda9365079af2",
-        "source_sha256": "2f85096be2e05311eeb3e9808a746129ad5c2ccef783f065ca0e9268036ab33c",
-        "bytes": 7230,
-        "width": 531,
-        "height": 221,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:2f85096be2e05311eeb3e9808a746129ad5c2ccef783f065ca0e9268036ab33c.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/33ff72931523b9e11007a55067d03fd13739fff74f8ead39c4bdc0c604ba461c.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "063dbcf305c9194be2608b2d673e4a8dfe864486d752df20ce76cb1ec8e05d4c",
-        "source_sha256": "33ff72931523b9e11007a55067d03fd13739fff74f8ead39c4bdc0c604ba461c",
-        "bytes": 8972,
-        "width": 1168,
-        "height": 268,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:33ff72931523b9e11007a55067d03fd13739fff74f8ead39c4bdc0c604ba461c.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/36f8223e16ad8a3582345238ee918c0b75c4bdd57a9c354896f7055cb3540faf.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "0dad610bd0e278e0318dce2331658072b198278fae7569c1ac647f8eb45bb9d6",
-        "source_sha256": "36f8223e16ad8a3582345238ee918c0b75c4bdd57a9c354896f7055cb3540faf",
-        "bytes": 7144,
-        "width": 537,
-        "height": 220,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:36f8223e16ad8a3582345238ee918c0b75c4bdd57a9c354896f7055cb3540faf.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/38ffc6177f8c4954f64ca6361b9daeeecfbd9993a99de5e3694339f0d87b36ef.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -3034,17 +2781,6 @@
         "height": 715,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:38ffc6177f8c4954f64ca6361b9daeeecfbd9993a99de5e3694339f0d87b36ef.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/4130ccff32fafa457be0381d234b7a1c0df72069f89a10df5c60c62d2c250793.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5313f9f0427d60ce90385b85f57053a6aa40060b8f87aa91a955e4e15669b2f8",
-        "source_sha256": "4130ccff32fafa457be0381d234b7a1c0df72069f89a10df5c60c62d2c250793",
-        "bytes": 7280,
-        "width": 534,
-        "height": 220,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:4130ccff32fafa457be0381d234b7a1c0df72069f89a10df5c60c62d2c250793.webp"
       },
       "assets/textfold-images/anthropic/claude-3-model-card/4190fb08b678b1b3dedeef7f7ffd4543b7261ec5aa0eb11f61413636b4786eb8.webp": {
         "provider": "assets-01",
@@ -3079,17 +2815,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:48e93c947bb8951e7ab974818c4234119ce554137aca43743556158ecc2b5a05.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-model-card/4a7e306a4e83f3652c834a68910f0e8db02673e7a8d46f457e5ac450e26be979.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "9d2eba1bbbb723e3a7b7765ebb32fc27f1d712ac2938c83f95e7ad94a7505833",
-        "source_sha256": "4a7e306a4e83f3652c834a68910f0e8db02673e7a8d46f457e5ac450e26be979",
-        "bytes": 6644,
-        "width": 526,
-        "height": 221,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:4a7e306a4e83f3652c834a68910f0e8db02673e7a8d46f457e5ac450e26be979.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/4ccf91e6d0560e78649fe9cda49651a775918ce9257f96d8f5c0d751ea92bdfb.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -3123,61 +2848,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:56bc3be59ab956f6959c0db6402c6eb527d3b55e27e260e36cd3b062e3e4a3b0.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-model-card/56fc1d4e920a2714d27175f2f44581941b80400e5427368bd7dd26990b788986.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5ae057511af4b02c2e5f37ec969d4a846e8c13766956ab3f493d4800e1f0bd1c",
-        "source_sha256": "56fc1d4e920a2714d27175f2f44581941b80400e5427368bd7dd26990b788986",
-        "bytes": 22716,
-        "width": 496,
-        "height": 526,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:56fc1d4e920a2714d27175f2f44581941b80400e5427368bd7dd26990b788986.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/58700f0fab4a3825206e9ae8163af51fd166f43fbb3bb14a10fb5fa9532e24b9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "54875944433717f9a3c2f60ee7ed62d1e949a5b30168ef45db328cd08ae9e120",
-        "source_sha256": "58700f0fab4a3825206e9ae8163af51fd166f43fbb3bb14a10fb5fa9532e24b9",
-        "bytes": 9632,
-        "width": 1137,
-        "height": 265,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:58700f0fab4a3825206e9ae8163af51fd166f43fbb3bb14a10fb5fa9532e24b9.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/5c4ffc8e940f4fe0c4fec8429e2c72c7aa516cb8c7500a0e5ca9cfcdca395a53.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f8c2c6a641e9b0bb804ed5b4692b73fe9730c3bfba2a7582f02baf4f9707213d",
-        "source_sha256": "5c4ffc8e940f4fe0c4fec8429e2c72c7aa516cb8c7500a0e5ca9cfcdca395a53",
-        "bytes": 9050,
-        "width": 1198,
-        "height": 289,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:5c4ffc8e940f4fe0c4fec8429e2c72c7aa516cb8c7500a0e5ca9cfcdca395a53.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/5f42d6d97e45afacf3e91568be68a5062689d0d70620a65186618159b1c7f987.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "43eb650c5b1b1ba3b90e07c620b4c91f9e3445383a7cf9063aa0106c325a6a62",
-        "source_sha256": "5f42d6d97e45afacf3e91568be68a5062689d0d70620a65186618159b1c7f987",
-        "bytes": 7632,
-        "width": 526,
-        "height": 220,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:5f42d6d97e45afacf3e91568be68a5062689d0d70620a65186618159b1c7f987.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/60eafa31d25a1183748fca7c256c5c7d614421c0d1fa15d5014850b34addd293.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "491e464033926ad7323f953b65604587ce0bf5d42c421622df2ead61a3ac64d4",
-        "source_sha256": "60eafa31d25a1183748fca7c256c5c7d614421c0d1fa15d5014850b34addd293",
-        "bytes": 10670,
-        "width": 1112,
-        "height": 295,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:60eafa31d25a1183748fca7c256c5c7d614421c0d1fa15d5014850b34addd293.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/61b15cf711f9b91613f70b0bfe0a0d1be88f2e24bc393ba9f2c49eb513eef7e9.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -3199,17 +2869,6 @@
         "height": 1442,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:63e3e6af7684c6125ce76de835da4b9d2e8a8a10700c3b3500c54e52133769f1.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/685cd781cf52e4f3fa25ca89e627e54f39785f3add8c647f1f2932ec61b5d83d.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "67bb21c9c0e7ff272bee10ba02bc0f5466e34543abb85392a793ab322abe76eb",
-        "source_sha256": "685cd781cf52e4f3fa25ca89e627e54f39785f3add8c647f1f2932ec61b5d83d",
-        "bytes": 15772,
-        "width": 928,
-        "height": 373,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:685cd781cf52e4f3fa25ca89e627e54f39785f3add8c647f1f2932ec61b5d83d.webp"
       },
       "assets/textfold-images/anthropic/claude-3-model-card/6915c0008d5d48888a4313d3ddd692c85aab6af9e1a8889704b6cd6c099f4a5a.webp": {
         "provider": "assets-01",
@@ -3233,17 +2892,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:6cdf6fff71cde28736708cb60afac7304e49b8af0fd7a64cba2a591a18ae08d3.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-model-card/71127e069a57d0fb31088d1fdcf92f11afc1d673caacecf6481a7f7d5f3286c7.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "90276286e3c0d78c4ed6bd06be725320ffbd4b0700755153d0070601d223512e",
-        "source_sha256": "71127e069a57d0fb31088d1fdcf92f11afc1d673caacecf6481a7f7d5f3286c7",
-        "bytes": 8850,
-        "width": 1162,
-        "height": 281,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:71127e069a57d0fb31088d1fdcf92f11afc1d673caacecf6481a7f7d5f3286c7.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/71b094a1e1ba9c0a1c85c66d7225a2aed483e76b0601ddb2d79d5846a264fa5c.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -3265,17 +2913,6 @@
         "height": 445,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:7770ecfa52500eb7c7b0b16ef1f29529ac2fd1599208f26f5b4f090fd7cae07e.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f7e0616cd0c6d288452ffefe87274c13564f3fcd64d2fe9db2220f163556cd51",
-        "source_sha256": "7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60",
-        "bytes": 8704,
-        "width": 243,
-        "height": 165,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:7a2189420719858818aa007aa153cdce091b5323a62ddf1b7c2bc0403b423f60.webp"
       },
       "assets/textfold-images/anthropic/claude-3-model-card/7cacc93ae16f2894778b00b2a45a5701a47e5c82fa30579910c52c1196908d2b.webp": {
         "provider": "assets-01",
@@ -3310,83 +2947,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:8fab530a1ea3d3e955d51bd66aaddadb218f643498ad37736f468be7c45f373d.webp"
       },
-      "assets/textfold-images/anthropic/claude-3-model-card/95bee94c9580aa1b45783f5fbb50327049dc0c5986f6535e5d9abc7d030fae3c.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f77003cb6503df16d6069eb3027d7f6f77f1e1865629b2abd45b25f688d2d3d0",
-        "source_sha256": "95bee94c9580aa1b45783f5fbb50327049dc0c5986f6535e5d9abc7d030fae3c",
-        "bytes": 19654,
-        "width": 493,
-        "height": 437,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:95bee94c9580aa1b45783f5fbb50327049dc0c5986f6535e5d9abc7d030fae3c.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/9675f9862a7bcbdab6ec1dd0a24366a460962f0580a4ba8cb9b83dbcfd718590.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1d68e1713407645d28a83acaa9b6f860ec9234b3652b2d7caf39d68628cfbee2",
-        "source_sha256": "9675f9862a7bcbdab6ec1dd0a24366a460962f0580a4ba8cb9b83dbcfd718590",
-        "bytes": 20790,
-        "width": 495,
-        "height": 437,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:9675f9862a7bcbdab6ec1dd0a24366a460962f0580a4ba8cb9b83dbcfd718590.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/98ed2b79afd8bf6dc227a559a5b1093a734c33bc74271cea21d494e5fd2b3d00.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "fe9e0c55060df5383fe65d991187cabc96803c9fe91ba2a1dc0ffb64b100c28b",
-        "source_sha256": "98ed2b79afd8bf6dc227a559a5b1093a734c33bc74271cea21d494e5fd2b3d00",
-        "bytes": 9092,
-        "width": 1192,
-        "height": 270,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:98ed2b79afd8bf6dc227a559a5b1093a734c33bc74271cea21d494e5fd2b3d00.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/98ed70dda8f4a7db36a39e7f09b4b3d8f7c492ddecbc42cf3223cf6b55627dd4.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a634182c153fa6b046ac5f573201931f21bb5845f3206a2e4e829717000edb4f",
-        "source_sha256": "98ed70dda8f4a7db36a39e7f09b4b3d8f7c492ddecbc42cf3223cf6b55627dd4",
-        "bytes": 23498,
-        "width": 493,
-        "height": 478,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:98ed70dda8f4a7db36a39e7f09b4b3d8f7c492ddecbc42cf3223cf6b55627dd4.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1cc4d64ebd352f3db3ba9370193969727f294781ba0eb6ab8a69022ba95d7b89",
-        "source_sha256": "993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390",
-        "bytes": 26242,
-        "width": 598,
-        "height": 546,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/a135e95a1b478a130c5b59903021cfac03dc29a53e334b2ba9cbb3d8e2bd0f9d.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "0444943bd5b390785ab4a70514f7a6d9869db205767dfd905533686a5ab2a643",
-        "source_sha256": "a135e95a1b478a130c5b59903021cfac03dc29a53e334b2ba9cbb3d8e2bd0f9d",
-        "bytes": 9790,
-        "width": 1123,
-        "height": 290,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:a135e95a1b478a130c5b59903021cfac03dc29a53e334b2ba9cbb3d8e2bd0f9d.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/a9916e57c10871e545c438ee292b4f551c2588924b52ed9d52e1e8aa8e65e33a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "2b48f0ddc8d01f690983c3c80a7d94d19af43efdd4f6f854c9eae80d18ba2ee6",
-        "source_sha256": "a9916e57c10871e545c438ee292b4f551c2588924b52ed9d52e1e8aa8e65e33a",
-        "bytes": 7364,
-        "width": 520,
-        "height": 201,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:a9916e57c10871e545c438ee292b4f551c2588924b52ed9d52e1e8aa8e65e33a.webp"
-      },
       "assets/textfold-images/anthropic/claude-3-model-card/b2a11f8ad89a5bff5f8d3fc0962af20e26aaef8b47339d48fab0758f47cbd469.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -3408,28 +2968,6 @@
         "height": 1800,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:b2ab733c485a6f3817e62ae406d32c036373a4746580992192fb4ce6062fd851.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/be3cefd76b1abe49849d58e9ee112cda06da031eb4af1b25dba377171c056fd7.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "86004080029750cfcd835e118d7a8e601535dcdb5d8721209643ed4f3562d3ad",
-        "source_sha256": "be3cefd76b1abe49849d58e9ee112cda06da031eb4af1b25dba377171c056fd7",
-        "bytes": 7350,
-        "width": 559,
-        "height": 223,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:be3cefd76b1abe49849d58e9ee112cda06da031eb4af1b25dba377171c056fd7.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/c1764e6691175ed36aed90e37ac5fed58d9bf4f3808f45c4d9ab7f719b1794db.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "16d7d9d4b746644aff7c64ba82c4229f4cf0d976bf7ede2c5310d26eb15b966c",
-        "source_sha256": "c1764e6691175ed36aed90e37ac5fed58d9bf4f3808f45c4d9ab7f719b1794db",
-        "bytes": 8800,
-        "width": 1131,
-        "height": 267,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:c1764e6691175ed36aed90e37ac5fed58d9bf4f3808f45c4d9ab7f719b1794db.webp"
       },
       "assets/textfold-images/anthropic/claude-3-model-card/c7cfba67eba7be81df1c689fd6be7736e31896d32f6b9ed4cb5ca24be3d84540.webp": {
         "provider": "assets-01",
@@ -3485,28 +3023,6 @@
         "height": 609,
         "license": "unrecorded",
         "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:e36fcc9a4f585192be9a42f69c89a407b89c7ee9ed97228e9db8837ab7064672.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "62e919ea8292ce43b9107619bb54d20c7a8cb3bd55dc06bab06193e617f14d37",
-        "source_sha256": "e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017",
-        "bytes": 28284,
-        "width": 595,
-        "height": 545,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017.webp"
-      },
-      "assets/textfold-images/anthropic/claude-3-model-card/e6b1082764c1c85c019cf72b29fed8ea53c9dfe22bee82bd16f401a2a222a9d6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "581c26ff3a9c2bab542b4174232a0e7bc2a2a41fd313420f45ab96688f7536a2",
-        "source_sha256": "e6b1082764c1c85c019cf72b29fed8ea53c9dfe22bee82bd16f401a2a222a9d6",
-        "bytes": 9942,
-        "width": 1179,
-        "height": 270,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-3-model-card@snapshot-2026-09-30:e6b1082764c1c85c019cf72b29fed8ea53c9dfe22bee82bd16f401a2a222a9d6.webp"
       },
       "assets/textfold-images/anthropic/claude-3-model-card/f374b82a4846bb6288a1e8f61f270d5e1e5eb237347bd364627200b01b818685.webp": {
         "provider": "assets-01",
@@ -8354,17 +7870,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-haiku-4-5-system-card@snapshot-2026-09-30:66b94e0316aac300e60178ad36bd449fabe4db5edc22b5561a60477524080f2c.webp"
       },
-      "assets/textfold-images/anthropic/claude-haiku-4-5-system-card/681b15abe6617de7cf1fed03ffb5a36d1b66bc5b1b2363a4cc4b02048f2b47e2.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5f3ce5e328f29fb83122b0eda4f490ce9d11234d1649c8fc047056375258f5ea",
-        "source_sha256": "681b15abe6617de7cf1fed03ffb5a36d1b66bc5b1b2363a4cc4b02048f2b47e2",
-        "bytes": 13654,
-        "width": 653,
-        "height": 485,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-haiku-4-5-system-card@snapshot-2026-09-30:681b15abe6617de7cf1fed03ffb5a36d1b66bc5b1b2363a4cc4b02048f2b47e2.webp"
-      },
       "assets/textfold-images/anthropic/claude-haiku-4-5-system-card/80a38463d08fbcb0eeed1fc72ee0af75b8529a128bfb67b199abad787e4d7e0d.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -8386,17 +7891,6 @@
         "height": 634,
         "license": "unrecorded",
         "use_id": "anthropic:claude-haiku-4-5-system-card@snapshot-2026-09-30:b5070e1ecf41490fd146a8ca87bd3efe8049b1494949d1fb1b81d91248af9089.webp"
-      },
-      "assets/textfold-images/anthropic/claude-haiku-4-5-system-card/c3bb5f152a66f90e5ac6c9971a68bb77e03a4da9065bbe594aa5e4a3a7f614bd.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "b0e0a0fbdcdafc2b211f67e1b9665f1bca5eccf04024df1c09367bce0e858992",
-        "source_sha256": "c3bb5f152a66f90e5ac6c9971a68bb77e03a4da9065bbe594aa5e4a3a7f614bd",
-        "bytes": 13320,
-        "width": 648,
-        "height": 487,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-haiku-4-5-system-card@snapshot-2026-09-30:c3bb5f152a66f90e5ac6c9971a68bb77e03a4da9065bbe594aa5e4a3a7f614bd.webp"
       },
       "assets/textfold-images/anthropic/claude-haiku-4-5-system-card/faa4ffe95f89425b0fb698c8641d7d622fca5c044d3a7a83bbecb43bd002fde0.webp": {
         "provider": "assets-01",
@@ -19735,17 +19229,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-5-model-card@snapshot-2026-09-30:1b8b746e2d39b335728013718808a7333abcdaf1c8980187b013c8eb468e9b46.webp"
       },
-      "assets/textfold-images/anthropic/claude-sonnet-3-5-model-card/993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1cc4d64ebd352f3db3ba9370193969727f294781ba0eb6ab8a69022ba95d7b89",
-        "source_sha256": "993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390",
-        "bytes": 26242,
-        "width": 598,
-        "height": 546,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-5-model-card@snapshot-2026-09-30:993120f372a6b8d7c8ee6291558c89c2d82d054ce5c975d4ff93f7f8ff5e0390.webp"
-      },
       "assets/textfold-images/anthropic/claude-sonnet-3-5-model-card/caadc25af64141ad6e41ab1f90386678a366b118f24f40105b657e6997650377.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -19756,31 +19239,9 @@
         "height": 1800,
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-5-model-card@snapshot-2026-09-30:caadc25af64141ad6e41ab1f90386678a366b118f24f40105b657e6997650377.webp"
-      },
-      "assets/textfold-images/anthropic/claude-sonnet-3-5-model-card/e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "62e919ea8292ce43b9107619bb54d20c7a8cb3bd55dc06bab06193e617f14d37",
-        "source_sha256": "e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017",
-        "bytes": 28284,
-        "width": 595,
-        "height": 545,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-5-model-card@snapshot-2026-09-30:e6344b05c59dc07cc174846a4500542f802ffdad12460483239cd8aa14bc3017.webp"
       }
     },
     "anthropic:claude-sonnet-3-7-system-card": {
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/016b03e6468864cd53b7c106894ab40d698784345a022dccbbd84665e273f6e9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ef186e0b6a1cb47e5a6dcc7ad2e57d45e970ffddba9e8bd7576a403f52943999",
-        "source_sha256": "016b03e6468864cd53b7c106894ab40d698784345a022dccbbd84665e273f6e9",
-        "bytes": 10084,
-        "width": 509,
-        "height": 148,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:016b03e6468864cd53b7c106894ab40d698784345a022dccbbd84665e273f6e9.webp"
-      },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/04d5f8d84999a617f8d5561c134bfd478d73267cfd9592f66a218b6bb4df98a0.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -19791,17 +19252,6 @@
         "height": 1373,
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:04d5f8d84999a617f8d5561c134bfd478d73267cfd9592f66a218b6bb4df98a0.webp"
-      },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/107424cea240fb0630fe83d5bf3276f60636f96c80115b96b1ed3b24215da917.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "3eeed8a6ac9ca1dff120cc753da3017635a326159aed9c916668ac0a64d78ff2",
-        "source_sha256": "107424cea240fb0630fe83d5bf3276f60636f96c80115b96b1ed3b24215da917",
-        "bytes": 34298,
-        "width": 660,
-        "height": 487,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:107424cea240fb0630fe83d5bf3276f60636f96c80115b96b1ed3b24215da917.webp"
       },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/1ac0a3c37ab6ed4277402cd8176550396424d76a79e2b1029a9ba108d7de832b.webp": {
         "provider": "assets-01",
@@ -19846,17 +19296,6 @@
         "height": 512,
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:312867b2f68fd8181717ddec6cf99b2b875f93168980331febe48b0a3b6578c2.webp"
-      },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/3308de8b19005a2129bd12fc7dacbfde001802ae47d7f10889e7fe12b0308034.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "3ee9c1f8f08cacd57e431aa3f36fbf753fdc3b63e20a754be803375d6da07d26",
-        "source_sha256": "3308de8b19005a2129bd12fc7dacbfde001802ae47d7f10889e7fe12b0308034",
-        "bytes": 7100,
-        "width": 512,
-        "height": 139,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:3308de8b19005a2129bd12fc7dacbfde001802ae47d7f10889e7fe12b0308034.webp"
       },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/36b88234c4ff2b3ffd18ff33b1a8a98892c588b73293b56612a9e1bb46d7571a.webp": {
         "provider": "assets-01",
@@ -19935,17 +19374,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:72385696deab50708ff1aedde34853fd76ba63f6b445691bb221b41f113b34db.webp"
       },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/812f50a056e80a8a59c9ba36976c0f4d8ae1a0e239f6e20f8eeafdbf5450c9c2.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "4abfc8d8c9b545758edfe46aa7a7842cbb489433ddac579f12add38d8837e80f",
-        "source_sha256": "812f50a056e80a8a59c9ba36976c0f4d8ae1a0e239f6e20f8eeafdbf5450c9c2",
-        "bytes": 7868,
-        "width": 509,
-        "height": 137,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:812f50a056e80a8a59c9ba36976c0f4d8ae1a0e239f6e20f8eeafdbf5450c9c2.webp"
-      },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/937fd38150befe621896a5b6074585f47961fdb6ffc847f8b7887b9e17c120e3.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -19957,17 +19385,6 @@
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:937fd38150befe621896a5b6074585f47961fdb6ffc847f8b7887b9e17c120e3.webp"
       },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/95d41779f99dcc99ab424e92a1f9708dd02db15c685681a8e1bdc2959d1d032a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "49182e881f13f9c797fc540886ebe5287f9954db677ffb91698e25325a1aa3d2",
-        "source_sha256": "95d41779f99dcc99ab424e92a1f9708dd02db15c685681a8e1bdc2959d1d032a",
-        "bytes": 24794,
-        "width": 595,
-        "height": 340,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:95d41779f99dcc99ab424e92a1f9708dd02db15c685681a8e1bdc2959d1d032a.webp"
-      },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/a2a9dbc82ca5359d22e80004d66d70ebe4da1f0268d5e86723cf719a6f04edde.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -19978,28 +19395,6 @@
         "height": 918,
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:a2a9dbc82ca5359d22e80004d66d70ebe4da1f0268d5e86723cf719a6f04edde.webp"
-      },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/a4f1fda50365eb4f923536d4f4e5d3dafccf5919d17f1c3605344b2e9736c5c3.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ccb0ef3b268111afc2345ff5be4ab8789171b78e092af4f5bd35469c38a9826a",
-        "source_sha256": "a4f1fda50365eb4f923536d4f4e5d3dafccf5919d17f1c3605344b2e9736c5c3",
-        "bytes": 33254,
-        "width": 598,
-        "height": 342,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:a4f1fda50365eb4f923536d4f4e5d3dafccf5919d17f1c3605344b2e9736c5c3.webp"
-      },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/ad3cb48248c12b333578c099d2451e5e1196b998a32868bf075b4808235517c2.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "12f71f278f3c65993d35ff4db8990a651e263eb6ee334200a8e6dec0913dd521",
-        "source_sha256": "ad3cb48248c12b333578c099d2451e5e1196b998a32868bf075b4808235517c2",
-        "bytes": 13134,
-        "width": 575,
-        "height": 371,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:ad3cb48248c12b333578c099d2451e5e1196b998a32868bf075b4808235517c2.webp"
       },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/b960a4aa85f4c66928f2f803657c546c645d2dca7df43d31965222aa9fd8eade.webp": {
         "provider": "assets-01",
@@ -20099,17 +19494,6 @@
         "height": 390,
         "license": "unrecorded",
         "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:e6efbad7d0106f51f9315023c473b9e18498419fd2a6a2a1b2582753a115471e.webp"
-      },
-      "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/ee45442babc1ec89832eb64e675c1c7dee0a68d93c84b5481ff054ece3212474.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "405d5e0d8b3f37dbd083862e9f8f888d09c2be05dea7520045e8fbe6e741c501",
-        "source_sha256": "ee45442babc1ec89832eb64e675c1c7dee0a68d93c84b5481ff054ece3212474",
-        "bytes": 20388,
-        "width": 570,
-        "height": 473,
-        "license": "unrecorded",
-        "use_id": "anthropic:claude-sonnet-3-7-system-card@snapshot-2026-09-30:ee45442babc1ec89832eb64e675c1c7dee0a68d93c84b5481ff054ece3212474.webp"
       },
       "assets/textfold-images/anthropic/claude-sonnet-3-7-system-card/eef063d6f62b94d35bab4cf315821987695436ef2b81198c6b06b406b124b139.webp": {
         "provider": "assets-01",
@@ -28703,17 +28087,6 @@
       }
     },
     "bytedance:seed2-1-model-card": {
-      "assets/textfold-images/bytedance/seed2-1-model-card/07c4dcee3a2f1bb10ba09cbe96ab83148f72e7ee94cb58c549bc42fe780d7e85.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "205d63dad7bc773ab91047ae1fb6e6dec109100566aa8248b7dc9901223345ee",
-        "source_sha256": "07c4dcee3a2f1bb10ba09cbe96ab83148f72e7ee94cb58c549bc42fe780d7e85",
-        "bytes": 71234,
-        "width": 515,
-        "height": 1723,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:07c4dcee3a2f1bb10ba09cbe96ab83148f72e7ee94cb58c549bc42fe780d7e85.webp"
-      },
       "assets/textfold-images/bytedance/seed2-1-model-card/14662008c0d3d5b0a3368a38317403476d939069a1374f7eae67070fcf6e2381.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -28846,28 +28219,6 @@
         "license": "unrecorded",
         "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:557d67233dad795624418f804e218ae93f1d918ea2fc967a9bcce9ea0de7eb12.webp"
       },
-      "assets/textfold-images/bytedance/seed2-1-model-card/5991d88e011aaba7b35460241949009b31c704b678b7e521ecdf03529be246f6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "189866ae745533daef826a2ed7d084b8c1ed38632c28132114fc8138b9a3067d",
-        "source_sha256": "5991d88e011aaba7b35460241949009b31c704b678b7e521ecdf03529be246f6",
-        "bytes": 108464,
-        "width": 384,
-        "height": 1707,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:5991d88e011aaba7b35460241949009b31c704b678b7e521ecdf03529be246f6.webp"
-      },
-      "assets/textfold-images/bytedance/seed2-1-model-card/6098b91eba6b73fcf54668404370f5fbf3e94db825e5954c1b6b944273987a10.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "89882d6524f1fbb4c10c4dcdc816a453f177513c2b24cc21fdfc43b239ff5400",
-        "source_sha256": "6098b91eba6b73fcf54668404370f5fbf3e94db825e5954c1b6b944273987a10",
-        "bytes": 11346,
-        "width": 581,
-        "height": 376,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:6098b91eba6b73fcf54668404370f5fbf3e94db825e5954c1b6b944273987a10.webp"
-      },
       "assets/textfold-images/bytedance/seed2-1-model-card/63b46b21051bbb859cd411434be5caf766eb3cb2440c0c244cab38e0afd4dcff.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -28878,17 +28229,6 @@
         "height": 1406,
         "license": "unrecorded",
         "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:63b46b21051bbb859cd411434be5caf766eb3cb2440c0c244cab38e0afd4dcff.webp"
-      },
-      "assets/textfold-images/bytedance/seed2-1-model-card/65cedb0c57fa5c7415a447482802a6c6ea2f8d21a1da7fedd2d2bcea1b0390dd.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "cfb97ba19f78f408992dc5cf35ecf64b88a5caa4265c1412c96f85f300c4b520",
-        "source_sha256": "65cedb0c57fa5c7415a447482802a6c6ea2f8d21a1da7fedd2d2bcea1b0390dd",
-        "bytes": 84062,
-        "width": 482,
-        "height": 1762,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:65cedb0c57fa5c7415a447482802a6c6ea2f8d21a1da7fedd2d2bcea1b0390dd.webp"
       },
       "assets/textfold-images/bytedance/seed2-1-model-card/66dd1725dfb8fa1164f8b79dda33dd6ad825bd1c44994a053f6cd2f8ce9a9fdc.webp": {
         "provider": "assets-01",
@@ -28978,17 +28318,6 @@
         "license": "unrecorded",
         "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:8321fd6f84a33f80c3e399f5fa79dc8434ff586478739a9f54d94c40006f6d1a.webp"
       },
-      "assets/textfold-images/bytedance/seed2-1-model-card/8f05310a7aebb5a5a032935ca08fda683677519904463626e7431f7d840b868a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5c13d40e2cfe90db52619102c76a6d2ec9afb6be056067841841e48880a04184",
-        "source_sha256": "8f05310a7aebb5a5a032935ca08fda683677519904463626e7431f7d840b868a",
-        "bytes": 70426,
-        "width": 384,
-        "height": 1690,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:8f05310a7aebb5a5a032935ca08fda683677519904463626e7431f7d840b868a.webp"
-      },
       "assets/textfold-images/bytedance/seed2-1-model-card/954c1ff6ac9a72f125cbc61c01230b1a87291e9c2aa5b78278843e78fdc86f0e.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -29066,17 +28395,6 @@
         "license": "unrecorded",
         "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:c0f79601e1ee382fcf79c6f0fc672da06e0d89df9c8b7815aab6c03d3ec8b598.webp"
       },
-      "assets/textfold-images/bytedance/seed2-1-model-card/c7e7d887213936fea160f02778e661f06cea33eb93ec3c4b8aefc4ff4894b331.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "3f66a1398c92d0c97e628f874f31385f936dcc35267ffebd502739f9984816bc",
-        "source_sha256": "c7e7d887213936fea160f02778e661f06cea33eb93ec3c4b8aefc4ff4894b331",
-        "bytes": 117808,
-        "width": 384,
-        "height": 1729,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:c7e7d887213936fea160f02778e661f06cea33eb93ec3c4b8aefc4ff4894b331.webp"
-      },
       "assets/textfold-images/bytedance/seed2-1-model-card/d7789a7dfaf972591c64b9f55d2e2244ffa4a600398cf8e327386fb390561967.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -29087,17 +28405,6 @@
         "height": 314,
         "license": "unrecorded",
         "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:d7789a7dfaf972591c64b9f55d2e2244ffa4a600398cf8e327386fb390561967.webp"
-      },
-      "assets/textfold-images/bytedance/seed2-1-model-card/d7e44e1843c2eeb8e5e40101932594bdc03181eda175856adb407135a1877a07.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a0c3d17a3a134d26bfd0b7915cbd08e47cb252739551422aa11a980103aa13c9",
-        "source_sha256": "d7e44e1843c2eeb8e5e40101932594bdc03181eda175856adb407135a1877a07",
-        "bytes": 47492,
-        "width": 476,
-        "height": 1493,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:d7e44e1843c2eeb8e5e40101932594bdc03181eda175856adb407135a1877a07.webp"
       },
       "assets/textfold-images/bytedance/seed2-1-model-card/df8253f63c264f8b18ed63c9c988ccebcf1a83a69141286c0223328c6dd06708.webp": {
         "provider": "assets-01",
@@ -29153,28 +28460,6 @@
         "height": 1459,
         "license": "unrecorded",
         "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:ee16bf34253c99c6fc51aa88d57f728ac98ceaf9678edca742bdaefc56635152.webp"
-      },
-      "assets/textfold-images/bytedance/seed2-1-model-card/f37efecf6e04e67b9d9535fa8a36538cd0ca0898d68a4eb26d610438b3ff57a6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1d6dd71da05712d5ee663c6dff32ff42b5e8c4c6624e5ed5628b1ffa8876e14b",
-        "source_sha256": "f37efecf6e04e67b9d9535fa8a36538cd0ca0898d68a4eb26d610438b3ff57a6",
-        "bytes": 35904,
-        "width": 487,
-        "height": 1237,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:f37efecf6e04e67b9d9535fa8a36538cd0ca0898d68a4eb26d610438b3ff57a6.webp"
-      },
-      "assets/textfold-images/bytedance/seed2-1-model-card/f7ae78a2c0484e2b5092750c71610d3353a1a8ee3e9b5b5ef8685a038ee139aa.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "0b3dbd9faf7f18879940206cc6a5d6abfeeef38d901adee5765263bd4d3219a7",
-        "source_sha256": "f7ae78a2c0484e2b5092750c71610d3353a1a8ee3e9b5b5ef8685a038ee139aa",
-        "bytes": 11732,
-        "width": 590,
-        "height": 453,
-        "license": "unrecorded",
-        "use_id": "bytedance:seed2-1-model-card@snapshot-2026-10-01:f7ae78a2c0484e2b5092750c71610d3353a1a8ee3e9b5b5ef8685a038ee139aa.webp"
       },
       "assets/textfold-images/bytedance/seed2-1-model-card/fc73d2e9b2596ebb0c4617b8c2e47e1c10f37ece1a3c86949b6ef7c3f71d5665.webp": {
         "provider": "assets-01",
@@ -31646,17 +30931,6 @@
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:06f30bef8e4c94475d3a791b0e8374737ac355e567557599654d4ab417e041ea.webp"
       },
-      "assets/textfold-images/cohere/command-a/088e145b81ac51626161236e4f03fa66db90f014ebd0bf250f83e51f2c35c40d.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a11f57a94d8ebaddf0bb9dd8f1f56eca5dace8f16f781917cd470047a234719f",
-        "source_sha256": "088e145b81ac51626161236e4f03fa66db90f014ebd0bf250f83e51f2c35c40d",
-        "bytes": 13670,
-        "width": 510,
-        "height": 531,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:088e145b81ac51626161236e4f03fa66db90f014ebd0bf250f83e51f2c35c40d.webp"
-      },
       "assets/textfold-images/cohere/command-a/3324876338762f9eaa2bcc22754650ed845eef057d3238e5614c4f46efa236fe.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -31668,17 +30942,6 @@
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:3324876338762f9eaa2bcc22754650ed845eef057d3238e5614c4f46efa236fe.webp"
       },
-      "assets/textfold-images/cohere/command-a/3504d1ce0a10723b53c793274e681553846241e35b9531d8ccbfbf103fa93184.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "92b7095af96345c65353b556ded75703b4df82be14da6421a0d0f165d5163039",
-        "source_sha256": "3504d1ce0a10723b53c793274e681553846241e35b9531d8ccbfbf103fa93184",
-        "bytes": 48922,
-        "width": 1290,
-        "height": 495,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:3504d1ce0a10723b53c793274e681553846241e35b9531d8ccbfbf103fa93184.webp"
-      },
       "assets/textfold-images/cohere/command-a/35939165851c39a0cee94b2054480cbad07f64945eb7c25c727cbf91bbcc6a73.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -31689,17 +30952,6 @@
         "height": 368,
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:35939165851c39a0cee94b2054480cbad07f64945eb7c25c727cbf91bbcc6a73.webp"
-      },
-      "assets/textfold-images/cohere/command-a/394baf78158fe241d5908fbdbfdd724213226ba46a14d1ca3fdab2e89750c4cb.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "091bbfa1ab73f4972de250f10ee85d7d9e7c45a8dc5049e8be158126a93f58a9",
-        "source_sha256": "394baf78158fe241d5908fbdbfdd724213226ba46a14d1ca3fdab2e89750c4cb",
-        "bytes": 46484,
-        "width": 1298,
-        "height": 478,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:394baf78158fe241d5908fbdbfdd724213226ba46a14d1ca3fdab2e89750c4cb.webp"
       },
       "assets/textfold-images/cohere/command-a/3f3d0623dcd45ca389eaccc34edf6de99a53d020cd94e29f0e4e2506f810c289.webp": {
         "provider": "assets-01",
@@ -31723,28 +30975,6 @@
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:4035d4bb1a1c9f3cf500fe73310766abfed388d9fd3777bf57afc2ad8e6f1311.webp"
       },
-      "assets/textfold-images/cohere/command-a/4e3fa5b4553353d488cbaa973abcf31da58ce4f64acb6d97c8c22857a3229011.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "2a02c33886058e5e62f78c91bd2c526baad8877dc5efc017bd6ffd432346ac7b",
-        "source_sha256": "4e3fa5b4553353d488cbaa973abcf31da58ce4f64acb6d97c8c22857a3229011",
-        "bytes": 8206,
-        "width": 556,
-        "height": 331,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:4e3fa5b4553353d488cbaa973abcf31da58ce4f64acb6d97c8c22857a3229011.webp"
-      },
-      "assets/textfold-images/cohere/command-a/5648760349e7cc1de63fffe1750a03deb4f9c72449baf7653db468a985f8f86f.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "d029a8bb1a39e3b06e459fa840075c8090fb4172ed7a6d9b4d8d8d2102f63a98",
-        "source_sha256": "5648760349e7cc1de63fffe1750a03deb4f9c72449baf7653db468a985f8f86f",
-        "bytes": 5570,
-        "width": 568,
-        "height": 253,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:5648760349e7cc1de63fffe1750a03deb4f9c72449baf7653db468a985f8f86f.webp"
-      },
       "assets/textfold-images/cohere/command-a/591514bd4a6b0ced0503558d9eb6ae87b553369ca7fbab860f16e7404ba616b5.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -31766,17 +30996,6 @@
         "height": 540,
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:5ca1ec89b16c644e8fea00ae9d55ed4f9c5f0f521be90e501364b7d4a8c69bc2.webp"
-      },
-      "assets/textfold-images/cohere/command-a/71024dc032571d83364b5ae25112b72a31f2aac316483a527e431439b53d6c41.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "23d07e5b18f3005d0ae1a37ebeb6ee2578d82450ac87e751a900e6408eb734e6",
-        "source_sha256": "71024dc032571d83364b5ae25112b72a31f2aac316483a527e431439b53d6c41",
-        "bytes": 19978,
-        "width": 548,
-        "height": 617,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:71024dc032571d83364b5ae25112b72a31f2aac316483a527e431439b53d6c41.webp"
       },
       "assets/textfold-images/cohere/command-a/8657f675c690f826bb38eb9e591be280a87d4f43278bfb19af91e3d9156ae342.webp": {
         "provider": "assets-01",
@@ -31833,28 +31052,6 @@
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:c04f164091bcd2b2aa44127e636b575e6ebc5418ad623dc8178c78e12302906f.webp"
       },
-      "assets/textfold-images/cohere/command-a/c39744b1939cfdf567bc9a960de56ae8f00069fe65a7cc89b5cd1dd71bfc17e9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "97f252c456d35fdffebfa15c854d18f171ec6cb80a790710604a7b16a82d09b9",
-        "source_sha256": "c39744b1939cfdf567bc9a960de56ae8f00069fe65a7cc89b5cd1dd71bfc17e9",
-        "bytes": 48562,
-        "width": 1279,
-        "height": 476,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:c39744b1939cfdf567bc9a960de56ae8f00069fe65a7cc89b5cd1dd71bfc17e9.webp"
-      },
-      "assets/textfold-images/cohere/command-a/d22fbfb8fa9ef6659ad96d13c53d4cb96778b74ca0689eada924ae9c770870f0.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "82c5d9e5beba7fee156ec95db2b4c34e4e0ddb7176b55cb362b4db0396fc2e6f",
-        "source_sha256": "d22fbfb8fa9ef6659ad96d13c53d4cb96778b74ca0689eada924ae9c770870f0",
-        "bytes": 10644,
-        "width": 570,
-        "height": 331,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:d22fbfb8fa9ef6659ad96d13c53d4cb96778b74ca0689eada924ae9c770870f0.webp"
-      },
       "assets/textfold-images/cohere/command-a/d853e59445ee7f625c272d895126b3d9459ba50d96144f72ebd15bd40c8ee33f.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -31865,17 +31062,6 @@
         "height": 418,
         "license": "CC-BY-4.0",
         "use_id": "cohere:command-a@arxiv-v2:d853e59445ee7f625c272d895126b3d9459ba50d96144f72ebd15bd40c8ee33f.webp"
-      },
-      "assets/textfold-images/cohere/command-a/ec24bad50b2ce1cd9c98ac651e2a88f4ed9e1f5e33b97cae3ee883a131da8a9d.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "8c8447d5d607a39686206826c210a2a6f0c0188bfb578f20e43382c555c5a49f",
-        "source_sha256": "ec24bad50b2ce1cd9c98ac651e2a88f4ed9e1f5e33b97cae3ee883a131da8a9d",
-        "bytes": 4724,
-        "width": 553,
-        "height": 259,
-        "license": "CC-BY-4.0",
-        "use_id": "cohere:command-a@arxiv-v2:ec24bad50b2ce1cd9c98ac651e2a88f4ed9e1f5e33b97cae3ee883a131da8a9d.webp"
       }
     },
     "cohere:tiny-aya": {
@@ -36236,17 +35422,6 @@
         "license": "unrecorded",
         "use_id": "google:gemini-2-5-deep-think-model-card@snapshot-2026-09-30:c26fadcfe6dcc4271b6d0f892f630c9c3fefc39cbee1c031c4be56ddd8da2003.webp"
       },
-      "assets/textfold-images/google/gemini-2-5-deep-think-model-card/e05803f0ac6aae3eac125da49045ee60146cca20925f04bdcf18cc4b78a86625.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "19a34334331bbbd46666eb61d584592be9290adaa1cc45549dce10508d41a44a",
-        "source_sha256": "e05803f0ac6aae3eac125da49045ee60146cca20925f04bdcf18cc4b78a86625",
-        "bytes": 36730,
-        "width": 1212,
-        "height": 593,
-        "license": "unrecorded",
-        "use_id": "google:gemini-2-5-deep-think-model-card@snapshot-2026-09-30:e05803f0ac6aae3eac125da49045ee60146cca20925f04bdcf18cc4b78a86625.webp"
-      },
       "assets/textfold-images/google/gemini-2-5-deep-think-model-card/ed17d3cb3963e1dadadbcb4f6162a9f79c20f7b3be76657fa53e4a21486c65e6.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -38360,17 +37535,6 @@
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:0238de2fa8b0d43fe7743147b6156ec7b049ee7083d3d2b9185b27ed829f82cd.webp"
       },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/0db39041fa4b8cd61dd67f12edd97db57ea0b75e1e4c363ee90b807005f10b98.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ed13747e82192c046e634bd574abb5ca2b6f16d74acc9110fa9e9303a6424c78",
-        "source_sha256": "0db39041fa4b8cd61dd67f12edd97db57ea0b75e1e4c363ee90b807005f10b98",
-        "bytes": 27292,
-        "width": 1301,
-        "height": 715,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:0db39041fa4b8cd61dd67f12edd97db57ea0b75e1e4c363ee90b807005f10b98.webp"
-      },
       "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/161f30e91861ecc0dbea4d08db68de409ee2efa204d8cda86a27c22506806685.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -38381,17 +37545,6 @@
         "height": 332,
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:161f30e91861ecc0dbea4d08db68de409ee2efa204d8cda86a27c22506806685.webp"
-      },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/2dd4d1e5ecaf69251c16b33d22fc3e90f8256ad68941581ba95f4a9329f22935.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5f679d1c4eee07936f36bd7948e15fed7fde805422bc3c7f374c1ac69d5c3cf7",
-        "source_sha256": "2dd4d1e5ecaf69251c16b33d22fc3e90f8256ad68941581ba95f4a9329f22935",
-        "bytes": 14046,
-        "width": 529,
-        "height": 390,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:2dd4d1e5ecaf69251c16b33d22fc3e90f8256ad68941581ba95f4a9329f22935.webp"
       },
       "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/2defef26439788c41efb5762eaf21c18fd053b90af3b3743581e70c6f70d0321.webp": {
         "provider": "assets-01",
@@ -38415,39 +37568,6 @@
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:4466fd641b53a8022a119164ad9018034dedf1e4e324a39d45e49b0243f10998.webp"
       },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/564b8cbf9404963ebb5f6dfda7d1401e489b908ef2b2ce9f429df7cb087c47e2.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "e3b3068fc6a678e6a8d067b09066905575fa980e1248a96245ded0ca4de130d8",
-        "source_sha256": "564b8cbf9404963ebb5f6dfda7d1401e489b908ef2b2ce9f429df7cb087c47e2",
-        "bytes": 20384,
-        "width": 526,
-        "height": 371,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:564b8cbf9404963ebb5f6dfda7d1401e489b908ef2b2ce9f429df7cb087c47e2.webp"
-      },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/5a700b97e16f31b4397fbff4eb612485462d846b50a0a03038983247d94b7117.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "fb70da24dda1e5a084a4e57d1578809182e91ef6fbe8ed664334b37d1284e438",
-        "source_sha256": "5a700b97e16f31b4397fbff4eb612485462d846b50a0a03038983247d94b7117",
-        "bytes": 11534,
-        "width": 584,
-        "height": 467,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:5a700b97e16f31b4397fbff4eb612485462d846b50a0a03038983247d94b7117.webp"
-      },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/5b5505cc19ef273ec534fc49f43afc3933cf2c1a8f965fa289bf47f74c5c2db5.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "3b5bbedc88cf74a189894311c2c7a45c2d0dd3f82811a1971f578c4d6a3237c3",
-        "source_sha256": "5b5505cc19ef273ec534fc49f43afc3933cf2c1a8f965fa289bf47f74c5c2db5",
-        "bytes": 11422,
-        "width": 585,
-        "height": 448,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:5b5505cc19ef273ec534fc49f43afc3933cf2c1a8f965fa289bf47f74c5c2db5.webp"
-      },
       "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/5c5175f9fa4a55afecabda8a87278897202ab6f630a9b4d302761f7ad738da32.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -38458,17 +37578,6 @@
         "height": 365,
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:5c5175f9fa4a55afecabda8a87278897202ab6f630a9b4d302761f7ad738da32.webp"
-      },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/6eade49ed0bc627f6313d0a7bb2e22bbeae4232ea164c178ca2cbee750c0cf47.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "17e5bc7d263b393208150828b558e3337db46659e4589011e9f8a052810c937f",
-        "source_sha256": "6eade49ed0bc627f6313d0a7bb2e22bbeae4232ea164c178ca2cbee750c0cf47",
-        "bytes": 15412,
-        "width": 614,
-        "height": 481,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:6eade49ed0bc627f6313d0a7bb2e22bbeae4232ea164c178ca2cbee750c0cf47.webp"
       },
       "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/71e0d9f1c0876aa31418103b9a828fcb4b0ffd2090819c27c06623e437c773b7.webp": {
         "provider": "assets-01",
@@ -38503,17 +37612,6 @@
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:7a207b7e4aa00b3e60e57115a4c334c7e6f96060bcbcd7a92e7e9f695a2f4720.webp"
       },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/b3279b3c6155d3bc81eef0eff2b2fb262fb1e3353514c2d129c1a045ca0b0651.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "e24ba361c5ec48e0013153470e72171cb1b7ffd80237f2334bc1bdb33f5bf23e",
-        "source_sha256": "b3279b3c6155d3bc81eef0eff2b2fb262fb1e3353514c2d129c1a045ca0b0651",
-        "bytes": 13708,
-        "width": 614,
-        "height": 467,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:b3279b3c6155d3bc81eef0eff2b2fb262fb1e3353514c2d129c1a045ca0b0651.webp"
-      },
       "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/d47716bc5ce013f9be466b4267f0fc390f09a471ea4553735dcae577d03c338c.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -38524,17 +37622,6 @@
         "height": 290,
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:d47716bc5ce013f9be466b4267f0fc390f09a471ea4553735dcae577d03c338c.webp"
-      },
-      "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/d527ddf10ae89ab2b2f6f756838001a4d369a2c36031fb1e4013876ad3f725b4.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "fe47080075e591486edf5785bb6020744b71ad08eed388b1d1e75914ab0af06e",
-        "source_sha256": "d527ddf10ae89ab2b2f6f756838001a4d369a2c36031fb1e4013876ad3f725b4",
-        "bytes": 23702,
-        "width": 971,
-        "height": 717,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-2-safety-evaluations@snapshot-2026-10-13:d527ddf10ae89ab2b2f6f756838001a4d369a2c36031fb1e4013876ad3f725b4.webp"
       },
       "assets/textfold-images/google/gemini-robotics-2-safety-evaluations/e6dd982e83e365b5dac920d9cec97769638814280d3f2c41903231170184c613.webp": {
         "provider": "assets-01",
@@ -38573,17 +37660,6 @@
       }
     },
     "google:gemini-robotics-on-device-model-card": {
-      "assets/textfold-images/google/gemini-robotics-on-device-model-card/378411bc1ab8ba9e338c42dbe9bacc80d855b0711ee44ac644bb7a0d90166c2a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "82e0fc324aed23026709db0c9a4eb0d7966dd097018800b6c12c85b056239ef8",
-        "source_sha256": "378411bc1ab8ba9e338c42dbe9bacc80d855b0711ee44ac644bb7a0d90166c2a",
-        "bytes": 13494,
-        "width": 615,
-        "height": 373,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-on-device-model-card@snapshot-2026-09-30:378411bc1ab8ba9e338c42dbe9bacc80d855b0711ee44ac644bb7a0d90166c2a.webp"
-      },
       "assets/textfold-images/google/gemini-robotics-on-device-model-card/3af53dd099f6af46f984a50982a3f7790882ead52b45ed54266275836f6f61ed.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -38594,17 +37670,6 @@
         "height": 393,
         "license": "unrecorded",
         "use_id": "google:gemini-robotics-on-device-model-card@snapshot-2026-09-30:3af53dd099f6af46f984a50982a3f7790882ead52b45ed54266275836f6f61ed.webp"
-      },
-      "assets/textfold-images/google/gemini-robotics-on-device-model-card/b9cc2b5244bbf749605d7e8f74adfa8ce324e1a7f8eed0aa06917e1b2293f8b9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "10d385e922749ca95f11589d6d0cbce31095da430090dd684fe1d58d12b552a0",
-        "source_sha256": "b9cc2b5244bbf749605d7e8f74adfa8ce324e1a7f8eed0aa06917e1b2293f8b9",
-        "bytes": 11908,
-        "width": 604,
-        "height": 371,
-        "license": "unrecorded",
-        "use_id": "google:gemini-robotics-on-device-model-card@snapshot-2026-09-30:b9cc2b5244bbf749605d7e8f74adfa8ce324e1a7f8eed0aa06917e1b2293f8b9.webp"
       }
     },
     "google:gemini-robotics-technical-report": {
@@ -52930,17 +51995,6 @@
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:311ee42d3c41ea30bf1c82dff353e007577b333749368274f2862b8e609ae1ab.webp"
       },
-      "assets/textfold-images/meta/nllb-200-technical-report/396311ba895c1bfd2f1d4384eeb8cc4d814df582e9706f7bf94e42fa278154de.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "2c8b46607aa849afc07e3d346c949f13099c84a844434a61602b76d563d5b45d",
-        "source_sha256": "396311ba895c1bfd2f1d4384eeb8cc4d814df582e9706f7bf94e42fa278154de",
-        "bytes": 9386,
-        "width": 451,
-        "height": 287,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:396311ba895c1bfd2f1d4384eeb8cc4d814df582e9706f7bf94e42fa278154de.webp"
-      },
       "assets/textfold-images/meta/nllb-200-technical-report/3cc781b8730e078159b618584146e891f3adc7afb96fa0f83620fa7f24daeb0a.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -52985,17 +52039,6 @@
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:4cca29635936f7c24df18ed0ddc7327a8701670e39aa237cc06ad0c8706ed0d7.webp"
       },
-      "assets/textfold-images/meta/nllb-200-technical-report/4d5bf506b606994567757c4b5bd5d0c546c954d2fea60090296ee1784e76eaec.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "3cf4ad84b02189f2932e40a533f680b1c172bdb3e2f6ecd673ffa7a7921700ba",
-        "source_sha256": "4d5bf506b606994567757c4b5bd5d0c546c954d2fea60090296ee1784e76eaec",
-        "bytes": 5380,
-        "width": 340,
-        "height": 234,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:4d5bf506b606994567757c4b5bd5d0c546c954d2fea60090296ee1784e76eaec.webp"
-      },
       "assets/textfold-images/meta/nllb-200-technical-report/4e6d491f55aebd2b305963f166c5816250c486f420b61cf5b0bc7774b0b11f19.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -53039,17 +52082,6 @@
         "height": 312,
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:4fdaf9e4bd6bc138d1d115edf4e5d59fcc47a3d486ca1cdd438533fe7a60af58.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/5208ea467eba8c6f838c60c697062e3c51addd7a5abfa5039b5b1e2b1f2314d5.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "4d47d31b8718840579039937bb1ee8cb49b765b606b8ef48ff5471b7666b00b9",
-        "source_sha256": "5208ea467eba8c6f838c60c697062e3c51addd7a5abfa5039b5b1e2b1f2314d5",
-        "bytes": 5636,
-        "width": 326,
-        "height": 287,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:5208ea467eba8c6f838c60c697062e3c51addd7a5abfa5039b5b1e2b1f2314d5.webp"
       },
       "assets/textfold-images/meta/nllb-200-technical-report/52d36906b28b96b8c608c0dad141295de99f74d60ccb91d2f6183d441ead1a07.webp": {
         "provider": "assets-01",
@@ -53150,28 +52182,6 @@
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:63cf1a9788ea2b9a6600acce99b6e0a3325ce4e5b32206284111391798737a95.webp"
       },
-      "assets/textfold-images/meta/nllb-200-technical-report/646ea7e7e6c8755650de33567e93ab7838f43c508bb202e16430961461043912.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "2eb2859d1797ca679686a5482d9c05a8fb1e1e375a0a467aa603c7f310d40277",
-        "source_sha256": "646ea7e7e6c8755650de33567e93ab7838f43c508bb202e16430961461043912",
-        "bytes": 25056,
-        "width": 537,
-        "height": 384,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:646ea7e7e6c8755650de33567e93ab7838f43c508bb202e16430961461043912.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/67fbef38322adf4fd32897b1ea378070498f31c357f1eefe24970fcb7af36249.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "777aca1c4947f2fa0385298c4b5e37b19cc9b01237fce6dfa0f9a0ae7d3b4473",
-        "source_sha256": "67fbef38322adf4fd32897b1ea378070498f31c357f1eefe24970fcb7af36249",
-        "bytes": 5664,
-        "width": 310,
-        "height": 270,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:67fbef38322adf4fd32897b1ea378070498f31c357f1eefe24970fcb7af36249.webp"
-      },
       "assets/textfold-images/meta/nllb-200-technical-report/69910d93fe43fcedfbeaaee02966ae7db4b689867a5ab6bf442268a307822b01.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -53193,17 +52203,6 @@
         "height": 387,
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:6d17679ed405956138163cc924d9e6cb120abee52b957f22bb6318a748d3f976.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/6f6066703f29059cd64da4a09cfc579dc4d8f563f30c6493ca9994a646f34d14.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5a42ae5ed328ee275f55174cfdba75552c9629d68546cae2a99e5d3b2141e8f9",
-        "source_sha256": "6f6066703f29059cd64da4a09cfc579dc4d8f563f30c6493ca9994a646f34d14",
-        "bytes": 24222,
-        "width": 509,
-        "height": 401,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:6f6066703f29059cd64da4a09cfc579dc4d8f563f30c6493ca9994a646f34d14.webp"
       },
       "assets/textfold-images/meta/nllb-200-technical-report/72a2ed9308976e1c6fa809e0f8db014775cfd8e3adbdf1f9fed95827035926ff.webp": {
         "provider": "assets-01",
@@ -53248,17 +52247,6 @@
         "height": 509,
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:80e2bdb443a098c3301003f5c8b261508ca2d96a1c1b259bb1f5e6e795553e1e.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/84176bc4b249338f0c2bd05962e78fcdd9fc2c6222235df5ce95f97226961280.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ca39b67eaabdacd5aa7d001401ccee057152c520158592254a368db15d85e040",
-        "source_sha256": "84176bc4b249338f0c2bd05962e78fcdd9fc2c6222235df5ce95f97226961280",
-        "bytes": 4820,
-        "width": 326,
-        "height": 279,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:84176bc4b249338f0c2bd05962e78fcdd9fc2c6222235df5ce95f97226961280.webp"
       },
       "assets/textfold-images/meta/nllb-200-technical-report/884a0e185da6cf3b5cc6e45403a736b544d43b5a5aeb89673b77887bc15c0199.webp": {
         "provider": "assets-01",
@@ -53469,17 +52457,6 @@
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:b868a7abebaf16d22d58b47a81e6246de04c78e48ac5bdfc8f23e53091f3a277.webp"
       },
-      "assets/textfold-images/meta/nllb-200-technical-report/b9348b454ecf4299c3522e764d4b707b1f19d173387378d55750d1987b6ab098.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "bc35f2c40c9d3b675a361bec6d50505160de1af53e41445c43cf0272dbaaee0b",
-        "source_sha256": "b9348b454ecf4299c3522e764d4b707b1f19d173387378d55750d1987b6ab098",
-        "bytes": 3170,
-        "width": 323,
-        "height": 259,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:b9348b454ecf4299c3522e764d4b707b1f19d173387378d55750d1987b6ab098.webp"
-      },
       "assets/textfold-images/meta/nllb-200-technical-report/b9faa653a009a44131b982b1ee52e003587de8a408fab3797a37c30c7783e32a.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -53501,17 +52478,6 @@
         "height": 401,
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:bc3607a68a1f3eafb1c06e96cd7abccec7387f91224dba402f75fea083ae18e0.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/bcbfca5a0bcafc49dabc1162ca9478bd2079fc9c21c96fcd4e0f786da996598e.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1ca49219dcba4f6cfc8cb0ca0de0dfefc1dfb1d44f808c1a06d4820557e2879a",
-        "source_sha256": "bcbfca5a0bcafc49dabc1162ca9478bd2079fc9c21c96fcd4e0f786da996598e",
-        "bytes": 19828,
-        "width": 804,
-        "height": 343,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:bcbfca5a0bcafc49dabc1162ca9478bd2079fc9c21c96fcd4e0f786da996598e.webp"
       },
       "assets/textfold-images/meta/nllb-200-technical-report/bdb947e8bff9a793839d662bd9d21cf1febfce04780c030f717e7d9646269292.webp": {
         "provider": "assets-01",
@@ -53568,17 +52534,6 @@
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:c6f04451d3a6a835fb4d02a7b9f196bc454cb37935f0f910ea25660e689b5d28.webp"
       },
-      "assets/textfold-images/meta/nllb-200-technical-report/c8d6466a1ff7dbe3f99ac87c6e56f02ca461468e94da9e8169f757e630c66cb8.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "c145007a65f52d4e6e4667660312ee1cb5edf1abf0f0e973652c23d52a44a34f",
-        "source_sha256": "c8d6466a1ff7dbe3f99ac87c6e56f02ca461468e94da9e8169f757e630c66cb8",
-        "bytes": 9286,
-        "width": 451,
-        "height": 289,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:c8d6466a1ff7dbe3f99ac87c6e56f02ca461468e94da9e8169f757e630c66cb8.webp"
-      },
       "assets/textfold-images/meta/nllb-200-technical-report/d7e0b6a4d6483d42b9b177ae144164b1177fac0ad51fb2be799b7eed925ac455.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -53600,17 +52555,6 @@
         "height": 584,
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:dc3a62d9194a88cf35d140c39dd54a91d338c54e34b1e84f63f64d4985e6c6ce.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/de45a772f631e4010fd65472a901ade8dbf4f9e7fd7f05897563d26de3b5b4fd.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "bfb9d389b3b7d9c22a835de024b83636dbc310113acfecc9f2dd85ba763149fa",
-        "source_sha256": "de45a772f631e4010fd65472a901ade8dbf4f9e7fd7f05897563d26de3b5b4fd",
-        "bytes": 4964,
-        "width": 365,
-        "height": 251,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:de45a772f631e4010fd65472a901ade8dbf4f9e7fd7f05897563d26de3b5b4fd.webp"
       },
       "assets/textfold-images/meta/nllb-200-technical-report/de9264e0f2c00e39b3e5e33640b46ad5e7b12cf5f779fc4a02eafd1d7db8b5ff.webp": {
         "provider": "assets-01",
@@ -53656,17 +52600,6 @@
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:f3fbbb9b3b65befe05db25aa442f03284e32ed9d905456f838accae8e5ee8e82.webp"
       },
-      "assets/textfold-images/meta/nllb-200-technical-report/f6d815e20161ff78b0c8307cd1db55a8003ad898d433d9f8fcfb0e0c1eb0e201.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a328bb1c446ca43442b16ae58ae24d664b77ad4911aa4cefc85fdaf6ffe1d909",
-        "source_sha256": "f6d815e20161ff78b0c8307cd1db55a8003ad898d433d9f8fcfb0e0c1eb0e201",
-        "bytes": 14118,
-        "width": 329,
-        "height": 304,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:f6d815e20161ff78b0c8307cd1db55a8003ad898d433d9f8fcfb0e0c1eb0e201.webp"
-      },
       "assets/textfold-images/meta/nllb-200-technical-report/fa4f6a8e38981b8c1de047277e18c269bedb3aed8f04bdbe9f62a68277eb00f9.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -53677,17 +52610,6 @@
         "height": 376,
         "license": "CC-BY-SA-4.0",
         "use_id": "meta:nllb-200-technical-report@arxiv-v3:fa4f6a8e38981b8c1de047277e18c269bedb3aed8f04bdbe9f62a68277eb00f9.webp"
-      },
-      "assets/textfold-images/meta/nllb-200-technical-report/fe1a85270779e92b3cc6d07e440d8b3e9f7060db25bb547c255fdb3e3e5cbd6a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "83316a2d44c86615c2d8fc6de5e2287cabad4c689a6b9448162944a9e47523af",
-        "source_sha256": "fe1a85270779e92b3cc6d07e440d8b3e9f7060db25bb547c255fdb3e3e5cbd6a",
-        "bytes": 3322,
-        "width": 321,
-        "height": 246,
-        "license": "CC-BY-SA-4.0",
-        "use_id": "meta:nllb-200-technical-report@arxiv-v3:fe1a85270779e92b3cc6d07e440d8b3e9f7060db25bb547c255fdb3e3e5cbd6a.webp"
       }
     },
     "meta:opt-open-pre-trained-transformer-language-models": {
@@ -58195,28 +57117,6 @@
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:036bd6c9aed49f34902cf29caddd0c61eb8c485c8914143e3d967fc8725ee09b.webp"
       },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/053a45c49cc28e8dc108345993c83657e2ed9690db1de9102d49b6e15b8428d3.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "871c318a87f8408cc43a08b229a7f44abafe89e13ab2fa2e53bca3046896ae3b",
-        "source_sha256": "053a45c49cc28e8dc108345993c83657e2ed9690db1de9102d49b6e15b8428d3",
-        "bytes": 22808,
-        "width": 562,
-        "height": 387,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:053a45c49cc28e8dc108345993c83657e2ed9690db1de9102d49b6e15b8428d3.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/0d7c4dd20edaa1b67869daa7e2e0c051fdf7c1ee0bfcc7b13e57b277e4b49745.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "c1d691d8d118721c5132feabb38159339afa5c4ad1236a683625e0d56d1a7917",
-        "source_sha256": "0d7c4dd20edaa1b67869daa7e2e0c051fdf7c1ee0bfcc7b13e57b277e4b49745",
-        "bytes": 11138,
-        "width": 396,
-        "height": 362,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:0d7c4dd20edaa1b67869daa7e2e0c051fdf7c1ee0bfcc7b13e57b277e4b49745.webp"
-      },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/1bae81d44c11d2f10286ba89cd5410870eeccdc895e0b3350e087dc17650905d.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -58294,61 +57194,6 @@
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:5eba54b9be0c6144dcdcb036b66c97202d3369091c406ee0100aa3335a34827c.webp"
       },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/6e67471acf4bc4cbdae221a893ccf5ba443acc8b4558b88e70398fc7c7508ec4.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a37e77b6ca5898c4aacb13be0f00a37329da8cef83e3d973d6b47baa5dbac871",
-        "source_sha256": "6e67471acf4bc4cbdae221a893ccf5ba443acc8b4558b88e70398fc7c7508ec4",
-        "bytes": 20650,
-        "width": 629,
-        "height": 398,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:6e67471acf4bc4cbdae221a893ccf5ba443acc8b4558b88e70398fc7c7508ec4.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/6ed68bed0ec17962917c8062a8148ad7f75e9f2bffdddad525fcd8a8be01b355.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "8a17869bf99d9f140a64fc42a93366c0e22bb9bc1ca20e42de19ddf033ce8417",
-        "source_sha256": "6ed68bed0ec17962917c8062a8148ad7f75e9f2bffdddad525fcd8a8be01b355",
-        "bytes": 21962,
-        "width": 367,
-        "height": 507,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:6ed68bed0ec17962917c8062a8148ad7f75e9f2bffdddad525fcd8a8be01b355.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/749a1c5edd811b5dec6155477b1471f7d81e9e3ec74d8423c6158fecaea62129.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "74a1df429aab6191096afba82c47190e7a034910751610d8d232ec8a0ede507c",
-        "source_sha256": "749a1c5edd811b5dec6155477b1471f7d81e9e3ec74d8423c6158fecaea62129",
-        "bytes": 18460,
-        "width": 598,
-        "height": 398,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:749a1c5edd811b5dec6155477b1471f7d81e9e3ec74d8423c6158fecaea62129.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/7afeea08e8ba56a324cc6af36386daafb0582aa8bc4e6f3bc70c6a07ea6e2248.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "e31b6470dd689b2be6ecb1e17272072083b532b386c6660c7da5bfc6c04a61d0",
-        "source_sha256": "7afeea08e8ba56a324cc6af36386daafb0582aa8bc4e6f3bc70c6a07ea6e2248",
-        "bytes": 20044,
-        "width": 601,
-        "height": 401,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:7afeea08e8ba56a324cc6af36386daafb0582aa8bc4e6f3bc70c6a07ea6e2248.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/7cd3aaf9b5609eeafdcaa4320137a1f29cec24e27de38e24002262de72787a80.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "2eecc1c1ae39a87e2e8e68858e4fb676f28d7a61ddc0061439c9beaef14bef08",
-        "source_sha256": "7cd3aaf9b5609eeafdcaa4320137a1f29cec24e27de38e24002262de72787a80",
-        "bytes": 20166,
-        "width": 589,
-        "height": 364,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:7cd3aaf9b5609eeafdcaa4320137a1f29cec24e27de38e24002262de72787a80.webp"
-      },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/7eeafcd54d50ba91b81fcd2a173533c735bacbbf1a1bdfde6bb3be2b2213bbac.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -58359,17 +57204,6 @@
         "height": 614,
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:7eeafcd54d50ba91b81fcd2a173533c735bacbbf1a1bdfde6bb3be2b2213bbac.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/7fdc7f459310a5aa19e5af3dd2a7cc1dd2f3d4cf814b2a97d7ffb5d3d4c1fe65.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ffa4c9a54401c898dac37f5be4b6720fa81ff58c1b75daa4521783c4742fcd47",
-        "source_sha256": "7fdc7f459310a5aa19e5af3dd2a7cc1dd2f3d4cf814b2a97d7ffb5d3d4c1fe65",
-        "bytes": 9158,
-        "width": 367,
-        "height": 365,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:7fdc7f459310a5aa19e5af3dd2a7cc1dd2f3d4cf814b2a97d7ffb5d3d4c1fe65.webp"
       },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/8c6427bd48097fa0959c889d84fa46297e667269f274a767affec971ebc06043.webp": {
         "provider": "assets-01",
@@ -58404,17 +57238,6 @@
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:95cd586db76a049e6065f11a4d7c26b4dd5a9ce9cb2b62070d55c42b6b3a2a47.webp"
       },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/99e758867266f5546fe15b23441cdcfec7a902558575055762c8f5e068f166c1.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f7dd39aa9f94f52ccb77681af21d28a845b2760a58222431c8d1f2ebcc57b76e",
-        "source_sha256": "99e758867266f5546fe15b23441cdcfec7a902558575055762c8f5e068f166c1",
-        "bytes": 9702,
-        "width": 492,
-        "height": 387,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:99e758867266f5546fe15b23441cdcfec7a902558575055762c8f5e068f166c1.webp"
-      },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/9aeafadeabb7f2e636f7a25e89f6c492bd86929b86486229a14343f6abec14fd.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -58425,17 +57248,6 @@
         "height": 484,
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:9aeafadeabb7f2e636f7a25e89f6c492bd86929b86486229a14343f6abec14fd.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/a2877503a217959e5249b86086548f5b3de5e916cd4ffa07d8b4d5981f0ce315.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "c7fd6d41525cbebadda0d68f8e12681dce31cae2523f9f14af875c37e8e17d32",
-        "source_sha256": "a2877503a217959e5249b86086548f5b3de5e916cd4ffa07d8b4d5981f0ce315",
-        "bytes": 21352,
-        "width": 634,
-        "height": 398,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:a2877503a217959e5249b86086548f5b3de5e916cd4ffa07d8b4d5981f0ce315.webp"
       },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/a825e420c7af1290659e6b7480b586b712a384f5d9282105ad0fdde18aff7ee3.webp": {
         "provider": "assets-01",
@@ -58459,17 +57271,6 @@
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:abe22d35fab804399bcf14e07c297bad58b2ec38f001b6253b705bf9b0d19d6c.webp"
       },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/b8b071795cae2be2687c2566b6135f1bd8b941ec20464ce293cfd9df3f699fa4.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "bcc518ab2d365bc07f3dfa46626af6963a95428f42baa38897aac011d7f22542",
-        "source_sha256": "b8b071795cae2be2687c2566b6135f1bd8b941ec20464ce293cfd9df3f699fa4",
-        "bytes": 10544,
-        "width": 368,
-        "height": 362,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:b8b071795cae2be2687c2566b6135f1bd8b941ec20464ce293cfd9df3f699fa4.webp"
-      },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/bb0a853535ded842691149b1b3760c6dd5ad6422de1eb4adab178e653eca8aa3.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -58491,61 +57292,6 @@
         "height": 637,
         "license": "unrecorded",
         "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:cf4324d826d0d2d7e03304342e24d4af39d532c7768bc591280ea9cd8a11f23d.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/e481644d446d1e6e32e7711c24d948be20c78eed507deb97a22f4eaf8693b55b.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "ea47f38f49c5d30ae9bdf5d36d5352272ef00a5082657718b0d2e65b185d87d0",
-        "source_sha256": "e481644d446d1e6e32e7711c24d948be20c78eed507deb97a22f4eaf8693b55b",
-        "bytes": 21246,
-        "width": 740,
-        "height": 501,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:e481644d446d1e6e32e7711c24d948be20c78eed507deb97a22f4eaf8693b55b.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/ee8d71adbe12424af9a0afa390067ceb53efefdb0970dc15908a4f4f8035a51d.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "901a9bc949bf073c7a2f743b3477c6d0f6d760a3095ac1c2aac2fb0790dd2a9d",
-        "source_sha256": "ee8d71adbe12424af9a0afa390067ceb53efefdb0970dc15908a4f4f8035a51d",
-        "bytes": 28884,
-        "width": 601,
-        "height": 429,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:ee8d71adbe12424af9a0afa390067ceb53efefdb0970dc15908a4f4f8035a51d.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/ef01fd2e385b3de72a48d40d4eaec871ad5cc0c086da419537c75ace88cbb677.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "38dccae6094a9e7ba95821d036e3668c09bd9bede4313b1d6dbc36d4c65f685a",
-        "source_sha256": "ef01fd2e385b3de72a48d40d4eaec871ad5cc0c086da419537c75ace88cbb677",
-        "bytes": 21320,
-        "width": 625,
-        "height": 398,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:ef01fd2e385b3de72a48d40d4eaec871ad5cc0c086da419537c75ace88cbb677.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/f42a730fc9916a70d89d662ed34dc00e4cc5ab2c50d7eb25f44f1495ceacd861.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f647e0e58bac54796f10a273b948e249da385fba191fcb74ede30dfe7e2cc2ad",
-        "source_sha256": "f42a730fc9916a70d89d662ed34dc00e4cc5ab2c50d7eb25f44f1495ceacd861",
-        "bytes": 23726,
-        "width": 601,
-        "height": 395,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:f42a730fc9916a70d89d662ed34dc00e4cc5ab2c50d7eb25f44f1495ceacd861.webp"
-      },
-      "assets/textfold-images/microsoft/mai-thinking-1-technical-report/f77bd5c0ed2663de8a7ad2fbc8541b18875846e479604517ece65be498de1fed.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "887df6a8c90926fb6d660ca4222f1d340a2ded69856b83b4d29faa10c9ca1484",
-        "source_sha256": "f77bd5c0ed2663de8a7ad2fbc8541b18875846e479604517ece65be498de1fed",
-        "bytes": 19802,
-        "width": 625,
-        "height": 407,
-        "license": "unrecorded",
-        "use_id": "microsoft:mai-thinking-1-technical-report@snapshot-2026-10-01:f77bd5c0ed2663de8a7ad2fbc8541b18875846e479604517ece65be498de1fed.webp"
       },
       "assets/textfold-images/microsoft/mai-thinking-1-technical-report/faedfd4ff8f614af2f0d059726c8deb00223bb38b06123dc308136ea86b51d66.webp": {
         "provider": "assets-01",
@@ -69393,17 +68139,6 @@
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:12da66fc1ec494dd8560a35202f9fbae03cf7b39420f34eda66fde7536b47403.webp"
       },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/219f2a6087d4fe09a9da4b2506d1edb646a7f8e94ee96ae713bd1aed197dc2e2.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "923b7746067138e83a1d79f798e722fcfa0bf0b0bfa86ff9e947b3d863765e93",
-        "source_sha256": "219f2a6087d4fe09a9da4b2506d1edb646a7f8e94ee96ae713bd1aed197dc2e2",
-        "bytes": 10032,
-        "width": 456,
-        "height": 259,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:219f2a6087d4fe09a9da4b2506d1edb646a7f8e94ee96ae713bd1aed197dc2e2.webp"
-      },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/27640fed286aaf04d42a7259329aaa281b300acfe341b151fe1507d9712f9041.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -69436,17 +68171,6 @@
         "height": 632,
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:3063dff1bbc1f177e529f34548d220004308ae5daad187c1eaa5e94bda51c1ca.webp"
-      },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/325c39f18094501b5f7648c24c097c9bec7e446f682cf47c016136637ace70fe.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "344e7a6c4fadd4c68f9271cc5cdd6ac345a69c61f94b236ea6bf9a896253044c",
-        "source_sha256": "325c39f18094501b5f7648c24c097c9bec7e446f682cf47c016136637ace70fe",
-        "bytes": 8038,
-        "width": 335,
-        "height": 287,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:325c39f18094501b5f7648c24c097c9bec7e446f682cf47c016136637ace70fe.webp"
       },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/33caa447245ade4bba87d5f353f42a0c0a6a917018425d8ae6f4cc3731efa56b.webp": {
         "provider": "assets-01",
@@ -69547,17 +68271,6 @@
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:72a4909daa89f2dc7d0aed005de3faaa2a5db5d166a00e9f5253d2fd87575861.webp"
       },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/74f20312d92b23e801ffec1e85a9081a7b3d06bf86d73bb10fc0faf99935fc5e.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "4003793d0559446172fbff7c4014068f1daa17efab23272d9596ec1adcba5b7d",
-        "source_sha256": "74f20312d92b23e801ffec1e85a9081a7b3d06bf86d73bb10fc0faf99935fc5e",
-        "bytes": 6406,
-        "width": 456,
-        "height": 240,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:74f20312d92b23e801ffec1e85a9081a7b3d06bf86d73bb10fc0faf99935fc5e.webp"
-      },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/759d582d9903198a1fc83abf20af2b26167f046827123b51ab45f7226c0305a8.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -69624,17 +68337,6 @@
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:8a74c38d7b0d34d0eed6a599526ec5bb6b784bac854e5c8cfba0d1a72ae6f631.webp"
       },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/903bb160da36a7504a239e44882519cf5ce031b32886f38115d3ce928dcbc3c0.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1ecf2fb6a1e45b68c4a5b4977c747f1b639678c2dac49bfeb506f58296de213f",
-        "source_sha256": "903bb160da36a7504a239e44882519cf5ce031b32886f38115d3ce928dcbc3c0",
-        "bytes": 10994,
-        "width": 454,
-        "height": 251,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:903bb160da36a7504a239e44882519cf5ce031b32886f38115d3ce928dcbc3c0.webp"
-      },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/90f6cbe9d27aab03066bfb8c00678d30ad353051569f1ffd8c1cdafd58d41fe9.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -69645,17 +68347,6 @@
         "height": 390,
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:90f6cbe9d27aab03066bfb8c00678d30ad353051569f1ffd8c1cdafd58d41fe9.webp"
-      },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/a4e35a2d55ea939517a1c4d392eda3fa74cfa4889cc9378907cb1a8fabfa8308.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "432aa3288bdb5e4df3bf77ed1ac9db06f1aad055e878156b91c159f878b10d92",
-        "source_sha256": "a4e35a2d55ea939517a1c4d392eda3fa74cfa4889cc9378907cb1a8fabfa8308",
-        "bytes": 8846,
-        "width": 454,
-        "height": 240,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:a4e35a2d55ea939517a1c4d392eda3fa74cfa4889cc9378907cb1a8fabfa8308.webp"
       },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/a81b5c7bec18559e3e34c702ff1253e53b2bdf150bd2cb87e08a90f43d21ff8d.webp": {
         "provider": "assets-01",
@@ -69756,17 +68447,6 @@
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:d51997d9580727ce3a70d64e0ddf4e9caa6494dad34a6bbf6f816fa3699db6bb.webp"
       },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/d9e1682b693ffd5ebbeb7fcabb6dc4c92620a5e65c4dbf7d308bf31e26bf87bb.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "652692ed9165a4e44147f6216d65c6e6ab9f6f6675a9d68405b4ea6a90ae356d",
-        "source_sha256": "d9e1682b693ffd5ebbeb7fcabb6dc4c92620a5e65c4dbf7d308bf31e26bf87bb",
-        "bytes": 9326,
-        "width": 343,
-        "height": 287,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:d9e1682b693ffd5ebbeb7fcabb6dc4c92620a5e65c4dbf7d308bf31e26bf87bb.webp"
-      },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/da8c9512c04e587ad88224ab0c8c70200873c4b233f8ab8cbd5d2ca0d9e49f8e.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -69777,17 +68457,6 @@
         "height": 454,
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:da8c9512c04e587ad88224ab0c8c70200873c4b233f8ab8cbd5d2ca0d9e49f8e.webp"
-      },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/dbf3d63f04e7889f1c6928a07aaac0b3419ea4f295d2412e37f143e2ffb81a31.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "75b6d19bb9b8ca0bc4174d5abd5efbc6aa93af53f299c9881a170e9c0a1abb7a",
-        "source_sha256": "dbf3d63f04e7889f1c6928a07aaac0b3419ea4f295d2412e37f143e2ffb81a31",
-        "bytes": 9364,
-        "width": 456,
-        "height": 251,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:dbf3d63f04e7889f1c6928a07aaac0b3419ea4f295d2412e37f143e2ffb81a31.webp"
       },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/e3a08b969291dbd5555347d18d52ccf3418c430e6e582f7068b64e9b298d60a1.webp": {
         "provider": "assets-01",
@@ -69800,17 +68469,6 @@
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:e3a08b969291dbd5555347d18d52ccf3418c430e6e582f7068b64e9b298d60a1.webp"
       },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/e4101889f25e5df98e2a169ee756d423766afe9cdc021976e68d89289b7b01f6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f4a752f4e4a460bc19c79403ae06106929a2fca8dee1739a48349ea2101cc115",
-        "source_sha256": "e4101889f25e5df98e2a169ee756d423766afe9cdc021976e68d89289b7b01f6",
-        "bytes": 6078,
-        "width": 456,
-        "height": 240,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:e4101889f25e5df98e2a169ee756d423766afe9cdc021976e68d89289b7b01f6.webp"
-      },
       "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/e8cfb85a12f8db9a2c9a42ba9afe8b3b44dcc0c1df7d9c50845653b31bba6e5f.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -69821,17 +68479,6 @@
         "height": 673,
         "license": "unrecorded",
         "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:e8cfb85a12f8db9a2c9a42ba9afe8b3b44dcc0c1df7d9c50845653b31bba6e5f.webp"
-      },
-      "assets/textfold-images/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/ea1ae35a3bda3057178e09c9938a42a942f5e5e0cc417b6fd3819ef36c6c5975.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "1168591306ecd9f100dce996ce7ab313e70417712a9363b2d263cce56c5845ff",
-        "source_sha256": "ea1ae35a3bda3057178e09c9938a42a942f5e5e0cc417b6fd3819ef36c6c5975",
-        "bytes": 8194,
-        "width": 340,
-        "height": 287,
-        "license": "unrecorded",
-        "use_id": "openai:addendum-to-gpt-6-astra-system-card-gpt-6-1-sol@snapshot-2026-09-30:ea1ae35a3bda3057178e09c9938a42a942f5e5e0cc417b6fd3819ef36c6c5975.webp"
       }
     },
     "openai:chatgpt-agent-system-card": {
@@ -70101,17 +68748,6 @@
         "license": "unrecorded",
         "use_id": "openai:deep-research-system-card@snapshot-2026-09-30:3f4a95cb0377ba72a6ca9fa9581d00bde910f8da411ca484b53bb35ae7728c96.webp"
       },
-      "assets/textfold-images/openai/deep-research-system-card/429fe40ce15b164b4376d6fffd89c7851eb01f7851960fe35c594ed3b219b8f1.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "91e27092fd022fd2078c0d1129808ea1437154432f90f7a688d650ebcbd81283",
-        "source_sha256": "429fe40ce15b164b4376d6fffd89c7851eb01f7851960fe35c594ed3b219b8f1",
-        "bytes": 26826,
-        "width": 1131,
-        "height": 387,
-        "license": "unrecorded",
-        "use_id": "openai:deep-research-system-card@snapshot-2026-09-30:429fe40ce15b164b4376d6fffd89c7851eb01f7851960fe35c594ed3b219b8f1.webp"
-      },
       "assets/textfold-images/openai/deep-research-system-card/47b60ca2bb5eafe0ba76eccf1ae379e86572c95637a45b50563ca0d0b660840e.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -70144,17 +68780,6 @@
         "height": 453,
         "license": "unrecorded",
         "use_id": "openai:deep-research-system-card@snapshot-2026-09-30:56d5331ce3b256101494af656a656d1632a2585c9a71fc1449b428a269b9dbb7.webp"
-      },
-      "assets/textfold-images/openai/deep-research-system-card/598d01653014fd86335fb09326fa769482c0a2fe1cd41a5a83f833575e46e4bb.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "9564ee5580c0885f3f8a38297427a048a91e8c578d19ccb6fc629e1a6734c477",
-        "source_sha256": "598d01653014fd86335fb09326fa769482c0a2fe1cd41a5a83f833575e46e4bb",
-        "bytes": 22656,
-        "width": 1131,
-        "height": 387,
-        "license": "unrecorded",
-        "use_id": "openai:deep-research-system-card@snapshot-2026-09-30:598d01653014fd86335fb09326fa769482c0a2fe1cd41a5a83f833575e46e4bb.webp"
       },
       "assets/textfold-images/openai/deep-research-system-card/68b9aa26fada262ab0ff97c3f7f82b0dba84902aa7f53165398b1ee3005b5181.webp": {
         "provider": "assets-01",
@@ -71204,17 +69829,6 @@
         "license": "unrecorded",
         "use_id": "openai:gpt-5-4-thinking-system-card@snapshot-2026-09-30:42fdc0521097b713e794fabe7c3e2608e089aaf350e7f56559f6901d5d108658.webp"
       },
-      "assets/textfold-images/openai/gpt-5-4-thinking-system-card/4ea9e197ed7467248a724a25f809a8dbff36cb4e93e13dc36fc101566faee93a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "52ffcacb12a4f94c3c66975b4a2a86236e0f23dea585dfedad0d0f1bf93dcaa0",
-        "source_sha256": "4ea9e197ed7467248a724a25f809a8dbff36cb4e93e13dc36fc101566faee93a",
-        "bytes": 11380,
-        "width": 434,
-        "height": 318,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-4-thinking-system-card@snapshot-2026-09-30:4ea9e197ed7467248a724a25f809a8dbff36cb4e93e13dc36fc101566faee93a.webp"
-      },
       "assets/textfold-images/openai/gpt-5-4-thinking-system-card/7bd19755fe0d4be3a56782332b3ad872d9dc6bdd53635998139ec7565454263c.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -71303,17 +69917,6 @@
         "license": "unrecorded",
         "use_id": "openai:gpt-5-4-thinking-system-card@snapshot-2026-09-30:cd27d11ab4cd1354d5b3f57f805858de29422f6bc8616f357db46f16fdaa5371.webp"
       },
-      "assets/textfold-images/openai/gpt-5-4-thinking-system-card/d0b590fecd743fd597469d52a880bbb40811926f2fb0cce4a368c88e3bbb11d6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "78c3a10a613f77191039a8e908ed35a433d4c4c8f4864c2ea837e362dad96c17",
-        "source_sha256": "d0b590fecd743fd597469d52a880bbb40811926f2fb0cce4a368c88e3bbb11d6",
-        "bytes": 7816,
-        "width": 412,
-        "height": 318,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-4-thinking-system-card@snapshot-2026-09-30:d0b590fecd743fd597469d52a880bbb40811926f2fb0cce4a368c88e3bbb11d6.webp"
-      },
       "assets/textfold-images/openai/gpt-5-4-thinking-system-card/d5c3ec06e4758687a9f46e7dde77cae6a2070ee9c9709ebc3d211ecef2f8859e.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -71324,17 +69927,6 @@
         "height": 715,
         "license": "unrecorded",
         "use_id": "openai:gpt-5-4-thinking-system-card@snapshot-2026-09-30:d5c3ec06e4758687a9f46e7dde77cae6a2070ee9c9709ebc3d211ecef2f8859e.webp"
-      },
-      "assets/textfold-images/openai/gpt-5-4-thinking-system-card/d5fc0ec9a7f93bdd5582bb84d46c54834362e66387e42a609ea2789628efa5eb.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a9a3918b71ba41f4293799d930e174a6271e44e09847b686a93ff881264e5870",
-        "source_sha256": "d5fc0ec9a7f93bdd5582bb84d46c54834362e66387e42a609ea2789628efa5eb",
-        "bytes": 10706,
-        "width": 415,
-        "height": 362,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-4-thinking-system-card@snapshot-2026-09-30:d5fc0ec9a7f93bdd5582bb84d46c54834362e66387e42a609ea2789628efa5eb.webp"
       },
       "assets/textfold-images/openai/gpt-5-4-thinking-system-card/d7bba31ca53330c4b34bdfb97c5e43fe2aa8edfa91197158270fecb4d86d6b14.webp": {
         "provider": "assets-01",
@@ -71516,17 +70108,6 @@
         "license": "unrecorded",
         "use_id": "openai:gpt-5-5-system-card@snapshot-2026-09-30:2361e4c948089782e72ada1c9b8dfca4c0860e4b0058cb19e9ea5f48cfeca539.webp"
       },
-      "assets/textfold-images/openai/gpt-5-5-system-card/308bc9c473d96948208a5afebbe267b3cd35452fb837c8e68f7d76e1110c3f3e.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a7f8c1ef02dd97b45f891e3ded34629a39f0267ea746ee0a4c6509577fc13ff7",
-        "source_sha256": "308bc9c473d96948208a5afebbe267b3cd35452fb837c8e68f7d76e1110c3f3e",
-        "bytes": 8248,
-        "width": 406,
-        "height": 384,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-5-system-card@snapshot-2026-09-30:308bc9c473d96948208a5afebbe267b3cd35452fb837c8e68f7d76e1110c3f3e.webp"
-      },
       "assets/textfold-images/openai/gpt-5-5-system-card/41230e31abe2eac43ba8d61dc4c51e0f4db45952035a13722be835cf7fa70659.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -71593,17 +70174,6 @@
         "license": "unrecorded",
         "use_id": "openai:gpt-5-5-system-card@snapshot-2026-09-30:883ca4e487d7f7e1bc9644133bb5457aa3b7dc891abf44760cc271d92c587f20.webp"
       },
-      "assets/textfold-images/openai/gpt-5-5-system-card/97001aea18003e3493b1420941351ed9dfc30976be0a0fb11ec1d0b2db8226e4.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "7b3d112d128d45fb15e4961598de90fe0351ee853d50de9e09f29b35911d23ff",
-        "source_sha256": "97001aea18003e3493b1420941351ed9dfc30976be0a0fb11ec1d0b2db8226e4",
-        "bytes": 6804,
-        "width": 390,
-        "height": 384,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-5-system-card@snapshot-2026-09-30:97001aea18003e3493b1420941351ed9dfc30976be0a0fb11ec1d0b2db8226e4.webp"
-      },
       "assets/textfold-images/openai/gpt-5-5-system-card/a7cf7b2bb2cff7f65e53179dd4b78fce5cc5557b8382535a54128f2af76eafcd.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -71614,17 +70184,6 @@
         "height": 554,
         "license": "unrecorded",
         "use_id": "openai:gpt-5-5-system-card@snapshot-2026-09-30:a7cf7b2bb2cff7f65e53179dd4b78fce5cc5557b8382535a54128f2af76eafcd.webp"
-      },
-      "assets/textfold-images/openai/gpt-5-5-system-card/b15fd6091ec0b29c27ae21065790f6e2feb69fb9e88d19ee931b67cf2acabd54.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5981082c8adb95becdac5b688f053cbf78d86a54f05b6ad34a100f281432e9e4",
-        "source_sha256": "b15fd6091ec0b29c27ae21065790f6e2feb69fb9e88d19ee931b67cf2acabd54",
-        "bytes": 9450,
-        "width": 462,
-        "height": 382,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-5-system-card@snapshot-2026-09-30:b15fd6091ec0b29c27ae21065790f6e2feb69fb9e88d19ee931b67cf2acabd54.webp"
       },
       "assets/textfold-images/openai/gpt-5-5-system-card/bdfb655cb8e899480e70a673f5c583097dbc38f663a411fb1ddb3c5487a4ac6d.webp": {
         "provider": "assets-01",
@@ -72235,17 +70794,6 @@
         "license": "unrecorded",
         "use_id": "openai:gpt-5-6-preview-system-card@snapshot-2026-09-30:c41143acf5daebafd29d06a319abd544703e12690ed6b3cae3b23bed0dd13151.webp"
       },
-      "assets/textfold-images/openai/gpt-5-6-preview-system-card/d44c705d45bc8229bce450f1fd8f076b89293ea3a2b3429aadb549d77b7a923e.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "d1a7ad1d8d4eed76e7d2aaa45affe50ce2452592a7374449f90c960a19f96434",
-        "source_sha256": "d44c705d45bc8229bce450f1fd8f076b89293ea3a2b3429aadb549d77b7a923e",
-        "bytes": 14282,
-        "width": 512,
-        "height": 393,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-6-preview-system-card@snapshot-2026-09-30:d44c705d45bc8229bce450f1fd8f076b89293ea3a2b3429aadb549d77b7a923e.webp"
-      },
       "assets/textfold-images/openai/gpt-5-6-preview-system-card/da803d8433684370fa3684e3caef957abf005ff1e9dd7cad5599f25951ceb84a.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -72322,17 +70870,6 @@
         "height": 537,
         "license": "unrecorded",
         "use_id": "openai:gpt-5-6-preview-system-card@snapshot-2026-09-30:f25e10f72a7ec5625167517a639d0e2da625d4b0b92b7be23dc6456256c0aad5.webp"
-      },
-      "assets/textfold-images/openai/gpt-5-6-preview-system-card/f3bbc649660419c6afabfa334874931d4c8dfc9e5a564cfc96778f8f54846a1f.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "b6d1cf6eec247ed5a00357960352c1fff058b735d19b484062a69bc76ddae7b3",
-        "source_sha256": "f3bbc649660419c6afabfa334874931d4c8dfc9e5a564cfc96778f8f54846a1f",
-        "bytes": 14488,
-        "width": 515,
-        "height": 393,
-        "license": "unrecorded",
-        "use_id": "openai:gpt-5-6-preview-system-card@snapshot-2026-09-30:f3bbc649660419c6afabfa334874931d4c8dfc9e5a564cfc96778f8f54846a1f.webp"
       },
       "assets/textfold-images/openai/gpt-5-6-preview-system-card/f3cd7f1dacb6b2a1962b63d0f8c52202f4a943fd8d684443bcfc144eef74dcb9.webp": {
         "provider": "assets-01",
@@ -75518,17 +74055,6 @@
         "license": "unrecorded",
         "use_id": "openai:improving-image-generation-with-better-captions@snapshot-2026-10-01:c3f410748aee4103d5f050be6af0c366b85d3a28185ffaa60d48aef78f570577.webp"
       },
-      "assets/textfold-images/openai/improving-image-generation-with-better-captions/d535b78fde576275f07dcc9a431723a83b4506bb92259cff033766f945dcce55.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "b31ecd33725919ea8a346f360cb6e6f996e92cd37022b8f7c80427f6457a153f",
-        "source_sha256": "d535b78fde576275f07dcc9a431723a83b4506bb92259cff033766f945dcce55",
-        "bytes": 17658,
-        "width": 506,
-        "height": 376,
-        "license": "unrecorded",
-        "use_id": "openai:improving-image-generation-with-better-captions@snapshot-2026-10-01:d535b78fde576275f07dcc9a431723a83b4506bb92259cff033766f945dcce55.webp"
-      },
       "assets/textfold-images/openai/improving-image-generation-with-better-captions/ebbd868c38b4e1e402c0fd15b4b56c6db20251e522f164285f2cbb951d84c159.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -75539,17 +74065,6 @@
         "height": 626,
         "license": "unrecorded",
         "use_id": "openai:improving-image-generation-with-better-captions@snapshot-2026-10-01:ebbd868c38b4e1e402c0fd15b4b56c6db20251e522f164285f2cbb951d84c159.webp"
-      },
-      "assets/textfold-images/openai/improving-image-generation-with-better-captions/ec14501fa982193e7cdcfd64c65be936ce98105716c8dd972860254ffe9c5343.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "67ad3c7d9e69254053f2951a21df3567f98e33e88f6bd062cb2e4b490eee805c",
-        "source_sha256": "ec14501fa982193e7cdcfd64c65be936ce98105716c8dd972860254ffe9c5343",
-        "bytes": 21496,
-        "width": 501,
-        "height": 376,
-        "license": "unrecorded",
-        "use_id": "openai:improving-image-generation-with-better-captions@snapshot-2026-10-01:ec14501fa982193e7cdcfd64c65be936ce98105716c8dd972860254ffe9c5343.webp"
       },
       "assets/textfold-images/openai/improving-image-generation-with-better-captions/f1a3a92290c91de541e257c52488adea619d49af68662c594451a5ab5f28a5dd.webp": {
         "provider": "assets-01",
@@ -75975,17 +74490,6 @@
         "license": "unrecorded",
         "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:1616db1fb0795bde944c20c72e558cc49fe57f60565de832dc16f6618258f14a.webp"
       },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/17f0c2bf9f41e76f28dea8208d00bdcd9e1f9c249809b4b188d0b1c56be4e0e6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "b1347b37fa06441661ed5ac1b8a009f0fa5ab7e03dbf78422d65a85b63099b4b",
-        "source_sha256": "17f0c2bf9f41e76f28dea8208d00bdcd9e1f9c249809b4b188d0b1c56be4e0e6",
-        "bytes": 12114,
-        "width": 403,
-        "height": 439,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:17f0c2bf9f41e76f28dea8208d00bdcd9e1f9c249809b4b188d0b1c56be4e0e6.webp"
-      },
       "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/18fa357e2097d94b8e560b6a383bedde2048973ea6ff372046e72beb038ee9e2.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -76007,28 +74511,6 @@
         "height": 590,
         "license": "unrecorded",
         "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:1f1db672cbfbcc17d8975052ead52b1d6d4659c8a4fa4f281d10cb614c250cda.webp"
-      },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/3a585709bd0dae4f5e6b3a0d302f4cfa1389c2dbd103b532e65b1561c2043bc5.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "05091a7facf0548c4969841864c84b0c97155bd9bc8977f0d59738c12085f3e2",
-        "source_sha256": "3a585709bd0dae4f5e6b3a0d302f4cfa1389c2dbd103b532e65b1561c2043bc5",
-        "bytes": 11174,
-        "width": 401,
-        "height": 442,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:3a585709bd0dae4f5e6b3a0d302f4cfa1389c2dbd103b532e65b1561c2043bc5.webp"
-      },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/3e8685db19d56d0a540c0b26de8c39b01dc9c96c63bd6b509c9d361fb0e7b94f.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "db76187cc58333968e498dbb598107f12b14604f1cc07ff608bb9fa3cf654bc5",
-        "source_sha256": "3e8685db19d56d0a540c0b26de8c39b01dc9c96c63bd6b509c9d361fb0e7b94f",
-        "bytes": 13152,
-        "width": 398,
-        "height": 439,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:3e8685db19d56d0a540c0b26de8c39b01dc9c96c63bd6b509c9d361fb0e7b94f.webp"
       },
       "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/65c0749477f4d312561123aebdedd68194d5f00dc9ca79f98b340dcd691c09a2.webp": {
         "provider": "assets-01",
@@ -76062,17 +74544,6 @@
         "height": 667,
         "license": "unrecorded",
         "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:71ac33f13c82594c93c6957dde0eb73fc26deb7f1e737fadc771c68f9d5b5272.webp"
-      },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/7b9d22fc674ca04f55273a9e226aee801f1554aa1d0316610145e532e2b7a339.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "b122a103fa8d580b0386211f42aaa2db516a9f1d80b266c007592ee2d38a90ed",
-        "source_sha256": "7b9d22fc674ca04f55273a9e226aee801f1554aa1d0316610145e532e2b7a339",
-        "bytes": 16940,
-        "width": 610,
-        "height": 431,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:7b9d22fc674ca04f55273a9e226aee801f1554aa1d0316610145e532e2b7a339.webp"
       },
       "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/97e4d53b79f424b8b8978ec2efe838819cd427fefaad81419aff6732585404b0.webp": {
         "provider": "assets-01",
@@ -76140,17 +74611,6 @@
         "license": "unrecorded",
         "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:c144eb3e6298a0926ba292a9346888cb3ba23fa6bcaf97333c25acf165ca7343.webp"
       },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/c1facd47956fc2af836f7ce2bd5467d6f239b7c86d640f1b53e06002e0b64a07.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "569674a84b7f91bdbf2fcf039acb49aea8e79ce0cada70530f9a01656f9f56dd",
-        "source_sha256": "c1facd47956fc2af836f7ce2bd5467d6f239b7c86d640f1b53e06002e0b64a07",
-        "bytes": 16686,
-        "width": 606,
-        "height": 409,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:c1facd47956fc2af836f7ce2bd5467d6f239b7c86d640f1b53e06002e0b64a07.webp"
-      },
       "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/c415f23d6351469259a17b0077f0276daa2fdff0ae8ac80e786179284986a1d1.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -76172,28 +74632,6 @@
         "height": 687,
         "license": "unrecorded",
         "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:d15091a32543ee59327f4dbdaaa8c8fdffd31363f9ba92067eba8147838285ec.webp"
-      },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/db84a6e166e7bdd5997cbc7ac67f5326094c533ae64110a54e25868606cecc5a.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "a6d06a78e5471a0d404ce1ab4033a286caeb28c38c01c8203a1caf3da14159ca",
-        "source_sha256": "db84a6e166e7bdd5997cbc7ac67f5326094c533ae64110a54e25868606cecc5a",
-        "bytes": 6888,
-        "width": 290,
-        "height": 496,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:db84a6e166e7bdd5997cbc7ac67f5326094c533ae64110a54e25868606cecc5a.webp"
-      },
-      "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/dee796f849bbbf459333db2bd7a11c4bf09b25f9a4ac762879e933205cc45524.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "22dbca51803195d5714181b6b30db35e39d50492b6129d4aaaa142deaa3f0ce7",
-        "source_sha256": "dee796f849bbbf459333db2bd7a11c4bf09b25f9a4ac762879e933205cc45524",
-        "bytes": 17690,
-        "width": 723,
-        "height": 576,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o1-preview-and-o1-mini-system-card@snapshot-2026-09-30:dee796f849bbbf459333db2bd7a11c4bf09b25f9a4ac762879e933205cc45524.webp"
       },
       "assets/textfold-images/openai/openai-o1-preview-and-o1-mini-system-card/e41b9c8a1875f16f4f02c4b250ad179ccc4c98abadbc774b7f4f98140f55cb62.webp": {
         "provider": "assets-01",
@@ -76982,17 +75420,6 @@
         "license": "unrecorded",
         "use_id": "openai:openai-o3-mini-system-card@snapshot-2026-09-30:93c944639b1e4cd805bfb0b7b68c6cd3ca0ca6b64fd35e02eaa75dd7be870847.webp"
       },
-      "assets/textfold-images/openai/openai-o3-mini-system-card/9aace1bcc6bcc3837787a422c9a995f6e97cd64b40faa947e08c85903578014d.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "97a2712294e8608bede1dc8e23e9bd143deff039c3ef799204c264f4fb5da1d7",
-        "source_sha256": "9aace1bcc6bcc3837787a422c9a995f6e97cd64b40faa947e08c85903578014d",
-        "bytes": 15054,
-        "width": 1115,
-        "height": 173,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o3-mini-system-card@snapshot-2026-09-30:9aace1bcc6bcc3837787a422c9a995f6e97cd64b40faa947e08c85903578014d.webp"
-      },
       "assets/textfold-images/openai/openai-o3-mini-system-card/a57e9be5c8168f2fd5de1ab75cd2483bfefa83c9897faec69456b32ee49394e3.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -77014,17 +75441,6 @@
         "height": 562,
         "license": "unrecorded",
         "use_id": "openai:openai-o3-mini-system-card@snapshot-2026-09-30:ac299a88e2ac8290756889d8da55d5c90fc679e9a12635dd6ecc949378722474.webp"
-      },
-      "assets/textfold-images/openai/openai-o3-mini-system-card/addd7620ea0c30b3909a9ff0c5e966d54c7f41a96f31271568b6fd701e4b868c.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5f268c7c9082e8bd7dbf84160be760ed5cf776e62a56998d01a511e79b633c29",
-        "source_sha256": "addd7620ea0c30b3909a9ff0c5e966d54c7f41a96f31271568b6fd701e4b868c",
-        "bytes": 25548,
-        "width": 1121,
-        "height": 549,
-        "license": "unrecorded",
-        "use_id": "openai:openai-o3-mini-system-card@snapshot-2026-09-30:addd7620ea0c30b3909a9ff0c5e966d54c7f41a96f31271568b6fd701e4b868c.webp"
       },
       "assets/textfold-images/openai/openai-o3-mini-system-card/d77089f422f031dbe4b31c09f9d58b83008afe021a5bdeaa0ccdf802175491e3.webp": {
         "provider": "assets-01",
@@ -95266,17 +93682,6 @@
         "license": "unrecorded",
         "use_id": "xai:grok-4-6-model-card@snapshot-2026-09-30:24bcc3d65f24925689c2a8f70b1cc66a7c8da57214821964415e44ce3f29c461.webp"
       },
-      "assets/textfold-images/xai/grok-4-6-model-card/2649028a9fabdd7c12e5468378314a16979fbe1375904d1b2db7c5776054a6f9.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "5de0b2c9d24f40bdc8a3a3da2fc0ba0da84c33ff4e47dc80a5f6e142dc9530b4",
-        "source_sha256": "2649028a9fabdd7c12e5468378314a16979fbe1375904d1b2db7c5776054a6f9",
-        "bytes": 8204,
-        "width": 465,
-        "height": 443,
-        "license": "unrecorded",
-        "use_id": "xai:grok-4-6-model-card@snapshot-2026-09-30:2649028a9fabdd7c12e5468378314a16979fbe1375904d1b2db7c5776054a6f9.webp"
-      },
       "assets/textfold-images/xai/grok-4-6-model-card/2ae9d49dfb7a248c5ba75781d48dac3efe658ddc926b5580e68fe8ac270a6112.webp": {
         "provider": "assets-01",
         "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
@@ -95309,17 +93714,6 @@
         "height": 660,
         "license": "unrecorded",
         "use_id": "xai:grok-4-6-model-card@snapshot-2026-09-30:52e0c3ba83340ecf502b1c2d36a58db54ebc9fff1ff96819cce895220014a48f.webp"
-      },
-      "assets/textfold-images/xai/grok-4-6-model-card/610d8c7c21727ba041ff31b09173aea3262903afa47b258156e60e66fe2184c6.webp": {
-        "provider": "assets-01",
-        "revision": "061d35393a684ab99feac74d51eaabc8788a4be4",
-        "sha256": "f97ad2d29e446a8c65328cfa9c8b5a58e360e9af94f1674ff9d04e9c7bc2b335",
-        "source_sha256": "610d8c7c21727ba041ff31b09173aea3262903afa47b258156e60e66fe2184c6",
-        "bytes": 5402,
-        "width": 462,
-        "height": 440,
-        "license": "unrecorded",
-        "use_id": "xai:grok-4-6-model-card@snapshot-2026-09-30:610d8c7c21727ba041ff31b09173aea3262903afa47b258156e60e66fe2184c6.webp"
       },
       "assets/textfold-images/xai/grok-4-6-model-card/7b6f05d4f9b5b84a82295dce98519a1772cadc0bf893355b223e42b47929cb30.webp": {
         "provider": "assets-01",

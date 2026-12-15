@@ -285,14 +285,14 @@ We compare Rollback with human players performing each task by hand and with tel
 
 | PSNR (dB) $\uparrow$ | RGB L1 $\downarrow$ | Reward false positives |  |  |  |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 1-3(lr)4-5 Head | Left wrist | Right wrist | First quarter | Last quarter |  |
+| Head | Left wrist | Right wrist | First quarter | Last quarter |  |
 | 23.41 | 20.63 | 20.85 | 6.79 | 11.79 | 0 / 40 |
 
 Table 3: **Open-loop world-model fidelity on Block Extraction** (40 rollouts).
 
 | World model | PSNR (dB) $\uparrow$ | RGB L1 $\downarrow$ | Rollout spread $\downarrow$ |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-4(lr)5-6 | Head | Left wrist | Right wrist | First quarter | Last quarter |  |
+|  | Head | Left wrist | Right wrist | First quarter | Last quarter |  |
 | Frozen | 21.50 | 17.07 | 15.01 | 12.48 | 23.73 | 9.39 |
 | Co-evolved | **22.27** | **17.79** | **16.37** | **10.50** | **14.47** | **6.12** |
 

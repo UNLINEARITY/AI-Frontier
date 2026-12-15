@@ -153,7 +153,7 @@ The results are shown in Table 2. We can see that the smallest model of the Qwe
 
 |  | **<span class="smallcaps">En</span>** | **<span class="smallcaps">Zh</span>** |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-7 | **GSM8K** | **MATH** | **MMLU, STEM** | **CMATH** | **GaoKao, Math Cloze** | **GaoKao, Math QA** |
+|  | **GSM8K** | **MATH** | **MMLU, STEM** | **CMATH** | **GaoKao, Math Cloze** | **GaoKao, Math QA** |
 |  | *8-shot* | *4-shot* | *4-shot* | *6-shot* | *5-shot* | *4-shot* |
 | *General Model* |  |  |  |  |  |  |
 | Llama-3.1-8B | 56.7 | 20.3 | 53.1 | 51.5 | 8.5 | 28.5 |
@@ -202,7 +202,7 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><span>2-9</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: center;">GSM8K</td>
 <td style="text-align: center;">MATH</td>
 <td style="text-align: center;">Minerva, Math</td>
@@ -389,25 +389,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">53.3</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2-Math-7B-Instruct</td>
@@ -421,25 +421,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">58.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2-Math-72B-Instruct</td>
@@ -453,25 +453,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">65.7</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-1.5B-Instruct</strong></td>
@@ -485,25 +485,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">56.9</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-7B-Instruct</strong></td>
@@ -517,25 +517,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">62.9</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-72B-Instruct</strong></td>
@@ -549,25 +549,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;"><strong>68.2</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><span class="smallcaps">Tool-integrated Reasoning</span></strong></td>
@@ -592,25 +592,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">60.8</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-7B-Instruct</strong></td>
@@ -624,25 +624,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">67.4</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-72B-Instruct</strong></td>
@@ -656,25 +656,25 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;"><strong>72.6</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
@@ -692,7 +692,7 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><span>2-5</span></td>
+<td style="text-align: left;"></td>
 <td style="text-align: center;">GaoKao</td>
 <td style="text-align: center;">CMATH</td>
 <td style="text-align: center;">CN Middle, School 24</td>
@@ -811,17 +811,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">65.7</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2-Math-7B-Instruct</td>
@@ -831,17 +831,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">69.4</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2-Math-72B-Instruct</td>
@@ -851,17 +851,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">76.6</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-1.5B-Instruct</strong></td>
@@ -871,17 +871,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">76.1</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-7B-Instruct</strong></td>
@@ -891,17 +891,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">77.1</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-72B-Instruct</strong></td>
@@ -911,17 +911,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;"><strong>82.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><span class="smallcaps">Tool-integrated Reasoning</span></strong></td>
@@ -938,17 +938,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">73.4</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-7B-Instruct</strong></td>
@@ -958,17 +958,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;">76.2</td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;"><strong>Qwen2.5-Math-72B-Instruct</strong></td>
@@ -978,17 +978,17 @@ We take Qwen2-1.5/7/72B-Instruct \[26\], Llama-3.1-8/70B-instruct \[1\], and G
 <td style="text-align: center;"><strong>79.9</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>10, 0, 15</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@8}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">[RGB]<span>84, 89, 247</span><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟾</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@8}}</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
@@ -1039,7 +1039,7 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">-</td>
 </tr>
 <tr>
-<td style="text-align: center;">8/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">8/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 <td style="text-align: center;">-</td>
 </tr>
 <tr>
@@ -1048,8 +1048,8 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">21/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">3/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">24/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">3/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">24/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2-Math-1.5B-Instruct</td>
@@ -1057,8 +1057,8 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">18/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">5/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">25/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">5/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">25/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2-Math-7B-Instruct</td>
@@ -1066,8 +1066,8 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">25/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">6/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">29/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">6/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">29/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="4" style="text-align: left;">Qwen2-Math-72B-Instruct</td>
@@ -1075,16 +1075,16 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">24/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">8/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">29/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">8/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">29/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;">9/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">29/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">9/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">29/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;">11/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">28/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">11/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">28/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2.5-Math-1.5B-Instruct</td>
@@ -1092,8 +1092,8 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">24/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">10/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">29/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">10/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">29/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2.5-Math-7B-Instruct</td>
@@ -1101,8 +1101,8 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">25/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">10/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">30/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">10/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">30/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="4" style="text-align: left;">Qwen2.5-Math-72B-Instruct</td>
@@ -1110,16 +1110,16 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">28/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">9/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;"><strong>30/40</strong><span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">9/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
+<td style="text-align: center;"><strong>30/40</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>13/30</strong><span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">29/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><strong>13/30</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">29/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;">13/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">30/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">13/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">30/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><span class="smallcaps">Tool-integrated Reasoning</span></strong></td>
@@ -1132,23 +1132,23 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">20/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">9/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">31/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">9/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">31/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">18/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">36/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">18/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">36/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">9/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">32/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">9/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">32/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">19/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">36/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">19/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">36/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="2" style="text-align: left;">Qwen2.5-Math-7B-Instruct</td>
@@ -1156,23 +1156,23 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">27/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">13/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">31/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">13/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">31/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;"><strong>21/30</strong><span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">33/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;"><strong>21/30</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">33/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">14/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">31/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">14/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">31/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">21/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">35/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">21/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">35/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td rowspan="4" style="text-align: left;">Qwen2.5-Math-72B-Instruct</td>
@@ -1180,21 +1180,21 @@ Lastly, we intend to evaluate the model’s ability to solve complex mathematica
 <td style="text-align: center;">28/40</td>
 </tr>
 <tr>
-<td style="text-align: center;">14/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">36/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">14/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">36/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;">18/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">37/40<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">18/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
+<td style="text-align: center;">37/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟼𝟺</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@64}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;">16/30<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;">36/40<span style="color: 10, 0, 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">16/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></td>
+<td style="text-align: center;">36/40<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚖𝚊𝚓@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{maj@256}}</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
-<td style="text-align: center;">19/30<span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
-<td style="text-align: center;"><strong>39/40</strong><span style="color: 84, 89, 247"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></span></td>
+<td style="text-align: center;">19/30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
+<td style="text-align: center;"><strong>39/40</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mtext mathvariant="monospace">𝚛𝚖@𝟸𝟻𝟼</mtext></msub><annotation encoding="application/x-tex">_{\texttt{rm@256}}</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>

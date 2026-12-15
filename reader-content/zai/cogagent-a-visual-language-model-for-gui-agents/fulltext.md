@@ -116,7 +116,7 @@ To enhance our model’s performance for diverse tasks and ensure it aligns with
 
 | **Method** | **General VQA** | **Text-rich VQA** |  |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (r)4-9 | VQAv2 | OKVQA | OCRVQA | TextVQA | STVQA | ChartQA | InfoVQA | DocVQA |  |
+|  | VQAv2 | OKVQA | OCRVQA | TextVQA | STVQA | ChartQA | InfoVQA | DocVQA |  |
 | ***task-specific fine-tuning models*** |  |  |  |  |  |  |  |  |  |
 | Pix2Struct \[16\] | \- | \- | \- | \- | \- | 58.6 | 40.0 | 76.6 |  |
 | BLIP-2 \[18\] | 82.2 | 59.3 | 72.7 | \- | \- | \- | \- | \- |  |

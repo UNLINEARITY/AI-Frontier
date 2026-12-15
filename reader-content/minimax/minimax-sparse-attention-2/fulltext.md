@@ -129,7 +129,7 @@ We first evaluate whether consolidating narrow-head GQA into wider-head MQA pres
 
 | Category | Benchmark | $d_h = 128$ | $d_h = 256$ |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|
-| 3-4 (lr)5-6 |  | Separate | Shared | Separate | Shared |
+|  |  | Separate | Shared | Separate | Shared |
 | General | MMLU | **48.0** | 46.8 | 48.8 | **50.3** |
 |  | BBH | **41.5** | 39.9 | 42.5 | **43.0** |
 |  | GSM8K | **35.2** | 31.6 | 34.3 | **34.8** |
@@ -252,7 +252,7 @@ R_{\mathrm{score}}({\mathcal{I}}) = \frac{\sum_{b \in {\mathcal{I}}\cap {\mathca
 
 |  | Score Recall (%) | Block Change Rate (%) |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 2-3 (lr)4-6 Layer | With LSE | Raw Max-Max | Overall | Rank $1\text{--}32$ | Rank $97\text{--}128$ |
+| Layer | With LSE | Raw Max-Max | Overall | Rank $1\text{--}32$ | Rank $97\text{--}128$ |
 | L0 | 58.17 | 58.12 | 8.92 | 0.02 | 29.52 |
 | L13 | 94.31 | 94.22 | 7.89 | 0.00 | 32.83 |
 | L27 | 86.04 | 85.84 | 14.01 | 0.06 | 41.77 |

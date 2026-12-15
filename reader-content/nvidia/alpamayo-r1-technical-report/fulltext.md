@@ -555,7 +555,7 @@ To enable reproducible evaluation and community comparison, we evaluate the publ
 
 | **Model** | **Open-Loop** | **Closed-Loop (AlpaSim)** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-2 (lr)3-5 | **minADE$_6$@6.4s**$\downarrow$ | **Close Encounter Rate $\downarrow$ (%)** | **Off-Road Rate $\downarrow$ (%)** | **AlpaSim Score**$\uparrow$ |
+|  | **minADE$_6$@6.4s**$\downarrow$ | **Close Encounter Rate $\downarrow$ (%)** | **Off-Road Rate $\downarrow$ (%)** | **AlpaSim Score**$\uparrow$ |
 | Alpamayo-R1-0.5B | 0.913 | 9.0$\pm$1.0 | 19.0$\pm$0.0 | 0.35$\pm$0.01 |
 | Alpamayo-R1-10B | 0.849 | 4.0$\pm$0.0 | 16.0$\pm$1.0 | 0.72$\pm$0.02 |
 

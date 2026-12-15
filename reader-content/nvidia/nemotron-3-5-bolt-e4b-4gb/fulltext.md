@@ -251,7 +251,7 @@ We used llama.cpp to convert the Nemotron 3.5 Bolt E4B 4GB BF16 checkpoint to Q4
 
 |  | **Q4_K_M model comparison** | **Nemotron-3.5-Bolt-E4B Q4 variants** |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-8 |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
 | **Bolt-E4B imatrix** |  |  |  |  |  |  |  |
 | **E4B-it** |  |  |  |  |  |  |  |
 | **4B** |  |  |  |  |  |  |  |
@@ -292,7 +292,7 @@ The results are shown in Tables 6 and 6 respectively. While Nemotron 3.5 Bolt E4
 
 |  | **English $\rightarrow$ X** | **X $\rightarrow$ English** |  |  |
 |:---|---:|---:|---:|---:|
-| 2-3(l)4-5 **Language** | **xCOMET** | **chrF** | **xCOMET** | **chrF** |
+| **Language** | **xCOMET** | **chrF** | **xCOMET** | **chrF** |
 | `ar_EG` | 67.7 | 40.5 | 75.5 | 48.3 |
 | `ar_SA` | 73.9 | 40.7 | 76.6 | 49.2 |
 | `bg_BG` | 71.5 | 57.4 | 81.5 | 59.8 |
@@ -362,7 +362,7 @@ In contrast, Nemotron 3.5 Bolt E4B 4GB exhibits slight but consistent degradatio
 
 |  | **Reasoning** | **Non-reasoning** |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|
-| (l)5-7 **Benchmark** |  |  |  |  |  |  |
+| **Benchmark** |  |  |  |  |  |  |
 | **Bolt-E4B** |  |  |  |  |  |  |
 | **E4B-it** |  |  |  |  |  |  |
 | **4B** |  |  |  |  |  |  |
@@ -403,7 +403,7 @@ To speed up drafting on GPUs with lower memory bandwidth, typical of local deplo
 
 |  | Weights |  | Speedup at concurrency |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| 4-6 Drafter | (GB) | AL | 1 | 16 | 32 |
+| Drafter | (GB) | AL | 1 | 16 | 32 |
 | BF16 | 2.06 | 2.99 | 1.00$\times$ | 1.00$\times$ | 1.00$\times$ |
 | NVFP4 W4A16 (default) | 0.58 | 2.99 | 1.13$\times$ | 1.05$\times$ | 1.01$\times$ |
 | NVFP4 W4A4 | 0.58 | 2.93 | 1.11$\times$ | 1.09$\times$ | 1.06$\times$ |
@@ -444,7 +444,7 @@ We measure the effect of the packaged DFlash drafter by comparing two NIM builds
 
 |  |  |  | Per-user decode speed (tok/s) | Request latency (s) |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 4-8 Reasoning | GPU | Conc. | No drafter | DFlash | Speedup | No drafter | DFlash |
+| Reasoning | GPU | Conc. | No drafter | DFlash | Speedup | No drafter | DFlash |
 | On | RTX PRO 6000 | 1 | 124.7 | 341.2 | 2.74$\times$ | 5.3 | 2.0 |
 | On | RTX PRO 6000 | 8 | 115.7 | 313.7 | 2.71$\times$ | 5.9 | 2.2 |
 | On | DGX Spark | 1 | 20.1 | 71.6 | 3.56$\times$ | 31.7 | 9.1 |

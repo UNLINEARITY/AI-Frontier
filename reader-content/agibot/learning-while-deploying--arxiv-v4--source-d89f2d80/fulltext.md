@@ -297,7 +297,7 @@ Table 1 reports the main quantitative results across all eight real-world tasks
 
 | **Method** | **Grocery Restocking Tasks** | **Long-Horizon Tasks** | **Average** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-9 | **Restocking** | **Correction** | **Freezer** | **Open-Cooler** | **Gongfu Tea** | **Fruit Juice** | **Cocktail** | **Shoebox** |  |
+|  | **Restocking** | **Correction** | **Freezer** | **Open-Cooler** | **Gongfu Tea** | **Fruit Juice** | **Cocktail** | **Shoebox** |  |
 | SFT \[31\] | 0.70 | 0.88 | 0.83 | 0.95 | 0.64 | 0.66 | 0.70 | 0.70 | 0.76 |
 | RECAP \[45\] | 0.95 | 0.96 | 0.94 | 0.95 | 0.84 | 0.82 | 0.71 | 0.70 | 0.85 |
 | HG-DAgger \[21\] | **1.00** | 0.92 | 0.92 | **1.00** | 0.60 | 0.66 | 0.76 | 0.90 | 0.85 |
@@ -324,7 +324,7 @@ Fig. 6 visualizes the value estimate during a successful and a failed Gongfu Te
 
 | **Method** | **Short-Horizon** | **Long-Horizon** |  |  |
 |:---|:--:|:--:|:--:|:--:|
-| 2-3 | **Offline** | **Online** | **Offline** | **Online** |
+|  | **Offline** | **Online** | **Offline** | **Online** |
 | Expectile Regression |  |  |  |  |
 | DIVL (Ours) |  |  |  |  |
 
@@ -336,7 +336,7 @@ We compare DIVL with scalar expectile value regression while keeping all other c
 
 | **Method** | **Grocery Restocking Tasks** | **Long-Horizon Tasks** | **Average** |  |  |  |  |  |  |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 2-5(lr)6-9 | **Restocking** | **Correction** | **Freezer** | **Open-Cooler** | **Gongfu Tea** | **Fruit Juice** | **Cocktail** | **Shoebox** |  |
+|  | **Restocking** | **Correction** | **Freezer** | **Open-Cooler** | **Gongfu Tea** | **Fruit Juice** | **Cocktail** | **Shoebox** |  |
 | LWD Offline, constant $\tau$ | 0.85 | 0.88 | **0.94** | **0.95** | 0.70 | **0.76** | 0.70 | **0.90** | 0.84 |
 | LWD Offline, adaptive $\tau$ | **1.00** | **1.00** | 0.92 | **0.95** | **0.72** | 0.74 | **0.83** | 0.86 | **0.88** |
 
@@ -626,7 +626,7 @@ Table 5 reports the complete per-task results for the value-estimation ablation
 
 | **Method** | **Grocery Restocking Tasks** | **Long-Horizon Tasks** | **Average** |  |  |  |  |  |  |  |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 3-6(lr)7-10 | **Restocking** | **Correction** | **Freezer** | **Open-Cooler** | **Gongfu Tea** | **Fruit Juice** | **Cocktail** | **Shoebox** |  |  |
+|  | **Restocking** | **Correction** | **Freezer** | **Open-Cooler** | **Gongfu Tea** | **Fruit Juice** | **Cocktail** | **Shoebox** |  |  |
 | Offline | Expectile Regression | 0.85 | **1.00** | **1.00** | **1.00** | 0.68 | 0.74 | 0.71 | 0.76 | 0.84 |
 |  | DIVL (ours) | **1.00** | **1.00** | 0.92 | 0.95 | 0.72 | 0.74 | 0.83 | 0.86 | 0.88 |
 | Online | Expectile Regression | 0.95 | **1.00** | 0.92 | **1.00** | 0.76 | 0.76 | 0.77 | 0.84 | 0.88 |

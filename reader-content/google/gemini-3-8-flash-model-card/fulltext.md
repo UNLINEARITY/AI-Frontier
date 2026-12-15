@@ -6,9 +6,7 @@ source_sha256: fd9b9494c8cb0da6dc16777c3df70d9f9226708e08ba7c9337222207c5d482af
 ocr_sha256: b926a50ac9edaeb3517b25a853cfe2cbde7ee70b49eafc36aaf5d8dbf33db32c
 ---
 
-## Gemini 3.8 Flash Model card
-
-## Gemini 3.8 Flash — Model Card
+# Gemini 3.8 Flash Model Card
 
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
@@ -60,17 +58,12 @@ Gemini 3.8 Flash is based on Gemini 3.7 Flash. For more information about the so
 
 Gemini 3.8 Flash is distributed in the following channels; respective documentation shared in line:
 
-Gemini app
-
-• Gemini Enterprise Agent Platform
-
-• Google AI Studio
-
-Gemini API
-
-\- Google AI Mode
-
-\- Google Antigravity
+- Gemini app
+- Gemini Enterprise Agent Platform
+- Google AI Studio
+- Gemini API
+- Google AI Mode
+- Google Antigravity
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 

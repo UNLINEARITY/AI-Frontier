@@ -529,7 +529,7 @@ On FR3 Duo, we start from Rho-FR3-Duo policies adapted offline to the test-tube
 
 |                    | Offline | \+ Online |          |          |
 |:-------------------|:-------:|:---------:|:--------:|:--------:|
-| 2-3 (lr)4-5 Task   |   SR    |    TP     |    SR    |    TP    |
+| Task   |   SR    |    TP     |    SR    |    TP    |
 | Test-tube assembly |  30.0   |   56.7    | **70.0** | **81.7** |
 | Plug insertion     |  66.7   |   83.3    | **93.3** | **96.7** |
 
