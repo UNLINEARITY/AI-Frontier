@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 
-from build_readers import build_readers, reader_path
+from build_readers import build_readers, publisher_label, reader_path
 from archive_reports import DOCUMENT_TYPES, MODEL_CATEGORIES, VENDORS
 from model_groups import CATEGORY_GROUPS, TAG_TO_GROUP, model_groups
 from model_timeline import timeline_models
@@ -25,7 +25,7 @@ TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
 SITE_URL = 'https://unlinearity.github.io/AI-Frontier'
 ICON_FILES = ('favicon.svg', 'favicon-light.svg', 'favicon-dark.svg', 'favicon.ico', 'apple-touch-icon.png')
 TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡', 'system_card': '系统卡'}
-MARKS = {v: {'qwen': 'alibaba', 'amazon': 'aws'}.get(v, v) for v in VENDORS}
+MARKS = {v: {'google': 'gemini', 'amazon': 'aws', 'xai': 'grok'}.get(v, v) for v in VENDORS}
 SITE_ASSETS = (
     'explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs',
     'style.css', 'app.js', 'models.js', 'reports.js', 'motion.js',
@@ -538,8 +538,8 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
         timeline_data.append(dict(vendor=model['vendor'], model=model['model'],
                                   release_date=model['release_date'],
                                   aliases=model['search_aliases'],
-                                  publisher_en='Z.ai / Zhipu AI' if model['vendor'] == 'zai' else VENDORS[model['vendor']],
-                                  publisher_cn=VENDORS[model['vendor']],
+                                  publisher_en=publisher_label(model['vendor'], False),
+                                  publisher_cn=publisher_label(model['vendor'], True),
                                   logo=f'assets/vendors/{MARKS[model["vendor"]]}.svg'
                                   if (ROOT / f'assets/vendors/{MARKS[model["vendor"]]}.svg').is_file() else '',
                                   href=model_target(model, documents, web_readers)))
@@ -617,9 +617,7 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
         directory_template = (ROOT / 'site/models.html').read_text()
         reports_template = (ROOT / 'site/reports.html').read_text()
         for chinese in (False, True):
-            labels = dict(VENDORS)
-            if not chinese:
-                labels['zai'] = 'Z.ai / Zhipu AI'
+            labels = {v: publisher_label(v, chinese) for v in VENDORS}
             prefix = '../' if chinese else ''
             def mark(vendor):
                 return publisher_mark(vendor, prefix)
@@ -669,6 +667,8 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                 'open_directory': '进入模型库' if chinese else 'Open models',
                 'preview_timeline': '在时间线查看' if chinese else 'Show on timeline',
                 'archive_info': '收录统计与来源' if chinese else 'Archive statistics and sources',
+                'zai_label': '智谱' if chinese else 'Z.ai',
+                'moonshot_label': '月之暗面' if chinese else 'Moonshot AI',
                 'timeline_title': '模型时间线' if chinese else 'Model timeline',
                 'timeline_search': '搜索时间线中的模型或厂商' if chinese else 'Find a model or publisher on the timeline',
                 'timeline_pan': '拖动浏览时间线' if chinese else 'Drag to explore the timeline',

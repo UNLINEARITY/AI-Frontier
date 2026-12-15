@@ -1,5 +1,15 @@
 // Apply the preference before the stylesheet paints, including on language changes.
 (() => {
+  const reader = location.pathname.match(/\/abstracts\/([^/]+)\//);
+  const publisher = reader?.[1] || (/\/(models|reports)\.html$/.test(location.pathname)
+    ? new URLSearchParams(location.search).get('publisher') : '');
+  const editions = new Set(['openai', 'anthropic', 'deepseek', 'moonshot', 'bytedance', 'microsoft', 'nvidia', 'minimax', 'xai', 'meta', 'zai', 'qwen', 'google', 'stepfun', 'tencent', 'amazon', 'cohere']);
+  window.applyPublisherTheme = vendor => {
+    if (editions.has(vendor)) document.documentElement.dataset.brand = vendor;
+    else delete document.documentElement.dataset.brand;
+    return editions.has(vendor);
+  };
+  window.applyPublisherTheme(publisher);
   let preference = 'system';
   try {
     const saved = localStorage.getItem('ai-frontier-theme');
@@ -18,7 +28,7 @@
     new MutationObserver(syncIcon).observe(document.documentElement, {attributeFilter: ['data-theme']});
   }
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = dark ? '#09121e' : '#f6f8fb';
+  if (themeColor) themeColor.content = dark ? '#141616' : '#ffffff';
   // Reveal animations are opt-in: without this class the page is fully visible.
   document.documentElement.classList.add('has-js');
 })();

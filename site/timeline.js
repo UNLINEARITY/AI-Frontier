@@ -48,7 +48,7 @@
   }
   function x(time) {return padding + (time - view[0]) / (view[1] - view[0]) * (width - 2 * padding);}
   function timeAt(pixel, range = target) {return range[0] + (pixel - padding) / Math.max(1, width - 2 * padding) * (range[1] - range[0]);}
-  function persistURL() {clearTimeout(urlTimer); urlTimer = 0; explorer.persistWindow(target[0], target[1], isFull(target));}
+  function persistURL() {clearTimeout(urlTimer); urlTimer = 0; explorer.persistWindow(target[0], target[1], includesAll(target));}
   function updateURL() {clearTimeout(urlTimer); urlTimer = setTimeout(persistURL, 150);}
   function settle() {clearTimeout(motionTimer); delete section.dataset.moving; render();}
   function setWindow(start, end, animate = false, duration = 300) {
@@ -172,6 +172,9 @@
     scopeKey = key;
     names = null;
     visibleItems = nodes.filter(item => matches(item.model));
+    for (const key of section.querySelectorAll('.timeline-key [data-vendor]')) {
+      key.hidden = !visibleItems.some(item => item.model.vendor === key.dataset.vendor);
+    }
     // Keep the brush stationary during zoom and pan.
     section.dataset.density = visibleItems.length < 9 ? 'sparse' : 'dense';
 
@@ -259,8 +262,8 @@
     if (width < 500 && start !== end) {years.append(element('text', {x: padding, y: 27}, `${start}–${end}`)); return;}
     let lastYearEnd = -Infinity;
     for (let year = start; year <= end; year++) {
-      const startX = Math.max(padding, x(Date.UTC(year, 0, 1)));
-      if (startX > width - 64 || startX < lastYearEnd + 16) continue;
+      const startX = Math.max(padding, x(Date.UTC(year, 0, 1)), lastYearEnd + 8);
+      if (startX > width - 64 || startX >= x(Date.UTC(year + 1, 0, 1))) continue;
       lastYearEnd = startX + 44;
       years.append(element('text', {x: startX, y: 27}, String(year)));
     }
@@ -447,16 +450,22 @@
   }
   // Keep the chart live without refiltering every model row under the finger.
   function syncDirectory() {
-    const windowKey = `${view[0]}:${view[1]}`;
-    if (lastWindow !== windowKey) {lastWindow = windowKey; explorer.setWindow(view[0], view[1], isFull(view));}
+    const windowKey = `${filterVersion}:${view[0]}:${view[1]}`;
+    if (lastWindow !== windowKey) {lastWindow = windowKey; explorer.setWindow(view[0], view[1], includesAll(view));}
   }
   function isFull(range) {return range[0] <= full[0] + 1 && range[1] >= full[1] - 1;}
+  // The fitted view is also “All” for the directory, including undated rows.
+  function includesAll(range) {
+    const fit = presetRange('all');
+    return isFull(range) || (Math.abs(range[0] - fit[0]) <= 1 && Math.abs(range[1] - fit[1]) <= 1);
+  }
   function fittedRange() {
     const found = dated.filter(matches);
     if (!found.length) return constrain(full[1] - maximumSpan(), full[1]);
     const earliest = Math.min(...found.map(model => model.time)), latest = Math.max(...found.map(model => model.time));
     const extra = Math.max(3 * day, (latest - earliest) * .03), end = Math.min(full[1], latest + extra);
-    return constrain(Math.max(earliest - extra, end - maximumSpan()), end);
+    const firstYear = Date.UTC(new Date(earliest).getUTCFullYear(), 0, 1);
+    return constrain(Math.max(earliest - extra, firstYear, end - maximumSpan()), end);
   }
   function stopCoast() {
     if (!coast) return;

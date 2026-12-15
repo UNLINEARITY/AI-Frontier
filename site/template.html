@@ -2,7 +2,7 @@
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09121e">
+<meta name="theme-color" content="#141616">
 <title>{{page_title}}</title><meta name="description" content="{{description}}">
 <link rel="icon" href="{{prefix}}favicon.ico" sizes="32x32"><link rel="icon" href="{{prefix}}favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="{{prefix}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{prefix}}style.css"><script src="{{prefix}}theme-init.js"></script><script src="{{prefix}}navigation-init.js"></script>
@@ -15,6 +15,7 @@
 <section class="hero">
 <div class="hero-statement">
 <h1 class="headline-line"><span>{{name}}</span></h1>
+{{hero_curves}}
 <p class="hero-heading">{{hero_heading}}</p>
 </div>
 <div class="hero-side">
@@ -27,7 +28,6 @@
 </form>
 <div class="hero-links"><a href="reports.html" data-report-entry>{{report_count}} {{report_unit}}</a><a href="#timeline">{{timeline_count}} {{models_label}}</a><a href="#publishers">{{publisher_count}} {{lab_unit}}</a></div>
 </div>
-{{hero_curves}}
 </section>
 <noscript><style>#timeline { display: none; }</style></noscript>
 {{model_timeline}}

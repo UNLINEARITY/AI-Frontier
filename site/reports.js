@@ -20,7 +20,15 @@ function selectValue(element, value) {
 }
 search.value = params.get('q') || '';
 for (const [element, key] of [[vendor, 'publisher'], [type, 'type'], [sort, 'sort']]) selectValue(element, params.get(key));
+const reportHeading = document.querySelector('.collection-header h1');
+const headingLabel = reportHeading.firstChild.textContent;
+const headingCount = reportHeading.querySelector('.heading-count');
+const modelCount = document.querySelector('.collection-header [data-model-entry] .heading-count');
 function filter() {
+  window.applyPublisherTheme(vendor.value);
+  const name = vendor.value === 'microsoft' ? 'Microsoft' : vendor.value ? vendor.selectedOptions[0].textContent : '';
+  reportHeading.firstChild.textContent = name ? name + ' · ' + headingLabel : headingLabel;
+  modelCount.hidden = Boolean(vendor.value);
   const previousPositions = new Map();
   if (!firstRender && !reducedMotion.matches) for (const card of cards) if (!card.hidden) {
     const rect = card.getBoundingClientRect();
@@ -58,6 +66,7 @@ function filter() {
       card.animate([{translate: `${x}px ${y}px`}, {translate: '0 0'}], {duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)'});
     }
   }
+  headingCount.textContent = vendor.value ? cards.filter(card => card.dataset.vendor === vendor.value).length : cards.length;
   const result = document.querySelector('#result-count');
   result.hidden = count === cards.length;
   result.textContent = `${count} ${result.dataset.label}`;

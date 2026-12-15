@@ -82,12 +82,18 @@ def _deduped_releases(meta):
     return releases
 
 
+def publisher_label(vendor, chinese):
+    if vendor == 'moonshot':
+        return '月之暗面 / Moonshot AI' if chinese else 'Moonshot AI'
+    return 'Z.ai / Zhipu AI' if vendor == 'zai' and not chinese else VENDORS.get(vendor, vendor)
+
+
 def reader_header(report, row, meta, home, prefix, chinese, license_code=''):
     """Title first, then the facts a reader looks for: who published it, what it is, when."""
     t = lambda en, cn: cn if chinese else en
     vendor = report.get('vendor') or report['id'].split(':', 1)[0]
-    publisher = 'Z.ai / Zhipu AI' if vendor == 'zai' and not chinese else VENDORS.get(vendor, vendor)
-    mark = {'qwen': 'alibaba', 'amazon': 'aws'}.get(vendor, vendor)
+    publisher = publisher_label(vendor, chinese)
+    mark = {'google': 'gemini', 'amazon': 'aws', 'xai': 'grok'}.get(vendor, vendor)
     logo = (f'<img class="reader-mark" src="{escape(prefix)}assets/vendors/{mark}.svg" alt="" width="28" height="28">'
             if (ROOT / f'assets/vendors/{mark}.svg').is_file() else '')
     kind = (row or {}).get('document_type') or report.get('document_type')

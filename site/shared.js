@@ -4,7 +4,7 @@ let themePreference = document.documentElement.dataset.themePreference || 'syste
 let themeTransition;
 function updateThemeControls() {
   for (const button of document.querySelectorAll('[data-theme-choice]')) button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themePreference));
-  document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'dark' ? '#09121e' : '#f6f8fb';
+  document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'dark' ? '#141616' : '#ffffff';
 }
 function applyTheme(preference, animate = true) {
   themePreference = preference;

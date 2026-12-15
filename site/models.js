@@ -39,6 +39,27 @@
       terms.every(term => model.searchTerms.includes(term));
   }
   const directoryTitle = focus.querySelector('h1').textContent;
+  const directory = document.querySelector('.model-directory');
+  function editionArt(vendor) {
+    const art = document.createElement('div');
+    art.className = 'edition-art';
+    art.setAttribute('aria-hidden', 'true');
+    const layers = {deepseek: 4, moonshot: 4, bytedance: 4, microsoft: 4, nvidia: 4, minimax: 3, xai: 4, meta: 4, zai: 4, qwen: 3, google: 3, stepfun: 3, tencent: 4, amazon: 2, cohere: 3};
+    for (let i = (layers[vendor] || 7) - 1; i >= 0; i--) {
+      const layer = document.createElement('i');
+      layer.style.setProperty('--layer', i);
+      art.append(layer);
+    }
+    const dates = rows.filter(row => row.dataset.vendor === vendor && Number.isFinite(row.modelTime))
+      .map(row => row.dataset.date).sort();
+    if (dates.length) {
+      const years = document.createElement('span');
+      years.className = 'edition-years';
+      years.textContent = [...new Set([dates[0].slice(0, 4), dates.at(-1).slice(0, 4)])].join(' — ');
+      focus.append(years);
+    }
+    focus.append(art);
+  }
   function renderFocus() {
     if (displayedPublisher === publisher.value) return;
     displayedPublisher = publisher.value;
@@ -48,7 +69,11 @@
     heading.textContent = publisher.value ? publisher.selectedOptions[0].textContent : directoryTitle;
     const logo = source.querySelector('img')?.cloneNode();
     const counts = source.querySelector('.lab-count').cloneNode(true);
+    const illustrated = window.applyPublisherTheme(publisher.value);
+    if (illustrated) directory.dataset.edition = publisher.value;
+    else delete directory.dataset.edition;
     focus.replaceChildren(...(logo ? [logo] : []), heading, counts);
+    if (illustrated) editionArt(publisher.value);
     document.title = publisher.value ? heading.textContent + ' — ' + focus.dataset.pageTitle : focus.dataset.pageTitle;
   }
   function filterRows() {

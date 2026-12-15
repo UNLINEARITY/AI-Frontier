@@ -279,7 +279,7 @@
     document.addEventListener('visibilitychange', syncWave);
     reducedMotion.addEventListener('change', syncWave);
   }
-  mountWave();
+  if (document.querySelector(".hero-curves")?.getClientRects().length) mountWave();
 
   addEventListener('pageshow', () => {
     for (const tile of tiles) {
