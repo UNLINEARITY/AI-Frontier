@@ -12,13 +12,13 @@ StepAudio 3 Music supports open-domain text-controlled generation and explicit m
 
 p. 3
 
-![Figure 1](../../figures/stepfun/step-audio-3-music/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/aa/aaec0a214edf6c11201e7afc3929ed438913f38b472fb50c53cd9793f1c9eca6.png)
 
 Figure 1: Relative performance across MuQ-MuLan, AudioBox-Aesthetics, and SongBench. Outer arcs identify the three benchmark families. Scores are divided by the best observed score per metric (1.0), not a theoretical maximum; the radial axis is truncated to 0.60–1.00. Purple denotes StepAudio 3 Music. Compare systems within each metric; polygon area is not an aggregate score. Curves provide a visual approximation; exact scores are in table 3.
 
 p. 1
 
-![Figure 2](../../figures/stepfun/step-audio-3-music/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/6c/6c029cc3ee6db3f343fb077d154f5b4313bf5cd6d5b57ad295de2ba9f4adeaa9.png)
 
 Figure 2: Overview of StepAudio 3 Music. Lyrics, a text prompt, and optional task-speciﬁc references are serialized for a trainable Mixture-of-Experts autoregressive model. In ABC-CoT mode, the model ﬁrst produces an explicit arrangement plan and then predicts a 50-Hz sequence from a 65536-entry single codebook. A separately trained renderer generates 50-Hz StepAudio VAE latents with a ﬂow-matching DiT and decodes them into 48-kHz waveform audio. The renderer is held ﬁxed during autoregressive-model training.
 

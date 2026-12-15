@@ -22,4 +22,4 @@ Ecosystem: Step 3.7 Flash is supported across popular open-source infrastructure
 
 Step 3.7 Flash is optimized for local inference and supports industry-standard backends including vLLM, SGLang, Hugging Face Transformers and llama.cpp.
 
-![Step 3.7 Flash benchmark results across General Agent, Agentic Coding, and Multimodal evaluations](../../figures/stepfun/step-3-7-flash-model-card/figure-01.png)
+![Step 3.7 Flash benchmark results across General Agent, Agentic Coding, and Multimodal evaluations](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3d/3d26171162c0421a57c6c2c22074b9b276b626c5d90fe3a62e9fceb8ad988ae7.png)

@@ -30,8 +30,8 @@ ML4 has saturated our benchmarks on robustness to indirect prompt injections, pu
 
 Base models are improving fast, and our post-training has to keep pace. A recipe tuned for yesterday's model leaves capability on the table with today's frontier, because ground truth samples that once pushed a model to its limits won’t anymore. We use Reinforcement Learning (RL) because it adapts as the model does: we train on the outcomes of the model's own attempts, and we can raise the difficulty and the breadth of the tasks as it gets stronger.
 
-![Image](../../figures/mistral/mistral-large-4/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/bd/bd00119e18ea2d073897484c8eeda67d1ebafe24b27eef165c547fb6ba213f2e.png)
 
-![Image](../../figures/mistral/mistral-large-4/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/09/0969b508fc8f6d247f39d738734c77237fb33d6fea7ada5db37dd3b8f7fcc5df.png)
 
-![Image](../../figures/mistral/mistral-large-4/figure-03.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e8/e8d1aacc80d58cc4018ed9cf1bc90bfbba99fbeec5af52c4a5959d9517f7c224.png)

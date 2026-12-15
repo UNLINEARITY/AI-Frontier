@@ -12,13 +12,13 @@ Our model is built on top of Command A+ (Cohere Team, 2026), a decoder-only spar
 
 p. 2
 
-![Table 1](../../figures/cohere/north-small-translate/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8e/8eb111a250e369badbf2a9a46cb7d9f1d8457a9d7ba7ec7e665df97ea7ed653b.png)
 
 Table 1: Aggregated results of our model against other top systems with under 1T parameters.
 
 p. 2
 
-![Table 4](../../figures/cohere/north-small-translate/figure-02.png)
+![Table 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/26/26f9be52f6a3de055e5214039e4b1eff9cb763e3db6fd7859f0c4884ebdda243.png)
 
 Table 4: Machine translation capabilities aggregated over different groups of languages over the WMT26 testset.
 

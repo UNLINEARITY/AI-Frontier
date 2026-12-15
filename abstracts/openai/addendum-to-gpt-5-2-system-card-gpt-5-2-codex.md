@@ -10,13 +10,13 @@ This system card outlines the comprehensive safety measures implemented for GPT-
 
 GPT-5.2-Codex was evaluated under our Preparedness Framework. It is very capable in the cybersecurity domain but does not reach High capability on cybersecurity. We expect current trends of rapidly increasing capability to continue, and for models to cross the High cybersecurity threshold in the near future. Like other recent models, it is being treated as High capability on biology, and is being deployed with the corresponding suite of safeguards we use for other models in the GPT-5 family. It does not reach High capability on AI self-improvement.
 
-![Figure 1](../../figures/openai/addendum-to-gpt-5-2-system-card-gpt-5-2-codex/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c6/c6d621b0f8dc8510702c2ba98d0beb521e9300da52d1f743a10617fbca7634e1.png)
 
 Figure 1
 
 p. 9
 
-![Figure 7](../../figures/openai/addendum-to-gpt-5-2-system-card-gpt-5-2-codex/figure-02.png)
+![Figure 7](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/22/228945cf4a5b3f058bcc79c44c2bf301106e92ac69fa90c2cece682faef45d29.png)
 
 Figure 7
 

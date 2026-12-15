@@ -6,7 +6,7 @@ We present ShieldGemma, a comprehensive suite of LLM-based safety content modera
 
 https://huggingface.co/google/shieldgemma-2b(/9b/27b) https://www.kaggle.com/models/google/shieldgemma http://ai.google.dev/gemma/docs/shieldgemma/model_card
 
-![Figure 1](../../figures/google/shieldgemma-1-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b4/b41a41c6ef49f9be38857c7302664f26af18b475b18774857c9267f3fa7f7878.png)
 
 Figure 1 | Synthetic Data Generation Pipeline.
 

@@ -18,7 +18,7 @@ the commercially permissive NVIDIA Open Model License Agreement.
 
 • We also release our training codebases: NeMo, NeMo-Aligner, Megatron-LM.
 
-![Figure 3](../../figures/nvidia/llama-nemotron-technical-report/figure-01.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/09/09cc5e9ae2965706c3709492ebb9b68a1107abe496d440c9b1089326290ddf7f.png)
 
 Figure 3 | Overview of the Puzzle framework.
 

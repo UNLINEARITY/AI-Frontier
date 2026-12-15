@@ -40,19 +40,19 @@ The goal of this paper is to provide a proof of concept of this high-level visio
 
 To foster research in this area, we make our LCM training code2 as well as SONAR encoders and decoders3 for up to 200 languages and multiple modalities freely available.
 
-![Figure 2](../../figures/meta/large-concept-models-technical-report/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/0b/0b8ab555155219f5520c6d3761cc2a42a0898c2d330a428e49d5100af93b9fac.png)
 
 Figure 2 - Encoder/decoder bottleneck architecture to train the SONAR text embeddings (right part of
 
 p. 5
 
-![Figure 4](../../figures/meta/large-concept-models-technical-report/figure-02.png)
+![Figure 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/ea/ea667f8e789a3be19b7c8092424c61876e32166bd2c9f5e0945c746fa1c26a82.png)
 
 Figure 4 - TheBase-LCM. Illustration of the Base-LCM. At its core is a standard decoder-only Transformer
 
 p. 8
 
-![Figure 3](../../figures/meta/large-concept-models-technical-report/figure-03.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c9/c92cdd588947ced0a4c3d62871ef37edf81e561b86919ba69fa5740e2ec6124c.png)
 
 Table 3 - Comparing architectures. Pre-training evaluation results on the four select corpora. For each subset, we report ℓ2 (L2 distance in SONAR space), ℓ2-r (round-trip L2 distance after decoding and re-encoding the
 

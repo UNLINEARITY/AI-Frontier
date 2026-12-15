@@ -8,7 +8,7 @@ We present Hunyuan3D 2.0, an advanced large-scale 3D synthesis system for genera
 
 ∗ Hunyuan3D team contributors are listed in the end of report.
 
-![Figure 2](../../figures/tencent/hunyuan-3d-2/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8b/8bed3ccea605b0a897ed4d9243e821ebfdf9d0ac9ec43075cc72bcd363042fe7.png)
 
 Figure 2: An overall of Hunyuan3D 2.0 architecture for 3D generation. It consists of two main components: Hunyuan3D-DiT for generating bare mesh from a given input image and Hunyuan3D-Paint for generating a textured map for the generated bare mesh. Hunyuan3D-Paint takes geometry conditions – normal maps and position maps of generated mesh as inputs and generates multi-view images for texture baking.
 

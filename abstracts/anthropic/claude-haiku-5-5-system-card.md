@@ -34,19 +34,19 @@ Claude Haiku 5.5 was trained on a proprietary mix of publicly available informat
 
 p. 8
 
-![Figure 2.3.2.A](../../figures/anthropic/claude-haiku-5-5-system-card/figure-01.png)
+![Figure 2.3.2.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b5/b5b4089839060fa2a31b3a1b007ef15a18fc213023e43c0f722955c627c3447f.png)
 
 [Figure 2.3.2.A] The Epoch Capabilities Index (ECI) synthesizes performance across many benchmarks into one number per model. Our version of this metric, the Anthropic ECI (AECI), is powered by internal benchmark results, so scores are not directly comparable to Epoch’s public ECI leaderboard. Gray dots are previous frontier Claude models; colored dots are the most recent models. Thin black error bars are 95% CI over 100 IRT refits, each on a random 80% subsample of benchmarks (global error). Thick violet error bars come from the same resampled fits but measure each score’s movement relative to the three preceding releases for each model (local error). The two lines compare different hypotheses for the frontier trend. Claude 3.5 Sonnet (June 2024) anchors the ECI scale at 130, so it has no global CI (its local error bar reflects uncertainty in the models before it). Scores of recent models on the new scale are reported for direct comparison.
 
 p. 20
 
-![Figure 5.2.1.A](../../figures/anthropic/claude-haiku-5-5-system-card/figure-02.png)
+![Figure 5.2.1.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f7/f797adb2cc48fe0691609545aa457a7c414d867a3951fd9a959f2ffd4e9bf960.png)
 
 [Figure 5.2.1.A] Indirect prompt injection attacks from the Gray Swan IPI benchmark (Q1+Q2 2026), lower scores are better. All models use extended thinking. Results represent the probability that an attacker finds a successful attack after k=1, k=10, and k=15 attempts. Qwen 3.8, DeepSeek-V4-Pro, and GLM-5.3 were not evaluated on GUI Computer use scenarios. Claude models are evaluated without protections specific to prompt injection.
 
 p. 50
 
-![Table 8.1.A](../../figures/anthropic/claude-haiku-5-5-system-card/figure-03.png)
+![Table 8.1.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/56/56b7971d8e0e08b1e39ef6c7b83bff14b38fbd374982a8697b46431e7b888d55.png)
 
 [Table 8.1.A] Capability evaluation summary. Unless otherwise noted, all Haiku 5.5 results use the following standard configuration: adaptive thinking at max effort, default sampling settings (temperature, top_p), averaged over five trials. Context window sizes are evaluation-dependent and do not exceed 1M tokens. The best score at max effort in each row is bolded. Competitor figures are drawn from the respective developers’ published system cards or benchmark leaderboards unless otherwise noted.
 

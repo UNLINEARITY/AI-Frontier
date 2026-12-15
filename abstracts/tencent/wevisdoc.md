@@ -12,13 +12,13 @@ Our method first builds broad data coverage, then adds data and adjusts training
 
 p. 4
 
-![Figure 1](../../figures/tencent/wevisdoc/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/28/28e7d3143a46af7e29aa9fb4ea79c9266346b10c34abc10b9ca05487ba74f4a5.png)
 
 Figure 1 WeVisDoc-4B leads the compared end-to-end parsers across all four reported settings. Bars show scores on OmniDocBench v1.6 and the three PureDocBench robustness tracks; WeVisDoc-2B delivers top-tier end-to-end performance at half the parameter count.
 
 p. 1
 
-![Figure 2](../../figures/tencent/wevisdoc/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/25/2568dd7b66b7aed87c0c5dc639986368d555b032ef885273725a83c1ffd80e9d.png)
 
 Figure 2 Stage I data construction. Collected sources are normalized through multi-model labeling, while general synthesis generates exact semantic and structural targets. Both data sources enter a shared clean pool. Appearance augmentation is then applied according to the source to form the Stage I mixture.
 

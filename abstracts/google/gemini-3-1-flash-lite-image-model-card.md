@@ -12,13 +12,13 @@ Gemini 3.1 Flash-Lite Image was developed in partnership with internal safety, a
 
 p. 6
 
-![Table](../../figures/google/gemini-3-1-flash-lite-image-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f7/f7368f898dfc1f1dd56655881b8f1cb9078fb00ee96de5e44037ddabbee67dd5.png)
 
 Capabilities: Text-to-Image
 
 p. 4
 
-![Table](../../figures/google/gemini-3-1-flash-lite-image-model-card/figure-02.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/76/76ff2e109ff5a377f0015ab0a121f9a83b2620129efed9021840780529150cf0.png)
 
 Capabilities: Editing
 

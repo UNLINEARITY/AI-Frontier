@@ -30,4 +30,4 @@ In multi-turn agentic tasks, lower reasoning effort does not always reduce overa
 
 Adequate Output Length: To optimize performance on agentic tasks, we recommend allocating sufficient output length to allow the model to generate detailed and comprehensive responses. For frameworks that support separate token limits for internal reasoning and final outputs, we suggest the following configuration within the 1M context length: Reasoning Content: Set the maximum output length to 262,144 tokens. Final Response: Set the maximum output length to 131,072 tokens. These settings provide the necessary capacity for complex reasoning while ensuring ample space for high-quality final deliverables.
 
-![Qwen4-35B-A3B Benchmark Results](../../figures/qwen/qwen4-35b-a3b-model-card/figure-01.png)
+![Qwen4-35B-A3B Benchmark Results](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/2c/2c404443325ece895145c0bddb38be88a1fb4772a3ab94412693e2711a22c663.png)

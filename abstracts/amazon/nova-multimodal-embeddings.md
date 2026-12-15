@@ -68,7 +68,7 @@ Amazon Nova MME
 
 ✓
 
-![Figure 1](../../figures/amazon/nova-multimodal-embeddings/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/68/6805dde1761cc695b1b5aab0109aeecf61068b61b87e7b8e73a20bca99a9a0f8.png)
 
 Figure 1: Amazon Nova Multimodal Embeddings model.
 

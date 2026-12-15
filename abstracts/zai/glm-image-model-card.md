@@ -30,6 +30,6 @@ The following data was tested on a single H100 with diffusers lib and can be use
 
 Model architecture: a hybrid autoregressive + diffusion decoder design.
 
-![architecture_1](../../figures/zai/glm-image-model-card/figure-01.png)
+![architecture_1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5a/5a8c626328e10e670e872491d49a239f6b2a4dad299dab61a1f25a83b7e73f37.png)
 
-![architecture_2](../../figures/zai/glm-image-model-card/figure-02.png)
+![architecture_2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/96/9693cb322e1917223dff567ebcdaa42017e239cc03e568992bf9187535e3202c.png)

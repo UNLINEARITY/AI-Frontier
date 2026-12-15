@@ -29,9 +29,11 @@ sys.path.insert(0, str(ROOT / '.agents/skills/af-validate/scripts'))
 
 from asset_lock import (  # noqa: E402
     ALLOWED_REPOS,
+    DEFAULT_FIGURES_LOCK_PATH,
     DEFAULT_LOCK_PATH,
     canonical_object_key,
     load_compat_paths,
+    load_figures_lock,
     load_lock,
 )
 from textfold_sources import load_document, load_textfold_index  # noqa: E402
@@ -103,6 +105,7 @@ def load_manifest(path: Path | None) -> dict:
         'uses': {},
         'v1_by_report_source': {},
         'v1_by_report_sha': {},
+        'by_report_site': {},
     }
     if path is None or not Path(path).is_file():
         return empty
@@ -113,7 +116,7 @@ def load_manifest(path: Path | None) -> dict:
         papers = dict(raw.get('papers', {}))
         objects = dict(raw.get('objects', {}))
         uses = dict(raw.get('uses', {}))
-        by_src, by_sha = {}, {}
+        by_src, by_sha, by_site = {}, {}, {}
         for use_id, use in uses.items():
             rec = dict(use, use_id=use_id)
             paper = papers.get(use.get('paper', ''), {})
@@ -121,8 +124,12 @@ def load_manifest(path: Path | None) -> dict:
                 rec['authors'] = list(paper['authors'])
             if 'title' in paper:
                 rec['title'] = paper['title']
-            by_src[(use['report_id'], use['source_sha256'])] = rec
-            by_sha[(use['report_id'], use['sha256'])] = rec
+            if use.get('site_path'):
+                by_site[(use['report_id'], use['site_path'])] = rec
+            else:
+                if use.get('source_sha256'):
+                    by_src[(use['report_id'], use['source_sha256'])] = rec
+                by_sha[(use['report_id'], use['sha256'])] = rec
         return {
             'schema_version': 2,
             'fixtures': fixtures,
@@ -131,6 +138,7 @@ def load_manifest(path: Path | None) -> dict:
             'uses': uses,
             'v1_by_report_source': by_src,
             'v1_by_report_sha': by_sha,
+            'by_report_site': by_site,
         }
     if version != 1:
         raise ValueError(f'Unsupported manifest schema_version: {version!r}')
@@ -182,6 +190,7 @@ def load_manifest(path: Path | None) -> dict:
         'uses': uses,
         'v1_by_report_source': by_src,
         'v1_by_report_sha': by_sha,
+        'by_report_site': {},
     }
 
 
@@ -260,13 +269,18 @@ def validate_manifest_v2(manifest: dict) -> None:
     for sha, obj in objects.items():
         if re.fullmatch(r'[0-9a-f]{64}', sha) is None or obj.get('sha256') != sha:
             raise ValueError(f'Invalid object digest key: {sha!r}')
-        expected_path = canonical_object_key(sha)
+        media_type = obj.get('media_type')
+        if media_type == 'image/webp':
+            ext = 'webp'
+        elif media_type == 'image/png':
+            ext = 'png'
+        else:
+            raise ValueError(f'Unexpected object media_type for {sha}: {media_type!r}')
+        expected_path = canonical_object_key(sha, ext=ext)
         if obj.get('path') != expected_path:
             raise ValueError(f'Non-canonical object path for {sha}: {obj.get("path")!r}')
         if int(obj.get('bytes', 0)) <= 0 or int(obj.get('width', 0)) <= 0 or int(obj.get('height', 0)) <= 0:
             raise ValueError(f'Non-positive object size/dimensions for {sha}')
-        if obj.get('media_type') != 'image/webp':
-            raise ValueError(f'Unexpected object media_type for {sha}: {obj.get("media_type")!r}')
         if obj.get('provider') not in {name for name, _ in SHARD_ORDER}:
             raise ValueError(f'Unknown shard provider on object {sha}: {obj.get("provider")!r}')
 
@@ -304,6 +318,31 @@ def validate_manifest_v2(manifest: dict) -> None:
                 _check_strings(v)
 
     _check_strings(manifest)
+
+
+def _verify_local_png(file_path: Path, expected_sha: str, expected_size: list[int] | None = None) -> tuple[bytes, int, int]:
+    data = file_path.read_bytes()
+    actual_sha = hashlib.sha256(data).hexdigest()
+    if actual_sha != expected_sha:
+        raise ValueError(f'SHA-256 mismatch: {actual_sha} != {expected_sha}')
+    with Image.open(io.BytesIO(data)) as image:
+        image.load()
+        if image.format != 'PNG':
+            raise ValueError(f'Expected PNG, got {image.format}')
+        width, height = image.size
+    if expected_size and [width, height] != list(expected_size):
+        raise ValueError(f'Dimension mismatch: {(width, height)} != {tuple(expected_size)}')
+    return data, width, height
+
+
+def _generate_figure_preview_webp(png_path: Path) -> tuple[bytes, str, int, int]:
+    buf = io.BytesIO()
+    with Image.open(png_path) as image:
+        image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+        size = image.size
+        image.save(buf, 'WEBP', quality=92, method=6)
+    data = buf.getvalue()
+    return data, hashlib.sha256(data).hexdigest(), size[0], size[1]
 
 
 def _verify_local_webp(file_path: Path, expected_sha: str, expected_w: int, expected_h: int) -> bytes:
@@ -359,19 +398,21 @@ def _render_assets_readme(manifest: dict, scope: str, provider_id: str) -> str:
     repo = dict(SHARD_ORDER)[provider_id]
     uses = [u for u in manifest['uses'].values() if u['provider'] == provider_id]
     objs = [o for o in manifest['objects'].values() if o['provider'] == provider_id]
+    webp_cnt = sum(1 for o in objs if o.get('media_type') == 'image/webp')
+    png_cnt = sum(1 for o in objs if o.get('media_type') == 'image/png')
     lic_counts = Counter(u['effective_license'] for u in uses)
     paper_ids = {u['paper'] for u in uses}
     total_bytes = sum(o['bytes'] for o in objs)
     lines = [
         f'# {repo.split("/", 1)[1]}',
         '',
-        'Content-addressed WebP figure store and provenance manifest for AI Frontier readers.',
+        'Content-addressed figure store and provenance manifest for AI Frontier readers and abstracts.',
         '',
         '## Scope & Rights Notice',
         '',
         '- Original papers, figures, trademarks, and copyrights remain with their respective authors and rights holders.',
-        '- This repository stores immutable content-addressed WebP renders extracted from official research reports alongside per-use source links and recorded license metadata (`manifest.json`, schema v2).',
-        f'- Migration scope: `{scope}` · shard `{provider_id}` ({len(objs)} WebP objects, {len(uses)} figure uses across {len(paper_ids)} papers, {total_bytes / (1024 * 1024):.2f} MiB).',
+        '- This repository stores immutable content-addressed WebP and PNG renders extracted from official research reports alongside per-use source links and recorded license metadata (`manifest.json`, schema v2).',
+        f'- Migration scope: `{scope}` · shard `{provider_id}` ({len(objs)} objects: {webp_cnt} WebP, {png_cnt} PNG; {len(uses)} figure uses across {len(paper_ids)} papers; {total_bytes / (1024 * 1024):.2f} MiB).',
         '- No repository PDFs, raw OCR Markdown, HTML captures, or local notes are stored here.',
         '',
         '### Recorded License Summary (Uses in This Shard)',
@@ -396,11 +437,13 @@ def _assert_stage_clean(stage_dir: Path) -> None:
         if not item.is_file():
             continue
         rel = item.relative_to(stage_dir).as_posix()
+        if rel.startswith('.git/'):
+            continue
         if item.suffix.lower() in _FORBIDDEN_STAGE_SUFFIXES:
             raise ValueError(f'Forbidden file extension staged: {rel}')
         if rel in {'manifest.json', 'README.md'}:
             continue
-        if rel.startswith('objects/sha256/') and item.suffix.lower() == '.webp':
+        if rel.startswith('objects/sha256/') and item.suffix.lower() in {'.webp', '.png'}:
             continue
         raise ValueError(f'Unexpected staged file outside allowlist: {rel}')
 
@@ -417,6 +460,8 @@ def plan_migration(
     max_shard_mib: float = 800.0,
     pending_revision: str = '0' * 40,
     compat_paths_file: Path | None = None,
+    include_figures: bool = False,
+    existing_figures_lock_path: Path | None = None,
 ) -> dict:
     root = root.resolve()
     if re.fullmatch(r'[0-9a-f]{40}', pending_revision) is None:
@@ -430,10 +475,17 @@ def plan_migration(
     prior_lock = None
     if existing_lock_path is not None and Path(existing_lock_path).is_file():
         prior_lock = load_lock(existing_lock_path)
+    prior_figures_lock = None
+    if existing_figures_lock_path is not None and Path(existing_figures_lock_path).is_file():
+        prior_figures_lock = load_figures_lock(existing_figures_lock_path)
 
     with (root / 'catalog.csv').open(encoding='utf-8', newline='') as handle:
         catalog = list(csv.DictReader(handle))
-    records = load_textfold_index(root, catalog)
+    records = load_textfold_index(
+        root, catalog,
+        assets_lock=prior_lock,
+        allow_missing_unreferenced=bool(prior_lock is not None),
+    )
     arxiv_index = _load_arxiv_index(root)
     inv_index = _load_inventory_index(inventory_path)
     external_consumers = collect_external_consumers(root)
@@ -445,12 +497,20 @@ def plan_migration(
             for site_path, entry in r_entries.items():
                 locked_entry_lookup[(report_id, site_path)] = entry
                 locked_object_provider.setdefault(entry['sha256'], entry['provider'])
+    locked_figure_lookup: dict[tuple[str, str], dict] = {}
+    if prior_figures_lock is not None:
+        for report_id, r_entries in prior_figures_lock.get('entries', {}).items():
+            for png_path, entry in r_entries.items():
+                locked_figure_lookup[(report_id, png_path)] = entry
+                locked_object_provider.setdefault(entry['sha256'], entry['provider'])
+                if entry.get('preview'):
+                    locked_object_provider.setdefault(entry['preview']['sha256'], entry['preview']['provider'])
     for fix in prior_manifest['fixtures'].values():
         locked_object_provider.setdefault(fix['sha256'], 'assets-01')
 
     papers: dict[str, dict] = {}
     raw_objects: dict[str, dict] = {}
-    local_sources: dict[str, Path] = {}
+    local_sources: dict[str, Path | bytes] = {}
     candidate_uses: list[dict] = []
     unreferenced: list[dict] = []
     unresolved: list[dict] = []
@@ -521,7 +581,8 @@ def plan_migration(
             seen_report_site_paths[site_path] = row_identity
 
             prior_v1 = (
-                prior_manifest['v1_by_report_source'].get((report_id, asset.get('source_sha256', '')))
+                prior_manifest['by_report_site'].get((report_id, site_path))
+                or prior_manifest['v1_by_report_source'].get((report_id, asset.get('source_sha256', '')))
                 or prior_manifest['v1_by_report_sha'].get((report_id, asset['sha256']))
             )
             if prior_v1 and not authors and prior_v1.get('authors'):
@@ -636,6 +697,159 @@ def plan_migration(
                 'license_url': lic_url,
             }
 
+    figure_preview_by_key: dict[tuple[str, str], dict] = {}
+    figure_entries_meta: list[dict] = []
+    if include_figures and (root / 'figures/index.json').is_file():
+        fig_index = json.loads((root / 'figures/index.json').read_text(encoding='utf-8'))
+        abstract_lookup: dict[str, dict] = {}
+        if (root / 'abstracts/index.json').is_file():
+            for ab in json.loads((root / 'abstracts/index.json').read_text(encoding='utf-8')).get('reports', []):
+                abstract_lookup[ab['id']] = ab
+        fulltext_pdfs = {rec.get('source_pdf') for rec in records.values() if rec.get('source_pdf')}
+        catalog_by_pdf = {row['local_path']: row for row in catalog}
+
+        for fig_rep in sorted(fig_index.get('reports', []), key=lambda item: item['id']):
+            report_id = fig_rep['id']
+            figs = fig_rep.get('figures') or []
+            if not figs:
+                continue
+            ab_rec = abstract_lookup.get(report_id) or {}
+            cat_row = catalog_by_pdf.get(ab_rec.get('source_pdf') or fig_rep.get('source_pdf', ''), {})
+            has_fulltext = (ab_rec.get('source_pdf') or fig_rep.get('source_pdf', '')) in fulltext_pdfs
+            arxiv_item = (
+                arxiv_index.get(report_id)
+                or arxiv_index.get(('sha256', fig_rep.get('source_sha256', '')))
+                or arxiv_index.get(('pdf', fig_rep.get('source_pdf', '')))
+            )
+            inv_item = inv_index.get(report_id) or {}
+            raw_lic = (arxiv_item or {}).get('license') or inv_item.get('recorded_license') or ''
+            lic_code, lic_url = normalize_license(raw_lic, (arxiv_item or {}).get('license_url', ''))
+            version = str((records.get(report_id) or {}).get('version') or cat_row.get('version') or fig_rep.get('source_version') or '')
+            paper_id = _make_paper_id(report_id, version)
+            source_url = str((arxiv_item or {}).get('abs_url') or fig_rep.get('source_url') or ab_rec.get('source_url') or '')
+
+            paper_used_fig = False
+            for fig in figs:
+                png_path = fig['png_path']
+                resolved_png = (root / png_path).resolve()
+                try:
+                    resolved_png.relative_to((root / 'figures').resolve())
+                    if not resolved_png.is_file():
+                        raise FileNotFoundError(png_path)
+                    if scope == 'cc-by-4.0' and lic_code != 'CC-BY-4.0':
+                        excluded_scope.append({
+                            'report_id': report_id,
+                            'site_path': png_path,
+                            'license': lic_code,
+                        })
+                        continue
+                    data, pw, ph = _verify_local_png(resolved_png, fig['png_sha256'], fig.get('png_size'))
+                except (OSError, ValueError) as exc:
+                    unresolved.append({
+                        'report_id': report_id,
+                        'site_path': png_path,
+                        'error': str(exc),
+                    })
+                    continue
+
+                paper_used_fig = True
+                sha = fig['png_sha256']
+                local_sources.setdefault(sha, resolved_png)
+                pinned_provider = locked_object_provider.get(sha)
+                existing_obj = raw_objects.get(sha)
+                if existing_obj is not None:
+                    if (existing_obj['bytes'], existing_obj['width'], existing_obj['height'], existing_obj['media_type']) != (
+                        len(data), pw, ph, 'image/png'
+                    ):
+                        raise ValueError(f'Conflicting object metadata for sha256 {sha}')
+                    if pinned_provider and existing_obj['pinned_provider'] is None:
+                        existing_obj['pinned_provider'] = pinned_provider
+                else:
+                    raw_objects[sha] = {
+                        'path': canonical_object_key(sha, ext='png'),
+                        'sha256': sha,
+                        'bytes': len(data),
+                        'media_type': 'image/png',
+                        'width': pw,
+                        'height': ph,
+                        'pinned_provider': pinned_provider,
+                    }
+
+                use_id = f'{paper_id}:fig/{Path(png_path).name}'
+                fig_num = fig.get('figure_number')
+                fig_label = str(fig_num) if fig_num is not None else ''
+                if fig.get('page') is not None:
+                    src_page = f"{source_url}#page={fig['page']}" if source_url else str(fig['page'])
+                else:
+                    src_page = str(fig.get('asset_url') or source_url)
+                candidate_uses.append({
+                    'use_id': use_id,
+                    'paper': paper_id,
+                    'report_id': report_id,
+                    'site_path': png_path,
+                    'sha256': sha,
+                    'source_sha256': str(fig_rep.get('source_sha256') or ''),
+                    'figure': fig_label,
+                    'source_page': src_page,
+                    'changes': 'Curated figure crop exported from official source.',
+                    'effective_license': lic_code,
+                    'license_url': lic_url,
+                    'copyright_review_status': 'pending_future_audit',
+                })
+
+                preview_info = None
+                if not has_fulltext:
+                    prev_bytes, prev_sha, prev_w, prev_h = _generate_figure_preview_webp(resolved_png)
+                    local_sources.setdefault(prev_sha, prev_bytes)
+                    prev_pinned = locked_object_provider.get(prev_sha)
+                    prev_existing = raw_objects.get(prev_sha)
+                    if prev_existing is not None:
+                        if (prev_existing['bytes'], prev_existing['width'], prev_existing['height'], prev_existing['media_type']) != (
+                            len(prev_bytes), prev_w, prev_h, 'image/webp'
+                        ):
+                            raise ValueError(f'Conflicting preview object metadata for sha256 {prev_sha}')
+                    else:
+                        raw_objects[prev_sha] = {
+                            'path': canonical_object_key(prev_sha, ext='webp'),
+                            'sha256': prev_sha,
+                            'bytes': len(prev_bytes),
+                            'media_type': 'image/webp',
+                            'width': prev_w,
+                            'height': prev_h,
+                            'pinned_provider': prev_pinned,
+                        }
+                    preview_info = {
+                        'sha256': prev_sha,
+                        'bytes': len(prev_bytes),
+                        'width': prev_w,
+                        'height': prev_h,
+                        'media_type': 'image/webp',
+                    }
+                    figure_preview_by_key[(report_id, png_path)] = preview_info
+                figure_entries_meta.append({
+                    'report_id': report_id,
+                    'png_path': png_path,
+                    'sha256': sha,
+                    'bytes': len(data),
+                    'width': pw,
+                    'height': ph,
+                    'license': lic_code,
+                    'use_id': use_id,
+                })
+
+            if paper_used_fig and paper_id not in papers:
+                papers[paper_id] = {
+                    'report_id': report_id,
+                    'vendor': str(fig_rep.get('vendor') or report_id.split(':', 1)[0]),
+                    'title': str(fig_rep.get('title') or ab_rec.get('title') or ''),
+                    'version': version,
+                    'authors': [],
+                    'source_url': source_url,
+                    'source_sha256': str(fig_rep.get('source_sha256') or ''),
+                    'default_license': lic_code,
+                    'license_url': lic_url,
+                }
+
     # Deterministic multi-repo sharding: pinned objects stay in place; unpinned
     # objects fill assets-01 up to max_shard_bytes before spilling to assets-02.
     shard_bytes = {provider_id: 0 for provider_id, _ in SHARD_ORDER}
@@ -713,11 +927,55 @@ def plan_migration(
         if provider_id in used_providers and repo in ALLOWED_REPOS
     }
     entries_map: dict[str, dict[str, dict]] = {}
+    figures_entries_map: dict[str, dict[str, dict]] = {}
+    figure_meta_by_key = {(m['report_id'], m['png_path']): m for m in figure_entries_meta}
     for use_id in sorted(uses):
         use = uses[use_id]
         report_id = use['report_id']
         site_path = use['site_path']
         obj = objects[use['sha256']]
+        if (report_id, site_path) in figure_meta_by_key:
+            prev_fig = locked_figure_lookup.get((report_id, site_path))
+            if (
+                prev_fig is not None
+                and prev_fig['sha256'] == use['sha256']
+                and prev_fig['provider'] == use['provider']
+            ):
+                revision = prev_fig['revision']
+            else:
+                revision = pending_revision
+            fig_entry = {
+                'provider': use['provider'],
+                'revision': revision,
+                'sha256': use['sha256'],
+                'bytes': obj['bytes'],
+                'width': obj['width'],
+                'height': obj['height'],
+                'media_type': 'image/png',
+                'license': use['effective_license'],
+                'use_id': use_id,
+            }
+            preview_meta = figure_preview_by_key.get((report_id, site_path))
+            if preview_meta is not None:
+                prev_obj = objects[preview_meta['sha256']]
+                prev_rev = (
+                    prev_fig['preview']['revision']
+                    if (prev_fig and prev_fig.get('preview')
+                        and prev_fig['preview']['sha256'] == prev_obj['sha256']
+                        and prev_fig['preview']['provider'] == prev_obj['provider'])
+                    else pending_revision
+                )
+                fig_entry['preview'] = {
+                    'provider': prev_obj['provider'],
+                    'revision': prev_rev,
+                    'sha256': prev_obj['sha256'],
+                    'bytes': prev_obj['bytes'],
+                    'width': prev_obj['width'],
+                    'height': prev_obj['height'],
+                    'media_type': 'image/webp',
+                }
+            figures_entries_map.setdefault(report_id, {})[site_path] = fig_entry
+            continue
         prev_entry = locked_entry_lookup.get((report_id, site_path))
         if (
             prev_entry is not None
@@ -744,11 +1002,21 @@ def plan_migration(
             path_key: entries_map[report_id][path_key]
             for path_key in sorted(entries_map[report_id])
         }
+    for report_id in list(figures_entries_map):
+        figures_entries_map[report_id] = {
+            path_key: figures_entries_map[report_id][path_key]
+            for path_key in sorted(figures_entries_map[report_id])
+        }
     candidate_lock = {
         'schema_version': 1,
         'providers': providers_map,
         'entries': {rid: entries_map[rid] for rid in sorted(entries_map)},
     }
+    candidate_figures_lock = {
+        'schema_version': 1,
+        'providers': providers_map,
+        'entries': {rid: figures_entries_map[rid] for rid in sorted(figures_entries_map)},
+    } if include_figures else None
 
     # Compare against prior manifest for idempotency and reuse accounting.
     prior_uses = prior_manifest['uses']
@@ -785,6 +1053,9 @@ def plan_migration(
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 if dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest() == sha:
                     reused_existing_objects += 1
+                elif isinstance(src, bytes):
+                    dest.write_bytes(src)
+                    added_objects += 1
                 else:
                     shutil.copyfile(src, dest)
                     added_objects += 1
@@ -851,6 +1122,9 @@ def plan_migration(
         _write_json(output_dir / 'manifest.v2.json', manifest_v2)
         _write_json(output_dir / 'assets-lock.candidate.json', candidate_lock)
         load_lock(output_dir / 'assets-lock.candidate.json')
+        if candidate_figures_lock is not None:
+            _write_json(output_dir / 'figures-assets-lock.candidate.json', candidate_figures_lock)
+            load_figures_lock(output_dir / 'figures-assets-lock.candidate.json')
         _write_json(output_dir / 'unreferenced.json', unreferenced)
         _write_json(output_dir / 'unresolved.json', unresolved)
         _write_json(output_dir / 'triage-notes.json', triage_notes)
@@ -859,6 +1133,7 @@ def plan_migration(
     return {
         'manifest': manifest_v2,
         'lock': candidate_lock,
+        'figures_lock': candidate_figures_lock,
         'unreferenced': unreferenced,
         'unresolved': unresolved,
         'summary': summary,
@@ -877,6 +1152,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--max-shard-mib', type=float, default=800.0)
     parser.add_argument('--pending-revision', default='0' * 40)
     parser.add_argument('--compat-paths', type=Path, default=None)
+    parser.add_argument('--include-figures', action='store_true')
+    parser.add_argument('--existing-figures-lock', type=Path, default=ROOT / DEFAULT_FIGURES_LOCK_PATH)
     args = parser.parse_args(argv)
 
     result = plan_migration(
@@ -890,6 +1167,8 @@ def main(argv: list[str] | None = None) -> int:
         max_shard_mib=args.max_shard_mib,
         pending_revision=args.pending_revision,
         compat_paths_file=args.compat_paths,
+        include_figures=args.include_figures,
+        existing_figures_lock_path=args.existing_figures_lock,
     )
     print(json.dumps(result['summary'], indent=2, ensure_ascii=False))
     return 0

@@ -10,7 +10,7 @@ As Large Language Models (LLMs) shift toward autonomous agents, Deep Research ha
 
 (b)
 
-![Figure 1](../../figures/stepfun/step-deepresearch/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/ef/ef0802a7a3ff1c0dc604d672e1466cc8e041404bfcfe6bd89aef58902ae306e9.png)
 
 Figure 1: Comprehensive Evaluation of Step-DeepResearch. (a) Cost-Efficiency on ResearchRubrics: Step-DeepResearch achieves near-top performance (61.42) while significantly reducing inference costs (RMB), positioned at the high-efficiency frontier. (b) Expert Evaluation on ADR-Bench: Step-DeepResearch consistently leads in Elo ratings across all dimensions, rivaling top-tier closed-source models.
 

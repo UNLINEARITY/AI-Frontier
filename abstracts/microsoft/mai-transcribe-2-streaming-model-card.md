@@ -12,6 +12,6 @@ MAI-Transcribe-2-Streaming is a low-latency streaming speech recognition model b
 
 p. 1
 
-![Figure](../../figures/microsoft/mai-transcribe-2-streaming-model-card/figure-01.png)
+![Figure](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a7/a7e55967d060ae532f2aa0c811a7cce6feec8ba16dc211ee33f3756de101a030.png)
 
 p. 2

@@ -12,13 +12,13 @@ We evaluate on IOI 2025, ICPC 2025, and LiveCodeBench Pro (LCB Pro) (Internation
 
 p. 5
 
-![Figure 1](../../figures/nvidia/nemotron-3-competitive-coding/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/86/863c1c68356f532dd8e9bd5ee133d057c26cdcbfdd673adf6b7564416ccc2147.png)
 
 Figure 1 | Performance of our pipeline and models on IOI 2025 and IOI 2026.
 
 p. 2
 
-![Figure 2](../../figures/nvidia/nemotron-3-competitive-coding/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/0a/0a6dce038e4ca5a5a9147f191867218469380092802625947583e66f9f1d2ba2.png)
 
 Figure 2 | Our competitive-programming pipeline. Nemotron-3-Nano-CC undergoes supervised fine-tuning and reinforcement learning, while Nemotron-3-Ultra-CC uses supervised fine-tuning only. Both models use GenCorrect at inference time.
 

@@ -12,6 +12,6 @@ Results for some of the internal safety evaluations conducted during the develop
 
 p. 6
 
-![Table](../../figures/google/gemini-3-7-flash-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f4/f48c6be5c6b5571b8ce5dfcf8a0383c608641cf395b808119da915ee05e4e22c.png)
 
 p. 5

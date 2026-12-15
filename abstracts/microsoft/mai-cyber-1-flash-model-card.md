@@ -12,6 +12,6 @@ MAI-Cyber-1-Flash was primarily evaluated as a single model using a lightweight 
 
 p. 5
 
-![Table](../../figures/microsoft/mai-cyber-1-flash-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/ea/eac591626b36668b111f82c63f909e5b2cb83857629dd6611bad259d35577ace.png)
 
 p. 5

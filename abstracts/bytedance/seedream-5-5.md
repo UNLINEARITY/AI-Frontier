@@ -34,14 +34,14 @@ Improvements in text rendering are also reflected in lower text corruption rates
 
 Seedream 5.5 improves image quality and makes multi-turn editing more stable, while native RGBA output expands how generated assets can be used. These capabilities help creative teams refine their work and reuse existing assets, better meeting professional production requirements for quality, reliability, and efficiency. Looking ahead, we will support more complex contextual inputs and creative instructions, while continuing to improve the model's performance on professional tasks. Guided by real production needs in film and television, e-commerce, advertising, and design, we will also expand its use in agent workflows and continue exploring more general visual intelligence. A Pro version of the Seedream 5.5 series will follow. Stay tuned.
 
-![Image](../../figures/bytedance/seedream-5-5/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8d/8da6389fdeaffbf1fcb9976eca3a3e99a563188e6badd5a3dcd44f53aea561e2.png)
 
 Seedream 5.5 performance across production use cases. Left: usability rate. Right: mean opinion score (MOS).
 
-![Text structure and realism evaluations. The chart shows Seedream 5.5's GSB scores in text-to-image and image-to-image tasks.](../../figures/bytedance/seedream-5-5/figure-02.png)
+![Text structure and realism evaluations. The chart shows Seedream 5.5's GSB scores in text-to-image and image-to-image tasks.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/98/987191fb97c99e586ddf4fcea81afaac38ce01cea3485ac4e6e9605fdd23e525.png)
 
 Text structure and realism evaluations. The chart shows Seedream 5.5's GSB scores in text-to-image and image-to-image tasks.
 
-![Image](../../figures/bytedance/seedream-5-5/figure-03.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/0a/0ab3021904ecfc4bb6e14c6702901c295143993b7541fc089b9b58a1bfae9ade.png)
 
 Text rendering quality. Left: severe text corruption rate. Right: minor text corruption rate. Lower values indicate fewer errors.

@@ -18,6 +18,6 @@ During the pre-training phase, corpus data is required for training. This phase 
 
 p. 7
 
-![Table](../../figures/deepseek/deepseek-v4-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/9a/9a62521b18b94b6b82001c61f5767bbaa3769c9287e7dc5af77a1330df9155d6.png)
 
 p. 3

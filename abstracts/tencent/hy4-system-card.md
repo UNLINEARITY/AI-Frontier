@@ -32,10 +32,10 @@ DFly2 is Hy4's speculative-decoding drafter, trained with AngelSpec and built di
 
 We provide AngelSlim, a more accessible, comprehensive, and efficient toolkit for large model compression. AngelSlim supports a comprehensive suite of compression tools for large-scale multimodal models, including common quantization algorithms, low-bit quantization, and speculative sampling.
 
-![DFly2 architecture: each draft layer reuses the KV cache and indexer-selected top-k positions of a Hy4 DSA layer](../../figures/tencent/hy4-system-card/figure-01.png)
+![DFly2 architecture: each draft layer reuses the KV cache and indexer-selected top-k positions of a Hy4 DSA layer](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/1a/1a38561973c67c7834cbacf44df02d7d6ea9e569e50514b6bd58ac28a6e94ae9.png)
 
-![Hy4 benchmark highlights compared with Hy4 preview and other models](../../figures/tencent/hy4-system-card/figure-02.png)
+![Hy4 benchmark highlights compared with Hy4 preview and other models](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/57/57078f184759a6b7a4c8fc7701609ceb0f2bfd109e63a4d3a790af108784106a.png)
 
 Bits-per-byte (BPB) on internal code & agent validation, lower is better:
 
-![Bits-per-byte on internal code and agent validation versus active parameters; lower is better](../../figures/tencent/hy4-system-card/figure-03.png)
+![Bits-per-byte on internal code and agent validation versus active parameters; lower is better](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/1a/1ad7aada7fcac0f34a88b629789bb6dce512b403b310faa5f7201dfc013b9640.png)

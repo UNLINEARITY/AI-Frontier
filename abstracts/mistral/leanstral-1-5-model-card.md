@@ -30,4 +30,4 @@ Ask Leanstral to do any coding task for you, such as prove a given theorem or fi
 
 Leanstral is capable of doing very long range tasks which requires hours of work. Don’t hesitate to let it work away at a problem.
 
-![leanstral_benchmark_comparison](../../figures/mistral/leanstral-1-5-model-card/figure-01.png)
+![leanstral_benchmark_comparison](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e4/e46f2dbb169dc0125cc4648985512bb0136fac9066c7a3f6451f4c4df8f1654e.png)

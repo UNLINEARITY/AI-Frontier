@@ -30,7 +30,7 @@ In the following sections, we present Seed2.0’s performance across standard be
 
 We invite readers to explore the capabilities of Seed2.0. Seed2.0 is now accessible on Volcano Engine, under the model id: Doubao-Seed-2.0-pro. The model can be accessed at https://www.volcengine.com/experience/ark. More details are available on the official page: https://seed.bytedance.com/zh/seed2.
 
-![Figure 1](../../figures/bytedance/seed2-0-model-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/57/573bb2e13f64a9dbce0dbe56d5d57115b33b3cb0752495c7036ae9e01b009a85.png)
 
 Figure 1 MaaS usage distribution in mainland China. Left: Industry traffic distribution showing strong dominance of the Internet sector. Right: Business Customer Usage Scenario Distribution. These statistics is named “Doubao Collaboration Incentive Program” , which sourced from the authorization of customers who have signed the Data Authorization Agreement.
 

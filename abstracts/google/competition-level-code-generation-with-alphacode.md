@@ -30,7 +30,7 @@ To further validate our results, we evaluated AlphaCode on simulated programming
 
 We also performed a detailed analysis of our system (Section 6), showing that AlphaCode does not duplicate sections of code from the training dataset to solve problems, but instead relies heavily on the natural language problem descriptions to create original solutions. We further examine the types of problems the model can and cannot solve, and discuss how the validation loss is a poor proxy for the solve rate.
 
-![Figure 4](../../figures/google/competition-level-code-generation-with-alphacode/figure-01.png)
+![Figure 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d8/d8390560564d9d682fe95cff38589348b7378670a80b01fb35efa911c5e7d5c2.png)
 
 Figure 4 | Overview of AlphaCode.
 

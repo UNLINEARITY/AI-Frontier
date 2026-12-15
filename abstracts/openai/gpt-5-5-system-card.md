@@ -12,13 +12,13 @@ We generally treat GPT-5.5’s safety results as strong proxies for GPT-5.5 Pro,
 
 This card was updated on April 24, 2026 to include additional information about safeguards for the deployment of GPT-5.5 and GPT-5.5 Pro in the API.
 
-![Figure 1](../../figures/openai/gpt-5-5-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/2b/2b4d82d05b61abfef5ccac9a8954bdaeed27ae6e42098b43c676909eed23d3b0.png)
 
 Figure 1
 
 p. 8
 
-![Figure 15](../../figures/openai/gpt-5-5-system-card/figure-02.png)
+![Figure 15](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a8/a8324fb85b61192d7f6ec5dbb60c6d839966ec38548fd2c309a218280d8c1925.png)
 
 Figure 15
 

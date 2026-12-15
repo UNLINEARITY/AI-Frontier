@@ -18,7 +18,7 @@ Puzzle-75B-A9B is constructed using a multi-stage pipeline that combines the Ite
 
 We evaluate Puzzle-75B-A9B on a broad suite of reasoning, coding, multilingual, long-context, and agentic benchmarks. Despite substantial compression, the model retains strong downstream accuracy relative to the parent model across a wide range of tasks. These results demonstrate that large hybrid MoE models can be substantially optimized for deployment efficiency while maintaining strong downstream capability. Our model is publicly available on Hugging Face 1.
 
-![Figure 1](../../figures/nvidia/nemotron-labs-3-puzzle-75b-a9b/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/6d/6de6d8b82ad957dc7132cf6813d11bd9427d8718cd2bdf90122e183a4658d9a5.png)
 
 Figure 1: Accuracy–efficiency tradeoff on a single 8×B200 node with all models served at matched NVFP4 quantization. The x-axis is the relative number of completed requests, normalized to Nemotron-3-Super single-step decoding = 1. It is computed from Pareto-optimal total throughput at user throughput UT=100 tok/s and then divided by each model’s average generation verbosity. The y-axis is the unweighted suite-average accuracy across the benchmarks in Table 3.
 

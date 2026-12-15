@@ -8,6 +8,6 @@ Gemini 2.5 Flash-Lite is an addition to our hybrid reasoning model family, givin
 
 As of September 25, 2025, there is a preview version oﬀered alongside 2.5 Flash-Lite, speciﬁed as “Gemini 2.5 Flash-Lite Preview (09-2025)”, which is designed to address developer feedback, with key quality improvements, including better instruction following, reduced verbosity, and stronger multimodal and translation capabilities.
 
-![Table](../../figures/google/gemini-2-5-flash-lite-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f5/f5cb2f9a0090a418a883ff38e0b695375f10fe2a421ee8d150450434f398ce84.png)
 
 p. 5

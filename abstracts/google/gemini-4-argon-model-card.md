@@ -12,6 +12,6 @@ Gemini 4 Argon is a large scale sparse mixture-of-experts (MoE) (Clark et al., 2
 
 p. 3
 
-![Table](../../figures/google/gemini-4-argon-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/27/27d827ff9c87ca2d116f0a659a44847a627a40fe68cbfbf2ffcb66f9b61ab588.png)
 
 p. 6

@@ -12,7 +12,7 @@ Testing found Claude Opus 4.6 to have broadly improved capabilities compared to 
 
 Informed by the testing described here, we have deployed Claude Opus 4.6 under the AI Safety Level 3 Deployment and Security Standard.
 
-![Figure 2.9](../../figures/anthropic/claude-opus-4-6-system-card/figure-01.png)
+![Figure 2.9](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3e/3eda0847bf9f77f51b936f27cac9cace06f695326db6eeb18a48aa0928359488.png)
 
 ​[Figure 2.9] ARC-AGI-1 (upper) and ARC-AGI-2 (lower) performance across a variety of effort levels.​​For​ ​ARC-AGI-1, Claude Opus 4.6 surpassed previous state of the art for medium, high, and max effort, with a best​ ​performance of 94% for high effort. For ARC-AGI-2, Claude Opus 4.6 achieved a new cost/performance frontier​ ​across a variety of effort levels, reaching a new SOTA of 69.17% at high effort.​
 

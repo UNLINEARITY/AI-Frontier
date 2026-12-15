@@ -28,13 +28,13 @@ Multi-embodiment multi-task pretraining spanning diverse environments and data s
 
 p. 7
 
-![Figure 2](../../figures/microsoft/rho-technical-report/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/47/47d8c6f3f3281daa585ca3214d312a53cd5f13b50aea1428217956576b09a6c4.png)
 
 Figure 2 The Rho flow-matching action expert. State and noisy-action tokens pass through 12 wide transformer blocks with grouped-query self-attention, cross-attention to the VLM context, and feed-forward updates. The flow timestep conditions the sublayers through shared adaLN-Zero maps with block-specific offsets.
 
 p. 6
 
-![Figure 14](../../figures/microsoft/rho-technical-report/figure-02.png)
+![Figure 14](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f2/f2c02f404b5f60b4b53437e61b443f8dbcf92fd3b4a34c6503a988ff2648aaf9.png)
 
 Figure 14 FR3 Duo task-adaptation results. Each model is adapted independently on each task dataset and evaluated over 30 distinct, matched initial configurations per variant. We report binary success rate and mean task progress; Overall is the unweighted mean across the five task variants.
 

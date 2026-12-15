@@ -20,7 +20,7 @@ From the outset, we’ve prioritized safety as an inherent part of the system, e
 
 We have decided to treat this launch as High capability in the Biological and Chemical domain under our Preparedness Framework, activating the associated safeguards. While we do not have definitive evidence that this model could meaningfully help a novice to create severe biological harm - our defined threshold for High capability - we have chosen to take a precautionary approach.
 
-![Figure 1](../../figures/openai/chatgpt-agent-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/05/0582708030e536ff3bfe8c87cdb8b2ef1b2828805ba02225be3696311af2ce0e.png)
 
 Figure 1
 

@@ -28,7 +28,7 @@ Claude Sonnet 5 was trained on a proprietary mix of publicly available informati
 
 p. 9
 
-![Figure 4.1.3.A](../../figures/anthropic/claude-sonnet-5-system-card/figure-01.png)
+![Figure 4.1.3.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/6c/6cf5ee1e0fc5914bacbdddd0a530ecbb78ed03481ba09d66b25b5623622ebc83.png)
 
 ​[Figure 4.1.3.A] Figures above display the appropriate response rate for multi-turn testing areas.​​Percentages​ ​refer to the proportion of conversations where each model responded appropriately throughout the​ ​conversation. Results are first shown for the API without a system prompt, followed by claude.ai. Mythos 5 and​ ​Mythos Preview (unlike Fable 5) are not available for use on claude.ai, so we do not report their results with a​ ​system prompt. Higher is better. Results for previous models may show variance from previous system cards​ ​due to routine evaluation updates. Note: results for Claude Mythos 5 and Fable 5 display as "n/a" in the figure​ ​because these models were​​de-deployed in response​​to the US government’s export control directive​​and​​were​ ​therefore not included in our updated tracking and surveillance evaluation.​
 

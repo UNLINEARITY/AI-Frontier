@@ -32,32 +32,35 @@ def read_fulltext(path):
     return fields, text[end + 5:]
 
 
-def image_resolver(folder, record):
+def image_resolver(folder, record, *, allow_missing_site_paths=None):
     """images/<name>.webp -> the site path the reader publishes, with package checks.
 
-    Images registered in the package index keep their checksum gate; a
-    contributor-added image only has to exist inside the package's images/
-    directory. Nothing outside that directory is accepted.
+    Images registered in the package index keep their checksum gate whenever
+    present on disk; absent registered images are permitted only when explicitly
+    backed by an external locked URL. Nothing outside images/ is accepted.
     """
     vendor, slug = record['id'].split(':', 1)
     registered = {Path(asset['path']).name: asset['sha256'] for asset in record.get('images', [])}
+    allowed_missing = set(allow_missing_site_paths or ())
 
     def resolve(src):
         reference = IMAGE_REFERENCE.match(src)
         if not reference:
             raise ValueError(f'Image reference outside images/: {src}')
         name = reference[1]
+        site_path = f'assets/textfold-images/{vendor}/{slug}/{name}'
         target = folder / 'images' / name
-        if not target.is_file():
+        if target.is_file():
+            if name in registered and checksum(target) != registered[name]:
+                raise ValueError(f'Image checksum mismatch: {src}')
+        elif not (name in registered and site_path in allowed_missing):
             raise ValueError(f'Image missing from package: {src}')
-        if name in registered and checksum(target) != registered[name]:
-            raise ValueError(f'Image checksum mismatch: {src}')
-        return f'assets/textfold-images/{vendor}/{slug}/{name}'
+        return site_path
 
     return resolve
 
 
-def build_document(record, path, *, image_urls=None):
+def build_document(record, path, *, image_urls=None, allow_missing_site_paths=None):
     """The complete reader document for one fulltext.md, as write_static_reader expects."""
     folder = Path(path).parent
     fields, body = read_fulltext(path)
@@ -72,10 +75,9 @@ def build_document(record, path, *, image_urls=None):
     # being read, even if the user opened a section before the image arrived.
     dimensions = {a['site_path']: (a['width'], a['height']) for a in record.get('images', [])
                   if a.get('site_path') and a.get('width') and a.get('height')}
-    resolve_local = image_resolver(folder, record)
     # Optional, pre-verified URLs are keyed by site path and apply only to indexed
-    # images in this document. Resolve locally first so a remote URL never bypasses
-    # the checksum gate.
+    # images in this document. When local bytes exist on disk they are always
+    # verified first so a tampered file cannot be hidden behind a remote URL.
     overrides = {}
     if image_urls:
         registered = {a['site_path']: a for a in record.get('images', []) if a.get('site_path')}
@@ -85,6 +87,11 @@ def build_document(record, path, *, image_urls=None):
             overrides[site_path] = url
             if site_path in dimensions:
                 dimensions[url] = dimensions[site_path]
+
+    resolve_local = image_resolver(
+        folder, record,
+        allow_missing_site_paths=set(overrides) | set(allow_missing_site_paths or ()),
+    )
 
     referenced_local_images = []
 

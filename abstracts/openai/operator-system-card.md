@@ -12,7 +12,7 @@ While Operator has the potential to broaden access to technology, its capabiliti
 
 Drawing on OpenAI’s established safety frameworks and the safety work already conducted for the underlying GPT-4o model[1], this system card details our multi-layered approach for testing and deploying Operator safely. It outlines the risk areas we identified and the model and product mitigations we implemented to address novel vulnerabilities.
 
-![Table 3](../../figures/openai/operator-system-card/figure-01.png)
+![Table 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/56/569563f78ae18523e9f8b9642f7800bd7660c034d723435f12bea8f58193e0f0.png)
 
 Table 3: Harmful Tasks Evaluation Results
 

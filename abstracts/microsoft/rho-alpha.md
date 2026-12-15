@@ -50,4 +50,4 @@ If you’re interested in experimenting with and helping shape the future of our
 
 Humanoid robots are among the evaluation platforms for Rho-alpha.
 
-![Rho-Alpha | close up image of a robotic arm and hand holding down a power outlet strip while unplugging a small charging adapter.](../../figures/microsoft/rho-alpha/figure-01.png)
+![Rho-Alpha | close up image of a robotic arm and hand holding down a power outlet strip while unplugging a small charging adapter.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/80/801f7410ca0ec323bc88d75de108b38fc9230824df3e94dd7dfad5e226fcc90b.png)

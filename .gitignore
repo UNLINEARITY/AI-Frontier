@@ -21,3 +21,7 @@ node_modules/
 /.agents/skills/*/SKILL.md
 /.agents/skills/*/agents/
 /terms/README.md
+
+# Externalized reader WebP and curated figure PNG binaries (restorable via scripts/assets.py)
+reader-content/**/images/*.webp
+figures/**/*.png

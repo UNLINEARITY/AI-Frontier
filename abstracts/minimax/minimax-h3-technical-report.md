@@ -32,6 +32,6 @@ This approach provides two advantages: (1) the regeneration process can reuse th
 
 The complete H3 system consists of the following three modules:
 
-![Image](../../figures/minimax/minimax-h3-technical-report/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b3/b32290cdabb1fe08982ecca971b3df7e14b22c661b171db610c1fa66198881b9.png)
 
-![Image](../../figures/minimax/minimax-h3-technical-report/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5b/5bd8e4077a11a400ab32ed8d8b6cfc81b16fdd0af3fd1716e78544b0e02ed38d.png)

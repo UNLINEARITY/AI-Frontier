@@ -8,7 +8,7 @@
 
 4o image generation benefits from our existing safety infrastructure, and from lessons we have learned deploying DALL·E and Sora. At the same time, these new capabilities also bring some new risks. This addendum to the GPT-4o system card describes the marginal risks we’ve focused on, and the work we have done to address them.1
 
-![Table 3](../../figures/openai/addendum-to-gpt-4o-system-card-native-image-generation/figure-01.png)
+![Table 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3d/3dd284ff609179351f12a6ae8b7112a045695bb6f21851d62039eaf335488e9c.png)
 
 Table 3: Overall metrics - performance using real-world scenarios
 

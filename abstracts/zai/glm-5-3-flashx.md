@@ -30,8 +30,8 @@ GLM-5.3-Flash shows that frontier intelligence does not have to come at frontier
 
 To minimize attention costs in long-context scenarios, we use a hybrid architecture combining linear and sparse attention.
 
-![Figure ](../../figures/zai/glm-5-3-flashx/figure-01.png)
+![Figure ](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/67/67f60211b78bb987bdc1cec93c32c676b5488f038dbbf56879e50d77946418dd.png)
 
 GLM-5.3-Flash pushes the Pareto frontier of the Artificial Analysis Intelligence Index v4.1.1, scoring 57 at just $0.045 per task (discounted) — a level of intelligence previously only available at roughly 10× the cost.
 
-![Figure ](../../figures/zai/glm-5-3-flashx/figure-02.png)
+![Figure ](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/02/02cb159d2ea7948275d04ab745c935cc153b6320a9c364e22f5a9ffa4e75fbf5.png)

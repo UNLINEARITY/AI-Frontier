@@ -38,6 +38,6 @@ Hy3 is released under the Apache License 2.0. See LICENSE for details.
 
 Building on Hy3 Preview, we further improved the quality and diversity of post-training data while scaling up RL training. Hy3 shows solid gains across reasoning, agentic, and long-context tasks, competitive with much larger flagship models.
 
-![Image](../../figures/tencent/hy3-model-card/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/4e/4e85c1ec7d769ec1211a479338ab8a5f6ca8d03eb791a4664cef030e162c027b.png)
 
-![Table](../../figures/tencent/hy3-model-card/figure-02.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c9/c95d6f6962f24e46875d7e80a0dd3137294016d1235c2524a00c53484efd2491.png)

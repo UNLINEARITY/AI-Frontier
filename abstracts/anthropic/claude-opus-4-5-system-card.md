@@ -10,7 +10,7 @@ This system card provides a detailed assessment of the model’s capabilities. I
 
 Testing found Claude Opus 4.5 has several state-of-the-art capabilities. It also found it to be a broadly well-aligned model, with low rates of undesirable behavior. Informed by the testing described here, we have deployed Claude Opus 4.5 under the AI Safety Level 3 Standard.
 
-![Figure 2.10.A](../../figures/anthropic/claude-opus-4-5-system-card/figure-01.png)
+![Figure 2.10.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/48/48e29ac408d451a4d7c0f8d62e08b24ea26e228b3ea1230d446ea74a0f212302.png)
 
 Figure 2.10.A ARC-AGI-1 performance across a variety of thinking budgets. Claude Opus 4.5 showed strong performance at a wide variety of scales, improving on previous SOTA at many points on the Pareto frontier.
 

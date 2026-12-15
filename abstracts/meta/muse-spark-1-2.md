@@ -32,8 +32,8 @@ Muse Spark 1.2 is available today in Muse Code and in Meta Model API with expand
 
 For more details about our evaluations, see our report.
 
-![Bar chart comparing Terminal-Bench 2.1 scores for Muse Spark 1.2 and other coding models.](../../figures/meta/muse-spark-1-2/figure-01.png)
+![Bar chart comparing Terminal-Bench 2.1 scores for Muse Spark 1.2 and other coding models.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/86/86cd698d4da69f0a9272c6a1379ef9f6ac8af6ac72ab9ea0835fcab1f19a7e41.png)
 
 The agent continues to achieve substantial improvements over the provided baseline implementation.
 
-![Chart comparing KDA kernel speedup against the baseline over cumulative tool calls for Muse Spark 1.2 and other models.](../../figures/meta/muse-spark-1-2/figure-02.png)
+![Chart comparing KDA kernel speedup against the baseline over cumulative tool calls for Muse Spark 1.2 and other models.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/26/261691d50732fa5666be10b252f8d06352eea833f1c87f557e55bbafda7f1c33.png)

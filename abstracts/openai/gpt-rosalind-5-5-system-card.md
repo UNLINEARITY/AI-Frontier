@@ -14,7 +14,7 @@ Under our Preparedness Framework, the Preparedness evaluations in the Biological
 
 Below we describe the incremental biological capability findings for GPT-Rosalind-5.5 compared with GPT-5.5, and describe the differences in safeguard approach for this deployment compared with the primary GPT-5.5 model.
 
-![Table 10](../../figures/openai/gpt-rosalind-5-5-system-card/figure-01.png)
+![Table 10](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/2f/2f6543fe52d49331ef48d35848b4c16f80c5c01774ccd88c621b1780274f9bed.png)
 
 Table 10: Biological experiments are costly and iterative. Because errors compound across steps, a single low-success-rate step can substantially constrain a project’s overall probability of success. We hypothesize that a qualitative capability shift is most likely to emerge when stepwise success rates exceed a relatively high threshold. Accordingly, we propose 50% correctness as the threshold for biorisk concern.
 

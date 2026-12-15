@@ -12,13 +12,13 @@ Robostral Navigate takes a language instruction and history of monocular RGB fra
 
 p. 3
 
-![Figure 1](../../figures/mistral/robostral-navigate/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8c/8cd861a3bae4c319c27c75780bfc783e8de208ce16ef91c814746a05c796c0cc.png)
 
 Figure 1: System Architecture. Given a natural language instruction and a stream of RGB observations, the VLM predicts the next waypoint at 0.5 hertz via pointing, metric displacement and orientation upon arrival. When the target lies outside the field of view, pointing is omitted. A diffusion policy takes the waypoint, the context frame (frame at which the waypoint has been inferred) and the current frame to produce a dense trajectory at 10 hertz. Finally, a motion-tracking controller turns this trajectory into high-frequency actuator torques.
 
 p. 3
 
-![Figure 5](../../figures/mistral/robostral-navigate/figure-02.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/45/45c2c49b3641d66efa088d91301c076d2e161e65ad1e5c8c00dbf6a72aa47974.png)
 
 Figure 5: Overview of our online reinforcement learning pipeline. The trainer orchestrates the prompt sampling, physical simulator, and action generator (vLLM) in an asynchronous loop, updating the policy via CISPO using the −max(2, dist_to_goal) reward signal upon episode termination.
 

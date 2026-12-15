@@ -6,13 +6,13 @@ We introduce Llama Guard, an LLM-based input-output safeguard model geared towar
 
 Date: December 13, 2023 Correspondence: Hakan Inan at inan@meta.com Code: https://github.com/facebookresearch/PurpleLlama/tree/main/Llama-Guard Blogpost: https://ai.meta.com/llama/purple-llama/#safeguard-model
 
-![Figure 1](../../figures/meta/llama-guard-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/92/9230cd5e5c25fc7f4403a1e1cbf728d77845174588d9a3a76deea5d3f28cbc51.png)
 
 Figure 1 Example task instructions for the Llama Guard prompt and response classification tasks. A task consists of four main components. Llama Guard is trained on producing the desired result in the output format described in the instructions.
 
 p. 4
 
-![Figure 2](../../figures/meta/llama-guard-technical-report/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e1/e19401e2122d160f0bde2122de0c388c863495a29267c4f6a2803855006a89ab.png)
 
 Table 2 Evaluation results on various benchmarks (metric: AUPRC, higher is better). Best scores in bold. The reported Llama Guard results are with zero-shot prompting using the target taxonomy.
 

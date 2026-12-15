@@ -12,7 +12,7 @@ Overall, we ﬁnd that Claude Sonnet 4.5 has a substantially improved safety pro
 
 Informed by the testing described here, we have deployed Claude Sonnet 4.5 under the AI Safety Level 3 Standard.
 
-![Figure 3.2.A](../../figures/anthropic/claude-sonnet-4-5-system-card/figure-01.png)
+![Figure 3.2.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/fc/fc83f1594cbade05be681e6cc416e3a93cedaea3921acfbf58ec0840005b34df.png)
 
 Figure 3.2.A Summary Statistics for Claude models on 100Q-Hard and Simple-QA
 

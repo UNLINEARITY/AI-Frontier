@@ -22,6 +22,6 @@ You can find Mistral Small 4 support on multiple libraries for inference and fin
 
 We recommend using Mistral Small 4 with the vLLM library for production-ready inference.
 
-![Internal benchmark](../../figures/mistral/mistral-small-4-model-card/figure-01.png)
+![Internal benchmark](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/ab/abde364d45a8f25096dbe279b15db1acd1d4ea6f74fe858281266d5748ffd377.png)
 
-![Internal benchmark - Reasoning](../../figures/mistral/mistral-small-4-model-card/figure-02.png)
+![Internal benchmark - Reasoning](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b3/b38c8a96b124ff831fa9e7270939123565b396485b48f3219f0387142661b735.png)

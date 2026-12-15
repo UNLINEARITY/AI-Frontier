@@ -8,7 +8,7 @@ The rapid development of open-source large language models (LLMs) has been truly
 
 *Authors are ordered alphabetically by the last name.
 
-![Figure 4](../../figures/deepseek/deepseek-llm-scaling-open-source-language-models-with-longtermism/figure-01.png)
+![Figure 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b8/b82bd0fe2f25465b13a2bcd911f4d9b4a261b4386ff8ba0f82be5013edbc9308.png)
 
 Figure 4 | IsoFLOP curve and optimal model/data allocation. The metric in IsoFLOP curve is bits-per-byte on the validation set. The dotted lines in optimal model/data scaling curves represent the power law fitting the smaller model (grey circles).
 

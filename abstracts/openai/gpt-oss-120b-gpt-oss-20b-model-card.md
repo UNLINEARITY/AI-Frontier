@@ -18,13 +18,13 @@ We ran scalable capability evaluations on gpt-oss-120b, and confirmed that the d
 
 As part of this launch, OpenAI is reaffirming its commitment to advancing beneficial AI and raising safety standards across the ecosystem.
 
-![Figure 1](../../figures/openai/gpt-oss-120b-gpt-oss-20b-model-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/1c/1c684b22fdad8c37080d6a62fecb7993855915cef9e1de4051202a93ffe1b480.png)
 
 Figure 1: Main capabilities evaluations. We compare the gpt-oss models at reasoning level high to OpenAI’s o3, o3-mini, and o4-mini on canonical benchmarks. gpt-oss-120b surpasses OpenAI o3-mini and approaches OpenAI o4-mini accuracy. The smaller gpt-oss-20b model is also surprisingly competitive, despite being 6 times smaller than gpt-oss-120b. *Note: o3-mini was evaluated on AIME without tools, see Table 3 for the gpt-oss models on AIME without tools
 
 p. 6
 
-![Figure 3](../../figures/openai/gpt-oss-120b-gpt-oss-20b-model-card/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/2e/2e0ea70c719a344f88662affdc524c6ac17408335ce44495f11620183a14040e.png)
 
 Figure 3: We evaluate AIME and GPQA using the three different reasoning modes (low, medium, high) and plot accuracy against the average CoT + Answer length. We find that there is smooth test-time scaling of accuracy when increasing the reasoning level.
 

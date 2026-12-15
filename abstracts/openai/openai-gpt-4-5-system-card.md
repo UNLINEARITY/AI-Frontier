@@ -12,7 +12,7 @@ We’re sharing GPT-4.5 as a research preview to better understand its strengths
 
 This system card outlines how we built and trained GPT-4.5, evaluated its capabilities, and strengthened safety, following OpenAI’s safety process and Preparedness Framework.
 
-![Figure 1](../../figures/openai/openai-gpt-4-5-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/71/71f4b98cf90ea3281282e8268dc7f2d584117fbd44e52242de101bb7e660ad78.png)
 
 Figure 1: METR’s evaluation aims to estimate what tasks can be reliably completed by LLM agents. Their new methodology computes a “time horizon score”, defined as the duration of tasks that an LLM agent can complete with 50% reliability. For GPT-4.5, this score is around 30 minutes. Additional details will be provided in a forthcoming publication by METR.
 

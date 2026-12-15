@@ -12,13 +12,13 @@ RxBrain is trained with a two-stage curriculum that progressively transforms the
 
 p. 12
 
-![Figure 2](../../figures/tencent/hy-embodied-rxbrain-1-0/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3f/3f20d3827bba65ab6416f967f11d4850fe3306664d1da4b6394ed65b494e669f.png)
 
 Figure 2: Architecture overview of RxBrain. The model adopts a modality-aware MoT architecture to jointly process visual input tokens, text tokens, and generated vision tokens. Visual tokens are handled by a shared vision backbone with full attention, where understanding and generation tokens share attention projections but are routed to separate FFN experts. Text tokens are processed by the Language Transformer with global causal attention for autoregressive generation. Generated vision tokens are decoded through a VAE decoder. Different token colors indicate visual inputs, text inputs/outputs, and generated visual outputs.
 
 p. 5
 
-![Table 1](../../figures/tencent/hy-embodied-rxbrain-1-0/figure-02.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/39/39e580158cff549220e7c92d9d8bc5f4affe537cfe6d646c65b4b54c21e82828.png)
 
 Table 1: Main comparison on embodied reasoning and image generation benchmarks. RxBrain is compared against representative open and released vision–language and embodied models across 19 benchmarks, grouped into four families: text-to-image generation, embodied and spatial reasoning, robot affordance/ trajectory/placement, and multi-view/3D understanding. GenEval measures general open-domain text-to-image generation to demonstrate model’s world knowledge generation ability. Larger models, family-specific variants, sparsely evaluated models, diagnostic splits, and benchmarks without reported RxBrain results are included in the full comparison in the appendix. Benchmarks are listed as rows and models as columns; higher is better for all metrics and “–” marks entries that are not applicable or not reported. RoboSpatial-Home is split into its context/compatibility/ configuration sub-rows. Best result per row is in bold, and second-best result is underlined.
 

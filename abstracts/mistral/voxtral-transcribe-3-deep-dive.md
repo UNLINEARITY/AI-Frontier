@@ -38,12 +38,12 @@ Figure below shows the trade-off between false cut-off rate and latency on the L
 
 The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b).
 
-![Image](../../figures/mistral/voxtral-transcribe-3-deep-dive/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/aa/aab06b6e62563694d11f9fc156b47394902cf457cd0064ea91438fb92c551d27.png)
 
 Figure below shows the trade-off between false cut-off rate and latency on the LiveKit benchmark.
 
-![Image](../../figures/mistral/voxtral-transcribe-3-deep-dive/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/75/75fc4948190d7219cfe326c350a84884e7e1767f06d96ec23be51a4fd38af7fd.png)
 
 To map the Semantic VAD probabilities to turn-detection decisions, we use a state-machine that activates when the probability exceeds a start_threshold, and deactivates when it drops below end_threshold, thus declaring an EOT:
 
-![Image](../../figures/mistral/voxtral-transcribe-3-deep-dive/figure-03.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f5/f5a3d2aaa5bcc890dc1d34e4bfaaa4a51803d6a2b92d57f2ea241fc54ea3d03a.png)

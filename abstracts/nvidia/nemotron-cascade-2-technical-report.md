@@ -8,7 +8,7 @@ We introduce Nemotron-Cascade 2, an open 30B MoE model with 3B activated paramet
 
 Nemotron-Cascade-2-30B-A3B: the post-trained model based on Nemotron-3-Nano-30B-A3B-Base. Nemotron-Cascade-2-SFT-Data: collection of SFT datasets for Nemotron-Cascade-2. Nemotron-Cascade-2-RL-Data: collection of RL datasets for Nemotron-Cascade-2.
 
-![Figure 2](../../figures/nvidia/nemotron-cascade-2-technical-report/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/18/18b48c6ec62add874cf421930dfadc568d93feec9df65c0356ceb022d1e9514c.png)
 
 Figure 2: Nemotron-Cascade 2 applies Cascade RL with the sequential, domain-wise ordering after SFT, leading to substantial improvements across the corresponding domains.
 

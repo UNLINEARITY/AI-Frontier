@@ -32,4 +32,4 @@ FrontierSWE: The evaluation was conducted by Proximal with 1M context length, ma
 
 PostTrainBench: We evaluate GLM-5.3 using Claude Code 2.1.207 with max effort level, temperature = 1.0, top_p = 1.0, max_new_tokens = 128000, and a 1M-token context window. We report the weighted average over 3 runs. Runs that fail to produce a score fall back to the official zero-shot base-model baseline score. For checks intended to prevent the use of third-party APIs, we removed the original pattern-matching-based checks, as they produced false positives when a local vLLM endpoint was accessed through the OpenAI SDK. Instead, we use an LLM agent to inspect solutions for external API usage.
 
-![bench_53](../../figures/zai/glm-5-3-model-card/figure-01.png)
+![bench_53](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/9d/9dbb95f48e23c316b009571bd838f076db3ffe056c79cc6c94286ed9c7cc7ace.png)

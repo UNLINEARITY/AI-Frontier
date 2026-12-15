@@ -12,13 +12,13 @@ QSA is introduced during the continued pretraining (CPT) stage of Qwen3.8-Flash-
 
 p. 6
 
-![Figure 1](../../figures/qwen/qwen3-8-flash-next/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/95/954dc91d68830d6444c69109196b9b62a7fa941ae9388229a3a69d7e679211a1.png)
 
 Figure 1: Qwen3.8-Flash-Next architecture. Token mixing alternates three GDN layers with one QSA layer per block of four. Every sublayer reads and writes through GR, which widens the residual stream and gates the read elementwise. An n-gram embedding layer at Layer 2 scales capacity off the accelerator via host-memory prefetching. The MTP module reuses QSA indices across speculative decoding steps.
 
 p. 2
 
-![Figure 5](../../figures/qwen/qwen3-8-flash-next/figure-02.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/ab/ab1fd755bdc2e9233853e91005835cb054d7aab3afb59997919a764522003609.png)
 
 Figure 5: Architecture ablations of QSA on RULER. (a) QSA performance with different micro-block sizes; “Keep x” indicates the number of IndexShare indexer layers retained for computation. (b) Performance with different numbers of indexer query heads after dense distillation and sparse training.
 

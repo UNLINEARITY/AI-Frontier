@@ -12,10 +12,10 @@ MAI-Code-1.1-Flash was trained end to end by Microsoft on carefully curated data
 
 p. 3
 
-![Table](../../figures/microsoft/mai-code-1-1-flash-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/26/2673f7fec7cbe0734b821e4fdb8819424b4fb83737dd528051da9c90a9dd62c7.png)
 
 p. 5
 
-![Table](../../figures/microsoft/mai-code-1-1-flash-model-card/figure-02.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/51/5144fea694891dbc00d098448ca0f3d2036b0bd483a85e3797aa80d8d7380fdc.png)
 
 p. 5

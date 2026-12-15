@@ -42,13 +42,13 @@ This system card focuses primarily on gpt-5-thinking and gpt-5-main, while evalu
 
 Similarly to ChatGPT agent, we have decided to treat gpt-5-thinking as High capability in the Biological and Chemical domain under our Preparedness Framework, activating the associated safeguards. While we do not have definitive evidence that this model could meaningfully help a novice to create severe biological harm–our defined threshold for High capability–we have chosen to take a precautionary approach.
 
-![Figure 1](../../figures/openai/gpt-5-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3f/3f4a1ab3ba5513f19096b822d470a38826e020518ffe606f540cbef2099bade0.png)
 
 Figure 1: Factuality on ChatGPT Production Traffic (Browsing Enabled)
 
 p. 13
 
-![Figure 8](../../figures/openai/gpt-5-system-card/figure-02.png)
+![Figure 8](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c9/c91c4d093655de8b0fb29c4795359985aa9d6d508a9946bc38b9900e32b2b691.png)
 
 Figure 8: Agent Red Teaming (ART) benchmark for prompt injections
 

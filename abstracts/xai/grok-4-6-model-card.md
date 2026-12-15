@@ -34,6 +34,6 @@ Databricks Mosaic, and others.
 
 SpaceXAI plans to add Grok 4.6 to its consumer surfaces (web, mobile apps, and Grok-in-X on the X platform) at a later date.
 
-![Figure](../../figures/xai/grok-4-6-model-card/figure-01.png)
+![Figure](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e3/e3dd9c7bba1edf4fbe2b2063a80e45fbf2d5b135113d34cfc88165305bdd5a0f.png)
 
 p. 9

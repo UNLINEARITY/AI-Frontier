@@ -12,13 +12,13 @@ For all safety evaluations, such as disallowed content and mental health, we mea
 
 With this launch, we’re also sharing more about our ongoing work to help make ChatGPT safer for teens. For the first time, we are including dedicated U18 evaluations designed to measure model behavior against teen-specific safety standards.
 
-![Figure 1](../../figures/openai/gpt-5-6-august-updates/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b7/b7d1abce7e374bf065cb3858f449276b2019ba95fdf1f221932cf51f064b4699.png)
 
 Figure 1
 
 p. 10
 
-![Figure 2](../../figures/openai/gpt-5-6-august-updates/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/4f/4f6eeb98572cc97c376d8fb56facd15887bcd69fa7dc0ef0e31714b52c3cde03.png)
 
 Figure 2
 

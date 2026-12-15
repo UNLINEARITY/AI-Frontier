@@ -68,12 +68,12 @@ Muse Image connects deeply with the Meta ecosystem. Our ongoing investments in i
 
 Search. Muse Image learns to search the web to ground generated images in factual and real-time information and visual references. Enabling search improves factual accuracy on knowledge-intensive prompts, particularly those involving current events and real-world facts.
 
-![Image](../../figures/meta/muse-image-video/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/45/45644458da59d5c5f83ac24c03a79150d22a82c15ce9cef9d466e0bb75c39878.png)
 
 Muse Image improves with search tool use. Win rate from internal ablation.
 
 Like language models, Muse Image improves the more it thinks at inference time. With more test-time compute, the model reasons more, uses more tool calls, and uses more self-refinement steps to improve its generations. Increasing reasoning strength (and thus test-time compute) improves human-preference Elo scores and shows an approximately log-linear scaling relationship. Notably, this compute spans two very different kinds of work — text tokens for reasoning, visual tokens for generation — yet quality is a function of the combined total compute.
 
-![Image](../../figures/meta/muse-image-video/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/20/20759d7e0dfb4c82871afecbc3fb0abbb2a5b532b7edd310edd79c360ef8e691.png)
 
 Muse Image improves with scaling test-time compute. Elo from internal ablation.

@@ -10,6 +10,6 @@ The model’s core capabilities are exposed through a new computer use tool that
 
 ●
 
-![Table](../../figures/google/gemini-2-5-computer-use-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/27/27d33ffd84729e2424747c1d474b9e8cb5f10a0b1061cf249b9674c890bfdad9.png)
 
 p. 3

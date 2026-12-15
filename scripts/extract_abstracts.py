@@ -15,6 +15,7 @@ from pdfminer.layout import LTChar, LTTextContainer
 from pypdf import PdfReader
 
 from archive_reports import VENDORS
+from asset_lock import DEFAULT_FIGURES_LOCK_PATH, find_locked_figure_url, load_figures_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADINGS = {
@@ -446,10 +447,14 @@ def attach_sections(reports):
         report['sections'] = item['sections']
     return reports
 
-def write_outputs(output, reports, missing, write_index=True):
+def write_outputs(output, reports, missing, write_index=True, figures_lock=None):
     output.mkdir(parents=True, exist_ok=True)
     figure_index = ROOT / 'figures/index.json'
     figures = {r['id']: r for r in json.loads(figure_index.read_text())['reports']} if figure_index.exists() else {}
+    if figures_lock is None:
+        figures_lock_path = ROOT / DEFAULT_FIGURES_LOCK_PATH
+        if figures_lock_path.is_file():
+            figures_lock = load_figures_lock(figures_lock_path)
     review_path = ROOT / 'abstracts/reviews.json'
     review_data = json.loads(review_path.read_text()) if review_path.exists() else {}
     layouts = review_data.get('paragraph_layouts', [])
@@ -497,7 +502,11 @@ def write_outputs(output, reports, missing, write_index=True):
                     lines += [markdown_prose(figure['lead_in']), '']
                 alt = figure.get('alt') or number
                 alt = alt.replace('[', '\\[').replace(']', '\\]')
-                lines += [f"![{alt}](../../{figure['png_path']})", '']
+                pinned = find_locked_figure_url(
+                    figures_lock, report['id'], figure['png_path'],
+                    expected_sha256=figure.get('png_sha256'),
+                )
+                lines += [f"![{alt}]({pinned or '../../' + figure['png_path']})", '']
                 if figure.get('caption'):
                     lines += [markdown_prose(figure['caption']), '']
                 if figure.get('page') is not None:

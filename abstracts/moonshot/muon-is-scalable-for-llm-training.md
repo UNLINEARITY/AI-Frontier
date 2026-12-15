@@ -10,7 +10,7 @@ Recently, the Muon optimizer (K. Jordan et al. 2024) based on matrix orthogonali
 
 (b)
 
-![Figure 1](../../figures/moonshot/muon-is-scalable-for-llm-training/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/1b/1bd21b6d8cd1508054a7a93210a536db28d77fa76521fb01b5632f60fdad5919.png)
 
 Figure 1: Scaling up with Muon. (a) Scaling law experiments comparing Muon and Adam. Muon is ∼2× more computational efficient than Adam with compute optimal training. (b) The MMLU performance of our Moonlight model optimized with Muon and other comparable models. Moonlight advances the Pareto frontier of performance vs training FLOPs.
 

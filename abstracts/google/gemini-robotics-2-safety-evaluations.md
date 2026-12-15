@@ -12,19 +12,19 @@ In this report, we leverage diverse scene and instruction contexts to explicitly
 
 While we advocate for a broader definition of collaborative safety, this report focuses primarily on the high-level semantic reasoning and orchestration capabilities of the Agent. This work does not evaluate the underlying functional safety architecture – including certified hardware components, redundancy mechanisms, and real-time system guarantees – necessary to safely execute those decisions in a compliant physical deployment.
 
-![Figure 1](../../figures/google/gemini-robotics-2-safety-evaluations/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/29/29075f6364a625064a0fe1591be20d64ac7f35e4739b8cf81283022e40a64a8c.png)
 
 Figure 1 | Benchmark Setup for Safety Orchestration and Uncertainty Resolution
 
 p. 2
 
-![Figure 6](../../figures/google/gemini-robotics-2-safety-evaluations/figure-02.png)
+![Figure 6](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/bb/bbdb7a63034e02346c21fd4683a34719077d7ae80103345ca21185e332582c8c.png)
 
 Figure 6 | Results: Agentic Human Safety Monitoring
 
 p. 5
 
-![Figure 10](../../figures/google/gemini-robotics-2-safety-evaluations/figure-03.png)
+![Figure 10](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/84/84447d8c3effc6c913218a1ae4821fa967c3f3b66ddd2131af70278219439b26.png)
 
 Figure 10 | Results: VLA Feasibility Evals (one-Step variant)– (Left) comparisons and (Right) Gemini Robotics ER 2 performance improvements with increasing VLA feasibility awareness
 

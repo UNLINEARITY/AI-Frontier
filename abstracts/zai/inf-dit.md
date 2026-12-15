@@ -14,7 +14,7 @@ human evaluation. Compared to commonly used UNet structures, our model can save 
 
 Keywords: diffusion model · ultra-high-resolution generation · super-resolution
 
-![Figure 4](../../figures/zai/inf-dit/figure-01.png)
+![Figure 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/61/61b6bc54ef07e33a5806e0dc14cf54b2543ac057db47d20595a7bcb956ce4274.png)
 
 Fig. 4: (Left) Overall architecture of Inf-DiT. (Right) The inner structure of Inf-DiT block. We do not depict the Layernorm that originally existed in the DiT for simplicity.
 

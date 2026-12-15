@@ -1,14 +1,14 @@
 # AI Frontier Technical Terminology & Era Evolution Report
 
-[中文](REPORT_CN.md) · Frontend Contract: [README.md](README.md) · Data Version: `9134ab9cc44b` (schema v2)
+[中文](REPORT_CN.md) · Frontend Contract: [README.md](README.md) · Data Version: `2b6bfd7bcb54` (schema v2)
 
-> Statistical unit: **713 deduplicated valid documents** (557 full text / 0 PDF abstract or excerpt / 156 official web overview; 10 valid zero-hit documents kept in denominator; 0 empty/placeholder stubs excluded). Curated glossary: **574 canonical terms** (572 matched, 107,774 total mentions).
+> Statistical unit: **712 deduplicated valid documents** (557 full text / 0 PDF abstract or excerpt / 155 official web overview; 10 valid zero-hit documents kept in denominator; 0 empty/placeholder stubs excluded). Curated glossary: **574 canonical terms** (572 matched, 107,768 total mentions).
 > Metric caveat: Every rate in this report is a **document mention rate** (`rate = df / N`) measuring textual coverage inside the analysed corpus — never real-world adoption, usage, invention date, market share, or model performance.
 
 ## 1. Corpus Audit, Strict Date Policy & Sample Composition
 
-- **Deduplication**: Merged `abstracts/index.json` (673) and `reader-content/index.json` (558): collapsed 3 multi-revision arXiv groups and 1 identical-body web pairs, added 41 archive full-text reports without Pages summary cards, and excluded 0 empty/placeholder stubs → **713** statistical documents.
-- **Strict report publication dates**: Taken only from `catalog.csv` / `sources.json` (never model release dates, file versions, or retrieval dates). Year known: 686, unknown: 27; half-year known: 686, unknown: 27; span `2022-01-20` to `2026-12-11` (Latest half-year (2026-H2) covers published dates up to 2026-12-11; never backfilled with future dates.). Undated documents remain in overall `N` and are excluded from time buckets.
+- **Deduplication**: Merged `abstracts/index.json` (673) and `reader-content/index.json` (558): collapsed 3 multi-revision arXiv groups and 2 identical-body web pairs, added 41 archive full-text reports without Pages summary cards, and excluded 0 empty/placeholder stubs → **712** statistical documents.
+- **Strict report publication dates**: Taken only from `catalog.csv` / `sources.json` (never model release dates, file versions, or retrieval dates). Year known: 686, unknown: 26; half-year known: 686, unknown: 26; span `2022-01-20` to `2026-12-11` (Latest half-year (2026-H2) covers published dates up to 2026-12-11; never backfilled with future dates.). Undated documents remain in overall `N` and are excluded from time buckets.
 - **Category mapping**: Evidence-backed only from `model-coverage.json` and `model-history.json`; **129** uncategorized documents stay in overall `N` without heuristic guessing.
 - **Language support**: English prose/tables/captions are matched via word-bounded Unicode token trie; Chinese prose is matched only via explicit curated aliases_zh (display translations are never used as aliases). Other languages are not aliased.
 
@@ -54,8 +54,8 @@ Thresholds (`default`): `N >= 10` per era, total dated `df >= 5`, early and mid 
 | Term | Layer | 2022–23 | 2024 | 2025+ | Net Delta | Fulltext Class | All df |
 | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | Post-training | Post-training & RL | 8.5% | 28.9% | 44.3% | +35.8pp | Rising | 277 |
-| Tool Use | Reasoning & Agents | 8.5% | 14.5% | 33.8% | +25.3pp | Rising | 214 |
-| Software Engineering Agent | Reasoning & Agents | 0.0% | 3.9% | 21.1% | +21.1pp | Rising | 124 |
+| Tool Use | Reasoning & Agents | 8.5% | 14.5% | 33.8% | +25.3pp | Rising | 213 |
+| Software Engineering Agent | Reasoning & Agents | 0.0% | 3.9% | 21.1% | +21.1pp | Rising | 123 |
 | Reinforcement Learning (RL) | Post-training & RL | 25.4% | 26.3% | 45.9% | +20.5pp | Rising | 295 |
 | Flow Matching | Multimodal & Generation | 1.7% | 5.3% | 16.7% | +15.0pp | Rising | 97 |
 | Test-Time Compute Scaling | Reasoning & Agents | 0.0% | 5.3% | 14.9% | +14.9pp | Rising | 88 |
@@ -159,12 +159,12 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | GPQA | 0.0% | 19.7% | 20.0% | +20.0pp | Rising | 128 |
 | MMLU-Pro | 0.0% | 13.2% | 15.4% | +15.4pp | Rising | 95 |
-| Terminal-Bench | 0.0% | 0.0% | 15.2% | +15.2pp | Emerging | 87 |
+| Terminal-Bench | 0.0% | 0.0% | 15.4% | +15.4pp | Emerging | 87 |
 | AIME | 0.0% | 13.2% | 14.5% | +14.5pp | Rising | 93 |
 | HLE | 0.0% | 0.0% | 13.4% | +13.4pp | Emerging | 78 |
 | LiveCodeBench | 0.0% | 9.2% | 12.2% | +12.2pp | Rising | 76 |
-| SWE-bench Verified | 0.0% | 6.6% | 11.6% | +11.6pp | Rising | 73 |
-| SWE-bench | 0.0% | 7.9% | 11.3% | +11.3pp | Rising | 71 |
+| SWE-bench Verified | 0.0% | 6.6% | 11.6% | +11.6pp | Rising | 72 |
+| SWE-bench | 0.0% | 7.9% | 11.4% | +11.4pp | Rising | 71 |
 | SimpleQA | 0.0% | 5.3% | 8.7% | +8.7pp | Rising | 54 |
 | SecureBio | 0.0% | 0.0% | 8.5% | +8.5pp | Emerging | 49 |
 | BLEU | 27.1% | 9.2% | 4.7% | -22.4pp | Declining | 49 |
@@ -269,7 +269,7 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 | 2022-2023 HumanEval and MBPP | HumanEval, MBPP | 15.0% | 30.8% | 42.1% | 13.7% | 7.9% |
 | 2024-2025 LiveCodeBench | LiveCodeBench | 0.0% | 0.0% | 9.2% | 19.0% | 7.9% |
 | 2024-2025 SWE-bench | SWE-bench, SWE-bench Verified, SWE-bench Pro | 0.0% | 0.0% | 9.2% | 17.5% | 16.5% |
-| 2025-2026 Terminal, OS, and Browsing Agents | Terminal-Bench, OSWorld, BrowseComp, AndroidWorld, WebArena, GAIA, tau-bench, MLE-bench, Computer Use | 0.0% | 2.6% | 7.9% | 19.4% | 28.5% |
+| 2025-2026 Terminal, OS, and Browsing Agents | Terminal-Bench, OSWorld, BrowseComp, AndroidWorld, WebArena, GAIA, tau-bench, MLE-bench, Computer Use | 0.0% | 2.6% | 7.9% | 19.9% | 28.5% |
 
 ### General Knowledge Evaluation
 
@@ -307,9 +307,9 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 
 ## 5. High-Frequency & Signature Techniques by Official Category
 
-### Language & coding (`language`, N=299)
+### Language & coding (`language`, N=298)
 
-**RL** (165/299 = 55.2%, ×1.3) · **SFT** (154/299 = 51.5%, ×1.3) · **Hallucination** (139/299 = 46.5%, ×1.6) · **Tool Use** (138/299 = 46.2%, ×1.5) · **Post-training** (145/299 = 48.5%, ×1.2) · **CoT** (122/299 = 40.8%, ×1.6) · **Red Teaming** (116/299 = 38.8%, ×1.7) · **Safety Policy** (117/299 = 39.1%, ×1.6) · **SWE Agent** (103/299 = 34.4%, ×2.0) · **MoE** (102/299 = 34.1%, ×1.6) · **Jailbreak** (92/299 = 30.8%, ×1.8) · **CBRN Eval** (87/299 = 29.1%, ×2.0) · **Synthetic Data** (95/299 = 31.8%, ×1.6) · **Sandbox** (84/299 = 28.1%, ×2.0)
+**RL** (165/298 = 55.4%, ×1.3) · **SFT** (154/298 = 51.7%, ×1.3) · **Hallucination** (139/298 = 46.6%, ×1.6) · **Tool Use** (137/298 = 46.0%, ×1.5) · **Post-training** (145/298 = 48.7%, ×1.3) · **CoT** (122/298 = 40.9%, ×1.6) · **Red Teaming** (116/298 = 38.9%, ×1.7) · **Safety Policy** (117/298 = 39.3%, ×1.6) · **SWE Agent** (102/298 = 34.2%, ×2.0) · **MoE** (102/298 = 34.2%, ×1.6) · **Jailbreak** (92/298 = 30.9%, ×1.8) · **CBRN Eval** (87/298 = 29.2%, ×2.0) · **Synthetic Data** (95/298 = 31.9%, ×1.6) · **Sandbox** (84/298 = 28.2%, ×2.0)
 
 ### Vision (`vision`, N=103)
 
@@ -317,7 +317,7 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 
 ### Image & 3D generation (`image`, N=47)
 
-**Text-to-Image** (35/47 = 74.5%, ×7.0) · **Image Editing** (26/47 = 55.3%, ×8.8) · **Text Rendering** (22/47 = 46.8%, ×10.4) · **Diffusion Model** (24/47 = 51.1%, ×4.2) · **VAE** (21/47 = 44.7%, ×4.6) · **Latent Diffusion** (14/47 = 29.8%, ×6.4) · **Inpainting** (12/47 = 25.5%, ×6.3) · **CLIP** (17/47 = 36.2%, ×3.0) · **Super-Resolution** (9/47 = 19.1%, ×9.8) · **DiT** (16/47 = 34.0%, ×3.0) · **Mesh Generation** (7/47 = 14.9%, ×15.2) · **CFG** (12/47 = 25.5%, ×4.2) · **MMDiT** (8/47 = 17.0%, ×8.7) · **VecSet** (6/47 = 12.8%, ×15.2)
+**Text-to-Image** (35/47 = 74.5%, ×7.0) · **Image Editing** (26/47 = 55.3%, ×8.8) · **Text Rendering** (22/47 = 46.8%, ×10.4) · **Diffusion Model** (24/47 = 51.1%, ×4.2) · **VAE** (21/47 = 44.7%, ×4.6) · **Latent Diffusion** (14/47 = 29.8%, ×6.4) · **Inpainting** (12/47 = 25.5%, ×6.3) · **CLIP** (17/47 = 36.2%, ×3.0) · **Super-Resolution** (9/47 = 19.1%, ×9.7) · **DiT** (16/47 = 34.0%, ×3.0) · **Mesh Generation** (7/47 = 14.9%, ×15.1) · **CFG** (12/47 = 25.5%, ×4.2) · **MMDiT** (8/47 = 17.0%, ×8.7) · **VecSet** (6/47 = 12.8%, ×15.1)
 
 ### Video generation (`video`, N=29)
 
@@ -325,20 +325,20 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 
 ### Speech & audio (`audio`, N=83)
 
-**ASR** (48/83 = 57.8%, ×3.9) · **TTS** (38/83 = 45.8%, ×5.9) · **Prosody** (24/83 = 28.9%, ×7.6) · **VAD** (22/83 = 26.5%, ×6.7) · **Paralinguistic** (18/83 = 21.7%, ×8.1) · **Voice Cloning** (19/83 = 22.9%, ×7.1) · **Log-Mel** (17/83 = 20.5%, ×5.4) · **Vocoder** (14/83 = 16.9%, ×7.1) · **RVQ** (15/83 = 18.1%, ×5.9) · **CTC** (13/83 = 15.7%, ×7.4) · **Forced Alignment** (12/83 = 14.5%, ×8.6) · **Language ID** (16/83 = 19.3%, ×4.3) · **SFT** (32/83 = 38.6%, ×1.0) · **S2TT** (12/83 = 14.5%, ×6.9)
+**ASR** (48/83 = 57.8%, ×3.9) · **TTS** (38/83 = 45.8%, ×5.9) · **Prosody** (24/83 = 28.9%, ×7.6) · **VAD** (22/83 = 26.5%, ×6.7) · **Paralinguistic** (18/83 = 21.7%, ×8.1) · **Voice Cloning** (19/83 = 22.9%, ×7.1) · **Log-Mel** (17/83 = 20.5%, ×5.4) · **Vocoder** (14/83 = 16.9%, ×7.1) · **RVQ** (15/83 = 18.1%, ×5.8) · **CTC** (13/83 = 15.7%, ×7.4) · **Forced Alignment** (12/83 = 14.5%, ×8.6) · **Language ID** (16/83 = 19.3%, ×4.3) · **SFT** (32/83 = 38.6%, ×1.0) · **S2TT** (12/83 = 14.5%, ×6.9)
 
 ### Embeddings & retrieval (`retrieval`, N=13)
 
-**MRL** (8/13 = 61.5%, ×48.8) · **MM Embedding** (7/13 = 53.8%, ×34.9) · **Hard Negatives** (7/13 = 53.8%, ×19.2) · **InfoNCE** (8/13 = 61.5%, ×11.3) · **Cross-Encoder** (7/13 = 53.8%, ×13.2) · **Semantic Search** (5/13 = 38.5%, ×24.9) · **RAG** (7/13 = 53.8%, ×8.7) · **Text Embedding** (7/13 = 53.8%, ×5.9) · **INT8** (4/13 = 30.8%, ×12.2) · **Dense Retrieval** (3/13 = 23.1%, ×16.5) · **Late Interaction** (2/13 = 15.4%, ×36.6) · **Vector DB** (2/13 = 15.4%, ×36.6) · **QAT** (3/13 = 23.1%, ×11.0) · **Decoder-Only** (5/13 = 38.5%, ×3.3)
+**MRL** (8/13 = 61.5%, ×48.7) · **MM Embedding** (7/13 = 53.8%, ×34.9) · **Hard Negatives** (7/13 = 53.8%, ×19.2) · **InfoNCE** (8/13 = 61.5%, ×11.2) · **Cross-Encoder** (7/13 = 53.8%, ×13.2) · **Semantic Search** (5/13 = 38.5%, ×24.9) · **RAG** (7/13 = 53.8%, ×8.7) · **Text Embedding** (7/13 = 53.8%, ×5.9) · **INT8** (4/13 = 30.8%, ×12.2) · **Dense Retrieval** (3/13 = 23.1%, ×16.4) · **Late Interaction** (2/13 = 15.4%, ×36.5) · **Vector DB** (2/13 = 15.4%, ×36.5) · **QAT** (3/13 = 23.1%, ×11.0) · **Decoder-Only** (5/13 = 38.5%, ×3.3)
 
 ### Robotics & embodied AI (`robotics`, N=71)
 
-**VLA** (57/71 = 80.3%, ×7.1) · **End-Effector** (41/71 = 57.7%, ×6.7) · **Teleoperation** (37/71 = 52.1%, ×7.1) · **Action Chunking** (34/71 = 47.9%, ×6.6) · **Action Expert** (31/71 = 43.7%, ×7.6) · **Action Tokens** (31/71 = 43.7%, ×7.4) · **Bimanual** (33/71 = 46.5%, ×6.3) · **Cross-Embodiment** (29/71 = 40.8%, ×7.7) · **OOD Generalization** (39/71 = 54.9%, ×3.1) · **Proprioception** (28/71 = 39.4%, ×6.0) · **Flow Matching** (34/71 = 47.9%, ×3.5) · **Long-Horizon** (32/71 = 45.1%, ×3.9) · **Embodied Reasoning** (21/71 = 29.6%, ×7.8) · **Hierarchical Planning** (23/71 = 32.4%, ×5.4)
+**VLA** (57/71 = 80.3%, ×7.1) · **End-Effector** (41/71 = 57.7%, ×6.7) · **Teleoperation** (37/71 = 52.1%, ×7.1) · **Action Chunking** (34/71 = 47.9%, ×6.6) · **Action Expert** (31/71 = 43.7%, ×7.6) · **Action Tokens** (31/71 = 43.7%, ×7.4) · **Bimanual** (33/71 = 46.5%, ×6.2) · **Cross-Embodiment** (29/71 = 40.8%, ×7.7) · **OOD Generalization** (39/71 = 54.9%, ×3.1) · **Proprioception** (28/71 = 39.4%, ×6.0) · **Flow Matching** (34/71 = 47.9%, ×3.5) · **Long-Horizon** (32/71 = 45.1%, ×3.9) · **Embodied Reasoning** (21/71 = 29.6%, ×7.8) · **Hierarchical Planning** (23/71 = 32.4%, ×5.4)
 
 ### World models & simulation (`world`, N=20)
 
-**World Model** (15/20 = 75.0%, ×9.7) · **Temporal Consistency** (11/20 = 55.0%, ×11.2) · **Geometric Cons.** (9/20 = 45.0%, ×16.0) · **Action-Cond. Gen** (7/20 = 35.0%, ×25.0) · **Physical AI** (8/20 = 40.0%, ×19.0) · **Scene Gen** (8/20 = 40.0%, ×17.8) · **Physics Sim** (11/20 = 55.0%, ×9.3) · **World Simulation** (7/20 = 35.0%, ×22.7) · **Interactive WM** (5/20 = 25.0%, ×35.6) · **WFM** (6/20 = 30.0%, ×23.8) · **Image-to-Video** (9/20 = 45.0%, ×9.2) · **Rollout** (5/20 = 25.0%, ×25.5) · **Latent Action** (7/20 = 35.0%, ×12.5) · **Multi-View Gen** (6/20 = 30.0%, ×16.5)
+**World Model** (15/20 = 75.0%, ×9.7) · **Temporal Consistency** (11/20 = 55.0%, ×11.2) · **Geometric Cons.** (9/20 = 45.0%, ×16.0) · **Action-Cond. Gen** (7/20 = 35.0%, ×24.9) · **Physical AI** (8/20 = 40.0%, ×19.0) · **Scene Gen** (8/20 = 40.0%, ×17.8) · **Physics Sim** (11/20 = 55.0%, ×9.3) · **World Simulation** (7/20 = 35.0%, ×22.7) · **Interactive WM** (5/20 = 25.0%, ×35.6) · **WFM** (6/20 = 30.0%, ×23.7) · **Image-to-Video** (9/20 = 45.0%, ×9.2) · **Rollout** (5/20 = 25.0%, ×25.4) · **Latent Action** (7/20 = 35.0%, ×12.5) · **Multi-View Gen** (6/20 = 30.0%, ×16.4)
 
 ### Domain-specific (`specialized`, N=29)
 
-**Safety Policy** (19/29 = 65.5%, ×2.7) · **Guard Model** (15/29 = 51.7%, ×4.2) · **Prompt Injection** (13/29 = 44.8%, ×3.7) · **Jailbreak** (14/29 = 48.3%, ×2.9) · **Over-Refusal** (12/29 = 41.4%, ×3.4) · **CBRN Eval** (12/29 = 41.4%, ×2.9) · **AI Control** (7/29 = 24.1%, ×8.2) · **Drug Discovery** (7/29 = 24.1%, ×6.9) · **Scheming** (10/29 = 34.5%, ×3.4) · **Red Teaming** (13/29 = 44.8%, ×2.0) · **Vulnerability Discovery** (10/29 = 34.5%, ×3.1) · **Clinical Decision** (5/29 = 17.2%, ×12.3) · **Loss of Control** (7/29 = 24.1%, ×5.7) · **Hallucination** (13/29 = 44.8%, ×1.6)
+**Safety Policy** (19/29 = 65.5%, ×2.7) · **Guard Model** (15/29 = 51.7%, ×4.2) · **Prompt Injection** (13/29 = 44.8%, ×3.7) · **Jailbreak** (14/29 = 48.3%, ×2.9) · **Over-Refusal** (12/29 = 41.4%, ×3.4) · **CBRN Eval** (12/29 = 41.4%, ×2.9) · **AI Control** (7/29 = 24.1%, ×8.2) · **Drug Discovery** (7/29 = 24.1%, ×6.9) · **Scheming** (10/29 = 34.5%, ×3.4) · **Red Teaming** (13/29 = 44.8%, ×2.0) · **Vulnerability Discovery** (10/29 = 34.5%, ×3.1) · **Clinical Decision** (5/29 = 17.2%, ×12.3) · **Loss of Control** (7/29 = 24.1%, ×5.7) · **Hallucination** (13/29 = 44.8%, ×1.5)

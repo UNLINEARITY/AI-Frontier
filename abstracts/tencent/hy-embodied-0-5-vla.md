@@ -6,13 +6,13 @@ The past year has witnessed a rapid proliferation of Vision-Language-Action (VLA
 
 Website: tairos.tencent.com/openSourceModels/hy-embodied-0.5-vla Github: github.com/Tencent-Hunyuan/Hy-Embodied-0.5-VLA Model: huggingface.co/tencent/Hy-Embodied-0.5-VLA-UMI Dataset: huggingface.co/datasets/tencent/Hy-Embodied-0.5-VLA-Data
 
-![Figure 2](../../figures/tencent/hy-embodied-0-5-vla/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/6f/6fdeb40ed6a50795351e60ad966dc0fa5406487ab10740891072b0df0e1ffcb1.png)
 
 Fig. 2: Architectural overview of HyVLA-0.5. The framework adopts a MoT architecture to facilitate cross-modal interactions via a shared joint-attention mechanism. To effectively process K-frame multi-view RGB sequences, the image encoder is extended into a compact memory encoder. Specifically, temporal attention blocks are interleaved every four layers to enforce causal masking across the temporal dimension and seamlessly incorporate historical visual context. As depicted on the right, the attention mask demonstrates our block-wise causal attention strategy. Following Hy-Embodied- 0.5 [15], we apply local bidirectional attention to model the multi-view observations.
 
 p. 3
 
-![Figure 9](../../figures/tencent/hy-embodied-0-5-vla/figure-02.png)
+![Figure 9](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/7b/7bc9f7a5bd434107ece78d41ee2ba14bf7abd259f9c89bfd7d7ca28c7db68c6c.png)
 
 Fig. 9: Real-robot evaluation on six bimanual manipulation tasks. Left panel: Snapshots of representative task executions captured during rollout. Right panel: Per-task success rates (%) after supervised fine-tuning on tele-operated or UMI demonstrations.
 

@@ -28,13 +28,13 @@ Model welfare. Overall, we assessed Claude Opus 5.5’s apparent welfare to be b
 
 Capabilities. Claude Opus 5.5 is a broad capability upgrade over Claude Opus 5. It scored higher on every evaluation in our capability summary (Table 8.1.A), with the largest gains in agentic coding, visual reasoning, computer use, and long-horizon professional knowledge work. It delivers this performance at lower cost: much of the improvement is available below maximum reasoning effort. It also sets the state of the art on Terminal-Bench 4.0 and on several independently run benchmarks, including CursorBench, GDPval-AA, and AA-Briefcase.
 
-![Figure 2.2.3.2.3.A](../../figures/anthropic/claude-opus-5-5-system-card/figure-01.png)
+![Figure 2.2.3.2.3.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b5/b5ee2d6c5414452e8c37e9369b7077a864cb2933f064647ecf868a0e8169b908.png)
 
 [Figure 2.2.3.2.3.A] Autonomous research on AAV packaging rate prediction. Trendlines describe the 90th percentile of validation set performance across individual attempts (n = 48). We find that our more capable models rapidly improve using only a small number of scorer calls. Naive ESM-2 achieves a Spearman correlation of 0.28 (not shown, to preserve dynamic range of trendlines). Right: The cumulative fraction of attempts that exceed the threshold value of 0.52 over the course of the session.​
 
 p. 31
 
-![Figure 2.3.4.1.A](../../figures/anthropic/claude-opus-5-5-system-card/figure-02.png)
+![Figure 2.3.4.1.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d7/d78523bf71697e3da211c37037c306f2b2213a5ba4af206c941ef84ee9c68ea1.png)
 
 [Figure 2.3.4.1.A] Claude Opus 5.5, Claude Mythos 5.1, and Claude Opus 5 score within noise of each other on CoBench 2.1. Each bar is the percentage of 500 problems that a model solved in one attempt. Claude Opus 5 scores 53.2%, Claude Mythos 5.1 scores 53.4%, and Claude Opus 5.5 scores 55.8%. All three models were sampled through the API, with the API safety filter off, on the same version of the evaluation code and the same 500 problems. The Claude Opus 5.5 run took place 13 days after the other two. One change to the environment in that interval is estimated to be worth 0 to 1 point, and two others have not been measured. The three scores are not statistically distinguishable (a paired test on the same 500 problems gives p ≈ 0.2). These scores are not comparable with the CoBench scores in earlier system cards.
 

@@ -18,7 +18,7 @@ Our evaluations aim to produce realistic estimates of model capabilities under m
 
 p. 10
 
-![Table 2](../../figures/meta/muse-spark-1-1-evaluation-report/figure-01.png)
+![Table 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c0/c03c1f81e61a39ded17b9ddb1ad2597df3cf48c6a44589aa5e6e452e45fa4ab7.png)
 
 Table 2 Muse Spark 1.1 safety and behavioral propensities scorecard. Snapshot of a subset of key propensity, refusal, adversarial robustness, and behavioral alignment evaluations. Bolded numbers indicate the best safety performance.
 

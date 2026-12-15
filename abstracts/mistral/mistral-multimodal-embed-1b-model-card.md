@@ -38,4 +38,4 @@ One input at a time. Each input is embedded on its own (an image, a video, or a 
 
 Content. The model targets natural images and videos. Documents, OCR-heavy content and code are out of scope for this release.
 
-![Clipstral maps multilingual text, images and videos into one shared embedding space, used for retrieval, zero-shot classification and deduplication](../../figures/mistral/mistral-multimodal-embed-1b-model-card/figure-01.png)
+![Clipstral maps multilingual text, images and videos into one shared embedding space, used for retrieval, zero-shot classification and deduplication](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b9/b96495e7d275950d3004371cfb0c49ba149daca8a72aa154017a1867797ce2be.png)

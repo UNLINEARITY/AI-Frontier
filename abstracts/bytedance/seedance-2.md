@@ -20,7 +20,7 @@ On audio: (1) Expressiveness—audio is detailed and layered, with dual-channel 
 
 Areas for improvement remain: minor deformation artifacts, motion plausibility in edge cases, high-frequency visual noise, audio distortion and noise, and lip-sync errors in multi-speaker scenes. The following subsections present detailed results for each task.
 
-![Figure 1](../../figures/bytedance/seedance-2/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3e/3ed35ac90aa89a2653450036d2e505054c5476565e2b2d8c9cfed35ee185b453.png)
 
 Figure 1 Overall performance comparison across T2V, I2V, and R2V tasks. Seedance 2.0 achieves comprehensive leading performance over all competing models across every evaluated dimension in all three generation tasks.
 

@@ -289,7 +289,18 @@ def test_live_outputs_invariants_dedup_routes_and_bilingual_reports():
     assert 'minimax:minimax-m2-1-report' not in ids
     assert 'minimax:minimax-h3-model-card' in ids
     assert 'minimax:minimax-h3-technical-report' not in ids
-    assert 'meta:muse-wonder-model-card' not in ids  # no_summary_identified placeholder excluded
+    assert all(ex['id'] not in ids for ex in index['audit']['excluded'])
+    rc_pdfs = {
+        r['source_pdf']
+        for r in json.loads((ROOT / 'reader-content/index.json').read_text(encoding='utf-8'))['reports']
+        if r.get('source_pdf')
+    }
+    placeholder_ids = [
+        a['id']
+        for a in json.loads((ROOT / 'abstracts/index.json').read_text(encoding='utf-8'))['reports']
+        if a.get('status') == 'no_summary_identified' and a.get('source_pdf') not in rc_pdfs
+    ]
+    assert all(pid not in ids for pid in placeholder_ids)
 
     # Valid zero-hit docs stay in denominator N
     assert index['audit']['zero_hit_valid_documents_count'] > 0

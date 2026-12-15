@@ -10,13 +10,13 @@ Like other recent models, it is being treated as High capability on biology, and
 
 This is the first launch we are treating as High capability in the Cybersecurity domain under our Preparedness Framework, activating the associated safeguards. We do not have definitive evidence that this model reaches our High threshold, but are taking a precautionary approach because we cannot rule out the possibility that it may be capable enough to reach the threshold. Our safeguards for high capability in cybersecurity rely on a layered safety stack designed to impede and disrupt threat actors, while we work to make these same capabilities as easily available as possible for cyber defenders.
 
-![Figure 1](../../figures/openai/gpt-5-3-codex-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/09/091ad4ddec57abf052a7a66e80f7458cff96dfe17721120c691a82209fb46f16.png)
 
 Figure 1
 
 p. 8
 
-![Figure 3](../../figures/openai/gpt-5-3-codex-system-card/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/55/55e43acdf5cda3eee528e7fa283b30726fab17d92092827db607a2a926fd1516.png)
 
 Figure 3
 

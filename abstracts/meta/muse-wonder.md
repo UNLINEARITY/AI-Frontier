@@ -52,6 +52,6 @@ Muse Wonder is our most aligned model to date, and alignment is central to how w
 
 We hope that Muse Wonder and Muse Wonder Full give more people the power to pursue their dreams and build the world they want. This is a major technical step toward personal superintelligence for everyone, with much more to come.
 
-![Benchmark table comparing leading models across personal and professional agent, coding, and general evaluations.](../../figures/meta/muse-wonder/figure-01.png)
+![Benchmark table comparing leading models across personal and professional agent, coding, and general evaluations.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/93/9364c7612671dfcb04fc88034af6c1f79eac93fc2be86d1e23cc185e7a914da0.png)
 
-![Scatter plot comparing Muse Spark 1.3 and Muse Wonder Full across in-distribution and out-of-distribution performance. Muse Wonder Full follows a higher trend line, illustrating extra out-of-distribution performance, or effective robustness.](../../figures/meta/muse-wonder/figure-02.png)
+![Scatter plot comparing Muse Spark 1.3 and Muse Wonder Full across in-distribution and out-of-distribution performance. Muse Wonder Full follows a higher trend line, illustrating extra out-of-distribution performance, or effective robustness.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/dd/dd5ee100eed8fa6849c514edd33537f22a7905703d6854762705798d084ef81b.png)

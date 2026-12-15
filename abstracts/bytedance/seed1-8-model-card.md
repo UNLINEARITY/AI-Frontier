@@ -18,7 +18,7 @@ Seed1.8 is developed to support generalized real-world agency. The model is desi
 
 In the remainder of this report, we present a detailed evaluation covering foundational LLM and VLM capabilities, agentic performance, and efficiency in both public benchmarks and real-world-inspired workflows.
 
-![Figure 1](../../figures/bytedance/seed1-8-model-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/16/1611f37cbd9d40168f5c245fd1949efca723fa18c8f745f194964ebb387a1376.png)
 
 Figure 1 Thinking efficiency comparison on textual reasoning tasks against previous models.
 

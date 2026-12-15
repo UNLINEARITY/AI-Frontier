@@ -28,6 +28,6 @@ The model underwent multi-environment reinforcement learning using GRPO (Group R
 
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. Developers should work with their internal model team to ensure this model meets requirements for the relevant industry and use case and addresses unforeseen product misuse.
 
-![Image](../../figures/nvidia/nemotron-3-5-lightning/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/fe/feecce07c67ac1ba7bf57f9d3b31bb819211b8da60f547287bdfce4376091ec4.png)
 
-![Agentic Coding Benchmarks](../../figures/nvidia/nemotron-3-5-lightning/figure-02.png)
+![Agentic Coding Benchmarks](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/06/06cf5486ae94ecd7cc6f91ae3b4bae21c7435253a294cb89f54f7ec42eda8847.png)

@@ -26,7 +26,7 @@ Capabilities. We tested Claude Opus 5 across a wide range of evaluations coverin
 
 engineering, mathematical and scientiﬁc reasoning, long context, agentic search and multi-agent orchestration, multimodal and computer-use tasks, real-world professional work, and multilingual, healthcare, and life-sciences domains. Claude Opus 5 is substantially stronger than Claude Opus 4.8 across the board, with the largest gains in agentic coding, computer use, and long-horizon knowledge work. It sets a new state-of-the-art on several third-party benchmarks, and on many evaluations it is comparable to—and in some cases ahead of—Claude Fable 5 and Claude Mythos 5.
 
-![Figure 2.3.3.A](../../figures/anthropic/claude-opus-5-system-card/figure-01.png)
+![Figure 2.3.3.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d1/d18356cc7d37a23e9b6b11368ade06d2f7b67bf17a5e4e6e9ec5e87f40f94efa.png)
 
 [Figure 2.3.3.A] The Epoch Capabilities Index (ECI) synthesizes performance across many benchmarks into one number per model. Our version of this metric, the Anthropic ECI, is powered by internal benchmark results so scores are not directly comparable to Epoch’s public ECI leaderboard. Colored dots are the most recent models. Error bars are 95% percentile CI over 100 IRT refits, each on a random 80% subsample of benchmarks. The dotted line shows the linear fit of the frontier before Claude Mythos Preview. Claude Opus 5 is above the historical trendline, similarly to Mythos-class models. Claude Sonnet 3.5 (June 2024) anchors the ECI scale at 130, so it has no CI.
 

@@ -26,4 +26,4 @@ The end-to-end training recipe is available in the NVIDIA Nemotron Developer Rep
 
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our Trustworthy AI terms of service, developers should work with their internal model team to ensure this model meets requirements for the relevant industry and use case and addresses unforeseen product misuse.
 
-![Image](../../figures/nvidia/nemotron-3-nano-30b-a3b-model-card/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5f/5fc15c89729277632af6491fd62b023af7e36345c1131a3f5e9801f8dacd54f8.png)

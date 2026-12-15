@@ -8,7 +8,7 @@ Recent advancements in text-to-image generative systems have been largely driven
 
 Keywords: Text-to-Image Generation · Diffusion Models
 
-![Figure 3](../../figures/zai/cogview3-finer-and-faster-text-to-image-generation-via-relay-diffusion/figure-01.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b7/b737e4cb4133c23128051e42903f662f7c38af5272c7aec364a85cdec07c8139.png)
 
 Fig. 3: (left) The pipeline of CogView3. User prompts are rewritten by a text-expansion language model. The base stage model generates 512 × 512 images, and the second stage subsequently performs relaying super-resolution. (right) Formulation of relaying super-resolution in the latent space.
 

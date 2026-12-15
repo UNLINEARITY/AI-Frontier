@@ -10,7 +10,7 @@ As an update to Grok 4 and Grok 3, we engage in pre-deployment safety testing la
 
 Grok 4.1 is available in two configurations: Grok 4.1 Non-Thinking (Grok 4.1 NT), which responds directly, and Grok 4.1 Thinking (Grok 4.1 T), which reasons before responding. We evaluate both configurations with our production system prompt. We also deploy these models with safeguards which we describe and evaluate in this report, including a new and more robust input filter model. Finally, we discuss our dual-use capability evaluations.
 
-![Table 1](../../figures/xai/grok-4-1-model-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e9/e996a6d725d00ad3f04305feaf70d35378450430717298bf153fb1314af8db8e.png)
 
 Table 1: Malicious use evaluations for Grok 4.1.
 

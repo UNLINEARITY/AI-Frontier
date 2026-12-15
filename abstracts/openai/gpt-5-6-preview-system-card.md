@@ -12,13 +12,13 @@ Under our Preparedness Framework, we are treating Sol, Terra and Luna as High ca
 
 This system card is a detailed report of the work we did to understand and mitigate GPT-5.6’s safety risks before deployment. The five most important things to know are that:
 
-![Figure 1](../../figures/openai/gpt-5-6-preview-system-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8d/8dc1ce11f7af42207c53011d19a70b5e425906ca8d62320b29321c2e7c16ae27.png)
 
 Figure 1: The predicted change is the relative increase or decrease we expect from
 
 p. 9
 
-![Figure 14](../../figures/openai/gpt-5-6-preview-system-card/figure-02.png)
+![Figure 14](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8b/8b889d501010075ef95eae834bd4f1505b9c72f60c8e7a85e72e71cc6fcd1d25.png)
 
 Figure 14: CoT controllability as a function of CoT length
 

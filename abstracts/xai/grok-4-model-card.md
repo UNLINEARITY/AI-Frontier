@@ -12,7 +12,7 @@ Our approach to safety evaluations focuses on measuring specific safety-relevant
 
 In this document, we focus on the Grok 4 model. xAI deploys Grok 4 in both the consumer-facing applications (Grok 4 Web) and through an enterprise use-focused API (Grok 4 API). We report evaluations for Grok 4 API and Grok 4 Web now available to our customers, including in the EU. Finally, we describe our training pipeline (Section 3.1) and additional transparency commitments (Section 3.2).
 
-![Table 3](../../figures/xai/grok-4-model-card/figure-01.png)
+![Table 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f2/f2438a78be51cdd627a609f85c05cadf8961efe9f1f9d6d12e8914776e93e9a5.png)
 
 Table 3: Dual-use capabilities evaluations.
 

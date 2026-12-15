@@ -34,8 +34,8 @@ Despite being roughly half the size (0.6B vs. 1.1B), Nemotron 3.5 ASR serves far
 
 This model consists of a cache-aware streaming Parakeet (FastConformer) encoder with an RNN-T decoder and language-ID prompt conditioning.
 
-![Nemotron 3.5 ASR architecture: FastConformer encoder and language-ID encoding are concatenated, projected, and fed to the RNNT decoder](../../figures/nvidia/nemotron-3-5-asr-model-card/figure-01.png)
+![Nemotron 3.5 ASR architecture: FastConformer encoder and language-ID encoding are concatenated, projected, and fed to the RNNT decoder](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/31/3146643d1a7c8dd424adcb221a5dabbda6951da1ef3937f7d15b29e46e5fa272.png)
 
 ASR performance is measured using Word Error Rate (WER) on the FLEURS test sets.
 
-![FLEURS average WER vs streaming chunk size (LangID vs Auto-detect)](../../figures/nvidia/nemotron-3-5-asr-model-card/figure-02.png)
+![FLEURS average WER vs streaming chunk size (LangID vs Auto-detect)](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/9b/9b340101e45a7ba6268f1b9c90037d9c2cf00c2c1768272bd3bdcaffd9b231ff.png)

@@ -46,6 +46,6 @@ MAI-Transcribe-2 is a speech-to-text model built in-house by the Microsoft AI te
 
 p. 1
 
-![Figure](../../figures/microsoft/mai-transcribe-2-model-card/figure-01.png)
+![Figure](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/ba/ba287aee977d9128d2af6178ea0f9dfcc71a827b06c6723f27f649381ba737d7.png)
 
 p. 2

@@ -12,13 +12,13 @@ We build our vision-language model upon the Hy-series by adopting the A3B large 
 
 p. 10
 
-![Figure 1](../../figures/tencent/hy-embodied-vlm-1-0/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8b/8b3f0a9e946f9c060a4724c7be349ce4a0af0ac4d68db5867762d8c4093a384e.png)
 
 Fig. 1: Performance Comparison. Hy-Embodied-VLM-1.0 consistently outperforms strong VLM baselines of comparable scale across the three capability levels of our embodied intelligence taxonomy, achieving the best overall performance across all 38 benchmarks.
 
 p. 1
 
-![Figure 2](../../figures/tencent/hy-embodied-vlm-1-0/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e4/e4d82b8f429b22b6a60a5ae4acd4d56dceb41f1650f5aa8f09a9cdb2177e8ba3.png)
 
 Fig. 2: Capability Taxonomy of Hy-Embodied-VLM-1.0. We organize embodied intelligence into a three-level hierarchy that progresses from action-relevant state understanding, to action-transition reasoning, and finally to sequential and adaptive reasoning. The first level builds an actionable representation of the current physical scene; the second level grounds immediate actions and reasons about the local transitions they induce; and the third level composes and revises decisions over time through planning, navigation, reflection, and recovery. This taxonomy guides our data construction and benchmark evaluation, linking perception, action, and feedback into a unified capability progression.
 

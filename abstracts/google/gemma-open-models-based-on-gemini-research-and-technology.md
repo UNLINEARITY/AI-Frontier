@@ -18,13 +18,13 @@ We believe the responsible release of LLMs is critical for improving the safety 
 
 In this technical report, we provide a detailed overview of the model architecture, training infrastructure, and pretraining and fine-tuning recipes for Gemma, followed by thorough evaluations of all checkpoints across a wide-variety of quantitative and qualitative benchmarks, as well as both standard academic benchmarks and human-preference evaluations. We then discuss in detail our approach to safe and responsible deployment. Finally, we outline the broader implications of Gemma, its limitations and advantages.
 
-![Figure 1](../../figures/google/gemma-open-models-based-on-gemini-research-and-technology/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/de/dea8d9df1a440c3a8c03e3231fa5909b70b056beca142a426f7506073bc33afd.png)
 
 Figure 1 | Language understanding and generation performance of Gemma 7B across different capabilities compared to similarly sized open models. We group together standard academic benchmark evaluations by capability and average the respective scores; see Table 6 for a detailed breakdown of performance.
 
 p. 2
 
-![Figure 3](../../figures/google/gemma-open-models-based-on-gemini-research-and-technology/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8b/8b7cb8f1fccc8bc474ef747194eddf02c1428c65ce692429a3df88ea5922301c.png)
 
 Figure 3 | Measuring personal and sensitive data memorization rates. No sensitive data was memorized, hence it is omitted from the figure.
 

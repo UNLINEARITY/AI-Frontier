@@ -12,13 +12,13 @@ DeepSeek-V4.1-Flash is a multimodal mixture-of-experts (MoE) Transformer that ta
 
 p. 7
 
-![Figure 1](../../figures/deepseek/deepseek-v4-1-flash-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e7/e7f8400733a2459efc7a39d1d26221548e98d4d5ddc2a9e5876576b7775c118c.png)
 
 Figure 1 | (a) Performance of DeepSeek-V4.1-Flash and its counterparts on agentic benchmarks. (b) Global KV cache size per token (in bytes) across generations of DeepSeek models, highlighting DeepSeek’s sustained efforts to reduce context memory requirements. DeepSeek-V4.1-Flash achieves approximately 4-fold and 437-fold reductions in per-token global KV cache size relative to DeepSeek-V4-Flash and DeepSeek-V1, respectively.
 
 p. 1
 
-![Figure 3](../../figures/deepseek/deepseek-v4-1-flash-technical-report/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/ca/ca26d5bdd1db23b0e95269b62347024fdb5b9da6989d44b2b02e69e97fd911b5.png)
 
 Figure 3 | Overall architecture of DeepSeek-V4.1-Flash. The 40-layer network is divided into a causal encoder and a decoder, each with 20 layers. All feed-forward layers use standard DeepSeekMoE. The first two encoder layers use sliding window attention (SWA); the rest use Compressed Sparse Attention 2 (CSA2), with CSA2(ratio, mode) specifying the compression ratio and mode. The model also uses Single-Pass mHC, Engram, DSpark, and a Hierarchical Sparse Indexer.
 

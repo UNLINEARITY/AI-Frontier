@@ -34,8 +34,8 @@ be careful not to allow fabric to become too hot which can cause shrinkage or in
 
 We evaluated GLM-ASR-Nano against leading open-source and closed-source models. The results demonstrate that GLM-ASR-Nano (1.5B) achieves superior performance, particularly in challenging acoustic environments.
 
-![Benchmark results](../../figures/zai/glm-asr-nano-model-card/figure-01.png)
+![Benchmark results](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/02/028c3c7aa8f47a1e73f468ba81f25a4a7cc1f9efdaca69593336ebdab893cfd0.png)
 
 GLM-ASR-Nano supports 17 languages with high usability (WER ≤ 20%), specifically optimized for the following regions:
 
-![Supported Languages List](../../figures/zai/glm-asr-nano-model-card/figure-02.png)
+![Supported Languages List](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/3e/3e4b29567b91afdeaad9e7491322e2462b37b4f9f9b94105849e44b0cdc5135a.png)

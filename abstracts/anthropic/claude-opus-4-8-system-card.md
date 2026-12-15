@@ -20,7 +20,7 @@ Model welfare. Across our model welfare evaluations, Opus 4.8 appears broadly co
 
 Capabilities. We tested Opus 4.8 across a wide range of evaluations spanning software engineering, reasoning, long context, agentic search, multi-agent, multimodal and computer-use tasks, real-world professional work, multilingual tasks, and life-sciences research. Its performance is superior to that of Opus 4.7 across nearly all evaluations. As expected, Opus 4.8 remains weaker than Mythos Preview overall.
 
-![Figure 2.3.4.A](../../figures/anthropic/claude-opus-4-8-system-card/figure-01.png)
+![Figure 2.3.4.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/4e/4e396c17dd12ebfdf5a2a8c5f1ab56eebdba225a5c26049d14ffd79fbdca6409.png)
 
 [Figure 2.3.4.A] AECI capability trajectory. Dots are the Anthropic capability frontier; Claude Opus 4.8 is overlaid as a non-frontier point.
 

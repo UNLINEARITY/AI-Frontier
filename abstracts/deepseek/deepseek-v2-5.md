@@ -22,8 +22,8 @@ DeepSeek-V2.5 is now open-source on HuggingFace! Check it out: https://huggingfa
 
 We assessed DeepSeek-V2.5 using industry-standard test sets.
 
-![Image](../../figures/deepseek/deepseek-v2-5/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/64/64b339e2e5aec43a9b88756f223be811ecb5e4d825e088e738ef4f3824f0d1b1.png)
 
 In the coding domain, DeepSeek-V2.5 retains the powerful code capabilities of DeepSeek-Coder-V2-0724.
 
-![Image](../../figures/deepseek/deepseek-v2-5/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/77/770f4f00706e24888db3bd0ca27f5bdbb5d1425466e288f809e3c5975e3f06a9.png)

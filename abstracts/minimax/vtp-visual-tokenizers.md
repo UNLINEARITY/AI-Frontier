@@ -28,7 +28,7 @@ To sum up, our contribution could be summarized as follows:
 
 • VTP pushes the boundaries of unified understanding and generation of visual encoder, achieving an impressive 1.11 gFID on ImageNet generation alongside 0.36 rFID, 78.2% zero-shot, and 85.7% linear probing accuracy.
 
-![Figure 3](../../figures/minimax/vtp-visual-tokenizers/figure-01.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f5/f5f5e47c20036972561d427c904b4ee34e8163c34dc79b3057a5b9984d72f8e2.png)
 
 Figure 3 | Overwiew of Visual Tokenizer Pre-training (VTP). By integrating representation learning (image-text contrastive (Radford et al., 2021) and self-supervised learning (Oquab et al., 2023)) with reconstruction within a Vision Transformer Auto-Encoder, we find that VTP exhibits a well-behaved scaling property for generative performance.
 

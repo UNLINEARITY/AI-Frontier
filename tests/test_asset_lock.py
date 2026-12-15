@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -19,9 +20,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / '.agents/skills/af-validate/scripts'))
+import assets as assets_cli  # noqa: E402
 import check_project  # noqa: E402
 from asset_lock import (canonical_object_key, format_provider_url,  # noqa: E402
-                        load_lock, resolve_report_urls)
+                        load_figures_lock, load_lock, resolve_figure_urls, resolve_report_urls)
 from build_readers import build_readers  # noqa: E402
 from fulltext_build import build_document  # noqa: E402
 
@@ -42,6 +44,12 @@ def sha_hex(seed):
 def webp_bytes(width, height, color='teal'):
     data = io.BytesIO()
     Image.new('RGB', (width, height), color).save(data, 'WEBP', lossless=True)
+    return data.getvalue()
+
+
+def png_bytes(width, height, color='navy'):
+    data = io.BytesIO()
+    Image.new('RGB', (width, height), color).save(data, 'PNG')
     return data.getvalue()
 
 
@@ -239,8 +247,9 @@ class AssetLockTests(unittest.TestCase):
             for site_path, url in urls.items():
                 entry = lock['entries'][report_id][site_path]
                 asset = registered[site_path]
-                self.assertEqual(entry['sha256'],
-                                 hashlib.sha256((ROOT / asset['path']).read_bytes()).hexdigest())
+                if (ROOT / asset['path']).is_file():
+                    self.assertEqual(entry['sha256'],
+                                     hashlib.sha256((ROOT / asset['path']).read_bytes()).hexdigest())
                 self.assertEqual(url, format_provider_url(
                     lock['providers'][entry['provider']], entry['revision'], entry['sha256']))
                 self.assertTrue(url.startswith(RAW_BASE + '/UNLINEARITY/AI-Frontier-Assets/'),
@@ -565,6 +574,158 @@ class AssetLockTests(unittest.TestCase):
             rec['images'][1]['source_sha256'] = sha_hex(b'conflict')
             with self.assertRaisesRegex(ValueError, 'ambiguous'):
                 resolve_report_urls(root, rec, lock)
+
+    def test_clean_clone_validation_locked_build_and_assets_cli_recovery(self):
+        webp_ref = webp_bytes(180, 100, 'teal')
+        webp_orphan = webp_bytes(90, 60, 'gold')
+        png_summary = png_bytes(400, 200, 'crimson')
+        prev_summary = webp_bytes(400, 200, 'crimson')
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            root = tmp / 'repo'
+            asset_repo = tmp / 'assets-repo'
+            fixture = make_fixture(root, [
+                {'id': 'alpha:full', 'title': 'Full Report',
+                 'source_pdf': 'pdfs/alpha/full--arxiv-v1.pdf',
+                 'source_url': 'https://arxiv.org/abs/2501.00001',
+                 'images': [('used.webp', webp_ref), ('orphan.webp', webp_orphan)],
+                 'body': '# Full Report\n\nIntro.\n\n![Fig](images/used.webp)\n'},
+            ])
+            # Add a summary-only report (no TextFold entry) with a curated figure PNG.
+            fig_rel = 'figures/beta/sum/figure-01.png'
+            fig_file = root / fig_rel
+            fig_file.parent.mkdir(parents=True, exist_ok=True)
+            fig_file.write_bytes(png_summary)
+            fig_sha = hashlib.sha256(png_summary).hexdigest()
+            sum_pdf_sha = sha_hex(b'pdf:beta:sum')
+
+            # Commit blobs into local git asset repo and capture exact revision.
+            (asset_repo / canonical_object_key(sha_hex(webp_ref), 'webp')).parent.mkdir(parents=True, exist_ok=True)
+            (asset_repo / canonical_object_key(sha_hex(webp_ref), 'webp')).write_bytes(webp_ref)
+            (asset_repo / canonical_object_key(fig_sha, 'png')).parent.mkdir(parents=True, exist_ok=True)
+            (asset_repo / canonical_object_key(fig_sha, 'png')).write_bytes(png_summary)
+            (asset_repo / canonical_object_key(hashlib.sha256(prev_summary).hexdigest(), 'webp')).parent.mkdir(parents=True, exist_ok=True)
+            (asset_repo / canonical_object_key(hashlib.sha256(prev_summary).hexdigest(), 'webp')).write_bytes(prev_summary)
+            subprocess.run(['git', 'init', str(asset_repo)], check=True, capture_output=True)
+            subprocess.run(['git', '-C', str(asset_repo), 'config', 'user.email', 'test@example.org'], check=True)
+            subprocess.run(['git', '-C', str(asset_repo), 'config', 'user.name', 'Test'], check=True)
+            subprocess.run(['git', '-C', str(asset_repo), 'add', 'objects'], check=True)
+            subprocess.run(['git', '-C', str(asset_repo), 'commit', '-m', 'add objects'], check=True, capture_output=True)
+            rev = subprocess.check_output(['git', '-C', str(asset_repo), 'rev-parse', 'HEAD'], text=True).strip()
+
+            pinned_fig_url = format_provider_url(PROVIDERS['assets-01'], rev, fig_sha, ext='png')
+            pinned_prev_url = format_provider_url(PROVIDERS['assets-01'], rev, hashlib.sha256(prev_summary).hexdigest(), ext='webp')
+
+            # Update catalog, sources, abstracts, figures to include beta:sum embedding pinned URL.
+            with (root / 'catalog.csv').open('a', newline='', encoding='utf-8') as stream:
+                csv.DictWriter(stream, fieldnames=list(fixture['catalog'][0])).writerow({
+                    'status': 'archived', 'local_path': 'pdfs/beta/sum.pdf', 'sha256': sum_pdf_sha,
+                    'pages': '1', 'version': 'v1', 'published_date': '2025-02-01',
+                })
+            sources = json.loads((root / 'sources.json').read_text())
+            sources.append({'vendor': 'beta', 'slug': 'sum', 'document_type': 'technical-reports', 'source_url': 'https://example.org/sum'})
+            (root / 'sources.json').write_text(json.dumps(sources), encoding='utf-8')
+            ab_idx = json.loads((root / 'abstracts/index.json').read_text())
+            ab_idx['reports'].append({
+                'id': 'beta:sum', 'source_pdf': 'pdfs/beta/sum.pdf', 'source_sha256': sum_pdf_sha,
+                'pages': [1], 'text': 'Summary passage.', 'text_sha256': sha_hex(b'Summary passage.'),
+                'status': 'cross_checked', 'markdown_path': 'abstracts/beta/sum.md',
+            })
+            (root / 'abstracts/index.json').write_text(json.dumps(ab_idx), encoding='utf-8')
+            (root / 'abstracts/beta').mkdir(parents=True, exist_ok=True)
+            (root / 'abstracts/beta/sum.md').write_text(
+                f'# Summary\n\nSummary passage.\n\n![Figure 1]({pinned_fig_url})\n\nOverview caption\n', encoding='utf-8'
+            )
+            fig_idx = json.loads((root / 'figures/index.json').read_text())
+            fig_entry = {
+                'page': 1, 'figure_number': 1, 'role': 'architecture', 'caption': 'Overview caption',
+                'bbox': [0, 0, 100, 100], 'png_path': fig_rel, 'png_sha256': fig_sha, 'png_size': [400, 200],
+            }
+            fig_idx['reports'].append({'id': 'beta:sum', 'source_sha256': sum_pdf_sha, 'figures': [fig_entry]})
+            (root / 'figures/index.json').write_text(json.dumps(fig_idx), encoding='utf-8')
+            sels = json.loads((root / 'figures/selections.json').read_text())
+            sels.append({'id': 'beta:sum', 'source_sha256': sum_pdf_sha, 'figures': [{
+                'page': 1, 'figure_number': 1, 'role': 'architecture', 'caption': 'Overview caption',
+                'bbox': [0, 0, 100, 100], 'visual_review': True,
+            }]})
+            (root / 'figures/selections.json').write_text(json.dumps(sels), encoding='utf-8')
+
+            rec_full = fixture['records']['alpha:full']
+            rc_lock_doc = lock_document({
+                'alpha:full': {rec_full['images'][0]['site_path']: locked_entry(
+                    rec_full['images'][0], webp_ref, license_code='CC-BY-4.0', use_id='alpha:full/1', revision=rev
+                )},
+            })
+            rc_lock_path = write_lock_file(root, rc_lock_doc['entries'])
+            fig_lock_doc = {
+                'schema_version': 1,
+                'providers': PROVIDERS,
+                'entries': {'beta:sum': {fig_rel: {
+                    'provider': 'assets-01', 'revision': rev, 'sha256': fig_sha,
+                    'bytes': len(png_summary), 'width': 400, 'height': 200,
+                    'media_type': 'image/png', 'license': 'unrecorded', 'use_id': 'beta:sum:fig/figure-01.png',
+                    'preview': {
+                        'provider': 'assets-01', 'revision': rev,
+                        'sha256': hashlib.sha256(prev_summary).hexdigest(),
+                        'bytes': len(prev_summary), 'width': 400, 'height': 200, 'media_type': 'image/webp',
+                    },
+                }}},
+            }
+            fig_lock_path = root / 'figures/assets-lock.json'
+            fig_lock_path.write_text(json.dumps(fig_lock_doc), encoding='utf-8')
+
+            # Remove all local WebPs (including orphan) and figure PNGs to simulate a clean clone.
+            (root / rec_full['images'][0]['path']).unlink()
+            (root / rec_full['images'][1]['path']).unlink()
+            fig_file.unlink()
+
+            st = assets_cli.status(root, readers_lock_path=rc_lock_path, figures_lock_path=fig_lock_path)
+            self.assertEqual(st['readers']['locked_missing'], 1)
+            self.assertEqual(st['figures']['locked_missing'], 1)
+            ver = assets_cli.verify(root, repo_path=asset_repo, readers_lock_path=rc_lock_path, figures_lock_path=fig_lock_path)
+            self.assertEqual(ver['readers_resolved'], 1)
+            self.assertEqual(ver['figures_resolved'], 1)
+            self.assertEqual(ver['repo_objects_verified'], 3)
+
+            self.assertEqual(validate_site(root, None), [])
+
+            site = root / '_site'
+            summaries = {
+                **fixture['summaries'],
+                'pdfs/beta/sum.pdf': {
+                    'id': 'beta:sum', 'vendor': 'beta', 'title': 'Summary',
+                    'source_pdf': 'pdfs/beta/sum.pdf', 'source_sha256': sum_pdf_sha,
+                    'source_url': 'https://example.org/sum', 'markdown_path': 'abstracts/beta/sum.md',
+                },
+            }
+            catalog = [*fixture['catalog'], {'status': 'archived', 'local_path': 'pdfs/beta/sum.pdf',
+                                             'sha256': sum_pdf_sha, 'pages': '1', 'version': 'v1', 'published_date': '2025-02-01'}]
+            build_readers(
+                root, site, summaries, {'beta:sum': {'id': 'beta:sum', 'source_sha256': sum_pdf_sha, 'figures': [fig_entry]}},
+                catalog, assets_lock=rc_lock_doc, prune_unreferenced=True, figures_lock=fig_lock_doc,
+            )
+            for name in ('index.html', 'reports.html', 'models.html', 'cn/index.html', 'cn/reports.html', 'cn/models.html'):
+                p = site / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('<!doctype html><meta charset="utf-8"><title>fixture</title>', encoding='utf-8')
+            for name in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'theme-init.js', 'navigation-init.js', 'style.css', 'shared.js', 'reader.js'):
+                (site / name).touch()
+            self.assertEqual(validate_site(root, site, assets_mode='locked', assets_lock=rc_lock_path, prune_unreferenced=True), [])
+            sum_html = (site / 'abstracts/beta/sum.html').read_text(encoding='utf-8')
+            self.assertIn(pinned_prev_url, sum_html)
+            self.assertIn(pinned_fig_url, sum_html)
+            self.assertFalse(list((site / 'assets').rglob('*.webp')) if (site / 'assets/figures').exists() else False)
+
+            # Restore from local git asset repo and verify byte-for-byte identity.
+            restored = assets_cli.restore(root, from_repo=asset_repo, readers_lock_path=rc_lock_path, figures_lock_path=fig_lock_path)
+            self.assertEqual(restored['restored_readers'], 1)
+            self.assertEqual(restored['restored_figures'], 1)
+            self.assertEqual((root / rec_full['images'][0]['path']).read_bytes(), webp_ref)
+            self.assertEqual(fig_file.read_bytes(), png_summary)
+
+            # Tampered local PNG still fails even with valid figures lock.
+            fig_file.write_bytes(b'tampered')
+            self.assertTrue(validate_site(root, site, assets_mode='locked', assets_lock=rc_lock_path, prune_unreferenced=True))
 
 
 if __name__ == '__main__':

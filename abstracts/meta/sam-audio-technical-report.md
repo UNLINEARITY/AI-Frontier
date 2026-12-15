@@ -22,13 +22,13 @@ Contributions. Our main contributions are threefold.
 
 • We develop a unified and comprehensive separation benchmark, SAM Audio-Bench, that covers major audio domains (speech, music, and sound effects), includes human-labeled multimodal prompts, and provides a reference-free automatic evaluation model with strong correlation to human perception.
 
-![Figure 1](../../figures/meta/sam-audio-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5d/5d0a0f4f5505c0f341f1061352a43ad496a3fdb2105c6c0174d8d14db67eb829.png)
 
 Figure 1 Overview of SAM Audio. Given an audio mixture, SAM Audio separates it into target and residual stems, conditioned on any combination of text descriptions (text prompts), visual masks (visual prompts), and temporal intervals (span prompts).
 
 p. 5
 
-![Figure 10](../../figures/meta/sam-audio-technical-report/figure-02.png)
+![Figure 10](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b3/b30fb53fa4b325edd46ae5a7c5c7958490bd503e278edbf81eaf540db776ab68.png)
 
 Table 10 Comparison against text-prompted baselines. –: not applicable. OVR: overall subjective score.
 

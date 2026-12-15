@@ -12,13 +12,13 @@ The model architecture of MAI-Base-1 was designed to leverage the benefits of sc
 
 p. 6
 
-![Figure 2](../../figures/microsoft/mai-thinking-1-technical-report/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/db/db9492f98968a11acac23b8533ead36296edbcde7a7ae2437c61942cc44bd6d1.png)
 
 Figure 2. Overview of the MAI-Base-1 architecture. Left: the overall layout of the Transformer body, where we interleave high-sparsity MoE layers with small dense FFNs, and global attention with local attention. Right: The MoE layer, in which 8 of 512 experts are activated per token in a compressed latent space.
 
 p. 5
 
-![Figure 15](../../figures/microsoft/mai-thinking-1-technical-report/figure-02.png)
+![Figure 15](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/45/45c44f3907b40cb0783765b4bd829d9eb7ac212f687442a9bba5b050a16b1a0b.png)
 
 Figure 15. Performance on AIME 2025 (left) and a hard subset of LiveCodeBench v6 (right) during our STEM climb. Self-distillation is indicated through ⋆markers; different pre- and mid-trained model versions are shown in different colors. Maximum output length throughout training is indicated at the bottom. Self-distillation is an effective way of resetting numerics after a collapse (visible through sudden drops in performance) and changing the base policy during our run. As we made infrastructure and algorithmic improvements throughout our climb, self-distillation because of run collapses became less frequent.
 

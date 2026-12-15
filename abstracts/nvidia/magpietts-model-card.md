@@ -36,6 +36,6 @@ NVIDIA believes Trustworthy AI is a shared responsibility and we have establishe
 
 The model adopts a transformer encoder–decoder architecture that autoregressively predicts discrete audio codec tokens, using multi-codebook prediction (typically 8 codebooks) with frame stacking (factor = 2) and a local transformer for fine-grained refinement of high-fidelity audio.
 
-![MagpieTTS Model Architecture](../../figures/nvidia/magpietts-model-card/figure-01.png)
+![MagpieTTS Model Architecture](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a2/a2761babec386037ee1cae35e8251c5293c76710f9b290cf389b17b01c2d9afa.png)
 
 MagpieTTS Model Architecture

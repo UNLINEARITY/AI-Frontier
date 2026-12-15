@@ -32,10 +32,10 @@ The relationship was precise enough to forecast. Using only the smaller runs, we
 
 Helix 2.5 is our strongest evidence so far that the answer may be yes. Across three behaviors and 30 unseen homes, policies pretrained on Index generalized to new layouts and objects without environment-specific fine-tuning. As Index data increased, transfer improved smoothly enough to measure as a scaling law.
 
-![Figure 1](../../figures/figure/helix-2-5/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f4/f400059f338a0929bf2f83ccb9d973c6905d62572b49023bae2f6fd133108473.png)
 
 Figure 1: Zero-Shot Success in 30 Homes: Success rates of models trained from scratch vs. models trained with Index. Index accounts for the majority of Helix 2.5's zero-shot capability.
 
-![Table 1](../../figures/figure/helix-2-5/figure-02.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/67/67722ad4235961ffd540e97f8cb383748a010b7138bfb3fb0022b18cf72edd8e.png)
 
 Table 1: Evaluation Task Definitions and Setup

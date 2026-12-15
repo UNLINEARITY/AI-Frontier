@@ -8,7 +8,7 @@ We introduce Claude 3, a new family of large multimodal models – Claude 3 Opus
 
 Update (June 20, 2024): We have added an addendum covering Claude 3.5 Sonnet. Update (October 22, 2024): We have added an addendum covering an upgrade to Claude 3.5 Sonnet and Claude 3.5 Haiku.
 
-![Figure 1](../../figures/anthropic/claude-3-model-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a1/a1327eec82f7c52512f82b83eef07625ca84aba95bf07bdf7b9ca822cae3db55.png)
 
 Figure 1 The ﬁgure illustrates an example of Claude 3 Opus’s chart understanding combined with multi-step reasoning. We used the chart "Younger adults are more likely than their elders to use the internet" from Pew Research Center [57]. Here the model needed to use its knowledge of G7, identify which countries are G7, retrieve data from the inputted chart and do math using those values.
 

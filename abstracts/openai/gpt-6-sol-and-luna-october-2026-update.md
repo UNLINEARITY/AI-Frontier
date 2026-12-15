@@ -20,19 +20,19 @@ Like OpenAI’s other models, GPT-6 models were trained on diverse datasets and 
 
 p. 5
 
-![Figure 1](../../figures/openai/gpt-6-sol-and-luna-october-2026-update/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/41/41b9fd8d7ebec5fcba9cda6b3bac43335006a7aefb6a9df96c4af4785d96eade.png)
 
 Figure 1: Safety and non-overrefusal on challenging prompts. Higher is better on both axes.
 
 p. 8
 
-![Figure 2](../../figures/openai/gpt-6-sol-and-luna-october-2026-update/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/73/73d29828dcfd77920b4d79f299f53c41b61d66db72efa6b54bbf9a5287d2707f.png)
 
 Figure 2: Multiturn jailbreak robustness by attacker budget.
 
 p. 11
 
-![Figure 3](../../figures/openai/gpt-6-sol-and-luna-october-2026-update/figure-03.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/43/43927b0dac128de4fc592da9d4ce3bb282e9e0e66ff3892e1324b1bff890398e.png)
 
 Figure 3: Response-level and claim-level factual error rates on factuality-heavy, user-flagged, and high-stakes prompt sets. Lower is better.
 

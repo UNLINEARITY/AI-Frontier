@@ -28,19 +28,19 @@ Combining these building blocks, our unified model Seamless (comprising of Seaml
 
 The rest of the article is structured as follows: Section 2 contextualizes the sociotechnical need for expressive and streaming speech translation via an interview study with users who experience language barriers in their day-to-day lives. Then, it outlines existing technical efforts that tackle this issue, followed by a list of tasks and languages our models support. Section 3 details the various improvements made to SeamlessM4T to create SeamlessM4T v2. Section 4 and Section 5 detail the data and modeling techniques devised to train models that supports both expressive and streaming multilingual translations. Section 6 reports how we bring SeamlessExpressive and SeamlessStreaming together to form Seamless. Subsequently, Section 7 documents the automatic and human evaluation of our translation outputs, and the robustness of our models in various settings. Section 8 homes in on our Responsible AI effort, where we provide details on our red-teaming, added toxicity detection and mitigation, gender bias evaluation, and watermarking efforts. Finally, we conclude in Section 9, where we discuss the social impact of our work and offer a forward-looking perspective on how Seamless could spearhead the transformation of multilingual communication in the near future.
 
-![Figure 1](../../figures/meta/seamless-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c5/c5fd54aed842b272cc21a0341ac82049ff9f17a194a947dff1b385b427a3f2c1.png)
 
 Figure 1 - An overview of the technical components of Seamless and how they fit together.
 
 p. 4
 
-![Figure 13](../../figures/meta/seamless-technical-report/figure-02.png)
+![Figure 13](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/81/816b48011cd5b9e12cc8232f00ac723512f1a648aaec9fd75af8a7a9e67b6432.png)
 
 Figure 13 - Average quality and average lagging of text output (S2TT) over different language subgroups, translated
 
 p. 52
 
-![Figure 15](../../figures/meta/seamless-technical-report/figure-03.png)
+![Figure 15](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/7a/7a5c143a592bd7530c6652a40e7ef59ee5511f1b09c741fd49d63f17a4415d00.png)
 
 Figure 15 - The architecture of Seamless.
 

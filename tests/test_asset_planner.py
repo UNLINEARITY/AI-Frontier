@@ -312,6 +312,76 @@ class AssetPlannerTests(unittest.TestCase):
             )
             validate_manifest_v2(safe_manifest)
 
+    def test_include_figures_and_v2_shared_source_sha_no_aliasing(self):
+        from asset_lock import load_figures_lock
+
+        img_t1 = helper.webp_bytes(200, 100, 'teal')
+        img_t2 = helper.webp_bytes(220, 120, 'maroon')
+        fig_png = helper.png_bytes(320, 160, 'navy')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = helper.make_fixture(root, [
+                {
+                    'id': 'alpha:paper-a',
+                    'title': 'Paper A',
+                    'source_pdf': 'pdfs/alpha/paper-a--arxiv-v1.pdf',
+                    'source_url': 'https://arxiv.org/abs/2402.00001v1',
+                    'images': [('table-1.webp', img_t1), ('table-2.webp', img_t2)],
+                    'body': '# A\n\n![T1](images/table-1.webp)\n\n![T2](images/table-2.webp)\n',
+                },
+            ])
+            # Force both table images to share the PDF's source_sha256, as recovered OCR tables do.
+            rec = fixture['records']['alpha:paper-a']
+            shared_src_sha = rec['source_sha256']
+            for img in rec['images']:
+                img['source_sha256'] = shared_src_sha
+            (root / 'reader-content/index.json').write_text(
+                json.dumps({'schema_version': 1, 'reports': [rec]}), encoding='utf-8'
+            )
+            # Add a curated figure PNG on a second summary-only report.
+            fig_rel = 'figures/beta/sum/figure-01.png'
+            (root / fig_rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / fig_rel).write_bytes(fig_png)
+            sum_pdf_sha = helper.sha_hex(b'pdf:beta:sum')
+            fig_sha = hashlib.sha256(fig_png).hexdigest()
+            ab = json.loads((root / 'abstracts/index.json').read_text())
+            ab['reports'].append({
+                'id': 'beta:sum', 'vendor': 'beta', 'title': 'Beta Sum',
+                'source_pdf': 'pdfs/beta/sum.pdf', 'source_sha256': sum_pdf_sha,
+                'source_url': 'https://example.org/sum', 'markdown_path': 'abstracts/beta/sum.md',
+            })
+            (root / 'abstracts/index.json').write_text(json.dumps(ab), encoding='utf-8')
+            fi = json.loads((root / 'figures/index.json').read_text())
+            fi['reports'].append({
+                'id': 'beta:sum', 'vendor': 'beta', 'title': 'Beta Sum',
+                'source_pdf': 'pdfs/beta/sum.pdf', 'source_sha256': sum_pdf_sha,
+                'source_url': 'https://example.org/sum',
+                'figures': [{
+                    'png_path': fig_rel, 'png_sha256': fig_sha,
+                    'png_size': [320, 160], 'figure_number': 1, 'page': 1,
+                }],
+            })
+            (root / 'figures/index.json').write_text(json.dumps(fi), encoding='utf-8')
+
+            out_dir = root / 'plan-out'
+            stage_dir = root / 'staging'
+            res1 = plan_migration(
+                root, scope='all-active', include_figures=True,
+                output_dir=out_dir, stage_dir=stage_dir,
+            )
+            self.assertEqual(res1['summary']['unresolved_count'], 0)
+            fig_lock = load_figures_lock(out_dir / 'figures-assets-lock.candidate.json')
+            self.assertIn('preview', fig_lock['entries']['beta:sum'][fig_rel])
+
+            # Second run against the emitted v2 manifest must not alias table-1/table-2 use_ids.
+            res2 = plan_migration(
+                root, scope='all-active', include_figures=True,
+                existing_manifest_path=stage_dir / 'manifest.json',
+                output_dir=root / 'plan-out-2', stage_dir=stage_dir,
+            )
+            self.assertEqual(res2['summary']['idempotency']['added_objects'], 0)
+            self.assertEqual(res2['summary']['idempotency']['changed_uses'], 0)
+
 
 if __name__ == '__main__':
     unittest.main()

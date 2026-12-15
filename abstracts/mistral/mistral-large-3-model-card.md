@@ -36,8 +36,8 @@ We compare Mistral Large 3 to similar sized models.
 
 The Mistral Large 3 Instruct FP8 format can be used on one 8xH200 node. We recommend to use this format if you plan to fine-tuning as it can be more precise than NVFP4 in some situations.
 
-![image](../../figures/mistral/mistral-large-3-model-card/figure-01.png)
+![image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5a/5adfea47199dec96d07523acc627ba234d3023eeb875b046a6dc8175c94ffc09.png)
 
-![image](../../figures/mistral/mistral-large-3-model-card/figure-02.png)
+![image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b7/b7dc0e8c604465819a10db9faabe5bba7fada6d41194f9219e108cd4c45a9ef9.png)
 
-![image](../../figures/mistral/mistral-large-3-model-card/figure-03.png)
+![image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/c4/c440d510fe06bfd60c4db89b1b4318890ca4114b808966e6ba7a1555ce3b5e3b.png)

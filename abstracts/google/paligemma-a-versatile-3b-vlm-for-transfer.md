@@ -14,13 +14,13 @@ Gemma [82] is a family of auto-regressive decoder-only open large language model
 
 The main goal of our work is to provide a versatile base VLM. Hence, we show that it reaches state-of-the-art results not only on standard COCO captions, VQAv2, InfographicVQA and others, but also on more exotic Remote-Sensing VQA, TallyVQA, several video captioning and QA tasks, as well as referring expression segmentation (see full task list in Appendix B).
 
-![Figure 1](../../figures/google/paligemma-a-versatile-3b-vlm-for-transfer/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/45/45985ae0a974cd712d1c3ff7792c9ffb25d56839bcd4eef702729d31e7233fcb.png)
 
 Figure 1 | PaliGemma’s architecture: a SigLIP image encoder feeds into a Gemma decoder LM.
 
 p. 2
 
-![Figure 12](../../figures/google/paligemma-a-versatile-3b-vlm-for-transfer/figure-02.png)
+![Figure 12](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/7f/7f1b831660df817546175d66dc460fac53b23483a77ad1ad76d9ba8b8fa5f98a.png)
 
 Figure 12 | Relative regret of using a limited number of transfer examples. Thick line represents the median. Per task plot in appendix K.9.
 

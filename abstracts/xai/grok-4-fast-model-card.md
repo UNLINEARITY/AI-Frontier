@@ -10,7 +10,7 @@ Grok 4 Fast was pre-trained on a general purpose data corpus, then post-trained 
 
 Prior to release, we have evaluated various specific safety-relevant behaviors of Grok 4 Fast: abuse potential (Section 2.1), concerning propensities (Section 2.2), and dual-use capabilities (Section 2.3). In this report, we describe our current evaluation methodology, results, and any mitigations for these various behaviors in Grok 4 Fast. All evaluations in this report were conducted on a near-final release checkpoint.
 
-![Table 1](../../figures/xai/grok-4-fast-model-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/83/83ccabe6ab0c9c4733419145b1b7089fcc0804d9196e6e126fdebb820615d55a.png)
 
 Table 1: Abuse potential evaluations.
 

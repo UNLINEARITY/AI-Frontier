@@ -42,4 +42,4 @@ Rather than relying on improvements at a single stage, GO-3 Preview, Genie Evolv
 
 GO-3 Preview ranks first on three major embodied AI benchmarks: RoboDojo, RoboTwin and RoboColiseum.
 
-![1793270088628853.jpg](../../figures/agibot/go-3-preview/figure-01.png)
+![1793270088628853.jpg](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/47/47192b62629c5abc9e741a6f264a0bd5dd1de629dffcd7d4f56af4a45fc80c0c.png)

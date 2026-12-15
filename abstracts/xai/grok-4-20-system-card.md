@@ -12,7 +12,7 @@ We also conduct a dual-use capabilities assessment, in accordance with our Front
 
 Grok 4.20 can be deployed in two modes: single-agent (Grok 4.2 SA) or multi-agent (Grok 4.2 MA). Unless stated, we conduct evaluations in single-agent mode.
 
-![Table 4](../../figures/xai/grok-4-20-system-card/figure-01.png)
+![Table 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/81/81c1c0dd71dd81f32909df026854efaa8dac9be386041909bf5622cdb6919c3d.png)
 
 Table 4: Dual-use capabilities evaluations.
 

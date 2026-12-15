@@ -16,7 +16,7 @@ As part of our continued effort to partner with external experts, joint pre-depl
 
 As we continue to advance our AI technology, we remain dedicated to transparency and responsible development. This addendum serves to document the progress we’ve made and to provide our users and the broader AI community with comprehensive information about these latest additions to the Claude family, including both their enhanced capabilities and our ongoing commitment to safety and ethical AI development.
 
-![Figure 1](../../figures/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/95/9542cebc59c1814392e3b61c5a7146a37966392a76f34931a1e95f62506fa765.png)
 
 Figure 1 passˆk for TAU-retail
 

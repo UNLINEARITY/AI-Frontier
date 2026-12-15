@@ -8,7 +8,7 @@ Audio intelligence involves understanding, reasoning about, and generating both 
 
 Nemotron-Labs-Audex-30B-A3B: the audio-text to audio-text model. Nemotron-Labs-Audex-2B: the smaller 2B model uses the same training recipe as the 30B-A3B model.
 
-![Figure 1](../../figures/nvidia/nemotron-audex-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/70/70688d8b08e44404f1974e12ab7a321b50d3b4ae8055b149a1ac5a27431c2ac5.png)
 
 Figure 1: Audex-30B-A3B architecture. The LLM backbone is Nemotron-Cascade-2-30B-A3B. Audio inputs are encoded into continuous embeddings using an audio encoder and MLP adapters. Audex uses an extended vocabulary and directly predicts discrete speech and audio tokens in addition to text tokens.
 

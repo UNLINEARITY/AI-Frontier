@@ -8,7 +8,7 @@ This paper presents HunyuanOCR, a commercial-grade, open-source, and lightweight
 
 data and, for the first time in the industry, demonstrate that Reinforcement Learning (RL) strategies yield significant performance gains in OCR tasks. HunyuanOCR is officially open-sourced on HuggingFace. We also provide a high-performance deployment solution based on vLLM, placing its production efficiency in the top tier. We hope this model will advance frontier research and provide a solid foundation for industrial applications.
 
-![Figure 1](../../figures/tencent/hunyuan-ocr/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/07/078615cebb3b97e097b7ba6f62a558b8978898800ad1a48a914d97f7f7e907ed.png)
 
 Figure 1: Performance comparison of HunyuanOCR and other SOTA models.
 

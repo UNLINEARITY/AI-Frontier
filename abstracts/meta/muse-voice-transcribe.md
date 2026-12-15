@@ -32,8 +32,8 @@ Our model natively supports long audio input exceeding one hour and up to 20+ sp
 
 Muse Voice Transcribe is available today via Meta Model API, Meta AI for Mac, and Muse Code.
 
-![Bar chart of final-transcription streaming word error rate, with Muse Voice Transcribe lowest at 3.1 percent and seven other systems ranging from 3.4 to 4.0 percent.](../../figures/meta/muse-voice-transcribe/figure-01.png)
+![Bar chart of final-transcription streaming word error rate, with Muse Voice Transcribe lowest at 3.1 percent and seven other systems ranging from 3.4 to 4.0 percent.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/dc/dca0d830b7fe28d6b6d76c6f6ae203c86f850979deb24231c9898211201c2f7f.png)
 
-![Bar chart of average diarization error rate across AMI-IHM, AMI-SDM, and VoxConverse, with Muse Voice Transcribe lowest at 17.5 percent and five other systems ranging from 21.1 to 28.6 percent.](../../figures/meta/muse-voice-transcribe/figure-02.png)
+![Bar chart of average diarization error rate across AMI-IHM, AMI-SDM, and VoxConverse, with Muse Voice Transcribe lowest at 17.5 percent and five other systems ranging from 21.1 to 28.6 percent.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/27/2705fa3bfbb0fc0308714bebf7d4cc6b1f9f348b321927665e289c7af921e1f1.png)
 
-![Scatter plot comparing final-transcription word error rate with time to final transcription. Muse Voice Transcribe reaches about 3.0 percent error at 0.16 seconds, below the dotted previous Pareto frontier formed by Soniox, Cartesia, and ElevenLabs systems; the other current systems shown have higher error or latency.](../../figures/meta/muse-voice-transcribe/figure-03.png)
+![Scatter plot comparing final-transcription word error rate with time to final transcription. Muse Voice Transcribe reaches about 3.0 percent error at 0.16 seconds, below the dotted previous Pareto frontier formed by Soniox, Cartesia, and ElevenLabs systems; the other current systems shown have higher error or latency.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b0/b0d64aec4d5fdf58bd1d885bbecf7b0102143eee4b40a2fb81025696f6ca9200.png)

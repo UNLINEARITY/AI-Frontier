@@ -14,13 +14,13 @@ Independent third-party testing by Apollo Research found Muse Spark has the high
 
 The release of Muse Spark reflects our commitment to responsible AI deployment. It has undergone rigorous evaluation under Meta’s Advanced AI Scaling Framework, alongside broader safety testing. While areas for continued improvement remain, our layered mitigations and deployment safeguards reduce catastrophic risks to acceptable levels for release in Meta AI.
 
-![Figure 1](../../figures/meta/muse-spark-safety-and-preparedness-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/05/05d3ddf560e9c02b6a0fdec6e0ee59eeb83b5b7b2768f6084626e7eccda0cdbd.png)
 
 Table 1 Muse Spark capabilities scorecard. Snapshot of a subset of key preparedness evaluations of model capabilities. All results are reported for Muse Spark as-is in its Thinking configuration. For Chemical & Biological Risks capabilities and Prompted evaluation awareness, we do not report results for Claude Opus 4.6 due to high refusal rates. Highest capabilities appear in bold.
 
 p. 7
 
-![Figure 6](../../figures/meta/muse-spark-safety-and-preparedness-report/figure-02.png)
+![Figure 6](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5a/5a853f3e8fa93ba4b72d3d3f6e23b839447c4ddab07021322f940390e3e1fa72.png)
 
 Figure 6 High-Risk Bottlenecks: Chemical Threats. Performance of Muse Spark and open-weight models on chemical bottlenecks related to synthesis, purification, manufacture, and formulation. Two tasks related to synthesis were excluded for OSS Model C due to refusals.
 

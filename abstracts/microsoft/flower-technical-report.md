@@ -8,13 +8,13 @@ Developing efficient Vision-Language-Action (VLA) policies is crucial for practi
 
 Keywords: Imitation Learning, VLA,Language-conditioned Manipulation
 
-![Figure 1](../../figures/microsoft/flower-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5a/5a12ca71fb431fe0ff09545c4500f23bac9ecdd617ef127b9adfacea83007a15.png)
 
 Figure 1: Intermediate fusion for efficient VLA policies. Our fusion strategy (top-right) strategically prunes VLM layers while enhancing Flow Transformer capacity in parameter-constrained settings. This approach informs FLOWER, a novel, 950M VLA that achieves competitive performance across 10 benchmarks using only 1% of the pretraining compute of models like OpenVLA [1], while maintaining a small memory footprint across diverse embodiments and action spaces (bottom).
 
 p. 2
 
-![Figure 5](../../figures/microsoft/flower-technical-report/figure-02.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f3/f3632e4cd06257b2ba139bc897c3faa92d6731f9605d1f99cf0f37c0cefef886.png)
 
 Figure 5: Simulation Results for FLOWER We report average results for various benchmarks against relevant baselines. For brevity we reduce the shown baselines to most relevant ones but provide detailed results for each benchmark (see Appendix B. C refers to CALVIN and L refers to LIBERO. SGOL refers to average results for LIBERO Object, Goal, Spatial and Long.
 

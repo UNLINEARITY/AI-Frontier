@@ -22,7 +22,7 @@ Model welfare. Opus 4.7 rates its own circumstances more positively than any pri
 
 Capabilities. We tested Opus 4.7 across a wide range of evaluations covering software engineering, reasoning, long context, agentic search, multimodal and computer-use tasks, real-world professional work, and multilingual and life-sciences domains. Opus 4.7 is stronger than Opus 4.6 across the board (but weaker than Mythos Preview); the largest gains are on real-world professional and software engineering tasks, where Opus 4.7 is ahead of all generally-available models.
 
-![Figure 2.3.7.A](../../figures/anthropic/claude-opus-4-7-system-card/figure-01.png)
+![Figure 2.3.7.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/50/504a9c6432389bc1e02af9998341f1a9ceebf88bf71a0435bced4d2f333c89a5.png)
 
 ​[Figure 2.3.7.A] ECI capability trajectory.​​Dots are the Anthropic capability frontier; Claude Opus 4.7 is overlaid​ ​as a non-frontier point. Error bars are 95% percentile CI over 100 IRT refits, each on a random 80% subsample​ ​of benchmarks. Dotted line shows the linear fit through Claude Opus 4.6.​
 

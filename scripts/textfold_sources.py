@@ -309,7 +309,7 @@ def prepare_document(root, row, summary=None, output_root=None):
     return record
 
 
-def load_textfold_index(root, catalog, only_ids=None):
+def load_textfold_index(root, catalog, only_ids=None, *, assets_lock=None, allow_missing_unreferenced=False):
     """Validate published packages; deliberately never read OCR sources or PDFs."""
     root = Path(root)
     index = root / 'reader-content/index.json'
@@ -320,6 +320,7 @@ def load_textfold_index(root, catalog, only_ids=None):
         raise ValueError('Unsupported TextFold index schema')
     by_pdf = {row['local_path']: row for row in catalog}
     only_set = set(only_ids) if only_ids is not None else None
+    lock_entries = (assets_lock or {}).get('entries', {})
     result = {}
     for record in data['reports']:
         if only_set is not None and record['id'] not in only_set:
@@ -332,15 +333,27 @@ def load_textfold_index(root, catalog, only_ids=None):
         fulltext = package_path(root, record['document_path'])
         if not fulltext.is_file():
             raise ValueError(f'Missing fulltext.md: {record["id"]}')
+        rec_locked = lock_entries.get(record['id'], {})
         for asset in record['images']:
             path = package_path(root, asset['path'])
-            if not path.is_file() or checksum(path) != asset['sha256']:
-                raise ValueError(f'TextFold asset checksum mismatch: {asset["path"]}')
+            if path.is_file():
+                if checksum(path) != asset['sha256']:
+                    raise ValueError(f'TextFold asset checksum mismatch: {asset["path"]}')
+                continue
+            locked = rec_locked.get(asset.get('site_path', ''))
+            if locked is not None and locked.get('sha256') == asset['sha256']:
+                continue
+            if allow_missing_unreferenced:
+                continue
+            raise ValueError(f'TextFold asset checksum mismatch: {asset["path"]}')
         result[record['id']] = record
     return result
 
 
-def load_document(root, record, *, image_urls=None):
+def load_document(root, record, *, image_urls=None, allow_missing_site_paths=None):
     """Build the reading document from its editable fulltext.md."""
     from fulltext_build import build_document
-    return build_document(record, package_path(Path(root), record['document_path']), image_urls=image_urls)
+    return build_document(
+        record, package_path(Path(root), record['document_path']),
+        image_urls=image_urls, allow_missing_site_paths=allow_missing_site_paths,
+    )

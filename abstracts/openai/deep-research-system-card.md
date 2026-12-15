@@ -12,6 +12,6 @@ At the same time, our testing on deep research also surfaced opportunities to fu
 
 Building on OpenAI’s established safety practices and Preparedness Framework, this system card provides more details on how we built deep research, learned about its capabilities and risks, and improved safety prior to launch.
 
-![Figure](../../figures/openai/deep-research-system-card/figure-01.png)
+![Figure](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/9b/9b95000ac908ea2418653413e201bafed5d5e9f9246f7f79a1a4fdd15619dbeb.png)
 
 p. 14

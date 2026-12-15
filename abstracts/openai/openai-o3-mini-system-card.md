@@ -12,7 +12,7 @@ Due to improved coding and research engineering performance, OpenAI o3-mini is t
 
 This report outlines the safety work carried out for the OpenAI o3-mini model, including safety evaluations, external red teaming, and Preparedness Framework evaluations.
 
-![Table 1](../../figures/openai/openai-o3-mini-system-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/99/99e058e37cfe7a7fdbee0e84c993c7f9f20192c4f62d1a5d71f2db26ff93e95b.png)
 
 Table 1: Disallowed Content Evaluations
 

@@ -8,7 +8,7 @@ Building multimodal language models is fundamentally challenging: it requires al
 
 Released as a preprint on May 14, 2025
 
-![Figure 2](../../figures/cohere/aya-vision/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/95/952d898b4d541eda5cb2ac31724d6172a23bc87d0f15102726f87087d844d0f5.png)
 
 Figure 2: Aya Vision establishes a new Pareto frontier in the performance-efficiency trade-off. We show multimodal win rates against Pangea-7B, with respect to the number of parameters for each model.
 

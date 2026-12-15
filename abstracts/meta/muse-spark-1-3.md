@@ -22,4 +22,4 @@ We’ve improved safety along several axes most relevant to agentic and coding c
 
 Muse Spark 1.3 is available today in Muse Code and in Meta Model API.
 
-![Benchmark scorecard comparing Muse Spark 1.3, Muse Spark 1.2, GPT 5.6 Sol (max), and Opus 5 (max) across agent, coding, instruction-following, and long-context evaluations.](../../figures/meta/muse-spark-1-3/figure-01.png)
+![Benchmark scorecard comparing Muse Spark 1.3, Muse Spark 1.2, GPT 5.6 Sol (max), and Opus 5 (max) across agent, coding, instruction-following, and long-context evaluations.](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/86/86dc210faefbf7a45475b0c09b66760b84886eedeac3c3b833a7e74cdbb38eff.png)

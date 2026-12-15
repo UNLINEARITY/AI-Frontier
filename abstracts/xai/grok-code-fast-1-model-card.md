@@ -10,7 +10,7 @@ Grok Code Fast 1 was pre-trained on a coding-focused data mixture, then post-tra
 
 Prior to release, we have evaluated various specific safety-relevant behaviors of Grok Code Fast 1: abuse potential (Section 2.1), concerning propensities (Section 2.2), and dual-use capabilities (Section 2.3). In this report, we describe our current evaluation methodology, results, and any mitigations for these various behaviors on Grok Code Fast 1, which is available to end users via third-party partners and through the enterprise-focused xAI API. Abuse potential and concerning propensities evaluations were conducted on the final release checkpoint, and dual-use capabilities evaluations were conducted on a near-release checkpoint.
 
-![Table 1](../../figures/xai/grok-code-fast-1-model-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a0/a0f8aa69735c3076ce60125d7a013a20d56740b06d5bd35a56035d4e22099d94.png)
 
 Table 1: Abuse potential evaluations.
 

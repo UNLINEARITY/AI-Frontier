@@ -8,7 +8,7 @@ Users can ask Codex to perform coding tasks or to answer questions about a codeb
 
 Codex is trained to provide verifiable evidence of its actions through citations of terminal logs and files, allowing the user to validate the model’s work. Once a task is complete, users can inspect the results, request refinements, or export the generated diff — either by converting it into a GitHub pull request or copying it for local testing and development.
 
-![Table 1](../../figures/openai/addendum-to-o3-and-o4-mini-system-card-codex/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f0/f0ba6cb34e8b43e60e83306135d95cbae04a2e998521e1a86cd51b4d1d56c9db.png)
 
 Table 1: Standard refusal evaluation
 

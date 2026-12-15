@@ -10,7 +10,7 @@ The flagship model, Qwen2-72B, showcases remarkable performance: 84.2 on MMLU, 3
 
 To foster community innovation and accessibility, we have made the Qwen2 model weights openly available on Hugging Face1 and ModelScope2, and the supplementary materials including example code on GitHub3. These platforms also include resources for quantization, fine-tuning, and deployment, facilitating a wide range of applications and research endeavors.
 
-![Figure 1](../../figures/qwen/qwen2-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/8f/8f3ba07762c6521f0bf334e5bd5864ff7af47cea93be3823c91c00b2e1389f1f.png)
 
 Figure 1: Performance of Qwen2 instruction-tuned models on Needle in A Haystack Test. All models that supports context lengths above 32k tokens integrates the YARN mechanism.
 

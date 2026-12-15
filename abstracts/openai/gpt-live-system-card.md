@@ -18,25 +18,25 @@ Like OpenAI’s other models, GPT-Live-1 and GPT-Live-1 mini were trained on div
 
 p. 3
 
-![Table 1](../../figures/openai/gpt-live-system-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/76/76475f3d8e701ed5bca8a15ed5d90b039fb15387ff56cb56dd54781a81afae83.png)
 
 Table 1: Voice-Native Evaluations: Production Prompts
 
 p. 4
 
-![Table 2](../../figures/openai/gpt-live-system-card/figure-02.png)
+![Table 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/bf/bfc0ae78bc3ae6f4e4f8f9b486dc009919d955f29fd2c5f7544b298e34f1be7f.png)
 
 Table 2: Voice-Native Evaluations: Synthetic Prompts
 
 p. 5
 
-![Table 3](../../figures/openai/gpt-live-system-card/figure-03.png)
+![Table 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/a0/a0013e27b15067bb17c3812b8572896a1cda15c631d6ef6dc12585712bb69be7.png)
 
 Table 3: Voice-Native Evaluations: Production Prompts — Original and Corrected Results
 
 p. 7
 
-![Table 4](../../figures/openai/gpt-live-system-card/figure-04.png)
+![Table 4](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/2e/2ef886ffcea5a0b402dcea8133922d0d1b81ee3d03885be1ae503330d0d7887c.png)
 
 Table 4: Voice-Native Evaluations: Synthetic Prompts — Original and Corrected Results
 

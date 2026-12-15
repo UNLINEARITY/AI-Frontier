@@ -68,13 +68,13 @@ Importantly, this leap in long-context performance does not come at the expense 
 
 In the following sections, we provide an overview of the model architecture and present the results of large-scale quantitative evaluations comparing Gemini 1.5 Pro and 1.5 Flash to other LLMs. We present detailed evaluations for the models’ long context capabilities followed by evaluations of their core capabilities, similar to the Gemini 1.0 Technical Report (Gemini-Team et al., 2023), covering well-studied benchmarks across text, code, image, video and audio. Finally, we discuss our approach to responsible deployment, including our process for impact assessment developing model policies, evaluations, and mitigations of harm before deployment decisions.4
 
-![Figure 1](../../figures/google/gemini-1-5-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/93/939dc2eb6c5432f914cbae3c5cd348ee54fb970787a0567b106ad82de32cddfa.png)
 
 Figure 1 | Gemini 1.5 Pro achieves near-perfect “needle” recall (>99.7%) up to 1M tokens of “haystack” in all modalities, i.e., text, video and audio. It even maintains this recall performance when extending to 10M tokens in the text modality (approximately 7M words); 9.7M tokens in the audio modality (up to 107 hours); 9.9M tokens in the video modality (up to 10.5 hours). The x-axis represents the
 
 p. 2
 
-![Figure 2](../../figures/google/gemini-1-5-technical-report/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/30/30d29bc8912a7dda675b9086124cc41020a2c4f42f571c962223629ac67a9e9b.png)
 
 Figure 2 | Comparison of Gemini 1.5 Pro (May 2024) to the initial version (Feb 2024) across several benchmarks. The latest Gemini 1.5 Pro makes improvements across all reasoning, coding, vision and video benchmarks; with audio and translation performance remaining neutral. Note that for FLEURS a lower score is better.
 

@@ -10,7 +10,7 @@ We introduce Kimi Linear, a hybrid linear attention architecture that, for the f
 
 (b)
 
-![Figure 3](../../figures/moonshot/kimi-linear-an-expressive-efficient-attention-architecture/figure-01.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e0/e077af4b2fbf0cfcf18fefd823c54be0cf0e193da39660c1232b9e800e11d137.png)
 
 Figure 3: Illustration of our Kimi Linear model architecture, which consists of a stack of blocks containing a token mixing layer followed by a MoE channel-mixing layer. Specifically, we interleave N KDA layers with one MLA layer for token mixing, where N is set to 3 in our implementation.
 

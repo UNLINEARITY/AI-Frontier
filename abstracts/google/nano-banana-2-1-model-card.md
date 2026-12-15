@@ -12,13 +12,13 @@ We conduct manual red teaming by specialist teams who sit outside of the model d
 
 p. 7
 
-![Table](../../figures/google/nano-banana-2-1-model-card/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d7/d7c5f4b89f0b3ce17aa6d1b7a3a59a2b01d07d19f097d43f916395aafc1aeb98.png)
 
 Capabilities: Text-to-Image
 
 p. 5
 
-![Table](../../figures/google/nano-banana-2-1-model-card/figure-02.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5e/5ef28a53b1a5da53214dc101f4ba358fedceee9ce4bda51c973f538cbd24d066.png)
 
 Capabilities: Editing
 

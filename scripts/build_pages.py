@@ -18,7 +18,7 @@ from textfold_static import copy_static_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from asset_lock import DEFAULT_LOCK_PATH, load_compat_paths, load_lock  # noqa: E402
+from asset_lock import DEFAULT_FIGURES_LOCK_PATH, DEFAULT_LOCK_PATH, load_compat_paths, load_figures_lock, load_lock  # noqa: E402
 REPOSITORY = 'https://github.com/UNLINEARITY/AI-Frontier'
 RIGHTS_EMAIL = 'unlinearity@gmail.com'
 TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
@@ -494,7 +494,7 @@ def resolve_only_targets(raw_targets, readers):
 
 
 def build(output, *, assets_only=False, only=None, assets_mode='local', assets_lock=None,
-          prune_unreferenced=False, compat_paths=None):
+          prune_unreferenced=False, compat_paths=None, figures_lock=None):
     output = Path(output)
     if assets_only and only:
         raise ValueError('--assets-only cannot be combined with --only')
@@ -505,8 +505,11 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
     if assets_mode == 'locked':
         # Fail fast on a missing or invalid lock before building anything.
         lock_data = load_lock(assets_lock or (ROOT / DEFAULT_LOCK_PATH))
+        fig_lock_path = Path(figures_lock) if figures_lock else (ROOT / DEFAULT_FIGURES_LOCK_PATH)
+        figures_lock_data = load_figures_lock(fig_lock_path) if fig_lock_path.is_file() else None
     else:
         lock_data = None
+        figures_lock_data = None
     compat_set = load_compat_paths(Path(compat_paths) if compat_paths else None)
     output.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader((ROOT / 'catalog.csv').open(encoding='utf-8', newline='')))
@@ -567,13 +570,14 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
     if not partial:
         reader_count, preview_count = build_readers(
             ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses,
-            assets_lock=lock_data, prune_unreferenced=prune_unreferenced, compat_paths=compat_set
+            assets_lock=lock_data, prune_unreferenced=prune_unreferenced, compat_paths=compat_set,
+            figures_lock=figures_lock_data,
         )
     elif report_ids:
         reader_count, preview_count = build_readers(
             ROOT, output, readers, figure_reports, reports, reader_meta, reader_nav, report_licenses,
             only_ids=report_ids, assets_lock=lock_data, prune_unreferenced=prune_unreferenced,
-            compat_paths=compat_set
+            compat_paths=compat_set, figures_lock=figures_lock_data,
         )
     else:
         reader_count, preview_count = 0, 0
@@ -586,7 +590,11 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
         entry['frontier'] = (model['vendor'], model['model'].casefold()) in current_keys
     if page_targets:
         fulltext_tfd_by_reader_path = {}
-        for rec in load_textfold_index(ROOT, reports).values():
+        for rec in load_textfold_index(
+            ROOT, reports,
+            assets_lock=lock_data,
+            allow_missing_unreferenced=bool(lock_data is not None and prune_unreferenced),
+        ).values():
             summary = summaries.get(rec.get('source_pdf', ''))
             if summary:
                 vendor_id, slug_id = rec['id'].split(':', 1)
@@ -873,9 +881,12 @@ if __name__ == '__main__':
                         help='Skip copying reader images no reader references')
     parser.add_argument('--compat-paths', type=Path, default=None,
                         help='JSON list or {"compat_paths": [...]} of image site paths that must always stay local')
+    parser.add_argument('--figures-lock', type=Path, default=ROOT / DEFAULT_FIGURES_LOCK_PATH,
+                        help='Figures lock file used with --assets-mode locked')
     args = parser.parse_args()
     if args.assets_only and args.only:
         parser.error('--assets-only cannot be combined with --only')
     build(args.output, assets_only=args.assets_only, only=args.only or None,
           assets_mode=args.assets_mode, assets_lock=args.assets_lock,
-          prune_unreferenced=args.prune_unreferenced, compat_paths=args.compat_paths)
+          prune_unreferenced=args.prune_unreferenced, compat_paths=args.compat_paths,
+          figures_lock=args.figures_lock)

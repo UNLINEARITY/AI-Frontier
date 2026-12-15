@@ -12,7 +12,7 @@ This report is also not comprehensive – we expect to release new findings as w
 
 Update (November 21, 2023): We have added an appendix section covering Claude 2.1.
 
-![Figure 1](../../figures/anthropic/claude-2-model-card/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/89/890efdab0befeba7ea6290452b47d49a383cd80a2af2860f7602c14db5689f68.png)
 
 Figure 2 This figure shows BBQ bias scores, with larger scores indicating more bias. Claude models are significantly less biased than the helpful-only model, which was trained without interventions for harms.
 

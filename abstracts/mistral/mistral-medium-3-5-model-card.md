@@ -32,10 +32,10 @@ Mistral Medium 3.5 supersedes all our previous coding models, namely Devstral, a
 
 We compared Mistral Medium 3.5 with competing models on instruction following, reasoning (math), and coding benchmarks. Thanks to its unified capabilities, it achieves strong results across all these tasks and Mistral Medium 3.5 is now powering Le Chat.
 
-![Mistral agentic benchmark](../../figures/mistral/mistral-medium-3-5-model-card/figure-01.png)
+![Mistral agentic benchmark](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/74/747d444807c82cfb2afe13b1faedf5d0421e351066febcba4a9a9e6356d663bc.png)
 
-![Mistral agentic benchmark SWE-bench](../../figures/mistral/mistral-medium-3-5-model-card/figure-02.png)
+![Mistral agentic benchmark SWE-bench](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/bc/bcab7507cc80e9fb02d69cb7735ad037392e8d3138b270baef7cdf9324b9f473.png)
 
-![Mistral agentic vs competiting models benchmark](../../figures/mistral/mistral-medium-3-5-model-card/figure-03.png)
+![Mistral agentic vs competiting models benchmark](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/02/02e490d392dd987612db1cc6e6851f89acff06b3a1d9f8ce8465f687ae988a4a.png)
 
-![instruct reasoning and agentic benchmark](../../figures/mistral/mistral-medium-3-5-model-card/figure-04.png)
+![instruct reasoning and agentic benchmark](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/20/204ead2c7c0b088379b3402c53bfdae1bcd6b09cb14b0cc71d10176582183fa2.png)

@@ -16,13 +16,13 @@ In addition to the MedGemma models, we describe the standalone MedSigLIP 400M-pa
 
 A high level overview of the released models is shown in Fig. 1. More details about the MedGemma collection, including tutorials and links to download all of the above models, can be found at https: //goo.gle/medgemma.
 
-![Figure 1](../../figures/google/medgemma-technical-report/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d0/d0d1636c42287600a1ec1d385f822fc11d2df31d87bb14cdd81927e72b9c905b.png)
 
 Figure 1 | Overview of the MedGemma model collection featuring the MedSigLIP image encoder, MedGemma 4B Multimodal and MedGemma 27B Text
 
 p. 2
 
-![Figure 3](../../figures/google/medgemma-technical-report/figure-02.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/9c/9c674d46b39c209cac6ca80cae9a3fce0a82a7c390f487b4bd8c2749fef50b92.png)
 
 Table 3 | Accuracy on text-only medical benchmarks. Metrics for MedQA correspond to the original 4 option test set, unless otherwise specified with an asterisk. Metrics for external, small models as well as OpenBIOLLM 70B were obtained from the prior reports for these models. Other metrics were computed internally as described in the evaluation section.
 

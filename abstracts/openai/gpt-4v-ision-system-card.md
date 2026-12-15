@@ -14,7 +14,7 @@ Large multimodal models introduce different limitations and expand the risk surf
 
 This system card outlines how OpenAI prepared the vision capabilities of GPT-4 for deployment. It describes the early access period of the model for small scale users and safety learnings OpenAI gained from this period, multimodal evaluations built to study the model’s fitness for deployment, key findings of expert red teamers, and the mitigations OpenAI implemented prior to broad release.
 
-![Figure 2](../../figures/openai/gpt-4v-ision-system-card/figure-01.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b7/b7329072752dd1f5ff9f11d139175fdcfa8befa7a8e17673a582402ccbfdffd0.png)
 
 Figure 2: The combination of continual safety progress, model-level mitigations in the form of additional safety training data, and system level mitigations have led to significant progress in refusing disallowed prompts.
 

@@ -20,8 +20,9 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from web_sources import validate_summary, validate_figures, verify_snapshot
 from textfold_sources import load_textfold_index, load_document
 from textfold_static import _READER_KEYS, _rebase_images
-from asset_lock import (DEFAULT_LOCK_PATH, inspect_tfd_images, load_compat_paths, load_lock,
-                        resolve_report_urls)
+from asset_lock import (DEFAULT_FIGURES_LOCK_PATH, DEFAULT_LOCK_PATH, find_locked_figure_url,
+                        inspect_tfd_images, load_compat_paths, load_figures_lock, load_lock,
+                        resolve_figure_urls, resolve_report_urls)
 
 SHA = re.compile(r'^[0-9a-f]{64}$')
 MD_LINK = re.compile(r'!?\[[^\]\n]*\]\(([^\s\)]+)\)')
@@ -64,7 +65,7 @@ def emitted_images(document, urls):
 
 
 def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock=None,
-             prune_unreferenced=False, compat_paths=None):
+             prune_unreferenced=False, compat_paths=None, figures_lock=None):
     root = root.resolve()
     site = site.resolve() if site else None
     errors = []
@@ -139,6 +140,22 @@ def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock
     reports = load('abstracts/index.json')['reports']
     figures = load('figures/index.json')['reports']
     selections = load('figures/selections.json')
+    fig_lock_path = (
+        (Path(figures_lock) if Path(figures_lock).is_absolute() else root / figures_lock)
+        if figures_lock is not None else (root / DEFAULT_FIGURES_LOCK_PATH)
+    )
+    fig_lock = load_figures_lock(fig_lock_path) if fig_lock_path.is_file() else None
+    if fig_lock is not None:
+        for f_report in figures:
+            try:
+                resolve_figure_urls(root, f_report, fig_lock, require_local=False)
+            except ValueError as error:
+                require(False, f'Invalid figures lock entry: {f_report.get("id")}: {error}')
+    repo_lock_path = (
+        (Path(assets_lock) if Path(assets_lock).is_absolute() else root / assets_lock)
+        if assets_lock is not None else (root / DEFAULT_LOCK_PATH)
+    )
+    repo_lock = load_lock(repo_lock_path) if repo_lock_path.is_file() else None
     ids = [r['id'] for r in reports]
     figure_ids = [r['id'] for r in figures]
     selection_ids = [s['id'] for s in selections]
@@ -198,10 +215,19 @@ def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock
                 require(row is not None and 1 <= figure['page'] <= int(row['pages']), f'Invalid figure source page: {key}')
                 require(all(math.isfinite(x) for x in figure['bbox']), f'Invalid figure rectangle: {key}')
             image = local(figure['png_path'])
-            require(image.is_file() and sha(image) == figure['png_sha256'], f'Missing/changed PNG: {figure["png_path"]}')
+            locked_fig_url = find_locked_figure_url(
+                fig_lock, key, figure['png_path'], expected_sha256=figure['png_sha256']
+            )
+            if image.is_file():
+                require(sha(image) == figure['png_sha256'], f'Missing/changed PNG: {figure["png_path"]}')
+            else:
+                require(locked_fig_url is not None, f'Missing/changed PNG: {figure["png_path"]}')
             require(' '.join(figure['caption'].split()) in ' '.join(text.split()), f'Original caption missing from Markdown: {key}')
             reference = Path(os.path.relpath(image, markdown.parent)).as_posix()
-            require(f']({reference})' in text, f'Figure is not embedded in source Markdown: {key}')
+            require(
+                f']({reference})' in text or (locked_fig_url is not None and f']({locked_fig_url})' in text),
+                f'Figure is not embedded in source Markdown: {key}',
+            )
             if local_pdfs and not web:
                 pdf = local(figure['pdf_path'])
                 require(pdf.is_file() and sha(pdf) == figure['pdf_sha256'], f'Missing/changed local cropped PDF: {figure["pdf_path"]}')
@@ -238,10 +264,21 @@ def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock
         if compat_path is not None and not compat_path.is_absolute():
             compat_path = root / compat_path
         compat = load_compat_paths(compat_path)
-        records = load_textfold_index(root, list(catalog.values()))
+        active_lock = lock if lock is not None else repo_lock
+        records = load_textfold_index(
+            root, list(catalog.values()),
+            assets_lock=active_lock,
+            allow_missing_unreferenced=bool(active_lock is not None and prune_unreferenced),
+        )
         documents, baselines, referenced = {}, {}, set()
         for record_id, record in records.items():
-            document = load_document(root, record)
+            try:
+                urls = resolve_report_urls(root, record, lock) if lock is not None else {}
+            except ValueError as error:
+                require(False, f'Invalid assets lock entry: {record_id}: {error}')
+                urls = {}
+            baselines[record_id] = urls
+            document = load_document(root, record, allow_missing_site_paths=set(urls))
             documents[record_id] = document
             expected_images = {image['site_path'] for image in record['images']}
             require(all(src in expected_images for src in document.get('images', [])),
@@ -250,10 +287,6 @@ def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock
             for image in record['images']:
                 require(not image.get('recovery') or image.get('visual_review'),
                         f'Unreviewed TextFold recovery: {image["path"]}')
-            try:
-                baselines[record_id] = resolve_report_urls(root, record, lock) if lock is not None else {}
-            except ValueError as error:
-                require(False, f'Invalid assets lock entry: {record_id}: {error}')
         for record_id, record in records.items():
             if record_id not in baselines:
                 continue
@@ -274,8 +307,13 @@ def validate(root, site=None, local_pdfs=False, assets_mode='local', assets_lock
                     require(published.is_file() and sha(published) == image['sha256'],
                             f'Missing/changed TextFold website image: {site_path}')
                 else:
-                    require((root / image['path']).is_file() and sha(root / image['path']) == image['sha256'],
-                            f'TextFold source asset removed from repository: {image["path"]}')
+                    source_asset = root / image['path']
+                    if source_asset.is_file():
+                        require(sha(source_asset) == image['sha256'],
+                                f'TextFold source asset removed from repository: {image["path"]}')
+                    else:
+                        require(site_path in urls or (prune_unreferenced and site_path not in referenced),
+                                f'TextFold source asset removed from repository: {image["path"]}')
         require((site / 'index.html').is_file() and (site / 'cn/index.html').is_file(), 'Both language homepages are required')
         require(not any(p.suffix.lower() == '.pdf' for p in site.rglob('*') if p.is_file()), 'Pages artifact contains a PDF')
         for path in site.rglob('*.html'):
@@ -317,13 +355,15 @@ if __name__ == '__main__':
                         help='Allow registered images without a reader reference to be absent from the site')
     parser.add_argument('--compat-paths', type=Path,
                         help='Compatibility list of site paths that must stay local and byte-identical')
+    parser.add_argument('--figures-lock', type=Path,
+                        help=f'Figures lock path (default: {DEFAULT_FIGURES_LOCK_PATH} under --root if present)')
     args = parser.parse_args()
     root = args.root.resolve()
     site = (root / args.site).resolve() if args.site else None
     try:
         errors, counts = validate(root, site, args.local_pdfs, assets_mode=args.assets_mode,
                                   assets_lock=args.assets_lock, prune_unreferenced=args.prune_unreferenced,
-                                  compat_paths=args.compat_paths)
+                                  compat_paths=args.compat_paths, figures_lock=args.figures_lock)
     except (ValueError, OSError, KeyError) as error:
         parser.exit(1, f'Validation could not complete: {error}\n')
     for error in errors:

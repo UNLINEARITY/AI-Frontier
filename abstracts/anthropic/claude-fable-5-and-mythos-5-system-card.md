@@ -24,7 +24,7 @@ Model welfare. Mythos 5 shows similar results to previous models in our model we
 
 Capabilities. As noted above, Mythos 5 is the most capable model we have ever trained. It obtains state-of-the-art scores on a very wide range of benchmarks and evaluations covering software coding, reasoning, long-context agentic tasks, vision, life sciences research, and beyond. Fable 5’s scores are broadly comparable to those of Mythos 5 in areas where its safety classiﬁers do not trigger; it obtains similar scores to Opus 4.8 where they do.
 
-![Figure 2.3.5.A](../../figures/anthropic/claude-fable-5-and-mythos-5-system-card/figure-01.png)
+![Figure 2.3.5.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/28/28f3f126902203b90f6bd8043d9e57ff4a349e994c3ab54849606d597e86329c.png)
 
 [Figure 2.3.5.A] The Epoch Capabilities Index (ECI) synthesizes performance across many benchmarks into one number per model. Our version of this metric, the Anthropic ECI, is powered by internal benchmark results so scores are not directly comparable to Epoch’s public ECI leaderboard. Colored dots are the most recent models. Error bars are 95% percentile CI over 100 IRT refits, each on a random 80% subsample of benchmarks. The dotted line shows the linear fit of the frontier before Claude Mythos Preview. Claude Opus 4.7 and 4.8 sit on the same trend line while Mythos Preview and Claude Mythos 5 depart from it.
 

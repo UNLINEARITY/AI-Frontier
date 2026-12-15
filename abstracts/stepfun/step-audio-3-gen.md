@@ -12,13 +12,13 @@ Our model has two components: the StepAudio Tokenizer, which discretizes audio f
 
 p. 3
 
-![Figure 1](../../figures/stepfun/step-audio-3-gen/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/1c/1c3e8e8f5525aa3ef4f002611c5c6a94ea82e9a54f9c2a4e8e119196799d9717.png)
 
 Figure 1: Overview of the StepAudio 3 Gen architecture. At each audio frame, the LLM predicts c0, and the RVQ Code Predictor conditions on the LLM hidden state and c0 to predict c1, . . . , c15. All sixteen codes form the full RVQ frame used for waveform decoding. ⊕denotes element-wise addition: at audio positions, the RVQ Adaptor output is added to the corresponding token embedding (§2.2).
 
 p. 4
 
-![Figure 2](../../figures/stepfun/step-audio-3-gen/figure-02.png)
+![Figure 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/61/615f8a5030138d793dc2ac6a6510db943fb4800e5aa5435fed4b9ef8d8dc61a2.png)
 
 Figure 2: Human evaluation on the Chinese human-likeness test set.
 

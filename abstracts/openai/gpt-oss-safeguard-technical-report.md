@@ -12,7 +12,7 @@ We recommend using these models to classify content against a provided policy, a
 
 The gpt-oss-safeguard models are fine-tunes of their gpt-oss counterparts, and were trained without any additional biological or cybersecurity data. As a result, we determined that the previous work estimating worst-case scenarios from gpt-oss release cross applies to these new models.
 
-![Table 1](../../figures/openai/gpt-oss-safeguard-technical-report/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/cf/cf531c002be4ca7679091ccd19cbd025f2d8ae284fa70e7a65bdbfa0562fb925.png)
 
 Table 1: Internal moderation evaluation (multi-policy accuracy)
 

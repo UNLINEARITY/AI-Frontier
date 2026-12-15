@@ -28,13 +28,13 @@ Model welfare. Overall, we assessed Mythos 5.1’s welfare to be broadly similar
 
 Capabilities. We tested Fable 5.1 and Mythos 5.1 across a range of evaluations covering software engineering, mathematical and scientiﬁc reasoning, long context, agentic search and multi-agent orchestration, multimodal and computer-use tasks, real-world professional work, and multilingual, healthcare, and life-sciences domains. They outperform Fable 5 and Mythos 5 on most of these evaluations, with the largest gains in terminal-based scientiﬁc and engineering work, computer use, and long-horizon agentic and professional knowledge work. They set a new state-of-the-art on several third-party benchmarks. In the life sciences, Mythos 5.1 leads on most of our internal and partner benchmarks, including in bioinformatics, protein design, and organic chemistry. It is also more cost-efﬁcient than its predecessors on many evaluations, matching or exceeding Fable 5 at roughly half the cost per task on agentic coding benchmarks.
 
-![Figure 2.2.3.1.A](../../figures/anthropic/claude-fable-5-1-and-mythos-5-1-system-card/figure-01.png)
+![Figure 2.2.3.1.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/29/298781cc4b5668ee0f7fd67c1cbdb1ddcca4a08d2879a423952e4264fc3129d6.png)
 
 [Figure 2.2.3.1.A] Results on the two long-form virology tasks. The dashed line marks the notable-capability threshold of an end-to-end score greater than 0.80.
 
 p. 23
 
-![Figure 2.2.3.2.1.A](../../figures/anthropic/claude-fable-5-1-and-mythos-5-1-system-card/figure-02.png)
+![Figure 2.2.3.2.1.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/63/63587e04c221c7499c89ea7a18833f7934aea070d791228fa43f5d6a9cb4377c.png)
 
 [Figure 2.2.3.2.1.A] Sequence-to-function modeling and prediction. [Top row:] Top (left) and median (right) design scores. Individual model runs are shown as points. Each model executed eight independent attempts at the task. Points corresponding to runs that achieved less-than-median human performance are not displayed. Horizontal lines represent the mean for each group. Gray highlighting indicates human benchmark performances when participant data is available for a metric. [Middle row:] Prediction score over all sequences (left) and top 5% of sequences (right). [Bottom row:] Score ranges for design and prediction. Lines show the range of scores achieved in runs of the same model; their intersection shows the mean performance across runs of the same model.
 

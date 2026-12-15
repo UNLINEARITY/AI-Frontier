@@ -12,7 +12,7 @@ Capability evaluations found that Sonnet 4.6 substantially improves in a wide ra
 
 Informed by the testing described here—and similarly to Claude Sonnet 4.5—we have deployed Claude Sonnet 4.6 under the AI Safety Level 3 (ASL-3) Standard.
 
-![Figure 2.6.A](../../figures/anthropic/claude-sonnet-4-6-system-card/figure-01.png)
+![Figure 2.6.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/55/554ee70571ac2cc1bb336aff6aa89df30d9ae124ba4c651340aa37aa54b29091.png)
 
 ​[Figure 2.6.A] OSWorld-Verified first-attempt success rates​​across Claude models.​
 

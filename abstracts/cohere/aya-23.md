@@ -8,7 +8,7 @@ This technical report introduces Aya 23, a family of multilingual language model
 
 Aya-23-8B: https://huggingface.co/CohereForAI/aya-23-8B Aya-23-35B: https://huggingface.co/CohereForAI/aya-23-35B
 
-![Figure 1](../../figures/cohere/aya-23/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/da/dad87a0322230458f00415e4e686d82ea619a85a43ad9b035eebb00b49187a9a.png)
 
 Figure 1: Multilingual benchmark results covering 5 task categories from 8 datasets for Aya 23 models against massively multilingual Aya-101-13B and widely used open weight models of similar size such as Bacterian-X-7B, Gemma-1.1-7B-it, Mistral-7B-Inst-v0.2 and Mixtral-8x7B-Inst.
 

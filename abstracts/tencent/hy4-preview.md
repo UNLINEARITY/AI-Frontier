@@ -46,4 +46,4 @@ We provide AngelSlim, a more accessible, comprehensive, and efficient toolkit fo
 
 Hy4 preview is released under the Apache License 2.0. See LICENSE for details.
 
-![Table](../../figures/tencent/hy4-preview/figure-01.png)
+![Table](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/66/6664823bdc38d31532ab29d09dd29969ea2b23e9cf45583a65cd7d9fffb15ce6.png)

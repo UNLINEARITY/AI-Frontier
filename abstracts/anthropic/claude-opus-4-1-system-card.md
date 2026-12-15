@@ -10,7 +10,7 @@ Claude Opus 4.1 represents incremental improvements over Claude Opus 4, with enh
 
 This system card is provided for transparency and informational purposes regarding model capabilities and limitations; whereas it does not deﬁne or expand permissible uses (which are governed exclusively by Anthropic's Usage Policy and applicable terms of service), the information disclosed here may be relevant to users’ understanding of model behavior and inherent limitations.
 
-![Figure 5.A](../../figures/anthropic/claude-opus-4-1-system-card/figure-01.png)
+![Figure 5.A](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/6f/6fa295d5b9d38bcfac3e715264e2c4f95da7a8d23b2493880f20d63b22d9929b.png)
 
 Figure 5.A Averaged reward hacking rates across various reward hacking evaluations. Claude Opus 4.1 had the same in-eval average reward hacking rate as Claude Opus 4. Both were somewhat worse than Claude Sonnet 4. See Table 5.B for a detailed breakdown of where the models differ.
 

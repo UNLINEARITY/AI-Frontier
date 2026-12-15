@@ -14,7 +14,8 @@ from archive_reports import DOCUMENT_TYPES, VENDORS
 from model_groups import CATEGORY_GROUPS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from asset_lock import load_compat_paths, resolve_report_urls  # noqa: E402
+from asset_lock import (DEFAULT_FIGURES_LOCK_PATH, find_locked_figure_url, load_compat_paths,  # noqa: E402
+                        load_figures_lock, resolve_figure_urls, resolve_report_urls)
 
 from PIL import Image
 from textfold_sources import load_document, load_textfold_index, package_path
@@ -278,11 +279,16 @@ def reader_toolbar(nav, report, source_url, prefix, home, chinese, fulltext=Fals
 
 def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=None, reader_nav=None,
                   report_licenses=None, only_ids=None, assets_lock=None, prune_unreferenced=False,
-                  compat_paths=None):
+                  compat_paths=None, figures_lock=None):
     if compat_paths and not isinstance(compat_paths, (str, Path)):
         compat = set(compat_paths or ())
     else:
         compat = load_compat_paths(Path(compat_paths) if compat_paths else None)
+    fallback_figures_lock = None
+    if figures_lock is None:
+        default_fig_lock = root / DEFAULT_FIGURES_LOCK_PATH
+        if default_fig_lock.is_file():
+            fallback_figures_lock = load_figures_lock(default_fig_lock)
     template = (root / 'site/reader.html').read_text()
     by_pdf = {r['local_path']: r for r in catalog}
     if only_ids is not None:
@@ -294,7 +300,11 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
     else:
         selected_ids = None
         selected_summaries = summaries
-    fulltexts = load_textfold_index(root, catalog, only_ids=selected_ids)
+    fulltexts = load_textfold_index(
+        root, catalog, only_ids=selected_ids,
+        assets_lock=assets_lock,
+        allow_missing_unreferenced=bool(assets_lock is not None and prune_unreferenced),
+    )
     full_by_pdf, full_documents = {}, {}
     copy_static_assets(ROOT, output)
     if fulltexts:
@@ -318,7 +328,6 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                 target = (output / site_path).resolve()
                 if not target.is_relative_to((output / 'assets/textfold-images').resolve()):
                     raise ValueError('TextFold image target escapes the website assets')
-                source_image = package_path(root, asset['path'])
                 # A registered image is published locally when it is an explicit
                 # compatibility path, when this reader references it without a locked
                 # URL, or when unreferenced assets are not being pruned. A skipped
@@ -329,6 +338,9 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                         or (site_path in referenced and site_path not in urls)
                         or (not prune_unreferenced and site_path not in urls)):
                     continue
+                source_image = package_path(root, asset['path'])
+                if not source_image.is_file():
+                    raise FileNotFoundError(f'Missing TextFold image: {asset["path"]}')
                 if selected_ids is None or not target.is_file() or target.stat().st_size != source_image.stat().st_size:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(source_image, target)
@@ -352,24 +364,51 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             validate_figures(root, report, selected)
         markdown_path = root / report['markdown_path']
         has_fulltext = report.get('source_pdf') in full_by_pdf
+        selected_for_lock = (
+            selected if (selected and 'id' in selected)
+            else ({**selected, 'id': report['id']} if selected else None)
+        )
+        locked_figs = (
+            resolve_figure_urls(root, selected_for_lock, figures_lock, require_local=False)
+            if selected_for_lock and figures_lock is not None else {}
+        )
         images = {}
         for figure in selected['figures'] if selected else []:
             source = root / figure['png_path']
-            if hashlib.sha256(source.read_bytes()).hexdigest() != figure['png_sha256']:
-                raise ValueError(f'Figure checksum mismatch: {source}')
+            locked = locked_figs.get(figure['png_path'])
+            if source.is_file():
+                if hashlib.sha256(source.read_bytes()).hexdigest() != figure['png_sha256']:
+                    raise ValueError(f'Figure checksum mismatch: {source}')
+            elif locked is None:
+                raise ValueError(f'Missing figure image: {source}')
             if has_fulltext:
                 continue
-            relative = Path('assets') / Path(figure['png_path']).with_suffix('.webp')
-            target = output / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with Image.open(source) as image:
-                image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
-                image.save(target, 'WEBP', quality=92, method=6)
-                size = image.size
-            previews[figure['png_path']] = relative.as_posix()
             href = Path(os.path.relpath(source, markdown_path.parent)).as_posix()
-            images[href] = dict(preview=relative.as_posix(), width=size[0], height=size[1],
-                                full=REPOSITORY + '/raw/refs/heads/main/' + quote(figure['png_path']))
+            pinned_href = find_locked_figure_url(
+                figures_lock or fallback_figures_lock,
+                report['id'], figure['png_path'],
+                expected_sha256=figure.get('png_sha256'),
+            )
+            if locked is not None:
+                previews[figure['png_path']] = locked['preview']
+                entry = dict(preview=locked['preview'], width=locked['width'], height=locked['height'],
+                             full=locked['full'])
+                images[href] = entry
+                images[locked['full']] = entry
+            else:
+                relative = Path('assets') / Path(figure['png_path']).with_suffix('.webp')
+                target = output / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with Image.open(source) as image:
+                    image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+                    image.save(target, 'WEBP', quality=92, method=6)
+                    size = image.size
+                previews[figure['png_path']] = relative.as_posix()
+                entry = dict(preview=relative.as_posix(), width=size[0], height=size[1],
+                             full=REPOSITORY + '/raw/refs/heads/main/' + quote(figure['png_path']))
+                images[href] = entry
+                if pinned_href:
+                    images[pinned_href] = dict(entry, full=pinned_href)
         if not has_fulltext:
             rendered_indices.append(len(reports))
             articles.append(dict(markdown=markdown_path.read_text(), markdown_path=report['markdown_path'],

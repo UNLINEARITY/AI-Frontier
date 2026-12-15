@@ -12,13 +12,13 @@ Like OpenAI’s other models, GPT-Image-2.5-Sunburst and GPT-Image-2.5- Flare we
 
 p. 2
 
-![Table 1](../../figures/openai/chatgpt-images-2-5-system-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5d/5d5c71198d3f5a2ab35ba7d1d89e610e260807a576bb06b811b7577fa83fb66c.png)
 
 Table 1: Safety Evaluations Overall
 
 p. 4
 
-![Table 2](../../figures/openai/chatgpt-images-2-5-system-card/figure-02.png)
+![Table 2](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f7/f780cacacee094228e1e2e2a39af02fb22a74fa64dcfb63b681cce8ba604d984.png)
 
 Table 2: Safety Evaluations by Policy
 

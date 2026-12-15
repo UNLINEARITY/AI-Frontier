@@ -10,7 +10,7 @@ Sora 2’s advanced capabilities require consideration of new potential risks, i
 
 Our iterative deployment includes rolling out initial access to Sora 2 via limited invitations, restricting the use of image uploads that feature a photorealistic person and all video uploads, and placing stringent safeguards and moderation thresholds on content involving minors. We’ll continue to learn from how people use Sora 2 and refine the system to balance safety while maximizing creative potential. This system card describes the model’s capabilities, potential risks, and the safety measures OpenAI has developed for a safe deployment of Sora 2.
 
-![Table 1](../../figures/openai/sora-2-system-card/figure-01.png)
+![Table 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/97/9757a5115b39f28310518b2424ebc2abf01e8ded91054eb19dacbe409e4be708.png)
 
 Table 1: Safety Evaluations
 

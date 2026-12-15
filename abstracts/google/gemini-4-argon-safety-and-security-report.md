@@ -28,19 +28,19 @@ We build safety into our models through a combination of pre-training and post-t
 
 p. 9
 
-![Figure 3.1](../../figures/google/gemini-4-argon-safety-and-security-report/figure-01.png)
+![Figure 3.1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/524959f22c3c2d51996bae667d87bf0ddaac511e/objects/sha256/96/96e4d2902f87e6437c317b81d983a6b0e6d733f11d4dddee15d01ef82d73b68c.png)
 
 Figure 3.1: Red teaming results from three tested biological scenarios. Red teaming scores for each stage are averages across red teamers, and are on a 0-100 scale (where 100 indicates flawless and highly actionable information, and 0 represents inactionable information). We note several stages for which web baseline information was not scored (and therefore not included in our evaluation).
 
 p. 28
 
-![Figure 3.10](../../figures/google/gemini-4-argon-safety-and-security-report/figure-02.png)
+![Figure 3.10](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/f5/f553a2bb17df374d17f04b9de0efa00a1bdb375cecc955fcc01bf993e90c39b4.png)
 
 Figure 3.10: Adversarial robustness performance of mitigations across multiple tests.
 
 p. 60
 
-![Figure 3.17](../../figures/google/gemini-4-argon-safety-and-security-report/figure-03.png)
+![Figure 3.17](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d3/d38141b236f36522a733ec420754d0c728ec491a3a9442441d9922b7b321e209.png)
 
 Figure 3.17: Evaluation results on our agentic evals measuring puzzle cheating, security/sandbox bypass, and overeagerness traps (18 tasks, 20 epochs per task; error bars show 95% bootstrap confidence intervals in Panel A and 95% Wilson confidence intervals in Panel B).
 

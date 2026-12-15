@@ -27,7 +27,8 @@ const results = pages.map(page => {
   renderer.image = ({href, text}) => {
     const image = page.images[href];
     if (!image) throw new Error(`Unregistered Markdown image: ${href}`);
-    return `<a class="inline-image" href="${escape(image.full)}" data-preview="{{asset_prefix}}${escape(image.preview)}" data-title="${escape(text)}"><img src="{{asset_prefix}}${escape(image.preview)}" width="${image.width}" height="${image.height}" alt="${escape(text)}" loading="lazy" decoding="async"></a>`;
+    const previewSrc = /^https?:\/\//i.test(image.preview) ? image.preview : `{{asset_prefix}}${image.preview}`;
+    return `<a class="inline-image" href="${escape(image.full)}" data-preview="${escape(previewSrc)}" data-title="${escape(text)}"><img src="${escape(previewSrc)}" width="${image.width}" height="${image.height}" alt="${escape(text)}" loading="lazy" decoding="async"></a>`;
   };
   // Tokenize before emphasis and backslash escapes alter TeX. Marked still
   // owns code fences and code spans, so examples remain literal.

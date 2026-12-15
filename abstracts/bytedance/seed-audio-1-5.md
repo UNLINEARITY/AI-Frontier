@@ -38,14 +38,14 @@ Seed Audio 1.5 also delivered consistent timestamp control across T2A, TA2A, TV2
 
 Several areas still require improvement. In long, complex audio generations, the model may occasionally fail to follow parts of an instruction. Improving prosody and culturally appropriate expression in low-resource languages and accents will require more high-quality data. Separated tracks may still contain some audio leakage, and adherence to complex timestamp instructions needs further refinement. We will continue to improve the consistency of alignment across text, audio, and video, the quality of long-form audio generation, and multi-track separation. We are also exploring additional editing capabilities to give creators greater control throughout production.
 
-![Image](../../figures/bytedance/seed-audio-1-5/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/25a51d39d6831538e093ca1f493367a28bc01aeb/objects/sha256/03/0316140ff58d4db185d2dd0d75fe28d9c1efb4420051a9fef41b7591f555a41b.png)
 
 (a) Availability Rates of Seed Audio 1.5 on TV2A and TAV2A tasks (b) Seed Audio 1.5 vs. Seed Audio 1.0 on T2A and TA2A tasks
 
-![Image](../../figures/bytedance/seed-audio-1-5/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/51/514769e4403243c25291fe457720ac389c0daab5a42cfcfd1f5726b03a6ceb15.png)
 
 Seed Audio 1.5 vs. Seed Audio 1.0 on multilingual generation tasks
 
-![Image](../../figures/bytedance/seed-audio-1-5/figure-03.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/950756bd9c197187301451eaf652cc31b0cfbbd0/objects/sha256/32/32b54e4be74f13c2c31cf71eb544ecaaf00495d47fb15a636c78857325f5407c.png)
 
 Subjective evaluation of Seed Audio 1.5's timestamp control across tasks

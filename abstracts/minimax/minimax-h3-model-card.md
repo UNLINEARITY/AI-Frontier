@@ -30,6 +30,6 @@ For H3's 2K-resolution output, instead of using a conventional dedicated super-r
 
 This approach provides two advantages: (1) the regeneration process can reuse the generative capabilities of H3 base model to the greatest extent possible; and (2) the in-context format can reuse the original multimodal context when producing high-resolution output, allowing it to recover information that conventional super-resolution methods would otherwise have to “guess,” such as small text and fine details.
 
-![Image](../../figures/minimax/minimax-h3-model-card/figure-01.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b3/b32290cdabb1fe08982ecca971b3df7e14b22c661b171db610c1fa66198881b9.png)
 
-![Image](../../figures/minimax/minimax-h3-model-card/figure-02.png)
+![Image](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/03941de820976d0796807abab8baa8107c3786a2/objects/sha256/5b/5bd8e4077a11a400ab32ed8d8b6cfc81b16fdd0af3fd1716e78544b0e02ed38d.png)

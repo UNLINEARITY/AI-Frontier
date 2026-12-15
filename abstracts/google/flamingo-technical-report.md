@@ -24,7 +24,7 @@ Completion
 
 −→
 
-![Figure 3](../../figures/google/flamingo-technical-report/figure-01.png)
+![Figure 3](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/df1c4f641296430d17d89e53f3df44064f4545e6/objects/sha256/b2/b2fb9c290c1bc70ee80f86da1e9e519f6401c776439b2bbe6fd97555ae83cb5d.png)
 
 Figure 3: Flamingo architecture overview. Flamingo is a family of visual language models (VLMs) that take as input visual data interleaved with text and produce free-form text as output.
 

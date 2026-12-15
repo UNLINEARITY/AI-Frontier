@@ -24,7 +24,7 @@ We are publicly releasing all three Llama 3 models under an updated version of t
 
 As part of the Llama 3 development process we also develop multimodal extensions to the models, enabling image recognition, video recognition, and speech understanding capabilities. These models are still under active development and not yet ready for release. In addition to our language modeling results, the paper presents results of our initial experiments with those multimodal models.
 
-![Figure 1](../../figures/meta/the-llama-3-herd-of-models/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d51cc92eb2101e09f9b88aa601dab3e0ef912c07/objects/sha256/73/7339c46a7fa50bbc73c2769c2c637984184493da526a1707c9ef9e0c0272f6f1.png)
 
 Figure 1 Illustration of the overall architecture and training of Llama 3. Llama 3 is a Transformer language model trained to predict the next token of a textual sequence. See text for details.
 

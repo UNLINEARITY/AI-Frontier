@@ -22,13 +22,13 @@ The coding-agent evaluation suite combines public benchmarks and Trae-oriented i
 
 p. 16
 
-![Figure 5](../../figures/bytedance/seed2-1-model-card/figure-01.png)
+![Figure 5](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/da/da16c6b7aa4d51feb25697a2d51e843e5d76dfb1a1895fe44df87620ec1647bc.png)
 
 Figure 5 Efficiency of the Generalist Computer-Use Agent (CUA) setting on OSWorld. For each model, the arrow points from the GUI-only operating point (open marker) to the Generalist CUA setting (filled marker), in which the agent may also issue commands and call tools. Both models move up and to the left: higher success rate with fewer steps per task.
 
 p. 13
 
-![Figure 16](../../figures/bytedance/seed2-1-model-card/figure-02.png)
+![Figure 16](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/e658239442ffe11253a9afc7f99f903e5b95e1de/objects/sha256/d8/d84d15f2d0b31493d3e69ea46bca19421715c90f9017d99c70e9cfbe8b4f0156.png)
 
 Figure 16 Seed-for-Seed development loop. Seed2.1 participates in evaluation, data, training, and infrastructure loops through long-horizon execution and continuous target-driven iteration.
 

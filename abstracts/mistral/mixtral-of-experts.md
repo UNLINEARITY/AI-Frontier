@@ -8,7 +8,7 @@ We introduce Mixtral 8x7B, a Sparse Mixture of Experts (SMoE) language model. Mi
 
 Code: https://github.com/mistralai/mistral-src Webpage: https://mistral.ai/news/mixtral-of-experts/
 
-![Figure 1](../../figures/mistral/mixtral-of-experts/figure-01.png)
+![Figure 1](https://raw.githubusercontent.com/UNLINEARITY/AI-Frontier-Assets/d274bba0e5c7a837d69c3436113e38b4fb0857d0/objects/sha256/e4/e4727b2f2542e6094da7fc0fa46abc24325521a37c12411c4514d82509f22125.png)
 
 Figure 1: Mixture of Experts Layer. Each input vector is assigned to 2 of the 8 experts by a router. The layer’s output is the weighted sum of the outputs of the two selected experts. In Mixtral, an expert is a standard feedforward block as in a vanilla transformer architecture.
 
