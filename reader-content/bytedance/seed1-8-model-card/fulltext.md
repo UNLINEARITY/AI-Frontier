@@ -57,50 +57,10 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <th style="text-align: left;">Capability</th>
 <th style="text-align: left;">Benchmark</th>
 <th style="text-align: left;">Setting</th>
-<th style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">GPT-5</td>
-</tr>
-<tr>
-<td style="text-align: center;">High</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Claude-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Sonnet-4.5</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Gemini-</td>
-</tr>
-<tr>
-<td style="text-align: left;">2.5-pro</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Gemini-</td>
-</tr>
-<tr>
-<td style="text-align: center;">3-pro</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;">GPT-5<br/>High</th>
+<th style="text-align: left;">Claude-Sonnet-4.5</th>
+<th style="text-align: left;">Gemini-2.5-pro</th>
+<th style="text-align: left;">Gemini-3-pro</th>
 <th style="text-align: left;"><strong>Seed1.8</strong></th>
 </tr>
 </thead>
@@ -156,14 +116,7 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <td style="text-align: left;"><span><u>7</u>6.3</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
 <td style="text-align: left;">Code</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: left;">AetherCode [75]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span><u>4</u>3.3</span></td>
@@ -193,17 +146,7 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <td style="text-align: left;">1930</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">STEM</td>
-</tr>
-<tr>
-<td style="text-align: left;">Reasoning</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">STEM<br/>Reasoning</td>
 <td style="text-align: left;">GPQA-Diamond [57]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">85.7<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></td>
@@ -233,14 +176,7 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <td style="text-align: left;">42.3</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
 <td style="text-align: left;">General Reasoning</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: left;">KOR-Bench [43]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>77.4</strong></td>
@@ -260,20 +196,7 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <td style="text-align: left;"><span><u>6</u>7.9</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Complex</td>
-</tr>
-<tr>
-<td style="text-align: left;">Instruction</td>
-</tr>
-<tr>
-<td style="text-align: left;">Following</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Complex<br/>Instruction<br/>Following</td>
 <td style="text-align: left;">Inverse IFEval [90]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">78.9</td>
@@ -323,14 +246,7 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <td style="text-align: left;">48.6</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
 <td style="text-align: left;">Knowledge</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: left;">MMLU [27]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>93.8</strong></td>
@@ -370,20 +286,7 @@ Broad domain coverage and high factual accuracy are critical for establishing us
 <td style="text-align: left;">49.1</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 1: Evaluation of Seed1.8 across a wide range of benchmarks. We report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports. By default, no tools are used in these settings.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Economically</td>
-</tr>
-<tr>
-<td style="text-align: left;">Valuable</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fields</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Economically<br/>Valuable<br/>Fields</td>
 <td style="text-align: left;">Education</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">55.0</td>
@@ -469,77 +372,17 @@ Seed1.8 achieves the best performance on the Education and Customer Support Q&A 
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Claude-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Sonnet-4.5</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">GPT-5.1</td>
-</tr>
-<tr>
-<td style="text-align: center;">High</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Gemini-</td>
-</tr>
-<tr>
-<td style="text-align: center;">2.5-Pro</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Gemini-</td>
-</tr>
-<tr>
-<td style="text-align: center;">3-Pro</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Seed1.5-VL</td>
-</tr>
-<tr>
-<td style="text-align: center;">Thinking</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">Claude-Sonnet-4.5</th>
+<th style="text-align: center;">GPT-5.1<br/>High</th>
+<th style="text-align: center;">Gemini-2.5-Pro</th>
+<th style="text-align: center;">Gemini-3-Pro</th>
+<th style="text-align: center;">Seed1.5-VL<br/>Thinking</th>
 <th style="text-align: center;"><strong>Seed1.8</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">MultiModal</td>
-</tr>
-<tr>
-<td style="text-align: center;">Reasoning</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">MultiModal<br/>Reasoning</td>
 <td style="text-align: left;">MMMU [85]</td>
 <td style="text-align: center;">79.8</td>
 <td style="text-align: center;">83.3</td>
@@ -639,23 +482,7 @@ Seed1.8 achieves the best performance on the Education and Customer Support Q&A 
 <td style="text-align: center;"><span><u>6</u>1.0</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">General</td>
-</tr>
-<tr>
-<td style="text-align: center;">Visual</td>
-</tr>
-<tr>
-<td style="text-align: center;">Question</td>
-</tr>
-<tr>
-<td style="text-align: center;">Answering</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">General<br/>Visual<br/>Question<br/>Answering</td>
 <td style="text-align: left;">VLMsAreBiased [68]</td>
 <td style="text-align: center;">30.2</td>
 <td style="text-align: center;">21.7<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></td>
@@ -765,17 +592,7 @@ Seed1.8 achieves the best performance on the Education and Customer Support Q&A 
 <td style="text-align: center;">64.3/<strong>73.1</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>∘</mo></msup><annotation encoding="application/x-tex">^\circ</annotation></semantics></math></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Pointing &amp;</td>
-</tr>
-<tr>
-<td style="text-align: center;">Counting</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Pointing &amp;<br/>Counting</td>
 <td style="text-align: left;">CountBench [49]</td>
 <td style="text-align: center;">91.0</td>
 <td style="text-align: center;">91.0</td>
@@ -805,20 +622,7 @@ Seed1.8 achieves the best performance on the Education and Customer Support Q&A 
 <td style="text-align: center;"><span><u>7</u>6.5</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">2D &amp; 3D</td>
-</tr>
-<tr>
-<td style="text-align: center;">Spatial</td>
-</tr>
-<tr>
-<td style="text-align: center;">Understanding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">2D &amp; 3D<br/>Spatial<br/>Understanding</td>
 <td style="text-align: left;">BLINK [23]</td>
 <td style="text-align: center;">63.4</td>
 <td style="text-align: center;">69.6</td>
@@ -878,20 +682,7 @@ Seed1.8 achieves the best performance on the Education and Customer Support Q&A 
 <td style="text-align: center;"><span><u>8</u>8.0</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Document</td>
-</tr>
-<tr>
-<td style="text-align: center;">&amp; Chart</td>
-</tr>
-<tr>
-<td style="text-align: center;">Understanding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Document<br/>&amp; Chart<br/>Understanding</td>
 <td style="text-align: left;">AI2D [33]</td>
 <td style="text-align: center;">86.2</td>
 <td style="text-align: center;"><span><u>8</u>9.0</span></td>
@@ -921,20 +712,7 @@ Seed1.8 achieves the best performance on the Education and Customer Support Q&A 
 <td style="text-align: center;"><span><u>7</u>1.4</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 2: Performance of Seed1.8 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. For FSC-147 and OmniDocBench 1.5, Mean Absolute Error (MAE) and Normalized Edit Distance (NED) are used as the metrics, The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. For the score marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∘</mi><annotation encoding="application/x-tex">\circ</annotation></semantics></math>, the model is allowed to use the “crop-box” tool to inspect a specific area in detail. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">MultiModal</td>
-</tr>
-<tr>
-<td style="text-align: center;">Long-Context</td>
-</tr>
-<tr>
-<td style="text-align: center;">Understanding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">MultiModal<br/>Long-Context<br/>Understanding</td>
 <td style="text-align: left;">DUDE [67]</td>
 <td style="text-align: center;">54.0</td>
 <td style="text-align: center;">67.1</td>
@@ -1023,69 +801,16 @@ We evaluate the video understanding capabilities of Seed1.8 across four dimensio
 <th style="text-align: left;">Capability</th>
 <th style="text-align: left;">Benchmark</th>
 <th style="text-align: left;"></th>
-<th style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">GPT-5</td>
-</tr>
-<tr>
-<td style="text-align: center;">High</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Claude-</td>
-</tr>
-<tr>
-<td style="text-align: center;">Sonnet-4.5</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Gemini-</td>
-</tr>
-<tr>
-<td style="text-align: left;">2.5-pro</td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Gemini-</td>
-</tr>
-<tr>
-<td style="text-align: center;">3-pro</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: left;">GPT-5<br/>High</th>
+<th style="text-align: left;">Claude-Sonnet-4.5</th>
+<th style="text-align: left;">Gemini-2.5-pro</th>
+<th style="text-align: left;">Gemini-3-pro</th>
 <th style="text-align: left;"><strong>Seed1.8</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">General</td>
-</tr>
-<tr>
-<td style="text-align: center;">Agentic</td>
-</tr>
-<tr>
-<td style="text-align: center;">Search</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">General<br/>Agentic<br/>Search</td>
 <td style="text-align: left;">BrowseComp-en [77]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span><u>5</u>4.9<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></span></td>
@@ -1135,17 +860,7 @@ We evaluate the video understanding capabilities of Seed1.8 across four dimensio
 <td style="text-align: left;">40.9</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Visual</td>
-</tr>
-<tr>
-<td style="text-align: center;">Search</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Visual<br/>Search</td>
 <td style="text-align: left;">MM-BrowseComp [35]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span><u>2</u>7.7</span></td>
@@ -1165,17 +880,7 @@ We evaluate the video understanding capabilities of Seed1.8 across four dimensio
 <td style="text-align: left;"><span><u>3</u>1.5</span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Agentic</td>
-</tr>
-<tr>
-<td style="text-align: center;">Coding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Agentic<br/>Coding</td>
 <td style="text-align: left;">SWE-Bench Verified [47]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">74.9<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></td>
@@ -1245,17 +950,7 @@ We evaluate the video understanding capabilities of Seed1.8 across four dimensio
 <td style="text-align: left;">72.0</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Agentic</td>
-</tr>
-<tr>
-<td style="text-align: center;">Writing</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Agentic<br/>Writing</td>
 <td style="text-align: left;">DeepConsult [62]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>57.2</strong></td>
@@ -1285,20 +980,7 @@ We evaluate the video understanding capabilities of Seed1.8 across four dimensio
 <td style="text-align: left;">74.6</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Economically</td>
-</tr>
-<tr>
-<td style="text-align: left;">Valuable</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fields</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Economically<br/>Valuable<br/>Fields</td>
 <td style="text-align: left;">FinSearchComp(T2&amp;T3) [30]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>64.5</strong></td>
@@ -1359,14 +1041,7 @@ We evaluate the video understanding capabilities of Seed1.8 across four dimensio
 </tr>
 <tr>
 <td style="text-align: left;"><span>2-8</span></td>
-<td style="text-align: left;"><table>
-<caption>Table 4: Evaluation of Seed1.8 across a wide range of agentic tasks. Unless otherwise noted, we report Pass@1 in these benchmarks. The highest score in each benchmark is marked in bold, and the second is underlined. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>*</mi><annotation encoding="application/x-tex">*</annotation></semantics></math> are sourced from their technical reports.</caption>
-<tbody>
-<tr>
 <td style="text-align: left;">WorldTravel</td>
-</tr>
-</tbody>
-</table></td>
 <td style="text-align: left;"><em>multi-modal</em></td>
 <td style="text-align: left;"><span><u>4</u>5.9</span></td>
 <td style="text-align: left;">41.3</td>
@@ -2568,16 +2243,7 @@ This is an internal benchmark for complex information processing frequently requ
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Information</td>
-</tr>
-<tr>
-<td style="text-align: center;">Processing</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Information<br/>Processing</td>
 <td style="text-align: left;"><p>You are an advanced email assistant. Based on user requirements, you will help users organize email content for a specific time period with one click.</p>
 <p>Workflow:</p>
 <ul>
@@ -2616,16 +2282,7 @@ This is an internal benchmark for complex intention recognition, which is essent
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Intention</td>
-</tr>
-<tr>
-<td style="text-align: center;">Recognition</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Intention<br/>Recognition</td>
 <td style="text-align: left;"><p>You act as an assistant for tagging and routing user inquiries at a property sales office. You will be provided with a set of intents. Based on the user’s incoming call, you must identify and output all relevant intents.</p>
 <p><strong>Workflow</strong>: You must output the results in JSON format. JSON Example: {“Intents”: [“Ask about Floor Plan”, “Ask about Area”]}. Note: Output JSON only. Do not include any other content.</p>
 <p><strong>Intent Tag Collection</strong>: [’Ask about Price’, ’Ask about Floor Plan’, ’Ask about Area’, ’Ask about Shared Area Ratio’, ’Ask about Usable Area Ratio’, ..., ’Request Property Viewing’, ’Refuse Property Viewing’]</p>
@@ -2668,16 +2325,7 @@ This is an internal benchmark to evaluate Seed1.8’s capability on structuerd e
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Information</td>
-</tr>
-<tr>
-<td style="text-align: center;">Extraction</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Information<br/>Extraction</td>
 <td style="text-align: left;"><p>You are an information extraction assistant in the field of Environmental Impact Assessment (EIA) reports. You need to extract specified fields based on the environmental impact assessment report provided by the user.</p>
 <p>Special Requirements:</p>
 <ul>
@@ -2717,16 +2365,7 @@ This is an internal benchmark that defines various SOPs to evaluate Seed1.8’s 
 <td style="text-align: left;">Example Task</td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">Complex</td>
-</tr>
-<tr>
-<td style="text-align: center;">Workflow</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Complex<br/>Workflow</td>
 <td style="text-align: left;"><p><strong>Role Definition</strong></p>
 <p>You are an intelligent customer service agent. You need to answer user questions based on the SOP below. Your answers must be truthful and reliable.</p>
 <p><strong>Response Requirements</strong></p>

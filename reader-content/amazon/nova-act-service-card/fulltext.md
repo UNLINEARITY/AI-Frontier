@@ -8,28 +8,6 @@ ocr_sha256: 654201e65142d8a9aca24be8f196054e2a920d2869242533fb690adac845b481
 
 # AWS AI Service Cards: Amazon Nova Act
 
-Copyright © 2026 Amazon Web Services, Inc. and/or its affiliates. All rights reserved.
-
-Amazon's trademarks and trade dress may not be used in connection with any product or service that is not Amazon's, in any manner that is likely to cause confusion among customers, or in any manner that disparages or discredits Amazon. All other trademarks not owned by Amazon are the property of their respective owners, who may or may not be affiliated with, connected to, or sponsored by Amazon.
-
-## Table of Contents
-
-Amazon Nova Act .... 1
-Overview .... 1
-Intended Use Cases and Limitations .... 2
-Design of Amazon Nova Act .... 5
-Safety .... 8
-Fairness .... 9
-Reliability .... 9
-Privacy .... 10
-Security .... 10
-Intellectual Property .... 10
-Transparency .... 11
-Governance .... 11
-Deployment and performance optimization best practices .... 11
-Further information .... 13
-Glossary .... 13
-
 ## Amazon Nova Act
 
 An AWS AI Service Card explains the use cases for which the service is intended, how machine learning (ML) is used by the service, and key considerations in the responsible design and use of the service. A Service Card will evolve as AWS receives customer feedback, and as the service progresses through its lifecycle. AWS recommends that customers assess the performance of any AI service on their own content for each use case they need to solve. For more information, please see AWS Responsible Use of AI Guide and the references at the end. Please also be sure to review the AWS Responsible AI Policy, AWS Acceptable Use Policy, and AWS Service Terms for the services you plan to use.
@@ -42,11 +20,11 @@ Amazon Nova Act is an artificial intelligence (AI)-powered agentic system traine
 
 The success of an Amazon Nova Act workflow is measured by three criteria:
 
-\- The workflow is completed as specified in the natural language command;
+- The workflow is completed as specified in the natural language command;
 
-\- The task is free from errors requiring manual intervention; and
+- The task is free from errors requiring manual intervention; and
 
-\- The process adheres to safety, fairness, and reliability standards.
+- The process adheres to safety, fairness, and reliability standards.
 
 Customers should evaluate reliability using human judgment or automated benchmarks tailored to their workflows. They are best positioned to define and measure reliability because (i) they know what outcome best represents success their workflows, and therefore, should be included in an evaluation dataset and (ii) different workflows may respond differently to the same prompt, requiring tuning of the prompt and/or evaluation mechanism.
 
@@ -60,13 +38,13 @@ Since different Amazon Nova Act deployment environments may interpret workflow c
 
 Amazon Nova Act serves a wide range of automation use cases and offers the following core capabilities:
 
-\- Natural language workflow creation: Translates intuitive commands (for example, "renew a business license") into executable workflows.
+- Natural language workflow creation: Translates intuitive commands (for example, "renew a business license") into executable workflows.
 
-\- Browser automation: Drives browser interactions (for example, form filling, navigation, and data extraction).
+- Browser automation: Drives browser interactions (for example, form filling, navigation, and data extraction).
 
-\- Human-in-the-loop escalation: Automatically escalates to humans for unresolved scenarios or when requested.
+- Human-in-the-loop escalation: Automatically escalates to humans for unresolved scenarios or when requested.
 
-\- Tool use outside of browser (preview): Calls external tools (for example, PDF extraction and payment processing).
+- Tool use outside of browser (preview): Calls external tools (for example, PDF extraction and payment processing).
 
 For technical specifications, see the Amazon Nova Act User Guide.
 
@@ -74,15 +52,15 @@ When assessing Amazon Nova Act for a use case, define: the business use case (fo
 
 Example Use Case: Automating healthcare enrollment workflows for a benefits provider.
 
-\- Business goal: Reduce manual effort in processing health benefits applications.
+- Business goal: Reduce manual effort in processing health benefits applications.
 
-\- Stakeholders:
+- Stakeholders:
 
-\- Developers create workflows using natural language.
+- Developers create workflows using natural language.
 
-\- HR teams use automated results to finalize enrollments.
+- HR teams use automated results to finalize enrollments.
 
-\- Workflow:
+- Workflow:
 
 1. Developer creates a script to run in Amazon Nova Act, including URL information and natural language instructions such as "Submit [Employee Name]'s health benefits application."
 
@@ -90,13 +68,13 @@ Example Use Case: Automating healthcare enrollment workflows for a benefits prov
 
 3. HR reviews escalated cases.
 
-\- Inputs: Employee data, eligibility criteria, portal URLs.
+- Inputs: Employee data, eligibility criteria, portal URLs.
 
-\- Outputs: Completed applications, error logs, escalation flags.
+- Outputs: Completed applications, error logs, escalation flags.
 
-\- Input variations: Command phrasing, portal UI changes, data formats.
+- Input variations: Command phrasing, portal UI changes, data formats.
 
-\- Error impacts: Incorrect submissions (high), delays (medium).
+- Error impacts: Incorrect submissions (high), delays (medium).
 
 Amazon Nova Act is not intended to support prohibited practices under the EU AI Act or any other relevant law. Amazon Nova Act can be integrated into systems like enterprise automation platforms, customer service tools, or compliance management systems. Customers may not use Amazon Nova Act for surveillance, unlawful decision-making, manipulative practices, access restricted or unauthorized content, or practices against any other relevant law. For integration guidance, see the Amazon Nova Act User Guide. Amazon Nova Act use cases must comply with the AWS Acceptable Use Policy.
 
@@ -226,37 +204,37 @@ We encourage customers to build and operate their applications responsibly, as d
 
 The performance of any application using Amazon Nova Act depends on the design of the customer workflow, including the factors discussed below:
 
-\- Effectiveness Criteria: Customers should define and enforce criteria for the kinds of automation use cases they will implement, and for each use case, further define criteria for the inputs and outputs permitted and how humans should monitor and validate automation results. These criteria should systematically address controllability, safety, privacy, and key dimensions listed above.
+- Effectiveness Criteria: Customers should define and enforce criteria for the kinds of automation use cases they will implement, and for each use case, further define criteria for the inputs and outputs permitted and how humans should monitor and validate automation results. These criteria should systematically address controllability, safety, privacy, and key dimensions listed above.
 
-\- Configuration: In addition to the required natural language instructions, Amazon Nova Act has various required and optional configuration parameters to help customers achieve optimal automation results. For more information, see Amazon Nova Act User Guide.
+- Configuration: In addition to the required natural language instructions, Amazon Nova Act has various required and optional configuration parameters to help customers achieve optimal automation results. For more information, see Amazon Nova Act User Guide.
 
-\- Prompt Engineering: Prompt engineering refers to the practice of optimizing the natural language inputs needed to achieve browser automation tasks. High-quality prompts lead to more reliable automation outcomes. Some key aspects of prompt engineering include word choice, specificity, structure, and error handling guidance:
+- Prompt Engineering: Prompt engineering refers to the practice of optimizing the natural language inputs needed to achieve browser automation tasks. High-quality prompts lead to more reliable automation outcomes. Some key aspects of prompt engineering include word choice, specificity, structure, and error handling guidance:
 
-\- Prompt style and clarity: To get the best results, instructions should be specific and structured ('navigate to the product page and add the blue shirt in medium size to the cart'), not vague or conversational ('I want to buy a blue shirt'). Effective instructions should break down complex tasks into clear steps to increase reliability, specify expected outcomes, and include error handling preferences.
+- Prompt style and clarity: To get the best results, instructions should be specific and structured ('navigate to the product page and add the blue shirt in medium size to the cart'), not vague or conversational ('I want to buy a blue shirt'). Effective instructions should break down complex tasks into clear steps to increase reliability, specify expected outcomes, and include error handling preferences.
 
-\- Task scoping: When crafting prompts, customers should experiment with a variety of prompts. Using a prompt which covers broader use cases can help the workflow be robust to changes in the environment (for example, website), but this may reduce reliability by creating a more ambiguous task for the model.
+- Task scoping: When crafting prompts, customers should experiment with a variety of prompts. Using a prompt which covers broader use cases can help the workflow be robust to changes in the environment (for example, website), but this may reduce reliability by creating a more ambiguous task for the model.
 
-\- Error Handling: Amazon Nova Act performs better when instructions include explicit error handling guidance. For example, 'If the size is not available, select the next available size up and notify the user' instead of just 'select size medium'. This type of explicit error handling helps ensure graceful handling of edge cases and unexpected situations.
+- Error Handling: Amazon Nova Act performs better when instructions include explicit error handling guidance. For example, 'If the size is not available, select the next available size up and notify the user' instead of just 'select size medium'. This type of explicit error handling helps ensure graceful handling of edge cases and unexpected situations.
 
-\- Base Model Customization: We do not support customization of the underlying base model, but if you have any issues solving your use case with the model, please reach out to our team here.
+- Base Model Customization: We do not support customization of the underlying base model, but if you have any issues solving your use case with the model, please reach out to our team here.
 
-\- Human Oversight: If a customer's automation workflow involves high risk or sensitive operations (for example, financial transactions or data submission), human validation should be incorporated into appropriate checkpoint stages of the workflow where appropriate. This ensures proper oversight of critical operations while maintaining the efficiency benefits of automation. Amazon Nova Act is designed to trigger human oversight (via Human in the loop functionality) when requested.
+- Human Oversight: If a customer's automation workflow involves high risk or sensitive operations (for example, financial transactions or data submission), human validation should be incorporated into appropriate checkpoint stages of the workflow where appropriate. This ensures proper oversight of critical operations while maintaining the efficiency benefits of automation. Amazon Nova Act is designed to trigger human oversight (via Human in the loop functionality) when requested.
 
-\- Performance Monitoring: Amazon Nova Act is robust to website changes, though there may be scenarios where website layout, content, or interaction patterns might affect Amazon Nova Act's performance. Regular monitoring of automation success rates and testing of critical paths via evaluation sets is essential. Customers should actively monitor automation failures and do the necessary prompt changes to bring the workflow back to a successful state.
+- Performance Monitoring: Amazon Nova Act is robust to website changes, though there may be scenarios where website layout, content, or interaction patterns might affect Amazon Nova Act's performance. Regular monitoring of automation success rates and testing of critical paths via evaluation sets is essential. Customers should actively monitor automation failures and do the necessary prompt changes to bring the workflow back to a successful state.
 
-\- Model Updates: When we release new versions of Amazon Nova Act, we will notify customers and will provide customers with time to migrate from an old version to the new one. Customers should test new versions in a staging environment, validate critical automation workflows, update prompts if needed, and review error handling procedures before deploying to production.
+- Model Updates: When we release new versions of Amazon Nova Act, we will notify customers and will provide customers with time to migrate from an old version to the new one. Customers should test new versions in a staging environment, validate critical automation workflows, update prompts if needed, and review error handling procedures before deploying to production.
 
 ## Further information
 
-\- For service documentation, see Amazon Nova Act User Guide.
+- For service documentation, see Amazon Nova Act User Guide.
 
-\- For details on privacy and other legal considerations, see AWS's Acceptable Use Policy, Responsible AI Policy, Legal, Compliance, Privacy.
+- For details on privacy and other legal considerations, see AWS's Acceptable Use Policy, Responsible AI Policy, Legal, Compliance, Privacy.
 
-\- For help optimizing a workflow, see Generative AI Innovation Center, AWS Customer Support, AWS Professional Services, AWS Well-Architected.
+- For help optimizing a workflow, see Generative AI Innovation Center, AWS Customer Support, AWS Professional Services, AWS Well-Architected.
 
-\- For other tools to help customers work with foundation models, see Amazon Bedrock, Amazon Bedrock Guardrails, and Amazon Bedrock Guardrails automated reasoning checks.
+- For other tools to help customers work with foundation models, see Amazon Bedrock, Amazon Bedrock Guardrails, and Amazon Bedrock Guardrails automated reasoning checks.
 
-\- If you have any questions or feedback about AWS AI Service Cards, please complete this form.
+- If you have any questions or feedback about AWS AI Service Cards, please complete this form.
 
 ## Glossary
 

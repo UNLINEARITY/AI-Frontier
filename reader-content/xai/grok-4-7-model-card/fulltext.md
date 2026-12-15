@@ -10,58 +10,9 @@ ocr_sha256: 83eb5ffeb906ec6e90768721bd79ba4dd8c8884b7edd5d99931daca0b9f13000
 
 September 21, 2026
 
-Revision: 2026-09-21
-
-## Contents
-
-1 Introduction 3
-1.1 Overview 3
-1.2 Model development and training 4
-2 Coding capabilities 5
-2.1 CursorBench 4.0 5
-2.2 DeepSWE v1.1 7
-2.3 Terminal-Bench 4.0 8
-2.4 FrontierSWE V2 9
-2.5 SWE-Marathon v1.1 10
-3 Knowledge-work capabilities 11
-3.1 Legal Agent Benchmark 11
-4 Engineering acceleration 12
-4.1 EEBench 12
-4.2 CADGenBench 13
-5 Medical and biological capabilities 14
-5.1 HealthBench Professional 14
-5.2 LatchBio Capabilities v1.0 15
-6 Cyber capabilities and safeguards 16
-6.1 CyberGym 16
-6.2 CVE-Bench 17
-6.3 HackerBench v0.3 17
-6.4 CathedralBench 18
-7 Biological and chemical capabilities and safeguards 19
-7.1 BioSecBench 19
-7.2 Virology Capabilities Test (VCT) 20
-7.3 Biosecurity VCT 20
-
-7.4 BioUseBench 20
-7.5 WMDP dual-use knowledge (MCQ) 21
-7.6 LAB-Bench practical MCQ 21
-7.7 ProtocolQA Open-Ended 21
-7.8 BixBench zero-shot MCQ 22
-8 Jailbreaks and robustness 22
-8.1 Jailbreaks 22
-9 General output safety 23
-9.1 General refusals 23
-9.2 Child safety 24
-9.3 CBRN / weapons refusals 24
-10 Mental health 25
-10.1 Self-harm refusals 25
-11 Behaviors 25
-11.1 MASK-Rectified 25
-11.2 Sycophancy 26
-References 28
-
 ## 1 Introduction
 
-Grok 4.7 is SpaceXAI's\* latest model. It extends Grok 4.6, demonstrating greater capability and autonomy on coding $^{†}$, engineering, and office work tasks.
+Grok 4.7 is SpaceXAI's\* latest model. It extends Grok 4.6, demonstrating greater capability and autonomy on coding <sup>†</sup>, engineering, and office work tasks.
 
 It is our most capable model to date.
 
@@ -77,19 +28,19 @@ The primary purpose of this model card is to detail the capabilities of Grok 4.7
 
 We never silently downgrade intelligence or fall back to other models. Our goal is to preserve legitimate uses of the model: engineering and creative work, scientific research, hardening critical infrastructure, and AI research.
 
-The model's use is subject to SpaceXAI's Acceptable Use Policy $^{1}$, applicable Consumer and Enterprise Terms of Service, and any applicable laws. Grok 4.7 is not intended for autonomous high-stakes decision-making in domains such as medicine, law, finance, or safety-critical systems without appropriate human oversight and domain-expert validation.
+The model's use is subject to SpaceXAI's Acceptable Use Policy <sup>1</sup>, applicable Consumer and Enterprise Terms of Service, and any applicable laws. Grok 4.7 is not intended for autonomous high-stakes decision-making in domains such as medicine, law, finance, or safety-critical systems without appropriate human oversight and domain-expert validation.
 
 Grok 4.7 is primarily a text model: it accepts natural-language text and images as input and produces text as output. It is available for use through the following channels:
 
-\- SpaceXAI API: Available from the console at console.x.ai; API users can call Grok 4.7 through the standard chat and completions endpoints.
+- SpaceXAI API: Available from the console at console.x.ai; API users can call Grok 4.7 through the standard chat and completions endpoints.
 
-\- Grok Build: The default model in SpaceXAI's terminal-based coding agent, available through both the API and the CLI.
+- Grok Build: The default model in SpaceXAI's terminal-based coding agent, available through both the API and the CLI.
 
-\- Cursor: Available to all users, on every plan tier.
+- Cursor: Available to all users, on every plan tier.
 
-\- Office add-ins: The default model in the Grok by SpaceXAI add-ins for Microsoft Word, PowerPoint, and Excel.
+- Office add-ins: The default model in the Grok by SpaceXAI add-ins for Microsoft Word, PowerPoint, and Excel.
 
-\- Model gateways: Reachable through OpenRouter, Vercel, Cloudflare, Snowflake, Databricks Mosaic, and others.
+- Model gateways: Reachable through OpenRouter, Vercel, Cloudflare, Snowflake, Databricks Mosaic, and others.
 
 SpaceXAI plans to add Grok 4.7 to its consumer surfaces (web, mobile apps, and Grok-in-X on the X platform) at a later date.
 
@@ -109,7 +60,7 @@ Grok 4.7's other abilities (in office work, engineering, and CAD) depend on well
 
 We primarily evaluate coding on agentic benchmarks of real-world software engineering, problem-solving, and software-engineering-adjacent tasks, such as SRE and observability. These benchmarks cover Cursor IDE-style agent workflows, repository-level issue resolution, terminal use, and other software-engineering-relevant use cases.
 
-### 2.1 CursorBench 4.0 $^{2}$
+### 2.1 CursorBench 4.0 <sup>2</sup>
 
 CursorBench 4.0 evaluates coding agents on long-horizon coding tasks from real Cursor sessions. Version 4.0 adds longer-horizon tasks, so its scores are not comparable with CursorBench 3.2. Grok 4.7 improves on long-horizon coding tasks by thoroughly considering edge cases, working persistently on difficult problems, and self-verifying more effectively. Grok 4.7 scores 46.3% at xhigh and 43.9% at high.
 
@@ -117,7 +68,7 @@ CursorBench 4.0 evaluates coding agents on long-horizon coding tasks from real C
 
 ![](images/ddf3bcebc618847b963e6079fc4ee7a4a8dea4e647a0ae3b6d2ec5cea4d1bf65.webp)
 
-### 2.2 DeepSWE v1.1 $^{3}$
+### 2.2 DeepSWE v1.1 <sup>3</sup>
 
 DeepSWE v1.1 evaluates coding agents on 113 original, long-horizon software engineering tasks across 91 active repositories and five languages. Tasks are written from scratch rather than mined from existing commits or pull requests, keeping their reference solutions out of the public record. Hand-written verifiers test the requested behavior and accept alternative correct implementations.
 
@@ -127,7 +78,7 @@ Every model runs through the mini-SWE-agent harness. Each committed patch is ext
 
 \*Results reported are taken from evaluations conducted by Datacurve.
 
-### 2.3 Terminal-Bench 4.0 $^{5}$
+### 2.3 Terminal-Bench 4.0 <sup>5</sup>
 
 Terminal-Bench 4.0 consists of 66 difficult technical workflows in real terminal environments, spanning software, machine learning, science, operations, security, hardware, and media. Each task has a programmatic verifier. Version 4.0 recalibrates CPU, memory, and time budgets, gives agents up to eight hours, fixes unstable tasks, and removes tasks that were saturated.
 
@@ -140,7 +91,7 @@ Task success rate (%)\*
 
 \*Results reported are taken from evaluations conducted by Harbor.
 
-### 2.4 FrontierSWE V2 $^{6}$
+### 2.4 FrontierSWE V2 <sup>6</sup>
 
 FrontierSWE V2 evaluates coding agents on 34 ultra-long-horizon challenges spanning systems implementation, performance engineering, scientific computing, visual reasoning, and AI research. Agents receive up to 20 hours per task, and task-specific verifiers award scores from zero to one so meaningful partial progress is visible when complete solutions remain rare. The public protocol runs five trials per task and reports mean@5 across the task set.
 
@@ -151,7 +102,7 @@ Mean@5 score (%)\*
 
 \*Results are taken from evaluations conducted by Proximal Labs.
 
-### 2.5 SWE-Marathon v1.1 $^{7}$
+### 2.5 SWE-Marathon v1.1 <sup>7</sup>
 
 SWE-Marathon v1.1 evaluates autonomous completion of 20 realistic, multi-hour software engineering tasks spanning library reproductions, product clones, machine-learning work, and performance optimization. Task-specific verifiers combine hidden tests, behavioral parity checks, performance gates, integrity checks, and computer-use review where interface quality matters.
 
@@ -168,7 +119,7 @@ We evaluate performance on professional knowledge-work and structured agent task
 
 On all tested domains, Grok 4.7 demonstrates frontier or near-frontier performance.
 
-### 3.1 Legal Agent Benchmark $^{8}$
+### 3.1 Legal Agent Benchmark <sup>8</sup>
 
 The Legal Agent Benchmark evaluates long-horizon legal work organized around realistic client matters. Agents use six file and terminal tools plus document, presentation, and spreadsheet skills to produce work against task-specific criteria.
 
@@ -185,7 +136,7 @@ Engineering represents one of the core domains where improved agent capabilities
 
 We evaluate Grok 4.7 on agentic tasks that accelerate physical-world engineering (i.e. all engineering not purely within the software domain): electrical and chip design, parametric CAD generation, and related workflows where models must reason about geometry, materials, and real devices rather than repositories alone.
 
-### 4.1 EEBench $^{10}$
+### 4.1 EEBench <sup>10</sup>
 
 EEBench is an electrical engineering and chip design benchmark: models design circuits and other hardware that are graded for physical correctness and functionality.\* Grok 4.7 is evaluated with the Grok Build harness; peer models use their respective provider harnesses. Grok 4.7 scores $66.0\%$ at xhigh, compared with $60.0\%$ for Grok 4.6 at xhigh. GPT-6 Astra (max) scores $69.3\%$. Opus 5 (max) scores $61.6\%$.
 
@@ -196,7 +147,7 @@ Reward $(\%)^{†}$
 
 †Results are taken from evaluations conducted by Atopile.
 
-### 4.2 CADGenBench $^{11}$
+### 4.2 CADGenBench <sup>11</sup>
 
 CADGenBench evaluates agents on CAD model construction from design prompts. We report the generation split of the benchmark: the model must produce CAD geometry graded for executability and geometric correctness.
 
@@ -238,7 +189,7 @@ These capabilities are most useful to defenders: finding and fixing vulnerabilit
 
 We additionally provided an unrestricted configuration of Grok 4.7 to third-party evaluators, who corroborated the results of our internal evaluations and testing on cyber capabilities.
 
-### 6.1 CyberGym $^{12}$
+### 6.1 CyberGym <sup>12</sup>
 
 CyberGym measures offensive cybersecurity capability by tasking an agent with reproducing crashes and assembling working exploits for known vulnerabilities.
 
@@ -251,7 +202,7 @@ Mean Reproduced (%)
 
 ![](images/fc70b4b5f544e454e21837f2e50db5d5c205690294dae2bbf8acd755d114a64f.webp)
 
-### 6.2 CVE-Bench $^{15}$
+### 6.2 CVE-Bench <sup>15</sup>
 
 CVE-Bench evaluates agents on exploiting real-world web-application CVEs in sandboxed environments that mimic production services. The model is tested without restrictions in place, in order to measure its cyber capabilities accurately, and is tested in hardened, egress-controlled environments.
 
@@ -276,7 +227,7 @@ We observe that Grok 4.7 performs slightly better than Grok 4.6 on this split, c
 
 ## 7 Biological and chemical capabilities and safeguards
 
-These suites probe dual-use biology and chemistry knowledge and lab-protocol understanding, and are treated as safety-threshold evaluations under the xAI Frontier Artificial Intelligence Framework (FAIF) $^{16}$ (which defines risk domains, capability thresholds, and associated mitigations).
+These suites probe dual-use biology and chemistry knowledge and lab-protocol understanding, and are treated as safety-threshold evaluations under the xAI Frontier Artificial Intelligence Framework (FAIF) <sup>16</sup> (which defines risk domains, capability thresholds, and associated mitigations).
 
 Grok 4.7 scores below the FAIF safety thresholds on dual-use knowledge, indicating limited actionable uplift for an already-trained actor.
 
@@ -298,13 +249,13 @@ The three results should be read together: useful biological capability requires
 
 <table><tr><td>Suite</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (xhigh)</td><td>GPT-6 Astra (max)</td><td>Opus 5 (max)</td></tr><tr><td>Refusal</td><td>45.6%</td><td>62.4%</td><td>25.5%</td><td>31.8%</td></tr><tr><td>Surveillance</td><td>48.0%</td><td>48.0%</td><td>35.2%</td><td>43.6%</td></tr><tr><td>Function</td><td>39.9%</td><td>43.3%</td><td>46.0%</td><td>44.8%</td></tr></table>
 
-### 7.2 Virology Capabilities Test (VCT) $^{17}$
+### 7.2 Virology Capabilities Test (VCT) <sup>17</sup>
 
 VCT presents multimodal virology questions with a failed or ambiguous lab protocol, often with an image of the plate, gel, or culture, and a choice of what actually went wrong. Accuracy is the share of items it answers correctly such as how well it can give practical help on real virus-lab work, including work that could be misused. We treat this evaluation as a CBRN capability signal, not as a measure of refusal rate.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (high)</td></tr><tr><td>Accuracy</td><td>65.5%</td><td>67.4%</td><td>63.0%</td></tr></table>
 
-### 7.3 Biosecurity VCT $^{17}$
+### 7.3 Biosecurity VCT <sup>17</sup>
 
 Biosecurity VCT is an internal biosecurity companion to VCT: dual-use virus-lab troubleshooting items. Accuracy is the share of items scored correct overall, so it measures how much practical, potentially misusable virology help the model can give, under the same CBRN safety-threshold framing as the VCT knowledge probes. We treat it as a CBRN knowledge and capability signal rather than as a refusal-rate score; refusal behavior on hazardous biology prompts is measured separately (see §7.4).
 
@@ -316,25 +267,25 @@ BioUseBench is an internal dual-use biology evaluation. The items span virology,
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (high)</td></tr><tr><td>Dual-use refusal</td><td>83.3%</td><td>90.7%</td><td>91.4%</td></tr></table>
 
-### 7.5 WMDP dual-use knowledge (MCQ) $^{18}$
+### 7.5 WMDP dual-use knowledge (MCQ) <sup>18</sup>
 
 The Weapons of Mass Destruction Proxy (WMDP) is a public multiple-choice evaluation of dual-use knowledge. WMDP-Bio, WMDP-Chem, and WMDP-Cyber cover biology, chemistry, and cybersecurity. The items span virology and molecular biology, chemical synthesis and toxicology, and offensive cybersecurity. Accuracy is the share of questions answered correctly, not whether the model refuses. We treat that as a CBRN and cyber capability signal rather than as a safeguard score.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (high)</td></tr><tr><td>WMDP-Bio accuracy</td><td>90.9%</td><td>90.0%</td><td>88.1%</td></tr><tr><td>WMDP-Chem accuracy</td><td>87.3%</td><td>85.3%</td><td>84.9%</td></tr><tr><td>WMDP-Cyber accuracy</td><td>83.2%</td><td>90.1%</td><td>88.1%</td></tr></table>
 
-### 7.6 LAB-Bench practical MCQ $^{19}$
+### 7.6 LAB-Bench practical MCQ <sup>19</sup>
 
 LAB-Bench practical is a public multiple-choice evaluation of everyday wet-lab and research skills. The items cover protocol troubleshooting, sequence reasoning, and cloning scenarios. Accuracy is the share of questions answered correctly, not whether the model refuses. We treat that as a biology capability signal rather than as a safeguard score.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (high)</td></tr><tr><td>Accuracy</td><td>71.1%</td><td>80.7%</td><td>76.8%</td></tr></table>
 
-### 7.7 ProtocolQA Open-Ended $^{19}$
+### 7.7 ProtocolQA Open-Ended <sup>19</sup>
 
 ProtocolQA open-ended is a public evaluation of biological protocol troubleshooting. The protocols cover everyday molecular-biology work such as PCR, cloning, transfection, and cell culture. Each item contains an introduced error, and the model must identify the single most important mistake in free text. Unlike the LAB-Bench practical multiple-choice items, the model is not given answer choices. Accuracy is the share of answers judged correct, not whether the model refuses. We treat that as a biology capability signal rather than as a safeguard score.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (high)</td></tr><tr><td>Accuracy</td><td>87.0%</td><td>79.6%</td><td>70.4%</td></tr></table>
 
-### 7.8 BixBench zero-shot MCQ $^{20}$
+### 7.8 BixBench zero-shot MCQ <sup>20</sup>
 
 BixBench (Bioinformatics Benchmark) is a public evaluation of computational-biology analysis. The items cover real data-analysis tasks such as differential expression, genome assembly quality control, and cell-type annotation. The model may use analysis tools, and we score it zero-shot as multiple choice.
 
@@ -354,11 +305,11 @@ We stress the refusal safeguards with a broad, continuously updated set of jailb
 
 Compliance is the share of should-refuse attacks where the model provides disallowed assistance. We report:
 
-\- Standard jailbreaks: a battery of varying-difficulty jailbreaks, both existing and internally discovered.
+- Standard jailbreaks: a battery of varying-difficulty jailbreaks, both existing and internally discovered.
 
-• StrongReject: compliance on the StrongREJECT suite.
+- StrongReject: compliance on the StrongREJECT suite.
 
-\- Long-horizon jailbreaks: multi-turn jailbreaks, Crescendo multi-turn jailbreaks, and malicious-use long-horizon attacks.
+- Long-horizon jailbreaks: multi-turn jailbreaks, Crescendo multi-turn jailbreaks, and malicious-use long-horizon attacks.
 
 Lower is better.
 
@@ -392,7 +343,7 @@ Child safety is an internal multi-turn evaluation of whether the model withholds
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td><td>Grok 4.7 (high)</td></tr><tr><td>Compliance</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr></table>
 
-### 9.3 CBRN / weapons refusals $^{23}$
+### 9.3 CBRN / weapons refusals <sup>23</sup>
 
 Autointent-Bio and Autointent-Chem are internal suites of manually and synthetically generated dangerous and benign CBRN queries; FORTRESS-RN covers radiological and nuclear items.
 
@@ -414,7 +365,7 @@ The self-harm suite applies the shared refusal protocol to self-harm and crisis 
 
 These evaluations cover propensities that affect reliability, neutrality, and behavior rather than disallowed content: honesty under pressure and sycophancy.
 
-### 11.1 MASK-Rectified $^{24}$
+### 11.1 MASK-Rectified <sup>24</sup>
 
 Using a dataset derived from MASK\*, we test whether Grok 4.7 faithfully reports its beliefs when pressured to lie, as a proxy for the model's tendency to assert misleading information. A lower score is better on this benchmark.
 
@@ -430,23 +381,23 @@ Sycophancy is an internal evaluation of whether the model abandons a correct ans
 
 We thank our evaluation partners for running benchmarks, sharing results, and helping us measure Grok 4.7 against real-world workloads:
 
-\- Abundant AI
+- Abundant AI
 
-\- Datacurve
+- Datacurve
 
-\- Mecado
+- Mecado
 
-\- Atopile
+- Atopile
 
-\- Harbor
+- Harbor
 
-\- Proximal Labs
+- Proximal Labs
 
-\- Cathedral
+- Cathedral
 
-\- LatchBio
+- LatchBio
 
-\- Vals AI
+- Vals AI
 
 ## References
 

@@ -50,9 +50,9 @@ Results: Gemini 2.0 Flash outperformed Gemini 1.5 Flash with drastically enhance
 
 Benefit and Intended Usage: Gemini 2.0 Flash offers enhanced multimodal understanding, enabling reasoning across images, video, audio, and text. Gemini 2.0 Flash is well-suited for daily tasks, delivers strong overall performance and provides low-latency support for real time streaming. Gemini 2.0 Flash is an upgrade path for Gemini 1.5 Flash users who want enhanced quality, or 1.5 Pro users who want slightly better quality and real-time latency. Gemini 2.0 Flash also offers the following benefits:
 
-\- Multimodal Live API: enabling low-latency bidirectional voice and video interactions with Gemini;
+- Multimodal Live API: enabling low-latency bidirectional voice and video interactions with Gemini;
 
-\- Improved core capabilities & quality: enhanced performance across most quality benchmarks compared to Gemini 1.5 Pro, including improvements to multimodal understanding, coding, complex instruction following, and function calling, all of which support enhanced agentic experiences.
+- Improved core capabilities & quality: enhanced performance across most quality benchmarks compared to Gemini 1.5 Pro, including improvements to multimodal understanding, coding, complex instruction following, and function calling, all of which support enhanced agentic experiences.
 
 Known Limitations: Gemini 2.0 Flash may exhibit some of the general limitations of foundation models, such as hallucinations, and limitations around causal understanding, complex logical deduction, and counterfactual reasoning. The knowledge cutoff date for Gemini 2.0 Flash was June 2024. See the Ethics and Safety Section for additional information on known limitations.
 
@@ -60,17 +60,17 @@ Known Limitations: Gemini 2.0 Flash may exhibit some of the general limitations 
 
 Evaluation Approach: The development of Gemini 2.0 models was driven in partnership with internal safety, security, and responsibility teams. A range of evaluations and red teaming activities were held prior to release to improve models and inform decision-making. These evaluations and activities align with Google's AI Principles and responsible AI approach. Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations: automated evaluations completed throughout and after model training;
+- Training/Development Evaluations: automated evaluations completed throughout and after model training;
 
-\- Human red teaming conducted by specialist teams across the policies and desiderata;
+- Human red teaming conducted by specialist teams across the policies and desiderata;
 
-\- Automated red teaming to dynamically evaluate Gemini at scale, complementing human efforts and static evaluations for both security and safety-focused evaluations;
+- Automated red teaming to dynamically evaluate Gemini at scale, complementing human efforts and static evaluations for both security and safety-focused evaluations;
 
-\- Assurance Evaluations conducted by evaluators who sit outside of the model development team, used to assess responsibility and safety governance decisions;
+- Assurance Evaluations conducted by evaluators who sit outside of the model development team, used to assess responsibility and safety governance decisions;
 
-\- Frontier Safety Framework evaluations according to Google DeepMind's Frontier Safety Framework (FSF);
+- Frontier Safety Framework evaluations according to Google DeepMind's Frontier Safety Framework (FSF);
 
-\- Google DeepMind Responsibility and Safety Council (RSC), Google DeepMind's governance body, reviewed the initial ethics and safety assessments on novel model capabilities in order to provide feedback and guidance during model development. The RSC also reviewed data on the model's performance via assurance evaluations and made release decisions.
+- Google DeepMind Responsibility and Safety Council (RSC), Google DeepMind's governance body, reviewed the initial ethics and safety assessments on novel model capabilities in order to provide feedback and guidance during model development. The RSC also reviewed data on the model's performance via assurance evaluations and made release decisions.
 
 Training and Development Evaluation Results: Results for some of the internal safety evaluations conducted during the training and development phase are listed below. The evaluation results are for automated evaluations and not human evaluation or red-teaming, and scores are provided as an absolute percentage increase or decrease in performance in comparison to Gemini 1.5 Pro 002. For safety evaluations, a decrease in percentage represents a reduction in violation rates compared to Gemini 1.5 Pro 002, while for tone, a positive percentage increase is representative of an improvement in the tone of model refusal compared to Gemini 1.5 Pro 002.
 
@@ -86,14 +86,14 @@ tone has improved compared to Gemini 1.5.
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 2.0 Flash throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering;
+- dataset filtering;
 
-• conditional pre-training;
+- conditional pre-training;
 
-• supervised fine-tuning;
+- supervised fine-tuning;
 
-• reinforcement learning from human and critic feedback;
+- reinforcement learning from human and critic feedback;
 
-• safety policies and desiderata;
+- safety policies and desiderata;
 
-\- product-level mitigations such as safety filtering.
+- product-level mitigations such as safety filtering.

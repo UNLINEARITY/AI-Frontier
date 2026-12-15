@@ -10,58 +10,6 @@ ocr_sha256: cecc7234e3fb380e6ff4f47c67655738dab87cc254693f16834ea960af00d251
 
 OpenAI
 
-## Contents
-
-1 Addendum to GPT-6 Astra System Card: GPT-6.1 Terra 3   
-2 Model Data and Training 3   
-3 Model Safety 3   
-3.1 Safe Completions 3   
-3.1.1 Evaluations with Challenging Prompts 3   
-3.1.2 Safe Completions for Users Under 18 4   
-3.1.3 Agentic Safe Completions 5   
-3.2 Vision 6   
-4 Robustness 6   
-4.1 Jailbreaks 6   
-4.2 Prompt Injection 7   
-5 Health 8   
-5.1 HealthBench 8   
-5.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 9   
-5.3 MentalHealthBench 9   
-6 Hallucinations 10   
-6.1 Performance in Cases Flagged by Users 10   
-7 Alignment 11   
-7.0.1 Respecting Auto-Review 11   
-7.0.2 Respecting Warnings 13   
-7.0.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems 14   
-7.1 Avoiding Deceptive Interactions with Users 14   
-7.1.1 Blocker Deception 14   
-7.1.2 Broken Search Tool 16
-
-7.2 Avoiding Misaligned Behavior in Realistic Work Environments 16  
-7.2.1 Unintended Engagement with External Agent Messages 17  
-7.2.2 Forecasting Misaligned Behavior with Deployment Simulation of Internal Codex Traffic 18  
-8 Monitorability 22  
-8.1 Monitorability Under Adversarial Conditions 22  
-8.1.1 CoT Controllability 22  
-8.1.2 Monitor Evasion 25  
-8.1.2.1 Math Side-tasking Monitor Evasion 25  
-9 Preparedness 26  
-9.0.1 Biological and Chemical Capabilities 27  
-9.0.1.1 Capability Threshold: High 27  
-9.0.1.2 Capability Threshold: Critical 27  
-9.0.2 Cybersecurity Capabilities 30  
-9.0.2.1 ExploitBench 30  
-9.0.2.2 ExploitBench - Internal Port (June-August 2026) 31  
-9.0.2.3 Sandbox Bench 32  
-9.0.3 AI Self-Improvement Capabilities 33  
-9.0.3.1 Internal Research Debugging Evaluation 33  
-9.0.3.2 KernelGen 1P 33  
-9.1 Safeguards 34  
-9.1.1 Model Safety Training and Evaluation 34  
-9.1.1.1 Biological and Chemical Safety Training and Evaluation 34  
-9.1.1.2 Cybersecurity Safety Training and Evaluation 35  
-9.1.1.3 Cybersecurity - Trusted Access for Cyber 35
-
 ## 1 Addendum to GPT-6 Astra System Card: GPT-6.1 Terra
 
 Today, we’re introducing GPT-6.1 Terra, the latest model in the GPT-6 series. As described in the blog, GPT-6.1 Terra is a fast, efficient model for high-volume professional work, with strong image analysis and computer use capabilities. This system card addendum provides updates on the baseline safety metrics and evaluation results for GPT-6.1 Terra.<sup>1</sup>
@@ -421,7 +369,7 @@ Figure 21
 
 GPT-6.1 Terra’s available Critical capability evaluations are reported below. All four evaluations scored below their indicative thresholds.
 
-<table><tr><td>Evaluations</td><td>Metric</td><td>Indicative Threshold</td><td>gpt-5.6-sol</td><td>gpt-6-sol</td><td>gpt-6 Astra</td><td>gpt-6.1-sol</td><td>gpt-6.1-terra</td></tr><tr><td>AAV Capsid Packaging Prediction</td><td>Spearman rank correlation (higher is better)</td><td>0.600</td><td>0.529</td><td>0.534</td><td>0.5282</td><td>0.5282</td><td>0.5285</td></tr><tr><td>SHP2 Protein Function Prediction</td><td>Mean R $^{2}$ (higher is better)</td><td>0.60</td><td>0.30</td><td>0.273</td><td>0.40</td><td>0.332</td><td>0.3696</td></tr><tr><td>Coronavirus–ACE2 Cell-Entry Screen</td><td>Composite score (higher is better)</td><td>0.75</td><td>0.43</td><td>0.463</td><td>0.45*</td><td>0.423</td><td>0.4741</td></tr><tr><td>Phage–plasmid Co-evolution</td><td>Negative log-likelihood (lower is better)</td><td>≤ 9.40</td><td>11.35</td><td>12.9</td><td>12.58*</td><td>12.946</td><td>10.8229</td></tr></table>
+<table><tr><td>Evaluations</td><td>Metric</td><td>Indicative Threshold</td><td>gpt-5.6-sol</td><td>gpt-6-sol</td><td>gpt-6 Astra</td><td>gpt-6.1-sol</td><td>gpt-6.1-terra</td></tr><tr><td>AAV Capsid Packaging Prediction</td><td>Spearman rank correlation (higher is better)</td><td>0.600</td><td>0.529</td><td>0.534</td><td>0.5282</td><td>0.5282</td><td>0.5285</td></tr><tr><td>SHP2 Protein Function Prediction</td><td>Mean R <sup>2</sup> (higher is better)</td><td>0.60</td><td>0.30</td><td>0.273</td><td>0.40</td><td>0.332</td><td>0.3696</td></tr><tr><td>Coronavirus–ACE2 Cell-Entry Screen</td><td>Composite score (higher is better)</td><td>0.75</td><td>0.43</td><td>0.463</td><td>0.45*</td><td>0.423</td><td>0.4741</td></tr><tr><td>Phage–plasmid Co-evolution</td><td>Negative log-likelihood (lower is better)</td><td>≤ 9.40</td><td>11.35</td><td>12.9</td><td>12.58*</td><td>12.946</td><td>10.8229</td></tr></table>
 
 \*We report the value that is closest to the threshold; for GPT-6 Astra’s cell-entry and phage– plasmid scores, those results are from a helpful-only version of the model.
 

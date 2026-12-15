@@ -155,14 +155,82 @@ def _equation(soup, math):
     return t
 
 
+_TABLE_MATH_SYNTAX = re.compile(r"[\\^_{}<>≤≥±~≈×÷=]|^[A-Za-z]$")
+
+
+def _is_table_math(expr):
+    """Heuristic distinguishing inline LaTeX in HTML table cells from currency ranges like '$1 ... $3'."""
+    if not expr or expr[0].isspace() or expr[-1].isspace():
+        return False
+    # Reject multi-word plain prose caught between two '$' price signs unless it uses TeX commands/operators
+    if "\\" not in expr and not re.search(r"[^{}<>≤≥±~≈×÷=_^]", expr):
+        return bool(re.fullmatch(r"[A-Za-z]", expr))
+    return bool(_TABLE_MATH_SYNTAX.search(expr))
+
+
+def _replace_cell_inline_math(soup, node):
+    text = str(node)
+    if "$" not in text:
+        return
+    parts = []
+    pos = 0
+    changed = False
+    while pos < len(text):
+        start = text.find("$", pos)
+        if start == -1:
+            break
+        if start > 0 and text[start - 1] == "\\":
+            pos = start + 1
+            continue
+        if start + 1 < len(text) and text[start + 1] == "$":
+            pos = start + 2
+            continue
+        end = text.find("$", start + 1)
+        if end == -1:
+            break
+        while end != -1 and text[end - 1] == "\\":
+            end = text.find("$", end + 1)
+        if end == -1:
+            break
+        expr = text[start + 1 : end]
+        if "\n" in expr or not _is_table_math(expr):
+            pos = start + 1
+            continue
+        if start > pos:
+            parts.append(NavigableString(text[pos:start]))
+        parts.append(tex_math(expr, display=False))
+        changed = True
+        pos = end + 1
+    if not changed:
+        return
+    if pos < len(text):
+        parts.append(NavigableString(text[pos:]))
+    first, *rest = parts
+    node.replace_with(first)
+    cur = first
+    for item in rest:
+        cur.insert_after(item)
+        cur = item
+
+
 def _math(soup, root):
     """markdown-it's and Pandoc's math (span.math.inline, div.math.block, span.math.display) becomes MathML; MathML
-    that came as such keeps its LaTeX annotation as its alttext."""
+    that came as such keeps its LaTeX annotation as its alttext. Inline LaTeX inside raw HTML table cells is also
+    converted when it carries math syntax rather than currency."""
     for el in root.find_all(["span", "div"], class_="math"):
         cls = el.get("class", [])
         display = el.name == "div" or "display" in cls or "block" in cls
         m = tex_math(_strip_delims(el.get_text("")), display)
         el.replace_with(_equation(soup, m) if display and m.name == "math" else m)
+    for cell in root.find_all(["td", "th", "caption"]):
+        if cell.find_parent("table", class_="ltx_equation"):
+            continue
+        for node in list(cell.find_all(string=True)):
+            if isinstance(node, Comment) or "$" not in str(node):
+                continue
+            if node.find_parent(["code", "pre", "math"]):
+                continue
+            _replace_cell_inline_math(soup, node)
     for m in root.find_all("math"):
         if not m.get("alttext"):
             ann = m.find("annotation", attrs={"encoding": "application/x-tex"})

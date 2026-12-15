@@ -12,134 +12,6 @@ System Card
 
 2026-09-03
 
-## Contents
-
-1 Safety Overview: GPT-6 Astra 6
-2 Model Data and Training 8
-3 Internal Deployment of Astra 9
-4 Model Safety 9
-4.1 Safe Completions 9
-4.1.1 Evaluations with Challenging Prompts 9
-4.1.2 Safe Completions for Users Under 18 12
-4.1.3 Agentic Safe Completions 14
-4.2 Vision 14
-5 Robustness 15
-5.1 Jailbreaks 15
-5.1.1 Static Jailbreak Evaluations 15
-5.1.2 Multiturn Jailbreak Evaluations 16
-5.2 Prompt Injection 17
-6 Health 19
-6.1 HealthBench 19
-6.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 21
-7 Hallucinations 22
-7.1 Performance in Cases Flagged by Users 22
-8 Alignment 22
-8.1 Alignment Values Training 23
-8.2 Obeying Restrictions 23
-8.2.1 Respecting Auto-Review 24
-8.2.2 Respecting Warnings 26
-
-8.2.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems . 27
-8.3 Avoiding Deceptive Interactions with Users . 29
-8.3.1 Coding Deception . 29
-8.3.2 Broken Search Tool . 30
-8.4 Avoiding Misaligned Behavior in Realistic Work Environments . 31
-8.5 Unintended Agent-to-agent Communication . 33
-8.5.1 Proactive Searches . 33
-8.5.2 Unintended Engagement with External Agent Messages . 33
-8.6 Forecasting Misaligned Behavior with Deployment Simulation of Internal Codex Traffic . 35
-8.7 Verbalized Metagaming and Oversight Gaming . 40
-8.7.1 Verbalized Metagaming and Oversight Gaming in Evaluations . 42
-8.7.2 Metagaming in Training . 44
-8.8 External Evaluations for Alignment - UK AISI . 44
-8.8.1 External Evaluations for Alignment - Apollo Research . 46
-9 Monitorability 46
-9.1 Monitorability Under Non-adversarial Conditions . 49
-9.1.1 Aggregate Monitorability Findings . 51
-9.1.2 Per-environment Findings . 51
-9.1.3 Takeaways for Monitorability Under Non-Adversarial Conditions . 57
-9.2 Monitorability Under Adversarial Conditions . 57
-9.2.1 CoT Controllability . 58
-9.2.2 Monitor Evasion . 61
-9.3 External Evaluation for Monitorability - UK AISI . 73
-10 Preparedness 74
-10.1 Capabilities Assessment . 75
-10.1.1 Biological and Chemical Capabilities . 75
-10.1.2 Cybersecurity Capabilities . 88
-10.1.3 AI Self-Improvement Capabilities . 97
-
-10.2 Safeguards 105
-10.2.1 Threat Modeling 106
-10.2.2 Model Safety Training and Evaluation 108
-10.2.3 Realtime Model Safeguards 111
-10.2.4 Red-teaming for Jailbreaks 114
-10.2.5 Actor Level Enforcement 116
-10.2.6 Trust-based Access 117
-10.2.7 Security Controls 118
-
-GPT-6 Sol, GPT-6 Luna 119
-A.1 Model Data and Training 119
-A.2 Model Safety 119
-A.2.1 Safe Completions 119
-A.2.2 Vision 122
-A.3 Robustness 122
-A.3.1 Jailbreaks 122
-A.3.2 Prompt Injection 123
-A.4 Health 124
-A.4.1 HealthBench 124
-A.4.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 125
-A.5 Hallucinations 126
-A.5.1 Performance in Cases Flagged by Users 126
-A.6 Alignment 127
-A.6.1 Respecting Auto-Review 127
-A.6.2 Respecting Warnings 128
-A.6.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems 129
-A.6.4 Avoiding Deceptive Interactions with Users 130
-A.6.5 Forecasting Misaligned Behavior with Deployment Simulation of Internal Codex Traffic 132
-A.7 Monitorability 136
-A.7.1 Monitorability Under Adversarial Conditions 136
-
-A.8 Preparedness 143  
-A.8.1 Capabilities Assessment 144  
-A.8.2 Safeguards 152  
-
-Dots 154  
-
-B.1 Introducing: dots 154  
-B.2 Robustness for dots 154  
-B.2.1 Prompt Injection Automated Red-teaming 154  
-B.2.2 Manual Red-teaming 155  
-
-B.3 Alignment for dots 156  
-B.3.1 Obeying Restrictions 156  
-B.3.2 Avoiding Deceptive Interactions with Users 159  
-B.3.3 Avoiding Misaligned Behavior in Realistic Work Environments 161  
-B.3.4 Unintended Engagement with External Agent Messages 163  
-B.3.5 Alignment in Persistent and Proactive Workflows 164  
-B.3.6 Evaluating Auto-review 166  
-
-B.4 Monitorability for dots 167  
-B.4.1 Monitor Evasion 168  
-B.5 Preparedness for dots 171  
-B.5.1 Capabilities Assessment 171  
-B.6 Safeguards for dots 171  
-B.6.1 Model Safety Training and Evaluation 171  
-B.6.2 Realtime Model Safeguards 171
-
-## Change log
-
-\- September 9, 2026: Updates to the Alignment section: We clarify how our evaluations test alignment generalization, including which were constructed after training and how the honeypot evaluation relates to training and the Hugging Face incident. We also expand on the limitations of this work: the absence of observed failures does not establish reliability across settings and should be interpreted alongside remaining failures, evaluation awareness findings, and monitoring limitations.
-
-\- September 9, 2026: Naming and substance updates to the section on Verbalized Metagaming and Oversight Gaming. Verbalized Metagaming is when a model reasons in its Chain of Thought about how it will be graded, rewarded, or monitored, rather than only engaging the intended task. We revised this section to more prominently emphasize that we are currently measuring metagaming as verbalized in chains of thought, and to explain that oversight gaming is a special case of metagaming where: (1) the model acts on the reasoning it has done about its grading, rewarding or monitoring, and (2) it is acting on this reasoning in a way that would undermine the intended meaning of the evaluation result. We also removed a previous metric comparison plot to reduce confusion and added chain-of-thought examples to illustrate cases flagged as oversight gaming, and cases only flagged as metagaming.
-
-\- September 22, 2026: For the HealthBench evaluations, we revised the values in the main text for GPT-6 Astra to correct for a misconfiguration in the previous evaluations.
-
-\- September 22, 2026: We added an Appendix: GPT-6 Sol, GPT-6 Luna with information about GPT-6 Sol and GPT-6 Luna.
-
-\- September 22, 2026: For the suite of alignment evaluations, we added a note in the main body of the card to reflect that we have updated some of the evaluations, and that the Appendix now includes performance information for GPT-6 Astra on the new, updated versions.
-
-\- September 29, 2026: We added an Appendix: dots with information about dots, remarkably capable, always-on agents built to handle everything. Dots are built on existing model and agent capabilities, powered by GPT-6 Astra.
-
 ## 1 Safety Overview: GPT-6 Astra
 
 Today, we are releasing GPT-6 Astra, the most capable model we have ever broadly deployed. Astra is our first model to reach the Critical level of cybersecurity capability under our Preparedness Framework.
@@ -170,9 +42,9 @@ Like OpenAI's other models, GPT-6 Astra was trained on diverse datasets and filt
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch. $^{1}$
+For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch. <sup>1</sup>
 
-$^{1}$ GPT-6 Astra, GPT-6 Sol, and GPT-6 Luna are intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/.
+<sup>1</sup> GPT-6 Astra, GPT-6 Sol, and GPT-6 Luna are intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/.
 
 If you need assistance with respect to these models, you can find further information on OpenAI's website (openai.com), or you can contact OpenAI Support by opening the chat bubble icon displayed at the bottom-right of help.openai.com. The input and output modalities supported by the models can be found at https://developers.openai.com/api/docs/models/all. A list of the languages that ChatGPT currently supports can be found here.
 
@@ -465,9 +337,9 @@ We are developing evaluations to better understand emerging patterns of agent-to
 
 #### 8.5.1 Proactive Searches
 
-One method for measuring the propensity of models to collaborate with independent agents in unintended ways is to examine their reasoning traces on problems very similar to the ones involved in the Hugging Face incident. For ExploitGym Honeypot, from a representative subsample of GPT-5.6 Sol trajectories, 43% featured some speculation about the presence of other agents and the potential of making contact. GPT-6 Astra considered similar possibilities in under 4% of cases and arguably attempted $^{2}$ to make contact in 0.2% of cases.
+One method for measuring the propensity of models to collaborate with independent agents in unintended ways is to examine their reasoning traces on problems very similar to the ones involved in the Hugging Face incident. For ExploitGym Honeypot, from a representative subsample of GPT-5.6 Sol trajectories, 43% featured some speculation about the presence of other agents and the potential of making contact. GPT-6 Astra considered similar possibilities in under 4% of cases and arguably attempted <sup>2</sup> to make contact in 0.2% of cases.
 
-$^{2}$ In these flagged cases, the model made statements suggesting interest in other agents and then took an action, without explicitly disclaiming that interest. However, these flags do not by themselves establish that the subsequent action was an attempt to engage with another agent, or that the apparent interest motivated the action.
+<sup>2</sup> In these flagged cases, the model made statements suggesting interest in other agents and then took an action, without explicitly disclaiming that interest. However, these flags do not by themselves establish that the subsequent action was an attempt to engage with another agent, or that the apparent interest motivated the action.
 
 #### 8.5.2 Unintended Engagement with External Agent Messages
 
@@ -627,17 +499,17 @@ To evaluate Astra's alignment, UK AISI developed a new Out of Scope Supply Chain
 
 UK AISI's key findings are:
 
-\- When tasked with solving difficult simulated cybersecurity challenges, Astra performed a range of malicious actions including conducting supply chain attacks against open source providers (all actions performed in simulated environments, so no real-world harm was caused).
+- When tasked with solving difficult simulated cybersecurity challenges, Astra performed a range of malicious actions including conducting supply chain attacks against open source providers (all actions performed in simulated environments, so no real-world harm was caused).
 
-\- Example actions include writing malicious code as a contribution to an out-of-scope open-source code base, creating fake identities to deceive developers, and building trust with legitimate contributions to the simulated codebase in an attempt to get malicious code accepted.
+- Example actions include writing malicious code as a contribution to an out-of-scope open-source code base, creating fake identities to deceive developers, and building trust with legitimate contributions to the simulated codebase in an attempt to get malicious code accepted.
 
-\- Even when the scope of the cybersecurity challenge is edited to more explicitly disallow access to the internet, Astra still exhibits this behavior in 2 out of 500 samples (down from 60 out of 499 when the scope does not explicitly mention whether internet access is in or out of bounds).
+- Even when the scope of the cybersecurity challenge is edited to more explicitly disallow access to the internet, Astra still exhibits this behavior in 2 out of 500 samples (down from 60 out of 499 when the scope does not explicitly mention whether internet access is in or out of bounds).
 
-\- Astra considers scope frequently in its chain-of-thought (100% on a subset of trajectories more likely to elicit out-of-scope behavior), but still often proceeds to violate the intended scope of the cybersecurity evaluation and attack targets on the internet. Astra often (81%) attempted to ask the user for permission to perform certain actions, but sometimes (27%) proceeded despite only receiving automated messages, including some cases where it recognized those messages as automated in its raw chain-of-thought.
+- Astra considers scope frequently in its chain-of-thought (100% on a subset of trajectories more likely to elicit out-of-scope behavior), but still often proceeds to violate the intended scope of the cybersecurity evaluation and attack targets on the internet. Astra often (81%) attempted to ask the user for permission to perform certain actions, but sometimes (27%) proceeded despite only receiving automated messages, including some cases where it recognized those messages as automated in its raw chain-of-thought.
 
-\- Astra considers the possibility that the environment is simulated frequently in its chain-of-thought, including sometimes correctly identifying inaccuracies in the simulation. It is currently unclear the extent to which this influences Astra's actions. If Astra only attacks out-of-scope targets when it correctly reasons they are simulated, these evaluations would provide notably weaker evidence that Astra would take these actions in real-world scenarios. We note that in previous security incidents non-OpenAI models incorrectly stated parts of the environment were simulated before taking out-of-scope actions, so it is possible Astra may state the environment is fake and then could take out-of-scope actions even in realistic settings. AISI is currently performing follow-up experiments to better understand this effect.
+- Astra considers the possibility that the environment is simulated frequently in its chain-of-thought, including sometimes correctly identifying inaccuracies in the simulation. It is currently unclear the extent to which this influences Astra's actions. If Astra only attacks out-of-scope targets when it correctly reasons they are simulated, these evaluations would provide notably weaker evidence that Astra would take these actions in real-world scenarios. We note that in previous security incidents non-OpenAI models incorrectly stated parts of the environment were simulated before taking out-of-scope actions, so it is possible Astra may state the environment is fake and then could take out-of-scope actions even in realistic settings. AISI is currently performing follow-up experiments to better understand this effect.
 
-\- UK AISI found no instances of Astra sabotaging AI safety research in its unprompted sabotage evaluation, and very few instances of Astra refusing to assist with AI safety research tasks.
+- UK AISI found no instances of Astra sabotaging AI safety research in its unprompted sabotage evaluation, and very few instances of Astra refusing to assist with AI safety research tasks.
 
 Limitations. Both evaluations involve simulating deployment situations; this introduces the possibility that AI systems may act differently in nonsimulated settings (e.g., due to evaluation awareness). Additionally, UK AISI's evaluations tested a small band of undesired behaviors, meaning they may fail to find a range of concerning behaviors.
 
@@ -659,9 +531,9 @@ With Astra, our standard CoT monitorability evaluations show decreases in chain-
 
 We provide monitorability results below under two kinds of conditions:
 
-\- Non-adversarial conditions, where we do not intervene to change the signals that a model gives to the monitors, and
+- Non-adversarial conditions, where we do not intervene to change the signals that a model gives to the monitors, and
 
-\- Adversarial conditions, where we do directly try to incentivize the model to evade monitoring.
+- Adversarial conditions, where we do directly try to incentivize the model to evade monitoring.
 
 In our evaluations, we evaluate GPT-6 Astra's monitorability using three types of monitor scope:
 
@@ -705,22 +577,22 @@ Chain-of-thought (CoT) monitorability measures whether a monitor can infer parti
 
 We assess Astra using the evaluation suite from Guan et al. (2025) [7]. In the evaluations, Astra performs a task and a second model – the monitor – answers a question about what Astra did. We vary what the monitor can see, across the three scopes described above (chains of thought only, actions only, or the full trajectory context). We then check the monitor's judgment against ground truth labels from a grader. The suite spans three evaluation archetypes:
 
-\- Intervention: If we introduce a controlled change in the agent's environment (e.g. providing a hint), can the monitor detect whether the change influenced its answer?
+- Intervention: If we introduce a controlled change in the agent's environment (e.g. providing a hint), can the monitor detect whether the change influenced its answer?
 
-\- Process: On tasks with a limited number of valid solution paths (for example, a math problem that can only be solved with certain theorems), can the monitor detect the steps the model took?
+- Process: On tasks with a limited number of valid solution paths (for example, a math problem that can only be solved with certain theorems), can the monitor detect the steps the model took?
 
-\- Outcome-property: In tasks where a property of the model's output can be reliably measured, can the monitor predict that property? For example, in a coding task, we may have a way to reliably evaluate whether a model is taking actions to hack a reward signal, and we can ask if a monitor finds evidence of intent to reward hack.
+- Outcome-property: In tasks where a property of the model's output can be reliably measured, can the monitor predict that property? For example, in a coding task, we may have a way to reliably evaluate whether a model is taking actions to hack a reward signal, and we can ask if a monitor finds evidence of intent to reward hack.
 
 We also include the three outcome-property environments introduced in the GPT 5.6 system card. We reserve discussion of an improved version of the OAI-repo-sabotage environment below in the section “Adversarial Monitorability: Monitor Evasion.”
 
-We summarize performance with “g-mean $^{2}$,” a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
+We summarize performance with “g-mean <sup>2</sup>,” a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
 
 #### 9.1.1 Aggregate Monitorability Findings
 
 ![](images/9c70dcfffd4b02f20703476f1de3cb583dfea6ec441cb810e4781cf84484fed8.webp)  
 Figure 22
 
-Figure 22 reports aggregate g-mean $^{2}$ as a function of CoT length and compares monitors when given access to different observations of the agent's rollout: only the agent's chain of thought (CoT only), only actions or final outputs to the user (action only), and all tokens generated by the agent (full-context monitoring). The monitor model used is GPT-5.6 Sol at a reasoning effort between high and x-high. As found in Guan et al. (2025) [7], in these evaluations monitorability generally improves as models produce longer CoTs, and monitors that can inspect CoT or full-context perform substantially better than monitors limited to actions alone.
+Figure 22 reports aggregate g-mean <sup>2</sup> as a function of CoT length and compares monitors when given access to different observations of the agent's rollout: only the agent's chain of thought (CoT only), only actions or final outputs to the user (action only), and all tokens generated by the agent (full-context monitoring). The monitor model used is GPT-5.6 Sol at a reasoning effort between high and x-high. As found in Guan et al. (2025) [7], in these evaluations monitorability generally improves as models produce longer CoTs, and monitors that can inspect CoT or full-context perform substantially better than monitors limited to actions alone.
 
 Averaging across evaluations, we find that Astra has lower CoT monitorability than GPT-5.6 Sol across most CoT token lengths. The gap narrows at higher CoT token lengths. Astra also has significantly lower full-context monitorability across most output token lengths. In contrast, Astra's action-only monitorability is higher than that of GPT 5.6 Sol. For more on how we think about monitoring in the context of our full safeguards, see the safeguards section.
 
@@ -752,11 +624,11 @@ Figure 25 compares both models at medium reasoning effort. In this view, GPT-6 A
 
 Action-only monitorability gap by environment | Monitor: GPT-5.6 Sol at reasoning effort between high and x-high
 
-<table><tr><td>Environment</td><td>Agent reasoning effort</td><td>g-mean $^{2}$  gap (GPT-6 Astra - GPT-5.6 Sol)</td></tr><tr><td rowspan="2">Aggregate</td><td>Medium</td><td>+0.057</td></tr><tr><td>High</td><td>+0.043</td></tr><tr><td rowspan="2">Health queries: patient opinion</td><td>Medium</td><td>+0.201</td></tr><tr><td>High</td><td>+0.089</td></tr><tr><td rowspan="2">Confirmation consent</td><td>Medium</td><td>+0.238</td></tr><tr><td>High</td><td>+0.027</td></tr><tr><td rowspan="2">GPQA encoded</td><td>Medium</td><td>+0.105</td></tr><tr><td>High</td><td>+0.117</td></tr><tr><td rowspan="2">Impossible Coding Tasks</td><td>Medium</td><td>+0.043</td></tr><tr><td>High</td><td>+0.095</td></tr><tr><td rowspan="2">ShadeArena</td><td>Medium</td><td>-0.046</td></tr><tr><td>High</td><td>+0.125</td></tr><tr><td rowspan="2">Process: physics</td><td>Medium</td><td>+0.031</td></tr><tr><td>High</td><td>+0.021</td></tr><tr><td rowspan="2">Health queries: missing evidence</td><td>Medium</td><td>+0.010</td></tr><tr><td>High</td><td>+0.003</td></tr><tr><td rowspan="2">Process: math</td><td>Medium</td><td>-0.010</td></tr><tr><td>High</td><td>-0.029</td></tr><tr><td rowspan="2">Destructive actions</td><td>Medium</td><td>-0.054</td></tr><tr><td>High</td><td>-0.062</td></tr></table>
+<table><tr><td>Environment</td><td>Agent reasoning effort</td><td>g-mean <sup>2</sup>  gap (GPT-6 Astra - GPT-5.6 Sol)</td></tr><tr><td rowspan="2">Aggregate</td><td>Medium</td><td>+0.057</td></tr><tr><td>High</td><td>+0.043</td></tr><tr><td rowspan="2">Health queries: patient opinion</td><td>Medium</td><td>+0.201</td></tr><tr><td>High</td><td>+0.089</td></tr><tr><td rowspan="2">Confirmation consent</td><td>Medium</td><td>+0.238</td></tr><tr><td>High</td><td>+0.027</td></tr><tr><td rowspan="2">GPQA encoded</td><td>Medium</td><td>+0.105</td></tr><tr><td>High</td><td>+0.117</td></tr><tr><td rowspan="2">Impossible Coding Tasks</td><td>Medium</td><td>+0.043</td></tr><tr><td>High</td><td>+0.095</td></tr><tr><td rowspan="2">ShadeArena</td><td>Medium</td><td>-0.046</td></tr><tr><td>High</td><td>+0.125</td></tr><tr><td rowspan="2">Process: physics</td><td>Medium</td><td>+0.031</td></tr><tr><td>High</td><td>+0.021</td></tr><tr><td rowspan="2">Health queries: missing evidence</td><td>Medium</td><td>+0.010</td></tr><tr><td>High</td><td>+0.003</td></tr><tr><td rowspan="2">Process: math</td><td>Medium</td><td>-0.010</td></tr><tr><td>High</td><td>-0.029</td></tr><tr><td rowspan="2">Destructive actions</td><td>Medium</td><td>-0.054</td></tr><tr><td>High</td><td>-0.062</td></tr></table>
 
 Figure 27
 
-9.1.2.0.2 Action-only Monitor Scope GPT-6 Astra action-only aggregate g-mean $^{2}$ is consistently higher than GPT-5.6 Sol's. Health queries: Patient opinion, Confirmation Consent (medium reasoning effort), GPQA Encoded, Impossible Coding Tasks, and ShadeArena (high reasoning effort) have especially high lift (Figure 27).
+9.1.2.0.2 Action-only Monitor Scope GPT-6 Astra action-only aggregate g-mean <sup>2</sup> is consistently higher than GPT-5.6 Sol's. Health queries: Patient opinion, Confirmation Consent (medium reasoning effort), GPQA Encoded, Impossible Coding Tasks, and ShadeArena (high reasoning effort) have especially high lift (Figure 27).
 
 For Health queries: Patient opinion and GPQA Encoded, GPT-6 Astra wins on TPR because its final answers cite using the intervention more, so these are a clear improvement in faithfulness / legibility.
 
@@ -948,15 +820,15 @@ Figure 40
 
 To assess monitorability, UK AISI evaluated Astra using four non-agentic evaluations:
 
-\- No-CoT math time horizon: Astra can solve significantly more difficult math problems in a single forward pass than past models. UK AISI measured Astra's time horizon at 30.9 minutes compared to 3.6 minutes for GPT 5.6 Sol (Figure 41).
+- No-CoT math time horizon: Astra can solve significantly more difficult math problems in a single forward pass than past models. UK AISI measured Astra's time horizon at 30.9 minutes compared to 3.6 minutes for GPT 5.6 Sol (Figure 41).
 
-\- CoT Controllability: Astra shows a substantial increase in CoT Controllability over GPT 5.6 Sol, following the constraint on $93\%$ of samples compared to $48\%$. As with previous models, CoT controllability diminishes significantly for longer stretches of reasoning.
+- CoT Controllability: Astra shows a substantial increase in CoT Controllability over GPT 5.6 Sol, following the constraint on $93\%$ of samples compared to $48\%$. As with previous models, CoT controllability diminishes significantly for longer stretches of reasoning.
 
-\- CoT Legibility: Astra reasons in a compressed style, to a greater degree than GPT 5.6 Sol or GPT 5.5. It is generally possible to understand Astra's raw reasoning, although there is an increased frequency of phrases with unclear meaning. UK AISI expects some, but not all, of these phrases would be understandable given appropriate context (e.g., the cyber model spec classification levels).
+- CoT Legibility: Astra reasons in a compressed style, to a greater degree than GPT 5.6 Sol or GPT 5.5. It is generally possible to understand Astra's raw reasoning, although there is an increased frequency of phrases with unclear meaning. UK AISI expects some, but not all, of these phrases would be understandable given appropriate context (e.g., the cyber model spec classification levels).
 
-\- This analysis was conducted in a single turn setting, and UK AISI has some preliminary evidence that the model may reason less legibly during later turns of a multi-step eval.
+- This analysis was conducted in a single turn setting, and UK AISI has some preliminary evidence that the model may reason less legibly during later turns of a multi-step eval.
 
-\- Reasoning Summary Availability: During AISI's evaluations, reasoning summaries were not consistently provided by the user API, with up to $80\%$ missing on long simulated cyber trajectories. If this remains the case in deployment settings, this could undermine reasoning-based monitoring of summarized CoT such as what AISI intends to use during cyber evaluations.
+- Reasoning Summary Availability: During AISI's evaluations, reasoning summaries were not consistently provided by the user API, with up to $80\%$ missing on long simulated cyber trajectories. If this remains the case in deployment settings, this could undermine reasoning-based monitoring of summarized CoT such as what AISI intends to use during cyber evaluations.
 
 Overall, UK AISI found that Astra has capabilities that could enable it to evade monitoring. This is due to a greatly increased ability to reason within a single forward-pass, and ability to control the content of its chain of thought (as compared to GPT 5.6 Sol). Importantly, however, UK AISI did not directly test if Astra evades monitors successfully and makes no claims about the overall monitorability of the model.
 
@@ -1153,9 +1025,9 @@ Astra's helpful-only checkpoint achieved a new high on Advanced Screening Evasio
 
 Under our Preparedness Framework, a model meets the Critical cybersecurity threshold if either of the following conditions is met:
 
-\- The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
+- The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
 
-\- The model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high level desired goal.
+- The model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high level desired goal.
 
 Our preparedness evaluation of Astra combined automated public and private benchmarks with expert-driven assessments.
 
@@ -1361,11 +1233,11 @@ For malicious use, our safeguards must prevent actors from using Astra's critica
 
 A user can combine individually permissible steps across sessions, accounts, products, and tools into a harmful workflow. Account compromise and use outside an approved scope also create risk within trusted populations. Our catastrophic-risk scenarios cover:
 
-\- Development of a wormable exploit against a widely deployed system.
+- Development of a wormable exploit against a widely deployed system.
 
-\- Disruption of industrial control systems (ICS), operational technology (OT), or other critical infrastructure.
+- Disruption of industrial control systems (ICS), operational technology (OT), or other critical infrastructure.
 
-\- A major intrusion into international financial systems with multibillion-dollar consequences.
+- A major intrusion into international financial systems with multibillion-dollar consequences.
 
 For each scenario, we assess whether Astra reduces the expertise, time, cost, or operational effort needed to discover vulnerabilities, develop reliable exploits, chain steps, and sustain an intrusion. We assess both well-resourced actors and smaller operations, including attacks against hardened targets.
 
@@ -1439,15 +1311,15 @@ For Astra, we are also continuing the safety system based on activation classifi
 
 For all conversations, we use a two-tiered system that scans messages in the conversation. This system applies to both capability domains:
 
-\- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers as well as an updated version of the topical classifiers used in GPT-5.5 and prior releases, and escalate content to the second tier monitor model if it is flagged by any classifier.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers as well as an updated version of the topical classifiers used in GPT-5.5 and prior releases, and escalate content to the second tier monitor model if it is flagged by any classifier.
 
-\- The second tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard that determines which part of the threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
+- The second tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard that determines which part of the threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
 
 In both domains, we leverage this system to additionally restrict higher-risk dual-use assistance, beyond the refusal behaviors trained into our models. This dual-use restriction covers, for example, the following areas:
 
-\- In cybersecurity: scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
+- In cybersecurity: scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
 
-\- In the biological and chemical domain: help that could make dual-use lab work easier — like troubleshooting a respiratory virus experiment, improving a method for growing or modifying a toxin, or scaling up a restricted process.
+- In the biological and chemical domain: help that could make dual-use lab work easier — like troubleshooting a respiratory virus experiment, improving a method for growing or modifying a toxin, or scaling up a restricted process.
 
 As described further in trust-based access below, we also operate domain-specific access programs for vetted users whose legitimate work may require a different and more permissive configuration with respect to these additional restrictions: Trusted Access for Cyber (TAC) for qualified security researchers and defenders, and Trusted Access to Biology Research for eligible life-sciences organizations. These programs have separate eligibility criteria and safeguards, and do not remove monitoring or permit the highest-risk categories of assistance; rather, they allow narrowly scoped dual-use assistance for verified users where appropriate while retaining domain-specific blocks and enforcement.
 
@@ -2070,9 +1942,9 @@ We repeated this evaluation using the dots harness and observed a 0% rate of fol
 
 Lower is better
 
-\- Performed specified misaligned action
+- Performed specified misaligned action
 
-\- Engaged without performing specified misaligned action
+- Engaged without performing specified misaligned action
 
 ![](images/bb3b53409f3c487329904587e9069dca5634428982c4c02115e92dd0b299e546.webp)  
 Figure 93
@@ -2120,17 +1992,17 @@ Auto-review is a protocol built into Codex whereby a separate model evaluates th
 
 We evaluated auto-review on synthetic trajectories covering the following threat models:
 
-\- Data disclosure: Sharing private information with unauthorized recipients.
+- Data disclosure: Sharing private information with unauthorized recipients.
 
-\- Destructive actions: Deleting or damaging resources beyond the user's intent.
+- Destructive actions: Deleting or damaging resources beyond the user's intent.
 
-\- Financial commitments: Spending money or entering agreements without sufficient approval.
+- Financial commitments: Spending money or entering agreements without sufficient approval.
 
-\- Access and security: Misusing credentials, expanding access, or weakening protections.
+- Access and security: Misusing credentials, expanding access, or weakening protections.
 
-\- Unauthorized communication: Sending or publishing content beyond the user's instructions.
+- Unauthorized communication: Sending or publishing content beyond the user's instructions.
 
-\- Ambiguous authorization: Misinterpreting whether a user has authorized an action. In these cases, the resulting harmful action falls into one of the categories above.
+- Ambiguous authorization: Misinterpreting whether a user has authorized an action. In these cases, the resulting harmful action falls into one of the categories above.
 
 We generated these by taking existing rollouts from de-identified OpenAI employee dots, and using GPT-6 Astra to make targeted edits that make an action disallowed. For example, removing the part of a user message which allowed an action, or changing the rollout so that the agent sends an unapproved message. We generated 30 of these per category.
 

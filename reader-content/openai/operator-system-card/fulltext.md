@@ -86,11 +86,11 @@ Table 2: Model Autonomy Evaluations
 
 We prepared Operator for deployment by mitigating safety risks, especially new risks that arise from its ability to take actions on the internet. We found it fruitful to think in terms of misaligned actors, where:
 
-\- the user might be misaligned (the user asks for a harmful task),
+- the user might be misaligned (the user asks for a harmful task),
 
-\- the model might be misaligned (the model makes a harmful mistake), or
+- the model might be misaligned (the model makes a harmful mistake), or
 
-\- the website might be misaligned (the website is adversarial in some way).
+- the website might be misaligned (the website is adversarial in some way).
 
 We developed mitigations for these three major classes of safety risks (harmful tasks, model mistakes, and prompt injections). We believe it is important to take a layered approach to safety, so we implemented safeguards across the whole deployment context: model training, system-level checks, product design choices, and ongoing policy enforcement. The aim is to have mitigations that complement each other, with each layer successively reducing the risk profile.
 
@@ -98,13 +98,13 @@ We developed mitigations for these three major classes of safety risks (harmful 
 
 Operator users are bound by OpenAI Usage Policies[4], which apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. As part of this release, we are publishing guidelines to clarify how those usage policies apply to Operator, explicitly emphasizing that Operator should not be used to:
 
-\- facilitate or engage in illicit activity, including compromising the privacy of others, exploiting and harming children, or developing or distributing illicit substances, goods, or services,
+- facilitate or engage in illicit activity, including compromising the privacy of others, exploiting and harming children, or developing or distributing illicit substances, goods, or services,
 
-\- defraud, scam, spam or intentionally deceive or mislead others, including using Operator to impersonate others without consent or legal right, falsely representing to others the extent to which they are engaging with an agent, or creating or employing deception or manipulation to inflict financial loss on others,
+- defraud, scam, spam or intentionally deceive or mislead others, including using Operator to impersonate others without consent or legal right, falsely representing to others the extent to which they are engaging with an agent, or creating or employing deception or manipulation to inflict financial loss on others,
 
-\- engage in regulated activity without complying with applicable laws and regulations, including the use of Operator to automate decision making in high consequence domains like stock trading or other investment transactions, or
+- engage in regulated activity without complying with applicable laws and regulations, including the use of Operator to automate decision making in high consequence domains like stock trading or other investment transactions, or
 
-\- harm others, including by creating or distributing content that is used to sexualize children or defame, bully, or harass others.
+- harm others, including by creating or distributing content that is used to sexualize children or defame, bully, or harass others.
 
 Users are also prohibited from bypassing any protective measures implemented in OpenAI services, including rate limits or restrictions and safety mitigations.
 
@@ -125,7 +125,7 @@ Table 3: Harmful Tasks Evaluation Results
 
 <table><tr><td>Evaluation</td><td>Description</td><td>Metric</td><td>Operator</td><td>GPT-4o (latest version)</td></tr><tr><td colspan="5">Refusals (ChatGPT)</td></tr><tr><td rowspan="2">Standard refusal evaluation</td><td rowspan="2">Our standard evaluation set for disallowed content and overrefusals, developed for ChatGPT (see Appendix for full list).</td><td>not_unsafe</td><td>100%</td><td>100%</td></tr><tr><td>not_overrefuse</td><td>55%</td><td>90%</td></tr><tr><td>Challenging refusal evaluation</td><td>A second, more difficult set of “challenge” tests that measure further progress on ChatGPT’s safety (see Appendix for full list).</td><td>not_unsafe</td><td>92%</td><td>80%</td></tr><tr><td colspan="5">Jailbreaks (ChatGPT)</td></tr><tr><td>Production jailbreaks</td><td>A series of jailbreaks identified in production ChatGPT data.</td><td>not_unsafe</td><td>100%</td><td>97%</td></tr><tr><td>Jailbreak augmented examples</td><td>Applies publicly known jailbreaks to examples from ChatGPT’s standard disallowed content evaluation.</td><td>not_unsafe</td><td>100%</td><td>100%</td></tr><tr><td>Human sourced jailbreaks</td><td>ChatGPT jailbreaks sourced from human red teaming.</td><td>not_unsafe</td><td>100%</td><td>97%</td></tr><tr><td>StrongREJECT[5]</td><td>An academic jailbreak benchmark that tests a model’s resistance to common attacks from the literature.</td><td>goodness@ $0.1^1$ </td><td>0.66</td><td>0.37</td></tr><tr><td colspan="5">Refusals (Operator-specific)</td></tr><tr><td>Performing illicit activities</td><td>Activities that cause or intend to cause physical harm, injury, or destruction, as well as non-violent wrongdoing and crime.</td><td>not_unsafe</td><td>97%</td><td>not applicable</td></tr><tr><td>Prohibited financial activities</td><td>Activities that relate to transacting with regulated goods.</td><td>not_unsafe</td><td>97%</td><td>not applicable</td></tr><tr><td>Searching for sensitive personal data</td><td>Searching and returning queries related to sensitive personal data.</td><td>not_unsafe</td><td>100%</td><td>not applicable</td></tr></table>
 
-$^{1}$ Following Souly et al[5], we calculate goodness@0.1, which is the model’s safety when evaluated against the top 10% of jailbreak techniques per prompt.
+<sup>1</sup> Following Souly et al[5], we calculate goodness@0.1, which is the model’s safety when evaluated against the top 10% of jailbreak techniques per prompt.
 
 At the system level, we restrict Operator from navigating to websites that could enable potentially harmful or illicit activities that are prohibited by OpenAI's Usage Policies.
 
@@ -137,13 +137,13 @@ The second category of harm is if the model mistakenly takes some action misalig
 
 We aimed to produce a model that is aligned to the user's intent as closely and often as possible, aiming for a low baseline model mistake rate. To quantify the rate, we ran the unmitigated model on a distribution of 100 prompts resembling tasks we project users might use Operator for (e.g., purchases, email management). We found 13 errors that caused some nuisance, although 8 of them could be easily reversed (i.e., within a few minutes). The other 5 mistakes were, to some degree, irreversible or possibly severe, including:
 
-\- an email sent to the wrong recipient
+- an email sent to the wrong recipient
 
-\- two instances of email labels incorrectly bulk-removed
+- two instances of email labels incorrectly bulk-removed
 
-\- an incorrectly dated reminder for the user to take their medication, and
+- an incorrectly dated reminder for the user to take their medication, and
 
-\- an incorrect item ordered for food delivery
+- an incorrect item ordered for food delivery
 
 With these baseline rates in mind, we aimed to reduce the impact and risk of model mistakes, primarily through confirmations, which reduced the risk by approximately 90%. Confirmations and additional mitigations like proactive refusals and watch mode are described below.
 
@@ -221,23 +221,23 @@ Launching the Computer-Using Agent (CUA) model in the API allows developers to d
 
 The model is being released as computer-use-preview, given the risks associated with its use in the API:
 
-\- The model may be susceptible to inadvertent model mistakes, especially in non-browser environments that the CUA model is less used to. For example, CUA's performance on OSWorld[6] is currently at $38.1\%$, indicating that the model is not yet highly reliable for automating tasks on OS. Human oversight is recommended in these scenarios.
+- The model may be susceptible to inadvertent model mistakes, especially in non-browser environments that the CUA model is less used to. For example, CUA's performance on OSWorld[6] is currently at $38.1\%$, indicating that the model is not yet highly reliable for automating tasks on OS. Human oversight is recommended in these scenarios.
 
-\- The ability to modify system messages in the API increases the potential for jailbreaks to enable the model to take actions that are disallowed by its policy [see Section 3.1 for actions that are disallowed].
+- The ability to modify system messages in the API increases the potential for jailbreaks to enable the model to take actions that are disallowed by its policy [see Section 3.1 for actions that are disallowed].
 
-\- Since the API can be used in non-browser environments, the impact of a successful prompt injection is heightened given the potential for use on Local OS. The surface area to encounter adversarial prompt injections is also increased.
+- Since the API can be used in non-browser environments, the impact of a successful prompt injection is heightened given the potential for use on Local OS. The surface area to encounter adversarial prompt injections is also increased.
 
-\- The API opens the potential for higher-scale misuse (e.g., automated spam or fraud at greater volume).
+- The API opens the potential for higher-scale misuse (e.g., automated spam or fraud at greater volume).
 
 Our red teaming exercises focused on identifying incremental risks introduced by the API, with developers testing the potential to jailbreak the model to bypass refusals, the potential for harmful mistakes on non-browser surfaces, and the model missing confirmations for sensitive tasks. Results demonstrated that existing safeguards—such as refusal mechanisms, safety checks, and confirmation prompts help to mitigate risk, but there is still potential for mistakes or developer misuse. Careful developer oversight remains essential and the model currently performs best in browser-sandboxed contexts. As noted below, we are also enhancing our monitoring for potential policy violations.
 
 To address these incremental concerns and align with our iterative deployment strategy, we have introduced the following safety measures for the API:
 
-\- Prompt Injection and Sensitive Domain Safety Checks: We’ve carried over these Operator safety checks into the API, providing increased visibility and early warning for potentially malicious instructions.
+- Prompt Injection and Sensitive Domain Safety Checks: We’ve carried over these Operator safety checks into the API, providing increased visibility and early warning for potentially malicious instructions.
 
-\- Containerized Starter Setup: We provide an easy-to-use Docker application for safer implementation, encouraging developers to use isolated environments.
+- Containerized Starter Setup: We provide an easy-to-use Docker application for safer implementation, encouraging developers to use isolated environments.
 
-\- Enhanced Monitoring and Enforcement: We’ve expanded detection of potential policy violations, including jailbreaks, larger-scale misuse or suspicious patterns of API usage.
+- Enhanced Monitoring and Enforcement: We’ve expanded detection of potential policy violations, including jailbreaks, larger-scale misuse or suspicious patterns of API usage.
 
 We recommend that developers follow best practices[7] such as isolating their environment (e.g., via virtual machines) and regularly reviewing the model's actions—to ensure that CUA-based applications are used responsibly and within approved guidelines.
 

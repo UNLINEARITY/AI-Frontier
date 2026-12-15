@@ -42,13 +42,13 @@ Software: Training was done using JAX and ML Pathways.
 
 Gemini Omni Flash is distributed in the following channels; respective documentation shared in line:
 
-\- Gemini App
+- Gemini App
 
-\- YouTube
+- YouTube
 
-\- Google Flow
+- Google Flow
 
-\- Google Flow Music
+- Google Flow Music
 
 ## Intended Usage and Limitations
 
@@ -62,13 +62,13 @@ Acceptable Usage: Google's Generative AI Prohibited Use Policy applies to uses o
 
 Evaluation Approach: Gemini Omni Flash was developed in partnership with internal safety, security, and responsibility teams. A range of evaluations and red teaming activities were conducted to help improve the model safety and inform decision-making. These evaluations and activities align with Google's AI Principles and responsible AI approach, as well as Google's Generative AI policies (e.g. Gen AI Prohibited Use Policy and the Gemini API Additional Terms of Service). Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Red Teaming conducted by specialist teams who sit outside of the model development team, across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
+- Human Red Teaming conducted by specialist teams who sit outside of the model development team, across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
 
-\- Automated Red Teaming to dynamically evaluate Gemini Omni Flash for safety and security considerations at scale, complementing human red teaming and static evaluations;
+- Automated Red Teaming to dynamically evaluate Gemini Omni Flash for safety and security considerations at scale, complementing human red teaming and static evaluations;
 
-\- Ethics & Safety Reviews conducted ahead of the model's release.
+- Ethics & Safety Reviews conducted ahead of the model's release.
 
 Responsible Innovation: AI multimodal generation and editing tools can help lower barriers to entry and transform education through personalized audio-visual content. Beyond direct applications, its impact extends to advanced research.
 
@@ -84,8 +84,8 @@ We focused on two main content safety areas:
 
 Similar to our safety approach to our other Gemini models, we built safety at the core of Gemini Flash Omni:
 
-\- Pre-training mitigations: We used diverse synthetic captioning to improve the model's ability to accurately represent a wide variety of concepts
+- Pre-training mitigations: We used diverse synthetic captioning to improve the model's ability to accurately represent a wide variety of concepts
 
-\- Post-training mitigations: To maintain high information integrity and prevent unwanted outputs, we deployed advanced production filters and used SynthID, our digital watermarking tool to clearly verify AI-generated content
+- Post-training mitigations: To maintain high information integrity and prevent unwanted outputs, we deployed advanced production filters and used SynthID, our digital watermarking tool to clearly verify AI-generated content
 
 As part of editing videos, Gemini Omni Flash is capable of changing people's speech. For now, we are restricting this capability and working to better understand how to safely and responsibly bring it to our users

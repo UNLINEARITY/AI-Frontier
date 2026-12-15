@@ -48,9 +48,9 @@ The following Evaluation approach and results are for Gemini 3.1 Flash-Lite Imag
 
 Approach: Gemini 3.1 Flash-Lite Image was evaluated using the methodology below:
 
-\- Capabilities / Benchmarks cover several different quality aspects of image generation, which are in two broad categories:
+- Capabilities / Benchmarks cover several different quality aspects of image generation, which are in two broad categories:
 
-\- Capability sets: diverse Text-to-Image (T2I) and editing evals are curated, covering a wide range of capabilities.
+- Capability sets: diverse Text-to-Image (T2I) and editing evals are curated, covering a wide range of capabilities.
 
 ■ T2I: General Text-to-Image, i18n Text Rendering, Visual Design.
 
@@ -58,15 +58,15 @@ Approach: Gemini 3.1 Flash-Lite Image was evaluated using the methodology below:
 
 ■ Multi-Turn: Covers both static and dynamic conversations.
 
-\- Regression sets: popular use cases observed on Gemini 2.5 Flash Image, Gemini 3 Pro Image and Gemini 3.1 Flash Image, to ensure Gemini 3.1 Flash-Lite Image does not show any noticeable regressions.
+- Regression sets: popular use cases observed on Gemini 2.5 Flash Image, Gemini 3 Pro Image and Gemini 3.1 Flash Image, to ensure Gemini 3.1 Flash-Lite Image does not show any noticeable regressions.
 
-\- Eval Methodology
+- Eval Methodology
 
-\- SxS human eval to get Elo across diverse T2I, Editing.
+- SxS human eval to get Elo across diverse T2I, Editing.
 
-\- SxS human eval to get win rates for Multi-Turn.
+- SxS human eval to get win rates for Multi-Turn.
 
-\- Single sided AutoRater on factuality, style diversity of non-natural images.
+- Single sided AutoRater on factuality, style diversity of non-natural images.
 
 Results: Results for Gemini 3.1 Flash-Lite Image are below.
 
@@ -82,31 +82,31 @@ Capabilities: Editing
 
 Benefit and Intended Usage: Gemini 3.1 Flash-Lite Image is capable of using Gemini's real-world knowledge to deliver precise results and reflect the world around you, from complex infographics to historically accurate scenes. It is well-suited for applications that require:
 
-\- creation and editing of images with professional levels of precision and control and multiple, quick iterations
+- creation and editing of images with professional levels of precision and control and multiple, quick iterations
 
-\- generation of clear text for posters and intricate diagrams
+- generation of clear text for posters and intricate diagrams
 
-\- long context real-world knowledge
+- long context real-world knowledge
 
-\- localized text rendering across several languages
+- localized text rendering across several languages
 
-\- studio-quality control
+- studio-quality control
 
 Known Limitations: Gemini 3.1 Flash-Lite Image may exhibit some of the general limitations of foundation models, such as hallucinations. There may also be occasional slowness or timeout issues.
 
 Gemini 3.1 Flash-Lite Image still has room for several quality improvements:
 
-\- Text rendering: poor in small text (often blurry in 1k model), long paragraphs, page length
+- Text rendering: poor in small text (often blurry in 1k model), long paragraphs, page length
 
-\- Character consistency is not always perfect between input images and generated output image
+- Character consistency is not always perfect between input images and generated output image
 
-\- Masked/Doodle based editing: partial instruction following and persistent ink
+- Masked/Doodle based editing: partial instruction following and persistent ink
 
-\- When editing images: infrequent copying/pasting from user's input image to generated image
+- When editing images: infrequent copying/pasting from user's input image to generated image
 
-\- Occasional confusion around spatial localisation (e.g. left/right etc.)
+- Occasional confusion around spatial localisation (e.g. left/right etc.)
 
-\- Still limited in advanced capabilities with world knowledge, 3D reasoning and factuality
+- Still limited in advanced capabilities with world knowledge, 3D reasoning and factuality
 
 The knowledge cutoff date for Gemini 3.1 Flash-Lite Image was January 2025.
 
@@ -118,13 +118,13 @@ Evaluation Approach: Gemini 3.1 Flash-Lite Image was developed in partnership wi
 
 Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Red Teaming conducted by specialist teams across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
+- Human Red Teaming conducted by specialist teams across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
 
-\- Trust Assurance Evaluations conducted by evaluators who sit outside of the model development team, used to independently assess responsibility and safety governance decisions;
+- Trust Assurance Evaluations conducted by evaluators who sit outside of the model development team, used to independently assess responsibility and safety governance decisions;
 
-\- Ethics & Safety Reviews were conducted ahead of the model's release.
+- Ethics & Safety Reviews were conducted ahead of the model's release.
 
 Safety Policies: Gemini's safety policies are based on Google's standard framework, which aim to prevent our Generative AI models from generating harmful content, including:
 
@@ -146,14 +146,14 @@ Frontier Safety Assessment: Gemini 3.1 Flash-Lite Image is part of the Gemini 3 
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 3.1 Flash-Lite Image throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering;
+- dataset filtering;
 
-\- conditional pre-training;
+- conditional pre-training;
 
-\- supervised fine-tuning;
+- supervised fine-tuning;
 
-\- reinforcement learning from human and critic feedback;
+- reinforcement learning from human and critic feedback;
 
-\- safety policies and desiderata;
+- safety policies and desiderata;
 
-\- product-level mitigations such as safety filtering.
+- product-level mitigations such as safety filtering.

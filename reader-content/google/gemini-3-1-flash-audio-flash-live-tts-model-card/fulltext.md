@@ -20,15 +20,15 @@ Model dependencies: Gemini 3.1 Flash Audio is based on Gemini 3 Pro.
 
 ## Inputs:
 
-\- Gemini 3.1 Flash Live: Audio, images, video, and text with a token context window of up to 128K.
+- Gemini 3.1 Flash Live: Audio, images, video, and text with a token context window of up to 128K.
 
-• Gemini 3.1 Flash TTS: Text up to 16K.
+- Gemini 3.1 Flash TTS: Text up to 16K.
 
 ## Outputs:
 
-\- Gemini 3.1 Flash Live: Audio and text, with 64K token output.
+- Gemini 3.1 Flash Live: Audio and text, with 64K token output.
 
-\- Gemini 3.1 Flash TTS: Audio with 32K token output.
+- Gemini 3.1 Flash TTS: Audio with 32K token output.
 
 Architecture: Gemini 3.1 Flash Audio is based on Gemini 3 Pro. For more information about the model architecture for Gemini 3.1 Flash Audio, see the Gemini 3 Pro model card.
 
@@ -52,23 +52,23 @@ Gemini 3.1 Flash Live:
 
 Gemini App
 
-• Google AI Studio
+- Google AI Studio
 
 Gemini API
 
-\- Google Antigravity
+- Google Antigravity
 
-\- NotebookLM
+- NotebookLM
 
 Gemini 3.1 Flash TTS:
 
-• Google AI Studio
+- Google AI Studio
 
 Gemini API
 
-• Google Cloud / Vertex AI
+- Google Cloud / Vertex AI
 
-\- Google Vids
+- Google Vids
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Vertex AI, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API in Vertex AI quickstart.
 
@@ -76,9 +76,9 @@ Our models are available to downstream providers via an application program inte
 
 Approach: Gemini 3.1 Flash Audio was evaluated across a range of benchmarks. Details on approach, results, and their methodologies can be found at:
 
-\- Gemini 3.1 Flash Live: deepmind.google/models/evals-methodology/gemini-3-1-flash-live
+- Gemini 3.1 Flash Live: deepmind.google/models/evals-methodology/gemini-3-1-flash-live
 
-\- Gemini 3.1 Flash TTS: deepmind.google/models/evals-methodology/gemini-3-1-flash-tts
+- Gemini 3.1 Flash TTS: deepmind.google/models/evals-methodology/gemini-3-1-flash-tts
 
 ## Intended Usage and Limitations
 
@@ -96,11 +96,11 @@ Evaluation Approach: Gemini 3.1 Flash Audio was developed in partnership with in
 
 Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Evaluations conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes;
+- Human Evaluations conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes;
 
-\- Ethics & Safety Reviews conducted ahead of the model's release.
+- Ethics & Safety Reviews conducted ahead of the model's release.
 
 Safety Policies: Gemini's safety policies are based on Google's standard framework and are intended to prevent our Generative AI models from generating harmful content, including:
 

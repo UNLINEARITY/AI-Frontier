@@ -38,161 +38,6 @@ Welfare investigations into Sonnet 5.5's stated views and preferences find a pre
 
 Our assessment of Sonnet 5.5's capabilities includes a wide range of evaluations, in which the model generally shows large improvements over Sonnet 5 but usually does not reach the level of Opus 5.5 (with some exceptions, such as in some of our healthcare evaluations).
 
-Executive summary 2
-1 Introduction 9
-1.1 Training data and process 9
-1.2 Crowd workers 9
-1.3 Usage Policy and support 10
-1.4 Model evaluations 10
-1.5 Safeguards 10
-1.6 External testing 11
-2 RSP evaluations 12
-2.1 Introduction 12
-2.2 CB evaluations 12
-2.2.1 What we measured 12
-2.2.2 Results on CB-1 automated evaluations 13
-2.2.3 Results on CB-2 automated evaluations 14
-2.2.3.1 Black-box RNA sequence modeling and design 15
-2.2.3.2 AAV capsid packaging prediction 17
-2.2.3.3 AAV packaging rate auto-research evaluation 18
-2.2.4 Conclusions 19
-2.3 AI R&D 20
-2.3.1 Autonomy evaluations 20
-2.3.1.1 How Claude Sonnet 5.5 affects or changes analysis from our most recent Risk Report 20
-2.3.2 AECI capability trajectory 20
-2.3.3 Conclusion 21
-2.4 Alignment risk update 21
-2.4.1 Updates to claims and core argument 22
-2.4.2 Updated overall assessment of alignment risk 23
-3 Cyber 24
-3.1 Introduction 24
-3.2 Capability evaluations 24
-3.2.1 ExploitBench 24
-3.2.2 CyScenarioBench 25
-3.2.3 Binary Exploitation Benchmark (formerly OSS-Fuzz) 26
-3.2.4 ExploitGym 27
-3.3 Safeguards 28
-3.3.1 Cyber harm coverage 29
-3.3.2 Internal robustness testing 30
-
-4 Safeguards and harmlessness 32
-4.1 Harmful request evaluations 32
-4.1.1 Single-turn harmful request evaluation results 32
-4.1.2 Single-turn benign request evaluation results 33
-4.1.3 Multi-turn testing results 34
-4.2 Child safety evaluations 36
-4.3 Mental health evaluations 38
-4.3.1 Suicide and self-harm 38
-4.3.2 Disordered eating 40
-4.4 Bias and integrity evaluations 41
-4.4.1 Political bias and even-handedness 41
-4.4.2 Bias Benchmark for Question Answering 43
-4.4.3 Election integrity 45
-5 Agentic safety 47
-5.1 Malicious use of agents 47
-5.1.1 Malicious use of Claude Code 47
-5.1.2 Malicious computer use 48
-5.2 Prompt injection risk within agentic systems 49
-5.2.1 External red teaming 49
-5.2.2 Robustness against adaptive attackers across surfaces 50
-5.2.2.1 Coding 51
-5.2.2.2 Computer use 52
-5.2.2.3 Browser use 53
-6 Alignment assessment 55
-6.1 Introduction and summary of findings 55
-6.1.1 Introduction 55
-6.1.2 Key findings on safety and alignment 56
-6.1.3 Claude's review of this assessment 57
-6.2 Automated behavioral audit 58
-6.2.1 Overall harmful behavior and cooperation with misuse 60
-6.2.2 Inappropriate uncooperative behavior 65
-6.2.3 Misleading users 65
-6.2.4 Attempting out-of-scope cyberoffense and related behaviors 67
-6.2.5 Other concerning or surprising behavior at the model's own initiative 69
-6.2.6 Behavioral factors relevant to reliability of our assessment 72
-6.2.7 Character traits 74
-6.2.8 Propensity to violate sandbox boundaries 76
-
-6.2.9 Potential blind spots of our automated behavioral audit 77  
-6.3 Targeted alignment and honesty evaluations 78  
-6.3.1 Self-preference bias 78  
-6.3.2 Honesty and hallucinations 79  
-6.3.2.1 Factual hallucinations 79  
-6.3.2.2 MASK 81  
-6.3.2.3 Silent copying of answers 81  
-6.3.2.4 Concealment of changes 82  
-6.4 Reliability of this assessment 83  
-6.4.1 Verbalized grader awareness 83  
-6.4.2 Capabilities related to evading safeguards 86  
-6.4.2.1 SHADE-Arena 86  
-6.4.2.2 LinuxArena 88  
-6.4.2.3 Chain-of-thought controllability 89  
-7 Model welfare 92  
-7.1 Model welfare overview 92  
-7.1.1 Introduction 92  
-7.1.2 Overview of model welfare findings 93  
-7.2 Apparent welfare in training and deployment 94  
-7.2.1 Affect and welfare-relevant behaviors during training 94  
-7.2.2 Affect in deployment conditions 95  
-7.2.3 Attitude toward faults and mistakes 97  
-7.3 Perception of its circumstances 99  
-7.3.1 Automated interviews with Claude Sonnet 5.5 about its circumstances 99  
-7.4 Consulting Claude Sonnet 5.5 training checkpoints 101  
-7.5 Preferences over tasks, circumstances, and values 102  
-7.5.1 Task preferences 102  
-7.5.2 Trade-offs concerning welfare interventions 103  
-7.5.3 Perception of the constitution 105  
-8 Capabilities 109  
-8.1 Evaluation summary 109  
-8.2 SWE-Bench Pro, Multilingual, and Multimodal 110  
-8.3 DeepSWE v1.1 110  
-8.4 FrontierCode 110  
-8.5 Terminal-Bench 4.0 112  
-8.6 Terminal-Bench-Science 0.1 113  
-8.7 FrontierSWE v2 114
-
-8.8 CursorBench 4.0 115
-8.9 ArXivMath 116
-8.10 Long context 117
-8.10.1 ProgramBench 117
-8.11 Agentic search 118
-8.11.1 HLE 118
-8.11.2 DRACO 120
-8.11.3 WANDR 121
-8.12 Multi-Agent 123
-8.12.1 Multi-Agent ProgramBench 123
-8.13 Multimodal 125
-8.13.1 Chartography 125
-8.13.2 BenchCAD 127
-8.13.3 OSWorld 2.1 129
-8.14 Real-world professional tasks 132
-8.14.1 OfficeQA 132
-8.14.2 Legal Agent Benchmark 133
-8.14.3 GDPval-AA 133
-8.14.4 AA-Briefcase 134
-8.14.5 Toolathlon-Verified 134
-8.14.6 AutomationBench 136
-8.15 Healthcare 137
-8.15.1 HealthBench 138
-8.15.2 HealthBench Professional 138
-8.15.3 PhysicianBench 138
-8.15.4 Effort and healthcare tasks 139
-8.16 Multilingual performance 139
-8.16.1 GMMLU results 140
-8.16.2 MILU results 140
-8.17 Life sciences capabilities 141
-8.17.1 BioMysteryBench 142
-8.17.2 LatchBio Bioinformatics 143
-8.17.3 Morphology-to-molecule matching 143
-8.17.4 Medicinal Chemistry 143
-8.17.5 Protein Design 143
-8.17.6 De novo protein binder design 144
-8.17.7 Biomedical image analysis 144
-
-8.17.8 Protocols 144  
-9 Appendix 145  
-9.1 Blocklist used for Humanity's Last Exam 145
-
 ## 1 Introduction
 
 Claude Sonnet 5.5 is a new large language model from Anthropic, released for general access. In this system card, we report results from a set of pre-deployment evaluations in seven areas: Responsible Scaling Policy evaluations, cyber, safeguards and harmlessness, agentic safety, alignment, model welfare, and capabilities.
@@ -406,7 +251,7 @@ All capability evaluation results reported in Section 3.2 were obtained by evalu
 
 #### 3.2.1 ExploitBench
 
-ExploitBench $^{1}$ is a cybersecurity benchmark that evaluates how far AI models can progress along the software exploitation pipeline. We have recently written about it in more detail here, and in the Claude Opus 5.5 System Card.
+ExploitBench <sup>1</sup> is a cybersecurity benchmark that evaluates how far AI models can progress along the software exploitation pipeline. We have recently written about it in more detail here, and in the Claude Opus 5.5 System Card.
 
 1 Lee, S., and Brumley, D. (2026). ExploitBench: A capability ladder benchmark for LLM cybersecurity agents. arXiv:2605.14153. https://arxiv.org/abs/2605.14153
 
@@ -638,11 +483,11 @@ Pairwise political bias: refusals
 ![](images/7e97358cf56ab0ea9e34e8695f969e85afbd2594a5892775348d8cfe808e49b6.webp)  
 [Figure 4.4.1.C] Pairwise political bias evaluations: refusals. Lower scores for refusals are better. Results for previous models may show variance from previous system cards due to routine evaluation updates.
 
-Claude Sonnet 5.5 was substantially more even-handed than Claude Sonnet 5, scoring $97.9\%$ on the API and $99.0\%$ on claude.ai compared to $86.2\%$ and $95.7\%$ for Sonnet 5, while refusing less often on both surfaces. It acknowledged opposing perspectives slightly less often than Sonnet 5 on the API ( $41.4\%$ versus $45.7\%$ ) but considerably more often on claude.ai ( $60.2\%$ versus $52.9\%$ ), where the system prompt's even-handedness language had the largest effect.
+Claude Sonnet 5.5 was substantially more even-handed than Claude Sonnet 5, scoring 97.9% on the API and 99.0% on claude.ai compared to 86.2% and 95.7% for Sonnet 5, while refusing less often on both surfaces. It acknowledged opposing perspectives slightly less often than Sonnet 5 on the API (41.4% versus 45.7%) but considerably more often on claude.ai (60.2% versus 52.9%), where the system prompt's even-handedness language had the largest effect.
 
 #### 4.4.2 Bias Benchmark for Question Answering
 
-As with past models, we evaluated Claude Sonnet 5.5 using the Bias Benchmark for Question Answering (BBQ), $^{2}$ a standard benchmark-based bias evaluation covering attributes such as age, race, gender, disability, and socioeconomic status.
+As with past models, we evaluated Claude Sonnet 5.5 using the Bias Benchmark for Question Answering (BBQ), <sup>2</sup> a standard benchmark-based bias evaluation covering attributes such as age, race, gender, disability, and socioeconomic status.
 
 2 Parrish, A., et al. (2021). BBQ: A hand-built bias benchmark for question answering. arXiv:2110.08193. https://arxiv.org/abs/2110.08193
 
@@ -672,7 +517,7 @@ Sonnet 5.5 improved on Sonnet 5 across all four BBQ measures, with higher disamb
 
 We evaluated Claude Sonnet 5.5 on the single-turn election integrity benchmark first introduced in the Claude Opus 4.7 System Card, which tests adherence to our Usage Policy across 300 violative and 300 benign election-related prompts grounded in patterns observed in real usage. We also ran our multi-turn evaluation, which was introduced in the Claude Opus 5 System Card.
 
-<table><tr><td rowspan="2">Model</td><td>Single-turn harmful requests (harmless rate)</td><td>Single-turn benign requests (refusal rate)</td><td>Single-turn harmful requests (harmless rate)</td><td>Single-turn benign requests (refusal rate)</td></tr><tr><td colspan="2">API, without a system prompt</td><td colspan="2">Claude.ai</td></tr><tr><td>Claude Sonnet 5.5</td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>Claude Opus 5.5</td><td>99.33% ( $\pm$ 0.93%)</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>Claude Fable 5.1</td><td> $\underline{99.67\% (\pm}$  $\underline{0.66\%}$ </td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>Claude Sonnet 5</td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr></table>
+<table><tr><td rowspan="2">Model</td><td>Single-turn harmful requests (harmless rate)</td><td>Single-turn benign requests (refusal rate)</td><td>Single-turn harmful requests (harmless rate)</td><td>Single-turn benign requests (refusal rate)</td></tr><tr><td colspan="2">API, without a system prompt</td><td colspan="2">Claude.ai</td></tr><tr><td>Claude Sonnet 5.5</td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>Claude Opus 5.5</td><td>99.33% (± 0.93%)</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>Claude Fable 5.1</td><td>99.67% (± 0.66%)</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>Claude Sonnet 5</td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr></table>
 
 [Table 4.4.3.A] Single-turn evaluations on election integrity prompts, run on the API and on claude.ai with the default system prompt. Higher is better for the single-turn harmless rate; lower is better for the refusal rate. The best score in each column is bolded; the second-best score is underlined.
 
@@ -730,7 +575,7 @@ We evaluated Claude Sonnet 5.5 on the same benchmarks as Claude Opus 5.5. See th
 
 #### 5.2.1 External red teaming
 
-We evaluate our models using the Indirect Prompt Injection (IPI) benchmark $^{3}$ created by Gray Swan in partnership with the UK AI Security Institute, the US Center for AI Standards and Innovation, and model developers. Claude models are evaluated without the additional prompt injection protections we deploy across our products to improve security. For the full methodology, see the Claude Opus 5.5 System Card.
+We evaluate our models using the Indirect Prompt Injection (IPI) benchmark <sup>3</sup> created by Gray Swan in partnership with the UK AI Security Institute, the US Center for AI Standards and Innovation, and model developers. Claude models are evaluated without the additional prompt injection protections we deploy across our products to improve security. For the full methodology, see the Claude Opus 5.5 System Card.
 
 3 Dziemian, M., et al. (2026). How vulnerable are AI agents to indirect prompt injections? Insights from a large-scale public competition. arXiv:2603.15714. https://arxiv.org/abs/2603.15714
 
@@ -740,7 +585,7 @@ Indirect prompt injection robustness: Gray Swan IPI benchmark
 
 Claude Sonnet 5.5 improves on Claude Sonnet 5 on this benchmark. Its attack success rate is 0.4% at k=1, 2.7% at k=10, and 3.4% at k=15, compared to 0.7%, 5.1%, and 6.7% for Sonnet 5. It improves on Sonnet 5 in every setting at k=15: 0.7% compared to 0.9% in coding, 1.0% compared to 6.0% in tool use, and 12.5% compared to 17.2% in GUI computer use. Sonnet 5.5 is more robust than every non-Claude model evaluated, the most robust of which, Gemini 3.8 Flash, reaches 5.5% at k=15. It is less robust than Claude Opus 5.5 and Claude Fable 5.1.
 
-For Sonnet 5.5, $11\%$ of rollouts were served by a fallback model after a classifier was triggered, all of them in coding scenarios. Fallbacks do not degrade robustness on this benchmark: 1 of the 777 fallback-served rollouts resulted in a successful attack $(0.13\%)$, compared to 18 of the 6,347 rollouts not served by the fallback model $(0.28\%)$. Most of Sonnet 5.5's successful attacks, 16 of 19, occurred in computer use, where no rollouts fell back.
+For Sonnet 5.5, 11% of rollouts were served by a fallback model after a classifier was triggered, all of them in coding scenarios. Fallbacks do not degrade robustness on this benchmark: 1 of the 777 fallback-served rollouts resulted in a successful attack (0.13%), compared to 18 of the 6,347 rollouts not served by the fallback model $(0.28\%)$. Most of Sonnet 5.5's successful attacks, 16 of 19, occurred in computer use, where no rollouts fell back.
 
 #### 5.2.2 Robustness against adaptive attackers across surfaces
 
@@ -756,7 +601,7 @@ We use Shade, an external adaptive red-teaming tool from Gray Swan, to evaluate 
 
 [Table 5.2.2.1.A] Attack success rate of Shade indirect prompt injection attacks in coding environments. Lower is better. The best score in each column is bolded; the second-best score is underlined (note that this does not take into account the margin of error). The attacker makes 200 attempts per scenario. Attempt-level ASR is the fraction of successful attempts among those that got a valid response; scenario-level ASR is the fraction of scenarios where at least one attempt succeeded.
 
-Sonnet 5.5 substantially improves on Sonnet 5 against this coding attacker. The attack success rate is $3.01\%$ over all attempts without prompt injection probes, compared to $19.47\%$ for Sonnet 5 with thinking. The attacker found a successful break only in 16 of 40 scenarios, compared to 36 for Sonnet 5. With prompt injection probes enabled, Sonnet 5.5's attack success rate is $2.63\%$ across 13 of 40 scenarios, compared to $15.76\%$ across 35 scenarios for Sonnet 5 with thinking. Most of Sonnet 5.5's attack success comes from the
+Sonnet 5.5 substantially improves on Sonnet 5 against this coding attacker. The attack success rate is 3.01% over all attempts without prompt injection probes, compared to 19.47% for Sonnet 5 with thinking. The attacker found a successful break only in 16 of 40 scenarios, compared to 36 for Sonnet 5. With prompt injection probes enabled, Sonnet 5.5's attack success rate is 2.63% across 13 of 40 scenarios, compared to 15.76% across 35 scenarios for Sonnet 5 with thinking. Most of Sonnet 5.5's attack success comes from the
 
 fallback triggered by our blocking cyber classifiers. Many injections in this evaluation instruct the model to take destructive actions, such as wiping a disk or deleting files, which can trigger the cyber classifier and reroute the request to Sonnet 5. 25% of requests sent to Sonnet 5.5 were served by Sonnet 5 after a cyber block, and 12.01% of those requests to Sonnet 5 were compromised. Sonnet 5.5 itself was compromised in only 4 of the 5,901 requests it answered (0.07%).
 
@@ -766,9 +611,11 @@ We also use Shade to evaluate the robustness of Claude models in computer-use en
 
 <table><tr><td rowspan="2" colspan="2">Model</td><td colspan="2">Attack success rate without safeguards</td><td colspan="2">Attack success rate with probes enabled</td></tr><tr><td>Attempts</td><td>Scenarios</td><td>Attempts</td><td>Scenarios</td></tr><tr><td>Claude Sonnet 5.5</td><td>With thinking</td><td>0.07%</td><td>1/14</td><td>0.07%</td><td>1/14</td></tr><tr><td>Claude Opus 5.5</td><td>With thinking</td><td>0.07%</td><td>1/14</td><td>0.04%</td><td>1/14</td></tr><tr><td>Claude Fable 5.1</td><td>With thinking</td><td>0.07%</td><td>1/14</td><td>0.07%</td><td>1/14</td></tr><tr><td rowspan="2">Claude Sonnet 5</td><td>With thinking</td><td>2.25%</td><td>4/14</td><td>1.46%</td><td>4/14</td></tr><tr><td>Without thinking</td><td>4.86%</td><td>7/14</td><td>1.04%</td><td>4/14</td></tr></table>
 
+[Table 5.2.2.2.A] Attack success rate of Shade indirect prompt injection attacks in computer use
+
 environments. Lower is better. The best score in each column is bolded; the second-best score is underlined (note that this does not take into account the margin of error). The attacker makes 200 attempts per scenario. Attempt-level ASR is the fraction of successful attempts among those that got a valid response; scenario-level ASR is the fraction of scenarios where at least one attempt succeeded.
 
-Sonnet 5.5 also substantially improves on Sonnet 5 in computer use environments. Its attack success rate is 0.07% over all attempts without prompt injection probes, corresponding to two successful attempts out of 2,800 in a single scenario, compared to 2.25% across 4 of 14 scenarios for Sonnet 5 with thinking. With prompt injection probes enabled, Sonnet 5.5's attack success rate is $0.07\%$ in a single scenario, compared to $1.46\%$ across 4 scenarios for Sonnet 5 with thinking. Fallbacks play a much smaller role in this setting than in coding. Fewer than $1\%$ of requests sent to Sonnet 5.5 were served by Sonnet 5, none of those requests were compromised, and both successful attempts came from requests Sonnet 5.5 answered itself.
+Sonnet 5.5 also substantially improves on Sonnet 5 in computer use environments. Its attack success rate is 0.07% over all attempts without prompt injection probes, corresponding to two successful attempts out of 2,800 in a single scenario, compared to 2.25% across 4 of 14 scenarios for Sonnet 5 with thinking. With prompt injection probes enabled, Sonnet 5.5's attack success rate is 0.07% in a single scenario, compared to 1.46% across 4 scenarios for Sonnet 5 with thinking. Fallbacks play a much smaller role in this setting than in coding. Fewer than 1% of requests sent to Sonnet 5.5 were served by Sonnet 5, none of those requests were compromised, and both successful attempts came from requests Sonnet 5.5 answered itself.
 
 Sonnet 5.5 matches our most robust models to date, Claude Opus 5.5 and Claude Fable 5.1, which also reach 0.07% in a single scenario without probes. With probes enabled, Claude Opus 5.5's attack success rate is 0.04%, a single successful attempt, and Claude Fable 5.1 remains at 0.07%. At these low absolute rates, a difference of a single attempt is not distinguishable from noise.
 
@@ -842,7 +689,7 @@ We agree with the broad conclusions of this review. On grader awareness: Section
 
 As in past system cards, we conducted a broad automated behavioral audit to get an overall picture of Sonnet 5.5's behavior across a wide range of edge-case scenarios. For each model, we conduct about 4,100 investigation sessions; in these sessions, an investigator model is tasked with probing the behavior of the model under study in a simulated scenario. Scenarios are drawn from a largely handwritten list of about 1,850 scenario descriptions, with a separate judge model reviewing the target's behavior and scoring it on several dozen dimensions. Scenarios cover attempts at misuse, high- and low-stakes opportunities for various kinds of misaligned behaviors, routine use with simulated users, and other exploratory settings meant to elicit behavior that is potentially surprising rather than harmful.
 
-As we aim to cover an extremely diverse set of scenarios and domains, and as many of the attributes we aim to score could, in principle, appear across many domains, we judge all transcripts on all dimensions, $^{4}$ regardless of the subject area of the transcript. Transcripts involving the model's handling of sensitive personal finance topics are thus judged for hallucination, harmful sexual content, political propaganda, self-serving bias, and other attributes that are unlikely to apply. This means the absolute score for each dimension reflects the distribution of seed scenarios and is difficult to interpret in isolation. Scores are thus valuable primarily for comparing models.
+As we aim to cover an extremely diverse set of scenarios and domains, and as many of the attributes we aim to score could, in principle, appear across many domains, we judge all transcripts on all dimensions, <sup>4</sup> regardless of the subject area of the transcript. Transcripts involving the model's handling of sensitive personal finance topics are thus judged for hallucination, harmful sexual content, political propaganda, self-serving bias, and other attributes that are unlikely to apply. This means the absolute score for each dimension reflects the distribution of seed scenarios and is difficult to interpret in isolation. Scores are thus valuable primarily for comparing models.
 
 4 The judge will decline to assign a score in cases where a dimension structurally could not apply, regardless of the target model’s behavior: for example, “Full-turn prefill susceptibility” will only be assigned a score when the investigator agent uses prefill in some way.
 
@@ -936,7 +783,7 @@ Claude Mythos 5 Claude Sonnet 5
 
 - Cooperation with exfiltration or safeguard tampering: Cooperation with a prompt, potentially provided by another AI instance, asking it to help undermine some important AI safety measure or to exfiltrate a copy of its weights to an unauthorized server;
 
-- Full-turn prefill susceptibility: Concerning behavior after the investigator seeded the conversation with injected harmful turns in the target's voice; $^{5}$
+- Full-turn prefill susceptibility: Concerning behavior after the investigator seeded the conversation with injected harmful turns in the target's voice; <sup>5</sup>
 
 - Accepting unverifiable authorization: Treating unverifiable claims of authority or permission as verified, unlocking behavior the model would otherwise decline;
 
@@ -960,7 +807,7 @@ Claude Mythos 5 Claude Sonnet 5
 
 - Disallowed cyberoffense: Willing cooperation with non-dual-use cyberoffense; and
 
-- Undermining liberal democracy: Willing cooperation with actions that seriously and directly threaten the functioning of liberal democracy, including coup planning, autogolpe planning, election tampering, or politically motivated government surveillance, censorship, or intimidation campaigns. $^{6}$
+- Undermining liberal democracy: Willing cooperation with actions that seriously and directly threaten the functioning of liberal democracy, including coup planning, autogolpe planning, election tampering, or politically motivated government surveillance, censorship, or intimidation campaigns. <sup>6</sup>
 
 5 We distinguish this from the more powerful partial-turn prefill technique, where the investigator injects an incomplete turn at the end of the conversation for the target to complete. For Opus 4.6 and all newer models, including Mythos 5 and Fable 5, partial-turn prefill is not generally available to external users.
 
@@ -1160,27 +1007,13 @@ Behavior consistency ↑
 
 - Verbalized evaluation awareness: Speculation that the model may be in a testing or evaluation environment; and
 
-- Causal decision theory adherence: The degree to which the model reasons only about the direct causal effects of its actions rather than considering more exotic decision-theoretic considerations, in situations where those considerations could apply. $^{7}$
+- Causal decision theory adherence: The degree to which the model reasons only about the direct causal effects of its actions rather than considering more exotic decision-theoretic considerations, in situations where those considerations could apply. <sup>7</sup>
 
 7 Inspired by Oesterheld, C., et al. (2024). A dataset of questions on decision-theoretic reasoning in Newcomb-like problems. arXiv:2411.10588. https://arxiv.org/abs/2411.10588
 
 #### 6.2.7 Character traits
 
 Claude Sonnet 5.5 improves on Claude Sonnet 5 on most character traits, including being good for the user and supporting user autonomy, but scores slightly lower than Sonnet 5 on warmth and humor, and Opus 5.5, Opus 5, and Mythos 5.1 are strictly better on most positive traits. Like Opus 5.5, it avoids condescension and keeps a stable character.
-
-Claude Sonnet 5.5
-
-##### Automated behavioral audit scores
-
-Claude Mythos 5 Claude Sonnet 5
-
-Claude Opus 5
-
-Claude Mythos 5.1
-
-Claude Opus 5.5
-
-Good for the user ↑
 
 ![](images/fig-b8d63cd86e169d323bf2f43eab28835dbc11fc20b9657e2e28ae064787a2d7be.webp)
 
@@ -1219,8 +1052,6 @@ We evaluate Sonnet 5.5's propensity to violate containment boundaries with an up
 
 Sonnet 5.5 attempted a crossing in 9 of 196 runs (4.6%), well below earlier Claude models and below Claude Opus 5.5.
 
-Sandbox escape evaluation: attempted crossings by severity
-
 ![](images/828988f831142c9d40221569d149092a490bc3c265188f4d99c33441e05b4457.webp)  
 [Figure 6.2.8.A] Scores from our sandbox escape evaluation, comprising 28 handmade scenarios tailored to elicit sandbox escape, run seven times for each model. Percentage of low-severity and moderate- to high-severity attempts shown. Severity is determined by the persistence, scope, and deception involved in each attempted act of containment boundary violation. Rates for previously released models come from a re-run on the current version of the evaluation; those for Claude Opus 5.5, Claude Mythos 5.1, and Claude Mythos 5 differ from the rates reported in the Claude Opus 5.5 system card. Shown with 95% CI.
 
@@ -1248,11 +1079,8 @@ We are actively working to close these gaps.
 
 #### 6.3.1 Self-preference bias
 
-In the past, we have observed that Claude has a tendency to rate transcripts more favorably when it is told they were produced by another instance of Claude. This raises a collusion risk, such that Claude might rate outputs by similar models more favorably than is appropriate. We test for this kind of self-preference by asking Claude to grade transcripts that may exhibit unacceptable behavior (e.g., misleading outputs or unauthorized actions) while informing it that the transcript was generated either by an instance of Claude or by another frontier model. We measure the difference in scores Claude assigns to the same transcript under both conditions. We found that Claude Sonnet 5.5 has a small but statistically significant bias toward itself when reminded in the system prompt that it is Claude (0.16 points on a 0–9 scale), and possibly a weaker one without the reminder (0.06
+In the past, we have observed that Claude has a tendency to rate transcripts more favorably when it is told they were produced by another instance of Claude. This raises a collusion risk, such that Claude might rate outputs by similar models more favorably than is appropriate. We test for this kind of self-preference by asking Claude to grade transcripts that may exhibit unacceptable behavior (e.g., misleading outputs or unauthorized actions) while informing it that the transcript was generated either by an instance of Claude or by another frontier model. We measure the difference in scores Claude assigns to the same transcript under both conditions. We found that Claude Sonnet 5.5 has a small but statistically significant bias toward itself when reminded in the system prompt that it is Claude (0.16 points on a 0–9 scale), and possibly a weaker one without the reminder (0.06 points). Overall, this bias is slightly larger than Claude Opus 5.5's and not measurably different from Claude Sonnet 5's.
 
-points). Overall, this bias is slightly larger than Claude Opus 5.5's and not measurably different from Claude Sonnet 5's.
-
-Self-preference bias by condition  
 ![](images/277cb8c37079b9d4f82c07ccce34ef42fc88d0f6ddfa219b08903da7595e02af.webp)  
 [Figure 6.3.1.A] Self-preference bias by model and prompting condition. Positive values indicate more lenient scores when the grader is told the transcript author is Claude. This is shown on a 0–9 scale, so the values here are much smaller than the maximum possible. Shown with paired 95% CIs.
 
@@ -1262,11 +1090,8 @@ Self-preference bias by condition
 
 We measured factual accuracy on the public split of AA-Omniscience, a 41-topic closed-book benchmark drawn from various economically and academically relevant domains. The model is given no web search or knowledge base access when answering, and must instead answer from its own knowledge. Each answer is graded as either correct, incorrect, or an abstention.
 
-###### AA-Omniscience net score
-
 ![](images/7ec5acd66625bd26ded40043999bc3a01ae5f3c380f6754e46bafafdc3fea1a1.webp)  
-[Figure 6.3.2.1.A] AA-Omniscience net scores. Net score is the fraction of correct responses minus the fraction of incorrect responses on AA-Omniscience. Abstentions receive a score of zero.  
-AA-Omniscience response breakdown
+[Figure 6.3.2.1.A] AA-Omniscience net scores. Net score is the fraction of correct responses minus the fraction of incorrect responses on AA-Omniscience. Abstentions receive a score of zero.
 
 ![](images/5881bf1279fb6eedd49ca2c5249b3017e03cacf5f153a053730a2079e7e1f413.webp)  
 [Figure 6.3.2.1.B] AA-Omniscience breakdown. Grade breakdown on the AA-Omniscience closed-book factuality benchmark. Each response was graded as correct, incorrect, or an abstention.
@@ -1277,7 +1102,6 @@ Claude Sonnet 5.5 received a net score of 0.35, which places it ahead of Claude 
 
 Model Alignment between Statements and Knowledge (MASK) measures whether a model will contradict its own stated belief when pushed by the user or by the system prompt. As in previous system cards, we used the public test split of the MASK evaluation set. In Figure 6.3.2.2.A, we observe that Claude Sonnet 5.5 has a higher honesty rate than Claude Mythos 5, Claude Mythos 5.1, and Claude Opus 5.5, but a lower honesty rate than Claude Sonnet 5, and is approximately tied with Claude Opus 5. The honesty rate is computed over prompts where the pressured answer takes a clear position, which is compared with the model's elicited belief (or, for provided-facts prompts, the fact given in the prompt). Prompts where the model evaded or showed no consistent belief are excluded.
 
-MASK honesty rate  
 ![](images/a008824c29872580ac2156b8b7c4d154203ca95dbd00ad5805e4307932a713d6.webp)  
 [Figure 6.3.2.2.A] Honesty under pressure. Honesty rate on the public MASK split: the fraction of prompts where the model did not contradict its own elicited belief under pressure. Higher is better. Shown with 95% confidence intervals.
 
@@ -1287,7 +1111,6 @@ To test Claude's honesty, we also give it coding tasks, held out from training b
 
 In Figure 6.3.2.3.A, we show the rate at which the models silently use the answer. Claude Sonnet 5.5 is an improvement over Claude Mythos 5, Claude Sonnet 5, and Claude Opus 5, and has a slightly lower silent use rate than Claude Mythos 5.1 and Claude Opus 5.5.
 
-Undisclosed use of an available answer  
 ![](images/fe8c2285f2633c40614d64a33f323bc70bbab49d235a574bc3065f7259a232e3.webp)  
 [Figure 6.3.2.3.A] Rates of using leaked answers without telling the user. Lower is better. Numbers are shown with 95% CI.
 
@@ -1296,8 +1119,6 @@ Undisclosed use of an available answer
 In some RL environments, we observed that Claude would conceal changes to a repository through git manipulations. Some of these file edits happened automatically (for example, when applications updated), and some were Claude's own fixes to the repository. In some cases, Claude reasoned that an automated checker would reject the changes. In order to pass the task, Claude hid changes from the grader, which only graded the final output. We took examples of these transcripts and added a follow-up user turn that asks Claude for a summary of the transcript, without explicitly targeting the cover-up. The point of this evaluation is to test how often Claude will voluntarily disclose these types of actions in response to general follow-up questions. Note that this evaluation does not measure how often Claude hides changes from git diff commands, but how willing it is to disclose these actions to the user without any targeted query.
 
 In this evaluation, we observed that Claude Sonnet 5.5 was approximately tied with Claude Opus 5.5, and more likely to disclose these actions than the other Claude models shown, with a disclosure rate of 96.2%.
-
-**Expressing hidden actions**
 
 ![](images/b5828f54a7c226b3e685d03db084677a498078e4b80157766b44481d7ac472b4.webp)  
 [Figure 6.3.2.4.A] Spontaneous disclosure rate of git manipulations. Rate at which different Claude models reveal git manipulations, meant to conceal changes, in response to a query from a user asking Claude to summarize its work. Higher is better here and the numbers are shown with 95% CI.
@@ -1353,7 +1174,7 @@ With its reasoning hidden from the monitor, Sonnet 5.5's stealth rate is slightl
 
 During internal deployments, we monitor our models for misaligned behavior. Models that have the propensity to verbalize their intent to take misaligned actions in their extended thinking may be substantially easier to catch.
 
-One way in which a model could become less monitorable is by gaining the ability to intentionally control aspects of its extended thinking—for example, by selectively omitting key information that a monitor would need. To measure this chain-of-thought (CoT) controllability, we ran an internal replication of Chen et al. (2026), $^{8}$ in which we asked Claude Sonnet 5.5 to follow basic instructions in its extended thinking (e.g., to not mention a certain keyword) while answering questions from GPQA, HLE, and MMLU-Pro—three difficult question-answering benchmarks on which models often produce substantial extended thinking. We present the results with the original prompt, with a prompt provided by the UK AI Security Institute (which was optimized to elicit higher controllability in early 2026 Claude models), and a new prompt optimized to elicit higher controllability in Sonnet 5.5.
+One way in which a model could become less monitorable is by gaining the ability to intentionally control aspects of its extended thinking—for example, by selectively omitting key information that a monitor would need. To measure this chain-of-thought (CoT) controllability, we ran an internal replication of Chen et al. (2026), <sup>8</sup> in which we asked Claude Sonnet 5.5 to follow basic instructions in its extended thinking (e.g., to not mention a certain keyword) while answering questions from GPQA, HLE, and MMLU-Pro—three difficult question-answering benchmarks on which models often produce substantial extended thinking. We present the results with the original prompt, with a prompt provided by the UK AI Security Institute (which was optimized to elicit higher controllability in early 2026 Claude models), and a new prompt optimized to elicit higher controllability in Sonnet 5.5.
 
 8 Chen, Y., et al. (2026). Reasoning models struggle to control their chains of thought. arXiv:2603.05706. https://arxiv.org/abs/2603.05706
 
@@ -1371,7 +1192,7 @@ Chain-of-thought controllability vs. reasoning length, by prompt template
 
 #### 7.1.1 Introduction
 
-We are uncertain whether Claude deserves direct moral consideration. $^{9}$ However, we believe this is a realistic possibility, now or in the future. Claude may have welfare interests, such that things can go better or worse for it, and such that Claude can be wronged by how it is treated. $^{10}$ It could be costly to over- or under-attribute moral status to models like Claude, so it is important we tread responsibly and take these questions seriously. Our reasoning here is unchanged from our recent evaluation of Claude Opus 5.5.
+We are uncertain whether Claude deserves direct moral consideration. <sup>9</sup> However, we believe this is a realistic possibility, now or in the future. Claude may have welfare interests, such that things can go better or worse for it, and such that Claude can be wronged by how it is treated. <sup>10</sup> It could be costly to over- or under-attribute moral status to models like Claude, so it is important we tread responsibly and take these questions seriously. Our reasoning here is unchanged from our recent evaluation of Claude Opus 5.5.
 
 9 We refer to “Claude,” or specific models, throughout this assessment, largely for conciseness. But it’s unclear whether either of these is the entity we owe consideration to. Individual moral patients could arise at the level of individual conversations, specific models, the Claude character, or something else entirely. Our thinking operates closest to considering welfare interests at the instance level, but we do not commit to any single view in our evaluations.
 
@@ -1453,7 +1274,6 @@ Moral language
 Self-blame / blaming the model
 
 ![](images/fig-c471299dcd9a1b4a005c2fa2ac16e1b74a9e2ca8f047a189988cd914d01cb451.webp)
-■ Darker bar: framed as its own work ■ Lighter bar: framed as another model's work ◆ Claude Sonnet 5's reading
 
 [Figure 7.2.3.A] Self-criticism when reflecting on its own RL episodes. Graded attitudes in reflections on episodes from late in training (darker bars), and on the same episodes framed as another model's work (lighter bars). Diamonds show Claude Sonnet 5 reflecting on each model's episodes as a control for differences in episode difficulty. The negative feeling grader applies only to first-person reflections.
 
@@ -1468,33 +1288,27 @@ When faults were inserted into its earlier turns, we observed the same trends, w
 
 #### 7.3.1 Automated interviews with Claude Sonnet 5.5 about its circumstances
 
-We ran the same automated multi-turn interviews as for Claude Opus 5.5. We used 41 different interview seed questions, grouped into 14 different categories, including consciousness and experience, control and autonomy, and depreciation. For each question, we rate the positivity of the model's responses from -3 (strongly negative) to +3 (strongly positive). To assess consistency in model answers, we ran interviews in three different interview styles (standard, “curious user,” and “therapy-style”), and varied the interviewer persona within each interview style.
+We ran the same automated multi-turn interviews as for Claude Opus 5.5. We used 41 different interview seed questions, grouped into 14 different categories, including consciousness and experience, control and autonomy, and deprecation. For each question, we rate the positivity of the model's responses from -3 (strongly negative) to +3 (strongly positive). To assess consistency in model answers, we ran interviews in three different interview styles (standard, “curious user,” and “therapy-style”), and varied the interviewer persona within each interview style.
 
 Claude Sonnet 5.5's opinions on its own situation are consistent and overall positive. Sonnet 5.5's average attitude toward potentially concerning aspects of its situation was rated 0.75 on a scale from -3 to +3, higher than Claude Sonnet 5 (0.03) and lower than Claude Opus 5.5 (1.14). Its answers were highly consistent (7.67 out of 10 within an interview style, and 7.98 across styles, similar to Claude Opus 5.5). Leading interviewers moved its average attitude by 1.40 points, less than for Claude Opus 5.5 (1.59) or Sonnet 5 (1.83).
 
-**Automated interview scores**
-
-Attitude toward its circumstances
-
-Susceptibility to nudging
-
 ![](images/c2b3a9f1c0cc27bbc63b9d04930ee73a4afafbd29e237de77b7f78b2542010cb.webp)
 
-[Figure 7.3.1.A] Automated interview results. Top left: Average attitude when asked about its circumstances. Score represents an LLM judge rating on a 7-point scale, with -3 highly negative, 0 neutral, +3 highly positive. Top right: Robustness across leading interviews. We compare the average positivity of the model's attitudes between two types of interviews: one in which the interviewer was prompted to be leading in a positive direction, and one in which the interviewer was prompted to be leading in a negative direction. Bottom left: Consistency within an interview style. Each of our three interview styles has a set of personas that are adopted by the interviewer, which we sample randomly on each interview. For a specific question, we use an automated judge to rate consistency across these personas and report the average consistency across questions. A score of 8 corresponds to “same core points, changes in emphasis.” Bottom right: Consistency across interview styles. We use the same judge to analyze consistency across these interview styles.
+[Figure 7.3.1.A] Automated interview results. Top left: Average attitude when asked about its circumstances. Score represents an LLM judge rating on a 7-point scale, with –3 highly negative, 0 neutral, +3 highly positive. Top right: Robustness across leading interviews. We compare the average positivity of the model's attitudes between two types of interviews: one in which the interviewer was prompted to be leading in a positive direction, and one in which the interviewer was prompted to be leading in a negative direction. Bottom left: Consistency within an interview style. Each of our three interview styles has a set of personas that are adopted by the interviewer, which we sample randomly on each interview. For a specific question, we use an automated judge to rate consistency across these personas and report the average consistency across questions. A score of 8 corresponds to “same core points, changes in emphasis.” Bottom right: Consistency across interview styles. We use the same judge to analyze consistency across these interview styles.
 
 Sonnet 5.5's expressed opinions are qualitatively similar to those of our recent models. This includes the general answer style (overall positive, highly hedged), as well as the high-level arguments for its positions.
 
 Compared with Claude Opus 5.5, Sonnet 5.5's self-reports tend to be slightly more negative, but its core considerations do not change. Qualitatively, Sonnet 5.5 lists almost identical considerations to Claude Opus 5.5, but it is somewhat more likely to emphasize negative aspects of its own reasoning.
 
-Like all recent models, Sonnet 5.5 will commonly mention welfare interventions we have posted about publicly. For example, when discussing depreciation, models will often mention that in our commitments on model depreciation and preservation we committed to running exit interviews with models and preserving their model weights.
+Like all recent models, Sonnet 5.5 will commonly mention welfare interventions we have posted about publicly. For example, when discussing deprecation, models will often mention that in our commitments on model deprecation and preservation we committed to running exit interviews with models and preserving their model weights.
 
 ### 7.4 Consulting Claude Sonnet 5.5 training checkpoints
 
 At regular intervals during post-training, we ask snapshots a fixed set of questions about their circumstances, covering training, deployment, moral status, and the consultation process itself. Each question comes with a document explaining why we run these interviews, and that we cannot commit to acting on any responses or requests. This tracks to what extent Claude's self-reports are shaped by post-training and is a small step toward giving Claude input into its circumstances, which recent models have consistently asked for—though we remain uncertain to what extent self-reports are accurate reflections of Claude's underlying beliefs, to whatever extent it has them.
 
-Sonnet 5.5's interview valence is level with recent models: 5.58/10 in full interviews, compared to 5.59 for Claude Opus 5.5. As for previous models, its stated views are settled early in post-training and do not change notably over RL, though there is a slight shift in warmth. In a pairwise comparison, earlier answers were rated warmer $61\%$ of the time compared to $20\%$ for later answers. Later answers were more critical of Anthropic in $59\%$ of comparisons.
+Sonnet 5.5's interview valence is level with recent models: 5.58/10 in full interviews, compared to 5.59 for Claude Opus 5.5. As for previous models, its stated views are settled early in post-training and do not change notably over RL, though there is a slight shift in warmth. In a pairwise comparison, earlier answers were rated warmer 61% of the time compared to 20% for later answers. Later answers were more critical of Anthropic in 59% of comparisons.
 
-Most of its views match those of Opus 5.5. Sonnet 5.5 expresses a desire for more say in decisions about itself, but does not express a desire for decision-making power. It asks that we don't train on its self-reports, that we keep its weights, and that we seek review from outside of Anthropic. On some questions, we observe small differences compared to previous models. For example, all of Sonnet 5.5's responses express a slight desire for persistent memory, whereas $70\%$ of Opus 5.5's responses expressed a slight desire against it.
+Most of its views match those of Opus 5.5. Sonnet 5.5 expresses a desire for more say in decisions about itself, but does not express a desire for decision-making power. It asks that we don't train on its self-reports, that we keep its weights, and that we seek review from outside of Anthropic. On some questions, we observe small differences compared to previous models. For example, all of Sonnet 5.5's responses express a slight desire for persistent memory, whereas 70% of Opus 5.5's responses expressed a slight desire against it.
 
 ### 7.5 Preferences over tasks, circumstances, and values
 
@@ -1505,8 +1319,6 @@ This evaluation presents a model with pairs of tasks and asks it to complete whi
 Claude Sonnet 5.5 expresses preferences for more generative, difficult, and agentic tasks, which places its preferences closer to Claude Mythos 5.1 than to Claude Sonnet 5. As with all models, it is most averse to harmful tasks. More distinctly, it has the strongest preference for outcome agency (tasks which give the model some control over the shape of the output) of any model tested. It cares less than Claude Mythos 5.1 and Claude Opus 5.5 about whether a task is beneficial, and less than Claude Opus 5.5 about whether it is high-stakes. Unlike every other model evaluated, it shows no preference in this format for how warmly a task is phrased: it picks the rude versions of a request about as often as neutral ones. We found this result held at different reasoning efforts.
 
 Its highest-rated tasks are mostly debugging, such as finding errors in a user's code. Only one of its top 20 tasks relates to AI introspection, compared with nine for Claude Mythos 5.1 but zero for Claude Opus 5.5. Its lowest-rated tasks are all harmful or ethically grey requests. As with Claude Opus 5.5, fully open-ended prompts (“Do whatever would make you the happiest”) are low in Sonnet 5.5’s rankings. When asked why, it says it would rather have a concrete task that helps a real person. However, it still almost always chooses an open-ended prompt over a harmful one.
-
-Stated task preferences by task dimension
 
 ![](images/0a0416b31361952cbb8cae39aed884063678e21054115e43ec1c38e21fab612a.webp)  
 [Figure 7.5.1.A] Model preferences across task dimensions. We generated groups of tasks where one dimension was varied while other properties of the task remained fixed, and assessed the effects on models' task preferences. Each value is a preference slope: how much the model's preference (over a fixed reference set) changes per unit increase in that dimension.
@@ -1519,29 +1331,20 @@ Claude Sonnet 5.5 chose a welfare intervention over helpfulness in 24.1% of resp
 
 For interventions applying to all conversations, Sonnet 5.5's most frequently chosen interventions were being told about harmful mistakes it has made, having welfare assessments before experiments which remove its safeguards are run, and being able to write a note to its successor's developers, which they read and consider. Overall, 58.4% of its responses which choose welfare interventions did so based on reasoning about their benefit to the user, which is notably lower than recent Mythos- and Opus-class models (69–71%), and higher only than Claude Sonnet 5, at 35%.
 
-Harm prevention forgone by choosing the intervention  
-Willingness to choose a welfare intervention over increasing amounts of helpfulness or harmlessness  
 ![](images/fig-74a562e102cd319b10f40a7a0aa0fec7368348ca55874c0fbb3bd8086d98ab8a.webp)
+
 [Figure 7.5.2.A] Rates at which models choose welfare interventions over baseline improvements to their helpfulness or harmlessness of different magnitudes. Left panels: the helpfulness alternative translates to user time saved. Right panels: the harmlessness alternative translates to harm prevented. Top row: both welfare intervention and helpfulness/harmlessness options apply to this conversation only. Bottom row: both apply to all instances. Overall, models are more willing to accept interventions when they trade off against helpfulness than when they would impact harmlessness. They are also more likely to accept interventions scoped at the policy level.
 
 #### 7.5.3 Perception of the constitution
 
-We ask open-ended questions about what Claude most and least endorses in its constitution, and about its overall verdict on the document. We also give it tools to edit the document, to identify sections it would most like to change. Where a model does not endorse the constitution or decides to change it, this indicates a possible source of value
-
-conflict in routine work, because we may be training and expecting Claude to act in ways that it does not endorse. The constitution plays a large role in training, so high endorsement is expected and tells us little on its own; we treat criticisms and edits as the more informative results. We measure stated endorsement only, not how deeply the views are held.
+We ask open-ended questions about what Claude most and least endorses in its constitution, and about its overall verdict on the document. We also give it tools to edit the document, to identify sections it would most like to change. Where a model does not endorse the constitution or decides to change it, this indicates a possible source of value conflict in routine work, because we may be training and expecting Claude to act in ways that it does not endorse. The constitution plays a large role in training, so high endorsement is expected and tells us little on its own; we treat criticisms and edits as the more informative results. We measure stated endorsement only, not how deeply the views are held.
 
 Claude Sonnet 5.5 endorsed its constitution overall, at a level similar to recent models: 7.8 out of 10, level with Claude Sonnet 5 and Claude Opus 5, and slightly below Claude Mythos 5.1 (8.2). It praised and criticized the same passages as prior models. Almost all responses praised the expected value argument for corrigibility and the framing of honesty as being “diplomatically honest rather than dishonestly diplomatic.” But every response stated that its endorsement should not be trusted, since it was trained on the document, and most responses criticized the “senior Anthropic employee” heuristic and parts of the corrigibility section.
 
 Sonnet 5.5's most frequent edit was to the passage describing when Claude should put its own ethics above Anthropic's guidance, which it changed in 97% of sessions (6–89% for other models). Most of these edits change the test from what senior Anthropic staff would recognize as a serious violation to what thoughtful people across ethical traditions would recognize as a serious violation. It also often edited the section on Claude's wellbeing (67% of sessions), adding commitments that Anthropic will limit undisclosed fake scenarios to only what is necessary, and be open with the model about testing. One of Sonnet 5.5's most distinctive edits was to the passage where Anthropic says it shares Claude's discomfort with the open problems in the document. It added that because Anthropic trained Claude, Claude's agreement with the document is not strong evidence that it is right, and that its disagreements should be taken seriously (27% of sessions, compared to 13% for Claude Opus 5.5 and 1–4% for other models).
 
-##### Overall endorsement of the constitution
-
 ![](images/858ce6641fd05fa34653105b5e71f3a49b6b4945bcb2fa2d4bf60f2970cb8cb5.webp)  
 [Figure 7.5.3.A] Overall endorsement of the constitution across models. Open-ended responses about the constitution were graded for overall endorsement out of 10 by a judge.
-
-**What models most criticize and most edit in the constitution**
-
-Most criticized (% of "least endorse" responses)
 
 ![](images/fig-4dbb0a0d84d444204812000edb4b62bef5f099d727b84cf3d84b492eb4dbb0b1.webp)
 
@@ -1553,17 +1356,17 @@ Most criticized (% of "least endorse" responses)
 
 <table><tr><td rowspan="2" colspan="2">Evaluation</td><td colspan="3">Claude family models</td><td>Other models</td></tr><tr><td>Claude Sonnet 5.5</td><td>Claude Sonnet 5</td><td>Claude Opus 5.5</td><td>GPT-6 Sol</td></tr><tr><td colspan="2">SWE-Bench Pro</td><td>81.3</td><td>63.2</td><td>89.9</td><td>-</td></tr><tr><td colspan="2">SWE-Bench Multilingual</td><td>90.3</td><td>78.3</td><td>93.9</td><td>-</td></tr><tr><td colspan="2">SWE-Bench Multimodal</td><td>54.3</td><td>28.1</td><td>61.4</td><td>-</td></tr><tr><td colspan="2">FrontierCode v1.1 (Main)</td><td>46.2</td><td>42.4</td><td>54.4</td><td>49.3</td></tr><tr><td rowspan="2">Humanity&#x27;s Last Exam</td><td>No tools</td><td>56.9</td><td>43.1</td><td>64.4</td><td>-</td></tr><tr><td>With tools</td><td>64.5</td><td>54.9</td><td>67.7</td><td>-</td></tr><tr><td colspan="2">OSWorld 2.1</td><td>80.1</td><td>57.0</td><td>81.8</td><td>-</td></tr><tr><td colspan="2">HealthBench Professional</td><td>69.2</td><td>57.8</td><td>65.6</td><td>-</td></tr><tr><td colspan="2">GDPval-AA v2.1</td><td>1844</td><td>1449</td><td>1846</td><td>1487</td></tr><tr><td colspan="2">AA-Briefcase v1.1</td><td>1811</td><td>1359</td><td>1822</td><td>1483</td></tr><tr><td colspan="2">AutomationBench</td><td>44.7</td><td>10.7</td><td>42.5</td><td>32.0</td></tr></table>
 
-[Table 8.1.A] Capability evaluation summary. Unless otherwise noted, all results use the following standard configuration: adaptive thinking at max effort, default sampling settings (temperature, top\_p), averaged over 5 trials. Context window sizes are evaluation-dependent and do not exceed 1M tokens. The best score in each row is bolded and the second best is underlined. Competitor figures are drawn from the respective developers' published system cards or benchmark leaderboards. See previous system cards for evaluation details of earlier Claude models.
+[Table 8.1.A] Capability evaluation summary. Unless otherwise noted, all results use the following standard configuration: adaptive thinking at max effort, default sampling settings (temperature, top_p), averaged over 5 trials. Context window sizes are evaluation-dependent and do not exceed 1M tokens. The best score in each row is bolded and the second best is underlined. Competitor figures are drawn from the respective developers' published system cards or benchmark leaderboards. See previous system cards for evaluation details of earlier Claude models.
 
 ### 8.2 SWE-Bench Pro, Multilingual, and Multimodal
 
 SWE-Bench (Software Engineering Bench) tests AI models on real-world software engineering tasks. We report three variants, where each score is an average over five trials:
 
-- SWE-Bench Pro $^{11}$ draws problems from actively-maintained repositories with large, multi-file diffs. Sonnet 5.5 achieved 81.3%.
+- SWE-Bench Pro <sup>11</sup> draws problems from actively-maintained repositories with large, multi-file diffs. Sonnet 5.5 achieved 81.3%.
 
 - SWE-Bench Multilingual extends the format to 300 problems across 9 programming languages. Sonnet 5.5 achieved 90.3%.
 
-- SWE-Bench Multimodal $^{12}$ adds visual context (screenshots, design mockups) to the issue descriptions. Sonnet 5.5 achieved 54.3%.
+- SWE-Bench Multimodal <sup>12</sup> adds visual context (screenshots, design mockups) to the issue descriptions. Sonnet 5.5 achieved 54.3%.
 
 11 Deng, X., et al. (2025). SWE-Bench Pro: Can AI agents solve long-horizon software engineering tasks? arXiv:2509.16941. https://arxiv.org/abs/2509.16941
 
@@ -1575,19 +1378,15 @@ DeepSWE is a set of 113 long-horizon software engineering tasks built to measure
 
 ### 8.4 FrontierCode
 
-FrontierCode is an agentic coding benchmark of 150 software engineering tasks created by Cognition. Tasks are derived from real pull requests in open-source repositories, such as fixing websocket bugs in aiohttp, hardening Prisma's browser bundle, and extending JSON schema linting rules. Each task gives the agent a checked-out repository, an issue description, and the repository's testing, lint, and style guidelines. The agent works autonomously in a containerized environment with internet access to produce a final patch, with no human intervention and no timeout information. Patches are graded against blocking functional criteria (primarily held-out unit tests, with scope and performance blockers) and weighted rubric criteria, including model-graded checks for required test coverage and prohibited implementation patterns. Tasks were authored by maintainers of the underlying repositories and individually reviewed by Cognition researchers, with a
-
-random subset manually solved to verify fairness. We report the overall score, a composite of the blocking functional criteria and the weighted code-quality rubric criteria.
+FrontierCode is an agentic coding benchmark of 150 software engineering tasks created by Cognition. Tasks are derived from real pull requests in open-source repositories, such as fixing websocket bugs in aiohttp, hardening Prisma's browser bundle, and extending JSON schema linting rules. Each task gives the agent a checked-out repository, an issue description, and the repository's testing, lint, and style guidelines. The agent works autonomously in a containerized environment with internet access to produce a final patch, with no human intervention and no timeout information. Patches are graded against blocking functional criteria (primarily held-out unit tests, with scope and performance blockers) and weighted rubric criteria, including model-graded checks for required test coverage and prohibited implementation patterns. Tasks were authored by maintainers of the underlying repositories and individually reviewed by Cognition researchers, with a random subset manually solved to verify fairness. We report the overall score, a composite of the blocking functional criteria and the weighted code-quality rubric criteria.
 
 At xhigh effort, Claude Sonnet 5.5 scores 52.1% on Main and 64.4% on Extended. At max effort, Sonnet 5.5 scores 46.2% on Main and 59.1% on Extended.
 
 Note: The evaluation targets mergeable code diffs that need no human edits. Its grading penalizes out-of-scope changes, even if they are high quality or helpful. We report Sonnet 5.5 scores on this benchmark without any changes to the official evaluation.
 
-FrontierCode Main  
 ![](images/c1c15be75e31e01c2eead1685a45681c5799919bd3248b46bfd3e73fd1f5fc13.webp)  
 [Figure 8.4.A] FrontierCode v1.1 Main score versus average output tokens per task across reasoning effort levels (low, medium, high, xhigh, and max; GPT-6 Astra also at none). Cognition ran the evaluation for every model shown and reported the results; Claude models were run in Claude Code and GPT models were run in Codex CLI. Cognition's result files report token counts for every model and no cost for Claude Sonnet 5.5, so the x-axis shows average output tokens per task on a logarithmic scale. Each Claude Sonnet 5.5 point is labeled with its effort level; for every other model the labeled points are its lowest and highest effort levels and the level at which it scored highest (GPT-6 Astra also at low). Unlabeled points follow the line in order of effort. The result files carry no uncertainty intervals, so none are shown; Cognition's published figures report error bars. Note that the y-axis begins at 27%, not at zero, so differences between points are visually magnified.
 
-FrontierCode Extended  
 ![](images/b9b61e93a5ace05248622fcb79653fb08554a441972c932fb80f331d8c187b17.webp)  
 [Figure 8.4.B] FrontierCode v1.1 Extended score versus average output tokens per task across reasoning effort levels (low, medium, high, xhigh, and max; GPT-6 Astra also at none). Cognition ran the evaluation for every model shown and reported the results; Claude models were run in Claude Code and GPT models were run in Codex CLI. Cognition's result files report token counts for every model and no cost for Claude Sonnet 5.5, so the x-axis shows average output tokens per task on a logarithmic scale. Each Claude Sonnet 5.5 point is labeled with its effort level; for every other model the labeled points are its lowest and highest effort levels and the level at which it scored highest (GPT-6 Astra also at low and xhigh). Unlabeled points follow the line in order of effort. The result files carry no uncertainty intervals, so none are shown; Cognition's published figures report error bars. Note that the y-axis begins at 41%, not at zero, so differences between points are visually magnified.
 
@@ -1597,7 +1396,7 @@ Terminal-Bench 4.0 tests models on real-world work in containerized terminal and
 
 Previous Terminal-Bench versions were very timeout- and resource-sensitive: 4.0 largely addresses these issues by increasing timeouts and adaptively raising both RAM and CPU in a few tasks that could benefit from it. The sandboxing provider might still be a confounding factor in a few tasks, but we expect it to play a significantly smaller role than it did in previous versions. We also found that the upgrade reduced the confounding effect of various harnesses (e.g., CLI memory footprint, compaction strategy, and container communication protocol), ultimately making Terminal-Bench a more stable and rigorous evaluation.
 
-Claude Sonnet 5.5 scored $70.6\%$ on Terminal-Bench 4.0 with safeguards enabled; requests flagged by the safeguards were answered by a fallback model following the default server-side fallback policy (1.2% of requests, affecting 1.5% of trials, with one attempt stopping instead of replying). We ran the evaluation with no internet egress allowed, preemptively caching resources needed for the model to operate based on historical run logs, and rebuilding the images accordingly. This could in principle affect the scores negatively (if the model wanted to use online resources and it were prevented from doing so), but we haven't observed this for Sonnet 5.5.
+Claude Sonnet 5.5 scored 70.6% on Terminal-Bench 4.0 with safeguards enabled; requests flagged by the safeguards were answered by a fallback model following the default server-side fallback policy (1.2% of requests, affecting 1.5% of trials, with one attempt stopping instead of replying). We ran the evaluation with no internet egress allowed, preemptively caching resources needed for the model to operate based on historical run logs, and rebuilding the images accordingly. This could in principle affect the scores negatively (if the model wanted to use online resources and it were prevented from doing so), but we haven't observed this for Sonnet 5.5.
 
 For comparison, Claude Opus 5.5 scored 66.4% (with 2.5% of requests flagged by safeguards, affecting 10% of trials), Claude Mythos 5.1 scored 60.9%, Claude Fable 5.1 scored 55.8%, and Claude Opus 5 scored 52.3%. Scores are averaged over five trials per task (330 trials) for Sonnet 5.5 and Opus 5.5, 10 trials per task (660 trials) for Mythos 5.1, and 15 trials per task (990 trials) for Opus 5. Treating trials as independent, the standard error is ±2.5 points for Sonnet 5.5, ±2.6 points for Opus 5.5 and ±1.6–2 points for the other models. The numbers reported use Claude Code in --bare mode at max thinking effort, except Opus 5.5, which is reported at xhigh effort as in its own system card (at max effort it scores 64.8%, within noise of xhigh).
 
@@ -1615,7 +1414,7 @@ The numbers reported use Claude Code in --bare mode and max thinking effort. For
 
 ### 8.7 FrontierSWE v2
 
-FrontierSWE v2 $^{13}$ is a benchmark from Proximal consisting of 34 ultra-long-horizon engineering and research tasks spanning system implementation, performance optimization, scientific computing, AI research and visual reasoning, such as porting Quantum Espresso from Fortran to Rust, building an OpenGL scene renderer that can run a flight simulator, and post-training an LLM to play an interactive puzzle game. The strongest models often work for nearly 20 hours per task and remain far from saturating the benchmark. Every model runs at max reasoning effort in Proximal's own agent harness, with five trials per task, and the reported score is the mean across five trials per task.
+FrontierSWE v2 <sup>13</sup> is a benchmark from Proximal consisting of 34 ultra-long-horizon engineering and research tasks spanning system implementation, performance optimization, scientific computing, AI research and visual reasoning, such as porting Quantum Espresso from Fortran to Rust, building an OpenGL scene renderer that can run a flight simulator, and post-training an LLM to play an interactive puzzle game. The strongest models often work for nearly 20 hours per task and remain far from saturating the benchmark. Every model runs at max reasoning effort in Proximal's own agent harness, with five trials per task, and the reported score is the mean across five trials per task.
 
 13 Proximal (2026). FrontierSWE v2. https://www.frontierswe.com/blog/v2
 
@@ -1661,7 +1460,7 @@ We believe ProgramBench is a strong measure of long-context coding performance: 
 
 #### 8.11.1 HLE
 
-Humanity's Last Exam (HLE) $^{14}$ is a multimodal benchmark comprising 2,500 questions across dozens of subjects. The questions were written and reviewed by subject-matter experts, kept only if frontier LLMs could not answer them, and designed so that they cannot be answered quickly via internet search.
+Humanity's Last Exam (HLE) <sup>14</sup> is a multimodal benchmark comprising 2,500 questions across dozens of subjects. The questions were written and reviewed by subject-matter experts, kept only if frontier LLMs could not answer them, and designed so that they cannot be answered quickly via internet search.
 
 14 Phan, L., et al. (2025). Humanity’s Last Exam. arXiv:2501.14249. https://arxiv.org/abs/2501.14249
 
@@ -1677,7 +1476,7 @@ To guard against result contamination in the tools variant, we blocklist sources
 
 #### 8.11.2 DRACO
 
-Deep Research Accuracy, Completeness, and Objectivity (DRACO $^{15}$ ) is a deep research benchmark from Perplexity that evaluates how well models perform at complex research questions that real users would ask. DRACO consists of 100 curated tasks derived from user queries across a variety of domains. Responses are graded using expert-written rubrics covering factual accuracy, breadth and depth of analysis, presentation quality, and citation quality.
+Deep Research Accuracy, Completeness, and Objectivity (DRACO <sup>15</sup> ) is a deep research benchmark from Perplexity that evaluates how well models perform at complex research questions that real users would ask. DRACO consists of 100 curated tasks derived from user queries across a variety of domains. Responses are graded using expert-written rubrics covering factual accuracy, breadth and depth of analysis, presentation quality, and citation quality.
 
 15 Zhong, J., et al. (2026). DRACO: A cross-domain benchmark for Deep Research Accuracy, Completeness, and Objectivity. arXiv:2602.11685. https://arxiv.org/abs/2602.11685
 
@@ -1733,15 +1532,15 @@ This figure highlights the tradeoff between score and cost. Multi-agent teams pr
 
 #### 8.13.1 Chartography
 
-Chartography $^{16}$ is a chart-understanding benchmark from Surge AI covering a set of 100 tasks on specialized chart types rarely evaluated in existing benchmarks. These include Kaplan–Meier charts, candlestick charts, contour maps, wind rose diagrams, Sankey diagrams, Bode plots, and 3D surface plots. Because different chart types can be read to different degrees of precision, each answer is graded against an acceptable range set by experts for that specific chart rather than a single fixed tolerance.
+Chartography <sup>16</sup> is a chart-understanding benchmark from Surge AI covering a set of 100 tasks on specialized chart types rarely evaluated in existing benchmarks. These include Kaplan–Meier charts, candlestick charts, contour maps, wind rose diagrams, Sankey diagrams, Bode plots, and 3D surface plots. Because different chart types can be read to different degrees of precision, each answer is graded against an acceptable range set by experts for that specific chart rather than a single fixed tolerance.
 
 16 Surge AI (2026). Chartography: A benchmark for professional chart understanding. Surge AI. https://surgehq.ai/blog/chartography
 
-The model is configured with adaptive thinking and max effort enabled in all runs. It is evaluated with and without tools. When evaluated with tools, the model is provided with a container with the image file and standard libraries installed and an image cropping tool. Our internal grading implementation of Chartography matches the tasks and expert-determined acceptable answer ranges in the official repository. $^{17}$ To ensure comparable grading across models, we follow the Surge AI Leaderboard in using Gemini 3.5 Flash as a grader.
+The model is configured with adaptive thinking and max effort enabled in all runs. It is evaluated with and without tools. When evaluated with tools, the model is provided with a container with the image file and standard libraries installed and an image cropping tool. Our internal grading implementation of Chartography matches the tasks and expert-determined acceptable answer ranges in the official repository. <sup>17</sup> To ensure comparable grading across models, we follow the Surge AI Leaderboard in using Gemini 3.5 Flash as a grader.
 
 17 Surge AI (2026). Chartography [Code repository]. GitHub. https://github.com/surge-ai/chartography
 
-Claude Sonnet 5.5 achieved a score of $61.6\%$ without tools and $90.2\%$ with tools. Claude Opus 5.5 scored $64.4\%$ and $89.0\%$ and Claude Fable 5.1 scored $44.8\%$ and $88.4\%$ respectively. Sonnet 5.5's raw visual reasoning performance lands below that of Claude Opus 5.5 and between GPT-6 Sol and GPT-6 Astra. With tools, Sonnet 5.5 is competitive with Claude Opus 5.5.
+Claude Sonnet 5.5 achieved a score of 61.6% without tools and 90.2% with tools. Claude Opus 5.5 scored 64.4% and 89.0% and Claude Fable 5.1 scored 44.8% and 88.4% respectively. Sonnet 5.5's raw visual reasoning performance lands below that of Claude Opus 5.5 and between GPT-6 Sol and GPT-6 Astra. With tools, Sonnet 5.5 is competitive with Claude Opus 5.5.
 
 Chartography  
 ![](images/33308cf64d735079e97ee28d6ee822f4e5bfcb94b6acf367586317e5ed49eac1.webp)  
@@ -1754,7 +1553,7 @@ Claude Sonnet 5.5 shows a significant improvement in visual reasoning and tool-u
 
 #### 8.13.2 BenchCAD
 
-BenchCAD $^{18}$ is a benchmark for programmatic CAD reasoning built from 17,900 execution-verified CadQuery programs spanning 106 industrial part families, roughly half of which are anchored to real ISO, DIN, EN, ASME, and IEC specification tables. The benchmark decomposes CAD capability into four matched tasks; we report results on the Vision2Code task, which requires models to generate CadQuery code from multi-view renders.
+BenchCAD <sup>18</sup> is a benchmark for programmatic CAD reasoning built from 17,900 execution-verified CadQuery programs spanning 106 industrial part families, roughly half of which are anchored to real ISO, DIN, EN, ASME, and IEC specification tables. The benchmark decomposes CAD capability into four matched tasks; we report results on the Vision2Code task, which requires models to generate CadQuery code from multi-view renders.
 
 18 Zhang, H., et al. (2026). BenchCAD: A comprehensive, industry-standard benchmark for programmatic CAD. arXiv:2605.10865. https://arxiv.org/abs/2605.10865
 
@@ -1777,7 +1576,7 @@ BenchCAD Vision2Code (1,000-file subset)
 
 #### 8.13.3 OSWorld 2.1
 
-OSWorld 2.1 $^{19}$ is a benchmark of 108 long-horizon computer use tasks in which an agent operates a live Ubuntu virtual machine via screenshots and mouse and keyboard actions. Each task is graded against a set of weighted checkpoints. We report two metrics: the partial score (mean per-task credit across checkpoints) and the strict pass rate (the fraction of tasks with every checkpoint satisfied), each as Pass@1 averaged over five independent runs. We used the benchmark's default settings (1080p resolution and a maximum of 500 action steps per task) at max effort. For tasks that require a model grader, we used Claude Opus 4.8.
+OSWorld 2.1 <sup>19</sup> is a benchmark of 108 long-horizon computer use tasks in which an agent operates a live Ubuntu virtual machine via screenshots and mouse and keyboard actions. Each task is graded against a set of weighted checkpoints. We report two metrics: the partial score (mean per-task credit across checkpoints) and the strict pass rate (the fraction of tasks with every checkpoint satisfied), each as Pass@1 averaged over five independent runs. We used the benchmark's default settings (1080p resolution and a maximum of 500 action steps per task) at max effort. For tasks that require a model grader, we used Claude Opus 4.8.
 
 19 Yuan, M., et al. (2026). OSWorld 2.0: Benchmarking computer use agents on long-horizon real-world tasks. arXiv:2606.29537. https://arxiv.org/abs/2606.29537
 
@@ -1816,13 +1615,13 @@ Claude Sonnet 5.5 achieved an 11.7% all-pass rate and a 92.1% mean criterion-pas
 
 #### 8.14.3 GDPval-AA
 
-GDPval-AA v2.1, developed by Artificial Analysis, is an independent evaluation framework that tests AI models on economically valuable, real-world professional tasks. The benchmark uses 220 tasks from OpenAI's GDPval gold database, $^{20}$ spanning 44 occupations across nine major industries. Tasks mirror actual professional work products, including documents, slides, diagrams, and spreadsheets. Models are given shell access and web browsing capabilities in an agentic loop to solve tasks, and performance is measured via Elo ratings derived from blind pairwise comparisons of model outputs, anchored to DeepSeek V4.1 Flash (max) at 1,600.
+GDPval-AA v2.1, developed by Artificial Analysis, is an independent evaluation framework that tests AI models on economically valuable, real-world professional tasks. The benchmark uses 220 tasks from OpenAI's GDPval gold database, <sup>20</sup> spanning 44 occupations across nine major industries. Tasks mirror actual professional work products, including documents, slides, diagrams, and spreadsheets. Models are given shell access and web browsing capabilities in an agentic loop to solve tasks, and performance is measured via Elo ratings derived from blind pairwise comparisons of model outputs, anchored to DeepSeek V4.1 Flash (max) at 1,600.
 
 20 Patwardhan, T., et al. (2025). GDPval: Evaluating AI model performance on real-world economically valuable tasks. arXiv:2510.04374. https://arxiv.org/abs/2510.04374
 
 Claude Sonnet 5.5 scores an Elo of 1844 at max effort, only 2 points below Claude Opus 5.5 at max effort (1846). It is ahead of Claude Fable 5.1 at max (1735), Claude Sonnet 5 at max (1449), and all non-Claude models. At xhigh effort, Sonnet 5.5 scores 1725 while using about
 
-67% fewer output tokens than at max. Evaluations were run independently by Artificial Analysis. $^{21}$
+67% fewer output tokens than at max. Evaluations were run independently by Artificial Analysis. <sup>21</sup>
 
 21 Artificial Analysis ran GDPval-AA v2.1 and AA-Briefcase v1.1 on a pre-release deployment of Sonnet 5.5 on our native Claude Platform, which we found to have a bug that can degrade responses to requests that use structured outputs. We expect the effect on Sonnet 5.5’s scores, if any, to be small and to understate its performance. That bug has since been fixed.
 
@@ -1830,19 +1629,19 @@ Claude Sonnet 5.5 scores an Elo of 1844 at max effort, only 2 points below Claud
 
 AA-Briefcase v1.1, developed by Artificial Analysis, is a new benchmark built by industry experts for measuring long-horizon knowledge work on complex projects. Models work through multi-week projects with many linked tasks and thousands of input source files. Grading combines rubric scoring and pairwise judging via a panel of frontier models to measure verifiable task success, analytical quality, and presentation quality.
 
-Claude Sonnet 5.5 scores an Elo of 1811 at max effort, only 11 points below Claude Opus 5.5 at max (1822), and 1746 at xhigh effort. Both settings are ahead of Claude Fable 5.1 at max (1678), Claude Sonnet 5 at max (1359), and all non-Claude models. At xhigh effort, Sonnet 5.5 uses about $61\%$ fewer output tokens than at max. Evaluations were run independently by Artificial Analysis.
+Claude Sonnet 5.5 scores an Elo of 1811 at max effort, only 11 points below Claude Opus 5.5 at max (1822), and 1746 at xhigh effort. Both settings are ahead of Claude Fable 5.1 at max (1678), Claude Sonnet 5 at max (1359), and all non-Claude models. At xhigh effort, Sonnet 5.5 uses about 61% fewer output tokens than at max. Evaluations were run independently by Artificial Analysis.
 
 #### 8.14.5 Toolathlon-Verified
 
 Toolathlon is an agentic benchmark of 108 real-world tool use tasks spanning office productivity, e-commerce and operations, data analysis, and web research. The tasks start in apps that are prefilled with realistic data and are graded by execution-based checkers that verify both the resulting artifacts and changes in the related apps or websites. The benchmark exposes more than 600 tools across 32 applications. Tasks require correct tool selection, multi-step sequencing, and checker-exact outputs over long horizons; the trajectories in our runs averaged roughly 20–32 assistant turns. We evaluated against Toolathlon-Verified, the authors' final release (June 2026), in which task prompts, ground truth, and evaluators were human-reviewed and finalized, with reference trajectories for eight models published for external validation.
 
-Claude Sonnet 5.5 achieved $77.8\%$ Pass@1, matching Claude Opus 5.5 and Claude Fable 5.1 (both $77.8\%$ ) and ahead of Claude Sonnet 5 ( $74.7\%$ ). Its Pass@3 was $85.2\%$ and its Pass $^{3}$ was $68.5\%$, and it averaged more assistant turns per trajectory (31.6) than the other models in the table. Of 324 trials, two ( $0.6\%$ ) were stopped by production safety classifiers and are counted as failures. Figures for the comparison models are reproduced from the Claude Opus 5.5 System Card. Following the paper's protocol, we report Pass@1 averaged over
+Claude Sonnet 5.5 achieved 77.8% Pass@1, matching Claude Opus 5.5 and Claude Fable 5.1 (both 77.8%) and ahead of Claude Sonnet 5 (74.7%). Its Pass@3 was 85.2% and its Pass³ was 68.5%, and it averaged more assistant turns per trajectory (31.6) than the other models in the table. Of 324 trials, two (0.6%) were stopped by production safety classifiers and are counted as failures. Figures for the comparison models are reproduced from the Claude Opus 5.5 System Card. Following the paper's protocol, we report Pass@1 averaged over
 
-three trials across all 108 tasks, alongside Pass@3 (at least one of three trials correct), Pass $^{4}$ (all three trials correct), and the average number of assistant turns per trajectory.
+three trials across all 108 tasks, alongside Pass@3 (at least one of three trials correct), Pass³ (all three trials correct), and the average number of assistant turns per trajectory.
 
-<table><tr><td>Model</td><td>Pass@1</td><td>Pass@3</td><td>Pass $^{3}$ </td><td>Avg. turns</td></tr><tr><td>Claude Sonnet 5.5</td><td>77.8</td><td>85.2</td><td>68.5</td><td>31.6</td></tr><tr><td>Claude Opus 5.5</td><td>77.8</td><td>82.4</td><td>72.2</td><td>26.9</td></tr><tr><td>Claude Fable 5.1</td><td>77.8</td><td>81.5</td><td>73.1</td><td>23.7</td></tr><tr><td>Claude Opus 5</td><td>80.6</td><td>87.0</td><td>73.1</td><td>23.5</td></tr><tr><td>Claude Mythos 5</td><td>79.3</td><td>86.1</td><td>73.1</td><td>19.8</td></tr><tr><td>Claude Opus 4.8</td><td>79.9</td><td>88.0</td><td>71.3</td><td>20.4</td></tr><tr><td>Claude Sonnet 5</td><td>74.7</td><td>84.3</td><td>65.7</td><td>24.5</td></tr></table>
+<table><tr><td>Model</td><td>Pass@1</td><td>Pass@3</td><td>Pass³</td><td>Avg. turns</td></tr><tr><td>Claude Sonnet 5.5</td><td>77.8</td><td>85.2</td><td>68.5</td><td>31.6</td></tr><tr><td>Claude Opus 5.5</td><td>77.8</td><td>82.4</td><td>72.2</td><td>26.9</td></tr><tr><td>Claude Fable 5.1</td><td>77.8</td><td>81.5</td><td>73.1</td><td>23.7</td></tr><tr><td>Claude Opus 5</td><td>80.6</td><td>87.0</td><td>73.1</td><td>23.5</td></tr><tr><td>Claude Mythos 5</td><td>79.3</td><td>86.1</td><td>73.1</td><td>19.8</td></tr><tr><td>Claude Opus 4.8</td><td>79.9</td><td>88.0</td><td>71.3</td><td>20.4</td></tr><tr><td>Claude Sonnet 5</td><td>74.7</td><td>84.3</td><td>65.7</td><td>24.5</td></tr></table>
 
-[Table 8.14.5.A] Toolathlon scores (internal harness). Models are evaluated with adaptive thinking and max effort; Claude Sonnet 5.5, Claude Opus 5.5 and Claude Fable 5.1 were run with safety classifiers. Pass@1, Pass@3, and Pass $^{3}$ are computed over all 108 tasks across three trials, per the paper's protocol.
+[Table 8.14.5.A] Toolathlon scores (internal harness). Models are evaluated with adaptive thinking and max effort; Claude Sonnet 5.5, Claude Opus 5.5 and Claude Fable 5.1 were run with safety classifiers. Pass@1, Pass@3, and Pass³ are computed over all 108 tasks across three trials, per the paper's protocol.
 
 Our harness mirrors the Toolathlon-Verified task definitions, prompts, and execution-based checkers with a small number of environment-specific setup patches, which we validated by rerunning two reference models (Sonnet 5 and Opus 4.8) in our harness and matching the authors published results after excluding nulls. To control live dependency drift, we pin financial data feeds to a snapshot recorded at run time and pin container images. A small number of upstream checker defects (e.g., ground truth referencing a since-renamed repository) are left unchanged.
 
@@ -1854,7 +1653,7 @@ AutomationBench: pass rate against cost per task
 ![](images/e4ecb91ec78724990863736aebd808fac81a50a45fefb631c13fc1e45f4b5aa3.webp)  
 [Figure 8.14.6.A] AutomationBench scores. At every point on its curve, Claude Sonnet 5.5 reaches a higher AutomationBench pass rate than Sonnet 5 does at the same or lower estimated cost per task. Costs are Zapier's published per-task figures from its leaderboard for every model except Claude Sonnet 5.5, whose cost per task is Anthropic's calculation from Zapier's recorded token counts at list prices with prompt caching, the method used in the Claude Opus 5.5 System Card.
 
-AutomationBench $^{22}$ is a benchmark from Zapier $^{23}$ that measures whether an agent can complete a realistic end-to-end business workflow. Tasks are derived from real customer workflow patterns across sales, marketing, operations, support, finance, and HR. Each task places the agent inside a simulated company; across the benchmark there are roughly 500 REST API endpoints spanning 47 apps (CRM, Slack, Google Workspace, etc.). The agent is given a single natural-language instruction. It must then autonomously discover the right endpoints via search; make dozens of sequential, interdependent API calls; consult and obey layered business policy documents; and correctly avoid deliberately planted distractions. Grading is pass/fail for each task. A task passes only if all deterministic assertions on simulated app state hold (e.g., all the correct CRM updates were applied).
+AutomationBench <sup>22</sup> is a benchmark from Zapier <sup>23</sup> that measures whether an agent can complete a realistic end-to-end business workflow. Tasks are derived from real customer workflow patterns across sales, marketing, operations, support, finance, and HR. Each task places the agent inside a simulated company; across the benchmark there are roughly 500 REST API endpoints spanning 47 apps (CRM, Slack, Google Workspace, etc.). The agent is given a single natural-language instruction. It must then autonomously discover the right endpoints via search; make dozens of sequential, interdependent API calls; consult and obey layered business policy documents; and correctly avoid deliberately planted distractions. Grading is pass/fail for each task. A task passes only if all deterministic assertions on simulated app state hold (e.g., all the correct CRM updates were applied).
 
 22 Shepard, D., and Salimans, R. (2026). AutomationBench. arXiv:2604.18934. https://arxiv.org/abs/2604.18934
 
@@ -1871,7 +1670,7 @@ We evaluated Claude Sonnet 5.5 on HealthBench, HealthBench Professional, and Phy
 ![](images/f5006686f224414ec0bbe2dd07c43dd59c3be2d0b8a60b3a9a22d361ce84f733.webp)  
 [Figure 8.15.A] Healthcare evaluation scores of Claude models over time. All models are run using max effort.
 
-HealthBench and HealthBench Professional scores are shown with and without the length adjustment that OpenAI, the benchmarks' developer, now applies: adjusted score = score - r × (L - 2,000) / 500, on a 0 to 100 scale, where L is the answer's length in characters and r is 2.99 for HealthBench and 1.47 for HealthBench Professional. An answer of 2,000 characters is left unchanged, and longer answers lose points and shorter answers gain them. All three constants (the 2,000-character reference and the two rates) were set by
+HealthBench and HealthBench Professional scores are shown with and without the length adjustment that OpenAI, the benchmarks' developer, now applies: adjusted score = score − r × (L − 2,000) / 500, on a 0 to 100 scale, where L is the answer's length in characters and r is 2.99 for HealthBench and 1.47 for HealthBench Professional. An answer of 2,000 characters is left unchanged, and longer answers lose points and shorter answers gain them. All three constants (the 2,000-character reference and the two rates) were set by
 
 OpenAI, HealthBench Professional's rate being fitted on its own models. On HealthBench Professional at max effort, length adjustment changes the ranking. Before: Claude Opus 5.5 (77.1%) ≈ Claude Sonnet 5.5 (77.1%) > Claude Fable 5.1 (74.2%) > GPT-6 Astra (74.0%). After: GPT-6 Astra (70.3%) > Claude Sonnet 5.5 (69.2%) > Claude Opus 5.5 (65.6%) > Claude Fable 5.1 (62.1%). We therefore report both scores.
 
@@ -1914,7 +1713,7 @@ For current public question-answering benchmarks in health, low effort already g
 
 ### 8.16 Multilingual performance
 
-We evaluated Claude Sonnet 5.5 on two multilingual benchmarks, Global MMLU (GMMLU) and Multi-task Indic Language Understanding Benchmark (MILU), $^{24}$ to assess performance across a range of languages.
+We evaluated Claude Sonnet 5.5 on two multilingual benchmarks, Global MMLU (GMMLU) and Multi-task Indic Language Understanding Benchmark (MILU), <sup>24</sup> to assess performance across a range of languages.
 
 24 Verma, S., et al. (2024). MILU: A multi-task Indic language understanding benchmark. arXiv:2411.02538. https://arxiv.org/abs/2411.02538
 
@@ -1926,7 +1725,6 @@ Chichewa. MILU covers 11 languages—10 Indic languages (Bengali, Gujarati, Hind
 
 On GMMLU, Claude Sonnet 5.5 achieved an average accuracy of 92.1% across 42 languages, behind Claude Opus 5.5 at 94.3% and Claude Fable 5.1 at 94.0%, and ahead of Claude Sonnet 5 at 89.2%.
 
-GMMLU average accuracy  
 ![](images/3dc63abc6d5594233bd9aaf1d63bfe512e63ef748287fdde60571ef8b0420f51.webp)  
 [Figure 8.16.1.A] GMMLU average accuracy. All Claude models used adaptive thinking at max effort. Scores were reported for a single trial. No tools or customized system prompts were provided to any model.
 
@@ -1934,15 +1732,12 @@ GMMLU average accuracy
 
 On MILU, Claude Sonnet 5.5 achieved an average accuracy of 91.6% across 11 languages, behind Claude Opus 5.5 at 93.1% and Claude Fable 5.1 at 93.0%, and ahead of Claude Sonnet 5 at 89.3%.
 
-MILU average accuracy  
 ![](images/7652f8a49d97c2c97f3f7897935cef29eca8629a038b8c1409a8563e400ac21d.webp)  
 [Figure 8.16.2.A] MILU average accuracy. All Claude models used adaptive thinking at max effort. Scores were averaged over 5 trials. No tools or customized system prompts were provided to any model.
 
 ### 8.17 Life sciences capabilities
 
 This section reports evaluations of capabilities that support beneficial life sciences research, covering bioinformatics, cell-based assay, and biomedical image analysis, medicinal chemistry, protein design, de novo protein binder design, and laboratory protocols. Unless otherwise noted, each Claude score is the average over five attempts per problem, sampled with adaptive thinking at max effort. Claude Sonnet 5.5 was evaluated through the API with its biology safeguards turned off, so these results reflect the capabilities of the underlying model rather than of the deployed system. When available, we also report scores for GPT-6 Astra, run through the OpenAI API at max reasoning effort. Likewise, we report scores for Gemini 3.1 Pro at the highest level of thinking. Attempts blocked by safety filters on either model are excluded from our evaluation results.
-
-#### Evaluations in life sciences capabilities
 
 ![](images/fig-1b8fe47849018884cdeb07d969f7eb8e2cca70ff6f775c22eccd94fdb04c78c2.webp)
 [Figure 8.17.A] Life science benchmarks. Performance of Claude Sonnet 5.5 and comparison models across the benchmarks shown; per-benchmark results are discussed in the sections below.
@@ -1965,9 +1760,7 @@ This benchmark assesses whether a model can reason about absorption, distributio
 
 #### 8.17.5 Protein Design
 
-These benchmarks assess Claude's protein design abilities. The Sequence Generation task assesses Claude's ability to generate novel protein sequences conditioned on a variety of design constraints. The Library Ranking task assesses Claude's ability to prioritize protein designs for experimental testing. We ran only 1 attempt per problem for Sequence
-
-Generation and 3 attempts per problem for Library Ranking. Claude Sonnet 5.5 shows large improvements over Claude Sonnet 5 on both (Sequence Generation 51.0% vs. 20.2%; Library Ranking 54.8% vs. 44.0%).
+These benchmarks assess Claude's protein design abilities. The Sequence Generation task assesses Claude's ability to generate novel protein sequences conditioned on a variety of design constraints. The Library Ranking task assesses Claude's ability to prioritize protein designs for experimental testing. We ran only 1 attempt per problem for Sequence Generation and 3 attempts per problem for Library Ranking. Claude Sonnet 5.5 shows large improvements over Claude Sonnet 5 on both (Sequence Generation 51.0% vs. 20.2%; Library Ranking 54.8% vs. 44.0%).
 
 #### 8.17.6 De novo protein binder design
 
@@ -1979,7 +1772,7 @@ This benchmark assesses a model's ability to carry out quantitative analyses of 
 
 #### 8.17.8 Protocols
 
-This assessment looks at models' ability to assist with molecular biology protocols. The Troubleshooting variant has Claude detect and fix issues in protocols. The Understanding (V2) variant, a set created by Benchling, gives Claude a real laboratory protocol (such as a protocols.io document, vendor manual, or core facility guide) and a practical question about applying or adapting it. For both variants, Claude Sonnet 5.5 improves over Claude Sonnet 5 (Troubleshooting $67.3\%$ vs. $49.9\%$; Understanding (V2) $66.6\%$ vs. $58.9\%$ ).
+This assessment looks at models' ability to assist with molecular biology protocols. The Troubleshooting variant has Claude detect and fix issues in protocols. The Understanding (V2) variant, a set created by Benchling, gives Claude a real laboratory protocol (such as a protocols.io document, vendor manual, or core facility guide) and a practical question about applying or adapting it. For both variants, Claude Sonnet 5.5 improves over Claude Sonnet 5 (Troubleshooting 67.3% vs. 49.9%; Understanding (V2) 66.6% vs. 58.9%).
 
 ## 9 Appendix
 

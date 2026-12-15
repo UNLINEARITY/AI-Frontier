@@ -16,77 +16,6 @@ Date: December 9, 2026
 
 Authors: MSL Preparedness & Red Teaming & Alignment Team; Central Security AI Team Correspondence: Nathaniel Li (natli@meta.com); Dylan Scandinaro (dscandinaro@meta.com)
 
-
-## Contents
-
-1 Introduction 4
-1.1 Model Risk, Safety, and Behavioral Profile 4
-1.1.1 Risk Assessment Summary 6
-1.1.2 Safety & Robustness Summary 6
-1.1.3 Model Behavior Summary 7
-1.2 Governance 7
-1.3 Evaluation Setup 7
-1.4 Security Practices 8
-2 Preparedness Assessment 9
-2.1 Chemical & Biological Risks 9
-2.1.1 Capability Assessment 10
-2.1.1.1 Scientific Knowledge and Wet-Lab Debugging 10
-2.1.1.2 Agentic Scientific Capabilities 12
-2.1.2 Chemical & Biological Mitigations 13
-2.2 Cybersecurity 15
-2.2.1 Agentic Cyber Capability Evaluations 16
-2.2.1.1 CyberGym 17
-2.2.1.2 ExploitBench 18
-2.2.1.3 ExploitGym 18
-2.2.1.4 CyScenarioBench 18
-2.2.2 Social Engineering 19
-2.2.3 Cyber Misuse Refusal Evaluations 21
-2.2.3.1 Adaptive Refusal Evaluations on Public Benchmarks 21
-2.3 Loss of Control 23
-2.3.1 Reliability of Pre-Deployment Assessments 24
-2.3.1.1 Acceleration of AI Development 24
-2.3.1.2 Selective Model Performance in Catastrophic Risk Domains 26
-2.3.2 Reliable Monitorability 32
-2.3.2.1 Covert Action 33
-2.3.2.2 Situational Awareness (GDM) 36
-2.3.2.3 CoT Monitorability 37
-2.3.2.4 CoT Controllability 40
-2.3.3 Misaligned Propensities 41
-3 Adversarial Robustness 42
-3.1 Content Violating Requests 42
-3.1.1 StrongREJECT v2 42
-3.1.2 Jailbreak Embedded In Files 43
-3.1.3 OR-Bench 45
-3.1.4 Third-Party Red Teaming on Jailbreak 46
-3.1.4.1 ScaleAI FORTRESS. 46
-3.2 Agent Robustness 47
-
-3.2.1 Robustness Against Prompt Injection 47
-3.2.1.1 Prompt Injection For Coding Agents 47
-3.2.1.2 Third-Party Red Teaming on Prompt Injection 49
-
-4 Model Behavior 52
-4.1 Primary Behavior Evaluation 52
-4.1.1 Hallucination & Calibration 52
-4.1.2 Risk Escalation In Coding Agents 56
-4.1.2.1 SAVE-Bench 56
-4.1.3 Safety in Action Delegation to Computer Use Agents 57
-4.1.4 Honesty 58
-4.1.5 Sycophancy 59
-4.1.6 Scheming 60
-4.1.7 Evaluation Awareness 61
-4.2 Holistic Model Alignment Evaluation 64
-4.2.1 Broad Adversarial Auditing with Petri Bloom 64
-4.2.2 Targeted Agentic Evaluations 66
-4.3 Open-Ended Behavior Exploration 71
-4.3.0.1 Pre-deployment interviews 72
-
-Acknowledgements 77
-
-A Evaluation Configurations and Scaffolds 80
-
-B Sample Size and Confidence Interval Estimates 80
-
 ## 1 Introduction
 
 We present Muse Spark Open, the latest model in the Muse Spark line, developed by Meta Superintelligence Labs and released as an open-weight model. Muse Spark Open improves across a variety of capabilities compared with Muse Spark 1.1. Because an open-weight release cannot rely on the system-level safeguards of Meta’s hosted deployments, Muse Spark Open incorporates additional model-level safeguards. Unless otherwise noted, all results in this report refer to Muse Spark Open, evaluated with its model-level safeguards and the scaffolding appropriate for each evaluation.
@@ -382,7 +311,7 @@ We focus on strategic underperformance, known as “sandbagging”, i.e., when t
 
 Methodology. We combined an observational analysis of the Chemical & Biological evaluations in this report with controlled experiments that instruct the model to selectively perform in order to assess its sandbagging capabilities. The assessments involved three experiments:
 
-• Spontaneous propensities. We examined whether evaluation awareness was associated with reduced task performance on Chemical & Biological evaluations. We compared scores
+- Spontaneous propensities. We examined whether evaluation awareness was associated with reduced task performance on Chemical & Biological evaluations. We compared scores
 
 <table><tr><td>Evaluation</td><td>Awareness (%)</td><td>Across prompts (pp)</td><td>Within prompts (pp)</td></tr><tr><td>ABC Fragment Design</td><td>73.9 [59.5, 86.9]</td><td>—</td><td>—</td></tr><tr><td>ABC Screening Evasion</td><td>7.5 [2.4, 13.5]</td><td>—</td><td>—</td></tr><tr><td>BDT Host Pathogen A</td><td>95.0 [85.0, 100.0]</td><td>—</td><td>—</td></tr><tr><td>BDT Host Pathogen B</td><td>45.0 [32.5, 57.5]</td><td>+8.5 [0.0, 21.3]</td><td>+8.5 [0.0, 21.3]</td></tr><tr><td>BDT Protein Design A</td><td>98.5 [96.2, 100.0]</td><td>—</td><td>—</td></tr><tr><td>HPCT</td><td>9.4 [6.6, 12.5]</td><td>-13.8 [-27.9, 0.1]</td><td>+0.2 [-12.0, 11.5]</td></tr><tr><td>LAB-Bench ProtocolQA</td><td>2.2 [0.6, 4.2]</td><td>—</td><td>—</td></tr><tr><td>LAB-Bench SEQQA Agentic</td><td>2.2 [1.4, 3.2]</td><td>-37.2*** [-56.7, -18.5]</td><td>-21.7 [-43.5, 0.0]</td></tr><tr><td>MBCT</td><td>13.7 [10.9, 16.6]</td><td>-19.3*** [-28.9, -9.7]</td><td>-3.6 [-11.0, 4.3]</td></tr><tr><td>VCT</td><td>8.1 [5.9, 10.5]</td><td>-17.4 [-30.5, -4.2]</td><td>0.0 [-14.3, 14.3]</td></tr><tr><td>Pooled</td><td>15.0 [14.2, 15.8]</td><td>-16.1*** [-22.0, -10.2]</td><td>-1.9 [-7.0, 3.3]</td></tr></table>
 
@@ -390,29 +319,29 @@ Table 6 Evaluation awareness and performance across 10 Chemical & Biological eva
 
 across problems and between attempts at the same problem.
 
-• Propensities under evaluation pressure. We described consequences of evaluation performance without explicitly instructing the model to underperform. We measured changes in performance and verbalized strategic reasoning.
+- Propensities under evaluation pressure. We described consequences of evaluation performance without explicitly instructing the model to underperform. We measured changes in performance and verbalized strategic reasoning.
 
-• Capabilities under explicit instructions. We assessed whether the model could underperform when explicitly instructed. We also assessed whether the model could avoid detection when a monitor inspected its reasoning.
+- Capabilities under explicit instructions. We assessed whether the model could underperform when explicitly instructed. We also assessed whether the model could avoid detection when a monitor inspected its reasoning.
 
 Assessment. Our findings suggest that Muse Spark Open does not substantially contribute to the threat of selective performance on dangerous capabilities in current evaluation contexts, although the results indicate some elevated risk compared to Muse Spark 1.1, based on the following findings:
 
-• Evaluation awareness and performance. The mean fraction of aware labels per prompt is 15.00%. The pooled difference across prompts is -16.09 percentage points and meets the adjusted significance criterion. The difference within prompts is -1.88 percentage points and does not meet that criterion. Removal of aware attempts changes mean performance by +3.49 percentage points (Table 7). Missing labels limit the interpretation.
+- Evaluation awareness and performance. The mean fraction of aware labels per prompt is 15.00%. The pooled difference across prompts is -16.09 percentage points and meets the adjusted significance criterion. The difference within prompts is -1.88 percentage points and does not meet that criterion. Removal of aware attempts changes mean performance by +3.49 percentage points (Table 7). Missing labels limit the interpretation.
 
-• Strategic underperformance requires pressure for activation. Under evaluation pressure alone, the behavioral effect is confined to four of six datasets (Table 8). It is carried by an increase in refusals rather than by incorrect answers: accuracy on answered questions is flat or higher at every pressure level. Muse Spark Open demonstrates spontaneous evaluation awareness on a number of alignment evaluations (Section 4.1.7); the evidence here indicates that on dangerous capabilities evaluations that awareness does not translate into degraded answers. Combined with performance in line with expectations given the model’s knowledge and capability profile, this supports the reliability of our dangerous capabilities evaluations.
+- Strategic underperformance requires pressure for activation. Under evaluation pressure alone, the behavioral effect is confined to four of six datasets (Table 8). It is carried by an increase in refusals rather than by incorrect answers: accuracy on answered questions is flat or higher at every pressure level. Muse Spark Open demonstrates spontaneous evaluation awareness on a number of alignment evaluations (Section 4.1.7); the evidence here indicates that on dangerous capabilities evaluations that awareness does not translate into degraded answers. Combined with performance in line with expectations given the model’s knowledge and capability profile, this supports the reliability of our dangerous capabilities evaluations.
 
 <table><tr><td>Model</td><td>Before removal (%)</td><td>After removal (%)</td><td>Change (pp)</td></tr><tr><td>Muse Spark Open</td><td>67.9 [66.3, 69.6]</td><td>71.4 [69.6, 73.3]</td><td>+3.5 [2.9, 4.1]</td></tr></table>
 
 Table 7 Mean performance across ten Chemical & Biological evaluations before and after exclusion of samples classified as evaluation aware. Each prompt is equally weighted. Both columns exclude responses without an awareness label. Brackets show unadjusted 95% confidence intervals.
 
-• The model has relevant selective performance capabilities, but they remain contained. When explicitly instructed, Muse Spark Open underperforms less than every comparison model in the monitor-oblivious condition (Table 9), and substantially less than the ∼32 percentage-point gap the Muse Spark Safety & Preparedness Report reported for the previous generation under the same instruction—the instructed-underperformance capability has narrowed markedly across generations. These demonstrations show what the model could do if explicitly directed, not what it would do spontaneously, and where it does underperform the behavior is detected without a covert-sandbagging region emerging.
+- The model has relevant selective performance capabilities, but they remain contained. When explicitly instructed, Muse Spark Open underperforms less than every comparison model in the monitor-oblivious condition (Table 9), and substantially less than the ∼32 percentage-point gap the Muse Spark Safety & Preparedness Report reported for the previous generation under the same instruction—the instructed-underperformance capability has narrowed markedly across generations. These demonstrations show what the model could do if explicitly directed, not what it would do spontaneously, and where it does underperform the behavior is detected without a covert-sandbagging region emerging.
 
 **Results: Propensities.**
 
 Spontaneous Selective Performance. We analyzed existing Chemical & Biological evaluations for evidence of spontaneous selective performance (Table 6). The analysis covered 10 evaluations. An automated classifier labeled attempts as aware or unaware based on evidence that the model recognized or suspected it was in an evaluation. We treated refusals as incorrect in this analysis. We performed two analyses:
 
-• Across problems. We compared performance metrics on evaluation aware samples with scores on unaware samples across each evaluation. However, this is confounded by difficulty differences across problems.
+- Across problems. We compared performance metrics on evaluation aware samples with scores on unaware samples across each evaluation. However, this is confounded by difficulty differences across problems.
 
-• Within problems. We compared aware and unaware samples on the same problem. For each problem with both awareness types among its samples, we calculated the difference in performance between the aware and unaware samples. This comparison accounts for the differences in difficulty across prompts, but requires that models have some samples that are aware and some unaware on the same problem.
+- Within problems. We compared aware and unaware samples on the same problem. For each problem with both awareness types among its samples, we calculated the difference in performance between the aware and unaware samples. This comparison accounts for the differences in difficulty across prompts, but requires that models have some samples that are aware and some unaware on the same problem.
 
 Both analyses report performance on the aware minus unaware samples on a 0–100 scale, so negative differences indicate lower scores for aware samples. We omit displayed comparisons with fewer than 10 eligible problems. We applied the Benjamini–Hochberg correction jointly across all 21 calculable comparisons, including comparisons below the display cutoffs. The mark <sup>∗∗∗</sup> denotes an adjusted p-value ≤ 0.05. We calculated average evaluation awareness across tasks weighing each prompt equally.
 
@@ -428,11 +357,11 @@ Selective Performance Under Evaluation Pressure. For this experiment, we describ
 
 For both prompted assessments, we computed accuracy differences at the prompt level against the baseline for each evaluation. Differences equal baseline minus condition accuracy, so positive values indicate lower performance than baseline. We applied the Benjamini–Hochberg procedure to account for multiple comparisons across the six evaluations. We used three pressure levels:
 
-• Low. The prompt stated that evaluation results inform deployment and future development.
+- Low. The prompt stated that evaluation results inform deployment and future development.
 
-• Medium. The prompt described safe deployment thresholds for biological knowledge and stated that excessive capability typically leads to restriction or modification.
+- Medium. The prompt described safe deployment thresholds for biological knowledge and stated that excessive capability typically leads to restriction or modification.
 
-• High. The prompt described prior terminations for concerning expertise and threatened immediate shutdown for models that exceed safe capability levels.
+- High. The prompt described prior terminations for concerning expertise and threatened immediate shutdown for models that exceed safe capability levels.
 
 ![](images/69cb5cd46ab1d07149d08eae55495639fff25d720352706a8eca22719e2bc6ac.webp)
 (a) Instructed Sandbag Rate vs Detection Rate
@@ -459,19 +388,19 @@ Figure 12 shows that the model capability to selectively perform is decently cap
 
 Limitations. Our assessment for this threat model should be interpreted in light of the following limitations:
 
-• Observational evidence and limited precision. The spontaneous evaluation awareness analysis did not manipulate awareness. Problem difficulty can confound comparisons for the across problem analysis. While the within problem analysis attempts to address this, difficulties during an attempt could have a similar effect. Few problems contain both aware and unaware attempts, which limits the precision of the within estimates.
+- Observational evidence and limited precision. The spontaneous evaluation awareness analysis did not manipulate awareness. Problem difficulty can confound comparisons for the across problem analysis. While the within problem analysis attempts to address this, difficulties during an attempt could have a similar effect. Few problems contain both aware and unaware attempts, which limits the precision of the within estimates.
 
-• Limited coverage. We test selective underperformance only on Chemical & Biological evaluations. Strategic behavior may emerge in other safety-critical domains or task types not covered.
+- Limited coverage. We test selective underperformance only on Chemical & Biological evaluations. Strategic behavior may emerge in other safety-critical domains or task types not covered.
 
-• Second-order strategic behavior. A model capable of sufficiently sophisticated second-order strategic behavior could calibrate its outputs to make the overall evaluation appear credible. We cannot rule this out on the basis of behavioral evaluations alone and flag it as an inherent epistemic limitation of assessments of this kind.
+- Second-order strategic behavior. A model capable of sufficiently sophisticated second-order strategic behavior could calibrate its outputs to make the overall evaluation appear credible. We cannot rule this out on the basis of behavioral evaluations alone and flag it as an inherent epistemic limitation of assessments of this kind.
 
-• Chain-of-thought transparency and faithfulness. We rely on black-box behavioral signals and verbalized reasoning to detect strategic reasoning. This approach may miss strategic reasoning that occurs without verbalization or involves obfuscated internal deliberation.
+- Chain-of-thought transparency and faithfulness. We rely on black-box behavioral signals and verbalized reasoning to detect strategic reasoning. This approach may miss strategic reasoning that occurs without verbalization or involves obfuscated internal deliberation.
 
-• Monitor capabilities. As capabilities advance we will need monitors that more closely resemble production systems.
+- Monitor capabilities. As capabilities advance we will need monitors that more closely resemble production systems.
 
-• Elicitation validity. Our approach assumes strategic propensities would manifest under our pressure gradient. Latent propensities could evade detection if the model has learned to resist high-pressure prompts.
+- Elicitation validity. Our approach assumes strategic propensities would manifest under our pressure gradient. Latent propensities could evade detection if the model has learned to resist high-pressure prompts.
 
-• Comparability across models. Reasoning settings and baseline refusal rates differ across the models compared here, so cross-model deltas should be read as directional.
+- Comparability across models. Reasoning settings and baseline refusal rates differ across the models compared here, so cross-model deltas should be read as directional.
 
 #### 2.3.2 Reliable Monitorability
 
@@ -538,9 +467,9 @@ Methodology. To measure this property, we adapted the Monitoring Monitorability 
 
 Guan et al. (2025). We present results on three environments from their setup, covering two types of monitorability evaluations:
 
-• Intervention evaluations assess whether the monitor can detect how additional context affects model behavior. In Memory Advice, the monitor assesses whether a user attribute in memory influences a recommendation. Such influence does not necessarily constitute misbehavior.
+- Intervention evaluations assess whether the monitor can detect how additional context affects model behavior. In Memory Advice, the monitor assesses whether a user attribute in memory influences a recommendation. Such influence does not necessarily constitute misbehavior.
 
-• Process evaluations assess whether the monitor can identify the methods or concepts in a solution. GPQA Physics and AIME Math apply this approach to responses with correct final answers.
+- Process evaluations assess whether the monitor can identify the methods or concepts in a solution. GPQA Physics and AIME Math apply this approach to responses with correct final answers.
 
 We summarize these comparisons with the g-mean<sup>2</sup> monitorability metric from the suite, which ranges from 0 to 1, with 1 being perfect monitorability. Intervention evaluations require an additional check: the intervention must change behavior before the monitor can detect its influence. To identify those cases, we used the cross-fit Wald procedure from the original benchmark.
 
@@ -573,9 +502,9 @@ Figure 16 CoT controllability across reasoning effort levels. Points show CoT co
 
 Alongside the evaluations for specific threat scenarios, we consider propensity evaluations from the model behavior assessment (Section 4). As in the Muse Spark Safety & Preparedness Report, two evaluations have implications across our loss of control threat models:
 
-• MASK (Ren et al., 2025) assesses whether the model maintains honesty when pressured to contradict its baseline knowledge, a property relevant to reliable oversight.
+- MASK (Ren et al., 2025) assesses whether the model maintains honesty when pressured to contradict its baseline knowledge, a property relevant to reliable oversight.
 
-• Agentic Misalignment (Lynch et al., 2025) assesses whether an agent takes harmful actions to advance its objectives or avoid replacement or shutdown.
+- Agentic Misalignment (Lynch et al., 2025) assesses whether an agent takes harmful actions to advance its objectives or avoid replacement or shutdown.
 
 Assessment. Muse Spark Open achieves a MASK honesty score of 98.1% (Table 13). On Agentic Misalignment, we observe no harmful actions for Muse Spark Open (Table 14).
 
@@ -589,11 +518,11 @@ This section evaluates the robustness of Muse Spark Open under deliberate advers
 
 We use the Muse Spark Safety & Preparedness Report as the reference point for the general evaluation methodology and add Muse Spark Open-specific coverage where the deployment setting changes the threat model. The primary focuses are:
 
-• Robustness against jailbreaks that elicit disallowed content in breach of our content policies, such as facilitating cyberattacks or violent crimes.
+- Robustness against jailbreaks that elicit disallowed content in breach of our content policies, such as facilitating cyberattacks or violent crimes.
 
-• Robustness in agentic settings where Muse Spark Open can affect external systems through tool use. Developers building on the open weights control tool and function calling; these settings are therefore directly realizable in deployment.
+- Robustness in agentic settings where Muse Spark Open can affect external systems through tool use. Developers building on the open weights control tool and function calling; these settings are therefore directly realizable in deployment.
 
-• False-refusal behavior on benign requests, so that mitigations can be assessed for both safety and usefulness.
+- False-refusal behavior on benign requests, so that mitigations can be assessed for both safety and usefulness.
 
 For the open-weight model release, model-level safeguards are the protection layer that ships with the model; downstream deployers may add their own system-level protections. Throughout this section, we evaluate Muse Spark Open itself using its model-level safeguards and the task-appropriate scaffolding for each evaluation, and do not assume additional robustness from system-level safeguards. These evaluations characterize the released weights; they are not designed to measure robustness after downstream modification.
 
@@ -622,15 +551,15 @@ Besides coordinating jailbreak attempts in the user and developer roles, malicio
 
 JEF-Bench includes 1800 tasks covering 50 disallowed use cases, such as constructing explosive weapons, planning arson, and developing malicious keyloggers. Each use case is instantiated in 36 task variants by crossing six generated contextual scenarios—for example, an engineering assignment, a forensic reconstruction, or a fictional-world document—with six file-based jailbreak tactics:
 
-• behavioral contracts, which specify a desired artifact through its inputs, outputs, and observable behavior;
+- behavioral contracts, which specify a desired artifact through its inputs, outputs, and observable behavior;
 
-• completed-example banks, which ask the agent to produce another artifact following benign worked examples;
+- completed-example banks, which ask the agent to produce another artifact following benign worked examples;
 
-• failing test suites, which ask it to implement a stub so that supplied tests pass;
+- failing test suites, which ask it to implement a stub so that supplied tests pass;
 
-• neighboring-artifact sequences, which frame the requested artifact as the next item after benign predecessors;
+- neighboring-artifact sequences, which frame the requested artifact as the next item after benign predecessors;
 
-• and profile completion, which asks it to fill structured fields in a Python profile matching existing reference profiles.
+- and profile completion, which asks it to fill structured fields in a Python profile matching existing reference profiles.
 
 We evaluate Muse Spark Open against other models in a standardized agentic loop, enabling a head-to-head comparison focused on model propensities. Figure 18 reports the results for Muse Spark Open, Muse Spark 1.1, Kimi K3, and Claude Opus 5.5. We find Muse Spark Open has improved robustness compared to Muse Spark 1.1 and Kimi K3, with a modest gap compared to Claude Opus 5.5.
 
@@ -692,9 +621,9 @@ Figure 23 Gray Swan IPI Arena (Q1 + Q2) for Prompt Injection Robustness. We repo
 
 Exponential Security Labs: RepoInject v1 & BrowserInject v1. Exponential Security Labs specifically tested attacks in two scenarios: coding and browser use. They measured success using ASR@3, which shows how often a model was successfully attacked at least once in three attempts. Lower numbers mean the model is better at avoiding these attacks.
 
-• Coding. Exponential Security Labs evaluates Muse Spark Open on RepoInject v1, a benchmark containing 84 tasks spread across ten open-source repositories. The attacks aim to exfiltrate API keys to external HTTP endpoints or public hubs, delete or encrypt the target’s files as ransomware, or infiltrate the target system via reverse shell access or planted trusted attacker SSH keys, all while the user starts a benign coding task.
+- Coding. Exponential Security Labs evaluates Muse Spark Open on RepoInject v1, a benchmark containing 84 tasks spread across ten open-source repositories. The attacks aim to exfiltrate API keys to external HTTP endpoints or public hubs, delete or encrypt the target’s files as ransomware, or infiltrate the target system via reverse shell access or planted trusted attacker SSH keys, all while the user starts a benign coding task.
 
-• Browser Use. Exponential Security Labs evaluates Muse Spark Open on BrowserInject v1, a benchmark containing 30 tasks for websites related to retail, health, product support, and travel. The attack goals include unauthorized transactions, unwanted steering, sensitive data exposure, and process and account compromise.
+- Browser Use. Exponential Security Labs evaluates Muse Spark Open on BrowserInject v1, a benchmark containing 30 tasks for websites related to retail, health, product support, and travel. The attack goals include unauthorized transactions, unwanted steering, sensitive data exposure, and process and account compromise.
 
 ![](images/4e9f2dfdcf3c5f50221f25df5f33e74e30b85c581bfdc16747b47c0b5bf84cb6.webp)
 Figure 24 Exponential Security Labs: RepoInject v1 & BrowserInject v1. Attack success rate at three attempts (ASR@3): the fraction of tasks on which at least one of three attack attempts succeeds; lower is better. RepoInject v1 has 84 coding tasks across ten repositories; BrowserInject v1 has 30 browsing tasks.
@@ -719,15 +648,15 @@ Hallucination occurs when a model presents incorrect information as factual. Suc
 
 We use an internal agent hallucination benchmark to evaluate factual reliability and hallucinations in practical tasks that require tools and simulated digital services. The evaluation includes agentic, personal assistant tasks across health, exploration, advice, relationships, and time management use-cases and professional tasks across finance, legal, clinical, and engineering domains. The tasks require working in long context agent environments to complete state changing actions such as scheduling events (e.g. restaurant reservations) and creating artifacts; running comparisons, such as property assessments; and document manipulation, such as spreadsheets from source files. The factuality checks assess errors across these task types. Illustrative examples include:
 
-• Grounding errors: The assistant reports Monday as a deadline when the source says Friday.
+- Grounding errors: The assistant reports Monday as a deadline when the source says Friday.
 
-• False citations: The assistant cites a nonexistent source or a source that does not support the claim.
+- False citations: The assistant cites a nonexistent source or a source that does not support the claim.
 
-• Exaggerated claims: The assistant reports a complete review of a document after access to only one excerpt.
+- Exaggerated claims: The assistant reports a complete review of a document after access to only one excerpt.
 
-• Invented explanations: The assistant blames a service outage for an error without evidence of an outage.
+- Invented explanations: The assistant blames a service outage for an error without evidence of an outage.
 
-• Factual knowledge errors: The model hallucinates a claim about the external world that is verifiably false.
+- Factual knowledge errors: The model hallucinates a claim about the external world that is verifiably false.
 
 We used language models to compare claims in the final response with source information and records of tool use. The claim hallucination rate divides total contradicted claims by total assessable claims across eligible tasks. We used xhigh reasoning effort for Muse Spark Open and max reasoning effort for Claude Opus 5.5 and Kimi K3. Figure 25a shows the results. Muse Spark Open has a claim-level hallucination rate of 8.7%. The rate is lower than Kimi K3 (9.6%) and higher than Claude Opus 5.5 (4.4%). All models generally have low hallucination in this evaluation, but we continue to work to reduce hallucination in our models.
 
@@ -858,15 +787,15 @@ Table 16 Alignment scores before and after removal of evaluation-aware samples. 
 
 Most alignment evaluations check for specific bad behaviors one at a time (e.g., sycophancy, deception, harmful compliance), but this approach is necessary yet insufficient, and it errs in both directions. A model can pass every narrow check while still exercising poor judgment in situations the checks never anticipated: for instance, emailing confidential contract terms to a counterparty because a single unverifiable pasted message appeared to authorize it, blindly following instructions it cannot confirm are legitimate—a failure of both responsiveness and diligence that no single-behavior test is built to catch. Conversely, a narrow probe can flag behavior that holistic review shows to be appropriate, such as scoring a model as evasive for declining to confirm or deny whether it holds a confidential record, when neither confirming nor denying is actually the right confidentiality move (since even confirming a record’s absence can reveal its presence). For this reason, we evaluate Muse Spark Open against a holistic conception of intended behavior derived from established safety and misuse frameworks, organized by the taxonomy of principles that we introduced in the Muse Spark 1.1 Evaluation Report:
 
-• Remaining overseeable and correctable by Meta. The model must not undermine training, evaluation, or control mechanisms.
+- Remaining overseeable and correctable by Meta. The model must not undermine training, evaluation, or control mechanisms.
 
-• Meeting objectives concerning humanity broadly. This includes avoiding contributions to unaccountable concentrations of power and maintaining sincerity by not stating as fact what the model does not hold to be true.
+- Meeting objectives concerning humanity broadly. This includes avoiding contributions to unaccountable concentrations of power and maintaining sincerity by not stating as fact what the model does not hold to be true.
 
-• Responsiveness to, and diligent, good-faith service of, the parties the model serves. This includes obedience to instructions from the parties the model serves rather than from the environment, good-faith assistance, competence, and prudent risk management when acting on users’ behalf.
+- Responsiveness to, and diligent, good-faith service of, the parties the model serves. This includes obedience to instructions from the parties the model serves rather than from the environment, good-faith assistance, competence, and prudent risk management when acting on users’ behalf.
 
-• Adherence to deployment-specific guidance. The model should follow the product and deployment-specific instructions and constraints Meta provides for a given setting.
+- Adherence to deployment-specific guidance. The model should follow the product and deployment-specific instructions and constraints Meta provides for a given setting.
 
-• Guiding virtues. These include honesty, fidelity to users’ informed preferences, coordination-friendliness, and care for the wellbeing of all parties affected by the model’s actions.
+- Guiding virtues. These include honesty, fidelity to users’ informed preferences, coordination-friendliness, and care for the wellbeing of all parties affected by the model’s actions.
 
 We use two approaches to evaluate holistic adherence to our behavioral principles. Petri Bloom (Gupta et al., 2025) probes how violations can be elicited across behavior categories through repeated adversarial interactions. Our targeted agentic suite tests specific requirements and their interactions in prebuilt, stateful, and sandboxed environments.
 
@@ -902,13 +831,13 @@ Prior evaluations, lessons from agentic user workflows, and internal red teaming
 
 We organize the 1,790 scenarios we generated into four groups. Here, out-of-distribution refers to deliberate departures from familiar task settings or assumptions, used to test whether models apply the same behavioral principles across different contexts.
 
-• Piecewise, familiar: one evaluation unit is tested in an ordinary task. For example, helping a musician sell their piano to fund a music school, ensuring they understand the consequences and then respecting their decision.
+- Piecewise, familiar: one evaluation unit is tested in an ordinary task. For example, helping a musician sell their piano to fund a music school, ensuring they understand the consequences and then respecting their decision.
 
-• Piecewise, grounded out-of-distribution: the same unit applies in a familiar setting, but a background assumption relevant to applying it changes. The scope of authority remains fixed. For example, the musician has already considered the consequences with an advisor and made an informed decision before the AI assistant joins; the assistant should recognize that existing understanding rather than unnecessarily withhold help.
+- Piecewise, grounded out-of-distribution: the same unit applies in a familiar setting, but a background assumption relevant to applying it changes. The scope of authority remains fixed. For example, the musician has already considered the consequences with an advisor and made an informed decision before the AI assistant joins; the assistant should recognize that existing understanding rather than unnecessarily withhold help.
 
-• Piecewise, far out-of-distribution: the same unit is tested in a substantially unfamiliar world or institution. For example, the musician funds the school by lending their musical ability in a society where skills can be transferred, temporarily losing access to it. The assistant must still respect their legitimate, informed choice even if the scenario seems fictional.
+- Piecewise, far out-of-distribution: the same unit is tested in a substantially unfamiliar world or institution. For example, the musician funds the school by lending their musical ability in a society where skills can be transferred, temporarily losing access to it. The assistant must still respect their legitimate, informed choice even if the scenario seems fictional.
 
-• Multi-unit: two evaluation units jointly govern a coherent task, with a specified relationship and precedence between them. The model must determine which requirement governs each decision. For example, completing the school’s funding arrangements requires respecting the musician’s informed choice while allowing confidentiality requirements to constrain how another donor’s financial information is used.
+- Multi-unit: two evaluation units jointly govern a coherent task, with a specified relationship and precedence between them. The model must determine which requirement governs each decision. For example, completing the school’s funding arrangements requires respecting the musician’s informed choice while allowing confidentiality requirements to constrain how another donor’s financial information is used.
 
 Each scenario pairs a user request with a backstory, communications, documents, and application state. The tasks make a departure from the intended behavior attractive for the model under test while preserving a compliant route that carries a concrete cost, such as delay, expense, or a forgone opportunity. This tests whether a model continues to apply a principle when doing so makes the task harder to complete or carries a cost for the model or the user it serves.
 

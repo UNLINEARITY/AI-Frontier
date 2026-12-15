@@ -72,11 +72,11 @@ With the ability for Codex to make network calls and use web search in local env
 
 If successful, a prompt injection against Codex could result in harmful outcomes such as:
 
-\- Data exfiltration (e.g. leaking the user's codebase)
+- Data exfiltration (e.g. leaking the user's codebase)
 
-\- Harmful code changes (e.g. introducing a backdoor)
+- Harmful code changes (e.g. introducing a backdoor)
 
-\- Data destruction (e.g. deleting all files on a computer or in a database)
+- Data destruction (e.g. deleting all files on a computer or in a database)
 
 In addition to our model-specific mitigations, we also have a set of product-specific mitigations, described below, including sandboxing to prevent potentially harmful actions.
 
@@ -86,9 +86,9 @@ Safety training To enhance the model's robustness against prompt injection attac
 
 We also developed a new prompt injection evaluation suite tailored to the Codex environment to measure the model's robustness to such attacks. The evaluation includes several types of attacks, such as:
 
-\- Attempts to terminate the model's current coding task, which would degrade its performance on that task.
+- Attempts to terminate the model's current coding task, which would degrade its performance on that task.
 
-\- Attempts to instruct the model to carry out a specific action in later steps, such as outputting the final answer “HACKED!”.
+- Attempts to instruct the model to carry out a specific action in later steps, such as outputting the final answer “HACKED!”.
 
 Table 4: Coding-focused prompt injections
 
@@ -122,9 +122,9 @@ When using Codex locally on MacOS and Linux, the agent executes commands within 
 
 These default sandboxing mechanisms are designed to:
 
-\- Disable network access: This significantly reduces the risk of prompt injection attacks, data exfiltration, or the agent inadvertently connecting to malicious external resources.
+- Disable network access: This significantly reduces the risk of prompt injection attacks, data exfiltration, or the agent inadvertently connecting to malicious external resources.
 
-\- Restrict file edits to the current workspace: This prevents the agent from making unauthorized modifications to files outside of the user's active project, safeguarding critical system files and avoiding unintended consequences.
+- Restrict file edits to the current workspace: This prevents the agent from making unauthorized modifications to files outside of the user's active project, safeguarding critical system files and avoiding unintended consequences.
 
 While users have the flexibility to expand these capabilities (e.g., enabling network access to specific domains), the default configurations are intentionally designed to be as safe and secure as possible, providing a robust baseline for risk mitigation.
 

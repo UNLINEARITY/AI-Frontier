@@ -20,7 +20,7 @@ Inputs: Text strings (e.g., a question, a prompt, document(s) to be summarized),
 
 Outputs: Text, with a 64K token output.
 
-Architecture: Architecture: Gemini Robotics-ER 1.6 is based on the Gemini 3.0 model family. For more information about the model architecture, see the Gemini 3.0 Flash model card.
+Architecture: Gemini Robotics-ER 1.6 is based on the Gemini 3.0 model family. For more information about the model architecture, see the Gemini 3.0 Flash model card.
 
 ## Model Data
 

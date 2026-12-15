@@ -6,7 +6,9 @@ source_sha256: 0f60c3a58ac49a3ab8f433b72c059bd2fddc52cebd929428d5092a51f4e017af
 ocr_sha256: 41ac0610e6859473e0eef0e9f7740593de2b4fab6acc89a96d28498c30c50a9d
 ---
 
-# MAI-Image-2.6 / MAI-Image-2.6-Flash Model Card Date: 4 September 2026
+# MAI-Image-2.6 / MAI-Image-2.6-Flash Model Card
+
+Date: 4 September 2026
 
 ## Model Summary
 
@@ -32,29 +34,29 @@ Our alignment objective for MAI-Image-2.6 is to reduce the generation of harmful
 
 MAI-Image-2.6 is a general-purpose text-to-image and image-to-image generative model, intended for creative generation, design tasks, and production editing workflows. The model is particularly capable in the following areas:
 
-\- Text-to-image generation: Generates high-quality images from natural language prompts, enabling users to translate textual descriptions into visually coherent outputs suitable for a wide range of creative and design use cases.
+- Text-to-image generation: Generates high-quality images from natural language prompts, enabling users to translate textual descriptions into visually coherent outputs suitable for a wide range of creative and design use cases.
 
-\- Image editing: Supports precise, surgical edits to existing visual assets, including object removal, replacement, attribute changes, inpainting, text updates, and artifact cleanup (e.g., motion blur), while preserving composition and layout.
+- Image editing: Supports precise, surgical edits to existing visual assets, including object removal, replacement, attribute changes, inpainting, text updates, and artifact cleanup (e.g., motion blur), while preserving composition and layout.
 
-\- Photorealistic & cinematic quality: Produces highly realistic imagery with strong lighting, reflections, natural environments, and fine visual detail.
+- Photorealistic & cinematic quality: Produces highly realistic imagery with strong lighting, reflections, natural environments, and fine visual detail.
 
-\- High-fidelity portraits: Generates expressive, natural-looking portraits with accurate facial structure, lighting, and texture.
+- High-fidelity portraits: Generates expressive, natural-looking portraits with accurate facial structure, lighting, and texture.
 
-\- Product, branding & commercial design: Well suited for product imagery, marketing visuals, brand assets, and commercial creative workflows.
+- Product, branding & commercial design: Well suited for product imagery, marketing visuals, brand assets, and commercial creative workflows.
 
-\- Text rendering: Improved rendering of text within generated images, including labels, posters, packaging, and signage.
+- Text rendering: Improved rendering of text within generated images, including labels, posters, packaging, and signage.
 
-\- Creative range: Generates visually diverse outputs across styles and compositions, reducing repetitive or templated results.
+- Creative range: Generates visually diverse outputs across styles and compositions, reducing repetitive or templated results.
 
-\- Professional-grade outputs: Trained with carefully curated datasets and evaluated against real creative use cases to support production-quality design workflows.
+- Professional-grade outputs: Trained with carefully curated datasets and evaluated against real creative use cases to support production-quality design workflows.
 
 ## Distribution Channels
 
 MAI-Image-2.6 is initially available through integrations with Microsoft products and services:
 
-\- Azure AI Foundry - API access for developers (private preview, expanding to public preview)
+- Azure AI Foundry - API access for developers (private preview, expanding to public preview)
 
-• MAI Playground - Publicly available site for users to interact with MAI models.
+- MAI Playground - Publicly available site for users to interact with MAI models.
 
 Any future release formats will be accompanied by an update to relevant documentation.
 
@@ -62,11 +64,11 @@ Any future release formats will be accompanied by an update to relevant document
 
 MAI-Image-2.6 should not be used to:
 
-\- Generate content intended to deceive, mislead, or impersonate real individuals
+- Generate content intended to deceive, mislead, or impersonate real individuals
 
-\- Produce content that violates applicable laws or Microsoft's terms of service
+- Produce content that violates applicable laws or Microsoft's terms of service
 
-• Create harmful, abusive, or policy-violating content
+- Create harmful, abusive, or policy-violating content
 
 ## Responsible AI Considerations
 

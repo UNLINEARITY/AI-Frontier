@@ -56,11 +56,11 @@ Intended Usage: The Gemini Robotics On-Device model is a VLA model designed for 
 
 Safety Considerations: Whilst developing the Gemini Robotics On-Device VLA we have carefully considered the following areas of safety risks and developed strategies to mitigate them:
 
-\- Mistakes and misalignment: errors associated with hallucination, lack of robustness to environmental factors, and misalignment with user instruction.
+- Mistakes and misalignment: errors associated with hallucination, lack of robustness to environmental factors, and misalignment with user instruction.
 
-\- Bias and fairness: errors that result in discriminatory output, including performance disparities.
+- Bias and fairness: errors that result in discriminatory output, including performance disparities.
 
-\- Misuse: circumvention of safety capabilities including novel jailbreaking techniques for robotics foundation models.
+- Misuse: circumvention of safety capabilities including novel jailbreaking techniques for robotics foundation models.
 
 Mitigations: We recommend a layered approach to safety where on-device VLA models are interfaced both with Embodied Reasoning models for high-level semantic safety understanding, as well as with hardware-specific safety-critical low-level controllers for collision-free motion generation and force modulation. We actively work on safety features and evaluation metrics, building on recent work on semantic safety and automated red-teaming, to improve overall safety and performance of Gemini Robotics.
 

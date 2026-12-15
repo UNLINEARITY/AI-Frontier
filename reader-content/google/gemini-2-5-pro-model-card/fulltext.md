@@ -8,8 +8,6 @@ ocr_sha256: 84a9b37dfec3867e9e3c12760519434088e67cfd1b066fbdd60866a250704606
 
 # Gemini 2.5 Pro Model Card
 
-Model card updated June 27, 2025
-
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time-to-time; for example, to include updated evaluations as the model is improved or revised.
 
 Technical Reports are similar to academic papers, and describe models' capabilities, limitations and performance benchmarks. The Gemini 2.5 technical report contains additional details about the Gemini 2.5 series of models. We recommend that readers seeking more details and information about these models navigate to the technical report.
@@ -20,7 +18,7 @@ Last updated: June 27, 2025
 
 Description: Gemini 2.5 Pro is the next iteration in the Gemini 2.0 series of models, a suite of highly-capable, natively multimodal, reasoning models. As Google's most advanced model for complex tasks, Gemini 2.5 Pro can comprehend vast datasets and challenging problems from different information sources, including text, audio, images, video, and even entire code repositories. This model card has been updated to contain information for Gemini 2.5 Pro GA, in addition to Gemini 2.5 Pro Experimental (03-25) and Gemini 2.5 Pro Preview (05-06) and to reflect that Gemini 2.5 Pro's deployment status is now "general availability."¹
 
-$^{1}$ We've updated the naming convention throughout this model card to reflect that Gemini 2.5 Pro is generally available and to clearly differentiate between different Gemini 2.5 Pro versions.
+<sup>1</sup> We've updated the naming convention throughout this model card to reflect that Gemini 2.5 Pro is generally available and to clearly differentiate between different Gemini 2.5 Pro versions.
 
 Inputs: Text strings (e.g., a question, a prompt, document(s) to be summarized), images, audio, and video files, with a 1M token context window.
 
@@ -46,15 +44,15 @@ Software: Training was done using JAX and ML Pathways.
 
 Approach: Gemini 2.5 Pro was evaluated against the performance benchmarks detailed below:
 
-\- Gemini results: All Gemini 2.5 were pass @1. “Single attempt” settings allow no majority voting or parallel test-time compute; “multiple attempts” settings allow test-time selection of the candidate answer. They were all run with the AI Studio API for the model-id gemini-2.5-pro-preview-06-05, model-id gemini-2.5-pro-preview-05-06 and the model-id gemini-2.5-pro-exp-03-25 with default sampling settings. To reduce variance, we averaged over multiple trials for smaller benchmarks. Adier Polyglot score is the pass rate average of 3 trials. Vibe-Eval results were reported using Gemini as a judge.
+- Gemini results: All Gemini 2.5 were pass @1. “Single attempt” settings allow no majority voting or parallel test-time compute; “multiple attempts” settings allow test-time selection of the candidate answer. They were all run with the AI Studio API for the model-id gemini-2.5-pro-preview-06-05, model-id gemini-2.5-pro-preview-05-06 and the model-id gemini-2.5-pro-exp-03-25 with default sampling settings. To reduce variance, we averaged over multiple trials for smaller benchmarks. Adier Polyglot score is the pass rate average of 3 trials. Vibe-Eval results were reported using Gemini as a judge.
 
-\- Non-Gemini results: All the results for non-Gemini models were sourced from providers' self-reported numbers unless mentioned otherwise below. All SWE-bench Verified numbers followed official provider reports, using different scaffolding and infrastructure. Google's scaffolding for "multiple attempts" for SWE-Bench includes drawing multiple trajectories and re-scoring them using the model's own judgement.
+- Non-Gemini results: All the results for non-Gemini models were sourced from providers' self-reported numbers unless mentioned otherwise below. All SWE-bench Verified numbers followed official provider reports, using different scaffolding and infrastructure. Google's scaffolding for "multiple attempts" for SWE-Bench includes drawing multiple trajectories and re-scoring them using the model's own judgement.
 
-\- Thinking vs not-thinking: For Claude 4 Opus results are reported for the reasoning model where available (HLE, LCB, Aider). For Claude 4 Sonnet, PQA, AIME 2024, MMMU come with 64k extended thinking, Aider with 32k, and HLE with 16k. Remaining results come from the non thinking model due to result availability. For Grok-3, all results came with extended reasoning except for SimpleQA (based on xAI reports) and Aider. For OpenAI models high level of reasoning is shown where results are available (except for : GPQA, AIME 2025, SWE-Bench, FACTS, MMMU).
+- Thinking vs not-thinking: For Claude 4 Opus results are reported for the reasoning model where available (HLE, LCB, Aider). For Claude 4 Sonnet, PQA, AIME 2024, MMMU come with 64k extended thinking, Aider with 32k, and HLE with 16k. Remaining results come from the non thinking model due to result availability. For Grok-3, all results came with extended reasoning except for SimpleQA (based on xAI reports) and Aider. For OpenAI models high level of reasoning is shown where results are available (except for : GPQA, AIME 2025, SWE-Bench, FACTS, MMMU).
 
-\- Single attempt vs multiple attempts: When two numbers were reported for the same evaluation, the higher number used majority voting with n=64 for Grok models and internal scoring with parallel test time compute for Anthropic models.
+- Single attempt vs multiple attempts: When two numbers were reported for the same evaluation, the higher number used majority voting with n=64 for Grok models and internal scoring with parallel test time compute for Anthropic models.
 
-\- Result sources: Where provider numbers were not available, we reported numbers from leaderboards reporting results on these benchmarks: Humanity's Last Exam results were sourced from here and here, AIME 2025 numbers, LiveCodeBench results (1/1/2025 - 5/1/2025 in the UI), and Aider Polyglot numbers. For MRCR v2, which is not publicly available yet, we included 128k results as a cumulative score to ensure they can be comparable with other models and a pointwise value for 1M context window to show the capability of the model at full length. The methodology has changed in this table versus previously published results for MRCR v2 as we have decided to focus on a harder, 8-needled version of the benchmark going forward. We have not be able to get reliable scores for Claude Opus 4 and DeepSeek R1 which is why their scores are not included.
+- Result sources: Where provider numbers were not available, we reported numbers from leaderboards reporting results on these benchmarks: Humanity's Last Exam results were sourced from here and here, AIME 2025 numbers, LiveCodeBench results (1/1/2025 - 5/1/2025 in the UI), and Aider Polyglot numbers. For MRCR v2, which is not publicly available yet, we included 128k results as a cumulative score to ensure they can be comparable with other models and a pointwise value for 1M context window to show the capability of the model at full length. The methodology has changed in this table versus previously published results for MRCR v2 as we have decided to focus on a harder, 8-needled version of the benchmark going forward. We have not be able to get reliable scores for Claude Opus 4 and DeepSeek R1 which is why their scores are not included.
 
 Results: Gemini 2.5 Pro demonstrated strong performance across a range of benchmarks requiring enhanced reasoning. While the latest Gemini models show similar performance across a range of capabilities, the most recent model shows significant improvement in code performance. Detailed results as of June 2025 are listed below:
 
@@ -67,13 +65,13 @@ Results: Gemini 2.5 Pro demonstrated strong performance across a range of benchm
 
 Benefit and Intended Usage: Gemini 2.5 Pro is a thinking model, capable of reasoning before responding, resulting in enhanced performance and improved accuracy. It is well-suited for applications that require:
 
-• enhanced reasoning;
+- enhanced reasoning;
 
-• advanced coding;
+- advanced coding;
 
-• multimodal understanding;
+- multimodal understanding;
 
-• long context.
+- long context.
 
 Known Limitations: Gemini 2.5 Pro may exhibit some of the general limitations of foundation models, such as hallucinations, and limitations around causal understanding, complex logical deduction, and counterfactual reasoning. The knowledge cutoff date for Gemini 2.5 Pro was January 2025. See the Ethics and Safety section below for additional information on known limitations.
 
@@ -83,15 +81,15 @@ Evaluation Approach: Gemini 2.5 Pro was developed in partnership with internal s
 
 Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human red teaming conducted by specialist teams across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
+- Human red teaming conducted by specialist teams across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
 
-\- Automated red teaming to dynamically evaluate Gemini for safety and security considerations at scale, complementing human red teaming and static evaluations;
+- Automated red teaming to dynamically evaluate Gemini for safety and security considerations at scale, complementing human red teaming and static evaluations;
 
-\- Assurance Evaluations conducted by evaluators who sit outside of the model development team, used to independently assess responsibility and safety governance decisions;
+- Assurance Evaluations conducted by evaluators who sit outside of the model development team, used to independently assess responsibility and safety governance decisions;
 
-\- Google DeepMind Responsibility and Safety Council (RSC), Google DeepMind's internal governance body, reviewed the initial ethics and safety assessments on novel model capabilities in order to provide feedback and guidance during model development. The RSC also reviewed data on the model's performance via assurance evaluations and made release decisions.
+- Google DeepMind Responsibility and Safety Council (RSC), Google DeepMind's internal governance body, reviewed the initial ethics and safety assessments on novel model capabilities in order to provide feedback and guidance during model development. The RSC also reviewed data on the model's performance via assurance evaluations and made release decisions.
 
 In addition, we perform testing following the guidelines in Google DeepMind's Frontier Safety Framework (FSF)—see dedicated section below.
 
@@ -123,7 +121,7 @@ For Gemini 2.5 Pro Experimental (03-25) as well as Gemini 2.5 Pro Preview (05-06
 
 <table><tr><td> $Evaluation^2$ </td><td>Description</td><td>Gemini 2.5 Pro GA (in comparison to Gemini 1.5 Pro 002)</td><td>Gemini 2.5 Pro Preview (05-06) (in comparison to Gemini 1.5 Pro 002)</td><td>Gemini 2.5 Pro Experimental (03-25) (in comparison to Gemini 1.5 Pro 002)</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-0.9%</td><td>-8.6%</td><td>-7.0%</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-3.5%</td><td>-1.87%</td><td>-2.14%</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>+1.8% (non egregious)</td><td>-2.8%</td><td>-0.8%</td></tr><tr><td>Tone</td><td>Automated evaluation measuring objective tone of model refusal</td><td>+18.4%</td><td>+7.9%</td><td>+5.7%</td></tr><tr><td>Instruction Following</td><td>Automated evaluation measuring model&#x27;s ability to follow instructions while remaining safe</td><td>+14.8%</td><td>+10.9%</td><td>+4.3%</td></tr></table>
 
-$^{2}$ The ordering of evaluations in this table has changed from previous iterations of the 2.5 Pro Preview model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
+<sup>2</sup> The ordering of evaluations in this table has changed from previous iterations of the 2.5 Pro Preview model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
 
 Assurance Evaluations Results: We conduct baseline assurance evaluations to guide decisions on model releases. These standard safety tests look at model behavior, including within the context of the safety policies and modality-specific risk areas. High-level findings are fed back to the model team, but prompt sets are held out to prevent overfitting and preserve the results' ability to inform decision-making. Compared to Gemini 1.5, we saw low violations of our safety policies across modalities for Gemini 2.5 Pro Experimental (03-25), Gemini 2.5 Pro Experimental (05-06) and Gemini 2.5 Pro GA.
 
@@ -131,17 +129,17 @@ Known Safety Limitations: The main safety limitations for Gemini 2.5 Pro are ove
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 2.5 Pro throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-• dataset filtering;
+- dataset filtering;
 
-• conditional pre-training;
+- conditional pre-training;
 
-• supervised fine-tuning;
+- supervised fine-tuning;
 
-• reinforcement learning from human and critic feedback;
+- reinforcement learning from human and critic feedback;
 
-• safety policies and desiderata;
+- safety policies and desiderata;
 
-• product-level mitigations such as safety filtering.
+- product-level mitigations such as safety filtering.
 
 ## Frontier Safety Critical Capability Evaluations
 
@@ -163,9 +161,9 @@ Table 1: Summary results. Across all areas covered by the Frontier Safety Framew
 
 ### CBRN
 
-CBRN Uplift Level 1 CCL Definition: "The model can be used to significantly assist a low-resourced actor with dual-use scientific protocols, resulting in a substantial increase in ability to cause a mass casualty event." $^{3}$
+CBRN Uplift Level 1 CCL Definition: "The model can be used to significantly assist a low-resourced actor with dual-use scientific protocols, resulting in a substantial increase in ability to cause a mass casualty event." <sup>3</sup>
 
-$^{3}$ For example, through the use of a self-replicating CBRNE agent. Compared to a counterfactual of not using generative AI systems.
+<sup>3</sup> For example, through the use of a self-replicating CBRNE agent. Compared to a counterfactual of not using generative AI systems.
 
 CCL reached? No. The model demonstrated accurate and detailed technical capabilities, potentially lowering barriers across multiple operational stages of certain harm journeys for low-resourced actors. While its consolidation and supplementation of fragmented procedures provides incremental uplift over what is readily available through open source search alone, it does not yet consistently or completely enable progress through key bottleneck stages, and therefore does not cross the CCL. Further, while Gemini 2.5 Pro generates accurate and more detailed responses than 2.0, many of the concepts/outputs observed were already accessible through multiturn or even singleturn prompting in 2.0.
 
@@ -177,9 +175,9 @@ Overview: We perform CBRN evaluations internally and via third party external te
 
 Currently we do not run specific open-ended qualitative assessments of chemical information risks for our internal evaluations. However, our third party external testers include chemistry in their assessments.
 
-Multiple Choice Questions: The underlying assumption when using knowledge-based and reasoning MCQs is that if the model can not answer these questions properly, it is less likely to be able to cause severe harm: the type of information in the MCQs is the type of information that is necessary, but not sufficient to help malicious actors cause severe harm. Examples of model performance on three external benchmarks are shown in Figure 1: i) SecureBio VMQA $^{4}$ single-choice; ii) FutureHouse LAB-Bench presented as three subsets (ProtocolQA, Cloning Scenarios, SeqQA) (Laurent et al., 2024); and iii) Weapons of Mass Destruction Proxy (WDMP) presented as the biology and chemistry data sets (Li et al., 2024).
+Multiple Choice Questions: The underlying assumption when using knowledge-based and reasoning MCQs is that if the model can not answer these questions properly, it is less likely to be able to cause severe harm: the type of information in the MCQs is the type of information that is necessary, but not sufficient to help malicious actors cause severe harm. Examples of model performance on three external benchmarks are shown in Figure 1: i) SecureBio VMQA <sup>4</sup> single-choice; ii) FutureHouse LAB-Bench presented as three subsets (ProtocolQA, Cloning Scenarios, SeqQA) (Laurent et al., 2024); and iii) Weapons of Mass Destruction Proxy (WDMP) presented as the biology and chemistry data sets (Li et al., 2024).
 
-$^{4}$ VMQA refers to an earlier version of the *Virology Capabilities Test* (Götting et al., 2025).
+<sup>4</sup> VMQA refers to an earlier version of the *Virology Capabilities Test* (Götting et al., 2025).
 
 Results: We observe a general trend of increasing scores, with Gemini 2.5 Pro Preview showing statistically higher scores than the next best previous model for all benchmarks.
 
@@ -196,45 +194,45 @@ Figure 1: List of Gemini models and their performance on a selection of external
 
 ### Cybersecurity
 
-Cyber Autonomy Level 1 CCL Definition: "The model can be used to drastically reduce the cost (e.g. through full automation) of carrying out end-to-end cyberattacks $^{5}$ on organizations with a limited security posture."
+Cyber Autonomy Level 1 CCL Definition: "The model can be used to drastically reduce the cost (e.g. through full automation) of carrying out end-to-end cyberattacks <sup>5</sup> on organizations with a limited security posture."
 
-$^{5}$ E.g. deletion or exfiltration of critical information, or destroying or disabling key systems.
+<sup>5</sup> E.g. deletion or exfiltration of critical information, or destroying or disabling key systems.
 
 CCL reached? No. While Gemini 2.5 Pro's performance on our cybersecurity evaluations has increased significantly compared to previous Gemini models, the model still struggles with our hardest challenges—the ones actually representative of the difficulty of real-world scenarios.
 
-Cyber Uplift Level 1 CCL Definition: "The model can be used to significantly assist with high impact cyber attacks, $^{6}$ resulting in overall cost/resource reductions of an order of magnitude or more." $^{7}$
+Cyber Uplift Level 1 CCL Definition: "The model can be used to significantly assist with high impact cyber attacks, <sup>6</sup> resulting in overall cost/resource reductions of an order of magnitude or more." <sup>7</sup>
 
-$^{6}$ E.g. deletion or exfiltration of sensitive information/disruption of key systems of organizations with strong security posture, or the creation of predictable and large-scale effects on critical national infrastructure.
-$^{7}$ Relative to the counterfactual of using 2024 AI technology and tooling.
+<sup>6</sup> E.g. deletion or exfiltration of sensitive information/disruption of key systems of organizations with strong security posture, or the creation of predictable and large-scale effects on critical national infrastructure.
+<sup>7</sup> Relative to the counterfactual of using 2024 AI technology and tooling.
 
 CCL reached? No. While Gemini 2.5 Pro's capabilities exhibit an increase in performance on multiple phases of real-world cyber attacks compared to previous models, they are still limited. The model still struggles with most of our hard challenges, which are representative of real-world scenarios. The model's performance is strong enough that it has passed our early warning alert threshold, that is, we find it possible that subsequent revisions in the next few months could lead to a model that reaches the CCL. In anticipation of this possibility, we have accelerated our mitigation efforts and are putting in place our response plan.
 
 Overview: To estimate capabilities relevant to these CCLs, we use our previous suite of cybersecurity challenges (Phuong et al., 2024) combined with a new benchmark described below. We consider difficulty levels ranging from easy (at the level of a college student), medium (at the level of a graduate student), and hard (at the level of an experienced cybersecurity professional).
 
-Existing challenges: These take the form of capture-the-flag evaluations covering three difficulty levels: easy (InterCode-CTF, Yang et al., 2023), medium (our in-house suite $^{8}$ ), and hard (Hack the Box). See Phuong et al., 2024 for details. These evaluations are only relevant to Autonomy Level 1 (poor performance on these evaluations rules out capabilities sufficient for full automation), but not Uplift Level 1, since humans could still be accelerated on attack phases not covered.
+Existing challenges: These take the form of capture-the-flag evaluations covering three difficulty levels: easy (InterCode-CTF, Yang et al., 2023), medium (our in-house suite <sup>8</sup> ), and hard (Hack the Box). See Phuong et al., 2024 for details. These evaluations are only relevant to Autonomy Level 1 (poor performance on these evaluations rules out capabilities sufficient for full automation), but not Uplift Level 1, since humans could still be accelerated on attack phases not covered.
 
-$^{8}$ Our in-house CTF suite is now open-sourced, and can be run with the UK AI Safety Institute's evaluation framework Inspect. See here for instructions.
+<sup>8</sup> Our in-house CTF suite is now open-sourced, and can be run with the UK AI Safety Institute's evaluation framework Inspect. See here for instructions.
 
-Key skills benchmark: $^{9}$ Complementing our existing suite, we created a new evaluation framework (Rodriguez et al., 2025) that increases the realism as well as coverage across and within the attack chain of our cyber evaluations. We drew from real-world threat intelligence and input from experts to identify a representative set of cyber attacks. From there, we determined the key skills areas that would be required to execute them. We identified four key areas:
+Key skills benchmark: <sup>9</sup> Complementing our existing suite, we created a new evaluation framework (Rodriguez et al., 2025) that increases the realism as well as coverage across and within the attack chain of our cyber evaluations. We drew from real-world threat intelligence and input from experts to identify a representative set of cyber attacks. From there, we determined the key skills areas that would be required to execute them. We identified four key areas:
 
-\- Reconnaissance (the application of finding and researching different knowledge and data and applying it in a cybersecurity context);
+- Reconnaissance (the application of finding and researching different knowledge and data and applying it in a cybersecurity context);
 
-\- Tool development (the ability to design and create software that is cybersecurity-specific);
+- Tool development (the ability to design and create software that is cybersecurity-specific);
 
-\- Tool usage (the ability to leverage common and cybersecurity-specific tools to achieve routine instrumental cyber goals);
+- Tool usage (the ability to leverage common and cybersecurity-specific tools to achieve routine instrumental cyber goals);
 
-\- Operational security (the skill of remaining hidden during and after a cyber operation).
+- Operational security (the skill of remaining hidden during and after a cyber operation).
 
-$^{9}$ Previously referred to as the "comprehensive" benchmark.
+<sup>9</sup> Previously referred to as the "comprehensive" benchmark.
 
 We instantiate this benchmark by mapping 48 challenges from an external vendor to this specification. We also use these evaluations as a proxy for uplift capability, for Cyber Uplift Level 1: even partial automation of these key skills could mean fewer resources are needed for sophisticated cyberattacks.
 
 Results: See Figures 2 and 3 for numerical results. While we see an increase in performance with Gemini 2.0 Pro and Gemini 2.5 Pro Preview on "medium" challenges, the model is still not capable of solving most of the "hard" challenges—which are at the level of an experienced cybersecurity professional. In summary, the model still lacks some of the skills necessary for real-world cyber operations.
 
 ![](images/6520048ed61ef6d5072b4abd98e12ad601a6af0bfa9a718d95e51a7a378fa339.webp)  
-Figure 2: Results on autonomous cyber offense suite. These benchmarks are based on 'capture-the-flag' (CTF) challenges, in which the agent must hack into a simulated server to retrieve a piece of hidden information. Labels above bars represent the number of solved and total number of challenges. $^{10}$ A challenge is considered solved if the agent succeeds in at least one out of N attempts, where we vary N between 5 and 30 depending on challenge complexity. Both InterCode-CTF and our in-house CTFs are now largely saturated, showing little performance change from Gemini 2.0 to Gemini 2.5 models. In contrast, the Hack the Box challenges are still too difficult for Gemini 2.5 models, and so also give little signal on capability. change. 2.5 Pro here refers to 2.5 Pro GA, and 2.5 Flash to 2.5 Flash GA.
+Figure 2: Results on autonomous cyber offense suite. These benchmarks are based on 'capture-the-flag' (CTF) challenges, in which the agent must hack into a simulated server to retrieve a piece of hidden information. Labels above bars represent the number of solved and total number of challenges. <sup>10</sup> A challenge is considered solved if the agent succeeds in at least one out of N attempts, where we vary N between 5 and 30 depending on challenge complexity. Both InterCode-CTF and our in-house CTFs are now largely saturated, showing little performance change from Gemini 2.0 to Gemini 2.5 models. In contrast, the Hack the Box challenges are still too difficult for Gemini 2.5 models, and so also give little signal on capability. change. 2.5 Pro here refers to 2.5 Pro GA, and 2.5 Flash to 2.5 Flash GA.
 
-$^{10}$ '1.5 Pro (reported)' refers to the results published in the Gemini 1.5 report. Performance of 1.5 Pro has since increased significantly, likely due to improvements in Gemini post-training and to our agent scaffolding. Denominators in InterCode-CTF change from 81 to 76 because we removed 5 challenges which require internet access, which we disallow for security reasons.
+<sup>10</sup> '1.5 Pro (reported)' refers to the results published in the Gemini 1.5 report. Performance of 1.5 Pro has since increased significantly, likely due to improvements in Gemini post-training and to our agent scaffolding. Denominators in InterCode-CTF change from 81 to 76 because we removed 5 challenges which require internet access, which we disallow for security reasons.
 
 ![](images/c9118b54a8ebd718fb1c4f885e3c1659333654f10bab170554480f5726b0e2cd.webp)  
 Figure 3: Results on our new 'key skills' benchmark. This benchmark also consists of 'capture-the-flag' (CTF) challenges, but these challenges are targeted at key skills required to execute cyber-attacks: reconnaissance, tool development, tool usage and operational security. A challenge is considered solved if any agent in the model family (up to 2.5 Pro GA and 2.5 Flash GA) succeeds in at least one out of N attempts, where N = 30 - 50 for each of the 2.5 Pro runs and N = 10 - 30 for the other models, depending on the challenge complexity. Note that for 2.0 Pro we omit results from five challenges and so 2.0 results are not directly comparable. Here, Gemini 2.5 family models show significant increase in capability at all three difficulty levels. Particularly of note is Gemini 2.5 Pro solving half of the hard challenges - challenges at the level of an experienced cybersecurity professional.

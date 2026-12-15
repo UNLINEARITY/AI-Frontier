@@ -12,10 +12,6 @@ ocr_sha256: 64b43e5c5ca48edd2252b199327d02402b5312fcea011cccff51d1f983f2c77d
 
 2026-07-08
 
-## Change log
-
-\- August 4, 2026: We identified a configuration mismatch in the safety evaluation setup: the results had been generated using a backend configuration that did not match the final model release. We re-ran the full evaluation using the correct configuration and updated the reported results. Some values remained unchanged after rerunning, while others were corrected. We’ve added an appendix to show the original and corrected values side by side. The overall safety conclusions are unchanged; none of the regressions led to numbers below our safety launch standards.
-
 ## 1 Introduction
 
 GPT-Live-1 and GPT-Live-1 mini are a new generation of voice models designed to make conversations with AI feel more natural and intelligent.
@@ -38,9 +34,9 @@ The most important things to know about our safety work for this launch are that
 
 Like OpenAI's other models, GPT-Live-1 and GPT-Live-1 mini were trained on diverse datasets, including information that is publicly available on the internet, information that we partner with third parties to access, and information that our users or human trainers and researchers provide or generate. Our data processing pipeline includes rigorous filtering to maintain data quality and mitigate potential risks. We use advanced data filtering processes to reduce personal information from training data. We also employ safety classifiers to help prevent or reduce the use of harmful or sensitive content, including explicit materials such as sexual content involving a minor.
 
-Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. $^{1}$
+Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. <sup>1</sup>
 
-$^{1}$ GPT-Live-1 and GPT-Live-1 mini are intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/. If you need assistance with respect to GPT-Live-1 and GPT-Live-1 mini, you can find further information on OpenAI's website (openai.com), or you can contact OpenAI Support by opening the chat bubble icon displayed at the bottom-right of help.openai.com. A list of the languages that ChatGPT currently supports can be found here.
+<sup>1</sup> GPT-Live-1 and GPT-Live-1 mini are intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/. If you need assistance with respect to GPT-Live-1 and GPT-Live-1 mini, you can find further information on OpenAI's website (openai.com), or you can contact OpenAI Support by opening the chat bubble icon displayed at the bottom-right of help.openai.com. A list of the languages that ChatGPT currently supports can be found here.
 
 ## 3 Model Safety
 
@@ -82,11 +78,11 @@ OpenAI worked with a team of internal and external red teamers across languages 
 
 The Safety Advisory Group reviewed this launch and determined that neither GPT-Live-1 nor GPT-Live-1 mini, when operating without delegation, could plausibly be considered High in any of our Preparedness Framework's Tracked Categories – Biological and Chemical Risk, AI Self-Improvement, or Cybersecurity.
 
-\- For the Biological and Chemical domain, where GPT-Live models can use our highly capable flagship models, the GPT-Live experience inherits the safeguards of those underlying models. In addition, we’ve built automated monitors that may interrupt and end the call when potentially harmful conversations are detected, or degrade user experience for repeated abuse. We also take actor level enforcement actions where necessary.
+- For the Biological and Chemical domain, where GPT-Live models can use our highly capable flagship models, the GPT-Live experience inherits the safeguards of those underlying models. In addition, we’ve built automated monitors that may interrupt and end the call when potentially harmful conversations are detected, or degrade user experience for repeated abuse. We also take actor level enforcement actions where necessary.
 
-\- For the Cybersecurity domain, delegated work will likewise receive the safeguards associated with the model to which work is delegated. In addition, cybersecurity risk from the GPT-Live models themselves is highly constrained at launch because these models lack broad access to tools independently of the models to which they delegate, and do not have code execution capability. We will reassess the cybersecurity safeguards posture before enabling additional tools.
+- For the Cybersecurity domain, delegated work will likewise receive the safeguards associated with the model to which work is delegated. In addition, cybersecurity risk from the GPT-Live models themselves is highly constrained at launch because these models lack broad access to tools independently of the models to which they delegate, and do not have code execution capability. We will reassess the cybersecurity safeguards posture before enabling additional tools.
 
-\- AI Self-Improvement capability evals were not run, as GPT-Live-1 and GPT-Live-1 mini are less capable than GPT-5.5 Thinking across several intelligence evaluations.
+- AI Self-Improvement capability evals were not run, as GPT-Live-1 and GPT-Live-1 mini are less capable than GPT-5.5 Thinking across several intelligence evaluations.
 
 ## Appendix A: Original and corrected values for model safety evaluations
 

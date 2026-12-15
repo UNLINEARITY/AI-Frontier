@@ -47,11 +47,11 @@ During the iterative development of the Seed2.1 model series, we conducted multi
 
 Based on anonymous developer feedback, Seed2.1 demonstrated a preference ranking superior to Claude Opus 4.6. In particular, across a wide range of real-world tasks, including software development, code security, and hardware-oriented source retrieval, Seed2.1 consistently showed strong capabilities in understanding complex instructions, accurately incorporating user-provided materials, and delivering end-to-end outputs that are executable, practical, and production-ready, as shown in Figures 2, 3, and 4.
 
-\- Stock-strategy backtesting web app. Figure 2 presents a software-development case where the model was asked to build a Tonghuashun-style stock-strategy backtesting web app. Seed2.1 planned a full-stack implementation with a FastAPI backend, a Python backtest engine, and an ECharts-based frontend.
+- Stock-strategy backtesting web app. Figure 2 presents a software-development case where the model was asked to build a Tonghuashun-style stock-strategy backtesting web app. Seed2.1 planned a full-stack implementation with a FastAPI backend, a Python backtest engine, and an ECharts-based frontend.
 
 After multiple public market-data sources were unavailable or incomplete, it reconstructed an offline-safe historical dataset, implemented multiple strategies including moving-average, MACD, KDJ, RSI, and BOLL variants, and debugged several non-trivial issues such as uninitialized rolling-window indicators, incorrect snapshot statistics, marker-coordinate errors, and pandas truth-value bugs. The final deliverable was a running backtesting workspace with K-line charts, MA overlays, volume and MACD sub-charts, equity curves, strategy controls, trade logs, and WebSocket-based bar-by-bar replay.
 
-\- Android memory-leak refactoring. Figure 3 shows a code-security and refactoring case where the model was asked to audit and harden an Android Activity implementation with severe memory-leak issues. Seed2.1 first grounded its diagnosis in the uploaded OldDownloadActivity.java, identified two strong-reference leak paths from the non-static Handler and anonymous background Runnable, and then delivered a complete refactored SecureDownloadActivity.java. The fix introduced a static Handler with WeakReference, an interrupt-aware static background runnable, liveness checks before UI updates, precise exception logging, and explicit cleanup in onDestroy. This case demonstrates Seed2.1's ability to turn code-audit findings into a complete, lifecycle-aware implementation rather than only providing high-level suggestions.
+- Android memory-leak refactoring. Figure 3 shows a code-security and refactoring case where the model was asked to audit and harden an Android Activity implementation with severe memory-leak issues. Seed2.1 first grounded its diagnosis in the uploaded OldDownloadActivity.java, identified two strong-reference leak paths from the non-static Handler and anonymous background Runnable, and then delivered a complete refactored SecureDownloadActivity.java. The fix introduced a static Handler with WeakReference, an interrupt-aware static background runnable, liveness checks before UI updates, precise exception logging, and explicit cleanup in onDestroy. This case demonstrates Seed2.1's ability to turn code-audit findings into a complete, lifecycle-aware implementation rather than only providing high-level suggestions.
 
 **MODEL CARD · CASE STUDY**
 
@@ -115,7 +115,7 @@ Developer acceptance: rated above expectations for a highly faithful UI and a co
 ![](images/4ab8833c5c7969d55cd7780419bfdedbbd1795617d0a91d1d2c1b23ea2e1c9f3.webp)  
 Figure 2 The case of Seed2.1 with Software Development task.
 
-\- Hardware Q&A with official source retrieval. Figure 4 shows a hardware source-retrieval case on the nRF54L15 DK, where the user required exact GPIO pin assignments, solder-bridge operations, and resistor reference-designator changes. When the official online manual was blocked by Cloudflare and secondary sources were inconsistent, Seed2.1 avoided guessing and instead downloaded the official PCA10156 hardware files. It parsed the schematic, BOM, and assembly drawing to identify that P1.00/P1.01 are connected by default to the 32.768 kHz crystal through XL1/XL2, that freeing them requires cutting SB3/SB4 and shorting SB5/SB6, and that using P1.02/P1.03 as GPIO requires moving R21 to R33 and R22 to R34. This case highlights Seed2.1's ability to recover from web-access failures, trace claims to official engineering artifacts, and produce directly actionable hardware instructions.
+- Hardware Q&A with official source retrieval. Figure 4 shows a hardware source-retrieval case on the nRF54L15 DK, where the user required exact GPIO pin assignments, solder-bridge operations, and resistor reference-designator changes. When the official online manual was blocked by Cloudflare and secondary sources were inconsistent, Seed2.1 avoided guessing and instead downloaded the official PCA10156 hardware files. It parsed the schematic, BOM, and assembly drawing to identify that P1.00/P1.01 are connected by default to the 32.768 kHz crystal through XL1/XL2, that freeing them requires cutting SB3/SB4 and shorting SB5/SB6, and that using P1.02/P1.03 as GPIO requires moving R21 to R33 and R22 to R34. This case highlights Seed2.1's ability to recover from web-access failures, trace claims to official engineering artifacts, and produce directly actionable hardware instructions.
 
 ### 2.2 High-Economic-Value Tasks
 
@@ -714,13 +714,13 @@ To make this capability concrete, we present representative cases spanning these
 
 The current directory contains the following files and folders:
 
-\- \`instruction.md\`: Task requirements and environment description.
+- \`instruction.md\`: Task requirements and environment description.
 
-\- 'THEORY.md': Theoretical background and formulas.
+- 'THEORY.md': Theoretical background and formulas.
 
-\- \`Na/': Development set data for Sodium.
+- \`Na/': Development set data for Sodium.
 
-\- \`Al/': Development set data for Aluminum.
+- \`Al/': Development set data for Aluminum.
 
 You need to implement the form-factor quadrature and assemble 'z\_core'. Please carefully read the task requirements in 'instruction.md' and 'THEORY.md', and write a script named 'run\_qp.py' for frozen-core quasiparticle band-narrowing.
 
@@ -885,17 +885,17 @@ Guided by human goals and quality gates, Seed agents plan, act, evaluate, diagno
 ![](images/e1cb8d61b12171bc4e0fbb6cece90ccbe87ff00d4d69e6fbdb22414340b14ff4.webp)  
 Figure 16 Seed-for-Seed development loop. Seed2.1 participates in evaluation, data, training, and infrastructure loops through long-horizon execution and continuous target-driven iteration.
 
-\- Automated Benchmark Integration (Eval Loop): agents read external benchmark papers or repositories, adapt them to internal evaluation harnesses, configure judges or verifiers, run smoke tests, repair failures, and align scoring protocols—turning what was manual engineering work into an agent-executed workflow.
+- Automated Benchmark Integration (Eval Loop): agents read external benchmark papers or repositories, adapt them to internal evaluation harnesses, configure judges or verifiers, run smoke tests, repair failures, and align scoring protocols—turning what was manual engineering work into an agent-executed workflow.
 
-\- Automated Model Diagnosis (Eval Loop): Auto-Eval agents select or generate targeted tests, while Post-Eval agents analyze traces, tool calls, artifacts, and metric changes to identify capability gaps and root causes. This moves evaluation beyond static score reporting toward active capability analysis.
+- Automated Model Diagnosis (Eval Loop): Auto-Eval agents select or generate targeted tests, while Post-Eval agents analyze traces, tool calls, artifacts, and metric changes to identify capability gaps and root causes. This moves evaluation beyond static score reporting toward active capability analysis.
 
-\- Iterative Rule Cleaning (Data Loop): Optimizer and Evaluator agents iterate over regex/rule filters for noisy pretraining data, checking precision, recall, false positives, and false negatives under explicit quality constraints—converting repetitive manual filtering into a long-horizon optimization loop.
+- Iterative Rule Cleaning (Data Loop): Optimizer and Evaluator agents iterate over regex/rule filters for noisy pretraining data, checking precision, recall, false positives, and false negatives under explicit quality constraints—converting repetitive manual filtering into a long-horizon optimization loop.
 
-\- SFT Data Synthesis (Training Loop): agents propose data-synthesis plans, generate training data, launch SFT jobs, trigger companion evaluations, and summarize experiment results, closing the loop from data hypothesis to measured outcome.
+- SFT Data Synthesis (Training Loop): agents propose data-synthesis plans, generate training data, launch SFT jobs, trigger companion evaluations, and summarize experiment results, closing the loop from data hypothesis to measured outcome.
 
-\- GUI Agent Co-Evolution (Training Loop): agents compare successful and failed GUI trajectories, locate the earliest divergence step, and generate leak-safe corrective skills or training examples—allowing model failures to become direct inputs for the next training round.
+- GUI Agent Co-Evolution (Training Loop): agents compare successful and failed GUI trajectories, locate the earliest divergence step, and generate leak-safe corrective skills or training examples—allowing model failures to become direct inputs for the next training round.
 
-\- RL Framework Optimization (Infra Loop): agents build a dedicated multi-agent harness in which actor agents implement framework changes and critic agents evaluate code quality, experiment results, and quality-gate satisfaction, enabling engineering experience to accumulate across iterations.
+- RL Framework Optimization (Infra Loop): agents build a dedicated multi-agent harness in which actor agents implement framework changes and critic agents evaluate code quality, experiment results, and quality-gate satisfaction, enabling engineering experience to accumulate across iterations.
 
 #### 4.4.2 Showcase Evidence
 
@@ -1130,17 +1130,17 @@ Bug description. When the user clicks the time input for the first time, it does
 
 ## Reproduction steps.
 
-\- Go to the custom time-input example in the date picker demo.
+- Go to the custom time-input example in the date picker demo.
 
-\- Click the date-picker input to open the picker.
+- Click the date-picker input to open the picker.
 
-\- Click the time input.
+- Click the time input.
 
-\- The time input does not receive focus.
+- The time input does not receive focus.
 
-\- Click the time input again.
+- Click the time input again.
 
-\- The time input receives focus.
+- The time input receives focus.
 
 Expected behavior. The time input should receive focus on the first click.
 
@@ -1150,11 +1150,11 @@ Additional context. The issue appeared after upgrading from react-datepicker 4.1
 
 ## Comments.
 
-\- A contributor volunteered to take the issue.
+- A contributor volunteered to take the issue.
 
-\- A follow-up comment indicates that a pull request had been opened.
+- A follow-up comment indicates that a pull request had been opened.
 
-\- The proposed fix makes the custom time input focus correctly on the first click.
+- The proposed fix makes the custom time input focus correctly on the first click.
 
 ## Example 2: Python Error Fixing
 
@@ -1178,13 +1178,13 @@ This should be differentiable, because pt.max already implements gradients. The 
 
 ## Comments.
 
-\- min triggers the same NotImplementedError.
+- min triggers the same NotImplementedError.
 
-\- This is expected because min can be implemented as the negative of a maximum over negated val-
+- This is expected because min can be implemented as the negative of a maximum over negated val-
 
-\- A commenter identifies the issue as related to gradient handling during graph rewrites.
+- A commenter identifies the issue as related to gradient handling during graph rewrites.
 
-\- The maintainers note that this issue is probably not suitable for a first-time contributor because it requires deeper understanding of rewrite and gradient logic.
+- The maintainers note that this issue is probably not suitable for a first-time contributor because it requires deeper understanding of rewrite and gradient logic.
 
 ## Example 3: Java Error Fixing
 
@@ -1244,13 +1244,13 @@ Comments.
 • The reporter confirms Java 11.0.18.
 ```
 
-\- The reproduction is later updated because the original parsed compilation unit did not compile.
+- The reproduction is later updated because the original parsed compilation unit did not compile.
 
-\- The suspected cause is incorrect type inference for Arrays.asList(int[]).
+- The suspected cause is incorrect type inference for Arrays.asList(int[]).
 
-\- The relevant method may be MethodCallExprContext.resolveMethodTypeParameters(..).
+- The relevant method may be MethodCallExprContext.resolveMethodTypeParameters(..).
 
-\- The key distinction is that Arrays.asList(new Integer[] {1, 2}) should return List<Integer>, while Arrays.asList(new int[] {1, 2}) should return List<int[]>
+- The key distinction is that Arrays.asList(new Integer[] {1, 2}) should return List<Integer>, while Arrays.asList(new int[] {1, 2}) should return List<int[]>
 
 Additional code from discussion.
 
@@ -1272,9 +1272,9 @@ Issue description. The CORS middleware sends empty and/or unnecessary headers.
 
 ## Problem description.
 
-\- It sends an empty Access-Control-Allow-Origin header when the request has no Origin header or when the origin is not allowed.
+- It sends an empty Access-Control-Allow-Origin header when the request has no Origin header or when the origin is not allowed.
 
-\- It sends CORS headers even when the request has no Origin header or when the provided origin is not allowed.
+- It sends CORS headers even when the request has no Origin header or when the provided origin is not allowed.
 
 Expected behavior. The CORS middleware should not send an empty Access-Control-Allow-Origin: header. It should only send Access-Control-\* headers when a valid Origin header is provided.
 
@@ -1340,13 +1340,13 @@ Proposed API. Expose resetScale as part of the component API.
 
 ## Comments.
 
-\- The maintainers agree with the requested API change.
+- The maintainers agree with the requested API change.
 
-\- They invite a pull request against the main branch.
+- They invite a pull request against the main branch.
 
-\- They ask for changelog entries, TypeScript definitions, documentation, and tests if needed.
+- They ask for changelog entries, TypeScript definitions, documentation, and tests if needed.
 
-\- They also ask the contributor to make sure CI passes before review.
+- They also ask the contributor to make sure CI passes before review.
 
 ## Tips.
 
@@ -1403,13 +1403,13 @@ adi > threshold and cv > threshold: "lumpy"
 
 ## Comments.
 
-\- A contributor expresses interest in implementing the feature to better understand time-series analysis.
+- A contributor expresses interest in implementing the feature to better understand time-series analysis.
 
-\- The maintainer confirms that the task is suitable as a good first issue.
+- The maintainer confirms that the task is suitable as a good first issue.
 
-\- The maintainer offers help with the new-estimator guide or partial pull requests.
+- The maintainer offers help with the new-estimator guide or partial pull requests.
 
-\- The contributor later explains a delay due to midterms, and the maintainer confirms that there is no rush.
+- The contributor later explains a delay due to midterms, and the maintainer confirms that there is no rush.
 
 ## Tips.
 

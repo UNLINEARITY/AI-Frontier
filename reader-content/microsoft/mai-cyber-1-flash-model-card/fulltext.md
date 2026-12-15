@@ -18,15 +18,15 @@ MAI-Cyber-1-Flash is Microsoft's specialized cyber defense model with 5 billion 
 
 ### 1.1 Key model capabilities
 
-\- Cybersecurity specialization: Purpose-built for cyber defense use cases including vulnerability discovery, prioritization, and remediation workflows.
+- Cybersecurity specialization: Purpose-built for cyber defense use cases including vulnerability discovery, prioritization, and remediation workflows.
 
-\- Built for agentic workflows: Designed to power agentic security workflows that help analyze, prioritize, and remediate vulnerabilities across large software environments.
+- Built for agentic workflows: Designed to power agentic security workflows that help analyze, prioritize, and remediate vulnerabilities across large software environments.
 
-\- Coverage without compromise: Optimized for broad and frequent security scanning, helping organizations achieve more complete code coverage without sacrificing operational efficiency.
+- Coverage without compromise: Optimized for broad and frequent security scanning, helping organizations achieve more complete code coverage without sacrificing operational efficiency.
 
-\- Real-world security environments: Co-designed with codename MDASH and developed using real-world executable security environments rather than solely static datasets.
+- Real-world security environments: Co-designed with codename MDASH and developed using real-world executable security environments rather than solely static datasets.
 
-\- Microsoft security expertise: Built on Microsoft's experience defending large-scale enterprise environments and critical infrastructure.
+- Microsoft security expertise: Built on Microsoft's experience defending large-scale enterprise environments and critical infrastructure.
 
 ### 1.2 Alignment approach
 
@@ -36,13 +36,13 @@ MAI-Cyber-1-Flash was trained on internal Microsoft safety training data to impr
 
 ### 2.1 Primary use cases
 
-\- Vulnerability detection: Identifying potential vulnerabilities across large software codebases.
+- Vulnerability detection: Identifying potential vulnerabilities across large software codebases.
 
-\- Vulnerability prioritization: Assisting security teams in evaluating and prioritizing remediation efforts.
+- Vulnerability prioritization: Assisting security teams in evaluating and prioritizing remediation efforts.
 
-\- Agentic remediation workflows: Supporting automated and semi-automated cyber defense workflows for modern software development environments.
+- Agentic remediation workflows: Supporting automated and semi-automated cyber defense workflows for modern software development environments.
 
-\- Enterprise-scale code security: Enabling broader coverage across millions of lines of code through cost-efficient scanning workflows.
+- Enterprise-scale code security: Enabling broader coverage across millions of lines of code through cost-efficient scanning workflows.
 
 ### 2.2 Out-of-scope use cases
 

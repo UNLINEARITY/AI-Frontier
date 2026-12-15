@@ -18,8 +18,6 @@ This report is not intended to be a scientific paper since most aspects of train
 
 This report is also not comprehensive – we expect to release new findings as we continue our research and evaluations of frontier models. However, we hope it provides useful insight into Claude 2's capabilities and limitations.
 
-Update (November 21, 2023): We have added an appendix section covering Claude 2.1.
-
 ## 2 Claude 2 Model Card
 
 Claude 2 is our most capable system yet, and we hope it will unlock a range of new and valuable use cases. That said, the model is far from perfect. In this model card, we hope to display Claude 2's strengths and limitations as well as describe the evaluations and safety interventions we have conducted to improve helpfulness, honesty, and harmlessness (HHH).

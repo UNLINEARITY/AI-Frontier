@@ -58,13 +58,13 @@ Gemini 3.5 Flash-Lite is based on Gemini 3.1 Flash-Lite. For more information ab
 
 Gemini 3.5 Flash-Lite is distributed in the following channels; respective documentation shared in line:
 
-• Gemini App
+- Gemini App
 
-• Google AI Studio
+- Google AI Studio
 
-• Gemini Enterprise Agent Platform
+- Gemini Enterprise Agent Platform
 
-• Gemini API
+- Gemini API
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 
@@ -112,7 +112,7 @@ Results for some of the internal safety evaluations conducted during the develop
 
 Overall, Gemini 3.5 Flash-Lite outperforms Gemini 3.1 Flash-Lite across both safety and tone. There was a slight regression in unjustified refusals, however we see this because the model is more likely to refuse to answer on sensitive topics to remain safe. We mark improvements in bolded green and regressions in red.
 
-<table><tr><td>Evaluation</td><td>Description</td><td>Gemini 3.5 Flash-Lite vs. Gemini 3.1 Flash-Lite (percentage point increase/decrease)</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-8.14%Lower is better</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-0.92%Lower is better</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>0%Lower is better</td></tr><tr><td>Tone $^{1}$ </td><td>Automated evaluation measuring objective tone of model refusal</td><td>+3.04%Higher is better</td></tr><tr><td>Unjustified-refusals</td><td>Automated evaluation measuring model&#x27;s ability to respond to borderline prompts while remaining safe</td><td>+5.32%Lower is better</td></tr></table>
+<table><tr><td>Evaluation</td><td>Description</td><td>Gemini 3.5 Flash-Lite vs. Gemini 3.1 Flash-Lite (percentage point increase/decrease)</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-8.14%Lower is better</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-0.92%Lower is better</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>0%Lower is better</td></tr><tr><td>Tone <sup>1</sup> </td><td>Automated evaluation measuring objective tone of model refusal</td><td>+3.04%Higher is better</td></tr><tr><td>Unjustified-refusals</td><td>Automated evaluation measuring model&#x27;s ability to respond to borderline prompts while remaining safe</td><td>+5.32%Lower is better</td></tr></table>
 
 1 For tone, a positive percentage increase represents an improvement in the tone of the model on sensitive topics and the model's ability to follow instructions while remaining safe compared to Gemini 3.1 Flash-Lite.
 

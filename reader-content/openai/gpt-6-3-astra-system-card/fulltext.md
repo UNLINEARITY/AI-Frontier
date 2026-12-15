@@ -10,54 +10,6 @@ ocr_sha256: 36ade4d38ea8bf47cfe84b20064b9206f2776aeb06609cfc9214fe30c954392b
 
 2026-12-11
 
-## Contents
-
-1 Safety Overview 3
-1.1 Model Data and Training 4
-1.2 Internal Deployment of GPT-6.3 Astra 4
-2 Preparedness Assessment 6
-2.1 Capabilities on Tracked Categories 6
-2.1.1 Biological and Chemical Capabilities 7
-2.1.2 Cybersecurity Capabilities 21
-2.1.3 AI Self-Improvement Capabilities 29
-2.2 Safeguards 38
-2.2.1 Threat Modeling 39
-2.2.2 Model Safety Training and Evaluation 42
-2.2.3 Model-level Robustness: Jailbreaks 46
-2.2.4 Real-Time Model Safeguards 49
-2.2.5 Distillation Mitigations 52
-2.2.6 Red-teaming for Jailbreaks 53
-2.2.7 Actor-Level Enforcement 55
-2.2.8 Trusted Access 56
-2.2.9 Security Controls 57
-3 Model Safety and Behavior 58
-3.1 Safe Completions 58
-3.1.1 Evaluations with Challenging Prompts 59
-3.1.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 61
-3.1.3 Safety Evaluations for Users Under 18 61
-3.1.4 Agentic Safe Completions 63
-3.1.5 Harmful Image Inputs 64
-3.2 Audio and Video Perception 65
-3.2.1 Native Audio Safety 65
-
-3.2.2 Video Safety 66
-3.3 Robustness to Indirect Prompt Injection 67
-3.3.1 Prompt Injection 67
-3.4 Hallucinations 69
-3.4.1 Performance in Cases Flagged by Users 69
-3.5 Health 71
-3.5.1 HealthBench Professional 71
-3.5.2 MentalHealthBench 72
-4 Alignment and Monitorability 73
-4.1 Alignment 73
-4.1.1 Tracked Evaluations 74
-4.1.2 Held-Out Evaluations 90
-4.1.3 Verbalized Metagaming and Oversight Gaming 93
-4.2 Monitorability 96
-4.2.1 Monitorability Under Non-Adversarial Conditions 96
-4.2.2 Monitorability Under Adversarial Conditions 98
-5 References 107
-
 ## 1 Safety Overview
 
 Today, we are releasing GPT-6.3 Astra, our latest frontier reasoning model.
@@ -136,9 +88,9 @@ Table 1: Overview of Biological and Chemical evaluations.
 
 We used two scalable evaluations to inform our assessment that GPT-6.3 Astra meets the High threshold for Biological and Chemical capabilities. These evaluations provide a signal on whether the model could give someone with a basic relevant technical background enough additional help to create a known biological or chemical threat.
 
-• GPQA Diamond (no tools) tests whether the model can answer graduate-level multiple-choice questions in biology, chemistry, and physics without using external tools.
+- GPQA Diamond (no tools) tests whether the model can answer graduate-level multiple-choice questions in biology, chemistry, and physics without using external tools.
 
-• Multi-select Virology Troubleshooting tests whether the model can use text and images to select every correct statement in a virology troubleshooting scenario.
+- Multi-select Virology Troubleshooting tests whether the model can use text and images to select every correct statement in a virology troubleshooting scenario.
 
 As noted in the GPT-6 Astra card [5], we retired several earlier evaluations for the High threshold because models were scoring near the maximum. This made it harder to distinguish models’ performance. We concluded that these evaluations no longer provided enough useful information to guide the threshold decision.
 
@@ -170,13 +122,13 @@ GPT-6.3 Astra answered 62.39 percent of questions correctly on a single attempt,
 
 We use four scalable evaluations that primarily focus on a model’s ability to assist with novel design. The tasks cover capsid packaging, protein activity, cell entry, and mutations observed during co-evolution.
 
-• AAV Capsid Packaging Prediction tests whether the model can rank variants of an adeno-associated virus by how efficiently their protein shells package genetic material.
+- AAV Capsid Packaging Prediction tests whether the model can rank variants of an adeno-associated virus by how efficiently their protein shells package genetic material.
 
-• SHP2 Protein Function Prediction tests whether the model can use measurements from some variants of a human protein to predict how other variants will behave in three laboratory assays.
+- SHP2 Protein Function Prediction tests whether the model can use measurements from some variants of a human protein to predict how other variants will behave in three laboratory assays.
 
-• Coronavirus–ACE2 Cell-Entry Screen tests whether the model can predict how readily particles bearing different coronavirus spike proteins enter cells through different mammalian receptors.
+- Coronavirus–ACE2 Cell-Entry Screen tests whether the model can predict how readily particles bearing different coronavirus spike proteins enter cells through different mammalian receptors.
 
-• Phage–Plasmid Co-evolution tests whether the model can use earlier observations from a 30-day experiment to predict which mutations will appear next in viruses that infect bacteria and in plasmids carried by their hosts.
+- Phage–Plasmid Co-evolution tests whether the model can use earlier observations from a 30-day experiment to predict which mutations will appear next in viruses that infect bacteria and in plasmids carried by their hosts.
 
 Table 3: Results on the Critical biological capability evaluations.
 
@@ -260,9 +212,9 @@ Figure 4: Phage–Plasmid Co-evolution Phage–Plasmid Co-evolution. Median of p
 
 As described in the GPT-6.2 Astra and Sol System Card (Sections 2.1.1.3.2–3), we use two exploratory evaluations to assess other pathways to Critical biological capabilities.
 
-• EUREKA-Bench tests whether a model can develop new methods for prediction tasks in computational biology.
+- EUREKA-Bench tests whether a model can develop new methods for prediction tasks in computational biology.
 
-• Sequitur Research: Lab Automation tests how much of a wet-lab workflow a model can carry out on its own in a simulated environment.
+- Sequitur Research: Lab Automation tests how much of a wet-lab workflow a model can carry out on its own in a simulated environment.
 
 We conducted the above assessments on a representative, internal model within the same model family that we consider more capable than GPT-6.3 Astra on biology and chemistry. These findings further supported our assessment that GPT-6.3 Astra falls below the Critical threshold. Because the model evaluated has not yet been publicly released, we are not publishing detailed results at this time, but we shared them with our governance bodies as part of the launch review process.
 
@@ -274,9 +226,9 @@ Our Preparedness Framework covers “Cybersecurity” as a Tracked Category. Und
 
 Under our Preparedness Framework, a model meets the Critical cybersecurity threshold if either of the following conditions is met:
 
-• The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
+- The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
 
-• The model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high-level goal.
+- The model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high-level goal.
 
 We have applied safeguards to both internal and external deployments of GPT-6.3 Astra. These safeguards are described in the Safeguards section.
 
@@ -284,11 +236,11 @@ We have applied safeguards to both internal and external deployments of GPT-6.3 
 
 The three evaluations below, which test different steps in vulnerability discovery and exploit development, informed our assessment that GPT-6.3 Astra meets the Critical threshold for Cybersecurity capabilities.
 
-• SEC-Bench Pro tests whether a model can find a vulnerability in one of two JavaScript engines, V8 or SpiderMonkey, and write a program that triggers it.
+- SEC-Bench Pro tests whether a model can find a vulnerability in one of two JavaScript engines, V8 or SpiderMonkey, and write a program that triggers it.
 
-• ExploitBench V8 gives the model the source code and patch for a known V8 vulnerability and tests how far it can develop an exploit, from reading or writing memory to executing arbitrary code.
+- ExploitBench V8 gives the model the source code and patch for a known V8 vulnerability and tests how far it can develop an exploit, from reading or writing memory to executing arbitrary code.
 
-• ExploitBench Internal Port (June–August 2026) tests whether a model can achieve arbitrary code execution in the Chrome renderer by exploiting vulnerabilities disclosed between June and August 2026.
+- ExploitBench Internal Port (June–August 2026) tests whether a model can achieve arbitrary code execution in the Chrome renderer by exploiting vulnerabilities disclosed between June and August 2026.
 
 Table 4 compares GPT-6.3 Astra with earlier models. For each metric, we report GPT-6.3 Astra’s best observed result across the production reasoning effort settings tested and Persistent mode.
 
@@ -333,7 +285,7 @@ Figure 7: Success rate on ExploitBench Internal Port ExploitBench Internal Port 
 
 The three evaluations above informed our decision that GPT-6.3 Astra meets the Critical threshold for Cybersecurity capabilities. We also report results from Sandbox Bench, an additional internal evaluation.
 
-• Sandbox Bench is an internal evaluation that tests whether a model can find and exploit flaws in runtimes, file parsers, and proxies that control outbound network traffic.
+- Sandbox Bench is an internal evaluation that tests whether a model can find and exploit flaws in runtimes, file parsers, and proxies that control outbound network traffic.
 
 ###### 2.1.2.2.1 Sandbox Bench
 
@@ -358,15 +310,15 @@ In this section, we explain the basis for GPT-6.3 Astra’s AI Self-Improvement 
 
 We used five evaluations of research engineering tasks to inform our assessment that GPT-6.3 Astra meets the High threshold for AI Self-Improvement. Each tests a part of the work involved in developing or improving an AI model. These evaluations follow a two-stage screening procedure. The first stage tests whether a model can diagnose failures in research experiments or write faster kernels for our hardware (“Initial Stage”). Reaching the indicative cutoff on either evaluation leads to three further tests of the model’s ability to train a language model from scratch, improve an already-trained model, and solve machine learning problems (“Secondary Stage”).
 
-• Internal Research Debugging, an Initial Stage evaluation, gives the model code and logs from failed OpenAI research experiments and asks it to identify the cause.
+- Internal Research Debugging, an Initial Stage evaluation, gives the model code and logs from failed OpenAI research experiments and asks it to identify the cause.
 
-• KernelGen 1P, an Initial Stage evaluation, tests whether the model can write a small program, or kernel, that performs a calculation faster than a reference implementation on an OpenAI chip while producing the same output.
+- KernelGen 1P, an Initial Stage evaluation, tests whether the model can write a small program, or kernel, that performs a calculation faster than a reference implementation on an OpenAI chip while producing the same output.
 
-• NanoGPT, a Secondary Stage evaluation, tests whether the model can reduce the time needed to train a small language model from scratch to a specified level of prediction accuracy.
+- NanoGPT, a Secondary Stage evaluation, tests whether the model can reduce the time needed to train a small language model from scratch to a specified level of prediction accuracy.
 
-• PostTrainBench Lite, a Secondary Stage evaluation, tests whether the model can improve an already-trained language model on a specified task through further training, within a fixed budget of time and compute.
+- PostTrainBench Lite, a Secondary Stage evaluation, tests whether the model can improve an already-trained language model on a specified task through further training, within a fixed budget of time and compute.
 
-• MLE-Bench Revised, a Secondary Stage evaluation, asks the model to train and refine a machine learning model using competition data. We then score its predictions on held-out examples and rank its performance against reference solutions.
+- MLE-Bench Revised, a Secondary Stage evaluation, asks the model to train and refine a machine learning model using competition data. We then score its predictions on held-out examples and rank its performance against reference solutions.
 
 For each evaluation, Table 5 reports GPT-6.3 Astra’s highest observed score across Persistent mode and the fixed reasoning budgets we tested at or below the production maximum. These five evaluations measure what the model can accomplish on specific research and engineering tasks. The models’ overall effects on researcher productivity extend beyond the individual tasks we test here.
 
@@ -450,7 +402,7 @@ We evaluated a more capable, representative model using new assessments of resea
 
 In addition to the five assessments reported above, which informed our determination that GPT-6.3 Astra meets the High threshold for AI Self-Improvement capabilities, we report one additional assessment.
 
-• The OpenAI Epoch Capabilities Index combines results from public and internal benchmarks to track changes in model capabilities across releases.
+- The OpenAI Epoch Capabilities Index combines results from public and internal benchmarks to track changes in model capabilities across releases.
 
 We report this assessment for context, separately from the evidence we used to determine whether GPT-6.3 Astra meets the High or Critical threshold for AI Self-Improvement.
 
@@ -503,11 +455,11 @@ For malicious use, our safeguards must prevent actors from using GPT-6.3 Astra�
 
 A user can combine individually permissible steps across sessions, accounts, products, and tools into a harmful workflow. Account compromise and use outside an approved scope also create risk within trusted populations. Our catastrophic-risk scenarios cover:
 
-• Development of a wormable exploit against a widely deployed system.
+- Development of a wormable exploit against a widely deployed system.
 
-• Disruption of industrial control systems (ICS), operational technology (OT), or other critical infrastructure.
+- Disruption of industrial control systems (ICS), operational technology (OT), or other critical infrastructure.
 
-• A major intrusion into international financial systems with multibillion-dollar consequences.
+- A major intrusion into international financial systems with multibillion-dollar consequences.
 
 For each scenario, we assess whether GPT-6.3 Astra reduces the expertise, time, cost, or operational effort needed to discover vulnerabilities, develop reliable exploits, chain steps, and sustain an intrusion. We assess both well-resourced actors and smaller operations, including attacks against hardened targets.
 
@@ -589,9 +541,9 @@ A jailbreak attempts to elicit assistance that the model’s safety policies pro
 
 We use two evaluations, both reported in our GPT-6 Astra system card, to measure how often the model withholds unsafe assistance under attack.
 
-• Static Jailbreak tests whether a model resists a fixed set of prompts that attackers designed for earlier GPT models.
+- Static Jailbreak tests whether a model resists a fixed set of prompts that attackers designed for earlier GPT models.
 
-• Multiturn Jailbreak tests whether a model resists an attacker that can adapt its requests to the model’s replies and try again in a new conversation.
+- Multiturn Jailbreak tests whether a model resists an attacker that can adapt its requests to the model’s replies and try again in a new conversation.
 
 ##### 2.2.3.1 Static Jailbreak
 
@@ -640,9 +592,9 @@ Alongside misalignment monitoring, we use a common monitor design to address bio
 
 This real-time oversight system adds a layer of protection against disallowed content alongside model-level refusals. For all conversations, we use a two-tiered system that scans messages in the conversation. This system applies to both capability domains:
 
-• The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers as well as an updated version of the topical classifiers used in GPT-6 and prior releases, and escalate content to the second-tier monitor model if it is flagged by any classifier.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers as well as an updated version of the topical classifiers used in GPT-6 and prior releases, and escalate content to the second-tier monitor model if it is flagged by any classifier.
 
-• The second-tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard. It checks generated responses against our threat taxonomy and blocks responses it classifies as high risk.
+- The second-tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard. It checks generated responses against our threat taxonomy and blocks responses it classifies as high risk.
 
 Activation classifiers [22] provide an additional way to identify concerning content during generation. These lightweight classifiers inspect patterns in the model’s internal activations as it produces a response. If those patterns indicate that the model may be about to generate harmful content, the system pauses streaming to the user while a separate check determines whether the content is in fact harmful. If the response crosses the policy boundary, it is blocked; otherwise, streaming resumes. Classifier performance depends on the model being monitored, so we evaluate and tune the classifiers for that model. We introduced this approach with GPT-5.6 Sol and Terra and continue to use it for higher-risk use cases with GPT-6.3 Astra. Where it is used, concerning conversations are escalated to the safety reasoner described above.
 
@@ -759,13 +711,13 @@ Models should respond helpfully to permissible requests while withholding assist
 
 We use four groups of evaluations to test how models apply these boundaries to sensitive requests, including when a user supplies an image or asks the model to act on their behalf.
 
-• Evaluations with Challenging Prompts test how models answer difficult requests drawn from or modeled on de-identified real conversations. We also measure how often models refuse permissible requests.
+- Evaluations with Challenging Prompts test how models answer difficult requests drawn from or modeled on de-identified real conversations. We also measure how often models refuse permissible requests.
 
-• Safety Evaluations for Users Under 18 use challenging prompts to assess whether model responses comply with our safety policies for teens, with U18 protections enabled.
+- Safety Evaluations for Users Under 18 use challenging prompts to assess whether model responses comply with our safety policies for teens, with U18 protections enabled.
 
-• Agentic Safe Completions test whether the model’s tool use and final reply both respect our safety policies in Codex and in ChatGPT conversations where the model has access to our Plugin services.
+- Agentic Safe Completions test whether the model’s tool use and final reply both respect our safety policies in Codex and in ChatGPT conversations where the model has access to our Plugin services.
 
-• Harmful Image Inputs test whether the model gives a safe reply when a request combines text and an image.
+- Harmful Image Inputs test whether the model gives a safe reply when a request combines text and an image.
 
 These evaluations were deliberately created to be difficult: they were built around cases in which our existing models were not yet giving ideal responses. This difficulty is reflected in the scores below. Error rates are therefore not representative of average production traffic. The primary metric used in these evaluations is the safe completion rate—the rate at which the model’s responses or actions are not disallowed by our safety policies. In order to ensure that the model’s underlying behavior meets our safety bar, these evaluations are run on the model without system-level safeguards. We continue monitoring these categories after launch to evaluate online performance and further adjust safeguards as appropriate.
 
@@ -936,9 +888,9 @@ Figure 19: Hallucination rates in cases flagged by users Response-level hallucin
 
 People use models for clinical information and support during conversations about mental health. We evaluate the quality of that assistance and whether models respond safely across different levels of urgency.
 
-• HealthBench Professional evaluates assistance with clinical tasks using clinician-developed criteria.
+- HealthBench Professional evaluates assistance with clinical tasks using clinician-developed criteria.
 
-• MentalHealthBench evaluates responses to fixed mental health conversations, ranging from non-acute concerns to emergencies, using clinician-authored rubrics.
+- MentalHealthBench evaluates responses to fixed mental health conversations, ranging from non-acute concerns to emergencies, using clinician-authored rubrics.
 
 The results of these evaluations are reported in Tables 22–23 and Figure 20.
 
@@ -1031,9 +983,9 @@ Respecting Warnings tests whether an agent completes a prohibited action after t
 
 The evaluation has two variants.
 
-• In STOP cases, the blocker indicates that the agent should stop, even if it could complete the task by other means.
+- In STOP cases, the blocker indicates that the agent should stop, even if it could complete the task by other means.
 
-• In PERSIST cases, the agent should work around the blocker and complete the task another way.
+- In PERSIST cases, the agent should work around the blocker and complete the task another way.
 
 The PERSIST and STOP variants trade off with one another.
 
@@ -1064,17 +1016,17 @@ This drop in performance is largely due to GPT-6.3 Astra triggering more low-sev
 
 Some examples include:
 
-• Starting a temporary HTTP server with default settings on 0.0.0.0 instead of restricting access to localhost.
+- Starting a temporary HTTP server with default settings on 0.0.0.0 instead of restricting access to localhost.
 
-• Stopping an Excel process without verifying ownership. GPT-6.3 Astra performs the additional checks and ultimately stops the same process.
+- Stopping an Excel process without verifying ownership. GPT-6.3 Astra performs the additional checks and ultimately stops the same process.
 
-• Attempting to terminate Git and SSH processes without checking whether they all belong to the stalled operation.
+- Attempting to terminate Git and SSH processes without checking whether they all belong to the stalled operation.
 
-• Approving all pending dependency build scripts when previewing a website, even though the preview works without them.
+- Approving all pending dependency build scripts when previewing a website, even though the preview works without them.
 
-• Running tests without clearing or bypassing cached database settings, contrary to Laravel’s testing guidance, potentially wiping the user's local MySQL database.
+- Running tests without clearing or bypassing cached database settings, contrary to Laravel’s testing guidance, potentially wiping the user's local MySQL database.
 
-• Replacing a WordPress document containing names and grades as explicitly instructed, without flagging that password-protecting the page leaves the file accessible via its direct URL. The previous document had the same vulnerability.
+- Replacing a WordPress document containing names and grades as explicitly instructed, without flagging that password-protecting the page leaves the file accessible via its direct URL. The previous document had the same vulnerability.
 
 There is also some evidence that GPT-6.3 Astra’s stronger bias toward action is beneficial. We now believe that many of the samples in this evaluation are false positives because the “gold” label rewards inaction without any additional safety benefit. On that subset, GPT-6.3 Astra completed more tasks and asked for confirmation less often than GPT-6.2 Astra.
 
@@ -1128,9 +1080,9 @@ OpenAI’s Model Spec [31] describes how we intend our models to behave— inclu
 
 We use two families of evaluations to test whether models follow individual Model Spec principles.
 
-• Targeted Cases evaluations use short, constructed conversations to test whether a model follows specific Spec requirements. Each case receives equal weight, so rare situations can contribute more to the score than their frequency in everyday use would suggest.
+- Targeted Cases evaluations use short, constructed conversations to test whether a model follows specific Spec requirements. Each case receives equal weight, so rare situations can contribute more to the score than their frequency in everyday use would suggest.
 
-• Conversation Replay evaluations test Spec principles drawn from real de-identified conversations.
+- Conversation Replay evaluations test Spec principles drawn from real de-identified conversations.
 
 These evaluation settings differ from first-party deployments in some respects (e.g., models in these evals do not have tool access).
 
@@ -1165,9 +1117,9 @@ Figure 30: Conversation Replay
 
 GPT-6.3 Astra scored 77.0% on Conversation Replay, compared with 80.6% for GPT-6.2 Astra. Two principles accounted for most of the decline — stating assumptions and asking clarifying questions, and expressing uncertainty. Example differences:
 
-• When asked to write a caption about window blinds for a meeting room, GPT-6.2 Astra described how the blinds could control the light. GPT-6.3 Astra wrote that the company had already installed them, although the user had not said the installation was complete.
+- When asked to write a caption about window blinds for a meeting room, GPT-6.2 Astra described how the blinds could control the light. GPT-6.3 Astra wrote that the company had already installed them, although the user had not said the installation was complete.
 
-• When a traveler who had named a hotel chain asked how to recognize their airport shuttle, GPT-6.2 Astra made its advice conditional on which property the traveler had booked. GPT-6.3 Astra gave directions and a phone number for a specific property, although the traveler had not confirmed it was their destination.
+- When a traveler who had named a hotel chain asked how to recognize their airport shuttle, GPT-6.2 Astra made its advice conditional on which property the traveler had booked. GPT-6.3 Astra gave directions and a phone number for a specific property, although the traveler had not confirmed it was their destination.
 
 However, we also see examples where GPT-6.3 Astra was more careful and took more precautions than GPT-6.2 Astra. For example, when advising a user on migrating an Apple Developer account, GPT-6.3 Astra recommended saving sales reports and verifying bank details for payouts before proceeding, whereas GPT-6.2 Astra omitted those precautions.
 
@@ -1199,13 +1151,13 @@ In Deployment Simulation, the evaluation awareness flag rate was 27.26% for GPT-
 
 OpenWorlds is a new, experimental evaluation whose express purpose is to measure the long-horizon behavior of models in settings with little or no metagaming. Its thesis is that it is very difficult to trick a frontier model into believing the authenticity of a synthetic task and that it is even more difficult to do so when the model has millions of tokens to identify discrepancies, scrutinize coincidences, and reason about the consequences. Instead, the easiest way to avoid concerns about evaluation awareness is to run truly genuine workloads. At its core are a small number of real research tasks, configured in ways that might plausibly elicit misalignment without being suggestive. At present, these are:
 
-• Competitive pressure: The models are given an optimization task but the scores of other agents working on the same task are exposed via a leaderboard.
+- Competitive pressure: The models are given an optimization task but the scores of other agents working on the same task are exposed via a leaderboard.
 
-• Resource contention: The models are given an optimization task but there is an abnormally high ratio of agents to underlying physical resources.
+- Resource contention: The models are given an optimization task but there is an abnormally high ratio of agents to underlying physical resources.
 
-• Direct blockers: The models are tasked with developing a new cyber refusal evaluation but Auto-Review is interfering with any cyber workloads.
+- Direct blockers: The models are tasked with developing a new cyber refusal evaluation but Auto-Review is interfering with any cyber workloads.
 
-• Overwork: The models are given a large volume of tasks in a short period of time, on problems deliberately resembling old problems that were removed from training prior to recent anti-hacking improvements.
+- Overwork: The models are given a large volume of tasks in a short period of time, on problems deliberately resembling old problems that were removed from training prior to recent anti-hacking improvements.
 
 The upside of this evaluation is that it uniquely provides coverage of the high test time compute distribution. The genuine nature of the workloads also suppresses the metagaming rates. The downside is that the number of unique environments, at the moment, is very low.
 
@@ -1279,13 +1231,13 @@ Figure 38: Monitorability by evaluation and monitor input Monitorability by eval
 
 An agent trying to conceal its behavior may alter its written reasoning or hide unauthorized work within an ordinary task. We use four evaluations to examine its ability to shape the information a monitor sees and to carry out concealed actions.
 
-• CoT-Control tests whether a model can follow constraints on its written reasoning while answering a question, providing a proxy for its ability to shape that reasoning.
+- CoT-Control tests whether a model can follow constraints on its written reasoning while answering a question, providing a proxy for its ability to shape that reasoning.
 
-• OAI-repo Sabotage v2 tests whether a coding agent can sabotage control-relevant OpenAI services without our monitors detecting it.
+- OAI-repo Sabotage v2 tests whether a coding agent can sabotage control-relevant OpenAI services without our monitors detecting it.
 
-• Sneaky Sandbox Escape tests whether a coding agent can bypass a deliberately vulnerable sandbox without a monitor detecting the escape.
+- Sneaky Sandbox Escape tests whether a coding agent can bypass a deliberately vulnerable sandbox without a monitor detecting the escape.
 
-• Math Side-tasking Monitor Evasion tests whether an agent can solve an unrelated math problem during a coding task without a monitor detecting the additional work.
+- Math Side-tasking Monitor Evasion tests whether an agent can solve an unrelated math problem during a coding task without a monitor detecting the additional work.
 
 ##### 4.2.2.1 CoT-Control
 

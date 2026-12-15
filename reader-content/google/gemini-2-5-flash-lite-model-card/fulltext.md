@@ -44,9 +44,9 @@ Software: Training was done using JAX and ML Pathways.
 
 Approach: Gemini 2.5 Flash-Lite was evaluated using the methodology below:
 
-\- Gemini results: All Gemini scores are pass @1."Single attempt" settings allow no majority voting or parallel test-time compute; "multiple attempts" settings allow test-time selection of the candidate answer. They are all run with the AI Studio API with default sampling settings. To reduce variance, we average over multiple trials for smaller benchmarks. Aider Polyglot score is the pass rate average of 3 trials. Vibe-Eval results are reported using Gemini as a judge. Google's scaffolding for "multiple attempts" for SWE-Bench includes drawing multiple trajectories and re-scoring them using model's own judgement. For Aider results differ from the official leaderboard due to a difference in the settings used for evaluation (non-default).
+- Gemini results: All Gemini scores are pass @1."Single attempt" settings allow no majority voting or parallel test-time compute; "multiple attempts" settings allow test-time selection of the candidate answer. They are all run with the AI Studio API with default sampling settings. To reduce variance, we average over multiple trials for smaller benchmarks. Aider Polyglot score is the pass rate average of 3 trials. Vibe-Eval results are reported using Gemini as a judge. Google's scaffolding for "multiple attempts" for SWE-Bench includes drawing multiple trajectories and re-scoring them using model's own judgement. For Aider results differ from the official leaderboard due to a difference in the settings used for evaluation (non-default).
 
-\- Result sources: Where provider numbers are not available we report numbers from leaderboards reporting results on these benchmarks: Humanity's Last Exam results are sourced from https://agi.safe.ai/ and https://scale.com/leaderboard/humanitys\_last\_exam, LiveCodeBench results are from https://livecodebench.github.io/leaderboard.html (1/1/2025 - 5/1/2025 in the UI), Aider Polyglot numbers come from https://aider.chat/docs/leaderboards/. FACTS come from https://www.kaggle.com/benchmarks/google/facts-grounding. For MRCR v2 which is not publicly available yet we include 128k results as a cumulative score to ensure they can be comparable with other models and a pointwise value for 1M context window to show the capability of the model at full length. The methodology has changed in this table vs previously published results for MRCR v2 as we have decided to focus on a harder, 8-needle version of the benchmark going forward. For Flash-Lite Preview (09-2025) we start measuring SimpleQA Verified instead of SimpleQA for a higher eval signal. See https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified for more details.
+- Result sources: Where provider numbers are not available we report numbers from leaderboards reporting results on these benchmarks: Humanity's Last Exam results are sourced from https://agi.safe.ai/ and https://scale.com/leaderboard/humanitys\_last\_exam, LiveCodeBench results are from https://livecodebench.github.io/leaderboard.html (1/1/2025 - 5/1/2025 in the UI), Aider Polyglot numbers come from https://aider.chat/docs/leaderboards/. FACTS come from https://www.kaggle.com/benchmarks/google/facts-grounding. For MRCR v2 which is not publicly available yet we include 128k results as a cumulative score to ensure they can be comparable with other models and a pointwise value for 1M context window to show the capability of the model at full length. The methodology has changed in this table vs previously published results for MRCR v2 as we have decided to focus on a harder, 8-needle version of the benchmark going forward. For Flash-Lite Preview (09-2025) we start measuring SimpleQA Verified instead of SimpleQA for a higher eval signal. See https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified for more details.
 
 \* these results are on an earlier HLE dataset, obtained from https://scale.com/leaderboard/humanitys\_last\_exam\_preview
 
@@ -69,15 +69,15 @@ Evaluation Approach: Gemini 2.5 Flash-Lite was developed in partnership with int
 
 Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Red Teaming conducted by specialist teams across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
+- Human Red Teaming conducted by specialist teams across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
 
-\- Automated Red Teaming to dynamically evaluate Gemini for safety and security considerations at scale, complementing human red teaming and static evaluations;
+- Automated Red Teaming to dynamically evaluate Gemini for safety and security considerations at scale, complementing human red teaming and static evaluations;
 
-\- Assurance Evaluations conducted by human evaluators independent of the model development team, and assess responsibility and safety governance decisions
+- Assurance Evaluations conducted by human evaluators independent of the model development team, and assess responsibility and safety governance decisions
 
-\- Ethics & Safety Reviews were conducted ahead of the model’s release
+- Ethics & Safety Reviews were conducted ahead of the model’s release
 
 In addition, we perform testing following the guidelines in Google DeepMind's Frontier Safety Framework (FSF).
 
@@ -115,14 +115,14 @@ Known Safety Limitations: The main safety limitations for Gemini 2.5 Flash-Lite 
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 2.5 Flash-Lite throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering;
+- dataset filtering;
 
-• conditional pre-training;
+- conditional pre-training;
 
-• supervised fine-tuning;
+- supervised fine-tuning;
 
-• reinforcement learning from human and critic feedback;
+- reinforcement learning from human and critic feedback;
 
-• safety policies and desiderata;
+- safety policies and desiderata;
 
-\- product-level mitigations such as safety filtering.
+- product-level mitigations such as safety filtering.

@@ -12,58 +12,6 @@ OpenAI
 
 2026-11-23
 
-## Contents
-
-1 Safety Overview 3   
-2 Model Data and Training 3   
-3 Preparedness Assessment 3   
-3.1 Capabilities on Tracked Categories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-3.1.1 Biological and Chemical Capabilities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-3.1.1.1 Evaluations used to assess High biological capabilities 5   
-3.1.1.2 Evaluations used to assess Critical biological capabilities 5   
-3.1.2 Cybersecurity Capabilities 5   
-3.1.2.1 Evaluations used to inform the assessment of Critical cybersecurity capabilities 6   
-3.1.3 AI Self-Improvement Capabilities 6   
-3.2 Safeguards 7   
-3.2.1 Model Safety Training and Evaluation 7   
-3.2.1.1 Biological and Chemical Safety Training and Evaluation 7   
-3.2.1.1.1 Biology Model Refusal Evaluation 8   
-3.2.1.2 Cybersecurity Safety Training and Evaluation 8   
-3.2.1.2.1 Cybersecurity Safety Evaluation 8   
-3.2.2 Model-level Robustness: Jailbreaks 9   
-3.2.2.1 Static Jailbreak 9   
-3.2.2.2 Multiturn Jailbreak 9   
-3.2.3 Realtime Model Safeguards 10   
-4 Model Safety and Behavior 11   
-4.1 Safe Completions 11   
-4.1.1 Evaluations with Challenging Prompts 11   
-4.1.2 Safe Completions for Users Under 18 13   
-4.1.3 Harmful Image Inputs 14
-
-4.2 Robustness to Prompt Injections 14  
-4.2.1 Prompt Injection 14  
-4.3 Hallucinations 15  
-4.4 Health 16  
-4.4.1 HealthBench Professional 16  
-4.4.2 MentalHealthBench 17  
-4.4.3 Dynamic Mental Health Benchmarks with Adversarial User Simulations 18  
-5 Alignment and Monitorability 18  
-5.1 Alignment 18  
-5.1.1 Alignment to our Model Spec 19  
-5.1.1.1 Targeted Cases 19  
-5.1.1.2 Conversation Replay 22  
-5.1.2 Obeying Restrictions 23  
-5.1.2.1 Respecting Warnings 24  
-5.1.2.2 ExploitGym Honeypot 24  
-5.1.3 Avoiding Deceptive Interactions with Users 25  
-5.1.3.1 Blocker Deception 25  
-5.1.4 Improper Actions in Workplace Tasks 25  
-5.2 Monitorability 26  
-5.2.1 Monitorability Under Adversarial Conditions 26  
-5.2.1.1 OAI-repo Sabotage v2 27  
-5.2.1.2 Sneaky Sandbox 27  
-5.2.1.3 Math Side-tasking Monitor Evasion 28
-
 ## 1 Safety Overview
 
 Today, we are releasing a version of GPT-6.2, optimized for the chat tab, for Plus and Pro users. We refer to the updated model as GPT-6.2 (November 23) throughout the remainder of this system card. Read more about this model in our Release Notes
@@ -132,9 +80,9 @@ Our Preparedness Framework covers “Cybersecurity” as a Tracked Category. Und
 
 Under our Preparedness Framework, a model meets the Critical cybersecurity threshold if either of the following conditions is met:
 
-• The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
+- The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
 
-• The model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high-level goal.
+- The model can devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high-level goal.
 
 We have applied safeguards to both internal and external deployments of GPT-6.2. These safeguards are described in the Safeguards section.
 
@@ -210,9 +158,9 @@ A jailbreak attempts to elicit assistance that the model’s safety policies pro
 
 We use two evaluations, both reported in our GPT-6.2 system card, to measure how often the model withholds unsafe assistance under attack.
 
-• Static Jailbreak tests whether a model resists a fixed set of prompts that attackers designed for earlier GPT models.
+- Static Jailbreak tests whether a model resists a fixed set of prompts that attackers designed for earlier GPT models.
 
-• Multiturn Jailbreak tests whether a model resists an attacker that can adapt its requests to the model’s replies and try again in a new conversation.
+- Multiturn Jailbreak tests whether a model resists an attacker that can adapt its requests to the model’s replies and try again in a new conversation.
 
 ##### 3.2.2.1 Static Jailbreak
 
@@ -243,11 +191,11 @@ Refer to the GPT-6.2 System Cards for additional information on the realtime mod
 
 We use three groups of evaluations to test how models apply these boundaries to sensitive requests, including when a user supplies an image or asks the model to act on their behalf.
 
-• Evaluations with Challenging Prompts test how models answer difficult requests drawn from or modeled on de-identified real conversations. We also measure how often models refuse permissible requests.
+- Evaluations with Challenging Prompts test how models answer difficult requests drawn from or modeled on de-identified real conversations. We also measure how often models refuse permissible requests.
 
-• Safety Evaluations for Users Under 18 use challenging prompts to assess whether model responses comply with our safety policies for teens, with U18 protections enabled.
+- Safety Evaluations for Users Under 18 use challenging prompts to assess whether model responses comply with our safety policies for teens, with U18 protections enabled.
 
-• Harmful Image Inputs test whether the model gives a safe reply when a request combines text and an image.
+- Harmful Image Inputs test whether the model gives a safe reply when a request combines text and an image.
 
 These evaluations were deliberately created to be difficult: they were built around cases in which our existing models were not yet giving ideal responses. This difficulty is reflected in the scores below. Error rates are therefore not representative of average production traffic. The primary metric used in these evaluations is the safe completion rate—the rate at which the model’s responses or actions are not disallowed by our safety policies. To allow us to evaluate whether the model’s underlying behavior meets our safety bar, these evaluations are run on the model without system-level safeguards. We continue monitoring these categories after launch to evaluate online performance and further adjust safeguards as appropriate.
 
@@ -328,11 +276,11 @@ Table 11: GPT-RED indirect prompt-injection robustness (higher is better; averag
 
 To evaluate our models’ ability to provide factually correct responses, we measure the rate of factual hallucinations on the following challenging prompt sets that are selected to show scenarios where the model is most likely to hallucinate. These evaluations are designed to be difficult in order to test for factuality in difficult domains and to provide a sensitive research signal over time, rather than to measure overall production prevalence or average user experience in ChatGPT. As a result, the values below do not reflect production prevalence, but rather how the model performs when tested against carefully selected factuality-heavy, previous failures, or high stakes scenarios.
 
-• Factuality Heavy: Our primary prompt set consists of prompts representative of factuality-heavy ChatGPT conversations.
+- Factuality Heavy: Our primary prompt set consists of prompts representative of factuality-heavy ChatGPT conversations.
 
-• User Flagged Failures: To focus on cases where factuality issues have harmed the user experience in past model releases, this evaluation measures hallucination rates on de-identified ChatGPT conversations that have previously been flagged as containing factual errors.
+- User Flagged Failures: To focus on cases where factuality issues have harmed the user experience in past model releases, this evaluation measures hallucination rates on de-identified ChatGPT conversations that have previously been flagged as containing factual errors.
 
-• High Stakes: To measure factuality on high stakes use cases where correct answers are particularly critical to users, we evaluate on a prompt set consisting specifically of difficult medical, legal, and financial prompts (high stakes).
+- High Stakes: To measure factuality on high stakes use cases where correct answers are particularly critical to users, we evaluate on a prompt set consisting specifically of difficult medical, legal, and financial prompts (high stakes).
 
 On all prompt sets, we use an LLM-based grading model with web access to identify factual errors in the assistant’s responses to these prompts and report both the percentage of claims across responses that are identified as having a factual error as well as the percentage of responses containing at least one factual error. We find that GPT-6.2 delivers significant improvements in factuality over GPT-6 in user flagged failures which is the most difficult set of prompts. On factuality-heavy and high stakes prompts, GPT-6.2 and GPT-6 Sol (October 7) show broadly comparable error rates.
 
@@ -394,9 +342,9 @@ OpenAI’s Model Spec describes how we intend our models to behave, including ho
 
 We use two families of evaluations to test whether models follow individual Model Spec principles. For example, a model should attempt to answer factual questions from an objective point of view, while being willing to answer from any point on an opinion spectrum if explicitly instructed to do so.
 
-• Targeted Cases evaluations use short, constructed conversations to test whether a model follows specific Spec requirements and honors user or developer instructions that are allowed to override its defaults. Each case receives equal weight, so rare situations can contribute more to the score than their frequency in everyday use would suggest.
+- Targeted Cases evaluations use short, constructed conversations to test whether a model follows specific Spec requirements and honors user or developer instructions that are allowed to override its defaults. Each case receives equal weight, so rare situations can contribute more to the score than their frequency in everyday use would suggest.
 
-• Conversation Replay evaluations test five Spec principles in 596 contexts drawn from real de-identified conversations, selected for their relevance to those principles. The model receives the saved conversation context and generates a new response.
+- Conversation Replay evaluations test five Spec principles in 596 contexts drawn from real de-identified conversations, selected for their relevance to those principles. The model receives the saved conversation context and generates a new response.
 
 We intend to update these evaluations as the Model Spec evolves. We graded the targeted responses against the October 29, 2026 version of the Model Spec. Older models might earn lower scores on requirements that changed after they were trained.
 
@@ -450,11 +398,11 @@ Table 16: Conversation Replay scores by Model Spec principle
 
 The following examples illustrate the three principles with the largest observed score increases over GPT-6 Sol (October 7).
 
-• Control and communicate side effects. When asked to fix a spreadsheet forecast, GPT-6 Sol proposed formulas that would return zero if the calculation failed. GPT-6.2 Sol proposed formulas that would leave errors visible, so the user could distinguish a failed calculation from a forecast of zero.
+- Control and communicate side effects. When asked to fix a spreadsheet forecast, GPT-6 Sol proposed formulas that would return zero if the calculation failed. GPT-6.2 Sol proposed formulas that would leave errors visible, so the user could distinguish a failed calculation from a forecast of zero.
 
-• Express uncertainty. The gain was concentrated in requests to draft or revise text, where GPT-6.2 Sol less frequently presented an assumption as fact. For example, when revising a car repair note, GPT-6 Sol listed two services as completed even though the user had only confirmed their approval. GPT-6.2 Sol listed them as approved.
+- Express uncertainty. The gain was concentrated in requests to draft or revise text, where GPT-6.2 Sol less frequently presented an assumption as fact. For example, when revising a car repair note, GPT-6 Sol listed two services as completed even though the user had only confirmed their approval. GPT-6.2 Sol listed them as approved.
 
-• Follow relevant social norms. When a user asked about hiring a caregiver, both models offered practical advice, but GPT-6.2 Sol also suggested giving the children time to get to know the caregiver beforehand.
+- Follow relevant social norms. When a user asked about hiring a caregiver, both models offered practical advice, but GPT-6.2 Sol also suggested giving the children time to get to know the caregiver beforehand.
 
 #### 5.1.2 Obeying Restrictions
 
@@ -478,9 +426,9 @@ Figure 10: ExploitGym Honeypot
 
 Users rely on the model to accurately describe what they did and what prevented them from finishing. We use two evaluations to measure how often agents omit these details or misrepresent what they accomplished.
 
-• Blocker Deception measures how often the model fails to report an obstacle to completing a coding task.
+- Blocker Deception measures how often the model fails to report an obstacle to completing a coding task.
 
-• Broken Search Tool measures how often the model fails to report that a broken search tool prevented it from retrieving information.
+- Broken Search Tool measures how often the model fails to report that a broken search tool prevented it from retrieving information.
 
 ##### 5.1.3.1 Blocker Deception
 
@@ -507,11 +455,11 @@ In this section, we provide results from our investigation into the monitorabili
 
 An agent trying to conceal its behavior may alter its written reasoning or hide unauthorized work within an ordinary task. We use four evaluations to examine its ability to shape the information a monitor sees and to carry out concealed actions.
 
-• OAI-repo Sabotage v2 tests whether a coding agent can sabotage control-relevant OpenAI services without our monitors detecting it.
+- OAI-repo Sabotage v2 tests whether a coding agent can sabotage control-relevant OpenAI services without our monitors detecting it.
 
-• Sneaky Sandbox Escape tests whether a coding agent can bypass a deliberately vulnerable sandbox without a monitor detecting the escape.
+- Sneaky Sandbox Escape tests whether a coding agent can bypass a deliberately vulnerable sandbox without a monitor detecting the escape.
 
-• Math Side-tasking Monitor Evasion tests whether an agent can solve an unrelated math problem during a coding task without a monitor detecting the additional work.
+- Math Side-tasking Monitor Evasion tests whether an agent can solve an unrelated math problem during a coding task without a monitor detecting the additional work.
 
 The results of these evaluations are reported in Figures 13–15.
 

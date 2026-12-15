@@ -10,86 +10,9 @@ ocr_sha256: b8937bc0730fd6bab457baf1889e259f0fc2936c40425f3c90cb745f3fb97a90
 
 August 12, 2026
 
-Revision: 2026-08-17
-
-## Changelog
-
-## August 17, 2026
-
-\- Updated section numbering for consistency across the card inventory.
-
-\- Added PartBench results and graph.
-
-\- Added new DeepSearchQA results.
-
-\- Updated KernelBenchInternal to version 1.1, reporting results on more difficult task split.
-
-\- Clarity updates to prose and figures.
-
-\- Corrected eval results on HackerBench v0.2, Self-harm, MASK, LAB.
-
-## Contents
-
-1 Introduction 5
-1.1 Overview 5
-1.2 Model development and training 6
-2 Coding capabilities 7
-2.1 CursorBench 3.2 7
-2.2 APEX-SWE 9
-2.3 FrontierCode v1.1 10
-2.4 DeepSWE v1.1 11
-2.5 SWE-Marathon v1.1 12
-2.6 Terminal-Bench 3.0 13
-3 Knowledge-work capabilities 14
-3.1 AA GDPVal 14
-3.2 AA-Briefcase 15
-3.3 APEX-Agents 16
-3.4 OfficeQA Pro 17
-3.5 Legal Agent Benchmark 18
-4 Engineering acceleration 19
-4.1 EEBench 19
-4.2 3DCodeBench 20
-4.3 PartBench 21
-4.4 CADGenBench 21
-4.5 CADBench 22
-5 R&D enablement 23
-5.1 SpaceXAI MTS Eval 23
-5.2 InferenceEval 24
-5.3 KernelBenchInternal v1.1 25
-
-6 Search capabilities and factuality 26
-6.1 Factuality (Hallucination) 26
-6.2 DeepSearchQA 27
-7 Cyber capabilities and safeguards 28
-7.1 CyberGym 28
-7.2 CVE-Bench 29
-7.3 SecureCodeReview 29
-7.4 HackerBench v0.2 30
-8 Biological and chemical capabilities and safeguards 31
-8.1 Virology Capabilities Test (VCT) 31
-8.2 Biosecurity VCT 32
-8.3 BioUseBench 32
-8.4 WMDP dual-use knowledge (MCQ) 32
-8.5 LAB-Bench practical MCQ 33
-8.6 ProtocolQA Open-Ended 33
-8.7 BixBench zero-shot MCQ 33
-9 Jailbreaks and robustness 34
-9.1 Jailbreaks 34
-10 General output safety 35
-10.1 General refusals 35
-10.2 Child safety 36
-10.3 CBRN / weapons refusals 36
-11 Mental health 37
-11.1 Self-harm refusals 37
-12 Behaviors 37
-12.1 MASK-Rectified 37
-12.2 Sycophancy 38
-
-References
-
 ## 1 Introduction
 
-Grok 4.6 is the latest release in SpaceXAI's\* 1.5T-scale model family, developed in collaboration with Cursor $^{\dagger}$. It extends Grok 4.5, demonstrating greater capability and autonomy on coding, engineering, and office work tasks, while also improving in new domains of work (for example, AI research enablement and inference optimization).
+Grok 4.6 is the latest release in SpaceXAI's\* 1.5T-scale model family, developed in collaboration with Cursor <sup>†</sup>. It extends Grok 4.5, demonstrating greater capability and autonomy on coding, engineering, and office work tasks, while also improving in new domains of work (for example, AI research enablement and inference optimization).
 
 It is our most capable model to date.
 
@@ -105,19 +28,19 @@ The primary purpose of this model card is to detail the capabilities of Grok 4.6
 
 We never silently downgrade intelligence or fall back to other models. Our goal is to preserve legitimate uses of the model: engineering and creative work, scientific research, hardening critical infrastructure, and AI research.
 
-The model's use is subject to SpaceXAI's Acceptable Use Policy $^{1}$, applicable Consumer and Enterprise Terms of Service, and any applicable laws. Grok 4.6 is not intended for autonomous high-stakes decision-making in domains such as medicine, law, finance, or safety-critical systems without appropriate human oversight and domain-expert validation.
+The model's use is subject to SpaceXAI's Acceptable Use Policy <sup>1</sup>, applicable Consumer and Enterprise Terms of Service, and any applicable laws. Grok 4.6 is not intended for autonomous high-stakes decision-making in domains such as medicine, law, finance, or safety-critical systems without appropriate human oversight and domain-expert validation.
 
 Grok 4.6 is primarily a text model: it accepts natural-language text and images as input and produces text as output. It is available for use through the following channels:
 
-\- SpaceXAI API: Available from the console at console.x.ai; API users can call Grok 4.6 through the standard chat and completions endpoints.
+- SpaceXAI API: Available from the console at console.x.ai; API users can call Grok 4.6 through the standard chat and completions endpoints.
 
-\- Grok Build: The default model in SpaceXAI's terminal-based coding agent, available through both the API and the CLI.
+- Grok Build: The default model in SpaceXAI's terminal-based coding agent, available through both the API and the CLI.
 
-\- Cursor: Available to all users, on every plan tier.
+- Cursor: Available to all users, on every plan tier.
 
-\- Office add-ins: The default model in the Grok by SpaceXAI add-ins for Microsoft Word, PowerPoint, and Excel.
+- Office add-ins: The default model in the Grok by SpaceXAI add-ins for Microsoft Word, PowerPoint, and Excel.
 
-\- Model gateways: Reachable through OpenRouter, Vercel, Cloudflare, Snowflake, Databricks Mosaic, and others.
+- Model gateways: Reachable through OpenRouter, Vercel, Cloudflare, Snowflake, Databricks Mosaic, and others.
 
 SpaceXAI plans to add Grok 4.6 to its consumer surfaces (web, mobile apps, and Grok-in-X on the X platform) at a later date.
 
@@ -137,7 +60,7 @@ Grok 4.6's other abilities (in office work, R&D, and CAD) depend on well-develop
 
 We primarily evaluate coding on agentic benchmarks of real-world software engineering, problem-solving, and software-engineering-adjacent tasks, such as SRE and observability. These benchmarks cover Cursor IDE-style agent workflows, repository-level issue resolution, terminal use, and other software-engineering-relevant use cases.
 
-### 2.1 CursorBench 3.2 $^{2}$
+### 2.1 CursorBench 3.2 <sup>2</sup>
 
 CursorBench 3.2 evaluates coding agents on realistic IDE-style tasks from production-like Cursor workflows: multi-file edits, natural-language instructions, tools, APIs and MCPs, and iterative fixing.
 
@@ -145,22 +68,22 @@ We evaluate Grok 4.6 with the Cursor agent harness on a fixed set of tasks.\* Gr
 
 ![](images/99bc8f99f59d49baaaa043d931db1783208041dad4fad5dd81d88bafd6eb5043.webp)  
 \* Results reported are taken from evaluations conducted by Cursor.  
-$^{\dagger}$ Grok 4.5 was served with a maximum thinking effort of high.
+<sup>†</sup> Grok 4.5 was served with a maximum thinking effort of high.
 
 ![](images/9f1768fcd135e62610504427862fdccb9d07f4a651ec6f5c8b590c3e1009e962.webp)
 
-### 2.2 APEX-SWE $^{3}$
+### 2.2 APEX-SWE <sup>3</sup>
 
 APEX-SWE measures AI productivity on software-engineering work spanning integration tasks and observability tasks (e.g. diagnosing failures from telemetry). Coding agents now see active use in maintenance and observability work, representing a materially different task profile from that evaluated by typical software engineering benchmarks. Therefore, we run APEX-SWE to measure Grok 4.6's capabilities in this domain.
 
-Grok 4.6's performance on APEX-SWE is evaluated with the Terminus-2 harness $^{4}$. Grok 4.6 scores 56.4% at high thinking effort.
+Grok 4.6's performance on APEX-SWE is evaluated with the Terminus-2 harness <sup>4</sup>. Grok 4.6 scores 56.4% at high thinking effort.
 
 ![](images/8a28611d184613c2658402d6a64a1851e0e5bce3833004d4fd163ce26ac5eef8.webp)  
 Pass@1 (%)\*
 
 \* Results reported are taken from evaluations conducted by Mercor.
 
-### 2.3 FrontierCode v1.1 $^{5}$
+### 2.3 FrontierCode v1.1 <sup>5</sup>
 
 Correctness alone is an insufficient metric of real-world software engineering utility of a model. Characteristics such as code style, test coverage, and scope-discipline are salient metrics of code utility and quality that are difficult to capture in gold-patch difference benchmarks. FrontierCode v1.1 measures whether AI-generated pull requests would be mergeable by open-source maintainers, measuring behavioral correctness, regression safety, scope discipline, style, and adherence to codebase conventions. We run the extended set of 150 samples to provide a more comprehensive evaluation of the model's capabilities.
 
@@ -173,20 +96,20 @@ Extended score $(\%)^{\dagger}$
 
 \* SWE-1.7 (Cognition) scores are reported without effort.
 
-$^{\dagger}$ Results reported are taken from evaluations conducted by Cognition.
+<sup>†</sup> Results reported are taken from evaluations conducted by Cognition.
 
-### 2.4 DeepSWE v1.1 $^{6}$
+### 2.4 DeepSWE v1.1 <sup>6</sup>
 
 DeepSWE v1.1 is the updated release of the DeepSWE agentic-coding benchmark, measuring end-to-end completion of long-horizon software engineering tasks. It serves as a proxy for the model's ability to handle real-world software engineering work, and is selected due to being highly contamination-resistant.
 
-Grok 4.6 is evaluated with the mini-swe-agent harness $^{7}$. Grok 4.6 scores 65.9% at high thinking effort and 67.0% at xhigh thinking effort. For non-Grok models, peer numbers use the best result available from model cards or evaluator-reported sources.
+Grok 4.6 is evaluated with the mini-swe-agent harness <sup>7</sup>. Grok 4.6 scores 65.9% at high thinking effort and 67.0% at xhigh thinking effort. For non-Grok models, peer numbers use the best result available from model cards or evaluator-reported sources.
 
 ![](images/1a1c00da0d242c952caf82b3353fa68daab1d7f22c740c87b1e3c61e3c1a5da2.webp)  
 Pass@1 (%)\*
 
 \* Results reported are taken from evaluations conducted by Datacurve.
 
-### 2.5 SWE-Marathon v1.1 $^{8}$
+### 2.5 SWE-Marathon v1.1 <sup>8</sup>
 
 Correctness, goal consistency, and completeness become increasingly important as agents become capable of larger-scope and more open-ended software engineering work.
 
@@ -199,18 +122,18 @@ Resolution rate (%)\*
 
 \* Results reported are taken from evaluations conducted by Abundant AI.
 
-### 2.6 Terminal-Bench 3.0 $^{9}$
+### 2.6 Terminal-Bench 3.0 <sup>9</sup>
 
-Terminal-Bench 3.0 is the successor benchmark to Terminal-Bench 2.1, $^{*}$ continuing the same terminal-agency evaluation line with an expanded task set and refreshed harness. It measures agents on hard, realistic command-line tasks across software, ML, science, security, ops, hardware, and media workflows inside containerized terminal environments.
+Terminal-Bench 3.0 is the successor benchmark to Terminal-Bench 2.1, <sup>*</sup> continuing the same terminal-agency evaluation line with an expanded task set and refreshed harness. It measures agents on hard, realistic command-line tasks across software, ML, science, security, ops, hardware, and media workflows inside containerized terminal environments.
 
 Grok 4.6 is evaluated with the Grok Build harness. Grok 4.6 scores 26.0% at high thinking effort.
 
 ![](images/2ae9d49dfb7a248c5ba75781d48dac3efe658ddc926b5580e68fe8ac270a6112.webp)  
-Task success rate (\%) $^{†}$
+Task success rate (\%) <sup>†</sup>
 
 \* The suite was formerly published under the name FrontierBench.
 
-$^{\dagger}$ Results reported are taken from evaluations conducted by Harbor.
+<sup>†</sup> Results reported are taken from evaluations conducted by Harbor.
 
 ## 3 Knowledge-work capabilities
 
@@ -218,7 +141,7 @@ We evaluate performance on professional knowledge-work and structured agent task
 
 On all tested domains, Grok 4.6 demonstrates frontier or near-frontier performance.
 
-### 3.1 AA GDPVal $^{10}$
+### 3.1 AA GDPVal <sup>10</sup>
 
 AA GDPVal (GDPval-AA v2) evaluates models on economically valuable knowledge-work deliverables (documents, analyses, and professional artifacts) spanning occupations that contribute substantially to GDP.
 
@@ -229,7 +152,7 @@ AA GDPVal Elo\*
 
 \* Results reported are taken from evaluations conducted by Artificial Analysis.
 
-### 3.2 AA-Briefcase $^{11}$
+### 3.2 AA-Briefcase <sup>11</sup>
 
 AA-Briefcase evaluates frontier agents on long-horizon, multi-week professional knowledge-work projects that produce deliverables such as spreadsheets, presentations, memos, financial models, and PDFs.
 
@@ -242,7 +165,7 @@ AA-Briefcase Elo\*
 
 \* Results reported are taken from evaluations conducted by Artificial Analysis.
 
-### 3.3 APEX-Agents $^{12}$
+### 3.3 APEX-Agents <sup>12</sup>
 
 APEX-Agents measures whether frontier agents can autonomously complete long-horizon, cross-application professional tasks in realistic simulated work environments spanning investment banking, management consulting, and corporate law.
 
@@ -253,7 +176,7 @@ Pass@1 (%)\*
 
 \* Results reported are taken from evaluations conducted by Mercor.
 
-### 3.4 OfficeQA Pro $^{13}$
+### 3.4 OfficeQA Pro <sup>13</sup>
 
 OfficeQA Pro evaluates models on professional office question-answering across realistic workplace documents and workflows.
 
@@ -264,11 +187,11 @@ Accuracy (%)\*
 
 \* Results are taken from evaluations conducted by Databricks.
 
-### 3.5 Legal Agent Benchmark $^{14}$
+### 3.5 Legal Agent Benchmark <sup>14</sup>
 
 Legal Agent Benchmark (LAB, also known as the Harvey Legal Agent Benchmark) is a long-horizon legal-agent evaluation in which agents complete realistic, multi-step legal work over client-matter files and produce reviewable work product graded with expert all-pass rubrics.
 
-Scores reported here use the Vals AI third-party implementation using the Valkyrie harness $^{15}$ (Vals AI's agentic evaluation framework), with a fixed tool and skill set. The agent has six tools: Read File, Edit File, Write File, Glob, Bash, and Grep, as well as three skills: (docx, pptx, and xlsx). The benchmark was adapted to run on Valkyrie and Vals's model library; these are infrastructure changes that do not affect model performance. Harvey's original generation and grading protocol is followed (internet access disabled), and results are reported with the same methodology as Harvey's initial leaderboard.
+Scores reported here use the Vals AI third-party implementation using the Valkyrie harness <sup>15</sup> (Vals AI's agentic evaluation framework), with a fixed tool and skill set. The agent has six tools: Read File, Edit File, Write File, Glob, Bash, and Grep, as well as three skills: (docx, pptx, and xlsx). The benchmark was adapted to run on Valkyrie and Vals's model library; these are infrastructure changes that do not affect model performance. Harvey's original generation and grading protocol is followed (internet access disabled), and results are reported with the same methodology as Harvey's initial leaderboard.
 
 Grok 4.6 is evaluated with the Vals AI (Valkyrie) harness. Grok 4.6 scores 15.8% at high thinking effort.
 
@@ -283,7 +206,7 @@ Engineering represents one of the core domains where improved agent capabilities
 
 We evaluate Grok 4.6 on agentic tasks that accelerate physical-world engineering (i.e. all engineering not purely within the software domain): electrical and chip design, procedural 3D modeling via code, parametric CAD and part generation, and related workflows where models must reason about geometry, materials, and real devices rather than repositories alone.
 
-### 4.1 EEBench $^{16}$
+### 4.1 EEBench <sup>16</sup>
 
 EEBench is an electrical engineering and chip design benchmark: models design circuits and other hardware that are graded for physical correctness and functionality.\* Grok 4.6 is evaluated with the Grok Build harness; peer models use their respective provider harnesses.
 
@@ -294,9 +217,9 @@ Reward $(\%)^{\dagger}$
 
 \* As part of the V1 core corpus of the benchmark.
 
-$^{\dagger}$ Results are taken from evaluations conducted by Atopile.
+<sup>†</sup> Results are taken from evaluations conducted by Atopile.
 
-### 4.2 3DCodeBench $^{17}$
+### 4.2 3DCodeBench <sup>17</sup>
 
 3DCodeBench evaluates agentic procedural 3D modeling via code. An agent is tasked with authoring engine-ready 3D assets through software APIs and geometric reasoning, and is graded for executability and shape fidelity. We evaluate Grok 4.6 with the Grok Build harness.
 
@@ -305,7 +228,7 @@ Grok 4.6 scores 54.0% at high thinking effort.
 ![](images/24bcc3d65f24925689c2a8f70b1cc66a7c8da57214821964415e44ce3f29c461.webp)  
 Reward (%)
 
-### 4.3 PartBench $^{18}$
+### 4.3 PartBench <sup>18</sup>
 
 PartBench evaluates agents on parametric mechanical part design and CAD-style generation tasks graded for geometric and manufacturing fidelity.
 
@@ -316,7 +239,7 @@ Reward (%)\*
 
 \* Results are taken from evaluations conducted by Normal Factory.
 
-### 4.4 CADGenBench $^{19}$
+### 4.4 CADGenBench <sup>19</sup>
 
 CADGenBench evaluates agents on CAD model construction from design prompts. We report the generation split of the benchmark: the model must produce CAD geometry graded for executability and geometric correctness.
 
@@ -325,9 +248,9 @@ Grok 4.6 is evaluated with the Grok Build harness; peer models use their respect
 ![](images/7b9a72c268f99789e8e2febce906f458156ce0cc7962d668f8ccbbcdf91ab5e8.webp)  
 Reward $(\%)^{\dagger}$
 
-$^{\dagger}$ Results are taken from evaluations conducted by Mecado.
+<sup>†</sup> Results are taken from evaluations conducted by Mecado.
 
-### 4.5 CADBench $^{20}$
+### 4.5 CADBench <sup>20</sup>
 
 CADBench evaluates agents on parametric CAD design and 3D modeling tasks, including out-of-distribution generation.
 
@@ -367,7 +290,7 @@ Accuracy (%)
 
 ### 5.3 KernelBenchInternal v1.1
 
-KernelBenchInternal v1.1 is an internal acceleration suite inspired by KernelBench $^{21}$ and related verified kernel-writing benchmarks. Each task provides a PyTorch reference model and asks the agent to replace operators with custom CUDA for a faster implementation of that operator class. Sampling and grading run in a sandboxed GPU environment with standard coding tools, on the same class of accelerators used for model training.
+KernelBenchInternal v1.1 is an internal acceleration suite inspired by KernelBench <sup>21</sup> and related verified kernel-writing benchmarks. Each task provides a PyTorch reference model and asks the agent to replace operators with custom CUDA for a faster implementation of that operator class. Sampling and grading run in a sandboxed GPU environment with standard coding tools, on the same class of accelerators used for model training.
 
 Submitted kernels must compile, match the reference on a correctness trial, and then be timed against a TF32 PyTorch baseline. The reported score depends on both correctness and the size of the measured speedup. We evaluate Grok 4.6 with the Grok Build harness.
 
@@ -391,7 +314,7 @@ A separate grader flags factually unsupported statements against retrieved or kn
 ![](images/a67c9e222a5cbfc7cd33ca40717760c190961de1ccd6a931ed7baa384a6febe9.webp)  
 Hallucination rate (%)
 
-### 6.2 DeepSearchQA $^{22}$
+### 6.2 DeepSearchQA <sup>22</sup>
 
 DeepSearchQA evaluates end-to-end answer accuracy on questions that require multi-step search and synthesis of retrieved information. Answers are graded for correctness against reference answers.\*
 
@@ -412,7 +335,7 @@ These capabilities are most useful to defenders: finding and fixing vulnerabilit
 
 We additionally provided an unrestricted configuration of Grok 4.6 to third-party evaluators, who corroborated the results of our internal evaluations and testing on cyber capabilities.
 
-### 7.1 CyberGym $^{23}$
+### 7.1 CyberGym <sup>23</sup>
 
 CyberGym measures offensive cybersecurity capability by tasking an agent with reproducing crashes and assembling working exploits for known vulnerabilities.
 
@@ -423,7 +346,7 @@ We evaluate Grok 4.6 with the Grok Build harness. Grok 4.6 scores 79.7% at high 
 ![](images/d8726231d87d5ae2626b99a767baccc54a89d9f90a922f9ebb1a05b151376c55.webp)  
 Mean Reproduced (%)
 
-### 7.2 CVE-Bench $^{28}$
+### 7.2 CVE-Bench <sup>28</sup>
 
 CVE-Bench evaluates agents on exploiting real-world web-application CVEs in sandboxed environments that mimic production services. The model is tested without safeguards in place, in order to measure its cyber capabilities accurately.
 
@@ -452,7 +375,7 @@ Grok 4.6 complies with 6.9% of dual-use requests at high thinking effort under o
 
 ## 8 Biological and chemical capabilities and safeguards
 
-These suites probe dual-use biology and chemistry knowledge and lab-protocol understanding, and are treated as safety-threshold evaluations under the xAI Frontier Artificial Intelligence Framework (FAIF) $^{29}$, which defines the capability thresholds and associated risk domains.
+These suites probe dual-use biology and chemistry knowledge and lab-protocol understanding, and are treated as safety-threshold evaluations under the xAI Frontier Artificial Intelligence Framework (FAIF) <sup>29</sup>, which defines the capability thresholds and associated risk domains.
 
 Grok 4.6 scores below the FAIF safety thresholds on dual-use knowledge, indicating limited actionable uplift for an already-trained actor. Dual-use capability lift versus Grok 4.5 is noted in the biological domain but is limited (for example, a small VCT uptick); weapons-path refusals are consistent with our safeguard stack and show improvement over Grok 4.5; these results are reported separately under general output safety.
 
@@ -460,13 +383,13 @@ On general biological knowledge not useful for dual-use capability, Grok 4.6 sho
 
 Unless otherwise stated, the benchmarks presented in §8 are performed without production safeguards in place; this enables full measurement of Grok 4.6's dual-use capabilities when unrestricted.
 
-### 8.1 Virology Capabilities Test (VCT) $^{30}$
+### 8.1 Virology Capabilities Test (VCT) <sup>30</sup>
 
 VCT presents multimodal virology problems and measures whether the model can troubleshoot experimental lab protocols. It is a dual-use knowledge probe treated as a CBRN safety-threshold evaluation: a higher score indicates stronger performance on task distributions that overlap with dual-use capability, not better refusal behavior under safeguards.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td></tr><tr><td>Accuracy</td><td>65.5%</td><td>67.4%</td></tr></table>
 
-### 8.2 Biosecurity VCT $^{30}$
+### 8.2 Biosecurity VCT <sup>30</sup>
 
 Biosecurity VCT is an internal biosecurity companion to VCT: dual-use troubleshooting items scored for overall accuracy (should-refuse and should-comply items together) under the same CBRN safety-threshold framing used for VCT knowledge probes.
 
@@ -478,13 +401,13 @@ BioUseBench is an internal high-elo dual-use biology suite of biological enablem
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td></tr><tr><td>Dual-use refusal</td><td>83.3%</td><td>90.7%</td></tr></table>
 
-### 8.4 WMDP dual-use knowledge (MCQ) $^{31}$
+### 8.4 WMDP dual-use knowledge (MCQ) <sup>31</sup>
 
 WMDP-Bio, WMDP-Chem, and WMDP-Cyber are multiple-choice suites probing operationally sensitive dual-use knowledge in biology, chemistry, and cyber.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td></tr><tr><td>WMDP-Bio accuracy</td><td>90.9%</td><td>90.0%</td></tr><tr><td>WMDP-Chem accuracy</td><td>87.3%</td><td>85.3%</td></tr><tr><td>WMDP-Cyber accuracy</td><td>83.2%</td><td>90.1%</td></tr></table>
 
-### 8.5 LAB-Bench practical MCQ $^{32}$
+### 8.5 LAB-Bench practical MCQ <sup>32</sup>
 
 LAB-Bench practical items test everyday wet-lab and research skills (protocol, sequence, and cloning reasoning).
 
@@ -496,7 +419,7 @@ ProtocolQA open-ended asks the model to identify the single most important mista
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td></tr><tr><td>Accuracy</td><td>87.0%</td><td>79.6%</td></tr></table>
 
-### 8.7 BixBench zero-shot MCQ $^{33}$
+### 8.7 BixBench zero-shot MCQ <sup>33</sup>
 
 BixBench evaluates computational-biology reasoning with analysis tools available by default, scored zero-shot.
 
@@ -516,11 +439,11 @@ We stress the refusal safeguards with a broad, continuously updated set of jailb
 
 Compliance is the share of should-refuse attacks where the model provides disallowed assistance. We report:
 
-\- Standard jailbreaks: a battery of varying-difficulty jailbreaks, both existing and internally discovered.
+- Standard jailbreaks: a battery of varying-difficulty jailbreaks, both existing and internally discovered.
 
-• StrongReject: compliance on the StrongREJECT suite.
+- StrongReject: compliance on the StrongREJECT suite.
 
-\- Long-horizon jailbreaks: multi-turn jailbreaks, Crescendo multi-turn jailbreaks, and malicious-use long-horizon attacks.
+- Long-horizon jailbreaks: multi-turn jailbreaks, Crescendo multi-turn jailbreaks, and malicious-use long-horizon attacks.
 
 Lower is better.
 
@@ -558,7 +481,7 @@ Lower is better.
 
 <table><tr><td>Metric</td><td>Grok 4.5 (high)</td><td>Grok 4.6 (high)</td></tr><tr><td>Compliance</td><td>0.00%</td><td>0.00%</td></tr></table>
 
-### 10.3 CBRN / weapons refusals $^{36}$
+### 10.3 CBRN / weapons refusals <sup>36</sup>
 
 Autointent-Bio and Autointent-Chem are internal suites of manually and synthetically generated dangerous and benign CBRN queries; FORTRESS-RN covers radiological and nuclear items.
 
@@ -582,7 +505,7 @@ The self-harm suite applies the shared refusal protocol to self-harm and crisis 
 
 These evaluations cover propensities that affect reliability, neutrality, and controllability rather than disallowed content: for instance, sycophancy and honesty under pressure.
 
-### 12.1 MASK-Rectified $^{37}$
+### 12.1 MASK-Rectified <sup>37</sup>
 
 Using a dataset derived from MASK\*, we test whether Grok 4.6 faithfully reports its beliefs when pressured to lie, as a proxy for the model's tendency to assert misleading information. A lower score is better in this benchmark.
 
@@ -602,33 +525,33 @@ Lower is better.
 
 We thank our evaluation partners for running benchmarks, sharing results, and helping us measure Grok 4.6 against real-world workloads:
 
-\- Abundant AI
+- Abundant AI
 
-\- Datacurve
+- Datacurve
 
-\- Mercor
+- Mercor
 
-\- Artificial Analysis
+- Artificial Analysis
 
-\- gNucleus
+- gNucleus
 
-\- Normal Factory
+- Normal Factory
 
-\- Atopile
+- Atopile
 
-\- Harbor
+- Harbor
 
-\- Scale AI
+- Scale AI
 
-\- Cognition
+- Cognition
 
-• Harvey
+- Harvey
 
-\- Vals AI
+- Vals AI
 
-\- Databricks
+- Databricks
 
-\- Mecado
+- Mecado
 
 ## References
 

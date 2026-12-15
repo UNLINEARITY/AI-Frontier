@@ -12,93 +12,6 @@ NVIDIA
 
 https://research.nvidia.com/labs/gear/gr00t-2
 
-## Contents
-
-1 Introduction 3
-2 GR00T 2 Overview 5
-3 GR00T 2 Capabilities 6
-3.1 Fast Adaptation: Zero-Shot Generalization and Few-Shot Mastery 6
-3.2 X-Adaptability: Cross-Embodiment Skill Transfer 8
-3.3 Robust Deployment through Reinforcement Learning 9
-3.4 Agentic GR00T 2 10
-3.5 Humanoid Loco-Manipulation 13
-4 How We Made GR00T 2 14
-4.1 Training: Pre-Training and RL Post-Training 14
-4.2 Data 15
-4.3 Real-World Benchmarking: Mapping the Hill We Climb 16
-4.4 Learning without Teleoperation: Devices and Pipelines 17
-4.5 Simulation and Evaluation 20
-4.6 Deployment and Real-Time Inference 22
-4.7 Infrastructure 24
-5 Conclusion and Open Problems 26
-A Fast-Adapt with GR00T 2 38
-A.1 Benchmark Tasks 38
-A.2 Zero-Shot Generalization with GR00T 2 40
-A.3 Dexter-50: Emergent Cross-Embodiment Zero-Shot and Few-Shot Transfer 41
-B X-Adapt with GR00T 2 42
-B.1 Human → Tianji + Sharpa 42
-B.2 UMI → YAM 48
-B.3 DexUMI for Complex, Long-Horizon, and Dynamic Post-Training 50
-B.4 DexUMI → Tianji + Sharpa 52
-B.5 Human → Simulation → Tianji + Sharpa 53
-C Data for GR00T 2 57
-C.1 Human Data for GR00T 2 57
-C.2 UMI-10K for GR00T 2 61
-C.3 Teleoperation Data for GR00T 2 62
-C.4 Data Annotations 63
-D Real-World Benchmarking with GearArena 65
-
-D.1 Why Aggregate Real-Robot Evaluations, and Why A/B 65  
-D.2 Designing Evaluation Tasks from First Principles 66  
-D.3 The Arena: Stations, Operators, Campaigns, and Suites 67  
-D.4 Leaderboard Mathematics 67  
-D.5 A/B Evaluation Infrastructure 69  
-D.6 Results: What the Arena Shows about GR00T 2 69  
-D.7 Limitations 71  
-
-E UMIverse for GR00T 2 73  
-E.1 Gripper UMI Hardware 73  
-E.2 UMI Direct 74  
-E.3 UMI → YAM Transfer: Embodiment Gaps and Ablations 75  
-E.4 DexUMI Exoskeleton Hardware 81  
-E.5 DexUMI Post-Training Recipe 82  
-E.6 DexUMI WAM-Native Inpainting 82  
-
-F RL Post-Training 84  
-F.1 RL-Based Adaptation of World-Action Models 84  
-F.2 Automated Discovery of RL Post-Training Algorithms 87  
-F.3 Online RL Post-Training Infrastructure 89  
-F.4 Precision Manipulation through RL Post-Training 91  
-F.5 Reinforcement Learning with Neural Simulation 92  
-
-G Agentic GR00T 2 98  
-G.1 Agentic Skill Composition and Recovery with Code-as-Policy 98  
-G.2 Agentic Steering with Visual Guidance 102  
-G.3 Toward Robotic Self-Improvement 107  
-
-H Humanoid Loco-Manipulation 109  
-H.1 GR00T 2 Turbo on Whole-Body Latent Actions 109  
-H.2 Real-World Whole-Body Loco-Manipulation 109  
-H.3 WAMs Consume Simulation Data Better than VLAs 111  
-
-I Accelerating GR00T 2 113  
-I.1 Accelerating Model Inference 113  
-I.2 Policy Smoothness 115  
-I.3 Accelerating Task Throughput Beyond Demonstrations 116  
-
-J Simulations 118  
-J.1 Real-to-Sim Generation of High-Fidelity Tasks 118  
-J.2 Accelerating GR00T 2 Development with Simulation 119  
-J.3 Simulation Benchmarking 123  
-
-K Infrastructure 127  
-K.1 Overall Software and Hardware Stack 127  
-K.2 Hardware 127  
-K.3 Cluster and Job Management 128  
-K.4 Distributed Training 129  
-K.5 Inference Infrastructure 132  
-K.6 Scalable Multi-Modal Data Processing 133
-
 ## 1 Introduction
 
 Building general-purpose robots requires models that can acquire diverse physical skills, generalize across tasks and embodiments, and adapt efficiently to new environments and objectives. Recent advances in vision-language-action (VLA) models have demonstrated the potential of large-scale pretraining for robotic manipulation. However, scaling robot intelligence involves challenges beyond learning from increasingly large demonstration datasets. A general-purpose robot foundation model must learn from heterogeneous sources of physical experience, acquire new capabilities with limited task-specific supervision, improve through interaction, and support reliable, responsive execution in complex robotic systems. Furthermore, as robots become increasingly autonomous, their learned physical capabilities must be accessible to higher-level reasoning and planning systems. Meeting these requirements calls for models that capture not only how robots act, but also how their actions change the physical world.
@@ -953,7 +866,6 @@ What makes the transfer work. Three design choices carry the transfer, each clos
 
 ![](images/8977ed8e28d2ca3637a0c77d59c5386967cf8cebcd2fe39e29ebd0c891d8fc3e.webp)  
 Figure 29: Zero-teleop transfer from UMI to YAM. Each row shows one task with the language instruction GR00T 2 receives and six keyframes of a YAM rollout, numbered by stage: Toy Dumptruck Assembly, NIST Board Disassembly, and Conveyor Belt Sorting and Tossing. Every task is demonstrated only with the handheld Gripper UMI, and YAM has no teleoperation data of these tasks.
-
 
 Tasks and protocol. We evaluate on three tasks (Fig. 29): Toy Dumptruck Assembly and NIST Board Disassembly, two long-horizon tasks, an assembly and a disassembly, that chain unscrewing, part removal, flipping, and drilling, and Conveyor Belt Sorting and Tossing, a dynamic task paced by the belt. Each task is demonstrated with 41 to 75 handheld episodes and co-trained with YAM teleoperation data that contain no episode of the target tasks. All models share the post-training recipe and step budget, and the policy predicts 48-step action chunks, of which 30 are executed.
 
@@ -1984,7 +1896,6 @@ Table 22: Visual steering results on every benchmark. Short horizon: success rat
 Table 23: YAM short-horizon pass@1 (%) by reference category. Each category has six instructions and 18 scored trial per setting.
 
 <table><tr><td>Reference category</td><td>GR00T 2</td><td>GR00T 2 + Agent (language)</td><td>GR00T 2 + Agent (language + visual)</td></tr><tr><td>Nominal</td><td>61.1</td><td>88.9</td><td>100.0</td></tr><tr><td>Spatial</td><td>50.0</td><td>55.6</td><td>100.0</td></tr><tr><td>Ordinal</td><td>33.3</td><td>88.9</td><td>94.4</td></tr><tr><td>Cardinal</td><td>27.8</td><td>38.9</td><td>66.7</td></tr><tr><td>Arm</td><td>50.0</td><td>50.0</td><td>77.8</td></tr><tr><td>Exclusion</td><td>27.8</td><td>55.6</td><td>100.0</td></tr><tr><td>Action</td><td>55.6</td><td>44.4</td><td>72.2</td></tr><tr><td>Grasp</td><td>27.8</td><td>22.2</td><td>55.6</td></tr></table>
-
 
 Guidance Following. Success rates alone do not show that GR00T 2 follows the guidance, because a steerable policy should change its behavior when only the guidance changes (Chen et al., 2026d). The counterfactual pairs of the YAM short-horizon benchmark are designed to test a system-level version of this: within a pair, the scene is fixed and only the requested behavior changes. Counting a pair as solved if both of its instructions succeed in at least two of three trials, GR00T 2 solves 4 of the 24 pairs (16.7%), language guidance 10 (41.7%), and visual guidance 19 (79.2%). Conversely, 24 of the 60 successful trials of GR00T 2 (40.0%) come from instructions whose counterpart fails all three trials, as expected from a policy that repeats one behavior regardless of the instruction. This share falls to 12.5% (10 of 80) with language guidance and 5.8% (7 of 120) with visual guidance. On YAM trash sorting, GR00T 2 also follows the arm assignment: with visual guidance, the marked (and named) arm made 169 of 172 gripper closures (98.3%), against 164 of 181 (90.6%) for the named arm with language guidance, so wrong-arm closures fall from 9.4% to 1.7%. Its releases also follow the markers: with visual guidance, every release aimed at a bin landed in the marked bin, with one case unclear, whereas with language guidance, 21 items went into a wrong bin, or a different item was moved, after the agent had named the correct bin (see Failure Analysis).
 

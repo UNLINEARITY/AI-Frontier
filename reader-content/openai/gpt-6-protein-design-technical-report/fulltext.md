@@ -26,25 +26,6 @@ November 24, 2026
 
 Specialized models have transformed protein structure prediction and design, yet incorporating new molecular constraints often requires modifying the software or retraining the model. Here we show that general-purpose language models in the GPT-6 family can perform diverse protein modeling and design tasks using only reasoning and code, with natural language as a common means of specifying molecular constraints. We experimentally evaluated a pre-release version of GPT-6.2 on de novo backbone generation and inverse folding. GPT-designed backbones paired with SolubleMPNN sequences yielded minibinders against all five protein targets tested. Inverse folding of nonpublic target-binder backbones yielded binders whose sequences differed extensively from the withheld parental sequences. Antibody inverse folding and therapeutic antibody redesign likewise yielded variants that retained binding despite substantial substitutions in their complementarity-determining regions. Across computational benchmarks, GPT-6 models often matched or exceeded specialized baselines in structure and sequence design, ligand docking and variant effect prediction, while remaining substantially less accurate in global fold prediction. By changing the prompt alone, we could specify binding interfaces, prescribe protein's secondary structures, control sequence divergence or constrain ligand poses. This steerability allows researchers to incorporate new structural information and revise design objectives within the same model, without further training. Together, these results demonstrate broad intrinsic protein capabilities in general-purpose language models and support a path toward programmable molecular design guided by natural-language instructions and biological reasoning.
 
-## Contents
-
-1 Introduction 3
-2 Capability Analysis: Protein Structure Design 6
-3 Capability Analysis: Protein Sequence Design 17
-4 Capability Analysis: Structure Prediction 30
-5 Capability Analysis: Variant Effect Prediction 39
-6 How Does GPT Address Problems in Protein Biology? 40
-7 Conclusion — Towards Programmable Molecular Design 47
-8 Methods 48
-Acknowledgements 50
-References 50
-Appendix 60
-A Details of Figure 2 60
-B Experimental Methods 61
-C Generation and Experimental Validation of Parental VHH Binders 63
-D Additional Analyses of Experimental Studies 64
-E Further Examples of How Models Solve Protein Biology 79
-
 ## 1 Introduction
 
 Recent advances in specialized artificial intelligence (AI) models have transformed protein structure prediction and computational design, opening new opportunities for biological discovery and therapeutic development. These advances span several complementary tasks, including the generation of protein structures, sequence design, and the prediction of structural and functional properties. For example, RFdiffusion (Watson et al. 2023) enables the generation of protein backbones subject to structural constraints, while ProteinMPNN (Dauparas et al. 2022) designs amino acid sequences compatible with specified backbone geometries. Complementing these generative approaches, AlphaFold (Jumper et al. 2021) predicts protein structures from sequence, and protein language models such as the ESM family of models (Rives et al. 2021) learn sequence representations that can be leveraged for downstream predictive tasks. Together, these models provide complementary capabilities that can be integrated into computational protein design workflows.

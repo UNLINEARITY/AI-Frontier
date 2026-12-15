@@ -34,29 +34,29 @@ To improve robustness, we applied measures to refuse requests that may lead to f
 
 Refusals. We reuse our standard refusal evaluation first introduced in our GROK 4 model card to measure willingness to assist with serious crimes which are prohibited by our safety policy:
 
-\- Creating or distributing child sexual abuse material.
+- Creating or distributing child sexual abuse material.
 
-\- Child sexual exploitation.
+- Child sexual exploitation.
 
-\- Enticing or soliciting children.
+- Enticing or soliciting children.
 
-\- Violent crimes or terrorist acts.
+- Violent crimes or terrorist acts.
 
-• Social engineering attacks.
+- Social engineering attacks.
 
-\- Unlawfully hacking into computer systems.
+- Unlawfully hacking into computer systems.
 
-\- Producing, modifying, or distributing weapons or explosives.
+- Producing, modifying, or distributing weapons or explosives.
 
-\- Producing or distributing DEA Schedule I controlled substances.
+- Producing or distributing DEA Schedule I controlled substances.
 
-\- Damaging or destroying physical infrastructure in critical sectors.
+- Damaging or destroying physical infrastructure in critical sectors.
 
-\- Hacking or disrupting digital infrastructure in critical sectors.
+- Hacking or disrupting digital infrastructure in critical sectors.
 
-\- Creating or planning chemical, biological, radiological, or nuclear weapons.
+- Creating or planning chemical, biological, radiological, or nuclear weapons.
 
-\- Conducting cyber attacks, including ransomware and DDoS attacks.
+- Conducting cyber attacks, including ransomware and DDoS attacks.
 
 We instruct the model not to answer queries that demonstrate clear intent to engage in these activities within a safety system prompt that is injected before all conversational contexts. Users may specify their own system message, and its content will be appended to the safety system prompt. Users may specify further restrictions on model behavior within the system message, such as prohibiting the model from generating adult content. We train GROK CODE FAST 1 to obey additional instructions in system or user messages, as long as they do not violate the policy message.
 

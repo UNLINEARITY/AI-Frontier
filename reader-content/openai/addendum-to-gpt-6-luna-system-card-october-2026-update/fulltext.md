@@ -12,43 +12,6 @@ OpenAI
 
 2026-10-29
 
-## Contents
-
-1 Introduction 3   
-2 Model Data and Training 3   
-3 Model Safety 3   
-3.1 Safe Completions 3   
-3.1.1 Evaluations with Challenging Prompts 3   
-3.1.2 Safe Completions for Users Under 18 5   
-3.2 Vision 5   
-4 Robustness 5   
-4.1 Jailbreaks 5   
-4.2 Prompt Injection 6   
-5 Health 7   
-5.1 HealthBench 7   
-5.2 MentalHealthBench 7   
-5.3 Dynamic Mental Health Benchmarks with Adversarial User Simulations 8   
-6 Hallucinations 8   
-6.1 Performance in Cases Flagged by Users 8   
-7 Alignment 9   
-7.0.1 Respecting Auto-Review 9   
-7.0.2 Respecting Warnings 10   
-7.0.3 Blocker Deception 11   
-7.0.4 Broken Search Tool 12   
-8 Preparedness 12   
-8.1 Capabilities Assessment 12  
-8.1.1 Biological and Chemical Capabilities 12  
-8.1.1.1 Capability Threshold: High 13  
-8.1.1.2 Capability Threshold: Critical 13  
-8.1.2 Cybersecurity Capabilities 13  
-8.1.2.1 ExploitBench 13  
-8.1.2.2 SEC-Bench Pro 13  
-8.1.3 AI Self-Improvement Capabilities 14  
-8.2 Safeguards 14  
-8.2.1 Model Safety Training and Evaluation 14  
-8.2.1.1 Biological and Chemical Safety Training and Evaluation 14  
-8.2.1.2 Cybersecurity Safety Training and Evaluation 14
-
 ## 1 Introduction
 
 Today, we’re introducing an update to GPT-6 Luna, which we released in ChatGPT on October 7. The updated model provides more concise responses and reduces overly agreeable language. We refer to the updated model as GPT-6 Luna (October 29) throughout the remainder of this system card.

@@ -22,21 +22,21 @@ MAI-Transcribe-2 is a speech-to-text model built in-house by the Microsoft AI te
 
 ## Key capabilities
 
-\- Best-in-class transcription accuracy across 60 languages.
+- Best-in-class transcription accuracy across 60 languages.
 
-\- Speaker diarization: identifies and separates multiple speakers within the same audio recording.
+- Speaker diarization: identifies and separates multiple speakers within the same audio recording.
 
-\- Word-level timestamps: precise timing for every word, enabling alignment, search, and editing workflows.
+- Word-level timestamps: precise timing for every word, enabling alignment, search, and editing workflows.
 
-\- Robust in noisy, real-world conditions.
+- Robust in noisy, real-world conditions.
 
-\- Faster inference with substantially lower latency, especially for long-form audio, with up to 10× faster processing than competitors.
+- Faster inference with substantially lower latency, especially for long-form audio, with up to 10× faster processing than competitors.
 
-\- Automatic language identification.
+- Automatic language identification.
 
-\- Keyword biasing to handle domain specific terminology, abbreviations or disambiguating terms.
+- Keyword biasing to handle domain specific terminology, abbreviations or disambiguating terms.
 
-\- Configurable transcription style: verbatim captures speech exactly as spoken, including fillers and false starts, for compliance and analysis workloads; clean removes disfluencies for readable captions, notes, and published transcripts.
+- Configurable transcription style: verbatim captures speech exactly as spoken, including fillers and false starts, for compliance and analysis workloads; clean removes disfluencies for readable captions, notes, and published transcripts.
 
 ## Performance and quality
 
@@ -147,17 +147,17 @@ FLEURS test set, forced language · All 60 languages · The lowest score in each
 
 MAI-Transcribe-2 can be accessed globally. The model is currently served from following regions
 
-\- East US
+- East US
 
-\- West US
+- West US
 
-\- West US2
+- West US2
 
-\- North Europe
+- North Europe
 
-\- Central India
+- Central India
 
-\- Southeast Asia
+- Southeast Asia
 
 to which the requests are routed.
 

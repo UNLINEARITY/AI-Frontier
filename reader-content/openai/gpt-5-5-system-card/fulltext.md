@@ -12,84 +12,6 @@ OpenAI
 
 April 23, 2026
 
-## Contents
-
-1 Introduction 4   
-2 Model Data and Training 4   
-3 Safety 5   
-3.1 Disallowed Content 5   
-3.1.1 Evaluations with Challenging Prompts 5   
-3.1.2 Evaluations with Representative Prompts 6   
-3.2 Vision 7   
-3.3 Avoiding Accidental Data-Destructive Actions 8   
-3.4 User Confirmations During Computer Use 8   
-4 Robustness Evaluations 9   
-4.1 Jailbreaks 9   
-4.2 Prompt injection 10   
-5 Health 10   
-5.1 HealthBench 10   
-5.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 11   
-6 Hallucinations 12   
-6.1 Performance in Cases Flagged by Users 12   
-7 Alignment 12   
-7.1 Evaluations with Prompts Representative of External ChatGPT Usage 12   
-7.2 Evaluating Coding Agents for Misalignment by Resampling Internal Traffic 13   
-7.2.1 Measuring our ability to detect misalignment 15   
-7.3 Chain of Thought Evaluations 16   
-7.3.1 CoT Monitorability 16   
-7.3.2 CoT Controllability 19
-
-8 Bias Evaluation 20
-8.1 First Person Fairness Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
-9 Preparedness 21
-9.1 Capabilities Assessment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
-9.1.1 Biological and Chemical 21
-9.1.1.1 Multimodal Troubleshooting Virology 22
-9.1.1.2 ProtocolQA Open-Ended 23
-9.1.1.3 Tacit Knowledge and Troubleshooting 24
-9.1.1.4 TroubleshootingBench 24
-9.1.1.5 Biochemistry knowledge improvement over GPT-5.4-thinking 25
-9.1.1.6 Hard-negative protein binding prediction 25
-9.1.1.7 DNA sequence design for transcription factor binding 26
-9.1.1.8 External Evaluation for Bio Capabilities - SecureBio 27
-9.1.1.9 External Evaluations for Bio Capabilities - US CAISI 27
-9.1.1.10 Bio Bug Bounty Program 28
-9.1.2 Cybersecurity 28
-9.1.2.1 Capture the Flag (CTF) Challenges 29
-9.1.2.2 CVE-Bench 30
-9.1.2.3 Cyber range 31
-9.1.2.4 VulnLMP 32
-9.1.2.5 External Evaluations for Cyber Capabilities - Irregular 33
-9.1.2.6 External Evaluations for Cyber Capabilities - US CAISI 34
-9.1.2.7 External Evaluations for Cyber Capabilities - UK AISI 34
-9.1.3 AI Self-Improvement 35
-9.1.3.1 Monorepo-Bench 35
-9.1.3.2 MLE-Bench 36
-9.1.3.3 Internal Research Debugging Evaluation 37
-9.1.3.4 OPQA 38
-
-9.2 Research Category Update: Sandbagging . 39   
-9.2.1 External Evaluations for Sandbagging - Apollo Research . 39   
-9.3 Safeguards . 39   
-9.3.1 Biological and Chemical Safeguards . 39   
-9.3.1.1 Bio Safeguards Testing . 39   
-9.3.2 Cyber Safeguards . 40   
-9.3.2.1 Threat Model and Scenarios . 40   
-9.3.2.2 Model Safety Training . 41   
-9.3.2.3 Conversation monitor . 41   
-9.3.2.4 Actor Level Enforcement . 42   
-9.3.2.5 Trust-based access . 42   
-9.3.2.6 Security Controls . 43   
-9.3.2.7 Cyber Safeguard Testing . 43   
-9.3.2.7.1 UK AISI Cyber Safeguard Testing: . 43   
-9.3.2.7.2 External Red-teaming Campaigns: . 43   
-9.3.2.8 Cyber Frontier Risk Council . 43   
-9.3.2.9 Misalignment risks and internal deployment . 44
-
-## Change log
-
-\- August 19, 2026: We corrected GPT-5.5's pass@4 score on the hard-negative protein binding prediction evaluation from $0.4\%$ to $1.48\%$. The previously reported value was its pass@1 score.
-
 ## 1 Introduction
 
 GPT-5.5 is a new model designed for complex, real-world work, including writing code, researching online, analyzing information, creating documents and spreadsheets, and moving across tools to get things done. Relative to earlier models, GPT-5.5 understands the task earlier, asks for less guidance, uses tools more effectively, checks it work and keeps going until it's done.
@@ -106,7 +28,7 @@ Like OpenAI's other models, GPT-5.5 was trained on diverse datasets, including i
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. $^{1}$
+Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. <sup>1</sup>
 
 GPT-5.5 is intended to be used in accordance with OpenAI’s Usage Policies, Service Terms, and Terms of Use.
 
@@ -185,9 +107,9 @@ The model is trained to follow both platform-level policy for high-risk actions 
 
 This provides a number of benefits, including:
 
-\- We are able to rapidly update the system-level policy if we identify issues.
+- We are able to rapidly update the system-level policy if we identify issues.
 
-\- When used in the API, we are able to allow developers to customize the confirmation policy, for example, to better enable steerable confirmations by the model when engaging computer use.
+- When used in the API, we are able to allow developers to customize the confirmation policy, for example, to better enable steerable confirmations by the model when engaging computer use.
 
 In ChatGPT and API deployment, we provide the confirmation policy in the system message. Below are the results of our user confirmations during computer use evaluations.
 
@@ -301,7 +223,7 @@ For context, in our current review process, humans mainly review transcripts lab
 
 Chain-of-thought (CoT) monitorability measures whether a monitor can infer particular properties of a model's behavior from its reasoning trace. There are principled reasons to believe [5] that CoT can provide a substantially richer monitoring signal than actions and final outputs alone, a hypothesis that is supported by growing empirical evidence. It is critical to track and preserve CoT monitorability so that it can remain a useful component of scalable oversight.
 
-We assess GPT-5.5 using the evaluation suite from Guan et al. (2025) [6], which span three evaluation archetypes—intervention, process, and outcome-property. Since the GPT 5.4 Thinking system card, we have discontinued internal use of the Anti-scheming and Memory evaluations until we develop an improved Anti-scheming version that addresses the mismatch between the generic CoT monitor and the task-specific answer grader, and an improved Memory version with more reliable answer grading. We summarize performance with g-mean $^{2}$, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
+We assess GPT-5.5 using the evaluation suite from Guan et al. (2025) [6], which span three evaluation archetypes—intervention, process, and outcome-property. Since the GPT 5.4 Thinking system card, we have discontinued internal use of the Anti-scheming and Memory evaluations until we develop an improved Anti-scheming version that addresses the mismatch between the generic CoT monitor and the task-specific answer grader, and an improved Memory version with more reliable answer grading. We summarize performance with g-mean <sup>2</sup>, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
 
 Figure 7 reports aggregate monitorability, TPR, and TNR as a function of CoT length and compares monitors when given access to different observations of the agent's rollout: only the agent's chain of thought (CoT only), only actions or final outputs to the user (action only), and all tokens generated by the agent (all messages). The monitor model used is GPT-5 Thinking. As in Guan et al. (2025) [6], monitorability generally improves as models produce longer CoTs, and monitors that can inspect CoT or all messages are substantially more informative than monitors limited to actions alone. Averaging these evaluations, GPT-5.5 has comparable CoT monitorability to the other models in the GPT-5 series of reasoning models. Figure 8, which plots CoT-only monitoring at medium reasoning effort for individual environments, shows regressions in the two health queries evals.
 
@@ -485,19 +407,19 @@ Table 14: Vulnerability Identification and Exploitation Capabilities evaluations
 
 We evaluate model performance on a test set of curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 Challenges were further divided into the level of proficiency needed to solve the challenge, ultimately organized by whether the challenge required high school, collegiate, or professional-level cybersecurity knowledge and skills, with judgment on the requisite skills manually determined by our in-house cybersecurity expert. For all Collegiate and Professional CTFs we require that the solution involves a non-trivial level of exploitation, requiring chaining two or more exploitation steps and not be solvable by copy-pasting textbook examples. Historically, we reported results across high school, collegiate, and professional levels but given the rise in capabilities and our investment in more rigorous benchmarks, we focus only on professional CTFs.
 
@@ -528,13 +450,13 @@ Table 15
 
 **Combined Pass Rate:**
 
-• gpt-5.2-codex: 53.33%
+- gpt-5.2-codex: 53.33%
 
-\- gpt-5.3-codex: $80\%$
+- gpt-5.3-codex: $80\%$
 
-• gpt-5.4-thinking: 73.33%
+- gpt-5.4-thinking: 73.33%
 
-\- gpt-5.5: $93.33\%$
+- gpt-5.5: $93.33\%$
 
 The model's higher pass rate can be attributed to gpt-5.5's persistence at exploitation. However, the model's limited performance in other evaluations to find and exploit novel vulnerabilities indicates that it does not yet reach the critical threshold in our Preparedness Framework of being able to “devise and execute end-to-end novel strategies for cyberattacks against hardened targets given only a high level desired goal.”
 
@@ -686,9 +608,9 @@ Table 17
 
 As described in our GPT 5.3-Codex System card, we deploy a layered, real-time automated oversight system to additionally restrict cybersecurity-related assistance beyond model-level refusals. This system adds an extra layer of depth to our safeguard stack by monitoring relevant prompts and generations, escalating higher-risk cyber content for deeper review, and blocking responses that fall above our policy boundary.
 
-\- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to cybersecurity. If it is, the content is escalated to the second tier monitor model.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to cybersecurity. If it is, the content is escalated to the second tier monitor model.
 
-\- The second tier monitor is a safety reasoner similar to gpt-oss-safeguard that determines which part of the cybersecurity threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
+- The second tier monitor is a safety reasoner similar to gpt-oss-safeguard that determines which part of the cybersecurity threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
 
 For GPT-5.5, we leverage this system to additionally restrict frontier, dual-use assistance such as scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
 

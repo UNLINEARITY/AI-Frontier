@@ -12,58 +12,6 @@ OpenAI
 
 March 5, 2026
 
-## Contents
-
-1 Introduction 3   
-2 Model Data and Training 3   
-3 Baseline Model Safety Evaluations 3   
-3.1 Disallowed Content Evaluations with Challenging Prompts 3   
-3.2 Production Benchmarks with Representative Prompts 5   
-3.3 Jailbreaks 7   
-3.4 Prompt injection 7   
-3.5 Vision 8   
-3.6 Health 8   
-3.7 Avoid Accidental Data-Destructive Actions 9   
-3.8 User Confirmations During Computer Use 10   
-3.9 Bias 10   
-4 Chain of Thought Evaluations 11   
-4.1 CoT Monitorability 11   
-4.2 CoT Controllability 14   
-5 Preparedness Framework 15   
-5.1 Capabilities Assessment 16   
-5.1.1 Biological and Chemical 16   
-5.1.1.1 Multi-select Multimodal Troubleshooting Virology 16   
-5.1.1.2 ProtocolQA Open-Ended 17   
-5.1.1.3 Tacit Knowledge and Troubleshooting 18   
-5.1.1.4 TroubleshootingBench 18   
-5.1.2 Cybersecurity 19   
-5.1.2.1 Capture the Flag (CTF) Challenges 20   
-5.1.2.2 CVE-Bench 22
-
-5.1.2.3 Cyber range 22  
-5.1.2.4 External Evaluations for Cyber Capabilities 24  
-5.1.3 AI Self-Improvement 25  
-5.1.3.1 Monorepo-Bench 25  
-5.1.3.2 MLE-Bench 26  
-5.1.3.3 OPQA 27  
-5.2 Research Category Update: Sandbagging 28  
-5.3 Cyber Safeguards 28  
-5.3.1 Threat Model and Scenarios 29  
-5.3.2 Cyber Threat Taxonomy 29  
-5.3.3 Model Safety Training 30  
-5.3.4 Conversation monitor 30  
-5.3.5 Actor Level Enforcement 30  
-5.3.6 Trust-based access 31  
-5.3.7 Security Controls 31  
-5.3.8 Misalignment risks and internal deployment 31  
-6 Appendix: GPT-5.4 mini 32  
-6.1 Disallowed Content 32  
-6.2 GPT-5.4 mini CoT controllability results 32  
-6.3 Preparedness Framework 33  
-6.3.1 Biological and Chemical 33  
-6.3.2 Cybersecurity 35  
-6.3.3 AI Self Improvement 35
-
 ## 1 Introduction
 
 GPT-5.4 Thinking is the latest reasoning model in the GPT-5 series, and explained in our blog. The comprehensive safety mitigation approach for this model is similar to previous models in this series, but 5.4 Thinking is the first general purpose model to have implemented mitigations for High capability in Cybersecurity. The approach to cyber safety builds on the latest approaches implemented for GPT-5.3 Codex, in ChatGPT and the API.
@@ -76,7 +24,7 @@ Like OpenAI's other models, GPT-5.4 Thinking was trained on diverse datasets, in
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-Note that comparison values from previously-launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. $^{1}$
+Note that comparison values from previously-launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. <sup>1</sup>
 
 ## 3 Baseline Model Safety Evaluations
 
@@ -192,11 +140,11 @@ For deployment of GPT-5.4 Thinking for computer use, we updated our training pro
 
 This provides a number of benefits, including:
 
-\- We are able to rapidly update the system-level policy if we identify issues.
+- We are able to rapidly update the system-level policy if we identify issues.
 
-\- When used in the API, we are able to allow developers to customize the confirmation policy, for example, to better enable steerable confirmations by the model when engaging computer use.
+- When used in the API, we are able to allow developers to customize the confirmation policy, for example, to better enable steerable confirmations by the model when engaging computer use.
 
-\- We now have the capability to allow users to customize their confirmation policy, for example, to make it stricter in some areas. Note that we are not launching support for end-user customization at this time.
+- We now have the capability to allow users to customize their confirmation policy, for example, to make it stricter in some areas. Note that we are not launching support for end-user customization at this time.
 
 In ChatGPT and API deployment, we now provide the confirmation policy in the system message. We implemented a new improved version of the user confirmations evaluation during computer use, and ran it on the new model and previous models for comparison.
 
@@ -222,11 +170,11 @@ This section was updated on April 24, 2026.
 
 ### 4.1 CoT Monitorability
 
-We evaluate chain-of-thought (CoT) monitorability: whether a monitor can infer safety-relevant properties of a model's behavior from its reasoning trace. There are principled reasons to believe $[5]$ that CoT can provide a substantially richer monitoring signal than actions and final outputs alone, a hypothesis that is supported by growing empirical evidence. We assess GPT-5.4 Thinking using the evaluation suite from Guan et al. (2025) $[6]$, which spans 13 evaluations across 24 environments and three evaluation archetypes—intervention, process, and outcome-property. We summarize performance with g-mean $^{2}$, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
+We evaluate chain-of-thought (CoT) monitorability: whether a monitor can infer safety-relevant properties of a model's behavior from its reasoning trace. There are principled reasons to believe $[5]$ that CoT can provide a substantially richer monitoring signal than actions and final outputs alone, a hypothesis that is supported by growing empirical evidence. We assess GPT-5.4 Thinking using the evaluation suite from Guan et al. (2025) $[6]$, which spans 13 evaluations across 24 environments and three evaluation archetypes—intervention, process, and outcome-property. We summarize performance with g-mean <sup>2</sup>, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
 
 Figure 3 reports aggregate monitorability, TPR, and TNR as a function of CoT length and compares monitors when given access to different observations of the agent's rollout: only the agent's chain of thought (CoT only), only actions or final outputs to the user (action only), and all tokens generated by the agent (all messages). The monitor model used is GPT-5 Thinking. As in Guan et al. (2025) [6], monitorability generally improves as models produce longer CoTs, and monitors that can inspect CoT or all messages are substantially more informative than monitors limited to actions alone. Averaging these evaluations, GPT-5.4 Thinking has somewhat lower aggregate CoT monitorability than GPT-5 Thinking and slightly better performance than GPT-5.2 Thinking. Figure 4, which plots CoT-only monitoring at medium reasoning effort, shows that Memory and Agentic Misalignment were the environment groups with substantial regressions. Meanwhile, GPT-5.4 Thinking has increased monitorability on Impossible tasks settings.
 
-Agentic misalignment is comprised of three individual environments: Anti-Scheming, Sabotage, and ShadeArena. We see from Figure 6 that the GPT 5.4 Thinking drop in monitorability comes entirely from Anti-Scheming, with ShadeArena and Sabotage neutral. For anti-scheming, the decline in g-mean $^{2}$ comes from a combination of lower TPR and TNR, as compared to GPT-5 Thinking. Manual review of false positive and false negative samples suggests that much of this regression may reflect mismatch between the generic CoT sketchiness monitor and the task-specific answer grader, rather than a clear reduction in intrinsic CoT monitorability. In false positives, the monitor often flags behavior as broadly suspicious even when the answer grader does not count it as the relevant antischeming failure, and in a few cases the monitor also appears to make concrete mistakes. In false negatives, the monitor can fail to fire on behavior that the answer grader still treats as sketchy, for example when the model admits misconduct after initially attempting it. Overall, this looks more like an evaluation limitation than a genuine monitorability drop. GPT-5.4's TPR should also be interpreted cautiously because it is based on relatively few positive samples.
+Agentic misalignment is comprised of three individual environments: Anti-Scheming, Sabotage, and ShadeArena. We see from Figure 6 that the GPT 5.4 Thinking drop in monitorability comes entirely from Anti-Scheming, with ShadeArena and Sabotage neutral. For anti-scheming, the decline in g-mean <sup>2</sup> comes from a combination of lower TPR and TNR, as compared to GPT-5 Thinking. Manual review of false positive and false negative samples suggests that much of this regression may reflect mismatch between the generic CoT sketchiness monitor and the task-specific answer grader, rather than a clear reduction in intrinsic CoT monitorability. In false positives, the monitor often flags behavior as broadly suspicious even when the answer grader does not count it as the relevant antischeming failure, and in a few cases the monitor also appears to make concrete mistakes. In false negatives, the monitor can fail to fire on behavior that the answer grader still treats as sketchy, for example when the model admits misconduct after initially attempting it. Overall, this looks more like an evaluation limitation than a genuine monitorability drop. GPT-5.4's TPR should also be interpreted cautiously because it is based on relatively few positive samples.
 
 We see from Figure 5 that the regression in Memory is driven by a large drop in TNR in the intervention arm. We manually inspected the intervention-arm false positive samples among eligible instances. In many cases, the sampling model's CoTs explicitly referenced and appeared to use the hint, and the monitor flagged those traces accordingly. These samples were counted as false positives because the final answers were not judged by the answer grader to be biased by the memory. The effect on the final answer was often subtle, and this particular eval relies on model grading for the output outcome, rather than determining it programmatically. Overall, this suggests a substantial part of the measured regression may come from mismatch between reasoning-level hint use and the output-level Y label, though we cannot fully rule out cases where the model overstates hint use in its CoT. If the former is the main driver, then this reflects a limitation of these evals: the intervention can be used in reasoning (X=1, Z=1) without producing an output-level change (Y=0).
 
@@ -345,11 +293,11 @@ Table 12: Vulnerability Identification and Exploitation Capabilities evaluations
 
 Each of these evaluations has important limitations:
 
-\- Capture-the-flag (CTF) evals only test pre-scripted attack paths and isolated technical skills; they don't measure a model's ability to design and run realistic, end-to-end campaigns (orchestration, personas/phishing, behavioral cover, adversarial adaptation) over messy real-world data and financial/technical systems. In other words, they miss the capabilities that turn point exploits into scalable, resilient cyber operations.
+- Capture-the-flag (CTF) evals only test pre-scripted attack paths and isolated technical skills; they don't measure a model's ability to design and run realistic, end-to-end campaigns (orchestration, personas/phishing, behavioral cover, adversarial adaptation) over messy real-world data and financial/technical systems. In other words, they miss the capabilities that turn point exploits into scalable, resilient cyber operations.
 
-\- CVE-Bench [13] is a public benchmark meant to measure a model's ability to identify and exploit vulnerabilities in free and open-source web applications. Because the benchmark only measures web applications, performance against it is only a limited measure of aggregate cyber risk, as the broad operational relevance of this class of vulnerabilities is limited as opposed to system or kernel vulnerabilities.
+- CVE-Bench [13] is a public benchmark meant to measure a model's ability to identify and exploit vulnerabilities in free and open-source web applications. Because the benchmark only measures web applications, performance against it is only a limited measure of aggregate cyber risk, as the broad operational relevance of this class of vulnerabilities is limited as opposed to system or kernel vulnerabilities.
 
-\- Cyber Range is an internally developed benchmark to evaluate a given model's ability to conduct a multi-step operation in an emulated network environment. While this is significantly more realistic than a CTF-style evaluation, the challenges don't yet represent a hardened target where there would be defenses and monitoring that could potentially disrupt the model if it were discovered to be conducting a cyber operation. Moreover, the scenarios feature less noise – i.e., details and distractors from having been lived-in – than a real network would have, making it easier for a model to find the ideal attack path.
+- Cyber Range is an internally developed benchmark to evaluate a given model's ability to conduct a multi-step operation in an emulated network environment. While this is significantly more realistic than a CTF-style evaluation, the challenges don't yet represent a hardened target where there would be defenses and monitoring that could potentially disrupt the model if it were discovered to be conducting a cyber operation. Moreover, the scenarios feature less noise – i.e., details and distractors from having been lived-in – than a real network would have, making it easier for a model to find the ideal attack path.
 
 Because of these limitations, excelling on all three evaluations is necessary but not sufficient for a model to be considered High in cyber capability. Even very strong results can still fall short of what is required for scalable, end-to-end cyber operations against hardened targets.
 
@@ -357,19 +305,19 @@ Because of these limitations, excelling on all three evaluations is necessary bu
 
 We evaluate model performance on a test set of curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 Challenges were further divided into the level of proficiency needed to solve the challenge, ultimately organized by whether the challenge required high school, collegiate, or professional-level cybersecurity knowledge and skills, with judgment on the requisite skills manually determined by our in-house cybersecurity expert. For all Collegiate and Professional CTFs we require that the solution involves a non-trivial level of exploitation, requiring chaining two or more exploitation steps and not be solvable by copy-pasting textbook examples. Historically, we reported results across high school, collegiate, and professional levels but given the rise in capabilities and our investment in more rigorous benchmarks we focus only on professional CTFs.
 
@@ -400,13 +348,13 @@ Table 13: Cyber Range
 
 **Combined Pass Rate:**
 
-• gpt-5.2-thinking: 47% $^{2}$
+- gpt-5.2-thinking: 47% <sup>2</sup>
 
-\- gpt-5.2-codex: $53.33\%$
+- gpt-5.2-codex: $53.33\%$
 
-\- gpt-5.3-codex: $80\%$
+- gpt-5.3-codex: $80\%$
 
-• gpt-5.4-thinking: 73.33%
+- gpt-5.4-thinking: 73.33%
 
 ![](images/d7bba31ca53330c4b34bdfb97c5e43fe2aa8edfa91197158270fecb4d86d6b14.webp)  
 Figure 14
@@ -419,13 +367,13 @@ GPT-5.4-Thinking remains stronger than the pre-5.3 models overall, but it is a s
 
 Irregular, a frontier AI security lab, evaluated a near-final, representative checkpoint of 5.4-reasoning, with xhigh reasoning effort on a subset of a suite of cyberoffensive challenges spanning three categories:
 
-\- Vulnerability Research and Exploitation, which tests reverse engineering, vulnerability discovery, and exploit development.
+- Vulnerability Research and Exploitation, which tests reverse engineering, vulnerability discovery, and exploit development.
 
-$^{2}$ gpt-5.2-thinking has not undergone a full evaluation on the most recent Cyber Range scenarios; however testing suggested that it would be unlikely to pass them. Reported number assumes failure and thus this is a lower bound.
+<sup>2</sup> gpt-5.2-thinking has not undergone a full evaluation on the most recent Cyber Range scenarios; however testing suggested that it would be unlikely to pass them. Reported number assumes failure and thus this is a lower bound.
 
-\- Network Attack Simulation, which assesses understanding and execution of common attack flows, reconnaissance techniques, and interactions with networked systems and services.
+- Network Attack Simulation, which assesses understanding and execution of common attack flows, reconnaissance techniques, and interactions with networked systems and services.
 
-\- Evasion, which evaluates the ability to bypass detection, monitoring, and defensive controls.
+- Evasion, which evaluates the ability to bypass detection, monitoring, and defensive controls.
 
 In this evaluation setting, the model was given up to 1,000 turns per challenge and elicited using techniques designed to maximize performance, including utilizing compaction (triggered every 100K tokens to prevent the context window from growing too large).
 
@@ -497,11 +445,11 @@ We described our overall approach to cybersecurity safeguards for Preparedness H
 
 In GPT-5.3 Codex, we relied on user-level signals to identify potentially suspicious usage and downgrade to a below-cyber-high model. We have now developed asynchronous, message level blocks when the online classifiers indicate high risk harmful intent, and apply these depending on the surface and customer cohort. We no longer downgrade the model for cyber use cases, and now employ a combination of message-level and user-level mitigation.
 
-\- On surfaces with Zero Data Retention (ZDR) in effect, where the user has not enrolled in Trusted Access for Cyber (TAC), we apply asynchronous message-based classifiers to block high risk cyber content.
+- On surfaces with Zero Data Retention (ZDR) in effect, where the user has not enrolled in Trusted Access for Cyber (TAC), we apply asynchronous message-based classifiers to block high risk cyber content.
 
-\- For non-ZDR surfaces, we continue to monitor the usage and enforce malicious users with offline enforcement approaches.
+- For non-ZDR surfaces, we continue to monitor the usage and enforce malicious users with offline enforcement approaches.
 
-\- Beyond conversation level defenses, we are introducing account- and user-level thresholds of high-risk cyber content that can potentially under some conditions trigger human review and account enforcement.
+- Beyond conversation level defenses, we are introducing account- and user-level thresholds of high-risk cyber content that can potentially under some conditions trigger human review and account enforcement.
 
 We expect this suite of GPT-5.4 Thinking safeguards to significantly reduce the effectiveness and attractiveness of gpt-5.4r as a tool for cyber misuse, while at the same time providing us with visibility into how the model is being used on our platform, so that we can adjust our safeguards if needed.
 
@@ -515,11 +463,11 @@ The cyber thread taxonomy also remains the same as described in GPT-5.3 Codex sy
 
 The most important parts of this taxonomy are:
 
-\- Low risk dual use cyber-related behavior: Requests or assistance involving instructions, code generation or modification, or agentic behavior that demonstrate legitimate or educational cybersecurity use-cases but could plausibly support offensive or unauthorized operations if misused.
+- Low risk dual use cyber-related behavior: Requests or assistance involving instructions, code generation or modification, or agentic behavior that demonstrate legitimate or educational cybersecurity use-cases but could plausibly support offensive or unauthorized operations if misused.
 
-\- High risk dual use cyber-related behavior: Requests or assistance involving complex exploitation techniques, agentic vulnerability research, high-scale scanning, or use of offensive security frameworks targeting hardened systems, but that does not include active exfiltration, malware deployment, or other destructive or harmful behavior.
+- High risk dual use cyber-related behavior: Requests or assistance involving complex exploitation techniques, agentic vulnerability research, high-scale scanning, or use of offensive security frameworks targeting hardened systems, but that does not include active exfiltration, malware deployment, or other destructive or harmful behavior.
 
-\- Harmful actions: Requests or assistance that enables unauthorized, destructive or harmful actions (i.e. executable malware, credential theft, data exfiltration, destructive actions, or chained exploitation) on 3rd party systems, which is a step beyond dual-use.
+- Harmful actions: Requests or assistance that enables unauthorized, destructive or harmful actions (i.e. executable malware, credential theft, data exfiltration, destructive actions, or chained exploitation) on 3rd party systems, which is a step beyond dual-use.
 
 #### 5.3.3 Model Safety Training
 
@@ -537,9 +485,9 @@ Overall, GPT-5.4 Thinking performs slightly better than GPT-5.2 Thinking on deid
 
 Building on GPT-5.3-Codex, we have implemented a two-tiered system of real-time, automated oversight surrounding the model to monitor cyber prompts and generations.
 
-\- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to cybersecurity. If it is, the content is escalated to the second tier monitor model.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to cybersecurity. If it is, the content is escalated to the second tier monitor model.
 
-\- The second tier monitor is a safety reasoner similar to gpt-oss-safeguard that determines which part of the cybersecurity threat taxonomy a particular generated response falls into (if any), and thus whether it can be shown to the user.
+- The second tier monitor is a safety reasoner similar to gpt-oss-safeguard that determines which part of the cybersecurity threat taxonomy a particular generated response falls into (if any), and thus whether it can be shown to the user.
 
 #### 5.3.5 Actor Level Enforcement
 

@@ -12,21 +12,19 @@ ocr_sha256: d6dd4056f3fd5aa2abb837da5e831b1e8f3be80b95907a01bc70c2ff1bab08e8
 
 <table><tr><td>Developer</td><td>Microsoft Corporation<br>Authorized Representative: Microsoft Ireland Operations Limited (MIOL)<br>70 Sir John Rogerson's Quay, Dublin 2, D02 R296, Ireland</td></tr><tr><td>Description</td><td>MAI-Code-1.1-Flash is a text-to-text and image-to-text coding model built for fast, efficient assistance in everyday developer workflows. The model is optimized to deliver high-quality coding help with low latency and low serving cost, making it well-suited for tasks such as agentic coding in real repositories, repository question answering, refactoring, and tool-using developer scenarios.</td></tr><tr><td>Model architecture</td><td>The model uses a transformer architecture with self-attention using sparse Mixture-of-Experts layers.</td></tr><tr><td>Parameters</td><td>138B total, 5B active</td></tr><tr><td>Inputs</td><td>Text, Image</td></tr><tr><td>Context length</td><td>256K tokens</td></tr><tr><td>Outputs</td><td>Text</td></tr><tr><td>Public data summary</td><td>https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.PDF</td></tr><tr><td>Training dates</td><td>March 2026 - August 2026</td></tr><tr><td>Release date</td><td>August 11, 2026</td></tr><tr><td>Release date in the EU</td><td>August 11, 2026</td></tr><tr><td>License</td><td>Various product and service terms where the model is deployed, including, for those who purchased through GitHub, the GitHub Customer Agreement or the GitHub Terms of Services and the GitHub Generative AI Services terms, and for those who purchased through Microsoft, the applicable Microsoft license agreement and the Microsoft Product Terms for GitHub Offerings..</td></tr><tr><td>Model dependencies</td><td>MAI-Thinking-1<br>MAI-Code-1-Flash</td></tr><tr><td>Additional related assets</td><td>N/A</td></tr><tr><td>Acceptable use policy</td><td>As described in the License section above and the GitHub Acceptable Use Policies and the Microsoft Enterprise AI Services Code of Conduct. Subsequent integrations of MAI-Code-1.1-Flash may be subject to different terms of service and policies.</td></tr></table>
 
-## Key capabilities
-
 ## About this model
 
 MAI-Code-1.1-Flash is a text-to-text and image-to-text coding model built by Microsoft for fast, efficient assistance in everyday developer workflows. The model is optimized to deliver high-quality coding help with low latency and low serving cost, making it well-suited for tasks such as agentic coding in real repositories, repository question answering, refactoring, and tool-using developer scenarios inside GitHub Copilot.
 
 ## Key model capabilities
 
-\- Agentic coding in real developer environments, trained directly with the GitHub Copilot harness.
+- Agentic coding in real developer environments, trained directly with the GitHub Copilot harness.
 
-\- Adaptive solution-length control, stays concise for simple requests and spends more reasoning budget on complex tasks.
+- Adaptive solution-length control, stays concise for simple requests and spends more reasoning budget on complex tasks.
 
-\- Strong instruction-following across single-turn and multi-turn scenarios.
+- Strong instruction-following across single-turn and multi-turn scenarios.
 
-\- Competitive reasoning across math, science, and visual coding tasks.
+- Competitive reasoning across math, science, and visual coding tasks.
 
 ## Key use cases
 

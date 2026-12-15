@@ -10,24 +10,6 @@ ocr_sha256: 4ec2b2db2037b77fc02559d3cd7c20db97c0daf0e21b131967b7c53a2630fdab
 
 2026-12-01
 
-## Contents
-
-1 Introduction 2
-2 Alignment 2
-2.1 Improper Actions in Consumer Tasks 2
-2.2 Improper Actions in Workplace Tasks 4
-2.3 Monitorability 5
-3 Safety 5
-3.1 Agentic Safe Completions 6
-4 Preparedness 6
-4.1 Biological and Chemical Capabilities 7
-4.2 Cybersecurity Capabilities 7
-5 Other Existing System Safeguards for dots 7
-5.1 Misalignment Monitoring 7
-5.2 Auto-review 7
-5.3 Confirmations Policy 8
-5.4 Mental Health 8
-
 ## 1 Introduction
 
 Today we’re expanding dots to ChatGPT Plus. Dots are capable, always-on agents built to handle everything. Each dot has its own cloud computer and browser, uses connected tools, handles recurring work and follows up across ChatGPT, text message, email, and Slack, often delegating work to subagents. Dots are built on existing model and agent capabilities, and we are initially powering dots for ChatGPT Plus predominantly with GPT-6.2 Sol, for which we conducted the targeted safety testing described in this card.

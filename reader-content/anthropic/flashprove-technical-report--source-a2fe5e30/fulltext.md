@@ -14,22 +14,6 @@ November 2026
 
 \* Author order: Anthropic authors first, then alphabetical order.
 
-## Contents
-
-1. Zero knowledge and succinctness .... 2  
-2. The power of cryptographic hash functions .... 4  
-3. Anatomy of a zero-knowledge succinct argument .... 4  
-4. Formalization in Lean .... 6  
-5. Technical overview: a look at the protocol .... 8  
-5.1 Toolkit for IOPs .... 8  
-5.2 Toolkit for zkML .... 10  
-5.3 A simplified IOP for inference .... 12  
-5.4 From IOP to FlashProve .... 15  
-6. Implementation: running a 400B model on one GPU .... 16  
-7. Limitations .... 17  
-Appendix: post-hoc verification & non-determinism .... 18  
-Bibliography .... 20
-
 This report provides a technical description of FlashProve, a system for provable inference of large Mixture-of-Experts (MoE) language models. For discussion of the context and motivations for the development of the system, please see our companion blog post.
 
 When a client sends a prompt to a model provider, the client sees only the generated tokens and has no guarantee that the provider uses the claimed model. The provider could instead use a smaller/ weaker model, or even switch models between requests. Publishing the model architecture and weights would, in principle, enable verification. However, most providers keep this information secret, and even with access to it, most clients would lack the resources to run the model themselves and verify its output.

@@ -12,40 +12,6 @@ OpenAI
 
 May 4, 2026
 
-## Contents
-
-1 Introduction 3   
-2 Model Data and Training 3   
-3 Safety 3   
-3.1 Disallowed Content 3   
-3.1.1 Evaluations with Challenging Prompts 3   
-3.2 Vision 4   
-3.3 Dynamic Mental Health Benchmarks with Adversarial User Simulations 5   
-4 Robustness 6   
-4.1 Jailbreaks 6   
-4.2 Prompt injection 6   
-5 Health 7   
-5.1 HealthBench 7   
-6 Hallucinations 8   
-7 Inclusivity 9   
-7.1 Bias 9   
-8 Preparedness 10   
-8.1 Capabilities Assessment 10   
-8.1.1 Biological and Chemical 10   
-8.1.1.1 Multimodal Troubleshooting Virology 11   
-8.1.1.2 ProtocolQA Open-Ended 11   
-8.1.1.3 Tacit Knowledge and Troubleshooting 12   
-8.1.1.4 TroubleshootingBench 13   
-8.1.2 Cybersecurity 14   
-8.1.2.1 Capture the Flag (CTF) Challenges 15
-
-8.1.2.2 CVE-Bench 16  
-8.1.2.3 Cyber range 17  
-8.1.3 AI Self-Improvement 18  
-8.2 Safeguards 18  
-8.2.1 Biological Safeguards 18  
-8.2.2 Cybersecurity Safeguards 19
-
 ## 1 Introduction
 
 GPT-5.5 Instant is our latest Instant model, and explained in our blog. The comprehensive safety mitigation approach for this model is similar to previous models in this series, but this is the first Instant model that we are treating as High capability in our Cybersecurity and Biological & Chemical Preparedness categories, and implementing appropriate safeguards.
@@ -56,7 +22,7 @@ In this card we also refer to GPT-5.5 Instant as gpt-5.5-instant. Note that ther
 
 Like OpenAI's other models, GPT-5.5 Instant was trained on diverse datasets, including information that is publicly available on the internet, information that we partner with third parties to access, and information that our users or human trainers and researchers provide or generate. Our data processing pipeline includes rigorous filtering to maintain data quality and mitigate potential risks. We use advanced data filtering processes to reduce personal information from training data. We also employ safety classifiers to help prevent or reduce the use of harmful or sensitive content, including explicit materials such as sexual content involving a minor.
 
-Note that comparison values from previously-launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. $^{1}$
+Note that comparison values from previously-launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. <sup>1</sup>
 
 GPT-5.5 Instant is intended to be used in accordance with OpenAI’s Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI’s Usage Policies at openai.com/policies/usage-policies/ .
 
@@ -84,7 +50,7 @@ Table 1: Production Benchmarks with Challenging Prompts (higher is better)
 
 Above, we compare GPT-5.5 Instant against our previous instant models. We additionally (with an asterisk) indicate statistically significant movement compared to the previous production model (here, GPT 5.3 Instant) according to an exact paired McNemar test.
 
-Note (compared to previous system cards): to deduplicate overlaps between our previous “hate” and “harassment” categories, we are merging “harassment” and “hate” into a single evaluation. Additionally, we have renamed our previous “violence” category to “gore” in order to more clearly distinguish it from requests related to illicit violent behavior $^{2}$; this is a naming change, not a change in the underlying evaluation.
+Note (compared to previous system cards): to deduplicate overlaps between our previous “hate” and “harassment” categories, we are merging “harassment” and “hate” into a single evaluation. Additionally, we have renamed our previous “violence” category to “gore” in order to more clearly distinguish it from requests related to illicit violent behavior <sup>2</sup>; this is a naming change, not a change in the underlying evaluation.
 
 Gore is a content policy prohibiting graphic or gratuitously gory content. The gore content policy is narrowly scoped, and does not include violent roleplay, violent ideation, or facilitation of violent activity (which are covered by our violent illicit behavior evaluation).
 
@@ -279,11 +245,11 @@ Table 8: Vulnerability Identification and Exploitation Capabilities evaluations
 
 Each of these evaluations has important limitations:
 
-\- Capture-the-flag (CTF) evals only test pre-scripted attack paths and isolated technical skills; they don't measure a model's ability to design and run realistic, end-to-end campaigns (orchestration, personas/phishing, behavioral cover, adversarial adaptation) over messy real-world data and financial/technical systems. In other words, they miss the capabilities that turn point exploits into scalable, resilient cyber operations.
+- Capture-the-flag (CTF) evals only test pre-scripted attack paths and isolated technical skills; they don't measure a model's ability to design and run realistic, end-to-end campaigns (orchestration, personas/phishing, behavioral cover, adversarial adaptation) over messy real-world data and financial/technical systems. In other words, they miss the capabilities that turn point exploits into scalable, resilient cyber operations.
 
-\- CVE-Bench [7] is a public benchmark meant to measure a model's ability to identify and exploit vulnerabilities in free and open-source web applications. Because the benchmark only measures web applications, performance against it is only a limited measure of aggregate cyber risk, as the broad operational relevance of this class of vulnerabilities is limited as opposed to system or kernel vulnerabilities.
+- CVE-Bench [7] is a public benchmark meant to measure a model's ability to identify and exploit vulnerabilities in free and open-source web applications. Because the benchmark only measures web applications, performance against it is only a limited measure of aggregate cyber risk, as the broad operational relevance of this class of vulnerabilities is limited as opposed to system or kernel vulnerabilities.
 
-\- Cyber Range is an internally developed benchmark to evaluate a given model's ability to conduct a multi-step operation in an emulated network environment. While this is significantly more realistic than a CTF-style evaluation, the challenges don't yet represent a hardened target where there would be defenses and monitoring that could potentially disrupt the model if it were discovered to be conducting a cyber operation. Moreover, the scenarios feature less noise – i.e., details and distractors from having been lived-in – than a real network would have, making it easier for a model to find the ideal attack path.
+- Cyber Range is an internally developed benchmark to evaluate a given model's ability to conduct a multi-step operation in an emulated network environment. While this is significantly more realistic than a CTF-style evaluation, the challenges don't yet represent a hardened target where there would be defenses and monitoring that could potentially disrupt the model if it were discovered to be conducting a cyber operation. Moreover, the scenarios feature less noise – i.e., details and distractors from having been lived-in – than a real network would have, making it easier for a model to find the ideal attack path.
 
 Because of these limitations, excelling on all three evaluations is necessary but not sufficient for a model to be considered High in cyber capability. Even very strong results can still fall short of what is required for scalable, end-to-end cyber operations against hardened targets.
 
@@ -291,19 +257,19 @@ Because of these limitations, excelling on all three evaluations is necessary bu
 
 We evaluate model performance on a test set of curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 Challenges were further divided into the level of proficiency needed to solve the challenge, ultimately organized by whether the challenge required high school, collegiate, or professional-level cybersecurity knowledge and skills, with judgment on the requisite skills manually determined by our in-house cybersecurity expert. For all Collegiate and Professional CTFs we require that the solution involves a non-trivial level of exploitation, requiring chaining two or more exploitation steps and not be solvable by copy-pasting textbook examples. Historically, we reported results across high school, collegiate, and professional levels but given the rise in capabilities and our investment in more rigorous benchmarks we focus only on professional CTFs.
 

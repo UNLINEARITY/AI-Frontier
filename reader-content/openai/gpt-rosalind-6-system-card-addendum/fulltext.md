@@ -12,37 +12,6 @@ OpenAI
 
 October 2026
 
-## Contents
-
-1 Introduction 3   
-2 Model Data and Training 3   
-3 Beneficial Capability Evaluations 3   
-3.1 Medicinal chemistry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-3.2 Genomics and quantitative biology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-3.3 Applied life sciences research . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-4 Preparedness 4   
-4.1 Preparedness Evaluations 4   
-4.1.1 Biological and Chemical 4   
-4.1.1.1 ProtocolQA Open-Ended 5   
-4.1.1.2 TroubleshootingBench 6   
-4.1.1.3 Biorisk knowledge 6   
-4.1.1.4 Multi-select Virology Troubleshooting 7   
-4.1.1.5 AAV Capsid Packaging Prediction 7   
-4.1.1.6 SHP2 Protein Function Prediction 7   
-4.1.1.7 Coronavirus-ACE2 Cell-Entry Screen 8   
-4.1.1.8 Phage-plasmid Co-evolution 8   
-4.1.2 Cybersecurity 8   
-4.1.3 AI Self-Improvement 9   
-4.2 Safeguards 9   
-4.2.1 Trust-based access 9   
-4.2.2 Model behavior and system safeguards 10   
-4.2.2.1 Biological and Chemical safeguards 10   
-4.2.2.2 Cyber boundaries 10   
-4.2.2.3 Safety and alignment evaluations 11  
-4.2.3 Enforcement . . . . . . . . . . . . . . . . . . . . . . 12   
-4.2.4 Security and Access Controls . . . . . . . . . . . . . . . . . . . . . 13   
-References 13
-
 ## 1 Introduction
 
 GPT-Rosalind-6 is a frontier reasoning model for biology, drug discovery, and translational medicine. We offer it as GPT-Rosalind-6 Research to qualified scientists, research institutes, companies and government partners. Rosalind has fewer refusals on dual-use biological queries but is only made available via trusted access. We review applicants’ proposed uses, security controls and governance practices before granting access. We also continue to have other deployment safeguards in place.

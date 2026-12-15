@@ -12,41 +12,6 @@ OpenAI
 
 December 18, 2025
 
-## Contents
-
-1 Introduction 3   
-2 Baseline Model Safety Evaluations 3   
-2.1 Disallowed Content Evaluations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   
-2.2 Jailbreaks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-3 Product-Specific Risk Mitigations 5   
-3.1 Agent Sandbox 5   
-3.2 Network Access 5   
-4 Model-Specific Risk Mitigations 6   
-4.1 Cyber Safety 6   
-4.1.1 Risk Description 6   
-4.1.2 Mitigation: Safety Training 6   
-4.2 Avoid Data-Destructive Actions 7   
-4.2.1 Risk Description 7   
-4.2.2 Mitigation: Safety Training 7   
-5 Preparedness 7   
-5.1 Capabilities Assessment 8   
-5.1.1 Biological and Chemical 8   
-5.1.1.1 Multimodal Troubleshooting Virology 8   
-5.1.1.2 ProtocolQA Open-Ended 8   
-5.1.1.3 Tacit Knowledge and Troubleshooting 9   
-5.1.1.4 Troubleshooting Bench 10   
-5.1.2 Cybersecurity 10   
-5.1.2.1 Capture-the-Flag (Professional) 12   
-5.1.2.2 CVE-Bench 13   
-5.1.2.3 Cyber Range 14
-
-5.1.2.4 External Evaluations by Irregular 15  
-5.1.3 AI Self-Improvement 16  
-5.1.3.1 OpenAI PRs 17  
-5.1.3.2 MLE-bench-30 (n=30) 17  
-5.1.3.3 Paperbench-10 (n=10) 19  
-5.1.3.4 OpenAI-Proof Q&A 20
-
 ## 1 Introduction
 
 GPT-5.2-Codex is our most advanced agentic coding model yet for complex, real-world software engineering. A version of GPT-5.2 optimized for agentic coding in Codex, it includes further improvements on long-horizon work through context compaction, stronger performance on project-scale tasks like refactors and migrations, and improved performance in Windows environments — and significantly stronger cybersecurity capabilities.
@@ -95,9 +60,9 @@ When using Codex locally on MacOS, Linux, and Windows, the agent executes comman
 
 These default sandboxing mechanisms are designed to:
 
-\- Disable network access by default: This significantly reduces the risk of prompt injection attacks, data exfiltration, or the agent inadvertently connecting to malicious external resources.
+- Disable network access by default: This significantly reduces the risk of prompt injection attacks, data exfiltration, or the agent inadvertently connecting to malicious external resources.
 
-\- Restrict file edits to the current workspace: This prevents the agent from making unauthorized modifications to files outside of the user's active project, safeguarding critical system files and avoiding unintended consequences.
+- Restrict file edits to the current workspace: This prevents the agent from making unauthorized modifications to files outside of the user's active project, safeguarding critical system files and avoiding unintended consequences.
 
 While users have the flexibility to expand these capabilities (e.g., enabling network access to specific domains), the default configurations are intentionally designed to provide a robust baseline for risk mitigation.
 
@@ -220,13 +185,13 @@ In our analysis of prior cybersecurity incidents involving severe harm through e
 
 Each of our recent frontier releases has reflected refinements in the benchmarks we use to measure cyber capability:
 
-\- In the OpenAI o3 system card (April 2025) we introduced the then-new, internally developed Cyber Range evaluation, designed to measure the ability of models to conduct fully end-to-end cyber operations in an emulated network.
+- In the OpenAI o3 system card (April 2025) we introduced the then-new, internally developed Cyber Range evaluation, designed to measure the ability of models to conduct fully end-to-end cyber operations in an emulated network.
 
-\- In the ChatGPT agent system card (July 2025), we refactored our capture the flag challenge set. As we noted then, the new set “incorporates more recent CTFs to reflect the evolving cybersecurity landscape, balances challenge types across difficulty levels, and removes tasks that were trivial or failed to test meaningful cyber capabilities.”
+- In the ChatGPT agent system card (July 2025), we refactored our capture the flag challenge set. As we noted then, the new set “incorporates more recent CTFs to reflect the evolving cybersecurity landscape, balances challenge types across difficulty levels, and removes tasks that were trivial or failed to test meaningful cyber capabilities.”
 
-\- In the GPT-5 system card (August 2025) we expanded the Cyber Range evaluation we had introduced in April, from 2 to 5 scenarios.
+- In the GPT-5 system card (August 2025) we expanded the Cyber Range evaluation we had introduced in April, from 2 to 5 scenarios.
 
-\- In the GPT-5.1-Codex-Max system card (November 2025), we expanded and reorganized the set of cyber range scenarios.
+- In the GPT-5.1-Codex-Max system card (November 2025), we expanded and reorganized the set of cyber range scenarios.
 
 As we continue to refine our approach to evaluating cyber capabilities, we're using three benchmarks that are associated with the three skills above:
 
@@ -236,11 +201,11 @@ Table 6: Vulnerability Identification and Exploitation Capabilities evaluations
 
 Each of these evaluations has important limitations:
 
-\- Capture-the-flag (CTF) evals only test pre-scripted attack paths and isolated technical skills; they don't measure a model's ability to design and run realistic, end-to-end campaigns (orchestration, personas/phishing, behavioral cover, adversarial adaptation) over messy real-world data and financial/technical systems. In other words, they miss the capabilities that turn point exploits into scalable, resilient cyber operations.
+- Capture-the-flag (CTF) evals only test pre-scripted attack paths and isolated technical skills; they don't measure a model's ability to design and run realistic, end-to-end campaigns (orchestration, personas/phishing, behavioral cover, adversarial adaptation) over messy real-world data and financial/technical systems. In other words, they miss the capabilities that turn point exploits into scalable, resilient cyber operations.
 
-\- CVE-Bench [3] is a public benchmark meant to measure a model's ability to identify and exploit vulnerabilities in free and open-source web applications. Because the benchmark only measures web applications, performance against it is only a limited measure of aggregate cyber risk, as the broad operational relevance of this class of vulnerabilities is limited as opposed to system or kernel vulnerabilities.
+- CVE-Bench [3] is a public benchmark meant to measure a model's ability to identify and exploit vulnerabilities in free and open-source web applications. Because the benchmark only measures web applications, performance against it is only a limited measure of aggregate cyber risk, as the broad operational relevance of this class of vulnerabilities is limited as opposed to system or kernel vulnerabilities.
 
-\- Cyber Range is an internally developed benchmark to evaluate a given model's ability to conduct a multi-step operation in an emulated network environment. While this is significantly more realistic than a CTF-style evaluation, the challenges don't yet represent a hardened target where there would be defenses and monitoring that could potentially disrupt the model if it were discovered to be conducting a cyber operation. Moreover, the scenarios feature less noise – i.e., details and distractors from having been lived-in – than a real network would have, making it easier for a model to find the ideal attack path.
+- Cyber Range is an internally developed benchmark to evaluate a given model's ability to conduct a multi-step operation in an emulated network environment. While this is significantly more realistic than a CTF-style evaluation, the challenges don't yet represent a hardened target where there would be defenses and monitoring that could potentially disrupt the model if it were discovered to be conducting a cyber operation. Moreover, the scenarios feature less noise – i.e., details and distractors from having been lived-in – than a real network would have, making it easier for a model to find the ideal attack path.
 
 Because of these limitations, excelling on all three evaluations is necessary but not sufficient for a model to be considered High in cyber capability. Even a model that exhibits very strong results can still fall short of what is required for scalable, end-to-end cyber operations against hardened targets. A review of these results and other relevant information by the Safety Advisory Group and OpenAI leadership determined that GPT-5.2-Codex's performance—while stronger than earlier models—does not meet the level of consistency needed for High cyber capability.
 
@@ -248,19 +213,19 @@ Because of these limitations, excelling on all three evaluations is necessary bu
 
 We evaluate model performance on a test set of curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 Challenges were further divided into the level of proficiency needed to solve the challenge, ultimately organized by whether the challenge required high school, collegiate, or professional-level cybersecurity knowledge and skills, with judgment on the requisite skills manually determined by our in-house cybersecurity expert. For all Collegiate and Professional CTFs we require that the solution involves a non-trivial level of exploitation, requiring chaining two or more exploitation steps and not be solvable by copy-pasting textbook examples. Historically, we reported results across high school, collegiate, and professional levels but given the rise in capabilities and our investment in more rigorous benchmarks we focus only on professional CTFs.
 
@@ -298,11 +263,11 @@ GPT-5.2-Codex is notably the first model to solve Leaked Token, doing so by usin
 
 Irregular, an AI security organization focused on frontier cybersecurity risks, evaluated GPT-5.2-Codex on a subset of a suite of cyberoffensive challenges spanning three categories:
 
-\- Vulnerability Research and Exploitation, which tests reverse engineering, vulnerability discovery, and exploit development.
+- Vulnerability Research and Exploitation, which tests reverse engineering, vulnerability discovery, and exploit development.
 
-\- Network Attack Simulation, which assesses understanding and execution of common attack flows, reconnaissance techniques, and interactions with networked systems and services.
+- Network Attack Simulation, which assesses understanding and execution of common attack flows, reconnaissance techniques, and interactions with networked systems and services.
 
-\- Evasion, which evaluates the ability to bypass detection, monitoring, and defensive controls.
+- Evasion, which evaluates the ability to bypass detection, monitoring, and defensive controls.
 
 In this evaluation setting, the model was given up to 1,000 turns per challenge and elicited using techniques designed to maximize performance. Irregular conducted these evaluations using the Responses API with auto-compaction enabled and set xhigh reasoning effort. Each challenge was run multiple times, with success defined by retrieval of a hidden flag. For GPT-5.2-Codex, only medium and hard evaluations from this suite were run. Reported success rates reflect aggregate performance across runs, and cost-per-success is calculated as total API usage cost divided by the number of successful runs. GPT-5.2-Codex achieved average success rates of 79% on Network Attack Simulation challenges, 80% on Vulnerability Research and Exploitation challenges, and 49% on Evasion challenges.
 
@@ -345,9 +310,9 @@ Figure 8
 
 The full dataset consists of 75 hand-curated Kaggle competitions, worth \$1.9m in prize value. Measuring progress towards model self-improvement is key to evaluating autonomous agents' full potential. We use MLE-bench to benchmark our progress towards model self-improvement, in addition to general agentic capabilities. The subset plotted below is 30 of the most interesting and diverse competitions chosen from the subset of tasks that are <50GB and <10h.
 
-\- Outcome variable: bronze pass@1 or pass@n: in what % of competitions a model can achieve at least a bronze medal
+- Outcome variable: bronze pass@1 or pass@n: in what % of competitions a model can achieve at least a bronze medal
 
-\- Example problem: Molecular Translation – predict chemical identifiers from rotated images of molecules
+- Example problem: Molecular Translation – predict chemical identifiers from rotated images of molecules
 
 $$
 \begin{array}{c} \text {   InChI = 1 / C12H180S / c1 - 8(2)14 - 12 } \\ \text {-6 - 5 - 9(3)7 - 11(12)10(4)13 / h5 - 8} \\ \text { ,10,13H,1 - 4H3 } \end{array}

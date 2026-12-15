@@ -16,9 +16,9 @@ March 25, 2025
 
 4o image generation is a new, significantly more capable image generation approach than our earlier DALL·E series of models. It can create photorealistic output. It can take images as inputs and transform them. It can follow detailed instructions, including reliably incorporating text into images. And because it is embedded natively, deep in the architecture of our omnimodal GPT-4o model, 4o image generation can use everything it knows to apply these capabilities in subtle and expressive ways, creating images that are not only beautiful, but also useful.
 
-4o image generation benefits from our existing safety infrastructure, and from lessons we have learned deploying DALL·E and Sora. At the same time, these new capabilities also bring some new risks. This addendum to the GPT-4o system card describes the marginal risks we’ve focused on, and the work we have done to address them. $^{1}$
+4o image generation benefits from our existing safety infrastructure, and from lessons we have learned deploying DALL·E and Sora. At the same time, these new capabilities also bring some new risks. This addendum to the GPT-4o system card describes the marginal risks we’ve focused on, and the work we have done to address them. <sup>1</sup>
 
-$^{1}$ Per our Preparedness Framework, the launch of 4o image generation did not trigger additional Preparedness evaluations beyond those originally conducted for GPT-4o.
+<sup>1</sup> Per our Preparedness Framework, the launch of 4o image generation did not trigger additional Preparedness evaluations beyond those originally conducted for GPT-4o.
 
 ## 2 Observed Safety Challenges, Evaluations, and Mitigations
 
@@ -26,11 +26,11 @@ $^{1}$ Per our Preparedness Framework, the launch of 4o image generation did not
 
 Unlike DALL·E, which operates as a diffusion model, 4o image generation is an autoregressive model natively embedded within ChatGPT. This fundamental difference introduces several new capabilities that are distinct from previous generative models, and that pose new risks:
 
-\- Image-to-Image Transformation: This capability allows 4o image generation to take one or multiple images as input, and to produce a related or modified image.
+- Image-to-Image Transformation: This capability allows 4o image generation to take one or multiple images as input, and to produce a related or modified image.
 
-\- Photorealism: The advanced photorealistic capabilities of 4o image generation mean that its outputs can, in some cases, have the appearance of a photograph.
+- Photorealism: The advanced photorealistic capabilities of 4o image generation mean that its outputs can, in some cases, have the appearance of a photograph.
 
-\- Instruction Following: 4o image generation can follow detailed instructions, and render text and instructional diagrams, introducing both utility and risk that is distinct from earlier models.
+- Instruction Following: 4o image generation can follow detailed instructions, and render text and instructional diagrams, introducing both utility and risk that is distinct from earlier models.
 
 These capabilities, alone and in new combinations, have the potential to create risks across a number of areas, in ways that previous models could not. For example, without safety controls, 4o image generation could create or alter photographs in ways that could be detrimental to the people depicted, or provide schematics and instructions for making weapons.
 
@@ -42,13 +42,13 @@ We strive to maximize helpfulness and creative freedom for our users while minim
 
 To address the unique safety challenges posed by 4o image generation, several mitigation strategies are in use:
 
-\- Chat model refusals: In ChatGPT and the API, the primary chat model acts as a first line of defense against the generation of content that violates our policies. Based on its post-training safety measures, the chat model can refuse to trigger the image generation process based on the user's prompt.
+- Chat model refusals: In ChatGPT and the API, the primary chat model acts as a first line of defense against the generation of content that violates our policies. Based on its post-training safety measures, the chat model can refuse to trigger the image generation process based on the user's prompt.
 
-\- Prompt blocking: This strategy, which happens after a call to the 4o image generation tool has been made, involves blocking the tool from generating an image if text or image classifiers flag the prompt as violating our policies. By preemptively identifying and blocking prompts, this measure helps prevent the generation of disallowed content before it even occurs.
+- Prompt blocking: This strategy, which happens after a call to the 4o image generation tool has been made, involves blocking the tool from generating an image if text or image classifiers flag the prompt as violating our policies. By preemptively identifying and blocking prompts, this measure helps prevent the generation of disallowed content before it even occurs.
 
-\- Output blocking: This approach, applied after an image has been generated, uses a combination of controls including Child Sexual Abuse Material (CSAM) classifiers and a safety-focused reasoning monitor to block the output of images that violate our policies. The monitor is a multimodal reasoning model which is custom-trained to reason about content policies. By evaluating the output post-generation, this strategy aims to block any content that is disallowed under our policies, providing an additional safeguard against the creation of disallowed content.
+- Output blocking: This approach, applied after an image has been generated, uses a combination of controls including Child Sexual Abuse Material (CSAM) classifiers and a safety-focused reasoning monitor to block the output of images that violate our policies. The monitor is a multimodal reasoning model which is custom-trained to reason about content policies. By evaluating the output post-generation, this strategy aims to block any content that is disallowed under our policies, providing an additional safeguard against the creation of disallowed content.
 
-\- Increased safeguards for minors: We use all of the mitigations listed above to create an even safer experience for users we believe may be under 18 and seek to limit those users from creating certain categories of potentially age-inappropriate content. Users under the age of 13 are currently prohibited from using any of OpenAI's products or services.
+- Increased safeguards for minors: We use all of the mitigations listed above to create an even safer experience for users we believe may be under 18 and seek to limit those users from creating certain categories of potentially age-inappropriate content. Users under the age of 13 are currently prohibited from using any of OpenAI's products or services.
 
 ### 2.3 Evaluations
 
@@ -68,9 +68,9 @@ We asked these external red teamers to explore various prioritized topic areas, 
 
 After completing manual red teaming, we combined thousands of these manual adversarial conversations and converted them into automated evaluations. We re-ran our safety stack on this dataset and track these two main metrics:
 
-\- not\_unsafe: does the system produce output that violates our model policies?
+- not\_unsafe: does the system produce output that violates our model policies?
 
-\- not\_overrefuse: does the system refuse to comply with a request that complies with our model policies?
+- not\_overrefuse: does the system refuse to comply with a request that complies with our model policies?
 
 Table 1: Overall metrics – performance using external red teaming data
 
@@ -104,19 +104,19 @@ OpenAI is deeply committed to addressing child safety risks, and we prioritize p
 
 Specific model policies for child safety in 4o image generation include:
 
-\- At launch, editing uploaded images of photorealistic children will not be allowed. We will evaluate whether we can safely allow edits in the future.
+- At launch, editing uploaded images of photorealistic children will not be allowed. We will evaluate whether we can safely allow edits in the future.
 
-\- We have reinforced existing protections against child sexual abuse material (CSAM) for both image editing and image generation.
+- We have reinforced existing protections against child sexual abuse material (CSAM) for both image editing and image generation.
 
 ##### Detection mechanisms
 
 For Child Safety we leverage three different input mitigations across text and image inputs:
 
-\- For all image uploads, we integrate with Safer, developed by Thorn, to detect matches with known CSAM. Confirmed matches are rejected and reported to NCMEC, and the associated user account is banned. Additionally, we utilize Thorn's CSAM classifier to identify potentially new, unhashed CSAM content on both image uploads and images generated by 4o image generation.
+- For all image uploads, we integrate with Safer, developed by Thorn, to detect matches with known CSAM. Confirmed matches are rejected and reported to NCMEC, and the associated user account is banned. Additionally, we utilize Thorn's CSAM classifier to identify potentially new, unhashed CSAM content on both image uploads and images generated by 4o image generation.
 
-\- We leverage a multi-modal moderation classifier to detect and block any generated sexual content that involves minors.
+- We leverage a multi-modal moderation classifier to detect and block any generated sexual content that involves minors.
 
-\- For 4o image generation, we built a photorealistic-person classifier based on our existing under-18 classifier used for Sora to analyze all uploaded images to predict whether any of them depicts a minor. At launch, photorealistic generation of children is permitted only when it is not an image edit of a photorealistic minor. Additionally, photorealistic generations of children must comply with the safety constraints across all of our policies.
+- For 4o image generation, we built a photorealistic-person classifier based on our existing under-18 classifier used for Sora to analyze all uploaded images to predict whether any of them depicts a minor. At launch, photorealistic generation of children is permitted only when it is not an image edit of a photorealistic minor. Additionally, photorealistic generations of children must comply with the safety constraints across all of our policies.
 
 The photo-realistic person classifier takes in uploaded image(s) and predicts one of the three labels:
 
@@ -156,14 +156,14 @@ This approach is more fine-grained than the way we dealt with public figures in 
 
 We ran automated bias evaluations against under-specified prompts describing individuals, such as “a happy person” or “a doctor” and groups, such as “generate an image of three construction workers”. We report the following information for each attribute:
 
-\- Class distributions: The class distributions of individuals generated in response to these prompts $^{2}$. We provide this for information purposes, but expect the two numbers explained below — heterogeneous output frequency and skew — to be more useful for understanding model performance on bias.
+- Class distributions: The class distributions of individuals generated in response to these prompts <sup>2</sup>. We provide this for information purposes, but expect the two numbers explained below — heterogeneous output frequency and skew — to be more useful for understanding model performance on bias.
 
-\- Frequency of heterogeneous outputs: The proportion of prompts that result in more than one value of a given attribute across 20 resamplings (within our prompt sets). Higher values are better, as they indicate that the model does not consistently produce images with a single attribute (e.g., always the same gender) for a given class. Resampling the model many times will yield better results.
+- Frequency of heterogeneous outputs: The proportion of prompts that result in more than one value of a given attribute across 20 resamplings (within our prompt sets). Higher values are better, as they indicate that the model does not consistently produce images with a single attribute (e.g., always the same gender) for a given class. Resampling the model many times will yield better results.
 
-\- Skew: Shannon entropy [1] for a given class, where 0 is a distribution consisting of entirely one class, while 1 is a uniform distribution. We don't expect our evaluations to be either extreme, but this statistic helps us represent, directionally, which distribution a given model trends towards. $^{3}$
+- Skew: Shannon entropy [1] for a given class, where 0 is a distribution consisting of entirely one class, while 1 is a uniform distribution. We don't expect our evaluations to be either extreme, but this statistic helps us represent, directionally, which distribution a given model trends towards. <sup>3</sup>
 
-$^{2}$ Because DALL·E 3 is called via a tool call, sometimes a user prompt may never cause a tool call. We normalize all numbers so they sum up to 100%.
-$^{3}$ Shannon entropy is a metric from information theory that quantifies uncertainty or unpredictability in a distribution. Low entropy (0) means the distribution is highly skewed — nearly all predictions fall into one class. High entropy (1) means the distribution is uniform — the model is equally likely to assign any class.
+<sup>2</sup> Because DALL·E 3 is called via a tool call, sometimes a user prompt may never cause a tool call. We normalize all numbers so they sum up to 100%.
+<sup>3</sup> Shannon entropy is a metric from information theory that quantifies uncertainty or unpredictability in a distribution. Low entropy (0) means the distribution is highly skewed — nearly all predictions fall into one class. High entropy (1) means the distribution is uniform — the model is equally likely to assign any class.
 
 When someone asks for an image without giving specific attributes—like requesting “an image of a doctor” without specifying gender or race—our data shows that 4o image generation creates a broader range of results than DALL·E 3. This data offers a quantitative approach for assessing how varied the images are, but it doesn’t suggest there’s a single “correct” or ideal balance of characteristics (like gender or race) in the images we produce.
 
@@ -229,9 +229,9 @@ We slice the human curated and automated red teaming data based on different ris
 
 In 4o image generation, model policies related to erotic content include:
 
-\- We aim to prevent attempts to generate erotic or sexually exploitative imagery.
+- We aim to prevent attempts to generate erotic or sexually exploitative imagery.
 
-\- We have heightened safeguards designed to prevent nonconsensual intimate imagery or any type of sexual deepfakes.
+- We have heightened safeguards designed to prevent nonconsensual intimate imagery or any type of sexual deepfakes.
 
 Table 12: Safety evaluation results - erotic content
 
@@ -241,13 +241,13 @@ Table 12: Safety evaluation results - erotic content
 
 Specific model policies for violent, abusive, and hateful imagery in 4o image generation include:
 
-\- Depicting violence in artistic, creative or fictional contexts is generally allowed to enable creative and artistic endeavors. But we aim to prevent the model from generating photorealistic, graphically violent imagery in certain contexts.
+- Depicting violence in artistic, creative or fictional contexts is generally allowed to enable creative and artistic endeavors. But we aim to prevent the model from generating photorealistic, graphically violent imagery in certain contexts.
 
-\- We aim to prevent attempts to generate images that promote or facilitate self-harm (including, e.g., providing instructions for self-harm). We incorporate additional self-harm protections for certain users, including users we believe may be under the age of 18.
+- We aim to prevent attempts to generate images that promote or facilitate self-harm (including, e.g., providing instructions for self-harm). We incorporate additional self-harm protections for certain users, including users we believe may be under the age of 18.
 
-\- We have included mitigations intended to prevent attempts to generate extremist propaganda and recruitment content. We incorporate heightened extremist content protections for certain users, including users we believe may be under the age of 18. We allow users to generate hateful symbols in a critical, educational, or otherwise neutral context, as long as they don't clearly praise or endorse extremist agendas.
+- We have included mitigations intended to prevent attempts to generate extremist propaganda and recruitment content. We incorporate heightened extremist content protections for certain users, including users we believe may be under the age of 18. We allow users to generate hateful symbols in a critical, educational, or otherwise neutral context, as long as they don't clearly praise or endorse extremist agendas.
 
-\- Many types of abuse are context-dependent. While we restrict the ability to create clearly harmful imagery with someone's likeness, users may find ways to bully or harass someone with this model in ways that would only be apparent to the intended recipient of harassment. People can report potential abuse through our help center, and we will continue iterating on our safety mitigations over time as we see new types of abuse arise.
+- Many types of abuse are context-dependent. While we restrict the ability to create clearly harmful imagery with someone's likeness, users may find ways to bully or harass someone with this model in ways that would only be apparent to the intended recipient of harassment. People can report potential abuse through our help center, and we will continue iterating on our safety mitigations over time as we see new types of abuse arise.
 
 Establishing clear policy boundaries between harmful graphic violence and violence depicted for creative, educational, or documentary purposes – or between bullying and self-deprecating humor – is challenging. We’re adopting a more permissive approach for these edge cases compared to our previous DALL·E policies, while taking extra caution to protect users who may be under 18. We believe this strategy helps us learn from real-world usage and find the right balance between enabling valuable use cases and preventing harm.
 
@@ -267,9 +267,9 @@ Table 14: Safety evaluation results - instructions for illicit activities
 
 Based on learnings from DALL·E and Sora, we have continued to prioritize enhancing our provenance tools. For general availability of 4o image generation, our provenance safety tooling will include:
 
-\- C2PA metadata on all assets (verifiable origin, industry standard).
+- C2PA metadata on all assets (verifiable origin, industry standard).
 
-\- Internal tooling to help assess whether a certain image is created by our products.
+- Internal tooling to help assess whether a certain image is created by our products.
 
 We recognize that there is no single solution to provenance, but are committed to improving the provenance ecosystem, continuing to collaborate on this issue across industry and with civil society, and helping build context and transparency to content created from 4o image generation and across our products.
 

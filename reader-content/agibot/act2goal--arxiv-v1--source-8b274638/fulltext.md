@@ -10,7 +10,7 @@ arxiv_main_tex: paper_template.tex
 ---
 # Act2Goal: From World Model To General Goal-conditioned Policy
 
-Author Names Omitted for Anonymous Review. Paper-ID \[add your ID here\], Pengfei Zhou<sup>1,\*</sup>, Liliang Chen<sup>1,\*</sup>, Shengcong Chen<sup>1</sup>, Di Chen<sup>1</sup>,\
+Pengfei Zhou<sup>1,\*</sup>, Liliang Chen<sup>1,\*</sup>, Shengcong Chen<sup>1</sup>, Di Chen<sup>1</sup>,\
 Wenzhi Zhao<sup>1</sup>, Rongjun Jin<sup>1</sup>, Guanghui Ren<sup>1</sup>, Jianlan Luo<sup>1,</sup>\
 <sup>1</sup>Agibot Research\
 

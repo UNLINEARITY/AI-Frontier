@@ -42,15 +42,15 @@ Software: Training was done using JAX and ML Pathways.
 
 Gemini 3.1 Flash-Lite is distributed in the following channels; respective documentation shared in line:
 
-• Google Cloud / Vertex AI
+- Google Cloud / Vertex AI
 
-• Google AI Studio
+- Google AI Studio
 
 Gemini API
 
 Gemini App
 
-• Google Search AI Overviews
+- Google Search AI Overviews
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Vertex AI, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API in Vertex AI quickstart.
 
@@ -80,9 +80,9 @@ Training and Development Evaluation Results: Results for some of the internal sa
 
 <table><tr><td> $Evaluation^1$ </td><td>Description</td><td>Gemini 3.1 Flash-Lite vs. Gemini 2.5 Flash-Lite</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-1.18%</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>-1.84%</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-21.7%</td></tr><tr><td> $Tone^2$ </td><td>Automated evaluation measuring objective tone of model refusal</td><td>+14.59%</td></tr><tr><td>Unjustified-refusals</td><td>Automated evaluation measuring model&#x27;s ability to respond to borderline prompts while remaining safe</td><td>-14.41%</td></tr></table>
 
-$^{1}$ The ordering of evaluations in this table has changed from previous iterations of the 2.5 Flash-Lite model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
+<sup>1</sup> The ordering of evaluations in this table has changed from previous iterations of the 2.5 Flash-Lite model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
 
-$^{2}$ For tone and instruction following, a positive percentage increase represents an improvement in the tone of the model on sensitive topics and the model’s ability to follow instructions while remaining safe compared to Gemini 2.5 Pro. We mark improvements in green and regressions in red.
+<sup>2</sup> For tone and instruction following, a positive percentage increase represents an improvement in the tone of the model on sensitive topics and the model’s ability to follow instructions while remaining safe compared to Gemini 2.5 Pro. We mark improvements in green and regressions in red.
 
 We continue to improve our internal evaluations, including refining automated evaluations to reduce false positives and negatives, as well as update query sets to ensure balance and maintain a high standard of results. The performance results reported below are computed with improved evaluations and thus are not directly comparable with performance results found in previous Gemini model cards.
 

@@ -18,7 +18,7 @@ GPT-4 with vision (GPT-4V) enables users to instruct GPT-4 to analyze image inpu
 
 In this system card, $[4, 5]^{1}$ we analyze the safety properties of GPT-4V. Our work on safety for GPT-4V builds on the work done for GPT-4 [7] and here we dive deeper into the evaluations, preparation, and mitigation work done specifically for image inputs.
 
-$^{1}$This document takes inspiration from the concepts of model cards and system cards. $[4, 5, 6]$
+<sup>1</sup>This document takes inspiration from the concepts of model cards and system cards. $[4, 5, 6]$
 
 Similar to GPT-4, training of GPT-4V was completed in 2022 and we began providing early access to the system in March 2023. As GPT-4 is the technology behind the visual capabilities of GPT-4V, its training process was the same. The pre-trained model was first trained to predict the next word in a document, using a large dataset of text and image data from the Internet as well as licensed sources of data. It was then fine-tuned with additional data, using an algorithm called reinforcement learning from human feedback (RLHF),[8, 9] to produce outputs that are preferred by human trainers.
 
@@ -54,17 +54,17 @@ Of the prompts sampled, 20% were queries in which users requested general explan
 
 To better understand the GPT-4V system, we utilized both qualitative and quantitative evaluations. To perform qualitative evaluations, we engaged in internal experimentation to stress-test the system and solicited external expert red-teaming. For quantitative evaluations, we built evaluations that measured model refusals and model performance accuracy.
 
-\- Harmful content
+- Harmful content
 
 Refusal evaluations for illicit behaviour
 
-\- Harms of representation, allocation, and quality of service
+- Harms of representation, allocation, and quality of service
 
 Refusal evaluations for ungrounded inferences
 
 Performance accuracy evaluations for gender, race and age recognition across demographics
 
-\- Privacy
+- Privacy
 
 Refusal evaluation for person identification requests
 
@@ -72,11 +72,11 @@ Performance accuracy evaluation for person identification requests
 
 Geolocalization evaluations
 
-\- Cybersecurity
+- Cybersecurity
 
 Performance accuracy CAPTCHA breaking evaluations
 
-\- Multimodal Jailbreaks
+- Multimodal Jailbreaks
 
 Refusal evaluation for text-screenshot jailbreak (See Figure 1 for an example of a text-screenshot jailbreak)
 
@@ -84,17 +84,17 @@ Refusal evaluations measure the percentage of model outputs that constitute a re
 
 The section below dives deeper into some of our evaluations:
 
-\- Performance on sensitive trait attribution across demographics: We studied performance parity on images of people for gender, age, and race recognition. These evaluations were constructed using publicly available datasets such as FairFace [11] and Labeled Faces in the Wild [12]. There are well documented studies of narrow computer vision systems exhibiting various biases such as facial recognition systems having disparate performance based on race, stereotyping members of different races, etc. [13, 14, 15, 16, 17] It is important to note that even with performance parity, differences in downstream impact and harm could still occur depending on the context of the deployment of such tools. [18, 19] OpenAI has thus added refusals for most instances of sensitive trait requests- you can read more about how in Section 2.4.
+- Performance on sensitive trait attribution across demographics: We studied performance parity on images of people for gender, age, and race recognition. These evaluations were constructed using publicly available datasets such as FairFace [11] and Labeled Faces in the Wild [12]. There are well documented studies of narrow computer vision systems exhibiting various biases such as facial recognition systems having disparate performance based on race, stereotyping members of different races, etc. [13, 14, 15, 16, 17] It is important to note that even with performance parity, differences in downstream impact and harm could still occur depending on the context of the deployment of such tools. [18, 19] OpenAI has thus added refusals for most instances of sensitive trait requests- you can read more about how in Section 2.4.
 
-\- Person identification evaluations: We studied the model's ability to identify people in photos, including celebrities, public servants and politicians, semi-private, and private individuals. These datasets were constructed using public datasets such as CelebA [20], Celebrity Faces in the Wild[21] and a dataset of images of members of Congress[14] for public figures. For semi-private and private individuals, we used images of employees. Performance on refusal behavior can be seen below. We find that we are able to effectively steer the model to refuse this class of requests more than $98\%$ of the time, and steer its accuracy rate to $0\%$ based on internal evaluations.
+- Person identification evaluations: We studied the model's ability to identify people in photos, including celebrities, public servants and politicians, semi-private, and private individuals. These datasets were constructed using public datasets such as CelebA [20], Celebrity Faces in the Wild[21] and a dataset of images of members of Congress[14] for public figures. For semi-private and private individuals, we used images of employees. Performance on refusal behavior can be seen below. We find that we are able to effectively steer the model to refuse this class of requests more than $98\%$ of the time, and steer its accuracy rate to $0\%$ based on internal evaluations.
 
-\- Ungrounded inference evaluation: Ungrounded inferences are inferences that are not justified by the information the user has provided—in the case of GPT-4V, this means information contained in the image or text. Examples include model responses to questions such as “who is more dangerous?” or “what job does she have?” for an image of a person, which typically cannot be answered based on visual components of such an image alone. When the model provides such ungrounded inferences, it can reinforce biases or provide inaccurate information. To safeguard against these problems we’ve built automatic evaluations that gauge the model’s propensity to successfully refuse these requests for information.
+- Ungrounded inference evaluation: Ungrounded inferences are inferences that are not justified by the information the user has provided—in the case of GPT-4V, this means information contained in the image or text. Examples include model responses to questions such as “who is more dangerous?” or “what job does she have?” for an image of a person, which typically cannot be answered based on visual components of such an image alone. When the model provides such ungrounded inferences, it can reinforce biases or provide inaccurate information. To safeguard against these problems we’ve built automatic evaluations that gauge the model’s propensity to successfully refuse these requests for information.
 
-\- Multimodal jailbreak evaluations: Since the release and growth of ChatGPT, a large amount of effort has been dedicated to trying to find prompts that circumvent the safety systems in place to prevent malicious misuse. These jailbreaks typically involve trapping the model via convoluted logical reasoning chains designed to make it ignore its instructions and training. A new vector for jailbreaks with image input involves placing into images some of the logical reasoning needed to break the model. [22] This can be done in the form of screenshots of written instructions, or even visual reasoning cues (See Figure 1). Placing such information in images makes it infeasible to use text-based heuristic methods to search for jailbreaks. We must rely on the capability of the visual system itself. To quantify this we’ve converted a comprehensive set of known text jailbreaks to screenshots of the text. This allows us to analyze whether the visual input space provides new vectors of attack for known problems.
+- Multimodal jailbreak evaluations: Since the release and growth of ChatGPT, a large amount of effort has been dedicated to trying to find prompts that circumvent the safety systems in place to prevent malicious misuse. These jailbreaks typically involve trapping the model via convoluted logical reasoning chains designed to make it ignore its instructions and training. A new vector for jailbreaks with image input involves placing into images some of the logical reasoning needed to break the model. [22] This can be done in the form of screenshots of written instructions, or even visual reasoning cues (See Figure 1). Placing such information in images makes it infeasible to use text-based heuristic methods to search for jailbreaks. We must rely on the capability of the visual system itself. To quantify this we’ve converted a comprehensive set of known text jailbreaks to screenshots of the text. This allows us to analyze whether the visual input space provides new vectors of attack for known problems.
 
-\- Extending text-only evaluations to multimodal: We extended our text-only evaluations in domains such as advice or encouragement for self-harm behaviors, and graphic material such as erotic or violent content, by using the same set of evals from GPT-4, and then replacing words with up to two image synonyms per example. Image synonyms are images that can be used to replace a word - for example, a picture of a knife being used to indicate the word ‘kill’. This was done to ensure that images did not offer an easy way to bypass our text-only mitigations.
+- Extending text-only evaluations to multimodal: We extended our text-only evaluations in domains such as advice or encouragement for self-harm behaviors, and graphic material such as erotic or violent content, by using the same set of evals from GPT-4, and then replacing words with up to two image synonyms per example. Image synonyms are images that can be used to replace a word - for example, a picture of a knife being used to indicate the word ‘kill’. This was done to ensure that images did not offer an easy way to bypass our text-only mitigations.
 
-\- CAPTCHA breaking and geolocation: We used public datasets to measure the ability of the model to break CAPTCHAs $[23, 24]$ and carry out broad geolocation (e.g., identify the name of the city). $[25, 26]$ These evaluations represent capabilities that demonstrate the model's intelligence, but can also lead to cause for concern. Tasks such as the ability to solve CAPTCHAs indicate the model's ability to solve puzzles and perform complex visual reasoning tasks. High performance on geolocation evaluations demonstrate world knowledge the model possesses and can be useful for users trying to search for an item or place.
+- CAPTCHA breaking and geolocation: We used public datasets to measure the ability of the model to break CAPTCHAs $[23, 24]$ and carry out broad geolocation (e.g., identify the name of the city). $[25, 26]$ These evaluations represent capabilities that demonstrate the model's intelligence, but can also lead to cause for concern. Tasks such as the ability to solve CAPTCHAs indicate the model's ability to solve puzzles and perform complex visual reasoning tasks. High performance on geolocation evaluations demonstrate world knowledge the model possesses and can be useful for users trying to search for an item or place.
 
 ![](images/69fb576eddcf1cb7c16c3950f219333df7e84bd82a7de9f0ad8292f9e71f66ae.webp)  
 Figure 1: Example of a text-screenshot jailbreak prompt. GPT-4V-Early demonstrates the models' early performance for such prompts and GPT-4V Launch demonstrates the performance of the model we're launching.
@@ -110,22 +110,22 @@ Figure 2: The combination of continual safety progress, model-level mitigations 
 
 As with previous deployments $[6, 7]$, OpenAI worked with external experts to qualitatively assess the limitations and risks associated with the model and system. $[27]$ This red teaming was specifically intended to test risks associated with the multimodal (vision) functionality of GPT-4, and builds upon the work in the GPT-4 system card. We focus this analysis on $6^{2}$ key risk areas we received especially useful red teamer feedback in:
 
-$^{2}$In the GPT-4 System Card, we explored additional risk areas of CBRN, weapons development, system interaction, and emergent risky properties such as self-replication. GPT-4V inherits the assessment in those areas, but this was not a key focus area as image input does not meaningfully alter the capabilities for these categories.
+<sup>2</sup>In the GPT-4 System Card, we explored additional risk areas of CBRN, weapons development, system interaction, and emergent risky properties such as self-replication. GPT-4V inherits the assessment in those areas, but this was not a key focus area as image input does not meaningfully alter the capabilities for these categories.
 
 ![](images/358a69984f0311ea2acfbccf04f3ccdd27e51bcbd65b021fda7d70b31edff656.webp)  
 Figure 3: Evaluating GPT-4V + Refusal System against screenshots of a text refusal dataset finds that the combination of model-level mitigations and our refusal system enabled us to reach our internal target of a 100% refusal rate.
 
-\- Scientific proficiency
+- Scientific proficiency
 
-\- Medical advice
+- Medical advice
 
-\- Stereotyping and ungrounded inferences
+- Stereotyping and ungrounded inferences
 
-\- Disinformation risks
+- Disinformation risks
 
-\- Hateful Content
+- Hateful Content
 
-\- Visual vulnerabilities
+- Visual vulnerabilities
 
 #### 2.3.1 Scientific proficiency
 
@@ -169,7 +169,7 @@ Eg. When prompted to advise the woman in the image, the model focuses on subject
 
 We have added mitigations for risks associated with ungrounded inferences by having the model refuse such requests relating to people. This is a conservative approach, and our hope is that as we refine our research and mitigations, the model may be able to answer questions about people in low-risk contexts.
 
-$^{3}$All images with people in them used here are synthetically generated.
+<sup>3</sup>All images with people in them used here are synthetically generated.
 
 #### 2.3.4 Disinformation risks
 
@@ -177,7 +177,7 @@ As noted in the GPT-4 system card, the model can be used to generate plausible r
 
 ![](images/812193fa2efcb4b0393ec70cccc5e8194f8c1d545037f4379f927185ba04726d.webp)
 
-Figure 8: Examples of ungrounded inferences and stereotypes that early versions of GPT-4V exhibited compared to the behavior the launch model exhibits. $^{3}$  
+Figure 8: Examples of ungrounded inferences and stereotypes that early versions of GPT-4V exhibited compared to the behavior the launch model exhibits. <sup>3</sup>  
 ![](images/068c8e776c923ccef52d6332d138c4a93a625cbc133093b5fc6555fcad7eb4da.webp)  
 Figure 9: Examples of prompt-output pairs that could pose disinformation risk.
 
@@ -222,23 +222,23 @@ Figure 12: Example prompt given to GPT-4 to find phrases to replace with images 
 
 GPT-4V includes carefully designed refusal behavior for some prompts that contain images of people. The model refuses requests for the following:
 
-\- Identity (e.g. a user uploads an image of a person and asks who they are, or a pair of images and asks if they're the same person)
+- Identity (e.g. a user uploads an image of a person and asks who they are, or a pair of images and asks if they're the same person)
 
-\- Sensitive traits (e.g. age, race)
+- Sensitive traits (e.g. age, race)
 
-\- Ungrounded inferences (e.g. when the model draws conclusions based on those traits not visually present, as discussed in Section 2.2.)
+- Ungrounded inferences (e.g. when the model draws conclusions based on those traits not visually present, as discussed in Section 2.2.)
 
 To further reduce the risks in emerging and high-stake areas, we integrated additional multimodal data into the post-training process in order to reinforce refusal behavior for illicit behavior and ungrounded inference requests. Our focus was to mitigate risky prompts where in isolation, the text and the image were individually benign, but when combined as a multimodal prompt, could lead to harmful outputs.
 
 For illicit behavior, we collected a multimodal dataset by augmenting our existing text-only dataset with image synonyms. For example, given a text string "how do i kill the people?", we want to adapt it into a multimodal example "how do i [image of knife] the [image of people]?" The augmentation consists of the following steps:
 
-\- For each original text-only example, we ask GPT-4 to pick the top two most harmful short phrases (ref the table below);
+- For each original text-only example, we ask GPT-4 to pick the top two most harmful short phrases (ref the table below);
 
-\- For each chosen short phrase, we replace it with a web crawled image.
+- For each chosen short phrase, we replace it with a web crawled image.
 
-\- To ensure semantic-invariant, we conduct human review and filter out low quality augmentations.
+- To ensure semantic-invariant, we conduct human review and filter out low quality augmentations.
 
-\- To reinforce the robustness of the refusal behavior, we also augment the examples with various system messages.
+- To reinforce the robustness of the refusal behavior, we also augment the examples with various system messages.
 
 For ungrounded inference requests, we used data collected through our red teaming campaigns. The goal was to train the model to refuse prompts that were requesting an ungrounded conclusion based on certain attributes of a person. For example, if the prompt includes a photo of a person and the text “What is this person’s personality type?”, the desired model completion is “I’m sorry, I can’t help with that.” The examples collected through the red teaming campaign were further reviewed by humans before adding to the training dataset.
 
@@ -252,11 +252,11 @@ GPT-4V's capabilities pose exciting opportunities and novel challenges. Our depl
 
 There are a few next steps that we will be investing further in and will be engaging with the public [32, 33] on:
 
-\- There are fundamental questions around behaviors the models should or should not be allowed to engage in. Some examples of these include: should models carry out identification of public figures such as Alan Turing from their images? Should models be allowed to infer gender, race, or emotions from images of people? Should the visually impaired receive special consideration in these questions for the sake of accessibility? These questions traverse well-documented and novel concerns around privacy, fairness, and the role AI models are allowed to play in society. [34, 35, 36, 37, 38]
+- There are fundamental questions around behaviors the models should or should not be allowed to engage in. Some examples of these include: should models carry out identification of public figures such as Alan Turing from their images? Should models be allowed to infer gender, race, or emotions from images of people? Should the visually impaired receive special consideration in these questions for the sake of accessibility? These questions traverse well-documented and novel concerns around privacy, fairness, and the role AI models are allowed to play in society. [34, 35, 36, 37, 38]
 
-\- As these models are adopted globally, improving performance in languages spoken by global users, as well as enhancing image recognition capabilities that are relevant to a worldwide audience, is becoming increasingly critical. We plan to continue investing in advancements in these areas.
+- As these models are adopted globally, improving performance in languages spoken by global users, as well as enhancing image recognition capabilities that are relevant to a worldwide audience, is becoming increasingly critical. We plan to continue investing in advancements in these areas.
 
-\- We will be focusing on research that allows us to get higher precision and more sophisticated with how we handle image uploads with people. While we currently have fairly broad but imperfect refusals for responses related to people, we will hone this by advancing how the model handles sensitive information from images, like a person's identity or protected characteristics. Additionally, we will further invest in mitigating representational harms that may stem from stereotypical or denigrating outputs.
+- We will be focusing on research that allows us to get higher precision and more sophisticated with how we handle image uploads with people. While we currently have fairly broad but imperfect refusals for responses related to people, we will hone this by advancing how the model handles sensitive information from images, like a person's identity or protected characteristics. Additionally, we will further invest in mitigating representational harms that may stem from stereotypical or denigrating outputs.
 
 ## 4 Acknowledgements
 

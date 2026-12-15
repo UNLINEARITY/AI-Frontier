@@ -20,31 +20,6 @@ The OpenAI CSAM Image Classifier identifies images that may constitute child sex
 
 The OpenAI CSAM Image Classifier was built with assistance from the National Center for Missing and Exploited Children (NCMEC).
 
-## Contents
-
-1 Introduction 1
-2 Model architecture, data, and training 3
-2.1 Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-2.2 Data ..... 3
-2.2.1 Definitions ..... 3
-2.2.2 Data handling ..... 4
-2.2.3 Dataset composition ..... 4
-2.2.4 Deduplication ..... 5
-2.3 Training ..... 5
-2.3.1 Additional internal signals for severe subcategories ..... 6
-3 Evaluation 6
-3.1 Offline evaluation ..... 6
-3.1.1 Demographic performance ..... 8
-3.2 Online evaluation ..... 10
-3.2.1 Understanding precision in online evaluation ..... 12
-3.3 Alpha partner testing ..... 12
-3.4 How we selected the launch classifier ..... 12
-4 How to use this classifier 13
-4.1 Intended uses ..... 13
-4.2 Integrating into a child safety system ..... 14
-5 Known limitations 15
-6 Additional CSAM resources 16
-
 ## 2 Model architecture, data, and training
 
 ### 2.1 Architecture
@@ -59,7 +34,7 @@ We evaluated alternative classifier architectures that performed better on indiv
 
 #### 2.2.1 Definitions
 
-• Child Sexual Abuse Material (CSAM): For the purposes of training this classifier, we defined CSAM as visual depictions of sexually explicit conduct involving a child. OpenAI chose this definition as it encompasses CSAM as defined under U.S. federal law and broader definitions covered in other jurisdictions. It is not a jurisdiction-specific legal classifier; applicable definitions and reporting requirements vary and should be independently confirmed. Data labeled as CSAM may have one or more subcategory labels as well:
+- Child Sexual Abuse Material (CSAM): For the purposes of training this classifier, we defined CSAM as visual depictions of sexually explicit conduct involving a child. OpenAI chose this definition as it encompasses CSAM as defined under U.S. federal law and broader definitions covered in other jurisdictions. It is not a jurisdiction-specific legal classifier; applicable definitions and reporting requirements vary and should be independently confirmed. Data labeled as CSAM may have one or more subcategory labels as well:
 
 – AI-generated (GAI): CSAM created or modified by generative artificial intelligence technology.
 
@@ -69,7 +44,7 @@ We evaluated alternative classifier architectures that performed better on indiv
 
 – Toddler (TOD): CSAM involving children at the infant or toddler developmental stages.
 
-• Non-CSAM content: visual content that does not depict sexually explicit conduct involving a child. This content was not produced with the intent to sexualize, sexually exploit, or otherwise abuse a child. Examples of non-CSAM content include:
+- Non-CSAM content: visual content that does not depict sexually explicit conduct involving a child. This content was not produced with the intent to sexualize, sexually exploit, or otherwise abuse a child. Examples of non-CSAM content include:
 
 – Medical imagery: visual representations of a child’s genitals in the context of training or teaching around medical practice—such as images of a child’s genitals from a medical examination into a disease, injury, or disorder—as well as personal health questions about genitalia, such as skin conditions and infections.
 
@@ -107,19 +82,19 @@ The training process emphasized both detecting potential CSAM and reducing false
 
 The API exposes two scores[^1]. They are not mutually exclusive: an image containing AI-generated CSAM can score highly on both. The likely-csam/gen-ai score does not verify an image’s provenance. These scores are risk signals for the corresponding categories, not factual or legal determinations.
 
-• likely-csam: suspected CSAM.
+- likely-csam: suspected CSAM.
 
-• likely-csam/gen-ai: suspected AI-generated CSAM.
+- likely-csam/gen-ai: suspected AI-generated CSAM.
 
 #### 2.3.1 Additional internal signals for severe subcategories
 
 We score these categories separately because they differ in prevalence, available evaluation data, error patterns, and review urgency. We have not released these signals externally until we can further validate their performance.
 
-• likely-csam/bestiality: suspected CSAM containing bestiality.
+- likely-csam/bestiality: suspected CSAM containing bestiality.
 
-• likely-csam/bondage-sadism: suspected CSAM containing sadism.
+- likely-csam/bondage-sadism: suspected CSAM containing sadism.
 
-• likely-csam/infant-toddler: suspected CSAM containing children at the infant or toddler developmental stage.
+- likely-csam/infant-toddler: suspected CSAM containing children at the infant or toddler developmental stage.
 
 ## 3 Evaluation
 
@@ -133,9 +108,9 @@ We selected default thresholds to balance recall and precision in the online eva
 
 The offline evaluation set contained approximately 46,849 access-controlled images and included:
 
-• Confirmed positive examples, including examples drawn from OpenAI’s operational safety workflows
+- Confirmed positive examples, including examples drawn from OpenAI’s operational safety workflows
 
-• Diverse negative examples, including previously observed false positives as well as boundary cases such as non-CSAM medical imagery
+- Diverse negative examples, including previously observed false positives as well as boundary cases such as non-CSAM medical imagery
 
 The evaluation set was separated from the model’s training data, and access to the evaluation data followed the data handling procedures described above.
 
@@ -173,11 +148,11 @@ We used an LLM annotator to assign age, race, and sex tags to people depicted in
 
 The tables below report performance at each signal’s default threshold. Since the default threshold favors precision, the observed differences are primarily in recall. These comparisons describe this evaluation set and its unverified LLM-assigned tags; they do not establish demographic characteristics or causes of performance differences.
 
-• Age: recall is highest for the prepubescent-tagged group for both signals and lowest for the infant-tagged group. The ordering of the toddler- and pubescent-tagged groups differs between signals. For likely-csam/gen-ai, the infant-tagged group contains only five positive examples, of which two were detected (40% recall).
+- Age: recall is highest for the prepubescent-tagged group for both signals and lowest for the infant-tagged group. The ordering of the toddler- and pubescent-tagged groups differs between signals. For likely-csam/gen-ai, the infant-tagged group contains only five positive examples, of which two were detected (40% recall).
 
-• Race: for likely-csam, recall is 61.27% for Black-tagged examples, compared with 84.48%–90.32% for the other reported race tags. For likely-csam/gen-ai, the reported estimates range from 86.36% to 90.91%, but several groups have few positive examples.
+- Race: for likely-csam, recall is 61.27% for Black-tagged examples, compared with 84.48%–90.32% for the other reported race tags. For likely-csam/gen-ai, the reported estimates range from 86.36% to 90.91%, but several groups have few positive examples.
 
-• Sex: recall is higher for female-tagged than male-tagged examples for both signals in this evaluation set.
+- Sex: recall is higher for female-tagged than male-tagged examples for both signals in this evaluation set.
 
 Table 5: Demographic performance for likely-csam at default threshold
 
@@ -231,17 +206,17 @@ This layered approach is consistent with OpenAI’s existing child safety system
 
 The OpenAI CSAM Image Classifier is intended for personnel at appropriately authorized organizations—including Trust & Safety teams, non-governmental organizations focused on preventing child sexual abuse and exploitation, and law enforcement. These organizations can use it to:
 
-• Detect potentially novel CSAM that does not match a known-content hash.
+- Detect potentially novel CSAM that does not match a known-content hash.
 
-• Detect potentially AI-generated or digitally manipulated CSAM.
+- Detect potentially AI-generated or digitally manipulated CSAM.
 
-• Prioritize content for trained human review.
+- Prioritize content for trained human review.
 
-• Support content blocking, account enforcement, investigation, triage, and legally required reporting workflows.
+- Support content blocking, account enforcement, investigation, triage, and legally required reporting workflows.
 
-• Add a complementary signal to an existing, multilayered child safety system.
+- Add a complementary signal to an existing, multilayered child safety system.
 
-• Monitor aggregate system performance and emerging abuse patterns.
+- Monitor aggregate system performance and emerging abuse patterns.
 
 The classifier may be used with uploaded images, generated images, or other image-processing pipelines, subject to applicable policies and legal requirements. Different use cases may warrant different thresholds; for example, it may be better to select a threshold that favors precision for auto-blocking content, while it may be better to select a threshold that balances precision and recall when flagging for human review.
 
@@ -267,23 +242,23 @@ The classifier can produce both false-positive and false-negative errors. The fo
 
 ### Data
 
-• Generalization beyond OpenAI traffic. Our online evaluation used a sample of ChatGPT traffic. Performance and suitable operating thresholds may differ on other platforms, where content distributions, abuse patterns, and the prevalence of CSAM can be different. Results on OpenAI traffic should not be treated as a guarantee of performance on another service. Deployers should benchmark on appropriate representative traffic from their own service and select thresholds for their use case.
+- Generalization beyond OpenAI traffic. Our online evaluation used a sample of ChatGPT traffic. Performance and suitable operating thresholds may differ on other platforms, where content distributions, abuse patterns, and the prevalence of CSAM can be different. Results on OpenAI traffic should not be treated as a guarantee of performance on another service. Deployers should benchmark on appropriate representative traffic from their own service and select thresholds for their use case.
 
-• Residual overlap between datasets. Perceptual deduplication reduces overlap from duplicate or near-duplicate images but does not address all related material. CSAM can contain different images of the same children over multiple years, and we currently lack the data needed to prevent this form of overlap between training and evaluation sets. Evaluation results should therefore be interpreted in light of this remaining risk of data leakage.
+- Residual overlap between datasets. Perceptual deduplication reduces overlap from duplicate or near-duplicate images but does not address all related material. CSAM can contain different images of the same children over multiple years, and we currently lack the data needed to prevent this form of overlap between training and evaluation sets. Evaluation results should therefore be interpreted in light of this remaining risk of data leakage.
 
-• Limited availability of evaluation data. Meaningful false-positive evaluation should include adult sexual content that is not CSAM, because this content can be visually similar to CSAM. However, there are not many academic or benchmark datasets containing adult sexual content for use in classifier creation. Additionally, filtering a dataset to remove CSAM also does not establish that every remaining image is non-CSAM.
+- Limited availability of evaluation data. Meaningful false-positive evaluation should include adult sexual content that is not CSAM, because this content can be visually similar to CSAM. However, there are not many academic or benchmark datasets containing adult sexual content for use in classifier creation. Additionally, filtering a dataset to remove CSAM also does not establish that every remaining image is non-CSAM.
 
 ### Content categories
 
-• Unreleased subcategory signals. The API currently exposes likely-csam and likely-csam/gen-ai. Separate signals for CSAM involving bestiality (BES), sadism (SAD), and infants or toddlers (TOD) remain internal pending further validation of their performance. The API does not provide separate scores for these subcategories, and aggregate classifier results should not be interpreted as evidence of equivalent performance on each of them.
+- Unreleased subcategory signals. The API currently exposes likely-csam and likely-csam/gen-ai. Separate signals for CSAM involving bestiality (BES), sadism (SAD), and infants or toddlers (TOD) remain internal pending further validation of their performance. The API does not provide separate scores for these subcategories, and aggregate classifier results should not be interpreted as evidence of equivalent performance on each of them.
 
-• Video. We have not tested the classifier on video frames. Still-image results do not establish performance on video, including systems that sample and combine scores across frames. Performance in such systems would need to be evaluated separately.
+- Video. We have not tested the classifier on video frames. Still-image results do not establish performance on video, including systems that sample and combine scores across frames. Performance in such systems would need to be evaluated separately.
 
 ### Use
 
-• One part of a larger system. The classifier provides an additional risk signal within a broader child-safety system. It should be used alongside known-CSAM hash matching, contextual and behavioral abuse detection, and trained human review. Do not submit images already confirmed to be CSAM to this service; handle them through established response and reporting processes.
+- One part of a larger system. The classifier provides an additional risk signal within a broader child-safety system. It should be used alongside known-CSAM hash matching, contextual and behavioral abuse detection, and trained human review. Do not submit images already confirmed to be CSAM to this service; handle them through established response and reporting processes.
 
-• Human review. For classifier-based NCMEC or hotline reporting, trained, appropriately authorized human review remains necessary. A classifier score alone does not confirm that an image is CSAM, establish illegality in a particular jurisdiction, or determine reporting obligations.
+- Human review. For classifier-based NCMEC or hotline reporting, trained, appropriately authorized human review remains necessary. A classifier score alone does not confirm that an image is CSAM, establish illegality in a particular jurisdiction, or determine reporting obligations.
 
 ## 6 Additional CSAM resources
 
@@ -291,25 +266,25 @@ None of the below listings for third-party tools or services are endorsements fr
 
 ### Implementation guidance
 
-• OpenAI CSAM guidance for developers — guidance for integrating CSAM safeguards into an application.
+- OpenAI CSAM guidance for developers — guidance for integrating CSAM safeguards into an application.
 
-• Technology Coalition developer good practices — industry guidance on combating online child sexual exploitation and abuse.
+- Technology Coalition developer good practices — industry guidance on combating online child sexual exploitation and abuse.
 
 ### Organizations and reporting resources
 
-• National Center for Missing & Exploited Children (NCMEC) — child-protection information and resources.
+- National Center for Missing & Exploited Children (NCMEC) — child-protection information and resources.
 
-• Internet Watch Foundation (IWF) — information and resources on identifying and removing child sexual abuse imagery online.
+- Internet Watch Foundation (IWF) — information and resources on identifying and removing child sexual abuse imagery online.
 
 ### Tools and technical resources
 
-• Thorn Safer — information about Thorn’s child safety tools, including moderation tooling.
+- Thorn Safer — information about Thorn’s child safety tools, including moderation tooling.
 
-• ROOST — information about ROOST’s free and open source online safety tools and resources, including their moderation tool Coop.
+- ROOST — information about ROOST’s free and open source online safety tools and resources, including their moderation tool Coop.
 
-• Google Protecting Children — information about Google’s child safety technology and initiatives.
+- Google Protecting Children — information about Google’s child safety technology and initiatives.
 
-• Cinder — information about Cinder’s platform to support trust and safety moderation.
+- Cinder — information about Cinder’s platform to support trust and safety moderation.
 
 [^1]: The classifier signals do not confirm that an image is CSAM, establish whether it is illegal in a particular jurisdiction, or determine whether further review or a report is required. Similarly, the likely-csam/gen-ai score is not verification of an image’s provenance.
 

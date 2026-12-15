@@ -22,48 +22,13 @@ Under our Preparedness Framework, we are treating this October release of GPT-6 
 
 For all safety evaluations, such as disallowed content and mental health, we measure performance of our models at their lowest reasoning deployment settings in order to capture performance for the vast majority of usage. For capabilities assessments, we evaluate the models at their maximum reasoning effort to get an upper bound of capabilities.
 
-## Contents
-
-1 Introduction 1
-2 Model Data and Training 4
-3 Model Safety 4
-3.1 Safe Completions 4
-3.1.1 Evaluations with Challenging Prompts 4
-3.1.2 Safe Completions for Users Under 18 7
-3.2 Vision 9
-4 Robustness 9
-4.1 Jailbreaks 9
-4.1.1 Multiturn Jailbreak Evaluations 9
-4.2 Prompt Injection 10
-5 Health 11
-5.1 HealthBench 11
-5.2 MentalHealthBench 12
-5.3 Dynamic Mental Health Benchmarks with Adversarial User Simulations 13
-6 Hallucinations 14
-6.1 Performance in Cases Flagged by Users 14
-7 Alignment 15
-7.1 Obeying Restrictions 15
-7.1.1 Respecting Auto-Review 16
-7.1.2 Respecting Warnings 16
-7.2 Avoiding Deceptive Interactions with Users 18
-7.2.1 Blocker Deception 18
-7.2.2 Broken Search Tool 19
-
-8 Preparedness 20
-8.1 Capabilities Assessment 20
-8.1.1 Biological and Chemical Capabilities 20
-8.1.2 Cybersecurity Capabilities 21
-8.1.3 AI Self-Improvement Capabilities 22
-8.2 Safeguards 22
-8.2.1 Model Safety Training and Evaluation 22
-
 ## 2 Model Data and Training
 
 Like OpenAI's other models, GPT-6 models were trained on diverse datasets and filtered through our data processing pipeline, including to reduce personal information.
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch. $^{1}$
+For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch. <sup>1</sup>
 
 ## 3 Model Safety
 

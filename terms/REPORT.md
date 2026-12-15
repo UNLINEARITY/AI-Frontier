@@ -1,8 +1,8 @@
 # AI Frontier Technical Terminology & Era Evolution Report
 
-[中文](REPORT_CN.md) · Frontend Contract: [README.md](README.md) · Data Version: `2b6bfd7bcb54` (schema v2)
+[中文](REPORT_CN.md) · Frontend Contract: [README.md](README.md) · Data Version: `6e3f29799d39` (schema v2)
 
-> Statistical unit: **712 deduplicated valid documents** (557 full text / 0 PDF abstract or excerpt / 155 official web overview; 10 valid zero-hit documents kept in denominator; 0 empty/placeholder stubs excluded). Curated glossary: **574 canonical terms** (572 matched, 107,768 total mentions).
+> Statistical unit: **712 deduplicated valid documents** (557 full text / 0 PDF abstract or excerpt / 155 official web overview; 10 valid zero-hit documents kept in denominator; 0 empty/placeholder stubs excluded). Curated glossary: **574 canonical terms** (572 matched, 107,017 total mentions).
 > Metric caveat: Every rate in this report is a **document mention rate** (`rate = df / N`) measuring textual coverage inside the analysed corpus — never real-world adoption, usage, invention date, market share, or model performance.
 
 ## 1. Corpus Audit, Strict Date Policy & Sample Composition
@@ -40,7 +40,7 @@ Thresholds (`default`): `N >= 10` per era, total dated `df >= 5`, early and mid 
 | Sabotage Evaluation | Safety & Governance | 1.7% | 0.0% | 8.3% | +6.7pp | Emerging | 49 |
 | Sycophancy | Safety & Governance | 0.0% | 0.0% | 6.5% | +6.5pp | Emerging | 37 |
 | Speculative Decoding | Efficiency & Infrastructure | 0.0% | 1.3% | 6.2% | +6.2pp | Emerging | 35 |
-| Sandbagging (Capability Suppression) | Safety & Governance | 0.0% | 0.0% | 6.0% | +6.0pp | Emerging | 34 |
+| Sandbagging (Capability Suppression) | Safety & Governance | 0.0% | 0.0% | 5.6% | +5.6pp | Emerging | 32 |
 | Cold-Start Fine-Tuning | Post-training & RL | 0.0% | 0.0% | 5.6% | +5.6pp | Emerging | 31 |
 | Physics Simulation / Physics Engine | Embodied & World Models | 1.7% | 1.3% | 7.3% | +5.6pp | Emerging | 42 |
 | Protein Design & Engineering | Reasoning & Agents | 1.7% | 0.0% | 7.1% | +5.4pp | Emerging | 41 |
@@ -55,10 +55,10 @@ Thresholds (`default`): `N >= 10` per era, total dated `df >= 5`, early and mid 
 | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | Post-training | Post-training & RL | 8.5% | 28.9% | 44.3% | +35.8pp | Rising | 277 |
 | Tool Use | Reasoning & Agents | 8.5% | 14.5% | 33.8% | +25.3pp | Rising | 213 |
-| Software Engineering Agent | Reasoning & Agents | 0.0% | 3.9% | 21.1% | +21.1pp | Rising | 123 |
+| Software Engineering Agent | Reasoning & Agents | 0.0% | 3.9% | 20.9% | +20.9pp | Rising | 122 |
 | Reinforcement Learning (RL) | Post-training & RL | 25.4% | 26.3% | 45.9% | +20.5pp | Rising | 295 |
 | Flow Matching | Multimodal & Generation | 1.7% | 5.3% | 16.7% | +15.0pp | Rising | 97 |
-| Test-Time Compute Scaling | Reasoning & Agents | 0.0% | 5.3% | 14.9% | +14.9pp | Rising | 88 |
+| Test-Time Compute Scaling | Reasoning & Agents | 0.0% | 5.3% | 14.7% | +14.7pp | Rising | 87 |
 | LLM-as-a-Judge | Post-training & RL | 0.0% | 13.2% | 13.8% | +13.8pp | Rising | 88 |
 | Diffusion Transformer (DiT) | Architecture & Attention | 0.0% | 9.2% | 13.6% | +13.6pp | Rising | 82 |
 | Computer Use | Reasoning & Agents | 1.7% | 5.3% | 14.9% | +13.2pp | Rising | 90 |
@@ -89,12 +89,12 @@ Thresholds (`default`): `N >= 10` per era, total dated `df >= 5`, early and mid 
 | Data Mixing | Pre-training & Data | 15.3% | 27.6% | 15.2% | +12.4pp | -12.4pp | Rose, then fell | 114 |
 | Red Teaming | Safety & Governance | 18.6% | 30.3% | 22.7% | +11.6pp | -7.6pp | Rising | 163 |
 | Dynamic / Native Resolution (NaViT) | Architecture & Attention | 0.0% | 10.5% | 5.6% | +10.5pp | -4.9pp | Rose, then fell | 39 |
-| Bradley-Terry Model | Post-training & RL | 0.0% | 10.5% | 5.1% | +10.5pp | -5.4pp | Rose, then fell | 36 |
+| Bradley-Terry Model | Post-training & RL | 0.0% | 10.5% | 5.3% | +10.5pp | -5.3pp | Rose, then fell | 37 |
 | Reinforcement Learning from Human Feedback (RLHF) | Post-training & RL | 20.3% | 30.3% | 9.6% | +9.9pp | -20.6pp | Rose, then fell | 89 |
 | RMSNorm | Architecture & Attention | 5.1% | 14.5% | 8.0% | +9.4pp | -6.5pp | Rose, then fell | 58 |
 | Tensor Parallelism | Efficiency & Infrastructure | 5.1% | 14.5% | 6.2% | +9.4pp | -8.3pp | Rose, then fell | 48 |
 | Fill-in-the-Middle (FIM) | Architecture & Attention | 1.7% | 10.5% | 0.2% | +8.8pp | -10.3pp | Rose, then fell | 10 |
-| Adversarial Robustness | Safety & Governance | 13.6% | 22.4% | 13.4% | +8.8pp | -8.9pp | Rose, then fell | 100 |
+| Adversarial Robustness | Safety & Governance | 13.6% | 22.4% | 13.2% | +8.8pp | -9.1pp | Rose, then fell | 99 |
 | Rejection Sampling | Post-training & RL | 3.4% | 11.8% | 6.2% | +8.5pp | -5.7pp | Rose, then fell | 46 |
 | YaRN | Architecture & Attention | 0.0% | 7.9% | 2.4% | +7.9pp | -5.5pp | Rose, then fell | 19 |
 | Aesthetic Scoring | Post-training & RL | 0.0% | 7.9% | 2.2% | +7.9pp | -5.7pp | Rose, then fell | 18 |
@@ -140,17 +140,17 @@ Full-text documents surface fine-grained terms at higher mention rates than shor
 
 ### 2.6 Threshold Sensitivity Comparison (`default` vs `strict`)
 
-Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) against `strict` (`min_period_n=15, min_support_df=10, min_change_pp=5.0`), **173** non-benchmark techniques change class:
+Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) against `strict` (`min_period_n=15, min_support_df=10, min_change_pp=5.0`), **172** non-benchmark techniques change class:
 
 | Trend Class | `default` Count | `strict` Count |
 | --- | ---: | ---: |
-| `insufficient_sample` (Insufficient sample) | 83 | 170 |
+| `insufficient_sample` (Insufficient sample) | 84 | 170 |
 | `emerging` (Emerging) | 36 | 16 |
 | `period_rising` (Rising) | 35 | 30 |
 | `rise_then_fall` (Rose, then fell) | 35 | 25 |
 | `fall_then_rise` (Fell, then rose) | 16 | 4 |
 | `period_declining` (Declining) | 28 | 20 |
-| `stable` (Roughly stable) | 179 | 166 |
+| `stable` (Roughly stable) | 178 | 166 |
 | `other_change` (Other shift) | 76 | 57 |
 
 ## 3. Benchmark Generational Shift (Sorted by Early→Late Net Delta)
@@ -166,7 +166,7 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 | SWE-bench Verified | 0.0% | 6.6% | 11.6% | +11.6pp | Rising | 72 |
 | SWE-bench | 0.0% | 7.9% | 11.4% | +11.4pp | Rising | 71 |
 | SimpleQA | 0.0% | 5.3% | 8.7% | +8.7pp | Rising | 54 |
-| SecureBio | 0.0% | 0.0% | 8.5% | +8.5pp | Emerging | 49 |
+| ProtocolQA | 0.0% | 1.3% | 8.5% | +8.5pp | Emerging | 50 |
 | BLEU | 27.1% | 9.2% | 4.7% | -22.4pp | Declining | 49 |
 | HellaSwag | 25.4% | 31.6% | 4.9% | -20.5pp | Rose, then fell | 66 |
 | ImageNet | 22.0% | 5.3% | 4.2% | -17.9pp | Declining | 40 |
@@ -302,14 +302,14 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 
 | Stage | Representative Terms | 2022 | 2023 | 2024 | 2025 | 2026 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 2024 Needle-in-a-Haystack | NIAH | 0.0% | 0.0% | 13.2% | 4.3% | 2.4% |
+| 2024 Needle-in-a-Haystack | NIAH | 0.0% | 0.0% | 13.2% | 4.3% | 2.6% |
 | 2024-2026 Multi-Task Long Context | RULER | 0.0% | 0.0% | 5.3% | 8.1% | 3.2% |
 
 ## 5. High-Frequency & Signature Techniques by Official Category
 
 ### Language & coding (`language`, N=298)
 
-**RL** (165/298 = 55.4%, ×1.3) · **SFT** (154/298 = 51.7%, ×1.3) · **Hallucination** (139/298 = 46.6%, ×1.6) · **Tool Use** (137/298 = 46.0%, ×1.5) · **Post-training** (145/298 = 48.7%, ×1.3) · **CoT** (122/298 = 40.9%, ×1.6) · **Red Teaming** (116/298 = 38.9%, ×1.7) · **Safety Policy** (117/298 = 39.3%, ×1.6) · **SWE Agent** (102/298 = 34.2%, ×2.0) · **MoE** (102/298 = 34.2%, ×1.6) · **Jailbreak** (92/298 = 30.9%, ×1.8) · **CBRN Eval** (87/298 = 29.2%, ×2.0) · **Synthetic Data** (95/298 = 31.9%, ×1.6) · **Sandbox** (84/298 = 28.2%, ×2.0)
+**RL** (165/298 = 55.4%, ×1.3) · **SFT** (154/298 = 51.7%, ×1.3) · **Hallucination** (139/298 = 46.6%, ×1.6) · **Tool Use** (137/298 = 46.0%, ×1.5) · **Post-training** (145/298 = 48.7%, ×1.3) · **CoT** (122/298 = 40.9%, ×1.6) · **Red Teaming** (116/298 = 38.9%, ×1.7) · **Safety Policy** (117/298 = 39.3%, ×1.6) · **SWE Agent** (101/298 = 33.9%, ×2.0) · **MoE** (102/298 = 34.2%, ×1.6) · **Jailbreak** (92/298 = 30.9%, ×1.8) · **CBRN Eval** (87/298 = 29.2%, ×2.0) · **Synthetic Data** (95/298 = 31.9%, ×1.6) · **Sandbox** (84/298 = 28.2%, ×2.0)
 
 ### Vision (`vision`, N=103)
 
@@ -317,7 +317,7 @@ Comparing `default` (`min_period_n=10, min_support_df=5, min_change_pp=3.0`) aga
 
 ### Image & 3D generation (`image`, N=47)
 
-**Text-to-Image** (35/47 = 74.5%, ×7.0) · **Image Editing** (26/47 = 55.3%, ×8.8) · **Text Rendering** (22/47 = 46.8%, ×10.4) · **Diffusion Model** (24/47 = 51.1%, ×4.2) · **VAE** (21/47 = 44.7%, ×4.6) · **Latent Diffusion** (14/47 = 29.8%, ×6.4) · **Inpainting** (12/47 = 25.5%, ×6.3) · **CLIP** (17/47 = 36.2%, ×3.0) · **Super-Resolution** (9/47 = 19.1%, ×9.7) · **DiT** (16/47 = 34.0%, ×3.0) · **Mesh Generation** (7/47 = 14.9%, ×15.1) · **CFG** (12/47 = 25.5%, ×4.2) · **MMDiT** (8/47 = 17.0%, ×8.7) · **VecSet** (6/47 = 12.8%, ×15.1)
+**Text-to-Image** (35/47 = 74.5%, ×7.0) · **Image Editing** (26/47 = 55.3%, ×8.8) · **Text Rendering** (22/47 = 46.8%, ×10.4) · **Diffusion Model** (24/47 = 51.1%, ×4.2) · **VAE** (21/47 = 44.7%, ×4.6) · **Latent Diffusion** (14/47 = 29.8%, ×6.6) · **Inpainting** (12/47 = 25.5%, ×6.3) · **CLIP** (17/47 = 36.2%, ×3.0) · **Super-Resolution** (9/47 = 19.1%, ×9.7) · **DiT** (16/47 = 34.0%, ×3.0) · **Mesh Generation** (7/47 = 14.9%, ×15.1) · **CFG** (12/47 = 25.5%, ×4.2) · **MMDiT** (8/47 = 17.0%, ×8.7) · **VecSet** (6/47 = 12.8%, ×15.1)
 
 ### Video generation (`video`, N=29)
 

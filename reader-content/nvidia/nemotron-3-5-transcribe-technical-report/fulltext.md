@@ -18,53 +18,6 @@ NVIDIA Nemotron 3.5 Transcribe
 
 There is no single correct transcript of a recording: what counts as correct depends on who reads it and for what purpose, e.g., numbers in spoken or written form, verbatim or cleaned-up wording, or the script of code-switched speech. Conventional speech recognition systems fix one convention at training time, whereas speech-augmented language models (SALMs), which combine a speech encoder with a large language model (LLM), can be steered with natural language instructions. We present Nemotron 3.5 Transcribe, a SALM for such intelligent transcription. It couples a Transformer speech encoder and a frozen Nemotron 3 Diarization model with Nemotron 3.5 Lightning 30B-A3B, a hybrid Mamba–Transformer mixture-of-experts LLM, with approximately 4.3B active parameters. A single model performs verbatim, written-form, contextual, speaker-attributed, and rich transcription, speech translation, and spoken language identification in 40 languages, and returns speaker-attributed word-level timestamps on request. It also understands speech, sound, and music in support of transcription, but it is not a general-purpose assistant. We train it with a single supervised fine-tuning stage, followed by a short reinforcement learning stage. Nemotron 3.5 Transcribe achieves state-of-the-art accuracy on speaker-attributed ASR for overlapping multi-speaker speech and, to our knowledge, is the first SALM to outperform specialized cascaded systems on this task. It reaches a mean word error rate (WER) of 4.71% on the English and 4.62% on the multilingual Open ASR Leaderboard, the best among open-weights models, and given a list of expected entities, it reduces named-entity errors on ContextASR-Bench six-fold. We release the model in BF16, FP8, NVFP4, and GGUF versions under the OpenMDW-1.1 license, with a fine-tuning toolkit and agent skills in NeMo Speech.
 
-## Contents
-
-1 Introduction 4
-2 Model Architecture 5
-2.1 Parallel Expert Encoder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-2.2 Modality Adapter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
-2.3 Language Model Backbone .. 8
-2.4 Multi-Token Prediction .. 8
-2.5 Word Timestamps .. 8
-2.6 Prompt Format .. 9
-2.7 Quantized Checkpoints .. 9
-3 Training 10
-3.1 Training Data .. 10
-3.2 Supervised Fine-Tuning .. 15
-3.3 Reinforcement Learning .. 15
-3.4 CTC Timestamp Adapter .. 17
-3.5 DFlash2 Draft Model .. 18
-4 Results 18
-4.1 Evaluation Protocol .. 19
-4.2 English ASR .. 20
-4.3 Long-Form ASR .. 21
-4.4 Entities, Numbers, and Hallucinations .. 21
-4.5 Multilingual ASR .. 22
-4.6 Code-Switched ASR .. 23
-4.7 Contextual ASR .. 23
-4.8 Multi-Speaker Transcription .. 25
-4.8.1 Speaker-attributed ASR .. 25
-4.8.2 Near-field transcription (experimental) .. 26
-4.9 Multi-Speaker Word-Level Timestamping .. 27
-4.10 Speech Translation .. 29
-4.11 Spoken Language Identification .. 30
-4.12 Accuracy of the Quantized Checkpoints .. 30
-4.13 Deployment and Inference Efficiency .. 30
-4.14 Audio Understanding .. 33
-4.15 Voice Instruction Following .. 34
-
-4.16 Text-Only Reasoning . . . . . . . . . . . . . . . . . . . . . . . . . 35   
-5 Conclusions 36   
-Contributors 38   
-A Prompting Recommendations 48 A.1 Transcription . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49 A.2 Numbers in Spoken Form . . . . . . . . . . . . . . . . . . . . . . 49 A.3 Code-Like Entities . . . . . . . . . . . . . . . . . . 50 A.4 Code-Switched Transcription 50 A.5 Contextual Biasing 50 A.6 Transcription Style 51 A.7 Multi-Speaker Transcription 51 A.8 Near-Field Transcription (Experimental) 51 A.9 Rich Transcription 51 A.10 Speech Translation 51 A.11 Language Identification 52 A.12 Audio Understanding 52 A.13 Voice Instruction Following 53 A.14 Text-Only Reasoning 54   
-B Fine-Tuning Recommendations 55 B.1 What Fine-Tuning Buys 55 B.2 Case Study: Medical ASR from Synthetic Data 57 B.3 Recommendations 58   
-C Detailed Results 59 C.1 MTP Acceptance by Dataset 59 C.2 MTP Head-Only Finetuning 61 C.3 DFlash2 Acceptance by Dataset 62 C.4 DFlash2 Supervision Comparison 62   
-D Probe: Transcription with PII Redaction 63   
-E Generation Loop Guardrails 64   
-F Rich Transcription Tags 66   
-G Voice Agent Applications 67
-
 ## 1 Introduction
 
 Over the past few years, the state of the art in automatic speech recognition (ASR) has been driven by attention encoder-decoder (AED) and transducer models trained on large multilingual corpora, such as Whisper (Radford et al., 2023), Canary (Puvvada et al., 2024; Sekoyan et al., 2025), and Parakeet (Sekoyan et al., 2025). In parallel, speech-augmented language models (SALMs) (Chen et al., 2024a,b; Peng et al., 2025) extended a pretrained large language model (LLM) with a speech encoder, and recently started to match or outperform dedicated systems on the Open ASR Leaderboard (Srivastav et al., 2026; NVIDIA, 2025a). The appeal of SALMs goes beyond accuracy: the LLM decoder makes transcription promptable, so a user can describe the desired output format, supply domain vocabulary, or ask for a translation instead of a transcript, all with a single model.

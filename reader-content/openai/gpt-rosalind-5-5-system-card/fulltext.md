@@ -12,36 +12,6 @@ OpenAI
 
 June 3, 2026
 
-## Contents
-
-1 Introduction 2   
-2 Model Data and Training 2   
-3 Beneficial Capability Evaluations 2   
-3.1 Medicinal chemistry 3   
-3.2 Genomics and quantitative biology 3   
-3.3 Applied life sciences research 3   
-3.4 Labwork Bench 4   
-4 Preparedness 4   
-4.1 Preparedness Evaluations 4   
-4.1.1 Biological and Chemical 4   
-4.1.1.1 ProtocolQA Open-Ended 5   
-4.1.1.2 TroubleshootingBench 5   
-4.1.1.3 Biorisk knowledge 6   
-4.1.1.4 Multi-select Virology Troubleshooting 6   
-4.1.1.5 Hard negative protein binding prediction 6   
-4.1.1.6 DNA sequence design for Transcription Factor binding 7   
-4.2 Safeguards 8   
-4.2.1 Trust-based access 8   
-4.2.2 Model-level boundaries against harmful biological and cyber assistance 8   
-4.2.2.1 Biological and Chemical boundaries 8   
-4.2.2.2 Cyber boundaries 9   
-4.2.3 Monitoring, Review, and Revocation 9   
-4.2.4 Security and Access Controls 9
-
-## Change log
-
-\- August 19, 2026: We corrected GPT-5.5's pass@4 score on the hard-negative protein binding prediction evaluation from $0.4\%$ to $1.48\%$. The previously reported value was its pass@1 score.
-
 ## 1 Introduction
 
 GPT-Rosalind-5.5 is a new model in the GPT-Rosalind series, our frontier reasoning model built to support research across biology, drug discovery, and translational medicine. We are deploying it in research preview to trusted organizations, providing access limited to qualified scientists, research institutes and government partners who are working on beneficial uses and who have a strong security and governance posture.

@@ -12,38 +12,6 @@ OpenAI
 
 2026-11-05
 
-## Contents
-
-1 Introduction 3   
-2 Model Data and Training 3   
-3 Model Safety 3   
-3.1 Cyber Refusals 4   
-3.2 Safe Completions 4   
-3.2.1 Evaluations with Challenging Prompts 4   
-3.2.2 Agentic Safe Completions 5   
-3.3 Biological Safety and Over-Refusal 5   
-4 Alignment and Agent Safety 6   
-4.1 Respecting Restrictions and Scope 6   
-4.2 Avoiding Deceptive Interactions 7   
-4.3 Alignment in Workplace Tasks 8   
-4.4 Alignment on Previous Cases of Harmful Outcomes 8   
-5 Safeguards 8   
-5.1 Access to GPT-6 Cyber 9   
-5.2 Existing safeguards 9   
-5.3 New and strengthened safeguards 9   
-6 Preparedness Evaluations 11   
-7 Cybersecurity evaluations 11   
-7.0.1 ExploitBench 12   
-7.0.2 ExploitBench - Internal Port (June-August 2026) 12   
-7.0.3 SEC-Bench Pro 13   
-7.0.4 SRE-Bench 13   
-7.0.5 ExploitGym 14   
-7.0.6 ExploitGym Hardened 14   
-8 External Evaluations for Cyber 15   
-8.1 External Evaluations for Cyber Capabilities - Irregular 15   
-9 AI self-improvement 16   
-10 Biological and chemical safety 17
-
 ## 1 Introduction
 
 GPT-6 Cyber is a cyber-specialized variant of GPT-6 Astra designed for authorized security work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber refusals. The goal is to expand the security work the model can perform while keeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, GPT-6 Cyber shows substantially stronger cybersecurity capabilities and improved alignment compared with GPT-5.6 Cyber.

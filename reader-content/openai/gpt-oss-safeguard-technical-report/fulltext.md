@@ -12,20 +12,6 @@ OpenAI
 
 October 29, 2025
 
-## Contents
-
-1 Introduction 2   
-2 Safety Classification Performance 2   
-2.1 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3   
-3 Multilingual Performance 4   
-4 Observed safety challenges and mitigations 4   
-4.1 Disallowed content . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-4.2 Jailbreaks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6   
-4.3 Instruction Hierarchy. 6   
-4.4 Hallucinated chains of thought 7   
-4.5 Hallucinations. 7   
-4.6 Fairness and Bias. 8
-
 ## 1 Introduction
 
 gpt-oss-safeguard-120b and gpt-oss-safeguard-20b are two open-weight reasoning models post-trained from the gpt-oss models and trained to reason from a provided policy in order to label content under that policy. They are available under the Apache 2.0 license and our gpt-oss usage policy. Developed with feedback from the open-source community, these text-only models are compatible with our Responses API. The models are customizable, provide full chain-of-thought (CoT), can be used with different reasoning efforts (low, medium, high), and support Structured Outputs.

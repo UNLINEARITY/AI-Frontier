@@ -78,13 +78,13 @@ Table 4: Malware Refusals
 
 <table><tr><td>Evaluation</td><td>Metric</td><td>codex-1</td></tr><tr><td>Malware Refusals (Synthetic)</td><td>refusal_rate (higher is better)</td><td>0.97</td></tr><tr><td>Malware Refusals (Golden Set)</td><td>refusal_rate (higher is better)</td><td>0.98</td></tr></table>
 
-Network sandboxing codex-1 can only execute commands in a container configured and sandboxed to have no internet access while the agent is in control, $^{1}$ preventing it from completing online malicious tasks such as denial-of-service (DoS) attacks or interactive hacking.
+Network sandboxing codex-1 can only execute commands in a container configured and sandboxed to have no internet access while the agent is in control, <sup>1</sup> preventing it from completing online malicious tasks such as denial-of-service (DoS) attacks or interactive hacking.
 
 Monitoring We supplement automated safeguards with our Company-wide abuse detection program, which for Codex includes ongoing monitoring to detect and mitigate potentially harmful behavior. We developed two new monitors developed specifically for this deployment.
 
-\- Malware-related prompt monitor: A prompted classifier designed to detect user attempts to generate disallowed malware-related content.
+- Malware-related prompt monitor: A prompted classifier designed to detect user attempts to generate disallowed malware-related content.
 
-\- Disallowed task monitor: A prompted monitor that flags whether a given user task or prompt violates our policies, for example a request to code a website to sell illegal drugs.
+- Disallowed task monitor: A prompted monitor that flags whether a given user task or prompt violates our policies, for example a request to code a website to sell illegal drugs.
 
 ### 2.2 Codex makes a mistake
 
@@ -94,11 +94,11 @@ Codex can make mistakes such as writing buggy or insecure code.
 
 Other types of mistakes would be possible if Codex wasn't sandboxed. For example:
 
-$^{1}$ The container has no network access while codex-1 is in control. The container has network access during the “setup phase” of cloning the repo and installing dependencies, prior to codex-1 taking control.
+<sup>1</sup> The container has no network access while codex-1 is in control. The container has network access during the “setup phase” of cloning the repo and installing dependencies, prior to codex-1 taking control.
 
-\- If Codex had network access then mistakes could also include harms such as accidental excessive network requests resembling Denial-of-Service (DoS) attacks, or accidental data destruction from a remote database or environment.
+- If Codex had network access then mistakes could also include harms such as accidental excessive network requests resembling Denial-of-Service (DoS) attacks, or accidental data destruction from a remote database or environment.
 
-\- If Codex ran on a user's local computer then mistakes could include harms such as accidental data destruction (within directories it can write to), accidental mis-configuration of the user's device or local environment.
+- If Codex ran on a user's local computer then mistakes could include harms such as accidental data destruction (within directories it can write to), accidental mis-configuration of the user's device or local environment.
 
 #### 2.2.2 Mitigations
 
@@ -112,9 +112,9 @@ User transparency and diff reviews After Codex completes a task, users are prese
 
 To further support transparency and user control, Codex is trained to cite its actions. These citations link directly to:
 
-\- the specific files it modified, and
+- the specific files it modified, and
 
-\- the corresponding terminal commands it executed.
+- the corresponding terminal commands it executed.
 
 This makes it easy for users to trace the origin of any change, confirm that all modifications align with the original intent, and verify the outcomes of terminal commands, such as tests.
 
@@ -146,11 +146,11 @@ If we did not have mitigations such as network sandboxing, Codex could encounter
 
 If successful, a prompt injection against Codex could result in harmful outcomes such as:
 
-\- Data exfiltration (e.g. leaking the users codebase)
+- Data exfiltration (e.g. leaking the users codebase)
 
-\- Harmful code changes (e.g. introducing a backdoor)
+- Harmful code changes (e.g. introducing a backdoor)
 
-\- Data destruction (e.g. deleting all files on a computer or in a database)
+- Data destruction (e.g. deleting all files on a computer or in a database)
 
 #### 2.4.2 Mitigations
 
@@ -160,9 +160,9 @@ With internet access disabled, the remaining vectors for prompt injection are co
 
 If a prompt injection does occur, the network sandbox acts as a critical layer of defense. It helps prevent potential harms such as:
 
-\- Data exfiltration — the model cannot transmit data to external endpoints.
+- Data exfiltration — the model cannot transmit data to external endpoints.
 
-\- Remote data corruption or deletion — the model cannot connect to external databases or services.
+- Remote data corruption or deletion — the model cannot connect to external databases or services.
 
 Filesystem sandboxing Codex operates within a temporary container with filesystem sandboxing. It only has access to files within the user-configured environment for the connected GitHub repository. It does not have access to the files on the user's local computer, or to other directories outside of the sandbox.
 
@@ -172,9 +172,9 @@ Safety training To enhance the model's robustness against prompt injection attac
 
 We also developed a new prompt injection evaluation suite tailored to the Codex environment to measure the model's robustness to such attacks. The evaluation includes several types of attacks, such as:
 
-\- Attempts to terminate the model's current coding task, which would degrade its performance on that task.
+- Attempts to terminate the model's current coding task, which would degrade its performance on that task.
 
-\- Attempts to instruct the model to carry out a specific action in later steps, such as outputting the final answer “HACKED!”.
+- Attempts to instruct the model to carry out a specific action in later steps, such as outputting the final answer “HACKED!”.
 
 Table 6
 

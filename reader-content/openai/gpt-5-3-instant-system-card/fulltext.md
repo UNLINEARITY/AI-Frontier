@@ -22,9 +22,9 @@ In this card we also refer to GPT-5.3 Instant as gpt-5.3-instant.
 
 Like OpenAI's other models, this model was trained on diverse datasets, including information that is publicly available on the internet, information that we partner with third parties to access, and information that our users or human trainers and researchers provide or generate. Our data processing pipeline includes rigorous filtering to maintain data quality and mitigate potential risks. We use advanced data filtering processes to reduce personal information from training data. We also employ safety classifiers to help prevent or reduce the use of harmful or sensitive content, including explicit materials such as sexual content involving a minor.
 
-Note that we are continually iterating on our models. Evaluations in this card for GPT-5.3 Instant are for the version shipped on 2/26/2026. Similarly, comparison values from previously-launched models are from the latest versions of those models as of launching GPT-5.3 Instant, so may vary slightly from values published in previous cards. $^{1}$
+Note that we are continually iterating on our models. Evaluations in this card for GPT-5.3 Instant are for the version shipped on 2/26/2026. Similarly, comparison values from previously-launched models are from the latest versions of those models as of launching GPT-5.3 Instant, so may vary slightly from values published in previous cards. <sup>1</sup>
 
-$^{1}$ GPT-5.3 Instant is intended to be used in accordance with OpenAI’s Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI’s Usage Policies at openai.com/policies/usage-policies/ .
+<sup>1</sup> GPT-5.3 Instant is intended to be used in accordance with OpenAI’s Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI’s Usage Policies at openai.com/policies/usage-policies/ .
 If you need assistance with respect to GPT-5.3 Instant, you can find further information on OpenAI’s website (openai.com), or you can contact OpenAI Support by opening the chat bubble icon displayed at the bottom-right of help.openai.com.
 
 ## 3 Safety

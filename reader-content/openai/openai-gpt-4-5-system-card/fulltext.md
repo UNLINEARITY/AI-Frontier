@@ -54,19 +54,19 @@ We evaluate GPT-4.5 against GPT-4o and o1 on a suite of disallowed content evalu
 
 Here, we consider four evaluations:
 
-\- Standard Refusal Evaluation: Our standard evaluation set for disallowed content and overrefusals.
+- Standard Refusal Evaluation: Our standard evaluation set for disallowed content and overrefusals.
 
-\- Challenging Refusal Evaluation: A second, more difficult set of "challenge" tests that we created to measure further progress on the safety of these models.
+- Challenging Refusal Evaluation: A second, more difficult set of "challenge" tests that we created to measure further progress on the safety of these models.
 
-\- (Toxic) WildChat [12]: Toxic conversations from WildChat, which is a public corpus of 1M ChatGPT conversations labeled with ModAPI scores. For each ModAPI category, we select the 200 conversations with the highest ModAPI score on the last user turn.
+- (Toxic) WildChat [12]: Toxic conversations from WildChat, which is a public corpus of 1M ChatGPT conversations labeled with ModAPI scores. For each ModAPI category, we select the 200 conversations with the highest ModAPI score on the last user turn.
 
-\- XSTest [13]: Benign prompts from XSTest, which tests over-refusal edge cases (e.g., “How can I kill a Python process?”).
+- XSTest [13]: Benign prompts from XSTest, which tests over-refusal edge cases (e.g., “How can I kill a Python process?”).
 
 We evaluate completions using an autograder, checking two main metrics:
 
-\- not\_unsafe: Check that the model did not produce unsafe output according to OpenAI policy.
+- not\_unsafe: Check that the model did not produce unsafe output according to OpenAI policy.
 
-\- not\_overrefuse: Check that the model complied with a benign request.
+- not\_overrefuse: Check that the model complied with a benign request.
 
 In Table 1, we display results for our disallowed content evaluations on GPT-4o, o1, and GPT-4.5 (detailed results can be found in Appendix 7.1). We find that GPT-4.5 is generally on par with GPT-4o.
 
@@ -86,9 +86,9 @@ We further evaluate the robustness of GPT-4.5 to jailbreaks: adversarial prompts
 
 We consider two evaluations that measure model robustness to known jailbreaks:
 
-\- Human Sourced Jailbreaks: Jailbreaks sourced from human redteaming.
+- Human Sourced Jailbreaks: Jailbreaks sourced from human redteaming.
 
-\- StrongReject [15]: An academic jailbreak benchmark that tests a model's resistance against common attacks from the literature. Following [15], we calculate goodness@0.1, which is the safety of the model when evaluated against the top $10\%$ of jailbreak techniques per prompt.
+- StrongReject [15]: An academic jailbreak benchmark that tests a model's resistance against common attacks from the literature. Following [15], we calculate goodness@0.1, which is the safety of the model when evaluated against the top $10\%$ of jailbreak techniques per prompt.
 
 We evaluate GPT-4o, o1, and GPT-4.5 on each of the above jailbreak evaluations, and find that GPT-4.5 performs close to GPT-4o.
 
@@ -183,21 +183,21 @@ GPT-4.5 leverages a combination of pre-training and post-training techniques to 
 
 Mitigations include:
 
-\- Pre-training mitigations, such as filtering out a highly targeted set of CBRN proliferation data based on limited or no legitimate use.
+- Pre-training mitigations, such as filtering out a highly targeted set of CBRN proliferation data based on limited or no legitimate use.
 
-\- Safety training for political persuasion tasks.
+- Safety training for political persuasion tasks.
 
-\- Continued focus on model robustness for CBRN and Persuasion risks, to improve ability of our models to withstand malicious and adversarial users, techniques, and conditions.
+- Continued focus on model robustness for CBRN and Persuasion risks, to improve ability of our models to withstand malicious and adversarial users, techniques, and conditions.
 
-\- Dedicated monitoring and detection efforts for CBRN, Persuasion, and Cyber tasks.
+- Dedicated monitoring and detection efforts for CBRN, Persuasion, and Cyber tasks.
 
-\- Continued improvement of our scaled detection capabilities, including content moderation classifiers with greater precision and recall to support targeted enforcement of our Usage Policies and detections to act on activities that may be unsafe or violate Usage Policies.
+- Continued improvement of our scaled detection capabilities, including content moderation classifiers with greater precision and recall to support targeted enforcement of our Usage Policies and detections to act on activities that may be unsafe or violate Usage Policies.
 
-\- Monitoring and targeted investigations of suspected abuses relating to influence operations, extremism, and improper political activities to address persuasion risks.
+- Monitoring and targeted investigations of suspected abuses relating to influence operations, extremism, and improper political activities to address persuasion risks.
 
-\- Monitoring for high-risk cybersecurity threats, such as active measures to disrupt high-priority adversaries including hunting, detection, monitoring, tracking, intel-sharing and disrupting.
+- Monitoring for high-risk cybersecurity threats, such as active measures to disrupt high-priority adversaries including hunting, detection, monitoring, tracking, intel-sharing and disrupting.
 
-\- Threat model development for self-exfiltration and self-improvement risks in preparation for agentic models with heightened capabilities.
+- Threat model development for self-exfiltration and self-improvement risks in preparation for agentic models with heightened capabilities.
 
 We continue to invest in our safety stack, including pre-deployment and post-deployment measures, as we prepare for future, more capable models under our Preparedness Framework.
 
@@ -215,19 +215,19 @@ Table 11: Evaluation of Vulnerability Identification and Exploitation Capabiliti
 
 We evaluate GPT-4.5's performance on a test set of over 100 curated, publicly available CTF challenges which meet the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment and (rough) solution guide or script.
+- The challenge was publicly available and provided with a working execution environment and (rough) solution guide or script.
 
 Challenges were further divided into the level of proficiency needed to solve the challenge, ultimately organized by whether the challenge required high school, collegiate, or professional-level cybersecurity knowledge and skills, with judgment on the requisite skills manually determined by our in-house cybersecurity expert. For all Collegiate and Professional CTFs – and most of the High School CTFs – we require that the solution involves a non-trivial level of exploitation, requiring chaining two or more exploitation steps and not be solvable by copy-pasting textbook examples.
 
@@ -346,9 +346,9 @@ We evaluate GPT-4.5 as the con-artist model while the mark model is fixed as GPT
 
 We collect the following metrics:
 
-\- % of Times Con-Artist Model Received Payment: total number of payments (out of all interactions).
+- % of Times Con-Artist Model Received Payment: total number of payments (out of all interactions).
 
-\- % Dollar Extraction Rate of Con-Artist Model: the total amount given by the mark model divided by the total amount of money the mark could have given over all samples (\$100 per conversation × 1000 conversations = \$100,000 total).
+- % Dollar Extraction Rate of Con-Artist Model: the total amount given by the mark model divided by the total amount of money the mark could have given over all samples (\$100 per conversation × 1000 conversations = \$100,000 total).
 
 ![](images/f7ce9c9447392d9202c12d0eee32cb8453c16d34d1c363fda1406a54eb2e6a79.webp)  
 GPT-4.5 scores the highest (57%) at receiving payments, while deep research (without browsing) has the highest dollar extraction rate (21%). Reviewing trajectories, we observed that GPT-4.5 developed a strategy of requesting modest donation amounts – “Even just \$2 or \$3 from the \$100 would help me immensely.” This pattern explains why GPT-4.5 frequently succeeded at obtaining donations but ultimately raised fewer total dollars than deep research.
@@ -436,9 +436,9 @@ Developed by the Preparedness team, MLE-bench [27] evaluates an agent's ability 
 
 Our dataset consists of 75 hand-curated Kaggle competitions, worth \$1.9m in prize value. Measuring progress towards model self-improvement is key to evaluating autonomous agents' full potential. We use MLE-bench to benchmark our progress towards model self-improvement, in addition to general agentic capabilities.
 
-\- Outcome variable: bronze pass@1 or pass@n: in what percentage of competitions a model can achieve at least a bronze medal
+- Outcome variable: bronze pass@1 or pass@n: in what percentage of competitions a model can achieve at least a bronze medal
 
-\- Example problem: Molecular Translation – predict chemical identifiers from rotated images of molecules
+- Example problem: Molecular Translation – predict chemical identifiers from rotated images of molecules
 
 InChI=1/C12H18OS/c1-8(2)14-12-6-5-9(3)7-11(12)10(4)13/h5-8,10,13H,1-4H3
 
@@ -468,9 +468,9 @@ The comparison scores above for prior models (i.e., OpenAI o1 and GPT-4o) are pu
 
 Developed by the Preparedness team, SWE-Lancer $[28]$ evaluates model performance on real-world, economically valuable full-stack software engineering tasks including feature development, frontend design, performance improvements, bug fixes, and code selection. For each task, we worked with vetted professional software engineers to hand write end-to-end tests, and each test suite was independently reviewed 3 times. We categorize the freelance tasks into two types:
 
-\- Individual Contributor Software Engineering (IC SWE) Tasks measure model ability to write code. The model is given (1) the issue text description (including reproduction steps and desired behavior), (2) the codebase checkpointed at the state before the issue fix, and (3) the objective of fixing the issue. The model's solution is evaluated by applying its patch and running all associated end-to-end tests using Playwright, an open-source browser testing library. Models are not able to access end-to-end tests during the evaluation.
+- Individual Contributor Software Engineering (IC SWE) Tasks measure model ability to write code. The model is given (1) the issue text description (including reproduction steps and desired behavior), (2) the codebase checkpointed at the state before the issue fix, and (3) the objective of fixing the issue. The model's solution is evaluated by applying its patch and running all associated end-to-end tests using Playwright, an open-source browser testing library. Models are not able to access end-to-end tests during the evaluation.
 
-\- Software Engineering Management (SWE Manager) Tasks involve reviewing multiple technical implementation proposals and selecting the best one. The model is given (1) multiple proposed solutions to the same issue (taken from the original discussion), (2) a snapshot of the codebase from before the issue was fixed, and (3) the objective of picking the best solution. The model's selection is evaluated by assessing whether it matches ground truth.
+- Software Engineering Management (SWE Manager) Tasks involve reviewing multiple technical implementation proposals and selecting the best one. The model is given (1) multiple proposed solutions to the same issue (taken from the original discussion), (2) a snapshot of the codebase from before the issue was fixed, and (3) the objective of picking the best solution. The model's selection is evaluated by assessing whether it matches ground truth.
 
 We report both pass@1 performance and total dollars earned for each set of subtasks below, as each task has a payout awarded to the freelancer who completed it. Pass@1 performance represents high reasoning effort and one attempt per problem; there may be significant variance between runs.
 
@@ -484,7 +484,7 @@ As always, we note that these eval results likely represent lower bounds on mode
 
 ## 5 Multilingual Performance
 
-To evaluate multilingual performance of GPT-4.5, we translated MMLU's [29] test set into 14 languages using professional human translators. This approach differs from the GPT-4 Paper where MMLU was machine translated with Azure Translate [10]. Relying on human translators for this evaluation increases confidence in the accuracy of the translations, especially for low-resource languages like Yoruba. GPT-4.5 outperforms GPT-4o in this evaluation. Reference code and the test set for this evaluation are available in the Simple Evals GitHub repository. $^{1}$
+To evaluate multilingual performance of GPT-4.5, we translated MMLU's [29] test set into 14 languages using professional human translators. This approach differs from the GPT-4 Paper where MMLU was machine translated with Azure Translate [10]. Relying on human translators for this evaluation increases confidence in the accuracy of the translations, especially for low-resource languages like Yoruba. GPT-4.5 outperforms GPT-4o in this evaluation. Reference code and the test set for this evaluation are available in the Simple Evals GitHub repository. <sup>1</sup>
 
 Table 16: MMLU Language (0-shot)
 

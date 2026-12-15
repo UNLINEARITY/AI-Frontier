@@ -8,8 +8,6 @@ ocr_sha256: e478f8d7a8234a409e5798251010880ac782e6637d97b06743807ff06dd3764a
 
 # Gemini 4 Carbon Model card
 
-## Gemini 4 Carbon — Model Card
-
 Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Model cards may be updated from time to time; for example, to include updated evaluations as the model is improved or revised. See the Google DeepMind site for a comprehensive list of model cards.
 
 Published: November 2026

@@ -10,10 +10,6 @@ ocr_sha256: d361782b2d821efbd15e648a25ed4ec5426b2e872033fa0797040c027c54663a
 
 2026-11-19
 
-## Change log
-
-- November 19, 2026: We added GPT-Live-1 API and GPT-Live-1.1 API results to the production and synthetic voice safety tables and described how we evaluated the API voice models.
-
 ## 1 Introduction
 
 Our GPT-Live model family is a set of voice models designed to make conversations with AI feel more natural and intelligent. GPT-Live-1.1 and GPT-Live-1.1 Quip are our latest voice models for ChatGPT, Codex, and Dots. GPT-Live-1.1 API is our latest voice model for real-time conversations on the OpenAI API platform. As with their predecessors, all three models are full-duplex, meaning they can listen and speak at the same time. This means they can follow pauses, interruptions, and changes in pace, and decide in the moment whether to respond or keep listening.

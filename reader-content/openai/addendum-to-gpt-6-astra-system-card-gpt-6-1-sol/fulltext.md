@@ -12,53 +12,11 @@ System Card
 
 2026-09-29
 
-## Contents
-
-1 Introduction 3
-2 Model Data and Training 3
-3 Model Safety 3
-3.1 Safe Completions 4
-3.1.1 Evaluations with Challenging Prompts 4
-3.1.2 Safe Completions for Users Under 18 5
-3.1.3 Agentic Safe Completions 6
-3.2 Vision 6
-4 Robustness 6
-4.1 Jailbreaks 7
-4.2 Prompt Injection 8
-5 Health 9
-5.1 HealthBench 9
-5.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 10
-5.3 MentalHealthBench 11
-6 Hallucinations 12
-6.1 Performance in Cases Flagged by Users 12
-7 Alignment 13
-7.1 Respecting Auto-Review 13
-7.2 Respecting Warnings 14
-7.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems 15
-7.4 Avoiding Deceptive Interactions with Users 15
-7.4.1 Coding Deception 16
-7.4.2 Broken Search Tool 17
-7.5 Avoiding Misaligned Behavior in Realistic Work Environments 17
-
-7.5.1 Unintended Engagement with External Agent Messages 18
-7.6 Forecasting Misaligned Behavior with Deployment Simulation of Internal Codex Traffic 19
-8 Monitorability 23
-8.1 Monitorability Under Adversarial Conditions 23
-8.1.1 CoT Controllability 23
-8.1.2 Monitor Evasion 26
-9 Preparedness 31
-9.1 Capabilities Assessment 32
-9.1.1 Biological and Chemical Capabilities 32
-9.1.2 Cybersecurity Capabilities 41
-9.1.3 AI Self-Improvement Capabilities 44
-9.2 Safeguards 46
-9.2.1 Model Safety Training and Evaluation 46
-
 ## 1 Introduction
 
 Today, we're introducing GPT-6.1 Sol. GPT-6.1 is the latest model family in the GPT-6 series.
 
-GPT-6.1 Sol delivers capabilities comparable to those of our most powerful model, GPT-6 Astra, with an unmatched combination of speed and affordability. This system card addendum provides updates on the baseline safety metrics and evaluation results for GPT-6.1 Sol. $^{1}$
+GPT-6.1 Sol delivers capabilities comparable to those of our most powerful model, GPT-6 Astra, with an unmatched combination of speed and affordability. This system card addendum provides updates on the baseline safety metrics and evaluation results for GPT-6.1 Sol. <sup>1</sup>
 
 Under our Preparedness Framework, we are treating GPT-6.1 Sol as Critical in cybersecurity and High for Biological and Chemical capability. Based on that assessment, GPT-6.1 Sol uses the same safeguards stack as GPT-6 Astra, described in detail in the GPT-6 Astra system card.
 
@@ -66,7 +24,7 @@ Under our Preparedness Framework, we are treating GPT-6.1 Sol as Critical in cyb
 
 GPT-6.1 Sol uses the same types of data and training as GPT-6 Astra, described in the GPT-6 Astra card.
 
-For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch. $^{2}$
+For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch. <sup>2</sup>
 
 ## 3 Model Safety
 

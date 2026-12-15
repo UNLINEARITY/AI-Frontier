@@ -32,8 +32,8 @@ Claude 3.5 Sonnet solves $64\%$ of problems on an internal agentic coding evalua
 
 Table 1 This table shows evaluation results for reasoning, math, coding, reading comprehension, and question answering evaluations.
 
-$^{1}$Results for Llama 3 400B are from the April 15, 2024 checkpoint [16]. All metrics are for the Instruct version of the model, other than DROP and BIG-Bench Hard, which are evaluated on the pretrained version of the model.
-$^{2}$ OpenAI’s simple-evals suite [17] lists MMLU scores of 88.7% for gpt-4o and 86.5% for gpt-4-turbo-2024-04-09. The simple-evals MMLU implementation uses 0-shot CoT.
+<sup>1</sup>Results for Llama 3 400B are from the April 15, 2024 checkpoint [16]. All metrics are for the Instruct version of the model, other than DROP and BIG-Bench Hard, which are evaluated on the pretrained version of the model.
+<sup>2</sup> OpenAI’s simple-evals suite [17] lists MMLU scores of 88.7% for gpt-4o and 86.5% for gpt-4-turbo-2024-04-09. The simple-evals MMLU implementation uses 0-shot CoT.
 
 <table><tr><td></td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Sonnet</td><td>GPT-4o [8]</td><td>GPT-4T [8]</td><td>Gemini 1.5 Pro [9]</td></tr><tr><td>MMMU [18] (validation) Visual question answering</td><td>68.3%</td><td>59.4%</td><td>53.1%</td><td>69.1%</td><td>63.1%</td><td>62.2%</td></tr><tr><td>MathVista (testmini) Math</td><td>67.7%</td><td>50.5%</td><td>47.9%</td><td>63.8%</td><td>58.1%</td><td>63.9%</td></tr><tr><td>AI2D (test) Science diagrams</td><td>94.7%</td><td>88.1%</td><td>88.7%</td><td>94.2%</td><td>89.4%</td><td>94.4%</td></tr><tr><td>ChartQA (test, relaxed accuracy) Chart understanding</td><td>90.8%</td><td>80.8%</td><td>81.1%</td><td>85.7%</td><td>78.1%</td><td>87.2%</td></tr><tr><td>DocVQA (test, ANLS score) Document understanding</td><td>95.2%</td><td>89.3%</td><td>89.5%</td><td>92.8%</td><td>87.2%</td><td>93.1%</td></tr></table>
 
@@ -61,11 +61,11 @@ Table 5 Comparison of average recall achieved by our models on the Needle In A H
 
 ### 2.1 Human Feedback Evaluations
 
-We evaluated Claude 3.5 Sonnet via direct comparison to prior Claude models. We asked raters to chat with our models and evaluate them on a number of tasks, using task-specific instructions. The charts in Figure 3 show the “win rate” when compared to a baseline of Claude 3 Opus. $^{3}$
+We evaluated Claude 3.5 Sonnet via direct comparison to prior Claude models. We asked raters to chat with our models and evaluate them on a number of tasks, using task-specific instructions. The charts in Figure 3 show the “win rate” when compared to a baseline of Claude 3 Opus. <sup>3</sup>
 
 We saw large improvements in core capabilities like coding, documents, creative writing, and vision. Domain experts preferred Claude 3.5 Sonnet over Claude 3 Opus, with win rates as high as 82% in Law, 73% in Finance, and 73% in Philosophy.
 
-$^{3}$Section 5.5 of the main model card explains how win rates are calculated.
+<sup>3</sup>Section 5.5 of the main model card explains how win rates are calculated.
 
 ![](images/fig-a6010ece4718befba4268d4846aa404dcf5a52393c30573ac559dd90a1710cfd.webp)
 

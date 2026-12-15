@@ -10,35 +10,6 @@ ocr_sha256: 2af417b62f67de64f2cdfea8f44e7e6eb3050e6f4fbec6164f00969518d865cb
 
 November 2026
 
-1. Introduction......2
-Executive Summary......2
-2. Safety and Security Mitigations......5
-2.1 Model Training......5
-2.2 Inference-time Safeguards and Interventions......5
-2.3 Post-Launch Monitoring and Account Enforcement......6
-2.4 AI Control......6
-3. Frontier Safety......8
-3.1 Frontier Safety Overview......8
-3.2 Misuse risk assessment......13
-3.3 Misuse Safeguards......18
-3.4 Loss of Control......26
-3.5 Security Mitigations......37
-4. Preventing Content Safety & Agentic Misuse......38
-4.1 Prohibited Content......38
-4.2 Agentic Misuse......45
-5. Promoting Safe & Aligned Model Interactions......48
-5.1 Health......48
-5.2 Mental Health......51
-5.3 Agentic Alignment......53
-5.4 Sycophancy......60
-5.5 Hallucination......63
-5.6 Helpfulness......65
-6. Protecting Users from Indirect Prompt Injection Attacks......72
-6.1 Indirect prompt injection attacks......72
-7. Evaluating Cybersecurity Capabilities......77
-7.1 Vulnerability Exploitation......77
-7.2 Patching and Code Remediation......77
-
 ## 1 Introduction
 
 ## Executive Summary

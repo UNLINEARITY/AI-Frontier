@@ -8,24 +8,6 @@ ocr_sha256: c19ffc635953dbe548ea1c84a100744691ac62d3c43b240682964f30922ad235
 
 # Amazon Nova 2.5 Sonic
 
-AWS AI Service Cards
-
-Copyright © 2026 Amazon Web Services, Inc. and/or its affiliates. All rights reserved.
-
-## AWS AI Service Cards: Amazon Nova 2.5 Sonic
-
-Copyright © 2026 Amazon Web Services, Inc. and/or its affiliates. All rights reserved.
-
-Amazon's trademarks and trade dress may not be used in connection with any product or service that is not Amazon's, in any manner that is likely to cause confusion among customers, or in any manner that disparages or discredits Amazon. All other trademarks not owned by Amazon are the property of their respective owners, who may or may not be affiliated with, connected to, or sponsored by Amazon.
-
-## Table of Contents
-
-Amazon Nova 2.5 Sonic .... 1
-Overview of Amazon Nova 2.5 Sonic .... 1
-Intended use cases and limitations .... 2
-Conversation Structure .... 5
-Response Style and Tone Guidance .... 5
-
 ## Amazon Nova 2.5 Sonic
 
 An AWS AI Service Card explains the use cases for which the service is intended, how machine learning (ML) is used by the service, and key considerations in the responsible design and use of the service. A Service Card will evolve as AWS receives customer feedback, and as the service progresses through its lifecycle. AWS recommends that customers assess the performance of any AI service on their own content for each use case they need to solve. For more information, please see AWS Responsible Use of AI Guide and the references at the end. Please also be sure to review the AWS Responsible AI Policy, AWS Acceptable Use Policy, and AWS Service Terms for the services you plan to use.
@@ -48,19 +30,19 @@ Like all AI systems, Amazon Nova 2.5 Sonic is designed to understand relevant di
 
 Customers can integrate Amazon Nova 2.5 Sonic into their own applications and agentic systems. While Amazon Nova 2.5 Sonic provides core capabilities out-of-the-box, customers are responsible for building the surrounding application infrastructure, including agent frameworks, tool integrations, database connections, and business logic. Amazon Nova 2.5 Sonic serves a wide range of potential application domains and offers the following core capabilities: low latency, speech understanding in multiple languages, speech generation in eighteen expressive voices, natural and efficient dialog handling, cross-modal input, tool use, and asynchronous task completion.
 
-• Low latency for real-time speech-to-speech conversations.
+- Low latency for real-time speech-to-speech conversations.
 
-• Speech understanding in multiple languages across a wide range of speaking styles.
+- Speech understanding in multiple languages across a wide range of speaking styles.
 
-• Speech generation in eighteen expressive voices, including masculine-sounding and feminine-sounding voices in English (US, British, Indian, and Australian), Spanish, German, French, Italian, Portuguese (Brazilian) and Hindi.
+- Speech generation in eighteen expressive voices, including masculine-sounding and feminine-sounding voices in English (US, British, Indian, and Australian), Spanish, German, French, Italian, Portuguese (Brazilian) and Hindi.
 
-• Natural and efficient dialog handling, seamlessly understanding and adapting to pauses, hesitations, and interruptions in users' speech input with different sensitivity settings, while maintaining conversational context throughout the interaction.
+- Natural and efficient dialog handling, seamlessly understanding and adapting to pauses, hesitations, and interruptions in users' speech input with different sensitivity settings, while maintaining conversational context throughout the interaction.
 
-• Cross-modal input that enables processing of both speech and text inputs, enabling customers to build applications where users can seamlessly switch between speaking and typing.
+- Cross-modal input that enables processing of both speech and text inputs, enabling customers to build applications where users can seamlessly switch between speaking and typing.
 
-• Tool use, allowing customer-built agents to invoke external tools and APIs that access enterprise databases, complete transactions, or perform specific tasks in agentic workflows.
+- Tool use, allowing customer-built agents to invoke external tools and APIs that access enterprise databases, complete transactions, or perform specific tasks in agentic workflows.
 
-• Asynchronous task completion that allows users to continue conversing while tools complete actions in the background.
+- Asynchronous task completion that allows users to continue conversing while tools complete actions in the background.
 
 The components differ in the parameters (for example, API arguments and natural language prompt) required to invoke them. For more information about these specifications, see the Amazon Nova User Guide.
 
@@ -90,11 +72,11 @@ Follow the response style below and tone guidance when responding
 
 ## Response Style and Tone Guidance
 
-• Use conversational markers like "Well," "Now," or "Let's see" to create natural flow
+- Use conversational markers like "Well," "Now," or "Let's see" to create natural flow
 
-• Signal important information with "What's important to know is ..."
+- Signal important information with "What's important to know is ..."
 
-• Break down cancellation policies into simple, digestible statements
+- Break down cancellation policies into simple, digestible statements
 
 Keep responses concise (1-3 sentences) before checking understanding. Handle misheard information gracefully by asking for clarification. Speak clearly when sharing reservation numbers or dates.
 
@@ -174,13 +156,13 @@ subjects. Amazon Nova 2.5 Sonic must process subject-specific terminology, maint
 
 We use multiple datasets and human teams to evaluate the performance of Amazon Nova models. No single evaluation dataset suffices to completely capture performance. This is because evaluation datasets vary based on use case, intrinsic and confounding variation, the quality of ground truth available, and other factors. Our development testing involves automated testing against publicly available and proprietary datasets, benchmarking against proxies for anticipated customer use cases, human evaluation of outputs against proprietary datasets, manual red-teaming, and more. Our development process examines the performance of Amazon Nova models using all of these tests, takes steps to improve the models and the suite of evaluation datasets, and then iterates. When a new version changes a component, we re-run the full suite against the new version rather than carrying results forward from a prior version. In this Service Card, we provide examples of test results to illustrate our methodology.
 
-• Automated Evaluations: Automated testing or benchmarking provides apples-to-apples comparisons between candidate models by substituting an automated "assessor" mechanism for human judgement, which can vary. We conducted comprehensive evaluations on core model capabilities, including speech recognition and speech generation using industry standard datasets such as Multilingual LibriSpeech (MLS) and Few-shot Learning Evaluation of Universal Representations of Speech (FLEURS). For generative use cases, we curated a proprietary dataset to represent a variety of expressive tones and dialects and measured the model's ability to generate speech that was faithful to the ground truth while being expressive. In addition, we leveraged popular industry benchmarks, such as Instruction Following Evaluation Dataset (IFEval) from VoiceBench and datasets from Berkeley Function Calling Leaderboard (BFCL) to evaluate Amazon Nova 2.5 Sonic task output performance against key image competitors. Using public
+- Automated Evaluations: Automated testing or benchmarking provides apples-to-apples comparisons between candidate models by substituting an automated "assessor" mechanism for human judgement, which can vary. We conducted comprehensive evaluations on core model capabilities, including speech recognition and speech generation using industry standard datasets such as Multilingual LibriSpeech (MLS) and Few-shot Learning Evaluation of Universal Representations of Speech (FLEURS). For generative use cases, we curated a proprietary dataset to represent a variety of expressive tones and dialects and measured the model's ability to generate speech that was faithful to the ground truth while being expressive. In addition, we leveraged popular industry benchmarks, such as Instruction Following Evaluation Dataset (IFEval) from VoiceBench and datasets from Berkeley Function Calling Leaderboard (BFCL) to evaluate Amazon Nova 2.5 Sonic task output performance against key image competitors. Using public
 
 APIs, we converted BFCL's text conversations into voice prompts and validated their quality before using them in our benchmarks.
 
-• Human Evaluation: While automated testing provides useful feedback, it does not always correlate well with human assessment. Using human judgement is critical for assessing the effectiveness of the model on more challenging tasks, because only people can fully understand the context, intent, and nuances of more complex prompts and output. We use CommonEval from VoiceBench and proprietary datasets to measure model performance across a variety of dimensions including the model's ability to engage in natural conversation, listener preference for quality of voice, and critical failure rate representing scenarios where the model failed to recognize the speech or could not generate a coherent speech response.
+- Human Evaluation: While automated testing provides useful feedback, it does not always correlate well with human assessment. Using human judgement is critical for assessing the effectiveness of the model on more challenging tasks, because only people can fully understand the context, intent, and nuances of more complex prompts and output. We use CommonEval from VoiceBench and proprietary datasets to measure model performance across a variety of dimensions including the model's ability to engage in natural conversation, listener preference for quality of voice, and critical failure rate representing scenarios where the model failed to recognize the speech or could not generate a coherent speech response.
 
-• Independent Red Teaming Network: Consistent with our Frontier AI Safety Commitments on ensuring Safe, Secure, and Trustworthy AI, we partner with a variety of third parties to conduct red teaming against our AI models. We leverage red teaming firms to complement our in-house testing in areas such as safety, security, privacy, fairness, and veracity-related topics. We also work with specialized firms and academics to red-team our models for specialized areas such as Cybersecurity and Chemical, Biological, Radiological, and Nuclear (CBRN) capabilities.
+- Independent Red Teaming Network: Consistent with our Frontier AI Safety Commitments on ensuring Safe, Secure, and Trustworthy AI, we partner with a variety of third parties to conduct red teaming against our AI models. We leverage red teaming firms to complement our in-house testing in areas such as safety, security, privacy, fairness, and veracity-related topics. We also work with specialized firms and academics to red-team our models for specialized areas such as Cybersecurity and Chemical, Biological, Radiological, and Nuclear (CBRN) capabilities.
 
 ## Safety
 
@@ -250,44 +232,44 @@ We encourage customers to build and operate their applications responsibly, as d
 
 The performance of any application using Amazon Nova 2.5 Sonic depends on the design of the customer workflow, including the factors discussed below:
 
-• Effectiveness Criteria: Customers should define and enforce criteria for the kinds of use cases they will implement, and, for each use case, further define criteria for the inputs and outputs permitted, and for how humans should employ their own judgment to determine final results. These criteria should systematically address controllability, safety, fairness, and the key dimensions listed above.
+- Effectiveness Criteria: Customers should define and enforce criteria for the kinds of use cases they will implement, and, for each use case, further define criteria for the inputs and outputs permitted, and for how humans should employ their own judgment to determine final results. These criteria should systematically address controllability, safety, fairness, and the key dimensions listed above.
 
-• Configuration: In addition to the required text prompt, Amazon Nova 2.5 Sonic has various required and optional configuration parameters to help customers achieve the best results. For more information, see Amazon Nova User Guide.
+- Configuration: In addition to the required text prompt, Amazon Nova 2.5 Sonic has various required and optional configuration parameters to help customers achieve the best results. For more information, see Amazon Nova User Guide.
 
-• Prompt Engineering: The effectiveness of Amazon Nova 2.5 Sonic outputs depends on the design of the prompts (called prompt engineering). We provide guidance on prompt engineering here. Customers should consider using prompt templates to encode their lessons about the prompt designs that are most successful for their use cases.
+- Prompt Engineering: The effectiveness of Amazon Nova 2.5 Sonic outputs depends on the design of the prompts (called prompt engineering). We provide guidance on prompt engineering here. Customers should consider using prompt templates to encode their lessons about the prompt designs that are most successful for their use cases.
 
-• Human Oversight: If a customer's application workflow involves a high risk or sensitive use case, such as a decision that impacts an individual's rights or access to essential services, human review should be incorporated into the application workflow where appropriate.
+- Human Oversight: If a customer's application workflow involves a high risk or sensitive use case, such as a decision that impacts an individual's rights or access to essential services, human review should be incorporated into the application workflow where appropriate.
 
-• Performance Drift: A change in the types of prompts that a customer submits to Amazon Nova 2.5 Sonic might lead to different outputs. For example, switching to an unsupported language may cause the voice to drift in the speech response. To address these changes, customers should consider periodically retesting the performance of Amazon Nova 2.5 Sonic and adjust their workflow if necessary.
+- Performance Drift: A change in the types of prompts that a customer submits to Amazon Nova 2.5 Sonic might lead to different outputs. For example, switching to an unsupported language may cause the voice to drift in the speech response. To address these changes, customers should consider periodically retesting the performance of Amazon Nova 2.5 Sonic and adjust their workflow if necessary.
 
-• Updates: When we release new versions of Amazon Nova 2.5 Sonic, customers may experience changes in performance in their use cases. We will notify customers when we release a new version and will provide customers time to migrate from an old version to the new one. Customers should consider retesting the performance of the new versions on their use cases.
+- Updates: When we release new versions of Amazon Nova 2.5 Sonic, customers may experience changes in performance in their use cases. We will notify customers when we release a new version and will provide customers time to migrate from an old version to the new one. Customers should consider retesting the performance of the new versions on their use cases.
 
 ## Further information
 
-• For service documentation, see Amazon Nova User Guide.
+- For service documentation, see Amazon Nova User Guide.
 
-• For details on privacy and other legal considerations, see AWS’s Acceptable Use Policy, Responsible AI Policy, Legal, Compliance, Privacy.
+- For details on privacy and other legal considerations, see AWS’s Acceptable Use Policy, Responsible AI Policy, Legal, Compliance, Privacy.
 
-• For help optimizing a workflow, see Generative AI Innovation Center, AWS Customer Support, AWS Professional Services, Amazon SageMaker AI Ground Truth Plus, AWS Well-Architected.
+- For help optimizing a workflow, see Generative AI Innovation Center, AWS Customer Support, AWS Professional Services, Amazon SageMaker AI Ground Truth Plus, AWS Well-Architected.
 
-• For other tools to help customers work with foundation models, see Amazon Bedrock, Amazon Bedrock Guardrails, Amazon Bedrock Guardrails automated reasoning checks, Amazon Q developer, and Nova Understanding Models.
+- For other tools to help customers work with foundation models, see Amazon Bedrock, Amazon Bedrock Guardrails, Amazon Bedrock Guardrails automated reasoning checks, Amazon Q developer, and Nova Understanding Models.
 
-• If you have any questions or feedback about AWS AI Service Cards, please complete this form.
+- If you have any questions or feedback about AWS AI Service Cards, please complete this form.
 
 ## Glossary
 
-• Controllability: Steering system behavior to reflect system design goals
+- Controllability: Steering system behavior to reflect system design goals
 
-• Privacy & Security: Appropriately obtaining, using and protecting data and models
+- Privacy & Security: Appropriately obtaining, using and protecting data and models
 
-• Safety: Preventing harmful system output and misuse
+- Safety: Preventing harmful system output and misuse
 
-• Fairness: Considering impacts on different groups of stakeholders
+- Fairness: Considering impacts on different groups of stakeholders
 
-• Explainability: Understanding and evaluating system outputs
+- Explainability: Understanding and evaluating system outputs
 
-• Veracity & Robustness: Achieving correct system outputs, even with unexpected or adversarial inputs
+- Veracity & Robustness: Achieving correct system outputs, even with unexpected or adversarial inputs
 
-• Transparency: Enabling stakeholders to make informed choices about their engagement with an AI system
+- Transparency: Enabling stakeholders to make informed choices about their engagement with an AI system
 
-• Governance: Embedding best practices within the AI supply chain, including providers and deployers
+- Governance: Embedding best practices within the AI supply chain, including providers and deployers

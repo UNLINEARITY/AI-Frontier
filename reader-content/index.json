@@ -428,7 +428,7 @@
         }
       ],
       "sections": 21,
-      "units": 138,
+      "units": 89,
       "doc_meta": {
         "id": "agibot:act2goal--arxiv-v1--source-8b274638",
         "title": "Act2Goal: From World Model To General Goal-conditioned Policy",
@@ -2573,8 +2573,8 @@
       "ocr_markdown": "ocr/amazon/system-cards/amazon-ergo-service-card/amazon-ergo-service-card.md",
       "ocr_sha256": "c510c2938cb70d1f8d48e1cda5c8154e9b5fd76a3affbd33fdce0eb5191f98ea",
       "document_path": "reader-content/amazon/amazon-ergo-service-card/fulltext.md",
-      "sections": 16,
-      "units": 33,
+      "sections": 12,
+      "units": 29,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -2613,8 +2613,8 @@
       "ocr_markdown": "ocr/amazon/system-cards/amazon-nova-2-5-sonic-service-card/amazon-nova-2-5-sonic-service-card.md",
       "ocr_sha256": "c19ffc635953dbe548ea1c84a100744691ac62d3c43b240682964f30922ad235",
       "document_path": "reader-content/amazon/amazon-nova-2-5-sonic-service-card/fulltext.md",
-      "sections": 41,
-      "units": 101,
+      "sections": 36,
+      "units": 97,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -2823,8 +2823,8 @@
       "ocr_markdown": "ocr/amazon/system-cards/nova-act-service-card/nova-act-service-card.md",
       "ocr_sha256": "654201e65142d8a9aca24be8f196054e2a920d2869242533fb690adac845b481",
       "document_path": "reader-content/amazon/nova-act-service-card/fulltext.md",
-      "sections": 30,
-      "units": 101,
+      "sections": 27,
+      "units": 96,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -3320,8 +3320,8 @@
       "ocr_markdown": "ocr/anthropic/model-cards/claude-2-model-card--appendix-v1/claude-2-model-card--appendix-v1.md",
       "ocr_sha256": "af5ca452934f3164b86ae6b5d56df9340cd59a9c46842b1f7d6fdfd818b55856",
       "document_path": "reader-content/anthropic/claude-2-model-card/fulltext.md",
-      "sections": 33,
-      "units": 74,
+      "sections": 29,
+      "units": 73,
       "images": [
         {
           "path": "reader-content/anthropic/claude-2-model-card/images/0e85ba3da74d68c72882d99e79e647f4d1f5af8aa326cafb5d3b88933824459e.webp",
@@ -3459,7 +3459,7 @@
       "ocr_sha256": "b8cfb821ba715fed7e9431d2c631e1ea9f6410c0676fdb5bb68193fccc2fc4a1",
       "document_path": "reader-content/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/fulltext.md",
       "sections": 21,
-      "units": 74,
+      "units": 75,
       "images": [
         {
           "path": "reader-content/anthropic/claude-3-5-haiku-and-upgraded-sonnet-model-card-addendum/images/7770ecfa52500eb7c7b0b16ef1f29529ac2fd1599208f26f5b4f090fd7cae07e.webp",
@@ -3542,8 +3542,8 @@
       "ocr_markdown": "ocr/anthropic/model-cards/claude-3-model-card/claude-3-model-card.md",
       "ocr_sha256": "a67be8f4e8a1ced4dc9a2e3287ab220c3213082b01428d21432af06215d5cf53",
       "document_path": "reader-content/anthropic/claude-3-model-card/fulltext.md",
-      "sections": 101,
-      "units": 290,
+      "sections": 88,
+      "units": 305,
       "images": [
         {
           "path": "reader-content/anthropic/claude-3-model-card/images/7cacc93ae16f2894778b00b2a45a5701a47e5c82fa30579910c52c1196908d2b.webp",
@@ -3983,8 +3983,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-fable-5-1-and-mythos-5-1-system-card/claude-fable-5-1-and-mythos-5-1-system-card.md",
       "ocr_sha256": "ddad39d1d4944efdfeb6d3f2bb7a8375872ba32ca3335ee64a35b3f722bce68a",
       "document_path": "reader-content/anthropic/claude-fable-5-1-and-mythos-5-1-system-card/fulltext.md",
-      "sections": 234,
-      "units": 867,
+      "sections": 215,
+      "units": 886,
       "images": [
         {
           "path": "reader-content/anthropic/claude-fable-5-1-and-mythos-5-1-system-card/images/d57bb1e3f16c002dc08225e431dd5467de5fefec94a2fae7f93d58fae2f30192.webp",
@@ -5152,8 +5152,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-fable-5-2-and-mythos-5-2-system-card/claude-fable-5-2-and-mythos-5-2-system-card.md",
       "ocr_sha256": "db5733f77689310f825cdacdf10317d159be4826518fe113de25e60a1a972311",
       "document_path": "reader-content/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/fulltext.md",
-      "sections": 301,
-      "units": 1048,
+      "sections": 212,
+      "units": 1119,
       "images": [
         {
           "path": "reader-content/anthropic/claude-fable-5-2-and-mythos-5-2-system-card/images/39b0a5179286866299438614b25c5247f3be793e1971bde7a58c818c12cc2205.webp",
@@ -6805,8 +6805,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-fable-5-and-mythos-5-system-card/claude-fable-5-and-mythos-5-system-card.md",
       "ocr_sha256": "db6c376d0f73795d068b914e1613a8c2f6f61af8a79075db3e743b56ecc1d67b",
       "document_path": "reader-content/anthropic/claude-fable-5-and-mythos-5-system-card/fulltext.md",
-      "sections": 341,
-      "units": 1238,
+      "sections": 310,
+      "units": 1218,
       "images": [
         {
           "path": "reader-content/anthropic/claude-fable-5-and-mythos-5-system-card/images/480252f02e8b2f48a25091dc08c24c8f58da3e46115382ebaf29c682440c28c4.webp",
@@ -8442,8 +8442,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-haiku-4-5-system-card/claude-haiku-4-5-system-card.md",
       "ocr_sha256": "9e989ce7d58054e1789d91c541d1859f64af6b653134905baa4900761d22c3bc",
       "document_path": "reader-content/anthropic/claude-haiku-4-5-system-card/fulltext.md",
-      "sections": 56,
-      "units": 188,
+      "sections": 55,
+      "units": 185,
       "images": [
         {
           "path": "reader-content/anthropic/claude-haiku-4-5-system-card/images/66b94e0316aac300e60178ad36bd449fabe4db5edc22b5561a60477524080f2c.webp",
@@ -8553,8 +8553,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-haiku-5-5-system-card/claude-haiku-5-5-system-card.md",
       "ocr_sha256": "432bc2962cf488628e979ed744da8f48f0ebb4a08af0dd79a8e9f34d20db2301",
       "document_path": "reader-content/anthropic/claude-haiku-5-5-system-card/fulltext.md",
-      "sections": 190,
-      "units": 502,
+      "sections": 182,
+      "units": 497,
       "images": [
         {
           "path": "reader-content/anthropic/claude-haiku-5-5-system-card/images/1f8039b668e10350bb500674c2410ed5d33fb58cca2213eb9fc71cf68b503858.webp",
@@ -9526,8 +9526,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-4-1-system-card/claude-opus-4-1-system-card.md",
       "ocr_sha256": "1692adf00acd8f4da6f33a9f397637a03bbadc3acd136fb3cb4b6c42460d98ec",
       "document_path": "reader-content/anthropic/claude-opus-4-1-system-card/fulltext.md",
-      "sections": 38,
-      "units": 104,
+      "sections": 35,
+      "units": 101,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-4-1-system-card/images/e58a970fa76c15fc84451108b0fd6e052ebc7373547513869f1cf0c3b803b6e9.webp",
@@ -9630,8 +9630,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-4-5-system-card/claude-opus-4-5-system-card.md",
       "ocr_sha256": "c0a9d35e4a580da843bd7cdd9e346df85131fbd9fe442a03a9743b7a306bf287",
       "document_path": "reader-content/anthropic/claude-opus-4-5-system-card/fulltext.md",
-      "sections": 252,
-      "units": 743,
+      "sections": 248,
+      "units": 715,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-4-5-system-card/images/8afaefeee45ba2cb949b3e5c2b9e598e200219ea8c304807e637d55af4745a51.webp",
@@ -10384,8 +10384,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-4-6-system-card/claude-opus-4-6-system-card.md",
       "ocr_sha256": "78c600c92b24c269c050d92427fd1b791c26cece77c31f105653515a09d3f778",
       "document_path": "reader-content/anthropic/claude-opus-4-6-system-card/fulltext.md",
-      "sections": 331,
-      "units": 1033,
+      "sections": 302,
+      "units": 1044,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-4-6-system-card/images/6f502e9da4bcc52e6dae446f595b16d86c79d286a53f1f815c363cb307a04803.webp",
@@ -11378,8 +11378,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-4-7-system-card/claude-opus-4-7-system-card.md",
       "ocr_sha256": "36bf5584494bc8476dbcf07d9743fb9e19b2cd71295e2994ee3d3b9de2469bb6",
       "document_path": "reader-content/anthropic/claude-opus-4-7-system-card/fulltext.md",
-      "sections": 252,
-      "units": 1038,
+      "sections": 242,
+      "units": 1120,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-4-7-system-card/images/3e3263c425eff11bcdb96767b3a4b988cdbbcb587b9493d2fbb82b124171f620.webp",
@@ -12378,8 +12378,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-4-8-system-card/claude-opus-4-8-system-card.md",
       "ocr_sha256": "61ba74f79f82b8f50dd43d0e178e93d5f9636ad1afc6674e3b990101f8ed57f1",
       "document_path": "reader-content/anthropic/claude-opus-4-8-system-card/fulltext.md",
-      "sections": 256,
-      "units": 976,
+      "sections": 254,
+      "units": 944,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-4-8-system-card/images/5e3ce9ddb8228600fe72b49d123b529461447b5ed0d8641dfe87791d6320e721.webp",
@@ -13530,8 +13530,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-5-5-system-card/claude-opus-5-5-system-card.md",
       "ocr_sha256": "58cd1ec06a830ebc7d1a8cd7678507064aa1022494324879f814ced051879991",
       "document_path": "reader-content/anthropic/claude-opus-5-5-system-card/fulltext.md",
-      "sections": 222,
-      "units": 923,
+      "sections": 231,
+      "units": 910,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-5-5-system-card/images/8ee97f26700eb92590ceecc2875c1ffec651d678680ceddfbb9fb195f83f6daf.webp",
@@ -14705,8 +14705,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-opus-5-system-card/claude-opus-5-system-card.md",
       "ocr_sha256": "4f46c315bc987f8f34b53389941e6e19c7621c6d96adb5ffd66fa88cab3ac9e4",
       "document_path": "reader-content/anthropic/claude-opus-5-system-card/fulltext.md",
-      "sections": 241,
-      "units": 866,
+      "sections": 217,
+      "units": 861,
       "images": [
         {
           "path": "reader-content/anthropic/claude-opus-5-system-card/images/55e5ef9e723f7fff8aa7374637e4f506714d7ac86f6dea5227fb24c0672155fa.webp",
@@ -15754,7 +15754,7 @@
       "ocr_sha256": "35314198b5aecfc3ac3cb214d8ca6c6fc9b3a2adc0f3a6f5c430789a501bf3fb",
       "document_path": "reader-content/anthropic/claude-sonnet-3-5-model-card/fulltext.md",
       "sections": 13,
-      "units": 23,
+      "units": 24,
       "images": [
         {
           "path": "reader-content/anthropic/claude-sonnet-3-5-model-card/images/1b8b746e2d39b335728013718808a7333abcdaf1c8980187b013c8eb468e9b46.webp",
@@ -15828,7 +15828,7 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-sonnet-3-7-system-card/claude-sonnet-3-7-system-card.md",
       "ocr_sha256": "d0fcf68ab1b6292a727b9f845daed2845c60202286325dbef095672ee4bfacd5",
       "document_path": "reader-content/anthropic/claude-sonnet-3-7-system-card/fulltext.md",
-      "sections": 91,
+      "sections": 90,
       "units": 300,
       "images": [
         {
@@ -16151,8 +16151,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-sonnet-4-5-system-card/claude-sonnet-4-5-system-card.md",
       "ocr_sha256": "810d7fca56af205d0213dd2c030400fb3e76ceb69ad675c3347da215cd0fda15",
       "document_path": "reader-content/anthropic/claude-sonnet-4-5-system-card/fulltext.md",
-      "sections": 200,
-      "units": 694,
+      "sections": 196,
+      "units": 686,
       "images": [
         {
           "path": "reader-content/anthropic/claude-sonnet-4-5-system-card/images/c57384fdef94e3452f0ee088aa6fffce285516f23e0c9246e4054445719359a8.webp",
@@ -16824,8 +16824,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-sonnet-4-6-system-card/claude-sonnet-4-6-system-card.md",
       "ocr_sha256": "deced13e28e5aa5a670f57be7ba4e39e4e29f42a032a301a41bede7287028b43",
       "document_path": "reader-content/anthropic/claude-sonnet-4-6-system-card/fulltext.md",
-      "sections": 230,
-      "units": 558,
+      "sections": 224,
+      "units": 554,
       "images": [
         {
           "path": "reader-content/anthropic/claude-sonnet-4-6-system-card/images/1b0d23b2dec8a22d836934fb233fa4908a8dd3b53c4c516c317fe8b1b2cfa646.webp",
@@ -17503,8 +17503,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-sonnet-4-and-opus-4-system-card/claude-sonnet-4-and-opus-4-system-card.md",
       "ocr_sha256": "ac5d7d94629db165b35a83cdbd9d2362485ba331a78b3c724554d57f54934152",
       "document_path": "reader-content/anthropic/claude-sonnet-4-and-opus-4-system-card/fulltext.md",
-      "sections": 261,
-      "units": 650,
+      "sections": 249,
+      "units": 657,
       "images": [
         {
           "path": "reader-content/anthropic/claude-sonnet-4-and-opus-4-system-card/images/1b53c45ada0df33835ccba5b3d7ee67e50669bdeb8130e54ba518d2747364230.webp",
@@ -17834,7 +17834,7 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-sonnet-5-5-system-card/claude-sonnet-5-5-system-card.md",
       "ocr_sha256": "8b1df04b0482691ea631ed28e368add5508e41a3065c30f4ecc48a21baac69c4",
       "document_path": "reader-content/anthropic/claude-sonnet-5-5-system-card/fulltext.md",
-      "sections": 171,
+      "sections": 173,
       "units": 567,
       "images": [
         {
@@ -18797,8 +18797,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/claude-sonnet-5-system-card/claude-sonnet-5-system-card.md",
       "ocr_sha256": "40cfe19550c825c9c524d4eded15b99ad753ad6db2540a30c9bff82ce0a49f75",
       "document_path": "reader-content/anthropic/claude-sonnet-5-system-card/fulltext.md",
-      "sections": 186,
-      "units": 587,
+      "sections": 183,
+      "units": 583,
       "images": [
         {
           "path": "reader-content/anthropic/claude-sonnet-5-system-card/images/19ed7be94459fe98cbbb8fe494afc00b16bf53f0855b6a87049160d516fa7de0.webp",
@@ -19704,7 +19704,7 @@
       "ocr_markdown": "ocr/anthropic/technical-reports/flashprove-technical-report/flashprove-technical-report.md",
       "ocr_sha256": "621c72716e7da16e6c50b98d30a52f99e06933c34c8aead901ced0071a68202f",
       "document_path": "reader-content/anthropic/flashprove-technical-report--source-a2fe5e30/fulltext.md",
-      "sections": 15,
+      "sections": 13,
       "units": 112,
       "images": [
         {
@@ -19894,8 +19894,8 @@
       "ocr_markdown": "ocr/anthropic/system-cards/mythos-preview-system-card/mythos-preview-system-card.md",
       "ocr_sha256": "b03a0035b4d81510b6bd459aafcb53ef0b5808e8b28b46ce33345c337fb7691c",
       "document_path": "reader-content/anthropic/mythos-preview-system-card/fulltext.md",
-      "sections": 264,
-      "units": 1052,
+      "sections": 253,
+      "units": 1056,
       "images": [
         {
           "path": "reader-content/anthropic/mythos-preview-system-card/images/cb94a9907b8a8f29a6b7c496140684f2a27cc71d3757f39ced15be99abb938c6.webp",
@@ -22558,7 +22558,7 @@
       "source_url": "https://seed.bytedance.com/en/seed_model_portfolio",
       "document_path": "reader-content/bytedance/seed1-8-model-card/fulltext.md",
       "sections": 71,
-      "units": 368,
+      "units": 268,
       "images": [
         {
           "path": "reader-content/bytedance/seed1-8-model-card/images/1d1350ed4f55f559203939d7f2f3b11da0ae2f28ca4ca97df6936e92cf1344e3.webp",
@@ -22732,7 +22732,7 @@
       "source_url": "https://seed.bytedance.com/en/seed_model_portfolio",
       "document_path": "reader-content/bytedance/seed2-0-model-card/fulltext.md",
       "sections": 86,
-      "units": 645,
+      "units": 501,
       "images": [
         {
           "path": "reader-content/bytedance/seed2-0-model-card/images/02dfce22f3c8bcbf5e92230eac42a444d887e6939553036a341d2b93a992a04a.webp",
@@ -22961,8 +22961,8 @@
       "ocr_markdown": "ocr/bytedance/model-cards/seed2-1-model-card/seed2-1-model-card.md",
       "ocr_sha256": "9c33d3ed872ea99fd41f668b1dd4851a4a5989b1b1169b83dcfc0f07c58a7b5f",
       "document_path": "reader-content/bytedance/seed2-1-model-card/fulltext.md",
-      "sections": 114,
-      "units": 342,
+      "sections": 124,
+      "units": 350,
       "images": [
         {
           "path": "reader-content/bytedance/seed2-1-model-card/images/493fb34ef832da9c5bcf703ed38a583633481ffdbe82de31672f247d164990c3.webp",
@@ -32719,7 +32719,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-2-5-computer-use-model-card/gemini-2-5-computer-use-model-card.md",
       "ocr_sha256": "1f125a5ad1d8d9a3ef1657151624c4dc0a6189fcdaf4641072c6596689704bd7",
       "document_path": "reader-content/google/gemini-2-5-computer-use-model-card/fulltext.md",
-      "sections": 6,
+      "sections": 5,
       "units": 36,
       "images": [],
       "table_image_fallbacks": [],
@@ -32760,7 +32760,7 @@
       "ocr_sha256": "d09472eb628104ee01bbdb242167443dd87e249338dd073adcfeecb232fd3d62",
       "document_path": "reader-content/google/gemini-2-5-deep-think-model-card/fulltext.md",
       "sections": 21,
-      "units": 117,
+      "units": 125,
       "images": [
         {
           "path": "reader-content/google/gemini-2-5-deep-think-model-card/images/ed17d3cb3963e1dadadbcb4f6162a9f79c20f7b3be76657fa53e4a21486c65e6.webp",
@@ -32861,8 +32861,8 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-2-5-flash-and-gemini-2-5-flash-image-model-card/gemini-2-5-flash-and-gemini-2-5-flash-image-model-card.md",
       "ocr_sha256": "70c89ca7b1266ac7c73ed65f6d6b15154804b6dca59bb87fa0f4e9aa82d7b1f0",
       "document_path": "reader-content/google/gemini-2-5-flash-and-gemini-2-5-flash-image-model-card/fulltext.md",
-      "sections": 10,
-      "units": 72,
+      "sections": 7,
+      "units": 73,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -32942,7 +32942,7 @@
       "ocr_sha256": "84a9b37dfec3867e9e3c12760519434088e67cfd1b066fbdd60866a250704606",
       "document_path": "reader-content/google/gemini-2-5-pro-model-card/fulltext.md",
       "sections": 14,
-      "units": 131,
+      "units": 129,
       "images": [
         {
           "path": "reader-content/google/gemini-2-5-pro-model-card/images/9f7ef47f864ae643b7b088eccdbf11e2bbbbda6fc932d2a8cb213ea32cae38ac.webp",
@@ -33295,8 +33295,8 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-3-1-flash-image-model-card/gemini-3-1-flash-image-model-card.md",
       "ocr_sha256": "c36f30d97e53a6cb3095ddc7c4ba2aa3166da6282aea28f0bc447ec7806aa272",
       "document_path": "reader-content/google/gemini-3-1-flash-image-model-card/fulltext.md",
-      "sections": 11,
-      "units": 76,
+      "sections": 8,
+      "units": 78,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -33335,7 +33335,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-3-1-flash-lite-image-model-card/gemini-3-1-flash-lite-image-model-card.md",
       "ocr_sha256": "6b941579107f161aa2353f0d268bd2e0dabca5e3e69ece804e21ad89c341255b",
       "document_path": "reader-content/google/gemini-3-1-flash-lite-image-model-card/fulltext.md",
-      "sections": 9,
+      "sections": 8,
       "units": 66,
       "images": [],
       "table_image_fallbacks": [],
@@ -33496,7 +33496,7 @@
       "ocr_sha256": "2a95537ebc06121cfd7a6496ec25a32f50a2aee1ff867034a277a7ec65dbc14a",
       "document_path": "reader-content/google/gemini-3-5-flash-lite-model-card/fulltext.md",
       "sections": 28,
-      "units": 36,
+      "units": 34,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -33536,7 +33536,7 @@
       "ocr_sha256": "b9f5eb026fa10835c94a85b7ad5fc798f99a4683105b17164cecb9058c4b1af6",
       "document_path": "reader-content/google/gemini-3-5-flash-model-card/fulltext.md",
       "sections": 8,
-      "units": 39,
+      "units": 38,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -33615,7 +33615,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-3-7-flash-model-card/gemini-3-7-flash-model-card.md",
       "ocr_sha256": "6528acc7162ef9bee678842c0c9034c0b2a0906925d8468bcb36a8fbf4eb293f",
       "document_path": "reader-content/google/gemini-3-7-flash-model-card/fulltext.md",
-      "sections": 28,
+      "sections": 27,
       "units": 39,
       "images": [],
       "table_image_fallbacks": [],
@@ -33695,7 +33695,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-3-8-flash-model-card/gemini-3-8-flash-model-card.md",
       "ocr_sha256": "b926a50ac9edaeb3517b25a853cfe2cbde7ee70b49eafc36aaf5d8dbf33db32c",
       "document_path": "reader-content/google/gemini-3-8-flash-model-card/fulltext.md",
-      "sections": 28,
+      "sections": 27,
       "units": 37,
       "images": [],
       "table_image_fallbacks": [],
@@ -33815,7 +33815,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-3-pro-model-card/gemini-3-pro-model-card.md",
       "ocr_sha256": "3fad83464f7e22845f73b72c8684d4332b2c6b61a73ea190c660f990eb4a5362",
       "document_path": "reader-content/google/gemini-3-pro-model-card/fulltext.md",
-      "sections": 10,
+      "sections": 9,
       "units": 63,
       "images": [],
       "table_image_fallbacks": [],
@@ -33855,7 +33855,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-4-argon-model-card/gemini-4-argon-model-card.md",
       "ocr_sha256": "40dcf954da1e44e3bfcbf560128a5fd8d881f11ce457bbdbab56258cad01455d",
       "document_path": "reader-content/google/gemini-4-argon-model-card/fulltext.md",
-      "sections": 29,
+      "sections": 28,
       "units": 64,
       "images": [],
       "table_image_fallbacks": [],
@@ -33896,7 +33896,7 @@
       "ocr_sha256": "ba741ab2ad0552c406eaa50edc000659a617ef2a51270c14e2c2feedc7f75f07",
       "document_path": "reader-content/google/gemini-4-argon-safety-and-security-report/fulltext.md",
       "sections": 203,
-      "units": 988,
+      "units": 973,
       "images": [
         {
           "path": "reader-content/google/gemini-4-argon-safety-and-security-report/images/a52889c4ea73dfa70f85bd60e9e9026d7a1380c0b3b488cbf0547a6a724ff855.webp",
@@ -34790,8 +34790,8 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-4-audio-model-card/gemini-4-audio-model-card.md",
       "ocr_sha256": "5de21098acdebd24e26ba4b9a102e654503a7d6f663375f5d7920a266ae3fa55",
       "document_path": "reader-content/google/gemini-4-audio-model-card/fulltext.md",
-      "sections": 27,
-      "units": 46,
+      "sections": 25,
+      "units": 48,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -34830,7 +34830,7 @@
       "ocr_markdown": "ocr/google/model-cards/gemini-4-carbon-model-card/gemini-4-carbon-model-card.md",
       "ocr_sha256": "e478f8d7a8234a409e5798251010880ac782e6637d97b06743807ff06dd3764a",
       "document_path": "reader-content/google/gemini-4-carbon-model-card/fulltext.md",
-      "sections": 29,
+      "sections": 28,
       "units": 44,
       "images": [],
       "table_image_fallbacks": [],
@@ -34870,8 +34870,8 @@
       "ocr_markdown": "ocr/google/system-cards/gemini-4-carbon-safety-and-security-report/gemini-4-carbon-safety-and-security-report.md",
       "ocr_sha256": "69082484a7e2c011aec109a08f840cb5bc3503621ee7a168122d7b7ce86e694b",
       "document_path": "reader-content/google/gemini-4-carbon-safety-and-security-report/fulltext.md",
-      "sections": 107,
-      "units": 393,
+      "sections": 104,
+      "units": 380,
       "images": [
         {
           "path": "reader-content/google/gemini-4-carbon-safety-and-security-report/images/d44772333df730a6a68724fbb65c98402982496567c54f6c13bab61931fa7229.webp",
@@ -35390,8 +35390,8 @@
       "ocr_markdown": "ocr/google/system-cards/gemini-4-hydrogen-safety-and-security-report/gemini-4-hydrogen-safety-and-security-report.md",
       "ocr_sha256": "2af417b62f67de64f2cdfea8f44e7e6eb3050e6f4fbec6164f00969518d865cb",
       "document_path": "reader-content/google/gemini-4-hydrogen-safety-and-security-report/fulltext.md",
-      "sections": 93,
-      "units": 328,
+      "sections": 92,
+      "units": 322,
       "images": [
         {
           "path": "reader-content/google/gemini-4-hydrogen-safety-and-security-report/images/0d6f0b1b3f71eb8e79ddc259b05f3cd29b1d2be598ccf83ad5c92feea91fe8bb.webp",
@@ -35856,8 +35856,8 @@
       "ocr_markdown": "ocr/google/system-cards/gemini-4-neon-safety-and-security-report/gemini-4-neon-safety-and-security-report.md",
       "ocr_sha256": "b32e19ceb68f79e747963387f08c105028a9ac95e191bfefe22f596d6abe1aba",
       "document_path": "reader-content/google/gemini-4-neon-safety-and-security-report/fulltext.md",
-      "sections": 92,
-      "units": 295,
+      "sections": 90,
+      "units": 288,
       "images": [
         {
           "path": "reader-content/google/gemini-4-neon-safety-and-security-report/images/e044aeff8ac7d7bdd4b5e2e3dd2fae89868071474bbd03b025fdbdb2addfd680.webp",
@@ -37259,7 +37259,7 @@
       "ocr_sha256": "c82e6ea06f38961a48384452e0b6dbed4170ca4ed7aa365454d61ef55b36f34c",
       "document_path": "reader-content/google/gemini-robotics-er-2-model-card/fulltext.md",
       "sections": 24,
-      "units": 25,
+      "units": 24,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -39288,7 +39288,7 @@
       "ocr_sha256": "dfcddb677d23f6d27573b1919c7bd2c8a14008b2d47f7ddf29405e0c30bf0a14",
       "document_path": "reader-content/google/lyria-3-model-card/fulltext.md",
       "sections": 8,
-      "units": 38,
+      "units": 37,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -59469,8 +59469,8 @@
       "ocr_markdown": "ocr/meta/system-cards/muse-spark-1-1-evaluation-report/muse-spark-1-1-evaluation-report.md",
       "ocr_sha256": "f0f235323e1a72ff522f77c5c338623e6519e1ca499096e570dc3ea764474411",
       "document_path": "reader-content/meta/muse-spark-1-1-evaluation-report/fulltext.md",
-      "sections": 94,
-      "units": 382,
+      "sections": 92,
+      "units": 376,
       "images": [
         {
           "path": "reader-content/meta/muse-spark-1-1-evaluation-report/images/da2af0fd6d9c692cdf6b9a11bf414cf3ca817d7fa01c0daabcc1a8a50da5a970.webp",
@@ -60014,8 +60014,8 @@
       "ocr_markdown": "ocr/meta/system-cards/muse-spark-1-3-evaluation-report/muse-spark-1-3-evaluation-report.md",
       "ocr_sha256": "7f330f06dbdb64b0e461b4a15dd99620518838dd574ac09a000bb65ccd26c4fc",
       "document_path": "reader-content/meta/muse-spark-1-3-evaluation-report/fulltext.md",
-      "sections": 97,
-      "units": 530,
+      "sections": 94,
+      "units": 521,
       "images": [
         {
           "path": "reader-content/meta/muse-spark-1-3-evaluation-report/images/2641a058f0b14e12009dc74e109f16b1b03c978de057756f6a47bb990868f4ea.webp",
@@ -60569,8 +60569,8 @@
       "ocr_markdown": "ocr/meta/system-cards/muse-spark-open-evaluation-report/muse-spark-open-evaluation-report.md",
       "ocr_sha256": "afefad2fe67d91f4bbe677f2ba966c827c3a465fe2581ff8d5ca1af174ebec27",
       "document_path": "reader-content/meta/muse-spark-open-evaluation-report/fulltext.md",
-      "sections": 70,
-      "units": 333,
+      "sections": 66,
+      "units": 331,
       "images": [
         {
           "path": "reader-content/meta/muse-spark-open-evaluation-report/images/c529db673842a99c67e12c01ddcfeb1a23b08822c844a8b8e5c1f5deac5329cf.webp",
@@ -60914,8 +60914,8 @@
       "source_sha256": "977d071052e3f5dc267e1022671babf6a7967111f9bf2ad84e88b6419b405e61",
       "source_url": "https://arxiv.org/abs/2606.12429",
       "document_path": "reader-content/meta/muse-spark-safety-and-preparedness-report/fulltext.md",
-      "sections": 87,
-      "units": 949,
+      "sections": 121,
+      "units": 885,
       "images": [
         {
           "path": "reader-content/meta/muse-spark-safety-and-preparedness-report/images/02176c77c4dbb7eb1759873ce33d214c8d62e1e55adfb64a6e85d3a04dda0e08.webp",
@@ -61634,8 +61634,8 @@
       "ocr_markdown": "ocr/meta/technical-reports/nllb-200-technical-report--arxiv-v3/nllb-200-technical-report--arxiv-v3.md",
       "ocr_sha256": "156a48ca284fd9a2025b00435a6713651abb4dbbfe886d055e60fddda23a4cec",
       "document_path": "reader-content/meta/nllb-200-technical-report/fulltext.md",
-      "sections": 173,
-      "units": 792,
+      "sections": 160,
+      "units": 810,
       "images": [
         {
           "path": "reader-content/meta/nllb-200-technical-report/images/3ef33d0fbddb36c10d1e8ed1a0aa80b0c1c9a64439650fa336647e4a43edea23.webp",
@@ -71320,7 +71320,7 @@
       "ocr_markdown": "ocr/microsoft/model-cards/mai-code-1-1-flash-model-card/mai-code-1-1-flash-model-card.md",
       "ocr_sha256": "d6dd4056f3fd5aa2abb837da5e831b1e8f3be80b95907a01bc70c2ff1bab08e8",
       "document_path": "reader-content/microsoft/mai-code-1-1-flash-model-card/fulltext.md",
-      "sections": 23,
+      "sections": 22,
       "units": 23,
       "images": [],
       "table_image_fallbacks": [],
@@ -71360,7 +71360,7 @@
       "ocr_markdown": "ocr/microsoft/model-cards/mai-code-2-and-mai-code-2-flash-model-card/mai-code-2-and-mai-code-2-flash-model-card.md",
       "ocr_sha256": "a2fbcaffa0411e9df7cc4bc04477ddefec44494debbdf06984646c42dd991434",
       "document_path": "reader-content/microsoft/mai-code-2-and-mai-code-2-flash-model-card/fulltext.md",
-      "sections": 38,
+      "sections": 39,
       "units": 137,
       "images": [],
       "table_image_fallbacks": [],
@@ -71401,7 +71401,7 @@
       "ocr_sha256": "87f87ce34a3ecc0543294b8b97fa7772718920a97508584343cf2c5a49aa4962",
       "document_path": "reader-content/microsoft/mai-cyber-1-1-flash-ora-model-card/fulltext.md",
       "sections": 20,
-      "units": 37,
+      "units": 35,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -71440,7 +71440,7 @@
       "ocr_markdown": "ocr/microsoft/model-cards/mai-cyber-1-flash-model-card/mai-cyber-1-flash-model-card.md",
       "ocr_sha256": "b81e7d516c303192a74188fc12ddd295abe62b006bc97a860f677a9990c09e29",
       "document_path": "reader-content/microsoft/mai-cyber-1-flash-model-card/fulltext.md",
-      "sections": 21,
+      "sections": 19,
       "units": 40,
       "images": [],
       "table_image_fallbacks": [],
@@ -71480,8 +71480,8 @@
       "ocr_markdown": "ocr/microsoft/model-cards/mai-image-2-6-model-card/mai-image-2-6-model-card.md",
       "ocr_sha256": "41ac0610e6859473e0eef0e9f7740593de2b4fab6acc89a96d28498c30c50a9d",
       "document_path": "reader-content/microsoft/mai-image-2-6-model-card/fulltext.md",
-      "sections": 12,
-      "units": 31,
+      "sections": 13,
+      "units": 32,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -71560,8 +71560,8 @@
       "ocr_markdown": "ocr/microsoft/technical-reports/mai-thinking-1-technical-report/mai-thinking-1-technical-report.md",
       "ocr_sha256": "7aa2cd2e22da7c3af091d584faceb01e97f3c2f3c0562396d283eba395cf2721",
       "document_path": "reader-content/microsoft/mai-thinking-1-technical-report/fulltext.md",
-      "sections": 123,
-      "units": 548,
+      "sections": 114,
+      "units": 544,
       "images": [
         {
           "path": "reader-content/microsoft/mai-thinking-1-technical-report/images/40a9af2b43043f917768561870c5dc2cf3835b2b881fbf1233eb1d2cd24bb141.webp",
@@ -71902,8 +71902,8 @@
       "ocr_markdown": "ocr/microsoft/model-cards/mai-transcribe-2-model-card/mai-transcribe-2-model-card.md",
       "ocr_sha256": "b03d5f27f66bc36cb1857579992254a2c63e731e84a5d16d9265ea6461f6dc47",
       "document_path": "reader-content/microsoft/mai-transcribe-2-model-card/fulltext.md",
-      "sections": 21,
-      "units": 38,
+      "sections": 20,
+      "units": 37,
       "images": [
         {
           "path": "reader-content/microsoft/mai-transcribe-2-model-card/images/1ea878a7fe89890107e741d6480c69cfe188871b6444e0e994f544d68fdc2d5e.webp",
@@ -83838,8 +83838,8 @@
       "ocr_markdown": "ocr/nvidia/technical-reports/gr00t-2/gr00t-2.md",
       "ocr_sha256": "30b01b6451eefb9020ad707b0b7dc857575110c1ce496d32064c26121c0ba029",
       "document_path": "reader-content/nvidia/gr00t-2/fulltext.md",
-      "sections": 152,
-      "units": 687,
+      "sections": 134,
+      "units": 705,
       "images": [
         {
           "path": "reader-content/nvidia/gr00t-2/images/88a7eb669b3b54aad4f8f4a362c6bd4715186960106ce4607a05db89583e613c.webp",
@@ -86456,8 +86456,8 @@
       "ocr_markdown": "ocr/nvidia/technical-reports/nemotron-3-5-transcribe-technical-report/nemotron-3-5-transcribe-technical-report.md",
       "ocr_sha256": "fdd7f9c7f564119ab4cdab61c4b5c76a49f8b25f5a10a4b35f8f937e958e7920",
       "document_path": "reader-content/nvidia/nemotron-3-5-transcribe-technical-report/fulltext.md",
-      "sections": 74,
-      "units": 269,
+      "sections": 73,
+      "units": 263,
       "images": [
         {
           "path": "reader-content/nvidia/nemotron-3-5-transcribe-technical-report/images/229b78602bfd9cd6e2c8b6057d8a23ee56c00512cc7441b4076c07f88856f141.webp",
@@ -88695,7 +88695,7 @@
       "ocr_markdown": "ocr/openai/system-cards/addendum-to-gpt-4o-system-card-native-image-generation/addendum-to-gpt-4o-system-card-native-image-generation.md",
       "ocr_sha256": "918f99f730dbd424e9c91ca985aaaa0a1457270c43c8eb76ec88300dea15663e",
       "document_path": "reader-content/openai/addendum-to-gpt-4o-system-card-native-image-generation/fulltext.md",
-      "sections": 45,
+      "sections": 62,
       "units": 124,
       "images": [],
       "table_image_fallbacks": [],
@@ -88735,8 +88735,8 @@
       "ocr_markdown": "ocr/openai/system-cards/addendum-to-gpt-5-2-system-card-gpt-5-2-codex/addendum-to-gpt-5-2-system-card-gpt-5-2-codex.md",
       "ocr_sha256": "d736368521b7d9d9ff5d4b7c1cbbbbed053c5f05eaed22bec94524bed278220f",
       "document_path": "reader-content/openai/addendum-to-gpt-5-2-system-card-gpt-5-2-codex/fulltext.md",
-      "sections": 33,
-      "units": 109,
+      "sections": 32,
+      "units": 107,
       "images": [
         {
           "path": "reader-content/openai/addendum-to-gpt-5-2-system-card-gpt-5-2-codex/images/58cda0d4f3303db5212b214ded9602721a25d06635140f902dbe7f7884b24ccf.webp",
@@ -88935,7 +88935,7 @@
       "ocr_sha256": "5fe8cec9525886825eafe040bfc90825b241b236bf3cbc248953d7d815424c8f",
       "document_path": "reader-content/openai/addendum-to-gpt-5-system-card-sensitive-conversations/fulltext.md",
       "sections": 7,
-      "units": 21,
+      "units": 19,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -88974,8 +88974,8 @@
       "ocr_markdown": "ocr/openai/system-cards/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol.md",
       "ocr_sha256": "62e2cfa828d807ba4ca3eb559d1c60c66e3d83038f85d8da5902dfce65762f4e",
       "document_path": "reader-content/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/fulltext.md",
-      "sections": 64,
-      "units": 130,
+      "sections": 62,
+      "units": 133,
       "images": [
         {
           "path": "reader-content/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-sol/images/72a4909daa89f2dc7d0aed005de3faaa2a5db5d166a00e9f5253d2fd87575861.webp",
@@ -89380,8 +89380,8 @@
       "ocr_markdown": "ocr/openai/system-cards/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra.md",
       "ocr_sha256": "cecc7234e3fb380e6ff4f47c67655738dab87cc254693f16834ea960af00d251",
       "document_path": "reader-content/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/fulltext.md",
-      "sections": 62,
-      "units": 120,
+      "sections": 50,
+      "units": 126,
       "images": [
         {
           "path": "reader-content/openai/addendum-to-gpt-6-astra-system-card-gpt-6-1-terra/images/cb473a64dc63d513dcf3424dd5e5a2ae2f29346a64a99287af34ab1880aca3b6.webp",
@@ -89700,8 +89700,8 @@
       "ocr_markdown": "ocr/openai/system-cards/addendum-to-gpt-6-luna-system-card-october-2026-update/addendum-to-gpt-6-luna-system-card-october-2026-update.md",
       "ocr_sha256": "00061cf6bace686a2bb203e25a33a700dd154236dd8d131f5f1d1515a68eb254",
       "document_path": "reader-content/openai/addendum-to-gpt-6-luna-system-card-october-2026-update/fulltext.md",
-      "sections": 39,
-      "units": 49,
+      "sections": 34,
+      "units": 52,
       "images": [
         {
           "path": "reader-content/openai/addendum-to-gpt-6-luna-system-card-october-2026-update/images/329106659e39f5d293b80537fb64991e227a9273b372d3acf8d1e4991962c340.webp",
@@ -89844,8 +89844,8 @@
       "ocr_markdown": "ocr/openai/system-cards/chatgpt-agent-system-card/chatgpt-agent-system-card.md",
       "ocr_sha256": "6eb351898777823b8bcfd435b7e6acf1d8f558bb95c588ca815d0f0b35de52a6",
       "document_path": "reader-content/openai/chatgpt-agent-system-card/fulltext.md",
-      "sections": 75,
-      "units": 258,
+      "sections": 74,
+      "units": 252,
       "images": [
         {
           "path": "reader-content/openai/chatgpt-agent-system-card/images/eef5ac9eb9bce8779a77090680dfd0bb31aa42260ac738aa5d2da19687dd5d7f.webp",
@@ -90088,7 +90088,7 @@
       "ocr_sha256": "ead8fdfe43ceaeb81952b3cfef7fcc7239c818323033de064166cef94d1b88f0",
       "document_path": "reader-content/openai/chatgpt-images-2-5-system-card/fulltext.md",
       "sections": 13,
-      "units": 40,
+      "units": 39,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -90167,8 +90167,8 @@
       "ocr_markdown": "ocr/openai/model-cards/csam-image-classifier-model-card/csam-image-classifier-model-card.md",
       "ocr_sha256": "1c5ac1c30739651ff7ac45f8eb9536ffe5b08225bb0121dc21b08544f8ec93e0",
       "document_path": "reader-content/openai/csam-image-classifier-model-card--source-011873c8/fulltext.md",
-      "sections": 31,
-      "units": 106,
+      "sections": 29,
+      "units": 98,
       "images": [
         {
           "path": "reader-content/openai/csam-image-classifier-model-card--source-011873c8/images/cf60b8ddf4c052d0268cfc83e459a083708f87cfe87d6c5c11c571c211ca4255.webp",
@@ -90499,8 +90499,8 @@
       "ocr_markdown": "ocr/openai/system-cards/expanding-dots-to-chatgpt-plus-system-card/expanding-dots-to-chatgpt-plus-system-card.md",
       "ocr_sha256": "4ec2b2db2037b77fc02559d3cd7c20db97c0daf0e21b131967b7c53a2630fdab",
       "document_path": "reader-content/openai/expanding-dots-to-chatgpt-plus-system-card--source-cf23dcae/fulltext.md",
-      "sections": 19,
-      "units": 30,
+      "sections": 16,
+      "units": 27,
       "images": [
         {
           "path": "reader-content/openai/expanding-dots-to-chatgpt-plus-system-card--source-cf23dcae/images/34c1ddbe8af702059c8bbeabc52736501de39c630d2f561fffedeacfaed645f9.webp",
@@ -91249,8 +91249,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-1-codex-max-system-card/gpt-5-1-codex-max-system-card.md",
       "ocr_sha256": "8d84edd0746a55e20319d61e6ea6b44ac444c945afd4d8ce227d599e21da346f",
       "document_path": "reader-content/openai/gpt-5-1-codex-max-system-card/fulltext.md",
-      "sections": 46,
-      "units": 150,
+      "sections": 45,
+      "units": 146,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-1-codex-max-system-card/images/8cf6265fff6b05cb51f4a015ecf76c93e1966972344ba21557de0452b46362bb.webp",
@@ -91465,8 +91465,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-3-codex-system-card/gpt-5-3-codex-system-card.md",
       "ocr_sha256": "b3129e46d0218cc0f0e4ef4be2571d5cd08083a462f05586f1ebb56fa8da5f2d",
       "document_path": "reader-content/openai/gpt-5-3-codex-system-card/fulltext.md",
-      "sections": 47,
-      "units": 200,
+      "sections": 46,
+      "units": 198,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-3-codex-system-card/images/d24b71dfcdd324e7658198154d6c30b958ec697ba51d81908e48036ac9710c06.webp",
@@ -91627,8 +91627,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-4-thinking-system-card/gpt-5-4-thinking-system-card.md",
       "ocr_sha256": "9d2cdec4d59a3d1901d8c45cc4c9d42a363301891f4cea16d05a5c0ac7ae66b0",
       "document_path": "reader-content/openai/gpt-5-4-thinking-system-card/fulltext.md",
-      "sections": 53,
-      "units": 184,
+      "sections": 52,
+      "units": 183,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-4-thinking-system-card/images/2e23d73ad7f3f93acfcb7798dab70737ba721908ee9e337a054ba8770501cac2.webp",
@@ -91837,8 +91837,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-5-instant-system-card/gpt-5-5-instant-system-card.md",
       "ocr_sha256": "f20f26312cf2ff6fe69f7b4bf9e46f604f5a08658a6592bb767842332f544bc5",
       "document_path": "reader-content/openai/gpt-5-5-instant-system-card/fulltext.md",
-      "sections": 32,
-      "units": 108,
+      "sections": 31,
+      "units": 106,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-5-instant-system-card/images/4f7ec3923e07d7d5fdfb68c8d202acf2d52729b4f827d549c6546bab91e32b3a.webp",
@@ -91950,8 +91950,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-5-system-card/gpt-5-5-system-card.md",
       "ocr_sha256": "73341c5cb12aa11b6b90b13d92df311459c3fe84be0839cb138a5c4120cb84b0",
       "document_path": "reader-content/openai/gpt-5-5-system-card/fulltext.md",
-      "sections": 70,
-      "units": 208,
+      "sections": 68,
+      "units": 203,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-5-system-card/images/4bfefa0650f7e81004372d766f1f3bd84df0e6db5bf3dc14cf10a03c9a9b1e63.webp",
@@ -92196,8 +92196,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-6-august-updates/gpt-5-6-august-updates.md",
       "ocr_sha256": "8fa150c0025ede3e0b91b59763119d375ea40689c3bb765a010766520fe8b14f",
       "document_path": "reader-content/openai/gpt-5-6-august-updates/fulltext.md",
-      "sections": 36,
-      "units": 129,
+      "sections": 34,
+      "units": 127,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-6-august-updates/images/20e5346adf1ff0ad4d4f71e718a4660923af755934984f304e136e220a5e5ba2.webp",
@@ -92309,8 +92309,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-6-preview-system-card/gpt-5-6-preview-system-card.md",
       "ocr_sha256": "cff30eddd57fd29c5a7816d6f61cf590723545b27c570d630b46cdcdd26092be",
       "document_path": "reader-content/openai/gpt-5-6-preview-system-card/fulltext.md",
-      "sections": 74,
-      "units": 267,
+      "sections": 71,
+      "units": 260,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-6-preview-system-card/images/a1aa81e4eb2bac1d4dc3492ea86b01cd3d7468c7ce22552ed2864cf30fc89f62.webp",
@@ -92789,8 +92789,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-5-6-system-card/gpt-5-6-system-card.md",
       "ocr_sha256": "6095f41e506573096fceaf2200d18af27278a1eca4f91519d906ce7c6afc6f11",
       "document_path": "reader-content/openai/gpt-5-6-system-card/fulltext.md",
-      "sections": 79,
-      "units": 288,
+      "sections": 77,
+      "units": 283,
       "images": [
         {
           "path": "reader-content/openai/gpt-5-6-system-card/images/a1aa81e4eb2bac1d4dc3492ea86b01cd3d7468c7ce22552ed2864cf30fc89f62.webp",
@@ -93616,8 +93616,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-6-2-astra-and-sol-system-card/gpt-6-2-astra-and-sol-system-card.md",
       "ocr_sha256": "6e9a68f94498fcc35ab4b01177864a50423ca12d9fea98606c6ecd780cb89816",
       "document_path": "reader-content/openai/gpt-6-2-astra-and-sol-system-card/fulltext.md",
-      "sections": 105,
-      "units": 562,
+      "sections": 124,
+      "units": 566,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-2-astra-and-sol-system-card/images/80665c3b054e827871e4c19f1cb0f8e8862f1edcc8cc30df56ae25b0fc72429f.webp",
@@ -94217,8 +94217,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-6-2-in-chatgpt-system-card/gpt-6-2-in-chatgpt-system-card.md",
       "ocr_sha256": "4d49b5ccf1c6511b8824d21147a3751c4c4ff2377a5375f5e4aaa8ae34a60a53",
       "document_path": "reader-content/openai/gpt-6-2-in-chatgpt-system-card/fulltext.md",
-      "sections": 54,
-      "units": 145,
+      "sections": 49,
+      "units": 151,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-2-in-chatgpt-system-card/images/8bde03706ab3ffe5dbbb3a194587508c9ccc9897c18b2499580439e00508f3da.webp",
@@ -94400,8 +94400,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-6-3-astra-system-card/gpt-6-3-astra-system-card.md",
       "ocr_sha256": "36ade4d38ea8bf47cfe84b20064b9206f2776aeb06609cfc9214fe30c954392b",
       "document_path": "reader-content/openai/gpt-6-3-astra-system-card/fulltext.md",
-      "sections": 86,
-      "units": 446,
+      "sections": 112,
+      "units": 445,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-3-astra-system-card/images/9077a8787ad9073625a65c9e250b497d02d59a89942c465a12d679e451d55639.webp",
@@ -94892,8 +94892,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-6-astra-system-card/gpt-6-astra-system-card.md",
       "ocr_sha256": "da2d0247a1c82c2eb4a67f432a678bdb0abae4a133c8a50332d90a1c2ebf9b21",
       "document_path": "reader-content/openai/gpt-6-astra-system-card/fulltext.md",
-      "sections": 196,
-      "units": 652,
+      "sections": 200,
+      "units": 636,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-astra-system-card/images/06f39e5236e247e91c47bf8d608da8c28db104181e6ed40db94cb46cbccb47e6.webp",
@@ -95960,8 +95960,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-6-cyber-system-card/gpt-6-cyber-system-card.md",
       "ocr_sha256": "6d60eb48e5ae49cca70d92ab6e46f49dfa6f27235dc3f382562ae9becbfb4d6f",
       "document_path": "reader-content/openai/gpt-6-cyber-system-card/fulltext.md",
-      "sections": 34,
-      "units": 82,
+      "sections": 30,
+      "units": 77,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-cyber-system-card/images/e68e562c7eba20f97f974bd0bfac61459abcc8c633060065b7e4ebe15aab8871.webp",
@@ -96109,8 +96109,8 @@
       "ocr_markdown": "ocr/openai/technical-reports/gpt-6-protein-design-technical-report/gpt-6-protein-design-technical-report.md",
       "ocr_sha256": "3322a279abaa40d9014b9649585803b71d3358bf0b0283e18638d915bf287078",
       "document_path": "reader-content/openai/gpt-6-protein-design-technical-report/fulltext.md",
-      "sections": 758,
-      "units": 1515,
+      "sections": 101,
+      "units": 2207,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-protein-design-technical-report/images/879b2369df3a0d87e34fdc4d19f0775e687f0f33d3b803d3432b341eef987821.webp",
@@ -102033,8 +102033,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-6-sol-and-luna-october-2026-update/gpt-6-sol-and-luna-october-2026-update.md",
       "ocr_sha256": "7275049ab91ff3437b3c835ec34c6a1df29ad577fe73edd6a48e027309e9872c",
       "document_path": "reader-content/openai/gpt-6-sol-and-luna-october-2026-update/fulltext.md",
-      "sections": 39,
-      "units": 97,
+      "sections": 38,
+      "units": 95,
       "images": [
         {
           "path": "reader-content/openai/gpt-6-sol-and-luna-october-2026-update/images/c864da375e3d9dc613abaa56b7d32bf3d0148600fdf925432b1ced404723b8e5.webp",
@@ -102137,8 +102137,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-live-1-1-system-card/gpt-live-1-1-system-card.md",
       "ocr_sha256": "d361782b2d821efbd15e648a25ed4ec5426b2e872033fa0797040c027c54663a",
       "document_path": "reader-content/openai/gpt-live-1-1-system-card/fulltext.md",
-      "sections": 16,
-      "units": 39,
+      "sections": 14,
+      "units": 36,
       "images": [
         {
           "path": "reader-content/openai/gpt-live-1-1-system-card/images/6b4e13d6924223e8f6347e3dbae396e618b800289d46e5e588d0d2802dde9477.webp",
@@ -102205,8 +102205,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-live-system-card/gpt-live-system-card.md",
       "ocr_sha256": "64b43e5c5ca48edd2252b199327d02402b5312fcea011cccff51d1f983f2c77d",
       "document_path": "reader-content/openai/gpt-live-system-card/fulltext.md",
-      "sections": 11,
-      "units": 34,
+      "sections": 10,
+      "units": 31,
       "images": [
         {
           "path": "reader-content/openai/gpt-live-system-card/images/4b82810bfd337a55977fcbe95cd3f49427f02efb046f76670a75670c3822ad25.webp",
@@ -102474,8 +102474,8 @@
       "ocr_markdown": "ocr/openai/technical-reports/gpt-oss-safeguard-technical-report/gpt-oss-safeguard-technical-report.md",
       "ocr_sha256": "dcc203793e352d8b3f3d7abcaa83ce21284bf8e0d9f5bcea2c4e71e917e5655b",
       "document_path": "reader-content/openai/gpt-oss-safeguard-technical-report/fulltext.md",
-      "sections": 13,
-      "units": 52,
+      "sections": 12,
+      "units": 51,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -102514,8 +102514,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-rosalind-5-5-system-card/gpt-rosalind-5-5-system-card.md",
       "ocr_sha256": "78344f0f938df866c86307f0b1ff042dfa78317f4ffe4e651865001ea07a189a",
       "document_path": "reader-content/openai/gpt-rosalind-5-5-system-card/fulltext.md",
-      "sections": 26,
-      "units": 59,
+      "sections": 24,
+      "units": 57,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -102554,8 +102554,8 @@
       "ocr_markdown": "ocr/openai/system-cards/gpt-rosalind-6-system-card-addendum/gpt-rosalind-6-system-card-addendum.md",
       "ocr_sha256": "f56f49dcfd4bafde7100b2ab9ebb409c8452b6cc8d569f986c6026cb8837bd26",
       "document_path": "reader-content/openai/gpt-rosalind-6-system-card-addendum/fulltext.md",
-      "sections": 29,
-      "units": 71,
+      "sections": 28,
+      "units": 70,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -103979,8 +103979,8 @@
       "ocr_markdown": "ocr/openai/system-cards/openai-gpt-4-5-system-card/openai-gpt-4-5-system-card.md",
       "ocr_sha256": "d6741a8b94a6e2327236f4ee01cbebac10a0bea9ccccfeb1fd63e7235a5bd9b0",
       "document_path": "reader-content/openai/openai-gpt-4-5-system-card/fulltext.md",
-      "sections": 57,
-      "units": 173,
+      "sections": 58,
+      "units": 172,
       "images": [
         {
           "path": "reader-content/openai/openai-gpt-4-5-system-card/images/18ef10b299e6c84bedf688bda14b5e5799900f21b052f5b289c7e9b05ec31d1c.webp",
@@ -104219,7 +104219,7 @@
       "ocr_sha256": "b334416200d8d4a8e23e33a2775d10be0638082bcf40b3e016a7ae1c96d9b390",
       "document_path": "reader-content/openai/openai-o1-preview-and-o1-mini-system-card/fulltext.md",
       "sections": 54,
-      "units": 233,
+      "units": 234,
       "images": [
         {
           "path": "reader-content/openai/openai-o1-preview-and-o1-mini-system-card/images/b8e1f026eb8ee22a58765ef73e28657a44fa1ef984bf7c278b3b660bf053c5b1.webp",
@@ -104824,7 +104824,7 @@
       "ocr_sha256": "c286aeb0970d1c409856d7dd9046b1ab41bcb76bc5479bd892ef83df96e4ece6",
       "document_path": "reader-content/openai/openai-o3-and-o4-mini-system-card/fulltext.md",
       "sections": 41,
-      "units": 187,
+      "units": 185,
       "images": [
         {
           "path": "reader-content/openai/openai-o3-and-o4-mini-system-card/images/3e951cbeee2e9904ed96124d9d8a4daec88c0ff2d5c0e8a1b7903e148d638727.webp",
@@ -105071,8 +105071,8 @@
       "ocr_markdown": "ocr/openai/system-cards/openai-o3-mini-system-card/openai-o3-mini-system-card.md",
       "ocr_sha256": "c888d80a9ddfe8dad4ea8007f1efdb00edef2f353f555239555e079e3ee92a5e",
       "document_path": "reader-content/openai/openai-o3-mini-system-card/fulltext.md",
-      "sections": 65,
-      "units": 222,
+      "sections": 49,
+      "units": 234,
       "images": [
         {
           "path": "reader-content/openai/openai-o3-mini-system-card/images/1af1e6a23f21ef1b397dc4a31641ff608c9d2c9b65991e310fc47d7811d3b1af.webp",
@@ -105550,8 +105550,8 @@
       "ocr_markdown": "ocr/openai/system-cards/sora-2-system-card/sora-2-system-card.md",
       "ocr_sha256": "e999efbfb64bc50dbf63ca3cfe49d1e2b30c606abe03a6372c33a8503fee97a2",
       "document_path": "reader-content/openai/sora-2-system-card/fulltext.md",
-      "sections": 13,
-      "units": 44,
+      "sections": 12,
+      "units": 43,
       "images": [],
       "table_image_fallbacks": [],
       "doc_meta": {
@@ -106064,8 +106064,8 @@
       "ocr_markdown": "ocr/openai/system-cards/update-to-gpt-5-system-card-gpt-5-2/update-to-gpt-5-system-card-gpt-5-2.md",
       "ocr_sha256": "5d33140afdff3f9639be2d9c8b0a6c10035cae4309e50b71d39e6448d90f33f0",
       "document_path": "reader-content/openai/update-to-gpt-5-system-card-gpt-5-2/fulltext.md",
-      "sections": 35,
-      "units": 121,
+      "sections": 34,
+      "units": 119,
       "images": [
         {
           "path": "reader-content/openai/update-to-gpt-5-system-card-gpt-5-2/images/8e89dc0fc4b9c4d4a757768200a2116e9947b4317d956e2ed7dc65bd8d826704.webp",
@@ -123947,7 +123947,7 @@
       "source_url": "https://arxiv.org/abs/2512.14614",
       "document_path": "reader-content/tencent/worldplay-technical-report/fulltext.md",
       "sections": 29,
-      "units": 188,
+      "units": 93,
       "images": [
         {
           "path": "reader-content/tencent/worldplay-technical-report/images/06c07e6120ed4e52dd144b17b1c1c18a684adbf123a467aaf4b39b26b5e142ec.webp",
@@ -128249,8 +128249,8 @@
       "ocr_markdown": "ocr/xai/model-cards/grok-4-5-model-card/grok-4-5-model-card.md",
       "ocr_sha256": "5bc6e646676fde2bb705de8be534f8d370e0942558be0f304f81f9e5d9ea9abc",
       "document_path": "reader-content/xai/grok-4-5-model-card/fulltext.md",
-      "sections": 51,
-      "units": 129,
+      "sections": 50,
+      "units": 126,
       "images": [
         {
           "path": "reader-content/xai/grok-4-5-model-card/images/dda2f1bbb8ecff58580c441290cccf3ee5d028b9253de7d2e0b62284589563ff.webp",
@@ -128497,8 +128497,8 @@
       "ocr_markdown": "ocr/xai/model-cards/grok-4-6-model-card/grok-4-6-model-card.md",
       "ocr_sha256": "b8937bc0730fd6bab457baf1889e259f0fc2936c40425f3c90cb745f3fb97a90",
       "document_path": "reader-content/xai/grok-4-6-model-card/fulltext.md",
-      "sections": 58,
-      "units": 176,
+      "sections": 55,
+      "units": 166,
       "images": [
         {
           "path": "reader-content/xai/grok-4-6-model-card/images/99bc8f99f59d49baaaa043d931db1783208041dad4fad5dd81d88bafd6eb5043.webp",
@@ -128770,8 +128770,8 @@
       "ocr_markdown": "ocr/xai/model-cards/grok-4-7-model-card/grok-4-7-model-card.md",
       "ocr_sha256": "83eb5ffeb906ec6e90768721bd79ba4dd8c8884b7edd5d99931daca0b9f13000",
       "document_path": "reader-content/xai/grok-4-7-model-card/fulltext.md",
-      "sections": 45,
-      "units": 122,
+      "sections": 44,
+      "units": 119,
       "images": [
         {
           "path": "reader-content/xai/grok-4-7-model-card/images/1b6362bda6212ca05820d9557be5d65002f400bea82a49bd77e05adfa6a2e422.webp",

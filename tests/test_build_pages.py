@@ -278,6 +278,19 @@ class ShellTests(unittest.TestCase):
                 self.assertIn('raw.githubusercontent.com', html)
                 self.assertIn('<link rel="preconnect" href="https://raw.githubusercontent.com">', html)
 
+    def test_semantic_table_cell_inline_math_and_currency_guard(self):
+        from vendor.textfold.semantic import normalize
+        html = (
+            '<table><tr><td>Benchmark</td><td>Gemini</td><td>Pricing</td></tr>'
+            '<tr><td>$0-shot\\ \\mathrm{CoT}^2$</td><td>$1079.0 \\pm 7.0$ and GPT-4 $^{3}$</td>'
+            '<td>$1 per million input tokens and $3 per million output tokens</td></tr></table>'
+        )
+        out = normalize(html)
+        self.assertIn('<math', out)
+        self.assertIn('1079.0', out)
+        self.assertIn('$1 per million input tokens and $3 per million output tokens', out)
+        self.assertNotIn('$1079.0 \\pm 7.0$', out)
+
 
 if __name__ == '__main__':
     unittest.main()

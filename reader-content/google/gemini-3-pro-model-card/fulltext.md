@@ -50,15 +50,15 @@ The Gemini family of models, including Gemini 3 Pro, are distributed in the foll
 
 Gemini App
 
-• Google Cloud / Vertex AI
+- Google Cloud / Vertex AI
 
-• Google AI Studio
+- Google AI Studio
 
 Gemini API
 
-\- Google AI Mode
+- Google AI Mode
 
-\- Google Antigravity
+- Google Antigravity
 
 Other models in the Gemini 3 Pro model family may also be available via Notebook LM.
 
@@ -78,13 +78,13 @@ For details on our evaluation methodology please see deepmind.google/models/eval
 
 Benefit and Intended Usage: Gemini 3 Pro is our most intelligent and adaptive model yet, capable of helping with real-world complexity, solving problems that require enhanced reasoning and intelligence, creativity, strategic planning and making improvements step-by-step. It is particularly well-suited for applications that require:
 
-\- agentic performance
+- agentic performance
 
-\- advanced coding
+- advanced coding
 
-\- long context and/or multimodal understanding
+- long context and/or multimodal understanding
 
-• algorithmic development
+- algorithmic development
 
 Known Limitations: Gemini 3 Pro may exhibit some of the general limitations of foundation models, such as hallucinations. There may also be occasional slowness or timeout issues. The knowledge cutoff date for Gemini 3 Pro was January 2025.
 
@@ -96,13 +96,13 @@ Evaluation Approach: Gemini 3 Pro was developed in partnership with internal saf
 
 Evaluation types included but were not limited to:
 
-\- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
+- Training/Development Evaluations including automated and human evaluations carried out continuously throughout and after the model's training, to monitor its progress and performance;
 
-\- Human Red Teaming conducted by specialist teams who sit outside of the model development team, across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
+- Human Red Teaming conducted by specialist teams who sit outside of the model development team, across the policies and desiderata, deliberately trying to spot weaknesses and ensure the model adheres to safety policies and desired outcomes;
 
-\- Automated Red Teaming to dynamically evaluate Gemini for safety and security considerations at scale, complementing human red teaming and static evaluations;
+- Automated Red Teaming to dynamically evaluate Gemini for safety and security considerations at scale, complementing human red teaming and static evaluations;
 
-\- Ethics & Safety Reviews were conducted ahead of the model's release
+- Ethics & Safety Reviews were conducted ahead of the model's release
 
 In addition, we perform testing following the guidelines in Google DeepMind's Frontier Safety Framework (FSF).
 
@@ -132,17 +132,17 @@ Human Red Teaming Results: We conduct manual red teaming by specialist teams who
 
 Risks and Mitigations: Safety and responsibility was built into Gemini 3 Pro throughout the training and deployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations include, but are not limited to:
 
-\- dataset filtering;
+- dataset filtering;
 
-• conditional pre-training;
+- conditional pre-training;
 
-• supervised fine-tuning;
+- supervised fine-tuning;
 
-● reinforcement learning from human and critic feedback;
+- reinforcement learning from human and critic feedback;
 
-• safety policies and desiderata;
+- safety policies and desiderata;
 
-\- product-level mitigations such as safety filtering.
+- product-level mitigations such as safety filtering.
 
 The main risks for Gemini 3 Pro are: a) jailbreak vulnerability (improved compared to Gemini 2.5 Pro but still an open research problem), and b) possible degradation in multi-turn conversations.
 

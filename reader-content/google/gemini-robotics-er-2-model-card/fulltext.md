@@ -60,11 +60,11 @@ Software JAX (Bradbury et al., 2018), ML Pathways (Dean, 2021).
 
 Gemini Robotics ER 2 is distributed in the following channels; respective links shared in line:
 
-\- Google AI Studio
+- Google AI Studio
 
-\- Gemini API
+- Gemini API
 
-\- Gemini Enterprise Agent Platform (private preview)
+- Gemini Enterprise Agent Platform (private preview)
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 

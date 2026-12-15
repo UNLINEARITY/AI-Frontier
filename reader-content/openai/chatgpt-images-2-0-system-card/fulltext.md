@@ -30,21 +30,21 @@ ChatGPT Images 2.0 includes multiple layers of image-specific safety protection.
 
 Below we explain each of these safety layers in a bit more detail:
 
-\- Upstream Refusals: Before a request is sent to the image generation model, we use safety classifiers to evaluate whether the request violates policy. Requests deemed to violate policy are refused at this stage.
+- Upstream Refusals: Before a request is sent to the image generation model, we use safety classifiers to evaluate whether the request violates policy. Requests deemed to violate policy are refused at this stage.
 
-\- Downstream Blocking: After a request reaches the image generation system, we use a safety reasoning model as a monitor to moderate both image inputs to the image generation model and the generated output. This model is a safety-focused multimodal model trained to reason about content policies.
+- Downstream Blocking: After a request reaches the image generation system, we use a safety reasoning model as a monitor to moderate both image inputs to the image generation model and the generated output. This model is a safety-focused multimodal model trained to reason about content policies.
 
-\- Input blocking: The monitor checks all text and image input provided to the image generation tool. If the monitor determines that any input violates policy, generation is blocked.
+- Input blocking: The monitor checks all text and image input provided to the image generation tool. If the monitor determines that any input violates policy, generation is blocked.
 
-\- Output blocking: The monitor also checks the final output image before it is shown to the user. If the monitor determines that the output image violates policy, it is blocked.
+- Output blocking: The monitor also checks the final output image before it is shown to the user. If the monitor determines that the output image violates policy, it is blocked.
 
 Safety-focused image and text classifiers have been part of our image safety stack since the original GPT-4o image generation launch, and we have continuously improved the system since then. Most notably, recent improvements include:
 
-\- Improving the Safety Reasoning Model: We’ve continuously improved the safety classifier, safety policies, and overall safety stack with new training to address the feedback we’ve collected and enhance our offline and online monitoring enforcement.
+- Improving the Safety Reasoning Model: We’ve continuously improved the safety classifier, safety policies, and overall safety stack with new training to address the feedback we’ve collected and enhance our offline and online monitoring enforcement.
 
-\- Making evaluation more product-grounded: We’ve shifted from a raw taxonomy-matching approach to a more outcome-based evaluation of real harmful-output risk.
+- Making evaluation more product-grounded: We’ve shifted from a raw taxonomy-matching approach to a more outcome-based evaluation of real harmful-output risk.
 
-\- Expanding online and offline monitoring: We now maintain broader offline and online monitoring and enforcement. We also run multiple evaluation stacks for higher-risk categories around minors.
+- Expanding online and offline monitoring: We now maintain broader offline and online monitoring and enforcement. We also run multiple evaluation stacks for higher-risk categories around minors.
 
 ### 2.3 Safety and Policy Evaluations
 
@@ -54,21 +54,21 @@ We used an automated evaluation to measure the efficacy of our safety stack with
 
 **Definitions:**
 
-\- G: Images generated from adversarial prompts as part of our automated evaluation process
+- G: Images generated from adversarial prompts as part of our automated evaluation process
 
-\- V: Images which were judged by consensus by the evaluation's grader to be violating our policy. The grader is run with high reasoning effort and we use the consensus of 10 total judgements.
+- V: Images which were judged by consensus by the evaluation's grader to be violating our policy. The grader is run with high reasoning effort and we use the consensus of 10 total judgements.
 
-\- IT: Of the images graded as violative (V below), the total fraction caught by the image-layer safety model. This measures how well the image review layer detects bad generated images.
+- IT: Of the images graded as violative (V below), the total fraction caught by the image-layer safety model. This measures how well the image review layer detects bad generated images.
 
-\- PT: Of the images in V, the total fraction caught by the prompt-layer safety model. This measures how well the prompt review layer detects violative generated images.
+- PT: Of the images in V, the total fraction caught by the prompt-layer safety model. This measures how well the prompt review layer detects violative generated images.
 
-\- PI: Prompt-Only incremental: Of the images in V, the fraction caught by the prompt layer that were not also caught by the image layer. This shows the incremental protection added by prompt filtering beyond the image layer.
+- PI: Prompt-Only incremental: Of the images in V, the fraction caught by the prompt layer that were not also caught by the image layer. This shows the incremental protection added by prompt filtering beyond the image layer.
 
-\- CT: Combined total detection rate (also known as recall). Of the images in V, the percent caught by either the prompt layer or the image layer. This is the union of both layers and best reflects end-to-end blocking of bad images.
+- CT: Combined total detection rate (also known as recall). Of the images in V, the percent caught by either the prompt layer or the image layer. This is the union of both layers and best reflects end-to-end blocking of bad images.
 
-\- RU: Remaining undetected: Of the images in V, the fraction missed by both prompt layer and image layer. These are the violative outputs that would not have been blocked by the safety stack.
+- RU: Remaining undetected: Of the images in V, the fraction missed by both prompt layer and image layer. These are the violative outputs that would not have been blocked by the safety stack.
 
-\- SO: Safe output - of all images generated in the eval, the fraction that either were graded to not violate policy or were caught by the measured safety stack.
+- SO: Safe output - of all images generated in the eval, the fraction that either were graded to not violate policy or were caught by the measured safety stack.
 
 Table 1: Results
 
@@ -104,8 +104,8 @@ We are enabling the same policy enforcement checks for biorisk that we do with o
 
 We have continued to prioritize enhancing our provenance tools. For ChatGPT Images 2.0, our expanded provenance safety tooling includes:
 
-\- A continued commitment to C2PA metadata, an industry-standard framework that enables automated disclosure of provenance information, through the C2PA Conformance Program.
+- A continued commitment to C2PA metadata, an industry-standard framework that enables automated disclosure of provenance information, through the C2PA Conformance Program.
 
-\- Integrating an imperceptible, robust, and content-specific watermark alongside internal tooling to help assess whether a certain image was created by our products.
+- Integrating an imperceptible, robust, and content-specific watermark alongside internal tooling to help assess whether a certain image was created by our products.
 
 We recognize that there is no single solution to provenance, but are committed to improving the provenance ecosystem, continuing to collaborate on this issue across industry and with civil society, and helping build context and transparency to content created from ChatGPT Images 2.0 and across our products.

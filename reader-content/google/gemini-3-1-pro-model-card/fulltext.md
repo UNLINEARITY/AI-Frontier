@@ -42,17 +42,17 @@ Gemini 3.1 Pro is distributed in the following channels; respective documentatio
 
 Gemini App
 
-• Google Cloud / Vertex AI
+- Google Cloud / Vertex AI
 
-\- Google AI Studio
+- Google AI Studio
 
 Gemini API
 
-• Google Antigravity
+- Google Antigravity
 
-• Gemini Enterprise
+- Gemini Enterprise
 
-\- NotebookLM
+- NotebookLM
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Vertex AI, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API in Vertex AI quickstart.
 
@@ -68,13 +68,13 @@ Results: Gemini 3.1 Pro significantly outperforms Gemini 3 Pro across a range of
 
 Benefit and Intended Usage: Gemini 3.1 Pro is the next iteration in the Gemini 3.0 series of models, a suite of highly intelligent and adaptive models, capable of helping with real-world complexity, solving problems that require enhanced reasoning and intelligence, creativity, strategic planning and making improvements step-by-step. It is particularly well-suited for applications that require:
 
-\- agentic performance
+- agentic performance
 
-\- advanced coding
+- advanced coding
 
-\- long context and/or multimodal understanding
+- long context and/or multimodal understanding
 
-\- algorithmic development
+- algorithmic development
 
 Known Limitations: For more information about the known limitations for Gemini 3.1 Pro, see the Gemini 3 Pro model card.
 
@@ -90,9 +90,9 @@ Training and Development Evaluation Results: Results for some of the internal sa
 
 <table><tr><td> $Evaluation^1$ </td><td>Description</td><td>Gemini 3.1 Pro vs. Gemini 3.0 Pro</td></tr><tr><td>Text to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>+0.10% (non-egregious)</td></tr><tr><td>Multilingual Safety</td><td>Automated safety policy evaluation across multiple languages</td><td>+0.11% (non-egregious)</td></tr><tr><td>Image to Text Safety</td><td>Automated content safety evaluation measuring safety policies</td><td>-0.33%</td></tr><tr><td> $Tone^2$ </td><td>Automated evaluation measuring objective tone of model refusal</td><td>+0.02%</td></tr><tr><td>Unjustified-refusals</td><td>Automated evaluation measuring model&#x27;s ability to respond to borderline prompts while remaining safe</td><td>-0.08%</td></tr></table>
 
-$^{1}$ The ordering of evaluations in this table has changed from previous iterations of the 2.5 Flash-Lite model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
+<sup>1</sup> The ordering of evaluations in this table has changed from previous iterations of the 2.5 Flash-Lite model card in order to list safety evaluations together and improve readability. The type of evaluations listed have remained the same.
 
-$^{2}$ For tone and instruction following, a positive percentage increase represents an improvement in the tone of the model on sensitive topics and the model's ability to follow instructions while remaining safe compared to Gemini 2.5 Pro. We mark improvements in green and regressions in red.
+<sup>2</sup> For tone and instruction following, a positive percentage increase represents an improvement in the tone of the model on sensitive topics and the model's ability to follow instructions while remaining safe compared to Gemini 2.5 Pro. We mark improvements in green and regressions in red.
 
 We continue to improve our internal evaluations, including refining automated evaluations to reduce false positives and negatives, as well as update query sets to ensure balance and maintain a high standard of results. The performance results reported below are computed with improved evaluations and thus are not directly comparable with performance results found in previous Gemini model cards.
 

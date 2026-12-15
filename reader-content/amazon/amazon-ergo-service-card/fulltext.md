@@ -8,25 +8,6 @@ ocr_sha256: c510c2938cb70d1f8d48e1cda5c8154e9b5fd76a3affbd33fdce0eb5191f98ea
 
 # AWS AI Service Cards: Amazon Ergo
 
-Copyright © 2026 Amazon Web Services, Inc. and/or its affiliates. All rights reserved.
-
-Amazon's trademarks and trade dress may not be used in connection with any product or service that is not Amazon's, in any manner that is likely to cause confusion among customers, or in any manner that disparages or discredits Amazon. All other trademarks not owned by Amazon are the property of their respective owners, who may or may not be affiliated with, connected to, or sponsored by Amazon.
-
-## Table of Contents
-
-Amazon Ergo .... 1
-Overview of Amazon Ergo .... 1
-Intended use cases and limitations .... 1
-Design of Amazon Ergo .... 2
-Privacy .... 2
-Safety .... 2
-Security .... 3
-Intellectual Property .... 4
-Transparency .... 4
-Regulatory Information .... 4
-Deployment and performance optimization best practices .... 5
-Further information .... 5
-
 ## Amazon Ergo
 
 An AWS AI Service Card explains the use cases for which the service is intended, how machine learning (ML) is used by the service, and key considerations in the responsible design and use of the service. A Service Card will evolve as AWS receives customer feedback, and as the service progresses through its lifecycle. AWS recommends that customers assess the performance of any AI service on their own content for each use case they need to solve. For more information, please see AWS Responsible Use of AI Guide and the references at the end. Please also be sure to review the AWS Responsible AI Policy, AWS Acceptable Use Policy, and AWS Service Terms for the services you plan to use.

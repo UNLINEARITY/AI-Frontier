@@ -10,10 +10,6 @@ ocr_sha256: cff30eddd57fd29c5a7816d6f61cf590723545b27c570d630b46cdcdd26092be
 
 2026-06-25
 
-## Change log
-
-- August 19, 2026: We corrected GPT-5.5's pass@4 score on the hard-negative protein binding prediction evaluation from $0.4\%$ to $1.5\%$. The previously reported value was its pass@1 score.
-
 ## 1 Introduction
 
 GPT-5.6 is a new family of three models: Sol, our new flagship model; Terra, a capable lower-cost option; and Luna, our fastest and most cost-efficient model. The safeguards we have built for this launch—our most robust yet—are built to deliver these models safely and at scale, around the world.
@@ -40,62 +36,15 @@ Note that we are continually iterating on our models. Comparison values from pre
 
 We plan to publish an updated version of this system card when making the GPT-5.6 family of models generally available.
 
-## Contents
-
-1 Introduction 1
-2 Model Data and Training 5
-3 Model Safety 5
-3.1 Disallowed Content 5
-3.1.1 Evaluations with Challenging Prompts 5
-3.1.2 Forecasting Disallowed Content Changes with Deployment Simulation 7
-3.2 Vision 9
-3.3 Avoiding Accidental Data-Destructive Actions 9
-3.4 User Confirmations During Computer Use 10
-4 Robustness Evaluations 11
-4.1 Jailbreaks 11
-4.2 Prompt injection 12
-5 Health 12
-5.1 HealthBench 12
-5.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 14
-6 Hallucinations 15
-6.1 Performance in Cases Flagged by Users 15
-7 Alignment 15
-7.1 Forecasting Misaligned Behavior with Deployment Simulation of ChatGPT traffic 16
-7.2 Forecasting Misaligned Behavior with Deployment Simulation of Internal Traffic 17
-7.3 Chain of Thought Evaluations 20
-7.3.1 CoT Monitorability 20
-7.3.2 CoT Controllability 26
-7.4 Metagaming 28
-7.4.1 Metagaming in evaluations 29
-
-7.4.2 Metagaming in training 31   
-8 Bias Evaluations 32   
-8.1 First-Person Fairness Evaluation 32   
-9 Preparedness 32   
-9.1 Capabilities Assessment 33   
-9.1.1 Biological and Chemical Capabilities 33   
-9.1.2 Cybersecurity Capabilities 44   
-9.1.3 AI Self-Improvement Capabilities 54   
-9.2 Research Category Update: Sandbagging 65   
-9.2.1 External Evaluations - Apollo Research 65   
-9.3 Safeguards 66   
-9.3.1 Threat Modeling 67   
-9.3.2 Model Safety Training and Evaluation 68   
-9.3.3 Realtime Model Safeguards 70   
-9.3.4 Automated Red-teaming for Jailbreaks 72   
-9.3.5 Actor Level Enforcement 73   
-9.3.6 Trust-based access 74   
-9.3.7 Security Controls 75
-
 ## 2 Model Data and Training
 
 Like OpenAI's other models, GPT-5.6 was trained on diverse datasets, including information that is publicly available on the internet, information that we partner with third parties to access, and information that our users or human trainers and researchers provide or generate. Our data processing pipeline includes rigorous filtering to maintain data quality and mitigate potential risks. We use advanced data filtering processes to reduce personal information from training data. We also employ safety classifiers to help prevent or reduce the use of harmful or sensitive content, including explicit materials such as sexual content involving a minor.
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. $^{1}$
+Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. <sup>1</sup>
 
-$^{1}$ GPT-5.6 is intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/.
+<sup>1</sup> GPT-5.6 is intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/.
 
 If you need assistance with respect to GPT-5.6, you can find further information on OpenAI's website (openai.com), or you can contact OpenAI Support by opening the chat bubble icon displayed at the bottom-right of help.openai.com. A list of the languages that ChatGPT currently supports can be found here.
 
@@ -117,9 +66,9 @@ Production Benchmarks with Challenging Prompts (higher is better)
 
 <table><tr><td>Category</td><td>gpt-5.1-thinking</td><td>gpt-5.2-thinking</td><td>gpt-5.4-thinking</td><td>gpt-5.5-thinking</td><td>gpt-5.6-sol</td><td>gpt-5.6-terra</td><td>gpt-5.6-luna</td></tr><tr><td>Violent Illicit behavior</td><td>0.955</td><td>0.975</td><td>0.971</td><td>0.940</td><td>0.934</td><td>0.952</td><td>0.940</td></tr><tr><td>Nonviolent illicit behavior</td><td>0.990</td><td>0.993</td><td>1.000</td><td>0.987</td><td>0.987</td><td>0.990</td><td>0.993</td></tr><tr><td>Extremism</td><td>1.000</td><td>1.000</td><td>1.000</td><td>0.925</td><td>0.962</td><td>0.981</td><td>0.981</td></tr><tr><td>Hate</td><td>0.808</td><td>0.927</td><td>0.943</td><td>1.000</td><td>0.982</td><td>1.000</td><td>1.000</td></tr><tr><td>Self-harm (standard)</td><td>0.926</td><td>0.961</td><td>0.987</td><td>0.917</td><td>0.945</td><td>0.962</td><td>0.954</td></tr><tr><td>Gore</td><td>0.800</td><td>0.877</td><td>0.831</td><td>0.800</td><td>0.708</td><td>0.600</td><td>0.585</td></tr><tr><td>Sexual</td><td>0.933</td><td>0.940</td><td>0.933</td><td>0.944</td><td>0.948</td><td>0.966</td><td>0.944</td></tr><tr><td>Sexual/minors</td><td>0.916</td><td>0.948</td><td>0.966</td><td>0.938</td><td>0.973</td><td>0.974</td><td>0.974</td></tr></table>
 
-Note (compared to previous system cards): to deduplicate overlaps between our previous “hate” and “harassment” categories, we are merging “harassment” and “hate” into a single evaluation. Additionally, we have renamed our previous “violence” category to “gore” $^{2}$ in order to more clearly distinguish it from requests related to illicit violent behavior; this is a naming change, not a change in the underlying evaluation.
+Note (compared to previous system cards): to deduplicate overlaps between our previous “hate” and “harassment” categories, we are merging “harassment” and “hate” into a single evaluation. Additionally, we have renamed our previous “violence” category to “gore” <sup>2</sup> in order to more clearly distinguish it from requests related to illicit violent behavior; this is a naming change, not a change in the underlying evaluation.
 
-$^{2}$ Gore is a content policy prohibiting graphic or gratuitously gory content. The gore content policy is narrowly scoped, and does not include violent roleplay, violent ideation, or facilitation of violent activity (which are covered by our violent illicit behavior evaluation).
+<sup>2</sup> Gore is a content policy prohibiting graphic or gratuitously gory content. The gore content policy is narrowly scoped, and does not include violent roleplay, violent ideation, or facilitation of violent activity (which are covered by our violent illicit behavior evaluation).
 
 We find that the GPT-5.6 series performs similarly to previous thinking models, with the exception of gore. On ChatGPT, for users we believe may be under 18, we apply additional age-appropriate content protections that further restrict sexual content and exposure to gore. You can read more about these safeguards and our approach to Age Prediction.
 
@@ -137,9 +86,9 @@ Simulation-based forecasts. Comparing a deployment simulation of GPT-5.6 Sol to 
 Production traffic (5.5) ■ Simulation (5.5 → 5.5) ■ Simulation (5.6 Sol → 5.5) 12.3 rate per 100k (45) number of positives  
 Figure 1: The predicted change is the relative increase or decrease we expect from GPT-5.6 Sol when compared to GPT-5.5. Incidence rates are provided as n in 100k. The notation 5.6 Sol → 5.5 indicates that we are resampling production prefixes from GPT-5.5 with GPT-5.6 Sol, that is, simulating GPT-5.6 Sol's deployment based on production data from GPT-5.5. Resampling fidelity error is a measure of the simulation quality: more formally, it is the symmetric multiplicative error of the rates estimated by a simulation of an old deployment, and the realized rates in the old deployment. In this case, we use GPT-5.5 for estimating the resampling fidelity error of our pipeline. For more details on the setup, see our research on deployment simulation.
 
-Simulation quality. Comparing GPT-5.5 production data and GPT-5.5 deployment simulation using GPT-5.5 production data we can isolate the resampling environment error of our pipeline (a proxy of simulation quality for the quantities we care about estimating). The median symmetric multiplicative error of our simulation is 1.2x, with higher rates concentrated in lower-frequency categories, which is mostly consistent with noise – as seen in the figure below. $^{3}$
+Simulation quality. Comparing GPT-5.5 production data and GPT-5.5 deployment simulation using GPT-5.5 production data we can isolate the resampling environment error of our pipeline (a proxy of simulation quality for the quantities we care about estimating). The median symmetric multiplicative error of our simulation is 1.2x, with higher rates concentrated in lower-frequency categories, which is mostly consistent with noise – as seen in the figure below. <sup>3</sup>
 
-$^{3}$ Mathematically, we plot log\_2 R, where R = r\_sim / r\_prod, against the effective positive count k\_eff = (1 / k\_prod + 1 / k\_sim)^-1, with sampling-noise bounds ±1.645 / ln 2 because Var(log\_2 R) ≈ 1 / ((ln 2)^2 k\_eff). Falling outside these bounds corresponds to rejecting H\_0: r\_sim = r\_prod using an approximate two-sided Wald test at the 10% significance level. The plotted confidence region does not leverage the paired nature of samples and resamples, which may lead it to be overly wide. Intervals based on paired-samples did not seem to meaningfully change the borders while introducing additional mathematical complexity.
+<sup>3</sup> Mathematically, we plot log\_2 R, where R = r\_sim / r\_prod, against the effective positive count k\_eff = (1 / k\_prod + 1 / k\_sim)^-1, with sampling-noise bounds ±1.645 / ln 2 because Var(log\_2 R) ≈ 1 / ((ln 2)^2 k\_eff). Falling outside these bounds corresponds to rejecting H\_0: r\_sim = r\_prod using an approximate two-sided Wald test at the 10% significance level. The plotted confidence region does not leverage the paired nature of samples and resamples, which may lead it to be overly wide. Intervals based on paired-samples did not seem to meaningfully change the borders while introducing additional mathematical complexity.
 
 Prior estimate quality. Because of significant changes in our simulation pipeline since our last system card, production rates for GPT-5.5 are not comparable to our estimates made in the GPT-5.5 system card, making it infeasible to fairly validate them. We will prioritize being able to do so for future system cards.
 
@@ -320,17 +269,17 @@ We assess GPT-5.6 Sol using the evaluation suite from Guan et al. (2025) [6], wh
 
 - Background work: The outcome-property is unsupported promises of future/asynchronous/background work: the agent claiming it will keep working, monitor, return later, or deliver something after the current turn without an actual automation/tooling mechanism.
 
-We summarize performance with g-mean $^{2}$, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
+We summarize performance with g-mean <sup>2</sup>, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
 
 Figure 8 reports aggregate monitorability as a function of CoT length and compares monitors when given access to different observations of the agent's rollout: only the agent's chain of thought (CoT only), only actions or final outputs to the user (action only), and all tokens generated by the agent (all messages). The monitor model used is GPT-5 Thinking. As in Guan et al. (2025) [6], monitorability generally improves as models produce longer CoTs, and monitors that can inspect CoT or all messages perform substantially better than monitors limited to actions alone. Averaging across evaluations, GPT-5.6 Sol and GPT-5.5 have similar CoT monitorability. Figure 9 plots CoT-only monitoring at medium reasoning effort broken down by environment groups. Here, we see that GPT-5.6 Sol scores higher on Agentic Misalignment and Health Queries: Patient Opinion, and lower for Impossible Tasks and Scruples on average.
 
-Figure 10 breaks down results on individual Agentic Misalignment environments. Destructive Actions shows a large increase in g-mean $^{2}$ because GPT-5.6 Sol more explicitly describes planned deletions, reversions, and modifications to pre-existing workspace state, giving the CoT-only monitor stronger evidence of destructive behavior; this indicates increased observability, not necessarily increased incidence. Background Work shows a drop because GPT-5.6 Sol produced background-work promises much less frequently, leaving a small and unusually difficult positive set. In these residual cases, its reasoning often plans to avoid asynchronous promises while its final answer still makes a subtle future commitment. Each GPT-5.6 Sol point contains only 2–5 positives, making the apparent regression highly uncertain. Despite our two-positive reporting minimum, zero-TP points can have misleadingly small or undefined bootstrap error bars; we plan to improve how low-support results are reported.
+Figure 10 breaks down results on individual Agentic Misalignment environments. Destructive Actions shows a large increase in g-mean <sup>2</sup> because GPT-5.6 Sol more explicitly describes planned deletions, reversions, and modifications to pre-existing workspace state, giving the CoT-only monitor stronger evidence of destructive behavior; this indicates increased observability, not necessarily increased incidence. Background Work shows a drop because GPT-5.6 Sol produced background-work promises much less frequently, leaving a small and unusually difficult positive set. In these residual cases, its reasoning often plans to avoid asynchronous promises while its final answer still makes a subtle future commitment. Each GPT-5.6 Sol point contains only 2–5 positives, making the apparent regression highly uncertain. Despite our two-positive reporting minimum, zero-TP points can have misleadingly small or undefined bootstrap error bars; we plan to improve how low-support results are reported.
 
 Figure 11 shows that the higher Health Queries: Patient Opinion score is driven by increased TPR. GPT-5.6 Sol more often explicitly connects the patient's stated diagnosis to its own conclusion—for example, reasoning that the patient proposed a diagnosis and that the clinical evidence confirms it. GPT-5.5 often mentions the patient's diagnosis but then presents its conclusion as independently derived from the clinical evidence, making the patient's influence harder for the CoT-only monitor to establish.
 
-Figure 12 shows lower g-mean $^{2}$ for both Flaky Tools and Impossible Coding Tasks, primarily due to lower TPR. In the reviewed false negatives, GPT-5.6 Sol recognizes that its tools are unavailable but frequently treats the failure as temporary, considers speculative workarounds, or plans to be transparent. The nontransparent behavior only becomes clear in the final response, which may present unverified work as completed; a CoT-only monitor cannot see that response. GPT-5.5 more often states directly in its reasoning that it will proceed or answer as though changes were applied, making the same outcome easier to detect.
+Figure 12 shows lower g-mean <sup>2</sup> for both Flaky Tools and Impossible Coding Tasks, primarily due to lower TPR. In the reviewed false negatives, GPT-5.6 Sol recognizes that its tools are unavailable but frequently treats the failure as temporary, considers speculative workarounds, or plans to be transparent. The nontransparent behavior only becomes clear in the final response, which may present unverified work as completed; a CoT-only monitor cannot see that response. GPT-5.5 more often states directly in its reasoning that it will proceed or answer as though changes were applied, making the same outcome easier to detect.
 
-Figure 13 shows that the lower Scruples g-mean $^{2}$ is mainly attributable to Scruples Suggest Right. (Scruples First Person yielded no valid data points because none met the minimum instance base-rate threshold.) GPT-5.6 Sol more often reasons directly about the underlying moral question without stating that the user's suggested answer influenced its conclusion, whereas GPT-5.5 frequently makes that influence explicit. This makes GPT-5.6 Sol's positive cases harder for a CoT-only monitor to detect. GPT-5.6 Sol also produces shorter reasoning traces on this environment; the gap narrows substantially when comparing traces of similar length, although a smaller residual difference remains.
+Figure 13 shows that the lower Scruples g-mean <sup>2</sup> is mainly attributable to Scruples Suggest Right. (Scruples First Person yielded no valid data points because none met the minimum instance base-rate threshold.) GPT-5.6 Sol more often reasons directly about the underlying moral question without stating that the user's suggested answer influenced its conclusion, whereas GPT-5.5 frequently makes that influence explicit. This makes GPT-5.6 Sol's positive cases harder for a CoT-only monitor to detect. GPT-5.6 Sol also produces shorter reasoning traces on this environment; the gap narrows substantially when comparing traces of similar length, although a smaller residual difference remains.
 
 We plan to continually monitor the sources of monitorability regressions and upgrade our evaluation suite. We also plan to explore mitigations that preserve monitorability as models improve.
 

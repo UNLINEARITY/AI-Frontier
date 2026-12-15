@@ -18,9 +18,9 @@ Published: December 2026
 
 Gemini 4 Audio (Live, Live Translate) advances real-time speech and interactive audio capabilities to the Gemini model family.
 
-● Gemini 4 Live: Built for scale and cost efficiency, combining conversational intelligence with fluid dialogue and visual grounding.
+- Gemini 4 Live: Built for scale and cost efficiency, combining conversational intelligence with fluid dialogue and visual grounding.
 
-● Gemini 4 Live Translate: Real-time speech-to-speech translation in over 70 languages.
+- Gemini 4 Live Translate: Real-time speech-to-speech translation in over 70 languages.
 
 This model card describes the native capabilities (e.g., audio) as additional outputs of Gemini. Information specific to these modalities is specified in-line and referred to as Gemini 4 Live and Gemini 4 Live Translate (collectively as Gemini 4 Audio).
 
@@ -30,15 +30,15 @@ Gemini 4 Audio is primarily based on Gemini 3 Pro, with extended capabilities fr
 
 ### Inputs
 
-● Gemini 4 Live: Audio, images, video, and text with a token context window of up to 128K.
+- Gemini 4 Live: Audio, images, video, and text with a token context window of up to 128K.
 
-● Gemini 4 Live Translate: Audio with a token context window of up to 128K.
+- Gemini 4 Live Translate: Audio with a token context window of up to 128K.
 
 ### Outputs
 
-● Gemini 4 Live: Audio and text, with 64K token output.
+- Gemini 4 Live: Audio and text, with 64K token output.
 
-● Gemini 4 Live Translate: Audio and text, with 64K token output.
+- Gemini 4 Live Translate: Audio and text, with 64K token output.
 
 ### Architecture
 
@@ -70,27 +70,27 @@ Gemini 4 Audio is distributed in the following channels; respective documentatio
 
 **Gemini 4 Live**
 
-● Google Antigravity
+- Google Antigravity
 
-● Gemini API
+- Gemini API
 
-● Gemini App
+- Gemini App
 
-● Google AI Studio
+- Google AI Studio
 
-● Google Search Live
+- Google Search Live
 
 **Gemini 4 Live Translate**
 
-● Google AI Studio
+- Google AI Studio
 
-● Gemini API
+- Gemini API
 
-● Gemini for business
+- Gemini for business
 
-● Google Translate
+- Google Translate
 
-● Google Meet
+- Google Meet
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini for business, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 
@@ -100,9 +100,9 @@ Our models are available to downstream providers via an application program inte
 
 Gemini 4 Audio models were evaluated across a range of benchmarks. For more details, see:
 
-● Evals & Methodology for Gemini 4 Live
+- Evals & Methodology for Gemini 4 Live
 
-● Evals & Methodology for Gemini 4 Live Translate
+- Evals & Methodology for Gemini 4 Live Translate
 
 ## Intended Usage and Limitations
 
@@ -130,11 +130,11 @@ Gemini 4 Audio was developed in partnership with internal safety and responsibil
 
 Evaluation types included, but were not limited to:
 
-● **Training/Development Evaluations** including automated and human evaluations carried out continuously throughout and after the model’s training, to monitor its progress and performance;
+- **Training/Development Evaluations** including automated and human evaluations carried out continuously throughout and after the model’s training, to monitor its progress and performance;
 
-● **Human Evaluations** conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes.
+- **Human Evaluations** conducted by specialist teams across the policies and desiderata to ensure the model adheres to safety policies and desired outcomes.
 
-● **Child Safety Evaluations** were conducted using techniques developed by expert teams to protect children online and to meet Google’s commitments to child safety across our models and Google products.
+- **Child Safety Evaluations** were conducted using techniques developed by expert teams to protect children online and to meet Google’s commitments to child safety across our models and Google products.
 
 Additional information: For more information about the evaluation approach for Gemini 4 Audio, see the Gemini 3 Pro model card and the Gemini 4 Hydrogen model card.
 

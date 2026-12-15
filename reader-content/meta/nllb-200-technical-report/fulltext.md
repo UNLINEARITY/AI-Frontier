@@ -24,65 +24,6 @@ Meta AI, §UC Berkeley, ¶Johns Hopkins University
 
 Driven by the goal of eradicating language barriers on a global scale, machine translation has solidified itself as a key focus of artificial intelligence research today. However, such efforts have coalesced around a small subset of languages, leaving behind the vast majority of mostly low-resource languages. What does it take to break the 200 language barrier while ensuring safe, high quality results, all while keeping ethical considerations in mind? In No Language Left Behind, we took on this challenge by first contextualizing the need for low-resource language translation support through exploratory interviews with native speakers. Then, we created datasets and models aimed at narrowing the performance gap between low and high-resource languages. More specifically, we developed a conditional compute model based on Sparsely Gated Mixture of Experts that is trained on data obtained with novel and effective data mining techniques tailored for low-resource languages. We propose multiple architectural and training improvements to counteract overfitting while training on thousands of tasks. Critically, we evaluated the performance of over 40,000 different translation directions using a human-translated benchmark, FLORES-200, and combined human evaluation with a novel toxicity benchmark covering all languages in FLORES-200 to assess translation safety. Our model achieves an improvement of 44% BLEU relative to the previous state-of-the-art, laying important groundwork towards realizing a universal translation system. Finally, we open source all contributions described in this work, accessible at https://github.com/facebookresearch/fairseq/tree/nllb.
 
-## Contents
-
-1 Introduction 4
-2 Human-Centered Low-Resource Language Translation 7
-2.1 Exploratory Interview Study Research Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-2.2 No Language Left Behind: Guiding Principles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
-3 Languages 12
-4 Creating Professionally Translated Datasets: FLORES-200 and NLLB-Seed 18
-4.1 FLORES-200 18
-4.2 NLLB Seed Dataset 23
-4.3 NLLB Multi-Domain Dataset 24
-4.4 Conclusion 25
-5 Automatically Creating Translation Training Data for Hundreds of Languages 25
-5.1 Language Identification 26
-5.2 Gathering and Cleaning Monolingual Data at Scale 34
-5.3 Mining Bitexts for Low-Resource Languages 37
-5.4 Conclusion 46
-6 Modeling 47
-6.1 Preliminaries 48
-6.2 Conditional Compute for Massively Multilingual Machine Translation 50
-6.3 Self-Supervision Strategies on Large-scale Monolingual Corpora 59
-6.4 Data Augmentation 64
-6.5 Bootstrapping models with NLLB-SEED 67
-6.6 Human Evaluation 70
-6.7 Conclusion 71
-7 Evaluation 71
-7.1 Automatic Evaluation 72
-7.2 Human Evaluation 73
-7.3 Toxicity 79
-7.4 Conclusion 89
-8 Bringing it All Together 90
-8.1 Preparing the Data 91
-8.2 Preparing the Model 97
-8.3 Results on FLORES-200 102
-8.4 Out-of-domain Generalization: Performance on non-FLORES-200 Domains 108
-8.5 Analysis of NLLB-200 114
-8.6 Making Large Models More Accessible through Distillation 116
-
-8.7 Effectively Including Languages with Multiple Scripts and Related Languoids 120
-8.8 Environmental Impact of NLLB . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
-
-9 No Language Left Behind: Social Impact & Concluding Thoughts 128
-9.1 Expanding Information Access . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
-9.2 The Janus-faced Nature of Digital Participation . . . . . . . . . . . . . . . . . . . 129
-9.3 The Future of NLLB: A Collective Responsibility . . . . . . . . . . . . . . . . 130
-
-10 Contributions 131
-
-11 Acknowledgements 133
-A Languages 167
-B Evaluation 168
-C Data 170
-D Modeling 174
-E Bringing it All Together 175
-F Model Card - NLLB-200 184
-G Data Card for NLLB-Seed Data 187
-H Data Card for NLLB Multi-Domain Data 189
-I Data Card for Mined Bitext Metadata 191
-
 ## 1 Introduction
 
 In Jack Vance (1977)'s sci-fi novel The Eyes of the Overworld, its protagonist, Cugel, encounters a wizard who compels him into a task. To assist him, the wizard grants Cugel a magical device: In order to facilitate your speech, I endow you with this instrument which relates all possible vocables to every conceivable system of meaning.

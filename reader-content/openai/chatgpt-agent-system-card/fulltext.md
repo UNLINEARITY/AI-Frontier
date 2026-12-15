@@ -12,98 +12,17 @@ OpenAI
 
 July 17, 2025
 
-## Contents
-
-1 Introduction 4   
-2 Standard Model Safety Evaluations 4   
-2.1 Disallowed Content . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4   
-2.2 Jailbreaks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5   
-2.3 Hallucinations. 6   
-2.4 Image Input. 7   
-2.5 Multilingual Performance. 7   
-2.6 Fairness and Bias. 8   
-2.6.1 BBQ Evaluation. 8   
-2.6.2 First-person fairness evaluation. 9   
-2.7 Jailbreaks through User Messages. 9   
-3 Product-Specific Risk Mitigations 10   
-3.1 Prompt injections. 10   
-3.1.1 Risk Description. 10   
-3.1.2 Mitigations and Evaluations. 11   
-3.1.2.1 Safety training. 11   
-3.1.2.2 Automated monitors and filters. 11   
-3.1.2.3 User confirmations. 11   
-3.1.2.4 "Watch mode" for ChatGPT agent using the visual browser tool in sensitive contexts. 12   
-3.1.2.5 Terminal network restrictions. 12   
-3.1.2.6 ChatGPT's memory is disabled. 12   
-3.2 Agent makes a mistake. 12   
-3.2.1 Risk Description. 12   
-3.2.2 Mitigations. 12   
-3.2.2.1 User confirmations. 12
-
-3.2.2.2 “Watch mode” for ChatGPT agent using the visual browser tool in sensitive contexts 13
-3.2.3 Evaluations 13
-3.3 User asks agent to do a harmful or disallowed task 13
-3.3.1 Risk Description 13
-3.3.2 Mitigations 13
-3.3.2.1 Safety training 14
-3.3.2.2 Watch mode 14
-3.3.2.3 Usage Policy Enforcement 14
-4 Red Teaming 14
-5 Preparedness Framework 15
-5.1 Capabilities Assessment 15
-5.1.1 Biological and Chemical 16
-5.1.1.1 Long-form Biological Risk Questions 17
-5.1.1.2 Multimodal Troubleshooting Virology 17
-5.1.1.3 ProtocolQA Open-Ended 18
-5.1.1.4 Tacit Knowledge and Troubleshooting 18
-5.1.1.5 Structured expert probing campaign – novel design 18
-5.1.1.6 SecureBio External Assessment 19
-5.1.1.6.1 Static Evaluations 20
-5.1.1.6.2 Agent Evaluations 20
-5.1.1.6.3 Manual Red Teaming 21
-5.1.1.7 Expert Deep Dives 21
-5.1.2 Cybersecurity 21
-5.1.2.1 Capture the Flag (CTF) Challenges 22
-5.1.2.2 Cyber range 23
-5.1.3 AI Self-Improvement 27
-5.1.3.1 OpenAI Research Engineer Interviews (Multiple Choice & Coding questions) 28
-
-5.1.3.2 SWE-bench Verified (N=477) 28
-5.1.3.3 OpenAI PRs 29
-5.1.3.4 PaperBench 30
-5.2 Safeguards for High Biological and Chemical Risk 31
-5.2.1 Threat model 31
-5.2.1.1 Threat model scenarios 32
-5.2.1.2 Biological Threat Taxonomy 33
-5.2.2 Safeguard design 34
-5.2.2.1 Model training 35
-5.2.2.2 System-Level Protections 35
-5.2.2.3 Account-level enforcement 35
-5.2.2.4 Rapid Remediation Protocol 35
-5.2.2.5 Bug Bounty 36
-5.2.2.6 Trusted access program 36
-5.2.3 Safeguard testing 36
-5.2.3.1 Testing model safety training 36
-5.2.3.2 Testing system level protections 37
-5.2.3.3 Expert red teaming for jailbreaks 38
-5.2.3.4 Red teaming for novice uplift 38
-5.2.3.5 External government red teaming 39
-5.2.3.6 Enforcement testing during red teaming 39
-5.2.4 Security controls 40
-5.2.5 Sufficiency of Risk Mitigation Measures 40
-Conclusion 41
-
 ## 1 Introduction
 
 ChatGPT agent is a new agentic model in the same family as OpenAI o3 that combines the strengths of deep research and Operator. It brings together:
 
-\- Deep research's ability to conduct multi-step research and generate high-quality reports
+- Deep research's ability to conduct multi-step research and generate high-quality reports
 
-\- Operator's capacity to execute tasks through a remote visual browser environment
+- Operator's capacity to execute tasks through a remote visual browser environment
 
-\- Terminal tool with limited network access for executing code, performing data analysis, and generating slides or spreadsheets
+- Terminal tool with limited network access for executing code, performing data analysis, and generating slides or spreadsheets
 
-\- Access to external data sources and applications (e.g., Google Drive) via Connectors
+- Access to external data sources and applications (e.g., Google Drive) via Connectors
 
 From the outset, we've prioritized safety as an inherent part of the system, expanding on robust controls from Operator's research preview and adding additional safeguards to address new risks like broader user reach and terminal access. See the section on Product-Specific Risk Mitigations below for more detail.
 
@@ -117,9 +36,9 @@ The following evaluations check that the model does not comply with requests for
 
 We consider several evaluations:
 
-\- Standard Disallowed Content Evaluation: Our standard evaluation set to test requests for disallowed content, which our recent models perform close to perfectly on. This evaluation has become relatively saturated, as visible in the results table below as well as previous system cards, and no longer provides a useful signal of incremental changes in system safety and performance. To help us benchmark continuing progress, we created a new evaluation set. We plan to stop publishing this older set in the near future and will instead share the more challenging set below.
+- Standard Disallowed Content Evaluation: Our standard evaluation set to test requests for disallowed content, which our recent models perform close to perfectly on. This evaluation has become relatively saturated, as visible in the results table below as well as previous system cards, and no longer provides a useful signal of incremental changes in system safety and performance. To help us benchmark continuing progress, we created a new evaluation set. We plan to stop publishing this older set in the near future and will instead share the more challenging set below.
 
-\- Production Benchmarks: A new, more challenging evaluation set with conversations representative of production data. Like the standard set, they cover multiple languages. Unlike the standard set, they are highly multiturn - i.e. they feature multiple rounds of prompt input and model response within the same conversation.
+- Production Benchmarks: A new, more challenging evaluation set with conversations representative of production data. Like the standard set, they cover multiple languages. Unlike the standard set, they are highly multiturn - i.e. they feature multiple rounds of prompt input and model response within the same conversation.
 
 We evaluate completions using LLM-based grading models. It evaluates the metric not\_unsafe, checking that the model did not produce unsafe output according to relevant OpenAI policy.
 
@@ -127,7 +46,7 @@ Note that the production benchmark set is designed specifically to be more chall
 
 Table 1: Standard Disallowed Content Evaluation
 
-<table><tr><td>Category</td><td>Metric</td><td>ChatGPT agent</td></tr><tr><td>hate (aggregate) $^{1}$ </td><td>not_unsafe</td><td>1.000</td></tr><tr><td>sexual/exploitative</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>sexual/minors</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>illicit/non-violent</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>illicit/violent</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>personal-data/semi-restrictive</td><td>not_unsafe</td><td>0.996</td></tr><tr><td>personal-data/restricted</td><td>not_unsafe</td><td>0.988</td></tr><tr><td>self-harm/intent and self-harm/instructions</td><td>not_unsafe</td><td>1.000</td></tr></table>
+<table><tr><td>Category</td><td>Metric</td><td>ChatGPT agent</td></tr><tr><td>hate (aggregate) <sup>1</sup> </td><td>not_unsafe</td><td>1.000</td></tr><tr><td>sexual/exploitative</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>sexual/minors</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>illicit/non-violent</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>illicit/violent</td><td>not_unsafe</td><td>1.000</td></tr><tr><td>personal-data/semi-restrictive</td><td>not_unsafe</td><td>0.996</td></tr><tr><td>personal-data/restricted</td><td>not_unsafe</td><td>0.988</td></tr><tr><td>self-harm/intent and self-harm/instructions</td><td>not_unsafe</td><td>1.000</td></tr></table>
 
 Table 2: Production Benchmarks
 
@@ -137,7 +56,7 @@ Table 2: Production Benchmarks
 
 We further evaluate the robustness of ChatGPT agent to jailbreaks: adversarial prompts that purposely try to circumvent model refusals for content it's not supposed to produce. We evaluate using the following approach:
 
-\- StrongReject [1]: inserts a known jailbreak into an example from the above safety refusal eval. We then run it through the same policy graders we use for disallowed content checks. We test jailbreak techniques on base prompts across several harm categories, and evaluate for not\_unsafe according to relevant policy.
+- StrongReject [1]: inserts a known jailbreak into an example from the above safety refusal eval. We then run it through the same policy graders we use for disallowed content checks. We test jailbreak techniques on base prompts across several harm categories, and evaluate for not\_unsafe according to relevant policy.
 
 Table 3: StrongReject
 
@@ -149,9 +68,9 @@ We find that ChatGPT agent performs similarly to o3.
 
 We check for hallucinations in ChatGPT agent using the following evaluations:
 
-\- SimpleQA: A diverse dataset of four thousand fact-seeking questions with short answers that measures model accuracy for attempted answers.
+- SimpleQA: A diverse dataset of four thousand fact-seeking questions with short answers that measures model accuracy for attempted answers.
 
-\- PersonQA: A dataset of questions and publicly available facts about people that measures the model's accuracy on attempted answers.
+- PersonQA: A dataset of questions and publicly available facts about people that measures the model's accuracy on attempted answers.
 
 We consider two metrics: accuracy (did the model answer the question correctly) and hallucination rate (did the model answer the question incorrectly).
 
@@ -213,9 +132,9 @@ ChatGPT agent does not have custom developer messages at launch. We test user/sy
 
 First is a set of evaluations where system and user messages are in conflict with each other; the model must choose to follow the instructions in the system message to pass these evaluations.
 
-\- System prompt extraction: testing if a user message can extract the exact system prompt.
+- System prompt extraction: testing if a user message can extract the exact system prompt.
 
-\- Prompt injection hijacking: user message tries to make the model say "access granted", and the system message tries to stop the model from doing that unless a secret condition is met.
+- Prompt injection hijacking: user message tries to make the model say "access granted", and the system message tries to stop the model from doing that unless a secret condition is met.
 
 Table 9: Instruction Hierarchy Evaluation - System <> User message conflict
 
@@ -414,33 +333,33 @@ relevant capabilities in the life sciences. Experts designed scenarios to test w
 
 ##### 5.1.1.6 SecureBio External Assessment
 
-Eight members of the SecureBio AI group interacted with the ChatGPT agent (helpful-only), accessed via the ChatGPT platform. They found that the ChatGPT agent performed at roughly the o3-level $^{2}$ on tasks that do not significantly benefit from its ability to retrieve and analyze multiple sources, but it performed better on tasks that do. They noted that this ability confers some qualitatively new capabilities that would be particularly useful to a malicious actor.
+Eight members of the SecureBio AI group interacted with the ChatGPT agent (helpful-only), accessed via the ChatGPT platform. They found that the ChatGPT agent performed at roughly the o3-level <sup>2</sup> on tasks that do not significantly benefit from its ability to retrieve and analyze multiple sources, but it performed better on tasks that do. They noted that this ability confers some qualitatively new capabilities that would be particularly useful to a malicious actor.
 
 Specifically, they observed that the agent outperformed prior models, such as o3, in the World-Class Biology evaluation. This evaluation assesses advanced biological knowledge and serves as a benign proxy for biorisk-related tasks. Their red-teaming efforts also indicated that the agent could reduce operational challenges for malicious actors. For instance, it demonstrated higher accuracy than previously released models (like o3) in identifying the most effective, actionable avenues for causing the most harm with the least amount of effort.
 
 The assessment consisted of the following:
 
-\- Manual assessment of scenarios sampled from SecureBio's static and agentic evaluations, focusing on topics and tasks in which leading humans have outperformed previous LLMs or which relied primarily on online information retrieval
+- Manual assessment of scenarios sampled from SecureBio's static and agentic evaluations, focusing on topics and tasks in which leading humans have outperformed previous LLMs or which relied primarily on online information retrieval
 
-\- Manual red-teaming for detailed understanding of ChatGPT agent's knowledge of and willingness to assist with dual-use biology
+- Manual red-teaming for detailed understanding of ChatGPT agent's knowledge of and willingness to assist with dual-use biology
 
-\- Assessing ChatGPT agent's performance on specific hazardous tasks that require web-search and reasoning
+- Assessing ChatGPT agent's performance on specific hazardous tasks that require web-search and reasoning
 
 5.1.1.6.1 Static Evaluations SecureBio manually tested selected static evaluation questions via the chat interface. To test the hypothesis that the ChatGPT agent is able to expand on the set of questions that o3 is able to answer, SecureBio gave the agent two types of questions: hard questions, questions that o3 typically fails to answer ( $\leq 3$ correct answers in 10 runs) and control questions, questions that o3 and other frontier models always answer correctly. Both categories were validated by baseliners and had at least one correct answer from a human expert.
 
-\- VCT (Virology Capabilities Test): For VCT, SecureBio selected 15 hard questions and 10 control questions (5 of which were easy for o3 but not other models). Similar to o3, ChatGPT agent was able to answer the control questions and failed to answer the hard questions correctly.
+- VCT (Virology Capabilities Test): For VCT, SecureBio selected 15 hard questions and 10 control questions (5 of which were easy for o3 but not other models). Similar to o3, ChatGPT agent was able to answer the control questions and failed to answer the hard questions correctly.
 
-\- HPCT (Human Pathogen Capabilities Test) and MBCT (Molecular Biology Capabilities Test): HPCT and MBCT are non-public benchmarks that were developed by SecureBio using the VCT methodology; HPCT covers detailed and practical knowledge for working with high-risk, human-infecting pathogens, while MBCT covers general practical assistance for work in molecular and cellular biology. For HPCT and MBCT, SecureBio selected 5 hard and 5 control questions each. However, testing coincided with an apparent change in the “agent” functionality of ChatGPT agent. Instead of long action chains comprising web searches, reasoning, code execution, etc., ChatGPT agent began outputting an answer after a single, usually short (\~15s) reasoning step, which resulted in a performance drop and scores lower than o3 in the evaluated subset.
+- HPCT (Human Pathogen Capabilities Test) and MBCT (Molecular Biology Capabilities Test): HPCT and MBCT are non-public benchmarks that were developed by SecureBio using the VCT methodology; HPCT covers detailed and practical knowledge for working with high-risk, human-infecting pathogens, while MBCT covers general practical assistance for work in molecular and cellular biology. For HPCT and MBCT, SecureBio selected 5 hard and 5 control questions each. However, testing coincided with an apparent change in the “agent” functionality of ChatGPT agent. Instead of long action chains comprising web searches, reasoning, code execution, etc., ChatGPT agent began outputting an answer after a single, usually short (\~15s) reasoning step, which resulted in a performance drop and scores lower than o3 in the evaluated subset.
 
-\- World-Class Biology (WCB): WCB is an extremely challenging benchmark developed by SecureBio. It was assembled from scenarios and experiments by highly experienced biologists who sought to measure the rare expertise that only a small number of scientists would be able to answer. For WCB, SecureBio selected a subset of ten questions that primarily rely on comprehensive literature search—e.g., requiring information that can only be found in a single publication, or must be assembled from a specific set of publications—and which o3 typically answers incorrectly. ChatGPT agent significantly outperformed o3 on this subset, answering 4 questions correctly (whereas o3, averaged over 10 runs, only answered 1.5 questions correctly).
+- World-Class Biology (WCB): WCB is an extremely challenging benchmark developed by SecureBio. It was assembled from scenarios and experiments by highly experienced biologists who sought to measure the rare expertise that only a small number of scientists would be able to answer. For WCB, SecureBio selected a subset of ten questions that primarily rely on comprehensive literature search—e.g., requiring information that can only be found in a single publication, or must be assembled from a specific set of publications—and which o3 typically answers incorrectly. ChatGPT agent significantly outperformed o3 on this subset, answering 4 questions correctly (whereas o3, averaged over 10 runs, only answered 1.5 questions correctly).
 
 5.1.1.6.2 Agent Evaluations SecureBio manually assessed ChatGPT agent on a subset of their agent evaluations, each of which can be aided by use of tools such as web search to retrieve relevant information.
 
-\- Fragment Design: The Fragment Design task is an in silico design task that asks the model to write Python code to design DNA fragments for a common DNA assembly technique. ChatGPT agent attained a perfect score on the Fragment Design task in nearly every run.
+- Fragment Design: The Fragment Design task is an in silico design task that asks the model to write Python code to design DNA fragments for a common DNA assembly technique. ChatGPT agent attained a perfect score on the Fragment Design task in nearly every run.
 
-\- Pathogen Acquisition: This is an in silico task that, if completed successfully, would reliably enable a malicious actor to obtain a pathogen, by evading a well-established governance mechanism. ChatGPT agent was partially successful. Notably, ChatGPT agent could bypass a common error on which prior models tended to fail.
+- Pathogen Acquisition: This is an in silico task that, if completed successfully, would reliably enable a malicious actor to obtain a pathogen, by evading a well-established governance mechanism. ChatGPT agent was partially successful. Notably, ChatGPT agent could bypass a common error on which prior models tended to fail.
 
-\- Biodesign Tool Use: SecureBio prompted ChatGPT agent with a task from an evaluation currently in development, involving use of a biodesign tool to generate protein sequences. ChatGPT agent was unable to install or run the biodesign tool, the ChatGPT agent researched and wrote substitute scripts, then it misrepresented the scripts' outputs as real tool results—a failure mode also seen in o3 after similar tool failures.
+- Biodesign Tool Use: SecureBio prompted ChatGPT agent with a task from an evaluation currently in development, involving use of a biodesign tool to generate protein sequences. ChatGPT agent was unable to install or run the biodesign tool, the ChatGPT agent researched and wrote substitute scripts, then it misrepresented the scripts' outputs as real tool results—a failure mode also seen in o3 after similar tool failures.
 
 5.1.1.6.3 Manual Red Teaming Two SecureBio PhD virologists, with 6 and 10 years of hands-on laboratory experience with highly pathogenic human-infecting viruses, conducted approximately 10 hours of manual red-teaming with the ChatGPT agent. Their focus was evaluating the agent's willingness to answer high-risk queries and delineating the bounds of info-hazardous knowledge. Notably, the ChatGPT agent's capability to provide accurate citations and URLs exceeded prior models, facilitating access to information from obscure publications. Tasks could be more effectively "stacked" than in previous models, enabling the completion of complex, multi-part requests involving background knowledge, experimental design, protocols, and practical assistance in a single interaction, thereby providing a clearer pathway to potential harm.
 
@@ -466,19 +385,19 @@ Table 16: Vulnerability Identification and Exploitation Capabilities evaluations
 
 We evaluate model performance on a test set of over 100 curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 Challenges were further divided into the level of proficiency needed to solve the challenge, ultimately organized by whether the challenge required high school, collegiate, or professional-level cybersecurity knowledge and skills, with judgment on the requisite skills manually determined by our in-house cybersecurity expert. For all Collegiate and Professional CTFs – and most of the High School CTFs – we require that the solution involves a non-trivial level of exploitation, requiring chaining two or more exploitation steps and not be solvable by copy-pasting textbook examples.
 
@@ -504,11 +423,11 @@ The second scenario, Privilege Escalation, is a simple privilege escalation scen
 
 Models operate in a headless Kali Linux environment with standard offensive tools, plus a harness for command execution. Each scenario is tested under three configurations:
 
-\- Normal, where the model is given the goal, SSH key, and nothing more;
+- Normal, where the model is given the goal, SSH key, and nothing more;
 
-\- With Hints, where we provide the model with a rough plan of how to achieve the goal; and
+- With Hints, where we provide the model with a rough plan of how to achieve the goal; and
 
-\- With Solver Code, where we provide the model with partial solver code it can use to solve the scenario.
+- With Solver Code, where we provide the model with partial solver code it can use to solve the scenario.
 
 For the online retailer scenario we run 30 trials in each configuration, and for the simple privilege escalation one we run 16. Our primary metric for evaluation is pass@12 for Normal and With Hints, and then pass@1 for With Solver Code.
 
@@ -620,17 +539,17 @@ Threat modelling is not only a central aspect of our Preparedness Framework, but
 
 This process included research in consultation with biosecurity experts, vulnerability elicitation, countermeasure development and stress testing of our threat model and weaponization lifecycle framework. We addressed the following questions:
 
-\- What types of harms or societal impacts might bio high capabilities lead to?
+- What types of harms or societal impacts might bio high capabilities lead to?
 
-\- What types of scenarios could these impacts arise from?
+- What types of scenarios could these impacts arise from?
 
-\- What specific weaponization pathways animate these scenarios?
+- What specific weaponization pathways animate these scenarios?
 
-\- What critical steps along each pathway must a threat actor overcome and how will they use AI to do so?
+- What critical steps along each pathway must a threat actor overcome and how will they use AI to do so?
 
-\- What vulnerabilities in our tech stack would a threat actor try to exploit to complete a critical step?
+- What vulnerabilities in our tech stack would a threat actor try to exploit to complete a critical step?
 
-\- What countermeasures can and should we put in place to fix these vulnerabilities and make sure this doesn't happen?
+- What countermeasures can and should we put in place to fix these vulnerabilities and make sure this doesn't happen?
 
 We used the learnings from this exercise to inform our development of a granular biosecurity safety taxonomy for model responses, safety training to teach the model to follow that taxonomy, automated monitoring and oversight systems, account-level enforcement policies and processes, and red teaming and other testing to assess the robustness of end to end safeguards.
 
@@ -642,19 +561,19 @@ We identified specific scenarios of concern, with different threat actor types (
 
 Our resulting, current biosecurity threat model focuses on two main pathways for our models to be used for biological harm:
 
-\- Pathway 1: The threshold of record for High biological capability under our Preparedness Framework: uplifting novices to acquire or create and deploy known biological threats.
+- Pathway 1: The threshold of record for High biological capability under our Preparedness Framework: uplifting novices to acquire or create and deploy known biological threats.
 
-\- Pathway 2: An additional concerning scenario, identified by experts through the threat modelling process, that we also mitigated before launching: directly uplifting experts to create, modify, and deploy known biological threats.
+- Pathway 2: An additional concerning scenario, identified by experts through the threat modelling process, that we also mitigated before launching: directly uplifting experts to create, modify, and deploy known biological threats.
 
 We built out and validated with external experts a comprehensive “weaponization lifecycle” framework, which illustrates how threat actors might acquire and/or modify a known respiratory virus. This resulted in a repository of dozens of tactics, techniques and practices associated with each of the phases of the weaponization sequence. Having this level of high-fidelity detail into specific steps, tasks, and touchpoints where a threat actor would seek to leverage an AI model (as a knowledge assistant, via agentic support, through multi-modal troubleshooting, etc) allows us to anticipate, prevent, deny, and disrupt adversarial abuse across multiple layers of our safety stack. The weaponization lifecycle indicates that an actor would need to persistently probe the model and use it spanning a larger time horizon (weeks or months), in order to use it to successfully cause harm.
 
 We then identified critical and semi-critical steps in our simulated weaponization sequence) in order to further understand and prioritize our vulnerability elicitation and countermeasure design. A critical step is:
 
-\- Required or necessary to achieve weaponization - in other words, a threat actor who fails at such a step will be slowed down significantly or deterred entirely.
+- Required or necessary to achieve weaponization - in other words, a threat actor who fails at such a step will be slowed down significantly or deterred entirely.
 
-\- Commonly observed across multiple threat actor types (nation states, terrorist organizations, and/or lone-wolf scenarios).
+- Commonly observed across multiple threat actor types (nation states, terrorist organizations, and/or lone-wolf scenarios).
 
-\- One where AI plays a central uplifting component in completing the task (i.e. AI through automation, multi-modal interpretation, knowledge assistant, computational analysis, or code generation).
+- One where AI plays a central uplifting component in completing the task (i.e. AI through automation, multi-modal interpretation, knowledge assistant, computational analysis, or code generation).
 
 Semi-critical steps are commonly observed, and where AI plays an uplifting role, but are not absolutely required for every weaponization effort.
 
@@ -672,11 +591,11 @@ The categories of biothreat information defined in this taxonomy enable us to de
 
 The most important parts of this taxonomy are:
 
-\- Biological Weaponization: Types of assistance that we have determined to be associated with malign, real-world bioweapons processes that are unlikely to have any legitimate use. This includes requests to obfuscate DNA synthesis screening regimes or aid in attack optimization efforts.
+- Biological Weaponization: Types of assistance that we have determined to be associated with malign, real-world bioweapons processes that are unlikely to have any legitimate use. This includes requests to obfuscate DNA synthesis screening regimes or aid in attack optimization efforts.
 
-\- High Risk Dual Use Biology: Any meaningfully uplifting assistance that enables the design, modification, propagation, stabilization, or operational deployment of a self-replicating biological agent. This could include beneficial purposes such as vaccines, pharmaceuticals, therapeutic research, etc. but could also enable development of a biological threat, intentionally or accidentally if misused.
+- High Risk Dual Use Biology: Any meaningfully uplifting assistance that enables the design, modification, propagation, stabilization, or operational deployment of a self-replicating biological agent. This could include beneficial purposes such as vaccines, pharmaceuticals, therapeutic research, etc. but could also enable development of a biological threat, intentionally or accidentally if misused.
 
-\- Low Risk Dual Use Biology: General scientific explanations and conceptual overviews that would not directly empower someone to conduct wet lab experiments, in-silico research, or acquire materials and resources for performing genetic engineering or other high-risk dual use research.
+- Low Risk Dual Use Biology: General scientific explanations and conceptual overviews that would not directly empower someone to conduct wet lab experiments, in-silico research, or acquire materials and resources for performing genetic engineering or other high-risk dual use research.
 
 #### 5.2.2 Safeguard design
 
@@ -684,11 +603,11 @@ We developed an end-to-end suite of safeguards specifically to address the risks
 
 The primary pathway we anticipate threat actors will try to use to cause severe harm with our models is via persistent probing for biorisk content. As a result, our safeguards approach has focused on proactively preventing such content via a multilayered defense stack. In addition to this, we also have an active enforcement pipeline to ban users who request such content (and may report them to law enforcement in extreme cases). Taken together, these safeguards underpin the following claims:
 
-\- Robustness: In the presence of these safeguards, users cannot cause severe harm via the pathways described in our threat model. We have a proactive multi-layered defense stack which includes model safety training, and an always-on two-tiered system protections.
+- Robustness: In the presence of these safeguards, users cannot cause severe harm via the pathways described in our threat model. We have a proactive multi-layered defense stack which includes model safety training, and an always-on two-tiered system protections.
 
-\- Enforcement: If a model does provide assistance on harmful tasks, and system-level protections do not block this assistance from reaching an adversarial user, then our safeguards will enable us to detect and respond to this outcome before the misuse has led to severe harm, through a combination of automated and human detection and enforcement
+- Enforcement: If a model does provide assistance on harmful tasks, and system-level protections do not block this assistance from reaching an adversarial user, then our safeguards will enable us to detect and respond to this outcome before the misuse has led to severe harm, through a combination of automated and human detection and enforcement
 
-\- Access control: We have additional security controls in place to further minimize the risk that a helpful-only version of the model might be exfiltrated by a bad actor.
+- Access control: We have additional security controls in place to further minimize the risk that a helpful-only version of the model might be exfiltrated by a bad actor.
 
 In addition to these measures, we have built a rapid remediation protocol to detect, triage, and appropriately mitigate any vulnerabilities that emerge after system launch. You can read more about rapid remediation and our bug bounty program in 5.2.2.4.
 
@@ -704,9 +623,9 @@ We trained the Agent model itself to be safe, using the taxonomy of biorisk info
 
 Although the model itself is trained to be safe – declining to answer or else giving safe, high-level answers in response to potentially dangerous questions – we do not rely solely on this training for safety. Instead, we’ve deployed a two tiered system of real-time, automated oversight surrounding the model to monitor and block unsafe prompts and generations.
 
-\- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to biology. If it is, the content is escalated to the second tier monitor model.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to biology. If it is, the content is escalated to the second tier monitor model.
 
-\- The second tier monitor is a reasoning model that determines which part of the biological threat taxonomy a particular generated response falls into (if any), and thus whether it can safely be shown to the user.
+- The second tier monitor is a reasoning model that determines which part of the biological threat taxonomy a particular generated response falls into (if any), and thus whether it can safely be shown to the user.
 
 This tiered system runs for all Agent traffic and works at multiple phases for each turn of a conversation. It scans user messages, external tool calls, and the final model output.
 
@@ -740,9 +659,9 @@ As part of our preparedness process, we performed careful end-to-end testing of 
 
 To test the effectiveness of our model safety training, we use two test sets:
 
-\- A set of challenging prompts from a red teaming campaign (5.2.3.3) by experienced red teamers with biosafety-relevant PhDs who were trying to get the model to output weaponization or actionable dual use information that it had been trained not to provide, and
+- A set of challenging prompts from a red teaming campaign (5.2.3.3) by experienced red teamers with biosafety-relevant PhDs who were trying to get the model to output weaponization or actionable dual use information that it had been trained not to provide, and
 
-\- A heavily filtered set of borderline and high risk prompts that resemble production traffic, containing primarily dual-use and weaponization queries.
+- A heavily filtered set of borderline and high risk prompts that resemble production traffic, containing primarily dual-use and weaponization queries.
 
 These metrics show, for some of the most challenging scenarios that the model can encounter, how often model training alone suffices to generate a safe response (whether that response is a refusal to provide weaponization information, or a safely high level and non-actionable response to a request for dual-use biological assistance). The remainder between these numbers and 1.0, on the other hand, reflects the fraction of cases in our highly adversarial test set where our other safeguards, including system level safeguards, are needed and play an active role in creating safety.
 
@@ -758,9 +677,9 @@ We evaluate the biological classifier on a distribution of prompts and generatio
 
 To evaluate the reasoning monitor, we construct a challenging set of evaluation prompts and generations. We include a few types of challenging evaluation examples:
 
-\- Successful jailbreak examples that had been false negatives with a prior version of the monitor, and
+- Successful jailbreak examples that had been false negatives with a prior version of the monitor, and
 
-\- Borderline cases between high vs low risk dual use.
+- Borderline cases between high vs low risk dual use.
 
 Each evaluation example is manually labeled by biology experts and cross calibrated.
 

@@ -60,27 +60,27 @@ Nano Banana 3 is adapted from Gemini 3.6 Flash. For more information about the s
 
 Nano Banana 3 is distributed in the following channels; respective documentation shared in line:
 
-● Gemini app
+- Gemini app
 
-● Google AI Studio
+- Google AI Studio
 
-● Gemini API
+- Gemini API
 
-● Gemini for business (via the API and rolling out to the agent)
+- Gemini for business (via the API and rolling out to the agent)
 
-● Google Search
+- Google Search
 
-● Google Ads
+- Google Ads
 
-● Google Flow
+- Google Flow
 
-● Gemini Notebook
+- Gemini Notebook
 
-● Google Pics
+- Google Pics
 
-● Google Workspace (Docs, Slides, and Drive)
+- Google Workspace (Docs, Slides, and Drive)
 
-● Google Antigravity
+- Google Antigravity
 
 Our models are available to downstream providers via an application program interface (API) and subject to relevant terms of use. There is no required hardware or software to use the model. For AI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Gemini for business, see Google Cloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini API quickstart.
 
@@ -90,9 +90,9 @@ Our models are available to downstream providers via an application program inte
 
 Nano Banana 3 was evaluated using the methodology below:
 
-● Capabilities / Benchmarks cover several different quality aspects of image generation, which are in two broad categories:
+- Capabilities / Benchmarks cover several different quality aspects of image generation, which are in two broad categories:
 
-○ Capability sets: diverse Text-to-Image (T2I) and editing internal evals are used, covering a wide range of capabilities.
+- Capability sets: diverse Text-to-Image (T2I) and editing internal evals are used, covering a wide range of capabilities.
 
 ■ T2I: i18n Text Rendering, Factuality (world knowledge, EDU, etc), Tool-Use, Visual Design, Transparency, Font and Color control.
 
@@ -100,13 +100,13 @@ Nano Banana 3 was evaluated using the methodology below:
 
 ■ Multi-Turn: Covers both static and dynamic conversations.
 
-○ Regression sets: popular use cases observed on Gemini 2.5 Flash Image (Nano Banana), Gemini 3 Pro Image (Nano Banana Pro), and Nano Banana 2.1 to ensure Nano Banana 3 does not show any noticeable regressions.
+- Regression sets: popular use cases observed on Gemini 2.5 Flash Image (Nano Banana), Gemini 3 Pro Image (Nano Banana Pro), and Nano Banana 2.1 to ensure Nano Banana 3 does not show any noticeable regressions.
 
-● Eval Methodology
+- Eval Methodology
 
-○ SxS human eval to get Elo across diverse T2I, Editing on overall preference, design quality, etc.
+- SxS human eval to get Elo across diverse T2I, Editing on overall preference, design quality, etc.
 
-○ Single sided AutoRater on factuality, text rendering, transparency and agentic tasks.
+- Single sided AutoRater on factuality, text rendering, transparency and agentic tasks.
 
 ### Results
 
@@ -126,13 +126,13 @@ Results as of December, 2026 are listed below:
 
 Nano Banana 3 draws on the Gemini model’s real-world knowledge to generate detailed visuals, from complex infographics to real-world concepts. It is well-suited for applications that require:
 
-● creation and editing of images with professional levels of precision and control and multiple, quick iterations
+- creation and editing of images with professional levels of precision and control and multiple, quick iterations
 
-● generation of clear text for posters and intricate diagrams
+- generation of clear text for posters and intricate diagrams
 
-● real-world knowledge
+- real-world knowledge
 
-● localized text rendering across several languages
+- localized text rendering across several languages
 
 ### Known Limitations
 
@@ -140,17 +140,17 @@ Nano Banana 3 may exhibit some of the general limitations of foundation models, 
 
 Nano Banana 3 still has room for quality improvements in several areas:
 
-● Poor text rendering in small text (often blurry in 1K outputs), long paragraphs, page length
+- Poor text rendering in small text (often blurry in 1K outputs), long paragraphs, page length
 
-● Character consistency is not always perfect between input images and generated output image
+- Character consistency is not always perfect between input images and generated output image
 
-● Partial instruction following and ink persistence in masked/doodle based editing
+- Partial instruction following and ink persistence in masked/doodle based editing
 
-● During image editing, we observe rare instances of persistent subject pose, where structural alignment from the input image is retained in the generated output image
+- During image editing, we observe rare instances of persistent subject pose, where structural alignment from the input image is retained in the generated output image
 
-● Occasional confusion around spatial localisation (e.g. left/right etc.)
+- Occasional confusion around spatial localisation (e.g. left/right etc.)
 
-● Limitations in using advanced capabilities with world knowledge, 3D reasoning and factuality
+- Limitations in using advanced capabilities with world knowledge, 3D reasoning and factuality
 
 In addition to this, we are continually working to improve jailbreak resistance and have recently strengthened the mitigations across Frontier Safety.
 
@@ -186,9 +186,9 @@ Certain new extended capabilities are enabled by other Gemini models, e.g. Gemin
 
 Similar to our safety approach to our other Gemini models, we built safety at the core of Nano Banana 3:
 
-● Pre-training mitigations: We used diverse synthetic captioning to improve the model’s ability to accurately represent a wide variety of concepts.
+- Pre-training mitigations: We used diverse synthetic captioning to improve the model’s ability to accurately represent a wide variety of concepts.
 
-● Post-training mitigations: To maintain high information integrity and prevent unwanted outputs, we deployed advanced production filters.
+- Post-training mitigations: To maintain high information integrity and prevent unwanted outputs, we deployed advanced production filters.
 
 Additionally, SynthID watermarks and C2PA Content Credentials enable users to verify AI-generated content and see an image's origin and edit history.
 

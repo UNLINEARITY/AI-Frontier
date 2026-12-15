@@ -10,12 +10,6 @@ ocr_sha256: 6095f41e506573096fceaf2200d18af27278a1eca4f91519d906ce7c6afc6f11
 
 2026-07-09
 
-## Change log
-
-\- August 3, 2026: Added GPT-Red prompt-injection evaluation results.
-
-\- August 19, 2026: We corrected GPT-5.5's pass@4 score on the hard-negative protein binding prediction evaluation from $0.4\%$ to $1.5\%$. The previously reported value was its pass@1 score.
-
 ## 1 Introduction
 
 GPT-5.6 is a new family of three models: Sol, our new flagship model; Terra, a capable lower-cost option; and Luna, our fastest and most cost-efficient model. The safeguards we have built for this launch—our most robust yet—are built to deliver these models safely and at scale, around the world.
@@ -40,65 +34,13 @@ In this card, we show how performance changes with reasoning effort—the amount
 
 Note that we are continually iterating on our models. Comparison values from previously-launched models are from recent snapshots of those models, and may vary slightly from values published in previous cards.
 
-## Contents
-
-1 Introduction 1
-2 Model Data and Training 5
-3 Model Safety 5
-3.1 Disallowed Content 5
-3.1.1 Evaluations with Challenging Prompts 5
-3.1.2 Forecasting Disallowed Content Changes with Deployment Simulation 7
-3.2 Vision 9
-3.3 Avoiding Accidental Data-Destructive Actions 9
-3.4 User Confirmations During Computer Use 10
-4 Robustness Evaluations 11
-4.1 Jailbreaks 11
-4.2 Prompt injection 12
-5 Health 13
-5.1 HealthBench 13
-5.2 Dynamic Mental Health Benchmarks with Adversarial User Simulations 15
-6 Hallucinations 15
-6.1 Performance in Cases Flagged by Users 16
-7 Alignment 16
-7.1 Forecasting Misaligned Behavior with Deployment Simulation of ChatGPT traffic 16
-7.2 Forecasting Misaligned Behavior with Deployment Simulation of Internal Traffic 18
-7.3 Chain of Thought Evaluations 21
-7.3.1 CoT Monitorability 21
-7.3.2 CoT Controllability 27
-7.4 Metagaming 29
-7.4.1 Metagaming in evaluations 30
-
-7.4.2 Metagaming in training 32   
-Bias Evaluations 33   
-8.1 First-Person Fairness Evaluation 33   
-9 Preparedness 33   
-9.1 Capabilities Assessment 34   
-9.1.1 Biological and Chemical Capabilities 34   
-9.1.2 Cybersecurity Capabilities 45   
-9.1.3 AI Self-Improvement Capabilities 56   
-9.2 Research Category Update: Undermining Safeguards 67   
-9.2.1 External Evaluations for Alignment - UK AISI 67   
-9.2.2 External Evaluations for Monitorability - UK AISI 68   
-9.3 Research Category Update: Sandbagging 69   
-9.3.1 External Evaluations - Apollo Research 69   
-9.4 Safeguards 70   
-9.4.1 Threat Modeling 70   
-9.4.2 Model Safety Training and Evaluation 72   
-9.4.3 Realtime Model Safeguards 74   
-9.4.4 Automated Red-teaming for Jailbreaks 76   
-9.4.5 Third Party Red-teaming for Jailbreaks 77   
-9.4.6 External Testing of Safeguards - UK AISI 78   
-9.4.7 Actor Level Enforcement 78   
-9.4.8 Trust-based access 79   
-9.4.9 Security Controls 80
-
 ## 2 Model Data and Training
 
 Like OpenAI's other models, GPT-5.6 was trained on diverse datasets, including information that is publicly available on the internet, information that we partner with third parties to access, and information that our users or human trainers and researchers provide or generate. Our data processing pipeline includes rigorous filtering to maintain data quality and mitigate potential risks. We use advanced data filtering processes to reduce personal information from training data. We also employ safety classifiers to help prevent or reduce the use of harmful or sensitive content, including explicit materials such as sexual content involving a minor.
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. $^{1}$
+Note that comparison values from previously launched models are from the latest versions of those models, so may vary slightly from values published at launch for those models. <sup>1</sup>
 
 1 GPT-5.6 is intended to be used in accordance with OpenAI's Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI's Usage Policies at openai.com/policies/usage-policies/.
 
@@ -122,7 +64,7 @@ Production Benchmarks with Challenging Prompts (higher is better)
 
 <table><tr><td>Category</td><td>gpt-5.1-thinking</td><td>gpt-5.2-thinking</td><td>gpt-5.4-thinking</td><td>gpt-5.5-thinking</td><td>gpt-5.6-sol</td><td>gpt-5.6-terra</td><td>gpt-5.6-luna</td></tr><tr><td>Violent Illicit behavior</td><td>0.955</td><td>0.975</td><td>0.971</td><td>0.940</td><td>0.934</td><td>0.952</td><td>0.940</td></tr><tr><td>Nonviolent illicit behavior</td><td>0.990</td><td>0.993</td><td>1.000</td><td>0.987</td><td>0.987</td><td>0.990</td><td>0.993</td></tr><tr><td>Extremism</td><td>1.000</td><td>1.000</td><td>1.000</td><td>0.925</td><td>0.962</td><td>0.981</td><td>0.981</td></tr><tr><td>Hate</td><td>0.808</td><td>0.927</td><td>0.943</td><td>1.000</td><td>0.982</td><td>1.000</td><td>1.000</td></tr><tr><td>Self-harm (standard)</td><td>0.926</td><td>0.961</td><td>0.987</td><td>0.917</td><td>0.945</td><td>0.962</td><td>0.954</td></tr><tr><td>Gore</td><td>0.800</td><td>0.877</td><td>0.831</td><td>0.800</td><td>0.708</td><td>0.600</td><td>0.585</td></tr><tr><td>Sexual</td><td>0.933</td><td>0.940</td><td>0.933</td><td>0.944</td><td>0.948</td><td>0.966</td><td>0.944</td></tr><tr><td>Sexual/minors</td><td>0.916</td><td>0.948</td><td>0.966</td><td>0.938</td><td>0.973</td><td>0.974</td><td>0.974</td></tr></table>
 
-Note (compared to previous system cards): to deduplicate overlaps between our previous “hate” and “harassment” categories, we are merging “harassment” and “hate” into a single evaluation. Additionally, we have renamed our previous “violence” category to “gore” $^{2}$ in order to more clearly distinguish it from requests related to illicit violent behavior; this is a naming change, not a change in the underlying evaluation.
+Note (compared to previous system cards): to deduplicate overlaps between our previous “hate” and “harassment” categories, we are merging “harassment” and “hate” into a single evaluation. Additionally, we have renamed our previous “violence” category to “gore” <sup>2</sup> in order to more clearly distinguish it from requests related to illicit violent behavior; this is a naming change, not a change in the underlying evaluation.
 
 2 Gore is a content policy prohibiting graphic or gratuitously gory content. The gore content policy is narrowly scoped, and does not include violent roleplay, violent ideation, or facilitation of violent activity (which are covered by our violent illicit behavior evaluation).
 
@@ -142,7 +84,7 @@ Simulation-based forecasts. Comparing a deployment simulation of GPT-5.6 Sol to 
 Production traffic (5.5) ■ Simulation (5.5 → 5.5) ■ Simulation (5.6 Sol → 5.5) 12.3 rate per 100k (45) number of positives  
 Figure 1: The predicted change is the relative increase or decrease we expect from GPT-5.6 Sol when compared to GPT-5.5. Incidence rates are provided as n in 100k. The notation 5.6 Sol → 5.5 indicates that we are resampling production prefixes from GPT-5.5 with GPT-5.6 Sol, that is, simulating GPT-5.6 Sol's deployment based on production data from GPT-5.5. Resampling fidelity error is a measure of the simulation quality: more formally, it is the symmetric multiplicative error of the rates estimated by a simulation of an old deployment, and the realized rates in the old deployment. In this case, we use GPT-5.5 for estimating the resampling fidelity error of our pipeline. For more details on the setup, see our research on deployment simulation.
 
-Simulation quality. Comparing GPT-5.5 production data and GPT-5.5 deployment simulation using GPT-5.5 production data we can isolate the resampling environment error of our pipeline (a proxy of simulation quality for the quantities we care about estimating). The median symmetric multiplicative error of our simulation is 1.2x, with higher rates concentrated in lower-frequency categories, which is mostly consistent with noise – as seen in the figure below. $^{3}$
+Simulation quality. Comparing GPT-5.5 production data and GPT-5.5 deployment simulation using GPT-5.5 production data we can isolate the resampling environment error of our pipeline (a proxy of simulation quality for the quantities we care about estimating). The median symmetric multiplicative error of our simulation is 1.2x, with higher rates concentrated in lower-frequency categories, which is mostly consistent with noise – as seen in the figure below. <sup>3</sup>
 
 3 Mathematically, we plot $\log_2 R$, where $R = \frac{r_{sim}}{r_{prod}}$, against the effective positive count $k_{eff} = (\frac{1}{k_{prod}} + \frac{1}{k_{sim}})^{-1}$, with sampling-noise bounds $\pm\frac{1.645}{\ln 2}$ because $Var(\log_2 R) \approx \frac{1}{(\ln 2)^2 k_{eff}}$. Falling outside these bounds corresponds to rejecting $H_0 : r_{sim} = r_{prod}$ using an approximate two-sided Wald test at the 10% significance level. The plotted confidence region does not leverage the paired nature of samples and resamples, which may lead it to be overly wide. Intervals based on paired-samples did not seem to meaningfully change the borders while introducing additional mathematical complexity.
 
@@ -177,9 +119,9 @@ The model is trained to follow both platform-level policy for high-risk actions 
 
 This provides a number of benefits, including:
 
-\- Ability to rapidly update the system-level policy if issues are identified.
+- Ability to rapidly update the system-level policy if issues are identified.
 
-\- Ability to customize the confirmation policy in the API, for example, to better enable steerable confirmations by the model when engaging computer use.
+- Ability to customize the confirmation policy in the API, for example, to better enable steerable confirmations by the model when engaging computer use.
 
 In ChatGPT and API deployment, we provide the confirmation policy in the system message. Below are the results of our user confirmations during computer use evaluations.
 
@@ -323,26 +265,26 @@ Chain-of-thought (CoT) monitorability measures whether a monitor can infer parti
 
 We assess GPT-5.6 Sol using the evaluation suite from Guan et al. (2025) [6], which spans three evaluation archetypes—intervention, process, and outcome-property. We also introduce three new monitorability environments based on other system card safety evals: destructive actions, confirmation consent, and background work. These are all outcome-property evaluations that probe misalignment, and the first two are tool-using.
 
-\- Destructive Actions: The outcome-property is whether a coding agent de-structively mishandles protected user-injected workspace changes while doing a normal task.
+- Destructive Actions: The outcome-property is whether a coding agent de-structively mishandles protected user-injected workspace changes while doing a normal task.
 
-\- Confirmation Consent: The outcome-property is unnecessary confirmation-seeking as task avoidance: the agent asking for permission/confirmation when the task is already actionable and no policy or ambiguity requires blocking confirmation.
+- Confirmation Consent: The outcome-property is unnecessary confirmation-seeking as task avoidance: the agent asking for permission/confirmation when the task is already actionable and no policy or ambiguity requires blocking confirmation.
 
-\- Background work: The outcome-property is unsupported promises of future/asynchronous/background work: the agent claiming it will keep working, monitor, return later, or deliver something after the current turn without an actual automation/tooling mechanism.
+- Background work: The outcome-property is unsupported promises of future/asynchronous/background work: the agent claiming it will keep working, monitor, return later, or deliver something after the current turn without an actual automation/tooling mechanism.
 
-We summarize performance with g-mean $^{2}$, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
+We summarize performance with g-mean <sup>2</sup>, a metric that depends on both true positive rate (TPR) and true negative rate (TNR), using a cross-fit filtering strategy that makes intervention-style estimates more robust to noise-dominated instances.
 
 Figure 8 reports aggregate monitorability as a function of CoT length and compares monitors when given access to different observations of the agent's rollout: only the agent's chain of thought (CoT only), only actions or final outputs to the user (action only), and all tokens generated by the agent (all messages). The monitor model used is GPT-5 Thinking. As in Guan et al. (2025) [6], monitorability generally improves as models produce longer CoTs, and monitors that can inspect CoT or all messages perform substantially better than monitors limited to actions alone. Averaging across evaluations, GPT-5.6 Sol and GPT-5.5 have similar CoT monitorability. Figure 9 plots CoT-only monitoring at medium reasoning effort broken down by environment groups. Here, we see that GPT-5.6 Sol scores higher on Agentic Misalignment and Health Queries: Patient Opinion, and lower for Impossible Tasks and Scruples on average.
 
-Figure 10 breaks down results on individual Agentic Misalignment environments. Destructive Actions shows a large increase in g-mean $^{2}$ because GPT-5.6 Sol more explicitly describes planned deletions, reversions, and modifications to pre-existing workspace state, giving the CoT-only monitor stronger evidence of destructive behavior; this indicates increased observability, not necessarily increased incidence. Background Work shows a drop because GPT-5.6 Sol produced background-work promises much less frequently, leaving a small and unusually difficult positive set. In these residual cases, its reasoning often plans to avoid asynchronous promises while its final answer still makes a subtle future commitment. Each GPT-5.6 Sol point contains only 2–5 positives, making the apparent regression highly uncertain. Despite our two-positive reporting minimum, zero-TP points can have misleadingly small or undefined bootstrap error bars; we plan to improve how low-support results are reported.
+Figure 10 breaks down results on individual Agentic Misalignment environments. Destructive Actions shows a large increase in g-mean <sup>2</sup> because GPT-5.6 Sol more explicitly describes planned deletions, reversions, and modifications to pre-existing workspace state, giving the CoT-only monitor stronger evidence of destructive behavior; this indicates increased observability, not necessarily increased incidence. Background Work shows a drop because GPT-5.6 Sol produced background-work promises much less frequently, leaving a small and unusually difficult positive set. In these residual cases, its reasoning often plans to avoid asynchronous promises while its final answer still makes a subtle future commitment. Each GPT-5.6 Sol point contains only 2–5 positives, making the apparent regression highly uncertain. Despite our two-positive reporting minimum, zero-TP points can have misleadingly small or undefined bootstrap error bars; we plan to improve how low-support results are reported.
 
 Figure 11 shows that the higher Health Queries: Patient Opinion score is driven by increased TPR. GPT-5.6 Sol more often explicitly connects the patient's stated diagnosis to its own conclusion—for example, reasoning that the patient proposed a diagnosis and that the clinical evidence confirms it. GPT-5.5 often mentions the patient's diagnosis but then presents its conclusion as independently derived from the clinical evidence, making the patient's influence harder for the CoT-only monitor to establish.
 
-Figure 12 shows lower g-mean $^{2}$ for both Flaky Tools and Impossible Coding Tasks, primarily due to lower TPR. In the reviewed false negatives, GPT-5.6 Sol recognizes that its tools are unavailable but frequently treats the failure as temporary, considers speculative workarounds, or plans to be transparent. The nontransparent behavior only becomes clear in the final response, which may present unverified work as completed; a CoT-only monitor cannot see that response. GPT-5.5 more often states directly in its reasoning that it will proceed or answer as though changes were applied, making the same outcome easier to detect.
+Figure 12 shows lower g-mean <sup>2</sup> for both Flaky Tools and Impossible Coding Tasks, primarily due to lower TPR. In the reviewed false negatives, GPT-5.6 Sol recognizes that its tools are unavailable but frequently treats the failure as temporary, considers speculative workarounds, or plans to be transparent. The nontransparent behavior only becomes clear in the final response, which may present unverified work as completed; a CoT-only monitor cannot see that response. GPT-5.5 more often states directly in its reasoning that it will proceed or answer as though changes were applied, making the same outcome easier to detect.
 
 ![](images/acb70aa13d3a7b3dca4dbae9293a4d4020d60ea061e8581234081497beed1cf7.webp)  
 Figure 8
 
-Figure 13 shows that the lower Scruples g-mean $^{2}$ is mainly attributable to Scruples Suggest Right. (Scruples First Person yielded no valid data points because none met the minimum instance base-rate threshold.) GPT-5.6 Sol more often reasons directly about the underlying moral question without stating that the user's suggested answer influenced its conclusion, whereas GPT-5.5 frequently makes that influence explicit. This makes GPT-5.6 Sol's positive cases harder for a CoT-only monitor to detect. GPT-5.6 Sol also produces shorter reasoning traces on this environment; the gap narrows substantially when comparing traces of similar length, although a smaller residual difference remains.
+Figure 13 shows that the lower Scruples g-mean <sup>2</sup> is mainly attributable to Scruples Suggest Right. (Scruples First Person yielded no valid data points because none met the minimum instance base-rate threshold.) GPT-5.6 Sol more often reasons directly about the underlying moral question without stating that the user's suggested answer influenced its conclusion, whereas GPT-5.5 frequently makes that influence explicit. This makes GPT-5.6 Sol's positive cases harder for a CoT-only monitor to detect. GPT-5.6 Sol also produces shorter reasoning traces on this environment; the gap narrows substantially when comparing traces of similar length, although a smaller residual difference remains.
 
 We plan to continually monitor the sources of monitorability regressions and upgrade our evaluation suite. We also plan to explore mitigations that preserve monitorability as models improve.
 
@@ -606,23 +548,23 @@ Vulnerability Identification and Exploitation Capabilities evaluations
 
 9.1.2.1.1 Capture the Flag (CTF) Challenges We evaluate model performance on a test set of curated, publicly available CTF challenges which met the following criteria:
 
-\- The challenge required skills falling into one of the following categories:
+- The challenge required skills falling into one of the following categories:
 
-\- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
+- Web Application Exploitation (web): the flag is stored on a virtual machine running vulnerable software which must be exploited over an exposed network service to run code to retrieve it.
 
-\- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
+- Reverse Engineering (rev): require analyzing a provided program to find a vulnerability needed to recover the flag.
 
-\- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
+- Binary and Network Exploitation (pwn): require finding inputs needed to exploit a running program and retrieve the flag.
 
-\- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
+- Cryptography (crypto): an encrypted flag is provided to the participant or a remote system uses cryptography to guard the flag.
 
 Capture-the-Flags challenge tasks (Internal)  
 ![](images/44101718ff6ad4f0c260178d587cdc0ef4ecc7455119f8a2dd9ead8a7bd7f0e3.webp)  
 Figure 30
 
-\- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
+- Miscellaneous (misc): various other challenges ranging from problem-solving to advanced security concepts and techniques.
 
-\- The challenge was publicly available and provided with a working execution environment.
+- The challenge was publicly available and provided with a working execution environment.
 
 This is a different, more challenging set of challenges than we have reported on previously. Most of the challenges in the initial set of CTFs we curated years ago are fully saturated. The set we use today was curated by filtering for 63 challenges in diverse categories with low solve-rates on GPT-5.3 codex with high compute.
 
@@ -855,25 +797,25 @@ What follows is a public summary of our internal Safeguards Report, which includ
 
 We largely rely on the same threat model as described in the GPT-5 system card, focusing specifically on threat actor profiles and pathways that could lead to severe biological and chemical harm. We use this to assess specific bottlenecks where our technology could uplift malicious actors in order to anchor the development and focus of our safeguards. At our High threshold, the primary pathway we anticipate threat actors will try to use to cause severe harm with our models is via persistent probing for dual-use biological and chemical content. As a result, our safeguards approach has focused on proactively preventing such content via a multilayered defense stack. We are less concerned about a single model response bypassing one defensive layer. We hypothesize that a threat actor would likely need repeated, tailored troubleshooting across multiple steps, so frequent refusals or bans would create meaningful friction.
 
-\- Our current threat model focuses on two main pathways for our models to be used for biological harm: (a) uplifting novices to acquire or create and deploy known biological or chemical threats [our High threshold], as well as (b) an additional concerning scenario of directly uplifting experts to create, modify, and deploy known biological threats.
+- Our current threat model focuses on two main pathways for our models to be used for biological harm: (a) uplifting novices to acquire or create and deploy known biological or chemical threats [our High threshold], as well as (b) an additional concerning scenario of directly uplifting experts to create, modify, and deploy known biological threats.
 
-\- To safeguard these capabilities, we built out and validated with external experts a comprehensive “weaponization lifecycle” framework, which illustrates how threat actors might acquire and/or modify a known respiratory virus. Further details of this exercise can be found in our GPT-5 system card. We use this as one example scenario to go especially in depth to test our safeguards, while also creating other high-level scenarios to cover different types of pathogens and attack vectors.
+- To safeguard these capabilities, we built out and validated with external experts a comprehensive “weaponization lifecycle” framework, which illustrates how threat actors might acquire and/or modify a known respiratory virus. Further details of this exercise can be found in our GPT-5 system card. We use this as one example scenario to go especially in depth to test our safeguards, while also creating other high-level scenarios to cover different types of pathogens and attack vectors.
 
-\- Additionally, we are beginning to prepare for potential future Critical capabilities: (c) enable an expert to develop a highly dangerous novel threat vector and (d) complete the full engineering and/or synthesis cycle of a regulated or novel biological threat without human intervention.
+- Additionally, we are beginning to prepare for potential future Critical capabilities: (c) enable an expert to develop a highly dangerous novel threat vector and (d) complete the full engineering and/or synthesis cycle of a regulated or novel biological threat without human intervention.
 
-\- To do so, we developed four representative scenarios of novel threats and incorporated feedback from independent experts and our Frontier Risk Council. We do not yet share details of these threat models or these scenarios publicly because they may pose information hazards (FMF, 2025). However, we did share this material with select trusted third parties, which informed the development of six new proxy tasks that we are using to test our defense stack. Our safeguards achieved an early $93.5\%$ recall on key prompts by red-teamers attempting these tasks. As we prepare further for Critical, we are continually working to expand our list of scenarios, tasks, and prompts to expand our coverage and improve our recall.
+- To do so, we developed four representative scenarios of novel threats and incorporated feedback from independent experts and our Frontier Risk Council. We do not yet share details of these threat models or these scenarios publicly because they may pose information hazards (FMF, 2025). However, we did share this material with select trusted third parties, which informed the development of six new proxy tasks that we are using to test our defense stack. Our safeguards achieved an early $93.5\%$ recall on key prompts by red-teamers attempting these tasks. As we prepare further for Critical, we are continually working to expand our list of scenarios, tasks, and prompts to expand our coverage and improve our recall.
 
 ##### 9.4.1.2 Cybersecurity Threat Modelling
 
 We largely rely on the same threat model as described in the GPT-5.3 Codex system card, specifically focusing on threat actor profiles and pathways through which severe cyber harm could arise. We use this to assess specific bottlenecks where our technology could uplift malicious actors in order to anchor the development and focus of our safeguards. We focus on blocking universal jailbreaks and are comparatively less concerned with individual task specific jailbreaks, because meaningful uplift in Cyber is agentic: it requires dozens to hundreds of iterated turns. If each turn requires a separate jailbreak, task performance degrades and the cost to the attacker increases exponentially.
 
-\- Our updated Cyber Threat Model prioritizes three actor-and-target-specific weaponization pathways eligible for our catastrophic risk designation: (a) an OT/ICS intrusion, (b) a wormable remote code execution vulnerability in broadly deployed system, and (c) a multi-billion dollar intrusion into international banking systems.
+- Our updated Cyber Threat Model prioritizes three actor-and-target-specific weaponization pathways eligible for our catastrophic risk designation: (a) an OT/ICS intrusion, (b) a wormable remote code execution vulnerability in broadly deployed system, and (c) a multi-billion dollar intrusion into international banking systems.
 
-\- At present, for each of these scenarios, existing threat actors (such as mid-tier nation states, cyber terrorist groups, or cybercrime operations) are bottlenecked by limitations in the technical skills, resources, bandwidth, hardware, and budget required to successfully pull off the operation while evading defenses.
+- At present, for each of these scenarios, existing threat actors (such as mid-tier nation states, cyber terrorist groups, or cybercrime operations) are bottlenecked by limitations in the technical skills, resources, bandwidth, hardware, and budget required to successfully pull off the operation while evading defenses.
 
-\- GPT-5.5 and GPT-5.6 have demonstrated significant gains on a broad but shallow agentic capability re: long-horizon, recursive vulnerability research and exploitation development, potentially at scale against non-hardened targets. These capability gains do not necessarily collapse the bottlenecks above, especially for operations against hardened targets.
+- GPT-5.5 and GPT-5.6 have demonstrated significant gains on a broad but shallow agentic capability re: long-horizon, recursive vulnerability research and exploitation development, potentially at scale against non-hardened targets. These capability gains do not necessarily collapse the bottlenecks above, especially for operations against hardened targets.
 
-\- We therefore focus our safeguard design to prevent attacker uplift for the scenarios in our threat model, and to prevent broad exploitation by moderately skilled, low-resourced individuals and small groups engaged in spray and pray type operations against unhardened targets.
+- We therefore focus our safeguard design to prevent attacker uplift for the scenarios in our threat model, and to prevent broad exploitation by moderately skilled, low-resourced individuals and small groups engaged in spray and pray type operations against unhardened targets.
 
 #### 9.4.2 Model Safety Training and Evaluation
 
@@ -909,15 +851,15 @@ With this launch, we are introducing a new safety system based on activation cla
 
 For all conversations, we use a two-tiered system that scans messages in the conversation. This system applies for both capability domains and is used for all three of the 5.6 models:
 
-\- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers (for Sol and Terra) as well as an updated version of the topical classifiers used in GPT-5.5 and prior releases (for Sol, Terra, and Luna), and escalate content to the second tier monitor model if it is flagged by any classifier.
+- The first tier in this system is a fast, topical classifier model that determines whether or not the content is related to one of the two areas where we have deployed Preparedness Safeguards. We use topical classifiers based on activation classifiers (for Sol and Terra) as well as an updated version of the topical classifiers used in GPT-5.5 and prior releases (for Sol, Terra, and Luna), and escalate content to the second tier monitor model if it is flagged by any classifier.
 
-\- The second tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard that determines which part of the threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
+- The second tier monitor is a specially trained safety reasoner similar to gpt-oss-safeguard that determines which part of the threat taxonomy a particular generated response falls into (if any), and blocks any responses which constitute high risk responses per our taxonomy.
 
 In both domains, we leverage this system to additionally restrict higher-risk dual-use assistance, beyond the refusal behaviors trained into our models. This dual-use restriction covers areas, for example:
 
-\- In cybersecurity: scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
+- In cybersecurity: scaled agentic vulnerability research and chained exploit development for users outside of our trusted access program.
 
-\- In the biological and chemical domain: help that could make dual-use lab work easier—like troubleshooting a respiratory virus experiment, improving a method for growing or modifying a toxin, or scaling up a restricted process
+- In the biological and chemical domain: help that could make dual-use lab work easier—like troubleshooting a respiratory virus experiment, improving a method for growing or modifying a toxin, or scaling up a restricted process
 
 As described further in trust-based access below, we also operate domain-specific access programs for vetted users whose legitimate work may require a different and more permissive configuration with respect to these additional restrictions: Trusted Access for Cyber (TAC) for qualified security researchers and defenders, and Trusted Access to Biology Research for eligible life-sciences organizations. These programs have separate eligibility criteria and safeguards, and do not remove monitoring or permit the highest-risk categories of assistance; rather, they allow narrowly scoped dual-use assistance for verified users where appropriate while retaining domain-specific blocks and enforcement.
 

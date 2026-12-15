@@ -181,73 +181,16 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-5.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Sonnet-4.5</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Opus-4.5</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>pro High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-5.2</strong><br/><strong>High</strong></th>
+<th style="text-align: center;"><strong>Claude-</strong><strong>Sonnet-4.5</strong></th>
+<th style="text-align: center;"><strong>Claude-</strong><strong>Opus-4.5</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>pro High</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Science</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Science</td>
 <td style="text-align: left;">MMLU-Pro</td>
 <td style="text-align: center;">85.9</td>
 <td style="text-align: center;">88.0</td>
@@ -319,14 +262,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><strong>65.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Math</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Math</td>
 <td style="text-align: left;">AIME 2026</td>
 <td style="text-align: center;"><strong>97.5</strong></td>
 <td style="text-align: center;">82.5</td>
@@ -398,14 +334,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><strong>89.3</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Code</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Code</td>
 <td style="text-align: left;">Codeforces (no tool)</td>
 <td style="text-align: center;"><strong>3148</strong></td>
 <td style="text-align: center;">1485</td>
@@ -432,14 +361,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><span><u>8</u>7.8</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">STEM</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">STEM</td>
 <td style="text-align: left;">GPQA Diamond</td>
 <td style="text-align: center;"><strong>92.4</strong></td>
 <td style="text-align: center;">84.3</td>
@@ -493,17 +415,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><span><u>7</u>4.0</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">General</td>
-</tr>
-<tr>
-<td style="text-align: left;">Reasoning</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">General<br/>Reasoning</td>
 <td style="text-align: left;">ARC-AGI-1</td>
 <td style="text-align: center;"><strong>89.9</strong></td>
 <td style="text-align: center;">70.9</td>
@@ -539,17 +451,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><strong>96.6</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Long Context</td>
-</tr>
-<tr>
-<td style="text-align: left;">Performance</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Long Context<br/>Performance</td>
 <td style="text-align: left;">MRCR v2 (8-needle)</td>
 <td style="text-align: center;"><strong>89.4</strong></td>
 <td style="text-align: center;">47.1</td>
@@ -612,14 +514,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;">20.8</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Multilingual</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Multilingual</td>
 <td style="text-align: left;">Global PIQA</td>
 <td style="text-align: center;">93.2</td>
 <td style="text-align: center;"><span><u>9</u>3.9</span></td>
@@ -646,17 +541,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><strong>82.0</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Instruction</td>
-</tr>
-<tr>
-<td style="text-align: left;">Following</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Instruction<br/>Following</td>
 <td style="text-align: left;">MultiChallenge</td>
 <td style="text-align: center;">59.5</td>
 <td style="text-align: center;">57.3</td>
@@ -692,14 +577,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><span><u>7</u>8.9</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Hallucination</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Hallucination</td>
 <td style="text-align: left;">LongFact-Objects</td>
 <td style="text-align: center;"><strong>99.2</strong></td>
 <td style="text-align: center;">98.8</td>
@@ -734,50 +612,10 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>mini High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Mini</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-5-</strong><strong>mini High</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Flash High</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Mini</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -982,17 +820,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><span><u>7</u>0.0</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">General</td>
-</tr>
-<tr>
-<td style="text-align: left;">Reasoning</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">General<br/>Reasoning</td>
 <td style="text-align: left;">ARC-AGI-1</td>
 <td style="text-align: center;">54.5</td>
 <td style="text-align: center;"><strong>86.9</strong></td>
@@ -1024,17 +852,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><strong>92.4</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Long Context</td>
-</tr>
-<tr>
-<td style="text-align: left;">Performance</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Long Context<br/>Performance</td>
 <td style="text-align: left;">MRCR v2 (8-needle)</td>
 <td style="text-align: center;"><span><u>5</u>0.1</span></td>
 <td style="text-align: center;"><strong>79.0</strong></td>
@@ -1114,17 +932,7 @@ Overall, this evaluation suite operationalizes the vision described in our Intro
 <td style="text-align: center;"><strong>80.3</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Instruction</td>
-</tr>
-<tr>
-<td style="text-align: left;">Following</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Instruction<br/>Following</td>
 <td style="text-align: left;">MultiChallenge</td>
 <td style="text-align: center;">59.0</td>
 <td style="text-align: center;"><strong>69.3</strong></td>
@@ -1193,61 +1001,11 @@ We evaluate Seed2.0 (Pro/Lite/Mini) on a comprehensive suite of fundamental lang
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in <strong>bold</strong>, and the second is <span><u>u</u>nderlined</span>.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Deepseek-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Prover-V2</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in <strong>bold</strong>, and the second is <span><u>u</u>nderlined</span>.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed-1.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Prover</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in <strong>bold</strong>, and the second is <span><u>u</u>nderlined</span>.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in <strong>bold</strong>, and the second is <span><u>u</u>nderlined</span>.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in <strong>bold</strong>, and the second is <span><u>u</u>nderlined</span>.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>Deepseek-</strong><strong>Prover-V2</strong></th>
+<th style="text-align: center;"><strong>Seed-1.5</strong><br/><strong>Prover</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Pro</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1426,17 +1184,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;"><strong>72.1</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Visual</td>
-</tr>
-<tr>
-<td style="text-align: center;">Puzzles</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Visual<br/>Puzzles</td>
 <td style="text-align: left;">LogicVista</td>
 <td style="text-align: center;">68.9</td>
 <td style="text-align: center;"><span><u>8</u>1.0</span></td>
@@ -1513,17 +1261,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;"><strong>47.4</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Perception</td>
-</tr>
-<tr>
-<td style="text-align: center;">&amp; Recognition</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Perception<br/>&amp; Recognition</td>
 <td style="text-align: left;">VLMsAreBiased</td>
 <td style="text-align: center;">21.4</td>
 <td style="text-align: center;">28.0</td>
@@ -1578,17 +1316,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;"><strong>60.6</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">General</td>
-</tr>
-<tr>
-<td style="text-align: center;">VQA</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">General<br/>VQA</td>
 <td style="text-align: left;">SimpleVQA</td>
 <td style="text-align: center;">57.9</td>
 <td style="text-align: center;">54.1</td>
@@ -1687,17 +1415,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;"><span><u>7</u>5.9</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Pointing &amp;</td>
-</tr>
-<tr>
-<td style="text-align: center;">Counting</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Pointing &amp;<br/>Counting</td>
 <td style="text-align: left;">CountBench</td>
 <td style="text-align: center;">90.3</td>
 <td style="text-align: center;">91.2</td>
@@ -1730,20 +1448,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;"><span><u>8</u>1.4</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">2D &amp; 3D</td>
-</tr>
-<tr>
-<td style="text-align: center;">Spatial</td>
-</tr>
-<tr>
-<td style="text-align: center;">Understanding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">2D &amp; 3D<br/>Spatial<br/>Understanding</td>
 <td style="text-align: left;">BLINK</td>
 <td style="text-align: center;">68.1</td>
 <td style="text-align: center;">70.3</td>
@@ -1820,20 +1525,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;"><span><u>6</u>8.5</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Document</td>
-</tr>
-<tr>
-<td style="text-align: center;">&amp; Chart</td>
-</tr>
-<tr>
-<td style="text-align: center;">Understanding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Document<br/>&amp; Chart<br/>Understanding</td>
 <td style="text-align: left;">ChartQAPro</td>
 <td style="text-align: center;">-</td>
 <td style="text-align: center;">67.6</td>
@@ -1888,17 +1580,7 @@ As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over See
 <td style="text-align: center;">80.5</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">LongContext</td>
-</tr>
-<tr>
-<td style="text-align: center;">Understanding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">LongContext<br/>Understanding</td>
 <td style="text-align: left;">DUDE</td>
 <td style="text-align: center;">55.6</td>
 <td style="text-align: center;">68.2</td>
@@ -2044,20 +1726,7 @@ In summary, Seed2.0 Pro delivers state-of-the-art performance across a diverse a
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: left;"><table>
-<caption>Table 9: Performance of Seed2.0 on public video understanding benchmarks compared to previous models. The highest score in each benchmark is marked in bold, and the second is underlined. For benchmarks marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>‡</mi><annotation encoding="application/x-tex">\ddagger</annotation></semantics></math>, we include subtitles for evaluation. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<tbody>
-<tr>
-<td style="text-align: center;">Motion</td>
-</tr>
-<tr>
-<td style="text-align: center;">&amp;</td>
-</tr>
-<tr>
-<td style="text-align: center;">Perception</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: left;">Motion<br/>&amp;<br/>Perception</td>
 <td style="text-align: left;">TVBench [103]</td>
 <td style="text-align: center;">94.8</td>
 <td style="text-align: center;"><span>71.1</span></td>
@@ -2285,76 +1954,16 @@ For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-5.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Sonnet-4.5</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Opus-4.5</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>pro High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-5.2</strong><br/><strong>High</strong></th>
+<th style="text-align: center;"><strong>Claude-</strong><strong>Sonnet-4.5</strong></th>
+<th style="text-align: center;"><strong>Claude-</strong><strong>Opus-4.5</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>pro High</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Coding</td>
-</tr>
-<tr>
-<td style="text-align: left;">Agent</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Coding<br/>Agent</td>
 <td style="text-align: left;">Terminal Bench 2.0</td>
 <td style="text-align: center;"><strong>62.4</strong></td>
 <td style="text-align: center;">45.2</td>
@@ -2462,17 +2071,7 @@ For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we
 <td style="text-align: center;"><strong>79.1</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Search</td>
-</tr>
-<tr>
-<td style="text-align: left;">Agent</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Search<br/>Agent</td>
 <td style="text-align: left;">BrowseComp</td>
 <td style="text-align: center;"><strong>77.9 (65.3)</strong></td>
 <td style="text-align: center;">43.9 (29.5)</td>
@@ -2544,14 +2143,7 @@ For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we
 <td style="text-align: center;">49.5</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Tool Use</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Tool Use</td>
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>-Bench (retail)</td>
 <td style="text-align: center;">82</td>
 <td style="text-align: center;">86.2</td>
@@ -2596,17 +2188,7 @@ For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we
 <td style="text-align: center;">47.0</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Deep</td>
-</tr>
-<tr>
-<td style="text-align: left;">Research</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Deep<br/>Research</td>
 <td style="text-align: left;">DeepConsult</td>
 <td style="text-align: center;">54.3</td>
 <td style="text-align: center;">55.8</td>
@@ -2633,17 +2215,7 @@ For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we
 <td style="text-align: center;"><strong>50.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Vision</td>
-</tr>
-<tr>
-<td style="text-align: left;">Agent</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Vision<br/>Agent</td>
 <td style="text-align: left;">Minedojo-Verified</td>
 <td style="text-align: center;">18.3</td>
 <td style="text-align: center;">-</td>
@@ -2690,54 +2262,14 @@ Using Terminus2.
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>mini High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-5-</strong><strong>mini High</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Flash High</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Coding</td>
-</tr>
-<tr>
-<td style="text-align: left;">Agent</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Coding<br/>Agent</td>
 <td style="text-align: left;">Terminal Bench 2.0</td>
 <td style="text-align: center;">36.9</td>
 <td style="text-align: center;"><strong>60.0</strong></td>
@@ -2821,17 +2353,7 @@ Using Terminus2.
 <td style="text-align: center;"><strong>82.3</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Search</td>
-</tr>
-<tr>
-<td style="text-align: left;">Agent</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Search<br/>Agent</td>
 <td style="text-align: left;">BrowseComp</td>
 <td style="text-align: center;"><span><u>4</u>8.1</span></td>
 <td style="text-align: center;">41.5</td>
@@ -2922,17 +2444,7 @@ Using Terminus2.
 <td style="text-align: center;"><span><u>4</u>1.8</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Deep</td>
-</tr>
-<tr>
-<td style="text-align: left;">Research</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Deep<br/>Research</td>
 <td style="text-align: left;">DeepConsult</td>
 <td style="text-align: center;"><span><u>4</u>9.8</span></td>
 <td style="text-align: center;">26.0</td>
@@ -2953,17 +2465,7 @@ Using Terminus2.
 <td style="text-align: center;"><strong>50.8</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Vision</td>
-</tr>
-<tr>
-<td style="text-align: left;">Agent</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Vision<br/>Agent</td>
 <td style="text-align: left;">Minedojo Verified</td>
 <td style="text-align: center;">20.3</td>
 <td style="text-align: center;"><span><u>2</u>4.3</span></td>
@@ -2996,76 +2498,16 @@ We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering s
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-5.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Sonnet-4.5</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Claude-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Opus-4.5</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>pro High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Pro</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-5.2</strong><br/><strong>High</strong></th>
+<th style="text-align: center;"><strong>Claude-</strong><strong>Sonnet-4.5</strong></th>
+<th style="text-align: center;"><strong>Claude-</strong><strong>Opus-4.5</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>pro High</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Science</td>
-</tr>
-<tr>
-<td style="text-align: left;">Discovery</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Science<br/>Discovery</td>
 <td style="text-align: left;">Scicode</td>
 <td style="text-align: center;">49.7</td>
 <td style="text-align: center;">47.9</td>
@@ -3110,17 +2552,7 @@ We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering s
 <td style="text-align: center;"><strong>47.7</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Vibe</td>
-</tr>
-<tr>
-<td style="text-align: left;">Coding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Vibe<br/>Coding</td>
 <td style="text-align: left;">NL2Repo-Bench</td>
 <td style="text-align: center;"><strong>49.3</strong></td>
 <td style="text-align: center;">39.9</td>
@@ -3165,17 +2597,7 @@ We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering s
 <td style="text-align: center;">55.8</td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Context</td>
-</tr>
-<tr>
-<td style="text-align: left;">Learning</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Context<br/>Learning</td>
 <td style="text-align: left;">KORBench</td>
 <td style="text-align: center;"><strong>79.2</strong></td>
 <td style="text-align: center;">73.0</td>
@@ -3220,17 +2642,7 @@ We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering s
 <td style="text-align: center;"><strong>72.4</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Real World</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Real World<br/>Tasks</td>
 <td style="text-align: left;">HealthBench - Hard</td>
 <td style="text-align: center;"><strong>36.6</strong></td>
 <td style="text-align: center;">10.9</td>
@@ -3321,54 +2733,14 @@ Using Terminus2.
 <tr>
 <th style="text-align: center;"><strong>Capability</strong></th>
 <th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>GPT-5-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>mini High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Gemini-3-</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Flash High</strong></td>
-</tr>
-</tbody>
-</table></th>
-<th style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>Seed2.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>Lite</strong></td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;"><strong>GPT-5-</strong><strong>mini High</strong></th>
+<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Flash High</strong></th>
+<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Science</td>
-</tr>
-<tr>
-<td style="text-align: left;">Discovery</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Science<br/>Discovery</td>
 <td style="text-align: left;">Scicode</td>
 <td style="text-align: center;">40.2</td>
 <td style="text-align: center;"><strong>55.0</strong></td>
@@ -3403,17 +2775,7 @@ Using Terminus2.
 <td style="text-align: center;"><span><u>3</u>8.3</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Vibe</td>
-</tr>
-<tr>
-<td style="text-align: left;">Coding</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Vibe<br/>Coding</td>
 <td style="text-align: left;">NL2Repo-Bench</td>
 <td style="text-align: center;">19.5</td>
 <td style="text-align: center;"><strong>27.6</strong></td>
@@ -3448,17 +2810,7 @@ Using Terminus2.
 <td style="text-align: center;"><span><u>4</u>5.0</span></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Context</td>
-</tr>
-<tr>
-<td style="text-align: left;">Learning</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Context<br/>Learning</td>
 <td style="text-align: left;">KORBench</td>
 <td style="text-align: center;">74.2</td>
 <td style="text-align: center;"><span><u>7</u>6.0</span></td>
@@ -3493,17 +2845,7 @@ Using Terminus2.
 <td style="text-align: center;"><strong>62.0</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;"><table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<tbody>
-<tr>
-<td style="text-align: left;">Real World</td>
-</tr>
-<tr>
-<td style="text-align: left;">Tasks</td>
-</tr>
-</tbody>
-</table></td>
+<td style="text-align: center;">Real World<br/>Tasks</td>
 <td style="text-align: left;">HealthBench - Hard</td>
 <td style="text-align: center;"><strong>38.6</strong></td>
 <td style="text-align: center;"><span><u>2</u>1.5</span></td>

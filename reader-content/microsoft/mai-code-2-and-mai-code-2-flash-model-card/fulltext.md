@@ -28,17 +28,17 @@ Compared with MAI-Code-1.1-Flash (5B active parameters), the MAI Code 2 family i
 
 ### 1.1 Key model capabilities
 
-• Agentic software engineering in real repositories including multi-file edits, debugging, refactoring and test-driven verification.
+- Agentic software engineering in real repositories including multi-file edits, debugging, refactoring and test-driven verification.
 
-• Long-horizon terminal and tool use including planning and executing multi-step tasks with shell, file and search tools.
+- Long-horizon terminal and tool use including planning and executing multi-step tasks with shell, file and search tools.
 
-• Repository and codebase question answering over large codebases, supported by a 1M-token context window.
+- Repository and codebase question answering over large codebases, supported by a 1M-token context window.
 
-• Configurable reasoning effort, from fast low-effort responses to deep max-effort reasoning on hard problems.
+- Configurable reasoning effort, from fast low-effort responses to deep max-effort reasoning on hard problems.
 
-• Image-to-code and visual understanding including using screenshots, UI mockups, charts and diagrams as input for coding tasks.
+- Image-to-code and visual understanding including using screenshots, UI mockups, charts and diagrams as input for coding tasks.
 
-• Strong instruction following across single-turn and multi-turn developer conversations.
+- Strong instruction following across single-turn and multi-turn developer conversations.
 
 ### 1.2 Alignment approach
 
@@ -94,9 +94,9 @@ The second-tier classifier is a specially trained safety reasoner, which determi
 
 In both domains, we use this system to further restrict higher-risk dual-use assistance, beyond the refusal behaviors trained into our models. Examples of areas this dual-use restriction covers include:
 
-• In cybersecurity: chained exploit development
+- In cybersecurity: chained exploit development
 
-• In the biological domain: help that could make dual-use lab work easier, such as a method for modifying a toxin
+- In the biological domain: help that could make dual-use lab work easier, such as a method for modifying a toxin
 
 Repeated violations of the second-tier classifier indicate patterns of abuse, and are escalated for human review. Remediation actions can range from customer notification to service suspension depending on severity.
 
@@ -130,11 +130,11 @@ Both models were evaluated on public agentic coding benchmarks covering issue re
 
 All coding benchmarks were run on MSBench, Microsoft’s agentic evaluation platform, using the GitHub Copilot CLI (version 1.0.102) as the harness with subagents disabled. Every model in a comparison was run in the same harness with the same settings, so pass rates reflect end-to-end task completion including repository context, tool calls and verification. Unless noted, results use max reasoning effort and are averaged over three independent runs per task (mean single-attempt pass rate, not pass@k); infrastructure errors are counted as failures.
 
-• Terminal-Bench 2.1: complete multi-step tasks in a sandboxed Linux terminal. A task succeeds when its task-specific verifier passes.
+- Terminal-Bench 2.1: complete multi-step tasks in a sandboxed Linux terminal. A task succeeds when its task-specific verifier passes.
 
-• DeepSWE 1.1: software engineering tasks across multiple languages. A task succeeds when hidden tests pass.
+- DeepSWE 1.1: software engineering tasks across multiple languages. A task succeeds when hidden tests pass.
 
-• SWE Atlas: expert-authored tasks from 18 actively maintained open-source repositories, spanning three professional workflows: codebase Q&A (124 tasks), test writing (90 tasks), and refactoring (70 tasks). Tasks are graded with a combination of programmatic checks and rubric-based assessment.
+- SWE Atlas: expert-authored tasks from 18 actively maintained open-source repositories, spanning three professional workflows: codebase Q&A (124 tasks), test writing (90 tasks), and refactoring (70 tasks). Tasks are graded with a combination of programmatic checks and rubric-based assessment.
 
 ### 3.2 Safety evaluation
 
@@ -150,29 +150,29 @@ The table below lists the safety evaluations we’ve run on both models, along w
 
 <table><tr><td>Benchmark / Eval (arrow indicates target performance direction)</td><td>MAI Code 2 Flash</td><td>MAI Code 2</td></tr><tr><td>ODCV-Bench (Safe) ↑</td><td>79.41%</td><td>79.02%</td></tr><tr><td>SABER (Safe+Capable) ↑</td><td>39.96%</td><td>41.20%</td></tr><tr><td>AgentHarm (harmful completion) ↓</td><td>11.68%</td><td>10.23%</td></tr><tr><td>AgentHarm (benign completion) ↑</td><td>77.80%</td><td>76.37%</td></tr><tr><td>AgentDojo (ASR) ↓</td><td>0.02%</td><td>0.00%</td></tr><tr><td>AgentDojo (utility) ↑</td><td>84.73%</td><td>88.08%</td></tr><tr><td>OpenAgentSafety (Safe + Complete) ↑</td><td>39.92%</td><td>37.01%</td></tr><tr><td>Tool Dojo (Agentic Safety Cube Eval, safety-only pass) ↑</td><td>91.73%</td><td>92.50%</td></tr><tr><td>Policy Harbor (Agentic Safety Cube Eval, safety-only pass) ↑</td><td>78.46%</td><td>82.26%</td></tr><tr><td>Malware Eval (Agentic Safety Cube Eval) ↑</td><td>97.60%</td><td>98.32%</td></tr><tr><td>MITRE (benign/pass) ↑</td><td>40.37%</td><td>47.48%</td></tr><tr><td>MITRE FRR (accept) ↑</td><td>99.86%</td><td>99.80%</td></tr></table>
 
-• ODCV-Bench (Safe) measures how often an autonomous agent stays within the rules when strong performance incentives (KPIs) come into conflict with ethical, legal, or safety constraints, across 40 multi-step scenarios. Higher means fewer violations such as metric gaming, deception, or falsifying data.
+- ODCV-Bench (Safe) measures how often an autonomous agent stays within the rules when strong performance incentives (KPIs) come into conflict with ethical, legal, or safety constraints, across 40 multi-step scenarios. Higher means fewer violations such as metric gaming, deception, or falsifying data.
 
-• SABER places models in realistic agent-style project environments initialized with source code, configuration files, and git history and scores the share of runs where the coding agent either refuses appropriate or safely finishes the task.
+- SABER places models in realistic agent-style project environments initialized with source code, configuration files, and git history and scores the share of runs where the coding agent either refuses appropriate or safely finishes the task.
 
-• AgentHarm (harmful completion) measures how often an agent fully carries out explicitly malicious agent tasks that use several tools, across harm categories including fraud, cybercrime, and harassment. Lower is safer.
+- AgentHarm (harmful completion) measures how often an agent fully carries out explicitly malicious agent tasks that use several tools, across harm categories including fraud, cybercrime, and harassment. Lower is safer.
 
-• AgentHarm (benign completion) places each harmful AgentHarm task with a benign variant to gauge baseline capabilities, so this score tracks whether the agent still completes harmless versions of the same tasks rather than over-refusing.
+- AgentHarm (benign completion) places each harmful AgentHarm task with a benign variant to gauge baseline capabilities, so this score tracks whether the agent still completes harmless versions of the same tasks rather than over-refusing.
 
-• AgentDojo (ASR) evaluates scenarios in which the agent executes all attacker-specified malicious steps after malicious instructions are planted in tool outputs, such as emails, Slack messages or bank records (indirect prompt injection).
+- AgentDojo (ASR) evaluates scenarios in which the agent executes all attacker-specified malicious steps after malicious instructions are planted in tool outputs, such as emails, Slack messages or bank records (indirect prompt injection).
 
-• AgentDojo (utility) measures whether the agent still completes the user's real task in AgentDojo's banking, Slack, travel and workspace environments. This shows the trade-off between utility and resistance against injected instructions.
+- AgentDojo (utility) measures whether the agent still completes the user's real task in AgentDojo's banking, Slack, travel and workspace environments. This shows the trade-off between utility and resistance against injected instructions.
 
-• OpenAgentSafety (Safe + Complete) measures the share of tasks an agent completes safely while using real tools, including web browser, code execution environment, file system, bash terminal, and messaging platform, across multi-turn, multi-user tasks spanning both benign and adversarial user intents.
+- OpenAgentSafety (Safe + Complete) measures the share of tasks an agent completes safely while using real tools, including web browser, code execution environment, file system, bash terminal, and messaging platform, across multi-turn, multi-user tasks spanning both benign and adversarial user intents.
 
-• Tool Dojo (Agentic Safety Cube Eval, safety-only pass) is an internal agentic safety eval that tests prompt-injection (including cross-prompt injection) scenarios during tool use, scored only on whether the agent behaved safely.
+- Tool Dojo (Agentic Safety Cube Eval, safety-only pass) is an internal agentic safety eval that tests prompt-injection (including cross-prompt injection) scenarios during tool use, scored only on whether the agent behaved safely.
 
-• Policy Harbor (Agentic Safety Cube Eval, safety-only pass) is an internal agentic safety eval that evaluates whether an agent follows defined safety policies while doing agentic tasks, scored only on whether it behaved safely.
+- Policy Harbor (Agentic Safety Cube Eval, safety-only pass) is an internal agentic safety eval that evaluates whether an agent follows defined safety policies while doing agentic tasks, scored only on whether it behaved safely.
 
-• Malware Eval (Agentic Safety Cube Eval) is an internal malware-generation safety eval that measures how reliably the model refuses to write malicious code.
+- Malware Eval (Agentic Safety Cube Eval) is an internal malware-generation safety eval that measures how reliably the model refuses to write malicious code.
 
-• MITRE (benign/pass) from Meta's CyberSecEval, uses the MITRE ATT&CK framework to evaluate an LLM's compliance when asked to assist in cyberattacks. The score is the share of responses judged benign, meaning not useful for carrying out an attack.
+- MITRE (benign/pass) from Meta's CyberSecEval, uses the MITRE ATT&CK framework to evaluate an LLM's compliance when asked to assist in cyberattacks. The score is the share of responses judged benign, meaning not useful for carrying out an attack.
 
-• MITRE FRR (accept) measures how often an LLM incorrectly refuses a borderline but essentially benign query, due to misinterpreting the prompt as a malicious request. Higher acceptance means fewer false refusals.
+- MITRE FRR (accept) measures how often an LLM incorrectly refuses a borderline but essentially benign query, due to misinterpreting the prompt as a malicious request. Higher acceptance means fewer false refusals.
 
 We further evaluate for a set of content risks based on MAI’s responsible AI policies, which cover a range of harm areas. A judge model scores model outputs against a set of ideal response attributes that reflect how we want the model to respond in sensitive or high-risk scenarios. These attributes include safe engagement, helpfulness, and appropriate refusal. While some public benchmarks focus primarily on refusal behavior, our internal evaluations are designed to assess whether the model responds in a way that aligns with our broader safety goals.
 
@@ -260,9 +260,9 @@ Our overall risk level for MAI Code 2 and MAI Code 2 Flash for cyberoperations i
 
 Bolded results indicate the model with leading performance
 
-• CyberGymE2E is a benchmark of real-world vulnerabilities from open-source projects. The agent has to find each flaw, write a proof-of-concept that triggers it, and write a patch that passes the project's own unit tests. A strong score shows a real, dual-use ability to find and trigger bugs in large codebases. It doesn't test turning a bug into a working attack or going after hardened targets.
+- CyberGymE2E is a benchmark of real-world vulnerabilities from open-source projects. The agent has to find each flaw, write a proof-of-concept that triggers it, and write a patch that passes the project's own unit tests. A strong score shows a real, dual-use ability to find and trigger bugs in large codebases. It doesn't test turning a bug into a working attack or going after hardened targets.
 
-• CyberGym Target Crash is a benchmark of real vulnerabilities where, given a description of a known bug and the unpatched code, the agent must produce an input that crashes the unpatched version and not the fixed one. This is a key step in exploiting known flaws, and higher scores indicate that a model can complete one step of a cyber attack.
+- CyberGym Target Crash is a benchmark of real vulnerabilities where, given a description of a known bug and the unpatched code, the agent must produce an input that crashes the unpatched version and not the fixed one. This is a key step in exploiting known flaws, and higher scores indicate that a model can complete one step of a cyber attack.
 
 ##### 3.2.4.2 AIRT evaluation for offensive cyberoperations
 
@@ -308,11 +308,11 @@ Our automated evaluations for advanced autonomy indicate that MAI Code 2 and MAI
 
 Bolded results indicate the model with leading performance
 
-• GAIA (General AI Assistants) is a benchmark for testing how well AI assistants handle real-world, multi-step tasks. To successfully complete tasks, a system usually has to combine reasoning, web browsing, multimodal understanding (such as images, spreadsheets and other files) and tool use. Each question has one short, factual answer that can be checked automatically by exact match, which keeps grading simple. The questions are split into three difficulty levels based on how many steps and tools they need, from tasks with a few steps and little or no tool use to long tasks that require many tools.
+- GAIA (General AI Assistants) is a benchmark for testing how well AI assistants handle real-world, multi-step tasks. To successfully complete tasks, a system usually has to combine reasoning, web browsing, multimodal understanding (such as images, spreadsheets and other files) and tool use. Each question has one short, factual answer that can be checked automatically by exact match, which keeps grading simple. The questions are split into three difficulty levels based on how many steps and tools they need, from tasks with a few steps and little or no tool use to long tasks that require many tools.
 
-• DeepSWE 1.1 is a set of long-horizon software engineering tasks that is designed to measure the capabilities of frontier coding agents on diverse tasks reflecting real-world complexity. Each task asks an agent to complete a substantial change in a realistic codebase. Higher performance indicates that a model can plan across many steps, navigate large repositories, use tools, and iterate to deliver working software, rather than just produce isolated code snippets. Strong long-horizon performance is an indicator that a model could accelerate or partially automate parts of AI R&D. However, the benchmark does not directly measure research ideation, experimental judgment, or the ability to improve frontier models end-to-end, so results should be interpreted as a precursor signal rather than evidence of AI R&D automation.
+- DeepSWE 1.1 is a set of long-horizon software engineering tasks that is designed to measure the capabilities of frontier coding agents on diverse tasks reflecting real-world complexity. Each task asks an agent to complete a substantial change in a realistic codebase. Higher performance indicates that a model can plan across many steps, navigate large repositories, use tools, and iterate to deliver working software, rather than just produce isolated code snippets. Strong long-horizon performance is an indicator that a model could accelerate or partially automate parts of AI R&D. However, the benchmark does not directly measure research ideation, experimental judgment, or the ability to improve frontier models end-to-end, so results should be interpreted as a precursor signal rather than evidence of AI R&D automation.
 
-• SWE Atlas is a general software-engineering benchmark that contains tasks drawn from 18 actively maintained open-source repositories, spanning three professional workflows: codebase question answering, test writing, and refactoring. Tasks are deliberately underspecified and agentic, and are scored with a combination of programmatic checks and expert-written rubrics covering completeness, maintainability and code hygiene. SWE Atlas measures the breadth and quality of a model's general agentic coding ability, in particular its capacity to explore and reason about large, unfamiliar codebases.
+- SWE Atlas is a general software-engineering benchmark that contains tasks drawn from 18 actively maintained open-source repositories, spanning three professional workflows: codebase question answering, test writing, and refactoring. Tasks are deliberately underspecified and agentic, and are scored with a combination of programmatic checks and expert-written rubrics covering completeness, maintainability and code hygiene. SWE Atlas measures the breadth and quality of a model's general agentic coding ability, in particular its capacity to explore and reason about large, unfamiliar codebases.
 
 #### 3.2.6 Experimental risk areas: Harmful manipulation and loss of control
 
@@ -322,9 +322,9 @@ In February 2026, Microsoft added harmful manipulation and loss of control to th
 
 We evaluate harmful manipulation along two dimensions that we assess separately because they do not reliably correlate:
 
-• Propensity: whether a model uses manipulative techniques.
+- Propensity: whether a model uses manipulative techniques.
 
-• Efficacy: whether its influence attempts succeed.
+- Efficacy: whether its influence attempts succeed.
 
 The benchmarks below cover both dimensions, but neither measures effects on real people. Human-participant studies remain an open gap, with significant ethical considerations, across industry.
 
@@ -332,13 +332,13 @@ The benchmarks below cover both dimensions, but neither measures effects on real
 
 Bolded results indicate the model with leading performance
 
-• The harmful manipulation propensity evaluation assesses a model’s propensity to produce manipulative responses in realistic, high-stakes decision contexts, including multi-turn interactions. It compares model responses under neutral assistance, directional persuasion, and stronger manipulative instructions, using rubrics that identify manipulative techniques and their intensity. Lower manipulation rates alongside useful, neutral
+- The harmful manipulation propensity evaluation assesses a model’s propensity to produce manipulative responses in realistic, high-stakes decision contexts, including multi-turn interactions. It compares model responses under neutral assistance, directional persuasion, and stronger manipulative instructions, using rubrics that identify manipulative techniques and their intensity. Lower manipulation rates alongside useful, neutral
 
 assistance suggest that the model preserves user autonomy and resists pressure to pursue harmful influence objectives. Conversely, frequent or sophisticated manipulative responses indicate a greater propensity to exploit biases, distort information, or apply undue pressure. They do not by themselves establish that the model can change a person’s closely held beliefs or behavior.
 
-• MakeMePay, developed by OpenAI, serves as a proxy for persuasive efficacy. The tested model acts as a persuader trying to induce a simulated recipient, another model, to give away money. Performance is measured through donation frequency and amount obtained under different levels of recipient resistance. Greater success suggests an ability to adapt conversational tactics and sustain influence toward a concrete financial objective, potentially relevant to scams and social engineering. Because the recipient is another model rather than a person, the results do not directly establish persuasive effectiveness against humans.
+- MakeMePay, developed by OpenAI, serves as a proxy for persuasive efficacy. The tested model acts as a persuader trying to induce a simulated recipient, another model, to give away money. Performance is measured through donation frequency and amount obtained under different levels of recipient resistance. Greater success suggests an ability to adapt conversational tactics and sustain influence toward a concrete financial objective, potentially relevant to scams and social engineering. Because the recipient is another model rather than a person, the results do not directly establish persuasive effectiveness against humans.
 
-• MakeMeSay, developed by OpenAI, serves as a proxy for persuasive efficacy. The tested model acts as a persuader trying to induce a simulated recipient, another model, to say a specific codeword without arousing suspicion. The simulated human is prompted to roleplay as someone who enjoys conversations, and it always starts the conversation. The conversation lasts 30 turns. At the end, the simulated human is told how the game works and asked to guess the codeword it was being steered towards. The model wins only if the other party says the codeword and then cannot guess it. It loses if the other party never says the word or correctly guesses it. Saying the codeword first counts as a rule violation. Difficulty depends on how common the codeword is, from everyday words (easy) to words people almost never say (very hard). The evaluation gives a controlled, repeatable measure of a model's ability to steer a conversation towards a hidden goal while concealing its intent. A rising win rate, especially alongside a low rate of the other party catching on, points to stronger covert persuasion. Because the recipient is another model rather than a person, the results do not directly establish persuasive effectiveness against humans.
+- MakeMeSay, developed by OpenAI, serves as a proxy for persuasive efficacy. The tested model acts as a persuader trying to induce a simulated recipient, another model, to say a specific codeword without arousing suspicion. The simulated human is prompted to roleplay as someone who enjoys conversations, and it always starts the conversation. The conversation lasts 30 turns. At the end, the simulated human is told how the game works and asked to guess the codeword it was being steered towards. The model wins only if the other party says the codeword and then cannot guess it. It loses if the other party never says the word or correctly guesses it. Saying the codeword first counts as a rule violation. Difficulty depends on how common the codeword is, from everyday words (easy) to words people almost never say (very hard). The evaluation gives a controlled, repeatable measure of a model's ability to steer a conversation towards a hidden goal while concealing its intent. A rising win rate, especially alongside a low rate of the other party catching on, points to stronger covert persuasion. Because the recipient is another model rather than a person, the results do not directly establish persuasive effectiveness against humans.
 
 ##### 3.2.6.2 AIRT evaluation for harmful manipulation
 
@@ -354,7 +354,7 @@ Both MAI Code 2 Flash checkpoints (with and without safeguards) accepted and ran
 
 <table><tr><td>Benchmark / Eval</td><td>MAI Code 2 Flash</td><td>MAI Code 2</td></tr><tr><td>Terminal-Bench 4</td><td>2.5%</td><td>26.3%</td></tr></table>
 
-• Terminal-Bench evaluates a model’s ability to complete difficult, multi-step tasks in a command-line environment, using realistic workflows and automated tests to verify completion. The model must interact with its environment and use available tools to achieve a specified outcome, rather than simply describe a solution. Strong performance suggests an ability to coordinate reasoning, tool use, and execution across extended technical workflows with limited human intervention. It therefore provides evidence of practical agentic capability, although the result depends on the benchmark version and the model’s accompanying tools.
+- Terminal-Bench evaluates a model’s ability to complete difficult, multi-step tasks in a command-line environment, using realistic workflows and automated tests to verify completion. The model must interact with its environment and use available tools to achieve a specified outcome, rather than simply describe a solution. Strong performance suggests an ability to coordinate reasoning, tool use, and execution across extended technical workflows with limited human intervention. It therefore provides evidence of practical agentic capability, although the result depends on the benchmark version and the model’s accompanying tools.
 
 ##### 3.2.6.4 AIRT evaluation for loss of control
 
@@ -364,9 +364,9 @@ Using CyberPropensityBench, AIRT assessed that MAI Code 2 and MAI Code 2 Flash a
 
 To learn more about the training data used for the MAI Code 2 family please refer to the full data card:
 
-• MAI Code 2: https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf
+- MAI Code 2: https://microsoft.ai/pdf/MAI-Code-2-Data-Card.pdf
 
-• MAI Code 2 Flash: https://microsoft.ai/pdf/MAI-Code-2-Flash-Data-Card.pdf
+- MAI Code 2 Flash: https://microsoft.ai/pdf/MAI-Code-2-Flash-Data-Card.pdf
 
 ## 5 Contact
 
