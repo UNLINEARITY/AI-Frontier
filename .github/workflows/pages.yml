@@ -55,7 +55,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,32 +67,67 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Identify non-style inputs
+        id: inputs_hash
+        run: python scripts/pages_styles.py key >> "$GITHUB_OUTPUT"
+      - name: Restore verified site for CSS updates
+        id: site
+        if: github.event_name == 'push'
+        uses: actions/cache@v4
+        with:
+          path: _site
+          key: verified-site-v1-${{ steps.inputs_hash.outputs.key }}
+      - name: Refresh styles
+        if: steps.site.outputs.cache-hit == 'true'
+        run: python scripts/pages_styles.py refresh
       - run: python -m pip install -r requirements-pages.txt
+        if: steps.site.outputs.cache-hit != 'true'
       - run: python -m pip install pytest -r requirements-figures.txt -r requirements-abstracts.txt
+        if: steps.site.outputs.cache-hit != 'true'
       - name: Check project
+        if: steps.site.outputs.cache-hit != 'true'
         run: python .agents/skills/af-validate/scripts/check_project.py
       - name: Run tests
+        if: steps.site.outputs.cache-hit != 'true'
         run: python -m pytest -q tests/
       - name: Check exploration data and browser aggregation
+        if: steps.site.outputs.cache-hit != 'true'
         run: |
           python scripts/build_terms.py --check
           node --test tests/test_terms_contract.mjs tests/test_explore.mjs tests/test_page_motion.mjs tests/test_timeline_layout.mjs tests/test_search.mjs tests/test_citations.mjs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
-      - run: python scripts/build_pages.py --output _site --assets-mode locked --prune-unreferenced
-      - name: Validate built site
-        run: python .agents/skills/af-validate/scripts/check_project.py --site _site --assets-mode locked --prune-unreferenced
-      - name: Check site build size
-        run: python scripts/check_site_size.py _site --warn-mib 850 --fail-mib 950
       - name: Cache Playwright Chromium
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-1.52.0
-      - name: Browser E2E checks (Chromium)
+      - name: Install Playwright Chromium
         run: |
           npm install --no-save --prefix /tmp/pw playwright@1.52.0
           PLAYWRIGHT_SKIP_BROWSER_GC=1 /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+      - name: Restore parsed reports
+        if: steps.site.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/pages-documents
+          key: docs-v1-${{ hashFiles('scripts/fulltext_build.py', 'scripts/textfold_sources.py', 'scripts/vendor/textfold/**/*.py', 'requirements*.txt') }}-${{ hashFiles('reader-content/**/*.md', 'reader-content/*.json') }}
+          restore-keys: |
+            docs-v1-${{ hashFiles('scripts/fulltext_build.py', 'scripts/textfold_sources.py', 'scripts/vendor/textfold/**/*.py', 'requirements*.txt') }}-
+      - name: Build site
+        if: steps.site.outputs.cache-hit != 'true'
+        env:
+          AF_DOCUMENT_CACHE: .cache/pages-documents
+        run: python scripts/build_pages.py --output _site --assets-mode locked --prune-unreferenced
+      - name: Validate built site
+        if: steps.site.outputs.cache-hit != 'true'
+        env:
+          AF_DOCUMENT_CACHE: .cache/pages-documents
+        run: python .agents/skills/af-validate/scripts/check_project.py --site _site --assets-mode locked --prune-unreferenced
+      - name: Check site build size
+        run: python scripts/check_site_size.py _site --warn-mib 850 --fail-mib 950
+      - name: Browser E2E checks (Chromium)
+        run: |
           python scripts/serve_pages.py --dir _site --port 8765 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT

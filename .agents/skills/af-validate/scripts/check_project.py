@@ -59,7 +59,7 @@ def emitted_images(document, urls):
     payload = {key: document[key] for key in _READER_KEYS if key in document}
     encoded = json.dumps(_rebase_images(payload), ensure_ascii=False,
                          separators=(',', ':')).replace('<', '\\u003c')
-    local = inspect_tfd_images(gzip.compress(encoded.encode('utf-8'), mtime=0))
+    local = inspect_tfd_images(gzip.compress(encoded.encode('utf-8'), compresslevel=0, mtime=0))
     remote = {'../../' + path: url for path, url in urls.items()}
     return [remote.get(src, src) for src in local]
 

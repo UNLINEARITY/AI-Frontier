@@ -6,6 +6,7 @@ TextFold's first-sentence fallback is used without importing its model or server
 import gzip
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -352,8 +353,33 @@ def load_textfold_index(root, catalog, only_ids=None, *, assets_lock=None, allow
 
 def load_document(root, record, *, image_urls=None, allow_missing_site_paths=None):
     """Build the reading document from its editable fulltext.md."""
-    from fulltext_build import build_document
-    return build_document(
-        record, package_path(Path(root), record['document_path']),
-        image_urls=image_urls, allow_missing_site_paths=allow_missing_site_paths,
-    )
+    from fulltext_build import build_document, image_resolver
+    path = package_path(Path(root), record['document_path'])
+    cache = os.environ.get('AF_DOCUMENT_CACHE')
+    if cache:
+        # CI scopes this directory to the parser and dependency versions.
+        # Keep the independent local validation baseline separate from remote URLs.
+        allowed = set(allow_missing_site_paths or ()) | set(image_urls or {})
+        inputs = [checksum(path), record, image_urls, sorted(allowed)]
+        key = hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
+        mode = 'remote' if image_urls else 'local'
+        entry = Path(cache) / mode / (hashlib.sha256(record['id'].encode()).hexdigest() + '.json')
+        if entry.is_file():
+            try:
+                saved = json.loads(entry.read_bytes())
+            except (ValueError, OSError):
+                saved = {}
+            if saved.get('key') == key:
+                doc = saved['document']
+                # A hit never substitutes for checking the current image bytes.
+                resolve = image_resolver(path.parent, record, allow_missing_site_paths=allowed)
+                for src in doc['local_images']:
+                    if resolve('images/' + Path(src).name) != src:
+                        raise ValueError(f'Unexpected cached image path: {src}')
+                return doc
+    doc = build_document(record, path, image_urls=image_urls,
+                         allow_missing_site_paths=allow_missing_site_paths)
+    if cache:
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        entry.write_text(json.dumps({'key': key, 'document': doc}, ensure_ascii=False), encoding='utf-8')
+    return doc
