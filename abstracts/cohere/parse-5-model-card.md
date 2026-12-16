@@ -8,7 +8,7 @@ Overview Latest model: parse-v5.0 Context Length: 8192 File types supported: PDF
 
 What it extracts Text and reading order Tables Lists Forms and key-value pairs Images and captions Locations of page boundaries and visual elements Output Returns Markdown containing: Document text and content Lists Tables represented as HTML Bounding box coordinates Image descriptions Content that can be rendered directly as formatted Markdown/HTML
 
-Supported languages Parse is stable for nine input langauges. The model supports zero-shot parsing of additional languages, though accuracy may be lower than for the recommended languages. ISO CodeLanguage NamearArabicenEnglishfrFrenchdeGermanjaJapanesekoKoreanitItalianptPortugueseesSpanish
+Supported languages Parse is stable for nine input langauges. The model supports zero-shot parsing of additional languages, though accuracy may be lower than for the recommended languages. ISO Code Language Name ar Arabic en English fr French de German ja Japanese ko Korean it Italian pt Portuguese es Spanish
 
 Best for Parse is particularly well suited for the following use case areas where throughput, scale and cost effectiveness are key performance considerations: Preparing documents for search and retrieval RAG ingestion pipelines Intelligent document processing Providing document context to AI agents
 

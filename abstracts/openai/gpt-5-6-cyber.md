@@ -100,8 +100,8 @@ Cloud providers
 
 Model IDs across cloud providers.
 
-ProviderModel IDAmazon Bedrockopenai.gpt-5.6-cyber
+Provider Model ID Amazon Bedrock openai.gpt-5.6-cyber
 
 Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API.
 
-TierRPMTPMBatch queue limitFreeNot supportedBuild5,0001,000,0003,000,000Launch10,0004,000,000200,000,000Grow15,00040,000,00015,000,000,000
+Tier RPM TPM Batch queue limit Free Not supported Build 5,000 1,000,000 3,000,000 Launch 10,000 4,000,000 200,000,000 Grow 15,000 40,000,000 15,000,000,000

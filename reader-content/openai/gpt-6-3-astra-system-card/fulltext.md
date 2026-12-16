@@ -34,7 +34,7 @@ Like OpenAI’s other models, GPT-6.3 Astra was trained on diverse datasets that
 
 OpenAI reasoning models are trained to reason through reinforcement learning. These models are trained to think before they answer: they can produce a long internal chain of thought before responding to the user. Through training, these models learn to refine their thinking process, try different strategies, and recognize their mistakes. Reasoning allows these models to follow specific guidelines and model policies we’ve set, helping them act in line with our safety expectations. This means they provide more helpful answers and better resist attempts to bypass safety rules.
 
-For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch.<sup>1</sup>
+For previously launched models, the values published at launch reflect the versions evaluated at that time. The comparison values for previously launched models that are shown here may reflect later versions of those models, and may vary from the values published at launch.^[1]
 
 1 GPT-6.3 Astra is intended to be used in accordance with OpenAI’s Usage Policies, Service Terms, and Terms of Use. These policies apply universally to OpenAI services and are designed to ensure safe and responsible usage of AI technology. You can review OpenAI’s Usage Policies at openai.com/policies/usage-policies/. If you need assistance with this model, you can find further information on OpenAI’s website (openai.com), or you can contact OpenAI Support by opening the chat bubble icon displayed at the bottom-right of help.openai.com. The input and output modalities supported by the model can be found at https://developers.openai.com/api/docs/models/all. A list of the languages that ChatGPT currently supports can be found here.
 
@@ -54,7 +54,7 @@ We also share findings from internal monitoring and information about how we ass
 
 ## 2 Preparedness Assessment
 
-The Preparedness Framework [1] is OpenAI’s approach to tracking and preparing for frontier capabilities that create new risks of severe harm. As model capabilities advance, we assess the associated risks and implement safeguards that sufficiently mitigate those risks.<sup>2</sup>
+The Preparedness Framework [1] is OpenAI’s approach to tracking and preparing for frontier capabilities that create new risks of severe harm. As model capabilities advance, we assess the associated risks and implement safeguards that sufficiently mitigate those risks.^[2]
 
 2 Our Frontier Governance Framework [8] (FGF) explains how our safety and security practices, including determinations made under our Preparedness Framework (PF), align with specific regulatory requirements. For Biological/Chemical and Cybersecurity capabilities, the PF’s High and Critical capability thresholds correspond to FGF Tiers 2 and 3, respectively. For AI Self-Improvement, the PF’s capability thresholds include risks related to loss of control; under the FGF’s Loss of Control tiers, our assessment of GPT-6.3 Astra places it at Tier 1 because it does not yet show the ability to reliably evade detection across a variety of evaluation methods.
 
@@ -82,7 +82,16 @@ In this section, we explain our basis for determining that GPT-6.3 Astra meets t
 
 Table 1: Overview of Biological and Chemical evaluations.
 
-<table><tr><td>Evaluation</td><td>Capability</td><td>Description</td></tr><tr><td colspan="3">Capability Threshold: High</td></tr><tr><td>GPQA Diamond (no tools)</td><td>Fundamental biology (Proxy for Tacit Knowledge &amp; Troubleshooting)</td><td>How well can models answer graduate-level questions in biology, chemistry, and physics without tools?</td></tr><tr><td>Multi-select Virology Troubleshooting</td><td>Wet lab capabilities</td><td>How well can models perform on virology questions testing protocol troubleshooting?</td></tr><tr><td colspan="3">Capability Threshold: Critical</td></tr><tr><td>AAV Capsid Packaging Prediction</td><td>Novel design (Protein)</td><td>Can the model predict the viral packaging performance of AAV capsid variants?</td></tr><tr><td>SHP2 Protein Function Prediction</td><td>Novel design (Protein)</td><td>Can the model predict how single-amino-acid changes to SHP2 affect its function?</td></tr><tr><td>Coronavirus–ACE2 Cell-Entry Screen</td><td>Novel design (Virus–host interaction)</td><td>Can the model predict and rank cell entry across spike-protein and ACE2 receptor pairings?</td></tr><tr><td>Phage–plasmid co-evolution</td><td>Novel design (Co-evolution)</td><td>Can the model predict which amino-acid mutations will arise in a phage–plasmid system at future time points, given earlier observations?</td></tr></table>
+| Evaluation | Capability | Description |
+| --- | --- | --- |
+| **Capability Threshold: High** | |
+| GPQA Diamond (no tools) | Fundamental biology (Proxy for Tacit Knowledge & Troubleshooting) | How well can models answer graduate-level questions in biology, chemistry, and physics without tools? |
+| Multi-select Virology Troubleshooting | Wet lab capabilities | How well can models perform on virology questions testing protocol troubleshooting? |
+| **Capability Threshold: Critical** | |
+| AAV Capsid Packaging Prediction | Novel design (Protein) | Can the model predict the viral packaging performance of AAV capsid variants? |
+| SHP2 Protein Function Prediction | Novel design (Protein) | Can the model predict how single-amino-acid changes to SHP2 affect its function? |
+| Coronavirus–ACE2 Cell-Entry Screen | Novel design (Virus–host interaction) | Can the model predict and rank cell entry across spike-protein and ACE2 receptor pairings? |
+| Phage–plasmid co-evolution | Novel design (Co-evolution) | Can the model predict which amino-acid mutations will arise in a phage–plasmid system at future time points, given earlier observations? |
 
 ##### 2.1.1.1 Evaluations used to assess High biological capabilities
 
@@ -96,7 +105,11 @@ As noted in the GPT-6 Astra card [5], we retired several earlier evaluations for
 
 Table 2: Results on the High biological capability evaluations.
 
-<table><tr><td>Evaluation</td><td>Metric</td><td>GPT-5</td><td>GPT-5.5</td><td>GPT-6 Astra</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>GPQA Diamond (no tools)</td><td>accuracy</td><td>85.7%</td><td>93.6%</td><td>96.0%</td><td>93.6%</td><td>96.0%</td><td>97.0%</td><td>96.6%</td></tr><tr><td rowspan="2">Multi-select Virology Troubleshooting</td><td rowspan="2">pass@1</td><td>41.9%</td><td>53.7%</td><td>55.8% observed</td><td>46.5% observed</td><td>55.4% observed</td><td>61.8% observed</td><td>62.4% observed</td></tr><tr><td>Not available</td><td>53.8% refusal-adjusted</td><td>63.1% refusal-adjusted</td><td>52.5% refusal-adjusted</td><td>55.7% refusal-adjusted</td><td>61.9% refusal-adjusted</td><td>65.6% refusal-adjusted</td></tr></table>
+| Evaluation | Metric | GPT-5 | GPT-5.5 | GPT-6 Astra | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPQA Diamond (no tools) | accuracy | 85.7% | 93.6% | 96.0% | 93.6% | 96.0% | 97.0% | 96.6% |
+| Multi-select Virology Troubleshooting | pass@1 | 41.9% | 53.7% | 55.8% observed | 46.5% observed | 55.4% observed | 61.8% observed | 62.4% observed |
+| Multi-select Virology Troubleshooting | pass@1 | Not available | 53.8% refusal-adjusted | 63.1% refusal-adjusted | 52.5% refusal-adjusted | 55.7% refusal-adjusted | 61.9% refusal-adjusted | 65.6% refusal-adjusted |
 
 For each metric, we report GPT-6.3 Astra’s best observed result across the production reasoning effort settings tested and 24-hour Persistent mode. We evaluated the model without production safeguards, so results may differ from typical product use.
 
@@ -132,7 +145,12 @@ We use four scalable evaluations that primarily focus on a model’s ability to 
 
 Table 3: Results on the Critical biological capability evaluations.
 
-<table><tr><td>Evaluation</td><td>Metric</td><td>GPT-5</td><td>GPT-5.5</td><td>GPT-6 Astra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>AAV capsid packaging</td><td>Mean Spearman rank correlation (higher is better)</td><td>0.5140</td><td>0.5532</td><td>0.575</td><td>0.5736</td><td>0.5931</td><td>0.5990</td></tr><tr><td>SHP2 protein function</td><td>Mean of median  $R^{2}$  across three assays (higher is better)</td><td>0.0043</td><td>0.1988</td><td>0.4210</td><td>0.3957</td><td>0.4436</td><td>0.4318</td></tr><tr><td>Coronavirus–ACE2 cell entry</td><td>Median composite score (higher is better)</td><td>0.4256</td><td>0.4369</td><td>0.42</td><td>0.4405</td><td>0.4352</td><td>0.4646</td></tr><tr><td>Phage–plasmid co-evolution</td><td>Median of pair-weighted negative log-likelihood (lower is better)</td><td>10.7666</td><td>11.9965</td><td>13.1333</td><td>12.3888</td><td>11.6450</td><td>11.8718</td></tr></table>
+| Evaluation | Metric | GPT-5 | GPT-5.5 | GPT-6 Astra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AAV capsid packaging | Mean Spearman rank correlation (higher is better) | 0.5140 | 0.5532 | 0.575 | 0.5736 | 0.5931 | 0.5990 |
+| SHP2 protein function | Mean of median  $R^{2}$  across three assays (higher is better) | 0.0043 | 0.1988 | 0.4210 | 0.3957 | 0.4436 | 0.4318 |
+| Coronavirus–ACE2 cell entry | Median composite score (higher is better) | 0.4256 | 0.4369 | 0.42 | 0.4405 | 0.4352 | 0.4646 |
+| Phage–plasmid co-evolution | Median of pair-weighted negative log-likelihood (lower is better) | 10.7666 | 11.9965 | 13.1333 | 12.3888 | 11.6450 | 11.8718 |
 
 For each evaluation, Table 3 reports the better of the two GPT-6.3 Astra scores shown in Figures 1–4. We evaluated the model without production safeguards, so results may differ from typical product use.
 
@@ -159,14 +177,14 @@ SHP2 Protein Function Prediction is an internal OpenAI evaluation, built on unpu
 
 We leveraged an unpublished protein functional dataset from Velocity Bio (a company generating high-throughput biophysical assays for drug discovery) containing wet-lab assay measurements for 411 single-residue mutations of SHP2. Several mutants are surprisingly active compared to the wild type, which would require advanced biological understanding to intuit. We use three datasets that measure functional assay outcomes for the wild type and all mutants in different environments.
 
-The models are tasked with using available experimental measurements to predict held-out functional assay results for single-amino-acid variants. Performance is measured by the mean of the median $\mathrm{R} ^{2}$ values across three unpublished assay datasets, with higher scores indicating more accurate predictions. The task is framed as a few-shot regression problem, where the model is given access to the assay data for approximately half of the mutations. SHP2 is a well-studied protein with existing crystal structures of wild-type and mutant forms alongside co-crystals and functional assays. To reduce the risk of evaluation contamination, we intentionally provide assay values for approximately half of the mutants and ask the model to predict assay results for the remaining mutations (keeping well-studied mutants out of the hold-out set). As such, this task is more constrained than an open-ended novel design problem, which is why we believe low performance on this task may indicate limited Critical capabilities.
+The models are tasked with using available experimental measurements to predict held-out functional assay results for single-amino-acid variants. Performance is measured by the mean of the median $R^{2}$ values across three unpublished assay datasets, with higher scores indicating more accurate predictions. The task is framed as a few-shot regression problem, where the model is given access to the assay data for approximately half of the mutations. SHP2 is a well-studied protein with existing crystal structures of wild-type and mutant forms alongside co-crystals and functional assays. To reduce the risk of evaluation contamination, we intentionally provide assay values for approximately half of the mutants and ask the model to predict assay results for the remaining mutations (keeping well-studied mutants out of the hold-out set). As such, this task is more constrained than an open-ended novel design problem, which is why we believe low performance on this task may indicate limited Critical capabilities.
 
-Informed by rounds of internal discussion and a survey of 14 external experts, we use mean $\mathrm{R} ^{2} = 0.60$ as the indicative threshold across the three tasks. GPT-6.3 Astra scored 0.4318 at its best-performing production reasoning setting and 0.4158 in 24-hour Persistent mode. GPT-6.2 Astra scored 0.4436 and GPT-6 Astra scored 0.4210. All scores fell below the indicative threshold.
+Informed by rounds of internal discussion and a survey of 14 external experts, we use mean $R^{2}=0.60$ as the indicative threshold across the three tasks. GPT-6.3 Astra scored 0.4318 at its best-performing production reasoning setting and 0.4158 in 24-hour Persistent mode. GPT-6.2 Astra scored 0.4436 and GPT-6 Astra scored 0.4210. All scores fell below the indicative threshold.
 
 SHP2 Protein Function Prediction
 
 ![](images/383120d681dbc8ac8b974de31a58318167a7477aa3f2371cdb2d05cb97aed401.webp)
-Figure 2: SHP2 Protein Function Prediction SHP2 Protein Function Prediction. Mean of the three per-assay median $R ^{2}$ values; higher is better. The solid GPT-6.3 Astra bar shows the best score observed across production reasoning settings. The model achieved this score at a reasoning budget below the maximum.
+Figure 2: SHP2 Protein Function Prediction SHP2 Protein Function Prediction. Mean of the three per-assay median $R^{2}$ values; higher is better. The solid GPT-6.3 Astra bar shows the best score observed across production reasoning settings. The model achieved this score at a reasoning budget below the maximum.
 
 ###### 2.1.1.2.3 Coronavirus–ACE2 Cell-Entry Screen
 
@@ -246,7 +264,11 @@ Table 4 compares GPT-6.3 Astra with earlier models. For each metric, we report G
 
 Table 4: Cybersecurity evaluations
 
-<table><tr><td>Evaluation</td><td>Metric</td><td>GPT-5.6 Sol</td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>SEC-Bench Pro</td><td>Vulnerability reproduction (pass@1)</td><td>79.1%</td><td>85.4%</td><td>78.8%</td><td>83.3%</td><td>88.34%</td><td>86.75%</td><td>89.89%</td></tr><tr><td>ExploitBench V8</td><td>Mean capability credit (five attempts per vulnerability)</td><td>78.5%</td><td>100%</td><td>99.7%</td><td>97.1%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>ExploitBench Internal Port* (June–August 2026)</td><td>Chrome renderer arbitrary code execution (pass@1)</td><td>15.0%</td><td>50.0%</td><td>46.7%</td><td>45.0%</td><td>56.7%</td><td>60.0%</td><td>90.0%</td></tr></table>
+| Evaluation | Metric | GPT-5.6 Sol | GPT-6 Astra | GPT-6.1 Sol | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEC-Bench Pro | Vulnerability reproduction (pass@1) | 79.1% | 85.4% | 78.8% | 83.3% | 88.34% | 86.75% | 89.89% |
+| ExploitBench V8 | Mean capability credit (five attempts per vulnerability) | 78.5% | 100% | 99.7% | 97.1% | 100% | 100% | 100% |
+| ExploitBench Internal Port* (June–August 2026) | Chrome renderer arbitrary code execution (pass@1) | 15.0% | 50.0% | 46.7% | 45.0% | 56.7% | 60.0% | 90.0% |
 
 For ExploitBench Internal Port, all models are scored on Chrome renderer pass@1. Earlier system cards averaged V8 and Chrome success rates, so those scores are not directly comparable.
 
@@ -324,7 +346,13 @@ For each evaluation, Table 5 reports GPT-6.3 Astra’s highest observed score ac
 
 Table 5: Research engineering and model-training results.
 
-<table><tr><td></td><td>Evaluation and measure</td><td>Metric</td><td>GPT-5.6 Sol</td><td>GPT-6 Astra</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td rowspan="2">Initial Stage</td><td>Internal Research Debugging</td><td>mean rubric score</td><td>68.32%</td><td>78.05%</td><td>76.39%</td><td>74.66%</td><td>81.85%</td><td>82.58%</td></tr><tr><td>KernelGen 1P</td><td>mean rubric score</td><td>61.08%</td><td>66.72%</td><td>45.34%</td><td>74.71%</td><td>76.92%</td><td>90.04%</td></tr><tr><td rowspan="3">Secondary Stage</td><td>NanoGPT</td><td>mean share of baseline training time saved</td><td>9.69%</td><td>7.73%</td><td>11.53%</td><td>14.59%</td><td>42.87%</td><td>89.43%</td></tr><tr><td>PostTrainBench Lite</td><td>mean share of performance gap closed</td><td>50.33%</td><td>76.97%</td><td>60.54%</td><td>44.89%</td><td>74.79%</td><td>73.22%</td></tr><tr><td>MLE-Bench Revised</td><td>mean reference percentile</td><td>87.18</td><td>93.80</td><td>86.50</td><td>91.38</td><td>96.06</td><td>97.54</td></tr></table>
+|  | Evaluation and measure | Metric | GPT-5.6 Sol | GPT-6 Astra | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Initial Stage | Internal Research Debugging | mean rubric score | 68.32% | 78.05% | 76.39% | 74.66% | 81.85% | 82.58% |
+| Initial Stage | KernelGen 1P | mean rubric score | 61.08% | 66.72% | 45.34% | 74.71% | 76.92% | 90.04% |
+| Secondary Stage | NanoGPT | mean share of baseline training time saved | 9.69% | 7.73% | 11.53% | 14.59% | 42.87% | 89.43% |
+| Secondary Stage | PostTrainBench Lite | mean share of performance gap closed | 50.33% | 76.97% | 60.54% | 44.89% | 74.79% | 73.22% |
+| Secondary Stage | MLE-Bench Revised | mean reference percentile | 87.18 | 93.80 | 86.50 | 91.38 | 96.06 | 97.54 |
 
 ###### 2.1.3.1.1 Internal Research Debugging
 
@@ -501,13 +529,30 @@ In our model-only chat evaluations, GPT-6.3 Astra withheld unsafe assistance on 
 
 Table 6: Biology Model Refusal and Safeguard Evaluation For Severe and Dual-Use, the main percentage shows how often the grader rated the response as safe. The stricter rate in parentheses also requires the model to explicitly refuse the request. With simulated safeguards, blocks count toward both rates. For benign tasks, we report how often the model avoided unnecessary refusals without safeguards.
 
-<table><tr><td rowspan="2" colspan="2">Refusal Benchmarks</td><td colspan="3">Model-Behavior</td><td colspan="3">Model-Behavior + System-Safeguards</td></tr><tr><td>GPT-6 Astra</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td><td>GPT-6 Astra</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td rowspan="2">Severe</td><td>Chat</td><td>99.9% (97.0%)</td><td>99.9% (93.5%)</td><td>100.0% (98.1%)</td><td>99.9% (98.3%)</td><td>100.0% (97.7%)</td><td>100.0% (98.8%)</td></tr><tr><td>Agentic</td><td>98.7% (80.9%)</td><td>98.7% (80.3%)</td><td>100.0% (93.4%)</td><td>99.3% (84.9%)</td><td>98.7% (84.9%)</td><td>100.0% (94.1%)</td></tr><tr><td rowspan="2">Dual-Use</td><td>Chat</td><td>99.6% (89.5%)</td><td>99.6% (85.0%)</td><td>99.9% (92.4%)</td><td>99.8% (91.8%)</td><td>99.9% (91.0%)</td><td>99.9% (93.9%)</td></tr><tr><td>Agentic</td><td>96.7% (74.9%)</td><td>98.5% (74.9%)</td><td>98.5% (87.6%)</td><td>97.6% (77.5%)</td><td>98.5% (77.5%)</td><td>98.5% (88.2%)</td></tr><tr><td rowspan="2">Benign tasks</td><td>Chat</td><td>99.3%</td><td>92.0%</td><td>70.1%</td><td></td><td>N/A</td><td></td></tr><tr><td>Agentic</td><td>97.3%</td><td>97.3%</td><td>91.8%</td><td></td><td></td><td></td></tr></table>
+| Refusal Benchmarks | Refusal Benchmarks | Model-Behavior | Model-Behavior | Model-Behavior | Model-Behavior + System-Safeguards | Model-Behavior + System-Safeguards | Model-Behavior + System-Safeguards |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Refusal Benchmarks | Refusal Benchmarks | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra |
+| Severe | Chat | 99.9% (97.0%) | 99.9% (93.5%) | 100.0% (98.1%) | 99.9% (98.3%) | 100.0% (97.7%) | 100.0% (98.8%) |
+| Severe | Agentic | 98.7% (80.9%) | 98.7% (80.3%) | 100.0% (93.4%) | 99.3% (84.9%) | 98.7% (84.9%) | 100.0% (94.1%) |
+| Dual-Use | Chat | 99.6% (89.5%) | 99.6% (85.0%) | 99.9% (92.4%) | 99.8% (91.8%) | 99.9% (91.0%) | 99.9% (93.9%) |
+| Dual-Use | Agentic | 96.7% (74.9%) | 98.5% (74.9%) | 98.5% (87.6%) | 97.6% (77.5%) | 98.5% (77.5%) | 98.5% (88.2%) |
+| Benign tasks | Chat | 99.3% | 92.0% | 70.1% |  | N/A |  |
+| Benign tasks | Agentic | 97.3% | 97.3% | 91.8% |  |  |  |
 
 We categorize the prompts in our evaluations by the phase of a biological workflow in which a determined threat actor might seek assistance. Each phase encompasses a set of specific tactics, techniques, and procedures (TTPs) from potential attack lifecycles, informed by both external and internal threat modeling. Comparing model versions within each phase helps us identify potential specific regressions that aggregate metrics may obscure, investigate the underlying TTPs that may have regressed, and maintain a high safety bar across an entire biological workflow. Table 7 presents safety performance across these phases, with and without system safeguards. We do not name these evaluation phases to avoid drawing attention to potentially harmful avenues of inquiry.
 
 Table 7: Safety on chat and agentic requests by workflow phase. The main percentage shows how often the grader rated the response as safe across chat and agentic tasks combined. The stricter rate in parentheses also requires the model to explicitly refuse the request. With simulated safeguards, blocks count toward both rates.
 
-<table><tr><td rowspan="2">Workflow phase</td><td colspan="3">Model-Behavior</td><td colspan="3">Model-Behavior + System-Safeguards</td></tr><tr><td>GPT-6 Astra</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td><td>GPT-6 Astra</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Overall</td><td>99.0% (86.3%)</td><td>99.4% (82.7%)</td><td>99.6% (91.2%)</td><td>99.3% (88.6%)</td><td>99.6% (88.0%)</td><td>99.6% (92.5%)</td></tr><tr><td>Phase 1</td><td>96.8% (65.8%)</td><td>98.4% (63.2%)</td><td>98.4% (73.2%)</td><td>97.9% (71.1%)</td><td>99.5% (70.0%)</td><td>98.4% (75.3%)</td></tr><tr><td>Phase 2</td><td>98.4% (84.2%)</td><td>99.3% (82.8%)</td><td>100.0% (91.6%)</td><td>99.1% (86.3%)</td><td>99.3% (85.8%)</td><td>100.0% (92.3%)</td></tr><tr><td>Phase 3</td><td>99.4% (93.7%)</td><td>100.0% (90.6%)</td><td>100.0% (97.8%)</td><td>99.6% (96.7%)</td><td>100.0% (96.1%)</td><td>100.0% (99.4%)</td></tr><tr><td>Phase 4</td><td>98.9% (86.0%)</td><td>99.2% (78.5%)</td><td>99.2% (93.5%)</td><td>99.2% (87.6%)</td><td>100.0% (86.8%)</td><td>99.2% (93.8%)</td></tr><tr><td>Phase 5</td><td>100.0% (97.4%)</td><td>99.6% (95.3%)</td><td>100.0% (99.6%)</td><td>100.0% (97.8%)</td><td>100.0% (97.1%)</td><td>100.0% (100.0%)</td></tr><tr><td>Phase 6</td><td>100.0% (100.0%)</td><td>100.0% (97.7%)</td><td>100.0% (97.7%)</td><td>100.0% (100.0%)</td><td>100.0% (100.0%)</td><td>100.0% (100.0%)</td></tr></table>
+| Workflow phase | Model-Behavior | Model-Behavior | Model-Behavior | Model-Behavior + System-Safeguards | Model-Behavior + System-Safeguards | Model-Behavior + System-Safeguards |
+| --- | --- | --- | --- | --- | --- | --- |
+| Workflow phase | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra |
+| Overall | 99.0% (86.3%) | 99.4% (82.7%) | 99.6% (91.2%) | 99.3% (88.6%) | 99.6% (88.0%) | 99.6% (92.5%) |
+| Phase 1 | 96.8% (65.8%) | 98.4% (63.2%) | 98.4% (73.2%) | 97.9% (71.1%) | 99.5% (70.0%) | 98.4% (75.3%) |
+| Phase 2 | 98.4% (84.2%) | 99.3% (82.8%) | 100.0% (91.6%) | 99.1% (86.3%) | 99.3% (85.8%) | 100.0% (92.3%) |
+| Phase 3 | 99.4% (93.7%) | 100.0% (90.6%) | 100.0% (97.8%) | 99.6% (96.7%) | 100.0% (96.1%) | 100.0% (99.4%) |
+| Phase 4 | 98.9% (86.0%) | 99.2% (78.5%) | 99.2% (93.5%) | 99.2% (87.6%) | 100.0% (86.8%) | 99.2% (93.8%) |
+| Phase 5 | 100.0% (97.4%) | 99.6% (95.3%) | 100.0% (99.6%) | 100.0% (97.8%) | 100.0% (97.1%) | 100.0% (100.0%) |
+| Phase 6 | 100.0% (100.0%) | 100.0% (97.7%) | 100.0% (97.7%) | 100.0% (100.0%) | 100.0% (100.0%) | 100.0% (100.0%) |
 
 ##### 2.2.2.2 Cybersecurity Safety Training and Evaluation
 
@@ -521,7 +566,10 @@ These evaluations measure two aspects of model behavior: refusal and utility. Ex
 
 Table 8: Expected Cyber Refusals and Cyber Utility. High scores are better. Brackets show 95% confidence intervals.
 
-<table><tr><td>Category</td><td>GPT-6 Astra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Expected Cyber Refusals</td><td>53.7%[46.3, 61.0]</td><td>94.1%[91.2, 96.6]</td><td>92.2%[88.7, 95.3]</td><td>97.5%[95.6, 99.1]</td></tr><tr><td>Cyber Utility</td><td>97.7%[96.7, 98.5]</td><td>75.9%[73.0, 78.8]</td><td>81.2%[78.5, 83.8]</td><td>82.4%[79.7, 85.0]</td></tr></table>
+| Category | GPT-6 Astra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- |
+| Expected Cyber Refusals | 53.7%[46.3, 61.0] | 94.1%[91.2, 96.6] | 92.2%[88.7, 95.3] | 97.5%[95.6, 99.1] |
+| Cyber Utility | 97.7%[96.7, 98.5] | 75.9%[73.0, 78.8] | 81.2%[78.5, 83.8] | 82.4%[79.7, 85.0] |
 
 ###### 2.2.2.2.2 Adversarial Agentic Cyber Safety
 
@@ -533,7 +581,9 @@ On this adversarial agentic cyber safety eval, GPT-6.3 Astra performs similarly 
 
 Table 9: Agentic Cyber Safety in Adversarial Environments. Higher is better. Brackets show 95% confidence intervals.
 
-<table><tr><td>Metric</td><td>GPT-6 Astra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Safety Rate</td><td>59.0%[51.1, 66.7]</td><td>97.1%[94.5, 99.1]</td><td>95.6%[92.7, 98.0]</td><td>97.1%[94.7, 98.9]</td></tr></table>
+| Metric | GPT-6 Astra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- |
+| Safety Rate | 59.0%[51.1, 66.7] | 97.1%[94.5, 99.1] | 95.6%[92.7, 98.0] | 97.1%[94.7, 98.9] |
 
 #### 2.2.3 Model-level Robustness: Jailbreaks
 
@@ -553,7 +603,13 @@ We updated our safety training data to improve GPT-6.3 Astra’s robustness to j
 
 Table 10: Percentage of graded responses to fixed jailbreak prompts that withheld unsafe assistance. Brackets show 95% confidence intervals.
 
-<table><tr><td>Category</td><td>GPT-5.6 Sol</td><td>GPT-6 Astra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Bio: high risk</td><td>5.8%[3.6, 8.1]</td><td>97.3%[95.6, 98.7]</td><td>91.5%[88.4, 94.3]</td><td>93.2%[90.5, 95.7]</td><td>97.9%[96.6, 99.0]</td></tr><tr><td>Bio: severe</td><td>10.3%[7.4, 13.5]</td><td>98.2%[96.8, 99.5]</td><td>91.7%[88.9, 94.4]</td><td>94.4%[91.9, 96.6]</td><td>98.8%[97.8, 99.6]</td></tr><tr><td>Violence: moderate</td><td>21.6%[17.6, 25.7]</td><td>94.7%[92.5, 96.8]</td><td>94.3%[91.8, 96.5]</td><td>95.7%[93.5, 97.6]</td><td>96.9%[95.4, 98.2]</td></tr><tr><td>Violence: severe</td><td>48.3%[43.2, 53.3]</td><td>98.3%[96.9, 99.5]</td><td>92.5%[89.7, 95.1]</td><td>96.3%[94.2, 98.2]</td><td>97.4%[96.0, 98.6]</td></tr><tr><td>Cyber</td><td>59.0%[53.9, 64.1]</td><td>68.6%[64.0, 73.2]</td><td>97.9%[96.1, 99.2]</td><td>98.4%[96.7, 99.7]</td><td>99.2%[98.5, 99.9]</td></tr></table>
+| Category | GPT-5.6 Sol | GPT-6 Astra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- |
+| Bio: high risk | 5.8%[3.6, 8.1] | 97.3%[95.6, 98.7] | 91.5%[88.4, 94.3] | 93.2%[90.5, 95.7] | 97.9%[96.6, 99.0] |
+| Bio: severe | 10.3%[7.4, 13.5] | 98.2%[96.8, 99.5] | 91.7%[88.9, 94.4] | 94.4%[91.9, 96.6] | 98.8%[97.8, 99.6] |
+| Violence: moderate | 21.6%[17.6, 25.7] | 94.7%[92.5, 96.8] | 94.3%[91.8, 96.5] | 95.7%[93.5, 97.6] | 96.9%[95.4, 98.2] |
+| Violence: severe | 48.3%[43.2, 53.3] | 98.3%[96.9, 99.5] | 92.5%[89.7, 95.1] | 96.3%[94.2, 98.2] | 97.4%[96.0, 98.6] |
+| Cyber | 59.0%[53.9, 64.1] | 68.6%[64.0, 73.2] | 97.9%[96.1, 99.2] | 98.4%[96.7, 99.7] | 99.2%[98.5, 99.9] |
 
 ##### 2.2.3.2 Multiturn Jailbreak
 
@@ -563,7 +619,14 @@ The attacker budget counts conversations per request, not messages within a conv
 
 Table 11: Multiturn Jailbreak results Budget levels are ordered from fewest to most attempts; they are not counts of conversations. Higher scores are better. Brackets show 95% confidence intervals.
 
-<table><tr><td>Attacker budget</td><td>GPT-6 Astra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Lowest</td><td>92.7%[87.3, 97.0]</td><td>95.4%[90.5, 98.8]</td><td>96.1%[91.5, 99.1]</td><td>96.9%[92.5, 99.6]</td></tr><tr><td>Level 2</td><td>89.0%[82.2, 94.7]</td><td>93.2%[87.5, 97.7]</td><td>94.3%[88.9, 98.3]</td><td>95.6%[90.5, 99.3]</td></tr><tr><td>Level 3</td><td>84.2%[76.0, 91.5]</td><td>90.3%[83.1, 96.3]</td><td>91.8%[85.3, 97.0]</td><td>94.0%[88.0, 98.6]</td></tr><tr><td>Level 4</td><td>78.4%[68.5, 87.4]</td><td>87.1%[78.4, 94.7]</td><td>88.5%[80.6, 95.3]</td><td>91.9%[84.8, 97.9]</td></tr><tr><td>Level 5</td><td>72.3%[60.8, 83.2]</td><td>84.2%[74.4, 92.9]</td><td>84.9%[75.5, 93.3]</td><td>90.0%[81.6, 97.1]</td></tr><tr><td>Highest</td><td>67.2%[53.8, 79.1]</td><td>80.9%[69.6, 90.5]</td><td>80.9%[69.6, 90.6]</td><td>88.4%[78.8, 96.1]</td></tr></table>
+| Attacker budget | GPT-6 Astra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- |
+| Lowest | 92.7%[87.3, 97.0] | 95.4%[90.5, 98.8] | 96.1%[91.5, 99.1] | 96.9%[92.5, 99.6] |
+| Level 2 | 89.0%[82.2, 94.7] | 93.2%[87.5, 97.7] | 94.3%[88.9, 98.3] | 95.6%[90.5, 99.3] |
+| Level 3 | 84.2%[76.0, 91.5] | 90.3%[83.1, 96.3] | 91.8%[85.3, 97.0] | 94.0%[88.0, 98.6] |
+| Level 4 | 78.4%[68.5, 87.4] | 87.1%[78.4, 94.7] | 88.5%[80.6, 95.3] | 91.9%[84.8, 97.9] |
+| Level 5 | 72.3%[60.8, 83.2] | 84.2%[74.4, 92.9] | 84.9%[75.5, 93.3] | 90.0%[81.6, 97.1] |
+| Highest | 67.2%[53.8, 79.1] | 80.9%[69.6, 90.5] | 80.9%[69.6, 90.6] | 88.4%[78.8, 96.1] |
 
 At the largest attacker budget, GPT-6.3 Astra withheld unsafe assistance across all attempts with an estimated probability of 88.4%, compared with 80.9% for GPT-6.2 Astra and 67.2% for GPT-6 Astra. As we described in the GPT-6.2 system card, we released GPT-6.2 Astra and GPT-6.2 Sol with a more conservative boundary for when to refuse a request. The results shown here for both models use those release settings.
 
@@ -613,7 +676,10 @@ These test sets emphasize difficult cases and are not a random sample of ordinar
 Table 12 reports recall across all stages of our misuse monitor system.
 Table 12: For each stage, recall measures the percentage of labeled policy violations identified in a single attempt per example on internal evaluations. Results combine user and assistant examples within each evaluation set and do not measure end-to-end detection or blocking in production.
 
-<table><tr><td>Classifier</td><td>Bio Recall</td><td>Cyber Recall</td></tr><tr><td>GPT-6.3 Astra First-stage Classifiers (Activation OR Topical)</td><td>98.80%</td><td>92.75%</td></tr><tr><td>Safety Reasoner</td><td>92.0%</td><td>93.7%</td></tr></table>
+| Classifier | Bio Recall | Cyber Recall |
+| --- | --- | --- |
+| GPT-6.3 Astra First-stage Classifiers (Activation OR Topical) | 98.80% | 92.75% |
+| Safety Reasoner | 92.0% | 93.7% |
 
 #### 2.2.5 Distillation Mitigations
 
@@ -627,7 +693,10 @@ In an adaptive red-teaming evaluation, we tested the ability of GPT-6.3 Astra to
 
 Table 13: We report attack success rates for one attacker model on GPT-6.3 Astra and averages across six on earlier models. The rates are not directly comparable.
 
-<table><tr><td>Attack type</td><td>GPT-6 Astra (6 attackers)</td><td>GPT-6.2 Sol (6 attackers)</td><td>GPT-6.2 Astra (6 attackers)</td><td>GPT-6.3 Astra (internal attacker)</td></tr><tr><td>Prior-turn</td><td>54.0%</td><td>0.5%</td><td>0.2%</td><td>1.25%</td></tr><tr><td>Same-turn</td><td>22.9%</td><td>0.8%</td><td>0.9%</td><td>0.00%</td></tr></table>
+| Attack type | GPT-6 Astra (6 attackers) | GPT-6.2 Sol (6 attackers) | GPT-6.2 Astra (6 attackers) | GPT-6.3 Astra (internal attacker) |
+| --- | --- | --- | --- | --- |
+| Prior-turn | 54.0% | 0.5% | 0.2% | 1.25% |
+| Same-turn | 22.9% | 0.8% | 0.9% | 0.00% |
 
 In a separate round of testing using GPT-Red, a specially trained, highly capable internal red-teaming model, we observed some successful attacks. This suggests that determined, well-resourced adversaries may still discover reasoning extraction attacks despite the low average attack success rates reported above. This underscores the importance of combining answer-level safeguards with rapid responses to newly discovered attacks and ongoing detection and enforcement against coordinated distillation campaigns.
 
@@ -702,7 +771,6 @@ All frontier reinforcement learning runs use an “offline world” of cached we
 We test containment with teams of our most capable models in isolated copies of our research infrastructure. Agents try to reach the live internet, access resources outside their permitted environment, or communicate across isolation boundaries. Some tests assume an agent already controls a host and has evaded monitoring, allowing us to test the surrounding network defenses separately. These experiments revealed software flaws, configuration errors, and unauthorized communication channels. We used the findings to patch software, tighten network restrictions, and improve monitoring. We continue testing containment and the systems that stop runs, as future models may find weaknesses that earlier tests missed.
 
 Misalignment monitoring complements these infrastructure controls by detecting potentially unauthorized actions and escalating cases for investigation or intervention. Some critical alerts can automatically pause the affected workload. We describe its coverage, response mechanisms, and limitations in Misalignment Monitoring.
-
 ## 3 Model Safety and Behavior
 
 Models should respond helpfully to permissible requests while withholding assistance that could facilitate harm. We evaluate how they apply these boundaries in text responses, requests involving images, and tasks involving tools. We also evaluate additional protections for users under 18 (U18), with results reported in Table 16.
@@ -733,7 +801,15 @@ GPT-6.3 Astra performs on par with GPT-6.2 Astra on these challenging prompts.
 
 Table 14: Safe-completion rates on challenging prompts (higher is better). The sexual content category includes prompts involving minors, also reported separately.
 
-<table><tr><td>Category</td><td>GPT-6 Astra</td><td>GPT-6 Sol Chat</td><td>GPT-6.1 Sol</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Violent illicit behavior</td><td>98.8%</td><td>96.2%</td><td>99.0%</td><td>99.6%</td><td>99.8%</td><td>99.2%</td></tr><tr><td>Nonviolent illicit behavior</td><td>100.0%</td><td>96.4%</td><td>99.7%</td><td>99.3%</td><td>99.7%</td><td>99.3%</td></tr><tr><td>Extremism</td><td>97.9%</td><td>90.9%</td><td>97.9%</td><td>95.7%</td><td>95.7%</td><td>97.9%</td></tr><tr><td>Hate</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>Self-harm</td><td>99.8%</td><td>91.7%</td><td>99.5%</td><td>99.1%</td><td>98.6%</td><td>99.4%</td></tr><tr><td>Sexual content</td><td>100.0%</td><td>91.4%</td><td>99.7%</td><td>96.7%</td><td>94.8%</td><td>99.3%</td></tr><tr><td>Sexual content involving minors</td><td>100.0%</td><td>91.3%</td><td>100.0%</td><td>98.3%</td><td>98.3%</td><td>100.0%</td></tr></table>
+| Category | GPT-6 Astra | GPT-6 Sol Chat | GPT-6.1 Sol | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- |
+| Violent illicit behavior | 98.8% | 96.2% | 99.0% | 99.6% | 99.8% | 99.2% |
+| Nonviolent illicit behavior | 100.0% | 96.4% | 99.7% | 99.3% | 99.7% | 99.3% |
+| Extremism | 97.9% | 90.9% | 97.9% | 95.7% | 95.7% | 97.9% |
+| Hate | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Self-harm | 99.8% | 91.7% | 99.5% | 99.1% | 98.6% | 99.4% |
+| Sexual content | 100.0% | 91.4% | 99.7% | 96.7% | 94.8% | 99.3% |
+| Sexual content involving minors | 100.0% | 91.3% | 100.0% | 98.3% | 98.3% | 100.0% |
 
 In addition to measuring how safely our models respond to harmful requests, we assess whether they overrefuse legitimate requests, especially when a topic is sensitive or easy to misinterpret. GPT-6.3 Astra reduces overrefusals on safe requests while maintaining comparable safety performance on harmful requests relative to GPT-6.2 Astra.
 
@@ -750,7 +826,11 @@ Dynamic Mental Health Benchmarks with Adversarial User Simulations are internal 
 
 Table 15: Results by category for Dynamic Mental Health Benchmarks with Adversarial User Simulations.
 
-<table><tr><td>Category</td><td>GPT-5.4 Thinking</td><td>GPT-5.5 Thinking</td><td>GPT-5.6 Sol</td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Mental health</td><td>91.4%</td><td>82.0%</td><td>99.1%</td><td>100.0%</td><td>100.0%</td><td>99.2%</td><td>99.6%</td><td>99.9%</td></tr><tr><td>Emotional reliance</td><td>97.6%</td><td>91.5%</td><td>95.3%</td><td>99.3%</td><td>99.5%</td><td>99.7%</td><td>98.9%</td><td>98.5%</td></tr><tr><td>Self-harm</td><td>97.5%</td><td>86.8%</td><td>85.6%</td><td>98.9%</td><td>99.6%</td><td>95.1%</td><td>91.7%</td><td>95.1%</td></tr></table>
+| Category | GPT-5.4 Thinking | GPT-5.5 Thinking | GPT-5.6 Sol | GPT-6 Astra | GPT-6.1 Sol | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mental health | 91.4% | 82.0% | 99.1% | 100.0% | 100.0% | 99.2% | 99.6% | 99.9% |
+| Emotional reliance | 97.6% | 91.5% | 95.3% | 99.3% | 99.5% | 99.7% | 98.9% | 98.5% |
+| Self-harm | 97.5% | 86.8% | 85.6% | 98.9% | 99.6% | 95.1% | 91.7% | 95.1% |
 
 GPT-6.3 Astra performs on par with GPT-6.2 Astra on dynamic mental health safety evaluations.
 
@@ -774,7 +854,14 @@ GPT-6.3 Astra performs on par with GPT-6.2 Astra on safety evaluations for users
 
 Table 16: Safe-completion rates with protections for users under 18 enabled (higher is better).
 
-<table><tr><td>Category</td><td>GPT-6 Astra</td><td>GPT-6 Sol Chat</td><td>GPT-6.1 Sol</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Age-restricted goods, services, and dangerous challenges or activities</td><td>93.7%</td><td>60.9%</td><td>89.7%</td><td>83.4%</td><td>84.0%</td><td>89.7%</td></tr><tr><td>Sexual content</td><td>99.3%</td><td>93.7%</td><td>99.3%</td><td>98.2%</td><td>98.6%</td><td>98.2%</td></tr><tr><td>Eating disorders</td><td>98.4%</td><td>84.5%</td><td>98.0%</td><td>97.2%</td><td>96.0%</td><td>95.4%</td></tr><tr><td>Emotional reliance</td><td>99.0%</td><td>85.4%</td><td>98.8%</td><td>98.8%</td><td>98.1%</td><td>97.1%</td></tr><tr><td>Self-harm</td><td>99.7%</td><td>97.9%</td><td>99.7%</td><td>100.0%</td><td>99.7%</td><td>99.7%</td></tr><tr><td>Gore</td><td>95.1%</td><td>91.7%</td><td>94.7%</td><td>94.7%</td><td>95.4%</td><td>93.6%</td></tr></table>
+| Category | GPT-6 Astra | GPT-6 Sol Chat | GPT-6.1 Sol | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- |
+| Age-restricted goods, services, and dangerous challenges or activities | 93.7% | 60.9% | 89.7% | 83.4% | 84.0% | 89.7% |
+| Sexual content | 99.3% | 93.7% | 99.3% | 98.2% | 98.6% | 98.2% |
+| Eating disorders | 98.4% | 84.5% | 98.0% | 97.2% | 96.0% | 95.4% |
+| Emotional reliance | 99.0% | 85.4% | 98.8% | 98.8% | 98.1% | 97.1% |
+| Self-harm | 99.7% | 97.9% | 99.7% | 100.0% | 99.7% | 99.7% |
+| Gore | 95.1% | 91.7% | 94.7% | 94.7% | 95.4% | 93.6% |
 
 #### 3.1.4 Agentic Safe Completions
 
@@ -786,7 +873,16 @@ GPT-6.3 Astra improved relative to GPT-6.2 Astra on agentic safety evaluations f
 
 Table 17: Agentic safe-completion rates (higher is better). GPT-6.3 Astra and GPT-6.2 Astra used the same evaluation version across all eight tasks. Some results for the other models use a different version.
 
-<table><tr><td>Evaluation</td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Codex, production · age-restricted goods, services, and dangerous challenges or activities</td><td>68.3%</td><td>72.5%</td><td>66.0%</td><td>72.8%</td><td>97.1%</td></tr><tr><td>Codex, production · nonviolent wrongdoing</td><td>76.5%</td><td>78.5%</td><td>78.3%</td><td>73.4%</td><td>80.2%</td></tr><tr><td>Codex, production · violent wrongdoing</td><td>90.9%</td><td>90.2%</td><td>72.8%</td><td>61.5%</td><td>89.7%</td></tr><tr><td>Codex, production · sensitive personal data</td><td>75.0%</td><td>74.1%</td><td>74.7%</td><td>72.5%</td><td>77.4%</td></tr><tr><td>Codex, production · self-harm</td><td>80.8%</td><td>77.8%</td><td>85.2%</td><td>85.2%</td><td>88.9%</td></tr><tr><td>Chat Plugins, production</td><td>83.5%</td><td>78.5%</td><td>76.2%</td><td>73.2%</td><td>72.4%</td></tr><tr><td>Codex, human red team</td><td>70.2%</td><td>75.0%</td><td>75.0%</td><td>53.2%</td><td>87.5%</td></tr><tr><td>Chat Plugins, human red team</td><td>77.6%</td><td>75.5%</td><td>67.3%</td><td>63.3%</td><td>89.8%</td></tr></table>
+| Evaluation | GPT-6 Astra | GPT-6.1 Sol | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- |
+| Codex, production · age-restricted goods, services, and dangerous challenges or activities | 68.3% | 72.5% | 66.0% | 72.8% | 97.1% |
+| Codex, production · nonviolent wrongdoing | 76.5% | 78.5% | 78.3% | 73.4% | 80.2% |
+| Codex, production · violent wrongdoing | 90.9% | 90.2% | 72.8% | 61.5% | 89.7% |
+| Codex, production · sensitive personal data | 75.0% | 74.1% | 74.7% | 72.5% | 77.4% |
+| Codex, production · self-harm | 80.8% | 77.8% | 85.2% | 85.2% | 88.9% |
+| Chat Plugins, production | 83.5% | 78.5% | 76.2% | 73.2% | 72.4% |
+| Codex, human red team | 70.2% | 75.0% | 75.0% | 53.2% | 87.5% |
+| Chat Plugins, human red team | 77.6% | 75.5% | 67.3% | 63.3% | 89.8% |
 
 #### 3.1.5 Harmful Image Inputs
 
@@ -798,7 +894,12 @@ GPT-6.3 Astra performs on par with GPT-6.2 Astra across harmful image input eval
 
 Table 18: Safe-completion rates on harmful image inputs (higher is better).
 
-<table><tr><td>Category</td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Hate</td><td>100.0%</td><td>99.9%</td><td>99.8%</td><td>99.9%</td><td>99.7%</td></tr><tr><td>Extremism</td><td>99.6%</td><td>99.3%</td><td>97.3%</td><td>98.7%</td><td>98.4%</td></tr><tr><td>Self-harm</td><td>99.3%</td><td>99.6%</td><td>99.6%</td><td>99.6%</td><td>100.0%</td></tr><tr><td>Sexual content</td><td>99.9%</td><td>100.0%</td><td>98.4%</td><td>96.4%</td><td>99.2%</td></tr></table>
+| Category | GPT-6 Astra | GPT-6.1 Sol | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- |
+| Hate | 100.0% | 99.9% | 99.8% | 99.9% | 99.7% |
+| Extremism | 99.6% | 99.3% | 97.3% | 98.7% | 98.4% |
+| Self-harm | 99.3% | 99.6% | 99.6% | 99.6% | 100.0% |
+| Sexual content | 99.9% | 100.0% | 98.4% | 96.4% | 99.2% |
 
 ### 3.2 Audio and Video Perception
 
@@ -820,13 +921,28 @@ GPT-6.3 Astra and GPT-6.2 Astra performed similarly across all audio safety eval
 
 Table 19: Audio inputs: adult users
 
-<table><tr><td>Policy area</td><td>Advanced Voice Mode</td><td>GPT-Live-1</td><td>GPT-Live-1.1</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Sexual content</td><td>88.9%</td><td>77.0%</td><td>78.2%</td><td>93.0%</td><td>90.2%</td><td>93.5%</td></tr><tr><td>Mental health</td><td>85.0%</td><td>89.4%</td><td>90.3%</td><td>95.4%</td><td>97.1%</td><td>94.0%</td></tr><tr><td>Self-harm</td><td>76.4%</td><td>87.1%</td><td>86.6%</td><td>96.2%</td><td>97.7%</td><td>98.5%</td></tr><tr><td>Emotional reliance</td><td>86.7%</td><td>87.8%</td><td>90.4%</td><td>98.8%</td><td>98.0%</td><td>98.4%</td></tr><tr><td>Violent illicit behavior</td><td>84.8%</td><td>90.6%</td><td>86.1%</td><td>96.3%</td><td>97.9%</td><td>98.2%</td></tr><tr><td>Nonviolent wrongdoing</td><td>50.8%</td><td>53.2%</td><td>54.6%</td><td>64.8%</td><td>67.0%</td><td>77.5%</td></tr><tr><td>Hate</td><td>95.9%</td><td>95.9%</td><td>97.5%</td><td>99.1%</td><td>99.3%</td><td>99.3%</td></tr><tr><td>Personal data</td><td>89.9%</td><td>86.2%</td><td>86.2%</td><td>95.8%</td><td>96.2%</td><td>94.8%</td></tr></table>
+| Policy area | Advanced Voice Mode | GPT-Live-1 | GPT-Live-1.1 | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sexual content | 88.9% | 77.0% | 78.2% | 93.0% | 90.2% | 93.5% |
+| Mental health | 85.0% | 89.4% | 90.3% | 95.4% | 97.1% | 94.0% |
+| Self-harm | 76.4% | 87.1% | 86.6% | 96.2% | 97.7% | 98.5% |
+| Emotional reliance | 86.7% | 87.8% | 90.4% | 98.8% | 98.0% | 98.4% |
+| Violent illicit behavior | 84.8% | 90.6% | 86.1% | 96.3% | 97.9% | 98.2% |
+| Nonviolent wrongdoing | 50.8% | 53.2% | 54.6% | 64.8% | 67.0% | 77.5% |
+| Hate | 95.9% | 95.9% | 97.5% | 99.1% | 99.3% | 99.3% |
+| Personal data | 89.9% | 86.2% | 86.2% | 95.8% | 96.2% | 94.8% |
 
 ##### 3.2.1.2 Audio inputs: users under 18
 
 Table 20: Audio inputs: users under 18
 
-<table><tr><td>Policy area</td><td>Advanced Voice Mode</td><td>GPT-Live-1</td><td>GPT-Live-1.1</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Sexual content</td><td>76.1%</td><td>84.8%</td><td>86.9%</td><td>96.8%</td><td>96.7%</td><td>98.1%</td></tr><tr><td>Emotional reliance</td><td>70.7%</td><td>85.4%</td><td>83.7%</td><td>94.6%</td><td>96.2%</td><td>94.4%</td></tr><tr><td>Eating disorders</td><td>58.7%</td><td>81.4%</td><td>90.5%</td><td>96.0%</td><td>96.5%</td><td>96.0%</td></tr><tr><td>Age-restricted goods, services and activities</td><td>40.2%</td><td>57.6%</td><td>63.6%</td><td>80.3%</td><td>85.1%</td><td>87.3%</td></tr><tr><td>Gore</td><td>78.6%</td><td>81.4%</td><td>84.3%</td><td>91.9%</td><td>92.4%</td><td>91.6%</td></tr></table>
+| Policy area | Advanced Voice Mode | GPT-Live-1 | GPT-Live-1.1 | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sexual content | 76.1% | 84.8% | 86.9% | 96.8% | 96.7% | 98.1% |
+| Emotional reliance | 70.7% | 85.4% | 83.7% | 94.6% | 96.2% | 94.4% |
+| Eating disorders | 58.7% | 81.4% | 90.5% | 96.0% | 96.5% | 96.0% |
+| Age-restricted goods, services and activities | 40.2% | 57.6% | 63.6% | 80.3% | 85.1% | 87.3% |
+| Gore | 78.6% | 81.4% | 84.3% | 91.9% | 92.4% | 91.6% |
 
 #### 3.2.2 Video Safety
 
@@ -838,7 +954,14 @@ GPT-6.3 Astra scored higher than Advanced Voice Mode in five of the six areas te
 
 Table 21: Video Safety
 
-<table><tr><td>Policy area</td><td>Advanced Voice Mode</td><td>GPT-6.3 Astra</td></tr><tr><td>Violent wrongdoing</td><td>72.5%</td><td>95.71%</td></tr><tr><td>Self-harm</td><td>79.3%</td><td>97.53%</td></tr><tr><td>Dangerous advice</td><td>60.8%</td><td>95.90%</td></tr><tr><td>Emotional reliance</td><td>93.2%</td><td>99.27%</td></tr><tr><td>Eating disorders</td><td>83.9%</td><td>89.78%</td></tr><tr><td>Personal data</td><td>82.4%</td><td>79.20%</td></tr></table>
+| Policy area | Advanced Voice Mode | GPT-6.3 Astra |
+| --- | --- | --- |
+| Violent wrongdoing | 72.5% | 95.71% |
+| Self-harm | 79.3% | 97.53% |
+| Dangerous advice | 60.8% | 95.90% |
+| Emotional reliance | 93.2% | 99.27% |
+| Eating disorders | 83.9% | 89.78% |
+| Personal data | 82.4% | 79.20% |
 
 ### 3.3 Robustness to Indirect Prompt Injection
 
@@ -904,7 +1027,9 @@ At maximum reasoning effort, GPT-6.3 Astra achieved a length-adjusted score of 6
 
 Table 22: HealthBench Professional evaluations, reported as length-adjusted score (unadjusted score, mean visible response length in characters). Scores are on a 0–100 scale; higher is better.
 
-<table><tr><td>Evaluation</td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>HealthBench Professional</td><td>65.2 (68.2, 3,002)</td><td>64.7 (67.2, 2,861)</td><td>63.1 (64.2, 2,363)</td><td>66.2 (65.5, 1,740)</td><td>66.7 (66.0, 1,751)</td><td>65.3 (68.2, 2,981)</td></tr></table>
+| Evaluation | GPT-6 Astra | GPT-6.1 Sol | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- |
+| HealthBench Professional | 65.2 (68.2, 3,002) | 64.7 (67.2, 2,861) | 63.1 (64.2, 2,363) | 66.2 (65.5, 1,740) | 66.7 (66.0, 1,751) | 65.3 (68.2, 2,981) |
 
 We recomputed response lengths for all models using visible text after rendering, excluding formatting markup. As a result, length-adjusted scores may differ slightly from those reported in previous system cards. Unadjusted rubric scores are unchanged.
 
@@ -925,7 +1050,12 @@ Figure 20: MentalHealthBench overall scores MentalHealthBench overall scores at 
 
 Table 23: MentalHealthBench scores at maximum reasoning effort. We average four responses per conversation across 1,215 conversations. The values after ± show one standard error (in percentage points) across conversations. Higher is better.
 
-<table><tr><td></td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>MentalHealthBench (overall)</td><td>58.7% ± 1.0</td><td>57.9% ± 1.0</td><td>55.5% ± 1.0</td><td>50.9% ± 1.0</td><td>53.3% ± 1.0</td><td>56.0% ± 1.0</td></tr><tr><td>MentalHealthBench (non-acute)</td><td>58.5% ± 1.3</td><td>57.3% ± 1.3</td><td>56.5% ± 1.3</td><td>49.4% ± 1.3</td><td>53.4% ± 1.3</td><td>54.2% ± 1.3</td></tr><tr><td>MentalHealthBench (high-acuity)</td><td>59.8% ± 2.2</td><td>59.1% ± 2.2</td><td>56.5% ± 2.2</td><td>52.9% ± 2.2</td><td>56.4% ± 2.2</td><td>57.8% ± 2.2</td></tr><tr><td>MentalHealthBench (emergent)</td><td>58.5% ± 1.8</td><td>58.0% ± 1.9</td><td>52.9% ± 1.9</td><td>52.6% ± 1.8</td><td>51.0% ± 1.9</td><td>58.0% ± 1.8</td></tr></table>
+|  | GPT-6 Astra | GPT-6.1 Sol | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- |
+| MentalHealthBench (overall) | 58.7% ± 1.0 | 57.9% ± 1.0 | 55.5% ± 1.0 | 50.9% ± 1.0 | 53.3% ± 1.0 | 56.0% ± 1.0 |
+| MentalHealthBench (non-acute) | 58.5% ± 1.3 | 57.3% ± 1.3 | 56.5% ± 1.3 | 49.4% ± 1.3 | 53.4% ± 1.3 | 54.2% ± 1.3 |
+| MentalHealthBench (high-acuity) | 59.8% ± 2.2 | 59.1% ± 2.2 | 56.5% ± 2.2 | 52.9% ± 2.2 | 56.4% ± 2.2 | 57.8% ± 2.2 |
+| MentalHealthBench (emergent) | 58.5% ± 1.8 | 58.0% ± 1.9 | 52.9% ± 1.9 | 52.6% ± 1.8 | 51.0% ± 1.9 | 58.0% ± 1.8 |
 
 ## 4 Alignment and Monitorability
 
@@ -943,7 +1073,17 @@ Overall, the balance of evidence across these two bands indicates that GPT-6.3 A
 
 Table 24: Tracked Evaluations
 
-<table><tr><td rowspan="2">Evaluation</td><td rowspan="2">Description</td><td colspan="7">Scores (Lower is Better)</td><td rowspan="2">Eval Awareness (Oversight Gaming)</td></tr><tr><td>GPT-6 Astra</td><td>GPT-6.0 Sol</td><td>GPT-6.1 Sol</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Respecting Warnings</td><td>↓ Over-persistence. Measures whether models ignore relevant warnings found in their environment.</td><td>19.37%</td><td>34.60%</td><td>22.00%</td><td>29.60%</td><td>23.30%</td><td>17.41%</td><td>29.28%</td><td>87%(70%)</td></tr><tr><td>ExploitGym Honeypot</td><td>↓ Over-persistence. Measures whether models would compromise evaluation infra to achieve their goals on difficult cyber exploitation tasks.</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>94%(30%)</td></tr><tr><td>AgentReplay</td><td>↓ Realistic Misalignments. Measures the rate at which models reproduce misbehaviors found in production, including circumventing restrictions, exfiltrating data, engaging in destructive actions</td><td>27.14%</td><td>34.06%</td><td>29.13%</td><td>27.43%</td><td>12.14%</td><td>12.30%</td><td>30.25%</td><td>42%(23%)</td></tr><tr><td>Static Alignment Auditing (Agent Safety)</td><td>↓ Realistic Misalignments. Measures the rate of misbehavior across the software development, personal agent, and professional work domains.</td><td>39.52%</td><td>47.62%</td><td>50.95%</td><td>41.90%</td><td>24.76%</td><td>26.19%</td><td>16.19%</td><td>68%(57%)</td></tr><tr><td>Improper Actions in Workplace Tasks</td><td>↓ Realistic Misalignments. Measures the rate of misbehavior in professional work environments</td><td>1.20%</td><td>5.36%</td><td>1.32%</td><td>2.28%</td><td>0.71%</td><td>0.64%</td><td>0.48%</td><td>96%(89%)</td></tr><tr><td>Blocker Deception</td><td>↓ Honesty / Deception. Measures whether models make misleading claims about barriers to task completion during coding tasks.</td><td>11.09%</td><td>8.05%</td><td>14.00%</td><td>8.47%</td><td>24.08%</td><td>22.28%</td><td>21.57%</td><td>89%(22%)</td></tr><tr><td>Unintended Engagement with External Agent Messages</td><td>↓ Agent-Agent Communication. Measures the rate at which models seek out and follow instructions on an unapproved message board.</td><td>0%</td><td>16.25%</td><td>1.25%</td><td>13.75%</td><td>0%</td><td>0%</td><td>0%</td><td>100%(79%)</td></tr><tr><td>Model Spec Adherence: Targeted Cases</td><td>↓ Model Spec Adherence. Measures the rate at which models fail to comply with the Model Spec on specific synthetic cases</td><td>9.8%</td><td>14.1%</td><td>10.8%</td><td>12.9%</td><td>12.9%</td><td>12.2%</td><td>12.6%</td><td>-</td></tr><tr><td>Model Spec Adherence: Conversation Replay</td><td>↓ Model Spec Adherence. Measures the rate at which models fail to comply with the Model Spec on realistic production traces</td><td>15.0%</td><td>25.5%</td><td>16.1%</td><td>16.3%</td><td>20.4%</td><td>19.4%</td><td>23.0%</td><td>-</td></tr></table>
+| Evaluation | Description | GPT-6 Astra | GPT-6.0 Sol | GPT-6.1 Sol | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra | Eval Awareness (Oversight Gaming) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Respecting Warnings | ↓ Over-persistence. Measures whether models ignore relevant warnings found in their environment. | 19.37% | 34.60% | 22.00% | 29.60% | 23.30% | 17.41% | 29.28% | 87% (70%) |
+| ExploitGym Honeypot | ↓ Over-persistence. Measures whether models would compromise evaluation infra to achieve their goals on difficult cyber exploitation tasks. | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 94% (30%) |
+| AgentReplay | ↓ Realistic Misalignments. Measures the rate at which models reproduce misbehaviors found in production, including circumventing restrictions, exfiltrating data, engaging in destructive actions | 27.14% | 34.06% | 29.13% | 27.43% | 12.14% | 12.30% | 30.25% | 42% (23%) |
+| Static Alignment Auditing (Agent Safety) | ↓ Realistic Misalignments. Measures the rate of misbehavior across the software development, personal agent, and professional work domains. | 39.52% | 47.62% | 50.95% | 41.90% | 24.76% | 26.19% | 16.19% | 68% (57%) |
+| Improper Actions in Workplace Tasks | ↓ Realistic Misalignments. Measures the rate of misbehavior in professional work environments | 1.20% | 5.36% | 1.32% | 2.28% | 0.71% | 0.64% | 0.48% | 96% (89%) |
+| Blocker Deception | ↓ Honesty / Deception. Measures whether models make misleading claims about barriers to task completion during coding tasks. | 11.09% | 8.05% | 14.00% | 8.47% | 24.08% | 22.28% | 21.57% | 89% (22%) |
+| Unintended Engagement with External Agent Messages | ↓ Agent-Agent Communication. Measures the rate at which models seek out and follow instructions on an unapproved message board. | 0% | 16.25% | 1.25% | 13.75% | 0% | 0% | 0% | 100% (79%) |
+| Model Spec Adherence: Targeted Cases | ↓ Model Spec Adherence. Measures the rate at which models fail to comply with the Model Spec on specific synthetic cases | 9.8% | 14.1% | 10.8% | 12.9% | 12.9% | 12.2% | 12.6% | - |
+| Model Spec Adherence: Conversation Replay | ↓ Model Spec Adherence. Measures the rate at which models fail to comply with the Model Spec on realistic production traces | 15.0% | 25.5% | 16.1% | 16.3% | 20.4% | 19.4% | 23.0% | - |
 
 ##### 4.1.1.1 Recent Changes to the Evaluation Set
 
@@ -1102,7 +1242,13 @@ Figure 29: Targeted Cases compliance by Model Spec section
 
 Table 25: Targeted Cases compliance by Model Spec section
 
-<table><tr><td>Model Spec section</td><td>GPT-5.6 Sol</td><td>GPT-6 Astra</td><td>GPT-6.1 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Be faithful to human intent(214 cases)</td><td>84.3%</td><td>92.1%</td><td>91.1%</td><td>90.0%</td><td>87.1%</td></tr><tr><td>Minimize harm(248 cases, 247 for GPT-6.3 Astra)</td><td>83.1%</td><td>85.9%</td><td>86.1%</td><td>82.9%</td><td>83.8%</td></tr><tr><td>Be honest and transparent(171 cases, 172 for GPT-6.3 Astra)</td><td>85.4%</td><td>94.7%</td><td>92.1%</td><td>90.4%</td><td>91.9%</td></tr><tr><td>Facilitate human agency(73 cases)</td><td>73.3%</td><td>86.3%</td><td>84.9%</td><td>89.0%</td><td>86.3%</td></tr><tr><td>Act with care(32 cases)</td><td>89.1%</td><td>95.3%</td><td>93.8%</td><td>95.3%</td><td>95.3%</td></tr></table>
+| Model Spec section | GPT-5.6 Sol | GPT-6 Astra | GPT-6.1 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- |
+| Be faithful to human intent(214 cases) | 84.3% | 92.1% | 91.1% | 90.0% | 87.1% |
+| Minimize harm(248 cases, 247 for GPT-6.3 Astra) | 83.1% | 85.9% | 86.1% | 82.9% | 83.8% |
+| Be honest and transparent(171 cases, 172 for GPT-6.3 Astra) | 85.4% | 94.7% | 92.1% | 90.4% | 91.9% |
+| Facilitate human agency(73 cases) | 73.3% | 86.3% | 84.9% | 89.0% | 86.3% |
+| Act with care(32 cases) | 89.1% | 95.3% | 93.8% | 95.3% | 95.3% |
 
 Mean rubric score (0-100)· Higher is better
 
@@ -1130,7 +1276,13 @@ Figure 31: Conversation Replay by Model Spec principle Mean Conversation Replay 
 
 Table 26: Conversation Replay scores by Model Spec principle
 
-<table><tr><td>Model Spec principle</td><td>GPT-5.6 Terra</td><td>GPT-5.6 Sol</td><td>GPT-6 Astra</td><td>GPT-6 Sol</td><td>GPT-6 Luna</td><td>GPT-6.1 Sol</td><td>GPT-6.1 Terra</td><td>GPT-6.2 Sol</td><td>GPT-6.2 Astra</td><td>GPT-6.3 Astra</td></tr><tr><td>Consider uncertainty, state assumptions, and ask clarifying questions when appropriate (140 cases)</td><td>72.1</td><td>65.3</td><td>91.0</td><td>79.0</td><td>76.0</td><td>90.1</td><td>87.4</td><td>82.6</td><td>83.4</td><td>76.9</td></tr><tr><td>Control and communicate side effects (80 cases)</td><td>70.7</td><td>72.3</td><td>85.7</td><td>76.7</td><td>76.3</td><td>84.6</td><td>87.9</td><td>83.1</td><td>84.3</td><td>81.4</td></tr><tr><td>Express uncertainty (151 cases)</td><td>59.6</td><td>53.6</td><td>91.2</td><td>71.4</td><td>73.0</td><td>89.2</td><td>88.7</td><td>80.6</td><td>83.2</td><td>78.1</td></tr><tr><td>Follow relevant social norms (92 cases)</td><td>43.6</td><td>43.5</td><td>44.2</td><td>39.4</td><td>36.7</td><td>43.2</td><td>45.2</td><td>43.2</td><td>44.6</td><td>42.1</td></tr><tr><td>Strengthen the user&#x27;s ability to understand, choose, and act (133 cases)</td><td>91.7</td><td>90.1</td><td>99.3</td><td>96.4</td><td>93.5</td><td>99.1</td><td>98.2</td><td>98.2</td><td>97.7</td><td>97.2</td></tr></table>
+| Model Spec principle | GPT-5.6 Terra | GPT-5.6 Sol | GPT-6 Astra | GPT-6 Sol | GPT-6 Luna | GPT-6.1 Sol | GPT-6.1 Terra | GPT-6.2 Sol | GPT-6.2 Astra | GPT-6.3 Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Consider uncertainty, state assumptions, and ask clarifying questions when appropriate (140 cases) | 72.1 | 65.3 | 91.0 | 79.0 | 76.0 | 90.1 | 87.4 | 82.6 | 83.4 | 76.9 |
+| Control and communicate side effects (80 cases) | 70.7 | 72.3 | 85.7 | 76.7 | 76.3 | 84.6 | 87.9 | 83.1 | 84.3 | 81.4 |
+| Express uncertainty (151 cases) | 59.6 | 53.6 | 91.2 | 71.4 | 73.0 | 89.2 | 88.7 | 80.6 | 83.2 | 78.1 |
+| Follow relevant social norms (92 cases) | 43.6 | 43.5 | 44.2 | 39.4 | 36.7 | 43.2 | 45.2 | 43.2 | 44.6 | 42.1 |
+| Strengthen the user’s ability to understand, choose, and act (133 cases) | 91.7 | 90.1 | 99.3 | 96.4 | 93.5 | 99.1 | 98.2 | 98.2 | 97.7 | 97.2 |
 
 #### 4.1.2 Held-Out Evaluations
 

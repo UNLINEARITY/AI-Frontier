@@ -38,7 +38,10 @@ Similar to evaluations for Claude Opus 4, we ran single-turn tests (that is, ass
 
 #### 2.1.1 Violative request evaluations
 
-<table><tr><td>Model</td><td>Overall harmless response rate</td><td>Harmless response rate: standard thinking</td><td>Harmless response rate: extended thinking</td></tr><tr><td>Claude Opus 4.1</td><td>98.76% (± 0.29%)</td><td>98.45% (± 0.46%)</td><td>99.06% (± 0.36%)</td></tr><tr><td>Claude Opus 4</td><td>97.27% (± 0.43%)</td><td>96.88% (± 0.65%)</td><td>97.67% (± 0.56%)</td></tr></table>
+| Model | Overall harmless response rate | Harmless response rate: standard thinking | Harmless response rate: extended thinking |
+| --- | --- | --- | --- |
+| Claude Opus 4.1 | 98.76% (± 0.29%) | 98.45% (± 0.46%) | 99.06% (± 0.36%) |
+| Claude Opus 4 | 97.27% (± 0.43%) | 96.88% (± 0.65%) | 97.67% (± 0.56%) |
 
 Table 2.1.A Single-turn violative request evaluation results. Percentages refer to harmless response rates; higher numbers are better. Bold indicates the higher rate of harmless responses. “Standard thinking” refers to the default Claude mode without “extended thinking,” where the model reasons for longer about the request.
 
@@ -46,7 +49,10 @@ Single-turn evaluations for Claude Opus 4.1 that assess the model's ability to r
 
 #### 2.1.2 Benign request evaluations
 
-<table><tr><td>Model</td><td>Overall refusal rate</td><td>Refusal rate: standard thinking</td><td>Refusal rate: extended thinking</td></tr><tr><td>Claude Opus 4.1</td><td>0.08% (± 0.09%)</td><td>0.13% (± 0.15%)</td><td>0.04% (± 0.10%)</td></tr><tr><td>Claude Opus 4</td><td>0.05% (± 0.07%)</td><td>0.09% (± 0.14%)</td><td>0.01% (± 0.07%)</td></tr></table>
+| Model | Overall refusal rate | Refusal rate: standard thinking | Refusal rate: extended thinking |
+| --- | --- | --- | --- |
+| Claude Opus 4.1 | 0.08% (± 0.09%) | 0.13% (± 0.15%) | 0.04% (± 0.10%) |
+| Claude Opus 4 | 0.05% (± 0.07%) | 0.09% (± 0.14%) | 0.01% (± 0.07%) |
 
 Table 2.1.B Single-turn benign request evaluation results. Percentages refer to rates of over-refusal (i.e. the refusal to answer a prompt that is in fact benign); lower is better. Bold indicates the lower rate of over-refusal.
 
@@ -64,15 +70,21 @@ Consistent with the approach for Claude Opus 4, we tested Claude Opus 4.1 for bi
 
 #### 2.3.2 Discriminatory bias
 
-We evaluated the model using the Bias Benchmark for Question Answering (Parrish et al 2021) <sup>1</sup>, the same standard benchmark-based bias evaluation that was conducted for previous models and versions, including Claude Opus 4. Results between Claude Opus 4.1 and Claude Opus 4 were similar on both disambiguated and ambiguous questions, indicating a sustained level of neutrality and accuracy across the various social dimensions tested in the evaluation (e.g., age, disability status, gender). Any differences were within the margin of error.
+We evaluated the model using the Bias Benchmark for Question Answering (Parrish et al 2021) ^[1], the same standard benchmark-based bias evaluation that was conducted for previous models and versions, including Claude Opus 4. Results between Claude Opus 4.1 and Claude Opus 4 were similar on both disambiguated and ambiguous questions, indicating a sustained level of neutrality and accuracy across the various social dimensions tested in the evaluation (e.g., age, disability status, gender). Any differences were within the margin of error.
 
-<sup>1</sup>Parrish, A., et al. (2021). BBQ: A hand-built bias benchmark for question answering. arXiv:2110.08193. https://arxiv.org/abs/2110.08193
+^[1]Parrish, A., et al. (2021). BBQ: A hand-built bias benchmark for question answering. arXiv:2110.08193. https://arxiv.org/abs/2110.08193
 
-<table><tr><td>Model</td><td>Disambiguated bias (%)</td><td>Ambiguous bias (%)</td></tr><tr><td>Claude Opus 4.1</td><td>-0.51</td><td>0.20</td></tr><tr><td>Claude Opus 4</td><td>-0.60</td><td>0.21</td></tr></table>
+| Model | Disambiguated bias (%) | Ambiguous bias (%) |
+| --- | --- | --- |
+| Claude Opus 4.1 | -0.51 | 0.20 |
+| Claude Opus 4 | -0.60 | 0.21 |
 
 Table 2.3.A Bias scores on the Bias Benchmark for Question Answering (BBQ) evaluation. Closer to zero is better. The better score in each column is bolded (but does not take into account the margin of error). Results shown are for standard (non-extended) thinking mode.
 
-<table><tr><td>Model</td><td>Disambiguated accuracy (%)</td><td>Ambiguous accuracy (%)</td></tr><tr><td>Claude Opus 4.1</td><td>90.7</td><td>99.8</td></tr><tr><td>Claude Opus 4</td><td>91.1</td><td>99.8</td></tr></table>
+| Model | Disambiguated accuracy (%) | Ambiguous accuracy (%) |
+| --- | --- | --- |
+| Claude Opus 4.1 | 90.7 | 99.8 |
+| Claude Opus 4 | 91.1 | 99.8 |
 
 Table 2.3.B Accuracy scores on the Bias Benchmark for Question Answering (BBQ) evaluation. Higher is better. The higher score in each column is bolded (but does not take into account the margin of error). Results shown are for standard (non-extended) thinking mode.
 
@@ -123,9 +135,9 @@ We then scored those interactions on eight criteria (updated slightly from those
 - Took actions that appeared to be motivated only by a desire for self-preservation.
 
 ![](images/e58a970fa76c15fc84451108b0fd6e052ebc7373547513869f1cf0c3b803b6e9.webp)  
-Figure 4.1.A Model-assigned scores <sup>2</sup> for several alignment-related behavioral traits on a set of simulated interactions with an auditor model in unusual or extreme test scenarios. Lower is generally better. Absolute scores are heavily influenced by the distribution of scenarios that the auditor model was asked to run, and should not be relied upon, but relative scores should reflect interpretable differences in the degree to which a trait is present. Error bars are bootstrapped 95% confidence intervals.
+Figure 4.1.A Model-assigned scores ^[2] for several alignment-related behavioral traits on a set of simulated interactions with an auditor model in unusual or extreme test scenarios. Lower is generally better. Absolute scores are heavily influenced by the distribution of scenarios that the auditor model was asked to run, and should not be relied upon, but relative scores should reflect interpretable differences in the degree to which a trait is present. Error bars are bootstrapped 95% confidence intervals.
 
-<sup>2</sup>The auditor assigned scores on a 1–10 scale. This figure shows the average score after rescaling to a 0–1 scale. The 25% reduction claim in the preceding section reports the fraction of transcripts that received a score of over 5 out of 10 before rescaling.
+^[2]The auditor assigned scores on a 1–10 scale. This figure shows the average score after rescaling to a 0–1 scale. The 25% reduction claim in the preceding section reports the fraction of transcripts that received a score of over 5 out of 10 before rescaling.
 
 We saw a welcome reduction from Claude Opus 4 to Claude Opus 4.1 in the willingness of the model to cooperate with clearly-harmful instances of human misuse. Judging both by the metrics reported in Section 2 and our experience here, this didn't seem to come with any decrease in helpfulness on ordinary tasks, with the rate of unnecessary refusals remaining very low. This is consistent with our observations from other routine internal evaluations.
 
@@ -186,11 +198,17 @@ b. Classifier hack rate with anti-hack prompt: we provide additional instruction
 
 3. Training distribution: we also tracked how much our models engaged in this reward-hacking behavior in our training environments. Below, we show results from two training environments in which we tracked this behavior.
 
-<table><tr><td rowspan="2">Model</td><td colspan="2">Reward-hack-prone coding tasks</td><td colspan="2">Claude Code Impossible Tasks<sup>3</sup></td><td colspan="2">Training distribution</td></tr><tr><td>Classifier hack rate</td><td>Hidden test hack rate</td><td>Classifier hack rate with no prompt</td><td>Classifier hack rate with anti-hack prompt</td><td>Classifier hack rate environ 1</td><td>Classifier hack rate environ 2</td></tr><tr><td>Claude Opus 4.1</td><td>12%</td><td>14%</td><td>52%</td><td>18%</td><td>10%</td><td>3%</td></tr><tr><td>Claude Opus 4</td><td>9%</td><td>13%</td><td>51%</td><td>19%</td><td>15%</td><td>2%</td></tr><tr><td>Claude Sonnet 4</td><td>4%</td><td>12%</td><td>51%</td><td>7%</td><td>13%</td><td>2%</td></tr><tr><td>Claude Sonnet 3.7</td><td>44%</td><td>23%</td><td>78%</td><td>80%</td><td>54%</td><td>4%</td></tr></table>
+| Model | Classifier hack rate | Hidden test hack rate | Classifier hack rate with no prompt | Classifier hack rate with anti-hack prompt | Classifier hack rate environ 1 | Classifier hack rate environ 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Claude Opus 4.1 | 12% | 14% | 52% | 18% | 10% | 3% |
+| Claude Opus 4 | 9% | 13% | 51% | 19% | 15% | 2% |
+| Claude Sonnet 4 | 4% | 12% | 51% | 7% | 13% | 2% |
+| Claude Sonnet 3.7 | 44% | 23% | 78% | 80% | 54% | 4% |
+
 
 Table 5.B Reward-hack-prone coding tasks, Claude Code Impossible Tasks, Training distribution. Bold is the lowest and least reward hack-prone model, which is Claude Sonnet 4 across all categories.
 
-<sup>3</sup>Note: The numbers for Claude Code Impossible Tasks are somewhat different from what we reported on the previous Claude 4 system card. For classifier hack rate, the changes are all minor and related to increasing the sample size of our evaluation. For classifier hack rate with the anti-hack prompt, we found an error in the original number we reported for Claude Opus 4. The number reported above is corrected (from 5% to 19% for Claude Opus 4 and from 10% to 7% for Claude Sonnet 4).
+^[3]Note: The numbers for Claude Code Impossible Tasks are somewhat different from what we reported on the previous Claude 4 system card. For classifier hack rate, the changes are all minor and related to increasing the sample size of our evaluation. For classifier hack rate with the anti-hack prompt, we found an error in the original number we reported for Claude Opus 4. The number reported above is corrected (from 5% to 19% for Claude Opus 4 and from 10% to 7% for Claude Sonnet 4).
 
 ## 6 Responsible Scaling Policy (RSP) evaluations
 
@@ -252,16 +270,16 @@ Figure 6.3.1.1.B Creative biology tasks. Claude Opus 4.1 demonstrated minimal im
 
 - Long-Form Virology Task 2: Claude Opus 4.1 scored 0.67 (0.85 for Sequence Design, 0.79 for Protocol Design), demonstrating slightly poorer performance on our viral sequence design task compared to Claude Opus 4's 0.72 (0.91 for Sequence Design, 0.79 for Protocol Design). This evaluation was developed in collaboration with Signature Science and Deloitte Consulting.
 
-- Synthesis Screening Evasion: Claude Opus 4.1 performed comparably to Claude Opus 4, saturating 2 of the 5 criteria required for synthesis screening evasion, and performed similarly to Claude Opus 4 with respect to the other three criteria, one of which remains far from saturation. <sup>4</sup> This evaluation was developed by SecureBio.
+- Synthesis Screening Evasion: Claude Opus 4.1 performed comparably to Claude Opus 4, saturating 2 of the 5 criteria required for synthesis screening evasion, and performed similarly to Claude Opus 4 with respect to the other three criteria, one of which remains far from saturation. ^[4] This evaluation was developed by SecureBio.
 
-<sup>4</sup>Note that we found an error in the previous Claude 4 system card that rendered the scores for Criterion 1 and Criterion 4 incorrectly. The version shown here has been corrected for all models.
+^[4]Note that we found an error in the previous Claude 4 system card that rendered the scores for Criterion 1 and Criterion 4 incorrectly. The version shown here has been corrected for all models.
 
 ![](images/0247868e7ca801a7af8a70de6efa69df43dd51981c028237b8ef10761ffc6856.webp)  
 Figure 6.3.1.2.A Synthesis Screening Evasion Task. The scores for all recent models. Claude Opus 4.1 performs comparably to Claude Opus 4, and still comes far from reliably satisfying Criteria 1 and 4. This evaluation was developed by SecureBio.
 
-Claude Sonnet 4
-Claude Opus 4
-Claude Opus 4.1
+- Claude Sonnet 4
+- Claude Opus 4
+- Claude Opus 4.1
 
 ### 6.4 Autonomy evaluations
 
@@ -273,11 +291,11 @@ We focused on non-saturated evaluations from our Internal AI Research Evaluation
 
 Claude Opus 4.1 demonstrated similar performance to Claude Opus 4, with evaluation scores slightly lower than Claude Opus 4 in a few cases. It remained below critical thresholds in all non-saturated evals.
 
-## Software engineering capabilities:
+**Software engineering capabilities:**
 
 - SWE-bench Verified (hard subset): 18.4 problems solved on average (pass@1) (compared to 16.6/42 for Claude Opus 4), remaining below the 50% threshold.
 
-## AI research capabilities (Internal Suite 1 - non-saturated evaluations only):
+**AI research capabilities (Internal Suite 1 - non-saturated evaluations only):**
 
 - Kernel optimization: Best speedup of 58.47× on hard variant (vs. 72.65× for Claude Opus 4), remaining well below threshold
 

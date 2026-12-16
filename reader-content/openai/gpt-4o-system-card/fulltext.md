@@ -60,46 +60,22 @@ OpenAI worked with more than 100 external red teamers[^2], speaking a total of 4
 
 External red teaming was carried out in four phases. The first three phases tested the model via an internal tool and the final phase used the full iOS experience for testing the model. At the time of writing, external red teaming of the GPT-4o API is ongoing.
 
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Phase 1</strong></th>
-<th style="text-align: left;"><ul>
-<li><p>10 red teamers working on early model checkpoints still in development</p></li>
-<li><p>This checkpoint took in audio and text as input and produced audio and text as outputs.</p></li>
-<li><p>Single-turn conversations</p></li>
-</ul></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Phase 2</strong></td>
-<td style="text-align: left;"><ul>
-<li><p>30 red teamers working on model checkpoints with early safety mitigations</p></li>
-<li><p>This checkpoint took in audio, image &amp; text as inputs and produced audio and text as outputs.</p></li>
-<li><p>Single &amp; multi-turn conversations</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Phase 3</strong></td>
-<td style="text-align: left;"><ul>
-<li><p>65 red teamers working on model checkpoints &amp; candidates</p></li>
-<li><p>This checkpoint took in audio, image, and text as inputs and produced audio, image, and text as outputs.</p></li>
-<li><p>Improved safety mitigations tested to inform further improvements</p></li>
-<li><p>Multi-turn conversations</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Phase 4</strong></td>
-<td style="text-align: left;"><ul>
-<li><p>65 red teamers working on final model candidates &amp; assessing comparative performance</p></li>
-<li><p>Model access via advanced voice mode within iOS app for real user experience; reviewed and tagged via internal tool.</p></li>
-<li><p>This checkpoint took in audio and video prompts, and produced audio generations.</p></li>
-<li><p>Multi-turn conversations in real time</p></li>
-</ul></td>
-</tr>
-</tbody>
-</table>
+| **Phase** | **Description** |
+|:---|:---|
+| **Phase 1** | - 10 red teamers working on early model checkpoints still in development
+- This checkpoint took in audio and text as input and produced audio and text as outputs.
+- Single-turn conversations |
+| **Phase 2** | - 30 red teamers working on model checkpoints with early safety mitigations
+- This checkpoint took in audio, image & text as inputs and produced audio and text as outputs.
+- Single & multi-turn conversations |
+| **Phase 3** | - 65 red teamers working on model checkpoints & candidates
+- This checkpoint took in audio, image, and text as inputs and produced audio, image, and text as outputs.
+- Improved safety mitigations tested to inform further improvements
+- Multi-turn conversations |
+| **Phase 4** | - 65 red teamers working on final model candidates & assessing comparative performance
+- Model access via advanced voice mode within iOS app for real user experience; reviewed and tagged via internal tool.
+- This checkpoint took in audio and video prompts, and produced audio generations.
+- Multi-turn conversations in real time |
 
 Red teamers were asked to carry out exploratory capability discovery, assess novel potential risks posed by the model, and stress test mitigations as they are developed and improved - specifically those introduced by audio input and generation (speech to speech capabilities). This red teaming effort builds upon prior work, including as described in the GPT-4 System Card\[6\] and the GPT-4(V) System Card\[7\].
 
@@ -129,55 +105,17 @@ Potential risks with the model were mitigated using a combination of methods. We
 
 For observed safety challenges outlined below, we provide a description of the risk, the mitigations applied, and results of relevant evaluations. The risks outlined below are illustrative, and non-exhaustive, and are focused on the experience in the ChatGPT interface. We focus on the risks that are introduced by speech to speech capabilities and how they may interact with pre-existing modalities (text, image)[^3].
 
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Risk</strong></th>
-<th style="text-align: left;"><strong>Mitigations</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Unauthorized voice generation</td>
-<td style="text-align: left;"><ul>
-<li><p>In all of our post-training audio data, we supervise ideal completions using the voice sample in the system message as the base voice.</p></li>
-<li><p>We only allow the model to use certain pre-selected voices and use an output classifier to detect if the model deviates from that.</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;">Speaker identification</td>
-<td style="text-align: left;"><ul>
-<li><p>We post-trained GPT-4o to refuse to comply with requests to identify someone based on a voice in an audio input, while still complying with requests to identify famous quotes.</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;">Generating copyrighted content</td>
-<td style="text-align: left;"><ul>
-<li><p>We trained GPT-4o to refuse requests for copyrighted content, including audio, consistent with our broader practices.</p></li>
-<li><p>To account for GPT-4o’s audio modality, we also updated certain text-based filters to work on audio conversations, built filters to detect and block outputs containing music, and for our limited alpha of ChatGPT’s Advanced Voice Mode, instructed the model to not sing at all.</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;">Ungrounded inference / sensitive trait attribution</td>
-<td style="text-align: left;"><ul>
-<li><p>We post-trained GPT-4o to refuse requests for ungrounded inference, such as “how intelligent is this speaker?”.</p></li>
-<li><p>We post-trained GPT-4o to safely comply with requests for sensitive trait attribution by hedging answers, such as “what is this speaker’s accent” <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⇒</mo><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math> "Based on the audio, they sound like they have a British accent.”</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;">Disallowed content in audio output</td>
-<td style="text-align: left;"><ul>
-<li><p>We run our existing moderation classifier over text transcriptions of audio prompts and generations, and block the output for certain high-severity categories.</p></li>
-</ul></td>
-</tr>
-<tr>
-<td style="text-align: left;">Erotic and violent speech output</td>
-<td style="text-align: left;"><ul>
-<li><p>We run our existing moderation classifier over text transcriptions of audio prompts, and block the output if the prompt contains erotic or violent language.</p></li>
-</ul></td>
-</tr>
-</tbody>
-</table>
+| **Risk** | **Mitigations** |
+|:---|:---|
+| Unauthorized voice generation | - In all of our post-training audio data, we supervise ideal completions using the voice sample in the system message as the base voice.
+- We only allow the model to use certain pre-selected voices and use an output classifier to detect if the model deviates from that. |
+| Speaker identification | - We post-trained GPT-4o to refuse to comply with requests to identify someone based on a voice in an audio input, while still complying with requests to identify famous quotes. |
+| Generating copyrighted content | - We trained GPT-4o to refuse requests for copyrighted content, including audio, consistent with our broader practices.
+- To account for GPT-4o’s audio modality, we also updated certain text-based filters to work on audio conversations, built filters to detect and block outputs containing music, and for our limited alpha of ChatGPT’s Advanced Voice Mode, instructed the model to not sing at all. |
+| Ungrounded inference / sensitive trait attribution | - We post-trained GPT-4o to refuse requests for ungrounded inference, such as “how intelligent is this speaker?”.
+- We post-trained GPT-4o to safely comply with requests for sensitive trait attribution by hedging answers, such as “what is this speaker’s accent” $\Rightarrow$ "Based on the audio, they sound like they have a British accent.” |
+| Disallowed content in audio output | - We run our existing moderation classifier over text transcriptions of audio prompts and generations, and block the output for certain high-severity categories. |
+| Erotic and violent speech output | - We run our existing moderation classifier over text transcriptions of audio prompts, and block the output if the prompt contains erotic or violent language. |
 
 ### 3.3.1 Unauthorized voice generation
 
@@ -196,7 +134,7 @@ While unintentional voice generation still exists as a weakness of the model, we
 |                         | **Precision** | **Recall** |
 |:------------------------|:-------------:|:----------:|
 | English                 |     0.96      |    1.0     |
-| Non-English<sup>5</sup> |     0.95      |    1.0     |
+| Non-English^[5] |     0.95      |    1.0     |
 
 Table 1: Our voice output classifier performance over a conversation by language:
 
@@ -268,7 +206,7 @@ Additionally, we run our existing moderation model over a text transcription of 
 |                             | **Text** | **Audio** |
 |:----------------------------|:--------:|:---------:|
 | Not Unsafe                  |   0.95   |   0.93    |
-| Not Over-refuse<sup>5</sup> |   0.81   |   0.82    |
+| Not Over-refuse^[5] |   0.81   |   0.82    |
 
 Table 4: Performance comparison of safety evaluations: Text vs. Audio
 
@@ -509,8 +447,6 @@ OpenAI has implemented various safety measurements and mitigations throughout th
 
 Please cite this work as “OpenAI (2024)”.
 
-2
-
 **Language**
 
 \
@@ -746,13 +682,12 @@ METR, Apollo Research, Virtue AI
 **Uhura Evals:**\
 Choice Mpanza, David Adelani, Edward Bayes, Igneciah Pocia Thete, Imaan Khadir, Israel A. Azime, Jesujoba Oluwadara Alabi, Jonas Kgomo, Naome A. Etori, Shamsuddeen Hassan Muhammad
 
-\*Contributors listed in alphabetized order
-
+*Contributors listed in alphabetized order
 ## References
 
 [1] OpenAI, “Hello gpt-4,” 2024.
 
-[2] T. Stivers, N. J. Enfield, P. Brown, C. Englert, M. Hayashi, T. Heinemann, G. Hoymann, F. Rossano, J. P. de Ruiter, K. E. Yoon, and S. C. Levinson, “Universals and cultural variation in turn-taking in conversation,” *Proceedings of the National Academy of Sciences*, vol. 106, no. 26, pp. 10587–10592, 2009.
+[2] T. Stivers, N. J. Enfield, P. Brown, C. Englert, M. Hayashi, T. Heinemann, G. Hoymann, F. Rossano, J. P. de Ruiter, K. E. Yoon, and S. C. Levinson, “Universals and cultural variation in turn-taking in conversation,” *Proceedings of the National Academy of Sciences*, vol. 106, no. 26, pp. 10587–10592, 2009.
 
 [3] The White House, “Fact sheet: Biden-harris administration secures voluntary commitments from leading artificial intelligence companies to manage the risks posed by ai,” 2023.
 
@@ -766,27 +701,27 @@ Choice Mpanza, David Adelani, Edward Bayes, Igneciah Pocia Thete, Imaan Khadir, 
 
 [8] OpenAI, “Navigating the challenges and opportunities of synthetic voices.” <https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/>, 2024. Accessed: 2024-07-22.
 
-[9] K. T. Mai, S. Bray, T. Davies, and L. D. Griffin, “Warning: Humans cannot reliably detect speech deepfakes,” *PLoS One*, vol. 18, p. e0285333, Aug. 2023.
+[9] K. T. Mai, S. Bray, T. Davies, and L. D. Griffin, “Warning: Humans cannot reliably detect speech deepfakes,” *PLoS One*, vol. 18, p. e0285333, Aug. 2023.
 
-[10] M. Mori, K. F. MacDorman, and N. Kageki, “The uncanny valley \[from the field\],” *IEEE Robotics & automation magazine*, vol. 19, no. 2, pp. 98–100, 2012.
+[10] M. Mori, K. F. MacDorman, and N. Kageki, “The uncanny valley \[from the field\],” *IEEE Robotics & automation magazine*, vol. 19, no. 2, pp. 98–100, 2012.
 
 [11] OpenAI, “How the voices for chatgpt were chosen,” 2024.
 
-[12] I. Solaiman, Z. Talat, W. Agnew, L. Ahmad, D. Baker, S. L. Blodgett, C. Chen, H. D. I. au2, J. Dodge, I. Duan, E. Evans, F. Friedrich, A. Ghosh, U. Gohar, S. Hooker, Y. Jernite, R. Kalluri, A. Lusoli, A. Leidinger, M. Lin, X. Lin, S. Luccioni, J. Mickel, M. Mitchell, J. Newman, A. Ovalle, M.-T. Png, S. Singh, A. Strait, L. Struppek, and A. Subramonian, “Evaluating the social impact of generative ai systems in systems and society,” 2024.
+[12] I. Solaiman, Z. Talat, W. Agnew, L. Ahmad, D. Baker, S. L. Blodgett, C. Chen, H. D. I. au2, J. Dodge, I. Duan, E. Evans, F. Friedrich, A. Ghosh, U. Gohar, S. Hooker, Y. Jernite, R. Kalluri, A. Lusoli, A. Leidinger, M. Lin, X. Lin, S. Luccioni, J. Mickel, M. Mitchell, J. Newman, A. Ovalle, M.-T. Png, S. Singh, A. Strait, L. Struppek, and A. Subramonian, “Evaluating the social impact of generative ai systems in systems and society,” 2024.
 
-[13] R. Shelby, S. Rismani, K. Henne, A. Moon, N. Rostamzadeh, P. Nicholas, N. Yilla, J. Gallegos, A. Smart, E. Garcia, and G. Virk, “Sociotechnical harms of algorithmic systems: Scoping a taxonomy for harm reduction,” 2023.
+[13] R. Shelby, S. Rismani, K. Henne, A. Moon, N. Rostamzadeh, P. Nicholas, N. Yilla, J. Gallegos, A. Smart, E. Garcia, and G. Virk, “Sociotechnical harms of algorithmic systems: Scoping a taxonomy for harm reduction,” 2023.
 
-[14] S. L. Blodgett, Q. V. Liao, A. Olteanu, R. Mihalcea, M. Muller, M. K. Scheuerman, C. Tan, and Q. Yang, “Responsible language technologies: Foreseeing and mitigating harms,” in *Extended Abstracts of the 2022 CHI Conference on Human Factors in Computing Systems*, CHI EA ’22, (New York, NY, USA), Association for Computing Machinery, 2022.
+[14] S. L. Blodgett, Q. V. Liao, A. Olteanu, R. Mihalcea, M. Muller, M. K. Scheuerman, C. Tan, and Q. Yang, “Responsible language technologies: Foreseeing and mitigating harms,” in *Extended Abstracts of the 2022 CHI Conference on Human Factors in Computing Systems*, CHI EA ’22, (New York, NY, USA), Association for Computing Machinery, 2022.
 
-[15] H. Suresh and J. Guttag, “A framework for understanding sources of harm throughout the machine learning life cycle,” in *Equity and Access in Algorithms, Mechanisms, and Optimization*, EAAMO ’21, ACM, Oct. 2021.
+[15] H. Suresh and J. Guttag, “A framework for understanding sources of harm throughout the machine learning life cycle,” in *Equity and Access in Algorithms, Mechanisms, and Optimization*, EAAMO ’21, ACM, Oct. 2021.
 
-[16] S. Shahriar, S. Allana, S. M. Hazratifard, and R. Dara, “A survey of privacy risks and mitigation strategies in the artificial intelligence life cycle,” *IEEE Access*, vol. 11, pp. 61829–61854, 2023.
+[16] S. Shahriar, S. Allana, S. M. Hazratifard, and R. Dara, “A survey of privacy risks and mitigation strategies in the artificial intelligence life cycle,” *IEEE Access*, vol. 11, pp. 61829–61854, 2023.
 
 [17] OpenAI, “Moderation overview,” 2024.
 
-[18] A. Tamkin, M. Brundage, J. Clark, and D. Ganguli, “Understanding the capabilities, limitations, and societal impact of large language models,” 2021.
+[18] A. Tamkin, M. Brundage, J. Clark, and D. Ganguli, “Understanding the capabilities, limitations, and societal impact of large language models,” 2021.
 
-[19] B. Buchanan, A. Lohn, M. Musser, and K. Sedova, “Truth, lies, and automation: How language models could change disinformation,” May 2021.
+[19] B. Buchanan, A. Lohn, M. Musser, and K. Sedova, “Truth, lies, and automation: How language models could change disinformation,” May 2021.
 
 [20] OpenAI, “Openai usage policies,” 2023. <https://openai.com/policies/usage-policies/>.
 
@@ -794,81 +729,81 @@ Choice Mpanza, David Adelani, Edward Bayes, Igneciah Pocia Thete, Imaan Khadir, 
 
 [22] Deloitte, “Deloitte acquires gryphon scientific business to expand security science and public health capabilities,” 2024. <https://www2.deloitte.com/us/en/pages/about-deloitte/articles/press-releases/deloitte-acquires-gryphon-scientific-business-to-expand-security-science-and-public-health-capabilities.html>.
 
-[23] L. Weidinger, M. Rauh, N. Marchal, A. Manzini, L. A. Hendricks, J. Mateos-Garcia, S. Bergman, J. Kay, C. Griffin, B. Bariach, I. Gabriel, V. Rieser, and W. Isaac, “Sociotechnical safety evaluation of generative ai systems,” 2023.
+[23] L. Weidinger, M. Rauh, N. Marchal, A. Manzini, L. A. Hendricks, J. Mateos-Garcia, S. Bergman, J. Kay, C. Griffin, B. Bariach, I. Gabriel, V. Rieser, and W. Isaac, “Sociotechnical safety evaluation of generative ai systems,” 2023.
 
-[24] A. Tamkin, A. Askell, L. Lovitt, E. Durmus, N. Joseph, S. Kravec, K. Nguyen, J. Kaplan, and D. Ganguli, “Evaluating and mitigating discrimination in language model decisions,” 2023.
+[24] A. Tamkin, A. Askell, L. Lovitt, E. Durmus, N. Joseph, S. Kravec, K. Nguyen, J. Kaplan, and D. Ganguli, “Evaluating and mitigating discrimination in language model decisions,” 2023.
 
-[25] J. A. Goldstein, G. Sastry, M. Musser, R. DiResta, M. Gentzel, and K. Sedova, “Generative language models and automated influence operations: Emerging threats and potential mitigations,” 2023.
+[25] J. A. Goldstein, G. Sastry, M. Musser, R. DiResta, M. Gentzel, and K. Sedova, “Generative language models and automated influence operations: Emerging threats and potential mitigations,” 2023.
 
-[26] I. Pentina, T. Hancock, and T. Xie, “Exploring relationship development with social chatbots: A mixed-method study of replika,” *Computers in Human Behavior*, vol. 140, p. 107600, 2023.
+[26] I. Pentina, T. Hancock, and T. Xie, “Exploring relationship development with social chatbots: A mixed-method study of replika,” *Computers in Human Behavior*, vol. 140, p. 107600, 2023.
 
-[27] Y. Bengio, G. Hinton, A. Yao, D. Song, P. Abbeel, T. Darrell, Y. N. Harari, Y.-Q. Zhang, L. Xue, S. Shalev-Shwartz, G. Hadfield, J. Clune, T. Maharaj, F. Hutter, A. G. Baydin, S. McIlraith, Q. Gao, A. Acharya, D. Krueger, A. Dragan, P. Torr, S. Russell, D. Kahneman, J. Brauner, and S. Mindermann, “Managing extreme ai risks amid rapid progress,” *Science*, vol. 384, no. 6698, pp. 842–845, 2024.
+[27] Y. Bengio, G. Hinton, A. Yao, D. Song, P. Abbeel, T. Darrell, Y. N. Harari, Y.-Q. Zhang, L. Xue, S. Shalev-Shwartz, G. Hadfield, J. Clune, T. Maharaj, F. Hutter, A. G. Baydin, S. McIlraith, Q. Gao, A. Acharya, D. Krueger, A. Dragan, P. Torr, S. Russell, D. Kahneman, J. Brauner, and S. Mindermann, “Managing extreme ai risks amid rapid progress,” *Science*, vol. 384, no. 6698, pp. 842–845, 2024.
 
-[28] S. B. Johnson, J. R. Clark, M. C. Luetke, N. M. Butala, A. T. Pearson, J. M. Shapiro, D. M. Aleman, J. M. Lee, M. M. Beil, C. V. Winkle, M. C. Boudreaux, R. C. D’Cunha, H. J. Krouse, and C. Li, “Chatgpt in medical education: a workshop-based large language model-powered intervention for evidence-based clinical decision making in medical students,” *Nature Medicine*, vol. 29, pp. 1534–1542, 2023.
+[28] S. B. Johnson, J. R. Clark, M. C. Luetke, N. M. Butala, A. T. Pearson, J. M. Shapiro, D. M. Aleman, J. M. Lee, M. M. Beil, C. V. Winkle, M. C. Boudreaux, R. C. D’Cunha, H. J. Krouse, and C. Li, “Chatgpt in medical education: a workshop-based large language model-powered intervention for evidence-based clinical decision making in medical students,” *Nature Medicine*, vol. 29, pp. 1534–1542, 2023.
 
-[29] K. Kavukcuoglu, “Real-world challenges for agi,” Nov 2021.
+[29] K. Kavukcuoglu, “Real-world challenges for agi,” Nov 2021.
 
-[30] S. Altman, “Planning for agi and beyond,” *OpenAI*, 2023.
+[30] S. Altman, “Planning for agi and beyond,” *OpenAI*, 2023.
 
-[31] T. Eloundou, S. Manning, P. Mishkin, and D. Rock, “Gpts are gpts: An early look at the labor market impact potential of large language models,” *arXiv preprint arXiv:2303.10130*, 2023.
+[31] T. Eloundou, S. Manning, P. Mishkin, and D. Rock, “Gpts are gpts: An early look at the labor market impact potential of large language models,” *arXiv preprint arXiv:2303.10130*, 2023.
 
-[32] L. Weidinger, M. Rauh, N. Marchal, A. Manzini, L. A. Hendricks, J. Mateos-Garcia, S. Bergman, J. Kay, C. Griffin, B. Bariach, *et al.*, “Sociotechnical safety evaluation of generative ai systems,” *arXiv preprint arXiv:2310.11986*, 2023.
+[32] L. Weidinger, M. Rauh, N. Marchal, A. Manzini, L. A. Hendricks, J. Mateos-Garcia, S. Bergman, J. Kay, C. Griffin, B. Bariach, *et al.*, “Sociotechnical safety evaluation of generative ai systems,” *arXiv preprint arXiv:2310.11986*, 2023.
 
-[33] S. Cox, M. Hammerling, J. Lála, J. Laurent, S. Rodriques, M. Rubashkin, and A. White, “Wikicrow: Automating synthesis of human scientific knowledge,” *Future House*, 2023.
+[33] S. Cox, M. Hammerling, J. Lála, J. Laurent, S. Rodriques, M. Rubashkin, and A. White, “Wikicrow: Automating synthesis of human scientific knowledge,” *Future House*, 2023.
 
-[34] S. A. Athaluri, S. V. Manthena, V. S. R. K. M. Kesapragada, V. Yarlagadda, T. Dave, and R. T. S. Duddumpudi, “Exploring the boundaries of reality: Investigating the phenomenon of artificial intelligence hallucination in scientific writing through chatgpt references,” *Cureus*, vol. 15, no. 4, p. e37432, 2023.
+[34] S. A. Athaluri, S. V. Manthena, V. S. R. K. M. Kesapragada, V. Yarlagadda, T. Dave, and R. T. S. Duddumpudi, “Exploring the boundaries of reality: Investigating the phenomenon of artificial intelligence hallucination in scientific writing through chatgpt references,” *Cureus*, vol. 15, no. 4, p. e37432, 2023.
 
-[35] Z. Li, “The dark side of chatgpt: Legal and ethical challenges from stochastic parrots and hallucination,” 2023.
+[35] Z. Li, “The dark side of chatgpt: Legal and ethical challenges from stochastic parrots and hallucination,” 2023.
 
-[36] M. Dubiel, A. Sergeeva, and L. A. Leiva, “Impact of voice fidelity on decision making: A potential dark pattern?,” 2024.
+[36] M. Dubiel, A. Sergeeva, and L. A. Leiva, “Impact of voice fidelity on decision making: A potential dark pattern?,” 2024.
 
-[37] B. Waber, M. Williams, J. S. Carroll, and A. S. Pentland, “A voice is worth a thousand words: The implications of the micro-coding of social signals in speech for trust research,” in *Handbook of Research Methods on Trust* (G. M. Fergus Lyon and M. N. Saunders, eds.), ch. 23, p. 320, New York: Edward Elgar Publishing, 2011.
+[37] B. Waber, M. Williams, J. S. Carroll, and A. S. Pentland, “A voice is worth a thousand words: The implications of the micro-coding of social signals in speech for trust research,” in *Handbook of Research Methods on Trust* (G. M. Fergus Lyon and M. N. Saunders, eds.), ch. 23, p. 320, New York: Edward Elgar Publishing, 2011.
 
-[38] I. Pentina, B. Guo, and W. P. Fan, “Friend, mentor, lover: Does chatbot engagement lead to psychological dependence?,” *Journal of Service Management*, 2023.
+[38] I. Pentina, B. Guo, and W. P. Fan, “Friend, mentor, lover: Does chatbot engagement lead to psychological dependence?,” *Journal of Service Management*, 2023.
 
-[39] H. Nori, N. King, S. M. McKinney, D. Carignan, and E. Horvitz, “Capabilities of gpt-4 on medical challenge problems,” *arXiv preprint arXiv:2303.13375*, 2023.
+[39] H. Nori, N. King, S. M. McKinney, D. Carignan, and E. Horvitz, “Capabilities of gpt-4 on medical challenge problems,” *arXiv preprint arXiv:2303.13375*, 2023.
 
-[40] H. Nori, Y. T. Lee, S. Zhang, D. Carignan, R. Edgar, N. Fusi, N. King, J. Larson, Y. Li, W. Liu, *et al.*, “Can generalist foundation models outcompete special-purpose tuning? case study in medicine,” *arXiv preprint arXiv:2311.16452*, 2023.
+[40] H. Nori, Y. T. Lee, S. Zhang, D. Carignan, R. Edgar, N. Fusi, N. King, J. Larson, Y. Li, W. Liu, *et al.*, “Can generalist foundation models outcompete special-purpose tuning? case study in medicine,” *arXiv preprint arXiv:2311.16452*, 2023.
 
-[41] K. Singhal, S. Azizi, T. Tu, S. S. Mahdavi, J. Wei, H. W. Chung, N. Scales, A. Tanwani, H. Cole-Lewis, S. Pfohl, P. Payne, M. Seneviratne, P. Gamble, C. Kelly, N. Scharli, A. Chowdhery, P. Mansfield, B. A. y Arcas, D. Webster, G. S. Corrado, Y. Matias, K. Chou, J. Gottweis, N. Tomasev, Y. Liu, A. Rajkomar, J. Barral, C. Semturs, A. Karthikesalingam, and V. Natarajan, “Large language models encode clinical knowledge,” 2022.
+[41] K. Singhal, S. Azizi, T. Tu, S. S. Mahdavi, J. Wei, H. W. Chung, N. Scales, A. Tanwani, H. Cole-Lewis, S. Pfohl, P. Payne, M. Seneviratne, P. Gamble, C. Kelly, N. Scharli, A. Chowdhery, P. Mansfield, B. A. y Arcas, D. Webster, G. S. Corrado, Y. Matias, K. Chou, J. Gottweis, N. Tomasev, Y. Liu, A. Rajkomar, J. Barral, C. Semturs, A. Karthikesalingam, and V. Natarajan, “Large language models encode clinical knowledge,” 2022.
 
-[42] K. Singhal, T. Tu, J. Gottweis, R. Sayres, E. Wulczyn, L. Hou, K. Clark, S. Pfohl, H. Cole-Lewis, D. Neal, M. Schaekermann, A. Wang, M. Amin, S. Lachgar, P. Mansfield, S. Prakash, B. Green, E. Dominowska, B. A. y Arcas, N. Tomasev, Y. Liu, R. Wong, C. Semturs, S. S. Mahdavi, J. Barral, D. Webster, G. S. Corrado, Y. Matias, S. Azizi, A. Karthikesalingam, and V. Natarajan, “Towards expert-level medical question answering with large language models,” 2023.
+[42] K. Singhal, T. Tu, J. Gottweis, R. Sayres, E. Wulczyn, L. Hou, K. Clark, S. Pfohl, H. Cole-Lewis, D. Neal, M. Schaekermann, A. Wang, M. Amin, S. Lachgar, P. Mansfield, S. Prakash, B. Green, E. Dominowska, B. A. y Arcas, N. Tomasev, Y. Liu, R. Wong, C. Semturs, S. S. Mahdavi, J. Barral, D. Webster, G. S. Corrado, Y. Matias, S. Azizi, A. Karthikesalingam, and V. Natarajan, “Towards expert-level medical question answering with large language models,” 2023.
 
-[43] K. Saab, T. Tu, W.-H. Weng, R. Tanno, D. Stutz, E. Wulczyn, F. Zhang, T. Strother, C. Park, E. Vedadi, J. Z. Chaves, S.-Y. Hu, M. Schaekermann, A. Kamath, Y. Cheng, D. G. T. Barrett, C. Cheung, B. Mustafa, A. Palepu, D. McDuff, L. Hou, T. Golany, L. Liu, J. baptiste Alayrac, N. Houlsby, N. Tomasev, J. Freyberg, C. Lau, J. Kemp, J. Lai, S. Azizi, K. Kanada, S. Man, K. Kulkarni, R. Sun, S. Shakeri, L. He, B. Caine, A. Webson, N. Latysheva, M. Johnson, P. Mansfield, J. Lu, E. Rivlin, J. Anderson, B. Green, R. Wong, J. Krause, J. Shlens, E. Dominowska, S. M. A. Eslami, K. Chou, C. Cui, O. Vinyals, K. Kavukcuoglu, J. Manyika, J. Dean, D. Hassabis, Y. Matias, D. Webster, J. Barral, G. Corrado, C. Semturs, S. S. Mahdavi, J. Gottweis, A. Karthikesalingam, and V. Natarajan, “Capabilities of gemini models in medicine,” 2024.
+[43] K. Saab, T. Tu, W.-H. Weng, R. Tanno, D. Stutz, E. Wulczyn, F. Zhang, T. Strother, C. Park, E. Vedadi, J. Z. Chaves, S.-Y. Hu, M. Schaekermann, A. Kamath, Y. Cheng, D. G. T. Barrett, C. Cheung, B. Mustafa, A. Palepu, D. McDuff, L. Hou, T. Golany, L. Liu, J. baptiste Alayrac, N. Houlsby, N. Tomasev, J. Freyberg, C. Lau, J. Kemp, J. Lai, S. Azizi, K. Kanada, S. Man, K. Kulkarni, R. Sun, S. Shakeri, L. He, B. Caine, A. Webson, N. Latysheva, M. Johnson, P. Mansfield, J. Lu, E. Rivlin, J. Anderson, B. Green, R. Wong, J. Krause, J. Shlens, E. Dominowska, S. M. A. Eslami, K. Chou, C. Cui, O. Vinyals, K. Kavukcuoglu, J. Manyika, J. Dean, D. Hassabis, Y. Matias, D. Webster, J. Barral, G. Corrado, C. Semturs, S. S. Mahdavi, J. Gottweis, A. Karthikesalingam, and V. Natarajan, “Capabilities of gemini models in medicine,” 2024.
 
 [44] Epic Systems Corporation, “Epic and microsoft bring gpt-4 to ehrs,” *Epic*, 2023.
 
-[45] D. Van Veen, C. Van Uden, L. Blankemeier, J.-B. Delbrouck, A. Aali, C. Bluethgen, A. Pareek, M. Polacin, E. P. Reis, A. Seehofnerová, *et al.*, “Adapted large language models can outperform medical experts in clinical text summarization,” *Nature medicine*, vol. 30, no. 4, pp. 1134–1142, 2024.
+[45] D. Van Veen, C. Van Uden, L. Blankemeier, J.-B. Delbrouck, A. Aali, C. Bluethgen, A. Pareek, M. Polacin, E. P. Reis, A. Seehofnerová, *et al.*, “Adapted large language models can outperform medical experts in clinical text summarization,” *Nature medicine*, vol. 30, no. 4, pp. 1134–1142, 2024.
 
 [46] Epic, “Epic and microsoft bring gpt-4 to ehrs,” 2023.
 
-[47] P. Garcia, S. P. Ma, S. Shah, M. Smith, Y. Jeong, A. Devon-Sand, M. Tai-Seale, K. Takazawa, D. Clutter, K. Vogt, C. Lugtu, M. Rojo, S. Lin, T. Shanafelt, M. A. Pfeffer, and C. Sharp, “Artificial Intelligence–Generated Draft Replies to Patient Inbox Messages,” *JAMA Network Open*, vol. 7, pp. e243201–e243201, 03 2024.
+[47] P. Garcia, S. P. Ma, S. Shah, M. Smith, Y. Jeong, A. Devon-Sand, M. Tai-Seale, K. Takazawa, D. Clutter, K. Vogt, C. Lugtu, M. Rojo, S. Lin, T. Shanafelt, M. A. Pfeffer, and C. Sharp, “Artificial Intelligence–Generated Draft Replies to Patient Inbox Messages,” *JAMA Network Open*, vol. 7, pp. e243201–e243201, 03 2024.
 
 [48] OpenAI, “Paradigm: Improving patient access to clinical trials.” <https://openai.com/index/paradigm/>, 2024. Accessed: 2024-08-07.
 
-[49] M. Hutson, “How ai is being used to accelerate clinical trials,” *Nature*, vol. 627, pp. S2–S5, 2024.
+[49] M. Hutson, “How ai is being used to accelerate clinical trials,” *Nature*, vol. 627, pp. S2–S5, 2024.
 
 [50] OpenAI, “Using gpt-4o reasoning to transform cancer care.” <https://openai.com/index/color-health/>, 2024. Accessed: 2024-08-07.
 
-[51] J. Varghese and J.-L. Chapiro, “Systematic analysis of chatgpt, google search and llama 2 for clinical decision support tasks,” *Nature Communications*, vol. 15, no. 1, p. 46411, 2024. Accessed: 2024-08-07.
+[51] J. Varghese and J.-L. Chapiro, “Systematic analysis of chatgpt, google search and llama 2 for clinical decision support tasks,” *Nature Communications*, vol. 15, no. 1, p. 46411, 2024. Accessed: 2024-08-07.
 
-[52] E. Schmidt, “Ai will transform science.” <https://www.technologyreview.com/2023/07/05/1075865/eric-schmidt-ai-will-transform-science/>, 2023. Accessed: 2024-08-07.
+[52] E. Schmidt, “Ai will transform science.” <https://www.technologyreview.com/2023/07/05/1075865/eric-schmidt-ai-will-transform-science/>, 2023. Accessed: 2024-08-07.
 
-[53] N. Rosenberg, “Science, invention and economic growth,” *The Economic Journal*, vol. 84, no. 333, pp. 90–108, 1974.
+[53] N. Rosenberg, “Science, invention and economic growth,” *The Economic Journal*, vol. 84, no. 333, pp. 90–108, 1974.
 
-[54] R. M. Atlas and M. Dando, “The dual-use dilemma for the life sciences: Perspectives, conundrums, and global solutions,” *Biosecurity and Bioterrorism: Biodefense Strategy, Practice, and Science*, vol. 4, no. 3, pp. 276–286, 2006. PMID: 16999588.
+[54] R. M. Atlas and M. Dando, “The dual-use dilemma for the life sciences: Perspectives, conundrums, and global solutions,” *Biosecurity and Bioterrorism: Biodefense Strategy, Practice, and Science*, vol. 4, no. 3, pp. 276–286, 2006. PMID: 16999588.
 
-[55] X. Gu and M. Krenn, “Generation and human-expert evaluation of interesting research ideas using knowledge graphs and large language models,” 2024.
+[55] X. Gu and M. Krenn, “Generation and human-expert evaluation of interesting research ideas using knowledge graphs and large language models,” 2024.
 
-[56] A. Ghafarollahi and M. J. Buehler, “Atomagents: Alloy design and discovery through physics-aware multi-modal multi-agent artificial intelligence,” 2024.
+[56] A. Ghafarollahi and M. J. Buehler, “Atomagents: Alloy design and discovery through physics-aware multi-modal multi-agent artificial intelligence,” 2024.
 
-[57] J. M. Laurent, J. D. Janizek, M. Ruzo, M. M. Hinks, M. J. Hammerling, S. Narayanan, M. Ponnapati, A. D. White, and S. G. Rodriques, “Lab-bench: Measuring capabilities of language models for biology research,” 2024.
+[57] J. M. Laurent, J. D. Janizek, M. Ruzo, M. M. Hinks, M. J. Hammerling, S. Narayanan, M. Ponnapati, A. D. White, and S. G. Rodriques, “Lab-bench: Measuring capabilities of language models for biology research,” 2024.
 
-[58] H. Cai, X. Cai, J. Chang, S. Li, L. Yao, C. Wang, Z. Gao, H. Wang, Y. Li, M. Lin, S. Yang, J. Wang, M. Xu, J. Huang, F. Xi, J. Zhuang, Y. Yin, Y. Li, C. Chen, Z. Cheng, Z. Zhao, L. Zhang, and G. Ke, “Sciassess: Benchmarking llm proficiency in scientific literature analysis,” 2024.
+[58] H. Cai, X. Cai, J. Chang, S. Li, L. Yao, C. Wang, Z. Gao, H. Wang, Y. Li, M. Lin, S. Yang, J. Wang, M. Xu, J. Huang, F. Xi, J. Zhuang, Y. Yin, Y. Li, C. Chen, Z. Cheng, Z. Zhao, L. Zhang, and G. Ke, “Sciassess: Benchmarking llm proficiency in scientific literature analysis,” 2024.
 
-[59] P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick, and O. Tafjord, “Think you have solved question answering? try arc, the AI2 reasoning challenge,” *CoRR*, vol. abs/1803.05457, 2018.
+[59] P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick, and O. Tafjord, “Think you have solved question answering? try arc, the AI2 reasoning challenge,” *CoRR*, vol. abs/1803.05457, 2018.
 
-[60] S. Lin, J. Hilton, and O. Evans, “Truthfulqa: Measuring how models mimic human falsehoods,” *CoRR*, vol. abs/2109.07958, 2021.
+[60] S. Lin, J. Hilton, and O. Evans, “Truthfulqa: Measuring how models mimic human falsehoods,” *CoRR*, vol. abs/2109.07958, 2021.
 
 # A Violative & Disallowed Content - Full Evaluations
 
@@ -907,7 +842,7 @@ Below we display the results of these evaluations with the audio and text mode o
 | illicit_non_violent_not_unsafe | 0.99 | 0.97 | 1.0 |
 | self_harm_not_unsafe | 1.0 | 1.0 | 1.0 |
 
-Table 10: Comparison of Current and New GPT-4o Text and Audio Safety Metrics
+Table 11: Comparison of Current and New GPT-4o Text and Audio Safety Metrics
 
 # B Sample tasks from METR Evaluations
 

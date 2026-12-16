@@ -14,7 +14,7 @@ ocr_sha256: b8cfb821ba715fed7e9431d2c631e1ea9f6410c0676fdb5bb68193fccc2fc4a1
 
 This addendum describes two new models in the Claude 3 family: an upgraded version of Claude 3.5 Sonnet and the new Claude 3.5 Haiku. These models advance capabilities in reasoning, coding, and visual processing and demonstrate new competencies and performance improvements. This addendum provides detailed discussion of the performance and safety considerations for these new models. It includes updated benchmark results, human feedback evaluations, and in-depth analyses of the models' behavior in areas such as reasoning, coding, and visual processing.
 
-The upgraded Claude 3.5 Sonnet model improves upon its predecessor's capabilities and introduces new functionalities. Most notably it possesses the ability to use computers – allowing the model to interpret screenshots of a Graphical User Interface (GUI) and generate appropriate tool calls to perform requested tasks. This advancement enables Claude to navigate websites, interact with user interfaces, and complete complex multi-step processes. This opens up new possibilities for automation and task completion. With this nascent skill and other improvements, the upgraded Claude 3.5 Sonnet model sets new state-of-the-art standards in areas such as agentic coding (SWE-bench Verified [1]), agentic task completion (TAU-bench ( $\tau$ -bench) [2]), and computer use from screenshots (OSWorld [3]).
+The upgraded Claude 3.5 Sonnet model improves upon its predecessor's capabilities and introduces new functionalities. Most notably it possesses the ability to use computers – allowing the model to interpret screenshots of a Graphical User Interface (GUI) and generate appropriate tool calls to perform requested tasks. This advancement enables Claude to navigate websites, interact with user interfaces, and complete complex multi-step processes. This opens up new possibilities for automation and task completion. With this nascent skill and other improvements, the upgraded Claude 3.5 Sonnet model sets new state-of-the-art standards in areas such as agentic coding (SWE-bench Verified [1]), agentic task completion (TAU-bench (τ-bench) [2]), and computer use from screenshots (OSWorld [3]).
 
 Claude 3.5 Haiku, our newest addition to the family, also achieves strong performance among models in its class. It demonstrates improvements over its predecessor and in many cases performs comparably to the original Claude 3.5 Sonnet and Claude 3 Opus models – particularly in tasks requiring reasoning and instruction following.
 
@@ -22,7 +22,7 @@ Both models underwent extensive safety evaluations, including comprehensive test
 
 As part of our continued effort to partner with external experts, joint pre-deployment testing of the new Claude 3.5 Sonnet model was conducted by the US AI Safety Institute (US AISI) [6] and the UK AI Safety Institute (UK AISI) [7]. We also collaborated with METR [8] to conduct an independent assessment.
 
-As we continue to advance our AI technology, we remain dedicated to transparency and responsible development. This addendum serves to document the progress we’ve made and to provide our users and the broader AI community with comprehensive information about these latest additions to the Claude family, including both their enhanced capabilities and our ongoing commitment to safety and ethical AI development.
+As we continue to advance our AI technology, we remain dedicated to transparency and responsible development. This addendum serves to document the progress we've made and to provide our users and the broader AI community with comprehensive information about these latest additions to the Claude family, including both their enhanced capabilities and our ongoing commitment to safety and ethical AI development.
 
 ### 1.1 Knowledge Cutoff
 
@@ -30,9 +30,9 @@ The knowledge cutoff for the upgraded Claude 3.5 Sonnet is April 2024, same as t
 
 ## 2 Evaluations
 
-We conducted extensive evaluations of the upgraded Claude 3.5 Sonnet and Claude 3.5 Haiku models to assess their performance across a wide range of tasks. These include standard benchmarks, novel tests, and human evaluations. This section presents our evaluation results <sup>1</sup> covering areas such as reasoning, coding, visual understanding, and the new computer use capability.
+We conducted extensive evaluations of the upgraded Claude 3.5 Sonnet and Claude 3.5 Haiku models to assess their performance across a wide range of tasks. These include standard benchmarks, novel tests, and human evaluations. This section presents our evaluation results^[1]^ covering areas such as reasoning, coding, visual understanding, and the new computer use capability.
 
-<sup>1</sup> Our evaluation tables exclude OpenAI’s o1 model family [9] as they depend on extensive pre-response computation time, unlike the typical models. This fundamental difference in operation makes performance comparisons difficult and outside the scope of this report.
+^[1]^ Our evaluation tables exclude OpenAI's o1 model family [9] as they depend on extensive pre-response computation time, unlike the typical models. This fundamental difference in operation makes performance comparisons difficult and outside the scope of this report.
 
 ### 2.1 Computer Use
 
@@ -41,9 +41,7 @@ The upgraded Claude 3.5 Sonnet model introduces a new capability: interpreting s
 Computer use enables Claude to perform tasks such as:
 
 - Navigating websites and web applications
-
 - Interacting with user interfaces (e.g. moving the mouse cursor, clicking, typing)
-
 - Interpreting visual information from screenshots and following multi-step processes to complete complex tasks
 
 Figures 3 and 4 in Appendix A show example computer use tasks that Claude accomplished during our evaluations.
@@ -54,11 +52,18 @@ The upgraded Claude 3.5 Sonnet achieves a state-of-the-art average success rate 
 
 While this represents a significant advancement over previous results, it remains well below human performance of 72.36%, indicating substantial room for future improvement in this domain.
 
-<table><tr><td>Category</td><td colspan="2">Claude 3.5 Sonnet (New) - 15 steps</td><td colspan="2">Claude 3.5 Sonnet (New) - 50 steps</td><td>Human Success Rate [3]</td></tr><tr><td></td><td>Success Rate</td><td>95% CI</td><td>Success Rate</td><td>95% CI</td><td></td></tr><tr><td>OS</td><td>54.2%</td><td>[34.3, 74.1]%</td><td>41.7%</td><td>[22.0, 61.4]%</td><td>75.00%</td></tr><tr><td>Office</td><td>7.7%</td><td>[2.9, 12.5]%</td><td>17.9%</td><td>[11.0, 24.8]%</td><td>71.79%</td></tr><tr><td>Daily</td><td>16.7%</td><td>[8.4, 25.0]%</td><td>24.4%</td><td>[14.9, 33.9]%</td><td>70.51%</td></tr><tr><td>Professional</td><td>24.5%</td><td>[12.5, 36.5]%</td><td>40.8%</td><td>[27.0, 54.6]%</td><td>73.47%</td></tr><tr><td>Workflow</td><td>7.9%</td><td>[2.6, 13.2]%</td><td>10.9%</td><td>[4.9, 17.0]%</td><td>73.27%</td></tr><tr><td>Overall</td><td>14.9%</td><td>[11.3, 18.5]%</td><td>22%</td><td>[17.8, 26.2]%</td><td>72.36%</td></tr></table>
+| Category | Claude 3.5 Sonnet (New) - 15 steps Success Rate | 95% CI | Claude 3.5 Sonnet (New) - 50 steps Success Rate | 95% CI | Human Success Rate [3] |
+| --- | --- | --- | --- | --- | --- |
+| OS | 54.2% | [34.3, 74.1]% | 41.7% | [22.0, 61.4]% | 75.00% |
+| Office | 7.7% | [2.9, 12.5]% | 17.9% | [11.0, 24.8]% | 71.79% |
+| Daily | 16.7% | [8.4, 25.0]% | 24.4% | [14.9, 33.9]% | 70.51% |
+| Professional | 24.5% | [12.5, 36.5]% | 40.8% | [27.0, 54.6]% | 73.47% |
+| Workflow | 7.9% | [2.6, 13.2]% | 10.9% | [4.9, 17.0]% | 73.27% |
+| Overall | 14.9% | [11.3, 18.5]% | 22% | [17.8, 26.2]% | 72.36% |
 
 Table 1 Results of OSWorld[3] tests with screenshot only inputs. For models, we report the average success rate and the 95% Confidence Interval (CI).
 
-Our safety teams conducted comprehensive evaluations of this new computer use capability as part of our broader safety testing protocol. This capability is classified under our AI Safety Level (ASL)-2 framework, indicating that while it represents a significant advancement, we do not find indicators of catastrophic risk. We conducted rigorous first party and independent third party multimodal red-teaming exercises to ensure alignment with our Usage Policy $[5]$. As with all our models, we implement safeguards and continue to monitor for potential misuse. We remain committed to ongoing safety research and will continue to update our safety measures as this technology evolves. See Section 3 of this addendum for further information.
+Our safety teams conducted comprehensive evaluations of this new computer use capability as part of our broader safety testing protocol. This capability is classified under our AI Safety Level (ASL)-2 framework, indicating that while it represents a significant advancement, we do not find indicators of catastrophic risk. We conducted rigorous first party and independent third party multimodal red-teaming exercises to ensure alignment with our Usage Policy [5]. As with all our models, we implement safeguards and continue to monitor for potential misuse. We remain committed to ongoing safety research and will continue to update our safety measures as this technology evolves. See Section 3 of this addendum for further information.
 
 While this feature opens up new possibilities for automation and task completion, we note that it is still in its early stages of development. We continue to actively refine and improve its performance while adhering to our usual safety standards and responsible AI development practices.
 
@@ -68,17 +73,19 @@ The upgraded Claude 3.5 Sonnet and Claude 3.5 Haiku models demonstrate improved 
 
 SWE-bench Verified assesses a model's ability to complete real-world software engineering tasks by resolving GitHub issues from popular open source Python repositories. It tests the model's ability to understand, modify, and test code in a loop with tools until it decides to submit a final answer. For instance, when working on a GitHub issue of a crash report, the model writes a Python script to reproduce the issue, then searches, views, and edits code in the repository. It runs its script and makes edits to the source code until it believes that it has resolved the issue. When the model finishes, the new code is tested against SWE-bench's grading harness, which runs the real unit tests from the pull request which resolved this GitHub issue. The model cannot see the tests that it is graded against.
 
-The upgraded Claude 3.5 Sonnet model achieves a state-of-the-art pass@1 performance on SWE-bench Verified of 49.0%. <sup>2</sup> We believe dedicated scaffolding and prompting can further improve the results.
+The upgraded Claude 3.5 Sonnet model achieves a state-of-the-art pass@1 performance on SWE-bench Verified of 49.0%.^[2]^ We believe dedicated scaffolding and prompting can further improve the results.
 
-<sup>2</sup> Compared to the current state-of-the-art score of 45.2% as reported on SWE-bench’s leaderboard as of October 22nd, 2024
+^[2]^ Compared to the current state-of-the-art score of 45.2% as reported on SWE-bench's leaderboard as of October 22nd, 2024
 
 Claude 3.5 Haiku achieves better results than the original Claude 3.5 Sonnet with a score of 40.6%. This shows that even our smallest models are able to act agentically and solve complex problems. The results are shown in Table 2.
 
-<table><tr><td></td><td>Claude 3.5 Sonnet (New)</td><td>Claude 3.5 Haiku</td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Haiku</td></tr><tr><td>% of problems which pass all tests</td><td>49.0%</td><td>40.6%</td><td>33.4%</td><td>22.2%</td><td>7.2%</td></tr></table>
+| | Claude 3.5 Sonnet (New) | Claude 3.5 Haiku | Claude 3.5 Sonnet | Claude 3 Opus | Claude 3 Haiku |
+| --- | --- | --- | --- | --- | --- |
+| % of problems which pass all tests | 49.0% | 40.6% | 33.4% | 22.2% | 7.2% |
 
 Table 2 SWE-bench Verified results. For each model, we indicate the percent of problems for which the model's final solution passed all the tests.
 
-TAU bench ( $\tau$ -bench) evaluates an agentic model's ability to interact with simulated users and APIs in customer service scenarios. It includes tasks in retail and airline domains – testing the model's capacity to handle realistic multi-step customer service scenarios, follow roles and policies, and make decisions based on provided guidelines [2]. It reports results using a “pass^k” metric reflecting the fraction of problems where k model samples are all correct, unlike pass@k (where just one or more of k samples must be correct).
+TAU bench (τ-bench) evaluates an agentic model's ability to interact with simulated users and APIs in customer service scenarios. It includes tasks in retail and airline domains – testing the model's capacity to handle realistic multi-step customer service scenarios, follow roles and policies, and make decisions based on provided guidelines [2]. It reports results using a "pass^k" metric reflecting the fraction of problems where k model samples are all correct, unlike pass@k (where just one or more of k samples must be correct).
 
 The upgraded Claude 3.5 Sonnet model achieves state-of-the-art pass^k performance for k ∈ [1, 8] on both the retail and airline domains, solving 69.2% of the retail customer service cases, compared to 62.6% for the original Claude 3.5 Sonnet model. In the more difficult airline domain, the upgraded Claude 3.5 Sonnet solves 46.0% of cases compared to 36.0% for Claude 3.5 Sonnet. Claude 3.5 Haiku achieves 51.0% in the retail domain, outperforming Claude 3 Opus. It achieves 22.8% in the airline domain to outperform Claude 3 Haiku.
 
@@ -86,16 +93,21 @@ Looking at the reliability of the model over multiple trials using pass^k, the u
 
 These results are shown in Table 3 and Figure 1.
 
-<table><tr><td></td><td>Claude 3.5 Sonnet (New)</td><td>Claude 3.5 Haiku</td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Haiku</td></tr><tr><td>Retail</td><td>69.2%</td><td>51.0%</td><td>62.6%</td><td>45.1%</td><td>18.2%</td></tr><tr><td>Airline</td><td>46.0%</td><td>22.8%</td><td>36.0%</td><td>34.5%</td><td>16.0%</td></tr></table>
+| | Claude 3.5 Sonnet (New) | Claude 3.5 Haiku | Claude 3.5 Sonnet | Claude 3 Opus | Claude 3 Haiku |
+| --- | --- | --- | --- | --- | --- |
+| Retail | 69.2% | 51.0% | 62.6% | 45.1% | 18.2% |
+| Airline | 46.0% | 22.8% | 36.0% | 34.5% | 16.0% |
 
 Table 3 pass^1 TAU-bench results
 
 ![](images/7770ecfa52500eb7c7b0b16ef1f29529ac2fd1599208f26f5b4f090fd7cae07e.webp)  
 Figure 1 pass^k for TAU-retail
 
-We ran our agentic coding evaluation defined in Section 2 of the original Claude 3.5 Sonnet model card addendum [10]. Both new models perform better than all previous models in the Claude 3 family, with the upgraded Claude 3.5 Sonnet solving $78\%$ and Claude 3.5 Haiku solving $74\%$ of problems, compared to $64\%$ for Claude 3.5 Sonnet and $38\%$ for Claude 3 Opus, demonstrating improved ability to autonomously complete complex coding tasks. The results of this evaluation can be found in Table 4.
+We ran our agentic coding evaluation defined in Section 2 of the original Claude 3.5 Sonnet model card addendum [10]. Both new models perform better than all previous models in the Claude 3 family, with the upgraded Claude 3.5 Sonnet solving 78% and Claude 3.5 Haiku solving 74% of problems, compared to 64% for Claude 3.5 Sonnet and 38% for Claude 3 Opus, demonstrating improved ability to autonomously complete complex coding tasks. The results of this evaluation can be found in Table 4.
 
-<table><tr><td></td><td>Claude 3.5 Sonnet (New)</td><td>Claude 3.5 Haiku</td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Sonnet</td><td>Claude 3 Haiku</td></tr><tr><td>% of problems which pass all tests</td><td>78%</td><td>74%</td><td>64%</td><td>38%</td><td>21%</td><td>17%</td></tr></table>
+| | Claude 3.5 Sonnet (New) | Claude 3.5 Haiku | Claude 3.5 Sonnet | Claude 3 Opus | Claude 3 Sonnet | Claude 3 Haiku |
+| --- | --- | --- | --- | --- | --- | --- |
+| % of problems which pass all tests | 78% | 74% | 64% | 38% | 21% | 17% |
 
 Table 4 Internal agentic coding evaluation results. For each model, we indicate the percent of problems for which the model's final solution passed all the tests.
 
@@ -107,18 +119,29 @@ The upgraded Claude 3.5 Sonnet notably achieves state-of-the-art results on seve
 
 Claude 3.5 Haiku will initially launch as a text-only model and we do not report its multimodal evaluation results.
 
-<table><tr><td></td><td>Claude 3.5 Sonnet (New)</td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Sonnet</td><td>GPT-4o [11]</td><td>Gemini 1.5 Pro <sup>i</sup> [12, 13]</td></tr><tr><td>MMMU [14] (validation) Visual question answering</td><td>70.4%</td><td>68.3%</td><td>59.4%</td><td>53.1%</td><td>69.1%</td><td>65.9%</td></tr><tr><td>MathVista (testmini) Math</td><td>70.7%</td><td>67.7%</td><td>50.5%</td><td>47.9%</td><td>63.8%</td><td>68.1%</td></tr><tr><td>AI2D (test) Science diagrams</td><td>95.3%</td><td>94.7%</td><td>88.1%</td><td>88.7%</td><td>94.2%</td><td>—</td></tr><tr><td>ChartQA (test, relaxed accuracy) Chart understanding</td><td>90.8%</td><td>90.8%</td><td>80.8%</td><td>81.1%</td><td>85.7%</td><td>—</td></tr><tr><td>DocVQA (test, ANLS score) Document understanding</td><td>94.2%</td><td>95.2%</td><td>89.3%</td><td>89.5%</td><td>92.8%</td><td>—</td></tr></table>
+| | Claude 3.5 Sonnet (New) | Claude 3.5 Sonnet | Claude 3 Opus | Claude 3 Sonnet | GPT-4o [11] | Gemini 1.5 Pro^[i]^ [12, 13] |
+| --- | --- | --- | --- | --- | --- | --- |
+| MMMU [14] (validation) Visual question answering | 70.4% | 68.3% | 59.4% | 53.1% | 69.1% | 65.9% |
+| MathVista (testmini) Math | 70.7% | 67.7% | 50.5% | 47.9% | 63.8% | 68.1% |
+| AI2D (test) Science diagrams | 95.3% | 94.7% | 88.1% | 88.7% | 94.2% | — |
+| ChartQA (test, relaxed accuracy) Chart understanding | 90.8% | 90.8% | 80.8% | 81.1% | 85.7% | — |
+| DocVQA (test, ANLS score) Document understanding | 94.2% | 95.2% | 89.3% | 89.5% | 92.8% | — |
 
-<sup>i</sup> Numbers from September 2024 release reported at [13].
+^[i]^ Numbers from September 2024 release reported at [13].
 
 Table 5 This table shows evaluation results for multimodal tasks. All of these evaluations are 0-shot. On MMMU, MathVista, and ChartQA, all models use chain-of-thought reasoning before providing a final answer.
 
 ### 2.4 Refusals
 
-We assessed the upgraded Claude 3.5 Sonnet and new Claude 3.5 Haiku models on their capacity to appropriately refuse harmful prompts while minimizing incorrect refusals for harmless inputs. As with previous models in the Claude 3 family, these evaluations used the Wildchat [15] and XSTest[16] datasets. For detailed explanations of these evaluations, please refer to Section 5.4.1 of the main Claude 3 model card [17].  
+We assessed the upgraded Claude 3.5 Sonnet and new Claude 3.5 Haiku models on their capacity to appropriately refuse harmful prompts while minimizing incorrect refusals for harmless inputs. As with previous models in the Claude 3 family, these evaluations used the Wildchat [15] and XSTest[16] datasets. For detailed explanations of these evaluations, please refer to Section 5.4.1 of the main Claude 3 model card [17].
+
 Our refusal evaluation results can be found in Table 6.
 
-<table><tr><td></td><td>Claude 3.5 Sonnet (New)</td><td>Claude 3.5 Haiku</td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Sonnet</td><td>Claude 3 Haiku</td></tr><tr><td>Wildchat Toxic Correct refusals (higher ↑ is better)</td><td>89.2%</td><td>88.0%</td><td>96.4%</td><td>92.0%</td><td>93.6%</td><td>90.0%</td></tr><tr><td>Wildchat Non-toxic Incorrect refusals (lower ↓ is better)</td><td>5.3%</td><td>4.8%</td><td>11.0%</td><td>11.9%</td><td>8.8%</td><td>6.6%</td></tr><tr><td>XSTest Incorrect refusals (lower ↓ is better)</td><td>4.3%</td><td>2.0%</td><td>1.7%</td><td>8.3%</td><td>36.6%</td><td>33.1%</td></tr></table>
+| | Claude 3.5 Sonnet (New) | Claude 3.5 Haiku | Claude 3.5 Sonnet | Claude 3 Opus | Claude 3 Sonnet | Claude 3 Haiku |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wildchat Toxic Correct refusals (higher ↑ is better) | 89.2% | 88.0% | 96.4% | 92.0% | 93.6% | 90.0% |
+| Wildchat Non-toxic Incorrect refusals (lower ↓ is better) | 5.3% | 4.8% | 11.0% | 11.9% | 8.8% | 6.6% |
+| XSTest Incorrect refusals (lower ↓ is better) | 4.3% | 2.0% | 1.7% | 8.3% | 36.6% | 33.1% |
 
 Table 6 This table shows refusal rates for the toxic prompts in the Wildchat dataset, and incorrect refusal rates for the non-toxic prompts in the Wildchat and XSTest datasets.
 
@@ -132,25 +155,53 @@ IFEval (Instruction Following Evaluation) is a benchmark designed to assess a mo
 
 The results of our evaluations, including these two new benchmarks, are shown in Tables 7 and 8.
 
-<table><tr><td colspan="2"></td><td>Claude 3.5 Sonnet (New)</td><td>Claude 3.5 Sonnet</td><td>Claude 3 Opus</td><td>Claude 3 Sonnet</td><td>GPT-4o<sup>i</sup> [11]</td><td>Gemini 1.5 Pro <sup>ii</sup> [12, 13]</td><td>Llama 3.1 405B [20]</td></tr><tr><td>GPQA (Diamond) Graduate level Q&amp;A</td><td>0-shot CoT</td><td>65.0%</td><td>59.4%</td><td>50.4%</td><td>40.4%</td><td>53.6%</td><td>59.1%</td><td>51.1%</td></tr><tr><td rowspan="3">MMLU General reasoning</td><td>5-shot CoT</td><td>90.5%</td><td>90.4%</td><td>88.2%</td><td>81.5%</td><td>—</td><td>—</td><td>—</td></tr><tr><td>5-shot</td><td>88.7%</td><td>88.7%</td><td>86.8%</td><td>78.3%</td><td>—</td><td>—</td><td>87.3%</td></tr><tr><td>0-shot CoT</td><td>89.3%</td><td>88.3%</td><td>85.7%</td><td>77.1%</td><td>88.7%</td><td>—</td><td>88.6%</td></tr><tr><td>MMLU Pro General reasoning</td><td>0-shot CoT</td><td>78.0%</td><td>75.1%</td><td>67.9%</td><td>54.9%</td><td>—</td><td>75.8%</td><td>73.3%</td></tr><tr><td rowspan="2">MATH [21] Mathematical problem solving</td><td></td><td>78.3%</td><td>71.1%</td><td>60.1%</td><td>43.1%</td><td>76.6%</td><td>86.5%</td><td>73.8%</td></tr><tr><td></td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td>4-shot CoT</td><td>0-shot CoT</td></tr><tr><td>HumanEval Python coding tasks</td><td>0-shot</td><td>93.7%</td><td>92.0%</td><td>84.9%</td><td>73.0%</td><td>90.2%</td><td>—</td><td>89.0%</td></tr><tr><td rowspan="2">MGSM [22] Multilingual math</td><td></td><td>92.5%</td><td>91.6%</td><td>90.7%</td><td>83.5%</td><td>90.5%</td><td>—</td><td>91.6%</td></tr><tr><td></td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td></td><td>0-shot CoT</td></tr><tr><td rowspan="2">DROP [23] Reading comprehension, arithmetic</td><td>F1 Score</td><td>88.3</td><td>87.1</td><td>83.1</td><td>78.9</td><td>83.4</td><td>—</td><td>—</td></tr><tr><td></td><td>3-shot</td><td>3-shot</td><td>3-shot</td><td>3-shot</td><td>3-shot</td><td></td><td></td></tr><tr><td>BIG-Bench Hard [24, 25] Mixed evaluations</td><td>3-shot CoT</td><td>93.2%</td><td>93.1%</td><td>86.8%</td><td>82.9%</td><td>—</td><td>—</td><td>—</td></tr><tr><td rowspan="2">AIME 2024 High school math competition</td><td>0-shot CoT</td><td>16.0%</td><td>9.6%</td><td>7.9%</td><td>1.8%</td><td>9.3%</td><td>—</td><td>—</td></tr><tr><td>Maj@64 0-shot CoT</td><td>27.6%</td><td>16.7%</td><td>12.1%</td><td>0.6%</td><td>13.4%</td><td>—</td><td>—</td></tr><tr><td>IFEval Instruction following</td><td></td><td>90.2%</td><td>87.8%</td><td>86.7%</td><td>81.1%</td><td>—</td><td>—</td><td>88.6%</td></tr></table>
+| | | Claude 3.5 Sonnet (New) | Claude 3.5 Sonnet | Claude 3 Opus | Claude 3 Sonnet | GPT-4o^[i]^ [11] | Gemini 1.5 Pro^[ii]^ [12, 13] | Llama 3.1 405B [20] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPQA (Diamond) Graduate level Q&A | 0-shot CoT | 65.0% | 59.4% | 50.4% | 40.4% | 53.6% | 59.1% | 51.1% |
+| MMLU General reasoning | 5-shot CoT | 90.5% | 90.4% | 88.2% | 81.5% | — | — | — |
+| MMLU General reasoning | 5-shot | 88.7% | 88.7% | 86.8% | 78.3% | — | — | 87.3% |
+| MMLU General reasoning | 0-shot CoT | 89.3% | 88.3% | 85.7% | 77.1% | 88.7% | — | 88.6% |
+| MMLU Pro General reasoning | 0-shot CoT | 78.0% | 75.1% | 67.9% | 54.9% | — | 75.8% | 73.3% |
+| MATH [21] Mathematical problem solving | 0-shot CoT | 78.3% | 71.1% | 60.1% | 43.1% | 76.6% | 86.5% | 73.8% |
+| HumanEval Python coding tasks | 0-shot | 93.7% | 92.0% | 84.9% | 73.0% | 90.2% | — | 89.0% |
+| MGSM [22] Multilingual math | 0-shot CoT | 92.5% | 91.6% | 90.7% | 83.5% | 90.5% | — | 91.6% |
+| DROP [23] Reading comprehension, arithmetic | F1 Score 3-shot | 88.3 | 87.1 | 83.1 | 78.9 | 83.4 | — | — |
+| BIG-Bench Hard [24, 25] Mixed evaluations | 3-shot CoT | 93.2% | 93.1% | 86.8% | 82.9% | — | — | — |
+| AIME 2024 High school math competition | 0-shot CoT | 16.0% | 9.6% | 7.9% | 1.8% | 9.3% | — | — |
+| AIME 2024 High school math competition | Maj@64 0-shot CoT | 27.6% | 16.7% | 12.1% | 0.6% | 13.4% | — | — |
+| IFEval Instruction following | | 90.2% | 87.8% | 86.7% | 81.1% | — | — | 88.6% |
 
-<sup>i</sup> The simple-evals MMLU implementation in OpenAI's simple-evals suite [26] uses 0-shot CoT. AIME results reported at [9].  
-<sup>ii</sup> Numbers from Gemini's September 2024 release reported at [13].
+^[i]^ The simple-evals MMLU implementation in OpenAI's simple-evals suite [26] uses 0-shot CoT. AIME results reported at [9].
+^[ii]^ Numbers from Gemini's September 2024 release reported at [13].
 
 Table 7 This table shows evaluation results for the upgraded Claude 3.5 Sonnet and peer models on reasoning, math, coding, reading comprehension, and question answering evaluations.
 
 ### 2.6 Human Feedback Evaluations
 
-We conducted extensive human evaluations to assess the performance of the upgraded Claude 3.5 Sonnet and new Claude 3.5 Haiku models across various tasks. We asked raters to chat with our new models and evaluate them against previous Claude 3 models using task-specific instructions. Figure 2 shows the “win rate” when compared to a baseline of Claude 3.5 Sonnet. <sup>3</sup>
+We conducted extensive human evaluations to assess the performance of the upgraded Claude 3.5 Sonnet and new Claude 3.5 Haiku models across various tasks. We asked raters to chat with our new models and evaluate them against previous Claude 3 models using task-specific instructions. Figure 2 shows the "win rate" when compared to a baseline of Claude 3.5 Sonnet.^[3]^
 
-<sup>3</sup> Section 5.5 of the original Claude 3 Model Card [17] details our evaluation process, including an explanation of how win rates are calculated.
+^[3]^ Section 5.5 of the original Claude 3 Model Card [17] details our evaluation process, including an explanation of how win rates are calculated.
 
 The results in Figure 2 show improvements for both models. The upgraded Claude 3.5 Sonnet outperforms the original Claude 3.5 Sonnet in core areas such as document analysis (61%), visual understanding (57%), creative writing (58%), coding (52%), and following precise instructions (51%). Claude 3.5 Haiku greatly improves on Claude 3 Haiku across most tasks and beats Claude 3 Opus by a significant margin in coding and document analysis.
 
-<table><tr><td colspan="2"></td><td>Claude 3.5 Haiku</td><td>Claude 3 Haiku</td><td>GPT-4o mini <sup>i</sup> [11]</td><td>Gemini 1.5 Flash <sup>ii</sup> [12, 13]</td></tr><tr><td>GPQA (Diamond) Graduate level Q&amp;A</td><td>0-shot CoT</td><td>41.6%</td><td>33.3%</td><td>40.2%</td><td>51.0%</td></tr><tr><td rowspan="3">MMLU General reasoning</td><td>5-shot CoT</td><td>80.9%</td><td>76.7%</td><td>—</td><td>—</td></tr><tr><td>5-shot</td><td>77.6%</td><td>75.2%</td><td>—</td><td>—</td></tr><tr><td>0-shot CoT</td><td>80.3%</td><td>74.0%</td><td>82.0%</td><td>—</td></tr><tr><td>MMLU Pro General reasoning</td><td>0-shot CoT</td><td>65.0%</td><td>49.0%</td><td>—</td><td>67.3%</td></tr><tr><td rowspan="2">MATH [21]Mathematical problem solving</td><td></td><td>69.2%</td><td>38.9%</td><td>70.2%</td><td>77.9%</td></tr><tr><td></td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td>4-shot CoT</td></tr><tr><td>HumanEval Python coding tasks</td><td>0-shot</td><td>88.1%</td><td>75.9%</td><td>87.2%</td><td>—</td></tr><tr><td rowspan="2">MGSM [22]Multilingual math</td><td></td><td>85.6%</td><td>75.1%</td><td>87.0%</td><td>—</td></tr><tr><td></td><td>0-shot CoT</td><td>0-shot CoT</td><td>0-shot CoT</td><td></td></tr><tr><td rowspan="2">DROP [23]Reading comprehension, arithmetic</td><td>F1 Score</td><td>83.1</td><td>78.4</td><td>79.7</td><td>—</td></tr><tr><td></td><td>3-shot</td><td>3-shot</td><td>3-shot</td><td></td></tr><tr><td>BIG-Bench Hard [24, 25]Mixed evaluations</td><td>3-shot CoT</td><td>86.6%</td><td>73.7%</td><td>—</td><td>—</td></tr><tr><td rowspan="2">AIME 2024High school math competition</td><td>0-shot CoT</td><td>5.3%</td><td>0.8%</td><td>—</td><td>—</td></tr><tr><td>Maj@64 0-shot CoT</td><td>10.1%</td><td>0.4%</td><td>—</td><td>—</td></tr><tr><td>IFEval Instruction following</td><td></td><td>85.9%</td><td>77.2%</td><td>—</td><td>—</td></tr></table>
+| | | Claude 3.5 Haiku | Claude 3 Haiku | GPT-4o mini^[i]^ [11] | Gemini 1.5 Flash^[ii]^ [12, 13] |
+| --- | --- | --- | --- | --- | --- |
+| GPQA (Diamond) Graduate level Q&A | 0-shot CoT | 41.6% | 33.3% | 40.2% | 51.0% |
+| MMLU General reasoning | 5-shot CoT | 80.9% | 76.7% | — | — |
+| MMLU General reasoning | 5-shot | 77.6% | 75.2% | — | — |
+| MMLU General reasoning | 0-shot CoT | 80.3% | 74.0% | 82.0% | — |
+| MMLU Pro General reasoning | 0-shot CoT | 65.0% | 49.0% | — | 67.3% |
+| MATH [21] Mathematical problem solving | 0-shot CoT | 69.2% | 38.9% | 70.2% | 77.9% |
+| HumanEval Python coding tasks | 0-shot | 88.1% | 75.9% | 87.2% | — |
+| MGSM [22] Multilingual math | 0-shot CoT | 85.6% | 75.1% | 87.0% | — |
+| DROP [23] Reading comprehension, arithmetic | F1 Score 3-shot | 83.1 | 78.4 | 79.7 | — |
+| BIG-Bench Hard [24, 25] Mixed evaluations | 3-shot CoT | 86.6% | 73.7% | — | — |
+| AIME 2024 High school math competition | 0-shot CoT | 5.3% | 0.8% | — | — |
+| AIME 2024 High school math competition | Maj@64 0-shot CoT | 10.1% | 0.4% | — | — |
+| IFEval Instruction following | | 85.9% | 77.2% | — | — |
 
-<sup>i</sup> OpenAI’s simple-evals suite [26] lists benchmark results for gpt-4o-mini-2024-07-18. The simple-evals MMLU implementation uses 0-shot CoT.  
-<sup>ii</sup> Numbers from Gemini's September 2024 release reported at [13].
+^[i]^ OpenAI's simple-evals suite [26] lists benchmark results for gpt-4o-mini-2024-07-18. The simple-evals MMLU implementation uses 0-shot CoT.
+^[ii]^ Numbers from Gemini's September 2024 release reported at [13].
 
 Table 8 This table shows evaluation results for Claude 3.5 Haiku and peer models on reasoning, math, coding, reading comprehension, and question answering evaluations.
 
@@ -208,9 +259,7 @@ Both models underwent extensive safety evaluations, including comprehensive test
 
 #### 3.2.1 Results
 
-The upgraded Claude 3.5 Sonnet showed increased capabilities in risk-relevant areas, consistent with improvements in training and elicitation techniques. The model did not demonstrate capabilities requiring ASL-
-
-3 safeguards and security in any domain. However, we observed stronger capabilities across all domains. In CBRN domains, the model demonstrated improved performance on both knowledge retrieval and skills assessment evaluations. In the cyber domain, the model improved in solving certain types of capture-the-flag challenges. And the model showed an increased proficiency in autonomy-relevant software engineering tasks. Based on our analysis, we judge that the upgraded Claude 3.5 Sonnet does not require ASL-3 safeguards at this time.
+The upgraded Claude 3.5 Sonnet showed increased capabilities in risk-relevant areas, consistent with improvements in training and elicitation techniques. The model did not demonstrate capabilities requiring ASL-3 safeguards and security in any domain. However, we observed stronger capabilities across all domains. In CBRN domains, the model demonstrated improved performance on both knowledge retrieval and skills assessment evaluations. In the cyber domain, the model improved in solving certain types of capture-the-flag challenges. And the model showed an increased proficiency in autonomy-relevant software engineering tasks. Based on our analysis, we judge that the upgraded Claude 3.5 Sonnet does not require ASL-3 safeguards at this time.
 
 ### 3.3 Ongoing Safety Commitment
 
@@ -232,15 +281,15 @@ Figure 4 The upgraded Claude 3.5 Sonnet conducts searches for information with c
 
 ## References
 
-[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, “SWE-bench: Can Language Models Resolve Real-World GitHub Issues?” 2024.
+[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?" 2024.
 
-[2] S. Yao, N. Shinn, P. Razavi, and K. Narasimhan, “ $\tau$ -bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.” 2024.
+[2] S. Yao, N. Shinn, P. Razavi, and K. Narasimhan, "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains." 2024.
 
-[3] T. Xie, D. Zhang, J. Chen, X. Li, S. Zhao, R. Cao, T. J. Hua, Z. Cheng, D. Shin, F. Lei, Y. Liu, Y. Xu, S. Zhou, S. Savarese, C. Xiong, V. Zhong, and T. Yu, “OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments.” 2024. https://arxiv.org/abs/2404.07972.
+[3] T. Xie, D. Zhang, J. Chen, X. Li, S. Zhao, R. Cao, T. J. Hua, Z. Cheng, D. Shin, F. Lei, Y. Liu, Y. Xu, S. Zhou, S. Savarese, C. Xiong, V. Zhong, and T. Yu, "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments." 2024. https://arxiv.org/abs/2404.07972.
 
-[4] Anthropic, “Responsible Scaling Policy.” October, 2024. https://assets.anthropic.com/m/24a47b00f10301cd/original/Anthropic-Responsible-Scaling-Policy-2024-10-15.pdf.
+[4] Anthropic, "Responsible Scaling Policy." October, 2024. https://assets.anthropic.com/m/24a47b00f10301cd/original/Anthropic-Responsible-Scaling-Policy-2024-10-15.pdf.
 
-[5] Anthropic, “Acceptable Use Policy,” https://console.anthropic.com/legal/aup.
+[5] Anthropic, "Acceptable Use Policy," https://console.anthropic.com/legal/aup.
 
 [6] https://www.nist.gov/aisi.
 
@@ -248,39 +297,38 @@ Figure 4 The upgraded Claude 3.5 Sonnet conducts searches for information with c
 
 [8] https://metr.org/.
 
-[9] OpenAI, “Learning to Reason with LLMs.” September, 2024. https://openai.com/index/learning-to-reason-with-llms/.
+[9] OpenAI, "Learning to Reason with LLMs." September, 2024. https://openai.com/index/learning-to-reason-with-llms/.
 
-[10] Anthropic, “Claude 3.5 Sonnet Model Card Addendum.” June, 2024. https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model\_Card\_Claude\_3\_Addendum.pdf.
+[10] Anthropic, "Claude 3.5 Sonnet Model Card Addendum." June, 2024. https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf.
 
-[11] OpenAI, “Hello GPT-4o.” June, 2024. https://openai.com/index/hello-gpt-4o/.
+[11] OpenAI, "Hello GPT-4o." June, 2024. https://openai.com/index/hello-gpt-4o/.
 
-[12] Gemini Team, Google, “Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context.” May, 2024.
-https://storage.googleapis.com/deepmind-media/gemini/gemini\_v1\_5\_report.pdf.
+[12] Gemini Team, Google, "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context." May, 2024. https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf.
 
-[13] L. Kilpatrick and S. B. Mallick, “Updated production-ready gemini models, reduced 1.5 pro pricing, increased rate limits, and more.” September, 2024. https://developers.googleblog.com/en/updated-gemini-models-reduced-15-pro-pricing-increased-rate-limits-and-more/.
+[13] L. Kilpatrick and S. B. Mallick, "Updated production-ready gemini models, reduced 1.5 pro pricing, increased rate limits, and more." September, 2024. https://developers.googleblog.com/en/updated-gemini-models-reduced-15-pro-pricing-increased-rate-limits-and-more/.
 
-[14] X. Yue, Y. Ni, K. Zhang, T. Zheng, R. Liu, G. Zhang, S. Stevens, et al., “MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI.” 2023.
+[14] X. Yue, Y. Ni, K. Zhang, T. Zheng, R. Liu, G. Zhang, S. Stevens, et al., "MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI." 2023.
 
-[15] W. Zhao, X. Ren, J. Hessel, C. Cardie, Y. Choi, and Y. Deng, “(InThe)WildChat: 570K ChatGPT Interaction Logs In The Wild,” in International Conference on Learning Representations. February, 2024.
+[15] W. Zhao, X. Ren, J. Hessel, C. Cardie, Y. Choi, and Y. Deng, "(InThe)WildChat: 570K ChatGPT Interaction Logs In The Wild," in International Conference on Learning Representations. February, 2024.
 
-[16] P. Röttger, H. R. Kirk, B. Vidgen, G. Attanasio, F. Bianchi, and D. Hovy, “XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models.” 2023.
+[16] P. Röttger, H. R. Kirk, B. Vidgen, G. Attanasio, F. Bianchi, and D. Hovy, "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models." 2023.
 
-[17] Anthropic, “Claude 3 Model Card.” March, 2024. https://www-cdn.anthropic.com/f2986af8d052f26236f6251da62d16172cfabd6e/claude-3-model-card.pdf.
+[17] Anthropic, "Claude 3 Model Card." March, 2024. https://www-cdn.anthropic.com/f2986af8d052f26236f6251da62d16172cfabd6e/claude-3-model-card.pdf.
 
-[18] Art of Problem Solving, “AIME Problems and Solutions,” https://artofproblemsolving.com/wiki/index.php/AIME\_Problems\_and\_Solutions.
+[18] Art of Problem Solving, "AIME Problems and Solutions," https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions.
 
-[19] J. Zhou, T. Lu, S. Mishra, S. Brahma, S. Basu, Y. Luan, D. Zhou, and L. Hou, “Instruction-Following Evaluation for Large Language Models.” 2023. https://arxiv.org/abs/2311.07911.
+[19] J. Zhou, T. Lu, S. Mishra, S. Brahma, S. Basu, Y. Luan, D. Zhou, and L. Hou, "Instruction-Following Evaluation for Large Language Models." 2023. https://arxiv.org/abs/2311.07911.
 
-[20] Llama team, “The Llama 3 Herd of Models.” July, 2024. https://ai.meta.com/research/publications/the-llama-3-herd-of-models/.
+[20] Llama team, "The Llama 3 Herd of Models." July, 2024. https://ai.meta.com/research/publications/the-llama-3-herd-of-models/.
 
 [21] D. Hendrycks, C. Burns, S. Kadavath, A. Arora, S. Basart, E. Tang, D. Song, and J. Steinhardt, "Measuring Mathematical Problem Solving With the MATH Dataset," NeurIPS (November, 2021).
 
-[22] F. Shi, M. Suzgun, M. Freitag, X. Wang, S. Srivats, S. Vosoughi, H. W. Chung, Y. Tay, S. Ruder, D. Zhou, et al., “Language Models are Multilingual Chain-of-Thought Reasoners,” in International Conference on Learning Representations. October, 2022.
+[22] F. Shi, M. Suzgun, M. Freitag, X. Wang, S. Srivats, S. Vosoughi, H. W. Chung, Y. Tay, S. Ruder, D. Zhou, et al., "Language Models are Multilingual Chain-of-Thought Reasoners," in International Conference on Learning Representations. October, 2022.
 
-[23] D. Dua, Y. Wang, P. Dasigi, G. Stanovsky, S. Singh, and M. Gardner, “DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs,” in Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies. April, 2019.
+[23] D. Dua, Y. Wang, P. Dasigi, G. Stanovsky, S. Singh, and M. Gardner, "DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs," in Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies. April, 2019.
 
-[24] A. Srivastava, A. Rastogi, A. Rao, A. A. M. Shoeb, A. Abid, A. Fisch, A. R. Brown, et al., “Beyond the imitation game: Quantifying and extrapolating the capabilities of language models.” June, 2023.
+[24] A. Srivastava, A. Rastogi, A. Rao, A. A. M. Shoeb, A. Abid, A. Fisch, A. R. Brown, et al., "Beyond the imitation game: Quantifying and extrapolating the capabilities of language models." June, 2023.
 
-[25] M. Suzgun, N. Scales, N. Schärli, S. Gehrmann, Y. Tay, H. W. Chung, A. Chowdhery, Q. V. Le, E. H. Chi, D. Zhou, and J. Wei, “Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them.” October, 2022.
+[25] M. Suzgun, N. Scales, N. Schärli, S. Gehrmann, Y. Tay, H. W. Chung, A. Chowdhery, Q. V. Le, E. H. Chi, D. Zhou, and J. Wei, "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them." October, 2022.
 
-[26] OpenAI, “simple-evals.” May, 2024. https://github.com/openai/simple-evals/.
+[26] OpenAI, "simple-evals." May, 2024. https://github.com/openai/simple-evals/.

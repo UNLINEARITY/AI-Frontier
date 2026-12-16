@@ -34,7 +34,7 @@ class VisibleText(HTMLParser):
         hidden = tag in {'script', 'style', 'noscript'} or 'sr-only' in (attrs.get('class') or '').split()
         if tag not in {'img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'embed'}:
             self.stack.append((tag, hidden or any(h for _, h in self.stack)))
-        if tag in {'p', 'div', 'h1', 'h2', 'h3', 'br', 'li', 'figcaption'}:
+        if tag in {'p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'br', 'li', 'figcaption', 'tr', 'td', 'th', 'dt', 'dd'}:
             self.parts.append('\n')
 
     def handle_endtag(self, tag):
@@ -42,7 +42,7 @@ class VisibleText(HTMLParser):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
                 break
-        if tag in {'p', 'div', 'h1', 'h2', 'h3', 'li', 'figcaption'}:
+        if tag in {'p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'figcaption', 'tr', 'td', 'th', 'dt', 'dd'}:
             self.parts.append('\n')
 
     def handle_data(self, data):

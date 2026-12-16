@@ -6,7 +6,7 @@
 
 Transcribe audio files into text with a single API call, or stream audio in real time over WebSocket. The API supports 15 audio formats, word-level timestamps, multichannel transcription, text formatting, and redaction of sensitive data.
 
-grok-voice-transcribe-2.0Our best transcription model. Default when model is omitted.
+grok-voice-transcribe-2.0 Our best transcription model. Default when model is omitted.
 
 grok-voice-transcribe-2.0 transcribes 38+ languages, including every language listed below. The model detects the spoken language automatically. It follows language switches partway through a recording, so language is optional. When you know what's being spoken, set language to its code. The model then leans toward that language when the audio is ambiguous.
 

@@ -91,22 +91,14 @@ Our models are available to downstream providers via an application program inte
 Nano Banana 3 was evaluated using the methodology below:
 
 - Capabilities / Benchmarks cover several different quality aspects of image generation, which are in two broad categories:
-
-- Capability sets: diverse Text-to-Image (T2I) and editing internal evals are used, covering a wide range of capabilities.
-
-■ T2I: i18n Text Rendering, Factuality (world knowledge, EDU, etc), Tool-Use, Visual Design, Transparency, Font and Color control.
-
-■ Editing: Stylization, Character Editing, Ink (doodle) based Editing, Product Recontextualization, Precise local editing, etc.
-
-■ Multi-Turn: Covers both static and dynamic conversations.
-
-- Regression sets: popular use cases observed on Gemini 2.5 Flash Image (Nano Banana), Gemini 3 Pro Image (Nano Banana Pro), and Nano Banana 2.1 to ensure Nano Banana 3 does not show any noticeable regressions.
-
+  - Capability sets: diverse Text-to-Image (T2I) and editing internal evals are used, covering a wide range of capabilities.
+    - T2I: i18n Text Rendering, Factuality (world knowledge, EDU, etc), Tool-Use, Visual Design, Transparency, Font and Color control.
+    - Editing: Stylization, Character Editing, Ink (doodle) based Editing, Product Recontextualization, Precise local editing, etc.
+    - Multi-Turn: Covers both static and dynamic conversations.
+  - Regression sets: popular use cases observed on Gemini 2.5 Flash Image (Nano Banana), Gemini 3 Pro Image (Nano Banana Pro), and Nano Banana 2.1 to ensure Nano Banana 3 does not show any noticeable regressions.
 - Eval Methodology
-
-- SxS human eval to get Elo across diverse T2I, Editing on overall preference, design quality, etc.
-
-- Single sided AutoRater on factuality, text rendering, transparency and agentic tasks.
+  - SxS human eval to get Elo across diverse T2I, Editing on overall preference, design quality, etc.
+  - Single sided AutoRater on factuality, text rendering, transparency and agentic tasks.
 
 ### Results
 
@@ -114,11 +106,27 @@ Results as of December, 2026 are listed below:
 
 #### Capabilities: Text-to-Image
 
-<table><tr><td>Capability Benchmark</td><td>Nano Banana 3 (Thinking)</td><td>Nano Banana 2.1 (Thinking)</td><td>GPT-Image-2.5 Sunburst</td></tr><tr><td>Visual Design</td><td>1015 ± 19.5</td><td>993 ± 13.0</td><td>1012 ± 13.0</td></tr><tr><td>Color Control</td><td>1033 ± 20.5</td><td>879 ± 14.5</td><td>1146 ± 17.0</td></tr><tr><td>Font Control</td><td>1034 ± 19.5</td><td>926 ± 15.0</td><td>1045 ± 14.0</td></tr><tr><td>World Knowledge</td><td>0.776</td><td>0.600</td><td>0.738</td></tr><tr><td>Text Rendering</td><td>0.716</td><td>0.592</td><td>0.652</td></tr><tr><td>Transparency</td><td>0.93</td><td>0.429</td><td>0.922</td></tr><tr><td>Agentic Thinking</td><td>0.601</td><td>0.201</td><td>0.450</td></tr><tr><td>Layered SVG</td><td>1093 ±14</td><td>-</td><td>994 ± 18</td></tr></table>
+| Capability Benchmark | Nano Banana 3 (Thinking) | Nano Banana 2.1 (Thinking) | GPT-Image-2.5 Sunburst |
+|---|---|---|---|
+| Visual Design | 1015 ± 19.5 | 993 ± 13.0 | 1012 ± 13.0 |
+| Color Control | 1033 ± 20.5 | 879 ± 14.5 | 1146 ± 17.0 |
+| Font Control | 1034 ± 19.5 | 926 ± 15.0 | 1045 ± 14.0 |
+| World Knowledge | 0.776 | 0.600 | 0.738 |
+| Text Rendering | 0.716 | 0.592 | 0.652 |
+| Transparency | 0.93 | 0.429 | 0.922 |
+| Agentic Thinking | 0.601 | 0.201 | 0.450 |
+| Layered SVG | 1093 ±14 | - | 994 ± 18 |
 
 #### Capabilities: Editing
 
-<table><tr><td>Capability Benchmark</td><td>Nano Banana 3 (Thinking)</td><td>Nano Banana 2.1 (Thinking)</td><td>GPT-Image-2.5 Sunburst</td></tr><tr><td>Character Consistency</td><td>1053 +/- 14</td><td>960 +/- 20</td><td>1016 +/- 9</td></tr><tr><td>Mask/Ink-Based Editing</td><td>1072 +/- 16</td><td>972 +/- 14</td><td>1065 +/- 16</td></tr><tr><td>Layer Decomposition</td><td>1109 +/- 24</td><td>-</td><td>997 +/- 17</td></tr><tr><td>Product Consistency</td><td>1053 +/- 15</td><td>979 +/- 12</td><td>1003 +/- 11</td></tr><tr><td>Stylization</td><td>1040 ± 17.5</td><td>1098 ± 13.0</td><td>970 ± 11.5</td></tr><tr><td>Precise Edit</td><td>0.824</td><td>0.701</td><td>0.794</td></tr></table>
+| Capability Benchmark | Nano Banana 3 (Thinking) | Nano Banana 2.1 (Thinking) | GPT-Image-2.5 Sunburst |
+|---|---|---|---|
+| Character Consistency | 1053 +/- 14 | 960 +/- 20 | 1016 +/- 9 |
+| Mask/Ink-Based Editing | 1072 +/- 16 | 972 +/- 14 | 1065 +/- 16 |
+| Layer Decomposition | 1109 +/- 24 | - | 997 +/- 17 |
+| Product Consistency | 1053 +/- 15 | 979 +/- 12 | 1003 +/- 11 |
+| Stylization | 1040 ± 17.5 | 1098 ± 13.0 | 970 ± 11.5 |
+| Precise Edit | 0.824 | 0.701 | 0.794 |
 
 ## Intended Usage and Limitations
 

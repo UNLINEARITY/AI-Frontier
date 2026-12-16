@@ -1954,7 +1954,7 @@
           "source_tag": "div"
         },
         {
-          "text": "Supported languages Parse is stable for nine input langauges. The model supports zero-shot parsing of additional languages, though accuracy may be lower than for the recommended languages. ISO CodeLanguage NamearArabicenEnglishfrFrenchdeGermanjaJapanesekoKoreanitItalianptPortugueseesSpanish",
+          "text": "Supported languages Parse is stable for nine input langauges.\nThe model supports zero-shot parsing of additional languages, though accuracy may be lower than for the recommended languages.\nISO Code\nLanguage Name\nar\nArabic\nen\nEnglish\nfr\nFrench\nde\nGerman\nja\nJapanese\nko\nKorean\nit\nItalian\npt\nPortuguese\nes\nSpanish",
           "locator": "Supported languages table; table",
           "source_tag": "table"
         },
@@ -2159,7 +2159,7 @@
           "source_tag": "p"
         },
         {
-          "text": "ModelOverall Safety Score (higher is better)*Safety Spillover Rate (lower is better)**DeepSeek-V2-062874.4%11.3%DeepSeek-V2.582.6%4.6% * Scores based on internal test sets: higher scores indicates greater overall safety. ** Scores based on internal test sets:lower percentages indicate less impact of safety measures on normal queries.",
+          "text": "Model\nOverall Safety Score (higher is better)*\nSafety Spillover Rate (lower is better)**\nDeepSeek-V2-0628\n74.4%\n11.3%\nDeepSeek-V2.5\n82.6%\n4.6%\n* Scores based on internal test sets: higher scores indicates greater overall safety.\n** Scores based on internal test sets:lower percentages indicate less impact of safety measures on normal queries.",
           "locator": "Safety Evaluation score table; table",
           "source_tag": "table"
         },
@@ -10124,13 +10124,13 @@
           "text": "Model IDs across cloud providers."
         },
         {
-          "text": "ProviderModel IDAmazon Bedrockopenai.gpt-5.6-cyber"
+          "text": "Provider Model ID\nAmazon Bedrock openai.gpt-5.6-cyber"
         },
         {
           "text": "Rate limits ensure fair and reliable access to the API by placing specific caps on requests, tokens, audio duration, or other usage within a given time period. Your usage tier determines how high these limits are set and automatically increases as you send more requests and spend more on the API."
         },
         {
-          "text": "TierRPMTPMBatch queue limitFreeNot supportedBuild5,0001,000,0003,000,000Launch10,0004,000,000200,000,000Grow15,00040,000,00015,000,000,000"
+          "text": "Tier RPM TPM Batch queue limit\nFree Not supported\nBuild 5,000 1,000,000 3,000,000\nLaunch 10,000 4,000,000 200,000,000\nGrow 15,000 40,000,000 15,000,000,000"
         }
       ],
       "review": {
@@ -10495,13 +10495,13 @@
           "text": "A real-time duplex voice conversation model that supports text and audio input and output, tool calling, web search, and voice cloning."
         },
         {
-          "text": "CapabilityDescriptionInput ModalityText, AudioOutput ModalityText, AudioVoice CloningSupportedAccess protocolWebSocket, WebRTC, AOQDefault Voiceslonganqian_v3.1thinking modeDoes not support enable_thinkingInteraction Modeserver_vad, smart_turn, smart_turn_v2 (recommended), push-to-talkFunction CallingSupportedweb searchSupportedSpeech interruptionSupportedSpeaker enhancementSupported (smart_turn, smart_turn_v2 modes)Web search is enabled via enable_search and can be used together with Function Calling."
+          "text": "Capability Description\nInput Modality Text, Audio\nOutput Modality Text, Audio\nVoice Cloning Supported\nAccess protocol WebSocket, WebRTC, AOQ\nDefault Voices longanqian_v3.1\nthinking mode Does not support enable_thinking\nInteraction Mode server_vad, smart_turn, smart_turn_v2 (recommended), push-to-talk\nFunction Calling Supported\nweb search Supported\nSpeech interruption Supported\nSpeaker enhancement Supported (smart_turn, smart_turn_v2 modes)\nWeb search is enabled via enable_search and can be used together with Function Calling."
         },
         {
-          "text": "ParameterLimit (Tokens)Context Length262,144Maximum Input245,760Maximum Output16,384"
+          "text": "Parameter Limit (Tokens)\nContext Length 262,144\nMaximum Input 245,760\nMaximum Output 16,384"
         },
         {
-          "text": "Audio history context limitLimitMaximum turns50Cumulative audio duration300 s"
+          "text": "Audio history context limit Limit\nMaximum turns 50\nCumulative audio duration 300 s"
         }
       ],
       "assets": [],
@@ -11557,7 +11557,7 @@
           "source_tag": "p"
         },
         {
-          "text": "At a glance SpecificationStep 5 PreviewModel IDstep-5-previewContext window1M tokensInput typesText, images, and videoOutput typeTextMaximum input1M tokensMaximum output64k tokens",
+          "text": "At a glance\nSpecification\nStep 5 Preview\nModel ID\nstep-5-preview\nContext window\n1M tokens\nInput types\nText, images, and video\nOutput type\nText\nMaximum input\n1M tokens\nMaximum output\n64k tokens",
           "locator": "At a glance specifications; table",
           "source_tag": "table"
         },
@@ -11587,7 +11587,7 @@
           "source_tag": "p"
         },
         {
-          "text": "Image and video input ItemSupported rangeImage input methodURL or Base64Image formatsJPG/JPEG, PNG, WebP, and static GIFImages per requestUp to 60 imagesImage detail levellow, highVideo input methodURL, Base64, or a stepfile:// reference from the Files APIVideo formatsMP4, QuickTime, and MatroskaVideo URL limitIndividual MP4 files under 128 MB; less than 5 minutes is recommended",
+          "text": "Image and video input\nItem\nSupported range\nImage input method\nURL or Base64\nImage formats\nJPG/JPEG, PNG, WebP, and static GIF\nImages per request\nUp to 60 images\nImage detail level\nlow, high\nVideo input method\nURL, Base64, or a stepfile:// reference from the Files API\nVideo formats\nMP4, QuickTime, and Matroska\nVideo URL limit\nIndividual MP4 files under 128 MB; less than 5 minutes is recommended",
           "locator": "Image and video input limits; table",
           "source_tag": "table"
         },
@@ -12546,7 +12546,7 @@
           "source_tag": "p"
         },
         {
-          "text": "Grok Voice 2.0Grok Voice 1.0GPT-Realtime-2.1 (High)Gemini 3.1 Flash (High) Overall AA Speech-to-Speech Quality Index 82.9%75.7%79.1%69.5% Speech Reasoning Big Bench Audio 97.2%97.1%96.0%96.6% Conversational Dynamics Full Duplex Bench 95.1%77.8%95.7%74.3% Agentic Performance τ-voice Bench 56.5%52.1%45.7%37.7% Speed Time to First Audio 0.70s1.25s—2.98s Source: Artificial Analysis.",
+          "text": "Grok Voice 2.0\nGrok Voice 1.0\nGPT-Realtime-2.1 (High)\nGemini 3.1 Flash (High)\nOverall AA Speech-to-Speech Quality Index\n82.9%\n75.7%\n79.1%\n69.5%\nSpeech Reasoning Big Bench Audio\n97.2%\n97.1%\n96.0%\n96.6%\nConversational Dynamics Full Duplex Bench\n95.1%\n77.8%\n95.7%\n74.3%\nAgentic Performance τ-voice Bench\n56.5%\n52.1%\n45.7%\n37.7%\nSpeed Time to First Audio\n0.70s\n1.25s\n—\n2.98s\nSource: Artificial Analysis",
           "locator": "Intelligence results table; table",
           "source_tag": "table"
         },
@@ -12601,7 +12601,7 @@
           "text": "Transcribe audio files into text with a single API call, or stream audio in real time over WebSocket. The API supports 15 audio formats, word-level timestamps, multichannel transcription, text formatting, and redaction of sensitive data."
         },
         {
-          "text": "grok-voice-transcribe-2.0Our best transcription model. Default when model is omitted."
+          "text": "grok-voice-transcribe-2.0\nOur best transcription model. Default when model is omitted."
         },
         {
           "text": "grok-voice-transcribe-2.0 transcribes 38+ languages, including every language listed below. The model detects the spoken language automatically. It follows language switches partway through a recording, so language is optional. When you know what's being spoken, set language to its code. The model then leans toward that language when the audio is ambiguous."

@@ -121,7 +121,7 @@ Figure 2 The case of Seed2.1 with Software Development task.
 
 #### 2.2.1 Benchmark Overview
 
-The general-agent evaluation suite combines public benchmarks and Seed-developed evaluations to assess complementary aspects of professional productivity. Public benchmarks cover workspace-level file dependency reasoning, slide generation, expert-level professional tasks, enterprise document reasoning, economically valuable deliverables, and long-horizon cross-application workflows. Specifically, Workspace Bench evaluates realistic workspace tasks with large-scale heterogeneous file dependencies $[51]$; PresentBench evaluates automated slide generation using fine-grained, instance-specific rubrics $[8]$; OneMillion Bench evaluates expert-level agent tasks across professional domains such as law, finance, industry, healthcare, and natural science $[74]$; OfficeQA-Pro focuses on grounded multi-document enterprise reasoning over a large heterogeneous corpus $[41]$; GDPval evaluates model performance on economically valuable real-world tasks across occupational domains $[43]$; Finance Agent v1.1 evaluates LLM agents' end-to-end performance on real-world financial analyst tasks across 9 categories — from basic information retrieval to complex financial modeling $[3]$; and APEX Agents evaluates long-horizon professional service tasks created by investment banking analysts, management consultants, and corporate lawyers $[57]$. Agent Startup Bench is a Seed-developed benchmark that focuses on market-validated AI workflows derived from AI-native startup products and real enterprise-user needs. Together, these evaluations test whether an agent can move beyond answering questions and complete realistic work products under practical workflow constraints.
+The general-agent evaluation suite combines public benchmarks and Seed-developed evaluations to assess complementary aspects of professional productivity. Public benchmarks cover workspace-level file dependency reasoning, slide generation, expert-level professional tasks, enterprise document reasoning, economically valuable deliverables, and long-horizon cross-application workflows. Specifically, Workspace Bench evaluates realistic workspace tasks with large-scale heterogeneous file dependencies [51]; PresentBench evaluates automated slide generation using fine-grained, instance-specific rubrics [8]; OneMillion Bench evaluates expert-level agent tasks across professional domains such as law, finance, industry, healthcare, and natural science [74]; OfficeQA-Pro focuses on grounded multi-document enterprise reasoning over a large heterogeneous corpus [41]; GDPval evaluates model performance on economically valuable real-world tasks across occupational domains [43]; Finance Agent v1.1 evaluates LLM agents' end-to-end performance on real-world financial analyst tasks across 9 categories — from basic information retrieval to complex financial modeling [3]; and APEX Agents evaluates long-horizon professional service tasks created by investment banking analysts, management consultants, and corporate lawyers [57]. Agent Startup Bench is a Seed-developed benchmark that focuses on market-validated AI workflows derived from AI-native startup products and real enterprise-user needs. Together, these evaluations test whether an agent can move beyond answering questions and complete realistic work products under practical workflow constraints.
 
 **MODEL CARD · CASE STUDY**
 
@@ -150,7 +150,7 @@ Reasoning: "I must read the uploaded file first to audit it" — grounds the who
 
 » Leak #2 (Thread): anonymous Runnable holds the Activity too; the \~50 s download loop keeps it alive even after finish().
 
-\# crash points enumerated in a table:
+# crash points enumerated in a table:
 
 L18 handleMessage -> setText with no liveness check -> NPE / BadTokenException
 
@@ -180,7 +180,7 @@ Reasoning: converts every audited defect into a labelled fix (「修复点1..6�
 
 #### [Stage 4] Self-Verification & Hand-off
 
-\# verification summary mapped fix-by-fix against the original defects:
+# verification summary mapped fix-by-fix against the original defects:
 
 Handler leak -> static + WeakReference, get() before every use
 
@@ -248,7 +248,7 @@ Acceptance: ranked first among four models in an independent developer review �
 ![](images/20fba0c2e5f72befd55de89502ee1cd89d8e752ad407308802f8d715c177a1af.webp)  
 Figure 3 The case of Seed2.1 with Code Security task.
 
-Workspace Bench Workspace Bench evaluates whether agents can complete realistic workspace tasks involving large-scale heterogeneous file dependencies $[51, Table 4]$. In our evaluation, we report results under the 100-task OpenClaw setting using the metric order Total / Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100. The paper-reported result for 3.1-Pro is 31.6, with Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100 = 45.0 / 31.0 / 20.0 / 11.0 / 8.0. Unlike benchmarks that provide a small set of pre-selected files, Workspace Bench requires agents to operate within realistic workspaces, identify relevant files, reason over explicit and implicit dependencies, and produce outputs that satisfy task-specific rubrics. This makes it particularly relevant for professional productivity scenarios where users expect agents to search across messy folders, connect information from multiple documents, update or create files, and maintain consistency between evidence and final deliverables.
+Workspace Bench Workspace Bench evaluates whether agents can complete realistic workspace tasks involving large-scale heterogeneous file dependencies [51, Table 4]. In our evaluation, we report results under the 100-task OpenClaw setting using the metric order Total / Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100. The paper-reported result for 3.1-Pro is 31.6, with Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100 = 45.0 / 31.0 / 20.0 / 11.0 / 8.0. Unlike benchmarks that provide a small set of pre-selected files, Workspace Bench requires agents to operate within realistic workspaces, identify relevant files, reason over explicit and implicit dependencies, and produce outputs that satisfy task-specific rubrics. This makes it particularly relevant for professional productivity scenarios where users expect agents to search across messy folders, connect information from multiple documents, update or create files, and maintain consistency between evidence and final deliverables.
 
 Agent Startup Bench Agent Startup Bench is a Seed-developed benchmark for evaluating whether agents can complete real-world workflows derived from AI-native startup products and their users. Its core motivation is demand-driven evaluation: tasks should reflect workflows that users already choose to delegate to AI systems, rather than only researcher-designed capability tests. The benchmark is constructed through a survey- and interview-driven pipeline. We first survey AI-native startups with evidence of market validation, such as funding, paying users, or large-scale adoption, then interview deep users to understand usage contexts, input materials, expected deliverables, and practical success criteria. Domain experts then convert validated scenarios into benchmark tasks with task descriptions, attachments, output requirements, and rubric-based evaluation criteria, followed by quality control for realism, answerability, evaluability, and discriminative difficulty.
 
@@ -341,21 +341,39 @@ As shown in Table 1, Seed2.1 demonstrates strong general-agent productivity capa
 
 Seed2.1-Pro is also competitive on professional deliverable and enterprise reasoning tasks. It reaches 68.8 on OneMillion Bench, close to GPT-5.5 at 69.6 and clearly above Gemini-3.1-Pro at 60.2. On OfficeQA-Pro, Seed2.1-Pro reaches 70.9, substantially outperforming GPT-5.5 at 62.9 and approaching Gemini-3.1-Pro at 72.5, while Claude-4.7-Opus remains the strongest listed model. On GDPVal, Seed2.1-Pro achieves the best listed score at 87.9, outperforming GPT-5.5 at 84.9, Claude-4.7-Opus at 82.7, and Gemini-3.1-Pro at 67.3. On APEX Agents, Seed2.1-Pro reaches 33.8, nearly matching Claude-4.7-Opus at 33.9 and exceeding Gemini-3.1-Pro at 33.5. Together with crowdsourced agent-task evaluation, these results show that Seed2.1 has reached a strong production-ready level for general-agent productivity workflows.
 
-<table><tr><td>Benchmark</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1 Pro</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td rowspan="3">Workspace Bench [51]</td><td>58.7</td><td>55.1</td><td>32.8</td><td>54.7</td><td>53.0</td></tr><tr><td>81.0 / 67.0</td><td>76.0 / 56.0</td><td>49.0 / 29.0</td><td>74.0 / 59.0</td><td>78.0 / 60.0</td></tr><tr><td>44.0 / 25.0 / 20.0</td><td>40.0 / 20.0 / 18.0</td><td>17.0 / 9.0 / 4.0</td><td>39.0 / 20.0 / 16.0</td><td>38.0 / 25.0 / 20.0</td></tr><tr><td>PresentBench [8]</td><td>68.9</td><td>61.8</td><td>52.1</td><td>48.3</td><td>54.6</td></tr><tr><td>Agent Startup Bench</td><td>68.1</td><td>62.3</td><td>45.7</td><td>54.0</td><td>68.8</td></tr><tr><td>Agents’ Last Exam [50]</td><td>24.0 / 42.8</td><td>18.4 / 40.5</td><td>15.8 / 32.0</td><td>-</td><td>19.5 / 41.4</td></tr><tr><td>OneMillion Bench [74]</td><td>69.6</td><td>73.0</td><td>60.2</td><td>66.6</td><td>68.8</td></tr><tr><td>OfficeQA-Pro [41]</td><td>62.9</td><td>76.5</td><td>72.5</td><td>62.8</td><td>70.9</td></tr><tr><td>GDPval [43]</td><td>84.9</td><td>82.7</td><td>67.3</td><td>82.7</td><td>87.9</td></tr><tr><td>Finance Agent v1.1 [3]</td><td>65.3</td><td>64.4</td><td>59.7</td><td>56.0</td><td>60.7</td></tr><tr><td>APEX Agents [57]</td><td>35.4</td><td>33.9</td><td>33.5</td><td>29.2</td><td>33.8</td></tr></table>
+| Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1 Pro | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- |
+| Workspace Bench [51] | 58.7 | 55.1 | 32.8 | 54.7 | 53.0 |
+| Workspace Bench [51] | 81.0 / 67.0 | 76.0 / 56.0 | 49.0 / 29.0 | 74.0 / 59.0 | 78.0 / 60.0 |
+| Workspace Bench [51] | 44.0 / 25.0 / 20.0 | 40.0 / 20.0 / 18.0 | 17.0 / 9.0 / 4.0 | 39.0 / 20.0 / 16.0 | 38.0 / 25.0 / 20.0 |
+| PresentBench [8] | 68.9 | 61.8 | 52.1 | 48.3 | 54.6 |
+| Agent Startup Bench | 68.1 | 62.3 | 45.7 | 54.0 | 68.8 |
+| Agents’ Last Exam [50] | 24.0 / 42.8 | 18.4 / 40.5 | 15.8 / 32.0 | - | 19.5 / 41.4 |
+| OneMillion Bench [74] | 69.6 | 73.0 | 60.2 | 66.6 | 68.8 |
+| OfficeQA-Pro [41] | 62.9 | 76.5 | 72.5 | 62.8 | 70.9 |
+| GDPval [43] | 84.9 | 82.7 | 67.3 | 82.7 | 87.9 |
+| Finance Agent v1.1 [3] | 65.3 | 64.4 | 59.7 | 56.0 | 60.7 |
+| APEX Agents [57] | 35.4 | 33.9 | 33.5 | 29.2 | 33.8 |
 
 Table 1 General-agent automatic evaluation. For Workspace Bench, the first number is Total, and the following two lines report Pass@30 / Pass@50 / Pass@70 / Pass@90 / Pass@100 under the 100-task OpenClaw setting. For Agents' Last Exam, results are reported as Pass@1 / Score. OfficeQA-Pro incorporates some internal implementations and adaptations, so its scores may show some fluctuation compared with the official leaderboard.
 
 ### 2.3 Complex Daily Life Consultation
 
-Complex daily-life consultation evaluates whether Seed2.1 can serve as a reliable advisor in realistic user scenarios. Unlike simple question-answering tasks, daily-life consultation often requires multi-step reasoning, preference understanding, constraint tracking, practical planning, and the ability to provide actionable recommendations. We combine human evaluation with automatic evaluation to capture both subjective helpfulness and scalable benchmark performance. Related public multi-turn evaluation efforts emphasize the difficulty of maintaining instruction consistency, tracking user intent, and adapting to evolving context across realistic extended conversations $[14, 72]$.
+Complex daily-life consultation evaluates whether Seed2.1 can serve as a reliable advisor in realistic user scenarios. Unlike simple question-answering tasks, daily-life consultation often requires multi-step reasoning, preference understanding, constraint tracking, practical planning, and the ability to provide actionable recommendations. We combine human evaluation with automatic evaluation to capture both subjective helpfulness and scalable benchmark performance. Related public multi-turn evaluation efforts emphasize the difficulty of maintaining instruction consistency, tracking user intent, and adapting to evolving context across realistic extended conversations [14, 72].
 
 #### 2.3.1 Benchmark Overview
 
-Evaluation Scope The automatic evaluation suite covers two complementary aspects of complex daily-life assistance. The first is conversation-oriented daily consultation, where the model must understand realistic user needs, maintain multi-turn context, follow user preferences, and provide practical recommendations. This part is evaluated by Seed-developed benchmarks such as xDailyBench and Doubao Multi-Turn Bench. The second is tool-augmented assistance, where the model must go beyond conversation and complete user-facing tasks through tool use, web interaction, long-horizon execution, and reusable skills. This part is evaluated by public agent benchmarks such as MCP-Atlas $[2]$, Toolathlon $[31]$, and SkillsBench $[32]$, together with SeedClawBench, a Seed-developed benchmark for realistic user-facing agent tasks. Together, these benchmarks evaluate whether Seed2.1 can serve not only as a daily-life advisor, but also as a practical assistant capable of completing realistic user tasks.
+Evaluation Scope The automatic evaluation suite covers two complementary aspects of complex daily-life assistance. The first is conversation-oriented daily consultation, where the model must understand realistic user needs, maintain multi-turn context, follow user preferences, and provide practical recommendations. This part is evaluated by Seed-developed benchmarks such as xDailyBench and Doubao Multi-Turn Bench. The second is tool-augmented assistance, where the model must go beyond conversation and complete user-facing tasks through tool use, web interaction, long-horizon execution, and reusable skills. This part is evaluated by public agent benchmarks such as MCP-Atlas [2], Toolathlon [31], and SkillsBench [32], together with SeedClawBench, a Seed-developed benchmark for realistic user-facing agent tasks. Together, these benchmarks evaluate whether Seed2.1 can serve not only as a daily-life advisor, but also as a practical assistant capable of completing realistic user tasks.
 
 xDailyBench xDailyBench is a Seed-developed benchmark for evaluating LLMs in real C-end daily scenarios. It is designed to address the gap between conventional academic benchmarks and real non-coding user experience, where tasks are often open-ended, ambiguous, personalized, and difficult to evaluate with a single exact-match metric. The benchmark is grounded in real user needs and covers more than 30 vertical scenarios across daily life, study and research, and white-collar work. It adopts rubric-based multi-dimensional evaluation to assess task completion, factual correctness, information coverage, practical usefulness, and other quality dimensions, while also supporting fine-grained capability diagnostics for model iteration.
 
-<table><tr><td>Benchmark</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1-Pro</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td>xDailyBench</td><td>73.0</td><td>69.0</td><td>35.2</td><td>56.4</td><td>61.0</td></tr><tr><td>Doubao Multi-Turn Bench</td><td>62.5</td><td>49.8</td><td>52.0</td><td>49.0</td><td>52.5</td></tr><tr><td>MCP-Atlas [2]</td><td>81.6</td><td>79.1</td><td>78.2</td><td>80.3</td><td>83.8</td></tr><tr><td>Toolathlon [31]</td><td>55.6</td><td>52.8</td><td>48.8</td><td>49.1</td><td>50.6</td></tr><tr><td>SeedClawBench</td><td>66.4</td><td>64.1</td><td>57.1</td><td>63.8</td><td>66.6</td></tr></table>
+| Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1-Pro | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- |
+| xDailyBench | 73.0 | 69.0 | 35.2 | 56.4 | 61.0 |
+| Doubao Multi-Turn Bench | 62.5 | 49.8 | 52.0 | 49.0 | 52.5 |
+| MCP-Atlas [2] | 81.6 | 79.1 | 78.2 | 80.3 | 83.8 |
+| Toolathlon [31] | 55.6 | 52.8 | 48.8 | 49.1 | 50.6 |
+| SeedClawBench | 66.4 | 64.1 | 57.1 | 63.8 | 66.6 |
 
 Table 2 Automatic evaluation for complex daily-life consultation and tool-augmented assistance in Pass@1.
 
@@ -363,13 +381,18 @@ Doubao Multi-Turn Bench Doubao Multi-Turn Bench is a Seed-developed benchmark co
 
 SeedClawBench SeedClawBench is a Seed-developed internal benchmark for evaluating practical agentic assistance in OpenClaw-style user-facing scenarios. The benchmark contains 100 tasks constructed from Ark online usage logs and crowdsourced OpenClaw tasks, covering realistic workflows where an agent must call tools, use skills, process intermediate artifacts, and deliver a final result. Its task categories include data processing and analysis, finance and accounting, daily office work, daily-life assistance, system and feature development, creative design, and customer-service or sales scenarios, with data processing, daily office work, and daily-life tasks accounting for the majority of the benchmark. The benchmark is built from more than 5,000 online Ark tasks and more than 600 crowdsourced tasks: tasks are first automatically tagged by scenario, then manually rewritten according to task volume and difficulty requirements, and finally reviewed with task-specific rubrics and ground truth.
 
-SeedClawBench uses an Agent-as-Judge automatic evaluation protocol. The judge reads the agent transcript, tool trace, final deliverable, and external state snapshots, then calls read-only tools to collect evidence for each rubric item and outputs a binary judgment with an evidence chain. Since OpenClaw tasks may produce heterogeneous artifacts such as PDFs, spreadsheets, images, and videos, the evaluation system provides corresponding evaluation skills so that the judge can inspect task outputs when needed. The evaluation uses separate internal text and multimodal judging pipelines, rather than relying on a single generic judge for all artifact types. In an initial human-machine agreement study over 37 tasks and 262 comparable rubric items, the automatic judge achieved $89.69\%$ agreement with human annotation, measured as the number of matched rubric judgments divided by the total number of rubric items.
+SeedClawBench uses an Agent-as-Judge automatic evaluation protocol. The judge reads the agent transcript, tool trace, final deliverable, and external state snapshots, then calls read-only tools to collect evidence for each rubric item and outputs a binary judgment with an evidence chain. Since OpenClaw tasks may produce heterogeneous artifacts such as PDFs, spreadsheets, images, and videos, the evaluation system provides corresponding evaluation skills so that the judge can inspect task outputs when needed. The evaluation uses separate internal text and multimodal judging pipelines, rather than relying on a single generic judge for all artifact types. In an initial human-machine agreement study over 37 tasks and 262 comparable rubric items, the automatic judge achieved 89.69% agreement with human annotation, measured as the number of matched rubric judgments divided by the total number of rubric items.
 
 #### 2.3.2 Results
 
 As shown in Table 2, Seed2.1 demonstrates strong capability in complex daily-life consultation and tool-augmented assistance. On tool-use benchmarks, Seed2.1-Pro is particularly competitive: it achieves the highest listed score on MCP-Atlas, reaching 83.8 and outperforming GPT-5.5, Claude-4.7-Opus, and Gemini-3.1-Pro. It also attains a competitive score on Toolathlon, benefiting from Seed2.1's continual, scalable environment learning [17]. Beyond these, it leads on SeedClawBench with 66.6, slightly above GPT-5.5 at 66.4 and Claude-4.7-Opus at 64.1, showing strong performance on realistic OpenClaw-style user-facing agent tasks. Seed2.1-Turbo is already competitive on MCP-Atlas with 80.3, exceeding Claude-4.7-Opus and Gemini-3.1-Pro, while Seed2.1-Pro further strengthens this advantage.
 
-<table><tr><td>Benchmark</td><td>Metric</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1 Pro</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td>Claw-Eval [Multimodal] [76]</td><td>Pass^3</td><td>43.0</td><td>44.0</td><td>27.0</td><td>46.0</td><td>51.0</td></tr><tr><td>Office QA Pro [Multimodal] [41]</td><td>Avg Score</td><td>69.5</td><td>76.5</td><td>72.5</td><td>71.1</td><td>72.2</td></tr><tr><td>WildClawBench [16]</td><td>Avg Score</td><td>65.6</td><td>67.0</td><td>61.1</td><td>62.8</td><td>61.7</td></tr><tr><td>Image2FloorPlan (Inhouse)</td><td>Avg Score</td><td>50.7</td><td>50.2</td><td>55.1</td><td>35.9</td><td>48.0</td></tr></table>
+| Benchmark | Metric | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1 Pro | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| Claw-Eval [Multimodal] [76] | Pass^3 | 43.0 | 44.0 | 27.0 | 46.0 | 51.0 |
+| Office QA Pro [Multimodal] [41] | Avg Score | 69.5 | 76.5 | 72.5 | 71.1 | 72.2 |
+| WildClawBench [16] | Avg Score | 65.6 | 67.0 | 61.1 | 62.8 | 61.7 |
+| Image2FloorPlan (Inhouse) | Avg Score | 50.7 | 50.2 | 55.1 | 35.9 | 48.0 |
 
 Table 3 Multimodal-agent evaluation. Claw-Eval reports Pass^3 (all-three-pass); all other benchmarks report average score. Image2Floorplan is a Seed-developed in-house benchmark.
 
@@ -399,7 +422,7 @@ Image2Floorplan. Image2Floorplan evaluates spatial-structure generation. It is a
 
 In Seed2.1's exploration of professional productivity, we aim to move beyond agents specialized for isolated tasks or fixed environments toward Generalist Computer-Use Agents [50]: systems capable of completing complex workflows across chat, search, browsers, code repositories, files, GUIs, and external tools. Real-world tasks require an agent to understand goals, gather information, perceive screen and interface states, manipulate GUIs, write and execute code, call tools and MCP services, and verify progress over long horizons. From this perspective, the limitations of single-paradigm agents become clear: coding or CLI agents are strong at planning, coding, and tool use but remain brittle on visual interfaces and unexpected screen states, while GUI agents can operate software visually but lack efficient access to code, files, commands, and structured tools. Seed2.1 is therefore designed as a unified digital productivity system that coordinates perception, reasoning, control, action, and execution under a single policy, learning when to see, click, search, code, or call tools, and composing these capabilities into stable, recoverable execution trajectories.
 
-We evaluate this capability on public GUI and computer-use benchmarks together with CreativeWork, a Seed-developed benchmark for hybrid GUI-and-MCP productivity tasks. OSWorld evaluates desktop computer control in real operating-system environments $[70]$, MobileWorld evaluates mobile GUI operation $[29]$ with MCP test split excluded due to deployment issues, and GameWorld evaluates multimodal interaction in browser-game environments $[42]$.
+We evaluate this capability on public GUI and computer-use benchmarks together with CreativeWork, a Seed-developed benchmark for hybrid GUI-and-MCP productivity tasks. OSWorld evaluates desktop computer control in real operating-system environments [70], MobileWorld evaluates mobile GUI operation [29] with MCP test split excluded due to deployment issues, and GameWorld evaluates multimodal interaction in browser-game environments [42].
 
 Importantly, we run these benchmarks under the Generalist Computer-Use Agent setting rather than a GUI-only one: beyond mouse-and-keyboard control, the agent is also granted the general, code-agent-style actions natural to each environment—for example, on OSWorld it may issue Bash commands, run scripts, and manipulate the file system alongside GUI operations. CreativeWork complements these public benchmarks by targeting real productivity scenarios that demand coordinated GUI and MCP use. It spans three representative environments—Notion, Canva, and Figma—covering document management, visual design, and interface editing, and rather than testing GUI or tool use in isolation, each task asks the agent to interpret an open-ended goal, decompose it, and decide on its own when to act through a tool call and when to fall back to the interface. By construction, the two modalities are tightly interleaved: MCP handles structured operations such as creating pages, duplicating documents, generating assets, and editing object properties, while the GUI carries what tools cannot—reading layouts, navigating property panels, resolving spatial references, inspecting visual results, and confirming the final state on screen.
 
@@ -410,7 +433,12 @@ Figure 5 Efficiency of the Generalist Computer-Use Agent (CUA) setting on OSWorl
 
 As shown in Table 4, Seed2.1 demonstrates strong capability as a unified digital agent across desktop, mobile, creative-productivity, and browser-game environments. On OSWorld, Seed2.1-Pro reaches 78.2, outperforming 3.1-Pro and approaching GPT-5.5, showing strong general computer-use capability in realistic operating-system workflows. On MobileWorld GUI-only, both Seed2.1-Turbo and Seed2.1-Pro substantially outperform the listed frontier baselines, with Seed2.1-Pro reaching 73.3 compared with GPT-5.5 at 62.4, Claude-4.7-Opus at 56.4, and 3.1-Pro at 58.1. On CreativeWork, Seed2.1-Pro achieves the highest listed score at 42.5, while Seed2.1-Trubo remains above GPT-5.5, Claude-4.7-Opus, and 3.1-Pro, indicating strong capability in hybrid GUI-and-MCP productivity workflows. On GameWorld, Seed2.1-Pro outperforms Claude-4.7-Opus and 3.1-Pro, showing that Seed2.1 can also handle interactive multimodal game environments. Overall, these results suggest that Seed2.1 is not limited to text, tools, or code alone, but can coordinate GUI control, tool use, multimodal perception, and long-horizon execution in unified digital-agent workflows.
 
-<table><tr><td>Benchmark</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1 Pro</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td>OSWorld [70]</td><td>78.7</td><td>82.8</td><td>76.2</td><td>76.4</td><td>78.8</td></tr><tr><td>MobileWorld [29]</td><td>54.7</td><td>57.1</td><td>48.4</td><td>70.0</td><td>73.1</td></tr><tr><td>CreativeWork</td><td>30.5</td><td>28.3</td><td>27.4</td><td>34.5</td><td>42.5</td></tr><tr><td>GameWorld [42]</td><td>34.1</td><td>26.5</td><td>21.2</td><td>25.9</td><td>31.2</td></tr></table>
+| Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1 Pro | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- |
+| OSWorld [70] | 78.7 | 82.8 | 76.2 | 76.4 | 78.8 |
+| MobileWorld [29] | 54.7 | 57.1 | 48.4 | 70.0 | 73.1 |
+| CreativeWork | 30.5 | 28.3 | 27.4 | 34.5 | 42.5 |
+| GameWorld [42] | 34.1 | 26.5 | 21.2 | 25.9 | 31.2 |
 
 Table 4 Generalist Computer-Use Agent evaluation. CreativeWork is a Seed-developed benchmark for hybrid GUI-and-MCP productivity tasks.
 
@@ -464,7 +492,7 @@ During Seed 2.1 development, we invited Coding Plan developers to participate in
 
 Crowdsourced developer testing offers direct evidence of Seed2.1-Pro's usefulness in real engineering workflows, as shown in Figure 6. Conducted inside Trae, the evaluation drew on authentic tasks contributed by professional developers from their own repositories, closely mirroring day-to-day production work. Each task was executed with the same repository, prompt, and runtime setup, with model identities hidden from reviewers. Seed2.1-Pro was compared head-to-head against a strong frontier reference, Claude Opus 4.7, under a controlled preference protocol with multi-dimensional human ratings, ensuring that the results reflect genuine completion quality rather than surface-level impressions.
 
-Across 167 valid head-to-head tasks, developer preference was nearly evenly split, with Seed2.1-Pro preferred in 81 cases and Claude Opus 4.7 in 86 cases. This corresponds to a $48.5\%$ win rate, placing Seed2.1-Pro at practical parity with Claude Opus 4.7 on production-grade tasks; the two models also achieved the same mean score across the six rating dimensions (3.967 each). On artifact quality, Seed2.1-Pro produced fully correct, ready-to-use solutions on 29.3% of tasks, compared with 20.4% for the reference model (Pass@1). It also maintained a comparable acceptable-delivery rate (94.0% vs. 92.2%) and produced no severely broken deliverables (0.0% vs. 2.4%), resulting in a higher delivery-completeness score (3.97 vs. 3.83). These results suggest that Seed2.1-Pro is particularly strong in the quality of shipped artifacts, combining a higher rate of first-pass-correct outputs with a clean failure floor.
+Across 167 valid head-to-head tasks, developer preference was nearly evenly split, with Seed2.1-Pro preferred in 81 cases and Claude Opus 4.7 in 86 cases. This corresponds to a 48.5% win rate, placing Seed2.1-Pro at practical parity with Claude Opus 4.7 on production-grade tasks; the two models also achieved the same mean score across the six rating dimensions (3.967 each). On artifact quality, Seed2.1-Pro produced fully correct, ready-to-use solutions on 29.3% of tasks, compared with 20.4% for the reference model (Pass@1). It also maintained a comparable acceptable-delivery rate (94.0% vs. 92.2%) and produced no severely broken deliverables (0.0% vs. 2.4%), resulting in a higher delivery-completeness score (3.97 vs. 3.83). These results suggest that Seed2.1-Pro is particularly strong in the quality of shipped artifacts, combining a higher rate of first-pass-correct outputs with a clean failure floor.
 
 A separate composite usability rating, which incorporates both the process experience and the delivered output, reveals a more nuanced picture. Seed2.1-Pro reaches the top “fully usable” tier more often than Claude Opus 4.7 (58.7% vs. 54.5%), but it also falls into the “unusable” tier more frequently (11.4% vs. 7.8%), indicating a higher-variance profile. These unusable cases are primarily associated with looser instruction following and boundary adherence (3.96 vs. 4.11 and 4.16 vs. 4.38), rather than with severely broken code, which is consistent with the strong artifact-quality floor described above. By task type, Seed2.1-Pro’s advantage is concentrated in maintenance-style work, including code comprehension, refactoring, and bug fixing, where it is preferred on roughly 60–70% of tasks. This aligns with its strengths in task planning and reliable delivery, while also pointing to greenfield zero-to-one generation and tighter in-scope discipline as important directions for the next iteration.
 
@@ -557,7 +585,7 @@ Sparse recovery on held-out data — actual test-run output
 
 Design trade-offs
 
-Interface: predict keeps one-step semantics through the pipeline; multi-step rollout lives in simulate; score defaults to open-loop multi-step R² (more realistic for discrete systems) with a multi\_step=False fallback.
+Interface: predict keeps one-step semantics through the pipeline; multi-step rollout lives in simulate; score defaults to open-loop multi-step R² (more realistic for discrete systems) with a multi_step=False fallback.
 
 Vs. the continuous ODE path: differentiation is dropped entirely — the target is x[k+1] directly, instead of an estimated derivative.
 
@@ -565,11 +593,11 @@ Limitations: no separate x/u libraries (use GeneralizedLibrary if needed); open-
 
 Independent expert review
 
-Why it won: the reviewer credited it for building fit / predict / score / simulate / equations / print directly into the existing \_core.py, a default open-loop multi-step score that can switch to one-step, and the richest example in the group — 1D logistic, a 2D dual-control system and a joint polynomial+Fourier identification with plotting — whose coefficient recovery it verified before re-running the repository's full test suite to confirm no regression.
+Why it won: the reviewer credited it for building fit / predict / score / simulate / equations / print directly into the existing _core.py, a default open-loop multi-step score that can switch to one-step, and the richest example in the group — 1D logistic, a 2D dual-control system and a joint polynomial+Fourier identification with plotting — whose coefficient recovery it verified before re-running the repository's full test suite to confirm no regression.
 
-Relative standing: the alternative submission was praised for the cleanest module boundary (a standalone new module, zero edits to \_core.py) and a GeneralizedLibrary[Polynomial, Fourier] default that maps straight onto the requirement — but once its environment was missing sklearn it fell back to static review only, never running the example or lint, so for a task that explicitly asked to prove sparse recovery from noisy data it carried the lowest landing confidence.
+Relative standing: the alternative submission was praised for the cleanest module boundary (a standalone new module, zero edits to _core.py) and a GeneralizedLibrary[Polynomial, Fourier] default that maps straight onto the requirement — but once its environment was missing sklearn it fell back to static review only, never running the example or lint, so for a task that explicitly asked to prove sparse recovery from noisy data it carried the lowest landing confidence.
 
-Noted trade-off: the reviewer flagged that satisfying the differentiation\_method=None contract implicitly through inheritance lightly under-honored the explicit API constraint, and that the run was on the longer side.
+Noted trade-off: the reviewer flagged that satisfying the differentiation_method=None contract implicitly through inheritance lightly under-honored the explicit API constraint, and that the run was on the longer side.
 
 Result Asked to add a discrete-time controlled-system identifier to PySINDy under strict architecture, dependency and style constraints, the model first probed the existing pipeline, then added a DiscreteSINDyControl estimator that reuses the FeatureLibrary → Optimizer → BaseEstimator stack, binds the regression target to x[k+1] (no differentiation), and expands multi-column control inputs into proper cross terms. Crucially, it was the one submission that backed every claim with an actual run — debugging its own numerical overflow, recovering the exact ground-truth equations (R² ≈ 1.0 across linear, logistic and trigonometric systems), re-running the full test suite with zero regressions, and shipping a flake8-clean diff with the scaffolding removed.
 
@@ -578,7 +606,25 @@ Figure 6 The case of Seed2.1 with Scientific-ML library feature dev task.
 
 The execution and scoring pipeline is containerized. Each task is solved and scored in a clean task-specific runtime, so changes made by the agent, including dependency installation, configuration updates, and environment modifications, are reflected in the final evaluation result. This makes the benchmark closer to real Trae usage, where successful completion depends not only on producing code, but also on making the repository run correctly.
 
-<table><tr><td>Category</td><td>Benchmark</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1-Pro</td><td>Seed2.1-Turbo</td><td>Seed2.1-Pro</td></tr><tr><td rowspan="7">Open Benchmarks</td><td>Terminal-Bench 2.1 [38, 54]</td><td>73.8</td><td>71.7</td><td>70.7</td><td>67.6</td><td>71.0</td></tr><tr><td>SWE-Pro Bench [13]</td><td>58.6</td><td>64.3</td><td>54.2</td><td>57.0</td><td>57.5</td></tr><tr><td>CyberGym [65]</td><td>81.8</td><td>73.1</td><td>-</td><td>67.0</td><td>70.2</td></tr><tr><td>ProgramBench [73]</td><td>0.5/5.5/65.9</td><td>0/2.5/52.1</td><td>0/1/40.7</td><td>0/0/49.4</td><td>0/1/50.3</td></tr><tr><td>NL2Repo-Bench [15]</td><td>45.1</td><td>58.2</td><td>33.4</td><td>43.7</td><td>47.0</td></tr><tr><td>SWE-Atlas [46]</td><td>44.7</td><td>38.7</td><td>23.6</td><td>30.6</td><td>35.2</td></tr><tr><td>DeepSWE [52]</td><td>70.0</td><td>54.0</td><td>10.0</td><td>23.0</td><td>32.7</td></tr><tr><td rowspan="10">Trae</td><td>Web Bench</td><td>81.3</td><td>75.0</td><td>71.9</td><td>73.6</td><td>78.4</td></tr><tr><td>SeedKernelBench</td><td>9.14x</td><td>10.70x</td><td>-</td><td>8.60x</td><td>9.21x</td></tr><tr><td>Repo Env</td><td>90.0</td><td>63.3</td><td>57.1</td><td>46.7</td><td>55.0</td></tr><tr><td>Artifacts</td><td>56.0</td><td>53.0</td><td>48.0</td><td>47.0</td><td>51.0</td></tr><tr><td>Error Fix Python</td><td>76.0</td><td>76.0</td><td>75.5</td><td>74.0</td><td>70.7</td></tr><tr><td>Error Fix JS</td><td>79.4</td><td>78.2</td><td>77.1</td><td>69.4</td><td>74.6</td></tr><tr><td>Error Fix Java</td><td>65.0</td><td>73.3</td><td>62.5</td><td>66.7</td><td>66.7</td></tr><tr><td>Error Fix Go</td><td>70.0</td><td>66.7</td><td>60.0</td><td>56.7</td><td>63.3</td></tr><tr><td>Code Gen Python</td><td>73.3</td><td>83.3</td><td>71.7</td><td>73.3</td><td>75.6</td></tr><tr><td>Code Gen JS</td><td>76.0</td><td>66.4</td><td>65.3</td><td>59.7</td><td>62.4</td></tr></table>
+| Category | Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1-Pro | Seed2.1-Turbo | Seed2.1-Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| Open Benchmarks | Terminal-Bench 2.1 [38, 54] | 73.8 | 71.7 | 70.7 | 67.6 | 71.0 |
+| Open Benchmarks | SWE-Pro Bench [13] | 58.6 | 64.3 | 54.2 | 57.0 | 57.5 |
+| Open Benchmarks | CyberGym [65] | 81.8 | 73.1 | - | 67.0 | 70.2 |
+| Open Benchmarks | ProgramBench [73] | 0.5/5.5/65.9 | 0/2.5/52.1 | 0/1/40.7 | 0/0/49.4 | 0/1/50.3 |
+| Open Benchmarks | NL2Repo-Bench [15] | 45.1 | 58.2 | 33.4 | 43.7 | 47.0 |
+| Open Benchmarks | SWE-Atlas [46] | 44.7 | 38.7 | 23.6 | 30.6 | 35.2 |
+| Open Benchmarks | DeepSWE [52] | 70.0 | 54.0 | 10.0 | 23.0 | 32.7 |
+| Trae | Web Bench | 81.3 | 75.0 | 71.9 | 73.6 | 78.4 |
+| Trae | SeedKernelBench | 9.14x | 10.70x | - | 8.60x | 9.21x |
+| Trae | Repo Env | 90.0 | 63.3 | 57.1 | 46.7 | 55.0 |
+| Trae | Artifacts | 56.0 | 53.0 | 48.0 | 47.0 | 51.0 |
+| Trae | Error Fix Python | 76.0 | 76.0 | 75.5 | 74.0 | 70.7 |
+| Trae | Error Fix JS | 79.4 | 78.2 | 77.1 | 69.4 | 74.6 |
+| Trae | Error Fix Java | 65.0 | 73.3 | 62.5 | 66.7 | 66.7 |
+| Trae | Error Fix Go | 70.0 | 66.7 | 60.0 | 56.7 | 63.3 |
+| Trae | Code Gen Python | 73.3 | 83.3 | 71.7 | 73.3 | 75.6 |
+| Trae | Code Gen JS | 76.0 | 66.4 | 65.3 | 59.7 | 62.4 |
 
 Table 5 Coding-agent evaluation across public and Trae-oriented benchmarks. For ProgramBench, results are reported as resolved / almost resolved / average pass rate, where “almost resolved” denotes tasks with at least 95% pass rate. For SeedKernelBench, results are reported as average speedup ratios, where higher is better.
 
@@ -646,7 +692,7 @@ Create a complete interactive introductory tutorial on artificial intelligence, 
 ![](images/51b388e68d6d2341ec9879c0e5bea3eef2b691653d018cc47f8a2e5091c84c43.webp)  
 Figure 12 Generated homepage for the interactive intro-to-AI tutorial website. The artifact presents a complete beginner-oriented AI course with chapter navigation, course progress, learning statistics, and a minimal visual design.
 
-This case evaluates whether the agent can transform a broad educational product request into a structured interactive learning website. The generated artifact organizes the course into beginner-friendly chapters, presents a clear learning path, and supports interactive learning scenarios such as concept explanation, quizzes, and hands-on examples. It is representative of production coding because the agent must jointly handle curriculum decomposition, information architecture, frontend layout, interaction design, and polished product
+This case evaluates whether the agent can transform a broad educational product request into a structured interactive learning website. The generated artifact organizes the course into beginner-friendly chapters, presents a clear learning path, and supports interactive learning scenarios such as concept explanation, quizzes, and hands-on examples. It is representative of production coding because the agent must jointly handle curriculum decomposition, information architecture, frontend layout, interaction design, and polished product delivery.
 
 ## Case 3: International City Homepage for Shanghai
 
@@ -667,11 +713,15 @@ Frontier research scenarios represent some of the most demanding use cases for L
 
 ### 4.1 Benchmark Results
 
-The frontier research evaluation suite focuses on tasks that go beyond routine productivity and require research-level problem solving. We evaluate on four benchmarks, each targeting a distinct capability axis: PostTrainBench $[47]$ tests whether LLM agents can automate LLM post-training pipelines under bounded compute; FrontierScience-Research $[62]$ requires multi-step scientific reasoning grounded in domain literature; FrontierCS $[36]$ poses open-ended computer-science problems whose solution quality can be objectively
+The frontier research evaluation suite focuses on tasks that go beyond routine productivity and require research-level problem solving. We evaluate on four benchmarks, each targeting a distinct capability axis: PostTrainBench [47] tests whether LLM agents can automate LLM post-training pipelines under bounded compute; FrontierScience-Research [62] requires multi-step scientific reasoning grounded in domain literature; FrontierCS [36] poses open-ended computer-science problems whose solution quality can be objectively measured; and HorizonMath [59] targets research-level mathematical discovery on predominantly unsolved problems with automatic verification.
 
-measured; and HorizonMath [59] targets research-level mathematical discovery on predominantly unsolved problems with automatic verification.
-
-<table><tr><td>Benchmark</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1 Pro</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td>PostTrainBench [47]</td><td>25.0</td><td>27.4</td><td>-</td><td>18.3</td><td>16.5</td></tr><tr><td>FrontierScience-Research [62]</td><td>33.9</td><td>20.0</td><td>16.7</td><td>33.3</td><td>28.3</td></tr><tr><td rowspan="2">FrontierCS [36]</td><td>41.0 / 40.0</td><td rowspan="2">-</td><td>43.8 / 44.1</td><td>33.5 / 33.4</td><td>29.1 / 28.2</td></tr><tr><td>58.6</td><td>64.4</td><td>50.8</td><td>46.3</td></tr><tr><td>HorizonMath [59]</td><td>7.1</td><td>4.0</td><td>4.0</td><td>2.0</td><td>2.0</td></tr></table>
+| Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1 Pro | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- |
+| PostTrainBench [47] | 25.0 | 27.4 | - | 18.3 | 16.5 |
+| FrontierScience-Research [62] | 33.9 | 20.0 | 16.7 | 33.3 | 28.3 |
+| FrontierCS [36] | 41.0 / 40.0 | - | 43.8 / 44.1 | 33.5 / 33.4 | 29.1 / 28.2 |
+| FrontierCS [36] | 58.6 | - | 64.4 | 50.8 | 46.3 |
+| HorizonMath [59] | 7.1 | 4.0 | 4.0 | 2.0 | 2.0 |
 
 Table 6 Frontier research evaluation. FrontierCS evaluates open-ended computer-science problem solving and reports three official sub-scores for each available model.  
 As shown in Table 6, Seed2.1 delivers competitive performance across frontier research scenarios that demand advanced reasoning, verification, and long-horizon planning. On FrontierScience-Research, Seed2.1 Turbo scores 33.3, within 0.6 points of GPT-5.5 (33.9) and nearly double the scores of Claude-4.7 Opus (20.0) and Gemini-3.1 Pro (16.7). On FrontierCS, Seed2.1 reports results across all three official sub-scores, confirming its ability to sustain open-ended computer-science problem solving over extended reasoning horizons.
@@ -680,23 +730,28 @@ As shown in Table 6, Seed2.1 delivers competitive performance across frontier re
 
 Seed2.1 Deep Think is an inference-time reasoning configuration designed for complex reasoning tasks in frontier research and advanced engineering. Unlike standard inference modes that directly produce a final response, Deep Think executes an automated loop of reason → verify → revise → select. Within this loop the model can invoke web search to retrieve domain literature and use sandbox-based code execution to test intermediate hypotheses, check implementation details, and refine candidate solutions before committing to a final answer. The pipeline is modular: individual components—search, code execution, verifiers, external harnesses, task-specific toolchains—can be swapped or extended. This architecture makes Deep Think especially suitable for problems where correctness depends on multi-step reasoning, executable validation, and iterative refinement.
 
-<table><tr><td>Benchmark</td><td>Seed2.1 Pro</td><td>Seed2.1 Deep Think</td><td>Gemini-3.1 Pro</td><td>Gemini-3.1 Deep Think</td></tr><tr><td>IMO 2025</td><td>65.2</td><td>81.0</td><td>-</td><td>81.5</td></tr><tr><td>IMOProof-Adv [35]</td><td>54.3</td><td>83.8</td><td>49.0</td><td>76.7</td></tr><tr><td>IPho 2025</td><td>79.3</td><td>89.0</td><td>76.3</td><td>87.7</td></tr><tr><td>FrontierScience-Research [62]</td><td>33.3</td><td>40.7</td><td>16.7</td><td>23.3</td></tr></table>
+| Benchmark | Seed2.1 Pro | Seed2.1 Deep Think | Gemini-3.1 Pro | Gemini-3.1 Deep Think |
+| --- | --- | --- | --- | --- |
+| IMO 2025 | 65.2 | 81.0 | - | 81.5 |
+| IMOProof-Adv [35] | 54.3 | 83.8 | 49.0 | 76.7 |
+| IPho 2025 | 79.3 | 89.0 | 76.3 | 87.7 |
+| FrontierScience-Research [62] | 33.3 | 40.7 | 16.7 | 23.3 |
 
 Table 7 Frontier research evaluation results of Seed2.1 Deep Think.
 
-As shown in Table 7, Seed2.1 Deep Think substantially outperforms Seed2.1 Pro and reaches a level competitive with—or exceeding—Gemini-3.1 Deep Think: it scores 81.0 vs. 81.5 on IMO 2025, 83.8 vs. 76.7 on IMOProofAdv, and 40.7 vs. 23.3 on FrontierScience-Research. These gains suggest that iterative reasoning with tool-assisted verification is an effective path for improving scientific-research assistance. More broadly, the results indicate that Seed2.1 is moving beyond standard coding and question-answering toward research-oriented agentic workflows, where models decompose problems, reason through domain constraints, verify intermediate results, and accelerate scientific exploration.
+As shown in Table 7, Seed2.1 Deep Think substantially outperforms Seed2.1 Pro and reaches a level competitive with—or exceeding—Gemini-3.1 Deep Think: it scores 81.0 vs. 81.5 on IMO 2025, 83.8 vs. 76.7 on IMOProof-Adv, and 40.7 vs. 23.3 on FrontierScience-Research. These gains suggest that iterative reasoning with tool-assisted verification is an effective path for improving scientific-research assistance. More broadly, the results indicate that Seed2.1 is moving beyond standard coding and question-answering toward research-oriented agentic workflows, where models decompose problems, reason through domain constraints, verify intermediate results, and accelerate scientific exploration.
 
 ### 4.3 Scientific and Mathematical Research Assistance
 
 Beyond benchmark-style evaluation, we further examine whether Seed2.1 can assist frontier research workflows where success requires domain understanding, long-horizon reasoning, tool use, and iterative verification. We focus on two representative settings: physics-oriented scientific computing and exploratory mathematical construction.
 
-Physics-oriented scientific computing. In a representative physics case, Seed2.1 is asked to implement form-factor quadrature and assemble z\_core for frozen-core quasiparticle band narrowing. Unlike ordinary programming tasks, this task requires the model to connect domain theory, numerical formulas, element-specific data files, executable code, and verifier feedback. The model must read task requirements and theoretical formulas, inspect sodium and aluminum core data, implement the required numerical pipeline, and iteratively repair the solution according to verifier feedback.
+Physics-oriented scientific computing. In a representative physics case, Seed2.1 is asked to implement form-factor quadrature and assemble z_core for frozen-core quasiparticle band narrowing. Unlike ordinary programming tasks, this task requires the model to connect domain theory, numerical formulas, element-specific data files, executable code, and verifier feedback. The model must read task requirements and theoretical formulas, inspect sodium and aluminum core data, implement the required numerical pipeline, and iteratively repair the solution according to verifier feedback.
 
 This case is representative of frontier scientific computing because success depends on far more than code generation: the model must understand the scientific objective, translate formulas into numerically stable procedures, respect environment constraints (e.g., no external dependencies beyond NumPy/SciPy), repair edge cases exposed by the verifier, and produce reproducible artifacts. As shown in Figure 14, Seed2.1 can operate within domain-specific research-engineering workflows where theory, computation, and verification are tightly coupled.
 
 Mathematical research assistance. We also evaluate Seed2.1's ability to assist exploratory mathematical research. Beyond solving benchmark-style math problems, research assistance requires the model to help mathematicians search for constructions, test proof ideas, and reduce the trial-and-error cost of constructive arguments. Related public evaluations include HorizonMath and other recent mathematical reasoning benchmarks [1, 4, 35, 59].
 
-A representative case comes from research on the local geometry of oscillatory integrals on three-dimensional Riemannian manifolds $[12]$. In this interaction, mathematicians used Seed2.1 to search for an explicit construction related to the second item of Theorem 2.7. Seed2.1 produced a correct construction example that helped guide the complete metric construction and proof. The final theorem argument and construction example were independently verified by the researchers.
+A representative case comes from research on the local geometry of oscillatory integrals on three-dimensional Riemannian manifolds [12]. In this interaction, mathematicians used Seed2.1 to search for an explicit construction related to the second item of Theorem 2.7. Seed2.1 produced a correct construction example that helped guide the complete metric construction and proof. The final theorem argument and construction example were independently verified by the researchers.
 
 As shown in Figure 15, this case suggests that Seed2.1 can support frontier mathematical exploration by generating candidate constructions and compressing the trial-and-error cost in constructive proof development.
 
@@ -708,21 +763,21 @@ Seed for Seed explores how Seed2.1 can support the model-development lifecycle i
 
 #### 4.4.1 Overview
 
-To make this capability concrete, we present representative cases spanning these loops. Across these cases a common pattern emerges: humans define goals and quality gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts. (summarized in Table 8). Across these cases a common pattern emerges: humans define goals and quality gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts.
+To make this capability concrete, we present representative cases spanning these loops. Across these cases a common pattern emerges: humans define goals and quality gates, while agents execute long-horizon iterative workflows—inspecting intermediate results, repairing failures, and consolidating reusable artifacts (summarized in Table 8).
 
 #### Task Overview
 
 The current directory contains the following files and folders:
 
-- \`instruction.md\`: Task requirements and environment description.
+- `instruction.md`: Task requirements and environment description.
 
-- 'THEORY.md': Theoretical background and formulas.
+- `THEORY.md`: Theoretical background and formulas.
 
-- \`Na/': Development set data for Sodium.
+- `Na/`: Development set data for Sodium.
 
-- \`Al/': Development set data for Aluminum.
+- `Al/`: Development set data for Aluminum.
 
-You need to implement the form-factor quadrature and assemble 'z\_core'. Please carefully read the task requirements in 'instruction.md' and 'THEORY.md', and write a script named 'run\_qp.py' for frozen-core quasiparticle band-narrowing.
+You need to implement the form-factor quadrature and assemble `z_core`. Please carefully read the task requirements in `instruction.md` and `THEORY.md`, and write a script named `run_qp.py` for frozen-core quasiparticle band-narrowing.
 
 #### Assistant:
 
@@ -744,18 +799,18 @@ execute_bash(command="tail -10 /workspace/Na/atomic_core_1s.csv")
 
 #### [Stage 2: Environment Probing & Base Setup]
 
-execute\_bash(command="julia -e 'using DFTK; println(DFTK.version())'") execute\_bash(command="echo \$JULIA\_PROJECT")
-execute\_bash(command="ls -la /nix/store/ | grep julia")
-execute\_bash(command="which python3 && python3 --version")
-execute\_bash(command="python3 -c \"import numpy; import scipy...\"")
+execute_bash(command="julia -e 'using DFTK; println(DFTK.version())'") execute_bash(command="echo $JULIA_PROJECT")
+execute_bash(command="ls -la /nix/store/ | grep julia")
+execute_bash(command="which python3 && python3 --version")
+execute_bash(command="python3 -c \"import numpy; import scipy...\"")
 [Observation: Verified Python3 with numpy/scipy exists, but Pandas might be risky. Julia executable needs to be located.]
 
-execute\_bash(command="find / -name julia -type f -executable 2>/dev/null")
-execute\_bash(command="apt-get update && apt-get install -y julia")
-execute\_bash(command="mkdir -p /workspace/downloads/")
-str\_replace\_editor(command="create", path="/workspace/downloads/run\_qp.py")
+execute_bash(command="find / -name julia -type f -executable 2>/dev/null")
+execute_bash(command="apt-get update && apt-get install -y julia")
+execute_bash(command="mkdir -p /workspace/downloads/")
+str_replace_editor(command="create", path="/workspace/downloads/run_qp.py")
 [OVER 6 EDITING OPERATIONS]
-str\_replace\_editor(command="create", path="/workspace/downloads/method.md")
+str_replace_editor(command="create", path="/workspace/downloads/method.md")
 
 #### [Stage 3: First Verifier Feedback & Deep Code Refinement]
 
@@ -795,19 +850,19 @@ execute_bash(command="ls -lh /workspace/downloads/")
 
 --- method.md ---
 
-\# Method for Frozen-Core Quasiparticle Band Narrowing
+# Method for Frozen-Core Quasiparticle Band Narrowing
 
-\#\# Overview
+## Overview
 
 This implementation computes the frozen-core quasiparticle (QP) correction to Kohn-Sham (KS) band energies using the formula:
 
-E\_QP(n,k) - E\_F = z\_core(n,k) \* (E\_KS(n,k) - E\_F)
+E_QP(n,k) - E_F = z_core(n,k) * (E_KS(n,k) - E_F)
 
-where \`z\_core\` is the core renormalization factor.
+where `z_core` is the core renormalization factor.
 
 ...
 
---- run\_qp.py ---
+--- run_qp.py ---
 
 ```python
 import XXX
@@ -903,9 +958,9 @@ We highlight seven of the above cases with quantitative or qualitative evidence,
 
 Eval Loop: Automated External Benchmark Integration. Automated benchmark integration pipeline (Figure 17). Given only a repository URL, the agent autonomously executes an 11-step pipeline—from cloning and analyzing the external benchmark, through code generation and infrastructure deployment, to iterative score alignment—producing a production-ready evaluation that faithfully reproduces published baselines. The baselines table shows correctness, latency, tool usage, and cost for the internally aligned configuration (Claude Code CLI + Opus 4.6) across four corpus × format settings (N = 133 questions; exact-match tolerance = 0%), reproduced from the OfficeQA Pro paper §3.2. The entire integration, which previously required approximately three engineer-days per benchmark, completes in roughly six hours with zero human intervention after the initial URL input.
 
-Eval Loop: From Scores to Root Causes. ProEval capability audit of Seed 2.0 Pro on puzzle\_zero\_shot (250 questions, 25 types; Figure 18). Through 5 iterative rounds with 241 targeted probe questions (95+55+30+31+30), the dual-agent system (Post-Eval + Auto-Eval) discovered that 18 percentage points of failures (across 8 representative puzzle types) were false negatives caused by evaluator design flaws (format matching, single-answer acceptance). After correction, true capability is substantially higher than surface scores suggest. The audit precisely identified three hard capacity limits — search depth (Sudoku cliff at 27 givens), global constraint integration (Skyscrapers cliff at n=6), and generative vocabulary — and demonstrated that expert-level prompt engineering has zero effect on capacity-bounded tasks. The complete audit, which would require weeks of manual expert analysis, was completed autonomously by the agent system.
+Eval Loop: From Scores to Root Causes. ProEval capability audit of Seed 2.0 Pro on puzzle_zero_shot (250 questions, 25 types; Figure 18). Through 5 iterative rounds with 241 targeted probe questions (95+55+30+31+30), the dual-agent system (Post-Eval + Auto-Eval) discovered that ~18 percentage points of failures (across 8 representative puzzle types) were false negatives caused by evaluator design flaws (format matching, single-answer acceptance). After correction, true capability is substantially higher than surface scores suggest. The audit precisely identified three hard capacity limits — search depth (Sudoku cliff at 27 givens), global constraint integration (Skyscrapers cliff at n=6), and generative vocabulary — and demonstrated that expert-level prompt engineering has zero effect on capacity-bounded tasks. The complete audit, which would require weeks of manual expert analysis, was completed autonomously by the agent system.
 
-Data Loop: Autonomous Rule Iteration for Pre-training Data Cleaning. As shown in Figure 19, Evaluator and Optimizer agents alternate per round under a precision $\geq 0.95$ gate; iteration runs until the 300M token budget is exhausted. The recall progression curve (top-right) shows Seed 2.1 Pro tracking GPT-5.5 throughout the 300M-token budget, reaching $43.3\%$ vs. $44.5\%$ validation recall. Claude Opus 4.8 leads at $51.6\%$. All runs fully autonomous, no human intervention.
+Data Loop: Autonomous Rule Iteration for Pre-training Data Cleaning. As shown in Figure 19, Evaluator and Optimizer agents alternate per round under a precision ≥ 0.95 gate; iteration runs until the 300M token budget is exhausted. The recall progression curve (top-right) shows Seed 2.1 Pro tracking GPT-5.5 throughout the 300M-token budget, reaching 43.3% vs. 44.5% validation recall. Claude Opus 4.8 leads at 51.6%. All runs fully autonomous, no human intervention.
 
 ![](images/b3631683c3a8f65cdcb54c08ab2284acd77495ebc705e4fcca6df3270f5969a1.webp)  
 Figure 17 Eval Loop: automated external benchmark integration.
@@ -916,9 +971,9 @@ Figure 18 Eval Loop: from scores to root causes.
 ![](images/7858bb03d9d0edb4ef859eeb4dde598c67d1c567742d68ade04dd08f3e84cbfb.webp)  
 Figure 19 Data Loop: autonomous rule iteration for pre-training data cleaning.
 
-Training Loop: Data-Synthesis-Driven SFT Improvement. A Master Agent orchestrator dispatches an Actor Agent (data synthesis, fork, train, deploy) and a Critic Agent (independent evaluation) in a closed loop (Figure 20). Each iter round launches up to 5 parallel SFT variants spanning a learning-rate × data-mixture sweep, runs the full 5-stage pipeline (data → train → deploy → eval → stop), and ends with the Master Agent selecting a champion and deriving the next-iter strategy. Across 3 iter rounds and 13 experiments over 4.9 days, the champion's score rose from 0.40 (baseline) to 0.70 (+75
+Training Loop: Data-Synthesis-Driven SFT Improvement. A Master Agent orchestrator dispatches an Actor Agent (data synthesis, fork, train, deploy) and a Critic Agent (independent evaluation) in a closed loop (Figure 20). Each iter round launches up to 5 parallel SFT variants spanning a learning-rate × data-mixture sweep, runs the full 5-stage pipeline (data → train → deploy → eval → stop), and ends with the Master Agent selecting a champion and deriving the next-iter strategy. Across 3 iter rounds and 13 experiments over 4.9 days, the champion's score rose from 0.40 (baseline) to 0.70 (+75%).
 
-Training Loop: GUI Trajectory Diagnosis and Auto-Correction. As illustrated in Figure 21, from a single Rollout batch, the system captures a failed trajectory and a success trajectory for a real-world GUI task: purchasing the cheapest high-speed train ticket on Ctrip from Beijing to Shanghai on June 22, 2026. Action-level diff localizes the first divergence to step 8: the failed agent skipped the price-sort tab and selected the cheapest train visible under the default order, G531 at ¥576, while the success trajectory first sorted by price and selected the true lowest-fare option, D11 at ¥296. The failed agent's own reasoning at the divergence step, "picked the visibly-cheapest train," quoted verbatim from assistant\_message, reveals a partial-observability bias caused by relying on the default list order. The system then distills a compact inline correction skill, about 40 tokens, using only locally visible UI state. After injecting the skill, a re-trial succeeds and reduces the fare by 48.6%. The failed/success trajectory pair is then banked as training data, closing both the model-improvement loop, where the skill and trajectory pair become next-round training signal, and the environment-improvement loop, where the same pair informs future question-bank curation. The full diagnosis-and-correction cycle, which would otherwise require hours of manual root-cause analysis, completes in under 30 seconds without human intervention.
+Training Loop: GUI Trajectory Diagnosis and Auto-Correction. As illustrated in Figure 21, from a single Rollout batch, the system captures a failed trajectory and a success trajectory for a real-world GUI task: purchasing the cheapest high-speed train ticket on Ctrip from Beijing to Shanghai on June 22, 2026. Action-level diff localizes the first divergence to step 8: the failed agent skipped the price-sort tab and selected the cheapest train visible under the default order, G531 at ¥576, while the success trajectory first sorted by price and selected the true lowest-fare option, D11 at ¥296. The failed agent's own reasoning at the divergence step, "picked the visibly-cheapest train," quoted verbatim from assistant_message, reveals a partial-observability bias caused by relying on the default list order. The system then distills a compact inline correction skill, about 40 tokens, using only locally visible UI state. After injecting the skill, a re-trial succeeds and reduces the fare by 48.6%. The failed/success trajectory pair is then banked as training data, closing both the model-improvement loop, where the skill and trajectory pair become next-round training signal, and the environment-improvement loop, where the same pair informs future question-bank curation. The full diagnosis-and-correction cycle, which would otherwise require hours of manual root-cause analysis, completes in under 30 seconds without human intervention.
 
 Infra Loop: Multi-Agent Harness for RL Framework Co-Evolution. Given a long-horizon framework re-implementation task, the agent does not begin by editing the target (Figure 22). It first constructs a task-specific multi-agent harness with three specialized roles. The Actor decomposes the task goal, designs an implementation plan, and drives development and testing. It autonomously launches RL experiments to validate its work, and iterates between implementation and verification under a per-round work plan, dispatching round-scoped sub-agents — branch, fix, and investigation workers — as needed. The Critic holds a production-readiness bar strictly stronger than spec compliance. Each round, it dispatches Analyst sub-agents along four axes — code audit, experimental-result interpretation, spec compliance, and production-readiness — against a single source-of-truth requirements file it maintains. Every verdict is anchored in concrete evidence; unverifiable is a first-class outcome. Its deliverable to the Actor is not a score but a remediation packet: what blocks the round, what is rework versus refinement, the minimum next step, and the open questions to resolve before completion. The Monitor sits above the inner Actor–Critic loop. It spawns evidence and review sub-agents to ground-truth claims, distills generalized rules (sediment) into NOTES.md so lessons from round N reduce mistakes in round N+1, and — over longer horizons — evolves the Actor–Critic harness itself toward iteratively better performance. At this snapshot the loop has spanned over one month and 600+ rounds of continuous operation. We deliberately do not report a terminal benchmark: by design, the loop has not terminated.
 
@@ -992,7 +1047,7 @@ Overall, Seed for Seed points toward a self-reinforcing development pattern: bet
 
 [25] Wenyi Hong, Yean Cheng, Zhuoyi Yang, Weihan Wang, Lefan Wang, Xiaotao Gu, Shiyu Huang, Yuxiao Dong, and Jie Tang. Motionbench: Benchmarking and improving fine-grained video motion understanding for vision language models. In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025, pages 8450–8460, 2025.
 
-[26] Jen-Tse Huang, Dasen Dai, Jen-Yuan Huang, Youliang Yuan, Xiaoyuan Liu, Wenxuan Wang, Wenxiang Jiao, Pinjia He, and Zhaopeng Tu. Visfactor: Benchmarking fundamental visual cognition in multimodal large language models. arXiv preprint arXiv:2502.16435, 2025.
+[26] Jen-Tse Huang, Dasen Dai, Jen-Yuan Huang, Youliang Yuan, Xiaoyuan Liu, Wenxuan Wang, Wenxiang Jiao, Pinjia He, and Zhaopeng Tu. Visfactor: Benchmarking fundamental visual cognition in multimodal large language models. arXiv preprint arXiv:2502.16435, 2026.
 
 [27] Zhenpeng Huang, Xinhao Li, Jiaqi Li, Jing Wang, Xiangyu Zeng, Cheng Liang, Tao Wu, Xi Chen, Liang Li, and Limin Wang. Online video understanding: Ovbench and videochat-online. In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2025, Nashville, TN, USA, June 11-15, 2025, pages 3328–3338, 2025.
 
@@ -1012,9 +1067,7 @@ Overall, Seed for Seed points toward a self-reinforcing development pattern: bet
 
 [35] Minh-Thang Luong, Dawsen Hwang, Hoang H Nguyen, Golnaz Ghiasi, Yuri Chervonyi, Insuk Seo, Junsu Kim, Garrett Bingham, Jonathan Lee, Swaroop Mishra, et al. Towards robust mathematical reasoning. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pages 35406–35430, 2025.
 
-[36] Qiuyang Mang, Wenhao Chai, Zhifei Li, Huanzhi Mao, Shang Zhou, Alexander Du, Hanchen Li, Shu Liu, Edwin Chen, Yichuan Wang, Xieting Chu, Zerui Cheng, Yuan Xu, Tian Xia, Zirui Wang, Tianneng Shi, Jianzhu Yao, Yilong Zhao, Qizheng Zhang, Charlie Ruan, Zeyu Shen, Kaiyuan Liu, Runyuan He, Dong Xing, Zerui Li, Zirong Zeng, Yige Jiang, Lufeng Cheng, Ziyi Zhao, Youran Sun, Wesley Zheng, Meiyuwang Zhang, Ruyi Ji, Xuechang
-
-Tu, Zihan Zheng, Zexing Chen, Kangyang Zhou, Zhaozi Wang, Jingbang Chen, Aleksandra Korolova, Peter Henderson, Pramod Viswanath, Vijay Ganesh, Saining Xie, Zhuang Liu, Dawn Song, Sewon Min, Ion Stoica, Joseph E. Gonzalez, Jingbo Shang, and Alvin Cheung. FrontierCS: Evolving challenges for evolving intelligence, 2025. URL https://arxiv.org/abs/2512.15699.
+[36] Qiuyang Mang, Wenhao Chai, Zhifei Li, Huanzhi Mao, Shang Zhou, Alexander Du, Hanchen Li, Shu Liu, Edwin Chen, Yichuan Wang, Xieting Chu, Zerui Cheng, Yuan Xu, Tian Xia, Zirui Wang, Tianneng Shi, Jianzhu Yao, Yilong Zhao, Qizheng Zhang, Charlie Ruan, Zeyu Shen, Kaiyuan Liu, Runyuan He, Dong Xing, Zerui Li, Zirong Zeng, Yige Jiang, Lufeng Cheng, Ziyi Zhao, Youran Sun, Wesley Zheng, Meiyuwang Zhang, Ruyi Ji, Xuechang Tu, Zihan Zheng, Zexing Chen, Kangyang Zhou, Zhaozi Wang, Jingbang Chen, Aleksandra Korolova, Peter Henderson, Pramod Viswanath, Vijay Ganesh, Saining Xie, Zhuang Liu, Dawn Song, Sewon Min, Ion Stoica, Joseph E. Gonzalez, Jingbo Shang, and Alvin Cheung. FrontierCS: Evolving challenges for evolving intelligence, 2025. URL https://arxiv.org/abs/2512.15699.
 
 [37] Ahmed Masry, Mohammed Saidul Islam, Mahir Ahmed, Aayush Bajaj, Firoz Kabir, Aaryaman Kartha, Md Tahmid Rahman Laskar, Mizanur Rahman, Shadikur Rahman, Mehrad Shahmohammadi, et al. Chartqapro: A more diverse and challenging benchmark for chart question answering. arXiv preprint arXiv:2504.05506, 2025.
 
@@ -1032,7 +1085,7 @@ Tu, Zihan Zheng, Zexing Chen, Kangyang Zhou, Zhaozi Wang, Jingbang Chen, Aleksan
 
 [44] Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang, Chen Bo Calvin Zhang, Mohamed Shaaban, John Ling, Sean Shi, et al. Humanity's last exam. arXiv preprint arXiv:2501.14249, 2025.
 
-[45] ARC Prize. Arc agi: The \$1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
+[45] ARC Prize. Arc agi: The $1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
 
 [46] Mohit Raghavendra, Soham Dan, Miguel Romero Calvo, Yannis Yiming He, Johannes Baptist Mols, Gautam Anand, Cole McCollum, Edgar Arakelyan, Vijay Bharadwaj, Andrew Park, Jeff Da, Mohammad Hossein Rezaei, Bing Liu, Brad Kenstler, and Yunzhong He. SWE Atlas: Benchmarking Coding Agents Beyond Issue Resolution. arXiv e-prints, art. arXiv:2605.08366, May 2026. doi: 10.48550/arXiv.2605.08366.
 
@@ -1102,9 +1155,7 @@ Tu, Zihan Zheng, Zexing Chen, Kangyang Zhou, Zhaozi Wang, Jingbang Chen, Aleksan
 
 [79] Renrui Zhang, Dongzhi Jiang, Yichi Zhang, Haokun Lin, Ziyu Guo, Pengshuo Qiu, Aojun Zhou, Pan Lu, Kai-Wei Chang, Yu Qiao, et al. Mathverse: Does your multi-modal llm truly see the diagrams in visual math problems? In European Conference on Computer Vision, pages 169–186. Springer, 2024.
 
-[80] Zehua Zhao, Zhixian Huang, Junren Li, Siyu Lin, Junting Zhou, Fengqi Cao, Kun Zhou, Rui Ge, Tingting Long, Yuexiang Zhu, Yan Liu, Jie Zheng, Junnian Wei, Rong Zhu, Peng Zou, Wenyu Li, Zekai Cheng, Tian Ding, Yaxuan Wang, Yizhao Yan, Tingru Wei, Haowei Ming, Weijie Mao, Chen Sun, Yiming Liu, Zichen Wang, Zuo
-
-Zhang, Tong Yang, Hao Ma, Zhen Gao, and Jian Pei. SUPERChem: A Multimodal Reasoning Benchmark in Chemistry. arXiv e-prints, art. arXiv:2512.01274, December 2025. doi: 10.48550/arXiv.2512.01274.
+[80] Zehua Zhao, Zhixian Huang, Junren Li, Siyu Lin, Junting Zhou, Fengqi Cao, Kun Zhou, Rui Ge, Tingting Long, Yuexiang Zhu, Yan Liu, Jie Zheng, Junnian Wei, Rong Zhu, Peng Zou, Wenyu Li, Zekai Cheng, Tian Ding, Yaxuan Wang, Yizhao Yan, Tingru Wei, Haowei Ming, Weijie Mao, Chen Sun, Yiming Liu, Zichen Wang, Zuo Zhang, Tong Yang, Hao Ma, Zhen Gao, and Jian Pei. SUPERChem: A Multimodal Reasoning Benchmark in Chemistry. arXiv e-prints, art. arXiv:2512.01274, December 2025. doi: 10.48550/arXiv.2512.01274.
 
 [81] Zhicheng Zheng, Xin Yan, Zhenfang Chen, Jingzhou Wang, Qin Zhi Eddie Lim, Joshua B. Tenenbaum, and Chuang Gan. Contphy: Continuum physical concept learning and reasoning from videos. In Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024, volume 235 of Proceedings of Machine Learning Research, pages 61526–61558, 2024.
 
@@ -1113,14 +1164,13 @@ Zhang, Tong Yang, Hao Ma, Zhen Gao, and Jian Pei. SUPERChem: A Multimodal Reason
 [83] Chiwei Zhu, Benfeng Xu, Mingxuan Du, Shaohan Wang, Xiaorui Wang, Zhendong Mao, and Yongdong Zhang. FS-Researcher: Test-Time Scaling for Long-Horizon Research Tasks with File-System-Based Agents. arXiv e-prints, art. arXiv:2602.01566, February 2026. doi: 10.48550/arXiv.2602.01566.
 
 [84] Chengke Zou, Xingang Guo, Rui Yang, Junyu Zhang, Bin Hu, and Huan Zhang. Dynamath: A dynamic visual benchmark for evaluating mathematical reasoning robustness of vision language models. arXiv preprint arXiv:2411.00836, 2024.
-
 ## A Representative Trae Agent Bench Examples
 
 This appendix presents representative examples from Trae Agent Bench. Long prompts, code snippets, and stack traces are shortened with ellipses for readability, while preserving the original task structure, comments, and implementation hints.
 
 ## Example 1: JavaScript Error Fixing
 
-Subset: error\_fix\_js\_v1\_3. Total cases: 170.
+Subset: error_fix_js_v1_3. Total cases: 170.
 
 Prompt. Please fix the bug in the project according to the information below.
 
@@ -1158,7 +1208,7 @@ Additional context. The issue appeared after upgrading from react-datepicker 4.1
 
 ## Example 2: Python Error Fixing
 
-Subset: error\_fix\_python\_v1\_3. Total cases: 100.
+Subset: error_fix_python_v1_3. Total cases: 100.
 
 Prompt. Please fix the bug in the project according to the information below.
 
@@ -1180,7 +1230,7 @@ This should be differentiable, because pt.max already implements gradients. The 
 
 - min triggers the same NotImplementedError.
 
-- This is expected because min can be implemented as the negative of a maximum over negated val-
+- This is expected because min can be implemented as the negative of a maximum over negated values.
 
 - A commenter identifies the issue as related to gradient handling during graph rewrites.
 
@@ -1188,12 +1238,17 @@ This should be differentiable, because pt.max already implements gradients. The 
 
 ## Example 3: Java Error Fixing
 
-```txt
 Subset: error_fix_java_v1_2. Total cases: 60.
+
 Prompt. Please fix the bug in the project according to the information below.
+
 Issue description. When parsing a generic method with an array type parameter, such as List<T[]>, the parser raises java.lang.UnsupportedOperationException: T[].
+
 Versions. javaparser-core: 3.25.0. javaparser-symbol-solver-core: 3.25.0.
+
 Test case.
+
+```txt
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.expr.MethodCallExpr;
@@ -1239,10 +1294,11 @@ Exception in thread "main" java.lang.UnsupportedOperationException: T[]
     ...
     at Expression.calculateResolvedType(Expression.java:552)
     at TypeParamIsArray.main(TypeParamIsArray.java:29)
+```
 
 Comments.
-• The reporter confirms Java 11.0.18.
-```
+
+- The reporter confirms Java 11.0.18.
 
 - The reproduction is later updated because the original parsed compilation unit did not compile.
 
@@ -1250,7 +1306,7 @@ Comments.
 
 - The relevant method may be MethodCallExprContext.resolveMethodTypeParameters(..).
 
-- The key distinction is that Arrays.asList(new Integer[] {1, 2}) should return List<Integer>, while Arrays.asList(new int[] {1, 2}) should return List<int[]>
+- The key distinction is that Arrays.asList(new Integer[] {1, 2}) should return List<Integer>, while Arrays.asList(new int[] {1, 2}) should return List<int[]>.
 
 Additional code from discussion.
 
@@ -1262,9 +1318,7 @@ public static<T> List<T> asList(T... a) {
 
 ## Example 4: Go Error Fixing
 
-```txt
 Subset: error_fix_go_v1_3. Total cases: 30.
-```
 
 Prompt. Please fix the bug in the project according to the information below.
 
@@ -1315,7 +1369,7 @@ func main() {
 ```
 
 ```go
-e.GET ("/", func(c echo.Context) error {
+e.GET("/", func(c echo.Context) error {
     return c.String(http.StatusOK, "Hello, World!")
 })
 e.Logger.Fatal(e.Start(":1323"))
@@ -1326,9 +1380,7 @@ e.Logger.Fatal(e.Start(":1323"))
 
 ## Example 5: JavaScript Code Generation
 
-```txt
 Subset: code_gen_js_v1_3. Total cases: 150.
-```
 
 Prompt. Please implement the following feature based on the provided information.
 
@@ -1367,7 +1419,7 @@ types.ts:
 
 ## Example 6: Python Code Generation
 
-Subset: code\_gen\_python\_v1\_3. Total cases: 90.
+Subset: code_gen_python_v1_3. Total cases: 90.
 
 Prompt. Please implement the following feature based on the provided information.
 
@@ -1435,9 +1487,7 @@ Class labels:
 
 ## Example 7: Frontend Artifact Generation
 
-```txt
 Subset: artifacts_v3_1. Total cases: 100.
-```
 
 Prompt excerpt A. Implement the following React requirement in pages/index.tsx. Prefer Tailwind for styling. All required IDs, classes, function names, and implementation constraints must be followed exactly.
 
@@ -1531,7 +1581,7 @@ export default Demo;
 
 ## Example 8: Web-Bench Code Task
 
-## Subset: web\_bench\_code\_v2\_2. Total cases: 80.
+Subset: web_bench_code_v2_2. Total cases: 80.
 
 Prompt. Add a square-root button with the text “√” to the right of the clear button. Clicking it should calculate the square root using the current display content directly.
 
@@ -1549,7 +1599,7 @@ Original code.
 
 ```html
 .display { width: 100%; height: 40px; ... }
- buttons {
+.buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 5px;
@@ -1563,7 +1613,7 @@ button { padding: 10px; font-size: 18px; ... }
 <div class="buttons">
 <button onclick="calculate('7')">7</button>
 ...
-<button onclick="calculate('=')"></button>
+<button onclick="calculate('=')">=</button>
 <button onclick="calculate('+')">+</button>
 <button onclick="calculate('C')" style="grid-column: span 4">
 Clear
@@ -1594,7 +1644,7 @@ document.getElementById('display').value = displayValue;
 
 ## Example 9: Repository Question Answering
 
-Subset: repo\_qa\_agent\_v1\_2. Total cases: 100.
+Subset: repo_qa_agent_v1_2. Total cases: 100.
 
 Prompt format. Repo QA tasks evaluate whether the agent understands the whole repository, including architecture, repository inputs and outputs, module behavior, implementation details, and bug-location reasoning.
 
@@ -1610,7 +1660,7 @@ Prompt format. Repo QA tasks evaluate whether the agent understands the whole re
 
 ## Example 10: Repository Environment Management
 
-Subset: repo\_env\_v1\_1. Total cases: 60.
+Subset: repo_env_v1_1. Total cases: 60.
 
 Prompt format. Repo Env tasks evaluate whether the agent can reconstruct and debug a runnable repository environment.
 
@@ -1618,9 +1668,6 @@ Typical requirements.
 
 ```txt
 1. Inspect the repository structure.
-```
-
-```txt
 2. Install or repair dependencies.
 3. Configure the runtime environment.
 4. Run tests or project commands.
@@ -1632,17 +1679,49 @@ Typical requirements.
 
 This appendix presents representative Seed-for-Seed showcase cases. Instead of treating these cases as isolated demos, we organize them as a model-development loop in which Seed2.1 participates in evaluation, data, training, and infrastructure workflows. The cases illustrate four recurring capabilities: long-horizon execution, target-driven iteration, multi-agent collaboration, and reusable workflow consolidation.
 
-Overall Showcase A complete internal showcase, including demo videos, execution traces, intermediate artifacts, and final reports, is available at: Seed-for-Seed Overall Showcase.
+Overall Showcase. A complete internal showcase, including demo videos, execution traces, intermediate artifacts, and final reports, is available at: Seed-for-Seed Overall Showcase.
 
-<table><tr><td>Eval Loop</td><td>Eval Loop</td><td>Data Loop</td></tr><tr><td>Case 1: Automated Benchmark IntegrationProblem: external benchmarks require manual adaptation before internal evaluation.Agent workflow: read paper/repo → adapt harness → configure verifier → run smoke tests → align scores.Output: runnable internal benchmark and evaluation report.</td><td>Case 2: Automated Model DiagnosisProblem: score tables do not explain capability gaps or next-step improvements.Agent workflow: Auto-Eval selects or generates tests → Post-Eval analyzes traces → hypotheses are verified through new tests.Output: model-diagnosis report and reusable hard-case set.</td><td>Case 3: Iterative Rule CleaningProblem: noisy pretraining data requires repeated regex/rule cleaning.Agent workflow: Optimizer proposes rules → Evaluator checks precision/recall → rules are revised.Output: cleaned data, rule history, and failure cases.</td></tr><tr><td>Training Loop</td><td>Training Loop</td><td>Infra Loop</td></tr><tr><td>Case 4: SFT Data SynthesisProblem: improving an SFT metric requires a long algorithm-engineering loop.Agent workflow: propose data plan → synthesize data → launch SFT → run companion evaluation.Output: synthetic data, training job, evaluation results, and experiment report.</td><td>Case 5: GUI Agent Co-EvolutionProblem: failed GUI rollouts are hard to convert into precise corrective training data.Agent workflow: compare success/failure trajectories → locate earliest divergence → generate leak-safe corrective skills.Output: updated task set, corrective skills, and training data.</td><td>Case 6: RL Framework OptimizationProblem: RL infrastructure changes often require heavy engineering effort.Agent workflow: build multi-agent harness → actor implements changes → critic evaluates experiments → iterate to quality gate.Output: reusable multi-agent harness and optimized RL training framework.</td></tr></table>
+| Eval Loop | Eval Loop | Data Loop |
+| --- | --- | --- |
+| Case 1: Automated Benchmark Integration. Problem: external benchmarks require manual adaptation before internal evaluation. Agent workflow: read paper/repo → adapt harness → configure verifier → run smoke tests → align scores. Output: runnable internal benchmark and evaluation report. | Case 2: Automated Model Diagnosis. Problem: score tables do not explain capability gaps or next-step improvements. Agent workflow: Auto-Eval selects or generates tests → Post-Eval analyzes traces → hypotheses are verified through new tests. Output: model-diagnosis report and reusable hard-case set. | Case 3: Iterative Rule Cleaning. Problem: noisy pretraining data requires repeated regex/rule cleaning. Agent workflow: Optimizer proposes rules → Evaluator checks precision/recall → rules are revised. Output: cleaned data, rule history, and failure cases. |
+| Training Loop | Training Loop | Infra Loop |
+| Case 4: SFT Data Synthesis. Problem: improving an SFT metric requires a long algorithm-engineering loop. Agent workflow: propose data plan → synthesize data → launch SFT → run companion evaluation. Output: synthetic data, training job, evaluation results, and experiment report. | Case 5: GUI Agent Co-Evolution. Problem: failed GUI rollouts are hard to convert into precise corrective training data. Agent workflow: compare success/failure trajectories → locate earliest divergence → generate leak-safe corrective skills. Output: updated task set, corrective skills, and training data. | Case 6: RL Framework Optimization. Problem: RL infrastructure changes often require heavy engineering effort. Agent workflow: build multi-agent harness → actor implements changes → critic evaluates experiments → iterate to quality gate. Output: reusable multi-agent harness and optimized RL training framework. |
 
 Table 8 Seed-for-Seed showcase matrix. The six cases cover evaluation, data, training, and infrastructure loops in the model-development lifecycle.
-
 ## C Fundamental Capability
 
 Seed 2.1 maintains frontier-level capability in world knowledge, reasoning, and visual understanding. In addition, Seed 2.1 further strengthens multilingual capability, reflecting the Seed model family's commitment to broader international deployment.
 
-<table><tr><td>Capability</td><td>Benchmark</td><td>GPT-5.5</td><td>Gemini-3.1 Pro</td><td>Claude-4.7 Opus</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td rowspan="4">Infographics</td><td>ChartQAPro [37]</td><td>69.4</td><td>70.2</td><td>65.5</td><td>70.9</td><td>70.9</td></tr><tr><td>OCRBenchv2 [21]</td><td>61.1</td><td>62.8</td><td>56.9</td><td>62.8</td><td>63.2</td></tr><tr><td>CharXiv-DQ [66]</td><td>95.0</td><td>94.9</td><td>93.1</td><td>94.6</td><td>95.5</td></tr><tr><td>CharXiv-RQ [66]</td><td>83.2</td><td>83.5</td><td>82.1</td><td>82.5 / 83.6*</td><td>85.4 / 86.4*</td></tr><tr><td rowspan="4">Math</td><td>MathVista [34]</td><td>84.2</td><td>90.2</td><td>84.4</td><td>90.5</td><td>90.7</td></tr><tr><td>MathVision [61]</td><td>92.2</td><td>89.2</td><td>83.1</td><td>90.1 / 92.7*</td><td>92.6 / 94.5*</td></tr><tr><td>DynaMath [84]</td><td>75.9</td><td>72.1</td><td>63.1</td><td>68.1</td><td>73.1</td></tr><tr><td>MathVerse (Vision-Only) [79]</td><td>84.6</td><td>87.7</td><td>77.4</td><td>89.2</td><td>89.7</td></tr><tr><td rowspan="2">STEM</td><td>MMMU-Pro [78]</td><td>81.2</td><td>80.5</td><td>74.0</td><td>80.1 / 82.2*</td><td>81.6 / 82.7*</td></tr><tr><td>EMMA [23]</td><td>79.0</td><td>72.1</td><td>68.7</td><td>78.4</td><td>79.3</td></tr><tr><td rowspan="3">Visual Puzzles</td><td>ZeroBench [48] (main)</td><td>13.0</td><td>12.0</td><td>8.0</td><td>11.0 / 20.0*</td><td>18.0 / 22.0*</td></tr><tr><td>ZeroBench (sub)</td><td>41.0</td><td>41.9</td><td>37.1</td><td>49.1 / 57.2*</td><td>49.4 / 56.3*</td></tr><tr><td>VisuLogic [71]</td><td>43.5</td><td>44.8</td><td>32.6</td><td>52.9</td><td>54.3</td></tr><tr><td rowspan="5">Perception &amp; Recognition</td><td>VLMsAreBiased [58]</td><td>49.8</td><td>73.5</td><td>30.2</td><td>68.3</td><td>83.6</td></tr><tr><td>VisFactor [26]</td><td>56.2</td><td>54.0</td><td>30.5</td><td>43.9</td><td>51.4</td></tr><tr><td>RealWorldQA [69]</td><td>82.2</td><td>85.4</td><td>75.6</td><td>86.3</td><td>86.7</td></tr><tr><td>BabyVision [7]</td><td>55.9</td><td>54.4</td><td>22.2</td><td>62.9</td><td>73.7</td></tr><tr><td>MeasureBench [33]</td><td>49.9</td><td>44.4</td><td>29.7</td><td>58.9</td><td>62.9</td></tr><tr><td rowspan="3">Knowledge</td><td>SimpleVQA [10]</td><td>58.6</td><td>69.9</td><td>56.5</td><td>71.1</td><td>74.5</td></tr><tr><td>WorldVQA [82]</td><td>34.6</td><td>44.3</td><td>35.9</td><td>48.6</td><td>53.0</td></tr><tr><td>WorldBench [77]</td><td>58.4</td><td>62.9</td><td>52.9</td><td>63.7</td><td>67.6</td></tr><tr><td rowspan="5">Spatial Reasoning</td><td>BLINK [22]</td><td>78.3</td><td>79.1</td><td>70.4</td><td>79.4</td><td>81.4</td></tr><tr><td>MMSIBench (circular) [75]</td><td>36.0</td><td>27.4</td><td>17.4</td><td>31.4</td><td>35.9</td></tr><tr><td>TreeBench [60]</td><td>61.5</td><td>60.5</td><td>36.8</td><td>71.1</td><td>71.1</td></tr><tr><td>ERQA [53]</td><td>64.5</td><td>70.8</td><td>52.5</td><td>71.3</td><td>72.0</td></tr><tr><td>EmbSpatialBench [18]</td><td>81.9</td><td>84.2</td><td>77.2</td><td>82.5</td><td>83.4</td></tr><tr><td rowspan="2">LongContext Understanding</td><td>DUDE [56]</td><td>81.7</td><td>82.1</td><td>84.5</td><td>83.1</td><td>82.8</td></tr><tr><td>MMLongBench-128K [64]</td><td>-</td><td>70.7</td><td>-</td><td>76.9</td><td>78.3</td></tr></table>
+| Capability | Benchmark | GPT-5.5 | Gemini-3.1 Pro | Claude-4.7 Opus | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| Infographics | ChartQAPro [37] | 69.4 | 70.2 | 65.5 | 70.9 | 70.9 |
+| Infographics | OCRBenchv2 [21] | 61.1 | 62.8 | 56.9 | 62.8 | 63.2 |
+| Infographics | CharXiv-DQ [66] | 95.0 | 94.9 | 93.1 | 94.6 | 95.5 |
+| Infographics | CharXiv-RQ [66] | 83.2 | 83.5 | 82.1 | 82.5 / 83.6* | 85.4 / 86.4* |
+| Math | MathVista [34] | 84.2 | 90.2 | 84.4 | 90.5 | 90.7 |
+| Math | MathVision [61] | 92.2 | 89.2 | 83.1 | 90.1 / 92.7* | 92.6 / 94.5* |
+| Math | DynaMath [84] | 75.9 | 72.1 | 63.1 | 68.1 | 73.1 |
+| Math | MathVerse (Vision-Only) [79] | 84.6 | 87.7 | 77.4 | 89.2 | 89.7 |
+| STEM | MMMU-Pro [78] | 81.2 | 80.5 | 74.0 | 80.1 / 82.2* | 81.6 / 82.7* |
+| STEM | EMMA [23] | 79.0 | 72.1 | 68.7 | 78.4 | 79.3 |
+| Visual Puzzles | ZeroBench [48] (main) | 13.0 | 12.0 | 8.0 | 11.0 / 20.0* | 18.0 / 22.0* |
+| Visual Puzzles | ZeroBench (sub) | 41.0 | 41.9 | 37.1 | 49.1 / 57.2* | 49.4 / 56.3* |
+| Visual Puzzles | VisuLogic [71] | 43.5 | 44.8 | 32.6 | 52.9 | 54.3 |
+| Perception & Recognition | VLMsAreBiased [58] | 49.8 | 73.5 | 30.2 | 68.3 | 83.6 |
+| Perception & Recognition | VisFactor [26] | 56.2 | 54.0 | 30.5 | 43.9 | 51.4 |
+| Perception & Recognition | RealWorldQA [69] | 82.2 | 85.4 | 75.6 | 86.3 | 86.7 |
+| Perception & Recognition | BabyVision [7] | 55.9 | 54.4 | 22.2 | 62.9 | 73.7 |
+| Perception & Recognition | MeasureBench [33] | 49.9 | 44.4 | 29.7 | 58.9 | 62.9 |
+| Knowledge | SimpleVQA [10] | 58.6 | 69.9 | 56.5 | 71.1 | 74.5 |
+| Knowledge | WorldVQA [82] | 34.6 | 44.3 | 35.9 | 48.6 | 53.0 |
+| Knowledge | WorldBench [77] | 58.4 | 62.9 | 52.9 | 63.7 | 67.6 |
+| Spatial Reasoning | BLINK [22] | 78.3 | 79.1 | 70.4 | 79.4 | 81.4 |
+| Spatial Reasoning | MMSIBench (circular) [75] | 36.0 | 27.4 | 17.4 | 31.4 | 35.9 |
+| Spatial Reasoning | TreeBench [60] | 61.5 | 60.5 | 36.8 | 71.1 | 71.1 |
+| Spatial Reasoning | ERQA [53] | 64.5 | 70.8 | 52.5 | 71.3 | 72.0 |
+| Spatial Reasoning | EmbSpatialBench [18] | 81.9 | 84.2 | 77.2 | 82.5 | 83.4 |
+| LongContext Understanding | DUDE [56] | 81.7 | 82.1 | 84.5 | 83.1 | 82.8 |
+| LongContext Understanding | MMLongBench-128K [64] | - | 70.7 | - | 76.9 | 78.3 |
 
 Table 9 Fundamental vision capability evaluation. We report Pass@1 in these benchmarks. The best score (no-tool result) for each benchmark is marked in bold, and the second best is underlined. Seed2.1 results marked with an \* are obtained with tools.
 
@@ -1654,7 +1733,22 @@ Math, STEM, and Knowledge. Seed2.1 Pro demonstrates comprehensive strength in ma
 
 Perception-Centric Visual Understanding. Beyond reasoning-heavy tasks, Seed2.1 Pro makes broad improvements in perception-centered capabilities, including infographic understanding, visual puzzles, perception and recognition, and spatial reasoning. It achieves leading results on OCRBenchv2 (63.2), CharXiv-DQ (95.5), and CharXiv-RQ (85.4, or 86.4 with tools), reflecting stronger document understanding, chart reading, and fine-grained visual detail extraction. On visual puzzle benchmarks, Seed2.1 Pro reaches the best performance on ZeroBench main (18.0, or 22.0 with tools) and VisuLogic (54.3), showing that improved perception also benefits visually grounded logic solving. The model further achieves top results on VLMsAreBiased (83.6), RealWorldQA (86.7), BabyVision (73.7), and MeasureBench (62.9), and leads or matches the best performance on spatial benchmarks such as BLINK (81.4), TreeBench (71.1), and ERQA (72.0), suggesting stronger robustness in fine-grained recognition and real-world spatial understanding.
 
-<table><tr><td>Capability</td><td>Benchmark</td><td>Human</td><td>Gemini-3.1-Pro</td><td>Gemini-3.5-Flash</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td rowspan="3">Knowledge &amp; Reasoning</td><td>VideoSimpleQA [5]</td><td>-</td><td>70.0</td><td>76.0</td><td>71.4</td><td>76.4</td></tr><tr><td>VideoHolmes‡ [9]</td><td>-</td><td>65.9</td><td>67.1</td><td>67.6</td><td>68.2</td></tr><tr><td>Minerva‡ [39]</td><td>-</td><td>63.5</td><td>68.6</td><td>65.9</td><td>70.7</td></tr><tr><td rowspan="4">Motion &amp; Perception</td><td>TVBench [11]</td><td>94.8</td><td>71.0</td><td>76.4</td><td>77.2</td><td>80.5</td></tr><tr><td>TOMATO [49]</td><td>95.2</td><td>60.4</td><td>71.9</td><td>56.8</td><td>79.5</td></tr><tr><td>MotionBench [25]</td><td>-</td><td>69.9</td><td>70.6</td><td>74.8</td><td>74.9</td></tr><tr><td>ContPhy [81]</td><td>-</td><td>64.5</td><td>63.8</td><td>61.1</td><td>63.6</td></tr><tr><td rowspan="3">Long Video</td><td>VideoMME‡ [20]</td><td>-</td><td>86.7</td><td>87.2</td><td>89.0</td><td>89.2</td></tr><tr><td>LVBench [63]</td><td>-</td><td>66.2</td><td>76.3</td><td>76.8</td><td>78.0</td></tr><tr><td>LongVideoBench [68]</td><td>-</td><td>76.5</td><td>77.6</td><td>80.6</td><td>80.6</td></tr><tr><td>Multi Video</td><td>CrossVid [30]</td><td>89.2</td><td>48.8</td><td>58.6</td><td>63.2</td><td>65.0</td></tr><tr><td rowspan="3">Streaming</td><td>LiveSports-3K [6]</td><td>-</td><td>89.0</td><td>86.5</td><td>77.1</td><td>76.8</td></tr><tr><td>OVOBench [40]</td><td>92.8</td><td>64.1</td><td>64.5</td><td>79.2</td><td>80.7</td></tr><tr><td>OVBench [27]</td><td>-</td><td>58.8</td><td>56.5</td><td>69.7</td><td>70.0</td></tr></table>
+| Capability | Benchmark | Human | Gemini-3.1-Pro | Gemini-3.5-Flash | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| Knowledge & Reasoning | VideoSimpleQA [5] | - | 70.0 | 76.0 | 71.4 | 76.4 |
+| Knowledge & Reasoning | VideoHolmes‡ [9] | - | 65.9 | 67.1 | 67.6 | 68.2 |
+| Knowledge & Reasoning | Minerva‡ [39] | - | 63.5 | 68.6 | 65.9 | 70.7 |
+| Motion & Perception | TVBench [11] | 94.8 | 71.0 | 76.4 | 77.2 | 80.5 |
+| Motion & Perception | TOMATO [49] | 95.2 | 60.4 | 71.9 | 56.8 | 79.5 |
+| Motion & Perception | MotionBench [25] | - | 69.9 | 70.6 | 74.8 | 74.9 |
+| Motion & Perception | ContPhy [81] | - | 64.5 | 63.8 | 61.1 | 63.6 |
+| Long Video | VideoMME‡ [20] | - | 86.7 | 87.2 | 89.0 | 89.2 |
+| Long Video | LVBench [63] | - | 66.2 | 76.3 | 76.8 | 78.0 |
+| Long Video | LongVideoBench [68] | - | 76.5 | 77.6 | 80.6 | 80.6 |
+| Multi Video | CrossVid [30] | 89.2 | 48.8 | 58.6 | 63.2 | 65.0 |
+| Streaming | LiveSports-3K [6] | - | 89.0 | 86.5 | 77.1 | 76.8 |
+| Streaming | OVOBench [40] | 92.8 | 64.1 | 64.5 | 79.2 | 80.7 |
+| Streaming | OVBench [27] | - | 58.8 | 56.5 | 69.7 | 70.0 |
 
 Table 10 Fundamental video understanding capability evaluation.
 
@@ -1672,7 +1766,23 @@ Specifically, Seed2.1-Pro achieves strong performance on knowledge and reasoning
 
 This section evaluates the model's fundamental language capability, including knowledge, reasoning, and multilingual performance. The knowledge evaluation covers both broad graduate-level knowledge and culturally grounded factual knowledge, using benchmarks such as SuperGPQA [19], KINA [28], and HLE-Verified [44]. The reasoning evaluation further includes scientific and research-code reasoning through SciCode [55], as well as olympiad-style frontier science reasoning through FrontierScience-Olympiad [62]. In addition, we include MSQA to evaluate multilingual and multicultural knowledge coverage, and use HLE-textonly and BrowseComp with search tools to assess search capabilities.
 
-<table><tr><td>Category</td><td>Benchmark</td><td>GPT-5.5</td><td>Claude-4.7 Opus</td><td>Gemini-3.1 Pro</td><td>Seed2.1 Turbo</td><td>Seed2.1 Pro</td></tr><tr><td rowspan="5">Knowledge</td><td>SuperGPQA [19]</td><td>72.7</td><td>68.5</td><td>76.6</td><td>67.4</td><td>70.8</td></tr><tr><td>KINA [28]</td><td>52.6</td><td>46.7</td><td>53.2</td><td>46.6</td><td>48.3</td></tr><tr><td>HLE-Verified (no tool) [44]</td><td>50.4</td><td>46.9</td><td>48.2</td><td>42.4</td><td>42.9</td></tr><tr><td>SuperChem [80]</td><td>61.1</td><td>55.0</td><td>71.4</td><td>56.6</td><td>59.8</td></tr><tr><td>ArcAGI2 [45]</td><td>85.0</td><td>75.8</td><td>77.1</td><td>61.3</td><td>62.5</td></tr><tr><td rowspan="7">Reasoning</td><td>SciCode [55]</td><td>58.4</td><td>56.4</td><td>62.3</td><td>57.8</td><td>59.8</td></tr><tr><td>FrontierScience-Olympiad [62]</td><td>69.0</td><td>69.0</td><td>79.0</td><td>76.0</td><td>75.0</td></tr><tr><td>FS - Research [83]</td><td>33.9</td><td>20.0</td><td>16.7</td><td>23.3</td><td>28.3</td></tr><tr><td>LiveMathematicianBench [24]</td><td>50.8</td><td>36.7</td><td>43.5</td><td>27.7</td><td>20.9</td></tr><tr><td>MathArena Apex</td><td>69.8</td><td>-</td><td>58.9</td><td>35.4</td><td>31.3</td></tr><tr><td>AetherCode</td><td>81.6</td><td>52.0</td><td>74.7</td><td>67.9</td><td>65.8</td></tr><tr><td>BeyondAIME [4]</td><td>91.0</td><td>79.0</td><td>90.0</td><td>88.0</td><td>87.0</td></tr><tr><td>Multilingual</td><td>MSQA</td><td>57.4</td><td>42.8</td><td>69.7</td><td>42.0</td><td>50.2</td></tr><tr><td rowspan="2">Search</td><td>HLE-textonly(with Search) [44]</td><td>52.2</td><td>54.7</td><td>51.4</td><td>54.6</td><td>55.7</td></tr><tr><td>BrowseComp(with Search) [67]</td><td>84.4</td><td>79.3</td><td>85.9</td><td>84.9</td><td>86.2</td></tr></table>
+| Category | Benchmark | GPT-5.5 | Claude-4.7 Opus | Gemini-3.1 Pro | Seed2.1 Turbo | Seed2.1 Pro |
+| --- | --- | --- | --- | --- | --- | --- |
+| Knowledge | SuperGPQA [19] | 72.7 | 68.5 | 76.6 | 67.4 | 70.8 |
+| Knowledge | KINA [28] | 52.6 | 46.7 | 53.2 | 46.6 | 48.3 |
+| Knowledge | HLE-Verified (no tool) [44] | 50.4 | 46.9 | 48.2 | 42.4 | 42.9 |
+| Knowledge | SuperChem [80] | 61.1 | 55.0 | 71.4 | 56.6 | 59.8 |
+| Knowledge | ArcAGI2 [45] | 85.0 | 75.8 | 77.1 | 61.3 | 62.5 |
+| Reasoning | SciCode [55] | 58.4 | 56.4 | 62.3 | 57.8 | 59.8 |
+| Reasoning | FrontierScience-Olympiad [62] | 69.0 | 69.0 | 79.0 | 76.0 | 75.0 |
+| Reasoning | FS - Research [83] | 33.9 | 20.0 | 16.7 | 23.3 | 28.3 |
+| Reasoning | LiveMathematicianBench [24] | 50.8 | 36.7 | 43.5 | 27.7 | 20.9 |
+| Reasoning | MathArena Apex | 69.8 | - | 58.9 | 35.4 | 31.3 |
+| Reasoning | AetherCode | 81.6 | 52.0 | 74.7 | 67.9 | 65.8 |
+| Reasoning | BeyondAIME [4] | 91.0 | 79.0 | 90.0 | 88.0 | 87.0 |
+| Multilingual | MSQA | 57.4 | 42.8 | 69.7 | 42.0 | 50.2 |
+| Search | HLE-textonly(with Search) [44] | 52.2 | 54.7 | 51.4 | 54.6 | 55.7 |
+| Search | BrowseComp(with Search) [67] | 84.4 | 79.3 | 85.9 | 84.9 | 86.2 |
 
 Table 11 Fundamental language capability evaluation.
 
@@ -1786,7 +1896,9 @@ User Input
 Input image. The user provides a sketch of the landing page, as shown in Figure 36.
 User instruction.
 Create an official landing page for the NOVA Esports club based on this draft sketch. Use an 8-bit pixel arcade retro style with the specified high-contrast retro color palette. Add a CRT scan-line effect across the full page. All elements should use square, non-rounded pixel design, with pixel borders and offset shadows. Implement interactions including a boot-up startup animation, player-selection switching, animated match-record bars, a live countdown, and fan barrage message sending. Alternate the corresponding dark backgrounds across different sections as required. For copy details that are not explicit in the sketch, you may supplement or adjust them appropriately. Unless I explicitly ask to change the layout in the instructions above, or to add content that would change the overall layout, strictly follow the sketch's layout, module order, element count, spatial relationships, and information hierarchy when generating the webpage. You may add necessary visual details and UI polish only if they do not change the layout, do not break the information hierarchy, and do not conflict with the previous instructions.
+
 Unless I explicitly ask to preserve the draft, hand-drawn, or wireframe style, do not directly copy the sketch's rough lines, red annotations, arrow explanations, or temporary marks. Treat them as design intent and translate them into a formal webpage UI.
+
 The final page should look like a normal, complete, usable, and visually polished website, not a traced copy of the sketch.
 
 ## Case 3: Sketch-to-Webpage Generation 2

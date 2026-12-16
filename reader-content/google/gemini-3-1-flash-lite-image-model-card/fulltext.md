@@ -49,34 +49,40 @@ The following Evaluation approach and results are for Gemini 3.1 Flash-Lite Imag
 Approach: Gemini 3.1 Flash-Lite Image was evaluated using the methodology below:
 
 - Capabilities / Benchmarks cover several different quality aspects of image generation, which are in two broad categories:
-
-- Capability sets: diverse Text-to-Image (T2I) and editing evals are curated, covering a wide range of capabilities.
-
-■ T2I: General Text-to-Image, i18n Text Rendering, Visual Design.
-
-■ Editing: General Image Editing, Stylization, Character Editing, Object/Environment Editing, Factuality (world knowledge, EDU, etc.), Ink (doodle) based Editing, Multi-Image (Multi-Product Recontextualization, Multi-Character, etc.),
-
-■ Multi-Turn: Covers both static and dynamic conversations.
-
-- Regression sets: popular use cases observed on Gemini 2.5 Flash Image, Gemini 3 Pro Image and Gemini 3.1 Flash Image, to ensure Gemini 3.1 Flash-Lite Image does not show any noticeable regressions.
-
+  - Capability sets: diverse Text-to-Image (T2I) and editing evals are curated, covering a wide range of capabilities.
+    - T2I: General Text-to-Image, i18n Text Rendering, Visual Design.
+    - Editing: General Image Editing, Stylization, Character Editing, Object/Environment Editing, Factuality (world knowledge, EDU, etc.), Ink (doodle) based Editing, Multi-Image (Multi-Product Recontextualization, Multi-Character, etc.),
+    - Multi-Turn: Covers both static and dynamic conversations.
+  - Regression sets: popular use cases observed on Gemini 2.5 Flash Image, Gemini 3 Pro Image and Gemini 3.1 Flash Image, to ensure Gemini 3.1 Flash-Lite Image does not show any noticeable regressions.
 - Eval Methodology
-
-- SxS human eval to get Elo across diverse T2I, Editing.
-
-- SxS human eval to get win rates for Multi-Turn.
-
-- Single sided AutoRater on factuality, style diversity of non-natural images.
+  - SxS human eval to get Elo across diverse T2I, Editing.
+  - SxS human eval to get win rates for Multi-Turn.
+  - Single sided AutoRater on factuality, style diversity of non-natural images.
 
 Results: Results for Gemini 3.1 Flash-Lite Image are below.
 
-Capabilities: Text-to-Image
+### Capabilities: Text-to-Image
 
-<table><tr><td>Capability Benchmark</td><td>Gemini 3.1 Flash-Lite Image (Thinking)</td><td>Gemini 3.1 Flash-Lite Image (No Thinking)</td><td>Gemini 3.1 Flash Image (“Nano Banana 2”)</td><td>Gemini 3 Pro Image (“Nano Banana Pro”)</td><td>Gemini 2.5 Flash Image (“Nano Banana”)</td><td>GPT 2 Response API Low</td><td>Grok Imagine Image Pro</td><td>Flux 2 Pro</td><td>Seadream v5 Lite 3k</td><td>Hunyuan v3</td></tr><tr><td>General T2I</td><td>1059.0 ± 7.0</td><td>1055.0 ± 6.0</td><td>1080.0 ± 6.0</td><td>1018.0 ± 5.0</td><td>929.0 ± 6.0</td><td>1122.0 ± 6.0</td><td>970.0 ± 7.0</td><td>908.0 ± 7.0</td><td>933.0 ± 7.0</td><td>804.0 ± 8.0</td></tr><tr><td>Visual Design</td><td>1047.0 ± 9.0</td><td>1027.0 ± 8.0</td><td>1066.0 ± 9.0</td><td>1009.0 ± 7.0</td><td>919.0 ± 9.0</td><td>1150.0 ± 12.0</td><td>1018.0 ± 11.0</td><td>957.0 ± 11.0</td><td>936.0 ± 11.0</td><td>704.0 ± 15.0</td></tr><tr><td>Social Media Trends - T2I</td><td>1030.0 ± 13.0</td><td>1056.0 ± 16.0</td><td>1050.0 ± 14.0</td><td>1040.0 ± 12.0</td><td>924.0 ± 12.0</td><td>1113.0 ± 19.0</td><td>1022.0 ± 15.0</td><td>936.0 ± 16.0</td><td>916.0 ± 18.0</td><td>831.0 ± 20.0</td></tr></table>
+| Capability Benchmark | Gemini 3.1 Flash-Lite Image (Thinking) | Gemini 3.1 Flash-Lite Image (No Thinking) | Gemini 3.1 Flash Image (“Nano Banana 2”) | Gemini 3 Pro Image (“Nano Banana Pro”) | Gemini 2.5 Flash Image (“Nano Banana”) | GPT 2 Response API Low | Grok Imagine Image Pro | Flux 2 Pro | Seadream v5 Lite 3k | Hunyuan v3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| General T2I | 1059.0 ± 7.0 | 1055.0 ± 6.0 | 1080.0 ± 6.0 | 1018.0 ± 5.0 | 929.0 ± 6.0 | 1122.0 ± 6.0 | 970.0 ± 7.0 | 908.0 ± 7.0 | 933.0 ± 7.0 | 804.0 ± 8.0 |
+| Visual Design | 1047.0 ± 9.0 | 1027.0 ± 8.0 | 1066.0 ± 9.0 | 1009.0 ± 7.0 | 919.0 ± 9.0 | 1150.0 ± 12.0 | 1018.0 ± 11.0 | 957.0 ± 11.0 | 936.0 ± 11.0 | 704.0 ± 15.0 |
+| Social Media Trends - T2I | 1030.0 ± 13.0 | 1056.0 ± 16.0 | 1050.0 ± 14.0 | 1040.0 ± 12.0 | 924.0 ± 12.0 | 1113.0 ± 19.0 | 1022.0 ± 15.0 | 936.0 ± 16.0 | 916.0 ± 18.0 | 831.0 ± 20.0 |
 
-Capabilities: Editing
+### Capabilities: Editing
 
-<table><tr><td>Capability Benchmark</td><td>Gemini 3.1 Flash-Lite Image (Thinking)</td><td>Gemini 3.1 Flash-Lite Image (No Thinking)</td><td>Gemini 3.1 Flash Image (“Nano Banana 2”)</td><td>Gemini 3 Pro Image (“Nano Banana Pro”)</td><td>Gemini 2.5 Flash Image (“Nano Banana”)</td><td>GPT 2 Response API Low</td><td>Grok Imagine Image Pro</td><td>Flux 2 Pro</td><td>Seadream v5 Lite 3k</td><td>Hunyuan v3</td></tr><tr><td>General Editing</td><td>983.0 ± 9.0</td><td>954.0 ± 9.0</td><td>1062.0 ± 8.0</td><td>1054.0 ± 7.0</td><td>893.0 ± 8.0</td><td>1122.0 ± 12.0</td><td>1007.0 ± 11.0</td><td>876.0 ± 12.0</td><td>942.0 ± 10.0</td><td>931.0 ± 10.0</td></tr><tr><td>Obj/Env Editing</td><td>996.0 ± 9.0</td><td>993.0 ± 8.0</td><td>1041.0 ± 7.0</td><td>1059.0 ± 9.0</td><td>978.0 ± 9.0</td><td>1069.0 ± 14.0</td><td>996.0 ± 11.0</td><td>875.0 ± 11.0</td><td>957.0 ± 9.0</td><td>1013.0 ± 10.0</td></tr><tr><td>Character Editing</td><td>1026.0 ± 6.0</td><td>1018.0 ± 5.0</td><td>1044.0 ± 6.0</td><td>1049.0 ± 6.0</td><td>924.0 ± 5.0</td><td>1054.0 ± 8.0</td><td>1015.0 ± 8.0</td><td>842.0 ± 7.0</td><td>914.0 ± 7.0</td><td>936.0 ± 7.0</td></tr><tr><td>Stylization</td><td>972.0 ± 8.0</td><td>953.0 ± 8.0</td><td>1046.0 ± 9.0</td><td>1054.0 ± 7.0</td><td>880.0 ± 10.0</td><td>1030.0 ± 7.0</td><td>948.0 ± 9.0</td><td>1012.0 ± 8.0</td><td>1002.0 ± 7.0</td><td>1067.0 ± 9.0</td></tr><tr><td>Multi Input (up to 5)</td><td>980.0 ± 8.0</td><td>974.0 ± 9.0</td><td>1045.0 ± 8.0</td><td>1044.0 ± 7.0</td><td>907.0 ± 8.0</td><td>1121.0 ± 10.0</td><td>973.0 ± 10.0</td><td>889.0 ± 11.0</td><td>946.0 ± 9.0</td><td>940.0 ± 10.0</td></tr><tr><td>Social Media Trends - Editing</td><td>996.0 ± 13.0</td><td>968.0 ± 15.0</td><td>1036.0 ± 12.0</td><td>1025.0 ± 11.0</td><td>1009.0 ± 11.0</td><td>1120.0 ± 20.0</td><td>1031.0 ± 14.0</td><td>898.0 ± 16.0</td><td>919.0 ± 13.0</td><td>921.0 ± 13.0</td></tr><tr><td>Text Editing</td><td>961.0 ± 10.0</td><td>968.0 ± 10.0</td><td>1107.0 ± 10.0</td><td>1076.0 ± 8.0</td><td>823.0 ± 11.0</td><td>1178.0 ± 16.0</td><td>1060.0 ± 11.0</td><td>808.0 ± 13.0</td><td>968.0 ± 9.0</td><td>941.0 ± 10.0</td></tr><tr><td>Multi Character (up to 5) Editing</td><td>1020.0 ± 8.0</td><td>1034.0 ± 9.0</td><td>1103.0 ± 8.0</td><td>1135.0 ± 10.0</td><td>802.0 ± 10.0</td><td>1122.0 ± 11.0</td><td>1010.0 ± 10.0</td><td>779.0 ± 13.0</td><td>930.0 ± 11.0</td><td>861.0 ± 11.0</td></tr><tr><td>Doodle Editing</td><td>990.0 ± 7.0</td><td>985.0 ± 7.0</td><td>1080.0 ± 8.0</td><td>1043.0 ± 7.0</td><td>959.0 ± 8.0</td><td>1098.0 ± 13.0</td><td>938.0 ± 9.0</td><td>983.0 ± 9.0</td><td>1041.0 ± 9.0</td><td>883.0 ± 9.0</td></tr><tr><td>Multi Product (up to 14) Editing</td><td>1029.0 ± 8.0</td><td>1024.0 ± 9.0</td><td>1084.0 ± 10.0</td><td>1098.0 ± 9.0</td><td>940.0 ± 8.0</td><td>1122.0 ± 14.0</td><td>967.0 ± 10.0</td><td>885.0 ± 11.0</td><td>971.0 ± 10.0</td><td>900.0 ± 10.0</td></tr></table>
+| Capability Benchmark | Gemini 3.1 Flash-Lite Image (Thinking) | Gemini 3.1 Flash-Lite Image (No Thinking) | Gemini 3.1 Flash Image (“Nano Banana 2”) | Gemini 3 Pro Image (“Nano Banana Pro”) | Gemini 2.5 Flash Image (“Nano Banana”) | GPT 2 Response API Low | Grok Imagine Image Pro | Flux 2 Pro | Seadream v5 Lite 3k | Hunyuan v3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| General Editing | 983.0 ± 9.0 | 954.0 ± 9.0 | 1062.0 ± 8.0 | 1054.0 ± 7.0 | 893.0 ± 8.0 | 1122.0 ± 12.0 | 1007.0 ± 11.0 | 876.0 ± 12.0 | 942.0 ± 10.0 | 931.0 ± 10.0 |
+| Obj/Env Editing | 996.0 ± 9.0 | 993.0 ± 8.0 | 1041.0 ± 7.0 | 1059.0 ± 9.0 | 978.0 ± 9.0 | 1069.0 ± 14.0 | 996.0 ± 11.0 | 875.0 ± 11.0 | 957.0 ± 9.0 | 1013.0 ± 10.0 |
+| Character Editing | 1026.0 ± 6.0 | 1018.0 ± 5.0 | 1044.0 ± 6.0 | 1049.0 ± 6.0 | 924.0 ± 5.0 | 1054.0 ± 8.0 | 1015.0 ± 8.0 | 842.0 ± 7.0 | 914.0 ± 7.0 | 936.0 ± 7.0 |
+| Stylization | 972.0 ± 8.0 | 953.0 ± 8.0 | 1046.0 ± 9.0 | 1054.0 ± 7.0 | 880.0 ± 10.0 | 1030.0 ± 7.0 | 948.0 ± 9.0 | 1012.0 ± 8.0 | 1002.0 ± 7.0 | 1067.0 ± 9.0 |
+| Multi Input (up to 5) | 980.0 ± 8.0 | 974.0 ± 9.0 | 1045.0 ± 8.0 | 1044.0 ± 7.0 | 907.0 ± 8.0 | 1121.0 ± 10.0 | 973.0 ± 10.0 | 889.0 ± 11.0 | 946.0 ± 9.0 | 940.0 ± 10.0 |
+| Social Media Trends - Editing | 996.0 ± 13.0 | 968.0 ± 15.0 | 1036.0 ± 12.0 | 1025.0 ± 11.0 | 1009.0 ± 11.0 | 1120.0 ± 20.0 | 1031.0 ± 14.0 | 898.0 ± 16.0 | 919.0 ± 13.0 | 921.0 ± 13.0 |
+| Text Editing | 961.0 ± 10.0 | 968.0 ± 10.0 | 1107.0 ± 10.0 | 1076.0 ± 8.0 | 823.0 ± 11.0 | 1178.0 ± 16.0 | 1060.0 ± 11.0 | 808.0 ± 13.0 | 968.0 ± 9.0 | 941.0 ± 10.0 |
+| Multi Character (up to 5) Editing | 1020.0 ± 8.0 | 1034.0 ± 9.0 | 1103.0 ± 8.0 | 1135.0 ± 10.0 | 802.0 ± 10.0 | 1122.0 ± 11.0 | 1010.0 ± 10.0 | 779.0 ± 13.0 | 930.0 ± 11.0 | 861.0 ± 11.0 |
+| Doodle Editing | 990.0 ± 7.0 | 985.0 ± 7.0 | 1080.0 ± 8.0 | 1043.0 ± 7.0 | 959.0 ± 8.0 | 1098.0 ± 13.0 | 938.0 ± 9.0 | 983.0 ± 9.0 | 1041.0 ± 9.0 | 883.0 ± 9.0 |
+| Multi Product (up to 14) Editing | 1029.0 ± 8.0 | 1024.0 ± 9.0 | 1084.0 ± 10.0 | 1098.0 ± 9.0 | 940.0 ± 8.0 | 1122.0 ± 14.0 | 967.0 ± 10.0 | 885.0 ± 11.0 | 971.0 ± 10.0 | 900.0 ± 10.0 |
 
 ## Intended Usage and Limitations
 

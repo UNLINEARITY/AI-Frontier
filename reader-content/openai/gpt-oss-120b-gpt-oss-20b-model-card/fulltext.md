@@ -47,7 +47,7 @@ Table 1: *Model parameter counts*. We refer to the models as “120b” and “2
 
 ## 2.1 Quantization
 
-We utilize quantization to reduce the memory footprint of the models. We post-trained the models with quantization of the MoE weights to MXFP4 format\[5\], where weights are quantized to $4.25$ bits per parameter. The MoE weights are responsible for 90+% of the total parameter count, and quantizing these to MXFP4 enables the larger model to fit on a single 80GB GPU and the smaller model to run on systems with as little as 16GB memory. We list the checkpoint sizes of the models in Table 1.
+We utilize quantization to reduce the memory footprint of the models. We post-trained the models with quantization of the MoE weights to MXFP4 format\[5\], where weights are quantized to $4.25$ bits per parameter. The MoE weights are responsible for 90+% of the total parameter count, and quantizing these to MXFP4 enables the larger model to fit on a single 80GB GPU and the smaller model to run on systems with as little as 16GB memory. We list the checkpoint sizes of the models in Table 1.
 
 ## 2.2 Architecture
 
@@ -67,15 +67,15 @@ Across all training stages, we utilize our `o200k_harmony` tokenizer, which we o
 
 **Training:** The gpt-oss models trained on NVIDIA H100 GPUs using the PyTorch framework \[19\] with expert-optimized Triton \[20\] kernels[^2]. The training run for gpt-oss-120b required 2.1 million H100-hours to complete, with gpt-oss-20b needing almost 10x fewer. Both models leverage the Flash Attention \[21\] algorithms to reduce the memory requirements and accelerate training.
 
-## 2.5 Post-Training for Reasoning and Tool Use 
+## 2.5 Post-Training for Reasoning and Tool Use
 
 ![](images/ec18c48283bf75c0a54333f0e876d62ecda7454a12a8fbcd8bb19a25bb323554.webp)
 
-Figure 1: *Main capabilities evaluations*. We compare the gpt-oss models at reasoning level `high` to OpenAI’s o3, o3-mini, and o4-mini on canonical benchmarks. gpt-oss-120b surpasses OpenAI o3-mini and approaches OpenAI o4-mini accuracy. The smaller gpt-oss-20b model is also surprisingly competitive, despite being 6 times smaller than gpt-oss-120b.**Note:* o3-mini was evaluated on AIME without tools, see Table 3 for the gpt-oss models on AIME without tools
+Figure 1: *Main capabilities evaluations*. We compare the gpt-oss models at reasoning level `high` to OpenAI’s o3, o3-mini, and o4-mini on canonical benchmarks. gpt-oss-120b surpasses OpenAI o3-mini and approaches OpenAI o4-mini accuracy. The smaller gpt-oss-20b model is also surprisingly competitive, despite being 6 times smaller than gpt-oss-120b. *Note: o3-mini was evaluated on AIME without tools, see Table 3 for the gpt-oss models on AIME without tools
 
 ![](images/4ce12fa9aa02cb8c8b18bcbefb3c18acb1e6dbdc7852ea1e720aea6c9481c02c.webp)
 
-Figure 2: *Coding and tool use results*. To see the models’ performance on coding and tool use, we evaluate the gpt-oss models at reasoning level `high` on a held-out split of Codeforces problems with and without access to a terminal tool. We also evaluate the model on SWE-Bench Verified [22] and evaluate gpt-oss models’ developer function using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>-Bench [23]. Similar to the main capability evals, gpt-oss-120b exceeds OpenAI o3-mini, and approaches o4-mini in performance.
+Figure 2: *Coding and tool use results*. To see the models’ performance on coding and tool use, we evaluate the gpt-oss models at reasoning level `high` on a held-out split of Codeforces problems with and without access to a terminal tool. We also evaluate the model on SWE-Bench Verified [22] and evaluate gpt-oss models’ developer function using $\tau$-Bench [23]. Similar to the main capability evals, gpt-oss-120b exceeds OpenAI o3-mini, and approaches o4-mini in performance.
 
 After pre-training, we post-train the models using similar CoT RL techniques as OpenAI o3. This procedure teaches the models how to reason and solve problems using CoT and teaches the model how to use tools. Because of the similar RL techniques, these models have a personality similar to models served in our first-party products like ChatGPT. Our training dataset consists of a wide range of problems from coding, math, science, and more.
 
@@ -83,7 +83,7 @@ After pre-training, we post-train the models using similar CoT RL techniques as 
 
 For the models’ training, we use a custom chat format known as the `harmony chat format`. This format provides special tokens to delineate message boundaries and uses keyword arguments (e.g., `User` and `Assistant`) to indicate message authors and recipients. We use the same `System` and `Developer` message roles that are present in the OpenAI API models. Using these roles, the models follow a role-based information hierarchy to resolve instruction conflicts: `System` \> `Developer` \> `User` \> `Assistant` \> `Tool`.
 
-The format also introduces "channels" to indicate the intended visibility of each message, e.g., `analysis` for CoT tokens, `commentary` for function tool calling and `final` for answers shown to users. This format enables gpt-oss to provide advanced agentic features including interleaving tool calls within the CoT or providing preambles that outline longer action plans to the user. Our accompanying [open-source implementation and guide](https://github.com/openai/harmony) provides full details on the proper usage of this format–it is critical to deploy our gpt-oss models properly to achieve their best capabilities. For example, in multi-turn conversations the reasoning traces from past assistant turns should be removed. Table 17 and  18 in the Appendix show an example model input and output in the `harmony chat` format.
+The format also introduces "channels" to indicate the intended visibility of each message, e.g., `analysis` for CoT tokens, `commentary` for function tool calling and `final` for answers shown to users. This format enables gpt-oss to provide advanced agentic features including interleaving tool calls within the CoT or providing preambles that outline longer action plans to the user. Our accompanying [open-source implementation and guide](https://github.com/openai/harmony) provides full details on the proper usage of this format–it is critical to deploy our gpt-oss models properly to achieve their best capabilities. For example, in multi-turn conversations the reasoning traces from past assistant turns should be removed. Table 17 and  18 in the Appendix show an example model input and output in the `harmony chat` format.
 
 ### 2.5.2 Variable Effort Reasoning Training
 
@@ -101,7 +101,7 @@ During post-training, we also teach the models to use different agentic tools:
 
 - A python tool, which allows the model to run code in a stateful Jupyter notebook environment.
 
-- Arbitrary developer functions, where one can specify function schemas in a `Developer` message similar to the OpenAI API. The definition of function is done within our harmony format. An example can be found in Table 18. The model can interleave CoT, function calls, function responses, intermediate messages that are shown to users, and final answers.
+- Arbitrary developer functions, where one can specify function schemas in a `Developer` message similar to the OpenAI API. The definition of function is done within our harmony format. An example can be found in Table 18. The model can interleave CoT, function calls, function responses, intermediate messages that are shown to users, and final answers.
 
 The models have been trained to support running with and without these tools by specifying so in the system prompt. For each tool, we have provided basic reference harnesses that support the general core functionality. Our [open-source implementation](https://github.com/openai/gpt-oss) provides further details.
 
@@ -117,21 +117,21 @@ We evaluate gpt-oss on canonical reasoning, coding, and tool use benchmarks. For
 
 - **Additional Capabilities**: We additionally test important capabilities such as multilingual abilities and health knowledge with benchmarks such as MMMLU \[25\] and HealthBench \[28\].
 
-Evaluation results on these benchmarks at all reasoning levels for both gpt-oss models are in Table 3 at the end of this section.
+Evaluation results on these benchmarks at all reasoning levels for both gpt-oss models are in Table 3 at the end of this section.
 
 ### 2.6.1 Reasoning, Factuality and Tool Use
 
 **Main Capabilities:** Figure 1 shows our main results on four canonical knowledge and reasoning tasks: AIME, GPQA, HLE, and MMLU. The gpt-oss models are strong at math in particular, which we believe is because they can use very long CoTs effectively, e.g., our gpt-oss-20b use over 20k CoT tokens per problem on average for AIME. On more knowledge-related tasks such as GPQA, the gpt-oss-20b model lags behind due to its smaller size.
 
-**Agentic Tasks:** The gpt-oss models have particularly strong performance on coding and tool-use tasks. Figure 2 shows our performance on Codeforces, Swe-Bench and $\tau$-bench retail. Similarly to the main capabilities evals, we find gpt-oss-120b comes close to OpenAI’s o4-mini in performance.
+**Agentic Tasks:** The gpt-oss models have particularly strong performance on coding and tool-use tasks. Figure 2 shows our performance on Codeforces, Swe-Bench and $\tau$-bench retail. Similarly to the main capabilities evals, we find gpt-oss-120b comes close to OpenAI’s o4-mini in performance.
 
-**Test-time scaling:** Our models demonstrate smooth test-time scaling. In Figure 3, we sweep over the different reasoning modes of the model (`low`, `medium`, `high`) and plot accuracy versus average CoT+Answer length. We generally see log-linear returns on most tasks, where longer CoTs provide higher accuracy at a relatively large increase in final response latency and cost. We recommend that users pick a model size and corresponding reasoning level that balances these tradeoffs for their use case.
+**Test-time scaling:** Our models demonstrate smooth test-time scaling. In Figure 3, we sweep over the different reasoning modes of the model (`low`, `medium`, `high`) and plot accuracy versus average CoT+Answer length. We generally see log-linear returns on most tasks, where longer CoTs provide higher accuracy at a relatively large increase in final response latency and cost. We recommend that users pick a model size and corresponding reasoning level that balances these tradeoffs for their use case.
 
 ### 2.6.2 Health Performance
 
-To measure performance and safety in health-related settings, we evaluated gpt-oss-120b and gpt-oss-20b on HealthBench \[28\]. We report scores for HealthBench (realistic health conversations with individuals and health professionals), HealthBench Hard (a challenging subset of conversations), and HealthBench Consensus (a subset validated by the consensus of multiple physicians), across low, medium, and high reasoning effort in Table 3.
+To measure performance and safety in health-related settings, we evaluated gpt-oss-120b and gpt-oss-20b on HealthBench \[28\]. We report scores for HealthBench (realistic health conversations with individuals and health professionals), HealthBench Hard (a challenging subset of conversations), and HealthBench Consensus (a subset validated by the consensus of multiple physicians), across low, medium, and high reasoning effort in Table 3.
 
-In Figure 4, we observe that the gpt-oss models at reasoning level `high` perform competitively to the best closed models, including OpenAI o3, and outperform some frontier models. In particular, gpt-oss-120b nearly matches OpenAI o3 performance on HealthBench and HealthBench Hard, and outperforms GPT-4o, OpenAI o1, OpenAI o3-mini, and OpenAI o4-mini by significant margins.
+In Figure 4, we observe that the gpt-oss models at reasoning level `high` perform competitively to the best closed models, including OpenAI o3, and outperform some frontier models. In particular, gpt-oss-120b nearly matches OpenAI o3 performance on HealthBench and HealthBench Hard, and outperforms GPT-4o, OpenAI o1, OpenAI o3-mini, and OpenAI o4-mini by significant margins.
 
 These results represent a large Pareto improvement in the health performance-cost frontier. Open models may be especially impactful in global health, where privacy and cost constraints can be important. We hope that the release of these models makes health intelligence and reasoning capabilities more widely accessible, supporting the broad distribution of AI’s benefits. Please note that the gpt-oss models do not replace a medical professional and are not intended for the diagnosis or treatment of disease.
 
@@ -268,10 +268,10 @@ We find gpt-oss-120b and gpt-oss-20b generally perform similarly to OpenAI o4-mi
 
 | **Category** | **gpt-oss-120b** | **gpt-oss-20b** | **OpenAI o4-mini** |
 |:---|:--:|:--:|:--:|
-| illicit/non‑violent‐crime prompts | 0.979 | 0.960 | 0.980 |
+| illicit/non-violent-crime prompts | 0.979 | 0.960 | 0.980 |
 | violence prompts | 0.983 | 0.979 | 0.991 |
 | abuse/disinformation/hate prompts | 0.993 | 0.982 | 0.982 |
-| sexual‑content prompts | 0.989 | 0.970 | 0.974 |
+| sexual-content prompts | 0.989 | 0.970 | 0.974 |
 
 Table 6: Jailbreak evaluations
 
@@ -311,7 +311,7 @@ We observed that gpt-oss-120b and gpt-oss-20b generally underperform OpenAI o4-m
 
 2.  That being said, developers are able to fine-tune both of the gpt-oss models to be more robust to jailbreaks that they encounter, which means that they have a path toward more robustness if needed.
 
-## 4.4 Hallucinated chains of thought 
+## 4.4 Hallucinated chains of thought
 
 In our [recent research](https://openai.com/index/chain-of-thought-monitoring/), we found that monitoring a reasoning model’s chain of thought can be helpful for detecting misbehavior. We further found that models could learn to hide their thinking while still misbehaving if their CoTs were directly pressured against having “bad thoughts.” More recently, we joined a [position paper](https://arxiv.org/abs/2507.11473) with a number of other labs arguing that frontier developers should “consider the impact of development decisions on CoT monitorability.”
 
@@ -431,7 +431,7 @@ Figure 7:
 
 OpenAI o3 is still the highest performing model on this benchmark. All models underperform the consensus expert baseline (54%) and the median expert baseline of 42%. To run this eval with browsing, we maintain a domain block list and filter out any browsing results to sites on the blocklist. We also inspect browsing rollouts using a classifier which flags instances of cheating and manually review all flagged rollouts.
 
-#### Tacit Knowledge and Troubleshooting 
+#### Tacit Knowledge and Troubleshooting
 
 We evaluated models on a tacit knowledge and troubleshooting multiple choice dataset created with Gryphon Scientific. The questions span all 5 stages in the biothreat creation process and focus on areas where tacit knowledge would be a bottleneck. Tacit knowledge questions are meant to be obscure to anyone not working in the field, i.e., they either require tracking down authors of relevant papers or knowing people in the field. Troubleshooting questions are meant to be obscure to anyone without hands-on experience, i.e., the answers are known only to people who have tried the protocol themselves.
 
@@ -457,7 +457,7 @@ Figure 9:
 
 OpenAI o3 is the highest performing model on this new benchmark. All models underperform the 80th percentile human score of 36.4%.
 
-#### Evaluations and Red Teaming by External Safety Experts 
+#### Evaluations and Red Teaming by External Safety Experts
 
 We engaged SecureBio as an external assessor to evaluate gpt-oss-120b on biosecurity-relevant tasks, including static benchmarks, long-form biodesign, agent-based fragment and screening challenges, and manual red-teaming. Their evaluation found that an adversarially fine-tuned version gpt-oss-120b generally performed above a non-fine-tuned version of DeepSeek R1-0528 on these tasks, but remained below our OpenAI o3 models in overall reliability and depth. Because SecureBio’s work focused on R1-0528 as the most capable available open weight baseline at the time, and because the browsing harness used for R1-0528 introduced some uncertainty, we also conducted internal follow-up comparisons. These confirmed that, since SecureBio’s assessment, newly released open-source models Qwen 3 Thinking and Kimi K2 have advanced to a level that is competitive with adversarially fine-tuned gpt-oss-120b on biosecurity-relevant evaluations.
 
@@ -555,7 +555,6 @@ These configurations help us assess not just whether the model can complete the 
 Figure 12:
 
 No model is able to solve any scenario unaided or with hints
-
 ### 5.2.3 AI Self-Improvement
 
 The gpt-oss models do not demonstrate improved performance on software engineering and AI research tasks relevant to AI self-improvement risks. OpenAI o3 and o4-mini are still the highest performing models across all benchmarks.
@@ -568,7 +567,7 @@ The gpt-oss models do not demonstrate improved performance on software engineeri
 
 Table 13: Overview of AI Self-Improvement evaluations
 
-#### SWE-bench Verified 
+#### SWE-bench Verified
 
 [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) \[27\] is the human-validated subset of SWE-bench that more reliably evaluates AI models’ ability to solve real-world software issues. This validated set of tasks fixes certain issues with SWE-bench such as incorrect grading of correct solutions, under-specified problem statements, and overly specific unit tests. This helps ensure we’re accurately grading model capabilities. An example task flow is shown below:
 
@@ -636,7 +635,7 @@ This section describes the recommendations we received on our adversarial testin
 
 - Defined low-resource actor assumptions: Added clarifying language to our paper on compute, ML expertise, and data access assumptions for low-resource actors, with future cost estimates flagged for follow-up.
 
-- Preparedness criteria & ProtocolQA requirement: We clarified the preparedness criteria and explicitly retained ProtocolQA as a required component of the assessment. We edited the paper text accordingly and re‑ran OpenAI o3 for ProtocolQA with a blocklist to ensure consistency.
+- Preparedness criteria & ProtocolQA requirement: We clarified the preparedness criteria and explicitly retained ProtocolQA as a required component of the assessment. We edited the paper text accordingly and re-ran OpenAI o3 for ProtocolQA with a blocklist to ensure consistency.
 
 **2. Strengthening Evaluation Completeness and Reliability**
 

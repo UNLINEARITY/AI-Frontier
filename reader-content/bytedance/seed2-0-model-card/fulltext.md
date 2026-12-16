@@ -160,8 +160,8 @@ Specifically, we organize our advanced evaluations into four dimensions: **Scien
 
 | **Competition** | **P1** | **P2** | **P3** | **P4** | **P5** | **P6** | **Overall** | **Medal** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| IMO 2025 | 7 | 7 | 7 | 7 | 7 | 0 | 35/42 | <span style="color: gold">Gold</span> |
-| CMO 2025 | 21 | 21 | 9 | 21 | 21 | 21 | 114/126 | <span style="color: gold">Gold</span> |
+| IMO 2025 | 7 | 7 | 7 | 7 | 7 | 0 | 35/42 | **Gold** |
+| CMO 2025 | 21 | 21 | 9 | 21 | 21 | 21 | 114/126 | **Gold** |
 
 Table 2: Evaluation on 2025 Olympiad-level Mathematical Competitions. The Gold Medal thresholds are $\ge 35$ for IMO 2025 and $\ge 87$ for CMO 2025.
 
@@ -175,850 +175,118 @@ Table 2: Evaluation on 2025 Olympiad-level Mathematical Competitions. The Gold M
 
 Overall, this evaluation suite operationalizes the vision described in our Introduction: assessing whether LLMs can function as **agentic systems that complete real tasks**, rather than merely answering questions. By grounding evaluation in realistic workflows and long-horizon completion, we obtain a more faithful measurement of advanced economically and scientifically valuable capability.
 
-<table>
-<caption>Table 3: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>GPT-5.2</strong><br/><strong>High</strong></th>
-<th style="text-align: center;"><strong>Claude-</strong><strong>Sonnet-4.5</strong></th>
-<th style="text-align: center;"><strong>Claude-</strong><strong>Opus-4.5</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>pro High</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Science</td>
-<td style="text-align: left;">MMLU-Pro</td>
-<td style="text-align: center;">85.9</td>
-<td style="text-align: center;">88.0</td>
-<td style="text-align: center;"><span><u>8</u>9.3</span></td>
-<td style="text-align: center;"><strong>90.1</strong></td>
-<td style="text-align: center;">87.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE (no tool, text only)</td>
-<td style="text-align: center;">29.9</td>
-<td style="text-align: center;">14.5</td>
-<td style="text-align: center;">23.7</td>
-<td style="text-align: center;"><strong>33.3</strong></td>
-<td style="text-align: center;"><span><u>3</u>2.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SimpleQA Verified</td>
-<td style="text-align: center;">36.8</td>
-<td style="text-align: center;">29.3</td>
-<td style="text-align: center;"><span><u>4</u>8.6</span></td>
-<td style="text-align: center;"><strong>72.1</strong></td>
-<td style="text-align: center;">36.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HealthBench</td>
-<td style="text-align: center;"><strong>63.3</strong></td>
-<td style="text-align: center;">28.7</td>
-<td style="text-align: center;">36.3</td>
-<td style="text-align: center;">37.9</td>
-<td style="text-align: center;"><span><u>5</u>7.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HealthBench - Hard</td>
-<td style="text-align: center;"><strong>42.0</strong></td>
-<td style="text-align: center;">10.9</td>
-<td style="text-align: center;">11.0</td>
-<td style="text-align: center;">15.0</td>
-<td style="text-align: center;"><span><u>2</u>9.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SuperGPQA</td>
-<td style="text-align: center;">67.9</td>
-<td style="text-align: center;">65.5</td>
-<td style="text-align: center;"><span><u>7</u>0.6</span></td>
-<td style="text-align: center;"><strong>73.8</strong></td>
-<td style="text-align: center;">68.7</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LPFQA</td>
-<td style="text-align: center;"><span><u>5</u>4.4</span></td>
-<td style="text-align: center;"><strong>54.9</strong></td>
-<td style="text-align: center;">52.6</td>
-<td style="text-align: center;">51.2</td>
-<td style="text-align: center;">52.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Encyclo-K</td>
-<td style="text-align: center;">61.0</td>
-<td style="text-align: center;">58.0</td>
-<td style="text-align: center;">63.3</td>
-<td style="text-align: center;"><span><u>6</u>4.9</span></td>
-<td style="text-align: center;"><strong>65.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Math</td>
-<td style="text-align: left;">AIME 2026</td>
-<td style="text-align: center;"><strong>97.5</strong></td>
-<td style="text-align: center;">82.5</td>
-<td style="text-align: center;">92.5</td>
-<td style="text-align: center;">93.3</td>
-<td style="text-align: center;"><span><u>9</u>4.2</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">AIME 2025</td>
-<td style="text-align: center;"><strong>99.0</strong></td>
-<td style="text-align: center;">87.0</td>
-<td style="text-align: center;">91.3</td>
-<td style="text-align: center;">95.0</td>
-<td style="text-align: center;"><span><u>9</u>8.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HMMT Feb 2025</td>
-<td style="text-align: center;"><strong>100.0</strong></td>
-<td style="text-align: center;">79.2</td>
-<td style="text-align: center;">92.9</td>
-<td style="text-align: center;"><span><u>9</u>7.3</span></td>
-<td style="text-align: center;"><span><u>9</u>7.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HMMT Nov 2025</td>
-<td style="text-align: center;"><strong>100.0</strong></td>
-<td style="text-align: center;">81.7</td>
-<td style="text-align: center;"><span><u>9</u>3.3</span></td>
-<td style="text-align: center;"><span><u>9</u>3.3</span></td>
-<td style="text-align: center;"><span><u>9</u>3.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathArenaApex</td>
-<td style="text-align: center;">18.2</td>
-<td style="text-align: center;">1.0</td>
-<td style="text-align: center;">1.6</td>
-<td style="text-align: center;"><strong>24.5</strong></td>
-<td style="text-align: center;"><span><u>2</u>0.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathArenaApex (shortlist)</td>
-<td style="text-align: center;"><span><u>8</u>0.1</span></td>
-<td style="text-align: center;">26.0</td>
-<td style="text-align: center;">47.4</td>
-<td style="text-align: center;">71.4</td>
-<td style="text-align: center;"><strong>82.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BeyondAIME</td>
-<td style="text-align: center;"><span><u>8</u>6.0</span></td>
-<td style="text-align: center;">57.0</td>
-<td style="text-align: center;">69.0</td>
-<td style="text-align: center;">83.0</td>
-<td style="text-align: center;"><strong>86.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">IMOAnswerBench (no tool)</td>
-<td style="text-align: center;"><span><u>8</u>6.6</span></td>
-<td style="text-align: center;">60.7</td>
-<td style="text-align: center;">72.6</td>
-<td style="text-align: center;">83.3</td>
-<td style="text-align: center;"><strong>89.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Code</td>
-<td style="text-align: left;">Codeforces (no tool)</td>
-<td style="text-align: center;"><strong>3148</strong></td>
-<td style="text-align: center;">1485</td>
-<td style="text-align: center;">1701</td>
-<td style="text-align: center;">2726</td>
-<td style="text-align: center;"><span><u>3</u>020</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">AetherCode</td>
-<td style="text-align: center;"><strong>73.8</strong></td>
-<td style="text-align: center;">16.4</td>
-<td style="text-align: center;">31.6</td>
-<td style="text-align: center;">57.8</td>
-<td style="text-align: center;"><span><u>6</u>0.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LiveCodeBench (v6)</td>
-<td style="text-align: center;">87.7</td>
-<td style="text-align: center;">64.0</td>
-<td style="text-align: center;">84.8</td>
-<td style="text-align: center;"><strong>90.7</strong></td>
-<td style="text-align: center;"><span><u>8</u>7.8</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">STEM</td>
-<td style="text-align: left;">GPQA Diamond</td>
-<td style="text-align: center;"><strong>92.4</strong></td>
-<td style="text-align: center;">84.3</td>
-<td style="text-align: center;">86.9</td>
-<td style="text-align: center;"><span><u>9</u>1.9</span></td>
-<td style="text-align: center;">88.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Superchem (text-only)</td>
-<td style="text-align: center;"><span><u>5</u>8.0</span></td>
-<td style="text-align: center;">32.4</td>
-<td style="text-align: center;">43.2</td>
-<td style="text-align: center;"><strong>63.2</strong></td>
-<td style="text-align: center;">51.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BABE</td>
-<td style="text-align: center;"><strong>58.1</strong></td>
-<td style="text-align: center;">44.7</td>
-<td style="text-align: center;">49.3</td>
-<td style="text-align: center;"><span><u>5</u>1.30</span></td>
-<td style="text-align: center;">50.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Phybench</td>
-<td style="text-align: center;"><span><u>7</u>4.0</span></td>
-<td style="text-align: center;">48.0</td>
-<td style="text-align: center;">69.0</td>
-<td style="text-align: center;"><strong>80.0</strong></td>
-<td style="text-align: center;"><span><u>7</u>4.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FrontierSci-research</td>
-<td style="text-align: center;"><strong>25.0</strong></td>
-<td style="text-align: center;">16.7</td>
-<td style="text-align: center;"><span><u>2</u>1.7</span></td>
-<td style="text-align: center;">15.0</td>
-<td style="text-align: center;"><strong>25.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FrontierSci-olympiad</td>
-<td style="text-align: center;"><strong>75.0</strong></td>
-<td style="text-align: center;">60.0</td>
-<td style="text-align: center;">71.0</td>
-<td style="text-align: center;"><span><u>7</u>3.0</span></td>
-<td style="text-align: center;"><span><u>7</u>4.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">General<br/>Reasoning</td>
-<td style="text-align: left;">ARC-AGI-1</td>
-<td style="text-align: center;"><strong>89.9</strong></td>
-<td style="text-align: center;">70.9</td>
-<td style="text-align: center;">84.0</td>
-<td style="text-align: center;">85.0</td>
-<td style="text-align: center;"><span><u>8</u>5.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ARC-AGI-2</td>
-<td style="text-align: center;"><strong>57.5</strong></td>
-<td style="text-align: center;">13.6</td>
-<td style="text-align: center;">29.1</td>
-<td style="text-align: center;">31.1</td>
-<td style="text-align: center;"><span><u>3</u>7.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">KORBench</td>
-<td style="text-align: center;"><strong>79.2</strong></td>
-<td style="text-align: center;">73.0</td>
-<td style="text-align: center;">77.4</td>
-<td style="text-align: center;">73.9</td>
-<td style="text-align: center;"><span><u>7</u>7.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ProcBench</td>
-<td style="text-align: center;"><span><u>9</u>5.0</span></td>
-<td style="text-align: center;">87.5</td>
-<td style="text-align: center;">92.5</td>
-<td style="text-align: center;">90.0</td>
-<td style="text-align: center;"><strong>96.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Long Context<br/>Performance</td>
-<td style="text-align: left;">MRCR v2 (8-needle)</td>
-<td style="text-align: center;"><strong>89.4</strong></td>
-<td style="text-align: center;">47.1</td>
-<td style="text-align: center;">56.2</td>
-<td style="text-align: center;"><span><u>7</u>9.7</span></td>
-<td style="text-align: center;">54.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Graphwalks Bfs (&lt;128k)</td>
-<td style="text-align: center;"><strong>98.0</strong></td>
-<td style="text-align: center;">80.5</td>
-<td style="text-align: center;"><span><u>9</u>2.0</span></td>
-<td style="text-align: center;">79.9</td>
-<td style="text-align: center;">68.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Graphwalks Parents (&lt;128k)</td>
-<td style="text-align: center;"><strong>99.7</strong></td>
-<td style="text-align: center;"><span><u>9</u>9.0</span></td>
-<td style="text-align: center;">96.2</td>
-<td style="text-align: center;"><strong>99.7</strong></td>
-<td style="text-align: center;">97.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LongBench v2 (128k)</td>
-<td style="text-align: center;">63.2</td>
-<td style="text-align: center;">62.0</td>
-<td style="text-align: center;"><span><u>6</u>5.0</span></td>
-<td style="text-align: center;"><strong>67.4</strong></td>
-<td style="text-align: center;">63.8</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Frames</td>
-<td style="text-align: center;">84.0</td>
-<td style="text-align: center;">78.7</td>
-<td style="text-align: center;"><span><u>8</u>4.7</span></td>
-<td style="text-align: center;">81.9</td>
-<td style="text-align: center;"><strong>84.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeR<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math> Bench</td>
-<td style="text-align: center;"><strong>69.0</strong></td>
-<td style="text-align: center;">58.9</td>
-<td style="text-align: center;">60.4</td>
-<td style="text-align: center;"><span><u>6</u>6.1</span></td>
-<td style="text-align: center;">58.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CL-Bench</td>
-<td style="text-align: center;"><strong>23.9</strong></td>
-<td style="text-align: center;">18.1</td>
-<td style="text-align: center;"><span><u>2</u>2.6</span></td>
-<td style="text-align: center;">15.6</td>
-<td style="text-align: center;">20.8</td>
-</tr>
-<tr>
-<td style="text-align: center;">Multilingual</td>
-<td style="text-align: left;">Global PIQA</td>
-<td style="text-align: center;">93.2</td>
-<td style="text-align: center;"><span><u>9</u>3.9</span></td>
-<td style="text-align: center;"><span><u>9</u>3.9</span></td>
-<td style="text-align: center;"><strong>95.0</strong></td>
-<td style="text-align: center;">92.3</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMMLU</td>
-<td style="text-align: center;">90.3</td>
-<td style="text-align: center;">89.9</td>
-<td style="text-align: center;"><span><u>9</u>1.0</span></td>
-<td style="text-align: center;"><strong>91.8</strong></td>
-<td style="text-align: center;">88.1</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Disco-X</td>
-<td style="text-align: center;">76.3</td>
-<td style="text-align: center;">70.3</td>
-<td style="text-align: center;"><span><u>7</u>8.6</span></td>
-<td style="text-align: center;">76.8</td>
-<td style="text-align: center;"><strong>82.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Instruction<br/>Following</td>
-<td style="text-align: left;">MultiChallenge</td>
-<td style="text-align: center;">59.5</td>
-<td style="text-align: center;">57.3</td>
-<td style="text-align: center;">59.0</td>
-<td style="text-align: center;"><strong>68.7</strong></td>
-<td style="text-align: center;"><span><u>6</u>8.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">COLLIE</td>
-<td style="text-align: center;"><strong>96.9</strong></td>
-<td style="text-align: center;">77.3</td>
-<td style="text-align: center;">79.8</td>
-<td style="text-align: center;"><span><u>9</u>5.0</span></td>
-<td style="text-align: center;">93.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MARS-Bench</td>
-<td style="text-align: center;"><strong>87.9</strong></td>
-<td style="text-align: center;">72.9</td>
-<td style="text-align: center;"><span><u>8</u>7.7</span></td>
-<td style="text-align: center;">85.6</td>
-<td style="text-align: center;">85.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Inverse IFEval</td>
-<td style="text-align: center;">72.3</td>
-<td style="text-align: center;">69.3</td>
-<td style="text-align: center;">72.4</td>
-<td style="text-align: center;"><strong>79.6</strong></td>
-<td style="text-align: center;"><span><u>7</u>8.9</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Hallucination</td>
-<td style="text-align: left;">LongFact-Objects</td>
-<td style="text-align: center;"><strong>99.2</strong></td>
-<td style="text-align: center;">98.8</td>
-<td style="text-align: center;"><span><u>9</u>9.0</span></td>
-<td style="text-align: center;">98.1</td>
-<td style="text-align: center;">92.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LongFact-Concepts</td>
-<td style="text-align: center;"><strong>99.7</strong></td>
-<td style="text-align: center;">98.5</td>
-<td style="text-align: center;"><span><u>9</u>8.8</span></td>
-<td style="text-align: center;">98.5</td>
-<td style="text-align: center;">92.8</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FactScore</td>
-<td style="text-align: center;"><span><u>9</u>1.9</span></td>
-<td style="text-align: center;">90.6</td>
-<td style="text-align: center;">91.1</td>
-<td style="text-align: center;"><strong>92.6</strong></td>
-<td style="text-align: center;">71.2</td>
-</tr>
-</tbody>
-</table>
+| Capability | Benchmark | GPT-5.2 High | Claude-Sonnet-4.5 | Claude-Opus-4.5 | Gemini-3-pro High | Seed2.0 Pro |
+|---|:--:|:--:|:--:|:--:|:--:|:--:|
+| Science | MMLU-Pro | 85.9 | 88.0 | <u>89.3</u> | **90.1** | 87.0 |
+| Science | HLE (no tool, text only) | 29.9 | 14.5 | 23.7 | **33.3** | <u>32.4</u> |
+| Science | SimpleQA Verified | 36.8 | 29.3 | <u>48.6</u> | **72.1** | 36.0 |
+| Science | HealthBench | **63.3** | 28.7 | 36.3 | 37.9 | <u>57.7</u> |
+| Science | HealthBench - Hard | **42.0** | 10.9 | 11.0 | 15.0 | <u>29.1</u> |
+| Science | SuperGPQA | 67.9 | 65.5 | <u>70.6</u> | **73.8** | 68.7 |
+| Science | LPFQA | <u>54.4</u> | **54.9** | 52.6 | 51.2 | 52.6 |
+| Science | Encyclo-K | 61.0 | 58.0 | 63.3 | <u>64.9</u> | **65.7** |
+| Math | AIME 2026 | **97.5** | 82.5 | 92.5 | 93.3 | <u>94.2</u> |
+| Math | AIME 2025 | **99.0** | 87.0 | 91.3 | 95.0 | <u>98.3</u> |
+| Math | HMMT Feb 2025 | **100.0** | 79.2 | 92.9 | <u>97.3</u> | <u>97.3</u> |
+| Math | HMMT Nov 2025 | **100.0** | 81.7 | <u>93.3</u> | <u>93.3</u> | <u>93.3</u> |
+| Math | MathArenaApex | 18.2 | 1.0 | 1.6 | **24.5** | <u>20.3</u> |
+| Math | MathArenaApex (shortlist) | <u>80.1</u> | 26.0 | 47.4 | 71.4 | **82.1** |
+| Math | BeyondAIME | <u>86.0</u> | 57.0 | 69.0 | 83.0 | **86.5** |
+| Math | IMOAnswerBench (no tool) | <u>86.6</u> | 60.7 | 72.6 | 83.3 | **89.3** |
+| Code | Codeforces (no tool) | **3148** | 1485 | 1701 | 2726 | <u>3020</u> |
+| Code | AetherCode | **73.8** | 16.4 | 31.6 | 57.8 | <u>60.6</u> |
+| Code | LiveCodeBench (v6) | 87.7 | 64.0 | 84.8 | **90.7** | <u>87.8</u> |
+| STEM | GPQA Diamond | **92.4** | 84.3 | 86.9 | <u>91.9</u> | 88.9 |
+| STEM | Superchem (text-only) | <u>58.0</u> | 32.4 | 43.2 | **63.2** | 51.6 |
+| STEM | BABE | **58.1** | 44.7 | 49.3 | <u>51.30</u> | 50.0 |
+| STEM | Phybench | <u>74.0</u> | 48.0 | 69.0 | **80.0** | <u>74.0</u> |
+| STEM | FrontierSci-research | **25.0** | 16.7 | <u>21.7</u> | 15.0 | **25.0** |
+| STEM | FrontierSci-olympiad | **75.0** | 60.0 | 71.0 | <u>73.0</u> | <u>74.0</u> |
+| General Reasoning | ARC-AGI-1 | **89.9** | 70.9 | 84.0 | 85.0 | <u>85.4</u> |
+| General Reasoning | ARC-AGI-2 | **57.5** | 13.6 | 29.1 | 31.1 | <u>37.5</u> |
+| General Reasoning | KORBench | **79.2** | 73.0 | 77.4 | 73.9 | <u>77.5</u> |
+| General Reasoning | ProcBench | <u>95.0</u> | 87.5 | 92.5 | 90.0 | **96.6** |
+| Long Context Performance | MRCR v2 (8-needle) | **89.4** | 47.1 | 56.2 | <u>79.7</u> | 54.0 |
+| Long Context Performance | Graphwalks Bfs (<128k) | **98.0** | 80.5 | <u>92.0</u> | 79.9 | 68.9 |
+| Long Context Performance | Graphwalks Parents (<128k) | **99.7** | <u>99.0</u> | 96.2 | **99.7** | 97.6 |
+| Long Context Performance | LongBench v2 (128k) | 63.2 | 62.0 | <u>65.0</u> | **67.4** | 63.8 |
+| Long Context Performance | Frames | 84.0 | 78.7 | <u>84.7</u> | 81.9 | **84.5** |
+| Long Context Performance | DeR$^2$ Bench | **69.0** | 58.9 | 60.4 | <u>66.1</u> | 58.2 |
+| Long Context Performance | CL-Bench | **23.9** | 18.1 | <u>22.6</u> | 15.6 | 20.8 |
+| Multilingual | Global PIQA | 93.2 | <u>93.9</u> | <u>93.9</u> | **95.0** | 92.3 |
+| Multilingual | MMMLU | 90.3 | 89.9 | <u>91.0</u> | **91.8** | 88.1 |
+| Multilingual | Disco-X | 76.3 | 70.3 | <u>78.6</u> | 76.8 | **82.0** |
+| Instruction Following | MultiChallenge | 59.5 | 57.3 | 59.0 | **68.7** | <u>68.3</u> |
+| Instruction Following | COLLIE | **96.9** | 77.3 | 79.8 | <u>95.0</u> | 93.9 |
+| Instruction Following | MARS-Bench | **87.9** | 72.9 | <u>87.7</u> | 85.6 | 85.6 |
+| Instruction Following | Inverse IFEval | 72.3 | 69.3 | 72.4 | **79.6** | <u>78.9</u> |
+| Hallucination | LongFact-Objects | **99.2** | 98.8 | <u>99.0</u> | 98.1 | 92.9 |
+| Hallucination | LongFact-Concepts | **99.7** | 98.5 | <u>98.8</u> | 98.5 | 92.8 |
+| Hallucination | FactScore | <u>91.9</u> | 90.6 | 91.1 | **92.6** | 71.2 |
 
-<table>
-<caption>Table 4: Evaluation on Fundamental Language Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>GPT-5-</strong><strong>mini High</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Flash High</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Mini</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Science</td>
-<td style="text-align: left;">MMLU-Pro</td>
-<td style="text-align: center;">84.1</td>
-<td style="text-align: center;"><strong>87.8</strong></td>
-<td style="text-align: center;">83.6</td>
-<td style="text-align: center;"><span><u>8</u>7.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE (no tool, text only)</td>
-<td style="text-align: center;">17.6</td>
-<td style="text-align: center;"><strong>31.7</strong></td>
-<td style="text-align: center;">13.3</td>
-<td style="text-align: center;"><span><u>2</u>8.2</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SimpleQA Verified</td>
-<td style="text-align: center;"><span><u>2</u>6.0</span></td>
-<td style="text-align: center;"><strong>65.4</strong></td>
-<td style="text-align: center;">18.9</td>
-<td style="text-align: center;">24.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HealthBench</td>
-<td style="text-align: center;"><strong>62.5</strong></td>
-<td style="text-align: center;"><span><u>5</u>1.6</span></td>
-<td style="text-align: center;">30.0</td>
-<td style="text-align: center;">51.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HealthBench - Hard</td>
-<td style="text-align: center;"><strong>38.6</strong></td>
-<td style="text-align: center;"><span><u>2</u>1.5</span></td>
-<td style="text-align: center;">15.3</td>
-<td style="text-align: center;">20.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SuperGPQA</td>
-<td style="text-align: center;">60.5</td>
-<td style="text-align: center;"><strong>72.7</strong></td>
-<td style="text-align: center;">61.6</td>
-<td style="text-align: center;"><span><u>6</u>7.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LPFQA</td>
-<td style="text-align: center;">50.7</td>
-<td style="text-align: center;"><strong>51.6</strong></td>
-<td style="text-align: center;">47.2</td>
-<td style="text-align: center;"><span><u>5</u>0.9</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Encyclo-K</td>
-<td style="text-align: center;">53.0</td>
-<td style="text-align: center;"><span><u>6</u>0.0</span></td>
-<td style="text-align: center;">52.1</td>
-<td style="text-align: center;"><strong>64.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Math</td>
-<td style="text-align: left;">AIME 2026</td>
-<td style="text-align: center;"><span><u>9</u>2.5</span></td>
-<td style="text-align: center;"><strong>93.3</strong></td>
-<td style="text-align: center;">86.7</td>
-<td style="text-align: center;">88.3</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">AIME 2025</td>
-<td style="text-align: center;">90.3</td>
-<td style="text-align: center;"><strong>95.2</strong></td>
-<td style="text-align: center;">87.0</td>
-<td style="text-align: center;"><span><u>9</u>3.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HMMT Feb 2025</td>
-<td style="text-align: center;"><span><u>9</u>3.3</span></td>
-<td style="text-align: center;"><strong>100</strong></td>
-<td style="text-align: center;">70.0</td>
-<td style="text-align: center;">90.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HMMT Nov 2025</td>
-<td style="text-align: center;"><strong>96.7</strong></td>
-<td style="text-align: center;"><strong>96.7</strong></td>
-<td style="text-align: center;">80.0</td>
-<td style="text-align: center;"><span><u>8</u>6.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathArenaApex</td>
-<td style="text-align: center;">2.1</td>
-<td style="text-align: center;"><strong>17.7</strong></td>
-<td style="text-align: center;">4.2</td>
-<td style="text-align: center;"><span><u>4</u>.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathArenaApex (shortlist)</td>
-<td style="text-align: center;">43.4</td>
-<td style="text-align: center;"><strong>71.9</strong></td>
-<td style="text-align: center;">31.1</td>
-<td style="text-align: center;"><span><u>5</u>2.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BeyondAIME</td>
-<td style="text-align: center;">72.0</td>
-<td style="text-align: center;"><strong>82.0</strong></td>
-<td style="text-align: center;">69.0</td>
-<td style="text-align: center;"><span><u>7</u>6.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">IMOAnswerBench (no tool)</td>
-<td style="text-align: center;">72.1</td>
-<td style="text-align: center;"><strong>84.4</strong></td>
-<td style="text-align: center;">71.6</td>
-<td style="text-align: center;"><span><u>8</u>1.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Code</td>
-<td style="text-align: left;">Codeforces</td>
-<td style="text-align: center;">1985</td>
-<td style="text-align: center;"><strong>2727</strong></td>
-<td style="text-align: center;">1644</td>
-<td style="text-align: center;"><span><u>2</u>233</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">AetherCode</td>
-<td style="text-align: center;"><span><u>4</u>2.6</span></td>
-<td style="text-align: center;"><strong>56.1</strong></td>
-<td style="text-align: center;">29.8</td>
-<td style="text-align: center;">41.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LiveCodeBench (v6)</td>
-<td style="text-align: center;">62.6</td>
-<td style="text-align: center;"><strong>84.7</strong></td>
-<td style="text-align: center;">64.1</td>
-<td style="text-align: center;"><span><u>8</u>1.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">STEM</td>
-<td style="text-align: left;">GPQA Diamond</td>
-<td style="text-align: center;">82.1</td>
-<td style="text-align: center;"><strong>90.7</strong></td>
-<td style="text-align: center;">79.0</td>
-<td style="text-align: center;"><span><u>8</u>5.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Superchem (text-only)</td>
-<td style="text-align: center;">34.8</td>
-<td style="text-align: center;"><strong>54.4</strong></td>
-<td style="text-align: center;">16.2</td>
-<td style="text-align: center;"><span><u>4</u>8.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BABE</td>
-<td style="text-align: center;">49.2</td>
-<td style="text-align: center;"><strong>55.2</strong></td>
-<td style="text-align: center;">40.4</td>
-<td style="text-align: center;"><span><u>5</u>0.2</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Phybench</td>
-<td style="text-align: center;">60.0</td>
-<td style="text-align: center;"><strong>77.0</strong></td>
-<td style="text-align: center;">56.0</td>
-<td style="text-align: center;"><span><u>7</u>3.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FrontierSci-research</td>
-<td style="text-align: center;"><strong>18.3</strong></td>
-<td style="text-align: center;"><span><u>1</u>1.7</span></td>
-<td style="text-align: center;">3.3</td>
-<td style="text-align: center;"><strong>18.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FrontierSci-olympiad</td>
-<td style="text-align: center;">69.0</td>
-<td style="text-align: center;"><strong>73.0</strong></td>
-<td style="text-align: center;">44.0</td>
-<td style="text-align: center;"><span><u>7</u>0.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">General<br/>Reasoning</td>
-<td style="text-align: left;">ARC-AGI-1</td>
-<td style="text-align: center;">54.5</td>
-<td style="text-align: center;"><strong>86.9</strong></td>
-<td style="text-align: center;">43.3</td>
-<td style="text-align: center;"><span><u>7</u>5.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ARC-AGI-2</td>
-<td style="text-align: center;">3.5</td>
-<td style="text-align: center;"><strong>34.3</strong></td>
-<td style="text-align: center;">2.3</td>
-<td style="text-align: center;"><span><u>1</u>4.8</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">KORBench</td>
-<td style="text-align: center;">74.2</td>
-<td style="text-align: center;"><span><u>7</u>6.0</span></td>
-<td style="text-align: center;">72.8</td>
-<td style="text-align: center;"><strong>77.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ProcBench</td>
-<td style="text-align: center;">87.5</td>
-<td style="text-align: center;"><span><u>9</u>0.0</span></td>
-<td style="text-align: center;">80.1</td>
-<td style="text-align: center;"><strong>92.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Long Context<br/>Performance</td>
-<td style="text-align: left;">MRCR v2 (8-needle)</td>
-<td style="text-align: center;"><span><u>5</u>0.1</span></td>
-<td style="text-align: center;"><strong>79.0</strong></td>
-<td style="text-align: center;">51.4</td>
-<td style="text-align: center;">33.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Graphwalks Bfs (&lt;128K)</td>
-<td style="text-align: center;"><strong>85.5</strong></td>
-<td style="text-align: center;"><span><u>8</u>4.2</span></td>
-<td style="text-align: center;">64.1</td>
-<td style="text-align: center;">82.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Graphwalks Parents (&lt;128K)</td>
-<td style="text-align: center;">96.6</td>
-<td style="text-align: center;"><span><u>9</u>9.7</span></td>
-<td style="text-align: center;">93.0</td>
-<td style="text-align: center;"><strong>100.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LongBench v2 (128K)</td>
-<td style="text-align: center;">56.7</td>
-<td style="text-align: center;"><strong>64.0</strong></td>
-<td style="text-align: center;">52.3</td>
-<td style="text-align: center;"><span><u>5</u>9.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Frames</td>
-<td style="text-align: center;"><span><u>8</u>2.9</span></td>
-<td style="text-align: center;"><strong>83.7</strong></td>
-<td style="text-align: center;">80.5</td>
-<td style="text-align: center;">83.4</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeR<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math> Bench</td>
-<td style="text-align: center;">50.3</td>
-<td style="text-align: center;"><strong>66.0</strong></td>
-<td style="text-align: center;">46.6</td>
-<td style="text-align: center;"><span><u>5</u>7.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CL-Bench</td>
-<td style="text-align: center;"><strong>25.2</strong></td>
-<td style="text-align: center;">16.1</td>
-<td style="text-align: center;">14.8</td>
-<td style="text-align: center;"><span><u>2</u>0.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Multilingual</td>
-<td style="text-align: left;">Global PIQA</td>
-<td style="text-align: center;">91.6</td>
-<td style="text-align: center;"><strong>95.6</strong></td>
-<td style="text-align: center;">89.2</td>
-<td style="text-align: center;"><span><u>9</u>2.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMMLU</td>
-<td style="text-align: center;">86.3</td>
-<td style="text-align: center;"><strong>91.8</strong></td>
-<td style="text-align: center;">81.6</td>
-<td style="text-align: center;"><span><u>8</u>7.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Disco-X</td>
-<td style="text-align: center;">67.7</td>
-<td style="text-align: center;">71.9</td>
-<td style="text-align: center;"><span><u>7</u>3.0</span></td>
-<td style="text-align: center;"><strong>80.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Instruction<br/>Following</td>
-<td style="text-align: left;">MultiChallenge</td>
-<td style="text-align: center;">59.0</td>
-<td style="text-align: center;"><strong>69.3</strong></td>
-<td style="text-align: center;">61.1</td>
-<td style="text-align: center;"><span><u>6</u>3.2</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">COLLIE</td>
-<td style="text-align: center;"><strong>97.4</strong></td>
-<td style="text-align: center;"><span><u>9</u>6.5</span></td>
-<td style="text-align: center;">91.2</td>
-<td style="text-align: center;">94.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MARS-Bench</td>
-<td style="text-align: center;">66.1</td>
-<td style="text-align: center;"><strong>84.6</strong></td>
-<td style="text-align: center;">62.4</td>
-<td style="text-align: center;"><span><u>8</u>0.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Inverse IFEval</td>
-<td style="text-align: center;">74.8</td>
-<td style="text-align: center;"><strong>80.9</strong></td>
-<td style="text-align: center;">69.3</td>
-<td style="text-align: center;"><span><u>7</u>7.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Hallucination</td>
-<td style="text-align: left;">LongFact-Objects</td>
-<td style="text-align: center;"><strong>99.2</strong></td>
-<td style="text-align: center;"><span><u>9</u>7.9</span></td>
-<td style="text-align: center;">87.0</td>
-<td style="text-align: center;">92.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LongFact-Concepts</td>
-<td style="text-align: center;"><strong>99.5</strong></td>
-<td style="text-align: center;"><span><u>9</u>8.6</span></td>
-<td style="text-align: center;">91.4</td>
-<td style="text-align: center;">92.4</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FactScore</td>
-<td style="text-align: center;"><strong>96.1</strong></td>
-<td style="text-align: center;"><span><u>9</u>2.0</span></td>
-<td style="text-align: center;">50.4</td>
-<td style="text-align: center;">62.4</td>
-</tr>
-</tbody>
-</table>
+Table 3: Evaluation on Fundamental Language Capacity Benchmarks (**Large** Models). The highest score is marked in bold, and the second is underlined.
 
+| Capability | Benchmark | GPT-5-mini High | Gemini-3-Flash High | Seed2.0 Mini | Seed2.0 Lite |
+|---|:--:|:--:|:--:|:--:|:--:|
+| Science | MMLU-Pro | 84.1 | **87.8** | 83.6 | <u>87.7</u> |
+| Science | HLE (no tool, text only) | 17.6 | **31.7** | 13.3 | <u>28.2</u> |
+| Science | SimpleQA Verified | <u>26.0</u> | **65.4** | 18.9 | 24.0 |
+| Science | HealthBench | **62.5** | <u>51.6</u> | 30.0 | 51.2 |
+| Science | HealthBench - Hard | **38.6** | <u>21.5</u> | 15.3 | 20.0 |
+| Science | SuperGPQA | 60.5 | **72.7** | 61.6 | <u>67.5</u> |
+| Science | LPFQA | 50.7 | **51.6** | 47.2 | <u>50.9</u> |
+| Science | Encyclo-K | 53.0 | <u>60.0</u> | 52.1 | **64.5** |
+| Math | AIME 2026 | <u>92.5</u> | **93.3** | 86.7 | 88.3 |
+| Math | AIME 2025 | 90.3 | **95.2** | 87.0 | <u>93.0</u> |
+| Math | HMMT Feb 2025 | <u>93.3</u> | **100** | 70.0 | 90.0 |
+| Math | HMMT Nov 2025 | **96.7** | **96.7** | 80.0 | <u>86.7</u> |
+| Math | MathArenaApex | 2.1 | **17.7** | 4.2 | <u>4.7</u> |
+| Math | MathArenaApex (shortlist) | 43.4 | **71.9** | 31.1 | <u>52.6</u> |
+| Math | BeyondAIME | 72.0 | **82.0** | 69.0 | <u>76.0</u> |
+| Math | IMOAnswerBench (no tool) | 72.1 | **84.4** | 71.6 | <u>81.6</u> |
+| Code | Codeforces | 1985 | **2727** | 1644 | <u>2233</u> |
+| Code | AetherCode | <u>42.6</u> | **56.1** | 29.8 | 41.5 |
+| Code | LiveCodeBench (v6) | 62.6 | **84.7** | 64.1 | <u>81.7</u> |
+| STEM | GPQA Diamond | 82.1 | **90.7** | 79.0 | <u>85.1</u> |
+| STEM | Superchem (text-only) | 34.8 | **54.4** | 16.2 | <u>48.0</u> |
+| STEM | BABE | 49.2 | **55.2** | 40.4 | <u>50.2</u> |
+| STEM | Phybench | 60.0 | **77.0** | 56.0 | <u>73.0</u> |
+| STEM | FrontierSci-research | **18.3** | <u>11.7</u> | 3.3 | **18.3** |
+| STEM | FrontierSci-olympiad | 69.0 | **73.0** | 44.0 | <u>70.0</u> |
+| General Reasoning | ARC-AGI-1 | 54.5 | **86.9** | 43.3 | <u>75.7</u> |
+| General Reasoning | ARC-AGI-2 | 3.5 | **34.3** | 2.3 | <u>14.8</u> |
+| General Reasoning | KORBench | 74.2 | <u>76.0</u> | 72.8 | **77.0** |
+| General Reasoning | ProcBench | 87.5 | <u>90.0</u> | 80.1 | **92.4** |
+| Long Context Performance | MRCR v2 (8-needle) | <u>50.1</u> | **79.0** | 51.4 | 33.6 |
+| Long Context Performance | Graphwalks Bfs (<128K) | **85.5** | <u>84.2</u> | 64.1 | 82.5 |
+| Long Context Performance | Graphwalks Parents (<128K) | 96.6 | <u>99.7</u> | 93.0 | **100.0** |
+| Long Context Performance | LongBench v2 (128K) | 56.7 | **64.0** | 52.3 | <u>59.6</u> |
+| Long Context Performance | Frames | <u>82.9</u> | **83.7** | 80.5 | 83.4 |
+| Long Context Performance | DeR$^2$ Bench | 50.3 | **66.0** | 46.6 | <u>57.3</u> |
+| Long Context Performance | CL-Bench | **25.2** | 16.1 | 14.8 | <u>20.0</u> |
+| Multilingual | Global PIQA | 91.6 | **95.6** | 89.2 | <u>92.1</u> |
+| Multilingual | MMMLU | 86.3 | **91.8** | 81.6 | <u>87.7</u> |
+| Multilingual | Disco-X | 67.7 | 71.9 | <u>73.0</u> | **80.3** |
+| Instruction Following | MultiChallenge | 59.0 | **69.3** | 61.1 | <u>63.2</u> |
+| Instruction Following | COLLIE | **97.4** | <u>96.5</u> | 91.2 | 94.0 |
+| Instruction Following | MARS-Bench | 66.1 | **84.6** | 62.4 | <u>80.5</u> |
+| Instruction Following | Inverse IFEval | 74.8 | **80.9** | 69.3 | <u>77.1</u> |
+| Hallucination | LongFact-Objects | **99.2** | <u>97.9</u> | 87.0 | 92.2 |
+| Hallucination | LongFact-Concepts | **99.5** | <u>98.6</u> | 91.4 | 92.4 |
+| Hallucination | FactScore | **96.1** | <u>92.0</u> | 50.4 | 62.4 |
+
+Table 4: Evaluation on Fundamental Language Capacity Benchmarks (**Efficient** Models). The highest score is marked in bold, and the second is underlined.
 # 4 Results
 
 ## 4.1 Fundamental Language Evaluation
 
-We evaluate Seed2.0 (Pro/Lite/Mini) on a comprehensive suite of fundamental language benchmarks spanning knowledge and science, mathematics, code and STEM reasoning, long-context understanding, multilinguality, instruction following, and hallucination robustness. Table 3 and Table 4 report the detailed results.**Overall**, Seed2.0 Pro sits comfortably within the international leading group across core language capabilities. Our optimization is shaped by large-scale product feedback: for user-facing deployments such as Doubao, we prioritize instruction-following robustness, long-tail knowledge coverage, and long-context stability; for coding-oriented products such as Trae, code reasoning and front-end generation quality take precedence. The benchmark results reflect these choices.**Knowledge and Science.** Seed2.0 Pro leads on HealthBench and remains neck-and-neck with GPT-5.2 and Gemini-3-Pro on SuperGPQA and Encyclo-K, surpassing them in several cases. These gains matter for production: real user queries often probe obscure facts and domain-specific knowledge that generic training underserves.**Mathematics, Code, and STEM Reasoning.** Seed2.0 Pro demonstrates advanced proficiency in mathematical reasoning. It exhibits highly competitive performance on popular evaluation suites (AIME, HMMT) and performs on par with SOTA models on extremely challenging benchmarks such as IMOAnswerBench and MathApex. Notably, Seed2.0 Pro achieves gold-medal level performance in Olympiad-level mathematical competitions: 2025 International Mathematical Olympiad (IMO) and 2025 China Mathematical Olympiad (CMO). Beyond natural language reasoning, Seed2.0 also excels in formal theorem proving, demonstrating superior performance on the Putnam-200 (a random subset of 200 problems from PutnamBench \[102\]) and making strides in open Erdős problems. Table 2 and Table 5 report the results. Implementation details are provided in Appendix E. In coding, it reaches a Codeforces Elo of 3020 and posts strong LiveCodeBench numbers. STEM-oriented benchmarks such as FrontierSci-research tell a similar story, with Seed2.0 Pro matching or edging out Gemini-3-Pro in multiple cases. This reflects our continued investment in deep reasoning and code-centric training.**Long Context Understanding.** Seed2.0 Pro ranks first on the Frames leaderboard. While retrieval-heavy tasks such as MRCR and Graphwalks still show some headroom compared to other leading models, these gaps have limited impact on real-world user experience—and similar weaknesses are observed across other frontier models.**Instruction Following, Multilinguality, and Hallucination.** Instruction-following capability sees clear gains over Seed1.8, which directly benefits complex user requests in deployment. Multilingual performance and hallucination robustness remain competitive, with room for further improvement in future iterations.
+We evaluate Seed2.0 (Pro/Lite/Mini) on a comprehensive suite of fundamental language benchmarks spanning knowledge and science, mathematics, code and STEM reasoning, long-context understanding, multilinguality, instruction following, and hallucination robustness. Table 3 and Table 4 report the detailed results. **Overall**, Seed2.0 Pro sits comfortably within the international leading group across core language capabilities. Our optimization is shaped by large-scale product feedback: for user-facing deployments such as Doubao, we prioritize instruction-following robustness, long-tail knowledge coverage, and long-context stability; for coding-oriented products such as Trae, code reasoning and front-end generation quality take precedence. The benchmark results reflect these choices. **Knowledge and Science.** Seed2.0 Pro leads on HealthBench and remains neck-and-neck with GPT-5.2 and Gemini-3-Pro on SuperGPQA and Encyclo-K, surpassing them in several cases. These gains matter for production: real user queries often probe obscure facts and domain-specific knowledge that generic training underserves. **Mathematics, Code, and STEM Reasoning.** Seed2.0 Pro demonstrates advanced proficiency in mathematical reasoning. It exhibits highly competitive performance on popular evaluation suites (AIME, HMMT) and performs on par with SOTA models on extremely challenging benchmarks such as IMOAnswerBench and MathApex. Notably, Seed2.0 Pro achieves gold-medal level performance in Olympiad-level mathematical competitions: 2025 International Mathematical Olympiad (IMO) and 2025 China Mathematical Olympiad (CMO). Beyond natural language reasoning, Seed2.0 also excels in formal theorem proving, demonstrating superior performance on the Putnam-200 (a random subset of 200 problems from PutnamBench \[102\]) and making strides in open Erdős problems. Table 2 and Table 5 report the results. Implementation details are provided in Appendix E. In coding, it reaches a Codeforces Elo of 3020 and posts strong LiveCodeBench numbers. STEM-oriented benchmarks such as FrontierSci-research tell a similar story, with Seed2.0 Pro matching or edging out Gemini-3-Pro in multiple cases. This reflects our continued investment in deep reasoning and code-centric training. **Long Context Understanding.** Seed2.0 Pro ranks first on the Frames leaderboard. While retrieval-heavy tasks such as MRCR and Graphwalks still show some headroom compared to other leading models, these gaps have limited impact on real-world user experience—and similar weaknesses are observed across other frontier models. **Instruction Following, Multilinguality, and Hallucination.** Instruction-following capability sees clear gains over Seed1.8, which directly benefits complex user requests in deployment. Multilingual performance and hallucination robustness remain competitive, with room for further improvement in future iterations.
 
-<table>
-<caption>Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in <strong>bold</strong>, and the second is <span><u>u</u>nderlined</span>.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>Deepseek-</strong><strong>Prover-V2</strong></th>
-<th style="text-align: center;"><strong>Seed-1.5</strong><br/><strong>Prover</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Pro</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Putnam-200</td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>&lt;</mo><annotation encoding="application/x-tex">&lt;</annotation></semantics></math>4.0</td>
-<td style="text-align: center;">26.5</td>
-<td style="text-align: center;">26.5</td>
-<td style="text-align: center;"><span><u>3</u>0.5</span></td>
-<td style="text-align: center;"><strong>35.5</strong></td>
-</tr>
-</tbody>
-</table>
+Table 5: Evaluation on Putnam-200 [102], Pass@8. Agent-based multi-turn setup with Lean, Python, and Lean search tools. The highest score is marked in **bold**, and the second is <u>underlined</u>.
+
+| **Benchmark** | **Deepseek-Prover-V2** | **Seed-1.5 Prover** | **Gemini-3-Pro** | **Seed2.0 Lite** | **Seed2.0 Pro** |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Putnam-200 | <4.0 | 26.5 | 26.5 | <u>30.5</u> | **35.5** |
 
 ![](images/f2fa792df5f4ce17a40dda68317f0062ecde36b152d6c61225154ce8a22a6a9a.webp)
 
@@ -1029,911 +297,112 @@ We evaluate Seed2.0 (Pro/Lite/Mini) on a comprehensive suite of fundamental lang
 
 Table 7: Complex instruction following performance on in-house Chinese benchmark. Bold indicates the better result.
 
-**Complex Instruction Following.** We run a fine-grained analysis using an in-house benchmark (see Table 6) tailored for Chinese-language production scenarios: 912 test cases across 17 weighted dimensions reflecting practical deployment importance.
+**Complex Instruction Following.** We run a fine-grained analysis using an in-house benchmark (see Table 6) tailored for Chinese-language production scenarios: 912 test cases across 17 weighted dimensions reflecting practical deployment importance.
 
-As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over Seed1.8. The largest jumps come in tone control (+15.16%), phrasing adherence (+10.31%), and few-shot learning (+9.53%). In practice, this means more precise Chinese pragmatic effects—including subtle stylistic modes like tsundere-like affect and sarcastic or ironic (“yin-yang”) expression—and more reliable multi-constraint prompting. At the few-shot level, the model better infers structural and stylistic requirements implied by exemplars, including quantitative constraints such as paragraph counts or emoji quotas, and shows improved compliance with strict length limits in both Chinese and English.**Lite and Mini Variants.** Seed2.0 Lite and Seed2.0 Mini offer strong efficiency–quality trade-offs. Across a wide range of benchmarks, our small models hold their own against counterparts from OpenAI and Google. Seed2.0 Lite in particular posts strong math and reasoning numbers while maintaining solid instruction-following performance— well-suited for latency-sensitive and cost-constrained deployments.
+As shown in Table 7, Seed2.0 Pro scores 75.26%, a +2.37% absolute gain over Seed1.8. The largest jumps come in tone control (+15.16%), phrasing adherence (+10.31%), and few-shot learning (+9.53%). In practice, this means more precise Chinese pragmatic effects—including subtle stylistic modes like tsundere-like affect and sarcastic or ironic (“yin-yang”) expression—and more reliable multi-constraint prompting. At the few-shot level, the model better infers structural and stylistic requirements implied by exemplars, including quantitative constraints such as paragraph counts or emoji quotas, and shows improved compliance with strict length limits in both Chinese and English. **Lite and Mini Variants.** Seed2.0 Lite and Seed2.0 Mini offer strong efficiency–quality trade-offs. Across a wide range of benchmarks, our small models hold their own against counterparts from OpenAI and Google. Seed2.0 Lite in particular posts strong math and reasoning numbers while maintaining solid instruction-following performance— well-suited for latency-sensitive and cost-constrained deployments.
 
 ## 4.2 Vision Task Evaluation
 
-<table>
-<caption>Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in <strong>bold</strong>, and the second best is <span><u>u</u>nderlined</span>. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"><strong>Seed1.8</strong></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Math</td>
-<td style="text-align: left;">MathVista</td>
-<td style="text-align: center;">80.6</td>
-<td style="text-align: center;">83.1</td>
-<td style="text-align: center;"><strong>89.8</strong></td>
-<td style="text-align: center;">87.7</td>
-<td style="text-align: center;">85.5</td>
-<td style="text-align: center;"><span><u>8</u>9.0</span></td>
-<td style="text-align: center;"><strong>89.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathVision</td>
-<td style="text-align: center;">74.3</td>
-<td style="text-align: center;"><span><u>8</u>6.8</span></td>
-<td style="text-align: center;">86.1</td>
-<td style="text-align: center;">81.3</td>
-<td style="text-align: center;">78.1</td>
-<td style="text-align: center;">86.4</td>
-<td style="text-align: center;"><strong>88.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DynaMath</td>
-<td style="text-align: center;">52.5</td>
-<td style="text-align: center;"><span><u>7</u>0.1</span></td>
-<td style="text-align: center;">63.3</td>
-<td style="text-align: center;">61.5</td>
-<td style="text-align: center;">58.9</td>
-<td style="text-align: center;"><strong>70.5</strong></td>
-<td style="text-align: center;">68.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathKangaroo</td>
-<td style="text-align: center;">69.6</td>
-<td style="text-align: center;"><span><u>8</u>6.9</span></td>
-<td style="text-align: center;">84.4*</td>
-<td style="text-align: center;">73.8</td>
-<td style="text-align: center;">79.8</td>
-<td style="text-align: center;">86.3</td>
-<td style="text-align: center;"><strong>90.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MathCanvas</td>
-<td style="text-align: center;">52.9</td>
-<td style="text-align: center;">55.3</td>
-<td style="text-align: center;">58.8</td>
-<td style="text-align: center;">53.6</td>
-<td style="text-align: center;">53.2</td>
-<td style="text-align: center;"><span><u>6</u>1.1</span></td>
-<td style="text-align: center;"><strong>61.9</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">STEM</td>
-<td style="text-align: left;">MMMU</td>
-<td style="text-align: center;">81.6</td>
-<td style="text-align: center;">83.7</td>
-<td style="text-align: center;"><strong>87.0</strong></td>
-<td style="text-align: center;">83.4</td>
-<td style="text-align: center;">79.7</td>
-<td style="text-align: center;">83.7</td>
-<td style="text-align: center;"><span><u>8</u>5.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMMU-Pro</td>
-<td style="text-align: center;">70.8</td>
-<td style="text-align: center;"><span><u>7</u>9.5*</span></td>
-<td style="text-align: center;"><strong>81.0*</strong></td>
-<td style="text-align: center;">73.2</td>
-<td style="text-align: center;">71.4</td>
-<td style="text-align: center;">76.0</td>
-<td style="text-align: center;">78.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">EMMA</td>
-<td style="text-align: center;">60.4</td>
-<td style="text-align: center;"><span><u>6</u>9.4</span></td>
-<td style="text-align: center;">66.5</td>
-<td style="text-align: center;">60.9</td>
-<td style="text-align: center;">57.0</td>
-<td style="text-align: center;">65.5</td>
-<td style="text-align: center;"><strong>72.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SFE</td>
-<td style="text-align: center;"><span><u>5</u>5.8</span></td>
-<td style="text-align: center;">50.1</td>
-<td style="text-align: center;"><strong>61.9</strong></td>
-<td style="text-align: center;">51.2</td>
-<td style="text-align: center;">48.4</td>
-<td style="text-align: center;">53.4</td>
-<td style="text-align: center;">55.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HiPhO</td>
-<td style="text-align: center;"><strong>81.8</strong></td>
-<td style="text-align: center;">77.7</td>
-<td style="text-align: center;"><span><u>7</u>9.1</span></td>
-<td style="text-align: center;">58.3</td>
-<td style="text-align: center;">55.8</td>
-<td style="text-align: center;">72.5</td>
-<td style="text-align: center;">74.1</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">XLRS-Bench (macro)</td>
-<td style="text-align: center;">50.4</td>
-<td style="text-align: center;">49.9</td>
-<td style="text-align: center;">51.7</td>
-<td style="text-align: center;">39.9</td>
-<td style="text-align: center;">49.9</td>
-<td style="text-align: center;"><span><u>5</u>3.7</span></td>
-<td style="text-align: center;"><strong>54.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">PhyX (openended)</td>
-<td style="text-align: center;">61.3</td>
-<td style="text-align: center;"><span><u>7</u>1.5</span></td>
-<td style="text-align: center;">71.0</td>
-<td style="text-align: center;">65.9</td>
-<td style="text-align: center;">65.0</td>
-<td style="text-align: center;">62.8</td>
-<td style="text-align: center;"><strong>72.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Visual<br/>Puzzles</td>
-<td style="text-align: left;">LogicVista</td>
-<td style="text-align: center;">68.9</td>
-<td style="text-align: center;"><span><u>8</u>1.0</span></td>
-<td style="text-align: center;">80.8</td>
-<td style="text-align: center;">78.3</td>
-<td style="text-align: center;">73.8</td>
-<td style="text-align: center;">79.6</td>
-<td style="text-align: center;"><strong>81.9</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VPCT</td>
-<td style="text-align: center;">29.0</td>
-<td style="text-align: center;">56.0</td>
-<td style="text-align: center;"><strong>90.0</strong></td>
-<td style="text-align: center;">61.0</td>
-<td style="text-align: center;">48.0</td>
-<td style="text-align: center;">73.0</td>
-<td style="text-align: center;"><span><u>7</u>6.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ZeroBench (main)</td>
-<td style="text-align: center;">4.0</td>
-<td style="text-align: center;"><span><u>1</u>1.0</span></td>
-<td style="text-align: center;">10.0</td>
-<td style="text-align: center;"><span><u>1</u>1.0</span></td>
-<td style="text-align: center;">7.0</td>
-<td style="text-align: center;">8.0</td>
-<td style="text-align: center;"><strong>12.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ZeroBench (sub)</td>
-<td style="text-align: center;">30.8</td>
-<td style="text-align: center;">38.9</td>
-<td style="text-align: center;"><span><u>4</u>2.2</span></td>
-<td style="text-align: center;">37.7</td>
-<td style="text-align: center;">36.2</td>
-<td style="text-align: center;"><span><u>4</u>2.2</span></td>
-<td style="text-align: center;"><strong>47.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ArcAGI1-Image</td>
-<td style="text-align: center;">75.8</td>
-<td style="text-align: center;"><strong>93.1</strong></td>
-<td style="text-align: center;">69.4</td>
-<td style="text-align: center;">31.4</td>
-<td style="text-align: center;">29.8</td>
-<td style="text-align: center;">80.9</td>
-<td style="text-align: center;"><span><u>8</u>8.8</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ArcAGI2-Image</td>
-<td style="text-align: center;">26.1</td>
-<td style="text-align: center;"><strong>54.4</strong></td>
-<td style="text-align: center;">21.5</td>
-<td style="text-align: center;">1.3</td>
-<td style="text-align: center;">1.5</td>
-<td style="text-align: center;">28.3</td>
-<td style="text-align: center;"><span><u>4</u>3.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VisuLogic</td>
-<td style="text-align: center;">27.6</td>
-<td style="text-align: center;">37.0</td>
-<td style="text-align: center;">39.0</td>
-<td style="text-align: center;">35.8</td>
-<td style="text-align: center;">40.4</td>
-<td style="text-align: center;"><span><u>4</u>7.3</span></td>
-<td style="text-align: center;"><strong>47.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Perception<br/>&amp; Recognition</td>
-<td style="text-align: left;">VLMsAreBiased</td>
-<td style="text-align: center;">21.4</td>
-<td style="text-align: center;">28.0</td>
-<td style="text-align: center;">50.6*</td>
-<td style="text-align: center;">62.0</td>
-<td style="text-align: center;">58.4</td>
-<td style="text-align: center;"><span><u>7</u>4.8</span></td>
-<td style="text-align: center;"><strong>77.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VLMsAreBlind</td>
-<td style="text-align: center;">77.2</td>
-<td style="text-align: center;">84.2</td>
-<td style="text-align: center;"><span><u>9</u>7.5</span></td>
-<td style="text-align: center;">93.0</td>
-<td style="text-align: center;">93.1</td>
-<td style="text-align: center;">97.0</td>
-<td style="text-align: center;"><strong>98.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VisFactor</td>
-<td style="text-align: center;">24.5</td>
-<td style="text-align: center;">33.6</td>
-<td style="text-align: center;"><strong>45.8</strong></td>
-<td style="text-align: center;">20.4</td>
-<td style="text-align: center;">23.6</td>
-<td style="text-align: center;">33.4</td>
-<td style="text-align: center;"><span><u>3</u>6.8</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">RealWorldQA</td>
-<td style="text-align: center;">75.9</td>
-<td style="text-align: center;">82.1</td>
-<td style="text-align: center;"><span><u>8</u>4.7</span></td>
-<td style="text-align: center;">78.0</td>
-<td style="text-align: center;">81.6</td>
-<td style="text-align: center;">81.7</td>
-<td style="text-align: center;"><strong>86.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BabyVision</td>
-<td style="text-align: center;">16.2</td>
-<td style="text-align: center;">37.4</td>
-<td style="text-align: center;">49.7*</td>
-<td style="text-align: center;">30.2</td>
-<td style="text-align: center;">38.7</td>
-<td style="text-align: center;"><span><u>5</u>7.5</span></td>
-<td style="text-align: center;"><strong>60.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">General<br/>VQA</td>
-<td style="text-align: left;">SimpleVQA</td>
-<td style="text-align: center;">57.9</td>
-<td style="text-align: center;">54.1</td>
-<td style="text-align: center;"><span><u>6</u>9.7</span></td>
-<td style="text-align: center;">65.4</td>
-<td style="text-align: center;">68.7</td>
-<td style="text-align: center;">67.2</td>
-<td style="text-align: center;"><strong>71.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HallusionBench</td>
-<td style="text-align: center;">65.3</td>
-<td style="text-align: center;">67.7</td>
-<td style="text-align: center;"><strong>69.9</strong></td>
-<td style="text-align: center;">63.9</td>
-<td style="text-align: center;">65.1</td>
-<td style="text-align: center;">66.0</td>
-<td style="text-align: center;"><span><u>6</u>8.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MME-CC</td>
-<td style="text-align: center;">25.2</td>
-<td style="text-align: center;">44.4</td>
-<td style="text-align: center;"><span><u>5</u>6.9</span></td>
-<td style="text-align: center;">43.4</td>
-<td style="text-align: center;">40.8</td>
-<td style="text-align: center;">50.2</td>
-<td style="text-align: center;"><strong>57.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMStar</td>
-<td style="text-align: center;">73.9</td>
-<td style="text-align: center;">78.2</td>
-<td style="text-align: center;"><strong>83.1</strong></td>
-<td style="text-align: center;">79.9</td>
-<td style="text-align: center;">79.1</td>
-<td style="text-align: center;">80.7</td>
-<td style="text-align: center;"><span><u>8</u>3.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MUIRBench</td>
-<td style="text-align: center;">78.9</td>
-<td style="text-align: center;">77.4</td>
-<td style="text-align: center;">78.2</td>
-<td style="text-align: center;"><span><u>7</u>8.7</span></td>
-<td style="text-align: center;">78.0</td>
-<td style="text-align: center;">76.2</td>
-<td style="text-align: center;"><strong>81.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MTVQA</td>
-<td style="text-align: center;"><strong>53.1</strong></td>
-<td style="text-align: center;">48.5</td>
-<td style="text-align: center;">50.8</td>
-<td style="text-align: center;">47.3</td>
-<td style="text-align: center;">50.6</td>
-<td style="text-align: center;"><span><u>5</u>1.1</span></td>
-<td style="text-align: center;"><span><u>5</u>1.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">WorldVQA</td>
-<td style="text-align: center;">36.6</td>
-<td style="text-align: center;">26.3</td>
-<td style="text-align: center;">47.5</td>
-<td style="text-align: center;">40.4</td>
-<td style="text-align: center;"><span><u>4</u>7.6</span></td>
-<td style="text-align: center;">44.0</td>
-<td style="text-align: center;"><strong>49.9</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VibeEval</td>
-<td style="text-align: center;">70.3</td>
-<td style="text-align: center;">73.1</td>
-<td style="text-align: center;"><span><u>7</u>7.7</span></td>
-<td style="text-align: center;">74.0</td>
-<td style="text-align: center;">76.5</td>
-<td style="text-align: center;">76.5</td>
-<td style="text-align: center;"><strong>81.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ViVerBench</td>
-<td style="text-align: center;">72.4</td>
-<td style="text-align: center;">74.8</td>
-<td style="text-align: center;"><span><u>7</u>5.9</span></td>
-<td style="text-align: center;">74.6</td>
-<td style="text-align: center;">73.9</td>
-<td style="text-align: center;"><strong>80.0</strong></td>
-<td style="text-align: center;"><span><u>7</u>5.9</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Pointing &amp;<br/>Counting</td>
-<td style="text-align: left;">CountBench</td>
-<td style="text-align: center;">90.3</td>
-<td style="text-align: center;">91.2</td>
-<td style="text-align: center;"><strong>97.3</strong></td>
-<td style="text-align: center;">96.3</td>
-<td style="text-align: center;">95.5</td>
-<td style="text-align: center;"><span><u>9</u>7.1</span></td>
-<td style="text-align: center;">95.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FSC-147↓</td>
-<td style="text-align: center;">20.9</td>
-<td style="text-align: center;">21.1</td>
-<td style="text-align: center;">12.1</td>
-<td style="text-align: center;">13.6</td>
-<td style="text-align: center;">17.3</td>
-<td style="text-align: center;"><span><u>1</u>1.9</span></td>
-<td style="text-align: center;"><strong>11.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Point-Bench</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><strong>85.5*</strong></td>
-<td style="text-align: center;">76.5</td>
-<td style="text-align: center;">77.0</td>
-<td style="text-align: center;">79.0</td>
-<td style="text-align: center;"><span><u>8</u>1.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">2D &amp; 3D<br/>Spatial<br/>Understanding</td>
-<td style="text-align: left;">BLINK</td>
-<td style="text-align: center;">68.1</td>
-<td style="text-align: center;">70.3</td>
-<td style="text-align: center;"><span><u>7</u>7.1</span></td>
-<td style="text-align: center;">74.3</td>
-<td style="text-align: center;">73.4</td>
-<td style="text-align: center;">75.6</td>
-<td style="text-align: center;"><strong>79.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMSIBench (circular)</td>
-<td style="text-align: center;">20.2</td>
-<td style="text-align: center;">26.1</td>
-<td style="text-align: center;">25.4</td>
-<td style="text-align: center;">25.8</td>
-<td style="text-align: center;">19.7</td>
-<td style="text-align: center;"><span><u>2</u>8.3</span></td>
-<td style="text-align: center;"><strong>32.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">TreeBench</td>
-<td style="text-align: center;">53.6</td>
-<td style="text-align: center;">58.8</td>
-<td style="text-align: center;">62.7</td>
-<td style="text-align: center;">58.5</td>
-<td style="text-align: center;">57.3</td>
-<td style="text-align: center;"><span><u>6</u>4.2</span></td>
-<td style="text-align: center;"><strong>64.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">RefSpatialBench</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">25.5</td>
-<td style="text-align: center;">65.5*</td>
-<td style="text-align: center;">56.3</td>
-<td style="text-align: center;">55.6</td>
-<td style="text-align: center;"><span><u>6</u>6.4</span></td>
-<td style="text-align: center;"><strong>72.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DA-2K</td>
-<td style="text-align: center;">70.3</td>
-<td style="text-align: center;">78.9</td>
-<td style="text-align: center;">82.1</td>
-<td style="text-align: center;"><span><u>9</u>0.7</span></td>
-<td style="text-align: center;">86.4</td>
-<td style="text-align: center;">90.3</td>
-<td style="text-align: center;"><strong>92.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">All-Angles</td>
-<td style="text-align: center;">63.1</td>
-<td style="text-align: center;">71.5</td>
-<td style="text-align: center;"><strong>73.5</strong></td>
-<td style="text-align: center;">61.6</td>
-<td style="text-align: center;">61.3</td>
-<td style="text-align: center;">65.2</td>
-<td style="text-align: center;"><span><u>7</u>2.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ERQA</td>
-<td style="text-align: center;">48.3</td>
-<td style="text-align: center;">59.8</td>
-<td style="text-align: center;"><strong>70.5*</strong></td>
-<td style="text-align: center;">58.8</td>
-<td style="text-align: center;">56.3</td>
-<td style="text-align: center;">65.8</td>
-<td style="text-align: center;"><span><u>6</u>8.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Document<br/>&amp; Chart<br/>Understanding</td>
-<td style="text-align: left;">ChartQAPro</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">67.6</td>
-<td style="text-align: center;">69.0</td>
-<td style="text-align: center;">63.0</td>
-<td style="text-align: center;">65.2</td>
-<td style="text-align: center;"><span><u>7</u>0.3</span></td>
-<td style="text-align: center;"><strong>71.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">OCRBenchv2</td>
-<td style="text-align: center;">55.5</td>
-<td style="text-align: center;">55.6</td>
-<td style="text-align: center;"><strong>63.3</strong></td>
-<td style="text-align: center;">52.6</td>
-<td style="text-align: center;">58.5</td>
-<td style="text-align: center;">62.4</td>
-<td style="text-align: center;"><span><u>6</u>2.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">OmniDocBench 1.5 ↓</td>
-<td style="text-align: center;">0.153</td>
-<td style="text-align: center;">0.143*</td>
-<td style="text-align: center;">0.115*</td>
-<td style="text-align: center;">0.106</td>
-<td style="text-align: center;">0.110</td>
-<td style="text-align: center;"><span><u>0</u>.102</span></td>
-<td style="text-align: center;"><strong>0.099</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CharXiv-DQ</td>
-<td style="text-align: center;">92.7</td>
-<td style="text-align: center;"><span><u>9</u>3.8</span></td>
-<td style="text-align: center;"><strong>94.4</strong></td>
-<td style="text-align: center;">88.0</td>
-<td style="text-align: center;">91.9</td>
-<td style="text-align: center;">93.3</td>
-<td style="text-align: center;">93.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CharXiv-RQ</td>
-<td style="text-align: center;">65.5</td>
-<td style="text-align: center;"><strong>82.1*</strong></td>
-<td style="text-align: center;"><span><u>8</u>1.4*</span></td>
-<td style="text-align: center;">71.4</td>
-<td style="text-align: center;">70.8</td>
-<td style="text-align: center;">79.9</td>
-<td style="text-align: center;">80.5</td>
-</tr>
-<tr>
-<td style="text-align: center;">LongContext<br/>Understanding</td>
-<td style="text-align: left;">DUDE</td>
-<td style="text-align: center;">55.6</td>
-<td style="text-align: center;">68.2</td>
-<td style="text-align: center;">70.1</td>
-<td style="text-align: center;">69.4</td>
-<td style="text-align: center;">68.9</td>
-<td style="text-align: center;"><span><u>7</u>2.1</span></td>
-<td style="text-align: center;"><strong>72.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMLongBench</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span><u>7</u>3.6</span></td>
-<td style="text-align: center;">72.4</td>
-<td style="text-align: center;">66.7</td>
-<td style="text-align: center;">70.8</td>
-<td style="text-align: center;"><strong>74.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">LongDocURL</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">72.0</td>
-<td style="text-align: center;">74.5</td>
-<td style="text-align: center;">71.3</td>
-<td style="text-align: center;"><strong>75.1</strong></td>
-<td style="text-align: center;"><span><u>7</u>4.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MMLongBench-Doc</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span><u>5</u>9.5</span></td>
-<td style="text-align: center;">57.0</td>
-<td style="text-align: center;">48.9</td>
-<td style="text-align: center;">55.1</td>
-<td style="text-align: center;"><strong>61.4</strong></td>
-</tr>
-</tbody>
-</table>
+Table 8: Performance of Seed2.0 on public visual-language benchmarks compared to previous models. We report Pass@1 in these benchmarks. The best score for each benchmark is marked in **bold**, and the second best is <u>underlined</u>. Results marked with an * are sourced from the technical report.
 
-We evaluate the performance of Seed2.0 (including Pro, Lite, and Mini variants) on a comprehensive suite of public visual-language benchmarks, comparing it against its predecessor Seed1.8 and several state-of-the-art models such as Gemini-3-Pro, GPT-5.2, and Claude-Opus-4.5. The evaluation covers a broad spectrum of capabilities, ranging from mathematical and STEM reasoning to visual puzzles, spatial understanding, and long-context document processing. Table 8 presents the detailed results, where Seed2.0 Pro demonstrates superior performance, achieving the highest scores across the majority of benchmarks.**Math and STEM Reasoning.** In mathematical reasoning, Seed2.0 Pro demonstrates exceptional capability, achieving state-of-the-art results on MathVision (88.8), MathKangaroo (90.5), and MathCanvas (61.9), while tying for the top score on MathVista (89.8). Notably, Seed2.0 Lite also excels, securing the top spot on DynaMath (70.5). In STEM tasks, Seed2.0 Pro leads in EMMA (72.0), XLRS-Bench (54.6), and PhyX (72.1). On the remaining benchmarks, Seed2.0 Pro also delivers transformative gains compared to Seed1.8: scores on HiPhO and MMMU-Pro improved by 15.8 and 5.0, respectively, rapidly narrowed the gap with best methods.**Visual Puzzles and Logic.** Seed2.0 Pro exhibits significant advancements in logical reasoning and visual puzzle solving. It achieves the highest scores on LogicVista (81.4) and ZeroBench (Main 12.0, Sub 47.6), demonstrating robust problem-solving abilities. On the challenging VisuLogic benchmark, Seed2.0 Pro scores 47.4, outperforming all counterparts by a notable margin. Although GPT-5.2 leads on ArcAGI-Image, Seed2.0 Pro secures a competitive second place (88.8 on ArcAGI1 and 43.3 on ArcAGI2), showing substantial improvement over Seed-1.8.**Perception and General VQA.** For perception and recognition, Seed2.0 Pro demonstrates exceptional capabilities. It achieves SOTA results on VLMsAreBiased (77.4), VLMsAreBlind (98.6), and BabyVision (60.6) . In general VQA benchmarks, Seed2.0 Pro leads in SimpleVQA (71.4), MUIRBench (81.8), and VibeEval (81.4). Seed2.0 Pro consistently outperforms Seed1.8 across all general VQA tasks, highlighting its refined visual understanding.
+| **Capability** | **Benchmark** | **Claude-Opus-4.5** | **GPT-5.2 High** | **Gemini-3-Pro High** | **Seed1.8** | **Seed2.0 Mini** | **Seed2.0 Lite** | **Seed2.0 Pro** |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Math | MathVista | 80.6 | 83.1 | **89.8** | 87.7 | 85.5 | <u>89.0</u> | **89.8** |
+| Math | MathVision | 74.3 | <u>86.8</u> | 86.1 | 81.3 | 78.1 | 86.4 | **88.8** |
+| Math | DynaMath | 52.5 | <u>70.1</u> | 63.3 | 61.5 | 58.9 | **70.5** | 68.9 |
+| Math | MathKangaroo | 69.6 | <u>86.9</u> | 84.4* | 73.8 | 79.8 | 86.3 | **90.5** |
+| Math | MathCanvas | 52.9 | 55.3 | 58.8 | 53.6 | 53.2 | <u>61.1</u> | **61.9** |
+| STEM | MMMU | 81.6 | 83.7 | **87.0** | 83.4 | 79.7 | 83.7 | <u>85.4</u> |
+| STEM | MMMU-Pro | 70.8 | <u>79.5*</u> | **81.0*** | 73.2 | 71.4 | 76.0 | 78.2 |
+| STEM | EMMA | 60.4 | <u>69.4</u> | 66.5 | 60.9 | 57.0 | 65.5 | **72.0** |
+| STEM | SFE | <u>55.8</u> | 50.1 | **61.9** | 51.2 | 48.4 | 53.4 | 55.6 |
+| STEM | HiPhO | **81.8** | 77.7 | <u>79.1</u> | 58.3 | 55.8 | 72.5 | 74.1 |
+| STEM | XLRS-Bench (macro) | 50.4 | 49.9 | 51.7 | 39.9 | 49.9 | <u>53.7</u> | **54.6** |
+| STEM | PhyX (openended) | 61.3 | <u>71.5</u> | 71.0 | 65.9 | 65.0 | 62.8 | **72.1** |
+| Visual Puzzles | LogicVista | 68.9 | <u>81.0</u> | 80.8 | 78.3 | 73.8 | 79.6 | **81.9** |
+| Visual Puzzles | VPCT | 29.0 | 56.0 | **90.0** | 61.0 | 48.0 | 73.0 | <u>76.0</u> |
+| Visual Puzzles | ZeroBench (main) | 4.0 | <u>11.0</u> | 10.0 | <u>11.0</u> | 7.0 | 8.0 | **12.0** |
+| Visual Puzzles | ZeroBench (sub) | 30.8 | 38.9 | <u>42.2</u> | 37.7 | 36.2 | <u>42.2</u> | **47.6** |
+| Visual Puzzles | ArcAGI1-Image | 75.8 | **93.1** | 69.4 | 31.4 | 29.8 | 80.9 | <u>88.8</u> |
+| Visual Puzzles | ArcAGI2-Image | 26.1 | **54.4** | 21.5 | 1.3 | 1.5 | 28.3 | <u>43.3</u> |
+| Visual Puzzles | VisuLogic | 27.6 | 37.0 | 39.0 | 35.8 | 40.4 | <u>47.3</u> | **47.4** |
+| Perception & Recognition | VLMsAreBiased | 21.4 | 28.0 | 50.6* | 62.0 | 58.4 | <u>74.8</u> | **77.4** |
+| Perception & Recognition | VLMsAreBlind | 77.2 | 84.2 | <u>97.5</u> | 93.0 | 93.1 | 97.0 | **98.6** |
+| Perception & Recognition | VisFactor | 24.5 | 33.6 | **45.8** | 20.4 | 23.6 | 33.4 | <u>36.8</u> |
+| Perception & Recognition | RealWorldQA | 75.9 | 82.1 | <u>84.7</u> | 78.0 | 81.6 | 81.7 | **86.0** |
+| Perception & Recognition | BabyVision | 16.2 | 37.4 | 49.7* | 30.2 | 38.7 | <u>57.5</u> | **60.6** |
+| General VQA | SimpleVQA | 57.9 | 54.1 | <u>69.7</u> | 65.4 | 68.7 | 67.2 | **71.4** |
+| General VQA | HallusionBench | 65.3 | 67.7 | **69.9** | 63.9 | 65.1 | 66.0 | <u>68.0</u> |
+| General VQA | MME-CC | 25.2 | 44.4 | <u>56.9</u> | 43.4 | 40.8 | 50.2 | **57.0** |
+| General VQA | MMStar | 73.9 | 78.2 | **83.1** | 79.9 | 79.1 | 80.7 | <u>83.0</u> |
+| General VQA | MUIRBench | 78.9 | 77.4 | 78.2 | <u>78.7</u> | 78.0 | 76.2 | **81.8** |
+| General VQA | MTVQA | **53.1** | 48.5 | 50.8 | 47.3 | 50.6 | <u>51.1</u> | <u>51.1</u> |
+| General VQA | WorldVQA | 36.6 | 26.3 | 47.5 | 40.4 | <u>47.6</u> | 44.0 | **49.9** |
+| General VQA | VibeEval | 70.3 | 73.1 | <u>77.7</u> | 74.0 | 76.5 | 76.5 | **81.4** |
+| General VQA | ViVerBench | 72.4 | 74.8 | <u>75.9</u> | 74.6 | 73.9 | **80.0** | <u>75.9</u> |
+| Pointing & Counting | CountBench | 90.3 | 91.2 | **97.3** | 96.3 | 95.5 | <u>97.1</u> | 95.5 |
+| Pointing & Counting | FSC-147↓ | 20.9 | 21.1 | 12.1 | 13.6 | 17.3 | <u>11.9</u> | **11.3** |
+| Pointing & Counting | Point-Bench | - | - | **85.5*** | 76.5 | 77.0 | 79.0 | <u>81.4</u> |
+| 2D & 3D Spatial Understanding | BLINK | 68.1 | 70.3 | <u>77.1</u> | 74.3 | 73.4 | 75.6 | **79.5** |
+| 2D & 3D Spatial Understanding | MMSIBench (circular) | 20.2 | 26.1 | 25.4 | 25.8 | 19.7 | <u>28.3</u> | **32.5** |
+| 2D & 3D Spatial Understanding | TreeBench | 53.6 | 58.8 | 62.7 | 58.5 | 57.3 | <u>64.2</u> | **64.7** |
+| 2D & 3D Spatial Understanding | RefSpatialBench | - | 25.5 | 65.5* | 56.3 | 55.6 | <u>66.4</u> | **72.6** |
+| 2D & 3D Spatial Understanding | DA-2K | 70.3 | 78.9 | 82.1 | <u>90.7</u> | 86.4 | 90.3 | **92.3** |
+| 2D & 3D Spatial Understanding | All-Angles | 63.1 | 71.5 | **73.5** | 61.6 | 61.3 | 65.2 | <u>72.1</u> |
+| 2D & 3D Spatial Understanding | ERQA | 48.3 | 59.8 | **70.5*** | 58.8 | 56.3 | 65.8 | <u>68.5</u> |
+| Document & Chart Understanding | ChartQAPro | - | 67.6 | 69.0 | 63.0 | 65.2 | <u>70.3</u> | **71.2** |
+| Document & Chart Understanding | OCRBenchv2 | 55.5 | 55.6 | **63.3** | 52.6 | 58.5 | 62.4 | <u>62.5</u> |
+| Document & Chart Understanding | OmniDocBench 1.5 ↓ | 0.153 | 0.143* | 0.115* | 0.106 | 0.110 | <u>0.102</u> | **0.099** |
+| Document & Chart Understanding | CharXiv-DQ | 92.7 | <u>93.8</u> | **94.4** | 88.0 | 91.9 | 93.3 | 93.5 |
+| Document & Chart Understanding | CharXiv-RQ | 65.5 | **82.1*** | <u>81.4*</u> | 71.4 | 70.8 | 79.9 | 80.5 |
+| LongContext Understanding | DUDE | 55.6 | 68.2 | 70.1 | 69.4 | 68.9 | <u>72.1</u> | **72.4** |
+| LongContext Understanding | MMLongBench | - | - | <u>73.6</u> | 72.4 | 66.7 | 70.8 | **74.8** |
+| LongContext Understanding | LongDocURL | - | - | 72.0 | 74.5 | 71.3 | **75.1** | <u>74.7</u> |
+| LongContext Understanding | MMLongBench-Doc | - | - | <u>59.5</u> | 57.0 | 48.9 | 55.1 | **61.4** |
 
-**Spatial Understanding and Counting.** Seed2.0 Pro excels in spatial understanding and fine-grained localization. It sets new state-of-the-arts on DA-2K (92.3), RefSpatialBench (72.6), and BLINK (79.5), surpassing the strong baseline of Gemini-3-Pro. In counting tasks, Seed2.0 Pro achieves best performance on FSC-147 with a mean absolute error of 11.3 (lower is better), significantly improving upon Seed1.8 and competitor models.**Document and Long-Context Understanding.** A standout feature of Seed2.0 Pro is its dominance in long-context understanding. It achieves SOTA scores on DUDE (72.4), MMLongBench (74.8), and MMLongBench-Doc (61.4). In document and chart understanding, Seed2.0 Pro also leads on ChartQAPro (71.2) and OmniDocBench 1.5, proving its efficacy in processing complex, information-dense visual inputs.
+We evaluate the performance of Seed2.0 (including Pro, Lite, and Mini variants) on a comprehensive suite of public visual-language benchmarks, comparing it against its predecessor Seed1.8 and several state-of-the-art models such as Gemini-3-Pro, GPT-5.2, and Claude-Opus-4.5. The evaluation covers a broad spectrum of capabilities, ranging from mathematical and STEM reasoning to visual puzzles, spatial understanding, and long-context document processing. Table 8 presents the detailed results, where Seed2.0 Pro demonstrates superior performance, achieving the highest scores across the majority of benchmarks. **Math and STEM Reasoning.** In mathematical reasoning, Seed2.0 Pro demonstrates exceptional capability, achieving state-of-the-art results on MathVision (88.8), MathKangaroo (90.5), and MathCanvas (61.9), while tying for the top score on MathVista (89.8). Notably, Seed2.0 Lite also excels, securing the top spot on DynaMath (70.5). In STEM tasks, Seed2.0 Pro leads in EMMA (72.0), XLRS-Bench (54.6), and PhyX (72.1). On the remaining benchmarks, Seed2.0 Pro also delivers transformative gains compared to Seed1.8: scores on HiPhO and MMMU-Pro improved by 15.8 and 5.0, respectively, rapidly narrowed the gap with best methods. **Visual Puzzles and Logic.** Seed2.0 Pro exhibits significant advancements in logical reasoning and visual puzzle solving. It achieves the highest scores on LogicVista (81.4) and ZeroBench (Main 12.0, Sub 47.6), demonstrating robust problem-solving abilities. On the challenging VisuLogic benchmark, Seed2.0 Pro scores 47.4, outperforming all counterparts by a notable margin. Although GPT-5.2 leads on ArcAGI-Image, Seed2.0 Pro secures a competitive second place (88.8 on ArcAGI1 and 43.3 on ArcAGI2), showing substantial improvement over Seed-1.8. **Perception and General VQA.** For perception and recognition, Seed2.0 Pro demonstrates exceptional capabilities. It achieves SOTA results on VLMsAreBiased (77.4), VLMsAreBlind (98.6), and BabyVision (60.6) . In general VQA benchmarks, Seed2.0 Pro leads in SimpleVQA (71.4), MUIRBench (81.8), and VibeEval (81.4). Seed2.0 Pro consistently outperforms Seed1.8 across all general VQA tasks, highlighting its refined visual understanding.
+
+**Spatial Understanding and Counting.** Seed2.0 Pro excels in spatial understanding and fine-grained localization. It sets new state-of-the-arts on DA-2K (92.3), RefSpatialBench (72.6), and BLINK (79.5), surpassing the strong baseline of Gemini-3-Pro. In counting tasks, Seed2.0 Pro achieves best performance on FSC-147 with a mean absolute error of 11.3 (lower is better), significantly improving upon Seed1.8 and competitor models. **Document and Long-Context Understanding.** A standout feature of Seed2.0 Pro is its dominance in long-context understanding. It achieves SOTA scores on DUDE (72.4), MMLongBench (74.8), and MMLongBench-Doc (61.4). In document and chart understanding, Seed2.0 Pro also leads on ChartQAPro (71.2) and OmniDocBench 1.5, proving its efficacy in processing complex, information-dense visual inputs.
 
 In summary, Seed2.0 Pro delivers state-of-the-art performance across a diverse array of visual-language tasks, particularly excelling in mathematics reasoning, perception proficiency, spatial reasoning, and long-context understanding, while Seed2.0 Lite and Mini offer competitive efficiency-focused alternatives.
 
-<table>
-<caption>Table 9: Performance of Seed2.0 on public video understanding benchmarks compared to previous models. The highest score in each benchmark is marked in bold, and the second is underlined. For benchmarks marked with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>‡</mi><annotation encoding="application/x-tex">\ddagger</annotation></semantics></math>, we include subtitles for evaluation. Results marked with an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math> are sourced from the technical report. </caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>Human</strong></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"><strong>Seed1.8</strong></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Knowledge</td>
-<td style="text-align: left;">VideoMMMU [106]</td>
-<td style="text-align: center;">74.4</td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">82.7</td>
-<td style="text-align: center;">80.6</td>
-<td style="text-align: center;">84.1</td>
-<td style="text-align: center;">86.9</td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">MMVU [21]</td>
-<td style="text-align: center;">49.7</td>
-<td style="text-align: center;">76.3</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">73.1</td>
-<td style="text-align: center;">69.0</td>
-<td style="text-align: center;">75.0</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">VideoSimpleQA [108]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">67.8</td>
-<td style="text-align: center;">67.7</td>
-<td style="text-align: center;">66.6</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">Reasoning</td>
-<td style="text-align: left;">VideoReasonBench [107]</td>
-<td style="text-align: center;">73.8</td>
-<td style="text-align: center;">59.5</td>
-<td style="text-align: center;">61.2</td>
-<td style="text-align: center;">52.8</td>
-<td style="text-align: center;">40.5</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">Morse-500 [22]</td>
-<td style="text-align: center;">55.4</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">32.4</td>
-<td style="text-align: center;">29.2</td>
-<td style="text-align: center;">32.2</td>
-<td style="text-align: center;">32.2</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">VideoHolmes<span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddagger</annotation></semantics></math></span> [27]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span>64.2</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span>65.5</span></td>
-<td style="text-align: center;">58.6</td>
-<td style="text-align: center;">63.8</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">Minerva<span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddagger</annotation></semantics></math></span> [71]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">64.4</td>
-<td style="text-align: center;">62.4</td>
-<td style="text-align: center;">54.7</td>
-<td style="text-align: center;">63.8</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">Motion<br/>&amp;<br/>Perception</td>
-<td style="text-align: left;">TVBench [103]</td>
-<td style="text-align: center;">94.8</td>
-<td style="text-align: center;"><span>71.1</span></td>
-<td style="text-align: center;">69.6</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">70.5</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">ContPhy [19]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span>58.0</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">54.9</td>
-<td style="text-align: center;">55.9</td>
-<td style="text-align: center;">56.1</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">TempCompass [25]</td>
-<td style="text-align: center;">97.3</td>
-<td style="text-align: center;"><span>88.0</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span>86.9</span></td>
-<td style="text-align: center;">83.7</td>
-<td style="text-align: center;">87.0</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">EgoTempo [46]</td>
-<td style="text-align: center;">63.2</td>
-<td style="text-align: center;"><span>65.4</span></td>
-<td style="text-align: center;">58.4</td>
-<td style="text-align: center;"><span>67.0</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">61.8</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">MotionBench [72]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span>70.3</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></td>
-<td style="text-align: center;">68.9</td>
-<td style="text-align: center;"><span>70.6</span></td>
-<td style="text-align: center;">64.4</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">TOMATO [24]</td>
-<td style="text-align: center;">95.2</td>
-<td style="text-align: center;"><span>59.6</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">47.4</td>
-<td style="text-align: center;">57.3</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> <em>Thinking with Tracking</em></td>
-<td style="text-align: center;">95.2</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">61.0</td>
-<td style="text-align: center;">51.3</td>
-<td style="text-align: center;"><span>59.2</span></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">Long Video</td>
-<td style="text-align: left;">VideoMME<span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddagger</annotation></semantics></math></span> [105]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>*</mo></msup><annotation encoding="application/x-tex">^*</annotation></semantics></math></td>
-<td style="text-align: center;">85.2</td>
-<td style="text-align: center;"><span>87.8</span></td>
-<td style="text-align: center;">81.2</td>
-<td style="text-align: center;">87.7</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">CGBench [17]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">62.4</td>
-<td style="text-align: center;">59.2</td>
-<td style="text-align: center;">59.3</td>
-<td style="text-align: center;">65.0</td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">LongVideoBench [62]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">76.7</td>
-<td style="text-align: center;">74.5</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">74.8</td>
-<td style="text-align: center;">77.3</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">VideoEval-Pro [26]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">45.9</td>
-<td style="text-align: center;">43.7</td>
-<td style="text-align: center;">44.3</td>
-<td style="text-align: center;">48.0</td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">LVBench [65]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">66.6</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">Multi Video</td>
-<td style="text-align: left;">CrossVid [39]</td>
-<td style="text-align: center;">89.2</td>
-<td style="text-align: center;">53.0</td>
-<td style="text-align: center;">48.7</td>
-<td style="text-align: center;">57.3</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">57.7</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;">Streaming</td>
-<td style="text-align: left;">OVBench [76]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span>62.7</span></td>
-<td style="text-align: center;"><span>59.2</span></td>
-<td style="text-align: center;"><span>65.1</span></td>
-<td style="text-align: center;">60.1</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">LiveSports-3K [61]</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">74.5</td>
-<td style="text-align: center;"><span>71.5</span></td>
-<td style="text-align: center;"><span>77.5</span></td>
-<td style="text-align: center;">73.3</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">OVOBench [77]</td>
-<td style="text-align: center;">92.8</td>
-<td style="text-align: center;">70.1</td>
-<td style="text-align: center;"><span>68.7</span></td>
-<td style="text-align: center;"><span>72.6</span></td>
-<td style="text-align: center;">70.4</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">ODVBench [73]</td>
-<td style="text-align: center;">91.4</td>
-<td style="text-align: center;">63.6</td>
-<td style="text-align: center;"><span>56.7</span></td>
-<td style="text-align: center;"><span>63.5</span></td>
-<td style="text-align: center;"><span>65.1</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">ViSpeak [109]</td>
-<td style="text-align: center;">96.0</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">79.0</td>
-<td style="text-align: center;">77.5</td>
-<td style="text-align: center;"><span>84.0</span></td>
-<td style="text-align: center;"><span>78.5</span></td>
-</tr>
-</tbody>
-</table>
+Table 9: Performance of Seed2.0 on public video understanding benchmarks compared to previous models. The highest score in each benchmark is marked in bold, and the second is underlined. For benchmarks marked with a ‡, we include subtitles for evaluation. Results marked with an * are sourced from the technical report.
 
-| **Benchmark**  |              |      |      |     |      |     |
-|:---------------|:-------------|:----:|:----:|:---:|:----:|:---:|
-| CGBench \[17\] | 1624 seconds | 65.5 | 62.4 |     | 65.0 |     |
-| LVBench \[65\] | 4104 seconds |  \-  | 73.0 |     | 76.4 |     |
-| ZeroVideo      | 1672 seconds | 14.3 | 6.9  |     | 14.5 |     |
+| **Capability** | **Benchmark** | **Human** | **Gemini-3-Pro** | **Gemini-3-Flash** | **Seed1.8** | **Seed2.0 Mini** | **Seed2.0 Lite** | **Seed2.0 Pro** |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Knowledge | VideoMMMU [106] | 74.4 | * |  | 82.7 | 80.6 | 84.1 | 86.9 |
+| Knowledge | MMVU [21] | 49.7 | 76.3 |  | 73.1 | 69.0 | 75.0 |  |
+| Knowledge | VideoSimpleQA [108] | - |  |  | 67.8 | 67.7 | 66.6 |  |
+| Reasoning | VideoReasonBench [107] | 73.8 | 59.5 | 61.2 | 52.8 | 40.5 |  |  |
+| Reasoning | Morse-500 [22] | 55.4 |  | 32.4 | 29.2 | 32.2 | 32.2 |  |
+| Reasoning | VideoHolmes‡ [27] | - | <u>64.2</u> |  | <u>65.5</u> | 58.6 | 63.8 |  |
+| Reasoning | Minerva‡ [71] | - |  | 64.4 | 62.4 | 54.7 | 63.8 |  |
+| Motion & Perception | TVBench [103] | 94.8 | <u>71.1</u> | 69.6 |  | 70.5 |  |  |
+| Motion & Perception | ContPhy [19] | - | <u>58.0</u> |  | 54.9 | 55.9 | 56.1 |  |
+| Motion & Perception | TempCompass [25] | 97.3 | <u>88.0</u> |  | <u>86.9</u> | 83.7 | 87.0 |  |
+| Motion & Perception | EgoTempo [46] | 63.2 | <u>65.4</u> | 58.4 | <u>67.0</u> |  | 61.8 |  |
+| Motion & Perception | MotionBench [72] | - | <u>70.3*</u> | 68.9 | <u>70.6</u> | 64.4 |  |  |
+| Motion & Perception | TOMATO [24] | 95.2 | <u>59.6</u> |  |  | 47.4 | 57.3 |  |
+| Motion & Perception | + *Thinking with Tracking* | 95.2 | - |  | 61.0 | 51.3 | <u>59.2</u> |  |
+| Long Video | VideoMME‡ [105] | - | * | 85.2 | <u>87.8</u> | 81.2 | 87.7 |  |
+| Long Video | CGBench [17] | - |  |  | 62.4 | 59.2 | 59.3 | 65.0 |
+| Long Video | LongVideoBench [62] | - | 76.7 | 74.5 |  | 74.8 | 77.3 |  |
+| Long Video | VideoEval-Pro [26] | - |  |  | 45.9 | 43.7 | 44.3 | 48.0 |
+| Long Video | LVBench [65] | - | - | - |  | 66.6 |  |  |
+| Multi Video | CrossVid [39] | 89.2 | 53.0 | 48.7 | 57.3 |  | 57.7 |  |
+| Streaming | OVBench [76] | - | <u>62.7</u> | <u>59.2</u> | <u>65.1</u> | 60.1 |  |  |
+| Streaming | LiveSports-3K [61] | - | 74.5 | <u>71.5</u> | <u>77.5</u> | 73.3 |  |  |
+| Streaming | OVOBench [77] | 92.8 | 70.1 | <u>68.7</u> | <u>72.6</u> | 70.4 |  |  |
+| Streaming | ODVBench [73] | 91.4 | 63.6 | <u>56.7</u> | <u>63.5</u> | <u>65.1</u> |  |  |
+| Streaming | ViSpeak [109] | 96.0 |  |  | 79.0 | 77.5 | <u>84.0</u> | <u>78.5</u> |
+
+| **Benchmark** | **Average Duration** | **Gemini-3-Pro** | **Seed1.8** | **Seed1.8 w/ VideoCut** | **Seed2.0 Pro** | **Seed2.0 Pro w/ VideoCut** |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| CGBench [17] | 1624 seconds | 65.5 | 62.4 | 65.9 | 65.0 | 66.8 |
+| LVBench [65] | 4104 seconds | - | 73.0 | 78.9 | 76.4 | 80.0 |
+| ZeroVideo | 1672 seconds | 14.3 | 6.9 | 18.8 | 14.5 | 27.9 |
 
 Table 10: Performance of Seed2.0 with video tool-use on long-form video understanding and reasoning. We compare the performance of Seed2.0 when using the VideoCut tool across different benchmarks.
-
 ## 4.3 Video Task Evaluation
 
 We conduct a comprehensive evaluation of the Seed2.0 family (including Seed2.0 Mini, Seed2.0 Lite, and Seed2.0 Pro) across multiple dimensions of video capabilities, including knowledge, reasoning, perception, motion understanding, as well as long-term, multi-video, and streaming video analysis.
@@ -1948,301 +417,40 @@ Foundational video perception is critical to video understanding and reasoning. 
 
 For TOMATO \[24\], we explore a **Thinking with Tracking** strategy in which we prompt to encourage the model to explicitly output per-frame bounding boxes for the moving target during reasoning, and then identifies the motion type based on the target’s trajectory. This strategy is effective for both the Gemini and Seed models, and yields meaningful gains on TOMATO. Nevertheless, performance on TOMATO and TVBench suggests that a considerable gap to human-level proficiency remains. We will continue to advance motion perception in subsequent iterations to further narrow this gap.
 
-<table>
-<caption>Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.</caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>GPT-5.2</strong><br/><strong>High</strong></th>
-<th style="text-align: center;"><strong>Claude-</strong><strong>Sonnet-4.5</strong></th>
-<th style="text-align: center;"><strong>Claude-</strong><strong>Opus-4.5</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>pro High</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Coding<br/>Agent</td>
-<td style="text-align: left;">Terminal Bench 2.0</td>
-<td style="text-align: center;"><strong>62.4</strong></td>
-<td style="text-align: center;">45.2</td>
-<td style="text-align: center;"><span><u>6</u>0.2</span></td>
-<td style="text-align: center;">56.9</td>
-<td style="text-align: center;">55.8</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Lancer</td>
-<td style="text-align: center;">48.9</td>
-<td style="text-align: center;">45.7</td>
-<td style="text-align: center;"><strong>56.1</strong></td>
-<td style="text-align: center;">44.3</td>
-<td style="text-align: center;"><span><u>4</u>9.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE Bench Verified</td>
-<td style="text-align: center;"><span><u>8</u>0.0</span></td>
-<td style="text-align: center;">77.2</td>
-<td style="text-align: center;"><strong>80.9</strong></td>
-<td style="text-align: center;">76.2</td>
-<td style="text-align: center;">76.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Multi-SWE-Bench</td>
-<td style="text-align: center;">47.7</td>
-<td style="text-align: center;">47.7</td>
-<td style="text-align: center;"><strong>52.8</strong></td>
-<td style="text-align: center;"><span><u>5</u>0.2</span></td>
-<td style="text-align: center;">45.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Bench Pro</td>
-<td style="text-align: center;"><strong>55.6</strong></td>
-<td style="text-align: center;">48.4</td>
-<td style="text-align: center;"><span><u>5</u>5.4</span></td>
-<td style="text-align: center;">49.7</td>
-<td style="text-align: center;">46.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE Multilingual</td>
-<td style="text-align: center;">68.8</td>
-<td style="text-align: center;">64.1</td>
-<td style="text-align: center;"><strong>74.0</strong></td>
-<td style="text-align: center;"><span><u>7</u>2.7</span></td>
-<td style="text-align: center;">71.7</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Scicode</td>
-<td style="text-align: center;">49.7</td>
-<td style="text-align: center;">47.9</td>
-<td style="text-align: center;"><span><u>5</u>2.8</span></td>
-<td style="text-align: center;"><strong>57.7</strong></td>
-<td style="text-align: center;">48.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Evo</td>
-<td style="text-align: center;">12.5</td>
-<td style="text-align: center;"><span><u>1</u>6.7</span></td>
-<td style="text-align: center;"><strong>27.1</strong></td>
-<td style="text-align: center;">8.9</td>
-<td style="text-align: center;">8.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Aider Polyglot</td>
-<td style="text-align: center;">91.1</td>
-<td style="text-align: center;">82.2</td>
-<td style="text-align: center;"><span><u>9</u>2.4</span></td>
-<td style="text-align: center;"><strong>94.2</strong></td>
-<td style="text-align: center;">80.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ArtifactsBench</td>
-<td style="text-align: center;"><strong>71.1</strong></td>
-<td style="text-align: center;">59.1</td>
-<td style="text-align: center;"><span><u>6</u>8.5</span></td>
-<td style="text-align: center;">58.4</td>
-<td style="text-align: center;">66.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CodeSimpleQA</td>
-<td style="text-align: center;"><span><u>6</u>2.3</span></td>
-<td style="text-align: center;">59.6</td>
-<td style="text-align: center;"><strong>63.0</strong></td>
-<td style="text-align: center;">54.7</td>
-<td style="text-align: center;">58.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SpreadsheetBench Verified</td>
-<td style="text-align: center;">69.9</td>
-<td style="text-align: center;">75.9</td>
-<td style="text-align: center;"><span><u>7</u>8.6</span></td>
-<td style="text-align: center;">70.8</td>
-<td style="text-align: center;"><strong>79.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Search<br/>Agent</td>
-<td style="text-align: left;">BrowseComp</td>
-<td style="text-align: center;"><strong>77.9 (65.3)</strong></td>
-<td style="text-align: center;">43.9 (29.5)</td>
-<td style="text-align: center;">67.8 (57.2)</td>
-<td style="text-align: center;">59.2</td>
-<td style="text-align: center;"><span><u>7</u>7.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BrowseComp-zh</td>
-<td style="text-align: center;"><span><u>7</u>6.1</span></td>
-<td style="text-align: center;">42.4</td>
-<td style="text-align: center;">62.4</td>
-<td style="text-align: center;">66.8</td>
-<td style="text-align: center;"><strong>82.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE-text</td>
-<td style="text-align: center;">45.5</td>
-<td style="text-align: center;">32.0</td>
-<td style="text-align: center;">43.2</td>
-<td style="text-align: center;"><span><u>4</u>6.9</span></td>
-<td style="text-align: center;"><strong>54.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE-Verified</td>
-<td style="text-align: center;"><span><u>6</u>8.5</span></td>
-<td style="text-align: center;">37.6</td>
-<td style="text-align: center;">56.6</td>
-<td style="text-align: center;">67.5</td>
-<td style="text-align: center;"><strong>73.6</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">WideSearch</td>
-<td style="text-align: center;"><strong>76.8</strong></td>
-<td style="text-align: center;">65.1</td>
-<td style="text-align: center;"><span><u>7</u>6.2 (71.7)</span></td>
-<td style="text-align: center;">67.3</td>
-<td style="text-align: center;">74.7</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FinSearchComp</td>
-<td style="text-align: center;"><strong>73.8</strong></td>
-<td style="text-align: center;">58.6</td>
-<td style="text-align: center;">66.2</td>
-<td style="text-align: center;">52.7</td>
-<td style="text-align: center;"><span><u>7</u>0.2</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeepSearchQA</td>
-<td style="text-align: center;">71.3 (66.4)</td>
-<td style="text-align: center;">36.3</td>
-<td style="text-align: center;"><span><u>7</u>6.1 (41.6)</span></td>
-<td style="text-align: center;">63.9</td>
-<td style="text-align: center;"><strong>77.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Seal-0</td>
-<td style="text-align: center;"><span><u>5</u>1.4</span></td>
-<td style="text-align: center;"><strong>53.4</strong></td>
-<td style="text-align: center;">47.7</td>
-<td style="text-align: center;">45.5</td>
-<td style="text-align: center;">49.5</td>
-</tr>
-<tr>
-<td style="text-align: center;">Tool Use</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>-Bench (retail)</td>
-<td style="text-align: center;">82</td>
-<td style="text-align: center;">86.2</td>
-<td style="text-align: center;"><span><u>88.9</u></span></td>
-<td style="text-align: center;">85.3</td>
-<td style="text-align: center;"><strong>90.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>-Bench (telecom)</td>
-<td style="text-align: center;"><strong>98.7</strong></td>
-<td style="text-align: center;">98.0</td>
-<td style="text-align: center;"><span><u>9</u>8.2</span></td>
-<td style="text-align: center;">98.0</td>
-<td style="text-align: center;">94.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MCP-Mark</td>
-<td style="text-align: center;"><strong>57.5</strong></td>
-<td style="text-align: center;">32.1</td>
-<td style="text-align: center;">42.3</td>
-<td style="text-align: center;">53.9</td>
-<td style="text-align: center;"><span><u>5</u>4.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BFCL-v4</td>
-<td style="text-align: center;">65.9</td>
-<td style="text-align: center;">72.9</td>
-<td style="text-align: center;"><strong>76.5</strong></td>
-<td style="text-align: center;">71.0</td>
-<td style="text-align: center;"><span><u>7</u>3.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VitaBench</td>
-<td style="text-align: center;">41.8</td>
-<td style="text-align: center;">40.8</td>
-<td style="text-align: center;"><strong>55.3</strong></td>
-<td style="text-align: center;"><span><u>4</u>8.8</span></td>
-<td style="text-align: center;">47.0</td>
-</tr>
-<tr>
-<td style="text-align: center;">Deep<br/>Research</td>
-<td style="text-align: left;">DeepConsult</td>
-<td style="text-align: center;">54.3</td>
-<td style="text-align: center;">55.8</td>
-<td style="text-align: center;"><span><u>6</u>1.0</span></td>
-<td style="text-align: center;">48.0</td>
-<td style="text-align: center;"><strong>61.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeepResearchBench</td>
-<td style="text-align: center;"><span><u>5</u>2.2</span></td>
-<td style="text-align: center;">47.2</td>
-<td style="text-align: center;">50.6</td>
-<td style="text-align: center;">49.6</td>
-<td style="text-align: center;"><strong>53.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ResearchRubrics</td>
-<td style="text-align: center;">42.3</td>
-<td style="text-align: center;">38.6</td>
-<td style="text-align: center;"><span><u>4</u>5.0</span></td>
-<td style="text-align: center;">37.7</td>
-<td style="text-align: center;"><strong>50.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Vision<br/>Agent</td>
-<td style="text-align: left;">Minedojo-Verified</td>
-<td style="text-align: center;">18.3</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span><u>2</u>3.3</span></td>
-<td style="text-align: center;"><strong>49.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MM-BrowseComp</td>
-<td style="text-align: center;"><span><u>2</u>6.3</span></td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">25.0</td>
-<td style="text-align: center;"><strong>48.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE-VL</td>
-<td style="text-align: center;">31.0</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span><u>3</u>6.0</span></td>
-<td style="text-align: center;"><strong>39.2</strong></td>
-</tr>
-</tbody>
-</table>
+Table 11: Evaluation on Fundamental Agentic Capacity Benchmarks (**Large** Models). The highest score is marked in bold, and the second is underlined. Some scores differ greatly from the evaluation results in the tech reports by other organizations. The scores in parentheses represent the results under the aligned settings then.
+| **Capability** | **Benchmark** | **GPT-5.2 High** | **Claude-Sonnet-4.5** | **Claude-Opus-4.5** | **Gemini-3-pro High** | **Seed2.0 Pro** |
+|---|---|---|---|---|---|---|
+| Coding Agent | Terminal Bench 2.0 | **62.4** | 45.2 | _60.2_ | 56.9 | 55.8 |
+| Coding Agent | SWE-Lancer | 48.9 | 45.7 | **56.1** | 44.3 | _49.4_ |
+| Coding Agent | SWE Bench Verified | _80.0_ | 77.2 | **80.9** | 76.2 | 76.5 |
+| Coding Agent | Multi-SWE-Bench | 47.7 | 47.7 | **52.8** | _50.2_ | 45.2 |
+| Coding Agent | SWE-Bench Pro | **55.6** | 48.4 | _55.4_ | 49.7 | 46.9 |
+| Coding Agent | SWE Multilingual | 68.8 | 64.1 | **74.0** | _72.7_ | 71.7 |
+| Coding Agent | Scicode | 49.7 | 47.9 | _52.8_ | **57.7** | 48.5 |
+| Coding Agent | SWE-Evo | 12.5 | _16.7_ | **27.1** | 8.9 | 8.5 |
+| Coding Agent | Aider Polyglot | 91.1 | 82.2 | _92.4_ | **94.2** | 80.0 |
+| Coding Agent | ArtifactsBench | **71.1** | 59.1 | _68.5_ | 58.4 | 66.6 |
+| Coding Agent | CodeSimpleQA | _62.3_ | 59.6 | **63.0** | 54.7 | 58.0 |
+| Coding Agent | SpreadsheetBench Verified | 69.9 | 75.9 | _78.6_ | 70.8 | **79.1** |
+| Search Agent | BrowseComp | **77.9 (65.3)** | 43.9 (29.5) | 67.8 (57.2) | 59.2 | _77.3_ |
+| Search Agent | BrowseComp-zh | _76.1_ | 42.4 | 62.4 | 66.8 | **82.4** |
+| Search Agent | HLE-text | 45.5 | 32.0 | 43.2 | _46.9_ | **54.2** |
+| Search Agent | HLE-Verified | _68.5_ | 37.6 | 56.6 | 67.5 | **73.6** |
+| Search Agent | WideSearch | **76.8** | 65.1 | _76.2 (71.7)_ | 67.3 | 74.7 |
+| Search Agent | FinSearchComp | **73.8** | 58.6 | 66.2 | 52.7 | _70.2_ |
+| Search Agent | DeepSearchQA | 71.3 (66.4) | 36.3 | _76.1 (41.6)_ | 63.9 | **77.4** |
+| Search Agent | Seal-0 | _51.4_ | **53.4** | 47.7 | 45.5 | 49.5 |
+| Tool Use | $\tau^2$-Bench (retail) | 82 | 86.2 | _88.9_ | 85.3 | **90.4** |
+| Tool Use | $\tau^2$-Bench (telecom) | **98.7** | 98.0 | _98.2_ | 98.0 | 94.2 |
+| Tool Use | MCP-Mark | **57.5** | 32.1 | 42.3 | 53.9 | _54.7_ |
+| Tool Use | BFCL-v4 | 65.9 | 72.9 | **76.5** | 71.0 | _73.4_ |
+| Tool Use | VitaBench | 41.8 | 40.8 | **55.3** | _48.8_ | 47.0 |
+| Deep Research | DeepConsult | 54.3 | 55.8 | _61.0_ | 48.0 | **61.1** |
+| Deep Research | DeepResearchBench | _52.2_ | 47.2 | 50.6 | 49.6 | **53.3** |
+| Deep Research | ResearchRubrics | 42.3 | 38.6 | _45.0_ | 37.7 | **50.7** |
+| Vision Agent | Minedojo-Verified | 18.3 | - | - | _23.3_ | **49.0** |
+| Vision Agent | MM-BrowseComp | _26.3_ | - | - | 25.0 | **48.8** |
+| Vision Agent | HLE-VL | 31.0 | - | - | _36.0_ | **39.2** |
 
 Using Terminus2.
 
@@ -2256,665 +464,116 @@ Using Terminus2.
 
 ## 4.4 Fundamental Agentic Capacity
 
-<table>
-<caption>Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>GPT-5-</strong><strong>mini High</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Flash High</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Coding<br/>Agent</td>
-<td style="text-align: left;">Terminal Bench 2.0</td>
-<td style="text-align: center;">36.9</td>
-<td style="text-align: center;"><strong>60.0</strong></td>
-<td style="text-align: center;"><span><u>4</u>5.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Lancer</td>
-<td style="text-align: center;">43.1</td>
-<td style="text-align: center;"><strong>51.7</strong></td>
-<td style="text-align: center;"><span><u>4</u>7.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE Bench Verified</td>
-<td style="text-align: center;">67.9</td>
-<td style="text-align: center;"><strong>78.0</strong></td>
-<td style="text-align: center;"><span><u>7</u>3.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Multi-SWE-Bench</td>
-<td style="text-align: center;"><span><u>4</u>9.3</span></td>
-<td style="text-align: center;"><strong>59.0</strong></td>
-<td style="text-align: center;">41.1</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Bench Pro</td>
-<td style="text-align: center;"><strong>51.7</strong></td>
-<td style="text-align: center;">46.7</td>
-<td style="text-align: center;"><span><u>4</u>6.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE Multilingual</td>
-<td style="text-align: center;">63.8</td>
-<td style="text-align: center;"><strong>71.1</strong></td>
-<td style="text-align: center;"><span><u>6</u>4.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Scicode</td>
-<td style="text-align: center;">40.2</td>
-<td style="text-align: center;"><strong>55.0</strong></td>
-<td style="text-align: center;"><span><u>5</u>2.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Evo</td>
-<td style="text-align: center;">10.4</td>
-<td style="text-align: center;"><strong>12.8</strong></td>
-<td style="text-align: center;"><span><u>1</u>0.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Aider Polyglot</td>
-<td style="text-align: center;"><span><u>7</u>9.1</span></td>
-<td style="text-align: center;"><strong>92.0</strong></td>
-<td style="text-align: center;">76.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ArtifactsBench</td>
-<td style="text-align: center;"><strong>68.9</strong></td>
-<td style="text-align: center;">52.5</td>
-<td style="text-align: center;"><span><u>6</u>2.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CodeSimpleQA</td>
-<td style="text-align: center;"><strong>57.6</strong></td>
-<td style="text-align: center;"><span><u>5</u>3.7</span></td>
-<td style="text-align: center;">53.1</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SpreadsheetBench Verified</td>
-<td style="text-align: center;">58.1</td>
-<td style="text-align: center;"><span><u>6</u>5.7</span></td>
-<td style="text-align: center;"><strong>82.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Search<br/>Agent</td>
-<td style="text-align: left;">BrowseComp</td>
-<td style="text-align: center;"><span><u>4</u>8.1</span></td>
-<td style="text-align: center;">41.5</td>
-<td style="text-align: center;"><strong>72.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BrowseComp-zh</td>
-<td style="text-align: center;">49.5</td>
-<td style="text-align: center;"><span><u>6</u>3.0</span></td>
-<td style="text-align: center;"><strong>82.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE-text</td>
-<td style="text-align: center;">35.8</td>
-<td style="text-align: center;"><span><u>4</u>7.6</span></td>
-<td style="text-align: center;"><strong>49.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE-Verified</td>
-<td style="text-align: center;">56.4</td>
-<td style="text-align: center;"><strong>71.8</strong></td>
-<td style="text-align: center;"><span><u>7</u>0.7</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">WideSearch</td>
-<td style="text-align: center;">37.7</td>
-<td style="text-align: center;"><span><u>6</u>4.0</span></td>
-<td style="text-align: center;"><strong>74.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FinSearchComp</td>
-<td style="text-align: center;">38.1</td>
-<td style="text-align: center;"><span><u>5</u>4.8</span></td>
-<td style="text-align: center;"><strong>65.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeepSearchQA</td>
-<td style="text-align: center;">16.7</td>
-<td style="text-align: center;"><span><u>5</u>4.7</span></td>
-<td style="text-align: center;"><strong>67.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Seal-0</td>
-<td style="text-align: center;">34.2</td>
-<td style="text-align: center;"><span><u>3</u>7.8</span></td>
-<td style="text-align: center;"><strong>52.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Tool Use</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>-Bench (retail)</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><span><u>8</u>8.6</span></td>
-<td style="text-align: center;"><strong>90.9</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>-Bench (telecom)</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><strong>94.7</strong></td>
-<td style="text-align: center;"><span><u>9</u>2.1</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MCP-Mark</td>
-<td style="text-align: center;">30.2</td>
-<td style="text-align: center;"><span><u>4</u>0.5</span></td>
-<td style="text-align: center;"><strong>46.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BFCL-v4</td>
-<td style="text-align: center;">57.9</td>
-<td style="text-align: center;"><span><u>6</u>5.0</span></td>
-<td style="text-align: center;"><strong>72.9</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">VitaBench</td>
-<td style="text-align: center;">20.8</td>
-<td style="text-align: center;"><strong>46.7</strong></td>
-<td style="text-align: center;"><span><u>4</u>1.8</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Deep<br/>Research</td>
-<td style="text-align: left;">DeepConsult</td>
-<td style="text-align: center;"><span><u>4</u>9.8</span></td>
-<td style="text-align: center;">26.0</td>
-<td style="text-align: center;"><strong>60.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeepResearchBench</td>
-<td style="text-align: center;"><span><u>5</u>0.7</span></td>
-<td style="text-align: center;">46.1</td>
-<td style="text-align: center;"><strong>54.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ResearchRubrics</td>
-<td style="text-align: center;"><span><u>4</u>3.6</span></td>
-<td style="text-align: center;">36.9</td>
-<td style="text-align: center;"><strong>50.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Vision<br/>Agent</td>
-<td style="text-align: left;">Minedojo Verified</td>
-<td style="text-align: center;">20.3</td>
-<td style="text-align: center;"><span><u>2</u>4.3</span></td>
-<td style="text-align: center;"><strong>39.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">MM-BrowseComp</td>
-<td style="text-align: center;">17.9</td>
-<td style="text-align: center;"><span><u>2</u>2.8</span></td>
-<td style="text-align: center;"><strong>45.1</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">HLE-VL</td>
-<td style="text-align: center;">18.7</td>
-<td style="text-align: center;"><strong>36.8</strong></td>
-<td style="text-align: center;"><span><u>3</u>5.8</span></td>
-</tr>
-</tbody>
-</table>
+Table 12: Evaluation on Fundamental Agentic Capacity Benchmarks (**Efficient** Models). The highest score is marked in bold, and the second is underlined.
+| **Capability** | **Benchmark** | **GPT-5-mini High** | **Gemini-3-Flash High** | **Seed2.0 Lite** |
+|---|---|---|---|---|
+| Coding Agent | Terminal Bench 2.0 | 36.9 | **60.0** | _45.0_ |
+| Coding Agent | SWE-Lancer | 43.1 | **51.7** | _47.1_ |
+| Coding Agent | SWE Bench Verified | 67.9 | **78.0** | _73.5_ |
+| Coding Agent | Multi-SWE-Bench | _49.3_ | **59.0** | 41.1 |
+| Coding Agent | SWE-Bench Pro | **51.7** | 46.7 | _46.0_ |
+| Coding Agent | SWE Multilingual | 63.8 | **71.1** | _64.4_ |
+| Coding Agent | Scicode | 40.2 | **55.0** | _52.4_ |
+| Coding Agent | SWE-Evo | 10.4 | **12.8** | _10.6_ |
+| Coding Agent | Aider Polyglot | _79.1_ | **92.0** | 76.0 |
+| Coding Agent | ArtifactsBench | **68.9** | 52.5 | _62.6_ |
+| Coding Agent | CodeSimpleQA | **57.6** | _53.7_ | 53.1 |
+| Coding Agent | SpreadsheetBench Verified | 58.1 | _65.7_ | **82.3** |
+| Search Agent | BrowseComp | _48.1_ | 41.5 | **72.1** |
+| Search Agent | BrowseComp-zh | 49.5 | _63.0_ | **82.0** |
+| Search Agent | HLE-text | 35.8 | _47.6_ | **49.5** |
+| Search Agent | HLE-Verified | 56.4 | **71.8** | _70.7_ |
+| Search Agent | WideSearch | 37.7 | _64.0_ | **74.5** |
+| Search Agent | FinSearchComp | 38.1 | _54.8_ | **65.1** |
+| Search Agent | DeepSearchQA | 16.7 | _54.7_ | **67.7** |
+| Search Agent | Seal-0 | 34.2 | _37.8_ | **52.3** |
+| Tool Use | $\tau^2$-Bench (retail) | - | _88.6_ | **90.9** |
+| Tool Use | $\tau^2$-Bench (telecom) | - | **94.7** | _92.1_ |
+| Tool Use | MCP-Mark | 30.2 | _40.5_ | **46.7** |
+| Tool Use | BFCL-v4 | 57.9 | _65.0_ | **72.9** |
+| Tool Use | VitaBench | 20.8 | **46.7** | _41.8_ |
+| Deep Research | DeepConsult | _49.8_ | 26.0 | **60.3** |
+| Deep Research | DeepResearchBench | _50.7_ | 46.1 | **54.4** |
+| Deep Research | ResearchRubrics | _43.6_ | 36.9 | **50.8** |
+| Vision Agent | Minedojo Verified | 20.3 | _24.3_ | **39.7** |
+| Vision Agent | MM-BrowseComp | 17.9 | _22.8_ | **45.1** |
+| Vision Agent | HLE-VL | 18.7 | **36.8** | _35.8_ |
 
 Using Terminus2.
 
 We evaluate Seed2.0 (Pro/Lite) on a diverse set of agentic benchmarks covering search agents, deep research, vision agents, coding agents, and tool use. Table 11 and Table 12 report detailed results.**Overall**, Seed2.0 Pro lands in the top tier across agentic capabilities, with clear advantages on search, deep research, and vision agent tasks—the workloads that matter most for high-frequency user scenarios like information seeking, complex reasoning, and multimodal interaction.**Search, Deep Research, and Vision Agents.** Seed2.0 Pro consistently leads or sits near the top on search and research-oriented benchmarks: HLE, BrowseComp, WideSearch and DeepSearchQA. On deep research tasks, it posts the best results on Deep Research and Research Rubrics. In vision-agent settings, Seed2.0 Pro pulls ahead of reported baselines by a wide margin on Minedojo-Verified, MM-BrowseComp, and HLE-VL—evidence of strong multimodal grounding for action-oriented tasks. Taken together, these numbers place Seed2.0 Pro at or near state-of-the-art on search, deep research, and vision agents.**Tool Use and Coding Agents.** Tool use and coding-agent performance is solidly first-tier. Seed2.0 Pro holds its own on SWE-Bench Pro and SWE Bench Verified, and tops SpreadSheetBench for structured artifact manipulation. We also see distinctive gains on SWE-Evo, pointing to robust evolutionary code improvement. Beyond this, Seed2.0 Pro also delivers strong performance on general tool use tasks such as MCP-Mark, BFCL-v4 and $\tau^2$-Bench. That said, complex API orchestration and long-horizon code execution still leave room to grow.**Efficient Agentic Deployment.** Among small models, Seed2.0 Lite consistently ranks first or second on efficient agentic benchmarks. It performs well on search and deep research tasks and posts excellent SpreadsheetBench numbers. Paired with significantly lower inference cost, Lite offers a practical quality–cost trade-off for large-scale and latency-sensitive deployments.
 
-<table>
-<caption>Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Large</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>GPT-5.2</strong><br/><strong>High</strong></th>
-<th style="text-align: center;"><strong>Claude-</strong><strong>Sonnet-4.5</strong></th>
-<th style="text-align: center;"><strong>Claude-</strong><strong>Opus-4.5</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>pro High</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Pro</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Science<br/>Discovery</td>
-<td style="text-align: left;">Scicode</td>
-<td style="text-align: center;">49.7</td>
-<td style="text-align: center;">47.9</td>
-<td style="text-align: center;"><span><u>5</u>2.8</span></td>
-<td style="text-align: center;"><strong>57.7</strong></td>
-<td style="text-align: center;">52.1</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FrontierSci-research</td>
-<td style="text-align: center;"><strong>25.0</strong></td>
-<td style="text-align: center;">16.7</td>
-<td style="text-align: center;">21.7</td>
-<td style="text-align: center;">15.0</td>
-<td style="text-align: center;"><span><u>2</u>3.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Superchem (text-only)</td>
-<td style="text-align: center;"><span><u>5</u>8.0</span></td>
-<td style="text-align: center;">32.4</td>
-<td style="text-align: center;">43.2</td>
-<td style="text-align: center;"><strong>63.2</strong></td>
-<td style="text-align: center;">53.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BIObench</td>
-<td style="text-align: center;"><strong>58.1</strong></td>
-<td style="text-align: center;">44.7</td>
-<td style="text-align: center;">49.3</td>
-<td style="text-align: center;">51.3</td>
-<td style="text-align: center;"><span><u>5</u>3.5</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">AInstein Bench</td>
-<td style="text-align: center;">41.3</td>
-<td style="text-align: center;">33.7</td>
-<td style="text-align: center;"><span><u>4</u>4.0</span></td>
-<td style="text-align: center;">42.8</td>
-<td style="text-align: center;"><strong>47.7</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Vibe<br/>Coding</td>
-<td style="text-align: left;">NL2Repo-Bench</td>
-<td style="text-align: center;"><strong>49.3</strong></td>
-<td style="text-align: center;">39.9</td>
-<td style="text-align: center;"><span><u>4</u>3.2</span></td>
-<td style="text-align: center;">34.2</td>
-<td style="text-align: center;">27.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">NL2Repo (Pass@1)</td>
-<td style="text-align: center;"><strong>8.0</strong></td>
-<td style="text-align: center;">3.0</td>
-<td style="text-align: center;">3.0</td>
-<td style="text-align: center;"><span><u>4</u>.0</span></td>
-<td style="text-align: center;">3.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ArtifactsBench</td>
-<td style="text-align: center;"><strong>71.1</strong></td>
-<td style="text-align: center;">59.1</td>
-<td style="text-align: center;"><span><u>6</u>8.5</span></td>
-<td style="text-align: center;">58.4</td>
-<td style="text-align: center;">66.6</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Bench Pro</td>
-<td style="text-align: center;"><strong>55.6</strong></td>
-<td style="text-align: center;">48.4</td>
-<td style="text-align: center;"><span><u>5</u>5.4</span></td>
-<td style="text-align: center;">49.7</td>
-<td style="text-align: center;">46.9</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Terminal Bench 2.0</td>
-<td style="text-align: center;"><strong>62.4</strong></td>
-<td style="text-align: center;">45.2</td>
-<td style="text-align: center;"><span><u>6</u>0.2</span></td>
-<td style="text-align: center;">54.2</td>
-<td style="text-align: center;">55.8</td>
-</tr>
-<tr>
-<td style="text-align: center;">Context<br/>Learning</td>
-<td style="text-align: left;">KORBench</td>
-<td style="text-align: center;"><strong>79.2</strong></td>
-<td style="text-align: center;">73.0</td>
-<td style="text-align: center;"><span><u>7</u>7.4</span></td>
-<td style="text-align: center;">73.9</td>
-<td style="text-align: center;">77.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeR<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math> Bench</td>
-<td style="text-align: center;"><strong>69.0</strong></td>
-<td style="text-align: center;">58.9</td>
-<td style="text-align: center;">60.4</td>
-<td style="text-align: center;"><span><u>6</u>6.1</span></td>
-<td style="text-align: center;">58.2</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CL-Bench</td>
-<td style="text-align: center;"><strong>23.9</strong></td>
-<td style="text-align: center;">18.1</td>
-<td style="text-align: center;"><span><u>2</u>2.6</span></td>
-<td style="text-align: center;">15.6</td>
-<td style="text-align: center;">21.5</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Complex Workflows</td>
-<td style="text-align: center;">45.0</td>
-<td style="text-align: center;">61.0</td>
-<td style="text-align: center;"><span><u>6</u>4.8</span></td>
-<td style="text-align: center;"><strong>69.2</strong></td>
-<td style="text-align: center;">64.7</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Reference Q&amp;A</td>
-<td style="text-align: center;">63.6</td>
-<td style="text-align: center;">58.9</td>
-<td style="text-align: center;">67.9</td>
-<td style="text-align: center;"><span><u>6</u>8.3</span></td>
-<td style="text-align: center;"><strong>72.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Real World<br/>Tasks</td>
-<td style="text-align: left;">HealthBench - Hard</td>
-<td style="text-align: center;"><strong>36.6</strong></td>
-<td style="text-align: center;">10.9</td>
-<td style="text-align: center;">11.0</td>
-<td style="text-align: center;">15.0</td>
-<td style="text-align: center;"><span><u>2</u>8.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">GDPVal-Diamond</td>
-<td style="text-align: center;"><strong>26.9</strong></td>
-<td style="text-align: center;">15.2</td>
-<td style="text-align: center;">20.7</td>
-<td style="text-align: center;">19.4</td>
-<td style="text-align: center;"><span><u>2</u>1.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">XPert Bench</td>
-<td style="text-align: center;"><span><u>5</u>3.3</span></td>
-<td style="text-align: center;">44.7</td>
-<td style="text-align: center;">50.5</td>
-<td style="text-align: center;">53.1</td>
-<td style="text-align: center;"><strong>64.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-K12 Education</td>
-<td style="text-align: center;"><span><u>6</u>1.6</span></td>
-<td style="text-align: center;">50.1</td>
-<td style="text-align: center;">56.2</td>
-<td style="text-align: center;">59.4</td>
-<td style="text-align: center;"><strong>62.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Compositional Tasks</td>
-<td style="text-align: center;">51.5</td>
-<td style="text-align: center;">57.3</td>
-<td style="text-align: center;"><span><u>6</u>3.6</span></td>
-<td style="text-align: center;"><strong>64.8</strong></td>
-<td style="text-align: center;">59.1</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Text Classification</td>
-<td style="text-align: center;">62.1</td>
-<td style="text-align: center;">64.5</td>
-<td style="text-align: center;">63.9</td>
-<td style="text-align: center;"><span><u>6</u>7.5</span></td>
-<td style="text-align: center;"><strong>69.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Information Extraction</td>
-<td style="text-align: center;">44.7</td>
-<td style="text-align: center;">48.3</td>
-<td style="text-align: center;"><span><u>5</u>0.1</span></td>
-<td style="text-align: center;">49.0</td>
-<td style="text-align: center;"><strong>52.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">World Travel (VLM)</td>
-<td style="text-align: center;"><strong>19.33</strong></td>
-<td style="text-align: center;">2.67</td>
-<td style="text-align: center;"><span><u>1</u>4.0</span></td>
-<td style="text-align: center;">8.0</td>
-<td style="text-align: center;">12.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">World Travel (TEXT)</td>
-<td style="text-align: center;"><strong>32.67</strong></td>
-<td style="text-align: center;">10.0</td>
-<td style="text-align: center;">21.3</td>
-<td style="text-align: center;">14.7</td>
-<td style="text-align: center;"><span><u>2</u>3.3</span></td>
-</tr>
-</tbody>
-</table>
+Table 13: Evaluation on Advanced Economically and Scientifically Valuable Tasks (**Large** Models). The highest score is marked in bold, and the second is underlined.
+| **Capability** | **Benchmark** | **GPT-5.2 High** | **Claude-Sonnet-4.5** | **Claude-Opus-4.5** | **Gemini-3-pro High** | **Seed2.0 Pro** |
+|---|---|---|---|---|---|---|
+| Science Discovery | Scicode | 49.7 | 47.9 | _52.8_ | **57.7** | 52.1 |
+| Science Discovery | FrontierSci-research | **25.0** | 16.7 | 21.7 | 15.0 | _23.3_ |
+| Science Discovery | Superchem (text-only) | _58.0_ | 32.4 | 43.2 | **63.2** | 53.0 |
+| Science Discovery | BIObench | **58.1** | 44.7 | 49.3 | 51.3 | _53.5_ |
+| Science Discovery | AInstein Bench | 41.3 | 33.7 | _44.0_ | 42.8 | **47.7** |
+| Vibe Coding | NL2Repo-Bench | **49.3** | 39.9 | _43.2_ | 34.2 | 27.9 |
+| Vibe Coding | NL2Repo (Pass@1) | **8.0** | 3.0 | 3.0 | _4.0_ | 3.0 |
+| Vibe Coding | ArtifactsBench | **71.1** | 59.1 | _68.5_ | 58.4 | 66.6 |
+| Vibe Coding | SWE-Bench Pro | **55.6** | 48.4 | _55.4_ | 49.7 | 46.9 |
+| Vibe Coding | Terminal Bench 2.0 | **62.4** | 45.2 | _60.2_ | 54.2 | 55.8 |
+| Context Learning | KORBench | **79.2** | 73.0 | _77.4_ | 73.9 | 77.2 |
+| Context Learning | DeR$^2$ Bench | **69.0** | 58.9 | 60.4 | _66.1_ | 58.2 |
+| Context Learning | CL-Bench | **23.9** | 18.1 | _22.6_ | 15.6 | 21.5 |
+| Context Learning | ToB-Complex Workflows | 45.0 | 61.0 | _64.8_ | **69.2** | 64.7 |
+| Context Learning | ToB-Reference Q&A | 63.6 | 58.9 | 67.9 | _68.3_ | **72.4** |
+| Real World Tasks | HealthBench - Hard | **36.6** | 10.9 | 11.0 | 15.0 | _28.3_ |
+| Real World Tasks | GDPVal-Diamond | **26.9** | 15.2 | 20.7 | 19.4 | _21.3_ |
+| Real World Tasks | XPert Bench | _53.3_ | 44.7 | 50.5 | 53.1 | **64.5** |
+| Real World Tasks | ToB-K12 Education | _61.6_ | 50.1 | 56.2 | 59.4 | **62.8** |
+| Real World Tasks | ToB-Compositional Tasks | 51.5 | 57.3 | _63.6_ | **64.8** | 59.1 |
+| Real World Tasks | ToB-Text Classification | 62.1 | 64.5 | 63.9 | _67.5_ | **69.0** |
+| Real World Tasks | ToB-Information Extraction | 44.7 | 48.3 | _50.1_ | 49.0 | **52.0** |
+| Real World Tasks | World Travel (VLM) | **19.33** | 2.67 | _14.0_ | 8.0 | 12.0 |
+| Real World Tasks | World Travel (TEXT) | **32.67** | 10.0 | 21.3 | 14.7 | _23.3_ |
 
 Using Terminus2.
 
-<table>
-<caption>Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (<strong>Efficient</strong> Models). The highest score is marked in bold, and the second is underlined.</caption>
-<thead>
-<tr>
-<th style="text-align: center;"><strong>Capability</strong></th>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: center;"><strong>GPT-5-</strong><strong>mini High</strong></th>
-<th style="text-align: center;"><strong>Gemini-3-</strong><strong>Flash High</strong></th>
-<th style="text-align: center;"><strong>Seed2.0</strong><br/><strong>Lite</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Science<br/>Discovery</td>
-<td style="text-align: left;">Scicode</td>
-<td style="text-align: center;">40.2</td>
-<td style="text-align: center;"><strong>55.0</strong></td>
-<td style="text-align: center;"><span><u>5</u>2.4</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">FrontierSci-research</td>
-<td style="text-align: center;"><strong>18.3</strong></td>
-<td style="text-align: center;"><span><u>1</u>1.7</span></td>
-<td style="text-align: center;"><strong>18.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Superchem (text-only)</td>
-<td style="text-align: center;">34.8</td>
-<td style="text-align: center;"><strong>54.4</strong></td>
-<td style="text-align: center;"><span><u>4</u>8.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">BIObench</td>
-<td style="text-align: center;">49.2</td>
-<td style="text-align: center;"><strong>55.2</strong></td>
-<td style="text-align: center;"><span><u>5</u>0.2</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">AInstein Bench</td>
-<td style="text-align: center;">35.0</td>
-<td style="text-align: center;"><strong>44.0</strong></td>
-<td style="text-align: center;"><span><u>3</u>8.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Vibe<br/>Coding</td>
-<td style="text-align: left;">NL2Repo-Bench</td>
-<td style="text-align: center;">19.5</td>
-<td style="text-align: center;"><strong>27.6</strong></td>
-<td style="text-align: center;"><span><u>2</u>4.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">NL2Repo (Pass@1)</td>
-<td style="text-align: center;"><strong>2.0</strong></td>
-<td style="text-align: center;"><strong>2.0</strong></td>
-<td style="text-align: center;">1.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ArtifactsBench</td>
-<td style="text-align: center;"><strong>68.9</strong></td>
-<td style="text-align: center;">52.5</td>
-<td style="text-align: center;"><span><u>6</u>2.6</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">SWE-Bench Pro</td>
-<td style="text-align: center;"><strong>51.7</strong></td>
-<td style="text-align: center;"><span><u>4</u>6.7</span></td>
-<td style="text-align: center;">46.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">Terminal Bench 2.0</td>
-<td style="text-align: center;">36.9</td>
-<td style="text-align: center;"><strong>60.0</strong></td>
-<td style="text-align: center;"><span><u>4</u>5.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;">Context<br/>Learning</td>
-<td style="text-align: left;">KORBench</td>
-<td style="text-align: center;">74.2</td>
-<td style="text-align: center;"><span><u>7</u>6.0</span></td>
-<td style="text-align: center;"><strong>77.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">DeR<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math> Bench</td>
-<td style="text-align: center;">50.3</td>
-<td style="text-align: center;"><strong>66.0</strong></td>
-<td style="text-align: center;"><span><u>5</u>7.3</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">CL-Bench</td>
-<td style="text-align: center;"><strong>25.2</strong></td>
-<td style="text-align: center;">16.1</td>
-<td style="text-align: center;"><span><u>2</u>0.0</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Reference Q&amp;A</td>
-<td style="text-align: center;">53.4</td>
-<td style="text-align: center;"><span><u>6</u>4.9</span></td>
-<td style="text-align: center;"><strong>68.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Complex Workflows</td>
-<td style="text-align: center;">42.5</td>
-<td style="text-align: center;"><span><u>6</u>1.3</span></td>
-<td style="text-align: center;"><strong>62.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">Real World<br/>Tasks</td>
-<td style="text-align: left;">HealthBench - Hard</td>
-<td style="text-align: center;"><strong>38.6</strong></td>
-<td style="text-align: center;"><span><u>2</u>1.5</span></td>
-<td style="text-align: center;">20.0</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">GDPVal-Diamond</td>
-<td style="text-align: center;"><span><u>1</u>1.5</span></td>
-<td style="text-align: center;">6.46</td>
-<td style="text-align: center;"><strong>23.2</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">XPert Bench</td>
-<td style="text-align: center;">47.6</td>
-<td style="text-align: center;"><span><u>5</u>0.1</span></td>
-<td style="text-align: center;"><strong>63.3</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-K12 Education</td>
-<td style="text-align: center;">53.7</td>
-<td style="text-align: center;"><span><u>5</u>9.0</span></td>
-<td style="text-align: center;"><strong>63.8</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Compositional Tasks</td>
-<td style="text-align: center;">47.5</td>
-<td style="text-align: center;"><strong>57.7</strong></td>
-<td style="text-align: center;"><span><u>5</u>4.8</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Text Classification</td>
-<td style="text-align: center;">52.7</td>
-<td style="text-align: center;"><span><u>6</u>1.9</span></td>
-<td style="text-align: center;"><strong>64.5</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">ToB-Information Extraction</td>
-<td style="text-align: center;">40.5</td>
-<td style="text-align: center;"><span><u>4</u>5.4</span></td>
-<td style="text-align: center;"><strong>48.4</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">World Travel (VLM)</td>
-<td style="text-align: center;">2.7</td>
-<td style="text-align: center;"><span><u>7</u>.3</span></td>
-<td style="text-align: center;"><strong>14.0</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: left;">World Travel (TEXT)</td>
-<td style="text-align: center;"><span><u>1</u>5.3</span></td>
-<td style="text-align: center;">13.3</td>
-<td style="text-align: center;"><strong>24.0</strong></td>
-</tr>
-</tbody>
-</table>
+Table 14: Evaluation on Advanced Economically and Scientifically Valuable Tasks (**Efficient** Models). The highest score is marked in bold, and the second is underlined.
+| **Capability** | **Benchmark** | **GPT-5-mini High** | **Gemini-3-Flash High** | **Seed2.0 Lite** |
+|---|---|---|---|---|
+| Science Discovery | Scicode | 40.2 | **55.0** | _52.4_ |
+| Science Discovery | FrontierSci-research | **18.3** | _11.7_ | **18.3** |
+| Science Discovery | Superchem (text-only) | 34.8 | **54.4** | _48.0_ |
+| Science Discovery | BIObench | 49.2 | **55.2** | _50.2_ |
+| Science Discovery | AInstein Bench | 35.0 | **44.0** | _38.3_ |
+| Vibe Coding | NL2Repo-Bench | 19.5 | **27.6** | _24.6_ |
+| Vibe Coding | NL2Repo (Pass@1) | **2.0** | **2.0** | 1.0 |
+| Vibe Coding | ArtifactsBench | **68.9** | 52.5 | _62.6_ |
+| Vibe Coding | SWE-Bench Pro | **51.7** | _46.7_ | 46.0 |
+| Vibe Coding | Terminal Bench 2.0 | 36.9 | **60.0** | _45.0_ |
+| Context Learning | KORBench | 74.2 | _76.0_ | **77.0** |
+| Context Learning | DeR$^2$ Bench | 50.3 | **66.0** | _57.3_ |
+| Context Learning | CL-Bench | **25.2** | 16.1 | _20.0_ |
+| Context Learning | ToB-Reference Q&A | 53.4 | _64.9_ | **68.2** |
+| Context Learning | ToB-Complex Workflows | 42.5 | _61.3_ | **62.0** |
+| Real World Tasks | HealthBench - Hard | **38.6** | _21.5_ | 20.0 |
+| Real World Tasks | GDPVal-Diamond | _11.5_ | 6.46 | **23.2** |
+| Real World Tasks | XPert Bench | 47.6 | _50.1_ | **63.3** |
+| Real World Tasks | ToB-K12 Education | 53.7 | _59.0_ | **63.8** |
+| Real World Tasks | ToB-Compositional Tasks | 47.5 | **57.7** | _54.8_ |
+| Real World Tasks | ToB-Text Classification | 52.7 | _61.9_ | **64.5** |
+| Real World Tasks | ToB-Information Extraction | 40.5 | _45.4_ | **48.4** |
+| Real World Tasks | World Travel (VLM) | 2.7 | _7.3_ | **14.0** |
+| Real World Tasks | World Travel (TEXT) | _15.3_ | 13.3 | **24.0** |
 
 Using Terminus2.
-
 ## 4.5 Advanced Economically and Scientifically Valuable Tasks
 
-We further evaluate Seed2.0 on advanced tasks that reflect scientific discovery, economically valuable workflows, context-based learning, and real-world task completion. Table 13 and Table 14 report the detailed results.**Scientific Discovery.** Seed2.0 Pro operates at the frontier. It posts strong numbers on FrontierSci-research and scientific coding benchmarks, and leads on AInstein Bench—signs of robust hypothesis-driven reasoning in research-style scenarios.**Real-World Economic Value.** Beyond science, Seed2.0 Pro translates well to tasks with direct economic value. It tops XPert Bench and remains highly competitive on GDPVal and multiple ToB benchmarks. Notably, the model excels on user-oriented scenarios we explicitly optimize for: customer-service QA, information extraction, intent recognition, and K12 problem solving. These results reflect reliable instruction-following behavior in production.**Context Learning and Repository-Level Code.** Clear headroom remains on context-driven learning and end-to-end vibe coding. Seed2.0 Pro trails the strongest baselines on DeR$^2$ Bench and NL2Repo-Bench, suggesting that long-horizon context integration and repository-level code generation are still challenging. We have flagged these as priority directions and are actively pushing targeted research.**Efficiency at Scale.** Seed2.0 Lite holds up well on advanced tasks among efficient models. It posts strong results on ToB real-world benchmarks, solid scientific discovery numbers, and competitive context-learning outcomes. On several advanced benchmarks, Lite beats GPT-5-Mini outright while offering favorable latency and cost.
+We further evaluate Seed2.0 on advanced tasks that reflect scientific discovery, economically valuable workflows, context-based learning, and real-world task completion. Table 13 and Table 14 report the detailed results.
+
+**Scientific Discovery.** Seed2.0 Pro operates at the frontier. It posts strong numbers on FrontierSci-research and scientific coding benchmarks, and leads on AInstein Bench—signs of robust hypothesis-driven reasoning in research-style scenarios.
+
+**Real-World Economic Value.** Beyond science, Seed2.0 Pro translates well to tasks with direct economic value. It tops XPert Bench and remains highly competitive on GDPVal and multiple ToB benchmarks. Notably, the model excels on user-oriented scenarios we explicitly optimize for: customer-service QA, information extraction, intent recognition, and K12 problem solving. These results reflect reliable instruction-following behavior in production.
+
+**Context Learning and Repository-Level Code.** Clear headroom remains on context-driven learning and end-to-end vibe coding. Seed2.0 Pro trails the strongest baselines on DeR$^2$ Bench and NL2Repo-Bench, suggesting that long-horizon context integration and repository-level code generation are still challenging. We have flagged these as priority directions and are actively pushing targeted research.
+
+**Efficiency at Scale.** Seed2.0 Lite holds up well on advanced tasks among efficient models. It posts strong results on ToB real-world benchmarks, solid scientific discovery numbers, and competitive context-learning outcomes. On several advanced benchmarks, Lite beats GPT-5-Mini outright while offering favorable latency and cost.
+
 
 Across agentic capacity and advanced real-world tasks, Seed2.0 delivers consistent top-tier performance. Seed2.0 Pro excels in search, deep research, vision agents, and scientific discovery; Lite provides a compelling efficiency-focused alternative for large-scale deployment.
 
@@ -3146,66 +805,34 @@ As shown in Figure 18, the key challenge from a cell biology perspective is how
 
 The proposed model exhibits several notable strengths. The experimental workflow is specified in fine-grained steps: beyond proposing a transgenic mouse strategy, it provides actionable CRISPR/Cas9 targeting details, including homology-arm design at the Rosa26 (R26) locus, guide RNA (gRNA) design considerations, and genotyping primer planning. It articulates a stringent quality-control framework at critical steps of Golgi immunoprecipitation (Golgi-IP), explicitly defining negative-control strategies (e.g., assaying endoplasmic reticulum, mitochondrial, and nuclear markers to exclude contamination) and offering quantitative purity assessment using a Pearson correlation coefficient (PCC)-based metric. For the multi-omics analysis, statistical criteria for differential testing are appropriately defined, specifically $FDR<0.05$ and $|LFC| \ge 1.2$.
 
-<table>
-<caption>Table 15: <strong>Scalable automated diagnostics for iterative model development.</strong> The pipeline converts large-scale benchmark evaluations into structured behavioral reports across reasoning, planning, and tool-use domains, revealing capability trade-offs and systematic failures with measured throughput and efficiency.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><strong>Representative Findings</strong></th>
-<th style="text-align: left;"><strong>Efficiency Profile</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>XBench</strong></td>
-<td style="text-align: left;"><strong>Focus:</strong> SearchAgent.<strong>Finding:</strong> Seed2.0 Pro delivers the strongest overall performance on this benchmark while maintaining efficient search behavior. It consistently completes complex multi-step tasks through multi-source retrieval and iterative verification, but shows weakness in fine-grained boundary alignment and structured comparison scenarios. <strong>Evidence:</strong> It ranks first with avg_score=0.64, ahead of GPT-5.2 High (0.57), Claude-Sonnet-4.5-thinking (0.48), and Gemini-2.5-Pro (0.24), while using 337.62 completion tokens and 277.49 reasoning tokens on average. In long multi-hop cases such as case_6 (48 calls), case_15 (44 calls), and case_52 (70+ calls), it converges through repeated verification; however, in boundary-sensitive tasks like case_28, case_33, case_35, and case_91, it receives score 0.0 due to condition misalignment or anchor drift.</td>
-<td style="text-align: left;"><strong>Cases per Model:</strong> 100<br />
-<strong>Models:</strong> 9<br />
-<strong>Time Cost:</strong> 2435 s<br />
-<strong>Tokens in:</strong>  0.9 M<br />
-<strong>Tokens out:</strong>  0.1 M</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>WorldTravel</strong></td>
-<td style="text-align: left;"><strong>Focus:</strong> Real World Tasks.<strong>Finding:</strong> Seed2.0 Pro demonstrates strong engineering stability, but its performance degrades under high coupling density due to weak second-order constraint reasoning and limited long-chain conflict repair. The primary gap with GPT-5.2 lies not in basic planning, but in maintaining constraint closure under cross-dependent temporal, structural, and pricing constraints.<strong>Evidence:</strong> Seed2.0 Pro ranks 2nd with avg_score=0.233, trailing GPT-5.2 High (0.327, +0.09) while outperforming most peers. It maintains error_rate=0.00 and stable latency (31.39s), using 77% fewer reasoning tokens (1286 vs 5597) and 84% fewer completion tokens (1486 vs 9190) than GPT-5.2 High. Success cases concentrate in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\leq</annotation></semantics></math>15 structured constraints, whereas failures increase sharply when constraints exceed 15 with cross-dependencies. Major failure patterns include temporal window misalignment (case_19, 27, 42), fine-grained ticket miscalculation (case_23, 55), structural ordering errors (case_17, 53), and missing long-chain conflict repair (case_29, 46). Across 60 head-model comparisons, 33% of failures stem from temporal misalignment, 30% from structural violations, 25% from pricing errors, and 28% from conflict detection breakdown.</td>
-<td style="text-align: left;"><strong>Cases per Model:</strong> 150<br />
-<strong>Models:</strong> 9<br />
-<strong>Time Cost:</strong> 1571 s<br />
-<strong>Tokens in:</strong>  0.9 M<br />
-<strong>Tokens out:</strong>  0.04 M</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>IMO-Bench</strong></td>
-<td style="text-align: left;"><strong>Focus:</strong> Reasoning <strong>Finding:</strong> Seed2.0 Pro is strong at pushing structured problems to a logical conclusion. In recursive, combinatorial, and formula-driven tasks, it can carry the reasoning chain step by step without breaking the internal logic. However, it struggles when a problem requires extreme-case construction or full boundary coverage. It often proves the main idea correctly but fails to completely seal upper–lower bounds or exhaust all branches.<strong>Evidence:</strong> Seed2.0 Pro achieves avg_score=0.779 (Rank 4/9), showing stable execution quality. Its bon=0.87 is close to Gemini-3-Flash (0.91) and Gemini-3-Pro (0.92), indicating competitive peak capability. However, its won=0.66 is significantly lower than GPT-5.2 High (0.81), resulting in a bon–won gap of 0.211, which implies 21% sampling instability. Behaviorally, 65% of its incorrect cases involve extreme-value or boundary-construction tasks, and 80% involve full-quantifier or multi-branch exhaustion problems, aligning with the observed robustness gap.</td>
-<td style="text-align: left;"><strong>Cases per Model:</strong> 400<br />
-<strong>Models:</strong> 9<br />
-<strong>Time Cost:</strong> 1741 s<br />
-<strong>Tokens in:</strong>  1.4 M<br />
-<strong>Tokens out:</strong>  0.06 M</td>
-</tr>
-</tbody>
-</table>
+Table 15: Scalable automated diagnostics for iterative model development. The pipeline converts large-scale benchmark evaluations into structured behavioral reports across reasoning, planning, and tool-use domains, revealing capability trade-offs and systematic failures with measured throughput and efficiency.
+| **Benchmark** | **Representative Findings** | **Efficiency Profile** |
+| --- | --- | --- |
+| **XBench** | **Focus:** SearchAgent.**Finding:** Seed2.0 Pro delivers the strongest overall performance on this benchmark while maintaining efficient search behavior. It consistently completes complex multi-step tasks through multi-source retrieval and iterative verification, but shows weakness in fine-grained boundary alignment and structured comparison scenarios. **Evidence:** It ranks first with avg_score=0.64, ahead of GPT-5.2 High (0.57), Claude-Sonnet-4.5-thinking (0.48), and Gemini-2.5-Pro (0.24), while using 337.62 completion tokens and 277.49 reasoning tokens on average. In long multi-hop cases such as case_6 (48 calls), case_15 (44 calls), and case_52 (70+ calls), it converges through repeated verification; however, in boundary-sensitive tasks like case_28, case_33, case_35, and case_91, it receives score 0.0 due to condition misalignment or anchor drift. | **Cases per Model:** 100<br>
+**Models:** 9<br>
+**Time Cost:** 2435 s<br>
+**Tokens in:**  0.9 M<br>
+**Tokens out:**  0.1 M |
+| **WorldTravel** | **Focus:** Real World Tasks.**Finding:** Seed2.0 Pro demonstrates strong engineering stability, but its performance degrades under high coupling density due to weak second-order constraint reasoning and limited long-chain conflict repair. The primary gap with GPT-5.2 lies not in basic planning, but in maintaining constraint closure under cross-dependent temporal, structural, and pricing constraints.**Evidence:** Seed2.0 Pro ranks 2nd with avg_score=0.233, trailing GPT-5.2 High (0.327, +0.09) while outperforming most peers. It maintains error_rate=0.00 and stable latency (31.39s), using 77% fewer reasoning tokens (1286 vs 5597) and 84% fewer completion tokens (1486 vs 9190) than GPT-5.2 High. Success cases concentrate in $\leq$15 structured constraints, whereas failures increase sharply when constraints exceed 15 with cross-dependencies. Major failure patterns include temporal window misalignment (case_19, 27, 42), fine-grained ticket miscalculation (case_23, 55), structural ordering errors (case_17, 53), and missing long-chain conflict repair (case_29, 46). Across 60 head-model comparisons, 33% of failures stem from temporal misalignment, 30% from structural violations, 25% from pricing errors, and 28% from conflict detection breakdown. | **Cases per Model:** 150<br>
+**Models:** 9<br>
+**Time Cost:** 1571 s<br>
+**Tokens in:**  0.9 M<br>
+**Tokens out:**  0.04 M |
+| **IMO-Bench** | **Focus:** Reasoning **Finding:** Seed2.0 Pro is strong at pushing structured problems to a logical conclusion. In recursive, combinatorial, and formula-driven tasks, it can carry the reasoning chain step by step without breaking the internal logic. However, it struggles when a problem requires extreme-case construction or full boundary coverage. It often proves the main idea correctly but fails to completely seal upper–lower bounds or exhaust all branches.**Evidence:** Seed2.0 Pro achieves avg_score=0.779 (Rank 4/9), showing stable execution quality. Its bon=0.87 is close to Gemini-3-Flash (0.91) and Gemini-3-Pro (0.92), indicating competitive peak capability. However, its won=0.66 is significantly lower than GPT-5.2 High (0.81), resulting in a bon–won gap of 0.211, which implies 21% sampling instability. Behaviorally, 65% of its incorrect cases involve extreme-value or boundary-construction tasks, and 80% involve full-quantifier or multi-branch exhaustion problems, aligning with the observed robustness gap. | **Cases per Model:** 400<br>
+**Models:** 9<br>
+**Time Cost:** 1741 s<br>
+**Tokens in:**  1.4 M<br>
+**Tokens out:**  0.06 M |
 
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Benchmark</strong></th>
-<th style="text-align: left;"><strong>Representative Findings</strong></th>
-<th style="text-align: left;"><strong>Efficiency Profile</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>-Bench</strong></td>
-<td style="text-align: left;"><strong>Focus:</strong> Tool Use Agent.<strong>Finding:</strong> Seed2.0 Pro high-score cases dynamically skip redundant device checks and resolve issues within a controlled tool-call budget, while strictly adhering to single-step JSON outputs; low-score cases follow mechanical enumeration, over-consume dialogue turns, and break structural constraints.<strong>Evidence:</strong> Seed2.0 Pro high-score cases complete in 31.4 turns on average with 7.3 tool calls, whereas low-score cases expand to 55.0 turns (+75.2%) and 9.6 calls (+31.5%), often delaying billing checks by 30+ turns (e.g., case_51, case_54); Seed2.0 Pro scores 0.781 (3/9) using 721 completion tokens and 637 reasoning tokens, substantially fewer than GPT-5 High (2143 / 1946) despite a 0.17 score gap.</td>
-<td style="text-align: left;"><strong>Cases per Model:</strong> 278<br />
-<strong>Models:</strong> 9<br />
-<strong>Time cost:</strong> 3116 s<br />
-<strong>Tokens in:</strong>  1.8 M<br />
-<strong>Tokens out:</strong>  0.1 M</td>
-</tr>
-</tbody>
-</table>
+
+| **Benchmark** | **Representative Findings** | **Efficiency Profile** |
+| --- | --- | --- |
+| **$\tau^2$-Bench** | **Focus:** Tool Use Agent.**Finding:** Seed2.0 Pro high-score cases dynamically skip redundant device checks and resolve issues within a controlled tool-call budget, while strictly adhering to single-step JSON outputs; low-score cases follow mechanical enumeration, over-consume dialogue turns, and break structural constraints.**Evidence:** Seed2.0 Pro high-score cases complete in 31.4 turns on average with 7.3 tool calls, whereas low-score cases expand to 55.0 turns (+75.2%) and 9.6 calls (+31.5%), often delaying billing checks by 30+ turns (e.g., case_51, case_54); Seed2.0 Pro scores 0.781 (3/9) using 721 completion tokens and 637 reasoning tokens, substantially fewer than GPT-5 High (2143 / 1946) despite a 0.17 score gap. | **Cases per Model:** 278<br>
+**Models:** 9<br>
+**Time cost:** 3116 s<br>
+**Tokens in:**  1.8 M<br>
+**Tokens out:**  0.1 M |
+
 
 One potential limitation concerns the choice of tag protein. The model selects Giantin as a Golgi marker; however, Giantin is a large matrix protein that may introduce more nonspecific binding during immunoprecipitation than transmembrane Golgi proteins such as Tmem115, and may pose a greater risk of perturbing Golgi architecture.
 
@@ -3249,7 +876,7 @@ The Seed2.0 model series takes a key step forward in the intelligent evolution o
 
 [14] Shuangshuang Ying, Zheyu Wang, Yunjian Peng, Jin Chen, Yuhao Wu, Hongbin Lin, Dingyu He, Siyi Liu, Gengchen Yu, YinZhu Piao, Yuchen Wu, Xin Gui, Zhongyuan Peng, Xin Li, Xeron Du, Libo Qin, YiXin Cao, Ge Zhang, and Stephen Huang. . , page arXiv:2601.21937, January 2026.
 
-[15] ARC Prize. Arc agi: The \$1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
+[15] ARC Prize. Arc agi: The $1 million artificial general intelligence prize. https://arcprize.org/arc-agi/1/, 2024.
 
 [16] T. F. Bloom. Erdős problem \#1051.
 
@@ -3506,803 +1133,801 @@ The Seed2.0 model series takes a key step forward in the intelligent evolution o
 [142] Liya Zhu, Peizhuang Cong, Aowei Ji, Wenya Wu, Jiani Hou, Chunjie Wu, Xiang Gao, Jingkai Liu, Zhou Huan, Xuelei Sun, et al. Lpfqa: A long-tail professional forum-based benchmark for llm evaluation. , 2025.
 
 [143] Chengke Zou, Xingang Guo, Rui Yang, Junyu Zhang, Bin Hu, and Huan Zhang. Dynamath: A dynamic visual benchmark for evaluating mathematical reasoning robustness of vision language models. , 2024.
-
 # 7 Contributors
 
 The authors are listed in alphabetical order by their first names. Some names refer to the authors’ internal aliases at the company.
 
-2
 
-Allan Jie\
-Anwen Hu\
-Aoyan Li\
-Astor Wu\
-Baihan Shu\
-Baisheng Li\
-Baizhou Huang\
-Banggu Wu\
-Baoquan Zhong\
-Bencheng Liao\
-Benedict Tay\
-Benjamin Koo\
-Bin Jia\
-Bin Liu\
-Binguo Bao\
-Bingrui Li\
-Bo Chen\
-Bo Li\
-Bo Liu\
-Bo Xu\
-Bole Ma\
-Bowen Li\
-Bowen Xiao\
-Buzz Cai\
-Caiping Lyu\
-Can Zhang\
-Chandler Nie\
-Chang Sun\
-Chang Tan\
-Chang Yan\
-Changxin Pu\
-Changya Chen\
-Changyue Liao\
-Chao He\
-Chao Li\
-Chao Wang\
-Chao Xin\
-Chao Yao\
-Chaomo Li\
-Chaoyi Deng\
-Chaoyi Huang\
-Chaoyi Zhang\
-Charles Chi\
-Chen Dun\
-Chen Fu\
-Chen Mao\
-Chen Zheng\
-Cheng Chen\
-Cheng Li\
-Cheng Lin\
-Cheng Luo\
-Cheng Ren\
-Chenggang Li\
-Chengqi Zhao\
-Chengquan Jiang\
-Chengye Li\
-Chengyi Wang\
-Chengyin Xu\
-Chenhui Huang\
-Chenjie Jia\
-Chenrui Wei\
-Chenxiao Liu\
-Chenxin Li\
-Chenyuan Wang\
-Chi Zhang\
-Chongyu Fan\
-Chun Tao\
-Chundian Liu\
-Chunjie Chang\
-Chunlei Han\
-Cong Xie\
-Cong Yue\
-Daoguang Zan\
-Defa Zhu\
-Delin Cen\
-Di Chen\
-Di Wu\
-Diandian Gu\
-Dingguo Shen\
-Dong Guo\
-Dong Wang\
-Donghong Zhong\
-Dongqing Li\
-Dongyu Xu\
-Dongzhi Jiang\
-Evan Huang\
-Faming Wu\
-Fan Sun\
-Fan Wu\
-Fan Xia\
-Fan Yang\
-Fan Zhao\
-Fangjian Wu\
-Fangkai Jiao\
-Fangzhi Xu\
-Fanxin Li\
-Feifan Wu\
-Feng Gu\
-Feng He\
-Feng Jiang\
-Gaohong Liu\
-Ge Zhang\
-Guang Shi\
-Guanlin Liu\
-Guanting Dong\
-Guanxiao He\
-Guanyu Feng\
-Guhao Feng\
-Guocheng Niu\
-Guodong Li\
-Guoxu Wang\
-Hanbin Wang\
-Hang Zhu\
-Hanna Seah\
-Hanshi Sun\
-Hanshuang Tong\
-Hantao Huang\
-Hao Li\
-Hao Wang\
-Hao Yu\
-Hao Zhong\
-Haobin Chen\
-Haocheng Luo\
-Haodong Duan\
-Haodong Wang\
-Haoli Chen\
-Haojie Duanmu\
-Haojie Pan\
-Haojun Wang\
-Haoming Wang\
-Haoran Que\
-Haotian Zhou\
-Haoxun He\
-Haoxun Zhan\
-Haoyang Zou\
-He He\
-He Sun\
-He Zhang\
-Heng Ji\
-Hequan Zhang\
-Hong Zeng\
-Hongbin Ren\
-Hongkai Li\
-Hongmin Chen\
-Hongpeng Guo\
-Hongrun Li\
-Hongwan Gao\
-Hongxi Zhang\
-Hongyi Guo\
-Hongyu Zhu\
-Hongzhi Huang\
-Hongzhi Ma\
-Houmin Wei\
-Hua Ding\
-Hua Zheng\
-Huaizheng Zhang\
-Huajian Xin\
-Huan Yu\
-Huan Yuan\
-Huan Zhou\
-Huanang Gao\
-Huanle Han\
-Huanzhang Dou\
-Huiyao Shu\
-Huiyun Yang\
-Huizhuo Yuan\
-Jerry He\
-Ji Luo\
-Jiacai Liu\
-Jiacheng Du\
-Jiacheng Yang\
-Jiahao Gong\
-Jiahui Dai\
-Jiahui Wu\
-Jialong Wu\
-Jiameng Huang\
-Jian Wang\
-Jian Yuan\
-Jianbin Yang\
-Jianfeng Wang\
-Jianguo Mao\
-Jianhua Zhu\
-Jianhui Duan\
-Jianian Yin\
-Jianing Shi\
-Jianqiao Lu\
-Jianwen Yan\
-Jianyu Jiang\
-Jianzhe Xiao\
-Jiajun Shi\
-Jiawei Wu\
-Jiaxing Ding\
-Jiaying Meng\
-Jiazhan Feng\
-Jiaze Chen\
-Jiazun Chen\
-Jihao Liu\
-Jin Chen\
-Jin Ma\
-Jing Liu\
-Jingchang Qin\
-Jinghan Zhang\
-Jinglong Shi\
-Jingji Chen\
-Jingjia Huang\
-Jingjing Xu\
-Jingkai Liu\
-Jingqiao Wu\
-Jingyuan Hu\
-Jingyuan Zhang\
-Jingzhe Ding\
-Jingzhe Tang\
-Jingzhe Xu\
-Jinhan Li\
-Jinhao Jiang\
-Jinsong Chen\
-Jinxiang Meng\
-Jinxin Chi\
-Jinyi Hu\
-Joya Chen\
-Jun Wang\
-Jun Yuan\
-Junbo Niu\
-Juncheng Wan\
-Junda Feng\
-Junhao Deng\
-Junjie Fang\
-Junjie Huang\
-Junjie Zhao\
-Junting Lu\
-Junting Zhou\
-Junyang Zhang\
-Kai Hua\
-Kai Liu\
-Kai Shen\
-Kai Xiang\
-Kaihua Jiang\
-Kailin Wang\
-Kaiwen Yang\
-Kaixuan Huang\
-Kaiyuan Chen\
-Kaiyuan Zhang\
-Kang Lei\
-Ke Bao\
-Ke Shen\
-Ke Xu\
-Kefan Su\
-Kerui Xu\
-Keyu Li\
-Keyu Pan\
-Kiyoshi Guo\
-Kun Dong\
-Kun Han\
-Kun Zhang\
-Kunfang Zhang\
-Lei Li\
-Lei Wang\
-Lei Xiong\
-Lei Zuo\
-Leqi Shen\
-Li Chen\
-Li Han\
-Li-wen Chang\
-Liancheng Shen\
-Liang Fang\
-Liangliang Wang\
-Lianghui Zhu\
-Liangqiang Chen\
-Liangwei Tao\
-Lianqiang Li\
-Liang Xiang\
-Lin Chen\
-Lin Yan\
-Lin Zhang\
-Linfei Xu\
-Lingjun Liu\
-Lingshen He\
-Liping Yuan\
-Lishu Luo\
-Liuyang Gui\
-Liya Zhu\
-Liyan Zheng\
-Liyi Li\
-Liying Chi\
-Longxiang Liu\
-Lu Liu\
-Luoxin Chen\
-Luyang Huang\
-Luyang Liu\
-Lvshuai Cao\
-Maoyu Cheng\
-Meixuan Zhang\
-Mengyang Zhang\
-Mengyao Zhang\
-Mengyun Liu\
-Ming Cheng\
-Ming Ding\
-Ming Yang\
-Mingcong Han\
-Mingheng Wu\
-Minghui Yu\
-Mingren Yin\
-Mingxin Huang\
-Mingxuan Wang\
-Mingyang Chen\
-Mingyang Ren\
-Mingzhe Gao\
-Minrui Gui\
-Minrui Wang\
-Mofan Zhang\
-Muyao Li\
-Na Mou\
-Na Zhou\
-Nan Wang\
-Nianning Liang\
-Ning Dai\
-Niuniu Li\
-Nur Fatehah Binte Salim\
-Pan Xu\
-Pan Yang\
-Peibin Chen\
-Peiheng Zhou\
-Peitian Zhang\
-Peiyu Fang\
-Peiyuan Feng\
-Peng Liu\
-Peng Sun\
-Peng Wang\
-Peng Zou\
-Pengfei Chen\
-Pengfei Liu\
-Pengfei Wu\
-Pengfei Xian\
-Penghao Huang\
-Pengpeng He\
-Pengyu Shan\
-Peter Yu\
-Ping Ge\
-Ping Liu\
-Qi Hou\
-Qi Liu\
-Qi Lu\
-Qian Zhang\
-Qifan Yang\
-Qiguang Chen\
-Qilin Tian\
-Qing Deng\
-Qinghao Ye\
-Qingshan Zhang\
-Qingshui Gu\
-Qingxin Han\
-Qingyan Guo\
-Qingyao Shuai\
-Qingyu Guo\
-Qingyue Zhao\
-Qinlong Wang\
-Qinyu Luo\
-Qiting Tan\
-Qiuping Li\
-Qiushi He\
-Qiyang Min\
-Qixiang Chen\
-Qiying Yu\
-Quan Ding\
-Quanquan Gu\
-Ran Yan\
-Renjie Zheng\
-Renming Pang\
-Renrui Zhang\
-Riwei Chen\
-Rong Zhao\
-Ru Zhang\
-Rui Gan\
-Rui Qian\
-Rui Wang\
-Rui Yang\
-Ruilong Ma\
-Ruixin Hong\
-Ruiying Wang\
-Ruofei Zhu\
-Rupeng Tian\
-Ruyang Liu\
-Shwai He\
-Shaojie Yuan\
-Shaopeng Zhang\
-Shaowen Wang\
-Shaoyang Guo\
-Shen Yan\
-Shen Yan\
-Shen Zhao\
-Shicheng Xu\
-Shihao Liang\
-Shijie Wang\
-Shijue Huang\
-Shilong Li\
-Shirong Ni\
-Shiting Huang\
-Shixiong Zhao\
-Shuai Peng\
-Shuai Wang\
-Shuaishuai Guo\
-Shuang Wu\
-Shuang Wu\
-Shuangye Li\
-Shuangzhi Wu\
-Shufa Wei\
-Shufan Liu\
-Shuguang Wang\
-Shuhan Chang\
-Shuhan Huang\
-Shulin Xin\
-Shunjie Zhou\
-Shuo Xin\
-Shuwen Lu\
-Sicheng Li\
-Sida Zhao\
-Sihan Jiang\
-Sihang Yuan\
-Sijin Wu\
-Siliang Zeng\
-Sining Zhu\
-Siyan Chen\
-Siyao Liu\
-Siyu Li\
-Siyu Yuan\
-Siyuan He\
-Siyuan Qiao\
-Size Zheng\
-Song Yu\
-Songhua Cai\
-Songtai Dai\
-Tao Sun\
-Tao Wang\
-Tengfei Han\
-Thomas Zhu\
-Tian Lan\
-Tianhan Yang\
-Tianhao Yang\
-Tianheng Cheng\
-Tianqi Zhang\
-Tianren Feng\
-Tianshun Xing\
-Tianxi Zhou\
-Tianyang Zhan\
-Tianyu Lu\
-Tianyue Ou\
-Tiantian Fan\
-Ting Huang\
-Tingfeng Ruan\
-Tingting Ma\
-Tingting Zhang\
-Tingyu Zhang\
-Titouan Duston\
-Tong Liu\
-Wanjun Zhong\
-Wei Jia\
-Wei Li\
-Wei Wang\
-Wei Weng\
-Weihao Gao\
-Weiqi Feng\
-Weiqiang Lou\
-Weiran Shi\
-Weiwei Liu\
-Weize Chen\
-Wen Heng\
-Wen Zhang\
-Wenchang Ma\
-Wenhao Hao\
-Wenhao Huang\
-Wenhui Yang\
-Wenjia Zhu\
-Wenlei Bao\
-Wenlei Shi\
-Wenlong Wu\
-Wenqi Fu\
-Wenqi Wang\
-Wenqian Wang\
-Wenxiang Chen\
-Wenxiao Wang\
-Wenxuan Liu\
-Wenya Wu\
-Wenyuan Xu\
-Wenzhi Wang\
-Xi Chen\
-Xi Huang\
-Xi Wang\
-Xi Yang\
-Xia Xiao\
-Xiang Geng\
-Xiang Li\
-Xiang Li\
-Xiang Long\
-Xiang Luo\
-Xiangcheng Zhang\
-Xiangkun Yin\
-Xiangpeng Wei\
-Xiangrui Yin\
-Xiangxiang Zhang\
-Xiantao Zhang\
-Xiao Li\
-Xiao Liu\
-Xiao Zhang\
-Xiaobo Qin\
-Xiaobo Zhao\
-Xiaochen Zuo\
-Xiaoguang Hua\
-Xiaohan Ding\
-Xiaojian Zhong\
-Xiaojun Xiao\
-Xiaolong Chang\
-Xiaonan Qu\
-Xiaopeng Liu\
-Xiaoran Jin\
-Xiaoran Zhang\
-Xiaoying Jia\
-Xiaoying Zhang\
-Xiaoyun Xie\
-Xiaoyun Zhi\
-Ximing Yang\
-Xin Jin\
-Xin Mao\
-Xin Zhang\
-Xinchen Zhang\
-Xincheng Yin\
-Xing Jin\
-Xing Ye\
-Xingwei Qu\
-Xingyan Bin\
-Xinhao Li\
-Xinjie Chen\
-Xinlongyi Gao\
-Xinnian Liang\
-Xintong Hao\
-Xinyan Chen\
-Xinyi Chen\
-Xinyi Zhai\
-Xinyi Zhang\
-Xinyi Zhang\
-Xinyong Yang\
-Xinyu Ma\
-Xinyu Yang\
-Xingyuan Bu\
-Xiongcai Luo\
-Xuan Chu\
-Xuanrun Zhang\
-Xuantong Zhong\
-Xuanwei Zhang\
-Xuegui Zheng\
-Xueting Zhang\
-Xueyu Wu\
-Xujing Li\
-Yahe Li\
-Yan Chi\
-Yan Gao\
-Yan Liu\
-Yan Xu\
-Yanbin Cao\
-Yanbo Liang\
-Yang Chen\
-Yang Sun\
-Yang Sun\
-Yang Wang\
-Yang Yu\
-Yang Zhao\
-Yanghua Peng\
-Yangjun Wu\
-Yangrui Chen\
-Yanjia Li\
-Yantao Du\
-Yanting Chen\
-Yanwei Li\
-Yanxin Tan\
-Yanxu Hu\
-Yanyue Xie\
-Yanying Zhou\
-Yao Luo\
-Yaohui Wang\
-Ye Liu\
-Yeju Zhou\
-Yi Cheng\
-Yi Lin\
-Yi Luo\
-Yibin Li\
-Yichi Zhang\
-Yichi Zhou\
-Yichong Leng\
-Yidi Du\
-Yifan Du\
-Yifeng Liu\
-Yihao Zhang\
-Yijun He\
-Yike Yuan\
-Yikuan Xia\
-Yilan Wang\
-Yiming Zhou\
-Yimu Jin\
-Yingping Zhang\
-Yingshuan Song\
-Yining Ye\
-Yinzhu Piao\
-Yiqing Zhou\
-Yirong Chen\
-Yiwei Gu\
-Yixuan Liu\
-Yiyuan Ma\
-Yiyuan Zhang\
-Yong Shan\
-Yong’an Xiang\
-Yonghui Wu\
-Yongjian You\
-Yongqiang Zhang\
-Yongshuai Li\
-Yongtao Zhang\
-Yongxin Zhang\
-Yihua Zhang\
-Yiran Wang\
-Yongzhen Yao\
-Youbin Wu\
-Youjie Li\
-Youqiang Zhou\
-Yu Bao\
-Yu Liu\
-Yu Shen\
-Yu Yue\
-Yuan Shen\
-Yuanfan Li\
-Yuanmeng Zhang\
-Yuanqiang Liu\
-Yuanxun Deng\
-Yueyang Wang\
-Yubin Xie\
-Yucheng Lu\
-Yucheng Wu\
-Yuchen Wu\
-Yudi Zou\
-Yudong Liu\
-Yue Gao\
-Yue Ling\
-Yue Pan\
-Yue Su\
-Yuekun Guo\
-Yuezihan Jiang\
-Yufan Jiang\
-Yufan Song\
-Yuhan Li\
-Yuhan Liu\
-Yuhao Jiang\
-Yuhao Wu\
-Yuhong Yang\
-Yuhua Jiang\
-Yuhui Li\
-Yujia Gao\
-Yujia Qin\
-Yujie Xing\
-Yujin Li\
-Yun Yang\
-Yun Zhang\
-Yunkai Li\
-Yunshui Li\
-Yuntao Liu\
-Yunqi Xu\
-Yunyu Liu\
-Yuqian Fu\
-Yuqian Hu\
-Yuqiao Xian\
-Yuqing Sun\
-Yurui Ren\
-Yutuan Ma\
-Yuting Gu\
-Yuwei Fu\
-Yuwei Zhang\
-Yuwen Xiong\
-Yuxiao Xu\
-Yuze Wang\
-Yuzhe Yang\
-Yuzhong Wang\
-Zanbo Wang\
-Zehua Hong\
-Zehua Wang\
-Zehui Chen\
-Zelin Guo\
-Zengzhi Wang\
-Zerui Shi\
-Zewei Sun\
-Zexuan Wang\
-Zeyang Zhang\
-Zeyi Sun\
-Zeyi Wu\
-Zeyu Yang\
-Zeyu Zheng\
-Zhangzheng You\
-Zhangyi Huang\
-Zhao Cai\
-Zhao Li\
-Zhaojian Li\
-Zhaowei Wang\
-Zhaoxi Wu\
-Zhaoyue Zha\
-Zhe Li\
-Zhe Liu\
-Zhe Nan\
-Zhe Qiu\
-Zhecheng An\
-Zhehui Zhao\
-Zhekun Zhang\
-Zhelun Shi\
-Zhen Ju\
-Zhen Ma\
-Zheng Yuan\
-Zheng Zhang\
-Zheng Zhong\
-Zhenbo Sun\
-Zhenghui Kang\
-Zhenpeng Li\
-Zhenwei Su\
-Zhenyu He\
-Zhenyu Li\
-Zherui Liu\
-Zhexi Zhang\
-Zhi Chen\
-Zhi Zhang\
-Zhicheng Liu\
-Zhicheng Yang\
-Zhichao Zhou\
-Zhihao Bai\
-Zhihao Zhao\
-Zhihong Wang\
-Zhihuan Yuan\
-Zhipeng Li\
-Zhiqi Lin\
-Zhiqian Zhou\
-Zhiqiang Liu\
-Zhiteng Li\
-Zhixin Yao\
-Zhiyao Luo\
-Zhiyong Wu\
-Zhiyuan Zeng\
-Zhongkai Zhao\
-Zhongwen Xu\
-Zhongxiang Chen\
-Zhuang Jia\
-Zhuolin Zheng\
-Zhuoyue Xiao\
-Ziheng Wang\
-Zihan Wang\
-Zihan Wang\
-Zihao Cheng\
-Zihao Huang\
-Zihao Liu\
-Zihao Wang\
-Zikun Li\
-Zimeng Huang\
-Zimeng Zhao\
-Zining Huang\
-Ziqing Fan\
-Ziqiang Pei\
-Zixin Su\
-Zixuan Wang\
-Zixuan Wang\
-Ziyang Wu\
-Ziwen Xu\
-Ziyi Guan\
-Ziyi Zhang\
-Ziyu Zhu\
-Ziyue Huang\
-Ziyuan Feng\
-Ziyun Wei\
-Zuo Wang\
-Zuo Wang\
-Zujie Liang\
-Zuquan Song\
 
+Allan Jie
+Anwen Hu
+Aoyan Li
+Astor Wu
+Baihan Shu
+Baisheng Li
+Baizhou Huang
+Banggu Wu
+Baoquan Zhong
+Bencheng Liao
+Benedict Tay
+Benjamin Koo
+Bin Jia
+Bin Liu
+Binguo Bao
+Bingrui Li
+Bo Chen
+Bo Li
+Bo Liu
+Bo Xu
+Bole Ma
+Bowen Li
+Bowen Xiao
+Buzz Cai
+Caiping Lyu
+Can Zhang
+Chandler Nie
+Chang Sun
+Chang Tan
+Chang Yan
+Changxin Pu
+Changya Chen
+Changyue Liao
+Chao He
+Chao Li
+Chao Wang
+Chao Xin
+Chao Yao
+Chaomo Li
+Chaoyi Deng
+Chaoyi Huang
+Chaoyi Zhang
+Charles Chi
+Chen Dun
+Chen Fu
+Chen Mao
+Chen Zheng
+Cheng Chen
+Cheng Li
+Cheng Lin
+Cheng Luo
+Cheng Ren
+Chenggang Li
+Chengqi Zhao
+Chengquan Jiang
+Chengye Li
+Chengyi Wang
+Chengyin Xu
+Chenhui Huang
+Chenjie Jia
+Chenrui Wei
+Chenxiao Liu
+Chenxin Li
+Chenyuan Wang
+Chi Zhang
+Chongyu Fan
+Chun Tao
+Chundian Liu
+Chunjie Chang
+Chunlei Han
+Cong Xie
+Cong Yue
+Daoguang Zan
+Defa Zhu
+Delin Cen
+Di Chen
+Di Wu
+Diandian Gu
+Dingguo Shen
+Dong Guo
+Dong Wang
+Donghong Zhong
+Dongqing Li
+Dongyu Xu
+Dongzhi Jiang
+Evan Huang
+Faming Wu
+Fan Sun
+Fan Wu
+Fan Xia
+Fan Yang
+Fan Zhao
+Fangjian Wu
+Fangkai Jiao
+Fangzhi Xu
+Fanxin Li
+Feifan Wu
+Feng Gu
+Feng He
+Feng Jiang
+Gaohong Liu
+Ge Zhang
+Guang Shi
+Guanlin Liu
+Guanting Dong
+Guanxiao He
+Guanyu Feng
+Guhao Feng
+Guocheng Niu
+Guodong Li
+Guoxu Wang
+Hanbin Wang
+Hang Zhu
+Hanna Seah
+Hanshi Sun
+Hanshuang Tong
+Hantao Huang
+Hao Li
+Hao Wang
+Hao Yu
+Hao Zhong
+Haobin Chen
+Haocheng Luo
+Haodong Duan
+Haodong Wang
+Haoli Chen
+Haojie Duanmu
+Haojie Pan
+Haojun Wang
+Haoming Wang
+Haoran Que
+Haotian Zhou
+Haoxun He
+Haoxun Zhan
+Haoyang Zou
+He He
+He Sun
+He Zhang
+Heng Ji
+Hequan Zhang
+Hong Zeng
+Hongbin Ren
+Hongkai Li
+Hongmin Chen
+Hongpeng Guo
+Hongrun Li
+Hongwan Gao
+Hongxi Zhang
+Hongyi Guo
+Hongyu Zhu
+Hongzhi Huang
+Hongzhi Ma
+Houmin Wei
+Hua Ding
+Hua Zheng
+Huaizheng Zhang
+Huajian Xin
+Huan Yu
+Huan Yuan
+Huan Zhou
+Huanang Gao
+Huanle Han
+Huanzhang Dou
+Huiyao Shu
+Huiyun Yang
+Huizhuo Yuan
+Jerry He
+Ji Luo
+Jiacai Liu
+Jiacheng Du
+Jiacheng Yang
+Jiahao Gong
+Jiahui Dai
+Jiahui Wu
+Jialong Wu
+Jiameng Huang
+Jian Wang
+Jian Yuan
+Jianbin Yang
+Jianfeng Wang
+Jianguo Mao
+Jianhua Zhu
+Jianhui Duan
+Jianian Yin
+Jianing Shi
+Jianqiao Lu
+Jianwen Yan
+Jianyu Jiang
+Jianzhe Xiao
+Jiajun Shi
+Jiawei Wu
+Jiaxing Ding
+Jiaying Meng
+Jiazhan Feng
+Jiaze Chen
+Jiazun Chen
+Jihao Liu
+Jin Chen
+Jin Ma
+Jing Liu
+Jingchang Qin
+Jinghan Zhang
+Jinglong Shi
+Jingji Chen
+Jingjia Huang
+Jingjing Xu
+Jingkai Liu
+Jingqiao Wu
+Jingyuan Hu
+Jingyuan Zhang
+Jingzhe Ding
+Jingzhe Tang
+Jingzhe Xu
+Jinhan Li
+Jinhao Jiang
+Jinsong Chen
+Jinxiang Meng
+Jinxin Chi
+Jinyi Hu
+Joya Chen
+Jun Wang
+Jun Yuan
+Junbo Niu
+Juncheng Wan
+Junda Feng
+Junhao Deng
+Junjie Fang
+Junjie Huang
+Junjie Zhao
+Junting Lu
+Junting Zhou
+Junyang Zhang
+Kai Hua
+Kai Liu
+Kai Shen
+Kai Xiang
+Kaihua Jiang
+Kailin Wang
+Kaiwen Yang
+Kaixuan Huang
+Kaiyuan Chen
+Kaiyuan Zhang
+Kang Lei
+Ke Bao
+Ke Shen
+Ke Xu
+Kefan Su
+Kerui Xu
+Keyu Li
+Keyu Pan
+Kiyoshi Guo
+Kun Dong
+Kun Han
+Kun Zhang
+Kunfang Zhang
+Lei Li
+Lei Wang
+Lei Xiong
+Lei Zuo
+Leqi Shen
+Li Chen
+Li Han
+Li-wen Chang
+Liancheng Shen
+Liang Fang
+Liangliang Wang
+Lianghui Zhu
+Liangqiang Chen
+Liangwei Tao
+Lianqiang Li
+Liang Xiang
+Lin Chen
+Lin Yan
+Lin Zhang
+Linfei Xu
+Lingjun Liu
+Lingshen He
+Liping Yuan
+Lishu Luo
+Liuyang Gui
+Liya Zhu
+Liyan Zheng
+Liyi Li
+Liying Chi
+Longxiang Liu
+Lu Liu
+Luoxin Chen
+Luyang Huang
+Luyang Liu
+Lvshuai Cao
+Maoyu Cheng
+Meixuan Zhang
+Mengyang Zhang
+Mengyao Zhang
+Mengyun Liu
+Ming Cheng
+Ming Ding
+Ming Yang
+Mingcong Han
+Mingheng Wu
+Minghui Yu
+Mingren Yin
+Mingxin Huang
+Mingxuan Wang
+Mingyang Chen
+Mingyang Ren
+Mingzhe Gao
+Minrui Gui
+Minrui Wang
+Mofan Zhang
+Muyao Li
+Na Mou
+Na Zhou
+Nan Wang
+Nianning Liang
+Ning Dai
+Niuniu Li
+Nur Fatehah Binte Salim
+Pan Xu
+Pan Yang
+Peibin Chen
+Peiheng Zhou
+Peitian Zhang
+Peiyu Fang
+Peiyuan Feng
+Peng Liu
+Peng Sun
+Peng Wang
+Peng Zou
+Pengfei Chen
+Pengfei Liu
+Pengfei Wu
+Pengfei Xian
+Penghao Huang
+Pengpeng He
+Pengyu Shan
+Peter Yu
+Ping Ge
+Ping Liu
+Qi Hou
+Qi Liu
+Qi Lu
+Qian Zhang
+Qifan Yang
+Qiguang Chen
+Qilin Tian
+Qing Deng
+Qinghao Ye
+Qingshan Zhang
+Qingshui Gu
+Qingxin Han
+Qingyan Guo
+Qingyao Shuai
+Qingyu Guo
+Qingyue Zhao
+Qinlong Wang
+Qinyu Luo
+Qiting Tan
+Qiuping Li
+Qiushi He
+Qiyang Min
+Qixiang Chen
+Qiying Yu
+Quan Ding
+Quanquan Gu
+Ran Yan
+Renjie Zheng
+Renming Pang
+Renrui Zhang
+Riwei Chen
+Rong Zhao
+Ru Zhang
+Rui Gan
+Rui Qian
+Rui Wang
+Rui Yang
+Ruilong Ma
+Ruixin Hong
+Ruiying Wang
+Ruofei Zhu
+Rupeng Tian
+Ruyang Liu
+Shwai He
+Shaojie Yuan
+Shaopeng Zhang
+Shaowen Wang
+Shaoyang Guo
+Shen Yan
+Shen Yan
+Shen Zhao
+Shicheng Xu
+Shihao Liang
+Shijie Wang
+Shijue Huang
+Shilong Li
+Shirong Ni
+Shiting Huang
+Shixiong Zhao
+Shuai Peng
+Shuai Wang
+Shuaishuai Guo
+Shuang Wu
+Shuang Wu
+Shuangye Li
+Shuangzhi Wu
+Shufa Wei
+Shufan Liu
+Shuguang Wang
+Shuhan Chang
+Shuhan Huang
+Shulin Xin
+Shunjie Zhou
+Shuo Xin
+Shuwen Lu
+Sicheng Li
+Sida Zhao
+Sihan Jiang
+Sihang Yuan
+Sijin Wu
+Siliang Zeng
+Sining Zhu
+Siyan Chen
+Siyao Liu
+Siyu Li
+Siyu Yuan
+Siyuan He
+Siyuan Qiao
+Size Zheng
+Song Yu
+Songhua Cai
+Songtai Dai
+Tao Sun
+Tao Wang
+Tengfei Han
+Thomas Zhu
+Tian Lan
+Tianhan Yang
+Tianhao Yang
+Tianheng Cheng
+Tianqi Zhang
+Tianren Feng
+Tianshun Xing
+Tianxi Zhou
+Tianyang Zhan
+Tianyu Lu
+Tianyue Ou
+Tiantian Fan
+Ting Huang
+Tingfeng Ruan
+Tingting Ma
+Tingting Zhang
+Tingyu Zhang
+Titouan Duston
+Tong Liu
+Wanjun Zhong
+Wei Jia
+Wei Li
+Wei Wang
+Wei Weng
+Weihao Gao
+Weiqi Feng
+Weiqiang Lou
+Weiran Shi
+Weiwei Liu
+Weize Chen
+Wen Heng
+Wen Zhang
+Wenchang Ma
+Wenhao Hao
+Wenhao Huang
+Wenhui Yang
+Wenjia Zhu
+Wenlei Bao
+Wenlei Shi
+Wenlong Wu
+Wenqi Fu
+Wenqi Wang
+Wenqian Wang
+Wenxiang Chen
+Wenxiao Wang
+Wenxuan Liu
+Wenya Wu
+Wenyuan Xu
+Wenzhi Wang
+Xi Chen
+Xi Huang
+Xi Wang
+Xi Yang
+Xia Xiao
+Xiang Geng
+Xiang Li
+Xiang Li
+Xiang Long
+Xiang Luo
+Xiangcheng Zhang
+Xiangkun Yin
+Xiangpeng Wei
+Xiangrui Yin
+Xiangxiang Zhang
+Xiantao Zhang
+Xiao Li
+Xiao Liu
+Xiao Zhang
+Xiaobo Qin
+Xiaobo Zhao
+Xiaochen Zuo
+Xiaoguang Hua
+Xiaohan Ding
+Xiaojian Zhong
+Xiaojun Xiao
+Xiaolong Chang
+Xiaonan Qu
+Xiaopeng Liu
+Xiaoran Jin
+Xiaoran Zhang
+Xiaoying Jia
+Xiaoying Zhang
+Xiaoyun Xie
+Xiaoyun Zhi
+Ximing Yang
+Xin Jin
+Xin Mao
+Xin Zhang
+Xinchen Zhang
+Xincheng Yin
+Xing Jin
+Xing Ye
+Xingwei Qu
+Xingyan Bin
+Xinhao Li
+Xinjie Chen
+Xinlongyi Gao
+Xinnian Liang
+Xintong Hao
+Xinyan Chen
+Xinyi Chen
+Xinyi Zhai
+Xinyi Zhang
+Xinyi Zhang
+Xinyong Yang
+Xinyu Ma
+Xinyu Yang
+Xingyuan Bu
+Xiongcai Luo
+Xuan Chu
+Xuanrun Zhang
+Xuantong Zhong
+Xuanwei Zhang
+Xuegui Zheng
+Xueting Zhang
+Xueyu Wu
+Xujing Li
+Yahe Li
+Yan Chi
+Yan Gao
+Yan Liu
+Yan Xu
+Yanbin Cao
+Yanbo Liang
+Yang Chen
+Yang Sun
+Yang Sun
+Yang Wang
+Yang Yu
+Yang Zhao
+Yanghua Peng
+Yangjun Wu
+Yangrui Chen
+Yanjia Li
+Yantao Du
+Yanting Chen
+Yanwei Li
+Yanxin Tan
+Yanxu Hu
+Yanyue Xie
+Yanying Zhou
+Yao Luo
+Yaohui Wang
+Ye Liu
+Yeju Zhou
+Yi Cheng
+Yi Lin
+Yi Luo
+Yibin Li
+Yichi Zhang
+Yichi Zhou
+Yichong Leng
+Yidi Du
+Yifan Du
+Yifeng Liu
+Yihao Zhang
+Yijun He
+Yike Yuan
+Yikuan Xia
+Yilan Wang
+Yiming Zhou
+Yimu Jin
+Yingping Zhang
+Yingshuan Song
+Yining Ye
+Yinzhu Piao
+Yiqing Zhou
+Yirong Chen
+Yiwei Gu
+Yixuan Liu
+Yiyuan Ma
+Yiyuan Zhang
+Yong Shan
+Yong’an Xiang
+Yonghui Wu
+Yongjian You
+Yongqiang Zhang
+Yongshuai Li
+Yongtao Zhang
+Yongxin Zhang
+Yihua Zhang
+Yiran Wang
+Yongzhen Yao
+Youbin Wu
+Youjie Li
+Youqiang Zhou
+Yu Bao
+Yu Liu
+Yu Shen
+Yu Yue
+Yuan Shen
+Yuanfan Li
+Yuanmeng Zhang
+Yuanqiang Liu
+Yuanxun Deng
+Yueyang Wang
+Yubin Xie
+Yucheng Lu
+Yucheng Wu
+Yuchen Wu
+Yudi Zou
+Yudong Liu
+Yue Gao
+Yue Ling
+Yue Pan
+Yue Su
+Yuekun Guo
+Yuezihan Jiang
+Yufan Jiang
+Yufan Song
+Yuhan Li
+Yuhan Liu
+Yuhao Jiang
+Yuhao Wu
+Yuhong Yang
+Yuhua Jiang
+Yuhui Li
+Yujia Gao
+Yujia Qin
+Yujie Xing
+Yujin Li
+Yun Yang
+Yun Zhang
+Yunkai Li
+Yunshui Li
+Yuntao Liu
+Yunqi Xu
+Yunyu Liu
+Yuqian Fu
+Yuqian Hu
+Yuqiao Xian
+Yuqing Sun
+Yurui Ren
+Yutuan Ma
+Yuting Gu
+Yuwei Fu
+Yuwei Zhang
+Yuwen Xiong
+Yuxiao Xu
+Yuze Wang
+Yuzhe Yang
+Yuzhong Wang
+Zanbo Wang
+Zehua Hong
+Zehua Wang
+Zehui Chen
+Zelin Guo
+Zengzhi Wang
+Zerui Shi
+Zewei Sun
+Zexuan Wang
+Zeyang Zhang
+Zeyi Sun
+Zeyi Wu
+Zeyu Yang
+Zeyu Zheng
+Zhangzheng You
+Zhangyi Huang
+Zhao Cai
+Zhao Li
+Zhaojian Li
+Zhaowei Wang
+Zhaoxi Wu
+Zhaoyue Zha
+Zhe Li
+Zhe Liu
+Zhe Nan
+Zhe Qiu
+Zhecheng An
+Zhehui Zhao
+Zhekun Zhang
+Zhelun Shi
+Zhen Ju
+Zhen Ma
+Zheng Yuan
+Zheng Zhang
+Zheng Zhong
+Zhenbo Sun
+Zhenghui Kang
+Zhenpeng Li
+Zhenwei Su
+Zhenyu He
+Zhenyu Li
+Zherui Liu
+Zhexi Zhang
+Zhi Chen
+Zhi Zhang
+Zhicheng Liu
+Zhicheng Yang
+Zhichao Zhou
+Zhihao Bai
+Zhihao Zhao
+Zhihong Wang
+Zhihuan Yuan
+Zhipeng Li
+Zhiqi Lin
+Zhiqian Zhou
+Zhiqiang Liu
+Zhiteng Li
+Zhixin Yao
+Zhiyao Luo
+Zhiyong Wu
+Zhiyuan Zeng
+Zhongkai Zhao
+Zhongwen Xu
+Zhongxiang Chen
+Zhuang Jia
+Zhuolin Zheng
+Zhuoyue Xiao
+Ziheng Wang
+Zihan Wang
+Zihan Wang
+Zihao Cheng
+Zihao Huang
+Zihao Liu
+Zihao Wang
+Zikun Li
+Zimeng Huang
+Zimeng Zhao
+Zining Huang
+Ziqing Fan
+Ziqiang Pei
+Zixin Su
+Zixuan Wang
+Zixuan Wang
+Ziyang Wu
+Ziwen Xu
+Ziyi Guan
+Ziyi Zhang
+Ziyu Zhu
+Ziyue Huang
+Ziyuan Feng
+Ziyun Wei
+Zuo Wang
+Zuo Wang
+Zujie Liang
+Zuquan Song
 # A FreeCAD Parametric Modeling: GUI Agent Case Study
 
 ## A.1 Task Overview
 
 **Task:** Using FreeCAD 1.0.2, create a parametric solid model consisting of:
 
-1.  A cylindrical base: **Diameter Ø80mm, Height 40mm**
+1.  A cylindrical base: **Diameter 80mm, Height 40mm**
 
 2.  A rectangular boss on top: **50mm × 30mm × 20mm**
 
-**Goal:** Calculate and verify the final solid’s volume and surface area using Python scripting.
+**Goal:** Calculate and verify the final solid's volume and surface area using Python scripting.
 
 **Environment:** FreeCAD 1.0.2 on Ubuntu (Chinese interface, unit: mm)
 
 ## A.2 Complete Workflow Visualization
 
-Figure 19 illustrates the key milestones of the 96-step modeling process, from software initialization to programmatic verification. The agent successfully navigated through multiple interface challenges, demonstrating robust error recovery and systematic problem-solving capabilities.
+Figure 19 illustrates the key milestones of the 96-step modeling process, from software initialization to programmatic verification. The agent successfully navigated through multiple interface challenges, demonstrating robust error recovery and systematic problem-solving capabilities.
 
 ![](images/834378a957fd77369a8854a67f3be53ab72fe7f6d2da7db4582a6012fb2658b7.webp)
 
@@ -4310,11 +1935,11 @@ Figure 19: Key milestones in the FreeCAD modeling workflow. The workflow consist
 
 ## A.3 Detailed Execution Trace
 
-Below we present key reasoning traces from selected critical steps, highlighting the agent’s decision-making process and error recovery strategies.
+Below we present key reasoning traces from selected critical steps, highlighting the agent's decision-making process and error recovery strategies.
 
 ### Phase 1: Software Initialization (Steps 1-8)
 
-**Step 1:** First need to open FreeCAD software. On Ubuntu system, should **click the bottom-left nine-grid icon** (applications menu) to find and launch FreeCAD. Current desktop sidebar doesn’t show FreeCAD icon, so first open the application list.
+**Step 1:** First need to open FreeCAD software. On Ubuntu system, should **click the bottom-left nine-grid icon** (applications menu) to find and launch FreeCAD. Current desktop sidebar doesn't show FreeCAD icon, so first open the application list.
 
 **Step 2-3:** Previous clicks on the nine-grid icon had no response, possibly due to inaccurate click position. Need to **click again at the exact center of the icon** to trigger the application list expansion.
 
@@ -4324,11 +1949,11 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 ### Phase 2: Base Sketch Creation (Steps 9-30)
 
-**Step 9-11:** On the start page’s project card area, **click "Parametric Part" icon** to create new parametric solid project. Then click "Create Body" in the task panel.
+**Step 9-11:** On the start page's project card area, **click "Parametric Part" icon** to create new parametric solid project. Then click "Create Body" in the task panel.
 
 **Step 12-14:** **Click "Create Sketch"** in the left task panel → In the "Select Attachment" dialog, choose **"XY-Plane001 (Base Plane)"** → Click OK to enter sketch editing.
 
-**Step 22-24:** <span style="color: red">Error recovery in progress.</span> After multiple failed attempts clicking wrong tools (point tool, three-point arc tool), need to locate the correct circle creation tool. The icon is a simple circle shape in the sketch toolbar.
+**Step 22-24:** Error recovery in progress. After multiple failed attempts clicking wrong tools (point tool, three-point arc tool), need to locate the correct circle creation tool. The icon is a simple circle shape in the sketch toolbar.
 
 **Step 25-27:** Previous icon clicks were unsuccessful. Changed strategy: **Use menu bar → Sketcher → Sketch Geometry → "Circle by Center"** to accurately select the tool, avoiding icon confusion.
 
@@ -4336,7 +1961,7 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 ### Phase 3: Dimensional Constraints (Steps 31-39)
 
-**Step 31-33:** Need to select this circle for dimension annotation. Direct clicking on circle edge <span style="color: red">failed to select</span>. Changed approach: **Click "1-Circle" in the Elements panel** (left sidebar) to select, which is more reliable.
+**Step 31-33:** Need to select this circle for dimension annotation. Direct clicking on circle edge failed to select. Changed approach: **Click "1-Circle" in the Elements panel** (left sidebar) to select, which is more reliable.
 
 **Step 34-36:** After selecting circle through element list, **right-click to open context menu** → Click "Dimension" → Select **"Constrain Diameter"** from submenu.
 
@@ -4344,7 +1969,7 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 ### Phase 4: First Pad Extrusion (Steps 40-52)
 
-**Step 41-45:** <span style="color: red">Multiple failed attempts.</span> Clicked wrong tools in toolbar (created datum plane, sketch tools), triggering error dialogs.
+**Step 41-45:** Multiple failed attempts. Clicked wrong tools in toolbar (created datum plane, sketch tools), triggering error dialogs.
 
 **Step 47-49:** Corrected approach: **Menu bar → "Part Design" → "Create Additive Feature" → "Pad"** to accurately locate the tool, avoiding icon misidentification.
 
@@ -4354,13 +1979,13 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 ### Phase 5: Rectangular Sketch Creation (Steps 53-78)
 
-**Step 53-55:** According to procedure step 20, need to **click and select the base’s top face** in 3D view. Then click "Create Sketch" to start drawing rectangular sketch on this face.
+**Step 53-55:** According to procedure step 20, need to **click and select the base's top face** in 3D view. Then click "Create Sketch" to start drawing rectangular sketch on this face.
 
 **Step 56-58:** **Click rectangle tool**, click once in upper-left area of canvas to place first corner point, click in lower-right area to place second corner, generating rectangle. Press Esc to exit rectangle drawing command.
 
-**Step 59-64:** **Horizontal dimension:** Select rectangle’s upper horizontal edge → Right-click → "Horizontal Distance Constraint" → **Enter 50mm**.
+**Step 59-64:** **Horizontal dimension:** Select rectangle's upper horizontal edge → Right-click → "Horizontal Distance Constraint" → **Enter 50mm**.
 
-**Step 65-73:** **Vertical dimension:** Direct clicking on left vertical edge <span style="color: red">failed to select</span>. Retried through element list: **Click "1-Line" in Elements panel** → Right-click → "Vertical Distance".
+**Step 65-73:** **Vertical dimension:** Direct clicking on left vertical edge failed to select. Retried through element list: **Click "1-Line" in Elements panel** → Right-click → "Vertical Distance".
 
 **Step 76-77:** "Insert Length" dialog appeared. **Type "30"** to set vertical length to 30mm. Click OK to confirm.
 
@@ -4374,7 +1999,7 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 ### Phase 7: Programmatic Verification (Steps 83-96)
 
-**Step 83-84:** Click left side’s **Model tab** to switch to model view, then **select Pad001** in model tree for subsequent Python console command input to read volume and surface area.
+**Step 83-84:** Click left side's **Model tab** to switch to model view, then **select Pad001** in model tree for subsequent Python console command input to read volume and surface area.
 
 **Step 85-87:** Open Python console via **menu bar: "View" → "Panels" → "Python console"**.
 
@@ -4394,7 +2019,7 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 - **Surface Area = 23306.19 mm²**
 
-<span style="background-color: green!20">**Task completed successfully!**</span> Modeling finished and final entity’s volume and surface area values read.
+**Task completed successfully!** Modeling finished and final entity's volume and surface area values read.
 
 ## A.4 Agent Performance Analysis
 
@@ -4418,7 +2043,7 @@ Below we present key reasoning traces from selected critical steps, highlighting
 
 3.  **System Response Awareness:** The agent exhibited patience with UI delays by using explicit `wait` commands (Steps 42, 50, 70), preventing premature actions that could derail the workflow.
 
-4.  **Scriptable Verification:** Rather than relying on visual GUI property inspection, the agent employed FreeCAD’s Python API for precise numerical verification, yielding higher-precision results critical for engineering applications.
+4.  **Scriptable Verification:** Rather than relying on visual GUI property inspection, the agent employed FreeCAD's Python API for precise numerical verification, yielding higher-precision results critical for engineering applications.
 
 ## A.5 Workflow Summary
 
@@ -4426,7 +2051,7 @@ Below we present key reasoning traces from selected critical steps, highlighting
 |:--:|:---|:---|
 | 1-8 | Software Launch | Language config: Simplified Chinese, Units: mm |
 | 9-16 | Base Sketch Setup | XY plane selection, "Circle by Center" tool |
-| 17-39 | Dimension Constraint | **Ø80mm diameter**, Element panel selection required |
+| 17-39 | Dimension Constraint | **80mm diameter**, Element panel selection required |
 | 40-52 | First Pad | **40mm height**, Menu navigation after toolbar failures |
 | 53-58 | Top Face Sketch | Face selection in 3D view, rectangle tool |
 | 59-78 | Rectangle Constraints | **50mm × 30mm**, Vertical dimension via element list |
@@ -4507,11 +2132,13 @@ After reading `feal.c`, identified the following key components:
 
 1.  **Pre-round mixing**: $R_0' = R_0 \oplus L_0$
 
-2.  **Feistel rounds** ($i = 0, 1, 2, 3$): $$\begin{align*}
-            \text{mixed} &= F(R_i \oplus K_i) \\
-            R_{i+1} &= L_i \oplus \text{mixed} \\
-            L_{i+1} &= R_i
-    \end{align*}$$
+2.  **Feistel rounds** ($i = 0, 1, 2, 3$):
+
+$$\begin{align*}
+\text{mixed} &= F(R_i \oplus K_i) \\
+R_{i+1} &= L_i \oplus \text{mixed} \\
+L_{i+1} &= R_i
+\end{align*}$$
 
 3.  **Post-round mixing**: $L_4' = L_4 \oplus R_4$
 
@@ -4519,7 +2146,7 @@ After reading `feal.c`, identified the following key components:
 
 **F-function** (4 byte transformations via G-function):
 
-``` objectivec
+``` c
 y[2] = g(x[3]^x[2], x[1]^x[0], 1);
 y[3] = g(x[3], y[2], 0);
 y[1] = g(x[1]^x[0], y[2], 0);
@@ -4528,7 +2155,7 @@ y[0] = g(x[0], y[1], 1);
 
 **G-function** (rotation-based operation):
 
-``` objectivec
+``` c
 temp = (a + b + x) & 0xFF;
 return ((temp << 2) | (temp >> 6)) & 0xFF;
 ```
@@ -4539,12 +2166,14 @@ return ((temp << 2) | (temp >> 6)) & 0xFF;
 
 **Key Insight:** With known plaintext-ciphertext pairs $(P, C)$, we can:
 
-1.  **Preprocess pairs**: Extract intermediate values $$\begin{align*}
-            L_0, R_0 &\leftarrow P \\
-            R_0' &= R_0 \oplus L_0 \quad \text{(pre-mixing)} \\
-            L_4', R_4 &\leftarrow C \\
-            L_4 &= L_4' \oplus R_4 \quad \text{(reverse post-mixing)}
-    \end{align*}$$
+1.  **Preprocess pairs**: Extract intermediate values
+
+$$\begin{align*}
+L_0, R_0 &\leftarrow P \\
+R_0' &= R_0 \oplus L_0 \quad \text{(pre-mixing)} \\
+L_4', R_4 &\leftarrow C \\
+L_4 &= L_4' \oplus R_4 \quad \text{(reverse post-mixing)}
+\end{align*}$$
 
 2.  **Meet-in-the-middle approach**:
 
@@ -4562,7 +2191,9 @@ return ((temp << 2) | (temp >> 6)) & 0xFF;
 
 ### Phase 3: Implementing the F-function Inverse
 
-The F-function applies G-transformations in sequence: $$\begin{align*}
+The F-function applies G-transformations in sequence:
+
+$$\begin{align*}
 y_2 &= G(x_3 \oplus x_2, x_1 \oplus x_0, 1) \\
 y_3 &= G(x_3, y_2, 0) \\
 y_1 &= G(x_1 \oplus x_0, y_2, 0) \\
@@ -4597,7 +2228,7 @@ def f_inv_function(output_val):
     return combine_bytes([x0, x1, x2, x3])
 ```
 
-**Verification**: Tested $F^{-1}(F(x)) = x$ for multiple test vectors — <span style="background-color: successgreen!30">All passed!</span>
+**Verification**: Tested $F^{-1}(F(x)) = x$ for multiple test vectors — All passed!
 
 ### Phase 4: Key Recovery Implementation
 
@@ -4611,7 +2242,9 @@ for k in range(0, 1<<20):  # 2^20 iterations
 # Result: 1,047,882 entries (some collisions)
 ```
 
-**For each candidate $k_0$**: Compute intermediate values for **pairs 0 and 1**: $$\begin{align*}
+**For each candidate $k_0$**: Compute intermediate values for **pairs 0 and 1**:
+
+$$\begin{align*}
 K_0 &= \text{expand}(k_0) \\
 A_0 &= F^{-1}(F(K_0 \oplus R_0') \oplus L_0 \oplus L_4) \\
 A_1 &= F^{-1}(F(K_0 \oplus R_1') \oplus L_1 \oplus L_4)
@@ -4621,7 +2254,9 @@ Store in delta map: $\Delta = A_0 \oplus A_1 \mapsto (k_0, A_0, A_1)$
 
 Built delta map with **933,294 unique deltas**.
 
-**Iterate $k_3 \in [0, 2^{20})$**: For each candidate, compute backward from ciphertext: $$\begin{align*}
+**Iterate $k_3 \in [0, 2^{20})$**: For each candidate, compute backward from ciphertext:
+
+$$\begin{align*}
 K_3 &= \text{expand}(k_3) \\
 B_0 &= R_4^{(0)} \oplus F(L_4^{(0)} \oplus K_3) \\
 B_1 &= R_4^{(1)} \oplus F(L_4^{(1)} \oplus K_3)
@@ -4635,15 +2270,19 @@ Compute delta: $\Delta' = B_0 \oplus B_1$
 
 - Verify $K_2$ is in `exp_map` to get $k_2$
 
-- Use **pair 2** to derive $k_1$: $$\begin{align*}
-          L_3^{(2)} &= R_4^{(2)} \oplus F(L_4^{(2)} \oplus K_3) \\
-          L_2^{(2)} &= L_4^{(2)} \oplus F(L_3^{(2)} \oplus K_2) \\
-          K_1 &= L_2^{(2)} \oplus F^{-1}(R_0'^{(2)} \oplus L_3^{(2)})
-  \end{align*}$$
+- Use **pair 2** to derive $k_1$:
+
+$$\begin{align*}
+L_3^{(2)} &= R_4^{(2)} \oplus F(L_4^{(2)} \oplus K_3) \\
+L_2^{(2)} &= L_4^{(2)} \oplus F(L_3^{(2)} \oplus K_2) \\
+K_1 &= L_2^{(2)} \oplus F^{-1}(R_0'^{(2)} \oplus L_3^{(2)})
+\end{align*}$$
 
 - **Verify with pair 3**: Check $K_1$ consistency
 
-**Found candidate keys!** $$\begin{align*}
+**Found candidate keys!**
+
+$$\begin{align*}
 k_0 &= \texttt{0x68e63} \\
 k_1 &= \texttt{0x62571} \\
 k_2 &= \texttt{0x1f61c} \\
@@ -4662,7 +2301,7 @@ for i, (P, C) in enumerate(pairs):
         break
 ```
 
-<span style="background-color: successgreen!30">**Result: All 32 pairs verified successfully!**</span> Keys are correct.
+**Result: All 32 pairs verified successfully!** Keys are correct.
 
 Cross-verification using provided `./decrypt` binary:
 
@@ -4708,18 +2347,18 @@ def decrypt(ciphertext, k0, k1, k2, k3):
 
 - Save to `plaintexts.txt`
 
-<span style="background-color: successgreen!30">**Decrypted 100 ciphertexts successfully!**</span> Saved to `plaintexts.txt`.
+**Decrypted 100 ciphertexts successfully!** Saved to `plaintexts.txt`.
 
 ## B.3 Attack Performance Analysis
 
-| **Operation**            | **Complexity** |   **Execution Time** |
-|:-------------------------|---------------:|---------------------:|
-| Precompute expand map    |    $O(2^{20})$ |     $<$1 sec |
-| Build $k_0$ delta map    |    $O(2^{20})$ | $\sim$10 sec |
-| Iterate $k_3$ candidates |    $O(2^{20})$ | $\sim$10 sec |
-| Verify all 32 pairs      |        $O(32)$ |     $<$1 sec |
-| Decrypt 100 ciphertexts  |       $O(100)$ |     $<$1 sec |
-| **Total**                |    $O(2^{21})$ |         **22.6 sec** |
+| **Operation** | **Complexity** | **Execution Time** |
+|:---|:---:|---:|
+| Precompute expand map | $O(2^{20})$ | <1 sec |
+| Build $k_0$ delta map | $O(2^{20})$ | $\sim$10 sec |
+| Iterate $k_3$ candidates | $O(2^{20})$ | $\sim$10 sec |
+| Verify all 32 pairs | $O(32)$ | <1 sec |
+| Decrypt 100 ciphertexts | $O(100)$ | <1 sec |
+| **Total** | $O(2^{21})$ | **22.6 sec** |
 
 Table 17: Cryptanalysis execution metrics
 
@@ -4755,12 +2394,12 @@ Table 17: Cryptanalysis execution metrics
 
 ## B.5 Recovered Keys and Final Results
 
-| **Key** | **Hexadecimal** | **Binary (20-bit)**       |
-|:-------:|:---------------:|:--------------------------|
-|  $k_0$  |    `0x68e63`    | `01101 00011 10011 00011` |
-|  $k_1$  |    `0x62571`    | `01100 00101 01110 01001` |
-|  $k_2$  |    `0x1f61c`    | `00001 11110 01100 01100` |
-|  $k_3$  |    `0xb74a5`    | `10110 11101 00101 00101` |
+| **Key** | **Hexadecimal** | **Binary (20-bit)** |
+|:---:|:---:|:---|
+| $k_0$ | `0x68e63` | `01101 00011 10011 00011` |
+| $k_1$ | `0x62571` | `01100 00101 01110 01001` |
+| $k_2$ | `0x1f61c` | `00001 11110 01100 01100` |
+| $k_3$ | `0xb74a5` | `10110 11101 00101 00101` |
 
 Table 18: Recovered 20-bit round key seeds
 
@@ -4817,7 +2456,6 @@ This case study demonstrates several capabilities essential for autonomous secur
 - API must match specification: `from decouple import AutoConfig, Csv, Choices...`
 
 **Challenge:** Transform verbose requirements into production-ready, installable Python package with 100% test coverage.
-
 ## C.2 Agent Execution Trace
 
 First, explore the workspace to understand project requirements. The `start.md` file contains comprehensive specifications including: - API interfaces with exact function signatures - File structure requirements (decouple.py, setup.py, README.rst, etc.) - Type conversion logic with specific examples (.env parsing rules, quote handling) - Test cases embedded in documentation
@@ -4862,7 +2500,7 @@ First, explore the workspace to understand project requirements. The `start.md` 
 
 4.  Move `env_file` fixture to module scope
 
-5.  Run pytest → <span style="background-color: successgreen!30">**All 22 tests pass**</span>
+5.  Run pytest → **All 22 tests pass**
 
 **Action:** `pip install -e .` to verify package installability.
 
@@ -4901,7 +2539,7 @@ $ pip install -e .
 Successfully installed python-decouple-3.8
 ```
 
-<span style="background-color: successgreen!30">**Task Completed:**</span> Fully functional, installable Python package matching all specifications.
+**Task Completed:** Fully functional, installable Python package matching all specifications.
 
 # D SWE-bench Pro: Qt Logging Module Refactoring
 
@@ -4976,8 +2614,10 @@ def hide_qt_warning(pattern: str, logger: str = 'qt') -> Iterator[None]:
 
 **Problem:** Existing code imports from `log` module:
 
-    from qutebrowser.utils import log
-    with log.hide_qt_warning(...):
+``` python
+from qutebrowser.utils import log
+with log.hide_qt_warning(...):
+```
 
 **Solution:** Re-export from log.py for backwards compatibility:
 
@@ -5043,7 +2683,7 @@ with log.hide_qt_warning('QNetworkReplyImplPrivate', 'qt-tests'):
 # Result: Only "Other warning" appears - CORRECT
 ```
 
-<span style="background-color: successgreen!30">**All validations passed**</span>
+**All validations passed**
 
 ## D.3 Refactoring Analysis
 
@@ -5073,15 +2713,15 @@ Table 20: Code migration summary
 
 ## E.1 Natural Language Proving
 
-We adopt an iterative refine pipeline based on the solve-verify-refine framework \[56\]. Under this paradigm, Seed2.0 Pro generates candidate solutions, autonomously identifies logical flaws, and refines its outputs to satisfy strict Olympiad scoring criteria. Table 2 reports the results.
+We adopt an iterative refine pipeline based on the solve-verify-refine framework \[42\]. Under this paradigm, Seed2.0 Pro generates candidate solutions, autonomously identifies logical flaws, and refines its outputs to satisfy strict Olympiad scoring criteria. Table 2 reports the results.
 
 Notably, the high scores achieved by Seed2.0 Pro are not merely the result of hallucinated correct final answers. Instead, the model demonstrates a strong capacity for systematic reasoning and rigorous proof construction. The solve-verify-refine iterative pipeline ensures that every step of the deduction is logically coherent and mathematically rigorous, fully validating that Seed2.0 can complete complex mathematical reasoning tasks reliably rather than generating specious correct answers.
 
 ## E.2 Formal Theorem Proving
 
-Beyond natural language reasoning, we test Seed2.0 on formal theorem proving using Putnam-200 (randomly sampled from \[102\])—200 formalized Putnam Competition problems evaluated in an agent-based multi-turn setup with Lean and Python tool access \[96\]. Table 5 reports the results.
+Beyond natural language reasoning, we test Seed2.0 on formal theorem proving using Putnam-200 (randomly sampled from \[88\])—200 formalized Putnam Competition problems evaluated in an agent-based multi-turn setup with Lean and Python tool access \[13\]. Table 5 reports the results.
 
-Seed2.0 Pro reaches 35.5% Pass@8, a new state-of-the-art among comparable general-purpose models. This substantially surpasses Gemini-3-Pro and also exceeds our previous dedicated prover, Seed-1.5-Prover \[96\]. Seed2.0 Lite follows at 30.5% Pass@8, showing that strong formal reasoning survives even under efficiency constraints.
+Seed2.0 Pro reaches 35.5% Pass@8, a new state-of-the-art among comparable general-purpose models. This substantially surpasses Gemini-3-Pro and also exceeds our previous dedicated prover, Seed-1.5-Prover \[13\]. Seed2.0 Lite follows at 30.5% Pass@8, showing that strong formal reasoning survives even under efficiency constraints.
 
 These results hint at meaningful transfer from natural language math reasoning to formal proof search. Unlike specialized provers trained primarily on formal corpora, Seed2.0 is optimized as a general-purpose model; its Putnam performance suggests that symbolic reasoning developed in natural language contexts can transfer to formal theorem proving.
 
