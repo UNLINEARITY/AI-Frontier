@@ -591,6 +591,14 @@ test('mobile long press inspects without panning and chart scrubbing leaves filt
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),390);
   });
 
+// CDP sends the whole drag in a few milliseconds. Chromium can consume the
+// immediately following tap as a fling stop. Finish the gesture before tapping
+// the real close control, with the image still zoomed and panned.
+async function closeAfterPan(button) {
+  await button.page().waitForTimeout(450);
+  await button.tap();
+}
+
 test('mobile figures pinch around the midpoint and pan without hiding Close',
   {skip: engine !== 'chromium'}, async t => {
     const page = await localPage(t, {viewport:{width:390,height:844}, hasTouch:true, isMobile:true});
@@ -619,8 +627,8 @@ test('mobile figures pinch around the midpoint and pan without hiding Close',
       await send('Move',240);
       await send('End');
       assert.ok(Math.abs((await image.boundingBox()).x - enlarged.x - 50) < 2);
-      await page.locator('.lb-x').tap();
-      assert.ok(await image.isHidden());
+      await closeAfterPan(page.locator('.lb-x'));
+      await image.waitFor({state: 'hidden'});
     }
   });
 
@@ -650,7 +658,7 @@ test('touch dialog cleans up listeners across reopens, hybrid mouse toggles full
       // Single-finger drag should pan smoothly; stale stacked listeners would snap scale or fight transform.
       await swipe(195, 235, Math.round(rect.y + rect.height / 2));
       assert.ok(Math.abs((await viewerImg.boundingBox()).x - zoomed.x - 40) < 2);
-      await touchPage.locator('.viewer-close').tap();
+      await closeAfterPan(touchPage.locator('.viewer-close'));
       await touchPage.locator('.image-viewer').waitFor({state: 'hidden'});
       await touchPage.locator('.viewer-scroll.touch-stage').waitFor({state: 'detached'});
       assert.equal(await viewerImg.evaluate(el => el.style.transform), '');
