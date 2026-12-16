@@ -591,12 +591,17 @@ test('mobile long press inspects without panning and chart scrubbing leaves filt
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),390);
   });
 
-// CDP sends the whole drag in a few milliseconds. Chromium can consume the
-// immediately following tap as a fling stop. Finish the gesture before tapping
-// the real close control, with the image still zoomed and panned.
-async function closeAfterPan(button) {
-  await button.page().waitForTimeout(450);
-  await button.tap();
+// Keep the complete gesture sequence on one CDP session. Check the real
+// hit target before tapping so a zoomed image cannot obscure the control.
+async function closeAfterPan(input, button) {
+  const {x, y} = await button.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    if (!el.contains(el.getRootNode().elementFromPoint(x, y))) throw Error('Close is obscured');
+    return {x, y};
+  });
+  await input.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y, id: 0}]});
+  await input.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
 }
 
 test('mobile figures pinch around the midpoint and pan without hiding Close',
@@ -625,9 +630,11 @@ test('mobile figures pinch around the midpoint and pan without hiding Close',
       assert.ok(Math.abs(enlarged.x + enlarged.width / 2 - 195) < 2);
       await send('Start',190);
       await send('Move',240);
+      // Release at rest, not as a synthetic high-velocity fling.
+      await new Promise(resolve => setTimeout(resolve, 150));
       await send('End');
       assert.ok(Math.abs((await image.boundingBox()).x - enlarged.x - 50) < 2);
-      await closeAfterPan(page.locator('.lb-x'));
+      await closeAfterPan(input, page.locator('.lb-x'));
       await image.waitFor({state: 'hidden'});
     }
   });
@@ -643,6 +650,7 @@ test('touch dialog cleans up listeners across reopens, hybrid mouse toggles full
     const swipe = async (fromX, toX, y) => {
       await inputTouch.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: fromX, y, id: 0}]});
       await inputTouch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: toX, y, id: 0}]});
+      await new Promise(resolve => setTimeout(resolve, 150));
       await inputTouch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
     };
     for (let i = 0; i < 3; i++) {
@@ -658,7 +666,7 @@ test('touch dialog cleans up listeners across reopens, hybrid mouse toggles full
       // Single-finger drag should pan smoothly; stale stacked listeners would snap scale or fight transform.
       await swipe(195, 235, Math.round(rect.y + rect.height / 2));
       assert.ok(Math.abs((await viewerImg.boundingBox()).x - zoomed.x - 40) < 2);
-      await closeAfterPan(touchPage.locator('.viewer-close'));
+      await closeAfterPan(inputTouch, touchPage.locator('.viewer-close'));
       await touchPage.locator('.image-viewer').waitFor({state: 'hidden'});
       await touchPage.locator('.viewer-scroll.touch-stage').waitFor({state: 'detached'});
       assert.equal(await viewerImg.evaluate(el => el.style.transform), '');

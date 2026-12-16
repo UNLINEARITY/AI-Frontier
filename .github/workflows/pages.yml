@@ -73,7 +73,7 @@ jobs:
       - name: Restore verified site for CSS updates
         id: site
         if: github.event_name == 'push'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: _site
           key: verified-site-v1-${{ steps.inputs_hash.outputs.key }}
@@ -107,8 +107,9 @@ jobs:
           npm install --no-save --prefix /tmp/pw playwright@1.66.0
           PLAYWRIGHT_SKIP_BROWSER_GC=1 /tmp/pw/node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Restore parsed reports
+        id: reports
         if: steps.site.outputs.cache-hit != 'true'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .cache/pages-documents
           key: docs-v1-${{ hashFiles('scripts/fulltext_build.py', 'scripts/textfold_sources.py', 'scripts/vendor/textfold/**/*.py', 'requirements*.txt') }}-${{ hashFiles('reader-content/**/*.md', 'reader-content/*.json') }}
@@ -126,6 +127,18 @@ jobs:
         run: python .agents/skills/af-validate/scripts/check_project.py --site _site --assets-mode locked --prune-unreferenced
       - name: Check site build size
         run: python scripts/check_site_size.py _site --warn-mib 850 --fail-mib 950
+      - name: Save validated build for CSS updates and retries
+        if: github.event_name == 'push' && steps.site.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: _site
+          key: ${{ steps.site.outputs.cache-primary-key }}
+      - name: Save parsed reports
+        if: steps.site.outputs.cache-hit != 'true' && steps.reports.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/pages-documents
+          key: ${{ steps.reports.outputs.cache-primary-key }}
       - name: Browser E2E checks (Chromium)
         run: |
           python scripts/serve_pages.py --dir _site --port 8765 &
