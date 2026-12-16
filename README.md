@@ -40,7 +40,7 @@ In reports with full text, use the table of contents to find a section, then sli
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/level3-en-dark.png"><img src="assets/screenshots/level3-en-light.png" width="100%" alt="Skim"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/level4-en-dark.png"><img src="assets/screenshots/level4-en-light.png" width="100%" alt="Peek"></picture> |
 
-[Browse summaries and figures](abstracts/README.md)
+[Browse summaries and figures](abstracts/README.md) · [Image assets](https://github.com/UNLINEARITY/AI-Frontier-Assets)
 
 ## Choose the right document
 
@@ -111,3 +111,4 @@ We thank the authors and publishers who share their reports, and the maintainers
 - **HTML and Markdown** · [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/), [lxml](https://lxml.de/), [Marked](https://github.com/markedjs/marked), [markdown-it-py](https://github.com/executablebooks/markdown-it-py), [mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins)
 - **Mathematical notation** · [KaTeX](https://katex.org/), [latex2mathml](https://github.com/roniemartinez/latex2mathml)
 - **Testing and publishing** · [pytest](https://pytest.org/), [Playwright](https://playwright.dev/), [GitHub Actions](https://github.com/features/actions), [GitHub Pages](https://pages.github.com/)
+- [Linux DO](https://linux.do/) · Join the community to learn AI!

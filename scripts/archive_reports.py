@@ -324,8 +324,8 @@ def readme_intro(brand, report_count, publisher_count, chinese):
     for i in (1, 3):
         lines += [f"| {levels[i]} | {levels[i+1]} |", "| --- | --- |",
                   f"| {shots[i]} | {shots[i+1]} |", ""]
-    lines += [text("[Browse summaries and figures](abstracts/README.md)",
-                   "[浏览概要原文与核心图片](abstracts/README_CN.md)"), ""]
+    lines += [text("[Browse summaries and figures](abstracts/README.md) · [Image assets](https://github.com/UNLINEARITY/AI-Frontier-Assets)",
+                   "[浏览概要原文与核心图片](abstracts/README_CN.md) · [图片资源仓库](https://github.com/UNLINEARITY/AI-Frontier-Assets)"), ""]
     return lines
 
 
@@ -384,6 +384,8 @@ def acknowledgements(chinese):
                   "感谢公开报告的作者和发布机构，也感谢以下项目的开发者与维护者。"), ""]
     for label, credit in groups:
         lines.append(f"- **{label}** · " + (credit.replace(", ", "、") if chinese else credit))
+    lines.append(text("- [Linux DO](https://linux.do/) · Join the community to learn AI!",
+                      "- [Linux DO](https://linux.do/)：学 AI，上 L 站！"))
     return lines
 
 

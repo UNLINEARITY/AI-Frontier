@@ -40,7 +40,7 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/level3-cn-dark.png"><img src="assets/screenshots/level3-cn-light.png" width="100%" alt="速读"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/level4-cn-dark.png"><img src="assets/screenshots/level4-cn-light.png" width="100%" alt="关键词"></picture> |
 
-[浏览概要原文与核心图片](abstracts/README_CN.md)
+[浏览概要原文与核心图片](abstracts/README_CN.md) · [图片资源仓库](https://github.com/UNLINEARITY/AI-Frontier-Assets)
 
 ## 按类型找报告
 
@@ -111,3 +111,4 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 - **网页与 Markdown 解析** · [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/)、[lxml](https://lxml.de/)、[Marked](https://github.com/markedjs/marked)、[markdown-it-py](https://github.com/executablebooks/markdown-it-py)、[mdit-py-plugins](https://github.com/executablebooks/mdit-py-plugins)
 - **公式排版** · [KaTeX](https://katex.org/)、[latex2mathml](https://github.com/roniemartinez/latex2mathml)
 - **测试与发布** · [pytest](https://pytest.org/)、[Playwright](https://playwright.dev/)、[GitHub Actions](https://github.com/features/actions)、[GitHub Pages](https://pages.github.com/)
+- [Linux DO](https://linux.do/)：学 AI，上 L 站！
