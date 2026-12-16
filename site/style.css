@@ -1033,12 +1033,10 @@ body:has(.reader-toolbar[data-mode="stacked"]) #back-top {
 }
 
 /* ---------- scroll choreography ----------
-   motion.js writes --p (0 → 1 while a unit enters) on each [data-m] unit and --x
-   (0 → 1 while the top of the page leaves) on the root. Each part eases its own
+   motion.js writes --p (0 → 1 while a unit enters) on each [data-m] unit. Each part eases its own
    share of that progress after an optional delay --d. Without .motion (no script,
    reduced motion) nothing here applies and every element is simply in place. */
 @property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --x { syntax: "<number>"; inherits: true; initial-value: 0; }
 .motion [data-m] :is(.section-heading > *, .publisher-tile, .stat-tile, .ui-plot rect, tbody tr, .showcase-field > *),
 .motion [data-m="heading"] > *, .motion [data-m="tiles"] > *, .motion [data-m="footer"] > * {
   --q: clamp(0, calc((var(--p) - var(--d, 0)) / (1 - var(--d, 0))), 1);
@@ -1780,4 +1778,44 @@ body[data-page="home"] #timeline-overview-points circle:not([data-selected="fals
   @keyframes assemble-mark { from { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
   @keyframes arrow-rise { from { transform: translate(-44%, 16%); opacity: 0; } }
   @keyframes draw-smile { from { clip-path: inset(60% 100% 0 0); } }
+}
+
+/* Publisher colours are independent of the light/dark preference. */
+.theme-controls button[data-palette] {
+  margin-inline-start: 3px; box-shadow: -3px 0 0 -2px var(--muted);
+  background: transparent; color: var(--accent);
+}
+.theme-controls button[data-palette]:hover { background: var(--bg); }
+.theme-controls button[data-palette] svg { stroke: none; fill: currentColor; }
+button[data-palette][aria-pressed="true"] circle:nth-child(1) { fill: #f18458; }
+button[data-palette][aria-pressed="true"] circle:nth-child(2) { fill: #43b899; }
+button[data-palette][aria-pressed="true"] circle:nth-child(3) { fill: #668df7; }
+:root[data-palette="mono"] { --single-accent: #65dfcc; }
+:root[data-palette="mono"][data-theme="light"] { --single-accent: #0f766e; }
+:root[data-palette="mono"],
+:root[data-palette="mono"] :is([data-vendor], [data-publisher], [data-edition]) {
+  --edition: var(--single-accent); --accent: var(--single-accent);
+}
+:root[data-palette="mono"] .edition-art i { display: none; }
+:root[data-palette="mono"] .edition-art::before {
+  content: ""; position: absolute; inset: 12% 15%;
+  background: var(--ink); mask: var(--mark) center / contain no-repeat;
+}
+:root[data-palette="mono"] .timeline-key span::before {
+  mask: var(--mark) center / contain no-repeat; background: currentColor;
+}
+:root[data-palette="mono"] :is(.publisher-mark, .reader-mark, #timeline-tooltip-logo) {
+  filter: grayscale(1);
+}
+:root[data-palette="mono"] [data-edition] .publisher-focus img {
+  background: white; padding: 2px; filter: grayscale(1);
+}
+@media (max-width: 410px) {
+  .header-inner { padding-inline: 10px; gap: 6px; }
+  .header-inner .actions { gap: 4px; }
+  .theme-controls button { width: 27px; }
+  .brand { gap: 5px; font-size: 16px; }
+}
+@media (max-width: 355px) {
+  .brand-symbol { display: none; }
 }

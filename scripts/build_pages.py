@@ -720,6 +720,7 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                 'newest': '日期：由新到旧' if chinese else 'Date: newest first',
                 'oldest': '日期：由旧到新' if chinese else 'Date: oldest first',
                 'alphabetical': '标题：A–Z' if chinese else 'Title: A–Z',
+                'palette_label': '厂商彩色模式' if chinese else 'Publisher colours',
                 'theme_label': '外观' if chinese else 'Appearance',
                 'light_theme': '浅色' if chinese else 'Light',
                 'dark_theme': '深色' if chinese else 'Dark',

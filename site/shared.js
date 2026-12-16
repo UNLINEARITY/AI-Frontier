@@ -26,7 +26,25 @@ function applyTheme(preference, animate = true) {
 for (const button of document.querySelectorAll('[data-theme-choice]')) button.addEventListener('click', () => {
   applyTheme(button.dataset.themeChoice);
 });
+const paletteButton = document.querySelector('button[data-palette]');
+function setPalette(mono) {
+  const root = document.documentElement;
+  if (mono) root.dataset.palette = 'mono';
+  else delete root.dataset.palette;
+  if (!paletteButton) return;
+  paletteButton.setAttribute('aria-pressed', String(!mono));
+  paletteButton.title = root.lang.startsWith('zh')
+    ? (mono ? '切换到厂商彩色' : '切换到极简单色')
+    : (mono ? 'Use publisher colours' : 'Use a single accent');
+}
+setPalette(document.documentElement.dataset.palette === 'mono');
+paletteButton?.addEventListener('click', () => {
+  const mono = document.documentElement.dataset.palette !== 'mono';
+  setPalette(mono);
+  try {localStorage.setItem('ai-frontier-palette', mono ? 'mono' : 'colour');} catch { /* Session only. */ }
+});
 addEventListener('storage', event => {
+  if (event.key === 'ai-frontier-palette' || event.key === null) setPalette(event.newValue === 'mono');
   if (event.key === 'ai-frontier-theme') applyTheme(['system', 'light', 'dark'].includes(event.newValue) ? event.newValue : 'system', false);
 });
 systemTheme.addEventListener('change', () => {if (themePreference === 'system') applyTheme('system', false);});

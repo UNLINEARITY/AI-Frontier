@@ -41,6 +41,24 @@ if (!params.has('term') && location.hash !== '#explore') {
 try {
   wc = await get('wordcloud');
   assertVersionSync(wc);
+  // Fetch ahead, but keep initial font measurement out of an active scroll.
+  // A direct link to a term or the explorer should render immediately.
+  if (!params.has('term') && location.hash !== '#explore') {
+    await new Promise(resolve=>{
+      let timer;
+      function finish() {
+        clearTimeout(timer);
+        removeEventListener('scroll', schedule);
+        resolve();
+      }
+      function schedule() {
+        clearTimeout(timer);
+        timer=setTimeout(finish,100);
+      }
+      addEventListener('scroll', schedule, {passive:true});
+      schedule();
+    });
+  }
   start();
 } catch(error) {
   console.error(error);
@@ -217,7 +235,8 @@ function start() {
   }
   function drawPlot() {
     if(tab===0) {
-      const words=items.map((x,i)=>`<button class="xp-word" data-id="${x.id}" tabindex="${i===0?0:-1}" style="--size:${Math.sqrt(x.df/items[0].df)};--tone:${byId.get(x.id)[5]%3}" aria-label="${esc(name(x.id))}">${esc(name(x.id))}</button>`);
+      // Share font instances across nearby frequencies. Counts stay exact.
+      const words=items.map((x,i)=>`<button class="xp-word" data-id="${x.id}" tabindex="${i===0?0:-1}" style="--size:${Math.round(Math.sqrt(x.df/items[0].df)*32)/32};--tone:${byId.get(x.id)[5]%3}" aria-label="${esc(name(x.id))}">${esc(name(x.id))}</button>`);
       plot.innerHTML=`<div class="xp-cloud" role="group" aria-label="${t('Drag to explore terms','拖动浏览术语')}">${words.join('')}</div>
         <div class="xp-cloud-foot"><span id="peek"></span><button id="xp-locate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button><button id="xp-center" aria-label="${t('Center most frequent term','回到高频词中心')}" title="${t('Center most frequent term','回到高频词中心')}">◎</button></div>`;
       cloud=mountCloud($('.xp-cloud'),()=>plot.onpointerleave());

@@ -499,6 +499,7 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                                                  (fulltext or report).get('source_url') or report.get('source_url'), prefix, home, chinese,
                                                  bool(fulltext)),
                 'back': t('Back', '返回'), 'zoom': t('Figure', '图片'), 'close': t('Close', '关闭'),
+                'palette_label': t('Publisher colours', '厂商彩色模式'),
                 'theme_label': t('Appearance', '外观'), 'light_theme': t('Light', '浅色'),
                 'dark_theme': t('Dark', '深色'), 'system_theme': t('System', '跟随系统'),
                 'star': t('Star on GitHub', '给项目点个 Star'), 'skip': t('Skip to content', '跳到内容'),

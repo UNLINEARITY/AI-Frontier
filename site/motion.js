@@ -1,5 +1,4 @@
-/* Scroll owns progress. Each unit exposes --p (0 → 1 while it enters) and the page
-   exposes --x on the hero (0 → 1 while the top scrolls away). CSS decides
+/* Scroll owns progress. Each unit exposes --p (0 → 1 while it enters). CSS decides
    what each kind of content does with that progress, in both scroll directions.
    Document positions are cached, so a scroll frame only reads scrollY and writes
    changed values. Without JS or with reduced motion, --p stays 1: content is still. */
@@ -81,7 +80,6 @@
       unit.last = progress; write(unit.element, '--p', progress);
       if (unit.kind === 'stats' && progress > .55 && unit.element.offsetHeight) countOnce();
     });
-    write(root, '--x', Math.max(0, Math.min(1, y / (height * .75))));
   }
   function schedule() {if (!frame) frame = requestAnimationFrame(update);}
   function remeasure() {
@@ -112,7 +110,6 @@
     if (reducedMotion.matches) {
       root.classList.remove('motion');
       for (const unit of units) unit.element.style.removeProperty('--p');
-      root.style.removeProperty('--x');
       for (const number of counters) number.textContent = number.dataset.count;
       return;
     }

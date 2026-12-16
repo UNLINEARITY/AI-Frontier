@@ -74,7 +74,12 @@ export function mountCloud(el, onMove) {
   el.prepend(canvas);
   const ctx=canvas.getContext('2d');
   let ratio,accent,hovered,related,dragged=false;
+  // Cache only the working set, not a bitmap for every term in the corpus.
+  const strips=new Map();
+  let pixels=0;
   function colors() {
+    strips.clear();
+    pixels=0;
     const style=getComputedStyle(el);
     accent=style.getPropertyValue('--accent').trim();
     const ink=style.getPropertyValue('--ink').trim();
@@ -83,35 +88,62 @@ export function mountCloud(el, onMove) {
   function draw(w,cx,cy,sx,sy,slope,curve,depth) {
     const strong=w.selected || (!related && w.id===hovered);
     ctx.globalAlpha=strong?1:!related?depth:related.has(w.id) ? .86:.48*depth+.08;
-    ctx.fillStyle=strong?accent:w.color;
+    const color=strong?accent:w.color;
     const x=ratio*cx, y=ratio*cy;
     const scale=ratio*sx*w.width/w.natural;
-    ctx.setTransform(scale,scale*slope,0,ratio*sy,x,y);
-    ctx.font=w.font;
-    ctx.letterSpacing=w.spacing;
     const base=w.height*.27;
-    // Use a single draw for short, near-flat runs. On longer curves, position
-    // each grapheme on the same parabola as the rest of the row.
-    if(w.width<width*.13) {
-      ctx.fillText(w.label,0,base);
-    } else {
-      if(!w.glyphs) {
-        const glyphs=Array.from(w.label);
-        let cursor=-ctx.measureText(w.label).width/2;
-        w.glyphs=glyphs.map(g=>{
-          const advance=ctx.measureText(g).width;
-          const pos=cursor+advance/2;
-          cursor+=advance;
-          return [g,pos,2*pos/w.natural];
-        });
-      }
-      for(const [g,pos,u] of w.glyphs) {
-        const tangent=slope+4*curve*u*ratio*sy/(w.natural*scale);
-        ctx.setTransform(scale,scale*tangent,0,ratio*sy,x+pos*scale,y+pos*scale*slope+curve*u*u*ratio*sy);
-        ctx.fillText(g,0,base);
+    const curved=w.width>=width*.13;
+    let strip=strips.get(w);
+    if(strip && strip.color!==color) {
+      pixels-=strip.image.width*strip.image.height;
+      strips.delete(w);
+      strip=null;
+    }
+    if(!strip) {
+      const image=document.createElement('canvas');
+      const text=image.getContext('2d');
+      text.font=w.font;
+      text.letterSpacing=w.spacing;
+      // Bend short runs together to keep English kerning and avoid issuing
+      // a separate texture draw for every letter of a long technical term.
+      const runs=curved?w.label.match(/.{1,3}/gu):[w.label];
+      const pad=Math.ceil(w.height*.17);
+      let cursor=-text.measureText(w.label).width/2, left=0;
+      const cells=runs.map(g=>{
+        const advance=text.measureText(g).width;
+        const pos=curved?cursor+advance/2:0;
+        const size=Math.ceil((advance+2*pad)*ratio);
+        const cell={left,size,pos,u:2*pos/w.natural};
+        cursor+=advance;
+        left+=size;
+        return cell;
+      });
+      image.width=left;
+      image.height=Math.ceil((w.height+2*pad)*ratio);
+      text.font=w.font;
+      text.letterSpacing=w.spacing;
+      text.textAlign='center';
+      text.fillStyle=color;
+      text.scale(ratio,ratio);
+      cells.forEach(({left,size},i)=>text.fillText(runs[i],(left+size/2)/ratio,image.height/(2*ratio)+base));
+      strip={image,cells,color};
+      pixels+=image.width*image.height;
+      while(pixels>8_000_000 && strips.size) {
+        const key=strips.keys().next().value, old=strips.get(key).image;
+        pixels-=old.width*old.height;
+        strips.delete(key);
       }
     }
+    strips.delete(w);
+    strips.set(w,strip);
+    const {image,cells}=strip;
+    for(const {left,size,pos,u} of cells) {
+      const tangent=slope+4*curve*u*ratio*sy/(w.natural*scale);
+      ctx.setTransform(scale/ratio,scale*tangent/ratio,0,sy,x+pos*scale,y+pos*scale*slope+curve*u*u*ratio*sy);
+      ctx.drawImage(image,left,0,size,image.height,-size/2,-image.height/2,size,image.height);
+    }
     if(w.selected) {
+      ctx.fillStyle=color;
       ctx.setTransform(scale,scale*slope,0,ratio*sy,x,y);
       ctx.fillRect(-w.natural/2+4,base+3,w.natural-8,1.8);
     }
@@ -161,15 +193,12 @@ export function mountCloud(el, onMove) {
     ratio=Math.min(devicePixelRatio,2);
     canvas.width=Math.round(width*ratio);
     canvas.height=Math.round(height*ratio);
-    ctx.textAlign='center';
     colors();
     const anchor=words.find(w=>w.button.tabIndex===0)||words[0];
     for(const w of words) {
       w.button.hidden=false;
-      w.button.textContent=w.label;
       w.button.style.width='';
       w.button.style.height='';
-      w.glyphs=null;
       w.visible=null;
     }
     for(const w of words) {
@@ -190,7 +219,7 @@ export function mountCloud(el, onMove) {
     paint();
   }
   const theme=new MutationObserver(()=>{colors();paint();});
-  theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-palette']});
   const observer=new ResizeObserver(layout);
   observer.observe(el);
   function stop() {

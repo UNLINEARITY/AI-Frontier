@@ -10,6 +10,9 @@
     return editions.has(vendor);
   };
   window.applyPublisherTheme(publisher);
+  try {
+    if (localStorage.getItem('ai-frontier-palette') === 'mono') document.documentElement.dataset.palette = 'mono';
+  } catch { /* The default is publisher colours. */ }
   let preference = 'system';
   try {
     const saved = localStorage.getItem('ai-frontier-theme');

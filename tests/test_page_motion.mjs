@@ -726,3 +726,28 @@ test('desktop 1440 has no hero overflow, closed TOC hides its list, and filter/p
     await desktop.locator('.reader-toc summary').click();
     assert.notEqual(await desktop.locator('.reader-toc ol').evaluate(el => getComputedStyle(el).display), 'none');
   });
+
+test('publisher colours toggle independently of theme across languages and readers', {skip: !engine}, async t => {
+  const page = await localPage(t, {viewport: {width: 320, height: 800}, colorScheme: 'dark', reducedMotion: 'reduce'});
+  const palette = page.locator('button[data-palette]');
+  const accent = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+  await page.goto(origin + '/cn/models.html?publisher=google');
+  assert.equal(await palette.getAttribute('aria-pressed'), 'true');
+  const brand = await page.locator('.brand').boundingBox();
+  assert.ok(brand.x + brand.width <= (await page.locator('.actions').boundingBox()).x);
+  await palette.click();
+  assert.equal(await accent(), '#65dfcc');
+  assert.equal(await page.locator('.edition-art i:visible').count(), 0);
+  await page.click('[data-theme-choice="light"]');
+  assert.equal(await accent(), '#0f766e');
+  for (const path of ['/reports.html?publisher=deepseek', article, '/cn/index.html']) {
+    await page.goto(origin + path);
+    assert.equal(await palette.getAttribute('aria-pressed'), 'false');
+    assert.equal(await accent(), '#0f766e');
+  }
+  await palette.click();
+  await page.goto(origin + '/models.html?publisher=google');
+  assert.equal(await palette.getAttribute('aria-pressed'), 'true');
+  assert.ok(await page.locator('.edition-art i:visible').count() > 0);
+  assert.notEqual(await accent(), '#0f766e');
+});
