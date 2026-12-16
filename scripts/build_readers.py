@@ -82,6 +82,10 @@ def _deduped_releases(meta):
     return releases
 
 
+# The publisher identity is independent of the product artwork in .edition-art.
+MARKS = {v: {'qwen': 'alibaba', 'amazon': 'aws'}.get(v, v) for v in VENDORS}
+
+
 def publisher_label(vendor, chinese):
     if vendor == 'moonshot':
         return '月之暗面 / Moonshot AI' if chinese else 'Moonshot AI'
@@ -93,7 +97,7 @@ def reader_header(report, row, meta, home, prefix, chinese, license_code=''):
     t = lambda en, cn: cn if chinese else en
     vendor = report.get('vendor') or report['id'].split(':', 1)[0]
     publisher = publisher_label(vendor, chinese)
-    mark = {'google': 'gemini', 'amazon': 'aws', 'xai': 'grok'}.get(vendor, vendor)
+    mark = MARKS.get(vendor, vendor)
     logo = (f'<img class="reader-mark" src="{escape(prefix)}assets/vendors/{mark}.svg" alt="" width="28" height="28">'
             if (ROOT / f'assets/vendors/{mark}.svg').is_file() else '')
     kind = (row or {}).get('document_type') or report.get('document_type')

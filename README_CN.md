@@ -14,13 +14,13 @@ AI Frontier 汇集厂商官网、模型仓库和 arXiv 上的官方技术报告�
 
 ### 模型时间线
 
-在首页输入模型名、厂商名或报告标题即可搜索。想跟踪一个模型家族，可以先选厂商，再缩小时间范围，沿时间线拖动查看模型名称和发布日期。
+在首页输入模型名、厂商名或报告标题即可搜索。点击首页柱状图中的柱子，时间线会聚焦到对应季度。点击图表空白处可恢复之前的时间范围。想跟踪一个模型家族，可以先选厂商，再缩小时间范围，沿时间线拖动查看模型名称和发布日期。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/timeline-cn-dark.png"><img src="assets/screenshots/timeline-cn-light.png" width="100%" alt="模型时间线"></picture>
 
 ### 技术探索
 
-拖动词云，点选术语即可高亮相关技术。点击详情标题，可将选中的词移回中央。实线表示提到该术语的文档占比，虚线默认只统计全文，也可以选择另一术语作对比。展开「相关报告」可阅读原文。词云下方的柱状图展示每季度发布的模型数量。
+拖动词云，点选术语即可高亮相关技术。点击详情标题，可将选中的词移回中央。实线表示提到该术语的文档占比，虚线默认只统计全文，也可以选择另一术语作对比。展开「相关报告」可阅读原文。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/explore-cn-dark.png"><img src="assets/screenshots/explore-cn-light.png" width="100%" alt="技术探索"></picture>
 

@@ -14,13 +14,13 @@ AI Frontier brings together official technical reports, model cards, and system 
 
 ### Model timeline
 
-Search for a model, publisher, or report title. To follow a model family, select its publisher and narrow the date range on the timeline. Drag across the points to see model names and release dates.
+Search for a model, publisher, or report title. Select a bar in the homepage chart to focus the timeline on that quarter. Click empty space in the chart to restore the previous range. To follow a model family, select its publisher and narrow the date range on the timeline. Drag across the points to see model names and release dates.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/timeline-en-dark.png"><img src="assets/screenshots/timeline-en-light.png" width="100%" alt="Model timeline"></picture>
 
 ### Explore techniques
 
-Drag the word cloud and select a term to highlight related techniques. Click the term’s title to center it again. The solid line shows the share of documents that mention the term. The dashed line compares full texts or another term. Expand Reports to read the sources. Below the cloud, the bars show model releases by quarter.
+Drag the word cloud and select a term to highlight related techniques. Click the term’s title to center it again. The solid line shows the share of documents that mention the term. The dashed line compares full texts or another term. Expand Reports to read the sources.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/explore-en-dark.png"><img src="assets/screenshots/explore-en-light.png" width="100%" alt="Explore techniques"></picture>
 

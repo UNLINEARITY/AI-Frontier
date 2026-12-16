@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 
-from build_readers import build_readers, publisher_label, reader_path
+from build_readers import MARKS, build_readers, publisher_label, reader_path
 from archive_reports import DOCUMENT_TYPES, MODEL_CATEGORIES, VENDORS
 from model_groups import CATEGORY_GROUPS, TAG_TO_GROUP, model_groups
 from model_timeline import timeline_models
@@ -25,7 +25,6 @@ TAKEDOWN_URL = f'{REPOSITORY}/issues/new?title=Rights+or+Takedown+Request'
 SITE_URL = 'https://unlinearity.github.io/AI-Frontier'
 ICON_FILES = ('favicon.svg', 'favicon-light.svg', 'favicon-dark.svg', 'favicon.ico', 'apple-touch-icon.png')
 TYPE_LABELS_CN = {'technical_report': '技术报告', 'model_card': '模型卡', 'system_card': '系统卡'}
-MARKS = {v: {'google': 'gemini', 'amazon': 'aws', 'xai': 'grok'}.get(v, v) for v in VENDORS}
 SITE_ASSETS = (
     'explore.css', 'explore.mjs', 'curved-cloud.mjs', 'terms.mjs',
     'style.css', 'app.js', 'models.js', 'reports.js', 'motion.js',

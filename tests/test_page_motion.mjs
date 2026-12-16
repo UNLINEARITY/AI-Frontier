@@ -827,3 +827,20 @@ test('full reader preserves heading levels and opens numbered references from co
   await page.locator('.bib[open] summary h2.bib-title').waitFor();
   assert.equal(await page.locator('.bib-title .num').innerText(), '5');
 });
+
+test('publisher logos stay separate from product artwork', {skip: !engine}, async t => {
+  const page = await localPage(t, {viewport: {width: 1280, height: 880}});
+  const brands = [['google', 'google', 'gemini'], ['xai', 'xai', 'grok'], ['qwen', 'alibaba', 'qwen']];
+  await page.goto(origin + '/cn/');
+  for (const [vendor, logo] of brands) {
+    const tile = page.locator(`#publishers [data-publisher="${vendor}"] .tile-brand`).first();
+    assert.ok((await tile.locator('img').getAttribute('src')).endsWith('/' + logo + '.svg'));
+    assert.ok((await tile.evaluate(el => getComputedStyle(el, '::after').maskImage)).includes('/' + logo + '.svg'));
+  }
+  for (const [vendor, logo, art] of brands) {
+    await page.goto(origin + '/models.html?publisher=' + vendor);
+    assert.ok((await page.locator('#publisher-focus img').getAttribute('src')).endsWith('/' + logo + '.svg'));
+    const mark = await page.locator('.edition-art i').first().evaluate(el => getComputedStyle(el).getPropertyValue('--mark'));
+    assert.ok(mark.includes('/' + art + '.svg'));
+  }
+});

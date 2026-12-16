@@ -1403,7 +1403,7 @@ html.has-pull-return:has(.pull-return:not([data-state="idle"])) { overflow-ancho
 }
 :is([data-brand="xai"], [data-edition="xai"], [data-vendor="xai"], [data-publisher="xai"]) {
   --edition: var(--xai);
-  --mark: url("assets/vendors/grok.svg");
+  --mark: url("assets/vendors/xai.svg");
 }
 :is([data-brand="meta"], [data-edition="meta"], [data-vendor="meta"], [data-publisher="meta"]) {
   --edition: var(--meta);
@@ -1411,11 +1411,11 @@ html.has-pull-return:has(.pull-return:not([data-state="idle"])) { overflow-ancho
 }
 :is([data-brand="qwen"], [data-edition="qwen"], [data-vendor="qwen"], [data-publisher="qwen"]) {
   --edition: var(--qwen);
-  --mark: url("assets/vendors/qwen.svg");
+  --mark: url("assets/vendors/alibaba.svg");
 }
 :is([data-brand="google"], [data-edition="google"], [data-vendor="google"], [data-publisher="google"]) {
   --edition: var(--google);
-  --mark: url("assets/vendors/gemini.svg");
+  --mark: url("assets/vendors/google.svg");
 }
 :is([data-brand="stepfun"], [data-edition="stepfun"], [data-vendor="stepfun"], [data-publisher="stepfun"]) {
   --edition: var(--stepfun);
@@ -1497,6 +1497,9 @@ html.has-pull-return:has(.pull-return:not([data-state="idle"])) { overflow-ancho
 [data-edition] .publisher-focus :is(h1, .lab-count) { grid-column: 1 / -1; }
 [data-edition] .publisher-focus .lab-count { color: var(--ink); font-size: 1rem; }
 [data-edition] .directory-summary { margin-top: 10px; max-width: 55%; font-size: var(--step-small); }
+[data-edition="google"] .edition-art { --mark: url("assets/vendors/gemini.svg"); }
+[data-edition="xai"] .edition-art { --mark: url("assets/vendors/grok.svg"); }
+[data-edition="qwen"] .edition-art { --mark: url("assets/vendors/qwen.svg"); }
 .edition-art { position: absolute; inset: 0 0 0 55%; overflow: visible; pointer-events: none; }
 .edition-art i {
   position: absolute; height: 86%; aspect-ratio: 1; top: 7%; right: 9%;
