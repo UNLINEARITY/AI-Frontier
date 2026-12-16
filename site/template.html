@@ -15,19 +15,16 @@
 <section class="hero">
 <div class="hero-statement">
 <h1 class="headline-line"><span>{{name}}</span></h1>
-{{hero_curves}}
-<p class="hero-heading">{{hero_heading}}</p>
-</div>
-<div class="hero-side">
 <form action="reports.html" class="quick-find" role="search">
 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input name="q" type="search" id="quick-query" aria-label="{{search}}" placeholder="{{search}}" autocomplete="off" aria-keyshortcuts="/" aria-controls="quick-results">
+<input name="q" type="search" id="quick-query" aria-label="{{search}}" placeholder="{{quick_placeholder}}" autocomplete="off" aria-keyshortcuts="/" aria-controls="quick-results">
 <kbd aria-hidden="true">/</kbd>
 <button aria-label="{{explore}}" title="{{explore}}">→</button>
 <div id="quick-results" hidden></div>
 </form>
 <div class="hero-links"><a href="reports.html" data-report-entry>{{report_count}} {{report_unit}}</a><a href="#timeline">{{timeline_count}} {{models_label}}</a><a href="#publishers">{{publisher_count}} {{lab_unit}}</a></div>
 </div>
+{{stat_plate}}
 </section>
 <noscript><style>#timeline { display: none; }</style></noscript>
 {{model_timeline}}
@@ -37,7 +34,6 @@
 
 
 <section id="explore" aria-label="{{nav_explore}}" aria-busy="true"><h2>{{nav_explore}}</h2></section>
-<figure class="stat-plate" data-ui>{{stat_plate}}<figcaption class="ui-plate-cap">{{stat_plate_caption}}<br>{{date_range}} · {{dated_models}} {{dated_label}} · {{updated}}</figcaption></figure>
 <details class="archive-info"><summary>{{archive_info}}</summary>
 <section class="stats" aria-label="{{name}}">
 <div class="stat-tile stat-tile--a"><strong data-count="{{reader_count}}">{{reader_count}}</strong><span>{{reader_label}}</span></div>

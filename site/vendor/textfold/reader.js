@@ -368,7 +368,7 @@
         const c = chunkById[b.chunk];
         const cur = h('section', `chunk l${c.level}${c.units.length ? '' : ' empty'}`);
         cur.dataset.chunk = c.id; cur.id = c.id;
-        const hd = h('h2', 'hd'); hd.dataset.id = `h:${c.id}`;
+        const hd = h(`h${c.level}`, 'hd'); hd.dataset.id = `h:${c.id}`;
         hd.hidden = !c.num && !c.title;   // a document's opening text has no heading of its own
         const st = h('p', 'stake');
         cur.append(hd, st);

@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from archive_reports import VENDORS
-from build_pages import (ICON_FILES, RESEARCH_KINDS, SITE_URL, build, build_reader_meta, hero_curves, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
+from build_pages import (ICON_FILES, RESEARCH_KINDS, SITE_URL, build, build_reader_meta, cadence_plate, card_link_attributes, card_link_hint, card_link_mark, lab_count, publisher_tiles,
                          reader_sequence, related_research_section, resolve_only_targets, timeline_date_range, write_not_found, write_robots, write_sitemap)
 from model_timeline import timeline_models
 
@@ -100,12 +100,19 @@ class ShellTests(unittest.TestCase):
         self.assertNotIn('border-top: 1px', css)
         self.assertNotIn('border-bottom: 1px', css)
 
-    def test_home_curves_are_decorative_and_theme_icons_are_packaged(self):
+    def test_cadence_includes_empty_quarters_and_previews_peak(self):
+        self.assertEqual(cadence_plate([], False), '')
+        models = [{'release_date': date} for date in ('2025-11-01', '', '2026-04-10', '2026-06-01')]
+        for chinese, peak in [(False, 'Q2 2026 · 2 models'), (True, '2026 Q2 · 2 个模型')]:
+            chart = cadence_plate(models, chinese)
+            self.assertEqual(chart.count('type="radio"'), 3)
+            self.assertIn('--height:0.000%', chart)
+            self.assertIn(f'{peak}</output>', chart)
+            self.assertNotIn(' checked', chart)
+            self.assertIn(f'data-quarter="{2026 * 4 + 1}" aria-label="{peak}"', chart)
+
+    def test_theme_icons_are_packaged(self):
         from xml.etree import ElementTree
-        curves = ElementTree.fromstring(hero_curves())
-        self.assertEqual(curves.get('aria-hidden'), 'true')
-        self.assertGreater(len(curves.findall('path')), 1)
-        self.assertIn('{{hero_curves}}', (ROOT / 'site/template.html').read_text())
         icons = []
         for theme in ('light', 'dark'):
             name = f'favicon-{theme}.svg'
@@ -115,12 +122,14 @@ class ShellTests(unittest.TestCase):
                          [p.get('d') for p in icons[1].findall('.//{*}path')])
         self.assertNotEqual(icons[0][0].get('fill'), icons[1][0].get('fill'))
 
-    def test_home_uses_search_and_curves_instead_of_the_old_banner(self):
+    def test_home_pairs_search_with_cadence_before_timeline(self):
         for name in ('site/template.html', 'site/reader.html'):
             page = (ROOT / name).read_text()
             self.assertIn('favicon.svg', page)
             self.assertIn('apple-touch-icon.png', page)
         template = (ROOT / 'site/template.html').read_text()
+        self.assertEqual(template.count('{{stat_plate}}'), 1)
+        self.assertLess(template.index('{{stat_plate}}'), template.index('{{model_timeline}}'))
         self.assertNotIn('assets/banner', template)
         self.assertIn('id="quick-query"', template)
         self.assertIn('data-mode="preview"', template)

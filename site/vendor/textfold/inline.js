@@ -145,6 +145,7 @@
   const scrollToSection = id => {
     const section = root.getElementById(id);
     if (!section) return;
+    if (section.matches('details.bib')) section.open = true;
     section.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   };
   for (const link of document.querySelectorAll('[data-fold-section]')) {
@@ -173,8 +174,8 @@
     }
     host.querySelector('.textfold-loading')?.remove();
     for (const node of root.querySelectorAll('.madewith, .local-fold-note')) node.remove();
-    if (location.hash) scrollToSection(decodeURIComponent(location.hash.slice(1)));
     setupCitationsAndBibliography();
+    if (location.hash) scrollToSection(decodeURIComponent(location.hash.slice(1)));
     setupReadingPlace();
   }, {once: true});
   // Resume is explicit: opening a shared section or using browser Back always
@@ -267,17 +268,25 @@
     if (!bibDetails || !entries.length) return;
 
     const bibById = new Map(entries.map(e => [e.id, e]));
+    bibDetails.id = 'reader-references';
     bibDetails.open = false;
 
     const sum = bibDetails.querySelector('summary');
     if (sum) {
-      const ttl = document.createElement('span');
+      const ttl = document.createElement('h2');
       ttl.className = 'bib-title';
       ttl.textContent = zh ? '参考文献' : 'References';
       const total = document.createElement('span');
       total.className = 'bib-total';
       total.textContent = ` (${entries.length})`;
-      sum.replaceChildren(ttl, total);
+      if (host.dataset.bibNumber) {
+        const number = document.createElement('span');
+        number.className = 'num';
+        number.textContent = host.dataset.bibNumber;
+        ttl.prepend(number);
+      }
+      ttl.append(total);
+      sum.replaceChildren(ttl);
     }
 
     const bibList = bibDetails.querySelector('.ltx_biblist');

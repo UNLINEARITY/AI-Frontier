@@ -28,7 +28,7 @@ INLINE_SPAN = {"mark", "u", "small", "abbr", "q", "ins"}   # read as text; their
 BLOCK = {"p", "ul", "ol", "dl", "table", "figure", "pre", "blockquote", "hr", "div", "section",
          "h1", "h2", "h3", "h4", "h5", "h6"}
 
-SECTION_CLASS = ["ltx_section", "ltx_subsection", "ltx_subsubsection", "ltx_paragraph"]
+SECTION_CLASS = ["ltx_section", "ltx_subsection", "ltx_subsubsection", "ltx_paragraph", "ltx_subparagraph"]
 HEAD_NUM = re.compile(r"^\s*((?:\d+\.)*\d+\.?|[A-Z]\.(?:\d+\.?)*|[IVX]+\.)\s+(?=\S)")
 CAPTION = re.compile(r"^\s*((?:(?:Extended Data|Supplementary|Supplemental|Appendix)\s+)?"
                      r"(?:Figure|Fig\.?|Table|Tab\.?|Abbildung|Abb\.|Tabelle|Figura|Tabla|Tableau|图|圖|表)"
@@ -577,7 +577,7 @@ def _sections(soup, art, blocks):
     bib = []
     for b in blocks:
         if id(b) in is_head:
-            depth = min(int(b.name[1]) - top, 3)
+            depth = min(int(b.name[1]) - top, len(SECTION_CLASS) - 1)
             rank = 2 + depth
             while stack[-1][0] >= rank:
                 stack.pop()

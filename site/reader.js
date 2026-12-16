@@ -247,7 +247,7 @@ function setupMarkdownReadingPlace(toc, list, articleNode, entries) {
 }
 
 const article = document.querySelector('.markdown-body');
-const headings = article?.querySelectorAll('h2, h3, h4');
+const headings = article?.querySelectorAll('h2, h3, h4, h5, h6');
 if (headings?.length > 1) {
   const toc = document.createElement('details');
   toc.className = 'reader-toc';

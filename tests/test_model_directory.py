@@ -1,12 +1,10 @@
 """Keep the independent model directory complete and preserve reader targets."""
-import html
-import re
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_pages import current_model_keys, hero_heading, model_card, write_sitemap
+from build_pages import current_model_keys, model_card, write_sitemap
 
 
 class ModelDirectoryTests(unittest.TestCase):
@@ -38,14 +36,6 @@ class ModelDirectoryTests(unittest.TestCase):
         model['release_date'] = '2026-10-01'
         self.assertIn('<time datetime="2026-10-01">2026-10-01</time>',
                       model_card(model, 'https://openai.com/model', {'openai': 'OpenAI'}, set(), False, ''))
-
-    def test_headline_preserves_brand_words_and_phrase_boundaries(self):
-        for text, chinese in [('The official reports behind frontier AI', False), ('前沿 AI 的官方报告档案', True)]:
-            output = hero_heading(text, chinese)
-            visible = html.unescape(re.sub('<[^>]+>', '', output))
-            self.assertEqual(re.sub(r'\s+', '', visible), re.sub(r'\s+', '', text))
-            self.assertEqual(output.count('class="headline-line"'), 2)
-            self.assertNotIn('的官</span>', output)
 
     def test_model_directory_has_both_sitemap_editions(self):
         import tempfile

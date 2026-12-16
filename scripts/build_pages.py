@@ -252,28 +252,6 @@ def model_card(model, target, labels, current_keys, chinese, prefix, fulltext_tf
             f'<p class="date">{date_markup}</p><p class="model-category">{escape(category_text)}</p></article>')
 
 
-def hero_curves():
-    # One family of cubic curves, with a single contrasting strand.
-    paths = []
-    for i in range(34):
-        y = 270 + i * 9
-        d = (f'M0 {y + 110} C230 {y + 105} 240 {102 + i * 16} 430 {164 + i * 9} '
-             f'S640 {y - 48} 790 {y - 156}')
-        paths.append(f'<path d="{d}"/>')
-    return ('<svg class="hero-curves" viewBox="0 100 790 600" preserveAspectRatio="none" aria-hidden="true" '
-            'focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">'
-            + ''.join(paths) + '</svg>')
-
-
-def hero_heading(text, chinese):
-    # Preserve the brand words, with breaks at phrase boundaries instead of inside them.
-    separator = '官方报告档案' if chinese else 'behind frontier AI'
-    position = text.find(separator)
-    lines = [text[:position].strip(), text[position:].strip()] if position > 0 else [text]
-    return '\n'.join(f'<span class="headline-line"><span data-motion="headline" data-delay="{index * 90}">{escape(line)}</span></span>'
-                   for index, line in enumerate(lines))
-
-
 def write_robots(output):
     (output / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
 
@@ -295,7 +273,7 @@ def write_not_found(output):
 
 
 def cadence_plate(timeline, chinese):
-    """A real fragment of this archive's own interface: dated models per quarter."""
+    """Render a selectable bar for each quarter in the dated model archive."""
     quarters = {}
     for model in timeline:
         if not model['release_date']:
@@ -307,24 +285,22 @@ def cadence_plate(timeline, chinese):
         return ''
     keys = list(range(min(quarters), max(quarters) + 1))
     top = max(quarters.values())
-    width, height, plot = 760, 260, 216
-    step = width / len(keys)
-    bars, labels = [], []
+    busiest = max(keys, key=lambda key: quarters.get(key, 0))
+    title = '模型发布节奏' if chinese else 'Release cadence'
+    bars = []
     for index, key in enumerate(keys):
+        year, quarter = key // 4, key % 4 + 1
         count = quarters.get(key, 0)
-        bar = plot * count / top
-        bars.append(f'<rect x="{index * step + 1.5:.1f}" y="{plot - bar:.1f}" width="{step - 3:.1f}" '
-                    f'height="{max(bar, 1.5):.1f}" fill="var(--accent)" opacity="{0.3 + 0.7 * count / top:.2f}"></rect>')
-        if key % 4 == 0:
-            labels.append(f'<text x="{index * step:.1f}" y="{height - 12}" fill="var(--muted)" font-size="12">{key // 4}</text>')
-    busiest = max(quarters, key=quarters.get)
-    reading = (f'{busiest // 4} 年第 {busiest % 4 + 1} 季度最多：{quarters[busiest]} 个模型'
-               if chinese else
-               f'Busiest quarter: Q{busiest % 4 + 1} {busiest // 4}, {quarters[busiest]} models')
-    return (f'<div class="ui-row"><b>{"模型发布节奏" if chinese else "Release cadence"}</b>'
-            f'<span class="ui-muted">{reading}</span></div>'
-            f'<svg class="ui-plot" viewBox="0 0 {width} {height}" role="img" aria-label="{"按季度的模型发布数" if chinese else "models released per quarter"}">'
-            + ''.join(bars) + ''.join(labels) + '</svg>')
+        unit = 'model' if count == 1 else 'models'
+        label = (f'{year} Q{quarter} · {count} 个模型' if chinese else f'Q{quarter} {year} · {count} {unit}')
+        if key == busiest:
+            initial = ('峰值 · ' if chinese else 'Peak · ') + label
+        tick = f'<span>{year}</span>' if quarter == 1 or index == 0 else ''
+        bars.append(
+            f'<div style="--height:{max(1.8, 100 * count / top) if count else 0:.3f}%;--delay:{round(index * 420 / len(keys))}ms">'
+            f'<input type="radio" name="quarter" data-quarter="{key}" aria-label="{label}">{tick}</div>')
+    return (f'<figure class="stat-plate"><figcaption><b>{title}</b><output>{initial}</output></figcaption>'
+            f'<div class="ui-plot" role="radiogroup" aria-label="{title}">' + ''.join(bars) + '</div></figure>')
 
 
 def showcase_input(report, chinese):
@@ -655,6 +631,7 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                 'reports': '原始报告' if chinese else 'Original reports', 'publishers': '厂商' if chinese else 'Publishers',
                 'report_unit': '份报告' if chinese else 'reports', 'lab_unit': '家厂商' if chinese else 'publishers',
                 'models': '前沿模型' if chinese else 'Frontier models', 'updated': ('更新于：' if chinese else 'Updated: ') + coverage.get('updated_at', coverage['checked_at']),
+                'quick_placeholder': '搜索模型与报告' if chinese else 'Search archive',
                 'search': '搜索报告、模型或厂商' if chinese else 'Search reports, models, or publishers',
                 'all_publishers': '全部厂商' if chinese else 'All publishers', 'all_types': '全部文档类型' if chinese else 'All document types',
                 'all_categories': '全部模型类别' if chinese else 'All model categories',
@@ -744,11 +721,7 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
                 'nav_home': '首页' if chinese else 'Home', 'skip_href': '#publishers',
                 'report_return_hint': '在顶部继续向上滑，返回刚才的首页位置。' if chinese else 'Scroll up past the top to return to where you left the home page.',
                 'publisher_tiles': publisher_tiles(timeline, reports, labels, chinese, prefix),
-                'dated_models': str(sum(1 for model in timeline if model['release_date'])),
-                'dated_label': '个模型已有发布日期' if chinese else 'models with a release date',
                 'stat_plate': cadence_plate(timeline, chinese),
-                'stat_plate_caption': '按季度的模型发布数，取自档案自己记录的日期' if chinese else
-                                      "models per quarter, from the archive's own recorded dates",
                 'reader_count': str(len(readers)),
                 'reader_label': '篇含原文概要与核心原图的报告' if chinese else 'reports with an original-language summary and core figures',
                 'figure_count': str(sum(len(record.get('figures') or []) for record in figure_reports.values())),
@@ -781,8 +754,6 @@ def build(output, *, assets_only=False, only=None, assets_mode='local', assets_l
             page_dir.mkdir(exist_ok=True)
             footer = template[template.index('<footer>'):]
             if 'home' in page_targets:
-                values['hero_curves'] = hero_curves()
-                values['hero_heading'] = hero_heading(html.unescape(values['tagline']), chinese)
                 page = template.replace('{{nav_explore_href}}', '#explore').replace(
                     '</head>', '<link rel="stylesheet" href="{{prefix}}explore.css">'
                     '<script type="module" src="{{prefix}}explore.mjs"></script></head>')

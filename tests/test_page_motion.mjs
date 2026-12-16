@@ -751,3 +751,63 @@ test('publisher colours toggle independently of theme across languages and reade
   assert.ok(await page.locator('.edition-art i:visible').count() > 0);
   assert.notEqual(await accent(), '#0f766e');
 });
+
+test('home cadence supports preview, keyboard selection and reduced motion', {skip: !engine}, async t => {
+  const page = await localPage(t, {viewport: {width: 375, height: 800}, reducedMotion: 'reduce'});
+  for (const path of ['/', '/cn/']) {
+    await page.goto(origin + path);
+    const chart = page.locator('.hero .ui-plot');
+    const bars = chart.locator('input');
+    const heading = await page.locator('.hero-statement h1').boundingBox();
+    const search = await page.locator('.quick-find').boundingBox();
+    const plot = await chart.boundingBox();
+    assert.ok(plot.width > search.width && plot.y <= heading.y + 8);
+    assert.ok(search.y + search.height < plot.y + plot.height);
+    assert.ok(heading.height < 80);
+    const value = page.locator('.stat-plate output');
+    const peak = await value.innerText();
+    const range = page.locator('#timeline-range');
+    const original = await range.innerText();
+    assert.equal(await chart.locator(':checked').count(), 0);
+    assert.equal(await chart.evaluate(el => el.getAnimations({subtree:true}).length), 0);
+    await bars.first().hover();
+    assert.equal(await value.innerText(), await bars.first().getAttribute('aria-label'));
+    await page.locator('#quick-query').hover();
+    assert.equal(await value.innerText(), peak);
+    assert.equal(await range.innerText(), original);
+    await bars.first().click();
+    const firstRange = await range.innerText();
+    assert.notEqual(firstRange, original);
+    await page.keyboard.press('ArrowRight');
+    assert.notEqual(await range.innerText(), firstRange);
+    assert.equal(await value.innerText(), await bars.nth(1).getAttribute('aria-label'));
+    // Blank space in the same column must not activate the underlying radio.
+    await chart.click({position: {x: 6, y: plot.height - 30}});
+    assert.equal(await chart.locator(':checked').count(), 0);
+    assert.equal(await range.innerText(), original);
+    assert.equal(await value.innerText(), peak);
+    await bars.last().click();
+    await page.locator('#timeline-in').click();
+    assert.equal(await chart.locator(':checked').count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  }
+});
+
+test('full reader preserves heading levels and opens numbered references from contents', {skip: !engine}, async t => {
+  const page = await localPage(t, {viewport: {width: 1280, height: 840}, reducedMotion: 'reduce'});
+  await page.goto(origin + '/cn/abstracts/openai/gpt-6-3-astra-system-card.html');
+  await page.locator('#doc .chunk.l6 > h6.hd').first().waitFor({state: 'attached'});
+  const sizes = await page.locator('#fulltext').evaluate(host => {
+    const root = host.shadowRoot;
+    const size = selector => parseFloat(getComputedStyle(root.querySelector(selector)).fontSize);
+    return [2, 3, 4, 5, 6].map(level => size('.chunk.l' + level + ' > h' + level + '.hd'))
+      .concat(size('.u[data-l="4"]'));
+  });
+  assert.ok(sizes.every((size, i) => !i || size < sizes[i - 1]));
+  await page.locator('.reader-toc summary').click();
+  const link = page.locator('[data-fold-section="reader-references"]');
+  assert.equal(await link.innerText(), '5 参考文献');
+  await link.click();
+  await page.locator('.bib[open] summary h2.bib-title').waitFor();
+  assert.equal(await page.locator('.bib-title .num').innerText(), '5');
+});

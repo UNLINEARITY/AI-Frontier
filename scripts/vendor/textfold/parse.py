@@ -15,7 +15,7 @@ from .tokens import split_sentences, tokenize_text
 
 SECTION_LEVEL = {
     "ltx_section": 2, "ltx_appendix": 2, "ltx_subsection": 3,
-    "ltx_subsubsection": 4, "ltx_paragraph": 5, "ltx_subparagraph": 5,
+    "ltx_subsubsection": 4, "ltx_paragraph": 5, "ltx_subparagraph": 6,
 }
 BLOCKISH = {"div", "table", "figure", "img", "ul", "ol", "svg", "object", "pre"}
 
@@ -265,6 +265,9 @@ def block(ch, doc):
     if ch.name == "section" and "ltx_bibliography" in cls:
         h = ch.find(re.compile(r"^h[1-6]$"), recursive=False)
         if h:
+            tag = h.find(class_="ltx_tag")
+            if tag:
+                doc.meta["bib_number"] = tag.get_text("", strip=True)
             h.extract()
         for li in ch.find_all("li", class_="ltx_bibitem"):
             if li.get("id"):

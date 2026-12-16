@@ -345,9 +345,17 @@ class TextFoldSourceTests(unittest.TestCase):
         self.assertTrue((pages / 'fold/lab/model.tfd').is_file())
         self.assertTrue((pages / 'assets/textfold/citations.js').is_file())
 
+    def test_markdown_keeps_distinct_section_levels_through_h6(self):
+        from vendor.textfold import markdown as tf_md, parse as tf_parse, semantic as tf_sem
+
+        md = '# Paper\n\n' + '\n\n'.join('#' * n + f' Heading {n}' for n in (2, 3, 4, 5, 6, 5))
+        raw, _ = tf_md.to_html(md)
+        _, body = tf_md.take_title(raw, {}, 'paper.md')
+        doc = tf_parse.parse(tf_sem.normalize(body), {'id': 'lab:levels', 'title': 'Paper'})
+        self.assertEqual([c['level'] for c in doc['chunks']], [2, 3, 4, 5, 6, 5])
+
     def test_semantic_references_preserve_numbering_bib_classes_and_links(self):
-        sys.path.insert(0, str(ROOT / 'scripts/vendor'))
-        from textfold import markdown as tf_md, parse as tf_parse, semantic as tf_sem
+        from vendor.textfold import markdown as tf_md, parse as tf_parse, semantic as tf_sem
 
         for heading in ('## 6 References', '## References'):
             md = (
@@ -357,6 +365,7 @@ class TextFoldSourceTests(unittest.TestCase):
             )
             raw_html, _ = tf_md.to_html(md)
             doc = tf_parse.parse(tf_sem.normalize(raw_html), {'id': 'lab:ref', 'title': 'Ref'})
+            self.assertEqual(doc['meta'].get('bib_number'), '6' if '6' in heading else None)
             self.assertIn('id="bib1"', doc['bib'])
             self.assertIn('data-num="1"', doc['bib'])
             self.assertIn('<span class="ltx_tag_bibitem">[1]</span>', doc['bib'])

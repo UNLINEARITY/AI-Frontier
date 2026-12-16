@@ -84,14 +84,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   .doc .chunk { height: auto !important; }
 }
 .doc:not([data-level="0"]) .chunk > .hd {
-  color: var(--ink); font-size: 1.1rem; line-height: 1.3; font-weight: 640;
+  color: var(--ink); font-size: var(--reader-h6); line-height: 1.3; font-weight: 650; text-wrap: pretty;
   letter-spacing: -.012em; margin: 1.35em 0 .55em; overflow-wrap: anywhere;
 }
 .doc:not([data-level="0"]) .chunk.l2 > .hd {
-  font-size: clamp(1.45rem, 2vw, 1.85rem); letter-spacing: -.025em;
+  font-size: var(--reader-h2); letter-spacing: -.025em;
   border-top: 1px solid var(--line); padding-top: .8em;
 }
-.doc:not([data-level="0"]) .chunk.l3 > .hd { font-size: 1.24rem; }
+.doc:not([data-level="0"]) .chunk.l3 > .hd { font-size: var(--reader-h3); }
+.doc:not([data-level="0"]) .chunk.l4 > .hd { font-size: var(--reader-h4); }
+.doc:not([data-level="0"]) .chunk.l5 > .hd { font-size: var(--reader-h5); }
 .doc .chunk .hd .num { font-variant-numeric: tabular-nums; color: var(--accent); }
 .doc .body { line-height: 1.68; overflow-wrap: anywhere; }
 .doc div.u[data-l="4"], .doc div.u[data-l="3"] {
@@ -176,6 +178,7 @@ figure.fig figcaption .flabel { color: var(--ink); font-weight: 650; }
 /* Keep bottom References accessible at every reading level, collapsed by default. */
 .doc:not([data-level="4"]) .bib { display: block; }
 .doc .bib {
+  scroll-margin-top: calc(var(--reader-header-height, 72px) + 56px);
   margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
   font-family: var(--face); font-size: var(--step-small); color: var(--ink-2);
 }
@@ -189,7 +192,9 @@ figure.fig figcaption .flabel { color: var(--ink); font-weight: 650; }
   content: '+'; margin-inline-start: auto; font-weight: 500; color: var(--muted);
 }
 .doc .bib[open] > summary::after { content: '−'; }
-.doc .bib .bib-total { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.doc .bib .bib-title { margin: 0; font: 650 var(--reader-h2)/1.3 var(--face); letter-spacing: -.025em; }
+.doc .bib .bib-title .num { margin-right: .45em; font-weight: 500; color: var(--accent); }
+.doc .bib .bib-total { font-size: var(--step-body); font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .doc .bib-toolbar {
   display: flex; align-items: center; gap: 12px; margin: 12px 0 16px;
 }

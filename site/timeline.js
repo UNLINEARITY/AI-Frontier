@@ -51,8 +51,53 @@
   function persistURL() {clearTimeout(urlTimer); urlTimer = 0; explorer.persistWindow(target[0], target[1], includesAll(target));}
   function updateURL() {clearTimeout(urlTimer); urlTimer = setTimeout(persistURL, 150);}
   function settle() {clearTimeout(motionTimer); delete section.dataset.moving; render();}
+  const cadence = document.querySelector('.stat-plate');
+  let quarterSelection;
+  function clearQuarter(restore) {
+    if (!quarterSelection) return;
+    const {input, previous} = quarterSelection;
+    quarterSelection = null;
+    input.checked = false;
+    const reading = cadence.querySelector('output');
+    reading.value = reading.defaultValue;
+    if (restore) {
+      interrupt();
+      setWindow(...previous, true, 360);
+    }
+  }
+  if (cadence) {
+    const reading = cadence.querySelector('output');
+    const describe = input => {reading.value = input?.getAttribute('aria-label') ?? reading.defaultValue;};
+    cadence.addEventListener('pointerover', event => {
+      if (event.pointerType === 'mouse' && event.target.matches('input')) describe(event.target);
+    });
+    cadence.addEventListener('pointerout', event => {
+      if (event.target.matches('input')) describe(quarterSelection?.input);
+    });
+    cadence.addEventListener('change', event => {
+      const input = event.target;
+      const key = Number(input.dataset.quarter);
+      const year = Math.floor(key / 4), month = key % 4 * 3;
+      // Clip first/last quarters to the archive before constraining the span.
+      const start = Math.max(full[0], Date.UTC(year, month, 1));
+      const end = Math.min(full[1], Date.UTC(year, month + 3, 0));
+      const previous = quarterSelection?.previous ?? [...target];
+      interrupt();
+      quarterSelection = {input, previous, range: constrain(start, end)};
+      describe(input);
+      setWindow(...quarterSelection.range, true, 360);
+    });
+    cadence.closest('.hero').addEventListener('click', event => {
+      if (!event.target.closest('input, form, a, button')) clearQuarter(true);
+    });
+    cadence.addEventListener('keydown', event => {
+      if (event.key === 'Escape') clearQuarter(true);
+    });
+  }
   function setWindow(start, end, animate = false, duration = 300) {
     const next = constrain(start, end);
+    // Manual pan, zoom or a preset takes ownership of the timeline.
+    if (quarterSelection && next.some((value, i) => value !== quarterSelection.range[i])) clearQuarter(false);
     // A pan against a boundary (including the entire 1× view) changes
     // nothing. Leave the existing names, guide and date range in place.
     if (names && next[0] === view[0] && next[1] === view[1] &&

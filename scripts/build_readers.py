@@ -320,7 +320,7 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
             rec_license = (report_licenses or {}).get(record['id']) or (report_licenses or {}).get(record.get('source_pdf'), '')
             full_documents[record['id']] = (
                 write_static_reader(root, output, record, doc, rec_license),
-                doc['chunks'],
+                doc['chunks'], 'ltx_bibitem' in doc.get('bib', ''), doc['meta'].get('bib_number', ''),
             )
             full_by_pdf[record['source_pdf']] = record
             # Local requirements for this record: the site paths its reader still
@@ -443,7 +443,7 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                     '<link rel="dns-prefetch" href="https://raw.githubusercontent.com">'
                 )
             if fulltext:
-                full_path, chunks = full_documents[fulltext['id']]
+                full_path, chunks, has_bib, bib_number = full_documents[fulltext['id']]
                 tfd_href = prefix + str(Path(full_path).with_suffix('.tfd'))
                 assets_prefix = escape(prefix) + 'assets/textfold/'
                 preload_links = (
@@ -464,13 +464,17 @@ def build_readers(root, output, summaries, figure_reports, catalog, reader_meta=
                     heading = ' '.join(filter(None, [chunk.get('num'), chunk.get('title')]))
                     if not heading:
                         heading = t('Opening', '开篇')
-                    entries.append(f'<li class="toc-depth-{min(4, max(1, int(chunk.get("level", 2))-1))}">'
+                    entries.append(f'<li class="toc-depth-{min(5, max(1, int(chunk.get("level", 2))-1))}">'
                                    f'<a href="#{escape(chunk["id"])}" '
                                    f'data-fold-section="{escape(chunk["id"])}">{escape(heading)}</a></li>')
+                if has_bib:
+                    references = ' '.join(filter(None, [bib_number, t('References', '参考文献')]))
+                    entries.append('<li class="toc-depth-1"><a href="#reader-references" '
+                                   f'data-fold-section="reader-references">{escape(references)}</a></li>')
                 contents = (f'<details class="reader-toc" id="contents"><summary>{t("Contents", "目录")} '
-                            f'<span>({len(chunks)})</span></summary><ol>{"".join(entries)}</ol></details>')
+                            f'<span>({len(entries)})</span></summary><ol>{"".join(entries)}</ol></details>')
                 fulltext_section = (
-                    f'<section id="fulltext" class="textfold-inline" data-textfold-inline '
+                    f'<section id="fulltext" class="textfold-inline" data-textfold-inline data-bib-number="{escape(bib_number)}" '
                     f'data-ui="{t("en", "zh")}" data-document="{escape(tfd_href)}" '
                     f'data-assets="{escape(prefix)}assets/textfold/" aria-label="{t("Full text", "全文")}" aria-busy="true">'
                     f'<p class="textfold-loading">{t("Loading full text…", "正在载入全文…")}</p>'
